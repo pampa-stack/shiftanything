@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "ef05d5368f8680d0f532eb55a0c732d7a7a24518",
-  "content_sha256": "4aa253e1cb884cdcdd5648fe4642b2359c9251aacd3daa9fb2b08400859a1dab"
+  "content_sha256": "d64b1d594f125080fe60286e78b4e0ae8db83cfa8488bea6b9cd51f81d7e3f5e"
  },
  "commit": "ef05d5368f8680d0f532eb55a0c732d7a7a24518",
  "faq": [
@@ -31,33 +31,33 @@
   },
   {
    "answer": {
-    "en": "App files sit in the data folder that Electron assigns to the app, and settings go through the `SettingsStore` storage layer. Among the outbound connections shown by the cited files are requests to the model providers you configure and Ollama model downloads managed by the app.",
-    "it": "I file dell'app stanno nella cartella dati che Electron assegna all'app, e le impostazioni passano dal deposito `SettingsStore`. Tra le uscite verso servizi esterni che i file citati mostrano ci sono le richieste ai fornitori di modelli che configuri e i download di modelli Ollama gestiti dall'app."
+    "en": "App settings are stored in a file managed by electron-store, named app-settings. Among the outbound connections shown by the cited files are the electron-updater dependency, tied to app updates, remote control through Telegram, Feishu, QQBot, Discord and WeChat, and the Bocha and Brave search APIs.",
+    "it": "Le impostazioni dell'app stanno in un file gestito da electron-store, chiamato app-settings. Tra le uscite verso servizi esterni che i file citati mostrano ci sono la dipendenza electron-updater, legata agli aggiornamenti dell'app, il controllo remoto da Telegram, Feishu, QQBot, Discord e WeChat, e le API di ricerca Bocha e Brave."
    },
    "cites": [
     {
-     "blob": "dc0b1d372c8444d30410334752b4f2f7a5a423d7",
-     "lines": "34",
-     "path": "src/main/appMain.ts",
-     "quote": "process.env.DEEPCHAT_USER_DATA_DIR = app.getPath('userData')"
+     "blob": "9fd4cc0634ac4df016b544752b2f9f7694ebbb76",
+     "lines": "12",
+     "path": "src/main/config/settingsStore.ts",
+     "quote": "name: 'app-settings'"
     },
     {
-     "blob": "a43eabde627d1c49a720eac38340747aa058e355",
-     "lines": "117",
-     "path": "docs/ARCHITECTURE.md",
-     "quote": "通用 `SettingsStore` 和 `SecretStore` 只提供底层存储"
-    },
-    {
-     "blob": "a43eabde627d1c49a720eac38340747aa058e355",
-     "lines": "87",
-     "path": "docs/ARCHITECTURE.md",
-     "quote": "Provider/model 配置、实例、请求和认证"
+     "blob": "9cd3415fc93fd0b3ba8f7cc05a44829d05dea076",
+     "lines": "140",
+     "path": "package.json",
+     "quote": "electron-updater"
     },
     {
      "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
-     "lines": "145",
+     "lines": "209",
      "path": "README.md",
-     "quote": "Control and manage Ollama model downloads"
+     "quote": "Supported channels include Telegram, Feishu/Lark, QQBot, Discord, and WeChat iLink"
+    },
+    {
+     "blob": "08ccbd073817dbf84a144bd7f570f9bd5887d4af",
+     "lines": "154",
+     "path": "README.md",
+     "quote": "Built-in integration with leading search APIs like Bocha Search"
     }
    ],
    "question": {
@@ -140,8 +140,8 @@
       }
      ],
      "text": {
-      "en": "`requestUpdateInstall` stops the app process before running the update installation.",
-      "it": "`requestUpdateInstall` ferma il processo dell'app prima di eseguire l'installazione dell'aggiornamento."
+      "en": "`requestUpdateInstall` calls stop with 'update_install' on the app process, then runs the installation.",
+      "it": "`requestUpdateInstall` chiama stop con 'update_install' sul processo dell'app e poi esegue l'installazione."
      }
     },
     {

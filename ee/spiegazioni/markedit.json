@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "d42ec3be6c4354b85d894b68f8c1571bdbfa6026",
-  "content_sha256": "02e73b5cda912427ea5f7ac9926977534e20d9b982f5a64898cc9aeb2eb40e9a"
+  "content_sha256": "69c00b9fc636bb71d2eb85ce397093772b6118614cce5dcda7db2e1567fc4c47"
  },
  "commit": "d42ec3be6c4354b85d894b68f8c1571bdbfa6026",
  "faq": [
@@ -25,33 +25,33 @@
   },
   {
    "answer": {
-    "en": "The README says the app does not collect any user data. Theme choices are read from the app preferences, and extension secrets go to the macOS Keychain, without syncing between devices. The README also says the app checks for updates by itself, which is a communication with an online service.",
-    "it": "Il README dichiara che l'app non raccoglie dati dell'utente. Le scelte di tema si leggono dalle preferenze dell'app, e i segreti delle estensioni finiscono nel Keychain di macOS, senza sincronizzazione tra dispositivi. Il README dice anche che l'app controlla da sola gli aggiornamenti: è una comunicazione verso un servizio online."
+    "en": "Settings are handled by a wrapper around UserDefaults, in the AppPreferences file. Files outside the sandbox are reached through bookmarks saved by the app. For online services, the app asks the GitHub release list for the latest version and downloads the ReleaseInfo file of the update it finds.",
+    "it": "Le impostazioni sono gestite da un wrapper su UserDefaults, nel file AppPreferences. I file fuori dalla sandbox si aprono tramite bookmark salvati dall'app. Verso servizi online, l'app chiede all'elenco delle release di GitHub la versione più recente e scarica il file ReleaseInfo dell'aggiornamento trovato."
    },
    "cites": [
     {
-     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
-     "lines": "35",
-     "path": "README.md",
-     "quote": "Privacy-focused: doesn't collect any user data"
+     "blob": "82d11b22ddedc6c3527959e4807a5229ca019021",
+     "lines": "16",
+     "path": "MarkEditMac/Sources/Main/AppPreferences.swift",
+     "quote": "UserDefaults wrapper with handy getters and setters."
     },
     {
-     "blob": "179853eecc4f16d19dc214737d15e91e88514908",
-     "lines": "55",
-     "path": "README.md",
-     "quote": "MarkEdit checks for updates automatically"
+     "blob": "82d11b22ddedc6c3527959e4807a5229ca019021",
+     "lines": "46",
+     "path": "MarkEditMac/Sources/Main/AppPreferences.swift",
+     "quote": "Bookmark data used to access files outside the app sandbox."
     },
     {
-     "blob": "854b0f52e078044b82a222b5fd882e2bd7699b50",
-     "lines": "308",
-     "path": "MarkEditMac/Sources/Main/AppTheme.swift",
-     "quote": "withName(AppPreferences.Editor.lightTheme)"
+     "blob": "79cbb469d3d88abfba611889f0c4a0ad7f435788",
+     "lines": "16",
+     "path": "MarkEditMac/Sources/Updater/AppUpdater.swift",
+     "quote": "static let endpoint ="
     },
     {
-     "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
-     "lines": "90",
-     "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
-     "quote": "kSecAttrSynchronizable as String: false,"
+     "blob": "79cbb469d3d88abfba611889f0c4a0ad7f435788",
+     "lines": "132",
+     "path": "MarkEditMac/Sources/Updater/AppUpdater.swift",
+     "quote": "guard let (data, _) = try? await URLSession.shared.data(from: url) else {"
     }
    ],
    "question": {
@@ -105,17 +105,11 @@
        "lines": "102",
        "path": "MarkEditCore/Sources/EditorConfig.swift",
        "quote": "public func encode(to encoder: any Encoder) throws {"
-      },
-      {
-       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
-       "lines": "169",
-       "path": "CoreEditor/src/core.ts",
-       "quote": "Reconfigure, window.config might have changed"
       }
      ],
      "text": {
-      "en": "`EditorConfig` is an Encodable struct that collects the settings and sends them to the web view.",
-      "it": "`EditorConfig` è una struct Encodable che raccoglie le impostazioni e le invia alla vista web."
+      "en": "`EditorConfig` is an Encodable struct that collects the editor settings.",
+      "it": "`EditorConfig` è una struct Encodable che raccoglie le impostazioni dell'editor."
      }
     },
     {
@@ -125,6 +119,12 @@
        "lines": "59",
        "path": "CoreEditor/src/core.ts",
        "quote": "export async function resetEditor("
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "79",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "if (!documentChanged && selectionRange === undefined) {"
       },
       {
        "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
@@ -140,17 +140,23 @@
       }
      ],
      "text": {
-      "en": "`resetEditor` destroys the previous view through `tryGetEditor` and creates a new EditorView using `EditorState`.",
-      "it": "`resetEditor` chiude la vista precedente con `tryGetEditor` e crea un nuovo EditorView usando `EditorState`."
+      "en": "`resetEditor` destroys the CodeMirror EditorView through `tryGetEditor` and creates a new one with `EditorState`, even when `documentChanged` is false.",
+      "it": "`resetEditor` distrugge la EditorView di CodeMirror con `tryGetEditor` e ne crea una nuova con `EditorState`, anche quando `documentChanged` è falso."
      }
     },
     {
      "cites": [
       {
        "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
-       "lines": "30",
+       "lines": "67",
        "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
-       "quote": "actor KeychainSecretStorage {"
+       "quote": "var status = keychain.update(query, attributes: attributes)"
+      },
+      {
+       "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
+       "lines": "71",
+       "path": "MarkEditKit/Sources/KeychainSecretStorage.swift",
+       "quote": "status = keychain.add(item)"
       },
       {
        "blob": "92c720bdb49304effad0d1361f68dc3f03d78b35",
@@ -166,8 +172,8 @@
       }
      ],
      "text": {
-      "en": "`KeychainSecretStorage` is an actor that stores values through the `SecItemAdd` and `SecItemUpdate` calls.",
-      "it": "`KeychainSecretStorage` è un actor che salva i valori con le chiamate `SecItemAdd` e `SecItemUpdate`."
+      "en": "`KeychainSecretStorage` is an actor that forwards operations to a SecretKeychain protocol: it tries `update` first and calls `add` when the item is missing. The system version, SystemSecretKeychain, runs the SecItemAdd and SecItemUpdate calls.",
+      "it": "`KeychainSecretStorage` è un actor che passa le operazioni a un protocollo SecretKeychain: prova prima `update` e, se la voce non esiste, chiama `add`. La versione di sistema, SystemSecretKeychain, esegue le chiamate SecItemAdd e SecItemUpdate."
      }
     },
     {
@@ -186,8 +192,8 @@
       }
      ],
      "text": {
-      "en": "installerPath uses the app executable as the installer, after checking that it is executable.",
-      "it": "installerPath usa l'eseguibile dell'app come installer, dopo aver controllato che sia eseguibile."
+      "en": "installerPath returns the path of the main bundle executable, if the file exists and is executable.",
+      "it": "installerPath restituisce il percorso dell'eseguibile del bundle principale, se il file esiste ed è eseguibile."
      }
     }
    ],
@@ -256,6 +262,12 @@
       },
       {
        "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
+       "lines": "79",
+       "path": "CoreEditor/src/core.ts",
+       "quote": "if (!documentChanged && selectionRange === undefined) {"
+      },
+      {
+       "blob": "8136caaf92ad13c8c01b9aecd6dab1ce1088a27e",
        "lines": "94",
        "path": "CoreEditor/src/core.ts",
        "quote": "tryGetEditor()?.destroy();"
@@ -268,8 +280,8 @@
       }
      ],
      "text": {
-      "en": "When the editor is reset with new text, the previous web view is destroyed and created again.",
-      "it": "Quando l'editor viene reimpostato con un nuovo testo, la vista web precedente viene distrutta e ricreata."
+      "en": "When the editor is reset, the CodeMirror editing view is destroyed and created from scratch, even when the text does not change.",
+      "it": "Quando l'editor viene reimpostato, la vista di modifica di CodeMirror viene distrutta e ricreata da zero, anche se il testo non cambia."
      }
     }
    ]
@@ -417,11 +429,23 @@
        "lines": "20",
        "path": "MarkEditMac/Sources/Main/AppTheme.swift",
        "quote": "NSApplication.shared.isDarkMode ? darkTheme : lightTheme"
+      },
+      {
+       "blob": "82d11b22ddedc6c3527959e4807a5229ca019021",
+       "lines": "20",
+       "path": "MarkEditMac/Sources/Main/AppPreferences.swift",
+       "quote": "@Storage(key: \"general.appearance\", defaultValue: .system)"
+      },
+      {
+       "blob": "82d11b22ddedc6c3527959e4807a5229ca019021",
+       "lines": "379",
+       "path": "MarkEditMac/Sources/Main/AppPreferences.swift",
+       "quote": "func resolved(with appearance: NSAppearance = NSApp.effectiveAppearance) -> NSAppearance? {"
       }
      ],
      "text": {
-      "en": "Windows follow the light or dark appearance of macOS.",
-      "it": "Le finestre seguono il tema chiaro o scuro di macOS."
+      "en": "By default windows follow the light or dark appearance of macOS, but the user can force light or dark.",
+      "it": "Per impostazione predefinita le finestre seguono il tema chiaro o scuro di macOS, ma l'utente può forzare chiaro o scuro."
      }
     },
     {

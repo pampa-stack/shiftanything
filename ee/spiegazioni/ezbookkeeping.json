@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "056a1ea2e72a1586bfa11b4cb0e196c7296587de",
-  "content_sha256": "b2b0b5f91edfefc27c0a128c9931e5763a96e60be9570b3f9909caa62f3a67c4"
+  "content_sha256": "25f6393081cbae1978dece0ec7a686733084cd21de088a9d2975926db96508b8"
  },
  "commit": "056a1ea2e72a1586bfa11b4cb0e196c7296587de",
  "faq": [
@@ -37,16 +37,10 @@
   },
   {
    "answer": {
-    "en": "The configuration allows SQLite, MySQL or PostgreSQL; with SQLite the database is a file called ezbookkeeping.db. Files kept by the app, with local storage, go into the storage folder. For exchange rates the app makes requests to external services, with a wait limit.",
-    "it": "Il file di configurazione prevede SQLite, MySQL o PostgreSQL; con SQLite il database è un file chiamato ezbookkeeping.db. I file conservati dall'app, con archiviazione locale, stanno nella cartella storage. Per i tassi di cambio l'app fa richieste a servizi esterni, con un tempo massimo di attesa."
+    "en": "Account data sits in a database; with SQLite it is a file called ezbookkeeping.db. Map tiles come by default from OpenStreetMap and, with server forwarding off, they do not pass through the server. Exchange rates default to those of the European Central Bank.",
+    "it": "I dati dei conti stanno in un database: con SQLite è un file chiamato ezbookkeeping.db. Le tessere della mappa vengono di base da OpenStreetMap e, con l'inoltro spento, non passano dal server. I tassi di cambio sono di base quelli della Banca Centrale Europea."
    },
    "cites": [
-    {
-     "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
-     "lines": "48",
-     "path": "conf/ezbookkeeping.ini",
-     "quote": "# Either \"mysql\", \"postgres\" or \"sqlite3\""
-    },
     {
      "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
      "lines": "61",
@@ -55,15 +49,21 @@
     },
     {
      "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
-     "lines": "122",
+     "lines": "728",
      "path": "conf/ezbookkeeping.ini",
-     "quote": "local_filesystem_path = storage/"
+     "quote": "map_provider = openstreetmap"
     },
     {
      "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
-     "lines": "804",
+     "lines": "731",
      "path": "conf/ezbookkeeping.ini",
-     "quote": "Requesting exchange rates data timeout (0 - 4294967295 milliseconds)"
+     "quote": "map_data_fetch_proxy = false"
+    },
+    {
+     "blob": "cde07d5e94e20ee4270ac46a244b6349e9fac043",
+     "lines": "802",
+     "path": "conf/ezbookkeeping.ini",
+     "quote": "data_source = euro_central_bank"
     }
    ],
    "question": {
@@ -166,9 +166,9 @@
       },
       {
        "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
-       "lines": "24",
+       "lines": "42",
        "path": "pkg/datastore/datastore_container.go",
-       "quote": "UserDataStore *DataStore"
+       "quote": "Container.UserStore, err = NewDataStore(database)"
       },
       {
        "blob": "5c348258b6ae8a2533f8c05908fe3e48cbc96e4f",
@@ -184,8 +184,8 @@
       }
      ],
      "text": {
-      "en": "The `DataStoreContainer` struct holds separate stores for tokens and user data, all built from the same database.",
-      "it": "La struttura `DataStoreContainer` contiene archivi separati per token e dati utente, creati tutti dallo stesso database."
+      "en": "The `DataStoreContainer` struct holds three stores, for users, tokens and user data, all built from the same database.",
+      "it": "La struttura `DataStoreContainer` contiene tre archivi: utenti, token e dati utente, tutti creati dallo stesso database."
      }
     },
     {
@@ -544,6 +544,18 @@
      "cites": [
       {
        "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "276",
+       "path": "cmd/webserver.go",
+       "quote": "apiRoute.Use(bindMiddleware(middlewares.RequestId(config), config))"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
+       "lines": "277",
+       "path": "cmd/webserver.go",
+       "quote": "apiRoute.Use(bindMiddleware(middlewares.RequestLog, config))"
+      },
+      {
+       "blob": "1d5e5fb865d9209d293c44aaaf3c6d9d0823af5d",
        "lines": "326",
        "path": "cmd/webserver.go",
        "quote": "apiV1Route := apiRoute.Group(\"/v1\")"
@@ -556,8 +568,8 @@
       }
      ],
      "text": {
-      "en": "The route group `apiV1Route` applies first the token check that reads the request header.",
-      "it": "Il gruppo di rotte `apiV1Route` applica per primo il controllo del token presente nell'intestazione della richiesta."
+      "en": "Inside the `apiV1Route` group, the token check on the request header is the first middleware of its own, after those inherited from the parent group.",
+      "it": "Nel gruppo `apiV1Route` il controllo del token nell'intestazione è il primo middleware proprio del gruppo, dopo quelli ereditati dal gruppo padre."
      }
     },
     {

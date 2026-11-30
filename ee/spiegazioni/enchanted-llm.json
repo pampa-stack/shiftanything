@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "84d0e26df7b2add017bedb8ca1f60d824ed337a6",
-  "content_sha256": "4a63bcc026dc843d7e5cb2addab770bb1a90de46ba296ef19f60b59db2dfc987"
+  "content_sha256": "d329c188cbf4b3362ceef09863b552f5f9d234f5842d03049d905c41bd4ce41c"
  },
  "commit": "84d0e26df7b2add017bedb8ca1f60d824ed337a6",
  "faq": [
@@ -31,8 +31,8 @@
   },
   {
    "answer": {
-    "en": "Conversations are saved in a database on the device. Settings, such as the server address, are saved in the device preferences. Requests go to the server set in the settings, and before sending the app checks that it answers. The file PRIVACY.md states that the app does not track the activities of its users.",
-    "it": "Le conversazioni sono salvate in un database sul dispositivo. Le impostazioni, come l'indirizzo del server, sono salvate nelle preferenze del dispositivo. Le richieste vanno al server indicato nelle impostazioni, e prima di inviare l'app controlla che risponda. Il file PRIVACY.md dichiara che l'app non traccia le attività degli utenti."
+    "en": "Conversations are saved in a database on the device. Settings, such as the server address and the access token, are saved in the device preferences. Requests go to the server set in the settings. The file PRIVACY.md states that the app does not track the activities of its users and collects no private information outside the Apple ecosystem.",
+    "it": "Le conversazioni sono salvate in un database sul dispositivo. Le impostazioni, come l'indirizzo del server e il token di accesso, sono salvate nelle preferenze del dispositivo. Le richieste vanno al server indicato nelle impostazioni. Il file PRIVACY.md dichiara che l'app non traccia le attività degli utenti e che non raccoglie informazioni private al di fuori dell'ecosistema Apple."
    },
    "cites": [
     {
@@ -48,16 +48,16 @@
      "quote": "private var ollamaUri: String = \"\""
     },
     {
-     "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
-     "lines": "166",
-     "path": "Enchanted/Stores/ConversationStore.swift",
-     "quote": "if await OllamaService.shared.ollamaKit.reachable() {"
+     "blob": "8d301625a2cf817fa0bb2480d0ee8a56645fb5ce",
+     "lines": "21",
+     "path": "Enchanted/UI/Shared/Settings/Settings.swift",
+     "quote": "@AppStorage(\"ollamaBearerToken\") private var ollamaBearerToken: String = \"\""
     },
     {
      "blob": "92a9ac0977fa44f095f66204d681caa8820746c5",
      "lines": "1",
      "path": "PRIVACY.md",
-     "quote": "Enchanted does not track activity or actions from its users."
+     "quote": "Enchanted does not track activity or actions from its users. No private information is collected by the app outside the Apple ecosystem."
     }
    ],
    "question": {
@@ -67,10 +67,16 @@
   },
   {
    "answer": {
-    "en": "You need an Ollama server, meaning a program that runs the models, in version 0.1.14 or later. The server can run on your computer, but the device with the app must be able to reach it.",
-    "it": "Serve un server Ollama, cioè un programma che fa girare i modelli, nella versione 0.1.14 o successiva. Il server può stare sul tuo computer, ma il dispositivo con l'app deve riuscire a raggiungerlo."
+    "en": "You need an Apple device, with macOS, iOS or visionOS. You also need an Ollama server, meaning a program that runs the models, version 0.1.14 or later. The server can run on your computer, but the device with the app must be able to reach it.",
+    "it": "Serve un dispositivo Apple, con macOS, iOS o visionOS. Serve anche un server Ollama, cioè un programma che fa girare i modelli, nella versione 0.1.14 o successiva. Il server può stare sul tuo computer, ma il dispositivo con l'app deve riuscire a raggiungerlo."
    },
    "cites": [
+    {
+     "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "elegant macOS/iOS/visionOS app for working with privately hosted models"
+    },
     {
      "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
      "lines": "98",
@@ -264,8 +270,8 @@
       }
      ],
      "text": {
-      "en": "`AppColorScheme` is an enum with the cases `light`, `dark` and `system`, and `toiOSFormat` converts it to a `ColorScheme`.",
-      "it": "`AppColorScheme` è un enum con i casi `light`, `dark` e `system`, e `toiOSFormat` lo converte in `ColorScheme`."
+      "en": "`AppColorScheme` is an enum with the cases `light`, `dark` and `system`, and `toiOSFormat` converts it to an optional `ColorScheme`.",
+      "it": "`AppColorScheme` è un enum con i casi `light`, `dark` e `system`, e `toiOSFormat` lo converte in un `ColorScheme` opzionale."
      }
     },
     {
@@ -304,8 +310,8 @@
       }
      ],
      "text": {
-      "en": "grayCustom has two entries: a base one, and one tied to the `luminosity` appearance with the value `dark`.",
-      "it": "grayCustom ha due voci: una base, e una legata all'aspetto `luminosity` con valore `dark`."
+      "en": "grayCustom has two entries with the same colour components: a base one, and one tied to the `luminosity` appearance with the value `dark`.",
+      "it": "grayCustom ha due voci con gli stessi componenti di colore: una base, e una legata all'aspetto `luminosity` con valore `dark`."
      }
     }
    ],
@@ -360,8 +366,8 @@
       }
      ],
      "text": {
-      "en": "One of the custom greys has a separate entry for the dark theme.",
-      "it": "Uno dei grigi personalizzati ha una voce dedicata al tema scuro."
+      "en": "One of the custom greys has an entry for the dark appearance, but with the same colour values as the base entry, so the grey does not change.",
+      "it": "Uno dei grigi personalizzati ha una voce per l'aspetto scuro, ma con gli stessi valori di colore della voce base, quindi il grigio non cambia."
      }
     }
    ]
@@ -478,8 +484,8 @@
       }
      ],
      "text": {
-      "en": "In the settings you write the address of your server and the app saves it on the device. If the field is empty, it uses a default address on the same computer.",
-      "it": "Nelle impostazioni scrivi l'indirizzo del tuo server e l'app lo salva sul dispositivo. Se il campo è vuoto, usa un indirizzo predefinito sullo stesso computer."
+      "en": "In the settings you write the address of your server and the app saves it on the device. If the field is empty, it uses a default address that points to the device itself.",
+      "it": "Nelle impostazioni scrivi l'indirizzo del tuo server e l'app lo salva sul dispositivo. Se il campo è vuoto, usa un indirizzo predefinito che punta al dispositivo stesso."
      }
     },
     {

@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "4acc293c2ec941ac1400837ee7e3ab51780399f8",
-  "content_sha256": "0cba2dc10c66e119456bc831aa04836617a21b85542eeaa542855a305f924797"
+  "content_sha256": "20722d825dd057ef92a45a88e22500bee0d3c62b0ef6ac00bbda403b24ff198e"
  },
  "commit": "4acc293c2ec941ac1400837ee7e3ab51780399f8",
  "faq": [
@@ -31,16 +31,10 @@
   },
   {
    "answer": {
-    "en": "The .figcraft files stay on your computer, and the README says there is no telemetry. Settings live in the folder named by FIGCRAFT_CONFIG_DIR, in a portable folder or in the system folder. The Windows block lists an update dependency. The collaboration server handles files and share links.",
-    "it": "I file .figcraft restano sul tuo computer, e il README dichiara nessuna telemetria. Le impostazioni stanno nella cartella indicata da FIGCRAFT_CONFIG_DIR, in una cartella portabile o in quella di sistema. Nel blocco per Windows compare una dipendenza di aggiornamento. Il server di collaborazione gestisce file e link di condivisione."
+    "en": "The .figcraft files stay on the computer, and the README states there is no telemetry. Settings live in the folder named by FIGCRAFT_CONFIG_DIR, in a portable folder or in the system folder. If you share a file online, the server keeps it unencrypted. After an error, the web version keeps unsaved files in the browser's local storage. The native builds include an update component.",
+    "it": "I file .figcraft restano sul computer, e il README dichiara nessuna telemetria. Le impostazioni stanno nella cartella indicata da FIGCRAFT_CONFIG_DIR, in una cartella portabile o in quella di sistema. Se condividi online un file, il server lo conserva senza cifratura. La versione web, dopo un errore, tiene i file non salvati nel local storage del browser. Le versioni native includono un componente di aggiornamento."
    },
    "cites": [
-    {
-     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
-     "lines": "80",
-     "path": "README.md",
-     "quote": "No account, no telemetry, and nothing leaves your computer unless you share a file"
-    },
     {
      "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
      "lines": "23",
@@ -48,16 +42,22 @@
      "quote": "The suite's settings folder: `FIGCRAFT_CONFIG_DIR`, a portable marker, then the platform folder."
     },
     {
-     "blob": "386cb1f33865cde63c8a70bff9f5bca86da5c4e2",
-     "lines": "40",
-     "path": "apps/figcraft/Cargo.toml",
-     "quote": "craft-update = { workspace = true }"
+     "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+     "lines": "295-296",
+     "path": "README.md",
+     "quote": "the server stores the file unencrypted and whoever runs the server can read it"
     },
     {
      "blob": "6ef06da49fc036127a604b672adb09e95550a6b9",
-     "lines": "34",
+     "lines": "81",
      "path": "docs/architecture.md",
-     "quote": "collaboration server (files, share links, persistence"
+     "quote": "keeps the files with unsaved changes in local storage for the next page"
+    },
+    {
+     "blob": "78447d7b2426cfafbfb667839b35857934c92a53",
+     "lines": "42",
+     "path": "crates/ui-egui/Cargo.toml",
+     "quote": "[target.'cfg(not(target_arch"
     }
    ],
    "question": {
@@ -242,8 +242,8 @@
       }
      ],
      "text": {
-      "en": "The desktop version is made of the engine, the interface and the collaboration module.",
-      "it": "La versione per computer è composta dal motore, dall'interfaccia e dal modulo di collaborazione."
+      "en": "The desktop version uses, among other things, the engine, the interface and the collaboration module.",
+      "it": "La versione per computer usa, tra l'altro, il motore, l'interfaccia e il modulo di collaborazione."
      }
     },
     {
@@ -390,14 +390,14 @@
       },
       {
        "blob": "e8a039ba5cee70d0a9bffb438eca31a94e17f031",
-       "lines": "60",
+       "lines": "68",
        "path": "crates/ui-egui/src/theme.rs",
-       "quote": "It reaches 4.5:1 on white and 3:1 on the dark canvas."
+       "quote": "whichever green contrasts more with it"
       }
      ],
      "text": {
-      "en": "Thin outlines use a darker green, chosen to stay readable on white.",
-      "it": "Per i contorni sottili c'è un verde più scuro, pensato per restare leggibile su bianco."
+      "en": "On light pages thin outlines use a darker green; on dark pages the brighter green is used instead.",
+      "it": "Sulle pagine chiare i contorni sottili usano un verde più scuro; sulle pagine scure si usa il verde brillante."
      }
     },
     {
@@ -482,7 +482,7 @@
       }
      ],
      "text": {
-      "en": "Plugins compiled to WebAssembly execute inside an isolated environment that limits memory use and cannot reach files, the network or timers.",
+      "en": "Plugins compiled to WebAssembly execute inside an isolated environment that limits memory use and cannot reach files, the network or clock.",
       "it": "I plugin WebAssembly girano in una sandbox con limiti di memoria e senza accesso a file, rete o orologio."
      }
     }
@@ -495,6 +495,12 @@
        "lines": "17",
        "path": "README.md",
        "quote": "Interface design and prototyping: open source, collaborative and built in pure Rust."
+      },
+      {
+       "blob": "7bbc4d5249cb705f0714a2c5dfee2ce8a8a7a89a",
+       "lines": "19",
+       "path": "README.md",
+       "quote": "in a native app that opens instantly and works offline."
       }
      ],
      "text": {

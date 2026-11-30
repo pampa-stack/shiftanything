@@ -134,7 +134,7 @@ fn russian_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Мои приложения");
-    h.get_by_label("Создание процедурных материалов");
+    h.get_by_label("Фотобиблиотека и проявка RAW");
     h.get_by_label("Обновить до 0.5.0");
     h.get_by_label_contains("Проверка контрольной суммы…");
     h.get_by_label_contains("Проверено 3 минуты назад · через ArtCraft API");

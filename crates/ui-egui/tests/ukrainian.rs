@@ -141,7 +141,7 @@ fn ukrainian_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Мої застосунки");
-    h.get_by_label("Процедурний дизайн матеріалів");
+    h.get_by_label("Фототека та проявка RAW");
     h.get_by_label("Оновити до 0.5.0");
     h.get_by_label_contains("Перевірка контрольної суми…");
     h.get_by_label_contains("Перевірено 3 хвилини тому · джерела: ArtCraft API");

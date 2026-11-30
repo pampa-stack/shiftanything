@@ -134,7 +134,7 @@ fn french_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Mes applications");
-    h.get_by_label("Conception de matériaux procéduraux");
+    h.get_by_label("Photothèque et développement RAW");
     h.get_by_label("Mettre à jour vers 0.5.0");
     h.get_by_label_contains("Vérification de la somme de contrôle…");
     h.get_by_label_contains("Vérifié il y a 3 min · via ArtCraft API");

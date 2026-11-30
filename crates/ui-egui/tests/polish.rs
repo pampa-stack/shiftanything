@@ -134,7 +134,7 @@ fn polish_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Moje aplikacje");
-    h.get_by_label("Projektowanie materiałów proceduralnych");
+    h.get_by_label("Biblioteka zdjęć i obróbka RAW");
     h.get_by_label("Zaktualizuj do 0.5.0");
     h.get_by_label_contains("Weryfikowanie sumy kontrolnej…");
     h.get_by_label_contains("Ostatnio sprawdzono 3 min temu · przy użyciu ArtCraft API");

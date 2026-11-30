@@ -146,7 +146,7 @@ fn hungarian_ui_translates_labels_dates_and_messages() {
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
     h.get_by_label("Alkalmazásaim");
-    h.get_by_label("Procedurális anyagtervezés");
+    h.get_by_label("Fotók rendszerezése és RAW-előhívás");
     h.get_by_label("Frissítés: 0.5.0");
     h.get_by_label_contains("Ellenőrzőösszeg ellenőrzése…");
     h.get_by_label_contains("Ellenőrizve: 3 perce · ArtCraft API");

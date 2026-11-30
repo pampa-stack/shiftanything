@@ -1,0 +1,587 @@
+{
+ "checked": {
+  "commit": "f130c9f6c16de5c1fbeb0084ddba5069b4fb796d",
+  "content_sha256": "cb10561037702b1369b2b093cc930feee89b290182182f7cf58a054b221c65a0"
+ },
+ "commit": "f130c9f6c16de5c1fbeb0084ddba5069b4fb796d",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you watch the logs of Docker containers live in a web page. It keeps no logs and does not search the past.",
+    "it": "Serve a guardare in diretta i log dei container Docker, in una pagina web. Non conserva i log e non cerca nel passato."
+   },
+   "cites": [
+    {
+     "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "web-based application for monitoring Docker logs in real time"
+    },
+    {
+     "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "It doesn't store any log files"
+    },
+    {
+     "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+     "lines": "32",
+     "path": "README.md",
+     "quote": "However, it doesn't support offline searching."
+    }
+   ],
+   "question": {
+    "en": "What is Dozzle for?",
+    "it": "A cosa serve Dozzle?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings and notification rules live in the /data folder, which should stay mounted when you upgrade. With a single user, settings stay in the browser.",
+    "it": "Impostazioni e regole di notifica stanno nella cartella /data, che conviene tenere montata quando aggiorni. Con un solo utente, le impostazioni restano nel browser."
+   },
+   "cites": [
+    {
+     "blob": "de18e91da3e28c6db0e71e699d0554a88c4f72ff",
+     "lines": "23",
+     "path": "docs/guide/faq.md",
+     "quote": "User settings, notification rules, and other state are stored in"
+    },
+    {
+     "blob": "de18e91da3e28c6db0e71e699d0554a88c4f72ff",
+     "lines": "52",
+     "path": "docs/guide/faq.md",
+     "quote": "Per-user UI settings (only in multi-user mode; single-user settings live in browser localStorage)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Docker Engine 19.03 or newer, and the Docker socket mounted into the container.",
+    "it": "Serve Docker Engine 19.03 o più recente, e il socket di Docker montato dentro il container."
+   },
+   "cites": [
+    {
+     "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+     "lines": "111",
+     "path": "README.md",
+     "quote": "Dozzle requires Docker Engine 19.03 or newer (API version 1.40+)."
+    },
+    {
+     "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+     "lines": "44",
+     "path": "README.md",
+     "quote": "Mount the Docker Unix socket with"
+    }
+   ],
+   "question": {
+    "en": "What do I need to run it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "dozzle",
+ "model": "claude-haiku-5-5",
+ "release": "v11.5.0",
+ "repo": "https://github.com/amir20/dozzle",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "14",
+       "path": "main.go",
+       "quote": "//go:embed all:dist"
+      },
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "17",
+       "path": "main.go",
+       "quote": "//go:embed shared_cert.pem shared_key.pem"
+      }
+     ],
+     "text": {
+      "en": "`main.go` embeds two groups of files with `//go:embed`: the `dist` folder and the `shared_cert.pem` and `shared_key.pem` files.",
+      "it": "`main.go` incorpora due gruppi di file con `//go:embed`: la cartella `dist` e i file `shared_cert.pem` e `shared_key.pem`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "40",
+       "path": "internal/cli/server.go",
+       "quote": "func (c ServerCmd) Run(args Args, certs embed.FS) error {"
+      }
+     ],
+     "text": {
+      "en": "`ServerCmd` has a `Run` method that takes the arguments and the certificate filesystem.",
+      "it": "`ServerCmd` ha un metodo `Run` che riceve gli argomenti e il filesystem dei certificati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "46",
+       "path": "internal/cli/server.go",
+       "quote": "freshInstall := dozzleconfig.FreshDataDir(filepath.Dir(dozzleconfig.Path))"
+      },
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "44",
+       "path": "internal/cli/server.go",
+       "quote": "Read before anything below writes to ./data"
+      }
+     ],
+     "text": {
+      "en": "`freshInstall` is computed with `FreshDataDir` before the app writes to `./data`, as the nearby comment says.",
+      "it": "`freshInstall` viene calcolato con `FreshDataDir` prima che l'app scriva in `./data`, come dice il commento accanto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "121",
+       "path": "internal/cli/server.go",
+       "quote": "clusterService, err := hostservice.NewK8sClusterService(localClient, args.Timeout, args.Filter)"
+      },
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "116",
+       "path": "internal/cli/server.go",
+       "quote": "localClient, err := k8s.NewClient(args.Namespace, args.Filter, container.NewHostIDResolver(args.HostID))"
+      }
+     ],
+     "text": {
+      "en": "In k8s mode, `NewK8sClusterService` receives the client built by `NewClient`, the timeout, and the filter.",
+      "it": "In modalità k8s, `NewK8sClusterService` riceve il client costruito con `NewClient`, il timeout e il filtro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "25",
+       "path": "main.go",
+       "quote": "args, subcommand := cli.ParseArgs()"
+      },
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "36",
+       "path": "main.go",
+       "quote": "if err := cmd.Run(args, certs); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "The program starts in main.go, reads the commands it received, and runs the one chosen.",
+      "it": "Il programma parte da main.go, legge i comandi ricevuti e avvia quello scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "14",
+       "path": "main.go",
+       "quote": "//go:embed all:dist"
+      },
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "15",
+       "path": "main.go",
+       "quote": "var content embed.FS"
+      }
+     ],
+     "text": {
+      "en": "The web page you see in the browser is built into the program itself, so it does not need a separate install.",
+      "it": "La pagina che vedi nel browser è incorporata nel programma stesso, quindi non serve installarla a parte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "60",
+       "path": "internal/cli/server.go",
+       "quote": "switch args.Mode {"
+      },
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "97",
+       "path": "internal/cli/server.go",
+       "quote": "log.Info().Msg(\"Starting in swarm mode\")"
+      }
+     ],
+     "text": {
+      "en": "Dozzle can run as a single server, in Docker Swarm, or on Kubernetes, depending on how it is started.",
+      "it": "Dozzle può girare come server singolo, in Docker Swarm o su Kubernetes, a seconda di come viene avviato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2c265ab56144567bd2f6559010875a0b74bd03a",
+       "lines": "95",
+       "path": "assets/stores/container.ts",
+       "quote": "es = new EventSource(withBase(\"/api/events/stream\"));"
+      },
+      {
+       "blob": "c2c265ab56144567bd2f6559010875a0b74bd03a",
+       "lines": "81",
+       "path": "assets/stores/container.ts",
+       "quote": "// the server heartbeats every 20s, so three misses means the connection is gone even if"
+      }
+     ],
+     "text": {
+      "en": "The browser stays connected to the server and gets updates live, without reloading the page.",
+      "it": "Il browser resta collegato al server e riceve gli aggiornamenti in diretta, senza ricaricare la pagina."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "1",
+       "path": "assets/main.css",
+       "quote": "@import \"tailwindcss\";"
+      },
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "7",
+       "path": "assets/main.css",
+       "quote": "@plugin \"daisyui\";"
+      }
+     ],
+     "text": {
+      "en": "The theme is built on `tailwindcss` with the `daisyui` plugin, both imported directly in main.css.",
+      "it": "Il tema parte da `tailwindcss` con il plugin `daisyui`, importati direttamente in main.css."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "11",
+       "path": "assets/main.css",
+       "quote": "--color-green: oklch(0.62 0.119722 158.82);"
+      },
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "92",
+       "path": "assets/main.css",
+       "quote": "--ansi-red: oklch(65% 0.2 25);"
+      }
+     ],
+     "text": {
+      "en": "Variables such as `--color-green` are declared in the Tailwind theme block, while the ANSI palette uses variables such as `--ansi-red`.",
+      "it": "Le variabili come `--color-green` sono dichiarate nel blocco di tema di Tailwind, mentre la palette ANSI usa variabili come `--ansi-red`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a472cae355650f1a141344f0ebbff725f0cadce",
+       "lines": "19",
+       "path": "assets/composable/app/theme.ts",
+       "quote": "export function useResolvedTheme() {"
+      },
+      {
+       "blob": "1a472cae355650f1a141344f0ebbff725f0cadce",
+       "lines": "12",
+       "path": "assets/composable/app/theme.ts",
+       "quote": "const isDark = computed(() => theme.value"
+      }
+     ],
+     "text": {
+      "en": "`useResolvedTheme` exposes `theme` and `isDark` as computed values, reading the lightTheme preference.",
+      "it": "`useResolvedTheme` espone `theme` e `isDark` come valori calcolati, leggendo la preferenza lightTheme."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1a472cae355650f1a141344f0ebbff725f0cadce",
+       "lines": "9",
+       "path": "assets/composable/app/theme.ts",
+       "quote": "const mode = useColorMode();"
+      },
+      {
+       "blob": "1a472cae355650f1a141344f0ebbff725f0cadce",
+       "lines": "3",
+       "path": "assets/composable/app/theme.ts",
+       "quote": "Deliberately module scope, not per caller."
+      }
+     ],
+     "text": {
+      "en": "`useColorMode` is created once at module scope, because instantiating it per component slowed rendering.",
+      "it": "`useColorMode` viene creato una sola volta a livello di modulo, perché istanziarlo per ogni componente rallentava il rendering."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1a472cae355650f1a141344f0ebbff725f0cadce",
+       "lines": "11",
+       "path": "assets/composable/app/theme.ts",
+       "quote": "const theme = computed(() => (lightTheme.value === \"auto\" ? mode.value : lightTheme.value));"
+      },
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "119",
+       "path": "assets/main.css",
+       "quote": "name: \"light\";"
+      },
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "64",
+       "path": "assets/main.css",
+       "quote": "color-scheme: dark;"
+      }
+     ],
+     "text": {
+      "en": "Dozzle has a light and a dark theme, and the automatic option follows the system setting.",
+      "it": "Dozzle ha un tema chiaro e uno scuro, e l'opzione automatica segue le impostazioni del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "90",
+       "path": "assets/main.css",
+       "quote": "ANSI log palette tuned for legibility on the dark background"
+      },
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "106",
+       "path": "assets/main.css",
+       "quote": "--ansi-bright-white: oklch(100% 0 0);"
+      }
+     ],
+     "text": {
+      "en": "Log colors were picked so they stay readable on the dark background.",
+      "it": "I colori dei log sono scelti per restare leggibili sullo sfondo scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "11",
+       "path": "assets/main.css",
+       "quote": "--color-green: oklch(0.62 0.119722 158.82);"
+      },
+      {
+       "blob": "2d10c13656977b26fef0142181a38bb8d5fa924a",
+       "lines": "12",
+       "path": "assets/main.css",
+       "quote": "--color-red: oklch(64% 0.218 28.85);"
+      }
+     ],
+     "text": {
+      "en": "Some base colors, such as green and red, are defined in one place and then reused.",
+      "it": "Alcuni colori di base, come il verde e il rosso, sono definiti in un solo punto e poi usati ovunque."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f3a46dd1f60ab415569fa729bd4fa52c6929a273",
+       "lines": "3",
+       "path": "assets/components/ui/EmptyState.vue",
+       "quote": "The answer for a surface that has nothing to show"
+      },
+      {
+       "blob": "f3a46dd1f60ab415569fa729bd4fa52c6929a273",
+       "lines": "23",
+       "path": "assets/components/ui/EmptyState.vue",
+       "quote": "defineProps<{ title: string; hint?: string }>();"
+      }
+     ],
+     "text": {
+      "en": "When there is nothing to show, a box explains why with a title and, if needed, a hint.",
+      "it": "Quando non c'è nulla da mostrare, un riquadro spiega il motivo con un titolo e, se serve, un suggerimento."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "25",
+       "path": "main.go",
+       "quote": "args, subcommand := cli.ParseArgs()"
+      },
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "36",
+       "path": "main.go",
+       "quote": "if err := cmd.Run(args, certs); err != nil {"
+      }
+     ],
+     "text": {
+      "en": "`cli.ParseArgs` returns the arguments and any subcommand, then `Run` is called on the chosen command.",
+      "it": "`cli.ParseArgs` restituisce gli argomenti e l'eventuale sottocomando, poi `Run` viene chiamato sul comando scelto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c149feb66cb2d3f6260ba90c7eeace98c4e3ea47",
+       "lines": "28",
+       "path": "main.go",
+       "quote": "var cmd cli.Runnable = cli.ServerCmd{Content: content}"
+      },
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "35",
+       "path": "internal/cli/server.go",
+       "quote": "type ServerCmd struct {"
+      }
+     ],
+     "text": {
+      "en": "`ServerCmd` is the default command, used when no subcommand is given, and it receives the embedded content.",
+      "it": "`ServerCmd` è il comando predefinito, usato quando non c'è un sottocomando, e riceve il contenuto incorporato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "62",
+       "path": "internal/cli/server.go",
+       "quote": "multiHostService := CreateMultiHostService(ctx, certs, args)"
+      },
+      {
+       "blob": "6a798f5e3d7ff3c76c405a245946cd7745ea8aa4",
+       "lines": "63",
+       "path": "internal/cli/server.go",
+       "quote": "if multiHostService.TotalClients() == 0 {"
+      }
+     ],
+     "text": {
+      "en": "In server mode, `CreateMultiHostService` builds `multiHostService` and then the program checks how many clients are connected.",
+      "it": "Nella modalità server, `CreateMultiHostService` crea `multiHostService` e poi il programma controlla quanti client sono collegati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2c265ab56144567bd2f6559010875a0b74bd03a",
+       "lines": "95",
+       "path": "assets/stores/container.ts",
+       "quote": "es = new EventSource(withBase(\"/api/events/stream\"));"
+      },
+      {
+       "blob": "c2c265ab56144567bd2f6559010875a0b74bd03a",
+       "lines": "83",
+       "path": "assets/stores/container.ts",
+       "quote": "const reconnect = useSseReconnect({"
+      },
+      {
+       "blob": "c2c265ab56144567bd2f6559010875a0b74bd03a",
+       "lines": "86",
+       "path": "assets/stores/container.ts",
+       "quote": "staleAfter: 60_000,"
+      }
+     ],
+     "text": {
+      "en": "The container store opens an EventSource to the server, and `useSseReconnect` reopens it if nothing arrives for 60 seconds.",
+      "it": "Lo store container apre un EventSource verso il server, e `useSseReconnect` lo riapre se per 60 secondi non arriva nulla."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "web-based application for monitoring Docker logs in real time"
+      }
+     ],
+     "text": {
+      "en": "Dozzle is a web app that shows the logs of Docker containers as they happen.",
+      "it": "Dozzle è un'app web che mostra in tempo reale i log dei container Docker."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "It doesn't store any log files"
+      },
+      {
+       "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+       "lines": "32",
+       "path": "README.md",
+       "quote": "However, it doesn't support offline searching."
+      }
+     ],
+     "text": {
+      "en": "It keeps no log files. It is meant for watching logs live, and it cannot search old logs offline.",
+      "it": "Non salva file di log: serve a guardare i log dal vivo, e non supporta la ricerca offline."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+       "lines": "44",
+       "path": "README.md",
+       "quote": "The simplest way to use Dozzle is to run the Docker container."
+      },
+      {
+       "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+       "lines": "50",
+       "path": "README.md",
+       "quote": "Dozzle will be available at"
+      }
+     ],
+     "text": {
+      "en": "After it starts, the page opens in your browser on port 8080 of the machine running Docker.",
+      "it": "Dopo l'avvio, la pagina si apre nel browser sulla porta 8080 del computer che ospita Docker."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1ed3fa3e3e3270ce19fc4f362a87ee682183b613",
+       "lines": "111",
+       "path": "README.md",
+       "quote": "Dozzle requires Docker Engine 19.03 or newer (API version 1.40+)."
+      }
+     ],
+     "text": {
+      "en": "It needs Docker Engine 19.03 or a newer version.",
+      "it": "Ha bisogno di Docker Engine 19.03 o di una versione più recente."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v11.5.0"
+}

@@ -1,0 +1,593 @@
+{
+ "checked": {
+  "commit": "9879571e13a6fb141515505d5961b174fa51cd39",
+  "content_sha256": "4706f804122ee2be481e9d5d56112d3ff37e34ed423309bdd1c50ed71082fc54"
+ },
+ "commit": "9879571e13a6fb141515505d5961b174fa51cd39",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps organize work on a board of tasks split into columns, following the Kanban method. The project is in maintenance, so it mainly gets small fixes.",
+    "it": "Serve a organizzare il lavoro con una bacheca di attività divise in colonne, secondo il metodo Kanban. Il progetto è in manutenzione, quindi riceve soprattutto piccole correzioni."
+   },
+   "cites": [
+    {
+     "blob": "6795b0ddc9a277d1cedd7b75f0c5cd0a4199122b",
+     "lines": "4",
+     "path": "README.md",
+     "quote": "Kanboard is project management software that focuses on the Kanban methodology."
+    },
+    {
+     "blob": "36bff5e68db1bb3c93ba3355883089b565f7d3f8",
+     "lines": "13",
+     "path": "app/Model/ColumnModel.php",
+     "quote": "class ColumnModel extends Base"
+    },
+    {
+     "blob": "6795b0ddc9a277d1cedd7b75f0c5cd0a4199122b",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "The [author](#credits) of this application is not actively developing any new major features (only small fixes)"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "By default the database is SQLite, as set in the configuration, and uploaded files go to a data folder. The code also shows two connections to outside services: emails, through the chosen transport, and an external address given for the plugin list.",
+    "it": "Di default il database è SQLite, come indicato in configurazione, e i file caricati vanno in una cartella dati. Il codice mostra anche due uscite verso l'esterno: le email, tramite il trasporto scelto, e un indirizzo esterno indicato per l'elenco dei plugin."
+   },
+   "cites": [
+    {
+     "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+     "lines": "66",
+     "path": "config.default.php",
+     "quote": "// Database driver: sqlite, mysql, postgres, odbc, dblib, or mssql (sqlite by default)"
+    },
+    {
+     "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+     "lines": "36",
+     "path": "config.default.php",
+     "quote": "define('FILES_DIR', DATA_DIR.DIRECTORY_SEPARATOR.'files');"
+    },
+    {
+     "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+     "lines": "48",
+     "path": "config.default.php",
+     "quote": "define('MAIL_TRANSPORT', 'mail');"
+    },
+    {
+     "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+     "lines": "25",
+     "path": "config.default.php",
+     "quote": "define('PLUGIN_API_URL', 'https://kanboard.org/plugins.json');"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a web server that can run PHP, version 8.1 or newer, plus a database. The starting configuration is in a file to rename to config.php.",
+    "it": "Serve un server web che sappia eseguire PHP, nella versione 8.1 o più recente, più un database. La configurazione di partenza è in un file da rinominare in config.php."
+   },
+   "cites": [
+    {
+     "blob": "0c4e4c064fa88411d00f1b45532e47a258a0c955",
+     "lines": "17",
+     "path": "composer.json",
+     "quote": "\"php\": \">=8.1.0\","
+    },
+    {
+     "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+     "lines": "4",
+     "path": "config.default.php",
+     "quote": "Rename this file to config.php if you want to change the values"
+    },
+    {
+     "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+     "lines": "66",
+     "path": "config.default.php",
+     "quote": "// Database driver: sqlite, mysql, postgres, odbc, dblib, or mssql (sqlite by default)"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "kanboard",
+ "model": "claude-haiku-5-5",
+ "release": "v1.2.58",
+ "repo": "https://github.com/kanboard/kanboard",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e573b47be65b04dde509e023e47213de12b0e046",
+       "lines": "3",
+       "path": "index.php",
+       "quote": "use Kanboard\\Core\\Controller\\Runner;"
+      },
+      {
+       "blob": "e573b47be65b04dde509e023e47213de12b0e046",
+       "lines": "6",
+       "path": "index.php",
+       "quote": "require __DIR__.'/app/common.php';"
+      },
+      {
+       "blob": "e573b47be65b04dde509e023e47213de12b0e046",
+       "lines": "7",
+       "path": "index.php",
+       "quote": "$container['router']->dispatch();"
+      },
+      {
+       "blob": "e573b47be65b04dde509e023e47213de12b0e046",
+       "lines": "9",
+       "path": "index.php",
+       "quote": "$runner->execute();"
+      }
+     ],
+     "text": {
+      "en": "`index.php` requires `app/common.php`, then calls the `dispatch` method of the router, and finally `execute` of `Runner`.",
+      "it": "`index.php` richiede `app/common.php`, poi chiama il metodo `dispatch` del router e infine `execute` di `Runner`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3ce68cabb060b39d197e7ecb0a5fa3f6c398870",
+       "lines": "17",
+       "path": "app/Auth/DatabaseAuth.php",
+       "quote": "class DatabaseAuth extends Base implements PasswordAuthenticationProviderInterface, SessionCheckProviderInterface"
+      },
+      {
+       "blob": "a3ce68cabb060b39d197e7ecb0a5fa3f6c398870",
+       "lines": "60",
+       "path": "app/Auth/DatabaseAuth.php",
+       "quote": "public function authenticate()"
+      },
+      {
+       "blob": "a3ce68cabb060b39d197e7ecb0a5fa3f6c398870",
+       "lines": "67",
+       "path": "app/Auth/DatabaseAuth.php",
+       "quote": "->eq('is_ldap_user', 0)"
+      },
+      {
+       "blob": "a3ce68cabb060b39d197e7ecb0a5fa3f6c398870",
+       "lines": "68",
+       "path": "app/Auth/DatabaseAuth.php",
+       "quote": "->eq('is_active', 1)"
+      }
+     ],
+     "text": {
+      "en": "`DatabaseAuth` implements `PasswordAuthenticationProviderInterface`; `authenticate` looks up the user with `is_active` set to 1 and `is_ldap_user` set to 0.",
+      "it": "`DatabaseAuth` implementa `PasswordAuthenticationProviderInterface`; `authenticate` cerca l'utente con `is_active` a 1 e `is_ldap_user` a 0."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0f6c3c78401ec776a12b0cc629e3461e27472819",
+       "lines": "21",
+       "path": "app/Controller/TaskCreationController.php",
+       "quote": "const PROTECTED_FIELDS = array("
+      },
+      {
+       "blob": "0f6c3c78401ec776a12b0cc629e3461e27472819",
+       "lines": "23",
+       "path": "app/Controller/TaskCreationController.php",
+       "quote": "'creator_id',"
+      },
+      {
+       "blob": "0f6c3c78401ec776a12b0cc629e3461e27472819",
+       "lines": "75",
+       "path": "app/Controller/TaskCreationController.php",
+       "quote": "$this->helper->model->removeFields($values, self::PROTECTED_FIELDS);"
+      }
+     ],
+     "text": {
+      "en": "save calls `removeFields` with the `PROTECTED_FIELDS` list, which includes `creator_id`.",
+      "it": "save chiama `removeFields` passandogli la lista `PROTECTED_FIELDS`, che include `creator_id`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "33",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN);"
+      },
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "22",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "public function readonly()"
+      }
+     ],
+     "text": {
+      "en": "The query behind the public board filters `is_active` with `TaskModel::STATUS_OPEN`.",
+      "it": "La query della bacheca pubblica filtra `is_active` con `TaskModel::STATUS_OPEN`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e573b47be65b04dde509e023e47213de12b0e046",
+       "lines": "6",
+       "path": "index.php",
+       "quote": "require __DIR__.'/app/common.php';"
+      },
+      {
+       "blob": "e573b47be65b04dde509e023e47213de12b0e046",
+       "lines": "7",
+       "path": "index.php",
+       "quote": "$container['router']->dispatch();"
+      }
+     ],
+     "text": {
+      "en": "The start file prepares the app and then sends the request to the right page.",
+      "it": "Il file di avvio prepara l'app e poi manda la richiesta alla pagina giusta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+       "lines": "10",
+       "path": "config.default.php",
+       "quote": "define('DATA_DIR', __DIR__.DIRECTORY_SEPARATOR.'data');"
+      },
+      {
+       "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+       "lines": "4",
+       "path": "config.default.php",
+       "quote": "Rename this file to config.php if you want to change the values"
+      },
+      {
+       "blob": "13ca06cbc43aacf2db5eb11199cd4346616c6dec",
+       "lines": "48",
+       "path": "config.default.php",
+       "quote": "define('MAIL_TRANSPORT', 'mail');"
+      }
+     ],
+     "text": {
+      "en": "Settings live in a file with starting values: data folder, database and mail.",
+      "it": "Le impostazioni stanno in un file con valori di partenza: cartella dei dati, database e posta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "14",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "class BoardViewController extends BaseController"
+      },
+      {
+       "blob": "36bff5e68db1bb3c93ba3355883089b565f7d3f8",
+       "lines": "13",
+       "path": "app/Model/ColumnModel.php",
+       "quote": "class ColumnModel extends Base"
+      },
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "13",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "class TaskAssignColorPriority extends Base"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders: pages are in controllers, data in models, automatic rules in actions.",
+      "it": "Il codice è diviso in cartelle: le pagine stanno nei controller, i dati nei modelli, le regole automatiche nelle azioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a3ce68cabb060b39d197e7ecb0a5fa3f6c398870",
+       "lines": "71",
+       "path": "app/Auth/DatabaseAuth.php",
+       "quote": "if (! empty($user) && password_verify($this->password, $user['password'])) {"
+      }
+     ],
+     "text": {
+      "en": "When logging in with a password, the typed password is checked against the stored protected one.",
+      "it": "Quando si accede con password, la password scritta viene confrontata con quella salvata in forma protetta."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "13566fb1784f743f63636b4bff7823bb12bcd010",
+       "lines": "21",
+       "path": "app/Model/ColorModel.php",
+       "quote": "protected $default_colors = array("
+      },
+      {
+       "blob": "13566fb1784f743f63636b4bff7823bb12bcd010",
+       "lines": "22",
+       "path": "app/Model/ColorModel.php",
+       "quote": "'yellow' => array("
+      },
+      {
+       "blob": "13566fb1784f743f63636b4bff7823bb12bcd010",
+       "lines": "25",
+       "path": "app/Model/ColorModel.php",
+       "quote": "'border' => 'rgb(223, 227, 45)',"
+      }
+     ],
+     "text": {
+      "en": "`ColorModel` keeps `default_colors`, where `yellow` has background and `border`.",
+      "it": "`ColorModel` tiene `default_colors`, dove `yellow` ha background e `border`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3ec9f95792196a137bfc894cd824e0afc7ab66ee",
+       "lines": "21",
+       "path": "app/Model/ThemeModel.php",
+       "quote": "public function getThemes()"
+      },
+      {
+       "blob": "3ec9f95792196a137bfc894cd824e0afc7ab66ee",
+       "lines": "25",
+       "path": "app/Model/ThemeModel.php",
+       "quote": "'dark' => t('Dark theme'),"
+      }
+     ],
+     "text": {
+      "en": "`getThemes` in `ThemeModel` returns the keys light, `dark` and auto, with translated labels.",
+      "it": "`getThemes` in `ThemeModel` restituisce le chiavi light, `dark` e auto, con etichette tradotte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7d669362a7c4bb34842b9675580cfafe9c4264e",
+       "lines": "17",
+       "path": "assets/css/src/base.css",
+       "quote": "background-color: var(--body-background-color);"
+      }
+     ],
+     "text": {
+      "en": "`base.css` uses `--body-background-color` for the `body` background.",
+      "it": "`base.css` usa `--body-background-color` per lo sfondo del `body`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "13566fb1784f743f63636b4bff7823bb12bcd010",
+       "lines": "21",
+       "path": "app/Model/ColorModel.php",
+       "quote": "protected $default_colors = array("
+      },
+      {
+       "blob": "13566fb1784f743f63636b4bff7823bb12bcd010",
+       "lines": "22",
+       "path": "app/Model/ColorModel.php",
+       "quote": "'yellow' => array("
+      },
+      {
+       "blob": "13566fb1784f743f63636b4bff7823bb12bcd010",
+       "lines": "24",
+       "path": "app/Model/ColorModel.php",
+       "quote": "'background' => 'rgb(245, 247, 196)',"
+      }
+     ],
+     "text": {
+      "en": "Tasks can take a color from a set of predefined colors, each with a background and a border.",
+      "it": "Le attività possono avere un colore scelto tra molti colori predefiniti, ciascuno con un fondo e un bordo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3ec9f95792196a137bfc894cd824e0afc7ab66ee",
+       "lines": "24",
+       "path": "app/Model/ThemeModel.php",
+       "quote": "'light' => t('Light theme'),"
+      },
+      {
+       "blob": "3ec9f95792196a137bfc894cd824e0afc7ab66ee",
+       "lines": "25",
+       "path": "app/Model/ThemeModel.php",
+       "quote": "'dark' => t('Dark theme'),"
+      },
+      {
+       "blob": "3ec9f95792196a137bfc894cd824e0afc7ab66ee",
+       "lines": "26",
+       "path": "app/Model/ThemeModel.php",
+       "quote": "'auto' => t('Automatic theme - Sync with system'),"
+      }
+     ],
+     "text": {
+      "en": "The app offers three themes: light, dark and automatic, which follows the system theme.",
+      "it": "L'app offre tre temi: chiaro, scuro e automatico, che segue il tema del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b7d669362a7c4bb34842b9675580cfafe9c4264e",
+       "lines": "17",
+       "path": "assets/css/src/base.css",
+       "quote": "background-color: var(--body-background-color);"
+      }
+     ],
+     "text": {
+      "en": "The page background takes its color from a theme variable rather than a fixed value.",
+      "it": "Lo sfondo della pagina prende il suo colore da una variabile di tema, non da un valore fisso."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "56",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "public function show()"
+      },
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "22",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "public function readonly()"
+      },
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "25",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "$project = $this->projectModel->getByToken($token);"
+      }
+     ],
+     "text": {
+      "en": "`BoardViewController` has `show` for the private board and `readonly` for the public one, looked up with `getByToken`.",
+      "it": "`BoardViewController` ha `show` per la bacheca privata e `readonly` per quella pubblica, cercata con `getByToken`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "94",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "public function hasRequiredCondition(array $data)"
+      },
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "96",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "return $data['task']['priority'] == $this->getParam('priority');"
+      }
+     ],
+     "text": {
+      "en": "`hasRequiredCondition` in `TaskAssignColorPriority` compares the task priority with the `priority` parameter.",
+      "it": "`hasRequiredCondition` in `TaskAssignColorPriority` confronta la priorità dell'attività con il parametro `priority`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "81",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "'color_id' => $this->getParam('color_id'),"
+      },
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "84",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "return $this->taskModificationModel->update($values, false);"
+      }
+     ],
+     "text": {
+      "en": "doAction updates the task through `taskModificationModel`, setting `color_id`.",
+      "it": "doAction aggiorna l'attività tramite `taskModificationModel` impostando `color_id`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "32",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "public function getCompatibleEvents()"
+      },
+      {
+       "blob": "37f7ffedf59cdbbb401f83fdd9ef084b92f4ca32",
+       "lines": "35",
+       "path": "app/Action/TaskAssignColorPriority.php",
+       "quote": "TaskModel::EVENT_CREATE_UPDATE,"
+      }
+     ],
+     "text": {
+      "en": "This color action declares compatibility with the `TaskModel::EVENT_CREATE_UPDATE` event.",
+      "it": "Questa azione colore dichiara di essere compatibile con l'evento `TaskModel::EVENT_CREATE_UPDATE`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6795b0ddc9a277d1cedd7b75f0c5cd0a4199122b",
+       "lines": "4",
+       "path": "README.md",
+       "quote": "Kanboard is project management software that focuses on the Kanban methodology."
+      }
+     ],
+     "text": {
+      "en": "Kanboard is a tool for organizing work on a board of tasks, following the Kanban method.",
+      "it": "Kanboard è un programma per organizzare il lavoro con una bacheca di attività, secondo il metodo Kanban."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6795b0ddc9a277d1cedd7b75f0c5cd0a4199122b",
+       "lines": "6",
+       "path": "README.md",
+       "quote": "**This application is in maintenance mode**. What does it mean?"
+      },
+      {
+       "blob": "6795b0ddc9a277d1cedd7b75f0c5cd0a4199122b",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "The [author](#credits) of this application is not actively developing any new major features (only small fixes)"
+      }
+     ],
+     "text": {
+      "en": "The project is in maintenance mode: it does not add major new features but accepts small fixes.",
+      "it": "Il progetto è in modalità manutenzione: non sviluppa nuove grandi funzioni, ma accetta piccole correzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "18",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "Access checked by a simple token, no user login, read only, auto-refresh"
+      },
+      {
+       "blob": "98dd348b89cc6d370d0a28ae1456f8f36f83fda0",
+       "lines": "22",
+       "path": "app/Controller/BoardViewController.php",
+       "quote": "public function readonly()"
+      }
+     ],
+     "text": {
+      "en": "The board shows a project's tasks; there is also a public read-only version, opened with an access token and no login.",
+      "it": "La bacheca mostra le attività di un progetto; esiste anche una versione pubblica di sola lettura, aperta con un codice di accesso senza login."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.2.58"
+}

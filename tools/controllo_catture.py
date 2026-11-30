@@ -56,6 +56,9 @@ CARTELLE_DI_TERZI = (
     "assets/", "apps/shiftanything-tauri-proof/frontend/", "apps/shiftanything-tauri-proof/icons/", "crates/", "packaging/", "docs/brand/",
 )
 CARTELLE_SALTATE = frozenset({".git", "target", "node_modules", ".claude", "__pycache__"})
+# Cartella di lavoro di `tools/ee_spiegazioni.py` (ignorata da git): vi stanno i cloni di terzi da cui si scrivono le spiegazioni, non file nostri.
+# Si salta solo nella scansione dell'albero di lavoro; ciò che si committa passa comunque dai controlli sui file e sui commit.
+CARTELLE_DI_LAVORO = frozenset({"ee/lavoro"})
 
 ESTENSIONI = frozenset({".png", ".jpg", ".jpeg", ".jpe", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif", ".avif", ".jxl"})
 VIDEO = frozenset({".mov", ".mp4", ".m4v", ".webm", ".mkv", ".avi", ".pdf", ".psd", ".jp2"})  # una cattura può essere un filmato o un PDF: non si sa leggere, si segnala
@@ -658,7 +661,11 @@ def scansiona_albero(radice: Path, elenco: Elenco) -> list[Segnalazione]:
     trovate: list[Segnalazione] = []
     provenienza = ProvenienzaAlbero(radice)
     for cartella, sottocartelle, nomi in os.walk(radice):
-        sottocartelle[:] = sorted(d for d in sottocartelle if d not in CARTELLE_SALTATE)
+        base = Path(cartella).relative_to(radice).as_posix()
+        sottocartelle[:] = sorted(
+            d for d in sottocartelle
+            if d not in CARTELLE_SALTATE and (d if base == "." else f"{base}/{d}") not in CARTELLE_DI_LAVORO
+        )
         for nome in sorted(nomi):
             completo = Path(cartella) / nome
             relativo = completo.relative_to(radice).as_posix()

@@ -127,8 +127,9 @@ test.after(async () => {
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
 // 0.23: la sezione AI è «In arrivo» (non era nella 0.22, accensione in attesa di approvazione): le prove che la attraversano si riprendono da sole quando la voce torna attiva.
-const aiSoon = readFileSync(join(front, 'it.html'), 'utf8').includes('data-section-soon="ai"');
-const skipAi = !chrome ? skip : (aiSoon && 'sezione AI in arrivo nella 0.23: prova ripresa quando la sezione si accende');
+// Lo stato si legge dalla pagina servita, per lingua: it.html e en.html possono divergere.
+const aiSoonIn = language => readFileSync(join(front, `${language}.html`), 'utf8').includes('data-section-soon="ai"');
+const skipAi = language => !chrome ? skip : (aiSoonIn(language) && 'sezione AI in arrivo nella 0.23: prova ripresa quando la sezione si accende');
 const collator = language => new Intl.Collator(language, {sensitivity: 'base', numeric: true});
 
 for (const language of ['it', 'en']) {
@@ -176,7 +177,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: la sezione AI: schede, Installa, Spiegazioni`, {skip: skipAi, timeout: 900000}, async () => {
+  test(`${language}: la sezione AI: schede, Installa, Spiegazioni`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -256,7 +257,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: la sezione AI: i filtri`, {skip: skipAi, timeout: 900000}, async () => {
+  test(`${language}: la sezione AI: i filtri`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -330,7 +331,7 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: la sezione AI: ricerca, ordinamenti, Preferiti`, {skip: skipAi, timeout: 900000}, async () => {
+  test(`${language}: la sezione AI: ricerca, ordinamenti, Preferiti`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
     const page = await openPage(language);
     try {
@@ -386,25 +387,38 @@ for (const language of ['it', 'en']) {
     }
   });
 
-  test(`${language}: contrasto, anello di fuoco, finestra stretta`, {skip: skipAi, timeout: 900000}, async () => {
+  test(`${language}: contrasto, anello di fuoco, finestra stretta`, {skip, timeout: 900000}, async () => {
     const page = await openPage(language);
+    const soon = aiSoonIn(language);
     try {
       await page.run(contrastScript);
-      await page.run(click('[data-section-tab="ai"]'));
-      await page.run(choose('program', 'cursor'));
-      await settle();
-      // testo da 4,5:1 e bordi dei campi da 3:1 (regola 21)
+      if (!soon) {
+        await page.run(click('[data-section-tab="ai"]'));
+        await page.run(choose('program', 'cursor'));
+        await settle();
+      }
+      // testo da 4,5:1 e bordi dei campi da 3:1 (regola 21). Con AI «In arrivo» restano i controlli generici
+      // della sezione App, incluso il soon-tag nuovo sulla voce AI; le prove AI-specifiche si riprendono all'accensione.
       const ratioOf = (selector, property) => page.run(`window.__contrast(${JSON.stringify(selector)}, ${JSON.stringify(property)})`);
-      for (const selector of ['.sections .section-tab[aria-current=page]', '.sections [data-section-soon=creator]', '.sections [data-section-soon=creator] .soon-tag', '[data-ai-soon=starter] .soon-tag', '.ai-explain p', '.explain-label', '.catalog-filters label.is-set', '[data-explain=beginner]']) {
+      const text = ['.sections .section-tab[aria-current=page]', '.sections [data-section-soon=creator]', '.sections [data-section-soon=creator] .soon-tag', '.catalog-filters label'];
+      if (soon) text.push('.sections [data-section-soon=ai] .soon-tag');
+      else text.push('[data-ai-soon=starter] .soon-tag', '.ai-explain p', '.explain-label', '.catalog-filters label.is-set', '[data-explain=beginner]');
+      for (const selector of text) {
         assert.ok(await ratioOf(selector, 'color') >= 4.5, `contrasto del testo di ${selector}: ${await ratioOf(selector, 'color')}`);
       }
-      for (const selector of ['[data-filter=program]', '[data-filter=stars_min]', '[data-catalog-search]']) {
-        assert.ok(await ratioOf(selector, 'borderTopColor') >= 3, `contrasto del bordo di ${selector}: ${await ratioOf(selector, 'borderTopColor')}`);
+      // I bordi da 3:1 sono quelli della sezione AI (proof.css): nella App il bordo predefinito dei campi è un'altra questione, precedente a questa PR.
+      if (!soon) {
+        for (const selector of ['[data-filter=program]', '[data-filter=stars_min]', '[data-catalog-search]']) {
+          assert.ok(await ratioOf(selector, 'borderTopColor') >= 3, `contrasto del bordo di ${selector}: ${await ratioOf(selector, 'borderTopColor')}`);
+        }
       }
       // anello di fuoco da 2 px sui controlli nuovi, quando il fuoco arriva da tastiera
       await page.send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Tab', code: 'Tab'});
       await page.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Tab', code: 'Tab'});
-      for (const selector of ['.sections [data-section-tab=ai]', '.sections [data-section-soon=explain]', '[data-ai-soon=installed]', '[data-explain=expert]', '[data-catalog-kind=mcp]']) {
+      const rings = ['.sections [data-section-soon=explain]'];
+      if (soon) rings.push('.sections [data-section-soon=ai]');
+      else rings.push('.sections [data-section-tab=ai]', '[data-ai-soon=installed]', '[data-explain=expert]', '[data-catalog-kind=mcp]');
+      for (const selector of rings) {
         const ring = await page.run(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.focus(); const s = getComputedStyle(e); return [s.outlineStyle, s.outlineWidth, s.outlineColor]; })()`);
         assert.deepEqual(ring, ['solid', '2px', 'rgb(233, 255, 116)'], `anello di fuoco di ${selector}`);
       }
@@ -423,11 +437,15 @@ for (const language of ['it', 'en']) {
           category: document.querySelector('[data-filter=category]').getClientRects().length > 0,
           filtersInside: [...document.querySelectorAll('.catalog-filters > *:not([hidden])')].every(e => e.getBoundingClientRect().right <= innerWidth) }; })()`);
         assert.equal(layout.inside, true, `voci della barra dentro la finestra a ${width} px`);
-        assert.equal(layout.scroll, true, `nessuno scorrimento laterale a ${width} px`);
         assert.equal(layout.header, 46, `la barra resta da 46 px a ${width} px`);
-        assert.equal(layout.rail, 'none', `colonna delle categorie nascosta a ${width} px`);
-        assert.equal(layout.category, true);
-        assert.equal(layout.filtersInside, true, `filtri dentro la finestra a ${width} px`);
+        // Nella App lo scorrimento laterale a 900 px c'è già prima di questa PR (misurato: 911 px sulla base):
+        // con AI «In arrivo» si copre ciò che la PR cambia, la barra con il soon-tag nuovo; il resto si riprende all'accensione.
+        if (!soon) {
+          assert.equal(layout.scroll, true, `nessuno scorrimento laterale a ${width} px`);
+          assert.equal(layout.rail, 'none', `colonna delle categorie nascosta a ${width} px`);
+          assert.equal(layout.category, true);
+          assert.equal(layout.filtersInside, true, `filtri dentro la finestra a ${width} px`);
+        }
         assert.ok(layout.settings[0] >= 27 && layout.settings[1] >= 27, `l'icona delle impostazioni non si schiaccia a ${width} px: ${layout.settings}`);
         if (width < 820) assert.equal(layout.mcpName, 'MCP', 'sotto 820 px il tasto dice MCP');
         else assert.match(layout.mcpName, /MCP/);
@@ -438,19 +456,30 @@ for (const language of ['it', 'en']) {
   });
 }
 
-test('un ai.json rotto non lascia una sezione vuota: la voce AI si spegne e il motivo resta scritto', {skip: skipAi, timeout: 900000}, async () => {
+test('un ai.json rotto non lascia una sezione vuota: il motivo si vede solo dove la voce AI è accesa', {skip, timeout: 900000}, async () => {
   aiError = 'E_STELLE: ai-x--y: 1000 stelle, ne servono oltre 1000';
   try {
     const page = await openPage('en');
     try {
-      assert.equal(await page.run("document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-disabled')"), 'true');
-      assert.match(await page.run("document.getElementById(document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-describedby')).textContent"), /AI section unavailable: E_STELLE/);
-      await page.run(click('[data-section-tab="ai"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
-      // il motivo resta nella barra di stato dopo gli aggiornamenti di 1 secondo
-      await sleep(2500);
-      assert.match(await page.run("document.querySelector('.status').textContent"), /AI section unavailable: E_STELLE/);
+      if (aiSoonIn('en')) {
+        // 0.23: la voce è già «In arrivo» con il suo motivo: il file rotto non aggiunge un avviso su una sezione che non si apre.
+        assert.match(await page.run("document.querySelector('[data-section-soon=\"ai\"]').textContent"), /Coming soon/);
+        assert.equal(await page.run("document.querySelector('[data-section-soon=\"ai\"]').getAttribute('aria-describedby')"), 'section-soon-note');
+        await page.run(click('[data-section-soon="ai"]'));
+        await settle();
+        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
+        await sleep(2500);
+        assert.doesNotMatch(await page.run("document.querySelector('.status').textContent"), /AI section unavailable/, 'niente avviso AI con la voce in arrivo');
+      } else {
+        assert.equal(await page.run("document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-disabled')"), 'true');
+        assert.match(await page.run("document.getElementById(document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-describedby')).textContent"), /AI section unavailable: E_STELLE/);
+        await page.run(click('[data-section-tab="ai"]'));
+        await settle();
+        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
+        // il motivo resta nella barra di stato dopo gli aggiornamenti di 1 secondo
+        await sleep(2500);
+        assert.match(await page.run("document.querySelector('.status').textContent"), /AI section unavailable: E_STELLE/);
+      }
       assert.deepEqual(await page.run(visible), apps.map(app => app.id), 'la sezione App funziona lo stesso');
     } finally {
       await page.close();

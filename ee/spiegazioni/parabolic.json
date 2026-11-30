@@ -1,0 +1,631 @@
+{
+ "checked": {
+  "commit": "b039dffd22fd024d7192875a7fc94b5d69002fb7",
+  "content_sha256": "52bc3d41e3990ed34eccbbbdf4185368a4049380bfd83875fb1e9ea9d5f4b617"
+ },
+ "commit": "b039dffd22fd024d7192875a7fc94b5d69002fb7",
+ "faq": [
+  {
+   "answer": {
+    "en": "It downloads video and audio from the sites that yt-dlp supports, with a choice of format, for example mp4 or mp3.",
+    "it": "Serve a scaricare video e audio dai siti che yt-dlp supporta, scegliendo il formato, per esempio mp4 o mp3."
+   },
+   "cites": [
+    {
+     "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+     "lines": "27",
+     "path": "README.md",
+     "quote": "Powerful frontend for **yt-dlp** with support for"
+    },
+    {
+     "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+     "lines": "30",
+     "path": "README.md",
+     "quote": "Download in **mp4**, **webm**"
+    },
+    {
+     "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+     "lines": "30",
+     "path": "README.md",
+     "quote": "**mp3**, **opus**, **flac**"
+    }
+   ],
+   "question": {
+    "en": "What is Parabolic for?",
+    "it": "A cosa serve Parabolic?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The history goes into a database table that the app creates if it is missing. Downloaded files go to the save folder chosen for that download. Settings go through the configuration service; the exact file location does not appear in the cited lines. For updates, the app can download the yt-dlp release from an external update service.",
+    "it": "La cronologia va in una tabella di database che l'app crea se manca. I file scaricati vanno nella cartella di salvataggio scelta per quel download. Le impostazioni passano dal servizio di configurazione; il percorso esatto dei file non compare nelle righe citate. Per gli aggiornamenti, l'app può scaricare la release di yt-dlp da un servizio di aggiornamento esterno."
+   },
+   "cites": [
+    {
+     "blob": "335d0f96904a54b645b74a7ddef7571f9f3e1ce2",
+     "lines": "236",
+     "path": "Nickvision.Parabolic.Shared/Services/HistoryService.cs",
+     "quote": "await _databaseService.EnsureTableExistsAsync(TableName"
+    },
+    {
+     "blob": "a928efde1171b27ecb4e93d15fee03d6806ddad5",
+     "lines": "54",
+     "path": "Nickvision.Parabolic.Shared/Models/Download.cs",
+     "quote": "FilePath = Path.Combine(Options.SaveFolder"
+    },
+    {
+     "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+     "lines": "17",
+     "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+     "quote": "private readonly IConfigurationService _configurationService;"
+    },
+    {
+     "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+     "lines": "568",
+     "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+     "quote": "await _updaterService.DownloadReleaseAssetAsync(version, path, _assetName, true, progress)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a link to download, which the app passes to yt-dlp. The program has a reference version (`YtdlpBundledVersion`) and passes options to ffmpeg to process the files.",
+    "it": "Serve un link da scaricare, che l'app passa a yt-dlp. Il programma ha una versione di riferimento (`YtdlpBundledVersion`) e, per elaborare i file, passa opzioni a ffmpeg."
+   },
+   "cites": [
+    {
+     "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+     "lines": "33",
+     "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+     "quote": "YtdlpBundledVersion = new AppVersion(Desktop.System.Environment.DeploymentMode"
+    },
+    {
+     "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+     "lines": "131",
+     "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+     "quote": "downloadOptions.Url.ToString(),"
+    },
+    {
+     "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+     "lines": "544",
+     "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+     "quote": "ffmpeg:-threads {_configurationService.PostprocessingThreads}"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "parabolic",
+ "model": "claude-haiku-5-5",
+ "release": "2026.5.0",
+ "repo": "https://github.com/NickvisionApps/Parabolic",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a928efde1171b27ecb4e93d15fee03d6806ddad5",
+       "lines": "90",
+       "path": "Nickvision.Parabolic.Shared/Models/Download.cs",
+       "quote": "public void Start()"
+      },
+      {
+       "blob": "a928efde1171b27ecb4e93d15fee03d6806ddad5",
+       "lines": "96",
+       "path": "Nickvision.Parabolic.Shared/Models/Download.cs",
+       "quote": "if (File.Exists(FilePath) && !_configurationService.OverwriteExistingFiles)"
+      }
+     ],
+     "text": {
+      "en": "`Download` in `Start` marks an error when the file already exists and overwriting is off.",
+      "it": "`Download` in `Start` segna un errore se il file esiste già e la sovrascrittura è disattivata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "125",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "public Process GetDownloadProcess(DownloadOptions downloadOptions)"
+      },
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "175",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "_configurationService.OverwriteExistingFiles && !HasPartialDownloadFiles"
+      },
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "177",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "--force-overwrites"
+      }
+     ],
+     "text": {
+      "en": "`GetDownloadProcess` builds the yt-dlp arguments; with overwriting on and no partial files, it adds `--force-overwrites`.",
+      "it": "`GetDownloadProcess` costruisce gli argomenti di yt-dlp; con sovrascrittura attiva e senza file parziali aggiunge `--force-overwrites`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "551",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "arguments.AddRange(_configurationService.YtdlpDownloadArgs.SplitCommandLine());"
+      }
+     ],
+     "text": {
+      "en": "`YtdlpExecutableService` appends the custom download arguments from the settings after the fixed ones.",
+      "it": "`YtdlpExecutableService` aggiunge in coda gli argomenti personalizzati di download dalle impostazioni, dopo quelli fissi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "565",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "public override async Task<bool> DownloadUpdateAsync"
+      },
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "567",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "Path.Combine(UserDirectories.LocalData, \"yt-dlp.exe\")"
+      },
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "568",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "await _updaterService.DownloadReleaseAssetAsync(version, path, _assetName, true, progress)"
+      },
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "572",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "await _configurationService.SetAsync(configKey"
+      }
+     ],
+     "text": {
+      "en": "`DownloadUpdateAsync` downloads the yt-dlp release into the local data folder and saves the installed version.",
+      "it": "`DownloadUpdateAsync` scarica la release di yt-dlp nella cartella dati locale e salva la versione installata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c67b6af2b640a7eb80bdc99e9c7e58c47b942b2f",
+       "lines": "19",
+       "path": "Nickvision.Parabolic.Shared/Services/YtdlpExecutableService.cs",
+       "quote": "namespace Nickvision.Parabolic.Shared.Services;"
+      },
+      {
+       "blob": "8f72610b160815250d76583701120b66f6d17ccf",
+       "lines": "5",
+       "path": "Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs",
+       "quote": "using Nickvision.Parabolic.Shared.Services;"
+      },
+      {
+       "blob": "f846818df7ae4c07e71ebd125e935eb36497fa20",
+       "lines": "9",
+       "path": "Nickvision.Parabolic.WinUI/App.xaml",
+       "quote": "XamlControlsResources xmlns"
+      }
+     ],
+     "text": {
+      "en": "The project has three parts: a shared part with the logic, one for GNOME and one for WinUI.",
+      "it": "Il progetto ha tre parti: una parte condivisa con la logica, una per GNOME e una per WinUI."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a928efde1171b27ecb4e93d15fee03d6806ddad5",
+       "lines": "106",
+       "path": "Nickvision.Parabolic.Shared/Models/Download.cs",
+       "quote": "_process = _ytdlpExecutableService.GetDownloadProcess(Options);"
+      },
+      {
+       "blob": "a928efde1171b27ecb4e93d15fee03d6806ddad5",
+       "lines": "113",
+       "path": "Nickvision.Parabolic.Shared/Models/Download.cs",
+       "quote": "_process.BeginOutputReadLine();"
+      }
+     ],
+     "text": {
+      "en": "When a download starts, the app runs yt-dlp as a separate process and reads its output.",
+      "it": "Quando parte un download, l'app avvia yt-dlp come processo separato e ne legge l'output."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "335d0f96904a54b645b74a7ddef7571f9f3e1ce2",
+       "lines": "236",
+       "path": "Nickvision.Parabolic.Shared/Services/HistoryService.cs",
+       "quote": "await _databaseService.EnsureTableExistsAsync(TableName"
+      }
+     ],
+     "text": {
+      "en": "The history is stored in a database table that the app creates if it is missing.",
+      "it": "La cronologia è salvata in una tabella di database che l'app crea se manca."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "7e6c78ba7684b1e2389962dedfb5866682660ab1",
+       "lines": "3",
+       "path": "Nickvision.Parabolic.Shared/Models/Theme.cs",
+       "quote": "public enum Theme"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "126",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_configurationService.Theme == Models.Theme.Light"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "127",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_configurationService.Theme == Models.Theme.Dark"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "128",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_configurationService.Theme == Models.Theme.System"
+      }
+     ],
+     "text": {
+      "en": "The `Theme` type has three values: Light, Dark and System.",
+      "it": "Il tipo `Theme` ha tre valori: Light, Dark e System."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "310",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "public SelectionItem<Theme> Theme"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "128",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_configurationService.Theme == Models.Theme.System"
+      }
+     ],
+     "text": {
+      "en": "`PreferencesViewController` marks the active theme by comparing the configuration against the values in turn.",
+      "it": "`PreferencesViewController` segna il tema attivo confrontando la configurazione con i valori, uno alla volta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f72610b160815250d76583701120b66f6d17ccf",
+       "lines": "132",
+       "path": "Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs",
+       "quote": "_statusIcon!.RemoveCssClass(\"stopped\");"
+      },
+      {
+       "blob": "baccb92e169a923c66a2e22ad43008f3bd0f6bc6",
+       "lines": "9",
+       "path": "Nickvision.Parabolic.GNOME/Resources/org.nickvision.tubeconverter.css",
+       "quote": ".stopped.status-icon {"
+      },
+      {
+       "blob": "baccb92e169a923c66a2e22ad43008f3bd0f6bc6",
+       "lines": "10",
+       "path": "Nickvision.Parabolic.GNOME/Resources/org.nickvision.tubeconverter.css",
+       "quote": "background: @insensitive_fg_color;"
+      }
+     ],
+     "text": {
+      "en": "`DownloadRow` removes the `stopped` class when the result arrives, and that class gives the icon the insensitive color of the theme.",
+      "it": "`DownloadRow` toglie la classe `stopped` quando arriva l'esito, e quella classe dà all'icona il colore insensibile del tema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f846818df7ae4c07e71ebd125e935eb36497fa20",
+       "lines": "9",
+       "path": "Nickvision.Parabolic.WinUI/App.xaml",
+       "quote": "XamlControlsResources xmlns"
+      }
+     ],
+     "text": {
+      "en": "The WinUI version loads the `XamlControlsResources` resource dictionary in the App.xaml file.",
+      "it": "La versione WinUI carica il dizionario di risorse `XamlControlsResources` nel file App.xaml."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7e6c78ba7684b1e2389962dedfb5866682660ab1",
+       "lines": "3",
+       "path": "Nickvision.Parabolic.Shared/Models/Theme.cs",
+       "quote": "public enum Theme"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "128",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_configurationService.Theme == Models.Theme.System"
+      }
+     ],
+     "text": {
+      "en": "You can choose the light, dark or system theme.",
+      "it": "Puoi scegliere il tema chiaro, scuro o quello del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f72610b160815250d76583701120b66f6d17ccf",
+       "lines": "145",
+       "path": "Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs",
+       "quote": "_statusIcon.AddCssClass(\"success\");"
+      },
+      {
+       "blob": "8f72610b160815250d76583701120b66f6d17ccf",
+       "lines": "137",
+       "path": "Nickvision.Parabolic.GNOME/Controls/DownloadRow.cs",
+       "quote": "_statusIcon.AddCssClass(\"error\");"
+      },
+      {
+       "blob": "baccb92e169a923c66a2e22ad43008f3bd0f6bc6",
+       "lines": "13",
+       "path": "Nickvision.Parabolic.GNOME/Resources/org.nickvision.tubeconverter.css",
+       "quote": ".error.status-icon {"
+      },
+      {
+       "blob": "baccb92e169a923c66a2e22ad43008f3bd0f6bc6",
+       "lines": "18",
+       "path": "Nickvision.Parabolic.GNOME/Resources/org.nickvision.tubeconverter.css",
+       "quote": "background: @success_bg_color;"
+      }
+     ],
+     "text": {
+      "en": "In the GNOME version the status icon changes its look according to the result: success or error.",
+      "it": "Nella versione GNOME l'icona di stato cambia aspetto in base all'esito: riuscito oppure in errore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "baccb92e169a923c66a2e22ad43008f3bd0f6bc6",
+       "lines": "3",
+       "path": "Nickvision.Parabolic.GNOME/Resources/org.nickvision.tubeconverter.css",
+       "quote": "background: @accent_bg_color;"
+      }
+     ],
+     "text": {
+      "en": "The GNOME style sheet colors the icon using theme color names, for example the accent color.",
+      "it": "Il foglio di stile GNOME colora l'icona con nomi di colore del tema, per esempio il colore di accento."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "371",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "if (_queued.Count > 0 && _downloading.Count < _configurationService.MaxNumberOfActiveDownloads)"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "381",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "firstDownload.Start();"
+      }
+     ],
+     "text": {
+      "en": "`DownloadService` starts the next queued download when one finishes and there is room under `MaxNumberOfActiveDownloads`.",
+      "it": "`DownloadService` avvia il download successivo della coda quando un download si conclude e c'è spazio entro `MaxNumberOfActiveDownloads`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "72",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "public async Task AddAsync(DownloadOptions options, bool excludeFromHistory)"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "78",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "await _recoveryService.AddAsync(new RecoverableDownload(download.Id, download.Options));"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "81",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "_historyService.AddAsync(new HistoricDownload(download.Options.Url)"
+      }
+     ],
+     "text": {
+      "en": "`AddAsync` records the download in the recovery service and, when `excludeFromHistory` is false, adds it to the history.",
+      "it": "`AddAsync` registra il download nel servizio di recupero e, se `excludeFromHistory` è falso, lo aggiunge alla cronologia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "193",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "public async Task RecoverAllAsync()"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "195",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "var downloads = await _recoveryService.GetAllAsync();"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "196",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "await _recoveryService.ClearAsync();"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "202",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "await AddAsync(options, false);"
+      }
+     ],
+     "text": {
+      "en": "`RecoverAllAsync` reads the downloads from the recovery service, clears it and re-adds them through `AddAsync`.",
+      "it": "`RecoverAllAsync` legge i download dal servizio di recupero, lo svuota e li riaccoda con `AddAsync`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "335d0f96904a54b645b74a7ddef7571f9f3e1ce2",
+       "lines": "141",
+       "path": "Nickvision.Parabolic.Shared/Services/HistoryService.cs",
+       "quote": "if (length != HistoryLength.Forever)"
+      },
+      {
+       "blob": "335d0f96904a54b645b74a7ddef7571f9f3e1ce2",
+       "lines": "147",
+       "path": "Nickvision.Parabolic.Shared/Services/HistoryService.cs",
+       "quote": "toRemove.Add(download.Url);"
+      }
+     ],
+     "text": {
+      "en": "`HistoryService` removes entries older than the length chosen in `HistoryLength`, except when it is `Forever`.",
+      "it": "`HistoryService` rimuove le voci più vecchie della durata scelta in `HistoryLength`, tranne quando è `Forever`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+       "lines": "27",
+       "path": "README.md",
+       "quote": "Powerful frontend for **yt-dlp** with support for"
+      }
+     ],
+     "text": {
+      "en": "Parabolic is a graphical front end for yt-dlp, the program that downloads video and audio from websites.",
+      "it": "Parabolic è un'interfaccia grafica per yt-dlp, il programma che scarica video e audio dai siti web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+       "lines": "30",
+       "path": "README.md",
+       "quote": "Download in **mp4**, **webm**"
+      },
+      {
+       "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+       "lines": "30",
+       "path": "README.md",
+       "quote": "**mp3**, **opus**, **flac**"
+      }
+     ],
+     "text": {
+      "en": "The app downloads in several formats, for example mp4 for video and mp3 for audio.",
+      "it": "L'app scarica in più formati, per esempio mp4 per il video e mp3 per l'audio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b91443163627f3d708c96c63f29f557e7fe39b1",
+       "lines": "36",
+       "path": "README.md",
+       "quote": "Run **multiple downloads** at the same time"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "371",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "if (_queued.Count > 0 && _downloading.Count < _configurationService.MaxNumberOfActiveDownloads)"
+      },
+      {
+       "blob": "b31a55026fefefb641764e094181dce73aebace4",
+       "lines": "381",
+       "path": "Nickvision.Parabolic.Shared/Services/DownloadService.cs",
+       "quote": "firstDownload.Start();"
+      }
+     ],
+     "text": {
+      "en": "Several downloads can run together; when one finishes, the next waiting one starts.",
+      "it": "Più download possono partire insieme; quando uno finisce, parte il successivo in attesa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "94",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_translationService._(\"Never\")"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "95",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_translationService._(\"1 Day\")"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "100",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_translationService._(\"1 Year\")"
+      },
+      {
+       "blob": "b901184b296d3f3630402c02bd11352bb8d5b9a9",
+       "lines": "101",
+       "path": "Nickvision.Parabolic.Shared/Controllers/PreferencesViewController.cs",
+       "quote": "_translationService._(\"Forever\")"
+      }
+     ],
+     "text": {
+      "en": "In the settings you choose how long to keep the history: from one day to one year, without expiry, or not at all.",
+      "it": "Nelle impostazioni scegli per quanto tenere la cronologia: da un giorno a un anno, senza scadenza, oppure non tenerla affatto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2026.5.0"
+}

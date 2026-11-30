@@ -1,0 +1,603 @@
+{
+ "checked": {
+  "commit": "218520d09b63b05555195295ab8606bef7213d99",
+  "content_sha256": "11cbb5f08e7ae06a0e14a2bfe305d751bab4d4e2b1935d2e784aa18e2335ad0b"
+ },
+ "commit": "218520d09b63b05555195295ab8606bef7213d99",
+ "faq": [
+  {
+   "answer": {
+    "en": "It turns the speech in audio and video files, or in what the microphone picks up, into text, using a desktop app.",
+    "it": "Serve a trasformare in testo il parlato di file audio e video, o di ciò che capta il microfono, usando un'app per computer."
+   },
+   "cites": [
+    {
+     "blob": "71481328cb66a063eacacb5c3a430c805c6cdd91",
+     "lines": "41",
+     "path": "README.md",
+     "quote": "Transcribe audio / video"
+    },
+    {
+     "blob": "71481328cb66a063eacacb5c3a430c805c6cdd91",
+     "lines": "57",
+     "path": "README.md",
+     "quote": "Transcribe from microphone"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Transcriptions stay on your computer because the work runs locally; downloading the models needs internet. Vibe also sends anonymous usage events to Aptabase and checks for updates on the project site, hosted on GitHub Pages. The settings file is named app_config.json, and the app watches it for changes made outside the app.",
+    "it": "Le trascrizioni restano sul tuo computer, perché il lavoro avviene in locale; scaricare i modelli richiede internet. Vibe invia anche eventi di utilizzo anonimi ad Aptabase e controlla gli aggiornamenti sul sito del progetto, ospitato su GitHub Pages. Il file delle impostazioni si chiama app_config.json, che l'app osserva per le modifiche fatte fuori da essa."
+   },
+   "cites": [
+    {
+     "blob": "58cd779aa2e390c30593ec0d02bd1f26271bef56",
+     "lines": "11",
+     "path": "website/public/privacy_policy.md",
+     "quote": "After the initial setup, where the model files are downloaded, all transcription happens entirely on your local device."
+    },
+    {
+     "blob": "0269112f3c4f4fcb5aa158bb74d1aad27416bfce",
+     "lines": "1",
+     "path": "desktop/src-tauri/src/analytics/client.rs",
+     "quote": "A minimal Aptabase client: queue events, send them in batches to the ingest API."
+    },
+    {
+     "blob": "ef2eb73c395800891f021cb668c640be4269f3e9",
+     "lines": "62",
+     "path": "desktop/src-tauri/tauri.conf.json",
+     "quote": "thewh1teagle.github.io/vibe/updater/stable.json"
+    },
+    {
+     "blob": "d3b7b24d5025facd20b17a8f05dc930ff194b069",
+     "lines": "70",
+     "path": "desktop/src-tauri/Cargo.toml",
+     "quote": "# Watch app_config.json for edits made outside the app"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running Windows, macOS or Linux, because the app is built for those three systems. There is a separate setup screen, and the transcription models are downloaded and checked against the catalog hash, so that step needs an internet connection.",
+    "it": "Serve un computer con Windows, macOS o Linux, perché l'app viene compilata per questi tre sistemi. C'è una schermata di setup separata, e i modelli di trascrizione vengono scaricati e controllati con l'hash del catalogo: per questo passaggio serve una connessione internet."
+   },
+   "cites": [
+    {
+     "blob": "ef2eb73c395800891f021cb668c640be4269f3e9",
+     "lines": "54",
+     "path": "desktop/src-tauri/tauri.conf.json",
+     "quote": "\"targets\": [\"nsis\", \"deb\", \"rpm\", \"dmg\", \"app\"],"
+    },
+    {
+     "blob": "a711e9cc579b20f394b3ad71d511d585efa2ad12",
+     "lines": "63",
+     "path": "desktop/src/app.tsx",
+     "quote": "element={<SetupPage />}"
+    },
+    {
+     "blob": "d3b7b24d5025facd20b17a8f05dc930ff194b069",
+     "lines": "45",
+     "path": "desktop/src-tauri/Cargo.toml",
+     "quote": "# Verify downloaded models against the catalog hash"
+    },
+    {
+     "blob": "58cd779aa2e390c30593ec0d02bd1f26271bef56",
+     "lines": "11",
+     "path": "website/public/privacy_policy.md",
+     "quote": "After the initial setup, where the model files are downloaded, all transcription happens entirely on your local device."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "vibe-transcribe",
+ "model": "claude-haiku-5-5",
+ "release": "3.3.8",
+ "repo": "https://github.com/thewh1teagle/vibe",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "63dbc81d02538c3fe0d5460184c70417220ec419",
+       "lines": "2",
+       "path": "desktop/src/main.tsx",
+       "quote": "// import time, so nothing may be evaluated before the browser-mode mock is installed."
+      },
+      {
+       "blob": "63dbc81d02538c3fe0d5460184c70417220ec419",
+       "lines": "17",
+       "path": "desktop/src/main.tsx",
+       "quote": "await import('./bootstrap')"
+      }
+     ],
+     "text": {
+      "en": "The entry point `main.tsx` loads `bootstrap` with a dynamic import, because modules call the Tauri APIs as soon as they are loaded.",
+      "it": "Il punto d'ingresso `main.tsx` importa `bootstrap` in modo dinamico, perché i moduli usano le API di Tauri già al caricamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "15",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "await loadConfigStore()"
+      },
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "16",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "runMigrations()"
+      },
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "27",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "ReactDOM.createRoot(document.getElementById('root')"
+      }
+     ],
+     "text": {
+      "en": "`bootstrap.tsx` loads the store with `loadConfigStore`, runs `runMigrations` and then mounts the UI with `ReactDOM.createRoot`.",
+      "it": "`bootstrap.tsx` carica lo store con `loadConfigStore`, esegue `runMigrations` e poi monta la UI con `ReactDOM.createRoot`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "17",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "Native registrations outlive a webview reload, including their dead JS callbacks."
+      },
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "20",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "if (getCurrentWindow().label === 'main') {"
+      },
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "22",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "await unregisterAll()"
+      }
+     ],
+     "text": {
+      "en": "In the main window, `bootstrap.tsx` calls `unregisterAll` to clear shortcuts left over from the previous webview.",
+      "it": "Nella finestra principale, `bootstrap.tsx` chiama `unregisterAll` per togliere le scorciatoie rimaste dalla webview precedente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a711e9cc579b20f394b3ad71d511d585efa2ad12",
+       "lines": "62",
+       "path": "desktop/src/app.tsx",
+       "quote": "element={<MainPage />}"
+      },
+      {
+       "blob": "a711e9cc579b20f394b3ad71d511d585efa2ad12",
+       "lines": "63",
+       "path": "desktop/src/app.tsx",
+       "quote": "element={<SetupPage />}"
+      }
+     ],
+     "text": {
+      "en": "`app.tsx` defines two routes: `MainPage` on the root path and `SetupPage` on the `/setup` path.",
+      "it": "`app.tsx` definisce due rotte: `MainPage` sulla radice e `SetupPage` sul percorso `/setup`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "9",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Desktop App (`desktop/`)"
+      },
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "16",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Server (`server/`)"
+      }
+     ],
+     "text": {
+      "en": "The code has two parts: the windowed app and a separate transcription program.",
+      "it": "Il codice ha due parti: l'app con le finestre e un programma di trascrizione separato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "10",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "Settings are read synchronously during render"
+      },
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "15",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "await loadConfigStore()"
+      },
+      {
+       "blob": "d3ffa788cbcbaf90d5e8623afc88e3bc31b8b4a6",
+       "lines": "27",
+       "path": "desktop/src/bootstrap.tsx",
+       "quote": "ReactDOM.createRoot(document.getElementById('root')"
+      }
+     ],
+     "text": {
+      "en": "The app reads the settings before drawing the window, so a wrong theme or language does not flash on screen first.",
+      "it": "L'app legge le impostazioni prima di disegnare la finestra, così non compare per un attimo un tema o una lingua sbagliati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ef53f118fc32f663b21883d0ee3bbf112f3a1013",
+       "lines": "62",
+       "path": "server/crates/vibe-server/src/cli.rs",
+       "quote": "default_value = \"127.0.0.1\""
+      }
+     ],
+     "text": {
+      "en": "By default the transcription program accepts connections from the same computer, at address 127.0.0.1.",
+      "it": "Il programma di trascrizione, di default, accetta connessioni dal computer stesso, all'indirizzo 127.0.0.1."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "651d68768d368b3da3086b7f8b58ace765e8af6c",
+       "lines": "7",
+       "path": "server/crates/vibe-server/src/pull.rs",
+       "quote": "pub async fn pull_file(raw_url: &str, output_path: Option<&str>) -> anyhow::Result<()> {"
+      },
+      {
+       "blob": "651d68768d368b3da3086b7f8b58ace765e8af6c",
+       "lines": "8",
+       "path": "server/crates/vibe-server/src/pull.rs",
+       "quote": "let response = reqwest::get(raw_url).await?;"
+      },
+      {
+       "blob": "651d68768d368b3da3086b7f8b58ace765e8af6c",
+       "lines": "86",
+       "path": "server/crates/vibe-server/src/pull.rs",
+       "quote": "fn print_progress(written: u64, total: Option<u64>, start: Instant) {"
+      }
+     ],
+     "text": {
+      "en": "The pull command downloads a file from a web address, saves it and shows progress while it downloads.",
+      "it": "Il comando pull scarica un file da un indirizzo web, lo salva e mostra l'avanzamento durante il download."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "14",
+       "path": "desktop/src/globals.css",
+       "quote": "@theme inline {"
+      },
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "15",
+       "path": "desktop/src/globals.css",
+       "quote": "--color-background: var(--background);"
+      },
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "21",
+       "path": "desktop/src/globals.css",
+       "quote": "--color-primary: var(--primary);"
+      }
+     ],
+     "text": {
+      "en": "The colors are CSS variables in `globals.css`, which `@theme inline` exposes to Tailwind as `--color-background` and `--color-primary`.",
+      "it": "I colori sono variabili CSS in `globals.css`, che `@theme inline` espone a Tailwind con i nomi `--color-background` e `--color-primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "12",
+       "path": "desktop/src/globals.css",
+       "quote": "@custom-variant dark (&:is(.dark *));"
+      },
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "136",
+       "path": "desktop/src/globals.css",
+       "quote": "--background: #181818;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme depends on the `dark` class on the root element, declared with `@custom-variant dark`.",
+      "it": "Il tema scuro dipende dalla classe `dark` sull'elemento radice, dichiarata con `@custom-variant dark`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35d2a650d3e63fe4f5b26d92c12115aa21924427",
+       "lines": "7",
+       "path": "desktop/src/components/ui/button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "594aa4ea9a7d6caada499e87a496749725c300c6",
+       "lines": "5",
+       "path": "desktop/src/components/ui/card.tsx",
+       "quote": "const Card = React.forwardRef"
+      },
+      {
+       "blob": "594aa4ea9a7d6caada499e87a496749725c300c6",
+       "lines": "6",
+       "path": "desktop/src/components/ui/card.tsx",
+       "quote": "rounded-md border border-border/70 bg-card text-card-foreground shadow-xs"
+      }
+     ],
+     "text": {
+      "en": "`buttonVariants` is built with `cva`, while `Card` is a container with a thin border, card background and a light shadow.",
+      "it": "`buttonVariants` è costruito con `cva`, mentre `Card` è un contenitore con bordo sottile, sfondo della scheda e ombra leggera."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "80",
+       "path": "desktop/src/globals.css",
+       "quote": "--background: #ffffff;"
+      },
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "136",
+       "path": "desktop/src/globals.css",
+       "quote": "--background: #181818;"
+      }
+     ],
+     "text": {
+      "en": "The app has a light and a dark background: white in light mode, almost black in dark mode.",
+      "it": "L'app ha uno sfondo chiaro e uno scuro: in modalità chiara è bianco, in quella scura è quasi nero."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "35d2a650d3e63fe4f5b26d92c12115aa21924427",
+       "lines": "12",
+       "path": "desktop/src/components/ui/button.tsx",
+       "quote": "default: 'bg-primary text-primary-foreground shadow-xs hover:bg-primary/90',"
+      }
+     ],
+     "text": {
+      "en": "The standard button uses the app's main colour, with contrasting text.",
+      "it": "Il pulsante standard usa il colore principale dell'app, con testo a contrasto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "36",
+       "path": "desktop/src/globals.css",
+       "quote": "--font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont"
+      }
+     ],
+     "text": {
+      "en": "The main typeface is Inter, with a fallback to the system fonts.",
+      "it": "Il carattere principale è Inter, con un ripiego sui caratteri di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "375",
+       "path": "desktop/src/globals.css",
+       "quote": "Aurora — the single expressive surface."
+      },
+      {
+       "blob": "da39e4f5752fdfd6936c0988ca23910ace169464",
+       "lines": "376",
+       "path": "desktop/src/globals.css",
+       "quote": "Always behind a card or as a thin fill, never behind body text."
+      }
+     ],
+     "text": {
+      "en": "The decorative gradient called aurora sits behind panels or as a thin fill, never behind body text.",
+      "it": "Il gradiente decorativo chiamato aurora sta dietro ai riquadri o come sottile riempimento, mai dietro al testo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "5",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Vibe is a desktop transcription app built with"
+      },
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "11",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "TypeScript + React (UI)"
+      },
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "14",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Spawns and communicates with the server via local HTTP"
+      },
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "21",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "Bundled as the `vibe-server` sidecar with the desktop app"
+      }
+     ],
+     "text": {
+      "en": "The desktop side is a Tauri app with a Rust backend and a React interface: it starts the `vibe-server` process and talks to it over local HTTP.",
+      "it": "Il desktop è un'app Tauri con backend Rust e interfaccia React: avvia il processo `vibe-server` e gli parla via HTTP locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba2c954e32b042f4eea9dacb2756ac756bcac178",
+       "lines": "5",
+       "path": "server/docs/ARCHITECTURE.md",
+       "quote": "vibe-server is intentionally simple: one process, one model, one transcription at a time."
+      },
+      {
+       "blob": "ba2c954e32b042f4eea9dacb2756ac756bcac178",
+       "lines": "177",
+       "path": "server/docs/ARCHITECTURE.md",
+       "quote": "only one transcription running at a time"
+      }
+     ],
+     "text": {
+      "en": "`vibe-server` is meant to be a single process, with one model and one transcription at a time.",
+      "it": "`vibe-server` è pensato come processo unico, con un modello e una trascrizione alla volta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "603becace2e4bc07170e9be29ca2a908724ae462",
+       "lines": "20",
+       "path": "docs/ARCHITECTURE.md",
+       "quote": "behind an OpenAI-compatible HTTP API"
+      },
+      {
+       "blob": "ba2c954e32b042f4eea9dacb2756ac756bcac178",
+       "lines": "109",
+       "path": "server/docs/ARCHITECTURE.md",
+       "quote": "`POST /v1/audio/transcriptions`"
+      },
+      {
+       "blob": "ba2c954e32b042f4eea9dacb2756ac756bcac178",
+       "lines": "111",
+       "path": "server/docs/ARCHITECTURE.md",
+       "quote": "`response_format`: `json`, `text`, `verbose_json`, `srt`, `vtt`"
+      }
+     ],
+     "text": {
+      "en": "The HTTP interface is compatible with the OpenAI API: `POST /v1/audio/transcriptions` takes a file and returns JSON, text, SRT or VTT through `response_format`.",
+      "it": "L'interfaccia HTTP è compatibile con le API di OpenAI: `POST /v1/audio/transcriptions` accetta un file e restituisce JSON, testo, SRT o VTT tramite `response_format`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0269112f3c4f4fcb5aa158bb74d1aad27416bfce",
+       "lines": "1",
+       "path": "desktop/src-tauri/src/analytics/client.rs",
+       "quote": "A minimal Aptabase client: queue events, send them in batches to the ingest API."
+      },
+      {
+       "blob": "0269112f3c4f4fcb5aa158bb74d1aad27416bfce",
+       "lines": "30",
+       "path": "desktop/src-tauri/src/analytics/client.rs",
+       "quote": "Anything else disables tracking."
+      }
+     ],
+     "text": {
+      "en": "The telemetry is a small client that queues events and sends them to Aptabase in batches; if the key does not have the expected format, tracking stays off.",
+      "it": "La telemetria è un client minimale che accoda gli eventi e li invia ad Aptabase a lotti; se la chiave non ha il formato atteso, il tracciamento resta disattivato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "71481328cb66a063eacacb5c3a430c805c6cdd91",
+       "lines": "41",
+       "path": "README.md",
+       "quote": "Transcribe audio / video"
+      }
+     ],
+     "text": {
+      "en": "Vibe is a desktop app that turns the speech in audio and video files into text.",
+      "it": "Vibe è un'app per computer che trasforma in testo il parlato contenuto in file audio e video."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "71481328cb66a063eacacb5c3a430c805c6cdd91",
+       "lines": "57",
+       "path": "README.md",
+       "quote": "Transcribe from microphone"
+      }
+     ],
+     "text": {
+      "en": "The app can also transcribe speech picked up by the microphone.",
+      "it": "L'app può anche trascrivere ciò che viene captato dal microfono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "58cd779aa2e390c30593ec0d02bd1f26271bef56",
+       "lines": "11",
+       "path": "website/public/privacy_policy.md",
+       "quote": "After the initial setup, where the model files are downloaded, all transcription happens entirely on your local device."
+      }
+     ],
+     "text": {
+      "en": "After the first setup, transcription runs on your own computer and the audio is not sent to an online service.",
+      "it": "Dopo la configurazione iniziale, la trascrizione avviene sul tuo computer e l'audio non viene mandato a un servizio online per essere trascritto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba2c954e32b042f4eea9dacb2756ac756bcac178",
+       "lines": "129",
+       "path": "server/docs/ARCHITECTURE.md",
+       "quote": "If already busy, request fails with `429` (no queue)"
+      }
+     ],
+     "text": {
+      "en": "If a transcription is already running, the new request is refused instead of waiting in line.",
+      "it": "Se un'altra trascrizione è già in corso, la nuova richiesta viene rifiutata invece di restare in attesa."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.3.8"
+}

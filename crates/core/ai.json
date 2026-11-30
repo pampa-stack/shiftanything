@@ -5784,45 +5784,6 @@
       }
     },
     {
-      "id": "ai-jcodesmore--ai-website-cloner-template",
-      "name": "ai-website-cloner-template",
-      "author": "JCodesMore",
-      "repo": "https://github.com/JCodesMore/ai-website-cloner-template",
-      "kind": "repo",
-      "category": "ai-automazioni",
-      "level": "base",
-      "lists": [
-        "search-ai-agents",
-        "search-claude-code"
-      ],
-      "stars": {
-        "count": 40114,
-        "date": "2026-11-30",
-        "source": "https://github.com/JCodesMore/ai-website-cloner-template/stargazers"
-      },
-      "last_commit": "2026-11-26",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Clone websites in one command through AI coding agents.",
-          "it": "Clona un sito con un comando usando gli agenti di codice."
-        },
-        "expert": {
-          "en": "The template for cloning websites with coding agents in one command, on Next.js. Clone only sites you own or may copy. Check the declared MIT licence of ai-website-cloner-template before production use.",
-          "it": "Il template per clonare siti con gli agenti di programmazione in un comando, su Next.js. Clona solo siti tuoi o con permesso. Controlla la licenza MIT dichiarata di ai-website-cloner-template prima dell'uso in produzione."
-        },
-        "intermediate": {
-          "en": "Run the Next.js template on the URL: the agent rebuilds layout and style in your own project.",
-          "it": "Lancia il template Next.js sull'URL: l'agente replica struttura e stile in un progetto tuo."
-        }
-      }
-    },
-    {
       "id": "ai-mindsdb--mindshub",
       "name": "mindshub",
       "author": "mindsdb",
@@ -7803,45 +7764,6 @@
         "intermediate": {
           "en": "Automate Calendar, Gmail, Drive and Chat from the command line: an agent skill over the Discovery API.",
           "it": "Automatizza Calendar, Gmail, Drive e Chat da riga di comando: skill per agenti sulle Discovery API."
-        }
-      }
-    },
-    {
-      "id": "ai-hypit-ai--hypit",
-      "name": "hypit",
-      "author": "hypit-ai",
-      "repo": "https://github.com/hypit-ai/hypit",
-      "kind": "repo",
-      "category": "ai-design",
-      "level": "base",
-      "lists": [
-        "search-ai-agents",
-        "search-llm"
-      ],
-      "stars": {
-        "count": 31934,
-        "date": "2026-11-30",
-        "source": "https://github.com/hypit-ai/hypit/stargazers"
-      },
-      "last_commit": "2026-11-30",
-      "license": {
-        "spdx": null,
-        "declared": false
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Clone viral videos with AI agents: 100 variants in one command.",
-          "it": "Clona un video virale con gli agenti: 100 varianti in un comando."
-        },
-        "expert": {
-          "en": "Hypit clones viral videos with AI agents: not just the script but the face, words and B-roll for 100 variants, with no licence declared on GitHub.",
-          "it": "Hypit clona video virali con agenti AI: non solo il copione ma faccia, parole e B-roll per 100 varianti, senza una licenza dichiarata su GitHub."
-        },
-        "intermediate": {
-          "en": "Take a viral video and make it yours: swap face, words and B-roll, then ship 100 versions.",
-          "it": "Prendi un video virale e fallo tuo: cambia faccia, parole e B-roll, poi genera 100 versioni."
         }
       }
     },
@@ -18372,46 +18294,6 @@
         "expert": {
           "it": "Server MCP ufficiale di Exa per ricerca web e scansione, con ricerca di codice. Il servizio dietro può richiedere una chiave API Exa.",
           "en": "Exa's official MCP server for web search and crawling, including code search. The service behind it may require an Exa API key."
-        }
-      }
-    },
-    {
-      "id": "ai-manavarya09--design-extract",
-      "name": "design-extract",
-      "author": "Manavarya09",
-      "repo": "https://github.com/Manavarya09/design-extract",
-      "kind": "repo",
-      "category": "ai-design",
-      "level": "base",
-      "lists": [
-        "esplicito-209",
-        "fonti-regia-209",
-        "search-mcp-server"
-      ],
-      "stars": {
-        "count": 5240,
-        "date": "2026-11-30",
-        "source": "https://github.com/Manavarya09/design-extract/stargazers"
-      },
-      "last_commit": "2026-11-25",
-      "license": {
-        "spdx": "MIT",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Extract a site's full design system with one command: tokens, themes.",
-          "it": "Estrai il design system di un sito con un comando: token e temi."
-        },
-        "expert": {
-          "en": "design-extract pulls a website's complete design system in one command, with tokens and an MCP server for agents. design-extract adopts the MIT licence, as declared on GitHub.",
-          "it": "design-extract estrae il design system completo di un sito in un comando, con token e server MCP per gli agenti. design-extract adotta la licenza MIT, dichiarata su GitHub."
-        },
-        "intermediate": {
-          "en": "Run design-extract on the URL: DTCG tokens plus emitters for SwiftUI, Compose, Flutter and WordPress.",
-          "it": "Lancia design-extract sull'URL: token DTCG ed emettitori per SwiftUI, Compose, Flutter e WordPress."
         }
       }
     },

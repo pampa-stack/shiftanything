@@ -71,7 +71,10 @@
     "havenicec/google-qr-sms-helper": "Scopo principale: aggirare la verifica obbligatoria di Google (esclusione editoriale #209).",
     "jo-inc/camofox-browser": "Scopo principale: aggirare Cloudflare e i rilevamenti anti-bot (esclusione editoriale #209).",
     "h4ckf0r0day/obscura": "Scopo principale: browser anti-rilevamento per scraping (esclusione editoriale #209).",
-    "NopeCHALLC/nopecha-extension": "Scopo principale: risolvere automaticamente i CAPTCHA aggirando le protezioni anti-bot (esclusione editoriale #209)."
+    "NopeCHALLC/nopecha-extension": "Scopo principale: risolvere automaticamente i CAPTCHA aggirando le protezioni anti-bot (esclusione editoriale #209).",
+    "JCodesMore/ai-website-cloner-template": "Scopo principale: clonare struttura e stile di siti altrui con un comando (esclusione editoriale #209).",
+    "Manavarya09/design-extract": "Scopo principale: estrarre il design system completo di siti altrui (esclusione editoriale #209).",
+    "hypit-ai/hypit": "Scopo principale: clonare video virali altrui con varianti automatiche (esclusione editoriale #209)."
   },
   "entries": {
     "obra/superpowers": {
@@ -3159,25 +3162,6 @@
         "intermediate": {
           "en": "Run openclaude wherever you like with the AI tools you prefer, from the CLI.",
           "it": "Esegui openclaude dove vuoi con gli strumenti AI che preferisci, da CLI."
-        }
-      }
-    },
-    "hypit-ai/hypit": {
-      "kind": "repo",
-      "category": "ai-design",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "Clone viral videos with AI agents: 100 variants in one command.",
-          "it": "Clona un video virale con gli agenti: 100 varianti in un comando."
-        },
-        "expert": {
-          "en": "Hypit clones viral videos with AI agents: not just the script but the face, words and B-roll for 100 variants, with no licence declared on GitHub.",
-          "it": "Hypit clona video virali con agenti AI: non solo il copione ma faccia, parole e B-roll per 100 varianti, senza una licenza dichiarata su GitHub."
-        },
-        "intermediate": {
-          "en": "Take a viral video and make it yours: swap face, words and B-roll, then ship 100 versions.",
-          "it": "Prendi un video virale e fallo tuo: cambia faccia, parole e B-roll, poi genera 100 versioni."
         }
       }
     },
@@ -6753,25 +6737,6 @@
         }
       }
     },
-    "Manavarya09/design-extract": {
-      "kind": "repo",
-      "category": "ai-design",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "Extract a site's full design system with one command: tokens, themes.",
-          "it": "Estrai il design system di un sito con un comando: token e temi."
-        },
-        "expert": {
-          "en": "design-extract pulls a website's complete design system in one command, with tokens and an MCP server for agents. design-extract adopts the MIT licence, as declared on GitHub.",
-          "it": "design-extract estrae il design system completo di un sito in un comando, con token e server MCP per gli agenti. design-extract adotta la licenza MIT, dichiarata su GitHub."
-        },
-        "intermediate": {
-          "en": "Run design-extract on the URL: DTCG tokens plus emitters for SwiftUI, Compose, Flutter and WordPress.",
-          "it": "Lancia design-extract sull'URL: token DTCG ed emettitori per SwiftUI, Compose, Flutter e WordPress."
-        }
-      }
-    },
     "mixelpixx/KiCAD-MCP-Server": {
       "kind": "mcp",
       "category": "ai-design",
@@ -7931,25 +7896,6 @@
         }
       }
     },
-    "JCodesMore/ai-website-cloner-template": {
-      "kind": "repo",
-      "category": "ai-automazioni",
-      "level": "base",
-      "text": {
-        "beginner": {
-          "en": "Clone websites in one command through AI coding agents.",
-          "it": "Clona un sito con un comando usando gli agenti di codice."
-        },
-        "expert": {
-          "en": "The template for cloning websites with coding agents in one command, on Next.js. Clone only sites you own or may copy. Check the declared MIT licence of ai-website-cloner-template before production use.",
-          "it": "Il template per clonare siti con gli agenti di programmazione in un comando, su Next.js. Clona solo siti tuoi o con permesso. Controlla la licenza MIT dichiarata di ai-website-cloner-template prima dell'uso in produzione."
-        },
-        "intermediate": {
-          "en": "Run the Next.js template on the URL: the agent rebuilds layout and style in your own project.",
-          "it": "Lancia il template Next.js sull'URL: l'agente replica struttura e stile in un progetto tuo."
-        }
-      }
-    },
     "feder-cr/Jobs_Applier_AI_Agent": {
       "kind": "repo",
       "category": "ai-automazioni",
@@ -9016,11 +8962,11 @@
     }
   },
   "quote": {
-    "ai-automazioni": 24,
+    "ai-automazioni": 23,
     "ai-cloud": 18,
     "ai-codice": 70,
     "ai-dati": 21,
-    "ai-design": 31,
+    "ai-design": 29,
     "ai-doc": 21,
     "ai-framework": 55,
     "ai-guide": 29,

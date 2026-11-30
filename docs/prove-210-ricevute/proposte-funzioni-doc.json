@@ -1,0 +1,764 @@
+{
+  "schema": 1,
+  "as_of": "2026-11-30",
+  "apps": {
+    "photocraft": [
+      {
+        "id": "verified-downloads",
+        "name": "Verified downloads",
+        "state": "unverified",
+        "source": "https://getartcraft.com/apps/photocraft",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ],
+    "libreoffice": [
+      {
+        "id": "access-format-cells-dialog-figure-24",
+        "name": "Access the Format Cells dialog (Figure 24)",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "adding-comments",
+        "name": "Adding comments",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "adding-comments-document",
+        "name": "Adding comments to a document",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "adding-custom-colors",
+        "name": "Adding custom colors",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "adding-pages",
+        "name": "Adding pages",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "adding-print-range",
+        "name": "Adding to a print range",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "align-left-align-center-align-right",
+        "name": "Align Left, Align Center, Align Right, Justified",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "align-top-center-vertically-align-bottom",
+        "name": "Align Top, Center Vertically, Align Bottom",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "all-pages",
+        "name": "All pages",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26210-PrintExportEmail.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "all-sheets",
+        "name": "All sheets",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "analyzing-data",
+        "name": "Analyzing data",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "applying-image-filters",
+        "name": "Applying image filters",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26206-EditingImages.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "area-dialog",
+        "name": "Area dialog",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "area-modify-fill-transparency",
+        "name": "Area: Modify fill and transparency",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "area-panel-sidebar",
+        "name": "Area panel on the Sidebar",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "artwork-created-using-clip-art-fontwork",
+        "name": "Artwork created using clip art or Fontwork",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "autoinput-tool",
+        "name": "AutoInput tool",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "automated-tables-contents-indexes",
+        "name": "Automated tables of contents and indexes",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "automatic-hyphenation-using-styles",
+        "name": "Automatic hyphenation using styles",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "automatic-wrapping",
+        "name": "Automatic wrapping",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "b-zier-curves",
+        "name": "Bézier curves",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "background-color-palette-colors",
+        "name": "Background Color (with a palette of colors)",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "bitmap-conversion",
+        "name": "Bitmap conversion",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26206-EditingImages.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "black-white-grayscale-printing",
+        "name": "Black and white or grayscale printing",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26210-PrintExportEmail.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "break-image-into-groups-polygons",
+        "name": "Break the image into groups of polygons",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26206-EditingImages.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "brochure-printing",
+        "name": "Brochure printing",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26210-PrintExportEmail.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "built-drawing-tools",
+        "name": "Built-in drawing tools",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "calc-main-window",
+        "name": "Calc main window",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "cell-comments",
+        "name": "Cell comments",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "cell-fields",
+        "name": "Cell fields",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "cell-navigation",
+        "name": "Cell navigation",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "cell-protection",
+        "name": "Cell protection",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "cell-values-from-writer-table",
+        "name": "Cell values from a Writer table",
+        "state": "unverified",
+        "source": "https://help.libreoffice.org/latest/en-US/text/schart/main0000.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "change-tracking-during-revisions",
+        "name": "Change tracking during revisions",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "changing-colors-objects-lines",
+        "name": "Changing colors in objects or lines",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "changing-data",
+        "name": "Changing data",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "changing-default-tab-stop-interval",
+        "name": "Changing the default tab stop interval",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "changing-document-view",
+        "name": "Changing document view",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS248/GS24803-GettingStartedWithCalc.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "changing-document-views",
+        "name": "Changing document views",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/GS74/GS7402-GettingStartedWithWriter.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "changing-master-pages",
+        "name": "Changing master pages",
+        "state": "unverified",
+        "source": "https://books.libreoffice.org/en/DG262/DG26211-AdvancedDrawTechniques.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ],
+    "joplin": [
+      {
+        "id": "list-creates-bulleted-list",
+        "name": "List: Creates a bulleted list",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/apps/rich_text_editor/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "list-creates-numbered-list",
+        "name": "List: Creates a numbered list",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/apps/rich_text_editor/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "markup-autocompletion",
+        "name": "Markup autocompletion",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/apps/rich_text_editor/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "rich-text-editor-mobile",
+        "name": "Rich text editor on mobile",
+        "state": "unverified",
+        "source": "https://joplinapp.org/help/apps/rich_text_editor/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ],
+    "kdenlive": [
+      {
+        "id": "3-point-editing",
+        "name": "3-point editing",
+        "state": "unverified",
+        "source": "https://docs.kdenlive.org/en/getting_started/introduction.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "audio-video-scopes",
+        "name": "Audio and video scopes",
+        "state": "unverified",
+        "source": "https://docs.kdenlive.org/en/getting_started/introduction.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "proxy-editing-4k-footage",
+        "name": "Proxy editing for your 4K+ footage",
+        "state": "unverified",
+        "source": "https://docs.kdenlive.org/en/getting_started/introduction.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "simple-tools-easy-creation-color-clips",
+        "name": "Simple tools for easy creation of color clips, text clips and image clips",
+        "state": "unverified",
+        "source": "https://docs.kdenlive.org/en/getting_started/introduction.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "themable-interface-supporting-dark-themes",
+        "name": "Themable interface supporting dark themes",
+        "state": "unverified",
+        "source": "https://docs.kdenlive.org/en/getting_started/introduction.html",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ],
+    "db-browser-for-sqlite": [
+      {
+        "id": "browse-edit-add-delete-records",
+        "name": "Browse, edit, add, and delete records",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "command-line-interface",
+        "name": "Command Line Interface",
+        "state": "unverified",
+        "source": "https://github.com/sqlitebrowser/sqlitebrowser/wiki/Command-Line-Interface",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "create-compact-database-files",
+        "name": "Create and compact database files",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "create-define-delete-indexes",
+        "name": "Create, define, and delete indexes",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "create-define-modify-delete-tables",
+        "name": "Create, define, modify and delete tables",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "import-export-records-as-text",
+        "name": "Import and export records as text",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "import-export-tables-from-csv-files",
+        "name": "Import and export tables from/to CSV files",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "issue-sql-queries-inspect-results",
+        "name": "Issue SQL queries and inspect the results",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "keyboard-shortcuts",
+        "name": "Keyboard shortcuts",
+        "state": "unverified",
+        "source": "https://github.com/sqlitebrowser/sqlitebrowser/wiki/Command-Line-Interface",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "release-process",
+        "name": "Release process",
+        "state": "unverified",
+        "source": "https://github.com/sqlitebrowser/sqlitebrowser/wiki/Command-Line-Interface",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "search-records",
+        "name": "Search records",
+        "state": "unverified",
+        "source": "https://raw.githubusercontent.com/sqlitebrowser/sqlitebrowser/HEAD/README.md",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "sort-search-records",
+        "name": "Sort and search records",
+        "state": "unverified",
+        "source": "https://sqlitebrowser.org/",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ],
+    "ollama": [
+      {
+        "id": "importing-models",
+        "name": "Importing models",
+        "state": "unverified",
+        "source": "https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "push-models-ollama",
+        "name": "Push models to Ollama",
+        "state": "unverified",
+        "source": "https://docs.ollama.com/faq",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "restart-ollama-application",
+        "name": "Restart Ollama application",
+        "state": "unverified",
+        "source": "https://docs.ollama.com/faq",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "run-models-hosted-ollama-s-cloud",
+        "name": "Run models hosted in Ollama’s cloud",
+        "state": "unverified",
+        "source": "https://docs.ollama.com/faq",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "save-exit",
+        "name": "Save and exit",
+        "state": "unverified",
+        "source": "https://docs.ollama.com/faq",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "sign-via-cli",
+        "name": "Sign‑in via CLI",
+        "state": "unverified",
+        "source": "https://docs.ollama.com/faq",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ],
+    "portainer-ce": [
+      {
+        "id": "account-settings",
+        "name": "Account settings",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "add-new-stack",
+        "name": "Add a new stack",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "create-template-from-deployed-stack",
+        "name": "Create a template from a deployed stack",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "deprecated-removed-features",
+        "name": "Deprecated and removed features",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "encrypting-portainer-database",
+        "name": "Encrypting the Portainer database",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "get-started-portainer-be",
+        "name": "Get started with Portainer BE",
+        "state": "unverified",
+        "source": "https://raw.githubusercontent.com/portainer/portainer/HEAD/README.md",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "getting-support",
+        "name": "Getting support",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "how-prestage-edge-agent-environment",
+        "name": "How to prestage an Edge Agent environment",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "how-relative-path-support-works-portainer",
+        "name": "How Relative Path Support works in Portainer",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "inspect-edit-stack",
+        "name": "Inspect or edit a stack",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "kubernetes-roles-bindings",
+        "name": "Kubernetes roles and bindings",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "lifecycle-policy",
+        "name": "Lifecycle policy",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "manage-portainer-using-terraform",
+        "name": "Manage Portainer using Terraform",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "migrate-duplicate-rename-stack",
+        "name": "Migrate, duplicate or rename a stack",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "portainer-edge-agent",
+        "name": "The Portainer Edge Agent",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "portainer-mcp-server",
+        "name": "Portainer MCP Server",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "remove-stack",
+        "name": "Remove a stack",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "requirements-prerequisites",
+        "name": "Requirements and prerequisites",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "reset-admin-user-s-password",
+        "name": "Reset the admin user's password",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "security-compliance",
+        "name": "Security and compliance",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "upgrading-downgrading",
+        "name": "Upgrading and downgrading",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "using-mtls-portainer",
+        "name": "Using mTLS with Portainer",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "using-own-ssl-certificate-portainer",
+        "name": "Using your own SSL certificate with Portainer",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "using-portainer-reverse-proxies",
+        "name": "Using Portainer with reverse proxies",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      },
+      {
+        "id": "what-s-new-version-2-45",
+        "name": "What's new in version 2.45",
+        "state": "unverified",
+        "source": "https://docs.portainer.io/user/docker/stacks",
+        "found_on": "2026-11-30",
+        "via": "official_docs"
+      }
+    ]
+  }
+}

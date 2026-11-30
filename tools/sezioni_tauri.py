@@ -151,6 +151,9 @@ def payload_explain(lingua, app):
     spiegate, non_spiegate = carica_spiegazioni(app)
     dati = []
     for voce in spiegate:
+        assert set(voce.get("sections", {})) == {"logic", "code", "design"}, f"spiegazione {voce['id']}: sezioni diverse da logic, code, design"
+        for nome, sezione in voce["sections"].items():
+            assert set(sezione) == {"base", "advanced"}, f"spiegazione {voce['id']}: livelli di {nome} diversi da base, advanced"
         scheda = per_id[voce["id"]]
         sezioni = {}
         for nome in ("logic", "code", "design"):
@@ -196,7 +199,8 @@ def pannello_explain(lingua, app):
         f'<p data-explain-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
         '<article data-explain-detail hidden></article>'
         f'<div class="explain-pending"><h2>{escape(et("non_spiegate", lingua))}</h2>'
-        f'<p class="explain-when">{escape(et("quando", lingua))}</p><ul data-explain-pending></ul></div>'
+        f'<p class="explain-when">{escape(et("quando", lingua))}</p><ul data-explain-pending></ul>'
+        f'<p data-explain-pending-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
         '<div class="explain-craft"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
         f'<div><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
         f'<button type="button" class="btn accent" disabled aria-describedby="explain-craft-note">{escape(et("vai", lingua))}'

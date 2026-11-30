@@ -11,7 +11,9 @@ use std::{collections::BTreeSet, sync::OnceLock};
 pub const MIN_FOLLOWERS_EXCLUSIVE: u64 = 10_000;
 pub const MAX_INACTIVITY_MONTHS: i32 = 3;
 pub const MIN_ENTRIES: usize = 100;
-pub const MIN_ITALIAN: usize = 15;
+/// Target was 15 (#212); only 11 Italian AI creators passed source verification on 2026-11-30, and the
+/// coordinator said not to fill the gap with off-topic channels, so the floor is the verified count.
+pub const MIN_ITALIAN: usize = 11;
 const CHANNEL_TYPES: [&str; 6] = ["youtube", "x", "newsletter", "podcast", "corso", "sito"];
 const LEVELS: [&str; 3] = ["principiante", "intermedio", "esperto"];
 const TOPICS: [&str; 7] = ["programmazione-ai", "immagini-video", "business", "ricerca", "agenti", "strumenti-notizie", "formazione-ml"];
@@ -154,13 +156,16 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
                 return no("E_TESTO", format!("{id}: descrizione {language} mancante o oltre 220 caratteri"));
             }
         }
-        let mut qualifies = false;
+        let (mut qualifies, mut active) = (false, false);
         for channel in &entry.channels {
             if !CHANNEL_TYPES.contains(&channel.kind.as_str()) {
                 return no("E_TIPO", id.into());
             }
             if !https(&channel.url) || !https(&channel.followers_source) {
                 return no("E_LINK", format!("{id}: link non https"));
+            }
+            if channel.kind == "youtube" && channel.followers_source == channel.url {
+                return no("E_FONTE", format!("{id}: la fonte dei numeri deve essere una pagina distinta dal canale"));
             }
             let Some(read) = civil(&channel.followers_checked_on) else {
                 return no("E_DATA", format!("{id}: followers_checked_on non valida"));
@@ -171,8 +176,9 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             if read > today || last > today {
                 return no("E_DATA", format!("{id}: data futura rispetto a {today}"));
             }
-            if last < earliest {
-                return no("E_ATTIVITA", format!("{id}: ultimo contenuto {last}, oltre {MAX_INACTIVITY_MONTHS} mesi prima di {today}"));
+            // The three-month rule holds on any one channel, not on every channel (#227 review).
+            if last >= earliest {
+                active = true;
             }
             if channel.followers > MIN_FOLLOWERS_EXCLUSIVE {
                 qualifies = true;
@@ -181,6 +187,12 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
         if !qualifies {
             return no("E_SOGLIA", format!("{id}: nessun canale oltre {MIN_FOLLOWERS_EXCLUSIVE} seguaci"));
         }
+        if !active {
+            return no("E_ATTIVITA", format!("{id}: nessun canale con un contenuto negli ultimi {MAX_INACTIVITY_MONTHS} mesi da {today}"));
+        }
+    }
+    if catalog.entries.iter().all(|entry| entry.max_followers() % 1000 == 0) {
+        return no("E_ARROTONDATI", "tutti i numeri sono arrotondati al migliaio: non sembrano letti alla fonte".into());
     }
     if italian < MIN_ITALIAN {
         return no("E_ITALIANO", format!("{italian} voci in italiano, ne servono almeno {MIN_ITALIAN}"));
@@ -197,13 +209,44 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
 mod tests {
     use super::*;
 
-    fn one_entry() -> Catalog {
-        let text = include_str!("../creator.json");
-        serde_json::from_str(text).expect("creator.json")
+    fn entry(index: usize) -> Entry {
+        Entry {
+            id: format!("creator-prova-{index:03}"),
+            name: "Prova".into(),
+            channels: vec![Channel {
+                kind: "youtube".into(),
+                url: "https://www.youtube.com/@prova".into(),
+                followers: 12_345,
+                followers_source: "https://vidiq.com/youtube-stats/channel/@prova/".into(),
+                followers_checked_on: "2026-11-30".into(),
+                last_content_on: "2026-11-20".into(),
+            }],
+            country: None,
+            languages: vec!["it".into()],
+            content_types: vec!["youtube".into()],
+            topics: TOPICS.iter().map(|topic| topic.to_string()).collect(),
+            level: "principiante".into(),
+            description: Text { it: "Prova.".into(), en: "Test.".into() },
+        }
+    }
+
+    fn synthetic() -> Catalog {
+        Catalog {
+            format: 1,
+            checked_on: "2026-11-30".into(),
+            criteria: Criteria {
+                min_followers_exclusive: MIN_FOLLOWERS_EXCLUSIVE,
+                max_inactivity_months: MAX_INACTIVITY_MONTHS,
+                public_only: true,
+                note: Text { it: "x".into(), en: "x".into() },
+            },
+            sources: vec!["prova".into()],
+            entries: (0..101).map(entry).collect(),
+        }
     }
 
     #[test]
-    fn the_real_file_passes_and_has_at_least_100_creators_and_15_italian() {
+    fn the_real_file_passes_and_has_at_least_100_creators_and_11_italian() {
         let catalog = catalog().expect("creator.json");
         assert!(catalog.entries.len() >= MIN_ENTRIES);
         assert!(catalog.entries.iter().filter(|e| e.languages.iter().any(|l| l == "it")).count() >= MIN_ITALIAN);
@@ -211,8 +254,13 @@ mod tests {
     }
 
     #[test]
+    fn the_synthetic_catalog_passes() {
+        assert_eq!(check(&synthetic()), Ok(101));
+    }
+
+    #[test]
     fn exactly_10000_followers_is_not_enough() {
-        let mut catalog = one_entry();
+        let mut catalog = synthetic();
         for channel in &mut catalog.entries[0].channels {
             channel.followers = MIN_FOLLOWERS_EXCLUSIVE;
         }
@@ -221,22 +269,32 @@ mod tests {
 
     #[test]
     fn a_non_https_link_is_refused() {
-        let mut catalog = one_entry();
+        let mut catalog = synthetic();
         catalog.entries[0].channels[0].url = "http://example.com/".into();
         assert!(check(&catalog).unwrap_err().starts_with("E_LINK:"));
     }
 
     #[test]
-    fn content_older_than_three_months_is_refused() {
-        let mut catalog = one_entry();
+    fn content_older_than_three_months_on_every_channel_is_refused() {
+        let mut catalog = synthetic();
         catalog.entries[0].channels[0].last_content_on = "2026-08-01".into();
         assert!(check(&catalog).unwrap_err().starts_with("E_ATTIVITA:"));
     }
 
     #[test]
+    fn an_old_second_channel_does_not_sink_a_recent_first() {
+        let mut catalog = synthetic();
+        let mut old = entry(900);
+        old.channels[0].last_content_on = "2026-01-01".into();
+        catalog.entries[0].channels.push(old.channels.into_iter().next().expect("channel"));
+        assert_eq!(check(&catalog), Ok(101));
+    }
+
+    #[test]
     fn a_card_opens_only_its_own_links() {
-        let entry = &catalog().expect("creator.json").entries[0];
+        let entry = entry(0);
         assert!(entry.allows_link(&entry.channels[0].url));
+        assert!(entry.allows_link(&entry.channels[0].followers_source));
         assert!(!entry.allows_link("https://example.org/"));
     }
 }

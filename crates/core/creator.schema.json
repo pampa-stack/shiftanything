@@ -15,7 +15,10 @@
         "min_followers_exclusive": {"const": 10000},
         "max_inactivity_months": {"const": 3},
         "public_only": {"const": true},
-        "note": {"$ref": "#/$defs/text"}
+        "note": {
+          "type": "object", "required": ["it", "en"], "additionalProperties": false,
+          "properties": {"it": {"type": "string", "minLength": 1, "maxLength": 600}, "en": {"type": "string", "minLength": 1, "maxLength": 600}}
+        }
       }
     },
     "sources": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},

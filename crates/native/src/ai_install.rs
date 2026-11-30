@@ -9,7 +9,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::ai_install::{AiTool, Detection, InstallScope, McpSpec, MARKER_FILE, detect_json, detect_toml, marker};
+use artcraft_launcher_core::ai_install::{AiTool, Detection, InstallScope, MARKER_FILE, McpSpec, detect_json, detect_toml, marker};
 use serde_json::{Map, Value};
 
 /// The roots installs resolve against: the user's home and, for project scope, one project.
@@ -26,7 +26,9 @@ impl AiRoots {
         Some(AiRoots { home: dirs::home_dir()?, config_dir: dirs::config_dir()?, project })
     }
 
-    /// The MCP configuration file for `tool` at `scope`.
+    /// The MCP configuration file for `tool` at `scope`. VS Code's global file is the user
+    /// profile `mcp.json` of the default profile (the editor-managed format's user destination,
+    /// «MCP: Open User Configuration» in the official reference); other profiles keep their own.
     pub fn config_path(&self, tool: AiTool, scope: InstallScope) -> Result<PathBuf, String> {
         Ok(match scope {
             InstallScope::Project => self.project.as_ref().ok_or("no project folder chosen")?.join(tool.project_config()),
@@ -115,19 +117,12 @@ fn check_secrets(spec: &McpSpec, values: &BTreeMap<String, String>, allow_secret
     if allow_secrets {
         return Ok(());
     }
-    let written: Vec<&str> = spec
-        .env
-        .iter()
-        .filter(|name| values.get(*name).is_some_and(|v| !v.is_empty() && !v.starts_with("${")))
-        .map(String::as_str)
-        .collect();
+    let written: Vec<&str> =
+        spec.env.iter().filter(|name| values.get(*name).is_some_and(|v| !v.is_empty() && !v.starts_with("${"))).map(String::as_str).collect();
     if written.is_empty() {
         Ok(())
     } else {
-        Err(format!(
-            "writing secret values for {} needs explicit consent; only the variable names were kept",
-            written.join(", ")
-        ))
+        Err(format!("writing secret values for {} needs explicit consent; only the variable names were kept", written.join(", ")))
     }
 }
 
@@ -170,7 +165,7 @@ pub fn install_mcp(
         let env: Map<String, Value> = spec
             .env
             .iter()
-            .map(|name| (name.clone(), Value::String(values.get(name).cloned().unwrap_or_else(|| format!("${{{name}}}")))))
+            .map(|name| (name.clone(), Value::String(values.get(name).cloned().unwrap_or_else(|| McpSpec::env_reference(tool, name)))))
             .collect();
         if !env.is_empty() {
             map.insert("env".into(), Value::Object(env));
@@ -266,11 +261,7 @@ pub fn skill_folders(repo_dir: &Path, named: &[String]) -> Result<Vec<PathBuf>, 
             .iter()
             .map(|name| {
                 let dir = repo_dir.join(name);
-                if dir.join("SKILL.md").is_file() {
-                    Ok(dir)
-                } else {
-                    Err(format!("{} has no SKILL.md", dir.display()))
-                }
+                if dir.join("SKILL.md").is_file() { Ok(dir) } else { Err(format!("{} has no SKILL.md", dir.display())) }
             })
             .collect();
     }
@@ -322,11 +313,7 @@ pub fn skill_state(skills_dir: &Path, name: &str, entry_id: &str) -> Detection {
     if !dir.is_dir() {
         return Detection::NotInstalled;
     }
-    if marker_entry(&dir).as_deref() == Some(entry_id) {
-        Detection::Installed
-    } else {
-        Detection::NameConflict
-    }
+    if marker_entry(&dir).as_deref() == Some(entry_id) { Detection::Installed } else { Detection::NameConflict }
 }
 
 /// The skill folder names in `skills_dir` that carry this entry's marker.
@@ -384,6 +371,20 @@ pub fn remove_clone(dest: &Path, entry_id: &str) -> Result<Detection, String> {
     }
     std::fs::remove_dir_all(dest).map_err(|e| format!("couldn't remove {} ({e})", dest.display()))?;
     Ok(Detection::NotInstalled)
+}
+
+/// The local source of an entry's skills: a marked shallow clone of the entry's repository inside
+/// the launcher's own cache, never inside a client's folder. A clone this module already made is
+/// reused as it is; a folder that is not ours is never touched.
+pub fn skill_source(repo: &str, cache: &Path, entry_id: &str) -> Result<PathBuf, String> {
+    let dest = cache.join(entry_id);
+    clone_repo(repo, &dest, entry_id)?;
+    Ok(dest)
+}
+
+/// The folder name a repository entry clones into inside the chosen project: the repo's own name.
+pub fn repo_folder_name(repo: &str) -> Option<&str> {
+    repo.trim_end_matches('/').rsplit('/').next().filter(|name| !name.is_empty() && *name != "." && *name != "..")
 }
 
 #[cfg(test)]

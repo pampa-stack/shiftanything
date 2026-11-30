@@ -28,9 +28,11 @@ AI = ROOT / "crates" / "core" / "ai.json"
 PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 
 # (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
+# AI resta spenta finché Pampa non accende l'installazione con un clic (#211): il motore e la finestra «dove installare»
+# ci sono, la voce nella barra la accende lui quando funziona.
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
-    ("ai", {"it": "AI", "en": "AI"}, True),
+    ("ai", {"it": "AI", "en": "AI"}, False),
     ("explain", {"it": "Explain", "en": "Explain"}, False),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
     ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, False),
@@ -307,6 +309,11 @@ def apply(pagina, lingua, app, ai, programmi):
     # il tasto della scheda di una voce AI: «View app» (inglese di Doop) non è una app
     if lingua == "en":
         pagina = re.sub(r'(<button[^>]*data-app-detail="ai-[^"]*"[^>]*>)View app(</button>)', r"\1View details\2", pagina)
+    # 5. il modulo della finestra «dove installare» (#211), dopo native.js: le sue parole e il suo dialogo stanno lì,
+    #    la pagina porta solo il tasto Installa delle voci con installazione verificata (ai_pagine.py)
+    script_native = '<script defer src="native.js"></script>'
+    assert pagina.count(script_native) == 1, "i moduli nativi di Doop sono cambiati"
+    pagina = pagina.replace(script_native, script_native + pezzo("aiinstall", '<script defer src="ai-install.js"></script>'), 1)
     return pagina
 
 

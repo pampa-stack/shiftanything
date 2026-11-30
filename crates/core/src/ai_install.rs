@@ -3,9 +3,21 @@
 //! An AI entry installs deterministically, never through an agent: an MCP entry is one named
 //! server in a client's configuration file, a skill entry is a folder copied into the client's
 //! skills folder, a repo entry is a `git clone`. This module owns the shapes and the formats:
-//! which file and key each client reads (from its official documentation, November 2026), how an
-//! entry renders in that format, and whether a configuration already holds it. Filesystem work
-//! (backup, merge, copy, clone) lives in the native crate.
+//! which file and key each client reads, how an entry renders in that format, and whether a
+//! configuration already holds it. Filesystem work (backup, merge, copy, clone) lives in the
+//! native crate.
+//!
+//! Formats re-checked against the official documentation on 30 November 2026:
+//! - Claude Code: `.mcp.json` (project) and `~/.claude.json` `mcpServers` (user); `${VAR}` expansion.
+//! - Codex: `~/.codex/config.toml` and project `.codex/config.toml` (trusted projects),
+//!   `[mcp_servers.<name>]` with `env_vars` forwarding; skills in `.agents/skills` (learn.chatgpt.com).
+//! - Cursor: `.cursor/mcp.json` and `~/.cursor/mcp.json` `mcpServers`, `type` required,
+//!   `${env:VAR}` interpolation; skills in `.cursor/skills` (docs.grok.com, which cursor.com/docs serves).
+//! - VS Code: the editor-managed format Pampa chose — `.vscode/mcp.json` (project) and the user
+//!   profile `mcp.json` (`servers` key, `type` required, `${env:VAR}`); skills in `.github/skills`
+//!   and `~/.copilot/skills` (code.visualstudio.com reference + docs.github.com). The newer native
+//!   Copilot files (workspace `.mcp.json`, `~/.copilot/mcp-config.json`) are a different format and
+//!   are not written here.
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -148,11 +160,23 @@ pub enum Detection {
 }
 
 impl McpSpec {
-    /// The JSON object this server has in `tool`'s configuration.
+    /// The environment-variable reference this client's documentation describes: Claude Code
+    /// expands `${VAR}` in `.mcp.json`; Cursor and VS Code's editor-managed format use `${env:VAR}`.
+    pub fn env_reference(tool: AiTool, name: &str) -> String {
+        match tool {
+            AiTool::ClaudeCode => format!("${{{name}}}"),
+            _ => format!("${{env:{name}}}"),
+        }
+    }
+
+    /// The JSON object this server has in `tool`'s configuration. `type` is written where the
+    /// client's documentation requires it (Cursor, VS Code) and for remote servers everywhere;
+    /// a Claude Code stdio server needs none (stdio is the default).
     pub fn to_json(&self, tool: AiTool) -> Value {
         let mut entry = serde_json::Map::new();
-        if tool == AiTool::VsCode {
-            entry.insert("type".into(), json!(if self.url.is_some() { "http" } else { "stdio" }));
+        let remote = self.url.is_some();
+        if remote || matches!(tool, AiTool::Cursor | AiTool::VsCode) {
+            entry.insert("type".into(), json!(if remote { "http" } else { "stdio" }));
         }
         if let Some(url) = &self.url {
             entry.insert("url".into(), json!(url));
@@ -163,8 +187,7 @@ impl McpSpec {
             }
         }
         if !self.env.is_empty() {
-            let env: serde_json::Map<String, Value> =
-                self.env.iter().map(|name| (name.clone(), json!(format!("${{{name}}}")))).collect();
+            let env: serde_json::Map<String, Value> = self.env.iter().map(|name| (name.clone(), json!(Self::env_reference(tool, name)))).collect();
             entry.insert("env".into(), Value::Object(env));
         }
         Value::Object(entry)
@@ -191,14 +214,24 @@ impl McpSpec {
     }
 
     /// Whether a JSON server object is this spec (command/args/url and env names equal;
-    /// env values are the user's, never compared).
+    /// env values are the user's, never compared). A missing `type` reads as the transport the
+    /// other fields imply, so a hand-written entry without one is still «already installed».
     pub fn matches_json(&self, tool: AiTool, entry: &Value) -> bool {
         let want = self.to_json(tool);
         let (Some(got), Some(want)) = (entry.as_object(), want.as_object()) else { return false };
-        for key in ["command", "args", "url", "type"] {
+        for key in ["command", "args", "url"] {
             if got.get(key) != want.get(key) {
                 return false;
             }
+        }
+        let transport = |map: &serde_json::Map<String, Value>| -> String {
+            map.get("type")
+                .and_then(Value::as_str)
+                .map(str::to_owned)
+                .unwrap_or_else(|| if map.contains_key("url") { "http".into() } else { "stdio".into() })
+        };
+        if transport(got) != transport(want) {
+            return false;
         }
         let env_names = |v: Option<&Value>| -> Vec<String> {
             let mut names: Vec<String> = v.and_then(Value::as_object).map(|m| m.keys().cloned().collect()).unwrap_or_default();
@@ -214,31 +247,41 @@ pub fn detect_json(root: &Value, tool: AiTool, spec: &McpSpec) -> Detection {
     let Some(server) = root.get(tool.servers_key()).and_then(|s| s.get(&spec.name)) else {
         return Detection::NotInstalled;
     };
-    if spec.matches_json(tool, server) {
-        Detection::Installed
-    } else {
-        Detection::NameConflict
-    }
+    if spec.matches_json(tool, server) { Detection::Installed } else { Detection::NameConflict }
 }
 
-/// Detect `spec` in Codex's parsed `config.toml`.
+/// Detect `spec` in Codex's parsed `config.toml`. `env_vars` names the variables Codex forwards;
+/// its values may be plain names or `{ name = ..., source = ... }` tables (official docs).
 pub fn detect_toml(root: &toml::Value, spec: &McpSpec) -> Detection {
     let Some(server) = root.get("mcp_servers").and_then(|s| s.get(&spec.name)) else {
         return Detection::NotInstalled;
     };
     let get = |key: &str| server.get(key).and_then(toml::Value::as_str);
+    let mut env_names: Vec<String> = server
+        .get("env_vars")
+        .and_then(toml::Value::as_array)
+        .map(|vars| {
+            vars.iter()
+                .filter_map(|var| match var {
+                    toml::Value::String(name) => Some(name.clone()),
+                    toml::Value::Table(table) => table.get("name").and_then(toml::Value::as_str).map(str::to_owned),
+                    _ => None,
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    env_names.sort();
+    let mut want_names = spec.env.clone();
+    want_names.sort();
     let matches = get("url") == spec.url.as_deref()
         && get("command") == spec.command.as_deref()
         && server
             .get("args")
             .and_then(toml::Value::as_array)
             .map(|args| args.iter().filter_map(toml::Value::as_str).eq(spec.args.iter().map(String::as_str)))
-            .unwrap_or(spec.args.is_empty());
-    if matches {
-        Detection::Installed
-    } else {
-        Detection::NameConflict
-    }
+            .unwrap_or(spec.args.is_empty())
+        && env_names == want_names;
+    if matches { Detection::Installed } else { Detection::NameConflict }
 }
 
 /// A server name clients accept as a key: lowercase letters, digits, `-` and `_`.
@@ -252,8 +295,7 @@ pub fn install_catalog() -> Result<&'static InstallCatalog, &'static str> {
     use std::sync::OnceLock;
     static DATA: OnceLock<Result<InstallCatalog, String>> = OnceLock::new();
     DATA.get_or_init(|| {
-        let catalog: InstallCatalog =
-            serde_json::from_str(include_str!("../ai-install.json")).map_err(|e| format!("E_FORMATO: {e}"))?;
+        let catalog: InstallCatalog = serde_json::from_str(include_str!("../ai-install.json")).map_err(|e| format!("E_FORMATO: {e}"))?;
         if catalog.format != 1 {
             return Err("E_FORMATO: ai-install.json format".into());
         }
@@ -279,6 +321,12 @@ pub fn install_spec(id: &str) -> Option<&'static InstallSpec> {
     install_catalog().ok()?.entries.iter().find(|e| e.id == id)
 }
 
+/// The clients an entry can be installed into: the ones its `compatible[]` names (the programs
+/// whose official documentation supports this kind of entry) that this module can write for.
+pub fn tools_for(entry: &crate::ai_catalog::Entry) -> Vec<AiTool> {
+    AiTool::ALL.into_iter().filter(|tool| entry.compatible.iter().any(|c| c.program == tool.program_id())).collect()
+}
+
 /// The marker file written into folders we install (skills, clones), so removal only ever
 /// deletes what is ours.
 pub const MARKER_FILE: &str = ".shiftanything-install.json";
@@ -293,13 +341,7 @@ mod tests {
     use super::*;
 
     fn spec() -> McpSpec {
-        McpSpec {
-            name: "markitdown".into(),
-            command: Some("uvx".into()),
-            args: vec!["markitdown-mcp".into()],
-            url: None,
-            env: vec![],
-        }
+        McpSpec { name: "markitdown".into(), command: Some("uvx".into()), args: vec!["markitdown-mcp".into()], url: None, env: vec![] }
     }
 
     #[test]
@@ -309,8 +351,9 @@ mod tests {
         assert_eq!(json["command"], "uvx");
         assert_eq!(json["args"], json!(["markitdown-mcp"]));
         assert!(json.get("type").is_none());
-        let vscode = s.to_json(AiTool::VsCode);
-        assert_eq!(vscode["type"], "stdio");
+        // Cursor and VS Code document `type` as required; a remote server carries it everywhere.
+        assert_eq!(s.to_json(AiTool::Cursor)["type"], "stdio");
+        assert_eq!(s.to_json(AiTool::VsCode)["type"], "stdio");
         let toml_text = s.to_toml_table();
         assert!(toml_text.starts_with("[mcp_servers.markitdown]\ncommand = \"uvx\""), "{toml_text}");
         let parsed: toml::Value = toml::from_str(&toml_text).unwrap();
@@ -319,10 +362,17 @@ mod tests {
 
     #[test]
     fn remote_and_env_render_without_secret_values() {
-        let s = McpSpec { name: "docs".into(), command: None, args: vec![], url: Some("https://example.com/mcp".into()), env: vec!["API_KEY".into()] };
-        let json = s.to_json(AiTool::Cursor);
-        assert_eq!(json["url"], "https://example.com/mcp");
-        assert_eq!(json["env"]["API_KEY"], "${API_KEY}");
+        let s =
+            McpSpec { name: "docs".into(), command: None, args: vec![], url: Some("https://example.com/mcp".into()), env: vec!["API_KEY".into()] };
+        // Each client's documented reference syntax: Claude `${VAR}`, Cursor and VS Code `${env:VAR}`.
+        assert_eq!(s.to_json(AiTool::ClaudeCode)["env"]["API_KEY"], "${API_KEY}");
+        assert_eq!(s.to_json(AiTool::ClaudeCode)["type"], "http");
+        for tool in [AiTool::Cursor, AiTool::VsCode] {
+            let json = s.to_json(tool);
+            assert_eq!(json["url"], "https://example.com/mcp");
+            assert_eq!(json["env"]["API_KEY"], "${env:API_KEY}", "{tool:?}");
+            assert_eq!(json["type"], "http");
+        }
         let toml_text = s.to_toml_table();
         assert!(toml_text.contains("env_vars = [\"API_KEY\"]"), "{toml_text}");
     }
@@ -337,6 +387,27 @@ mod tests {
         assert_eq!(detect_json(&json!({}), AiTool::ClaudeCode, &s), Detection::NotInstalled);
         let vs_root = json!({"servers": {"markitdown": s.to_json(AiTool::VsCode)}});
         assert_eq!(detect_json(&vs_root, AiTool::VsCode, &s), Detection::Installed);
+        // A hand-written entry without `type` is the same stdio server, not a conflict.
+        let bare = json!({"mcpServers": {"markitdown": {"command": "uvx", "args": ["markitdown-mcp"]}}});
+        assert_eq!(detect_json(&bare, AiTool::Cursor, &s), Detection::Installed);
+        // A different transport under the same name is a conflict.
+        let sse = json!({"mcpServers": {"docs": {"type": "sse", "url": "https://example.com/mcp"}}});
+        let remote = McpSpec { name: "docs".into(), command: None, args: vec![], url: Some("https://example.com/mcp".into()), env: vec![] };
+        assert_eq!(detect_json(&sse, AiTool::ClaudeCode, &remote), Detection::NameConflict);
+    }
+
+    #[test]
+    fn toml_detection_compares_forwarded_variable_names() {
+        let s =
+            McpSpec { name: "docs".into(), command: Some("npx".into()), args: vec!["-y".into(), "x".into()], url: None, env: vec!["TOKEN".into()] };
+        let plain: toml::Value = toml::from_str("[mcp_servers.docs]\ncommand = \"npx\"\nargs = [\"-y\", \"x\"]\nenv_vars = [\"TOKEN\"]\n").unwrap();
+        assert_eq!(detect_toml(&plain, &s), Detection::Installed);
+        let sourced: toml::Value =
+            toml::from_str("[mcp_servers.docs]\ncommand = \"npx\"\nargs = [\"-y\", \"x\"]\nenv_vars = [{ name = \"TOKEN\", source = \"local\" }]\n")
+                .unwrap();
+        assert_eq!(detect_toml(&sourced, &s), Detection::Installed);
+        let other: toml::Value = toml::from_str("[mcp_servers.docs]\ncommand = \"npx\"\nargs = [\"-y\", \"x\"]\nenv_vars = [\"OTHER\"]\n").unwrap();
+        assert_eq!(detect_toml(&other, &s), Detection::NameConflict);
     }
 
     #[test]
@@ -348,5 +419,16 @@ mod tests {
         assert_eq!(AiTool::VsCode.project_skills_dir(), ".github/skills");
         assert!(valid_server_name("a-b_c1"));
         assert!(!valid_server_name("Bad Name"));
+    }
+
+    #[test]
+    fn tools_come_from_the_entrys_compatible_programs() {
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        let mcp = catalog.entries.iter().find(|e| e.kind == "mcp").unwrap();
+        let tools = tools_for(mcp);
+        assert!(tools.contains(&AiTool::ClaudeCode) && tools.contains(&AiTool::VsCode));
+        assert_eq!(tools.len(), AiTool::ALL.len());
+        let repo = catalog.entries.iter().find(|e| e.kind == "repo").unwrap();
+        assert!(tools_for(repo).is_empty());
     }
 }

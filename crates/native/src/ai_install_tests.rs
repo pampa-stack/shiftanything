@@ -120,9 +120,7 @@ fn clone_marks_and_removes_only_ours() {
     let src = dir.path().join("src");
     std::fs::create_dir_all(&src).unwrap();
     std::fs::write(src.join("README.md"), "x").unwrap();
-    let git = |args: &[&str], cwd: &Path| {
-        std::process::Command::new("git").args(args).current_dir(cwd).output().unwrap()
-    };
+    let git = |args: &[&str], cwd: &Path| std::process::Command::new("git").args(args).current_dir(cwd).output().unwrap();
     assert!(git(&["init", "-q"], &src).status.success());
     assert!(git(&["add", "."], &src).status.success());
     assert!(git(&["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"], &src).status.success());
@@ -132,4 +130,46 @@ fn clone_marks_and_removes_only_ours() {
     assert_eq!(remove_clone(&dest, "ai-other").unwrap_err().contains("kept"), true);
     assert_eq!(remove_clone(&dest, "ai-x--y").unwrap(), Detection::NotInstalled);
     assert!(!dest.exists());
+}
+
+#[test]
+fn skill_source_reuses_our_clone_and_keeps_other_folders() {
+    let dir = tempfile::tempdir().unwrap();
+    let src = dir.path().join("src");
+    let skill = src.join("deep-research");
+    std::fs::create_dir_all(&skill).unwrap();
+    std::fs::write(skill.join("SKILL.md"), "---\nname: deep-research\n---\n").unwrap();
+    let git = |args: &[&str], cwd: &Path| std::process::Command::new("git").args(args).current_dir(cwd).output().unwrap();
+    assert!(git(&["init", "-q"], &src).status.success());
+    assert!(git(&["add", "."], &src).status.success());
+    assert!(git(&["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"], &src).status.success());
+    let cache = dir.path().join("cache");
+    let source = skill_source(&src.to_string_lossy(), &cache, "ai-x--y").unwrap();
+    assert!(source.starts_with(&cache));
+    assert!(source.join("deep-research").join("SKILL.md").is_file());
+    // A second call reuses the marked clone instead of cloning again.
+    let again = skill_source(&src.to_string_lossy(), &cache, "ai-x--y").unwrap();
+    assert_eq!(again, source);
+    // The skills install from that source into a client folder, and removal leaves the cache.
+    let r = roots(dir.path());
+    let skills = r.skills_dir(AiTool::ClaudeCode, InstallScope::Project).unwrap();
+    install_skills(&source, &[], &skills, "ai-x--y", &src.to_string_lossy()).unwrap();
+    assert_eq!(skill_state(&skills, "deep-research", "ai-x--y"), Detection::Installed);
+    remove_skill(&skills, "deep-research", "ai-x--y").unwrap();
+    assert!(source.join("deep-research").join("SKILL.md").is_file());
+    // A folder that is not ours is never replaced by the clone.
+    let other = cache.join("ai-x--y");
+    remove_clone(&other, "ai-x--y").unwrap();
+    std::fs::create_dir_all(&other).unwrap();
+    std::fs::write(other.join("mine.txt"), "x").unwrap();
+    assert!(skill_source(&src.to_string_lossy(), &cache, "ai-x--y").is_err());
+    assert!(other.join("mine.txt").is_file());
+}
+
+#[test]
+fn repo_folder_name_is_the_repos_own_name() {
+    assert_eq!(repo_folder_name("https://github.com/x/y"), Some("y"));
+    assert_eq!(repo_folder_name("https://github.com/x/y/"), Some("y"));
+    assert_eq!(repo_folder_name("https://github.com/x/.."), None);
+    assert_eq!(repo_folder_name(""), None);
 }

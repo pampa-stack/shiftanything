@@ -167,3 +167,30 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .status > .footer-brand { flex:none; white-space:nowrap; }
 .status > [data-catalog-info] { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .status > [data-update-check] { flex:none; white-space:nowrap; color:var(--dim); }
+/* AI one-click install (#211): the «dove installare» window (Doop board 04) and the card button states.
+   Field and choice borders use the DESIGN --color-control-line value (#5F6672, 3:1 on the window): the token
+   is not a design.css variable yet. The focus ring is the DESIGN brand star (#E9FF74), like the other native controls. */
+.btn[data-ai-install].ai-installed { color:var(--ok); border-color:var(--ok); }
+.ai-install-dialog { max-width:600px; width:calc(100% - 32px); margin:16px auto; padding:20px; background:var(--surf2); color:var(--tx); border:1px solid var(--bd2); border-radius:9px; }
+.ai-install-dialog::backdrop { background:rgba(4,5,6,.86); }
+.ai-install-dialog form { display:grid; gap:14px; margin:0; }
+.ai-install-dialog h2 { margin:0; font-size:16.5px; }
+.ai-install-dialog fieldset { border:1px solid var(--bd2); border-radius:5px; padding:10px 12px; margin:0; display:grid; gap:8px; }
+.ai-install-dialog legend { font-size:11px; color:var(--dim); padding:0 4px; }
+.ai-install-dialog label { display:flex; align-items:center; gap:8px; font-size:12.5px; }
+.ai-install-dialog input[type="radio"], .ai-install-dialog input[type="checkbox"] { accent-color:var(--acc); width:15px; height:15px; flex:none; }
+.ai-install-folder { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding-left:23px; }
+.ai-install-path { flex:1 1 220px; min-width:0; background:var(--surf); color:var(--tx); border:1px solid #5F6672; border-radius:5px; padding:7px 9px; font-size:12.5px; font-family:var(--mono); }
+.ai-install-dialog .btn:focus-visible, .ai-install-path:focus-visible, .ai-install-dialog input:focus-visible { outline:2px solid #E9FF74; outline-offset:1px; }
+.ai-install-tool-state { font-style:normal; font-size:11px; color:var(--dim); margin-left:auto; }
+.ai-install-tool.is-off { border:1px dashed #5F6672; border-radius:5px; padding:4px 8px; opacity:.75; }
+.ai-install-error, .ai-install-folder-error { color:var(--dang); font-size:12.5px; margin:0; }
+.ai-install-env, .ai-install-what p, .ai-install-noprograms { font-size:12.5px; color:var(--dim); margin:0; }
+.ai-install-what .h, .ai-install-recorded .h { font-size:11px; color:var(--dim); margin-bottom:4px; }
+.ai-install-record { display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px solid var(--bd2); padding:8px 0; font-size:12px; }
+.ai-install-record > span { flex:1 1 260px; min-width:0; overflow-wrap:anywhere; color:var(--dim); }
+.ai-install-decision { display:flex; justify-content:flex-end; gap:8px; }
+.ai-install-dialog .btn { min-height:30px; }
+.ai-install-dialog .btn.solid:enabled { background:#fff; border-color:#fff; color:var(--bg); }
+.ai-install-dialog .btn.solid:disabled { opacity:.55; }
+@media (max-width:900px) { .ai-install-dialog { padding:16px; } .ai-install-folder { padding-left:0; } }

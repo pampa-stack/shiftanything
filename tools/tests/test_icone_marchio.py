@@ -136,6 +136,9 @@ class IconeMarchioTests(unittest.TestCase):
         svg = (ROOT / "packaging/macos/dmg/background.svg").read_text(encoding="utf-8")
         self.assertIn("assets/shiftanything/icon.png", svg)
         self.assertNotIn("brand", svg)
+        # Il testo e' fatto di tracciati (usvg): tre scritte, cioe' tre gruppi di path dentro il gruppo del testo.
+        testo = svg[svg.index('<g id="text"'):]
+        self.assertEqual(testo.count("<path"), 3, "Sh*ftAnything, LAUNCHER e l'invito a trascinare: nient'altro")
 
     def test_the_msi_art_draws_no_artcraft_image(self):
         codice = "\n".join(r for r in (ROOT / "packaging/windows/package.ps1").read_text(encoding="utf-8").splitlines() if not r.lstrip().startswith("#"))

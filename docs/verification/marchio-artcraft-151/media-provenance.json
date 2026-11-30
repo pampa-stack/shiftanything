@@ -3,13 +3,13 @@
  "immagini_dei_pacchetti": [
   {
    "file": "dmg-sfondo-1x.png",
-   "sha256": "1a5294e9fe47107695445c06cbef6992ea34ad9fd563dba7896418d02db3ef83",
+   "sha256": "99da1d9c4d2a28dd83314d155ac7c62929b8101b8e6c9670af127c92900fa19d",
    "macchina": "linux",
    "origine": "Pagina 1x (660x400) di packaging/macos/dmg/background.tiff, prodotto da packaging/macos/dmg/generate.py (resvg 0.50, Pillow 13) su Linux; immagine del pacchetto, non una cattura. PNG senza profilo colore."
   },
   {
    "file": "dmg-sfondo-2x.png",
-   "sha256": "3a2311d178217ce461c4b8438b3794816c61664470aa15e4aaf039af72ef1152",
+   "sha256": "a6e0d5a88a61064a2b059f4071e86966a71762a86e584e8514b0153d3a77496a",
    "macchina": "linux",
    "origine": "Pagina 2x (1320x800) dello stesso background.tiff, prodotto da generate.py su Linux; immagine del pacchetto, non una cattura. PNG senza profilo colore."
   },

@@ -318,6 +318,7 @@ fn remove_toml_table(text: &str, name: &str) -> String {
     let inline = format!("{name} = {{");
     let inline_quoted = format!("\"{name}\" = {{");
     let mut in_servers = false;
+    let mut current_is_root = true;
     let mut out = String::new();
     let mut skipping = false;
     for line in text.lines() {
@@ -325,10 +326,12 @@ fn remove_toml_table(text: &str, name: &str) -> String {
         if trimmed.starts_with('[') {
             skipping = trimmed == header || trimmed == quoted || trimmed.starts_with(&prefix) || trimmed.starts_with(&quoted_prefix);
             in_servers = trimmed == "[mcp_servers]";
+            current_is_root = false;
         }
-        // Dotted keys (`mcp_servers.<name>.command = …`) and inline tables inside
-        // `[mcp_servers]` name the same server without its own header.
-        let dotted_key = trimmed.starts_with(&dotted) || trimmed.starts_with(&dotted_quoted);
+        // Dotted keys (`mcp_servers.<name>.command = …`) name this server only at the
+        // top level or inside `[mcp_servers]`; under another table they belong to that
+        // table (e.g. `[profiles.x]`) and are kept.
+        let dotted_key = (in_servers || !trimmed.starts_with('[') && current_is_root) && (trimmed.starts_with(&dotted) || trimmed.starts_with(&dotted_quoted));
         let inline_entry = in_servers && (trimmed.starts_with(&inline) || trimmed.starts_with(&inline_quoted));
         if !skipping && !dotted_key && !inline_entry {
             out.push_str(line);

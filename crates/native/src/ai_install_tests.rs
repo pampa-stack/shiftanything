@@ -276,3 +276,11 @@ fn a_symlinked_config_keeps_its_link_and_writes_the_target() {
     assert!(std::fs::symlink_metadata(&path).unwrap().file_type().is_symlink());
     assert!(std::fs::read_to_string(&target).unwrap().contains("markitdown"));
 }
+
+#[test]
+fn toml_dotted_keys_under_other_tables_are_kept() {
+    let text = "[profiles.x]\nmcp_servers.markitdown.command = \"uvx\"\n\n[mcp_servers.markitdown]\ncommand = \"uvx\"\nargs = [\"markitdown-mcp\"]\n";
+    let out = remove_toml_table(text, "markitdown");
+    assert!(out.contains("[profiles.x]") && out.contains("mcp_servers.markitdown.command"), "{out}");
+    assert!(!out.contains("[mcp_servers.markitdown]"), "{out}");
+}

@@ -62683,5 +62683,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "dbx",
+    "name": "DBX",
+    "repo": "https://github.com/t8y2/dbx",
+    "author": "DBX project",
+    "level": "base",
+    "category": "dati",
+    "description": {
+      "it": "Interroga e sfoglia piu' di cento database in un client leggero sul tuo computer",
+      "en": "Query and browse more than one hundred databases in a light client on your computer"
+    },
+    "alternatives": [
+      "TablePlus"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/t8y2/dbx/blob/main/LICENSE",
+    "website": "https://dbxio.com",
+    "releases": "https://github.com/t8y2/dbx/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/t8y2/dbx#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/t8y2/dbx/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/t8y2/dbx/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/t8y2/dbx/blob/main/README.md"
+    },
+    "stars": {
+      "count": 31963,
+      "source": "https://github.com/t8y2/dbx/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v0.6.76",
+      "date": "2026-11-28",
+      "source": "https://github.com/t8y2/dbx/releases/tag/v0.6.76",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 45981696,
+          "size_max": 45981696
+        }
+      ]
+    }
   }
 ]

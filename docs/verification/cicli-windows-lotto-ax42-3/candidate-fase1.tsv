@@ -1,7 +1,7 @@
 repo	stelle_search_o_catalogo	licenza_letta	release_con_msi_x64	esito	motivo
 GyulyVGC/sniffnet	43339 (catalogo)	MIT OR Apache-2.0	scartata	ciclo fallito: installa/aggiorna/rimuove passano con ricevute uguali, ma l'app esce subito senza finestra (richiede Npcap esterno al pacchetto); log in sniffnet/cycle.log
 desktop/desktop	22147 (catalogo)	MIT	release-3.7.1 / release-3.7.0: GitHubDesktopSetup-x64.msi	scartata	sonda: l'MSI installa solo il «Deployment Tool» sotto Program Files (x86) e non l'app (l'app vera si installa per utente al login); il motore non la riconosce. Vedi sonde/github-desktop-release-3.7.1.log
-t8y2/dbx	31945 (search)	Apache-2.0 (file letto)	v0.6.76 / v0.6.75: DBX_<v>_x64_en-US.msi (nella stessa release anche un MSI x64 beta, fuori ricevuta)	sondata	da confermare in scheda: client di database desktop; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa
+t8y2/dbx	31963 (repo API)	Apache-2.0 (file letto)	v0.6.76 / v0.6.75: DBX_<v>_x64_en-US.msi (nella stessa release anche un MSI x64 beta, fuori ricevuta)	verificata (voce 91)	ciclo passato il 2026-12-01: installa/apri/aggiorna/riapri/rimuovi con ricevute uguali (versione registrata a quattro numeri 0.6.76.33201), due finestre lette, rimozione pulita
 readest/readest	26839 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
 mountain-loop/yaak	19571 (search)	MIT (file letto)	nessun MSI	scartata	installer Windows non MSI (tag v2026.9.x annuali)
 wealthfolio/wealthfolio	9835 (search)	AGPL-3.0 (file letto)	v3.13.1 / v3.13.0: Wealthfolio_<v>_x64_en-US.msi	sondata	da confermare in scheda: finanza personale locale; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa; sorgente non letta

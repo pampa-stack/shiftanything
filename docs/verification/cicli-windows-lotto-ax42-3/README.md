@@ -13,9 +13,9 @@ serve alla build e alle prove della 0.23, nessun job al relay
 e nessun tocco a `C:\sq`. La fase 1 è stata chiusa fuori dalla
 VM; sonde (tranne Sniffnet), build e cicli partono a «VM libera».
 
-## Stato: 2 app passate, +2 (90)
+## Stato: 3 app passate, +3 (91)
 
-Nightingale (voce 89) e MarkFlowy (voce 90) verificate il 1°
+Nightingale (89), MarkFlowy (90) e DBX (91) verificate il 1°
 dicembre 2026. Sniffnet, GitHub Desktop e ILSpy scartate in
 sonda/ciclo con log e motivo (vedi sotto e `candidate-fase1.tsv`).
 Riserve rimaste: nessuna pronta; serve nuova scansione se
@@ -34,7 +34,7 @@ pubblica. Scarti con motivo in [candidate-fase1.tsv](candidate-fase1.tsv).
 | Nightingale (nuova) | v1.4.0 → v1.4.1 | `Nightingale_<v>_x64_en-US.msi` | ✅ ciclo passato (89ª voce) |
 | GitHub Desktop (in catalogo) | release-3.7.0 → release-3.7.1 | `GitHubDesktopSetup-x64.msi` | sonda a VM libera (rischio per-utente) |
 | Wealthfolio (nuova) | v3.13.0 → v3.13.1 | `Wealthfolio_<v>_x64_en-US.msi` | sonda a VM libera |
-| DBX (nuova) | v0.6.75 → v0.6.76 | `DBX_<v>_x64_en-US.msi` (il beta resta fuori) | sonda a VM libera |
+| DBX (nuova) | v0.6.75 → v0.6.76 | `DBX_<v>_x64_en-US.msi` (il beta resta fuori) | ✅ ciclo passato (voce 91) |
 | GeoLibre (nuova) | v3.10.1 → v3.11.0 | `GeoLibre.Desktop_<v>_x64_en-US.msi` | sonda a VM libera |
 | MarkFlowy (nuova) | v1.4.0 → v1.4.1 | `MarkFlowy_v<v>_x64.msi` (l'offline_installer resta fuori) | ✅ ciclo passato (voce 90) |
 | QuickLook (nuova) | 4.5.0 → 4.6.0 | `QuickLook-<v>.msi` | sonda a VM libera |

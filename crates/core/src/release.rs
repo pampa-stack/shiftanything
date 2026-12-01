@@ -2007,6 +2007,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         }
         "nightingale" => WindowsMsiRecipe { ..publisher(c::NIGHTINGALE.repo, &["rzru"]) },
         "markflowy" => WindowsMsiRecipe { ..publisher(c::MARKFLOWY.repo, &["drl990114"]) },
+        "dbx" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::DBX.repo, &["dbx"]) },
         _ => return None,
     })
 }
@@ -3460,6 +3461,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("drl990114/MarkFlowy", "v1.4.1") => {
             &[("MarkFlowy_v1.4.1_x64.msi", 30_261_248, "ca480dfe0596c41cc53ac7311e735167f47d7e5a99b1cd7de88c57c272c9798d")]
         }
+        ("t8y2/dbx", "v0.6.75") => &[("DBX_0.6.75_x64_en-US.msi", 45_740_032, "c5385dc84adc5a9766456b1b4b702be1e8c574453c874c03702c5141020bcf4b")],
+        ("t8y2/dbx", "v0.6.76") => &[("DBX_0.6.76_x64_en-US.msi", 45_981_696, "84a2c83ccfc8e7dcc48f03bc4fea75c5b6fd38d8af388b1fa16d64899bbff1ad")],
         _ => &[],
     };
     let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));

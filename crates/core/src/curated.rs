@@ -2525,6 +2525,27 @@ pub const NIGHTINGALE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const DBX: crate::CraftApp = crate::CraftApp {
+    id: "dbx",
+    name: "DBX",
+    tagline: "Query and browse more than one hundred databases in a light desktop client",
+    repo: "t8y2/dbx",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [55, 111, 181],
+    ink_light: [28, 74, 132],
+    ink_dark: [155, 199, 249],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "DBX project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://dbxio.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const MARKFLOWY: crate::CraftApp = crate::CraftApp {
     id: "markflowy",
     name: "MarkFlowy",
@@ -4904,6 +4925,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     FRPC_DESKTOP,
     NIGHTINGALE,
     MARKFLOWY,
+    DBX,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

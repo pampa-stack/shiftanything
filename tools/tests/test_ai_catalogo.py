@@ -111,6 +111,9 @@ def cattivi():
         quarto["name"] = "quattro"
         ai["entries"].append(quarto)
 
+    def punto(ai):
+        ai["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno."
+
     def ossatura(ai):
         parole = ["alfa", "beta", "gamma", "delta"]
         for i, voce in enumerate(ai["entries"][:3]):
@@ -157,6 +160,7 @@ def cattivi():
         "E_KIND_TESTO": kind_stampo,
         "E_FRASE_DOPPIA": frase_doppia,
         "E_OSSATURA": ossatura,
+        "E_PUNTO": punto,
     }
 
 
@@ -618,6 +622,12 @@ class Controlli(unittest.TestCase):
         ai = valido()
         cattivi()["E_OSSATURA"](ai)
         with self.assertRaisesRegex(tool.Errore, "E_OSSATURA"):
+            self.controlla(ai)
+
+    def test_punto_mancante_tra_frasi_e_rifiutato(self):
+        ai = valido()
+        cattivi()["E_PUNTO"](ai)
+        with self.assertRaisesRegex(tool.Errore, "E_PUNTO"):
             self.controlla(ai)
 
 

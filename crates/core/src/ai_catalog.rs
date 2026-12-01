@@ -202,9 +202,9 @@ pub fn is_declared(spdx: Option<&str>) -> bool {
 /// #209 exit criteria: words that always want an accent in Italian (without one, they are a mistake).
 /// «e» as a conjunction is correct and cannot be banned wholesale: the stampo «e» for «è» is caught by the
 /// other words in the same sentence (e.g. «puo») and by the rewrite; here only unambiguous forms.
-const ACCENTI_VIETATI: [&str; 25] = [
+const ACCENTI_VIETATI: [&str; 29] = [
     "puo", "gia", "perche", "cioe", "cosi", "piu", "sara", "avra", "cio", "pero", "affinche", "poiche", "giu", "dovra", "potra", "fara", "vorra",
-    "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche",
+    "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche", "qualita", "capacita", "vulnerabilita", "societa",
 ];
 /// Stampo sentence describing any entry as a standalone installable tool: it betrays the kind (a guide is not installed).
 const STAMPO_INSTALLABILE: [&str; 2] = ["si installa e si usa come strumento a parte", "installed and used as a tool of its own"];
@@ -281,6 +281,88 @@ fn ossatura(frase: &str, nome: &str) -> String {
         })
         .collect();
     if tenute.len() < PAROLE_MINIME_OSSATURA { String::new() } else { tenute.join(" ") }
+}
+
+/// Words opening sentences in our texts (systematic defect 2026-12-01, verified with no false positives):
+/// lowercase/digit + space + one of these without a period before means two glued sentences.
+/// Mirrors `APERTURE` in `tools/ai_catalogo.py`.
+const APERTURE: [&str; 237] = [
+    "Above", "Across", "After", "Against", "Agents", "Aggiorna",
+    "Ai", "Aiuta", "Al", "Along", "Although", "Altra",
+    "Altre", "Altri", "Altro", "Among", "Amongst", "Anche",
+    "Around", "Attiva", "Automatizza", "Bastano", "Because", "Before",
+    "Behind", "Below", "Between", "Beyond", "Blocca", "Built",
+    "Cataloga", "Cattura", "Cerca", "Chains", "Che", "Chi",
+    "Col", "Collega", "Compone", "Condivide", "Confronta", "Contro",
+    "Controlla", "Converte", "Coordina", "Copre", "Coprono", "Costruisce",
+    "Così", "Crea", "Cresce", "Cui", "Dal", "Decompila",
+    "Definisce", "Dei", "Del", "Delega", "Della", "Dentro",
+    "Dialogue", "Disegna", "Dispone", "Dopo", "Dove", "Dunque",
+    "Durante", "Dà", "Each", "Elabora", "Elenca", "Esegue",
+    "Espone", "Estrae", "Every", "Everything", "Evidenzia", "Except",
+    "Fino", "Funziona", "Genera", "Gestisce", "Gira", "Gli",
+    "Graphs", "Guarda", "Guida", "He", "I", "Il",
+    "Impacchetta", "Impara", "Include", "Indicizza", "Infatti", "Ingerisce",
+    "Inoltre", "Insegna", "Instead", "Interroga", "Isola", "It",
+    "Its", "La", "Lavora", "Le", "Legge", "Lessons",
+    "Lo", "Mai", "Mappa", "Meant", "Memorizza", "Memory",
+    "Mentre", "Messaggia", "Modella", "Modifica", "Monta", "Mostra",
+    "Multi", "Multiple", "Muove", "Naviga", "Ne", "Nel",
+    "Offre", "Ogni", "Oltre", "Opinionated", "Ora", "Orchestra",
+    "Orchestration", "Orchestrazione", "Ordina", "Osserva", "Ottimizza", "Parla",
+    "Pensato", "Per", "Però", "Pianifica", "Pilota", "Plus",
+    "Poi", "Porta", "Prima", "Procede", "Produce", "Programma",
+    "Proof", "Quale", "Quali", "Quality", "Qualora", "Quando",
+    "Quanto", "Qui", "Quindi", "Raccoglie", "Raggiunge", "Ragiona",
+    "Real", "Recipes", "Recupera", "Registra", "Regola", "Revisiona",
+    "Richiede", "Riconosce", "Rimodella", "Risponde", "Riutilizza", "Roles",
+    "Scansiona", "Sceglie", "Schedula", "Scritto", "Sebbene", "Segue",
+    "Sempre", "Senza", "Serve", "She", "Si", "Since",
+    "Sites", "Solo", "Sopra", "Sotto", "Spiega", "Subagents",
+    "Sul", "Supporta", "Taglia", "Tale", "Tali", "That",
+    "The", "Them", "There", "These", "They", "This",
+    "Those", "Though", "Through", "Toward", "Towards", "Trova",
+    "Tuttavia", "Tutto", "Una", "Under", "Unless", "Uno",
+    "Until", "Upon", "Usa", "Useful", "Utile", "Valore",
+    "Valuta", "Vede", "Verso", "Vincola", "Virtualizza", "We",
+    "Weights", "While", "Whilst", "Within", "Without", "Worth",
+    "Written", "You", "È",
+];
+
+fn is_parola_char(c: char) -> bool {
+    c.is_alphanumeric() || c == '\'' || c == '-'
+}
+
+/// The first «lowercase word + sentence opener» pair without a period between, if any.
+/// Mirrors `punto_mancante` in `tools/ai_catalogo.py`.
+fn punto_mancante(testo: &str) -> Option<String> {
+    let cars: Vec<char> = testo.chars().collect();
+    let mut i = 0;
+    while i < cars.len() {
+        if cars[i] == ' ' && i + 1 < cars.len() && cars[i + 1].is_uppercase() {
+            let mut inizio = i;
+            while inizio > 0 && is_parola_char(cars[inizio - 1]) {
+                inizio -= 1;
+            }
+            let dopo_parola = inizio == 0 || !cars[inizio - 1].is_alphanumeric();
+            let sinistra: String = cars[inizio..i].iter().collect();
+            let mut fine = i + 1;
+            while fine < cars.len() && cars[fine].is_alphanumeric() {
+                fine += 1;
+            }
+            let destra: String = cars[i + 1..fine].iter().collect();
+            let alfabetiche: Vec<char> = destra.chars().filter(|c| c.is_alphabetic()).collect();
+            let acronimo = destra.chars().count() > 1 && !alfabetiche.is_empty() && alfabetiche.iter().all(|c| c.is_uppercase());
+            if let Some(primo) = sinistra.chars().next() {
+                if (primo.is_lowercase() || primo.is_ascii_digit()) && dopo_parola && !acronimo && APERTURE.contains(&destra.as_str()) {
+                    let coppia = format!("{sinistra} {destra}");
+                    return Some(coppia.chars().take(60).collect());
+                }
+            }
+        }
+        i += 1;
+    }
+    None
 }
 
 fn parole_it(testo: &str) -> Vec<String> {
@@ -422,6 +504,13 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
         .to_lowercase();
         if STAMPO_INSTALLABILE.iter().any(|stampo| tutto.contains(stampo)) {
             return no("E_KIND_TESTO", format!("{id}: testo stampo che descrive la voce come strumento installabile a parte"));
+        }
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            for (lingua, value) in [("it", &text.it), ("en", &text.en)] {
+                if let Some(mancante) = punto_mancante(value) {
+                    return no("E_PUNTO", format!("{id}: {livello}/{lingua} senza punto prima di «{mancante}»"));
+                }
+            }
         }
         if entry.compatible != compatible_with(&entry.kind, programs) {
             return no("E_PROGRAMMA", format!("{id}: i programmi non sono quelli della documentazione ufficiale per «{}»", entry.kind));
@@ -583,6 +672,13 @@ mod tests {
         let mut value = value;
         value["entries"] = voci.into();
         assert!(check_value(&value).unwrap_err().starts_with("E_OSSATURA:"));
+    }
+
+    #[test]
+    fn a_missing_period_between_sentences_is_refused() {
+        let mut value = valido_value();
+        value["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno.".into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_PUNTO:"));
     }
 
     #[test]

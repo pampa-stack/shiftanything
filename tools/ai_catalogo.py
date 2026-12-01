@@ -52,6 +52,7 @@ MAX_ESPERTO = 420
 ACCENTI_VIETATI = {
     "puo", "gia", "perche", "cioe", "cosi", "piu", "sara", "avra", "cio", "pero", "affinche", "poiche",
     "giu", "dovra", "potra", "fara", "vorra", "sapra", "dara", "stara", "andra", "finche", "percio", "giacche", "oltreche",
+    "qualita", "capacita", "vulnerabilita", "societa",
 }
 # Frase stampo che descrive qualunque voce come strumento installabile a parte: tradisce il kind (una guida non si installa).
 STAMPO_INSTALLABILE = ("si installa e si usa come strumento a parte", "installed and used as a tool of its own")
@@ -179,6 +180,54 @@ def ossatura(frase, nome):
     return " ".join(tenute)
 
 
+# Parole che aprono frase nei nostri testi (difetto sistematico 2026-12-01, verificate senza falsi positivi):
+# minuscola/cifra + spazio + una di queste senza punto prima = due frasi incollate.
+APERTURE = {
+    "Above", "Across", "After", "Against", "Agents", "Aggiorna", "Ai", "Aiuta",
+    "Al", "Along", "Although", "Altra", "Altre", "Altri", "Altro", "Among",
+    "Amongst", "Anche", "Around", "Attiva", "Automatizza", "Bastano", "Because", "Before",
+    "Behind", "Below", "Between", "Beyond", "Blocca", "Built", "Cataloga", "Cattura",
+    "Cerca", "Chains", "Che", "Chi", "Col", "Collega", "Compone", "Condivide",
+    "Confronta", "Contro", "Controlla", "Converte", "Coordina", "Copre", "Coprono", "Costruisce",
+    "Così", "Crea", "Cresce", "Cui", "Dal", "Decompila", "Definisce", "Dei",
+    "Del", "Delega", "Della", "Dentro", "Dialogue", "Disegna", "Dispone", "Dopo",
+    "Dove", "Dunque", "Durante", "Dà", "Each", "Elabora", "Elenca", "Esegue",
+    "Espone", "Estrae", "Every", "Everything", "Evidenzia", "Except", "Fino", "Funziona",
+    "Genera", "Gestisce", "Gira", "Gli", "Graphs", "Guarda", "Guida", "He",
+    "I", "Il", "Impacchetta", "Impara", "Include", "Indicizza", "Infatti", "Ingerisce",
+    "Inoltre", "Insegna", "Instead", "Interroga", "Isola", "It", "Its", "La",
+    "Lavora", "Le", "Legge", "Lessons", "Lo", "Mai", "Mappa", "Meant",
+    "Memorizza", "Memory", "Mentre", "Messaggia", "Modella", "Modifica", "Monta", "Mostra",
+    "Multi", "Multiple", "Muove", "Naviga", "Ne", "Nel", "Offre", "Ogni",
+    "Oltre", "Opinionated", "Ora", "Orchestra", "Orchestration", "Orchestrazione", "Ordina", "Osserva",
+    "Ottimizza", "Parla", "Pensato", "Per", "Però", "Pianifica", "Pilota", "Plus",
+    "Poi", "Porta", "Prima", "Procede", "Produce", "Programma", "Proof", "Quale",
+    "Quali", "Quality", "Qualora", "Quando", "Quanto", "Qui", "Quindi", "Raccoglie",
+    "Raggiunge", "Ragiona", "Real", "Recipes", "Recupera", "Registra", "Regola", "Revisiona",
+    "Richiede", "Riconosce", "Rimodella", "Risponde", "Riutilizza", "Roles", "Scansiona", "Sceglie",
+    "Schedula", "Scritto", "Sebbene", "Segue", "Sempre", "Senza", "Serve", "She",
+    "Si", "Since", "Sites", "Solo", "Sopra", "Sotto", "Spiega", "Subagents",
+    "Sul", "Supporta", "Taglia", "Tale", "Tali", "That", "The", "Them",
+    "There", "These", "They", "This", "Those", "Though", "Through", "Toward",
+    "Towards", "Trova", "Tuttavia", "Tutto", "Una", "Under", "Unless", "Uno",
+    "Until", "Upon", "Usa", "Useful", "Utile", "Valore", "Valuta", "Vede",
+    "Verso", "Vincola", "Virtualizza", "We", "Weights", "While", "Whilst", "Within",
+    "Without", "Worth", "Written", "You", "È",
+}
+PUNTO = re.compile(r"(?<![A-Za-zàèéìòù0-9])([a-zàèéìòù0-9][A-Za-zàèéìòù0-9'\-]*) ([A-ZÀÈÉÌÒÙ][A-Za-zàèéìòù]*)")
+
+
+def punto_mancante(testo):
+    """La prima coppia «parola minuscola + apertura di frase» senza punto in mezzo, se c'è."""
+    for coppia in PUNTO.finditer(testo):
+        destra = coppia.group(2)
+        if len(destra) > 1 and destra.isupper():
+            continue
+        if destra in APERTURE:
+            return coppia.group(0)[:60]
+    return ""
+
+
 def compatibili(tipo, programmi):
     """Programmi la cui documentazione ufficiale dice che supportano questo tipo di voce."""
     funzione = {"mcp": "mcp", "skill": "skill"}.get(tipo)
@@ -280,6 +329,11 @@ def controlla(ai, programmi, categorie, app_curate):
         tutto = " ".join(testi.get(liv, {}).get(ling, "") for liv in ("beginner", "intermediate", "expert") for ling in ("it", "en")).lower()
         if any(stampo in tutto for stampo in STAMPO_INSTALLABILE):
             no("E_KIND_TESTO", f"{etichetta}: testo stampo che descrive la voce come strumento installabile a parte")
+        for livello in ("beginner", "intermediate", "expert"):
+            for lingua in ("it", "en"):
+                mancante = punto_mancante(testi.get(livello, {}).get(lingua, ""))
+                if mancante:
+                    no("E_PUNTO", f"{etichetta}: {livello}/{lingua} senza punto prima di «{mancante}»")
         attesi = compatibili(voce["kind"], programmi)
         if voce.get("compatible") != attesi:
             no("E_PROGRAMMA", f"{etichetta}: i programmi non sono quelli della documentazione ufficiale per «{voce['kind']}»")

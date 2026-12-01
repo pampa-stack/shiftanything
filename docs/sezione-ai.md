@@ -34,8 +34,9 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
   uguali in Python e in Rust, rifiutano: beginner nella forma «nome: categoria» (`E_BEGINNER_STAMPO`), parole italiane
   senza l'accento dovuto (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), la frase stampo che
   descrive ogni voce come strumento installabile a parte (`E_KIND_TESTO`), qualunque frase ripetuta su più di 3 voci
-  (`E_FRASE_DOPPIA`) e qualunque ossatura di frase (senza nome della voce e senza parole-dato: licenze, numeri) uguale
-  su più di 3 voci (`E_OSSATURA`). Un controllo automatico rifiuta anche un testo che ripete 8 parole di fila di
+  (`E_FRASE_DOPPIA`), qualunque ossatura di frase (senza nome della voce e senza parole-dato: licenze, numeri) uguale
+  su più di 3 voci (`E_OSSATURA`) e due frasi incollate senza punto (minuscola/cifra + parola che apre frase, `E_PUNTO`).
+  Un controllo automatico rifiuta anche un testo che ripete 8 parole di fila di
   descrizione, nome o argomenti (non prova ciò che un modello ricorda: è un limite dichiarato).
 - **Licenze**: GPL, LGPL e AGPL hanno il badge «Copyleft» e sono elencate dal rapporto di `costruisci` (35 voci il 30 nov 2026).
   Licenza assente o non standard: «Nessuna licenza dichiarata», mai «libera» (61 voci).

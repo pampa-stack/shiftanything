@@ -1,7 +1,7 @@
 """Le sezioni App · AI · Explain · Creator | Prompticraft nelle pagine Tauri (#115), con i componenti che ci sono (`specs/sezioni-nuove/DESIGN.md`).
 
 Doop disegna le schede (anche quelle AI: `ai_scheda.py` e `ai_pagine.py`); qui si aggiunge solo ciò che serve a separare le sezioni:
-- la barra delle sezioni (`nav`), con App accesa e AI, Explain, Creator e Prompticraft spente con «In arrivo» (0.23: la sezione AI non era nella 0.22 e Pampa non l'ha ancora approvata su Doop);
+- la barra delle sezioni (`nav`), con App ed Explain accese e AI, Creator e Prompticraft spente con «In arrivo» (0.23: la sezione AI non era nella 0.22 e Pampa non l'ha ancora approvata su Doop; Explain è pronta con il pannello della #213, quindi la sua voce apre la sezione e `aria-current` la segue: #226);
 - `data-sections` su ogni opzione dei filtri e su ogni voce della barra laterale, `data-only-section` sugli elementi che esistono in una
   sezione sola (schede Le mie app, SH*FTER, Trova app e Kit nella sezione App; Installati, Starter kit e Classifica spente, il selettore
   delle spiegazioni, il segmento per tipo e i filtri per stelle, livello e programma nella sezione AI);
@@ -29,11 +29,12 @@ PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 
 # (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
 # AI resta spenta finché Pampa non accende l'installazione con un clic (#211): il motore e la finestra «dove installare»
-# ci sono, la voce nella barra la accende lui quando funziona.
+# ci sono, la voce nella barra la accende lui quando funziona. Explain è accesa: il pannello della #213 è pronto e la
+# voce apre la sezione, così `aria-current` segue la sezione aperta (#226).
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
     ("ai", {"it": "AI", "en": "AI"}, False),
-    ("explain", {"it": "Explain", "en": "Explain"}, False),
+    ("explain", {"it": "Explain", "en": "Explain"}, True),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
     ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, False),
 )
@@ -77,6 +78,7 @@ TESTI = {
     "ordina_nome": {"it": "Nome", "en": "Name"},
     "annuncio_app": {"it": "Sezione App", "en": "Apps section"},
     "annuncio_ai": {"it": "Sezione AI", "en": "AI section"},
+    "annuncio_explain": {"it": "Sezione Explain", "en": "Explain section"},
     "annuncio_principiante": {"it": "Spiegazioni per principianti", "en": "Beginner explanations"},
     "annuncio_esperto": {"it": "Spiegazioni da esperti", "en": "Expert explanations"},
 }
@@ -407,7 +409,8 @@ def apply(pagina, lingua, app, ai, programmi):
     )
     # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
     annunci = " ".join(
-        f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"' for chiave in ("app", "ai", "principiante", "esperto")
+        f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
+        for chiave in ("app", "ai", "explain", "principiante", "esperto")
     )
     pagina = pagina.replace(
         '<div class="body">',
@@ -542,6 +545,9 @@ SEZIONE_JS = f"""  {MARCA_JS}
   const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
   const explainButtons = [...document.querySelectorAll('[data-explain]')];
   const announcer = document.querySelector('[data-section-status]');
+  const bodyEl = document.querySelector('.app > .body');
+  const toolbarEl = document.querySelector('.app > .bar');
+  const explainPanel = document.querySelector('[data-explain-panel]');
   let section = 'app';
   let kind = 'all';
   let explain = 'beginner';
@@ -565,6 +571,8 @@ SEZIONE_JS = f"""  {MARCA_JS}
       labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     }},
   }};
+  // Explain reuses the App catalog words: its view hides the catalog, so the words stay untouched (#226).
+  sectionText.explain = sectionText.app;
   function announce(text) {{
     if (announcer && text) announcer.textContent = text;
   }}
@@ -611,28 +619,36 @@ SEZIONE_JS = f"""  {MARCA_JS}
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;
+    // A single `aria-current` follows the open section (#226): the Explain view shows the common
+    // explain panel (there is no separate Explain copy of the bar) and hides the catalog body.
+    const showingExplain = section === 'explain';
+    if (explainPanel) explainPanel.hidden = !showingExplain;
+    if (bodyEl) bodyEl.hidden = showingExplain;
+    if (toolbarEl) toolbarEl.hidden = showingExplain;
     favoritesOnly = false;
     installOnly = false;
     search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
     level = initialLevel;
     kind = 'all';
     filterOptions();
-    for (const tab of sectionTabs) {{
+    for (const tab of [...sectionTabs, ...soonTabs]) {{
       if (tab.dataset.sectionTab === section) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     }}
     for (const element of document.querySelectorAll('[data-only-section]')) element.hidden = element.dataset.onlySection !== section;
-    catalogTitle = words.title;
-    search.placeholder = words.placeholder;
-    search.setAttribute('aria-label', words.placeholder);
-    emptyFilters = words.empty;
-    empty.dataset.emptyFavorites = words.emptyFavorites;
-    count.nextSibling.textContent = words.unit;
-    headerLabels.forEach((label, position) => {{ label.textContent = words.labels[position]; }});
-    if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    if (!showingExplain) {{
+      catalogTitle = words.title;
+      search.placeholder = words.placeholder;
+      search.setAttribute('aria-label', words.placeholder);
+      emptyFilters = words.empty;
+      empty.dataset.emptyFavorites = words.emptyFavorites;
+      count.nextSibling.textContent = words.unit;
+      headerLabels.forEach((label, position) => {{ label.textContent = words.labels[position]; }});
+      if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    }}
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    announce(announcer?.dataset[section === 'ai' ? 'textAi' : 'textApp']);
+    announce(announcer?.dataset[section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : 'textApp']);
     catalog.scrollTop = 0;
     render({{ reorder: true }});
   }}

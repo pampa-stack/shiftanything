@@ -107,9 +107,8 @@ fn roots_for(isolated: bool, root: &Path, project: Option<PathBuf>) -> Result<Ai
 /// move the write somewhere else after the check.
 fn validate_project(project: Option<&str>) -> Result<Option<PathBuf>, String> {
     let Some(text) = project else { return Ok(None) };
-    let _ = text;
     let home = AiRoots::system(None).and_then(|r| r.home.canonicalize().ok()).ok_or("this computer has no home directory")?;
-    validate_project_in(project, &home).map(Some)
+    validate_project_in(Some(text), &home).map(Some)
 }
 
 /// [`validate_project`] against a given home, so tests never touch the real one.

@@ -315,6 +315,8 @@ fn remove_toml_table(text: &str, name: &str) -> String {
     let quoted_prefix = format!("[mcp_servers.\"{name}\".");
     let dotted = format!("mcp_servers.{name}.");
     let dotted_quoted = format!("mcp_servers.\"{name}\".");
+    let bare = format!("{name}.");
+    let bare_quoted = format!("\"{name}\".");
     let inline = format!("{name} = {{");
     let inline_quoted = format!("\"{name}\" = {{");
     let mut in_servers = false;
@@ -333,8 +335,11 @@ fn remove_toml_table(text: &str, name: &str) -> String {
         // table (e.g. `[profiles.x]`) and are kept.
         let dotted_key =
             (in_servers || !trimmed.starts_with('[') && current_is_root) && (trimmed.starts_with(&dotted) || trimmed.starts_with(&dotted_quoted));
+        // Bare keys (`<name>.command = …`) are this server only inside `[mcp_servers]`:
+        // at the top level they would be a different table (`[<name>]`), so they stay.
+        let bare_key = in_servers && (trimmed.starts_with(&bare) || trimmed.starts_with(&bare_quoted));
         let inline_entry = in_servers && (trimmed.starts_with(&inline) || trimmed.starts_with(&inline_quoted));
-        if !skipping && !dotted_key && !inline_entry {
+        if !skipping && !dotted_key && !bare_key && !inline_entry {
             out.push_str(line);
             out.push('\n');
         }
@@ -463,15 +468,29 @@ pub fn remove_skill(skills_dir: &Path, name: &str, entry_id: &str) -> Result<Det
     }
 }
 
+/// Whether `repo` is exactly `https://github.com/<owner>/<repo>`: two non-empty path
+/// segments, an optional trailing slash and an optional `.git` suffix. Anything longer
+/// (`/tree/…`), shorter (a bare owner), another host or scheme is refused.
+fn valid_github_repo(repo: &str) -> bool {
+    let Some(path) = repo.strip_prefix("https://github.com/") else { return false };
+    if path.contains(['?', '#']) || path.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let path = path.trim_end_matches('/');
+    let path = path.strip_suffix(".git").unwrap_or(path);
+    let mut parts = path.split('/');
+    let valid = |part: &str| !part.is_empty() && part != "." && part != "..";
+    matches!((parts.next(), parts.next(), parts.next()), (Some(owner), Some(name), None) if valid(owner) && valid(name))
+}
+
 /// Clone `repo` into `dest` (which must not exist yet, or be ours after an interrupted try)
 /// and mark it. Removal is [`remove_clone`].
 pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String> {
-    // Only https://github.com/ may be cloned. Local paths exist only in test builds,
-    // for offline fixtures; a shipped build refuses every other form, `host:path` too.
+    // Only https://github.com/<owner>/<repo> may be cloned. Local paths exist only in
+    // test builds, for offline fixtures; a shipped build refuses every other form.
     let local_fixture = cfg!(test) && !repo.contains("://") && !repo.starts_with("git@");
-    let github = repo.strip_prefix("https://").and_then(|rest| rest.split('/').next()).is_some_and(|host| host == "github.com");
-    if !github && !local_fixture {
-        return Err(format!("only https://github.com repositories can be cloned, not {repo}"));
+    if !valid_github_repo(repo) && !local_fixture {
+        return Err(format!("only https://github.com/<owner>/<repo> repositories can be cloned, not {repo}"));
     }
     if dest.exists() && marker_entry(dest).as_deref() != Some(entry_id) {
         return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));

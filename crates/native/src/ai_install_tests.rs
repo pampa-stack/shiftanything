@@ -46,10 +46,11 @@ fn existing_content_and_comments_survive_and_undo_restores() {
     assert_eq!(root["mcpServers"]["mine"]["command"], "x");
     assert_eq!(root["other"], 1);
     assert!(backup_dir(&r).read_dir().unwrap().next().is_some());
-    // No backup file ever lands next to the configuration itself.
+    // No backup file ever lands next to the configuration itself. Backups are named
+    // `<hash>-<name>-<n>.bak`, so any `.bak` sibling is a leak, whatever precedes it.
     let siblings: Vec<String> =
         std::fs::read_dir(path.parent().unwrap()).unwrap().flatten().filter_map(|e| e.file_name().into_string().ok()).collect();
-    assert!(!siblings.iter().any(|n| n.contains(".bak-211")), "{siblings:?}");
+    assert!(!siblings.iter().any(|n| n.ends_with(".bak")), "{siblings:?}");
     undo(&r, &path, "markitdown").unwrap();
     let root: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
     assert!(root["mcpServers"].get("markitdown").is_none());
@@ -231,7 +232,13 @@ fn two_installs_on_one_file_undo_in_reverse_and_only_once_each() {
     assert!(undo(&r, &path, "markitdown").is_err());
     // Backups live in the launcher's folder, never next to the configuration.
     assert!(backup_dir(&r).starts_with(&r.config_dir));
-    assert!(!dir.path().join("home").join(".claude.json.bak-211").exists());
+    let stray: Vec<String> = std::fs::read_dir(dir.path().join("home"))
+        .unwrap()
+        .flatten()
+        .filter_map(|e| e.file_name().into_string().ok())
+        .filter(|n| n.ends_with(".bak"))
+        .collect();
+    assert!(stray.is_empty(), "{stray:?}");
 }
 
 #[test]
@@ -265,6 +272,28 @@ fn toml_removal_handles_quoted_dotted_and_inline_forms() {
     }
 }
 
+#[test]
+fn toml_removal_handles_bare_keys_inside_mcp_servers() {
+    for text in [
+        "[mcp_servers]\nmarkitdown.command = \"uvx\"\nmarkitdown.args = [\"markitdown-mcp\"]\n",
+        "[mcp_servers]\n\"markitdown\".command = \"uvx\"\n\"markitdown\".args = [\"markitdown-mcp\"]\n",
+    ] {
+        let dir = tempfile::tempdir().unwrap();
+        let r = roots(dir.path());
+        let path = r.config_path(AiTool::Codex, InstallScope::Global).unwrap();
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(&path, text).unwrap();
+        assert_eq!(mcp_state(&r, AiTool::Codex, InstallScope::Global, &spec()).unwrap(), Detection::Installed, "{text}");
+        remove_mcp(&r, AiTool::Codex, InstallScope::Global, &spec()).unwrap();
+        assert_eq!(mcp_state(&r, AiTool::Codex, InstallScope::Global, &spec()).unwrap(), Detection::NotInstalled, "{text}");
+        assert!(!std::fs::read_to_string(&path).unwrap().contains("markitdown"), "{text}");
+    }
+    // Bare keys under any other table are not this server and are kept.
+    let kept = "[profiles.x]\nmarkitdown.command = \"uvx\"\n";
+    let out = remove_toml_table(kept, "markitdown");
+    assert!(out.contains("markitdown.command"), "{out}");
+}
+
 #[cfg(unix)]
 #[test]
 fn a_symlinked_config_keeps_its_link_and_writes_the_target() {
@@ -294,6 +323,38 @@ fn clone_repo_refuses_scp_like_and_other_hosts() {
     let dest = dir.path().join("x");
     assert!(clone_repo("github.com:x/y", &dest, "ai-x--y").is_err());
     assert!(clone_repo("https://github.com.evil.example/x/y", &dest, "ai-x--y").is_err());
+}
+
+#[test]
+fn clone_repo_accepts_only_owner_slash_repo() {
+    let dir = tempfile::tempdir().unwrap();
+    // Every destination already carries this entry's marker, so a passed validation
+    // is enough for `Ok` and no test ever reaches the network: a form the old code
+    // accepted (any `https://github.com/…` path) returns `Ok` here, the fix rejects it.
+    let marked = |tag: &str| {
+        let dest = dir.path().join(tag);
+        std::fs::create_dir_all(&dest).unwrap();
+        std::fs::write(dest.join(MARKER_FILE), serde_json::json!({"entry": "ai-x--y", "repo": tag}).to_string()).unwrap();
+        dest
+    };
+    for (i, repo) in ["https://github.com/x/y", "https://github.com/x/y/", "https://github.com/x/y.git"].iter().enumerate() {
+        assert!(clone_repo(repo, &marked(&format!("ok-{i}")), "ai-x--y").is_ok(), "{repo}");
+    }
+    for (i, repo) in [
+        "https://github.com/x",
+        "https://github.com/x/",
+        "https://github.com/",
+        "https://github.com",
+        "https://github.com/x/y/tree/main",
+        "https://github.com/x/y/blob/main/README.md",
+        "http://github.com/x/y",
+        "https://gitlab.com/x/y",
+    ]
+    .iter()
+    .enumerate()
+    {
+        assert!(clone_repo(repo, &marked(&format!("no-{i}")), "ai-x--y").is_err(), "{repo}");
+    }
 }
 
 #[cfg(unix)]

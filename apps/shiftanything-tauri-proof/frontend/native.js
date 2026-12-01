@@ -353,7 +353,7 @@
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.install_checks_pending]);
+      snapshot.pending, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;
@@ -367,8 +367,9 @@
     }
     const inventory = new Map(snapshot.inventory.apps.map(app => [app.id,app]));
     const verified = new Set(snapshot.verified_installs);
+    const offered = new Set(snapshot.offered_installs ?? snapshot.verified_installs);
     const installableIds = snapshot.inventory.apps.filter(app => {
-      const action = primaryAction(snapshot, app.id, app, verified.has(app.id));
+      const action = primaryAction(snapshot, app.id, app, offered.has(app.id));
       return action.enabled && action.operation === 'install';
     }).map(app => app.id);
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
@@ -406,7 +407,7 @@
       const operation = button.dataset.nativeOperation;
       if (!operation) {
         const proven = verified.has(button.dataset.nativeApp);
-        const action = primaryAction(snapshot, button.dataset.nativeApp, app, proven);
+        const action = primaryAction(snapshot, button.dataset.nativeApp, app, offered.has(button.dataset.nativeApp));
         if (button.textContent !== action.label) button.textContent = action.label;
         button.disabled = !(action.enabled || action.target);
         button.title = progressLabel(snapshot.progress[app?.id]) || action.reason || action.label;

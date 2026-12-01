@@ -470,24 +470,37 @@ fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kin
 }
 
 /// The best asset of `release` for `platform`, trying `kinds` in order and, within a kind, the
-/// platform's tokens in order (native before emulated).
+/// platform's tokens in order (native before emulated). Only for an app whose recipe is verified
+/// on `platform`, or whose exact package passed the automatic check of this run (#208).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, false)
+    pick_asset_with(release, stems, platform, kinds, &crate::auto_check::active())
+}
+
+/// [`pick_asset`] against the automatic checks in `auto`, for a caller that keeps its own.
+pub fn pick_asset_with<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+    auto: &crate::auto_check::AutoChecked,
+) -> Option<(&'a Asset, PackageKind)> {
+    pick_asset_inner(release, stems, platform, kinds, false, auto)
 }
 
 /// [`pick_asset`] for a copy that is already installed (#204): for one of the 15 official
 /// Craft apps the offer gate ([`recipe_platform_verified`]) does not apply, so an installed app
 /// keeps its updates on a system where it is no longer offered to new installs. For every other
-/// app the gate applies as usual, installed or not. The package rules always apply: only a
-/// package that matches the platform's tokens (for example a universal macOS build on Intel) is
-/// picked, and nothing is picked where no compatible package exists.
+/// app the gate applies as usual, installed or not — proven here, or the exact package of the
+/// automatic check (#208). The package rules always apply: only a package that matches the
+/// platform's tokens (for example a universal macOS build on Intel) is picked, and nothing is
+/// picked where no compatible package exists.
 pub fn pick_asset_for_update<'a>(
     release: &'a Release,
     stems: &[&str],
     platform: Platform,
     kinds: &[PackageKind],
 ) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems))
+    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &crate::auto_check::active())
 }
 
 fn pick_asset_inner<'a>(
@@ -496,7 +509,19 @@ fn pick_asset_inner<'a>(
     platform: Platform,
     kinds: &[PackageKind],
     for_update: bool,
+    auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
+    if for_update || recipe_platform_verified(stems, platform) {
+        return select_asset(release, stems, platform, kinds);
+    }
+    // Not proven here: only the very package the signed automatic check passed on (#208).
+    select_asset(release, stems, platform, kinds).filter(|(asset, kind)| crate::auto_check::passed(auto, stems, platform, release, asset, *kind))
+}
+
+/// The package the launcher would take for `app` on `platform`, by its recipes alone, without
+/// asking whether the app was proven there. What the automatic check runs (#208): a candidate is
+/// not an installable release until `pick_asset` admits it.
+pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
     use crate::curated::{
         ACTIVITYWATCH, AUDACITY, CRYPTOMATOR, DRAWIO, ENTE_AUTH, HANDBRAKE, IINA, JOPLIN, KEEPASSXC, KOPIA, LOCALSEND, MEETILY, NEOVIDE, OBS_STUDIO,
         PINTA, RIZZO_PII, SHOTCUT, STATS, TERMIX, TRANSMISSION, WHISPERING, ZED,
@@ -504,9 +529,6 @@ fn pick_asset_inner<'a>(
 
     use crate::curated::NEXTCLOUD_DESKTOP;
 
-    if !for_update && !recipe_platform_verified(stems, platform) {
-        return None;
-    }
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
         return picked;
     }
@@ -1515,6 +1537,41 @@ mod tests {
         assert!(!official_craft_suite(&["ruffle"]));
         assert!(pick_asset(&tarball, &["ruffle"], intel, &[PackageKind::TarGz]).is_none());
         assert!(pick_asset_for_update(&tarball, &["ruffle"], intel, &[PackageKind::TarGz]).is_none(), "no update bypass outside the 15");
+    }
+
+    /// #208 end to end at the gate: an app proven nowhere (Ksnip keeps only its reviewed
+    /// Windows route) installs on Linux x64 only the exact package its automatic-check
+    /// entry names — tag, file and hash — and nothing without the entry.
+    #[test]
+    fn an_unproven_app_installs_only_its_checked_package() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let sha = "a".repeat(64);
+        let release = Release {
+            version: crate::version::parse("2.0"),
+            tag: "v2.0".to_string(),
+            assets: vec![Asset { name: "ksnip-2.0-linux-x86_64.AppImage".into(), size: 1, url: "https://x/ksnip".into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let stems = [crate::curated::KSNIP.id];
+        assert!(pick_asset_with(&release, &stems, linux, &[PackageKind::AppImage], &AutoChecked::new()).is_none(), "no check, no install");
+        let entry = AutoCheck {
+            date: "2026-12-01".into(),
+            tag: "v2.0".into(),
+            asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
+            kind: PackageKind::AppImage,
+            sha256: sha.clone(),
+            source: Source::Digest,
+            sample: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);
+        let (asset, kind) = pick_asset_with(&release, &stems, linux, &[PackageKind::AppImage], &auto).expect("the checked package installs");
+        assert_eq!((asset.name.as_str(), kind), ("ksnip-2.0-linux-x86_64.AppImage", PackageKind::AppImage));
+        let other_hash = Release { assets: vec![Asset { sha256: Some("b".repeat(64)), ..release.assets[0].clone() }], ..release.clone() };
+        assert!(pick_asset_with(&other_hash, &stems, linux, &[PackageKind::AppImage], &auto).is_none(), "another hash is never taken");
     }
 
     #[test]

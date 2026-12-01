@@ -5269,6 +5269,43 @@ mod tests {
         dest
     }
 
+    /// #208 end to end in the native backend: an app proven nowhere installs only
+    /// after the run's automatic checks name its exact package (tag, file, hash).
+    #[test]
+    fn an_unproven_app_plans_only_its_checked_package() {
+        use std::collections::BTreeMap;
+
+        use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+        use artcraft_launcher_core::release::{Asset, Release};
+
+        let app = CraftApp::by_id("ksnip").expect("Ksnip is in the catalog");
+        let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+        let sha = "a".repeat(64);
+        let release = Release {
+            version: artcraft_launcher_core::version::parse("2.0"),
+            tag: "v2.0".to_string(),
+            assets: vec![Asset { name: "ksnip-2.0-linux-x86_64.AppImage".into(), size: 1, url: "https://x/ksnip".into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let options = BackendOptions { kinds: vec![PackageKind::AppImage], ..Default::default() };
+        assert!(planned_asset(app, &release, platform, &options, None, None).is_none(), "proven nowhere and no check: no plan");
+        let entry = AutoCheck {
+            date: "2026-12-01".into(),
+            tag: "v2.0".into(),
+            asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
+            kind: PackageKind::AppImage,
+            sha256: sha,
+            source: Source::Digest,
+            sample: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);
+        artcraft_launcher_core::auto_check::reset_for_test(auto);
+        let (asset, kind) = planned_asset(app, &release, platform, &options, None, None).expect("the checked package plans");
+        artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
+        assert_eq!((asset.name.as_str(), kind), ("ksnip-2.0-linux-x86_64.AppImage", PackageKind::AppImage));
+    }
+
     #[cfg(windows)]
     #[test]
     fn windows_preference_selects_portable_and_existing_installs_keep_their_format() {
@@ -5570,36 +5607,47 @@ mod tests {
         assert_eq!(told_of(app.id, backend.poll()), ["detected"], "removed: no answer");
     }
 
+    /// Two published releases, newest first: the checked release plus the older ones the
+    /// stand-in (#105) may fall back to.
+    struct TwoReleases(Vec<Release>);
+    impl ReleaseSource for TwoReleases {
+        fn latest(&self, _query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
+            crate::source::Answer { latest: LatestRelease::Found(self.0[0].clone()), source: Source::GitHubApi }
+        }
+        fn versions(&self, _query: &ReleaseQuery) -> Result<Vec<Release>, String> {
+            Ok(self.0.clone())
+        }
+        fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
+            None
+        }
+        fn rate_limited_until(&self) -> Option<i64> {
+            None
+        }
+        fn save(&self) {}
+    }
+
     /// #204: an installed copy of the 15 keeps the latest release when it still has a package
     /// for it here, instead of falling back to the stand-in (#105) of an older release.
     #[test]
     fn an_installed_suite_copy_keeps_a_latest_release_it_can_still_install() {
-        struct TwoReleases(Vec<Release>);
-        impl ReleaseSource for TwoReleases {
-            fn latest(&self, _query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
-                crate::source::Answer { latest: LatestRelease::Found(self.0[0].clone()), source: Source::GitHubApi }
-            }
-            fn versions(&self, _query: &ReleaseQuery) -> Result<Vec<Release>, String> {
-                Ok(self.0.clone())
-            }
-            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
-                None
-            }
-            fn rate_limited_until(&self) -> Option<i64> {
-                None
-            }
-            fn save(&self) {}
-        }
         let app = CraftApp::by_id("photocraft").unwrap();
         let platform = Platform { os: Os::MacOs, arch: Arch::X64 };
         let dir = tempfile::tempdir().unwrap();
         let backend = backend_for(app, dir.path(), platform, None);
         let of = |tag: &str| {
-            let receipt = artcraft_launcher_core::mac_receipts::RECEIPTS.iter().find(|r| r.tag == tag).expect("a PhotoCraft receipt");
+            // By repo and tag (#234): another Craft app shipping a `v0.23.x` would make a
+            // tag-only search return its file.
+            let (name, size, sha256) =
+                artcraft_launcher_core::mac_receipts::for_release("storytold/photocraft", tag).next().expect("a PhotoCraft receipt");
             Release {
                 version: artcraft_launcher_core::version::parse(tag.trim_start_matches('v')),
                 tag: tag.to_string(),
-                assets: vec![artcraft_launcher_core::mac_receipts::asset_of(receipt)],
+                assets: vec![Asset {
+                    name: name.into(),
+                    size,
+                    url: format!("{}{tag}/{name}", artcraft_launcher_core::release::download_prefix("storytold/photocraft")),
+                    sha256: Some(sha256.into()),
+                }],
                 ..Release::default()
             }
         };
@@ -5612,6 +5660,49 @@ mod tests {
         let source = TwoReleases(vec![of("v0.23.1"), of("v0.23.0")]);
         let out = with_package_here(app, LatestRelease::Found(of("v0.23.1")), Some(platform), None, &source, &backend.shared, false, true);
         assert!(matches!(&out, LatestRelease::Found(r) if r.tag == "v0.23.1"), "the installed copy keeps the latest it can install: {out:?}");
+    }
+
+    /// #234: an installed copy of the 15 keeps the latest release on FreeBSD too, where the
+    /// tarball is the package: with the offer gate (`has_package_for`) the latest would be
+    /// refused and the stand-in would hand back the older release still one version behind.
+    #[test]
+    fn an_installed_suite_copy_keeps_a_latest_release_it_can_still_install_on_freebsd() {
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let platform = Platform { os: Os::FreeBsd, arch: Arch::X64 };
+        let dir = tempfile::tempdir().unwrap();
+        let backend = backend_for(app, dir.path(), platform, None);
+        let of = |tag: &str| {
+            let version = tag.trim_start_matches('v');
+            Release {
+                version: artcraft_launcher_core::version::parse(version),
+                tag: tag.to_string(),
+                assets: vec![Asset {
+                    name: format!("photocraft-{version}-freebsd-x86_64.tar.gz"),
+                    size: 1,
+                    url: format!("https://example.invalid/photocraft-{version}-freebsd-x86_64.tar.gz"),
+                    sha256: None,
+                }],
+                ..Release::default()
+            }
+        };
+        backend.shared.installed.lock().unwrap().insert(app.id.to_string(), copy_of("0.23.0", InstallSource::Launcher, "/usr/local/photocraft"));
+        let source = TwoReleases(vec![of("v0.23.1"), of("v0.23.0")]);
+        let out = with_package_here(app, LatestRelease::Found(of("v0.23.1")), Some(platform), None, &source, &backend.shared, false, true);
+        assert!(matches!(&out, LatestRelease::Found(r) if r.tag == "v0.23.1"), "the installed copy keeps the latest it can install: {out:?}");
+    }
+
+    /// #234: a receipt lookup names the repo, not just the tag. `for_release` filters by
+    /// both: `v0.19.1` shipped for DeckCraft and WordCraft, so searching by tag alone returns
+    /// whichever comes first in `RECEIPTS` instead of the app's own file.
+    #[test]
+    fn a_receipt_lookup_names_the_repo_not_just_the_tag() {
+        use artcraft_launcher_core::mac_receipts::{RECEIPTS, for_release};
+        let deck = for_release("storytold/deckcraft", "v0.19.1").next().expect("deckcraft's own receipt");
+        let word = for_release("storytold/wordcraft", "v0.19.1").next().expect("wordcraft's own receipt");
+        assert_ne!(deck.0, word.0, "the same tag ships a different file per repo");
+        assert!(deck.0.starts_with("deckcraft-") && word.0.starts_with("wordcraft-"), "each repo resolves to its own file");
+        let by_tag_only = RECEIPTS.iter().find(|r| r.tag == "v0.19.1").expect("a v0.19.1 receipt");
+        assert_ne!(by_tag_only.name, word.0, "a tag-only search hands back another app's file");
     }
 
     /// #204: PhotoCraft is no longer offered on Mac Intel, but a copy already installed there

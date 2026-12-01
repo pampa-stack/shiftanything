@@ -955,14 +955,30 @@ fn a_linux_version_row_sizes_only_a_certain_package() {
     }
 }
 
-/// FreeBSD installs only the tarball, so its size is certain. On MailCraft, which is
-/// still offered there: PhotoCraft itself is no longer offered on FreeBSD (#204).
+/// FreeBSD installs only the tarball, so its size is certain. On the tests' example app,
+/// which the generic rule takes on every system (#172): it needs no written exception to be
+/// offered there, unlike MailCraft (#234). The manager lists installed copies, so the fixture
+/// installs 0.4.1 the way the launcher would (a tarball copy); no details page is needed, as
+/// the harness adds the example card straight to the manager.
 #[test]
 fn a_freebsd_version_row_sizes_the_tarball() {
     let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };
-    let r = release_with("mailcraft", "0.5.0", &[("freebsd-x86_64.tar.gz", 140)]);
-    let machine = Machine { platform: freebsd, more: vec![Event::Detected { app: "mailcraft".into(), installed: None }], ..Machine::default() };
-    let (h, _, _) = version_menu_for("mailcraft", machine, r.clone(), vec![r]);
+    let r = release_with("examplecraft", "0.5.0", &[("freebsd-x86_64.tar.gz", 140)]);
+    let installed = Event::Detected {
+        app: "examplecraft".into(),
+        installed: Some(Installed {
+            left_alone: None,
+            version: version::parse("0.4.1"),
+            source: InstallSource::Launcher,
+            location: "/usr/local/ExampleCraft".into(),
+            package: None,
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        }),
+    };
+    let machine = Machine { platform: freebsd, more: vec![installed], ..Machine::default() };
+    let (h, _, _) = version_menu_for("examplecraft", machine, r.clone(), vec![r]);
     let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
     assert!(facts.ends_with(", 2026 · 140 MB"), "{facts:?}");
 }

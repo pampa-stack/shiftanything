@@ -4,7 +4,7 @@ use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
     automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
-    platform::{pick_asset, recipe_platform_verified},
+    platform::pick_asset,
     protocol::{
         Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
     },

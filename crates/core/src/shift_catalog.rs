@@ -163,7 +163,7 @@ impl Catalog {
         let v2_day = parse_date(&edition.v2.date).map_err(|why| format!("invalid v2 edition date: {why:?}"))?;
         let mut catalog = Self { sequence: edition.v2.sequence, date: edition.v2.date, body_sha256: String::new(), ..v1 };
         if let Some(json) = auto_json {
-            catalog.auto_checked = read_auto_checked(json, v2_day)?;
+            catalog.auto_checked = read_auto_checked(json, v2_day);
         }
         Ok(catalog)
     }
@@ -192,10 +192,10 @@ impl Catalog {
     }
 }
 
-/// The automatic checks of a v2 file or of the built-in list, in the shape the app relies on.
-fn read_auto_checked(json: &str, file_day: Date) -> Result<crate::auto_check::AutoChecked, String> {
-    let auto: crate::auto_check::AutoChecked = serde_json::from_str(json).map_err(|e| format!("invalid automatic checks: {e}"))?;
-    check_auto_checked(auto, file_day).map_err(|why| format!("invalid automatic checks: {why:?}"))
+/// The automatic checks built into the app (#208): a malformed list loses only
+/// itself, never the proven apps built in with it.
+fn read_auto_checked(json: &str, file_day: Date) -> crate::auto_check::AutoChecked {
+    serde_json::from_str(json).map(|value| read_auto_entries(&value, file_day)).unwrap_or_default()
 }
 
 /// Which list this run uses, ready for the interface.
@@ -342,7 +342,7 @@ pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Bas
         cards: Vec<serde_json::Value>,
         card_count: Option<usize>,
         #[serde(default)]
-        auto_checked: crate::auto_check::AutoChecked,
+        auto_checked: serde_json::Value,
     }
     let document: Document = serde_json::from_slice(body).map_err(|_| Reject::Malformed)?;
     let body_sha256 = format!("{:x}", Sha256::digest(body));
@@ -364,44 +364,49 @@ pub fn verify_as(format: Format, file: &[u8], key: &VerifyingKey, baseline: &Bas
     if listed != document.counts {
         return Err(Reject::CountMismatch);
     }
-    // Automatic checks travel only in v2 (#208); a v1 file keeps them empty.
-    let auto_checked = if format == Format::V2 { check_auto_checked(document.auto_checked, day)? } else { Default::default() };
+    // Automatic checks travel only in v2 (#208); a v1 file keeps them empty. A bad entry is
+    // dropped on its own: a future format must never take the signed list (proven apps included).
+    let auto_checked = if format == Format::V2 { read_auto_entries(&document.auto_checked, day) } else { Default::default() };
     Ok(Catalog { sequence: document.sequence, date: document.date, verified, body_sha256, cards, auto_checked })
 }
 
-/// Caps and shape of the automatic checks (#208): known systems and ids, a format proven on that
-/// system, a release tag and a file name the launcher would accept, a lowercase hex hash, a real
-/// date no later than the file's own.
-fn check_auto_checked(auto: crate::auto_check::AutoChecked, file_day: Date) -> Result<crate::auto_check::AutoChecked, Reject> {
-    use crate::auto_check::{self as auto, proven_kinds};
+/// The automatic checks of a v2 value (#208), entry by entry: known systems and ids, a format
+/// proven on that system, a release tag and a file name the launcher would accept, a lowercase
+/// hex hash, a real date no later than the file's own. Anything else is dropped, never fatal.
+fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_check::AutoChecked {
+    use crate::auto_check::{self as auto, AutoCheck, proven_kinds};
 
-    if auto.len() > MAX_SYSTEMS {
-        return Err(Reject::TooManyEntries);
-    }
-    for (system, architectures) in &auto {
-        if architectures.len() > MAX_ARCHITECTURES || !name_ok(system) {
-            return Err(Reject::TooManyEntries);
-        }
-        for (architecture, entries) in architectures {
-            if entries.len() > MAX_IDS_PER_PLATFORM || !name_ok(architecture) {
-                return Err(Reject::TooManyEntries);
-            }
-            let Some(platform) = auto::platform_of(system, architecture) else { return Err(Reject::InvalidId) };
-            for (id, entry) in entries {
-                let well_formed = id_ok(id)
-                    && proven_kinds(platform).contains(&entry.kind)
+    let mut kept = auto::AutoChecked::new();
+    let Some(systems) = value.as_object() else { return kept };
+    for (system, architectures) in systems.iter().take(MAX_SYSTEMS) {
+        let Some(architectures) = architectures.as_object() else { continue };
+        for (architecture, entries) in architectures.iter().take(MAX_ARCHITECTURES) {
+            let Some(platform) = auto::platform_of(system, architecture) else { continue };
+            let Some(entries) = entries.as_object() else { continue };
+            let mut kept_entries: BTreeMap<String, AutoCheck> = BTreeMap::new();
+            for (id, raw) in entries {
+                if !id_ok(id) {
+                    continue;
+                }
+                let Ok(entry) = serde_json::from_value::<AutoCheck>(raw.clone()) else { continue };
+                let well_formed = proven_kinds(platform).contains(&entry.kind)
                     && crate::release::valid_tag(&entry.tag)
                     && crate::release::valid_file_name(&entry.asset)
                     && crate::release::is_hex64(&entry.sha256)
                     && entry.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
-                    && matches!(entry.source, auto::Source::Digest | auto::Source::Sums);
-                if !well_formed || parse_date(&entry.date).map_or(true, |checked| checked > file_day) {
-                    return Err(Reject::Malformed);
+                    && matches!(entry.source, auto::Source::Digest)
+                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day);
+                if well_formed {
+                    kept_entries.insert(id.clone(), entry);
                 }
+            }
+            let kept_entries: BTreeMap<_, _> = kept_entries.into_iter().take(MAX_IDS_PER_PLATFORM).collect();
+            if !kept_entries.is_empty() {
+                kept.entry(system.clone()).or_default().insert(architecture.clone(), kept_entries);
             }
         }
     }
-    Ok(auto)
+    kept
 }
 
 fn v2_checks(
@@ -643,10 +648,10 @@ mod tests {
         let catalog = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-11-30"))).unwrap();
         assert_eq!((catalog.sequence, catalog.date.as_str(), catalog.auto_checked.len()), (2026113001, "2026-11-30", 1));
         assert!(Catalog::bundled_v2(r#"{"linux":{"x64":["alpha"]}}"#, edition).unwrap().auto_checked.is_empty());
-        assert!(
-            Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-12-01"))).is_err(),
-            "a check dated after the edition"
-        );
+        let future = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-12-01"))).unwrap();
+        assert!(future.auto_checked.is_empty() && future.verified["linux"]["x64"].contains("alpha"), "a check dated after the edition is dropped, the list stands");
+        let broken = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{not json")).unwrap();
+        assert!(broken.auto_checked.is_empty() && broken.verified["linux"]["x64"].contains("alpha"), "a malformed list loses only itself");
         assert!(Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{}")).unwrap().auto_checked.is_empty());
     }
 
@@ -784,7 +789,7 @@ mod tests {
     }
 
     #[test]
-    fn automatic_checks_are_refused_unless_the_launcher_could_take_that_package() {
+    fn automatic_checks_drop_unknown_entries_and_keep_the_list() {
         let hash = "a".repeat(64);
         let file = |entry: serde_json::Value, system: &str, arch: &str| {
             let mut document: serde_json::Value = serde_json::from_str(&body_v2(2026120401, "2026-12-04", "[]", 0)).unwrap();
@@ -792,7 +797,7 @@ mod tests {
             v2(&signed(&document.to_string()), &none())
         };
         let good = serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": "alpha-1.0-linux-x86_64.AppImage", "kind": "AppImage", "sha256": hash, "source": "digest", "sample": false});
-        assert!(file(good.clone(), "linux", "x64").is_ok());
+        assert_eq!(file(good.clone(), "linux", "x64").unwrap().auto_checked["linux"]["x64"].len(), 1);
         for (field, value, why) in [
             ("kind", serde_json::json!("Deb"), "a format with no proven recipe there"),
             ("sha256", serde_json::json!("A".repeat(64)), "an uppercase hash"),
@@ -805,10 +810,12 @@ mod tests {
         ] {
             let mut entry = good.clone();
             entry[field] = value;
-            assert_eq!(file(entry, "linux", "x64"), Err(Reject::Malformed), "{why}");
+            let catalog = file(entry, "linux", "x64").unwrap();
+            assert!(catalog.auto_checked.is_empty(), "{why}: the entry is dropped");
+            assert!(catalog.verified["linux"]["x64"].contains("alpha"), "{why}: the proven list stands");
         }
-        assert_eq!(file(good.clone(), "linux", "arm64"), Err(Reject::Malformed), "no format is proven on Linux arm64");
-        assert_eq!(file(good, "android", "x64"), Err(Reject::InvalidId), "an unknown system");
+        assert!(file(good.clone(), "linux", "arm64").unwrap().auto_checked.is_empty(), "no format is proven on Linux arm64");
+        assert!(file(good, "android", "x64").unwrap().auto_checked.is_empty(), "an unknown system is dropped");
     }
 
     #[test]

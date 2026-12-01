@@ -52,7 +52,7 @@ PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"})}
 # Un formato che entra per la prima volta tra quelli provati va tutto nel campione, finché la sua
 # prima prova completa non c'è. Oggi nessuno: i due formati sopra hanno entrambi cicli provati.
 FIRST_TIME_KINDS = frozenset()
-SOURCES = frozenset({"digest", "sums"})
+SOURCES = frozenset({"digest"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "source", "sample"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 MAX_MANIFEST_BYTES = 1 << 20
@@ -198,14 +198,14 @@ def build(limit=None, only=None, today=None, reader=None, selector=None, fetcher
                 skipped.append((app_id, target, "il digest di GitHub e il manifesto dell'editore non coincidono"))
                 continue
             if digest is None:
-                # Solo il manifesto dell'editore: il pacchetto deve davvero coincidere.
-                if hasher(asset_url(release, pick["asset"])) != listed:
-                    skipped.append((app_id, target, "il pacchetto non coincide col suo SHA256SUMS (o troppo grande)"))
-                    continue
+                # Solo il manifesto dell'editore: il launcher all'installazione rilegge il digest
+                # dell'API, quindi un esito `sums` non verrebbe mai accettato. Niente esito.
+                skipped.append((app_id, target, "solo SHA256SUMS senza digest dell'API: il launcher non lo rileggerebbe"))
+                continue
             system, arch = target.split("/")
             auto.setdefault(system, {}).setdefault(arch, {})[app_id] = {
                 "date": today.isoformat(), "tag": pick["tag"], "asset": pick["asset"], "kind": pick["kind"],
-                "sha256": digest or listed, "source": "digest" if digest else "sums", "sample": in_sample(app_id),
+                "sha256": digest, "source": "digest", "sample": in_sample(app_id),
             }
     return auto, skipped, len(rows)
 

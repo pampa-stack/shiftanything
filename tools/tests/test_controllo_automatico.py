@@ -72,7 +72,9 @@ class Flusso(unittest.TestCase):
         self.assertEqual(entry, {"date": "2026-11-30", "tag": "v1.2.3", "asset": DIGEST["name"], "kind": "AppImage",
                                  "sha256": SHA, "source": "digest", "sample": tool.in_sample("alpha")})
 
-    def test_col_solo_sha256sums_si_confronta_il_pacchetto(self):
+    def test_col_solo_manifesto_niente_esito(self):
+        # Il launcher all'installazione rilegge il digest dell'API: un esito dal solo
+        # SHA256SUMS non verrebbe mai accettato (coerenza con `passed()`), quindi non nasce.
         candidates = [{"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]}]
         text = f"{SHA}  {PLAIN['name']}\n{OTHER}  other.tar.gz\n"
 
@@ -82,12 +84,9 @@ class Flusso(unittest.TestCase):
 
         auto, skipped, _, calls = self.run_build(candidates, {"x/beta": release("x/beta", "v1.0", PLAIN, MANIFEST)}, select,
                                                  {MANIFEST["browser_download_url"]: text}, {PLAIN["browser_download_url"]: SHA})
-        self.assertEqual(skipped, [])
-        self.assertEqual(calls["fetch"], [MANIFEST["browser_download_url"]])
-        self.assertEqual(calls["hash"], [PLAIN["browser_download_url"]])
-        self.assertEqual(len(calls["select"]), 2, "un secondo passaggio solo per chi non aveva il digest")
-        entry = auto["linux"]["x64"]["beta"]
-        self.assertEqual((entry["source"], entry["sha256"], entry["tag"]), ("sums", SHA, "v1.0"))
+        self.assertEqual(auto, {})
+        self.assertEqual([why for _, _, why in skipped], ["solo SHA256SUMS senza digest dell'API: il launcher non lo rileggerebbe"])
+        self.assertEqual(calls["hash"], [], "non si scarica il pacchetto per un esito che non verrebbe accettato")
 
     def test_un_pacchetto_che_non_coincide_o_un_hash_mancante_non_ha_esito(self):
         candidates = [{"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]}, {"id": "gamma", "repo": "x/gamma", "targets": ["linux/x64"]}]
@@ -105,8 +104,8 @@ class Flusso(unittest.TestCase):
         auto, skipped, _, calls = self.run_build(candidates, {"x/beta": release("x/beta", "v1.0", PLAIN, MANIFEST), "x/gamma": release("x/gamma", "v1.0", gamma)},
                                                  select, {MANIFEST["browser_download_url"]: text}, {PLAIN["browser_download_url"]: OTHER})
         self.assertEqual(auto, {})
-        self.assertEqual([why for _, _, why in skipped], ["il pacchetto non coincide col suo SHA256SUMS (o troppo grande)", "nessun hash pubblicato per il pacchetto"])
-        self.assertEqual(calls["hash"], [PLAIN["browser_download_url"]], "senza un hash pubblicato non si scarica")
+        self.assertEqual([why for _, _, why in skipped], ["solo SHA256SUMS senza digest dell'API: il launcher non lo rileggerebbe", "nessun hash pubblicato per il pacchetto"])
+        self.assertEqual(calls["hash"], [], "senza digest non si scarica niente")
 
     def test_digest_e_manifesto_che_non_coincidono_non_hanno_esito(self):
         candidates = [{"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]}]
@@ -269,7 +268,7 @@ class SchemaDato(unittest.TestCase):
                  "required": ["date", "tag", "asset", "kind", "sha256", "source", "sample"],
                  "properties": {"date": {"pattern": r"^\d{4}-\d{2}-\d{2}$"}, "tag": {"type": "string", "minLength": 1, "maxLength": 64},
                                 "asset": {"type": "string", "minLength": 1, "maxLength": 200}, "kind": {"enum": ["Dmg", "AppImage"]},
-                                "sha256": {"pattern": "^[0-9a-f]{64}$"}, "source": {"enum": ["digest", "sums"]}, "sample": {"type": "boolean"}}}
+                                "sha256": {"pattern": "^[0-9a-f]{64}$"}, "source": {"enum": ["digest"]}, "sample": {"type": "boolean"}}}
         schema = {"type": "object", "additionalProperties": False, "properties": {"macos": {"additionalProperties": False, "properties": {"arm64": {"type": "object", "additionalProperties": entry}}},
                                                                                    "linux": {"additionalProperties": False, "properties": {"x64": {"type": "object", "additionalProperties": entry}}}}}
         dato = {"linux": {"x64": {"alpha": {"date": "2026-11-30", "tag": "v1.2.3", "asset": "a.AppImage", "kind": "AppImage", "sha256": SHA, "source": "digest", "sample": False}}}}

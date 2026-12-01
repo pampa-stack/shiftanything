@@ -50,7 +50,8 @@ fn candidates() -> Result<String, String> {
             .filter(|platform| {
                 let Some((system, arch)) = auto_check::names(**platform) else { return false };
                 let proven = list[system][arch].as_array().is_some_and(|ids| stems.iter().any(|stem| ids.iter().any(|id| id == stem)));
-                let takes = auto_check::proven_kinds(**platform).iter().any(|kind| app.installs(*kind) && platform.download_kinds().contains(kind));
+                let takes = auto_check::proven_kinds(**platform).iter().any(|kind| app.installs(*kind) && platform.download_kinds().contains(kind))
+                    && (platform.os != artcraft_launcher_core::Os::Linux || curated::verified_linux_appimage(app, **platform));
                 !proven && takes && app.runs_on(platform.os)
             })
             .filter_map(|platform| target(*platform))

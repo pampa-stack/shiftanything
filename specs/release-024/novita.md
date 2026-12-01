@@ -1,3 +1,5 @@
+Versione di funzioni: 5 verifiche nuove invece di 20, eccezione decisa da Pampa il 1 dicembre 2026. Mac con chip Apple +0, Linux x64 +5, Windows x64 +0.
+
 ### Italiano
 
 - La sezione **AI** è disponibile. Una voce con installazione verificata si installa in un progetto con un clic. Installati, Starter kit e Classifica restano segnati «In arrivo».

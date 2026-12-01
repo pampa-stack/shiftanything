@@ -8,6 +8,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {closeChromeProfile} from './chrome_profile.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -29,7 +30,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 test('explain: catalogo, ricerca, livelli e ritorno del fuoco', {skip: !chrome && 'no Chromium'}, async () => {
   await new Promise(resolve => server.listen(0, resolve));
   const profile = join('/tmp', `explain-test-${process.pid}`);
-  const browser = spawn(chrome, ['--headless', '--disable-gpu', '--no-sandbox', `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
+  const browser = spawn(chrome, ['--headless', '--disable-gpu', '--no-sandbox', `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'], {detached: true, stdio: ['ignore', 'ignore', 'pipe']});
   let debugPort;
   await new Promise((resolve, reject) => {
     browser.stderr.on('data', chunk => { const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/); if (m) { debugPort = m[1]; resolve(); } });
@@ -86,7 +87,7 @@ test('explain: catalogo, ricerca, livelli e ritorno del fuoco', {skip: !chrome &
     assert.equal(search.pendingEmpty, true);
     ws.close();
   } finally {
-    browser.kill();
     server.close();
+    await closeChromeProfile(browser, profile);
   }
 });

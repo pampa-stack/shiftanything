@@ -1,0 +1,6 @@
+title=OpenDeck
+WM_CLASS(STRING) = "opendeck", "Opendeck"
+WM_NAME(STRING) = "OpenDeck"
+_NET_WM_PID(CARDINAL) = 11154
+  Width: 800
+  Height: 600

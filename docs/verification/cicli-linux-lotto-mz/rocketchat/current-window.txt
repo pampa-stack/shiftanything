@@ -1,0 +1,6 @@
+title=Rocket.Chat
+WM_CLASS(STRING) = "rocket-chat", "rocket-chat"
+WM_NAME(UTF8_STRING) = "Rocket.Chat"
+_NET_WM_PID(CARDINAL) = 24437
+  Width: 1000
+  Height: 600

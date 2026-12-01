@@ -1,0 +1,229 @@
+2026-11-30T19:41:33+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=17129562112
+DIGESTS launcher=sha256sum=github 0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+OFFICIAL v5.4.6 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.6/SoloMD_5.4.6_amd64.deb bytes=17418730 sha256=0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED solomd refuse-install 1042 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+OFFICIAL v5.4.6 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.6/SoloMD_5.4.6_amd64.deb bytes=17418730 sha256=0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+DETECTED before install: None None
+  alsa-topology-conf alsa-ucm-conf aspell aspell-en dictionaries-common
+  emacsen-common enchant-2 glib-networking glib-networking-common
+  glib-networking-services gstreamer1.0-gl gstreamer1.0-plugins-base
+  gstreamer1.0-plugins-good gstreamer1.0-x hunspell-en-us libaa1
+  libasound2-data libasound2t64 libaspell15 libasyncns0 libatomic1
+  libavc1394-0 libcaca0 libcdparanoia0 libdv4t64 libegl-mesa0 libegl1
+  libenchant-2-2 libflac12t64 libgles2 libgraphene-1.0-0 libgstreamer-gl1.0-0
+  libgstreamer-plugins-base1.0-0 libgstreamer-plugins-good1.0-0
+  libharfbuzz-icu0 libhunspell-1.7-0 libhyphen0 libiec61883-0
+  libjavascriptcoregtk-4.1-0 libmanette-0.2-0 libmp3lame0 libmpg123-0t64
+  libogg0 libopus0 liborc-0.4-0t64 libpipewire-0.3-0t64 libpipewire-0.3-common
+  libproxy1v5 libpulse0 libraw1394-11 libsecret-1-0 libsecret-common libshout3
+  libsndfile1 libsoup-3.0-0 libsoup-3.0-common libspa-0.2-modules libspeex1
+  libtag1v5 libtag1v5-vanilla libtheora0 libtwolame0 libv4l-0t64
+  libv4lconvert0t64 libvisual-0.4-0 libvorbis0a libvorbisenc2 libvpx9
+  libwavpack1 libwayland-server0 libwebkit2gtk-4.1-0
+  libwebrtc-audio-processing1 xdg-dbus-proxy xdg-desktop-portal
+  xdg-desktop-portal-gtk
+Suggested packages:
+  aspell-doc spellutils wordlist gvfs hunspell openoffice.org-hunspell
+  | openoffice.org-core alsa-utils libasound2-plugins libdv-bin oss-compat
+  libenchant-2-voikko libvisual-0.4-plugins opus-tools pipewire pulseaudio
+  libraw1394-doc speex gstreamer1.0-libav gstreamer1.0-plugins-bad
+  gstreamer1.0-alsa accountsservice evince xdg-desktop-portal-gnome
+  alsa-topology-conf alsa-ucm-conf aspell aspell-en dictionaries-common
+  emacsen-common enchant-2 glib-networking glib-networking-common
+  glib-networking-services gstreamer1.0-gl gstreamer1.0-plugins-base
+  gstreamer1.0-plugins-good gstreamer1.0-x hunspell-en-us libaa1
+  libasound2-data libasound2t64 libaspell15 libasyncns0 libatomic1
+  libavc1394-0 libcaca0 libcdparanoia0 libdv4t64 libegl-mesa0 libegl1
+  libenchant-2-2 libflac12t64 libgles2 libgraphene-1.0-0 libgstreamer-gl1.0-0
+  libgstreamer-plugins-base1.0-0 libgstreamer-plugins-good1.0-0
+  libharfbuzz-icu0 libhunspell-1.7-0 libhyphen0 libiec61883-0
+  libjavascriptcoregtk-4.1-0 libmanette-0.2-0 libmp3lame0 libmpg123-0t64
+  libogg0 libopus0 liborc-0.4-0t64 libpipewire-0.3-0t64 libpipewire-0.3-common
+  libproxy1v5 libpulse0 libraw1394-11 libsecret-1-0 libsecret-common libshout3
+  libsndfile1 libsoup-3.0-0 libsoup-3.0-common libspa-0.2-modules libspeex1
+  libtag1v5 libtag1v5-vanilla libtheora0 libtwolame0 libv4l-0t64
+  libv4lconvert0t64 libvisual-0.4-0 libvorbis0a libvorbisenc2 libvpx9
+  libwavpack1 libwayland-server0 libwebkit2gtk-4.1-0
+  libwebrtc-audio-processing1 solo-md xdg-dbus-proxy xdg-desktop-portal
+  xdg-desktop-portal-gtk
+0 upgraded, 76 newly installed, 0 to remove and 80 not upgraded.
+Running kernel seems to be up-to-date.
+No services need to be restarted.
+No containers need to be restarted.
+No user sessions are running outdated binaries.
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after install: Some(Version { major: 5, minor: 4, patch: 6 }) Deb "/usr/bin/SoloMD"
+DPKG solo-md 5.4.6 SoloMD_5.4.6_amd64.deb bytes=17418730 sha256=0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+PASS solomd install 36131 ms "SoloMD installed: 5.4.6"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github 0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+OFFICIAL v5.4.6 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.6/SoloMD_5.4.6_amd64.deb bytes=17418730 sha256=0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+DETECTED before open-old: Some("5.4.6") Some((Deb, "/usr/bin/SoloMD"))
+Ignoring invalid max threads value 4294967295 > max (100000).
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.115: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.115: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+(xdg-desktop-portal-gtk:4657): Gtk-WARNING **: 19:42:17.121: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.129: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.130: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.130: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.130: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.130: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:4661): Gtk-WARNING **: 19:42:17.135: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.136: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.136: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.136: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:4663): Gtk-WARNING **: 19:42:17.141: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.142: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.142: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.142: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+(xdg-desktop-portal-gtk:4665): Gtk-WARNING **: 19:42:17.147: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.148: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.148: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.148: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+(xdg-desktop-portal-gtk:4667): Gtk-WARNING **: 19:42:17.153: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.154: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.154: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.154: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+(xdg-desktop-portal-gtk:4670): Gtk-WARNING **: 19:42:17.160: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.160: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.160: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.160: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+(xdg-desktop-portal-gtk:4678): Gtk-WARNING **: 19:42:17.167: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.168: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.168: No skeleton to export
+(xdg-desktop-portal-gtk:4681): Gtk-WARNING **: 19:42:17.175: cannot open display: 
+(xdg-desktop-portal-gtk:4683): Gtk-WARNING **: 19:42:17.181: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.181: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.181: No skeleton to export
+[W][00531.042506] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][00531.042545] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.182: Failed connect to PipeWire: Couldn't create PipeWire context
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.182: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+(xdg-desktop-portal-gtk:4685): Gtk-WARNING **: 19:42:17.187: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.188: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.188: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.188: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+(xdg-desktop-portal-gtk:4687): Gtk-WARNING **: 19:42:17.193: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.193: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.193: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.193: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+(xdg-desktop-portal-gtk:4689): Gtk-WARNING **: 19:42:17.198: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.199: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:4634): xdg-desktop-portal-WARNING **: 19:42:17.199: No skeleton to export
+PASS solomd open-old 5059 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=172800 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Welcome.md — SoloMD
+(xfconfd:4597): xfconfd-WARNING **: 19:43:01.969: Name org.xfce.Xfconf lost on the message dbus, exiting.
+DIGESTS launcher=sha256sum=github f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+OFFICIAL v5.4.7 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.7/SoloMD_5.4.7_amd64.deb bytes=17447216 sha256=f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+DIGESTS launcher=sha256sum=github 0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+OFFICIAL v5.4.6 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.6/SoloMD_5.4.6_amd64.deb bytes=17418730 sha256=0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+DETECTED before refuse-update: Some("5.4.6") Some((Deb, "/usr/bin/SoloMD"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED solomd refuse-update 962 ms still Some("5.4.6"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+OFFICIAL v5.4.7 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.7/SoloMD_5.4.7_amd64.deb bytes=17447216 sha256=f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+DIGESTS launcher=sha256sum=github 0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+OFFICIAL v5.4.6 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.6/SoloMD_5.4.6_amd64.deb bytes=17418730 sha256=0dc95ae9cb00e84123e8a5b949b4382a0c7d06e0ecdabbad0f37788d0ce5d260
+DETECTED before update: Some("5.4.6") Some((Deb, "/usr/bin/SoloMD"))
+  solo-md
+1 upgraded, 0 newly installed, 0 to remove and 80 not upgraded.
+Running kernel seems to be up-to-date.
+No services need to be restarted.
+No containers need to be restarted.
+No user sessions are running outdated binaries.
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after update: Some(Version { major: 5, minor: 4, patch: 7 }) Deb "/usr/bin/SoloMD"
+DPKG solo-md 5.4.7 SoloMD_5.4.7_amd64.deb bytes=17447216 sha256=f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+PASS solomd update 2887 ms "SoloMD updated to 5.4.7"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+OFFICIAL v5.4.7 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.7/SoloMD_5.4.7_amd64.deb bytes=17447216 sha256=f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+DETECTED before open-new: Some("5.4.7") Some((Deb, "/usr/bin/SoloMD"))
+Ignoring invalid max threads value 4294967295 > max (100000).
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.933: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.933: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+(xdg-desktop-portal-gtk:5309): Gtk-WARNING **: 19:43:11.939: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.948: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.948: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.949: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.949: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.949: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:5313): Gtk-WARNING **: 19:43:11.956: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.957: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.957: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.957: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:5315): Gtk-WARNING **: 19:43:11.963: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.964: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.964: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.964: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+(xdg-desktop-portal-gtk:5317): Gtk-WARNING **: 19:43:11.971: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.972: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.972: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.972: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+(xdg-desktop-portal-gtk:5319): Gtk-WARNING **: 19:43:11.978: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.978: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.979: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.979: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+(xdg-desktop-portal-gtk:5321): Gtk-WARNING **: 19:43:11.984: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.986: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.986: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.986: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+(xdg-desktop-portal-gtk:5323): Gtk-WARNING **: 19:43:11.991: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.992: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:11.992: No skeleton to export
+(xdg-desktop-portal-gtk:5332): Gtk-WARNING **: 19:43:11.998: cannot open display: 
+(xdg-desktop-portal-gtk:5335): Gtk-WARNING **: 19:43:12.005: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.006: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.006: No skeleton to export
+[W][00585.866463] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][00585.866491] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.006: Failed connect to PipeWire: Couldn't create PipeWire context
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.006: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+(xdg-desktop-portal-gtk:5337): Gtk-WARNING **: 19:43:12.012: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.013: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.013: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.013: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+(xdg-desktop-portal-gtk:5339): Gtk-WARNING **: 19:43:12.018: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.019: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.019: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.019: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+(xdg-desktop-portal-gtk:5341): Gtk-WARNING **: 19:43:12.025: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.025: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:5286): xdg-desktop-portal-WARNING **: 19:43:12.025: No skeleton to export
+PASS solomd open-new 5017 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=172800 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Welcome.md — SoloMD
+(xfconfd:5249): xfconfd-WARNING **: 19:43:56.820: Name org.xfce.Xfconf lost on the message dbus, exiting.
+DIGESTS launcher=sha256sum=github f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+OFFICIAL v5.4.7 Deb https://github.com/zhitongblog/solomd/releases/download/v5.4.7/SoloMD_5.4.7_amd64.deb bytes=17447216 sha256=f8fdde199cd7178760a263a403f9642fd7865c26f8f031348787142392bc8ea7
+DETECTED before remove: Some("5.4.7") Some((Deb, "/usr/bin/SoloMD"))
+  alsa-topology-conf alsa-ucm-conf aspell aspell-en dictionaries-common
+  emacsen-common enchant-2 glib-networking glib-networking-common
+  glib-networking-services gstreamer1.0-gl gstreamer1.0-plugins-base
+  gstreamer1.0-plugins-good gstreamer1.0-x hunspell-en-us libaa1
+  libasound2-data libasound2t64 libaspell15 libasyncns0 libatomic1
+  libavc1394-0 libcaca0 libcdparanoia0 libdv4t64 libegl-mesa0 libegl1
+  libenchant-2-2 libflac12t64 libgles2 libgraphene-1.0-0 libgstreamer-gl1.0-0
+  libgstreamer-plugins-base1.0-0 libgstreamer-plugins-good1.0-0
+  libharfbuzz-icu0 libhunspell-1.7-0 libhyphen0 libiec61883-0
+  libjavascriptcoregtk-4.1-0 libmanette-0.2-0 libmp3lame0 libmpg123-0t64
+  libogg0 libopus0 liborc-0.4-0t64 libpipewire-0.3-0t64 libpipewire-0.3-common
+  libproxy1v5 libpulse0 libraw1394-11 libsecret-1-0 libsecret-common libshout3
+  libsndfile1 libsoup-3.0-0 libsoup-3.0-common libspa-0.2-modules libspeex1
+  libtag1v5 libtag1v5-vanilla libtheora0 libtwolame0 libv4l-0t64
+  libv4lconvert0t64 libvisual-0.4-0 libvorbis0a libvorbisenc2 libvpx9
+  libwavpack1 libwayland-server0 libwebkit2gtk-4.1-0
+  libwebrtc-audio-processing1 xdg-dbus-proxy xdg-desktop-portal
+  xdg-desktop-portal-gtk
+Use 'apt autoremove' to remove them.
+  solo-md
+0 upgraded, 0 newly installed, 1 to remove and 80 not upgraded.
+Removing solo-md (5.4.7) ...
+PASS solomd remove 2049 ms "SoloMD was removed"
+2026-11-30T19:43:59+00:00	PASS NATIVE CYCLE solomd; DATA KEPT

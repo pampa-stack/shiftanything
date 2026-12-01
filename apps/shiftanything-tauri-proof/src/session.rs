@@ -4,7 +4,7 @@ use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
     automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
-    platform::{pick_asset, pick_asset_for_update, recipe_platform_verified},
+    platform::{official_craft_suite, pick_asset, pick_asset_for_update, recipe_platform_verified},
     protocol::{
         Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
     },
@@ -312,8 +312,10 @@ impl NativeState {
                     })
                     .is_some();
                 let naps2_linux = app.id == NAPS2.id && platform.is_some_and(|platform| platform.os == Os::Linux);
+                // An installed copy counts as installable only for the 15 official Craft apps (#204).
+                let installed_suite_copy = installed.is_some() && official_craft_suite(&app.stems().collect::<Vec<_>>());
                 let installable = self.enabled
-                    && (verified.contains(app.id) || installed.is_some())
+                    && (verified.contains(app.id) || installed_suite_copy)
                     && has_asset
                     && installed.is_none_or(|_| self.installable.get(app.id) == Some(&true))
                     && (!naps2_linux || artcraft_launcher_native::process::is_flatpak_available());

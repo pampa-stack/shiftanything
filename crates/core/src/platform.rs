@@ -903,8 +903,6 @@ const VERIFIED_ON_WINDOWS: Platform = Platform { os: Os::Windows, arch: Arch::X6
 const VERIFIED_ON_MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
 const VERIFIED_ON_LINUX: Platform = Platform { os: Os::Linux, arch: Arch::X64 };
 
-/// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
-/// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
 /// The 15 official Craft apps (#204): the only apps whose installed copies keep their updates
 /// where the offer gate no longer passes. Everywhere else the gate applies, new or installed.
 pub const OFFICIAL_CRAFT_SUITE: [&str; 15] = [
@@ -930,7 +928,9 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
     stems.iter().any(|stem| OFFICIAL_CRAFT_SUITE.contains(stem))
 }
 
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 37] = [
+/// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
+/// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -953,6 +953,11 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 37] = [
     ("codenomad", &[VERIFIED_ON_LINUX]),
     ("chainner", &[VERIFIED_ON_LINUX]),
     ("rescuezilla", &[VERIFIED_ON_LINUX]),
+    ("sonic-visualiser", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("rocketchat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("zeal", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("solomd", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("opendeck", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     // The 15 official Craft apps (#204): offered only where the verified list proves them
     // (Windows x64, Mac arm64, Linux x64), not on Mac Intel, Linux arm64 or FreeBSD.
     ("photocraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1294,18 +1299,13 @@ mod tests {
             "ksnip",
             "frescobaldi",
             "pdf4qt",
-            "sonic-visualiser",
             "mumble",
             "logseq",
             "mattermost",
-            "rocketchat",
-            "zeal",
             "yubico-authenticator",
             "blinko",
             "lap",
             "lrcget",
-            "solomd",
-            "opendeck",
             "beekeeper-studio",
             "clypra",
             "wasabi-wallet",

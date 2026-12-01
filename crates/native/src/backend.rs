@@ -2893,7 +2893,16 @@ fn with_package_here(
         || routes_to_flathub(app.id, Some(platform), shared.channel)
         || !((shared.has_copy(app) && official_craft_suite(&stems)) || artcraft_launcher_core::platform::recipe_platform_verified(&stems, platform))
         || !(shared.has_copy(app) || artcraft_launcher_core::platform::reviewed_recipe_on(&stems, platform))
-        || artcraft_launcher_core::platform::has_package_for(app, release, platform)
+        || {
+            // An installed copy of the 15 keeps the latest release when it still has a package
+            // for it here (#204); otherwise the stand-in below would swap in an older release.
+            let installed_suite_copy = shared.has_copy(app) && official_craft_suite(&stems);
+            if installed_suite_copy {
+                artcraft_launcher_core::platform::has_package_for_update(app, release, platform)
+            } else {
+                artcraft_launcher_core::platform::has_package_for(app, release, platform)
+            }
+        }
     {
         return latest;
     }
@@ -5559,6 +5568,50 @@ mod tests {
 
         publish_detected(app, None, &backend.shared, Some(platform));
         assert_eq!(told_of(app.id, backend.poll()), ["detected"], "removed: no answer");
+    }
+
+    /// #204: an installed copy of the 15 keeps the latest release when it still has a package
+    /// for it here, instead of falling back to the stand-in (#105) of an older release.
+    #[test]
+    fn an_installed_suite_copy_keeps_a_latest_release_it_can_still_install() {
+        struct TwoReleases(Vec<Release>);
+        impl ReleaseSource for TwoReleases {
+            fn latest(&self, _query: &ReleaseQuery, _prereleases: bool) -> crate::source::Answer {
+                crate::source::Answer { latest: LatestRelease::Found(self.0[0].clone()), source: Source::GitHubApi }
+            }
+            fn versions(&self, _query: &ReleaseQuery) -> Result<Vec<Release>, String> {
+                Ok(self.0.clone())
+            }
+            fn cached(&self, _query: &ReleaseQuery, _prereleases: bool) -> Option<LatestRelease> {
+                None
+            }
+            fn rate_limited_until(&self) -> Option<i64> {
+                None
+            }
+            fn save(&self) {}
+        }
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let platform = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let dir = tempfile::tempdir().unwrap();
+        let backend = backend_for(app, dir.path(), platform, None);
+        let of = |tag: &str| {
+            let receipt = artcraft_launcher_core::mac_receipts::RECEIPTS.iter().find(|r| r.tag == tag).expect("a PhotoCraft receipt");
+            Release {
+                version: artcraft_launcher_core::version::parse(tag.trim_start_matches('v')),
+                tag: tag.to_string(),
+                assets: vec![artcraft_launcher_core::mac_receipts::asset_of(receipt)],
+                ..Release::default()
+            }
+        };
+        backend
+            .shared
+            .installed
+            .lock()
+            .unwrap()
+            .insert(app.id.to_string(), copy_of("0.23.0", InstallSource::Launcher, "/Applications/PhotoCraft.app"));
+        let source = TwoReleases(vec![of("v0.23.1"), of("v0.23.0")]);
+        let out = with_package_here(app, LatestRelease::Found(of("v0.23.1")), Some(platform), None, &source, &backend.shared, false, true);
+        assert!(matches!(&out, LatestRelease::Found(r) if r.tag == "v0.23.1"), "the installed copy keeps the latest it can install: {out:?}");
     }
 
     /// #204: PhotoCraft is no longer offered on Mac Intel, but a copy already installed there

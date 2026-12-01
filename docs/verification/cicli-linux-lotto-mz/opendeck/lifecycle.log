@@ -1,0 +1,218 @@
+2026-11-30T19:49:52+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=16775577600
+DIGESTS launcher=sha256sum=github 0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+OFFICIAL v2.14.2 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.2/opendeck_2.14.2_amd64.deb bytes=39682718 sha256=0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED opendeck refuse-install 1283 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+OFFICIAL v2.14.2 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.2/opendeck_2.14.2_amd64.deb bytes=39682718 sha256=0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+DETECTED before install: None None
+  libb2-1 libdouble-conversion3 libfftw3-double3 libfishsound1 libid3tag0
+  libinput-bin libinput10 liblo7 liblrdf0 libmad0 libmd4c0 libmtdev1t64
+  liboggz2 libopengl0 libopusfile0 libpcre2-16-0 libqt6core6t64 libqt6dbus6t64
+  libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6 libqt6qmlmodels6
+  libqt6quick6 libqt6svg6 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libsamplerate0
+  libserd-0-0 libsord-0-0 libts0t64 libwacom-common libwacom9 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1
+  libxkbcommon-x11-0 libyajl2 libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins
+  qt6-translations-l10n qt6-wayland
+Use 'apt autoremove' to remove them.
+  opendeck
+0 upgraded, 1 newly installed, 0 to remove and 79 not upgraded.
+Running kernel seems to be up-to-date.
+Restarting services...
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+No containers need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #13: sshd[5736], Xvfb[6811]
+ qa @ user manager service: systemd[3026]
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after install: Some(Version { major: 2, minor: 14, patch: 2 }) Deb "/usr/bin/opendeck"
+DPKG opendeck 2.14.2 opendeck_2.14.2_amd64.deb bytes=39682718 sha256=0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+PASS opendeck install 3690 ms "OpenDeck installed: 2.14.2"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github 0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+OFFICIAL v2.14.2 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.2/opendeck_2.14.2_amd64.deb bytes=39682718 sha256=0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+DETECTED before open-old: Some("2.14.2") Some((Deb, "/usr/bin/opendeck"))
+Ignoring invalid max threads value 4294967295 > max (100000).
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.002: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.002: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+(xdg-desktop-portal-gtk:10433): Gtk-WARNING **: 19:50:03.011: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.019: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.020: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.020: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.020: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.020: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:10438): Gtk-WARNING **: 19:50:03.026: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.027: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.027: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.027: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:10444): Gtk-WARNING **: 19:50:03.033: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.034: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.034: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.034: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+(xdg-desktop-portal-gtk:10450): Gtk-WARNING **: 19:50:03.041: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.042: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.042: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.042: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+(xdg-desktop-portal-gtk:10452): Gtk-WARNING **: 19:50:03.047: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.048: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.048: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.048: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+(xdg-desktop-portal-gtk:10454): Gtk-WARNING **: 19:50:03.053: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.054: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.054: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.054: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+(xdg-desktop-portal-gtk:10456): Gtk-WARNING **: 19:50:03.060: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.060: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.060: No skeleton to export
+(xdg-desktop-portal-gtk:10458): Gtk-WARNING **: 19:50:03.065: cannot open display: 
+(xdg-desktop-portal-gtk:10460): Gtk-WARNING **: 19:50:03.071: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.072: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.072: No skeleton to export
+[W][00996.930354] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][00996.930403] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.073: Failed connect to PipeWire: Couldn't create PipeWire context
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.073: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+(xdg-desktop-portal-gtk:10462): Gtk-WARNING **: 19:50:03.078: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.079: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.079: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.079: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+(xdg-desktop-portal-gtk:10464): Gtk-WARNING **: 19:50:03.084: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.084: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.084: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.084: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+(xdg-desktop-portal-gtk:10466): Gtk-WARNING **: 19:50:03.089: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.090: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:10411): xdg-desktop-portal-WARNING **: 19:50:03.090: No skeleton to export
+PASS opendeck open-old 5056 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=480000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=OpenDeck
+DIGESTS launcher=sha256sum=github 436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+OFFICIAL v2.14.3 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.3/opendeck_2.14.3_amd64.deb bytes=39526008 sha256=436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+DIGESTS launcher=sha256sum=github 0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+OFFICIAL v2.14.2 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.2/opendeck_2.14.2_amd64.deb bytes=39682718 sha256=0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+DETECTED before refuse-update: Some("2.14.2") Some((Deb, "/usr/bin/opendeck"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED opendeck refuse-update 1283 ms still Some("2.14.2"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+OFFICIAL v2.14.3 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.3/opendeck_2.14.3_amd64.deb bytes=39526008 sha256=436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+DIGESTS launcher=sha256sum=github 0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+OFFICIAL v2.14.2 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.2/opendeck_2.14.2_amd64.deb bytes=39682718 sha256=0ba2edda22c6f69d1b57bbd291676b9c3e1614cb654929ad20795379adc72406
+DETECTED before update: Some("2.14.2") Some((Deb, "/usr/bin/opendeck"))
+  libb2-1 libdouble-conversion3 libfftw3-double3 libfishsound1 libid3tag0
+  libinput-bin libinput10 liblo7 liblrdf0 libmad0 libmd4c0 libmtdev1t64
+  liboggz2 libopengl0 libopusfile0 libpcre2-16-0 libqt6core6t64 libqt6dbus6t64
+  libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6 libqt6qmlmodels6
+  libqt6quick6 libqt6svg6 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libsamplerate0
+  libserd-0-0 libsord-0-0 libts0t64 libwacom-common libwacom9 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1
+  libxkbcommon-x11-0 libyajl2 libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins
+  qt6-translations-l10n qt6-wayland
+Use 'apt autoremove' to remove them.
+  opendeck
+1 upgraded, 0 newly installed, 0 to remove and 79 not upgraded.
+Running kernel seems to be up-to-date.
+Restarting services...
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+No containers need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #13: sshd[5736], Xvfb[6811]
+ qa @ user manager service: systemd[3026]
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after update: Some(Version { major: 2, minor: 14, patch: 3 }) Deb "/usr/bin/opendeck"
+DPKG opendeck 2.14.3 opendeck_2.14.3_amd64.deb bytes=39526008 sha256=436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+PASS opendeck update 3499 ms "OpenDeck updated to 2.14.3"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github 436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+OFFICIAL v2.14.3 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.3/opendeck_2.14.3_amd64.deb bytes=39526008 sha256=436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+DETECTED before open-new: Some("2.14.3") Some((Deb, "/usr/bin/opendeck"))
+Ignoring invalid max threads value 4294967295 > max (100000).
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.655: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.655: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+(xdg-desktop-portal-gtk:11194): Gtk-WARNING **: 19:50:58.665: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.673: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.673: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.673: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.673: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.673: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:11198): Gtk-WARNING **: 19:50:58.679: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.680: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.680: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.680: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:11200): Gtk-WARNING **: 19:50:58.686: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.687: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.687: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.687: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+(xdg-desktop-portal-gtk:11202): Gtk-WARNING **: 19:50:58.692: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.693: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.693: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.693: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+(xdg-desktop-portal-gtk:11209): Gtk-WARNING **: 19:50:58.700: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.701: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.701: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.701: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+(xdg-desktop-portal-gtk:11214): Gtk-WARNING **: 19:50:58.707: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.708: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.708: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.708: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+(xdg-desktop-portal-gtk:11216): Gtk-WARNING **: 19:50:58.713: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.714: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.714: No skeleton to export
+(xdg-desktop-portal-gtk:11218): Gtk-WARNING **: 19:50:58.719: cannot open display: 
+(xdg-desktop-portal-gtk:11220): Gtk-WARNING **: 19:50:58.725: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.726: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.726: No skeleton to export
+[W][01052.583641] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][01052.583675] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.726: Failed connect to PipeWire: Couldn't create PipeWire context
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.726: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+(xdg-desktop-portal-gtk:11222): Gtk-WARNING **: 19:50:58.732: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.732: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.732: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.732: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+(xdg-desktop-portal-gtk:11224): Gtk-WARNING **: 19:50:58.737: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.738: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.738: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.738: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+(xdg-desktop-portal-gtk:11226): Gtk-WARNING **: 19:50:58.743: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.744: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:11172): xdg-desktop-portal-WARNING **: 19:50:58.744: No skeleton to export
+PASS opendeck open-new 5014 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=480000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=OpenDeck
+DIGESTS launcher=sha256sum=github 436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+OFFICIAL v2.14.3 Deb https://github.com/nekename/OpenDeck/releases/download/v2.14.3/opendeck_2.14.3_amd64.deb bytes=39526008 sha256=436036424d39ced7351057520c564669e8dc1af6d01c72fa1763c7b21a528d7c
+DETECTED before remove: Some("2.14.3") Some((Deb, "/usr/bin/opendeck"))
+  libb2-1 libdouble-conversion3 libfftw3-double3 libfishsound1 libid3tag0
+  libinput-bin libinput10 liblo7 liblrdf0 libmad0 libmd4c0 libmtdev1t64
+  liboggz2 libopengl0 libopusfile0 libpcre2-16-0 libqt6core6t64 libqt6dbus6t64
+  libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6 libqt6qmlmodels6
+  libqt6quick6 libqt6svg6 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libsamplerate0
+  libserd-0-0 libsord-0-0 libts0t64 libwacom-common libwacom9 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1
+  libxkbcommon-x11-0 libyajl2 libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins
+  qt6-translations-l10n qt6-wayland
+Use 'apt autoremove' to remove them.
+  opendeck
+0 upgraded, 0 newly installed, 1 to remove and 79 not upgraded.
+Removing opendeck (2.14.3) ...
+PASS opendeck remove 1967 ms "OpenDeck was removed"
+2026-11-30T19:51:45+00:00	PASS NATIVE CYCLE opendeck; DATA KEPT

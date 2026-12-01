@@ -141,7 +141,7 @@
       "source": "https://docs.espocrm.com/development/api/"
     },
     "figcraft": {
-      "hash": "8e1203848b4f1aa142c9fe9bd58dbac5df8c7d64",
+      "hash": "018ee2bdee28029e12ee83ff5e1a35d828b1b774",
       "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md"
     },
     "filmcraft": {
@@ -549,7 +549,7 @@
       "source": "https://github.com/simple-login/app/blob/v4.83.7/docs/api.md"
     },
     "solidcraft": {
-      "hash": "55265783d4340bb2750deae9e761816455e940c1",
+      "hash": "e8feaa4cdf1a9d7f25faf183f6260faccbc55321",
       "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md"
     },
     "soundcraft": {
@@ -589,7 +589,7 @@
       "source": "https://docs.umami.is/docs/mcp"
     },
     "vectorcraft": {
-      "hash": "f1fa48869408c35a11acaf6fd2d0307934f22956",
+      "hash": "9604e3da61682111272a6b055739853f5b43f52c",
       "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md"
     },
     "vibe-kanban": {

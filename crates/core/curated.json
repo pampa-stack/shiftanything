@@ -1716,24 +1716,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v1.4.284",
-      "date": "2026-11-30",
-      "source": "https://github.com/stablyai/orca/releases/tag/v1.4.284",
+      "version": "v1.4.285",
+      "date": "2026-12-01",
+      "source": "https://github.com/stablyai/orca/releases/tag/v1.4.285",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 171973789,
-          "size_max": 274842875
+          "size_min": 162629605,
+          "size_max": 274579890
         },
         {
           "platform": "macos",
-          "size_min": 274125842,
-          "size_max": 281438390
+          "size_min": 261152785,
+          "size_max": 268173164
         },
         {
           "platform": "windows",
-          "size_min": 223592152,
-          "size_max": 228985768
+          "size_min": 213331552,
+          "size_max": 218597600
         }
       ]
     }
@@ -36781,24 +36781,24 @@
       "windows": "https://github.com/yetone/magpie/releases/tag/v0.1.4915"
     },
     "release": {
-      "version": "v0.1.5255",
+      "version": "v0.1.5297",
       "date": "2026-12-01",
-      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5255",
+      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5297",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 97534944,
-          "size_max": 105603160
+          "size_min": 97905024,
+          "size_max": 106046968
         },
         {
           "platform": "macos",
-          "size_min": 43528039,
-          "size_max": 53416304
+          "size_min": 43658054,
+          "size_max": 53401435
         },
         {
           "platform": "windows",
-          "size_min": 101885440,
-          "size_max": 110906880
+          "size_min": 102251520,
+          "size_max": 111350272
         }
       ]
     }
@@ -53179,9 +53179,9 @@
       "source": "https://api.github.com/repos/zitadel/zitadel"
     },
     "release": {
-      "version": "v4.20.7",
-      "date": "2026-11-30",
-      "source": "https://github.com/zitadel/zitadel/releases/tag/v4.20.7",
+      "version": "v4.21.0",
+      "date": "2026-12-01",
+      "source": "https://github.com/zitadel/zitadel/releases/tag/v4.21.0",
       "packages": []
     },
     "platform_support": {
@@ -61463,14 +61463,14 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "v5.4.7",
-      "date": "2026-11-30",
-      "source": "https://github.com/zhitongblog/solomd/releases/tag/v5.4.7",
+      "version": "v5.4.8",
+      "date": "2026-12-01",
+      "source": "https://github.com/zhitongblog/solomd/releases/tag/v5.4.8",
       "packages": [
         {
           "platform": "windows",
-          "size_min": 15286272,
-          "size_max": 15286272
+          "size_min": 15310848,
+          "size_max": 15310848
         }
       ]
     }
@@ -62149,14 +62149,14 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "v1.7.12",
-      "date": "2026-11-30",
-      "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.12",
+      "version": "v1.7.13",
+      "date": "2026-12-01",
+      "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.13",
       "packages": [
         {
           "platform": "windows",
-          "size_min": 5468160,
-          "size_max": 5468160
+          "size_min": 5472256,
+          "size_max": 5472256
         }
       ]
     }

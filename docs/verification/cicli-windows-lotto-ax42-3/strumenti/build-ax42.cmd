@@ -2,7 +2,7 @@
 call C:\VSCommunity\VC\Auxiliary\Build\vcvars64.bat >nul
 set "CARGO_HOME=C:\sq\cargo"
 set "RUSTUP_HOME=C:\sq\rustup"
-set "CARGO_BUILD_JOBS=8"
+set "CARGO_BUILD_JOBS=3"
 set "PATH=C:\sq\cargo\bin;%PATH%"
 set "CARGO_TARGET_DIR=C:\sq\target"
 cd /d C:\sq\wax\src

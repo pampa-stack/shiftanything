@@ -62569,5 +62569,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "nightingale",
+    "name": "Nightingale",
+    "repo": "https://github.com/rzru/nightingale",
+    "author": "Nightingale project",
+    "level": "base",
+    "category": "voce",
+    "description": {
+      "it": "Canta in karaoke qualunque brano della tua libreria: le reti neurali tolgono la voce originale e ti danno un punteggio",
+      "en": "Sing karaoke over any song in your library: neural networks remove the original vocals and score you"
+    },
+    "alternatives": [
+      "KaraFun"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/rzru/nightingale/blob/main/LICENSE",
+    "website": "https://nightingale.cafe/",
+    "releases": "https://github.com/rzru/nightingale/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/rzru/nightingale#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/rzru/nightingale/main/client/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/rzru/nightingale/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/rzru/nightingale/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1571,
+      "source": "https://github.com/rzru/nightingale/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.4.1",
+      "date": "2026-11-09",
+      "source": "https://github.com/rzru/nightingale/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 38293504,
+          "size_max": 38293504
+        }
+      ]
+    }
   }
 ]

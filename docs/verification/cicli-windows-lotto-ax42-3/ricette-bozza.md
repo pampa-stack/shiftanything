@@ -9,25 +9,13 @@ Nessun nome di persona fisica in questo file: dove l'editore
 registrato è una persona, la stringa esatta sta solo nella sonda
 redatta e nella ricetta in `release.rs`.
 
-## sniffnet (scheda già in catalogo)
+## sniffnet — scartata al ciclo (scheda resta in catalogo)
 
-- repo `GyulyVGC/sniffnet`; tag `v1.5.1` → `v1.6.0` (letti da
-  `version::parse`); un solo MSI x64 per release
-  (`Sniffnet_Windows_x64.msi`; in release anche arm64 e x86, che
-  la ricevuta non copre).
-- sonda superata in VM per entrambe le versioni prima dello stop
-  (vedi `sonde/`): tutto il computer, `C:\Program Files\Sniffnet`,
-  `sniffnet.exe`, rimozione pulita.
-- ricetta proposta:
-  `"sniffnet" => WindowsMsiRecipe { exes: &["sniffnet.exe"], ..publisher(c::SNIFFNET.repo, &["<editore registrato, persona fisica: stringa della sonda>"]) },`
-  (cartella e nome registrati di default dalla ricetta `publisher`;
-  da confermare col ciclo: nome registrato `Sniffnet`.)
-- ricevute proposte (misurate sull'host e in VM, uguali al digest
-  GitHub — `hashes-computed.tsv`, `github-digests.tsv`):
-  - `("GyulyVGC/sniffnet", "v1.5.1")`: `Sniffnet_Windows_x64.msi`,
-    21233664 byte, `3f4dacf273b0e5270d4055a6561c5b0e1e0747ef6530f984cc42389ebc401700`
-  - `("GyulyVGC/sniffnet", "v1.6.0")`: `Sniffnet_Windows_x64.msi`,
-    18268160 byte, `37da7e813f75a9881a3a7133d60b7e634ac0c97edf7df66e9fc94022ad4f2f00`
+Sonda passata ma ciclo fallito: installa/aggiorna/rimuovi con
+ricevute uguali passano, l'app esce subito senza finestra
+(richiede Npcap, esterno al pacchetto). Log in `sniffnet/`.
+Nessuna ricetta, nessuna ricevuta in `release.rs`. Al suo posto
+è subentrata Nightingale (vedi sotto).
 
 ## github-desktop (scheda già in catalogo)
 
@@ -64,8 +52,26 @@ uguali al digest GitHub) già in `hashes-computed.tsv`:
 
 ## Riserve
 
-Tabularis (`v0.33.1`/`v0.34.0`) e Prism (`v1.2.12`/`v1.2.13`):
-pacchetti e hash pronti in `hashes-computed.tsv`. Entrano in
-`apps-ax42.json` e nelle sonde solo se sostituiscono una scelta
-che non passa (sonda o ciclo), con scheda nuova solo Windows
-x64 e ricetta nello stesso commit del loro ciclo.
+## nightingale (nuova, solo Windows x64) — entrata nel commit del ciclo passato
+
+- repo `rzru/nightingale`; tag `v1.4.0` → `v1.4.1` (letti da
+  `version::parse`); un solo MSI x64 per release
+  (`Nightingale_<v>_x64_en-US.msi`).
+- sonda superata in VM (vedi `sonde/nightingale-v1.4.1.log`):
+  tutto il computer, `C:\Program Files\Nightingale`,
+  `Nightingale.exe`, rimozione pulita.
+- ricetta proposta:
+  `"nightingale" => WindowsMsiRecipe { ..publisher(c::NIGHTINGALE.repo, &["<editore registrato>"]) },`
+  (editore della sonda, non nome di persona: `rzru`).
+- ricevute (misurate sull'host e in VM, uguali al digest GitHub):
+  - `("rzru/nightingale", "v1.4.0")`: 38289408 byte,
+    `b20a6d5efb4133bf50d5e58b1c53dd3daffdcd784ff68c8ac91d40277a67962f`
+  - `("rzru/nightingale", "v1.4.1")`: 38293504 byte,
+    `d986f6fa06799c605a14f2cb005e464ac79cf950ab31885467fa549b6a677885`
+
+## Riserve
+
+Nessuna riserva pronta rimasta: Tabularis e Prism sono scelte,
+le lontane (NetPad, ImHex, FileConverter, Nheko, Pympress)
+restano con i rischi scritti in tabella. Se un'altra scelta
+cade al ciclo, serve una nuova scansione.

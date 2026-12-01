@@ -956,6 +956,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::KENSAKU.id,
         crate::curated::GMPUBLISHER.id,
         crate::curated::FRPC_DESKTOP.id,
+        crate::curated::NIGHTINGALE.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1242,6 +1243,7 @@ mod tests {
             "kensaku",
             "gmpublisher",
             "frpc-desktop",
+            "nightingale",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1485,6 +1487,7 @@ mod tests {
             ("kensaku", &[("v1.0.19", "kensaku_1.0.19_x64_en-US.msi"), ("v1.0.20", "kensaku_1.0.20_x64_en-US.msi")]),
             ("gmpublisher", &[("2.12.2", "gmpublisher_2.12.2_x64_en-US.msi"), ("3.0.0", "gmpublisher_3.0.0_x64_en-US.msi")]),
             ("frpc-desktop", &[("v2.0.2", "Frpc-Desktop_2.0.2_x64_en-US.msi"), ("v2.0.3", "Frpc-Desktop_2.0.3_x64_en-US.msi")]),
+            ("nightingale", &[("v1.4.0", "Nightingale_1.4.0_x64_en-US.msi"), ("v1.4.1", "Nightingale_1.4.1_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

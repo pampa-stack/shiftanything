@@ -8,7 +8,7 @@ fn embedded() -> Vec<Value> {
 }
 
 fn context() -> Context {
-    Context::runtime(Some(date(2026, 11, 29)))
+    Context::runtime(Some(date(2026, 12, 1)))
 }
 
 fn card(id: &str) -> Value {

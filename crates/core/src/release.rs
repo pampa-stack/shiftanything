@@ -2005,6 +2005,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "frpc-desktop" => {
             WindowsMsiRecipe { display_names: &["Frpc-Desktop"], folders: &["Frpc-Desktop"], ..publisher(c::FRPC_DESKTOP.repo, &["liujiawei"]) }
         }
+        "nightingale" => WindowsMsiRecipe { ..publisher(c::NIGHTINGALE.repo, &["rzru"]) },
         _ => return None,
     })
 }
@@ -3445,6 +3446,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("luckjiawei/frpc-desktop", "v2.0.3") => {
             &[("Frpc-Desktop_2.0.3_x64_en-US.msi", 7_000_064, "52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b")]
+        }
+        ("rzru/nightingale", "v1.4.0") => {
+            &[("Nightingale_1.4.0_x64_en-US.msi", 38_289_408, "b20a6d5efb4133bf50d5e58b1c53dd3daffdcd784ff68c8ac91d40277a67962f")]
+        }
+        ("rzru/nightingale", "v1.4.1") => {
+            &[("Nightingale_1.4.1_x64_en-US.msi", 38_293_504, "d986f6fa06799c605a14f2cb005e464ac79cf950ab31885467fa549b6a677885")]
         }
         _ => &[],
     };

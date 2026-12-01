@@ -13,10 +13,13 @@ serve alla build e alle prove della 0.23, nessun job al relay
 e nessun tocco a `C:\sq`. La fase 1 è stata chiusa fuori dalla
 VM; sonde (tranne Sniffnet), build e cicli partono a «VM libera».
 
-## Stato: fase 1 chiusa, +0 (88)
+## Stato: 1 app passata, +1 (89)
 
-Nessuna app aggiunta: finché un ciclo vero non passa, niente
-voci nuove (#208: il solo controllo automatico non è verifica).
+Nightingale verificata il 1° dicembre 2026 (voce 89 di
+`windows.x64`). Sniffnet, GitHub Desktop e ILSpy scartate in
+sonda/ciclo con log e motivo (vedi sotto e `candidate-fase1.tsv`).
+Riserve rimaste: nessuna pronta; serve nuova scansione se
+un'altra scelta cade.
 
 ## Le 10 scelte
 
@@ -28,7 +31,7 @@ pubblica. Scarti con motivo in [candidate-fase1.tsv](candidate-fase1.tsv).
 
 | App | Release | MSI x64 (ricevuta) | Stato |
 |---|---|---|---|
-| Sniffnet (in catalogo) | v1.5.1 → v1.6.0 | `Sniffnet_Windows_x64.msi` | sonda VM superata prima dello stop |
+| Nightingale (nuova) | v1.4.0 → v1.4.1 | `Nightingale_<v>_x64_en-US.msi` | ✅ ciclo passato (89ª voce) |
 | GitHub Desktop (in catalogo) | release-3.7.0 → release-3.7.1 | `GitHubDesktopSetup-x64.msi` | sonda a VM libera (rischio per-utente) |
 | Wealthfolio (nuova) | v3.13.0 → v3.13.1 | `Wealthfolio_<v>_x64_en-US.msi` | sonda a VM libera |
 | DBX (nuova) | v0.6.75 → v0.6.76 | `DBX_<v>_x64_en-US.msi` (il beta resta fuori) | sonda a VM libera |

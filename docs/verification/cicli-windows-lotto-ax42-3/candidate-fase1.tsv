@@ -1,5 +1,5 @@
 repo	stelle_search_o_catalogo	licenza_letta	release_con_msi_x64	esito	motivo
-GyulyVGC/sniffnet	43339 (catalogo)	MIT OR Apache-2.0	v1.6.0 / v1.5.1: Sniffnet_Windows_x64.msi (in release anche arm64 e x86)	scelta, sondata	nel catalogo, non verificata su Windows; sonda VM superata per entrambe le versioni prima dello stop (Program Files, rimozione pulita, hash uguali al digest); editore registrato persona fisica (solo in ricetta)
+GyulyVGC/sniffnet	43339 (catalogo)	MIT OR Apache-2.0	scartata	ciclo fallito: installa/aggiorna/rimuove passano con ricevute uguali, ma l'app esce subito senza finestra (richiede Npcap esterno al pacchetto); log in sniffnet/cycle.log
 desktop/desktop	22147 (catalogo)	MIT	release-3.7.1 / release-3.7.0: GitHubDesktopSetup-x64.msi	scartata	sonda: l'MSI installa solo il «Deployment Tool» sotto Program Files (x86) e non l'app (l'app vera si installa per utente al login); il motore non la riconosce. Vedi sonde/github-desktop-release-3.7.1.log
 t8y2/dbx	31945 (search)	Apache-2.0 (file letto)	v0.6.76 / v0.6.75: DBX_<v>_x64_en-US.msi (nella stessa release anche un MSI x64 beta, fuori ricevuta)	sondata	da confermare in scheda: client di database desktop; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa
 readest/readest	26839 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
@@ -155,3 +155,4 @@ authpass/authpass	non in catalogo	-	tag uploaded/v*, nessun MSI	scartata	tag non
 moonlight-stream/moonlight-qt	nel catalogo (moonlight)	-	nessun MSI	scartata	installer Windows non MSI
 TigerVNC/tigervnc	non in catalogo	-	nessun MSI	scartata	installer Windows non MSI
 ente/ente (auth)	nel catalogo (ente-auth)	-	nessun MSI (installer exe)	scartata	installer Windows non MSI
+rzru/nightingale	1571 (repo API)	GPL-3.0 (file letto)	v1.4.1 / v1.4.0: Nightingale_<v>_x64_en-US.msi	verificata (voce 89)	ciclo passato il 2026-12-01: installa/apri/aggiorna/riapri/rimuovi con ricevute uguali, due finestre di benvenuto lette, rimozione pulita; primo avvio propone ffmpeg/python/CUDA (non provati)

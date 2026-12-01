@@ -1,18 +1,5 @@
 [
  {
-  "id": "sniffnet",
-  "repo": "GyulyVGC/sniffnet",
-  "old": "v1.5.1",
-  "new": "v1.6.0",
-  "proc": "sniffnet",
-  "exes": [
-   "C:\\Program Files\\Sniffnet\\sniffnet.exe"
-  ],
-  "names": [
-   "Sniffnet"
-  ]
- },
- {
   "id": "wealthfolio",
   "repo": "wealthfolio/wealthfolio",
   "old": "v3.13.0",
@@ -127,6 +114,19 @@
   ],
   "names": [
    "Freelens"
+  ]
+ },
+ {
+  "id": "nightingale",
+  "repo": "rzru/nightingale",
+  "old": "v1.4.0",
+  "new": "v1.4.1",
+  "proc": "Nightingale",
+  "exes": [
+   "C:\\Program Files\\Nightingale\\Nightingale.exe"
+  ],
+  "names": [
+   "Nightingale"
   ]
  }
 ]

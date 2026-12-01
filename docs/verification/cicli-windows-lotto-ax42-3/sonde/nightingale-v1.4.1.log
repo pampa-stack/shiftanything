@@ -1,0 +1,18 @@
+CURL_EXIT=0
+FILE Nightingale_1.4.1_x64_en-US.msi bytes=38293504 sha256=d986f6fa06799c605a14f2cb005e464ac79cf950ab31885467fa549b6a677885
+PROP UpgradeCode={E28A5E7D-0990-5AE9-8578-4E871DCC0E6B}
+PROP ALLUSERS=1
+PROP Manufacturer=rzru
+PROP ProductCode={F538DAC4-2BB6-491F-9D3E-0451F0C9DB9F}
+PROP ProductName=Nightingale
+PROP ProductVersion=1.4.1
+MSIEXEC_INSTALL_EXIT=0
+REG {F538DAC4-2BB6-491F-9D3E-0451F0C9DB9F} | DisplayName=Nightingale | Publisher=rzru | DisplayVersion=1.4.1 | InstallLocation=C:\Program Files\Nightingale\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Nightingale
+EXE Nightingale.exe FileVersion=1.4.1 Signed=NotSigned
+LNK Nightingale.lnk -> C:\Program Files\Nightingale\Nightingale.exe
+LNK Sniffnet.lnk -> C:\Program Files\Sniffnet\sniffnet.exe
+LNK Nightingale.lnk -> C:\Program Files\Nightingale\Nightingale.exe
+LNK Sniffnet.lnk -> C:\Program Files\Sniffnet\sniffnet.exe
+MSIEXEC_REMOVE {F538DAC4-2BB6-491F-9D3E-0451F0C9DB9F} EXIT=0
+LEFT 0 uninstall records

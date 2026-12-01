@@ -117,15 +117,12 @@ instantly by pressing the space bar". Alternativa: "PowerToys
 Peek" (da confermare; se coincide con un profilo SH*FTER si
 sostituisce).
 
-## ilspy (nuova, solo Windows x64)
+## ilspy — scartata in sonda
 
-Repo `icsharpcode/ILSpy`, 27.211 stelle (lotto 1), MIT,
-categoria esistente `re` (precedente Cutter). Navigatore e
-decompilatore di assembly .NET (interfaccia Avalonia).
-Tagline nostra: "Browse and decompile .NET assemblies".
-Alternativa: "dnSpyEx" (da confermare). La versione registrata
-è a quattro numeri (`11.2.0.10050`): ricetta con
-`four_part_version` da confermare in sonda.
+L'MSI installa per l'utente sotto AppData nonostante
+`ALLUSERS=1`: fuori dal motore (precedente Komi-Store/HatchZip/
+NeeView/SquirrelDisk). Nessuna scheda, nessuna ricetta.
+Al suo posto è subentrata Prism (vedi sotto).
 
 ## owncloud-client (nuova, solo Windows x64)
 
@@ -145,8 +142,43 @@ verificata). Ambiente grafico per cluster Kubernetes.
 Tagline nostra: "Manage Kubernetes clusters in a desktop
 workspace". Alternativa: "Lens" (da confermare).
 
+## prism (nuova, solo Windows x64)
+
+Subentrata al posto di ILSpy. Repo `FortoGraphy/prism-download-manager`,
+2.764 stelle (search), MIT (da rileggere nel file in scheda),
+categoria esistente `rete`. Gestore di scaricamenti generico
+stile IDM (non legato a servizi di streaming). Fatti da leggere
+nel README alla scrittura della scheda; testi nostri.
+Tagline proposta: "Download files faster with multi-connection
+downloads". Alternativa: "Free Download Manager" (da confermare
+fuori dai profili SH*FTER; se la revisione la ritiene area grigia,
+subentra una lontana e questa scheda non entra).
+
+## tabularis (nuova, solo Windows x64)
+
+Subentrata al posto di GitHub Desktop. Repo `TabularisDB/tabularis`,
+5.578 stelle (search), Apache-2.0 (da rileggere nel file in
+scheda), categoria esistente `dati`. Workspace SQL desktop con
+driver incorporati. Fatti da leggere nel README alla scrittura
+della scheda; testi nostri. Alternativa: "Beekeeper Studio" (in
+catalogo come scheda autonoma: se il test dei profili la esclude,
+usare "DBeaver").
+
+## nightingale — scheda entrata nel commit del ciclo passato
+
+Fatti letti il 1° dicembre 2026: repo `rzru/nightingale`,
+1.571 stelle, sito https://nightingale.cafe, licenza GPL-3.0 nel
+file `LICENSE` (solo il file di licenza). Categoria esistente:
+`voce`. L'app apre la finestra di benvenuto (dipendenze
+ffmpeg/python/CUDA da installare al primo avvio, non provate).
+Testi nostri, alternativa KaraFun (fuori dai profili SH*FTER,
+confermato dal test). La scheda è in `curated.json`/`curated.rs`
+dal commit del ciclo.
+
 ## sniffnet e github-desktop
 
-Già in catalogo: nessuna scheda nuova. Per `sniffnet` ricetta e
-ricevute in `ricette-bozza.md`; per `github-desktop` tutto dipende
-dalla sonda (rischio per-utente).
+Sniffnet: sonda passata ma ciclo fallito (l'app esce subito,
+richiede Npcap esterno al pacchetto); log in `sniffnet/`.
+Nessuna scheda nuova (era già in catalogo), nessuna ricetta.
+GitHub Desktop è scartato in sonda (solo Deployment Tool) e non
+ha scheda né ricetta.

@@ -3071,7 +3071,7 @@
       }
     },
     "google-gemini/gemini-cli": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-codice",
       "level": "base",
       "text": {
@@ -3775,7 +3775,7 @@
     },
     "cheaper-inference/OmniRoute": {
       "kind": "repo",
-      "category": "ai-skill",
+      "category": "ai-cloud",
       "level": "base",
       "text": {
         "beginner": {
@@ -4040,7 +4040,7 @@
       }
     },
     "paperclipai/paperclip": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "text": {
@@ -4306,7 +4306,7 @@
       }
     },
     "tinyhumansai/openhuman": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "text": {
@@ -4315,12 +4315,12 @@
           "it": "L'harness open più veloce ed economico: 500 agenti su 10$."
         },
         "expert": {
-          "it": "openhuman orchestra oltre 500 agenti su una VPS da 10 dollari grazie al runtime in Rust, locale e privato via MCP.",
-          "en": "openhuman orchestrates 500+ agents on a $10 VPS through its Rust runtime, local-first and private over MCP."
+          "it": "openhuman orchestra oltre 500 agenti su una VPS da 10 dollari grazie al runtime in Rust, locale e privato.",
+          "en": "openhuman orchestrates 500+ agents on a $10 VPS through its Rust runtime, local-first and private."
         },
         "intermediate": {
-          "en": "Run 500+ agents on a $10 VPS: Rust, local-first and private over MCP.",
-          "it": "Esegui oltre 500 agenti su una VPS da 10 dollari: Rust, locale e privato via MCP."
+          "it": "Esegui oltre 500 agenti su una VPS da 10 dollari: Rust, locale e privato.",
+          "en": "Run 500+ agents on a $10 VPS: Rust, local-first and private."
         }
       }
     },
@@ -4344,7 +4344,7 @@
       }
     },
     "patchy631/ai-engineering-hub": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "text": {
@@ -4357,8 +4357,8 @@
           "en": "The hub of in-depth tutorials on models, RAG and real agent applications. It walks through LLMs, RAG and agent apps with hands-on Python examples."
         },
         "intermediate": {
-          "en": "Study LLMs and RAG through serious tutorials, then apply them to real agents over MCP.",
-          "it": "Studia LLM e RAG con tutorial seri e applicali ad agenti veri via MCP."
+          "it": "Studia LLM e RAG con tutorial seri e applicali ad agenti veri.",
+          "en": "Study LLMs and RAG through serious tutorials, then apply them to real agents."
         }
       }
     },
@@ -4496,7 +4496,7 @@
       }
     },
     "agentscope-ai/agentscope": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "text": {
@@ -6833,7 +6833,7 @@
       }
     },
     "aaif-goose/goose": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-codice",
       "level": "avanz",
       "text": {
@@ -7308,7 +7308,7 @@
       }
     },
     "zhayujie/CowAgent": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-harness",
       "level": "avanz",
       "text": {
@@ -7669,7 +7669,7 @@
       }
     },
     "78/xiaozhi-esp32": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-hack",
       "level": "base",
       "text": {
@@ -7745,7 +7745,7 @@
       }
     },
     "IBM/AssetOpsBench": {
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-hack",
       "level": "base",
       "text": {
@@ -8963,7 +8963,7 @@
   },
   "quote": {
     "ai-automazioni": 23,
-    "ai-cloud": 19,
+    "ai-cloud": 20,
     "ai-codice": 73,
     "ai-dati": 21,
     "ai-design": 29,
@@ -8975,7 +8975,7 @@
     "ai-lavoro": 21,
     "ai-memoria": 54,
     "ai-sicurezza": 20,
-    "ai-skill": 30,
+    "ai-skill": 29,
     "ai-web": 38
   }
 }

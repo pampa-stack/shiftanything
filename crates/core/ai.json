@@ -1709,7 +1709,7 @@
       "name": "paperclip",
       "author": "paperclipai",
       "repo": "https://github.com/paperclipai/paperclip",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "lists": [
@@ -1730,43 +1730,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "en": "The open app teams use to manage agents at work.",
@@ -1859,7 +1823,7 @@
       "name": "gemini-cli",
       "author": "google-gemini",
       "repo": "https://github.com/google-gemini/gemini-cli",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-codice",
       "level": "base",
       "lists": [
@@ -1877,43 +1841,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "en": "Gemini's power in the terminal, open and free.",
@@ -2387,7 +2315,7 @@
       "author": "cheaper-inference",
       "repo": "https://github.com/cheaper-inference/OmniRoute",
       "kind": "repo",
-      "category": "ai-skill",
+      "category": "ai-cloud",
       "level": "base",
       "lists": [
         "search-ai-agents",
@@ -4337,7 +4265,7 @@
       "name": "goose",
       "author": "aaif-goose",
       "repo": "https://github.com/aaif-goose/goose",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-codice",
       "level": "avanz",
       "lists": [
@@ -4355,43 +4283,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "it": "Un agente AI estensibile che installa, esegue, modifica e collauda con qualsiasi LLM.",
@@ -4755,7 +4647,7 @@
       "name": "CowAgent",
       "author": "zhayujie",
       "repo": "https://github.com/zhayujie/CowAgent",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-harness",
       "level": "avanz",
       "lists": [
@@ -4776,43 +4668,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "en": "An open personal assistant: plans, tools, self-evolution.",
@@ -5103,7 +4959,7 @@
       "name": "openhuman",
       "author": "tinyhumansai",
       "repo": "https://github.com/tinyhumansai/openhuman",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "lists": [
@@ -5122,55 +4978,19 @@
         "declared": true
       },
       "copyleft": true,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "en": "The fastest, cheapest open agent harness: 500 agents on $10.",
           "it": "L'harness open più veloce ed economico: 500 agenti su 10$."
         },
         "expert": {
-          "it": "openhuman orchestra oltre 500 agenti su una VPS da 10 dollari grazie al runtime in Rust, locale e privato via MCP.",
-          "en": "openhuman orchestrates 500+ agents on a $10 VPS through its Rust runtime, local-first and private over MCP."
+          "it": "openhuman orchestra oltre 500 agenti su una VPS da 10 dollari grazie al runtime in Rust, locale e privato.",
+          "en": "openhuman orchestrates 500+ agents on a $10 VPS through its Rust runtime, local-first and private."
         },
         "intermediate": {
-          "en": "Run 500+ agents on a $10 VPS: Rust, local-first and private over MCP.",
-          "it": "Esegui oltre 500 agenti su una VPS da 10 dollari: Rust, locale e privato via MCP."
+          "it": "Esegui oltre 500 agenti su una VPS da 10 dollari: Rust, locale e privato.",
+          "en": "Run 500+ agents on a $10 VPS: Rust, local-first and private."
         }
       }
     },
@@ -5291,7 +5111,7 @@
       "name": "ai-engineering-hub",
       "author": "patchy631",
       "repo": "https://github.com/patchy631/ai-engineering-hub",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "lists": [
@@ -5309,43 +5129,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "en": "In-depth tutorials on LLMs, RAG and real-world AI agents.",
@@ -5356,8 +5140,8 @@
           "en": "The hub of in-depth tutorials on models, RAG and real agent applications. It walks through LLMs, RAG and agent apps with hands-on Python examples."
         },
         "intermediate": {
-          "en": "Study LLMs and RAG through serious tutorials, then apply them to real agents over MCP.",
-          "it": "Studia LLM e RAG con tutorial seri e applicali ad agenti veri via MCP."
+          "it": "Studia LLM e RAG con tutorial seri e applicali ad agenti veri.",
+          "en": "Study LLMs and RAG through serious tutorials, then apply them to real agents."
         }
       }
     },
@@ -6438,7 +6222,7 @@
       "name": "agentscope",
       "author": "agentscope-ai",
       "repo": "https://github.com/agentscope-ai/agentscope",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-framework",
       "level": "avanz",
       "lists": [
@@ -6456,43 +6240,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "it": "Un framework per costruire agenti AI trasparenti, anche multi-agente e multimodali.",
@@ -7107,7 +6855,7 @@
       "name": "xiaozhi-esp32",
       "author": "78",
       "repo": "https://github.com/78/xiaozhi-esp32",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-hack",
       "level": "base",
       "lists": [
@@ -7124,43 +6872,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "it": "Un chatbot vocale su ESP32 che usa MCP per parlare con un assistente.",
@@ -21428,7 +21140,7 @@
       "name": "AssetOpsBench",
       "author": "IBM",
       "repo": "https://github.com/IBM/AssetOpsBench",
-      "kind": "mcp",
+      "kind": "repo",
       "category": "ai-hack",
       "level": "base",
       "lists": [
@@ -21445,43 +21157,7 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "mcp",
-          "source": "https://code.claude.com/docs/en/mcp"
-        },
-        {
-          "program": "codex",
-          "feature": "mcp",
-          "source": "https://developers.openai.com/codex/mcp"
-        },
-        {
-          "program": "cursor",
-          "feature": "mcp",
-          "source": "https://cursor.com/docs/mcp"
-        },
-        {
-          "program": "vscode",
-          "feature": "mcp",
-          "source": "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
-        },
-        {
-          "program": "opencode",
-          "feature": "mcp",
-          "source": "https://opencode.ai/docs/mcp-servers/"
-        },
-        {
-          "program": "zed",
-          "feature": "mcp",
-          "source": "https://zed.dev/docs/ai/mcp"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "mcp",
-          "source": "https://www.jetbrains.com/help/ai-assistant/mcp.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "en": "A benchmark for industrial asset-ops AI agents.",

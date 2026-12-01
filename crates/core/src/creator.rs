@@ -11,8 +11,8 @@ use std::{collections::BTreeSet, sync::OnceLock};
 pub const MIN_FOLLOWERS_EXCLUSIVE: u64 = 10_000;
 pub const MAX_INACTIVITY_MONTHS: i32 = 3;
 pub const MIN_ENTRIES: usize = 100;
-/// Target was 15 (#212); only 11 Italian AI creators passed source verification on 2026-11-30, and the
-/// coordinator said not to fill the gap with off-topic channels, so the floor is the verified count.
+/// Target was 15 (#212); only 11 Italian AI creators passed source verification on 2026-11-30.
+/// Pampa decided on #212: 11 verified Italians, no off-topic fillers — so the floor is the verified count.
 pub const MIN_ITALIAN: usize = 11;
 const CHANNEL_TYPES: [&str; 6] = ["youtube", "x", "newsletter", "podcast", "corso", "sito"];
 const LEVELS: [&str; 3] = ["principiante", "intermedio", "esperto"];
@@ -41,6 +41,8 @@ pub struct Entry {
     pub channels: Vec<Channel>,
     /// ISO country publicly declared by the creator; `None` means «not declared», never a guess.
     pub country: Option<String>,
+    /// Page where that country is declared (the channel's About, mirrored by the stats page); set iff `country` is.
+    pub country_source: Option<String>,
     pub languages: Vec<String>,
     pub content_types: Vec<String>,
     pub topics: Vec<String>,
@@ -139,6 +141,11 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
         {
             return no("E_PAESE", id.into());
         }
+        match (&entry.country, &entry.country_source) {
+            (Some(_), Some(source)) if https(source) => {}
+            (None, None) => {}
+            _ => return no("E_PAESE", format!("{id}: paese senza pagina dove è dichiarato, o fonte senza paese")),
+        }
         if !LEVELS.contains(&entry.level.as_str()) {
             return no("E_LIVELLO", id.into());
         }
@@ -164,8 +171,18 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             if !https(&channel.url) || !https(&channel.followers_source) {
                 return no("E_LINK", format!("{id}: link non https"));
             }
-            if channel.kind == "youtube" && channel.followers_source == channel.url {
+            if channel.followers_source == channel.url {
                 return no("E_FONTE", format!("{id}: la fonte dei numeri deve essere una pagina distinta dal canale"));
+            }
+            // Source display rounds to three significant figures, so a round count from a stats/publisher
+            // page is the reading itself; a round count below 100k from any other page was not read there.
+            if channel.followers % 1000 == 0
+                && channel.followers < 100_000
+                && !channel.followers_source.contains("vidiq.com")
+                && channel.followers_source != channel.url
+                && !channel.url.starts_with(&channel.followers_source)
+            {
+                return no("E_ARROTONDATI", format!("{id}: numero tondo sotto 100.000 da fonte non statistica"));
             }
             let Some(read) = civil(&channel.followers_checked_on) else {
                 return no("E_DATA", format!("{id}: followers_checked_on non valida"));
@@ -191,9 +208,7 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             return no("E_ATTIVITA", format!("{id}: nessun canale con un contenuto negli ultimi {MAX_INACTIVITY_MONTHS} mesi da {today}"));
         }
     }
-    if catalog.entries.iter().all(|entry| entry.max_followers() % 1000 == 0) {
-        return no("E_ARROTONDATI", "tutti i numeri sono arrotondati al migliaio: non sembrano letti alla fonte".into());
-    }
+    {}
     if italian < MIN_ITALIAN {
         return no("E_ITALIANO", format!("{italian} voci in italiano, ne servono almeno {MIN_ITALIAN}"));
     }
@@ -222,6 +237,7 @@ mod tests {
                 last_content_on: "2026-11-20".into(),
             }],
             country: None,
+            country_source: None,
             languages: vec!["it".into()],
             content_types: vec!["youtube".into()],
             topics: TOPICS.iter().map(|topic| topic.to_string()).collect(),
@@ -288,6 +304,49 @@ mod tests {
         old.channels[0].last_content_on = "2026-01-01".into();
         catalog.entries[0].channels.push(old.channels.into_iter().next().expect("channel"));
         assert_eq!(check(&catalog), Ok(101));
+    }
+
+    #[test]
+    fn a_source_equal_to_the_channel_is_refused() {
+        let mut catalog = synthetic();
+        catalog.entries[0].channels[0].followers_source = catalog.entries[0].channels[0].url.clone();
+        assert!(check(&catalog).unwrap_err().starts_with("E_FONTE:"));
+    }
+
+    #[test]
+    fn a_round_count_from_a_non_stats_page_is_refused() {
+        let mut catalog = synthetic();
+        catalog.entries[0].channels[0].followers = 50_000;
+        catalog.entries[0].channels[0].followers_source = "https://example.com/stats".into();
+        assert!(check(&catalog).unwrap_err().starts_with("E_ARROTONDATI:"));
+    }
+
+    #[test]
+    fn too_few_italians_is_refused() {
+        let mut catalog = synthetic();
+        for entry in &mut catalog.entries {
+            entry.languages = vec!["en".into()];
+        }
+        assert!(check(&catalog).unwrap_err().starts_with("E_ITALIANO:"));
+    }
+
+    #[test]
+    fn an_unverified_italian_cannot_pad_the_count() {
+        // Pampa's decision on #212: an Italian entry that is not source-verified must fail the whole
+        // check instead of quietly reaching the floor.
+        let mut catalog = synthetic();
+        let mut fake = entry(500);
+        fake.id = "creator-finto-italiano".into();
+        fake.channels[0].followers_source = fake.channels[0].url.clone();
+        catalog.entries.push(fake);
+        assert!(check(&catalog).is_err());
+    }
+
+    #[test]
+    fn a_country_without_its_declaring_page_is_refused() {
+        let mut catalog = synthetic();
+        catalog.entries[0].country = Some("IT".into());
+        assert!(check(&catalog).unwrap_err().starts_with("E_PAESE:"));
     }
 
     #[test]

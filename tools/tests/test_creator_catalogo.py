@@ -48,12 +48,30 @@ class TestCreator(unittest.TestCase):
             self.assertNotIn(voce["id"], ids)
             ids.add(voce["id"])
             self.assertTrue(any(c["followers"] > MIN_SEGUACI for c in voce["channels"]), voce["id"])
+            # Allineato al Rust (#227): basta un canale attivo negli ultimi 3 mesi.
+            self.assertTrue(
+                any(mesi_prima(self.oggi, MESI) <= datetime.date.fromisoformat(c["last_content_on"]) <= self.oggi for c in voce["channels"]),
+                voce["id"],
+            )
+            # Paese solo con la pagina dove e' dichiarato (E_PAESE).
+            if voce["country"] is None:
+                self.assertIsNone(voce["country_source"], voce["id"])
+            else:
+                self.assertTrue((voce["country_source"] or "").startswith("https://"), voce["id"])
             for canale in voce["channels"]:
                 self.assertTrue(canale["url"].startswith("https://"), voce["id"])
                 self.assertTrue(canale["followers_source"].startswith("https://"), voce["id"])
+                self.assertNotEqual(canale["followers_source"], canale["url"], voce["id"])  # E_FONTE
+                # E_ARROTONDATI: tondo sotto 100.000 solo da pagine statistiche/editore.
+                if (
+                    canale["followers"] % 1000 == 0
+                    and canale["followers"] < 100000
+                    and "vidiq.com" not in canale["followers_source"]
+                    and not canale["url"].startswith(canale["followers_source"])
+                ):
+                    self.fail(f"{voce['id']}: numero tondo da fonte non statistica")
                 ultimo = datetime.date.fromisoformat(canale["last_content_on"])
                 letto = datetime.date.fromisoformat(canale["followers_checked_on"])
-                self.assertGreaterEqual(ultimo, limite, voce["id"])
                 self.assertLessEqual(ultimo, self.oggi, voce["id"])
                 self.assertLessEqual(letto, self.oggi, voce["id"])
                 self.assertTrue(voce["description"]["it"].strip(), voce["id"])

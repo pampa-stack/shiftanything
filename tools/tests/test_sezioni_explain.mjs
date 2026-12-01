@@ -8,6 +8,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {closeChromeProfile} from './chrome_profile.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -86,7 +87,7 @@ test('explain: catalogo, ricerca, livelli e ritorno del fuoco', {skip: !chrome &
     assert.equal(search.pendingEmpty, true);
     ws.close();
   } finally {
-    browser.kill();
+    await closeChromeProfile(browser, profile);
     server.close();
   }
 });

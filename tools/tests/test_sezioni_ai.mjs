@@ -4,12 +4,13 @@
 // calculation on the data gives. Needs Chrome or Chromium (CHROME_BIN, else google-chrome / chromium); without one the tests are skipped, not passed.
 // The AI section is «coming soon» in the shipped bar until Pampa turns it on (#211): the bar tests read the real page, the AI catalog tests read
 // a fixture the Python generator produces with AI active — exactly the page a one-line SEZIONI flip regenerates.
-import {readFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
+import {readFileSync, mkdirSync, mkdtempSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {closeChromeProfile} from './chrome_profile.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -139,10 +140,8 @@ for lingua in ('it', 'en'):
   for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
 });
 test.after(async () => {
-  if (browser) { const exited = new Promise(resolve => browser.once('exit', resolve)); browser.kill(); await Promise.race([exited, sleep(5000)]); }
+  await closeChromeProfile(browser, profile, fixture);
   server.close();
-  if (profile) rmSync(profile, {recursive: true, force: true, maxRetries: 10, retryDelay: 300});
-  if (fixture) rmSync(fixture, {recursive: true, force: true, maxRetries: 10, retryDelay: 300});
 });
 
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');

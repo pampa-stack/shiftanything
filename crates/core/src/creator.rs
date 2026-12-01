@@ -90,6 +90,17 @@ fn https(url: &str) -> bool {
     url.starts_with("https://") && url.len() > 8 && !url.contains(char::is_whitespace)
 }
 
+/// Same page, for link comparison: trailing slashes and channel tab suffixes do not make a new page.
+fn normalized(url: &str) -> String {
+    let mut out = url.trim_end_matches('/').to_lowercase();
+    for tab in ["/about", "/videos", "/streams", "/playlists", "/community", "/featured"] {
+        if let Some(stripped) = out.strip_suffix(tab) {
+            out = stripped.trim_end_matches('/').to_string();
+        }
+    }
+    out
+}
+
 fn valid_id(id: &str) -> bool {
     let Some(rest) = id.strip_prefix("creator-") else { return false };
     !rest.is_empty()
@@ -133,7 +144,8 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
         if entry.languages.iter().any(|l| l.len() != 2 || !l.chars().all(|c| c.is_ascii_lowercase())) || entry.languages.is_empty() {
             return no("E_LINGUA", id.into());
         }
-        if entry.languages.iter().any(|l| l.as_str() == "it") {
+        let is_italian = entry.languages.iter().any(|l| l.as_str() == "it");
+        if is_italian {
             italian += 1;
         }
         if let Some(country) = &entry.country
@@ -171,17 +183,12 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             if !https(&channel.url) || !https(&channel.followers_source) {
                 return no("E_LINK", format!("{id}: link non https"));
             }
-            if channel.followers_source == channel.url {
+            if normalized(&channel.followers_source) == normalized(&channel.url) {
                 return no("E_FONTE", format!("{id}: la fonte dei numeri deve essere una pagina distinta dal canale"));
             }
             // Source display rounds to three significant figures, so a round count from a stats/publisher
             // page is the reading itself; a round count below 100k from any other page was not read there.
-            if channel.followers % 1000 == 0
-                && channel.followers < 100_000
-                && !channel.followers_source.contains("vidiq.com")
-                && channel.followers_source != channel.url
-                && !channel.url.starts_with(&channel.followers_source)
-            {
+            if channel.followers % 1000 == 0 && channel.followers < 100_000 && !channel.followers_source.contains("vidiq.com") {
                 return no("E_ARROTONDATI", format!("{id}: numero tondo sotto 100.000 da fonte non statistica"));
             }
             let Some(read) = civil(&channel.followers_checked_on) else {
@@ -201,6 +208,10 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
                 qualifies = true;
             }
         }
+        if is_italian && !qualifies {
+            // An unverified Italian entry must not pad the Italian floor (Pampa's decision on #212).
+            return no("E_ITALIANO", format!("{id}: voce italiana senza canale oltre {MIN_FOLLOWERS_EXCLUSIVE}: non conta per il minimo"));
+        }
         if !qualifies {
             return no("E_SOGLIA", format!("{id}: nessun canale oltre {MIN_FOLLOWERS_EXCLUSIVE} seguaci"));
         }
@@ -208,7 +219,6 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             return no("E_ATTIVITA", format!("{id}: nessun canale con un contenuto negli ultimi {MAX_INACTIVITY_MONTHS} mesi da {today}"));
         }
     }
-    {}
     if italian < MIN_ITALIAN {
         return no("E_ITALIANO", format!("{italian} voci in italiano, ne servono almeno {MIN_ITALIAN}"));
     }
@@ -277,6 +287,7 @@ mod tests {
     #[test]
     fn exactly_10000_followers_is_not_enough() {
         let mut catalog = synthetic();
+        catalog.entries[0].languages = vec!["en".into()];
         for channel in &mut catalog.entries[0].channels {
             channel.followers = MIN_FOLLOWERS_EXCLUSIVE;
         }
@@ -308,9 +319,11 @@ mod tests {
 
     #[test]
     fn a_source_equal_to_the_channel_is_refused() {
-        let mut catalog = synthetic();
-        catalog.entries[0].channels[0].followers_source = catalog.entries[0].channels[0].url.clone();
-        assert!(check(&catalog).unwrap_err().starts_with("E_FONTE:"));
+        for suffix in ["", "/", "/about", "/videos"] {
+            let mut catalog = synthetic();
+            catalog.entries[0].channels[0].followers_source = format!("{}{suffix}", catalog.entries[0].channels[0].url);
+            assert!(check(&catalog).unwrap_err().starts_with("E_FONTE:"), "{suffix}");
+        }
     }
 
     #[test]
@@ -332,14 +345,14 @@ mod tests {
 
     #[test]
     fn an_unverified_italian_cannot_pad_the_count() {
-        // Pampa's decision on #212: an Italian entry that is not source-verified must fail the whole
-        // check instead of quietly reaching the floor.
+        // Pampa's decision on #212: an Italian entry without a channel over the threshold is padding,
+        // not a verified voice — it fails as E_ITALIANO, not as a generic threshold error.
         let mut catalog = synthetic();
         let mut fake = entry(500);
         fake.id = "creator-finto-italiano".into();
-        fake.channels[0].followers_source = fake.channels[0].url.clone();
+        fake.channels[0].followers = 900;
         catalog.entries.push(fake);
-        assert!(check(&catalog).is_err());
+        assert!(check(&catalog).unwrap_err().starts_with("E_ITALIANO:"));
     }
 
     #[test]

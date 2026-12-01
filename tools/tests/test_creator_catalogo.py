@@ -61,21 +61,23 @@ class TestCreator(unittest.TestCase):
             for canale in voce["channels"]:
                 self.assertTrue(canale["url"].startswith("https://"), voce["id"])
                 self.assertTrue(canale["followers_source"].startswith("https://"), voce["id"])
-                self.assertNotEqual(canale["followers_source"], canale["url"], voce["id"])  # E_FONTE
+                def norm(u):
+                    u = u.rstrip("/").lower()
+                    for tab in ("/about", "/videos", "/streams", "/playlists", "/community", "/featured"):
+                        if u.endswith(tab):
+                            u = u[: -len(tab)].rstrip("/")
+                    return u
+
+                self.assertNotEqual(norm(canale["followers_source"]), norm(canale["url"]), voce["id"])  # E_FONTE
                 # E_ARROTONDATI: tondo sotto 100.000 solo da pagine statistiche/editore.
-                if (
-                    canale["followers"] % 1000 == 0
-                    and canale["followers"] < 100000
-                    and "vidiq.com" not in canale["followers_source"]
-                    and not canale["url"].startswith(canale["followers_source"])
-                ):
+                if canale["followers"] % 1000 == 0 and canale["followers"] < 100000 and "vidiq.com" not in canale["followers_source"]:
                     self.fail(f"{voce['id']}: numero tondo da fonte non statistica")
                 ultimo = datetime.date.fromisoformat(canale["last_content_on"])
                 letto = datetime.date.fromisoformat(canale["followers_checked_on"])
                 self.assertLessEqual(ultimo, self.oggi, voce["id"])
                 self.assertLessEqual(letto, self.oggi, voce["id"])
-                self.assertTrue(voce["description"]["it"].strip(), voce["id"])
-                self.assertTrue(voce["description"]["en"].strip(), voce["id"])
+            self.assertTrue(voce["description"]["it"].strip(), voce["id"])
+            self.assertTrue(voce["description"]["en"].strip(), voce["id"])
 
     def test_varieta(self):
         voci = self.doc["entries"]

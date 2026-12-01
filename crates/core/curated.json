@@ -62740,5 +62740,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "geolibre",
+    "name": "GeoLibre",
+    "repo": "https://github.com/opengeos/GeoLibre",
+    "author": "GeoLibre project",
+    "level": "base",
+    "category": "gis",
+    "description": {
+      "it": "Esplora e analizza mappe e dati geospaziali in privato sul tuo computer, senza server",
+      "en": "Explore and analyze maps and geospatial data privately on your computer, with no server"
+    },
+    "alternatives": [
+      "QGIS"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/opengeos/GeoLibre/blob/main/LICENSE",
+    "website": "https://geolibre.app",
+    "releases": "https://github.com/opengeos/GeoLibre/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/opengeos/GeoLibre#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/opengeos/GeoLibre/main/apps/geolibre-desktop/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/opengeos/GeoLibre/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/opengeos/GeoLibre/blob/main/README.md"
+    },
+    "stars": {
+      "count": 9160,
+      "source": "https://github.com/opengeos/GeoLibre/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v3.11.0",
+      "date": "2026-11-28",
+      "source": "https://github.com/opengeos/GeoLibre/releases/tag/v3.11.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 49660692,
+          "size_max": 49660692
+        }
+      ]
+    }
   }
 ]

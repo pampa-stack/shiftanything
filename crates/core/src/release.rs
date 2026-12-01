@@ -2008,6 +2008,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "nightingale" => WindowsMsiRecipe { ..publisher(c::NIGHTINGALE.repo, &["rzru"]) },
         "markflowy" => WindowsMsiRecipe { ..publisher(c::MARKFLOWY.repo, &["drl990114"]) },
         "dbx" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::DBX.repo, &["dbx"]) },
+        "geolibre" => WindowsMsiRecipe {
+            display_names: &["GeoLibre Desktop"],
+            folders: &["GeoLibre Desktop"],
+            exes: &["geolibre-desktop.exe"],
+            ..publisher(c::GEOLIBRE.repo, &["geolibre"])
+        },
         _ => return None,
     })
 }
@@ -3463,6 +3469,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("t8y2/dbx", "v0.6.75") => &[("DBX_0.6.75_x64_en-US.msi", 45_740_032, "c5385dc84adc5a9766456b1b4b702be1e8c574453c874c03702c5141020bcf4b")],
         ("t8y2/dbx", "v0.6.76") => &[("DBX_0.6.76_x64_en-US.msi", 45_981_696, "84a2c83ccfc8e7dcc48f03bc4fea75c5b6fd38d8af388b1fa16d64899bbff1ad")],
+        ("opengeos/GeoLibre", "v3.10.1") => {
+            &[("GeoLibre.Desktop_3.10.1_x64_en-US.msi", 49_394_719, "c26fd300fc31ad097f20b7c7f8e887fd8d56df3a370d2b550a255f9b408efea5")]
+        }
+        ("opengeos/GeoLibre", "v3.11.0") => {
+            &[("GeoLibre.Desktop_3.11.0_x64_en-US.msi", 49_660_692, "a00f66c3c1250eec7db67cfc0dbf189ace5b79ba217b21cd6133133e61f209b4")]
+        }
         _ => &[],
     };
     let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));

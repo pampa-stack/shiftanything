@@ -9,7 +9,7 @@ EcoPasteHub/EcoPaste	7632 (search)	Apache-2.0 (file letto)	nessun MSI, una sola 
 spieglt/FlyingCarpet	5396 (search)	GPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
 codeforreal1/compressO	5017 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
 Splode/pomotroid	5640 (search)	MIT (file letto)	nessun MSI	scartata	installer Windows non MSI
-opengeos/GeoLibre	9152 (search)	MIT (da search; file da rileggere in scheda)	v3.11.0 / v3.10.1: GeoLibre.Desktop_<v>_x64_en-US.msi	sondata	da confermare in scheda: piattaforma GIS desktop; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa (categoria gis)
+opengeos/GeoLibre	9160 (repo API)	MIT (file letto)	v3.11.0 / v3.10.1: GeoLibre.Desktop_<v>_x64_en-US.msi	verificata (voce 92)	ciclo passato il 2026-12-01: installa/apri/aggiorna/riapri/rimuovi con ricevute uguali, due finestre lette, rimozione pulita
 FortoGraphy/prism-download-manager	2760 (search)	MIT (da search)	v1.2.13 / v1.2.12: Prism_<v>_x64_en-US.msi	sondata (al posto di ILSpy)	da confermare in scheda: gestore di scaricamenti generico stile IDM (non legato a servizi di streaming); pacchetti e hash sull'host pronti; se la revisione lo ritiene area grigia, subentra una lontana
 TabularisDB/tabularis	5578 (search)	Apache-2.0 (da search)	v0.34.0 / v0.33.1: tabularis_<v>_x64_en-US.msi	sondata (al posto di GitHub Desktop)	da confermare in scheda: workspace SQL desktop; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa
 KnifeLemon/Filee	nel catalogo (filee)	MIT	nessun MSI	scartata	installer Windows non MSI

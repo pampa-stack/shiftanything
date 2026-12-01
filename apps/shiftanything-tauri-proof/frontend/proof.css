@@ -3,9 +3,16 @@
 .detail-capabilities ul { display:grid; gap:6px; margin:0; padding-inline-start:17px; font-size:13px; line-height:1.5; }
 .detail-capabilities li::marker { color:var(--acc); }
 
-/* Requested adjustments to the approved Promptica template: one card height per breakpoint. */
+/* Requested adjustments to the approved Promptica template: one card height per breakpoint.
+   Rows are named so a card with no alternative line still keeps the download size above the buttons (#203). */
 .bar .seg > * { text-transform:uppercase; }
-.catalog-grid .cell { height:400px; display:grid; grid-template-rows:66px 134px 19px 16px 40px 47px; gap:9px; align-content:start; }
+.catalog-grid .cell { height:400px; display:grid; grid-template-rows:66px 134px 19px 16px 40px 47px; grid-template-areas:"head" "shot" "badges" "alt" "meta" "acts"; gap:9px; align-content:start; }
+.catalog-grid .cell > .card-head { grid-area:head; }
+.catalog-grid .cell > .preview-shot { grid-area:shot; }
+.catalog-grid .cell > .badges { grid-area:badges; }
+.catalog-grid .cell > .c-alt { grid-area:alt; }
+.catalog-grid .cell > .release-meta { grid-area:meta; }
+.catalog-grid .cell > .c-acts { grid-area:acts; }
 .card-head,.c-mid,.c-mid > div { min-width:0; }
 .card-head .c-mid > div { flex:1; }
 .c-name { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }

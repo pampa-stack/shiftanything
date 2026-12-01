@@ -5600,14 +5600,17 @@ mod tests {
         let of = |tag: &str| {
             // By repo and tag (#234): another Craft app shipping a `v0.23.x` would make a
             // tag-only search return its file.
-            let receipt = artcraft_launcher_core::mac_receipts::RECEIPTS
-                .iter()
-                .find(|r| r.repo == "storytold/photocraft" && r.tag == tag)
-                .expect("a PhotoCraft receipt");
+            let (name, size, sha256) =
+                artcraft_launcher_core::mac_receipts::for_release("storytold/photocraft", tag).next().expect("a PhotoCraft receipt");
             Release {
                 version: artcraft_launcher_core::version::parse(tag.trim_start_matches('v')),
                 tag: tag.to_string(),
-                assets: vec![artcraft_launcher_core::mac_receipts::asset_of(receipt)],
+                assets: vec![Asset {
+                    name: name.into(),
+                    size,
+                    url: format!("{}{tag}/{name}", artcraft_launcher_core::release::download_prefix("storytold/photocraft")),
+                    sha256: Some(sha256.into()),
+                }],
                 ..Release::default()
             }
         };
@@ -5651,19 +5654,18 @@ mod tests {
         assert!(matches!(&out, LatestRelease::Found(r) if r.tag == "v0.23.1"), "the installed copy keeps the latest it can install: {out:?}");
     }
 
-    /// #234: a receipt lookup names the repo, not just the tag. `v0.19.1` shipped for both
-    /// DeckCraft and WordCraft, so searching by tag alone returns whichever comes first in
-    /// `RECEIPTS`: an update built from it would install another app's file.
+    /// #234: a receipt lookup names the repo, not just the tag. `for_release` filters by
+    /// both: `v0.19.1` shipped for DeckCraft and WordCraft, so searching by tag alone returns
+    /// whichever comes first in `RECEIPTS` instead of the app's own file.
     #[test]
     fn a_receipt_lookup_names_the_repo_not_just_the_tag() {
-        use artcraft_launcher_core::mac_receipts::RECEIPTS;
-        assert_eq!(RECEIPTS.iter().filter(|r| r.tag == "v0.19.1").count(), 2, "the collision this guards against");
-        for (repo, name) in
-            [("storytold/deckcraft", "deckcraft-0.19.1-macos-universal.dmg"), ("storytold/wordcraft", "wordcraft-0.19.1-macos-universal.dmg")]
-        {
-            let receipt = RECEIPTS.iter().find(|r| r.repo == repo && r.tag == "v0.19.1").expect("the app's own receipt");
-            assert_eq!(receipt.name, name, "{repo} must resolve to its own file");
-        }
+        use artcraft_launcher_core::mac_receipts::{RECEIPTS, for_release};
+        let deck = for_release("storytold/deckcraft", "v0.19.1").next().expect("deckcraft's own receipt");
+        let word = for_release("storytold/wordcraft", "v0.19.1").next().expect("wordcraft's own receipt");
+        assert_ne!(deck.0, word.0, "the same tag ships a different file per repo");
+        assert!(deck.0.starts_with("deckcraft-") && word.0.starts_with("wordcraft-"), "each repo resolves to its own file");
+        let by_tag_only = RECEIPTS.iter().find(|r| r.tag == "v0.19.1").expect("a v0.19.1 receipt");
+        assert_ne!(by_tag_only.name, word.0, "a tag-only search hands back another app's file");
     }
 
     /// #204: PhotoCraft is no longer offered on Mac Intel, but a copy already installed there

@@ -738,8 +738,8 @@
           "it": "Il framework dei modelli all'avanguardia: testo, visione e audio."
         },
         "expert": {
-          "en": "Transformers is Hugging Face's framework for defining cutting-edge machine-learning models across text, vision, audio and multimodal work, for inference and training. Weights download from the hub and run on PyTorch locally or in the cloud, for inference and training.",
-          "it": "Transformers è il framework di Hugging Face per i modelli di apprendimento automatico in testo, visione, audio e multimodali, per inferenza e addestramento. I pesi si scaricano dall'hub e girano su PyTorch in locale o su cloud, per inferenza e training."
+          "en": "Transformers is Hugging Face's framework for defining cutting-edge machine-learning models across text, vision, audio and multimodal work, for inference and training. Weights download from the hub and run on PyTorch locally or in the cloud.",
+          "it": "Transformers è il framework di Hugging Face per i modelli di apprendimento automatico in testo, visione, audio e multimodali, per inferenza e addestramento. I pesi si scaricano dall'hub e girano su PyTorch in locale o su cloud."
         },
         "intermediate": {
           "en": "Use pretrained models from the hub or train new ones: PyTorch, NLP, vision and speech recognition.",
@@ -3059,8 +3059,8 @@
           "it": "Skill di Cloudflare per audit di sicurezza in più fasi, verificati."
         },
         "expert": {
-          "en": "Cloudflare's skill for coding-agent security audits: several independent phases with verified findings in machine-readable form. It triggers in the coding agent and returns verifiable findings in machine format.",
-          "it": "La skill di Cloudflare per audit di sicurezza degli agenti di programmazione: più fasi indipendenti e scoperte verificate in formato leggibile dalle macchine. Si attiva nell'agente di programmazione e restituisce scoperte verificabili in formato macchina."
+          "en": "Cloudflare's skill for coding-agent security audits: several independent phases with verified findings in machine-readable form. It triggers inside the coding agent when an audit is needed.",
+          "it": "La skill di Cloudflare per audit di sicurezza degli agenti di programmazione: più fasi indipendenti e scoperte verificate in formato leggibile dalle macchine. Si attiva dentro l'agente di programmazione quando serve un audit."
         },
         "intermediate": {
           "en": "Enable the skill in the coding agent: it runs the audit in independent phases and returns machine-readable findings.",
@@ -4756,8 +4756,8 @@
           "en": "Made for learning by doing; still read the commands before running them."
         },
         "expert": {
-          "it": "Guida con esempi da copiare per Claude Code, dai concetti di base agli agenti. I template già pronti si copiano e si adattano ai propri progetti con Claude Code.",
-          "en": "A guide with copy-ready examples for Claude Code, from basic concepts to agents. Its ready templates copy over and adapt to your own Claude Code projects."
+          "it": "Guida con esempi da copiare per Claude Code, dai concetti di base agli agenti. I template pronti all'uso portano valore immediato.",
+          "en": "A guide with copy-ready examples for Claude Code, from basic concepts to agents. The ready-to-use templates bring immediate value."
         }
       }
     },
@@ -4831,8 +4831,8 @@
           "it": "Agenti resilienti disegnati come grafi: il motore di LangChain."
         },
         "expert": {
-          "en": "LangGraph builds resilient agents as state graphs, for reliable agentic flows in production. Graphs run in production for enterprises with loops, branches and lasting memory.",
-          "it": "LangGraph costruisce agenti resilienti come grafi a stati, per flussi agentici affidabili in produzione. I grafi girano in produzione per aziende con cicli, rami e memoria persistente."
+          "en": "LangGraph builds resilient agents as state graphs, for reliable agentic flows in production. Graphs run for enterprises with loops, branches and lasting memory.",
+          "it": "LangGraph costruisce agenti resilienti come grafi a stati, per flussi agentici affidabili in produzione. I grafi girano per le aziende con cicli, rami e memoria persistente."
         },
         "intermediate": {
           "en": "Draw stateful agents with LangGraph: loops, branches and memory for reliable flows.",
@@ -9143,8 +9143,8 @@
           "en": "It works with your accounts: check how it handles credentials."
         },
         "expert": {
-          "it": "App open source che coordina Claude, Codex e Grok e riusa gli abbonamenti che hai già. Riutilizza gli abbonamenti esistenti orchestrando i modelli in un'unica app.",
-          "en": "An open-source app that orchestrates Claude, Codex and Grok and reuses subscriptions you already have. It reuses existing subscriptions while orchestrating models in one app."
+          "it": "App open source che coordina Claude, Codex e Grok in un'unica app. Riusa gli abbonamenti che hai già per tutti e tre.",
+          "en": "An open-source app orchestrating Claude, Codex and Grok in one place. It reuses the subscriptions you already have for all three."
         }
       }
     },
@@ -9489,7 +9489,7 @@
       "name": "lemo-opuscar",
       "author": "lemomo-ai",
       "repo": "https://github.com/lemomo-ai/lemo-opuscar",
-      "kind": "repo",
+      "kind": "skill",
       "category": "ai-design",
       "level": "base",
       "lists": [
@@ -9507,7 +9507,38 @@
         "declared": false
       },
       "copyleft": false,
-      "compatible": [],
+      "compatible": [
+        {
+          "program": "claude-code",
+          "feature": "skill",
+          "source": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "program": "codex",
+          "feature": "skill",
+          "source": "https://developers.openai.com/codex/skills"
+        },
+        {
+          "program": "cursor",
+          "feature": "skill",
+          "source": "https://cursor.com/docs/skills"
+        },
+        {
+          "program": "vscode",
+          "feature": "skill",
+          "source": "https://code.visualstudio.com/docs/agent-customization/agent-skills"
+        },
+        {
+          "program": "zed",
+          "feature": "skill",
+          "source": "https://zed.dev/docs/ai/skills"
+        },
+        {
+          "program": "jetbrains",
+          "feature": "skill",
+          "source": "https://junie.jetbrains.com/docs/agent-skills.html"
+        }
+      ],
       "text": {
         "beginner": {
           "en": "99 code-made film styles for Claude Code, plus styles of your own.",
@@ -9818,8 +9849,8 @@
           "en": "Load documents and chat with nothing leaving the device."
         },
         "expert": {
-          "it": "Strumento per conversare con i propri documenti sul proprio dispositivo con modelli GPT; secondo la descrizione nessun dato lascia il dispositivo. Gira interamente sul dispositivo senza mandare dati in giro.",
-          "en": "A tool for chatting with your own documents on your own device using GPT models; per its description no data leaves the device. It runs fully on-device with no data sent anywhere."
+          "it": "Strumento per conversare con i propri documenti sul proprio dispositivo con modelli GPT. Nessun dato lascia il dispositivo: è privato al 100%.",
+          "en": "A tool for chatting with your own documents on your own device using GPT models. No data leaves the device: 100% private."
         }
       }
     },
@@ -11758,8 +11789,8 @@
           "it": "Test end-to-end di nuova generazione per app web e mobile."
         },
         "expert": {
-          "en": "A next-generation framework for end-to-end tests on web and mobile apps, with Playwright inside. Tests write once and run on both platforms.",
-          "it": "Il framework di test end-to-end di nuova generazione per app web e mobili, con Playwright dentro. I test si scrivono una volta e girano su entrambe le piattaforme."
+          "en": "A next-generation framework for end-to-end tests on web and mobile apps, with Playwright inside. It also covers AI testing and QA automation.",
+          "it": "Il framework di test end-to-end di nuova generazione per app web e mobili, con Playwright dentro. Copre anche AI testing e automazione del QA."
         },
         "intermediate": {
           "en": "Try the framework on web and mobile: it builds on Playwright for automated testing and QA.",
@@ -11797,8 +11828,8 @@
           "it": "Agente che evolve da solo: controllo totale con 6x token in meno."
         },
         "expert": {
-          "en": "GenericAgent is the self-evolving agent growing its skill tree from a seed into full system control. It grows from the seed to browser and desktop control on few tokens.",
-          "it": "GenericAgent è l'agente auto-evolutivo che fa crescere l'albero di skill da un seme fino al controllo completo. Cresce dal seme fino al controllo di browser e desktop con pochi token."
+          "en": "GenericAgent is the self-evolving agent growing its skill tree from a 3.3K-line seed into full system control. Control extends to browser and desktop on 6x fewer tokens.",
+          "it": "GenericAgent è l'agente auto-evolutivo che fa crescere l'albero di skill da un seme di 3.300 righe fino al controllo completo. Il controllo arriva a browser e desktop con 6 volte meno token."
         },
         "intermediate": {
           "en": "Start from the 3.3K-line seed and let the skill tree grow into full system control.",
@@ -12137,8 +12168,8 @@
           "it": "Oltre 20 LLM veloci con ricette per pre-training e deploy."
         },
         "expert": {
-          "en": "LitGPT packs 20+ speedy LLMs plus recipes for pretraining, finetuning and scale deployment. Recipes span pretraining, finetuning and scale deployment with Lightning.",
-          "it": "LitGPT offre oltre 20 modelli linguistici ad alte prestazioni con ricette per pre-allenarli, affinarli e distribuirli. Le ricette coprono pre-training, fine-tuning e deploy su scala con Lightning."
+          "en": "LitGPT packs 20+ speedy LLMs. Recipes span pretraining, finetuning and scale deployment with Lightning.",
+          "it": "LitGPT offre oltre 20 modelli linguistici ad alte prestazioni. Le ricette coprono pre-training, fine-tuning e deploy su scala con Lightning."
         },
         "intermediate": {
           "en": "Pretrain, finetune and deploy at scale with Lightning AI's LLM inference recipes.",
@@ -13727,8 +13758,8 @@
           "en": "Run it only on a test machine: the agent can click and type anywhere."
         },
         "expert": {
-          "it": "Framework che permette a un modello multimodale di operare un computer guardando lo schermo. Guarda lo schermo con modelli multimodali e agisce con PyAutoGUI.",
-          "en": "A framework that lets a multimodal model operate a computer by looking at the screen. It watches the screen with multimodal models and acts through PyAutoGUI."
+          "it": "Framework che permette a un modello multimodale di operare un computer guardando lo schermo. Agisce via PyAutoGUI per automatizzare il computer.",
+          "en": "A framework that lets a multimodal model operate a computer by looking at the screen. It acts through PyAutoGUI to automate the computer."
         }
       }
     },

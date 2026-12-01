@@ -53,11 +53,16 @@ test('explain: catalogo, ricerca, livelli e ritorno del fuoco', {skip: !chrome &
     for (let i = 0; i < 120 && !(await run("document.querySelectorAll('[data-explain-app]').length > 0")); i++) await sleep(250);
     const shown = await run(`(() => { const p = document.querySelector('[data-explain-panel]'); document.querySelector('.body').hidden = true; p.hidden = false;
       return {cards: p.querySelectorAll('[data-explain-app]').length, pending: p.querySelectorAll('[data-explain-pending] li').length,
-        levels: [...p.querySelectorAll('[data-explain-level]')].map(b => b.dataset.explainLevel), soon: document.querySelector('[data-section-soon="explain"]')?.textContent}; })()`);
+        levels: [...p.querySelectorAll('[data-explain-level]')].map(b => b.dataset.explainLevel),
+        tab: document.querySelector('[data-section-tab="explain"]')?.firstChild.textContent,
+        tabSoon: !!document.querySelector('[data-section-tab="explain"] .soon-tag'),
+        tabCurrent: document.querySelector('[data-section-tab="explain"]').hasAttribute('aria-current')}; })()`);
     assert.ok(shown.cards > 200, `schede spiegate: ${shown.cards}`);
     assert.equal(shown.cards + shown.pending, explained);
     assert.deepEqual(shown.levels, ['base', 'advanced']);
-    assert.match(shown.soon, /In arrivo/);
+    assert.equal(shown.tab, 'Explain', 'la voce Explain è nella barra comune');
+    assert.equal(shown.tabSoon, false, 'la voce Explain non dice «In arrivo»');
+    assert.equal(shown.tabCurrent, false, 'a pannello aperto a mano la voce accesa resta App');
     const detail = await run(`(() => { document.querySelector('[data-explain-app="handy"]').click(); const d = document.querySelector('[data-explain-detail]');
       return {blocks: [...d.querySelectorAll('.explain-block h3')].map(h => h.textContent), focus: document.activeElement?.textContent}; })()`);
     assert.deepEqual(detail.blocks.slice(0, 3), ['Logica', 'Codice', 'Design system']);

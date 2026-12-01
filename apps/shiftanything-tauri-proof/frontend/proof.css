@@ -107,8 +107,8 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 
 /* Sections (#115, DESIGN 01): the section bar between the brand and the actions. The active item has three signs (full text, bold, a 2 px line)
    and aria-current; the sections that are not open yet are focusable, say «Coming soon» and say why in aria-describedby. */
-.top .sections { display:flex; align-items:stretch; align-self:stretch; gap:2px; margin:0 auto 0 22px; }
-.sections .section-tab { display:flex; align-items:center; gap:7px; padding:0 13px; background:transparent; border:0; border-top:2px solid transparent; border-bottom:2px solid transparent; color:var(--dim2); font:500 13px var(--sans); cursor:pointer; }
+.top .sections { display:flex; align-items:stretch; align-self:stretch; flex-wrap:nowrap; gap:2px; margin:0 auto 0 22px; min-width:0; }
+.sections .section-tab { display:flex; align-items:center; gap:7px; padding:0 13px; background:transparent; border:0; border-top:2px solid transparent; border-bottom:2px solid transparent; color:var(--dim2); font:500 13px var(--sans); cursor:pointer; white-space:nowrap; flex:none; }
 .sections .section-tab:hover, .sections .section-tab:focus-visible { color:var(--tx); }
 .sections .section-tab[aria-current="page"] { color:var(--tx); font-weight:700; border-bottom-color:var(--acc); }
 .sections .section-tab[aria-disabled="true"] { cursor:default; }
@@ -148,18 +148,39 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .top .brand { min-width:max-content; }
 .top .brand .word { white-space:nowrap; flex:none; }
 .soon-tag { white-space:nowrap; }
+/* Narrow window (#225): the five section voices stay on one row inside the 46 px bar.
+   No stacked label/tag column (it overflows the bar); only tighter padding and smaller tags. */
 @media (max-width:960px) {
   .top .brand { gap:8px; }
-  .top .sections { margin-left:30px; gap:0; }
-  .sections .section-tab { padding:0 7px; gap:2px; flex-direction:column; justify-content:center; }
+  .top .sections { margin-left:16px; gap:0; }
+  .sections .section-tab { padding:0 8px; gap:6px; font-size:12px; }
   .sections .soon-tag { font-size:8px; padding:0 4px; }
   .sections .section-sep { margin:13px 4px; }
 }
 @media (max-width:860px) {
-  .top .sections { margin-left:24px; }
-  .sections .section-tab { padding:0 4px; }
+  .top .sections { margin-left:12px; }
+  .sections .section-tab { padding:0 5px; gap:5px; }
   .sections .section-sep { margin:13px 2px; }
 }
+/* Narrow window (#225): the toolbar below the bar wraps in order onto two rows, like DESIGN 900
+   for the App section; the grid row follows so nothing paints outside the window. Values are the
+   same row-gap/padding the AI section already uses above. */
+@media (max-width:900px) {
+  .app:not(:has(> .launcher-update:not([hidden]))) { grid-template-rows:46px auto minmax(0,1fr) 26px; }
+  .app[data-section="explain"]:not(:has(> .launcher-update:not([hidden]))) { grid-template-rows:46px minmax(0,1fr) 26px; }
+  .app > .bar { flex-wrap:wrap; height:auto; min-height:46px; row-gap:6px; padding-block:6px; }
+  /* DESIGN 900, App: colonna di 200 px; minmax(0,1fr) invece di 1fr così il corpo non impone
+     il suo minimo al binario e nulla esce dallo schermo (#225). */
+  .app > .body { grid-template-columns:200px minmax(0,1fr); }
+  /* A 900 px i figli della griglia non impongono il loro minimo al binario: si stringono
+     alla finestra invece di spingerla oltre (#225). */
+  .app > .top, .app > .bar, .app > .body, .app > .status { min-width:0; }
+}
+/* The Explain view hides the catalog toolbar and body and shows the common panel (#226):
+   one middle row for the panel, so it fills the window instead of a 46 px strip. */
+.app > .bar[hidden] { display:none !important; }
+.app[data-section="explain"] { grid-template-rows:46px minmax(0,1fr) 26px; }
+.app[data-section="explain"] > .explain-panel { grid-row:2; min-height:0; }
 @media (max-width:820px) { .agent-link .long { display:none; } }
 /* Explain section (#213): catalog of ready explanations from ee/spiegazioni, two real levels (base/advanced; Intermediate is #207),
    the apps that are not explained yet and the ExplainCraft referral. The panel is hidden while the section bar says «Coming soon». */

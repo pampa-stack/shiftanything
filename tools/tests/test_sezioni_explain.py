@@ -68,11 +68,12 @@ class Explain(unittest.TestCase):
         for testo in ("Not yet explained · we prepare them for you", "next catalog edition", "Go to ExplainCraft", "Basic · non-technical", "Advanced · technical"):
             self.assertIn(testo, en)
 
-    def test_la_barra_resta_in_arrivo_e_icona_e_script_ci_sono(self):
+    def test_la_barra_ha_la_voce_explain_accesa_e_icona_e_script_ci_sono(self):
         for lingua in ("it", "en"):
             pagina, _ = payload(lingua)
-            self.assertIn('data-section-soon="explain"', pagina)
-            self.assertRegex(pagina, r'data-section-soon="explain"[^>]*>Explain<em class="soon-tag">')
+            self.assertIn('data-section-tab="explain"', pagina)
+            self.assertNotIn('data-section-soon="explain"', pagina)
+            self.assertRegex(pagina, r'data-section-tab="explain"[^>]*>Explain</button>')
             self.assertIn('src="brand/explain-e.svg"', pagina)
             self.assertIn('<script src="explain.js"></script>', pagina)
             self.assertIn('data-explain-panel hidden', pagina)

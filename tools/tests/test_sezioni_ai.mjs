@@ -166,10 +166,11 @@ for (const language of ['it', 'en']) {
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
       assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
       assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
-      // AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211).
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, 'true', 'true', 'true', 'true']);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, w.soon, w.soon, w.soon, w.soon]);
-      assert.ok(bar.items.slice(1).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
+      // AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211);
+      // Explain è accesa e apre il pannello comune (#226).
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, 'true', null, 'true', 'true']);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, w.soon, null, w.soon, w.soon]);
+      assert.ok(bar.items.filter(item => item.disabled).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
       // una voce spenta non cambia sezione e resta focalizzabile
       await page.run(click('[data-section-soon="ai"]'));
@@ -178,7 +179,7 @@ for (const language of ['it', 'en']) {
       await page.run(click('[data-section-soon="creator"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
-      assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-soon=explain]'); b.focus(); return document.activeElement === b; })()"), true);
+      assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=explain]'); b.focus(); return document.activeElement === b; })()"), true);
 
       // App: le stesse schede di curated.json nello stesso ordine, gli stessi autori e le stesse categorie di prima; niente di AI visibile
       assert.deepEqual(await page.run(visible), apps.map(app => app.id));
@@ -450,7 +451,7 @@ for (const language of ['it', 'en']) {
       // anello di fuoco da 2 px sui controlli nuovi, quando il fuoco arriva da tastiera
       await page.send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Tab', code: 'Tab'});
       await page.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Tab', code: 'Tab'});
-      const rings = ['.sections [data-section-soon=explain]'];
+      const rings = ['.sections [data-section-tab=explain]'];
       if (soon) rings.push('.sections [data-section-soon=ai]');
       else rings.push('.sections [data-section-tab=ai]', '[data-ai-soon=installed]', '[data-explain=expert]', '[data-catalog-kind=mcp]');
       for (const selector of rings) {

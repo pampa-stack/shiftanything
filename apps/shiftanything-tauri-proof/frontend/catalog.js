@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) c94ef51e80
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 4a6364c1be
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -190,6 +190,9 @@
   const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
   const explainButtons = [...document.querySelectorAll('[data-explain]')];
   const announcer = document.querySelector('[data-section-status]');
+  const bodyEl = document.querySelector('.app > .body');
+  const toolbarEl = document.querySelector('.app > .bar');
+  const explainPanel = document.querySelector('[data-explain-panel]');
   let section = 'app';
   let kind = 'all';
   let explain = 'beginner';
@@ -213,6 +216,8 @@
       labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     },
   };
+  // Explain reuses the App catalog words: its view hides the catalog, so the words stay untouched (#226).
+  sectionText.explain = sectionText.app;
   function announce(text) {
     if (announcer && text) announcer.textContent = text;
   }
@@ -259,28 +264,36 @@
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;
+    // A single `aria-current` follows the open section (#226): the Explain view shows the common
+    // explain panel (there is no separate Explain copy of the bar) and hides the catalog body.
+    const showingExplain = section === 'explain';
+    if (explainPanel) explainPanel.hidden = !showingExplain;
+    if (bodyEl) bodyEl.hidden = showingExplain;
+    if (toolbarEl) toolbarEl.hidden = showingExplain;
     favoritesOnly = false;
     installOnly = false;
     search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
     level = initialLevel;
     kind = 'all';
     filterOptions();
-    for (const tab of sectionTabs) {
+    for (const tab of [...sectionTabs, ...soonTabs]) {
       if (tab.dataset.sectionTab === section) tab.setAttribute('aria-current', 'page');
       else tab.removeAttribute('aria-current');
     }
     for (const element of document.querySelectorAll('[data-only-section]')) element.hidden = element.dataset.onlySection !== section;
-    catalogTitle = words.title;
-    search.placeholder = words.placeholder;
-    search.setAttribute('aria-label', words.placeholder);
-    emptyFilters = words.empty;
-    empty.dataset.emptyFavorites = words.emptyFavorites;
-    count.nextSibling.textContent = words.unit;
-    headerLabels.forEach((label, position) => { label.textContent = words.labels[position]; });
-    if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    if (!showingExplain) {
+      catalogTitle = words.title;
+      search.placeholder = words.placeholder;
+      search.setAttribute('aria-label', words.placeholder);
+      emptyFilters = words.empty;
+      empty.dataset.emptyFavorites = words.emptyFavorites;
+      count.nextSibling.textContent = words.unit;
+      headerLabels.forEach((label, position) => { label.textContent = words.labels[position]; });
+      if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    }
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    announce(announcer?.dataset[section === 'ai' ? 'textAi' : 'textApp']);
+    announce(announcer?.dataset[section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : 'textApp']);
     catalog.scrollTop = 0;
     render({ reorder: true });
   }

@@ -68,7 +68,7 @@ class Pagine(unittest.TestCase):
                 self.assertNotIn(f'data-native-app="{identificativo}"', pagina)
             self.assertEqual(len(re.findall(r'data-ai-kind="', pagina)), 3 * len(INSTALLABILI), nome)
 
-    def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_quattro_sono_spente(self):
+    def test_la_barra_ha_le_cinque_sezioni_nell_ordine_di_design_e_tre_sono_spente(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
             barra = re.search(r'<nav class="sections" aria-label="([^"]+)">(.*?)</nav>', pagina, re.S)
@@ -87,12 +87,17 @@ class Pagine(unittest.TestCase):
                 if not acceso:
                     self.assertIn("aria-describedby=\"section-soon-note\"", attributi)
                     self.assertRegex(testo, "In arrivo|Coming soon")
-            # AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211).
-            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 1, nome)
-            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 4, nome)
+                else:
+                    self.assertNotRegex(testo, "In arrivo|Coming soon")
+            # AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211);
+            # Explain è accesa: apre il pannello comune e `aria-current` la segue (#226).
+            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 2, nome)
+            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 3, nome)
             self.assertIn('data-section-soon="ai"', pagina)
+            self.assertIn('data-section-tab="explain"', pagina)
+            self.assertNotIn('data-section-soon="explain"', pagina)
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator", "prompticraft"])
-        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app"])
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "explain"])
 
     def test_il_modulo_della_finestra_dove_installare_carica_dopo_native(self):
         for nome, pagina in PAGES.items():

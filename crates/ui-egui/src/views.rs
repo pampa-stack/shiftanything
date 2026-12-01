@@ -149,7 +149,7 @@ fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
 
 /// The width of the main button: what's left of `width` beside the square `⋯` menu.
 fn main_width(ui: &Ui, width: f32) -> f32 {
-    (width - theme::CONTROL_H - ui.spacing().item_spacing.x).max(120.0)
+    (width - theme::CONTROL_H - ui.spacing().item_spacing.x).max(0.0)
 }
 
 /// The width of a table row's actions, after a pinned row's grip.
@@ -1092,7 +1092,9 @@ impl LauncherUi {
         // Each trailing square (menu, and the pin when it shows) plus the gap before it.
         // One gap more than that made the row wider than `width`.
         let squares = 1.0 + if show_pin { 1.0 } else { 0.0 };
-        let main_w = (row_w - squares * (theme::CONTROL_H + gap)).max(120.0);
+        // No floor: the menu is anchored at `row_right`, so a minimum would paint the button
+        // across it on a row narrower than the squares plus that minimum (#239).
+        let main_w = (row_w - squares * (theme::CONTROL_H + gap)).max(0.0);
         if entry.job.is_some() {
             self.job_actions(ui, entry, &id, main_w, row_w);
             return;
@@ -1276,7 +1278,8 @@ impl LauncherUi {
         let show_pin = !self.settings.hidden.contains(entry.app.id);
         let squares = 2.0 + if show_pin { 1.0 } else { 0.0 };
         let row_w = (row_right - ui.next_widget_position().x).max(0.0);
-        let resume_w = (row_w - squares * (theme::CONTROL_H + gap)).max(90.0);
+        // Same as `actions_in`: the menu is anchored, so Resume yields instead of covering it.
+        let resume_w = (row_w - squares * (theme::CONTROL_H + gap)).max(0.0);
         // Narrow (the table): just tl!("Resume"); the tooltip says how far it got.
         let label = match resume_w {
             w if w < 150.0 => tl!("Resume").to_string(),

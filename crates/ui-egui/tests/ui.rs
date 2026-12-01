@@ -4215,6 +4215,39 @@ fn every_page_opens_and_pages_through_its_pictures() {
     }
 }
 
+/// A window far under the desktop minimum (720) still keeps the anchored `⋯` off the button, the
+/// pin and the discard square. The web build has no 720 floor, and a minimum on the main button
+/// used to paint it across that menu (#239).
+#[test]
+fn a_narrow_row_keeps_the_menu_off_the_button() {
+    let (mut h, _sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    h.set_size(egui::vec2(240.0, 900.0));
+    h.run_steps(8);
+    let window_right = h.ctx.content_rect().right();
+    for (menu_label, main_label, pin_label) in
+        [("More actions for LightCraft", "Open", "Pin LightCraft to top"), ("More actions for DeckCraft", "Resume", "Pin DeckCraft to top")]
+    {
+        h.get_by_label(menu_label).scroll_to_me();
+        h.run_steps(4);
+        let menu = h.get_by_label(menu_label).rect();
+        let on_row = |label: &str| {
+            h.get_all_by_label(label)
+                .find(|node| (node.rect().center().y - menu.center().y).abs() < 1.0)
+                .unwrap_or_else(|| panic!("{label} is not on the menu row {menu:?}"))
+                .rect()
+        };
+        let main = on_row(main_label);
+        let pin = on_row(pin_label);
+        assert!(main.width() < 120.0, "{menu_label}: the row has to be under the old floor, or this checks nothing: {main:?}");
+        assert!(main.right() <= menu.left() && pin.right() <= menu.left(), "{menu_label}: the menu covers a control: {main:?} {pin:?} {menu:?}");
+        assert!(menu.right() <= window_right, "{menu_label}: the menu left the window: {menu:?}");
+        if menu_label.ends_with("DeckCraft") {
+            let discard = on_row("Discard download");
+            assert!(discard.right() <= menu.left(), "DeckCraft: discard runs under the menu: {discard:?} {menu:?}");
+        }
+    }
+}
+
 /// The drawer and the enlarged picture at sizes far below what the desktop window allows (its minimum is
 /// 720 x 500, but the web build has no such floor) and far above, resized while they are open.
 #[test]

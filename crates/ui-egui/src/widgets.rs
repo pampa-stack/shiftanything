@@ -982,17 +982,23 @@ pub fn inline_glyph_button(ui: &mut Ui, glyph: Glyph, tip: &str) -> Response {
 /// The "…" button that opens an app's menu: an outlined square like [`glyph_button`], exactly
 /// [`theme::CONTROL_H`] on each side. An egui button only treats that as a minimum, and with the
 /// theme's padding the dots make it wider, which shoves the row past the window (#956, #239).
+/// Keyboard focus draws a thicker accent ring over that square (a hover fill stays a fill).
 /// The visible dots are not a name a screen reader can use, so the button is named after the app.
 pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut Ui) -> R) -> Response {
     let t = Tokens::get(ui.ctx());
     let (rect, response) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::click());
     let hovered = response.hovered();
+    let focused = response.has_focus();
     let color = if hovered { t.invert_fg } else { t.muted };
     let p = ui.painter();
     if hovered {
         p.rect_filled(rect, CornerRadius::ZERO, t.invert_bg);
     } else {
         p.rect_stroke(rect, CornerRadius::ZERO, t.hairline(), egui::StrokeKind::Inside);
+    }
+    // Thicker than the hairline, so focus is not colour alone. It sits on the hover fill too.
+    if focused {
+        p.rect_stroke(rect, CornerRadius::ZERO, Stroke::new(2.0, t.accent), egui::StrokeKind::Inside);
     }
     let galley = p.layout("…".to_owned(), egui::FontId::new(15.0, egui::FontFamily::Proportional), color, theme::CONTROL_H);
     p.galley(rect.center() - galley.size() / 2.0, galley, color);
@@ -1407,6 +1413,44 @@ mod tests {
             assert!(short.rect.width() >= slot, "a short label still fills the slot: {:?}", short.rect);
         })
         .drop_without_applying_deltas();
+    }
+
+    /// Keyboard focus lands on the `⋯` square, and Enter opens its menu. The square is drawn by
+    /// hand, so neither comes from `egui::Button` (#239).
+    #[test]
+    fn the_more_menu_shows_focus_and_enter_opens_it() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        ctx.run_ui(egui::RawInput::default(), |_| {}).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            more_menu(ui, "ExampleCraft", |_| {}).request_focus();
+        })
+        .drop_without_applying_deltas();
+
+        let mut opened = false;
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let menu = more_menu(ui, "ExampleCraft", |_| opened = true);
+            assert!(menu.has_focus(), "request_focus must land on the menu square");
+        })
+        .drop_without_applying_deltas();
+        assert!(!opened, "focus alone must not open the menu");
+
+        let mut opened = false;
+        let input = egui::RawInput {
+            events: vec![egui::Event::Key {
+                key: egui::Key::Enter,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: egui::Modifiers::NONE,
+            }],
+            ..Default::default()
+        };
+        ctx.run_ui(input, |ui| {
+            more_menu(ui, "ExampleCraft", |_| opened = true);
+        })
+        .drop_without_applying_deltas();
+        assert!(opened, "Enter on the focused square opens the menu");
     }
 
     /// The `⋯` menu is a [`theme::CONTROL_H`] square even when button padding would grow an egui

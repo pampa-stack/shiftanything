@@ -1,0 +1,14 @@
+CURL_EXIT=0
+FILE GitHubDesktopSetup-x64.msi bytes=288919552 sha256=75aa838ab0956a5c28e4f34a3bfee26d5e7eed115000146513766c2d1a2f06a1
+PROP UpgradeCode={00D8E2EE-13EA-5BEB-87F0-70EFC46A7D4A}
+PROP ALLUSERS=1
+PROP Manufacturer=GitHub, Inc.
+PROP ProductCode={BFABE76D-D0BB-41A0-99A2-13D73FFFB460}
+PROP ProductName=GitHub Desktop Deployment Tool
+PROP ProductVersion=3.7.1.0
+MSIEXEC_INSTALL_EXIT=0
+REG {BFABE76D-D0BB-41A0-99A2-13D73FFFB460} | DisplayName=GitHub Desktop Deployment Tool | Publisher=GitHub, Inc. | DisplayVersion=3.7.1.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files (x86)\GitHub Desktop Deployment
+EXE GitHubDesktopDeploymentTool.exe FileVersion=3.7.1 Signed=Valid
+MSIEXEC_REMOVE {BFABE76D-D0BB-41A0-99A2-13D73FFFB460} EXIT=0
+LEFT 0 uninstall records

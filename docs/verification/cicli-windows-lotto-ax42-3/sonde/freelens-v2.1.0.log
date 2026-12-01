@@ -1,0 +1,21 @@
+CURL_EXIT=0
+FILE Freelens-2.1.0-windows-amd64.msi bytes=185667584 sha256=f054f361a6b125eedc1780140af3b4456536b1ceef4d3f8888e1ffa23d0cefdd
+PROP ALLUSERS=2
+PROP MSIINSTALLPERUSER=1
+PROP Manufacturer=Freelens Authors
+PROP ProductCode={9F9AAF3C-3397-4ED0-95A0-AB1C8E31ED01}
+PROP ProductName=Freelens
+PROP ProductVersion=2.1.0.0
+PROP UpgradeCode={A32550D9-3BC4-58AA-97E6-1195F6B61C2A}
+MSIEXEC_INSTALL_EXIT=0
+REG {9F9AAF3C-3397-4ED0-95A0-AB1C8E31ED01} | DisplayName=Freelens | Publisher=Freelens Authors | DisplayVersion=2.1.0.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\freelens
+EXE Freelens.exe FileVersion=2.1.0 Signed=Valid
+EXE resources\app.asar.unpacked\node_modules\node-pty\prebuilds\win32-x64\conpty\OpenConsole.exe FileVersion=1.25.2603.03002 Signed=Valid
+EXE resources\x64\freelens-k8s-proxy.exe FileVersion= Signed=Valid
+EXE resources\x64\helm.exe FileVersion= Signed=Valid
+EXE resources\x64\kubectl.exe FileVersion= Signed=Valid
+LNK Freelens.lnk -> C:\Program Files\freelens\Freelens.exe
+LNK Freelens.lnk -> C:\Program Files\freelens\Freelens.exe
+MSIEXEC_REMOVE {9F9AAF3C-3397-4ED0-95A0-AB1C8E31ED01} EXIT=0
+LEFT 0 uninstall records

@@ -1,0 +1,17 @@
+CURL_EXIT=0
+FILE Prism_1.2.13_x64_en-US.msi bytes=18444288 sha256=aba1ebf6eee3d1eb97eeb3bc646101471b5374801041821be71205b87a3f81eb
+PROP UpgradeCode={3FC364A6-B923-5514-8078-ED73A7CA6782}
+PROP ALLUSERS=1
+PROP Manufacturer=Prism
+PROP ProductCode={0A9D999E-3EC4-4D76-AF46-F3363881A787}
+PROP ProductName=Prism
+PROP ProductVersion=1.2.13
+MSIEXEC_INSTALL_EXIT=0
+REG {0A9D999E-3EC4-4D76-AF46-F3363881A787} | DisplayName=Prism | Publisher=Prism | DisplayVersion=1.2.13 | InstallLocation=C:\Program Files\Prism\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Prism
+EXE prism-native-host.exe FileVersion= Signed=NotSigned
+EXE prism.exe FileVersion=1.2.13 Signed=NotSigned
+LNK Prism.lnk -> C:\Program Files\Prism\prism.exe
+LNK Prism.lnk -> C:\Program Files\Prism\prism.exe
+MSIEXEC_REMOVE {0A9D999E-3EC4-4D76-AF46-F3363881A787} EXIT=0
+LEFT 0 uninstall records

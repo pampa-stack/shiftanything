@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE tabularis_0.34.0_x64_en-US.msi bytes=29254250 sha256=f77176b639d41b6626f15c63a0767ba687b4ca307e7a95b497fb78f09df56e49
+PROP UpgradeCode={BCBEA4CC-39DD-536F-B432-14688BA2D994}
+PROP ALLUSERS=1
+PROP Manufacturer=tabularis
+PROP ProductCode={D42E10C3-5A71-4B3D-A1CC-A70876CFCA81}
+PROP ProductName=tabularis
+PROP ProductVersion=0.34.0
+MSIEXEC_INSTALL_EXIT=0
+REG {D42E10C3-5A71-4B3D-A1CC-A70876CFCA81} | DisplayName=tabularis | Publisher=tabularis | DisplayVersion=0.34.0 | InstallLocation=C:\Program Files\tabularis\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\tabularis
+EXE tabularis.exe FileVersion=0.34.0 Signed=NotSigned
+LNK tabularis.lnk -> C:\Program Files\tabularis\tabularis.exe
+LNK tabularis.lnk -> C:\Program Files\tabularis\tabularis.exe
+MSIEXEC_REMOVE {D42E10C3-5A71-4B3D-A1CC-A70876CFCA81} EXIT=0
+LEFT 0 uninstall records

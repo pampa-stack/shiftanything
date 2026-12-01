@@ -17,25 +17,25 @@
   "repo": "wealthfolio/wealthfolio",
   "old": "v3.13.0",
   "new": "v3.13.1",
-  "proc": "PENDING-PROBE",
+  "proc": "Wealthfolio",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\Wealthfolio\\Wealthfolio.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "Wealthfolio"
   ]
  },
  {
-  "id": "github-desktop",
-  "repo": "desktop/desktop",
-  "old": "release-3.7.0",
-  "new": "release-3.7.1",
-  "proc": "PENDING-PROBE",
+  "id": "tabularis",
+  "repo": "TabularisDB/tabularis",
+  "old": "v0.33.1",
+  "new": "v0.34.0",
+  "proc": "tabularis",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\tabularis\\tabularis.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "tabularis"
   ]
  },
  {
@@ -43,12 +43,12 @@
   "repo": "t8y2/dbx",
   "old": "v0.6.75",
   "new": "v0.6.76",
-  "proc": "PENDING-PROBE",
+  "proc": "dbx",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\DBX\\dbx.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "DBX"
   ]
  },
  {
@@ -56,12 +56,12 @@
   "repo": "opengeos/GeoLibre",
   "old": "v3.10.1",
   "new": "v3.11.0",
-  "proc": "PENDING-PROBE",
+  "proc": "geolibre-desktop",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\GeoLibre Desktop\\geolibre-desktop.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "GeoLibre Desktop"
   ]
  },
  {
@@ -69,12 +69,12 @@
   "repo": "drl990114/MarkFlowy",
   "old": "v1.4.0",
   "new": "v1.4.1",
-  "proc": "PENDING-PROBE",
+  "proc": "markflowy",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\MarkFlowy\\markflowy.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "MarkFlowy"
   ]
  },
  {
@@ -82,25 +82,25 @@
   "repo": "QL-Win/QuickLook",
   "old": "4.5.0",
   "new": "4.6.0",
-  "proc": "PENDING-PROBE",
+  "proc": "QuickLook",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files (x86)\\QuickLook\\QuickLook.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "QuickLook"
   ]
  },
  {
-  "id": "ilspy",
-  "repo": "icsharpcode/ILSpy",
-  "old": "v11.1",
-  "new": "v11.2",
-  "proc": "PENDING-PROBE",
+  "id": "prism",
+  "repo": "FortoGraphy/prism-download-manager",
+  "old": "v1.2.12",
+  "new": "v1.2.13",
+  "proc": "prism",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\Prism\\prism.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "Prism"
   ]
  },
  {
@@ -108,12 +108,12 @@
   "repo": "owncloud/client",
   "old": "v7.1.1",
   "new": "v7.2.0",
-  "proc": "PENDING-PROBE",
+  "proc": "owncloud",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\ownCloud\\owncloud.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "ownCloud"
   ]
  },
  {
@@ -121,12 +121,12 @@
   "repo": "freelensapp/freelens",
   "old": "v2.0.0",
   "new": "v2.1.0",
-  "proc": "PENDING-PROBE",
+  "proc": "Freelens",
   "exes": [
-   "PENDING-PROBE"
+   "C:\\Program Files\\freelens\\Freelens.exe"
   ],
   "names": [
-   "PENDING-PROBE"
+   "Freelens"
   ]
  }
 ]

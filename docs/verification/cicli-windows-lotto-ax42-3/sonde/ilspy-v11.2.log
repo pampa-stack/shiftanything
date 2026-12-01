@@ -1,0 +1,14 @@
+CURL_EXIT=0
+FILE ILSpy_Installer_11.2.0.10050-x64.msi bytes=18145280 sha256=1113e636564f085d9da14dd736e10f73aa463fc28c6cbb400bd58885dffd4208
+PROP UpgradeCode={A12FDAB1-731B-4A98-9749-D481CE8692AB}
+PROP Manufacturer=ICSharpCode Team
+PROP ProductCode={A12FDAB1-731B-4A98-9749-D4817EA699EE}
+PROP ProductName=ILSpy
+PROP ProductVersion=11.2.0.10050
+MSIEXEC_INSTALL_EXIT=0
+REG {A12FDAB1-731B-4A98-9749-D4817EA699EE} | DisplayName=ILSpy | Publisher=ICSharpCode Team | DisplayVersion=11.2.0.10050 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Users\Administrator\AppData\Local\Programs\ILSpy
+EXE ILSpy.exe FileVersion=11.2.0.10050 Signed=NotSigned
+LNK ILSpy.lnk -> C:\Users\Administrator\AppData\Local\Programs\ILSpy\ILSpy.exe
+MSIEXEC_REMOVE {A12FDAB1-731B-4A98-9749-D4817EA699EE} EXIT=0
+LEFT 0 uninstall records

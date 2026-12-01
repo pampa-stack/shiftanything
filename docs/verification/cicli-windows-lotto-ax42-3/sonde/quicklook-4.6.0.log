@@ -1,0 +1,17 @@
+CURL_EXIT=0
+FILE QuickLook-4.6.0.msi bytes=104877788 sha256=cce9ce043addff4c3c2d74a3a0a4524fb884d41c32ff7c870739b6495ce52db5
+PROP UpgradeCode={C83B9C02-87D6-494E-9F5F-CF4C3900A54D}
+PROP ALLUSERS=2
+PROP MSIINSTALLPERUSER=1
+PROP Manufacturer=QL-Win
+PROP ProductCode={73BC9DCF-6A8E-4237-ABCE-448CD8A7EDAD}
+PROP ProductName=QuickLook
+PROP ProductVersion=4.6.0.0
+MSIEXEC_INSTALL_EXIT=0
+REG {73BC9DCF-6A8E-4237-ABCE-448CD8A7EDAD} | DisplayName=QuickLook | Publisher=QL-Win | DisplayVersion=4.6.0.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files (x86)\QuickLook
+EXE QuickLook.exe FileVersion=4.6.0.0 Signed=NotSigned
+LNK QuickLook.lnk -> C:\Program Files (x86)\QuickLook\QuickLook.exe
+LNK QuickLook.lnk -> C:\Program Files (x86)\QuickLook\QuickLook.exe
+MSIEXEC_REMOVE {73BC9DCF-6A8E-4237-ABCE-448CD8A7EDAD} EXIT=0
+LEFT 0 uninstall records

@@ -33,7 +33,8 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
   scheda. Ogni expert dice qualcosa di tecnico sulla voce (come funziona, su cosa gira, un limite pratico). I controlli,
   uguali in Python e in Rust, rifiutano: beginner nella forma «nome: categoria» (`E_BEGINNER_STAMPO`), parole italiane
   senza l'accento dovuto (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), le frasi stampo
-  per tipo, prese anche dentro la frase (`E_KIND_TESTO`), i testi troncati prima della coda (`E_TRONCATO`),
+  per tipo, prese anche dentro la frase (`E_KIND_TESTO`), le parole tagliate a metà (minuscole, prima di «,» o fine
+  frase, fuori dal vocabolario ma prefisso di una sua parola: `E_TRONCATO`, vocabolario in `crates/core/ai-vocabolario.txt`),
   qualunque frase ripetuta su più di 3 voci
   (`E_FRASE_DOPPIA`), qualunque ossatura di frase (senza nome della voce e senza parole-dato: licenze, numeri) uguale
   su più di 3 voci (`E_OSSATURA`) e due frasi incollate senza punto (minuscola/cifra + parola che apre frase, `E_PUNTO`).
@@ -54,6 +55,8 @@ python3 tools/ai_catalogo.py costruisci --candidati /tmp/candidati.json   # unis
 python3 tools/ai_catalogo.py aggiorna                              # solo stelle, commit e licenza delle voci che ci sono
 python3 tools/ai_catalogo.py check                                 # le stesse regole del modulo Rust
 python3 -m unittest tools/tests/test_ai_scheda.py                  # ogni voce genera la sua scheda (con i file di design, se ci sono)
+python3 -c "import json,re;ai=json.load(open('crates/core/ai.json'));w=set();[w.update(m.lower() for m in re.findall(r'[A-Za-zÀÈÉÌÒÙàèéìòù]+',v['text'][l][g])) for v in ai['entries'] for l in ('beginner','intermediate','expert') for g in ('it','en')];open('crates/core/ai-vocabolario.txt','w').write('\n'.join(sorted(w))+'\n')"
+                                                                    # rigenera il vocabolario di E_TRONCATO (solo se una parola legittima è rifiutata)
 ```
 
 `tools/ai_scheda.py` porta una voce nella forma di app che il generatore delle pagine di Regia già conosce. I file di design

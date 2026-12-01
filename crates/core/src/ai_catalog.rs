@@ -245,20 +245,54 @@ const STAMPO_INSTALLABILE: [&str; 8] = [
     "activates as a skill when the task calls for it",
 ];
 
-/// True when the text holds a truncated joint (`, e/o si …` / `, and it …` with a lowercase verb):
-/// the spot where the text was cut for the template tail. Mirrors `TRONCO` in `tools/ai_catalogo.py`.
-fn troncato(testo: &str) -> bool {
-    for giunto in [", e si ", ", o si ", ", and it "] {
-        let mut inizio = 0;
-        while let Some(posizione) = testo[inizio..].find(giunto) {
-            let dopo = inizio + posizione + giunto.len();
-            if testo[dopo..].chars().next().is_some_and(|c| c.is_lowercase()) {
-                return true;
+/// Known-good words (lowercase, one per line, sorted): the E_TRONCATO vocabulary, read from the same file as Python.
+fn vocabolario() -> &'static Vec<String> {
+    static DATA: OnceLock<Vec<String>> = OnceLock::new();
+    DATA.get_or_init(|| include_str!("../ai-vocabolario.txt").split_whitespace().map(String::from).collect())
+}
+
+fn minuscola(c: char) -> bool {
+    matches!(c, 'a'..='z' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù')
+}
+
+/// The first cut-off word, if any: lowercase, at least 3 letters, before «,» or end of sentence,
+/// missing from the vocabulary but a prefix of one of its words. Mirrors `parola_tronca` in `tools/ai_catalogo.py`.
+fn parola_tronca(testo: &str) -> Option<String> {
+    let cars: Vec<char> = testo.chars().collect();
+    let vocab = vocabolario();
+    let mut i = 0;
+    while i < cars.len() {
+        if lettera(cars[i]) {
+            let mut fine = i;
+            while fine < cars.len() && lettera(cars[fine]) {
+                fine += 1;
             }
-            inizio = dopo;
+            let termine: String = cars[i..fine].iter().collect();
+            if minuscola(cars[i]) && termine.chars().count() >= 3 {
+                let dopo = cars.get(fine);
+                let dopo_dopo = cars.get(fine + 1);
+                let posizione = match dopo {
+                    None => true,
+                    Some(',') => true,
+                    Some('.') | Some('!') | Some('?') => dopo_dopo.is_none_or(|c| matches!(c, ' ' | '\t' | '\n')),
+                    _ => false,
+                };
+                if posizione {
+                    let bassa = termine.to_lowercase();
+                    if vocab.binary_search(&bassa).is_err() {
+                        let punto = vocab.partition_point(|v| v.as_str() < bassa.as_str());
+                        if vocab.get(punto).is_some_and(|v| v.len() > bassa.len() && v.starts_with(&bassa)) {
+                            return Some(termine);
+                        }
+                    }
+                }
+            }
+            i = fine;
+        } else {
+            i += 1;
         }
     }
-    false
+    None
 }
 
 /// The sentences of a text: split on . ! ? followed by whitespace or end. A dot inside «AGPL-3.0» does not split.
@@ -599,37 +633,34 @@ fn lettera(c: char) -> bool {
 }
 
 /// The first «lowercase word + sentence opener» pair without a period between, if any.
-/// Same classes as `PUNTO` in `tools/ai_catalogo.py`: lowercase/digit start, word chars,
-/// uppercase start, same acronym rule.
+/// Same match as `PUNTO` in `tools/ai_catalogo.py`: every candidate start (a lowercase/digit char
+/// not preceded by a word-guard char, like the lookbehind) extends over word chars to a space and an
+/// uppercase word, so «Rust-based It» matches at «based» on both sides.
 fn punto_mancante(testo: &str) -> Option<String> {
     let cars: Vec<char> = testo.chars().collect();
-    let mut i = 0;
-    while i < cars.len() {
-        if cars[i] == ' ' && i + 1 < cars.len() && maiuscola(cars[i + 1]) {
-            let mut inizio = i;
-            while inizio > 0 && parola_char(cars[inizio - 1]) {
-                inizio -= 1;
+    let mut s = 0;
+    while s < cars.len() {
+        if minuscola_o_cifra(cars[s]) && (s == 0 || !parola_sguardia(cars[s - 1])) {
+            let mut j = s;
+            while j < cars.len() && parola_char(cars[j]) {
+                j += 1;
             }
-            let dopo_parola = inizio == 0 || !parola_sguardia(cars[inizio - 1]);
-            let sinistra: String = cars[inizio..i].iter().collect();
-            let mut fine = i + 1;
-            while fine < cars.len() && lettera(cars[fine]) {
-                fine += 1;
-            }
-            let destra: String = cars[i + 1..fine].iter().collect();
-            let alfabetiche: Vec<char> = destra.chars().filter(|c| c.is_alphabetic()).collect();
-            let acronimo = destra.chars().count() > 1 && !alfabetiche.is_empty() && alfabetiche.iter().all(|c| c.is_uppercase());
-            if let Some(primo) = sinistra.chars().next()
-                && minuscola_o_cifra(primo)
-                && dopo_parola
-                && !acronimo
-                && APERTURE.contains(&destra.as_str())
-            {
-                let coppia = format!("{sinistra} {destra}");
-                return Some(coppia.chars().take(60).collect());
+            if j < cars.len() && cars[j] == ' ' && j + 1 < cars.len() && maiuscola(cars[j + 1]) {
+                let mut fine = j + 1;
+                while fine < cars.len() && lettera(cars[fine]) {
+                    fine += 1;
+                }
+                let destra: String = cars[j + 1..fine].iter().collect();
+                let alfabetiche: Vec<char> = destra.chars().filter(|c| c.is_alphabetic()).collect();
+                let acronimo = destra.chars().count() > 1 && !alfabetiche.is_empty() && alfabetiche.iter().all(|c| c.is_uppercase());
+                if !acronimo && APERTURE.contains(&destra.as_str()) {
+                    let sinistra: String = cars[s..j].iter().collect();
+                    let coppia = format!("{sinistra} {destra}");
+                    return Some(coppia.chars().take(60).collect());
+                }
             }
         }
-        i += 1;
+        s += 1;
     }
     None
 }
@@ -779,8 +810,11 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
                 if let Some(mancante) = punto_mancante(value) {
                     return no("E_PUNTO", format!("{id}: {livello}/{lingua} senza punto prima di «{mancante}»"));
                 }
-                if troncato(value) {
-                    return no("E_TRONCATO", format!("{id}: {livello}/{lingua} testo troncato prima della coda"));
+                if let Some(tronca) = parola_tronca(value) {
+                    return no(
+                        "E_TRONCATO",
+                        format!("{id}: {livello}/{lingua} parola tronca «{tronca}» (se è legittima, rigenera ai-vocabolario.txt)"),
+                    );
                 }
             }
         }
@@ -955,7 +989,7 @@ mod tests {
 
     #[test]
     fn punto_mancante_matches_python_edge_cases() {
-        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs"] {
+        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs", "Rust-based It runs"] {
             assert!(punto_mancante(testo).is_some(), "{testo}");
         }
         for testo in ["Usa Python e Rust.", "usa Python e Rust", "Test 123 MCP ok", "C/C++ code", "end. It runs"] {
@@ -968,6 +1002,16 @@ mod tests {
         let mut value = valido_value();
         value["entries"][0]["text"]["intermediate"]["it"] = "Cambia solo l'aspetto del termin, e si avvia da solo.".into();
         assert!(check_value(&value).unwrap_err().starts_with("E_TRONCATO:"));
+    }
+
+    #[test]
+    fn parola_tronca_matches_python_edge_cases() {
+        for (testo, tronca) in [("del termin.", "termin"), ("testo agli assi, e si usa", "assi"), ("codice semant, e si installa", "semant")] {
+            assert_eq!(parola_tronca(testo).as_deref(), Some(tronca), "{testo}");
+        }
+        for testo in ["lavoro fatto, e si integra con Slack.", "Usa Python e Rust.", "Cambia solo l'aspetto del terminale, e si avvia da solo."] {
+            assert!(parola_tronca(testo).is_none(), "{testo}");
+        }
     }
 
     #[test]

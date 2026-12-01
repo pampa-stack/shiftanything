@@ -635,7 +635,7 @@ class Controlli(unittest.TestCase):
             self.controlla(ai)
 
     def test_punto_mancante_casi_limite(self):
-        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs"]:
+        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs", "Rust-based It runs"]:
             self.assertTrue(tool.punto_mancante(testo), testo)
         for testo in ["Usa Python e Rust.", "usa Python e Rust", "Test 123 MCP ok", "C/C++ code", "end. It runs"]:
             self.assertEqual(tool.punto_mancante(testo), "", testo)
@@ -645,6 +645,12 @@ class Controlli(unittest.TestCase):
         cattivi()["E_TRONCATO"](ai)
         with self.assertRaisesRegex(tool.Errore, "E_TRONCATO"):
             self.controlla(ai)
+
+    def test_parola_tronca_casi_limite(self):
+        for testo, tronca in [("del termin.", "termin"), ("testo agli assi, e si usa", "assi"), ("codice semant, e si installa", "semant")]:
+            self.assertEqual(tool.parola_tronca(testo), tronca, testo)
+        for testo in ["lavoro fatto, e si integra con Slack.", "Usa Python e Rust.", "Cambia solo l'aspetto del terminale, e si avvia da solo."]:
+            self.assertEqual(tool.parola_tronca(testo), "", testo)
 
     def test_code_a_stampo_coinvolte_da_kind_testo(self):
         for coda in [

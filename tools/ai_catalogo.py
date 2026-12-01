@@ -17,6 +17,7 @@ stessi file (cartella `crates/core/tests/fixtures/ai-cattivi/`, letta da tutti e
 
 import argparse
 import base64
+import bisect
 import datetime
 import hashlib
 import json
@@ -61,8 +62,11 @@ STAMPO_INSTALLABILE = (
     "si attiva come skill quando il compito lo richiede", "is installed or used as a tool of its own",
     "connects to the assistant as an mcp server", "activates as a skill when the task calls for it",
 )
-# Giunto «, e/o si …» / «, and it …» con verbo minuscolo: il punto dove il testo è stato troncato per la coda.
-TRONCO = re.compile(r", (?:e si|o si|and it) [a-zàèéìòù]")
+# Parole buone conosciute (minuscole, una per riga): il vocabolario di E_TRONCATO, letto anche da Rust.
+VOCABOLARIO = sorted((CORE / "ai-vocabolario.txt").read_text(encoding="utf-8").split())
+_VOCABOLARIO = frozenset(VOCABOLARIO)
+PAROLA = re.compile(r"[A-Za-zÀÈÉÌÒÙàèéìòù]+")
+MINUSCOLE = frozenset("aàbcdeèéfghiìjklmnoòpqrstuùvwxyz")
 RISERVATI = {
     "sponsors", "topics", "orgs", "marketplace", "features", "apps", "settings", "login", "about", "pricing",
     "collections", "trending", "enterprise", "customer-stories", "readme", "security", "site", "contact", "explore",
@@ -235,6 +239,25 @@ def punto_mancante(testo):
     return ""
 
 
+def parola_tronca(testo):
+    """La prima parola tagliata a metà, se c'è: minuscola, di almeno 3 lettere, prima di «,» o di fine
+    frase, assente dal vocabolario ma prefisso di una sua parola. Stessa regola in `ai_catalog.rs`."""
+    for parola in PAROLA.finditer(testo):
+        termine = parola.group(0)
+        if termine[0] not in MINUSCOLE or len(termine) < 3:
+            continue
+        dopo = testo[parola.end():parola.end() + 2]
+        if dopo and dopo[0] != "," and not (dopo[0] in ".!?" and (len(dopo) == 1 or dopo[1] in " \t\n")):
+            continue
+        minuscola = termine.lower()
+        if minuscola in _VOCABOLARIO:
+            continue
+        indice = bisect.bisect_left(VOCABOLARIO, minuscola)
+        if indice < len(VOCABOLARIO) and len(VOCABOLARIO[indice]) > len(minuscola) and VOCABOLARIO[indice].startswith(minuscola):
+            return termine
+    return ""
+
+
 def compatibili(tipo, programmi):
     """Programmi la cui documentazione ufficiale dice che supportano questo tipo di voce."""
     funzione = {"mcp": "mcp", "skill": "skill"}.get(tipo)
@@ -341,9 +364,9 @@ def controlla(ai, programmi, categorie, app_curate):
                 mancante = punto_mancante(testi.get(livello, {}).get(lingua, ""))
                 if mancante:
                     no("E_PUNTO", f"{etichetta}: {livello}/{lingua} senza punto prima di «{mancante}»")
-                troncato = TRONCO.search(testi.get(livello, {}).get(lingua, ""))
-                if troncato:
-                    no("E_TRONCATO", f"{etichetta}: {livello}/{lingua} testo troncato prima di «{troncato.group(0)[:40]}»")
+                tronca = parola_tronca(testi.get(livello, {}).get(lingua, ""))
+                if tronca:
+                    no("E_TRONCATO", f"{etichetta}: {livello}/{lingua} parola tronca «{tronca}» (se è legittima, rigenera ai-vocabolario.txt)")
         attesi = compatibili(voce["kind"], programmi)
         if voce.get("compatible") != attesi:
             no("E_PROGRAMMA", f"{etichetta}: i programmi non sono quelli della documentazione ufficiale per «{voce['kind']}»")

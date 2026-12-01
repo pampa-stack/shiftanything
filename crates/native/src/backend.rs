@@ -5300,8 +5300,9 @@ mod tests {
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);
-        assert!(artcraft_launcher_core::auto_check::install(auto), "the run's checks are chosen once, here first");
+        artcraft_launcher_core::auto_check::reset_for_test(auto);
         let (asset, kind) = planned_asset(app, &release, platform, &options, None, None).expect("the checked package plans");
+        artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
         assert_eq!((asset.name.as_str(), kind), ("ksnip-2.0-linux-x86_64.AppImage", PackageKind::AppImage));
     }
 

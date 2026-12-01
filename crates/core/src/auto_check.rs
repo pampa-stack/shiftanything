@@ -13,7 +13,6 @@
 //! crate's `select_asset` which package the launcher would take.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::OnceLock;
 
 use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
@@ -144,18 +143,32 @@ pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &
     })
 }
 
-static RUN: OnceLock<AutoChecked> = OnceLock::new();
+static RUN: std::sync::RwLock<Option<AutoChecked>> = std::sync::RwLock::new(None);
+
+fn run() -> std::sync::RwLockReadGuard<'static, Option<AutoChecked>> {
+    RUN.read().unwrap_or_else(|poisoned| poisoned.into_inner())
+}
 
 /// The automatic checks of this run, chosen once at start-up from the signed list. `false` when
 /// they were already chosen: the first choice stands.
 pub fn install(auto: AutoChecked) -> bool {
-    RUN.set(auto).is_ok()
+    let mut run = RUN.write().unwrap_or_else(|poisoned| poisoned.into_inner());
+    if run.is_some() {
+        return false;
+    }
+    *run = Some(auto);
+    true
+}
+
+/// Replaces the run's checks, whatever they were: for tests, so each one sets
+/// the exact state it needs and none depends on the order they run in.
+pub fn reset_for_test(auto: AutoChecked) {
+    *RUN.write().unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(auto);
 }
 
 /// The automatic checks of this run; empty when none were installed (tests, the egui shell).
-pub fn active() -> &'static AutoChecked {
-    static NONE: AutoChecked = AutoChecked::new();
-    RUN.get().unwrap_or(&NONE)
+pub fn active() -> AutoChecked {
+    run().clone().unwrap_or_default()
 }
 
 /// The ids with an automatic check for one system and architecture.
@@ -308,10 +321,13 @@ mod tests {
 
     #[test]
     fn the_checks_of_a_run_are_chosen_once() {
+        reset_for_test(AutoChecked::new());
         assert!(active().is_empty());
-        assert!(install(AutoChecked::new()), "nothing was installed before");
         assert!(!install(auto_with(PackageKind::AppImage, DAY)), "a second choice never replaces the first");
         assert!(active().is_empty());
+        reset_for_test(auto_with(PackageKind::AppImage, DAY));
+        assert_eq!(ids(&active(), "linux", "x64").len(), 1, "a test sets the exact state it needs");
+        reset_for_test(AutoChecked::new());
     }
 
     #[test]

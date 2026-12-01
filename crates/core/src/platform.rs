@@ -473,7 +473,7 @@ fn lot_package<'a>(release: &'a Release, stems: &[&str], platform: Platform, kin
 /// platform's tokens in order (native before emulated). Only for an app whose recipe is verified
 /// on `platform`, or whose exact package passed the automatic check of this run (#208).
 pub fn pick_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_with(release, stems, platform, kinds, crate::auto_check::active())
+    pick_asset_with(release, stems, platform, kinds, &crate::auto_check::active())
 }
 
 /// [`pick_asset`] against the automatic checks in `auto`, for a caller that keeps its own.
@@ -500,7 +500,7 @@ pub fn pick_asset_for_update<'a>(
     platform: Platform,
     kinds: &[PackageKind],
 ) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), crate::auto_check::active())
+    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &crate::auto_check::active())
 }
 
 fn pick_asset_inner<'a>(

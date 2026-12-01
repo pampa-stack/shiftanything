@@ -60,7 +60,7 @@ main() {
 
   # Le voci AI (#115) si guardano se la baseline c'è già nel ramo letto: prima dell'unione il timer gira come prima.
   local ai_flags=()  # vuoto è normale: con set -u bash 3.2 (Mac) vuole ${nome[@]+"${nome[@]}"}
-  local ai_files=(tools/ai-baseline.json tools/ai_catalogo.py crates/core/ai.json crates/core/ai-testi.json crates/core/ai-programmi.json crates/core/ai-categorie.json)
+  local ai_files=(tools/ai-baseline.json tools/ai_catalogo.py crates/core/ai.json crates/core/ai-testi.json crates/core/ai-programmi.json crates/core/ai-categorie.json crates/core/ai-vocabolario.txt)
   local ai_ready=1 ai_file
   for ai_file in "${ai_files[@]}"; do
     [ -f "$copy/$ai_file" ] || ai_ready=0

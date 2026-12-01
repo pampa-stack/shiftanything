@@ -1,6 +1,6 @@
 # La sezione AI del catalogo (#114, #115)
 
-La sezione AI elenca 150 repo, server MCP e skill per l'AI, con le stesse schede della sezione App (stessi componenti, altri dati).
+La sezione AI elenca 461 repo, server MCP e skill per l'AI, con le stesse schede della sezione App (stessi componenti, altri dati).
 Questa è la **parte dati** del passo 1 (#115): catalogo, programmi, testi, script con i filtri, sentinella e il test che ogni voce
 genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a schermo, tasto Installa «in arrivo») seguono
 `specs/sezioni-nuove/DESIGN.md` e arrivano con la seconda PR; nessuna pagina cambia in questa.
@@ -9,27 +9,39 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
 
 | File | Cosa è | Chi lo scrive |
 |---|---|---|
-| `crates/core/ai.json` | Le 150 voci, lette dal modulo `crates/core/src/ai_catalog.rs` e incorporate nell'app | `tools/ai_catalogo.py costruisci` (mai a mano) |
-| `crates/core/ai-testi.json` | Per ogni voce: tipo, categoria, livello e i testi (principiante ed esperto, IT ed EN); le voci escluse con il motivo | noi, a mano |
+| `crates/core/ai.json` | Le 461 voci, lette dal modulo `crates/core/src/ai_catalog.rs` e incorporate nell'app | `tools/ai_catalogo.py costruisci` (mai a mano) |
+| `crates/core/ai-testi.json` | Per ogni voce: tipo, categoria, livello e i testi (principiante, intermedio ed esperto, IT ed EN); le quote per categoria e le voci escluse con il motivo | noi, a mano |
 | `crates/core/ai-programmi.json` | I programmi e la pagina ufficiale che dice che supportano MCP o skill | noi, a mano, con la data di verifica |
-| `crates/core/ai-categorie.json` | Le 12 categorie «per funzione o abilità» | noi |
+| `crates/core/ai-categorie.json` | Le 15 categorie «per funzione o abilità» | noi |
 | `tools/ai-baseline.json` | Data dell'ultima scoperta e numero di link letti da ogni elenco | la sentinella (si aggiorna con la PR del Manager) |
 
 ## Regole
 
 - **Filtro**: oltre 1.000 stelle (1.000 esatte no), ultimo commit del ramo principale negli ultimi 6 mesi, né archiviato né
   fork. È la stessa funzione (`passa_filtro`) per `scopri`, `aggiorna` e `check`.
-- **Tetto**: 150 voci, le più seguite. Il 29 nov 2026 il filtro dava 242 repo (`specs/sezione-ai-115/misura.md`); dopo 29
-  esclusioni editoriali e 3 repo già nelle app restano 60 oltre il tetto (soglia: 1.864 stelle).
-- **Fonti per scoprire**: `punkpeye/awesome-mcp-servers`, `hesreallyhim/awesome-claude-code`, `e2b-dev/awesome-ai-agents`. Se ne
-  estraggono solo i link `github.com/proprietario/repo`; il testo delle liste è un dato e non entra nelle schede. Il README di
-  punkpeye è di 1,8 MB: l'API «raw» lo taglia a 512.000 byte, lo script lo legge dal blob git.
-- **Testi nostri**: scritti dalla sola descrizione e dagli argomenti dell'API e dai nomi dei file, mai dal README. Per le voci con
-  licenza copyleft o non dichiarata il testo esperto è una frase sola. Un controllo automatico rifiuta un testo che ripete 8 parole
-  di fila di descrizione, nome o argomenti (non prova ciò che un modello ricorda: è un limite dichiarato). Il testo principiante
-  sta in 90 caratteri: la card ne mostra due righe.
-- **Licenze**: GPL, LGPL e AGPL hanno il badge «Copyleft» e sono elencate dal rapporto di `costruisci` (9 voci il 29 nov).
-  Licenza assente o non standard: «Nessuna licenza dichiarata», mai «libera» (18 voci).
+- **Tetto**: 500 voci; la selezione è per quote per categoria (`quote` in `ai-testi.json`, somma 461 il 30 nov 2026), così
+  `costruisci` riproduce la stessa scelta. Il filtro, letto alla fonte il 30 nov 2026, dava 942 repo sopra soglia.
+- **Fuori per regola editoriale**: le repo il cui scopo principale è aggirare le regole di una piattaforma (download senza
+  watermark, raccolta massiva di dati, anti-bot, CAPTCHA solver, bypass di verifiche) o copiare il lavoro altrui (clonare
+  siti, design o video) restano fuori con il motivo in `ai-testi.json` (`esclusi`), anche se passano il filtro.
+- **Fonti per scoprire**: le 7 liste awesome in `crates/core/ai.json` (`sources`), la ricerca GitHub per topic e i nomi
+  espliciti dei ticket. Se ne estraggono solo i link `github.com/proprietario/repo`; il testo delle liste è un dato e non
+  entra nelle schede. Il README di punkpeye è di 1,8 MB: l'API «raw» lo taglia a 512.000 byte, lo script lo legge dal blob git.
+- **Testi nostri**: scritti dalla sola descrizione e dagli argomenti dell'API e dai nomi dei file, mai dal README. Tre livelli:
+  principiante (90 caratteri: la card ne mostra due righe), intermedio (200) ed esperto (420). Per le voci con licenza
+  copyleft o non dichiarata il testo esperto è una frase sola. La licenza non si nomina nei testi: è già un campo della
+  scheda. Ogni expert dice qualcosa di tecnico sulla voce (come funziona, su cosa gira, un limite pratico). I controlli,
+  uguali in Python e in Rust, rifiutano: beginner nella forma «nome: categoria» (`E_BEGINNER_STAMPO`), parole italiane
+  senza l'accento dovuto (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), le frasi stampo
+  per tipo, prese anche dentro la frase (`E_KIND_TESTO`), le parole tagliate a metà (minuscole, prima di «,» o fine
+  frase, fuori dal vocabolario ma prefisso di una sua parola: `E_TRONCATO`, vocabolario in `crates/core/ai-vocabolario.txt`),
+  qualunque frase ripetuta su più di 3 voci
+  (`E_FRASE_DOPPIA`), qualunque ossatura di frase (senza nome della voce e senza parole-dato: licenze, numeri) uguale
+  su più di 3 voci (`E_OSSATURA`) e due frasi incollate senza punto (minuscola/cifra + parola che apre frase, `E_PUNTO`).
+  Un controllo automatico rifiuta anche un testo che ripete 8 parole di fila di
+  descrizione, nome o argomenti (non prova ciò che un modello ricorda: è un limite dichiarato).
+- **Licenze**: GPL, LGPL e AGPL hanno il badge «Copyleft» e sono elencate dal rapporto di `costruisci` (35 voci il 30 nov 2026).
+  Licenza assente o non standard: «Nessuna licenza dichiarata», mai «libera» (61 voci).
 - **Tipo**: `skill` solo se la voce è un pacchetto di skill (cartelle con `SKILL.md`, controllato sui nomi dei file); `mcp` se è un
   server MCP; `repo` per il resto. **Compatibile con** non vuol dire «provato con questa voce»: vuol dire che la documentazione
   ufficiale del programma dice che supporta quel tipo di voce.
@@ -43,6 +55,8 @@ python3 tools/ai_catalogo.py costruisci --candidati /tmp/candidati.json   # unis
 python3 tools/ai_catalogo.py aggiorna                              # solo stelle, commit e licenza delle voci che ci sono
 python3 tools/ai_catalogo.py check                                 # le stesse regole del modulo Rust
 python3 -m unittest tools/tests/test_ai_scheda.py                  # ogni voce genera la sua scheda (con i file di design, se ci sono)
+python3 -c "import json,re;ai=json.load(open('crates/core/ai.json'));w=set();[w.update(m.lower() for m in re.findall(r'[A-Za-zÀÈÉÌÒÙàèéìòù]+',v['text'][l][g])) for v in ai['entries'] for l in ('beginner','intermediate','expert') for g in ('it','en')];open('crates/core/ai-vocabolario.txt','w').write('\n'.join(sorted(w))+'\n')"
+                                                                    # rigenera il vocabolario di E_TRONCATO (solo se una parola legittima è rifiutata)
 ```
 
 `tools/ai_scheda.py` porta una voce nella forma di app che il generatore delle pagine di Regia già conosce. I file di design

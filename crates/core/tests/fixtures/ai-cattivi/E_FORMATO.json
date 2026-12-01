@@ -4,12 +4,16 @@
   "filter": {
     "min_stars_exclusive": 1000,
     "max_age_months": 6,
-    "cap": 150
+    "cap": 500
   },
   "sources": [
     "punkpeye/awesome-mcp-servers",
     "hesreallyhim/awesome-claude-code",
-    "e2b-dev/awesome-ai-agents"
+    "e2b-dev/awesome-ai-agents",
+    "VoltAgent/awesome-agent-skills",
+    "ComposioHQ/awesome-claude-skills",
+    "Shubhamsaboo/awesome-llm-apps",
+    "Hannibal046/Awesome-LLM"
   ],
   "entries": [
     {
@@ -76,6 +80,10 @@
           "it": "Collega l'assistente ai tuoi esempi.",
           "en": "Connects the assistant to your examples."
         },
+        "intermediate": {
+          "it": "Collega l'assistente agli esempi con una configurazione guidata.",
+          "en": "Connects the assistant to the examples with a guided setup."
+        },
         "expert": {
           "it": "Espone due strumenti di lettura.",
           "en": "Exposes two read-only tools."
@@ -141,6 +149,10 @@
           "it": "Collega l'assistente ai tuoi esempi.",
           "en": "Connects the assistant to your examples."
         },
+        "intermediate": {
+          "it": "Collega l'assistente agli esempi con una configurazione guidata.",
+          "en": "Connects the assistant to the examples with a guided setup."
+        },
         "expert": {
           "it": "Espone due strumenti di lettura.",
           "en": "Exposes two read-only tools."
@@ -174,6 +186,10 @@
         "beginner": {
           "it": "Collega l'assistente ai tuoi esempi.",
           "en": "Connects the assistant to your examples."
+        },
+        "intermediate": {
+          "it": "Collega l'assistente agli esempi con una configurazione guidata.",
+          "en": "Connects the assistant to the examples with a guided setup."
         },
         "expert": {
           "it": "Espone due strumenti di lettura.",

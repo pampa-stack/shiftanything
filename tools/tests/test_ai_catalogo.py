@@ -32,8 +32,12 @@ def fatti(**modifiche):
 
 
 def testo(principiante_it="Collega l'assistente ai tuoi esempi.", esperto_it="Espone due strumenti di lettura.",
-          principiante_en="Connects the assistant to your examples.", esperto_en="Exposes two read-only tools."):
-    return {"beginner": {"it": principiante_it, "en": principiante_en}, "expert": {"it": esperto_it, "en": esperto_en}}
+          principiante_en="Connects the assistant to your examples.", esperto_en="Exposes two read-only tools.",
+          intermedio_it="Collega l'assistente agli esempi con una configurazione guidata.",
+          intermedio_en="Connects the assistant to the examples with a guided setup."):
+    return {"beginner": {"it": principiante_it, "en": principiante_en},
+            "intermediate": {"it": intermedio_it, "en": intermedio_en},
+            "expert": {"it": esperto_it, "en": esperto_en}}
 
 
 def voce(nome, tipo, spdx, **extra):
@@ -50,7 +54,7 @@ def voce(nome, tipo, spdx, **extra):
 
 def valido():
     return {
-        "format": 1, "checked_on": "2026-11-29", "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": 150},
+        "format": 1, "checked_on": "2026-11-29", "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": tool.TETTO},
         "sources": tool.LISTE,
         "entries": [
             voce("example-org/server-uno", "mcp", "MIT"),
@@ -88,6 +92,52 @@ def cattivi():
     def id_non_del_repo(ai):
         ai["entries"][0]["id"] = "ai-example-org--altro"
 
+    def beginner_stampo(ai):
+        ai["entries"][0]["text"]["beginner"]["it"] = "server-uno: dati e database per l'AI."
+
+    def accenti(ai):
+        ai["entries"][0]["text"]["intermediate"]["it"] = "Qui l'assistente puo leggere i tuoi esempi."
+
+    def esperto_frasi(ai):
+        ai["entries"][1]["text"]["expert"]["it"] = "Prima frase. Seconda frase."
+
+    def kind_stampo(ai):
+        ai["entries"][0]["text"]["expert"]["it"] = "Come repo, si installa e si usa come strumento a parte."
+
+    def frase_doppia(ai):
+        quarto = copy.deepcopy(ai["entries"][0])
+        quarto["id"] = "ai-example-org--quattro"
+        quarto["repo"] = "https://github.com/example-org/quattro"
+        quarto["name"] = "quattro"
+        ai["entries"].append(quarto)
+
+    def punto(ai):
+        ai["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno."
+
+    def troncato(ai):
+        ai["entries"][0]["text"]["intermediate"]["it"] = "Cambia solo l'aspetto del termin, e si avvia da solo."
+
+    def ossatura(ai):
+        parole = ["alfa", "beta", "gamma", "delta"]
+        for i, voce in enumerate(ai["entries"][:3]):
+            voce["text"]["beginner"]["it"] = f"Testo introduttivo {parole[i]} per esempi."
+            voce["text"]["beginner"]["en"] = f"Introductory text {parole[i]} for examples."
+            voce["text"]["intermediate"]["it"] = f"Testo medio {parole[i]} per esempi."
+            voce["text"]["intermediate"]["en"] = f"Middle text {parole[i]} for examples."
+            voce["text"]["expert"]["it"] = f"{voce['name']} legge gli esempi ogni giorno."
+            voce["text"]["expert"]["en"] = f"{voce['name']} reads the examples every {parole[i]}."
+        quarto = copy.deepcopy(ai["entries"][0])
+        quarto["id"] = "ai-example-org--quattro"
+        quarto["repo"] = "https://github.com/example-org/quattro"
+        quarto["name"] = "quattro"
+        quarto["text"]["beginner"]["it"] = "Testo introduttivo delta per esempi."
+        quarto["text"]["beginner"]["en"] = "Introductory text delta for examples."
+        quarto["text"]["intermediate"]["it"] = "Testo medio delta per esempi."
+        quarto["text"]["intermediate"]["en"] = "Middle text delta for examples."
+        quarto["text"]["expert"]["it"] = "quattro legge gli esempi ogni giorno."
+        quarto["text"]["expert"]["en"] = "quattro reads the examples every delta."
+        ai["entries"].append(quarto)
+
     return {
         "E_FORMATO": formato,
         "E_DATA": data,
@@ -107,6 +157,14 @@ def cattivi():
         "E_TESTO": testo_vuoto,
         "E_PROGRAMMA": lambda ai: ai["entries"][0]["compatible"][0].update(source="https://example.org/mcp"),
         "E_ID_REPO": id_non_del_repo,
+        "E_BEGINNER_STAMPO": beginner_stampo,
+        "E_ACCENTI": accenti,
+        "E_ESPERTO_FRASI": esperto_frasi,
+        "E_KIND_TESTO": kind_stampo,
+        "E_FRASE_DOPPIA": frase_doppia,
+        "E_OSSATURA": ossatura,
+        "E_PUNTO": punto,
+        "E_TRONCATO": troncato,
     }
 
 
@@ -177,7 +235,9 @@ class Liste(unittest.TestCase):
     def test_la_scoperta_tiene_chi_passa_e_unisce_le_liste(self):
         nomi = {"punkpeye/awesome-mcp-servers": "https://github.com/a/uno https://github.com/a/due",
                 "hesreallyhim/awesome-claude-code": "https://github.com/a/uno",
-                "e2b-dev/awesome-ai-agents": "https://github.com/a/tre"}
+                "e2b-dev/awesome-ai-agents": "https://github.com/a/tre",
+                "VoltAgent/awesome-agent-skills": "", "ComposioHQ/awesome-claude-skills": "",
+                "Shubhamsaboo/awesome-llm-apps": "", "Hannibal046/Awesome-LLM": ""}
 
         def graphql(argomenti):
             query = argomenti[-1]
@@ -282,16 +342,45 @@ class Costruzione(unittest.TestCase):
         self.assertEqual(rapporto["gia_nelle_app"], ["cjpais/Handy"])
         self.assertIn("Esempio/Due", rapporto["esclusi"])
 
-    def test_tetto_a_150_per_stelle(self):
+    def test_tetto_trattiene_le_piu_seguite(self):
+        aggettivi = ["rapido", "leggero", "nuovo", "pratico", "sicuro", "libero", "utile", "chiaro",
+                     "solido", "veloce", "semplice", "potente", "stabile", "flessibile", "moderno",
+                     "attento", "serio", "aperto", "buono", "bravo", "calmo", "dolce", "fiero", "giusto"]
+        nomi = ["prova", "lavoro", "compito", "caso", "progetto", "esempio", "esercizio", "test",
+                "controllo", "verifica", "analisi", "ricerca", "studio", "dati", "codice", "mezzo",
+                "modo", "passo", "aiuto", "guida", "schema", "modello", "sistema", "mestiere"]
         candidati, testi = {}, {"entries": {}, "esclusi": {}}
-        for i in range(160):
+        for i in range(tool.TETTO + 10):
             nome = f"Org/Repo{i:03d}"
+            agg, cosa = aggettivi[i % 24], nomi[i // 24]
             candidati[nome] = {**fatti(nome=nome, stelle=2000 + i), "liste": ["x"]}
-            testi["entries"][nome] = {"kind": "repo", "category": "ai-dati", "level": "base", "text": testo()}
+            testi["entries"][nome] = {"kind": "repo", "category": "ai-dati", "level": "base", "text": testo(
+                principiante_it=f"Strumento {agg} per {cosa} da provare.", esperto_it=f"Approfondimento {agg} su {cosa}.",
+                principiante_en=f"{agg} tool for {cosa} to try.", esperto_en=f"{agg} detail on {cosa}.",
+                intermedio_it=f"Parti dal {cosa} {agg}.", intermedio_en=f"Start from {agg} {cosa}.")}
         ai, rapporto = tool.costruisci(candidati, testi, PROGRAMMI, CATEGORIE, APP, OGGI)
-        self.assertEqual(len(ai["entries"]), 150)
-        self.assertEqual(min(voce["stars"]["count"] for voce in ai["entries"]), 2010)
-        self.assertEqual(len(rapporto["oltre_il_tetto"]), 10)
+        self.assertEqual(len(ai["entries"]), tool.TETTO)
+        self.assertEqual(len(rapporto["oltre_il_tetto"]), len(candidati) - tool.TETTO)
+        stelle = sorted((fatti["stelle"] for fatti in candidati.values()), reverse=True)
+        tenute = sorted((voce["stars"]["count"] for voce in ai["entries"]), reverse=True)
+        self.assertEqual(tenute, stelle[:tool.TETTO])
+
+    def test_quote_per_categoria_scelgono_le_voci_con_testi(self):
+        candidati, testi = {}, {"entries": {}, "esclusi": {}, "quote": {"ai-dati": 1, "ai-web": 1}}
+        voci = [("ai-dati", "A/Uno"), ("ai-dati", "A/Due"), ("ai-dati", "A/Tre"), ("ai-web", "B/Uno"), ("ai-web", "B/Due")]
+        for i, (categoria, nome) in enumerate(voci):
+            candidati[nome] = {**fatti(nome=nome, stelle=2000 + i), "liste": ["x"]}
+            testi["entries"][nome] = {"kind": "repo", "category": categoria, "level": "base", "text": testo(
+                principiante_it=f"Voce {nome} unica.", esperto_it=f"Dettaglio {nome}.",
+                principiante_en=f"Entry {nome} unique.", esperto_en=f"Detail {nome}.",
+                intermedio_it=f"Parti da {nome}.", intermedio_en=f"Start with {nome}.")}
+        candidati["A/Quattro"] = {**fatti(nome="A/Quattro", stelle=9000), "liste": ["x"]}
+        ai, rapporto = tool.costruisci(candidati, testi, PROGRAMMI, CATEGORIE, APP, OGGI)
+        self.assertEqual(len(ai["entries"]), 2)
+        self.assertEqual(rapporto["da_scrivere"], ["A/Quattro"])
+        per_categoria = {voce["category"]: voce["name"] for voce in ai["entries"]}
+        self.assertEqual(per_categoria["ai-dati"], "Tre")
+        self.assertEqual(per_categoria["ai-web"], "Due")
 
     def test_testo_copiato_dalla_descrizione_si_ferma(self):
         cattivo = {"entries": {"Esempio/Uno": {**self.TESTI["entries"]["Esempio/Uno"], "text": testo(esperto_it="a server for examples that does a lot of things every day")}}, "esclusi": {}}
@@ -505,11 +594,77 @@ class Controlli(unittest.TestCase):
         with self.assertRaisesRegex(tool.Errore, "E_ID_APP"):
             self.controlla(valido(), app=APP + [("ai-example-org--server-uno", "https://github.com/x/y")])
 
-    def test_oltre_150_voci(self):
+    def test_oltre_500_voci(self):
         ai = valido()
-        ai["entries"] = [voce(f"org/r{i:03d}", "repo", "MIT") for i in range(151)]
+        ai["entries"] = [voce(f"org/r{i:03d}", "repo", "MIT") for i in range(501)]
         with self.assertRaisesRegex(tool.Errore, "E_TETTO"):
             self.controlla(ai)
+
+    def test_intermedio_oltre_il_massimo_e_rifiutato(self):
+        ai = valido()
+        ai["entries"][0]["text"]["intermediate"]["it"] = "a" * (tool.MAX_INTERMEDIO + 1)
+        with self.assertRaisesRegex(tool.Errore, "E_TESTO"):
+            self.controlla(ai)
+
+    def test_expert_di_copyleft_o_senza_licenza_e_una_frase(self):
+        ai = valido()
+        ai["entries"][1]["text"]["expert"]["en"] = "One sentence. And a second one."
+        with self.assertRaisesRegex(tool.Errore, "E_ESPERTO_FRASI"):
+            self.controlla(ai)
+
+    def test_una_frase_su_piu_di_tre_voci_e_rifiutata(self):
+        ai = valido()
+        quarto = copy.deepcopy(ai["entries"][0])
+        quarto["id"] = "ai-example-org--quattro"
+        quarto["repo"] = "https://github.com/example-org/quattro"
+        quarto["name"] = "quattro"
+        ai["entries"].append(quarto)
+        with self.assertRaisesRegex(tool.Errore, "E_FRASE_DOPPIA"):
+            self.controlla(ai)
+
+    def test_ossatura_con_nome_cambiato_su_piu_di_tre_voci_e_rifiutata(self):
+        ai = valido()
+        cattivi()["E_OSSATURA"](ai)
+        with self.assertRaisesRegex(tool.Errore, "E_OSSATURA"):
+            self.controlla(ai)
+
+    def test_punto_mancante_tra_frasi_e_rifiutato(self):
+        ai = valido()
+        cattivi()["E_PUNTO"](ai)
+        with self.assertRaisesRegex(tool.Errore, "E_PUNTO"):
+            self.controlla(ai)
+
+    def test_punto_mancante_casi_limite(self):
+        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs", "Rust-based It runs"]:
+            self.assertTrue(tool.punto_mancante(testo), testo)
+        for testo in ["Usa Python e Rust.", "usa Python e Rust", "Test 123 MCP ok", "C/C++ code", "end. It runs"]:
+            self.assertEqual(tool.punto_mancante(testo), "", testo)
+
+    def test_testo_troncato_prima_della_coda_e_rifiutato(self):
+        ai = valido()
+        cattivi()["E_TRONCATO"](ai)
+        with self.assertRaisesRegex(tool.Errore, "E_TRONCATO"):
+            self.controlla(ai)
+
+    def test_parola_tronca_casi_limite(self):
+        for testo, tronca in [("del termin.", "termin"), ("testo agli assi, e si usa", "assi"), ("codice semant, e si installa", "semant")]:
+            self.assertEqual(tool.parola_tronca(testo), tronca, testo)
+        for testo in ["lavoro fatto, e si integra con Slack.", "Usa Python e Rust.", "Cambia solo l'aspetto del terminale, e si avvia da solo."]:
+            self.assertEqual(tool.parola_tronca(testo), "", testo)
+
+    def test_code_a_stampo_coinvolte_da_kind_testo(self):
+        for coda in [
+            "lavoro fatto, e si installa o si usa come strumento a parte.",
+            "lavoro fatto, e si collega all'assistente come server MCP dopo una breve configurazione.",
+            "lavoro fatto, e si attiva come skill quando il compito lo richiede.",
+            "done work, and it is installed or used as a tool of its own.",
+            "done work, and it connects to the assistant as an MCP server after a short setup.",
+            "done work, and it activates as a skill when the task calls for it.",
+        ]:
+            ai = valido()
+            ai["entries"][0]["text"]["intermediate"]["it" if coda.startswith("lavoro") else "en"] = coda
+            with self.assertRaisesRegex(tool.Errore, "E_KIND_TESTO", msg=coda[:40]):
+                self.controlla(ai)
 
 
 class FileVero(unittest.TestCase):
@@ -524,8 +679,8 @@ class FileVero(unittest.TestCase):
     def test_tutte_le_regole(self):
         tool.controlla(self.ai, PROGRAMMI, CATEGORIE, tool.app_del_catalogo())
 
-    def test_tra_100_e_150_voci(self):
-        self.assertTrue(100 <= len(self.ai["entries"]) <= 150, len(self.ai["entries"]))
+    def test_tra_100_e_500_voci(self):
+        self.assertTrue(100 <= len(self.ai["entries"]) <= 500, len(self.ai["entries"]))
 
     def test_nessun_id_come_una_app_e_nessun_repo_gia_nelle_app(self):
         id_app = {i for i, _ in tool.app_del_catalogo()}
@@ -546,6 +701,12 @@ class FileVero(unittest.TestCase):
             for livello in voce["text"].values():
                 for valore in livello.values():
                     self.assertNotRegex(valore, r"https?://")
+
+    def test_i_motivi_di_esclusione_hanno_gli_accenti(self):
+        testi = tool.leggi_json(tool.CORE / "ai-testi.json")
+        for repo, motivo in testi.get("esclusi", {}).items():
+            male = sorted(set(__import__("re").findall(r"[a-zàèéìòù]+", motivo.lower())) & tool.ACCENTI_VIETATI)
+            self.assertEqual(male, [], repo)
 
 
 class Programmi(unittest.TestCase):

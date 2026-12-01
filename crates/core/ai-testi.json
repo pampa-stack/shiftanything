@@ -129,8 +129,8 @@
           "en": "Browse the example skills and copy their layout (SKILL.md, metadata and support files) as the starting point for yours: this is Anthropic's reference format."
         },
         "expert": {
-          "it": "Le skill di esempio di Anthropic con il formato di riferimento (cartella con SKILL.md, metadati e file di supporto), utili come modello per scriverne di proprie, senza una licenza dichiarata su GitHub: leggi le condizioni prima di riusare i file.",
-          "en": "Anthropic's example skills with the reference format (a folder with SKILL.md, metadata and support files), useful as a model for writing your own, with no licence declared on GitHub, so read the terms before reusing the files."
+          "it": "Le skill di esempio definiscono il formato di riferimento (cartella con SKILL.md, metadati e file di supporto) che l'agente carica solo quando serve.",
+          "en": "The example skills define the reference format (a folder with SKILL.md, metadata and support files) that the agent loads only when needed."
         }
       },
       "name": "Anthropic Agent Skills"
@@ -168,8 +168,8 @@
           "en": "Try AutoGPT as the historic playground of autonomous agents: the project that showed what an agent left free to act can do."
         },
         "expert": {
-          "it": "Il progetto che ha portato gli agenti AI autonomi al grande pubblico, con gli strumenti per crearli e usarli, senza una licenza chiara su GitHub (licenza non standard).",
-          "en": "The project that brought autonomous AI agents to the general public, with tools to build and run them, and with no clear licence on GitHub (non-standard licence)."
+          "it": "AutoGPT resta il banco di prova storico degli agenti autonomi in Python: da studiare per capire cosa fa un agente lasciato libero, non per la produzione.",
+          "en": "AutoGPT remains the historic playground of autonomous agents in Python: study material for seeing what a free-running agent does, not for production."
         }
       }
     },
@@ -187,8 +187,8 @@
           "en": "Install Claude Code in the terminal and open it on your codebase: it runs routine tasks, explains complex code and handles git workflows through natural language."
         },
         "expert": {
-          "it": "Il repository pubblico di Claude Code, lo strumento agentico di Anthropic che programma nel terminale leggendo la base di codice, con supporto a server MCP, skill e plugin, e senza una licenza dichiarata su GitHub: vale la licenza d'uso di Anthropic.",
-          "en": "The public repository of Claude Code, Anthropic's agentic coding tool that works in the terminal and reads your codebase, with support for MCP servers, skills and plugins, and with no licence declared on GitHub, so Anthropic's terms of use apply."
+          "it": "Claude Code gira nel terminale leggendo la base di codice ed esegue compiti, spiegazioni e flussi git, estendibile via server MCP, skill e plugin.",
+          "en": "Claude Code runs in the terminal reading your codebase, handling tasks, explanations and git flows, extensible through MCP servers, skills and plugins."
         }
       },
       "name": "Claude Code"
@@ -283,8 +283,8 @@
           "en": "Try the reference servers (file system, search, memory) by connecting them to the assistant: they are examples to start from, not production answers."
         },
         "expert": {
-          "it": "La raccolta dei server MCP di riferimento del progetto Model Context Protocol (file system, ricerca, memoria e altri), pensata come esempio e base di partenza e non per la produzione, senza una licenza standard dichiarata su GitHub.",
-          "en": "The Model Context Protocol project's collection of reference MCP servers (file system, search, memory and others), meant as an example and starting point rather than for production, with no standard licence declared on GitHub."
+          "it": "I server di riferimento coprono file system, ricerca e memoria come esempi da cui partire, non da mettere in produzione così come sono.",
+          "en": "The reference servers cover filesystem, search and memory as starting examples, not to run in production as they are."
         }
       },
       "name": "MCP reference servers"
@@ -516,8 +516,8 @@
           "en": "A headless browser designed for AI and automation, with an MCP server, and it connects to the assistant as an MCP server after a short setup."
         },
         "expert": {
-          "it": "Browser headless progettato per AI e automazione, con server MCP.",
-          "en": "A headless browser designed for AI and automation, with an MCP server."
+          "it": "Lightpanda gira headless con protocollo CDP e binding Playwright e Puppeteer, scritto in Zig per automazioni AI leggere.",
+          "en": "Lightpanda runs headless over the CDP protocol with Playwright and Puppeteer bindings, written in Zig for lightweight AI automation."
         }
       },
       "name": "Lightpanda"
@@ -594,8 +594,8 @@
           "en": "A community plugin that lets a model control Blender (not affiliated with the official project), and it connects to the assistant as an MCP server after a short setup."
         },
         "expert": {
-          "it": "Plugin della comunità che permette a un modello di controllare Blender (non affiliato al progetto ufficiale).",
-          "en": "A community plugin that lets a model control Blender (not affiliated with the official project)."
+          "it": "Il plugin collega qualsiasi LLM a Blender per modellare in 3D via MCP, come progetto community senza legami con la Foundation.",
+          "en": "The plugin wires any LLM to Blender for 3D work over MCP, as a community project with no Foundation ties."
         }
       },
       "name": "Blender MCP"
@@ -672,8 +672,8 @@
           "en": "Describe the app you want to GPT Pilot: the development agent builds it step by step, asking for your confirmation along the way."
         },
         "expert": {
-          "it": "Il «primo vero sviluppatore AI» di Pythagora: un agente che genera applicazioni complete dialogando con te, senza una licenza standard dichiarata su GitHub.",
-          "en": "Pythagora's «first real AI developer»: an agent that generates complete applications in dialogue with you, with no standard licence declared on GitHub."
+          "it": "GPT Pilot scrive applicazioni complete dialogando con lo sviluppatore, come assistente di codice e progetto di ricerca.",
+          "en": "GPT Pilot writes complete applications in dialogue with the developer, as both coding assistant and research project."
         }
       }
     },
@@ -691,8 +691,8 @@
           "en": "Connect Serena to the coding agent: semantic code search and editing work like an IDE for the agent."
         },
         "expert": {
-          "it": "Il kit MCP di Oraios per la programmazione, con ricerca e modifica semantiche del codice in stile IDE per gli agenti, senza una licenza standard dichiarata su GitHub.",
-          "en": "Oraios's MCP toolkit for coding, with IDE-style semantic search and editing of code for agents, with no standard licence declared on GitHub."
+          "it": "Serena espone recupero e modifica semantica del codice via MCP con supporto language-server, come una IDE per l'agente.",
+          "en": "Serena exposes semantic code retrieval and editing over MCP with language-server support, like an IDE for the agent."
         }
       }
     },
@@ -864,8 +864,8 @@
           "en": "Let ScreenPipe record your computer work locally: it finds recurring workflows for the agent you already use, but weigh privacy and permissions since it captures screen and audio."
         },
         "expert": {
-          "it": "ScreenPipe registra continuamente il lavoro al computer in locale per scoprire cosa vale la pena automatizzare, con interfaccia MCP verso gli agenti, ma cattura schermo e audio quindi valuta con attenzione privacy e permessi, senza una licenza standard dichiarata su GitHub.",
-          "en": "ScreenPipe continuously records computer work locally to find what is worth automating, with an MCP interface to agents, but it captures screen and audio so weigh privacy and permissions carefully, with no standard licence declared on GitHub."
+          "it": "ScreenPipe registra schermo e audio in locale e passa i flussi ricorrenti a qualsiasi agente già in uso, con attenzione a privacy e permessi.",
+          "en": "ScreenPipe records screen and audio locally and hands recurring flows to any agent already in use, with care for privacy and permissions."
         }
       }
     },
@@ -3156,8 +3156,8 @@
           "it": "Gira ovunque, usa tutto: l'agente CLI senza confini."
         },
         "expert": {
-          "en": "openclaude is the CLI agent that runs anywhere and uses anything, with no licence declared on GitHub.",
-          "it": "openclaude è l'agente CLI che gira ovunque e usa qualsiasi strumento, senza una licenza dichiarata su GitHub."
+          "it": "openclaude gira da CLI ovunque e accetta gli strumenti AI che preferisci, senza legarsi a un solo fornitore.",
+          "en": "openclaude runs from the CLI anywhere and takes whichever AI tools you prefer, tied to no single vendor."
         },
         "intermediate": {
           "en": "Run openclaude wherever you like with the AI tools you prefer, from the CLI.",
@@ -3194,8 +3194,8 @@
           "it": "Terminale macOS per agenti: schede verticali e notifiche."
         },
         "expert": {
-          "en": "cmux is the open-source Ghostty-based macOS terminal for coding agents, with tabs and notifications, and with no licence declared on GitHub.",
-          "it": "cmux è il terminale macOS open source basato su Ghostty per gli agenti di programmazione, con schede e notifiche, senza una licenza dichiarata su GitHub."
+          "it": "cmux organizza gli agenti in schede verticali con notifiche su Ghostty, pensato per multitasking e programmabilità.",
+          "en": "cmux organizes agents in vertical tabs with notifications on Ghostty, built for multitasking and programmability."
         },
         "intermediate": {
           "en": "Multitask on Ghostty: organize agents in tabs and script the terminal.",
@@ -3840,8 +3840,8 @@
           "it": "Un elenco curato di skill, risorse e strumenti per Claude."
         },
         "expert": {
-          "en": "Composio's curated roundup of skills, resources and tools that customize Claude workflows, with no licence declared on GitHub.",
-          "it": "L'elenco curato di Composio con skill, risorse e strumenti per personalizzare i flussi di lavoro di Claude, senza una licenza dichiarata su GitHub."
+          "it": "L'elenco di Composio ordina skill, risorse e strumenti per personalizzare Claude, da confrontare prima di adottarli nei propri flussi.",
+          "en": "Composio's list orders skills, resources and tools for tailoring Claude, to compare before adopting into your own flows."
         },
         "intermediate": {
           "en": "Browse the list to customize Claude workflows: ready-made skills, resources and tools to compare.",
@@ -3916,8 +3916,8 @@
           "it": "«mass ulw» e diventi padrone dell'orchestrazione dei grafi di agenti."
         },
         "expert": {
-          "en": "OmO is the skill whose «mass ulw» keyword puts you in charge of agent-graph orchestration in OpenCode and other IDEs, with no licence declared on GitHub.",
-          "it": "OmO è la skill che con la parola chiave «mass ulw» ti mette al comando dell'orchestrazione dei grafi di agenti in OpenCode e altri IDE, senza una licenza dichiarata su GitHub."
+          "it": "OmO si attiva con la parola chiave «mass ulw» nel prompt e orchestra grafi di agenti in OpenCode, Cursor e altri IDE.",
+          "en": "OmO triggers on the «mass ulw» keyword in the prompt and orchestrates agent graphs in OpenCode, Cursor and other IDEs."
         },
         "intermediate": {
           "en": "Write the keyword «mass ulw» with your prompt in OpenCode, Cursor or Claude: the skill orchestrates agent graphs.",
@@ -3954,8 +3954,8 @@
           "it": "L'interfaccia AI amichevole: Ollama, OpenAI e RAG in locale."
         },
         "expert": {
-          "en": "open-webui is the user-friendly AI interface with Ollama, OpenAI APIs and RAG, self-hostable, with no licence declared on GitHub.",
-          "it": "open-webui è l'interfaccia AI semplice da usare con Ollama, API OpenAI e RAG, auto-ospitabile, senza una licenza dichiarata su GitHub."
+          "it": "open-webui gira auto-ospitata e parla con Ollama e API OpenAI, con RAG e molti modelli dietro un'interfaccia web semplice.",
+          "en": "open-webui self-hosts and talks to Ollama and OpenAI APIs, with RAG and many models behind a plain web interface."
         },
         "intermediate": {
           "en": "Self-host open-webui and chat with Ollama or OpenAI APIs, with RAG and many models.",
@@ -4068,8 +4068,8 @@
           "it": "Costruisci un LLM tipo ChatGPT in PyTorch, passo passo."
         },
         "expert": {
-          "en": "The path to implementing a ChatGPT-like LLM from scratch in PyTorch, step by step, with no licence declared on GitHub.",
-          "it": "Il percorso per implementare da zero un LLM tipo ChatGPT in PyTorch, passo passo, senza una licenza dichiarata su GitHub."
+          "it": "Il percorso implementa un LLM tipo ChatGPT in PyTorch partendo da tensori e tokenizzazione fino a pre-training e fine-tuning.",
+          "en": "The path implements a ChatGPT-like LLM in PyTorch from tensors and tokenization up to pretraining and finetuning."
         },
         "intermediate": {
           "en": "Follow Raschka's book-course: you implement a full model starting from zero.",
@@ -4243,8 +4243,8 @@
           "en": "Connect the platforms you use (Telegram, Discord, QQ) and add plugins: try a test channel before opening to the public."
         },
         "expert": {
-          "it": "AstrBot è un framework per chatbot LLM multi-piattaforma con licenza AGPL-3.0, quindi chi lo offre come servizio in rete deve rilasciare le modifiche al sorgente.",
-          "en": "AstrBot is a multi-platform LLM chatbot framework under AGPL-3.0, so anyone offering it as a network service must release source changes."
+          "it": "AstrBot collega piattaforme di messaggistica come QQ e Telegram a vari LLM con plugin, in alternativa a openclaw per chatbot e agenti.",
+          "en": "AstrBot wires messaging platforms like QQ and Telegram to assorted LLMs with plugins, as an openclaw alternative for chatbots and agents."
         }
       }
     },
@@ -4315,8 +4315,8 @@
           "it": "L'harness open più veloce ed economico: 500 agenti su 10$."
         },
         "expert": {
-          "en": "openhuman is the fastest, cheapest open-source agent harness, running hundreds of agents on one VPS, under GPL-3.0, so anyone modifying and distributing it must release the source.",
-          "it": "openhuman è l'harness agentico open più veloce ed economico, con centinaia di agenti su una VPS, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+          "it": "openhuman orchestra oltre 500 agenti su una VPS da 10 dollari grazie al runtime in Rust, locale e privato via MCP.",
+          "en": "openhuman orchestrates 500+ agents on a $10 VPS through its Rust runtime, local-first and private over MCP."
         },
         "intermediate": {
           "en": "Run 500+ agents on a $10 VPS: Rust, local-first and private over MCP.",
@@ -4334,8 +4334,8 @@
           "it": "Un client AI potente per ogni modello: ChatGPT, Claude, Gemini e Ollama in locale."
         },
         "expert": {
-          "en": "Chatbox is the AI client for chatting with many models — ChatGPT, Claude, Gemini, DeepSeek and local Ollama — from a single interface, under GPL-3.0, so anyone modifying and distributing it must release the source.",
-          "it": "Chatbox è il client AI per chattare con tanti modelli — ChatGPT, Claude, Gemini, DeepSeek e Ollama in locale — da un'unica interfaccia, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+          "it": "Chatbox parla con ChatGPT, Claude, Gemini, DeepSeek e Ollama locale da un'unica interfaccia desktop multipiattaforma.",
+          "en": "Chatbox talks to ChatGPT, Claude, Gemini, DeepSeek and local Ollama from one cross-platform desktop interface."
         },
         "intermediate": {
           "en": "Install Chatbox and add the providers you use, including local Ollama: one interface to chat with every model.",
@@ -4543,8 +4543,8 @@
           "it": "Agenti da zero: principi e pratica in un solo tutorial."
         },
         "expert": {
-          "en": "Datawhale's tutorial on building agents from zero, from principles to hands-on practice, with no licence declared on GitHub.",
-          "it": "Il tutorial di Datawhale per costruire agenti da zero, dai principi alla pratica sul campo, senza una licenza dichiarata su GitHub."
+          "it": "Il tutorial parte dai principi degli agenti per arrivare a esempi pratici con modelli e RAG, pensato per chi inizia da zero.",
+          "en": "The tutorial moves from agent principles to hands-on examples with models and RAG, aimed at readers starting from zero."
         },
         "intermediate": {
           "en": "Study agent principles then build them yourself: a tutorial that moves from theory to practice.",
@@ -4695,8 +4695,8 @@
           "it": "Costruisci un modello linguistico da zero, passo passo."
         },
         "expert": {
-          "en": "Datawhale's course for building large language models from zero, from the basics up to agents and RAG, with no licence declared on GitHub.",
-          "it": "Il corso di Datawhale per costruire da zero i grandi modelli linguistici, dalle basi fino ad agenti e RAG, senza una licenza dichiarata su GitHub."
+          "it": "Il corso parte dalle basi dei modelli fino ad agenti e RAG, con un percorso graduale per chi inizia da zero.",
+          "en": "The course runs from model basics up to agents and RAG, in a gradual path for readers starting from zero."
         },
         "intermediate": {
           "en": "Follow Datawhale's from-zero path: how large models are born, up to agents and RAG.",
@@ -4714,8 +4714,8 @@
           "it": "Piattaforma AI open: chat avanzata che gira con ogni LLM."
         },
         "expert": {
-          "en": "Onyx is the open-source AI platform with advanced chat that runs on every LLM, with no licence declared on GitHub.",
-          "it": "Onyx è la piattaforma AI open source con chat avanzata compatibile con ogni modello linguistico, senza una licenza dichiarata su GitHub."
+          "it": "Onyx combina chat avanzata e ricerca d'impresa con RAG in Python e Next.js, funzionando con qualsiasi LLM.",
+          "en": "Onyx pairs advanced chat with enterprise search over RAG in Python and Next.js, working with any LLM."
         },
         "intermediate": {
           "en": "Search docs and chat with enterprise RAG: retrieval plus Next.js, with the model you want.",
@@ -4771,8 +4771,8 @@
           "it": "La memoria di squadra per agenti: 4 asset riusabili e governati."
         },
         "expert": {
-          "en": "A team memory hub for AI agents: conversations, docs and code as governed, shared assets, with no licence declared on GitHub.",
-          "it": "La memoria di team per agenti AI: conversazioni, documenti e codice in asset governati e condivisi, senza una licenza dichiarata su GitHub."
+          "it": "La memoria di team organizza chat, skill, wiki e grafi di codice in asset governati, locali e condivisi tra agenti.",
+          "en": "The team memory organizes chat, skills, wikis and code graphs into governed assets, local-first and shared across agents."
         },
         "intermediate": {
           "en": "Share chat, skills, wikis and code graphs across agents: local and vector memory.",
@@ -4790,8 +4790,8 @@
           "it": "Le tecniche RAG avanzate, ognuna con notebook spiegato."
         },
         "expert": {
-          "en": "The roundup of advanced techniques for RAG systems, each with a detailed notebook tutorial, with no licence declared on GitHub.",
-          "it": "La rassegna di tecniche avanzate per sistemi RAG, ognuna con tutorial notebook dettagliato, senza una licenza dichiarata su GitHub."
+          "it": "Ogni tecnica avanzata è spiegata in un notebook con LangChain e LlamaIndex, da eseguire e adattare ai propri dati.",
+          "en": "Each advanced technique comes with a notebook on LangChain and LlamaIndex, to run and adapt to your own data."
         },
         "intermediate": {
           "en": "Study each technique in its notebook with LangChain and LlamaIndex: embeddings, retrieval, tricks.",
@@ -4870,8 +4870,8 @@
           "en": "Load documents, connect a model and test answers on your real questions: check the cited sources before trusting them."
         },
         "expert": {
-          "it": "MaxKB è una base di conoscenza RAG con licenza GPL-3.0, quindi chi la modifica e la offre come servizio deve rilasciare il sorgente.",
-          "en": "MaxKB is a RAG knowledge base under GPL-3.0, so anyone who modifies it and offers it as a service must release the source."
+          "it": "MaxKB interroga basi di conoscenza con RAG su Ollama e LangChain, pensata per chatbot aziendali con i propri documenti.",
+          "en": "MaxKB queries knowledge bases with RAG over Ollama and LangChain, meant for enterprise chatbots on your own documents."
         }
       }
     },
@@ -4923,8 +4923,8 @@
           "it": "Rendi gli agenti più intelligenti: ricerca e scraping in un'API."
         },
         "expert": {
-          "en": "Firecrawl is the knowledge infrastructure that makes agents smarter: search, scraping and access to 550+ data providers through one API, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Firecrawl è l'infrastruttura di conoscenza per agenti: ricerca, scraping e accesso a oltre 550 fonti dati via un'unica API, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Firecrawl espone ricerca, scraping e oltre 550 fonti dati dietro un'unica API con output Markdown, pensata per dare agli agenti informazioni fresche dal web.",
+          "en": "Firecrawl puts search, scraping and 550+ data providers behind one API with Markdown output, built to feed agents fresh information from the web."
         },
         "intermediate": {
           "en": "Call the Firecrawl API from agents: search, scraping and 550+ data providers with Markdown output.",
@@ -5170,8 +5170,8 @@
           "it": "Automatizza flussi nel browser con l'AI e la visione."
         },
         "expert": {
-          "en": "Skyvern automates browser-based workflows with AI, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Skyvern automatizza i flussi basati su browser con l'AI, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Skyvern guida browser veri via API e Playwright in Python, leggendo le pagine con la visione per flussi RPA.",
+          "en": "Skyvern drives real browsers over APIs and Playwright in Python, reading pages with vision for RPA flows."
         },
         "intermediate": {
           "en": "Describe the flow and let Skyvern browse with Playwright, APIs and RPA.",
@@ -5493,8 +5493,8 @@
           "it": "Una piattaforma per ogni chiamata AI: gateway, eval e prompt."
         },
         "expert": {
-          "en": "Langfuse is the open AI engineering platform on OpenTelemetry: gateway, observability, evals and prompt management, with no licence declared on GitHub.",
-          "it": "Langfuse è la piattaforma open di ingegneria AI su OpenTelemetry: gateway, osservabilità, valutazioni e gestione prompt, senza una licenza dichiarata su GitHub."
+          "it": "Langfuse traccia ogni chiamata AI su OpenTelemetry con gateway, osservabilità, valutazioni e gestione di prompt e skill, in cloud o auto-ospitato.",
+          "en": "Langfuse traces every AI call on OpenTelemetry with a gateway, observability, evals and prompt/skill management, on cloud or self-hosted."
         },
         "intermediate": {
           "en": "Self-host Langfuse or use its cloud: agent monitoring, evals and prompt/skill management.",
@@ -5512,8 +5512,8 @@
           "it": "Il terminale finanziario moderno: mercati, ricerca e dati economici."
         },
         "expert": {
-          "en": "FinceptTerminal is a modern finance application covering markets, investments and economic data in a friendly setting, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "FinceptTerminal è l'applicazione finanziaria moderna con analisi dei mercati, ricerca sugli investimenti e dati economici in un ambiente amichevole, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "FinceptTerminal esplora mercati e investimenti con analisi avanzate e dati economici in un'interfaccia interattiva da terminale moderno.",
+          "en": "FinceptTerminal explores markets and investments with advanced analytics and economic data in an interactive modern-terminal interface."
         },
         "intermediate": {
           "en": "Explore markets and investments interactively: advanced analytics for data-driven decisions.",
@@ -5569,8 +5569,8 @@
           "it": "Client database locale con AI: 40+ DB, SQL e chat."
         },
         "expert": {
-          "en": "Chat2DB is the free database client that stays local, with a SQL workspace and your own AI model, across 40+ databases, and with no licence declared on GitHub.",
-          "it": "Chat2DB è il client database gratuito e locale con area SQL e AI propria, su oltre 40 database, senza una licenza dichiarata su GitHub."
+          "it": "Chat2DB gestisce oltre 40 database con SQL ed editing in locale, generando query col modello AI scelto dall'utente.",
+          "en": "Chat2DB manages 40+ databases with local SQL and editing, generating queries with the user's chosen AI model."
         },
         "intermediate": {
           "en": "Connect 40+ databases and generate SQL with your own model: local data, managed.",
@@ -5588,8 +5588,8 @@
           "it": "Il foglio AI per aziende: alternativa ad Airtable su Postgres."
         },
         "expert": {
-          "en": "teable is the AI spreadsheet for business, an Airtable alternative, with no licence declared on GitHub.",
-          "it": "teable è il foglio di calcolo AI per le aziende, alternativo ad Airtable, senza una licenza dichiarata su GitHub."
+          "it": "teable unisce tabelle smart e automazioni no-code su Postgres, come alternativa ad Airtable per team.",
+          "en": "teable joins smart tables and no-code automations on Postgres, as a team Airtable alternative."
         },
         "intermediate": {
           "en": "Build no-code internal tools on Postgres: smart tables and automations.",
@@ -5816,8 +5816,8 @@
           "it": "Traduci paper PDF bilingue mantenendo formule e impaginazione."
         },
         "expert": {
-          "en": "Bilingual translation of scientific PDF papers with formulas and layout preserved (EMNLP 2025 demo), under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Traduzione bilingue di paper scientifici in PDF con formule e formato preservati (demo EMNLP 2025), con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Traduce paper bilingue preservando formule LaTeX e impaginato via Google, DeepL, Ollama o OpenAI, da CLI, GUI, MCP, Docker o Zotero.",
+          "en": "It translates bilingual papers preserving LaTeX formulas and layout through Google, DeepL, Ollama or OpenAI, from CLI, GUI, MCP, Docker or Zotero."
         },
         "intermediate": {
           "en": "Translate with Google, DeepL, Ollama or OpenAI from CLI, GUI, MCP or Docker, Zotero too.",
@@ -6044,8 +6044,8 @@
           "it": "Il tuo secondo cervello AI, auto-ospitabile: web e documenti tuoi."
         },
         "expert": {
-          "en": "Khoj is the self-hostable AI second brain: answers from the web and your docs, custom agents and scheduled automations, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Khoj è il secondo cervello AI auto-ospitabile: risposte dal web e dai documenti, agenti personalizzati e automazioni, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Khoj unisce ricerca semantica su web e documenti con agenti e automazioni, su modelli online o locali a scelta.",
+          "en": "Khoj pairs semantic search over web and docs with agents and automations, on online or local models of your choice."
         },
         "intermediate": {
           "en": "Hook Khoj to online or local models (GPT, Claude, Gemini, Llama): agents, automations and deep research.",
@@ -6314,8 +6314,8 @@
           "en": "Point the client at litellm and switch models without changing code: useful as a proxy, but with no declared licence weigh business use."
         },
         "expert": {
-          "it": "litellm unifica la chiamata a oltre 100 LLM in formato OpenAI, ma senza licenza dichiarata su GitHub ogni uso commerciale va chiarito con gli autori.",
-          "en": "litellm unifies calls to 100+ LLMs in OpenAI format, but with no licence declared on GitHub any commercial use must be clarified with the authors."
+          "it": "litellm espone oltre 100 API di modelli in formato OpenAI con tracciamento costi, guardrail e bilanciamento, su core Rust e SDK Python.",
+          "en": "litellm serves 100+ model APIs in OpenAI format with spend tracking, guardrails and load balancing, on a Rust core with a Python SDK."
         }
       }
     },
@@ -6329,8 +6329,8 @@
           "it": "Monitora trend e opinioni multi-piattaforma con l'AI."
         },
         "expert": {
-          "en": "TrendRadar is the AI-driven opinion and trend monitor across platforms, with RSS, alerts and MCP, under GPL-3.0, so anyone modifying and distributing it must release the source.",
-          "it": "TrendRadar monitora con l'AI opinioni e trend da più piattaforme, con RSS, alert e MCP, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+          "it": "TrendRadar aggrega hot news, RSS e ricerche pianificate in Python con Docker, filtra per parole chiave e spinge briefing e traduzioni sul telefono.",
+          "en": "TrendRadar aggregates hot news, RSS and scheduled searches in Python over Docker, filtering by keywords and pushing briefings and translations to the phone."
         },
         "intermediate": {
           "en": "Aggregate hot news, RSS and scheduled searches: keyword filters plus AI briefings on the phone.",
@@ -6367,8 +6367,8 @@
           "it": "Penetration test autonomo con l'AI, auto-ospitato e agnostico al modello."
         },
         "expert": {
-          "en": "ARTEX is the community-continued AI autonomous penetration-testing system (continuing Autumn-27/ARTEX), self-hosted and model-agnostic with evidence-backed findings, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "ARTEX è il sistema di penetration test autonomo con l'AI portato avanti dalla community (continuazione di Autumn-27/ARTEX), auto-ospitato e agnostico al modello con scoperte basate su prove, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "ARTEX gira auto-ospitato in Docker e Go con qualsiasi modello, producendo scoperte di penetration test basate su prove.",
+          "en": "ARTEX runs self-hosted in Docker and Go with any model, producing evidence-backed pentest findings."
         },
         "intermediate": {
           "en": "Deploy it with Docker on your own systems and let the agents test autonomously: every finding arrives with evidence.",
@@ -6633,8 +6633,8 @@
           "it": "99 stili di cinema fatti in codice per Claude Code, più i tuoi."
         },
         "expert": {
-          "en": "The toolbox of code-made film styles for Claude Code: 99 ready-made ones plus yours, each demo rendered in code by Opus with no video model, and with no licence declared on GitHub.",
-          "it": "La cassetta degli attrezzi di stili cinematografici in codice per Claude Code: 99 pronti più i tuoi, ogni demo girato in codice da Opus senza modelli video, senza una licenza dichiarata su GitHub."
+          "it": "Ogni stile unisce prompt e demo girato in codice da Opus con ffmpeg e canvas, senza modelli video.",
+          "en": "Each style pairs a prompt with a demo rendered in code by Opus with ffmpeg and canvas, no video models."
         },
         "intermediate": {
           "en": "Pick a style and render the whole demo in code with Opus, no video model needed.",
@@ -7089,8 +7089,8 @@
           "it": "Condividi e raccogli prompt della community, gratis e open."
         },
         "expert": {
-          "en": "The community prompt collection (formerly «Awesome ChatGPT Prompts») to share and discover, self-hostable with complete privacy, with no licence declared on GitHub.",
-          "it": "La raccolta community di prompt (già «Awesome ChatGPT Prompts») da condividere e scoprire, auto-ospitabile con privacy completa, senza una licenza dichiarata su GitHub."
+          "it": "La raccolta community (già «Awesome ChatGPT Prompts») si sfoglia per modello e si auto-ospita per organizzazioni che vogliono privacy completa.",
+          "en": "The community collection (formerly «Awesome ChatGPT Prompts») browses by model and self-hosts for organizations wanting complete privacy."
         },
         "intermediate": {
           "en": "Browse prompts for ChatGPT, Claude and Gemini, or self-host the collection for your organization.",
@@ -7127,8 +7127,8 @@
           "it": "La raccolta eletta delle risorse per Claude Code, scelta a mano."
         },
         "expert": {
-          "en": "The hand-picked collection of top Claude Code resources, with no Anthropic affiliation, and with no licence declared on GitHub.",
-          "it": "La raccolta scelta a mano delle migliori risorse per Claude Code, senza legami con Anthropic, senza una licenza dichiarata su GitHub."
+          "it": "La vetrina indipendente raccoglie plugin, skill e flussi per Claude Code senza legami con Anthropic, da usare come mappa orientativa.",
+          "en": "The independent showcase gathers plugins, skills and flows for Claude Code with no Anthropic ties, to use as a map."
         },
         "intermediate": {
           "en": "Browse the showcase of plugins, skills and workflows for Claude Code, and take what fits.",
@@ -7260,8 +7260,8 @@
           "it": "Super-agenti nel team: lavorano da soli e migliorano ogni settimana."
         },
         "expert": {
-          "en": "LobeHub puts super-agents in the team's chats: they work on their own and get better week after week, with no licence declared on GitHub.",
-          "it": "LobeHub porta super-agenti nelle chat del team: lavorano in autonomia e migliorano settimana dopo settimana, senza una licenza dichiarata su GitHub."
+          "it": "LobeHub inserisce super-agenti con MCP e skill nelle chat del team, dove prendono lavoro in autonomia e migliorano di settimana in settimana.",
+          "en": "LobeHub drops MCP-and-skill super-agents into team chats, where they take work on their own and improve week after week."
         },
         "intermediate": {
           "en": "Add super-agents to the chats the team already uses: they take work on over MCP and skills.",
@@ -7298,8 +7298,8 @@
           "it": "La tua postazione AI per modelli, agenti e produttività."
         },
         "expert": {
-          "en": "Cherry Studio is an AI workspace app covering models, agents and productivity, with an MCP client, skills and local Ollama, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Cherry Studio è la postazione AI per modelli, agenti e produttività, con client MCP, skill e Ollama in locale, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Cherry Studio unisce modelli, agenti e produttività con client MCP, skill e Ollama in locale in un'unica postazione desktop.",
+          "en": "Cherry Studio joins models, agents and productivity with an MCP client, skills and local Ollama in a single desktop workspace."
         },
         "intermediate": {
           "en": "Install Cherry Studio and add models and agents (local Ollama and skills too): a single workspace for AI work.",
@@ -7355,8 +7355,8 @@
           "it": "La raccolta ufficiale di skill agentche di Vercel."
         },
         "expert": {
-          "en": "Vercel's official agent-skill collection, with no licence declared on GitHub.",
-          "it": "La raccolta ufficiale di skill per agenti di Vercel, senza una licenza dichiarata su GitHub."
+          "it": "Le skill ufficiali di Vercel coprono i casi d'uso dei suoi prodotti e si attivano negli agenti quando il compito le richiede.",
+          "en": "Vercel's official skills cover its products' use cases and trigger in agents when the task calls for them."
         },
         "intermediate": {
           "en": "Enable Vercel's official skills in your coding agents.",
@@ -7374,8 +7374,8 @@
           "it": "L'harness DeepSeek in tasca: gira sul telefono o comanda il computer."
         },
         "expert": {
-          "en": "dsh-go pockets the DeepSeek harness through an Android app and a TUI, running natively on the phone or as a remote for your computer, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "dsh-go mette l'harness DeepSeek in tasca con app Android e interfaccia TUI, in esecuzione nativa sul telefono o come telecomando del computer, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "dsh-go esegue l'harness DeepSeek in nativo su Android con TUI e in remoto sul computer, per programmare con l'AI in mobilità.",
+          "en": "dsh-go runs the DeepSeek harness natively on Android with a TUI and remotely on your computer, for coding with AI on the move."
         },
         "intermediate": {
           "en": "Install the Android app or the TUI: run the DeepSeek harness natively on the phone, or remote-control your computer.",
@@ -7431,8 +7431,8 @@
           "it": "La raccolta AI di YuPi: risorse, Vibe Coding e tutorial OpenClaw."
         },
         "expert": {
-          "en": "YuPi's big AI collection with zero-based Vibe Coding tutorials, model tips and agent-and-harness lore, with no licence declared on GitHub.",
-          "it": "La grande raccolta AI di YuPi con tutorial Vibe Coding da zero, trucchi sui modelli e sapere su agenti e harness, senza una licenza dichiarata su GitHub."
+          "it": "La raccolta ordina risorse, tutorial OpenClaw e guide su modelli e skill per orientarsi nello stack AI.",
+          "en": "The collection orders resources, OpenClaw tutorials and model-and-skill guides for finding your way in the AI stack."
         },
         "intermediate": {
           "en": "Study models, prompts and skills (RAG, MCP, A2A) and learn to code with Cursor and Claude Code.",
@@ -7792,8 +7792,8 @@
           "it": "Automazioni fair-code con AI: visuale + codice, 400+ integrazioni."
         },
         "expert": {
-          "en": "n8n is the fair-code automation platform with AI inside, mixing visual building and custom code with 400+ integrations, and with no licence declared on GitHub.",
-          "it": "n8n è la piattaforma fair-code di automazione con AI nativa, tra visuale e codice e oltre 400 integrazioni, senza una licenza dichiarata su GitHub."
+          "it": "n8n combina costruzione visuale e codice in TypeScript per oltre 400 integrazioni, in cloud o auto-ospitato con AI nativa nei flussi.",
+          "en": "n8n mixes visual building with TypeScript code across 400+ integrations, on cloud or self-hosted, with AI native to the flows."
         },
         "intermediate": {
           "en": "Build visual flows with code where needed, on cloud or self-hosted: AI is built in.",
@@ -7811,8 +7811,8 @@
           "it": "Flussi agentici e RAG in uno spazio collaborativo, dal test al cloud."
         },
         "expert": {
-          "en": "Dify builds agentic workflows and RAG pipelines with broad model support, from prototype to production without rebuilding, with no licence declared on GitHub.",
-          "it": "Dify costruisce flussi agentici e pipeline RAG con tanti modelli, dal prototipo alla produzione senza rifare lo stack, senza una licenza dichiarata su GitHub."
+          "it": "Dify unisce flussi agentici e RAG in uno spazio collaborativo Python/Next.js che passa dal prototipo a cloud, VPC o locale senza rifare lo stack.",
+          "en": "Dify joins agentic flows and RAG in a collaborative Python/Next.js workspace that ships from prototype to cloud, VPC or self-hosted without rebuilding."
         },
         "intermediate": {
           "en": "Prototype with many models and tools, then ship to cloud, VPC or self-hosted without rebuilding.",
@@ -7963,8 +7963,8 @@
           "it": "Piattaforma su LLM per basi di conoscenza, RAG e flussi visuali."
         },
         "expert": {
-          "en": "FastGPT is the LLM-built knowledge platform with data prep, RAG search and visual AI workflow orchestration, with no licence declared on GitHub.",
-          "it": "FastGPT è la piattaforma su modelli linguistici per basi di conoscenza, con elaborazione dati, RAG e flussi AI visuali, senza una licenza dichiarata su GitHub."
+          "it": "FastGPT elabora dati e interroga basi di conoscenza con RAG e flussi visuali su Next.js, con i modelli più diffusi.",
+          "en": "FastGPT processes data and queries knowledge bases with RAG and visual flows on Next.js, with the most popular models."
         },
         "intermediate": {
           "en": "Build apps on your own data with RAG and visual orchestration, using OpenAI, Claude, DeepSeek or Qwen.",
@@ -8001,8 +8001,8 @@
           "it": "Oltre 280 modelli n8n gratis: flussi pronti per Gmail, Telegram e AI."
         },
         "expert": {
-          "en": "The collection of 280+ free n8n automation templates, from Gmail and Telegram flows to AI agents and RAG chatbots, with no licence declared on GitHub.",
-          "it": "La raccolta di oltre 280 modelli gratuiti di automazione n8n, dai flussi per Gmail e Telegram agli agenti AI e chatbot RAG, senza una licenza dichiarata su GitHub."
+          "it": "I 280 modelli coprono email, social, DevOps e chatbot con flussi n8n pronti da importare e adattare.",
+          "en": "The 280 templates span email, social, DevOps and chatbots with n8n flows ready to import and adapt."
         },
         "intermediate": {
           "en": "Pick a template and import it into n8n: email, social, DevOps and RAG-chatbot automations ready to go.",
@@ -8024,8 +8024,8 @@
           "en": "Design a flow by connecting MCP blocks and test with a small case: with no declared licence, weigh business use carefully."
         },
         "expert": {
-          "it": "activepieces è una piattaforma di automazione con agenti e MCP, ma senza licenza dichiarata su GitHub, quindi ogni uso commerciale va chiarito con gli autori.",
-          "en": "activepieces is an automation platform with agents and MCP, but with no licence declared on GitHub, so any commercial use must be clarified with the authors."
+          "it": "Activepieces espone circa 400 server MCP agli agenti per automazioni no-code con flussi e strumenti pronti.",
+          "en": "Activepieces exposes some 400 MCP servers to agents for no-code automations with ready flows and tools."
         }
       }
     },

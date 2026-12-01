@@ -159,21 +159,20 @@ for (const language of ['it', 'en']) {
     favorites.clear();
     const page = await openPage(language);
     try {
-      // barra: ordine di DESIGN, App attiva, AI, Explain, Creator e Prompticraft spente e focalizzabili con il motivo
+      // barra: ordine di DESIGN, App, AI ed Explain attive, Creator e Prompticraft spente e focalizzabili con il motivo
       const bar = await page.run(`(() => { const nav = document.querySelector('nav.sections'); return {label: nav.getAttribute('aria-label'),
         items: [...nav.querySelectorAll('.section-tab')].map(b => ({text: b.firstChild.textContent, soon: b.querySelector('.soon-tag')?.textContent ?? null, current: b.getAttribute('aria-current'), disabled: b.getAttribute('aria-disabled'), described: b.getAttribute('aria-describedby') && document.getElementById(b.getAttribute('aria-describedby')).textContent.length > 0})),
         separatorBefore: nav.querySelector('[role=separator]').nextElementSibling.textContent.startsWith('Prompticraft')}; })()`);
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
       assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
       assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
-      // AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211);
-      // Explain è accesa e apre il pannello comune (#226).
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, 'true', null, 'true', 'true']);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, w.soon, null, w.soon, w.soon]);
+      // AI è accesa (0.24). Explain è accesa e apre il pannello comune (#226).
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, 'true', 'true']);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, w.soon, w.soon]);
       assert.ok(bar.items.filter(item => item.disabled).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
       // una voce spenta non cambia sezione e resta focalizzabile
-      await page.run(click('[data-section-soon="ai"]'));
+      await page.run(click('[data-section-soon="prompticraft"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
       await page.run(click('[data-section-soon="creator"]'));

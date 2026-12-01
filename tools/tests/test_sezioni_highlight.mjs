@@ -1,7 +1,7 @@
 // Run: node --test tools/tests/test_sezioni_highlight.mjs
 // #225 + #226: the section bar of the real pages (frontend/it.html, en.html +
 // catalog.js) in a real browser. The open section is the only one with
-// aria-current="page" (App and Explain open their view, AI/Creator/Promptcraft
+// aria-current="page" (App, AI and Explain open their view, Creator/Prompticraft
 // stay "Coming soon" and never take the highlight), and at 900/1280/1440 px
 // every section voice stays on one row inside the 46 px bar with nothing
 // scrolling sideways. Needs Chrome or Chromium (CHROME_BIN); without one the
@@ -116,7 +116,7 @@ for (const language of ['it', 'en']) {
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['App'], 'app'], 'tornati alle App');
       assert.deepEqual([state.panel, state.body, state.bar], [false, true, true]);
-      await page.run(click('[data-section-soon="ai"]'));
+      await page.run(click('[data-section-soon="prompticraft"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text], [1, ['App']], 'una voce spenta non prende la voce accesa');

@@ -1264,7 +1264,7 @@ impl LauncherUi {
             w if w < 220.0 => format!("{}{pct}", tl!("Resume")),
             _ => format!("{}{pct}", tl!("Resume download")),
         };
-        let resp = widgets::button(ui, &label, Kind::Primary, resume_w);
+        let resp = widgets::button_in_slot(ui, &label, Kind::Primary, resume_w);
         let tip = if p.total > 0 {
             fmt(tl!("{done} of {total} downloaded"), &[("done", &widgets::human_bytes(p.done)), ("total", &widgets::human_bytes(p.total))])
         } else {
@@ -1288,7 +1288,7 @@ impl LauncherUi {
     fn primary_button(&mut self, ui: &mut Ui, entry: &AppEntry, id: &str, status: &AppStatus, main_w: f32, place: Place) {
         match self.primary_action(entry, status) {
             Primary::Install => {
-                if self.size_hint(widgets::button(ui, tl!("Install"), Kind::Primary, main_w), entry).clicked() {
+                if self.size_hint(widgets::button_in_slot(ui, tl!("Install"), Kind::Primary, main_w), entry).clicked() {
                     self.install_app(id);
                 }
             }
@@ -1300,7 +1300,7 @@ impl LauncherUi {
             Primary::SelectedVersion { tag, checked } if entry.installed.is_some() => self.chosen_beside_open(ui, entry, &tag, checked, main_w),
             Primary::SelectedVersion { tag, checked } => {
                 let label = fmt(tl!("Install version {version}"), &[("version", &tag)]);
-                let resp = ui.add_enabled_ui(checked, |ui| widgets::button(ui, &label, Kind::Primary, main_w)).inner;
+                let resp = ui.add_enabled_ui(checked, |ui| widgets::button_in_slot(ui, &label, Kind::Primary, main_w)).inner;
                 let resp = match self.version_refusal(entry, &tag) {
                     Some(why) => resp.on_disabled_hover_text(why),
                     None => resp,
@@ -1311,7 +1311,7 @@ impl LauncherUi {
                 }
             }
             Primary::Open => {
-                if widgets::button(ui, tl!("Open"), Kind::Secondary, main_w).clicked() {
+                if widgets::button_in_slot(ui, tl!("Open"), Kind::Secondary, main_w).clicked() {
                     self.launch_app(id);
                 }
             }
@@ -1320,12 +1320,12 @@ impl LauncherUi {
                     Some(p) => fmt(tl!("Download for {os}"), &[("os", p.os.label())]),
                     None => tl!("Download").into(),
                 };
-                if self.size_hint(widgets::button(ui, &label, Kind::Primary, main_w), entry).clicked() {
+                if self.size_hint(widgets::button_in_slot(ui, &label, Kind::Primary, main_w), entry).clicked() {
                     widgets::open_external_link(ui.ctx(), &url);
                 }
             }
             Primary::Unavailable(label) => {
-                ui.add_enabled_ui(false, |ui| widgets::button(ui, label, Kind::Secondary, main_w));
+                ui.add_enabled_ui(false, |ui| widgets::button_in_slot(ui, label, Kind::Secondary, main_w));
             }
         }
     }
@@ -1359,11 +1359,11 @@ impl LauncherUi {
                 self.install_app(id);
             }
         } else if checked {
-            let resp = widgets::labelled_button(ui, fitted(ui, &install, &[tl!("Install")], main_w), &install, Kind::Primary, main_w);
+            let resp = widgets::labelled_button_in_slot(ui, fitted(ui, &install, &[tl!("Install")], main_w), &install, Kind::Primary, main_w);
             if self.size_hint(resp, entry).clicked() {
                 self.install_app(id);
             }
-        } else if widgets::labelled_button(ui, fitted(ui, &open, &[tl!("Open")], main_w), &open, Kind::Secondary, main_w).clicked() {
+        } else if widgets::labelled_button_in_slot(ui, fitted(ui, &open, &[tl!("Open")], main_w), &open, Kind::Secondary, main_w).clicked() {
             self.launch_app(id);
         }
     }
@@ -1396,7 +1396,7 @@ impl LauncherUi {
             return;
         }
         // Shortened to fit, it is still read out in full.
-        let resp = widgets::labelled_button(ui, fitted(ui, &update.label, &update.shorter, main_w), &update.label, Kind::Primary, main_w);
+        let resp = widgets::labelled_button_in_slot(ui, fitted(ui, &update.label, &update.shorter, main_w), &update.label, Kind::Primary, main_w);
         let resp = match update.tip {
             Some(tip) => resp.on_hover_text(tip),
             None => resp,

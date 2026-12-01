@@ -475,8 +475,19 @@ pub enum Kind {
 }
 
 /// A button's label, laid out: [`button`] paints it, [`button_width`] measures it.
-fn button_label(ui: &Ui, text: &str) -> Arc<Galley> {
-    caps(ui, text, theme::HUD_SIZE, theme::mono_bold(), theme::BUTTON_SPACING, Tokens::get(ui.ctx()).ink)
+/// `max_text_width` cuts it with "…" so the button can stay inside a slot.
+fn button_label(ui: &Ui, text: &str, max_text_width: Option<f32>) -> Arc<Galley> {
+    let format = egui::TextFormat {
+        font_id: egui::FontId::new(theme::HUD_SIZE, theme::mono_bold()),
+        color: Tokens::get(ui.ctx()).ink,
+        extra_letter_spacing: theme::BUTTON_SPACING,
+        ..Default::default()
+    };
+    let mut job = egui::text::LayoutJob::single_section(upper(text), format);
+    if let Some(max) = max_text_width {
+        job.wrap = egui::text::TextWrapping::truncate_at_width(max.max(0.0));
+    }
+    ui.painter().layout_job(job)
 }
 
 /// A button's width around its label: 16 px of padding each side, at least `minimum`.
@@ -486,7 +497,7 @@ fn button_width_of(label: &Galley, minimum: f32) -> f32 {
 
 /// The natural width of a button, including its horizontal padding: what [`button`] takes.
 pub fn button_width(ui: &Ui, text: &str, minimum: f32) -> f32 {
-    button_width_of(&button_label(ui, text), minimum)
+    button_width_of(&button_label(ui, text, None), minimum)
 }
 
 /// A square button with a mono upper-case label, at least `width` wide.
@@ -494,11 +505,32 @@ pub fn button(ui: &mut Ui, text: &str, kind: Kind, width: f32) -> Response {
     labelled_button(ui, text, text, kind, width)
 }
 
+/// [`button`] that fills `width` and never grows past it. A label that does not fit is cut
+/// with "…"; assistive technology still reads it in full. The action row passes the room
+/// beside the `⋯` menu, so a wider face cannot push that menu out of the window (#956).
+pub fn button_in_slot(ui: &mut Ui, text: &str, kind: Kind, width: f32) -> Response {
+    labelled_button_in_slot(ui, text, text, kind, width)
+}
+
+/// [`labelled_button`] that fills `width` and never grows past it. See [`button_in_slot`].
+pub fn labelled_button_in_slot(ui: &mut Ui, text: &str, label: &str, kind: Kind, width: f32) -> Response {
+    let galley = button_label(ui, text, Some((width - 32.0).max(0.0)));
+    let elided = galley.elided;
+    let w = button_width_of(&galley, width).min(width);
+    let resp = paint_labelled_button(ui, galley, label, kind, w);
+    if elided { resp.on_hover_text(label) } else { resp }
+}
+
 /// [`button`], read out by assistive technology as `label` rather than its (shortened) `text`.
 pub fn labelled_button(ui: &mut Ui, text: &str, label: &str, kind: Kind, width: f32) -> Response {
+    let galley = button_label(ui, text, None);
+    let width = button_width_of(&galley, width);
+    paint_labelled_button(ui, galley, label, kind, width)
+}
+
+fn paint_labelled_button(ui: &mut Ui, galley: Arc<Galley>, label: &str, kind: Kind, width: f32) -> Response {
     let t = Tokens::get(ui.ctx());
-    let galley = button_label(ui, text);
-    let size = vec2(button_width_of(&galley, width), theme::CONTROL_H);
+    let size = vec2(width, theme::CONTROL_H);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let enabled = ui.is_enabled();
     let hovered = resp.hovered() && enabled;
@@ -1327,6 +1359,25 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// A label wider than its slot is cut to the slot. A short label still fills it, so the
+    /// `⋯` menu beside an action button stays where the row measured it (#956).
+    #[test]
+    fn a_slot_button_stays_inside_its_width_when_the_label_is_wider() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        ctx.run_ui(egui::RawInput::default(), |_| {}).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let slot = 160.0;
+            let long = "Retry update to 0.5.0 and then some more words that cannot fit this slot";
+            assert!(button_width(ui, long, 0.0) > slot, "the label has to be wider than the slot, or this checks nothing");
+            let wide = button_in_slot(ui, long, Kind::Primary, slot);
+            assert!(wide.rect.width() <= slot, "the button left its slot: {:?}", wide.rect);
+            let short = button_in_slot(ui, "OK", Kind::Primary, slot);
+            assert!(short.rect.width() >= slot, "a short label still fills the slot: {:?}", short.rect);
+        })
+        .drop_without_applying_deltas();
     }
 
     /// A split button's labels always fit its halves, which fill the width less the seam; the

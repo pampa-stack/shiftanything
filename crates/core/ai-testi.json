@@ -4961,8 +4961,8 @@
           "it": "Scraping web dalla singola richiesta alla scansione completa."
         },
         "expert": {
-          "en": "Scrapling is the Python web-scraping framework, from single requests to large-scale crawling, with selectors and stealth mode It runs in Python on Playwright with selectors and stealth for simple sites and big crawls.",
-          "it": "Scrapling è il framework Python per lo scraping web, dalla singola richiesta alla scansione su larga scala, con selettori e modalità stealth Gira in Python sopra Playwright con selettori e stealth per siti semplici e crawler grandi."
+          "it": "Scrapling è il framework Python per lo scraping web, dalla singola richiesta alla scansione su larga scala, con selettori e modalità stealth. Gira in Python sopra Playwright con selettori e stealth per siti semplici e crawler grandi. La modalità stealth aggira i rilevamenti: usala solo su siti che hai il diritto di raccogliere.",
+          "en": "Scrapling is the Python web-scraping framework, from single requests to large-scale crawling, with selectors and stealth mode. It runs in Python on Playwright with selectors and stealth for simple sites and big crawls. Stealth mode dodges detection: use it only on sites you have the right to collect."
         },
         "intermediate": {
           "en": "Scrape pages with Scrapling in Python: selectors, stealth and Playwright for simple sites and big crawls alike.",
@@ -7659,8 +7659,8 @@
           "it": "Il WiFi diventa occhi: presenze e vitali senza videocamere."
         },
         "expert": {
-          "en": "RuView turns commodity WiFi into real-time spatial intelligence, spanning vitals and presence It works with ESP32 and dedicated firmware for smart rooms and home safety.",
-          "it": "RuView trasforma il WiFi in intelligenza spaziale in tempo reale, tra vitali e presenze Funziona con ESP32 e firmware dedicato per stanze intelligenti e sicurezza domestica."
+          "it": "RuView trasforma il WiFi in intelligenza spaziale in tempo reale, tra vitali e presenze. Funziona con ESP32 e firmware dedicato per stanze intelligenti e sicurezza domestica. Rilevare presenze e segni vitali altrui senza consenso viola la privacy: usalo solo nei tuoi spazi.",
+          "en": "RuView turns commodity WiFi into real-time spatial intelligence, spanning vitals and presence. It works with ESP32 and dedicated firmware for smart rooms and home safety. Sensing other people's presence and vitals without consent violates privacy: use it only in your own spaces."
         },
         "intermediate": {
           "en": "Use WiFi signals and ESP32 for smart rooms: monitoring and poses with zero video pixels.",

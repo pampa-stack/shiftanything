@@ -649,7 +649,10 @@ mod tests {
         assert_eq!((catalog.sequence, catalog.date.as_str(), catalog.auto_checked.len()), (2026113001, "2026-11-30", 1));
         assert!(Catalog::bundled_v2(r#"{"linux":{"x64":["alpha"]}}"#, edition).unwrap().auto_checked.is_empty());
         let future = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some(&entry("2026-12-01"))).unwrap();
-        assert!(future.auto_checked.is_empty() && future.verified["linux"]["x64"].contains("alpha"), "a check dated after the edition is dropped, the list stands");
+        assert!(
+            future.auto_checked.is_empty() && future.verified["linux"]["x64"].contains("alpha"),
+            "a check dated after the edition is dropped, the list stands"
+        );
         let broken = Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{not json")).unwrap();
         assert!(broken.auto_checked.is_empty() && broken.verified["linux"]["x64"].contains("alpha"), "a malformed list loses only itself");
         assert!(Catalog::bundled_v2_with(r#"{"linux":{"x64":["alpha"]}}"#, edition, Some("{}")).unwrap().auto_checked.is_empty());
@@ -816,6 +819,19 @@ mod tests {
         }
         assert!(file(good.clone(), "linux", "arm64").unwrap().auto_checked.is_empty(), "no format is proven on Linux arm64");
         assert!(file(good, "android", "x64").unwrap().auto_checked.is_empty(), "an unknown system is dropped");
+    }
+
+    #[test]
+    fn a_good_and_a_bad_entry_on_the_same_platform_keep_only_the_good_one() {
+        let hash = "a".repeat(64);
+        let good = serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": "alpha-1.0-linux-x86_64.AppImage", "kind": "AppImage", "sha256": hash, "source": "digest", "sample": false});
+        let bad = serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": "beta-1.0-linux-x86_64.AppImage", "kind": "FutureFormat", "sha256": hash, "source": "digest", "sample": false});
+        let mut document: serde_json::Value = serde_json::from_str(&body_v2(2026120401, "2026-12-04", "[]", 0)).unwrap();
+        document["auto_checked"] = serde_json::json!({"linux": {"x64": {"alpha": good, "beta": bad}}});
+        let catalog = v2(&signed(&document.to_string()), &none()).unwrap();
+        assert!(catalog.auto_checked["linux"]["x64"].contains_key("alpha"), "the good entry stays");
+        assert!(!catalog.auto_checked["linux"]["x64"].contains_key("beta"), "the unknown format is dropped alone");
+        assert!(catalog.verified["linux"]["x64"].contains("alpha"), "the proven list stands");
     }
 
     #[test]

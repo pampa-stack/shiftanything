@@ -434,7 +434,9 @@ mod tests {
             Some((deb, PackageKind::Deb))
         );
         assert!(pick_asset(&new, &stems, LINUX, &[PackageKind::AppImage]).is_none());
-        // Linux on another CPU is not touched.
+        // Linux on another CPU is not touched by the receipt rule. PhotoCraft is no longer
+        // offered there (#204), so this goes through the update pick, which the offer gate
+        // does not block.
         let arm = Platform { os: Os::Linux, arch: Arch::Arm64 };
         let name = "photocraft-99.0.0-linux-aarch64.AppImage";
         let arm_release = release_of(
@@ -447,7 +449,7 @@ mod tests {
                 sha256: Some("ab".repeat(32)),
             }],
         );
-        assert!(pick_asset(&arm_release, &stems, arm, &[PackageKind::AppImage]).is_some());
+        assert!(crate::platform::pick_asset_for_update(&arm_release, &stems, arm, &[PackageKind::AppImage]).is_some());
     }
 
     #[test]

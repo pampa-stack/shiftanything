@@ -111,6 +111,33 @@ fn select(asks: BTreeMap<String, Ask>) -> Result<String, String> {
     serde_json::to_string(&answer).map_err(|error| error.to_string())
 }
 
+#[cfg(test)]
+mod tests {
+    /// Every candidate the tool may check could really be installed by the
+    /// session on that system: the same Linux filter as `compatible_asset`
+    /// (`verified_linux_appimage`, #208 review), a card, and not proven there.
+    #[test]
+    fn candidates_pass_the_session_linux_filter_and_have_a_card() {
+        let rows: Vec<serde_json::Value> = serde_json::from_str(&super::candidates().unwrap()).unwrap();
+        let cards: serde_json::Value = serde_json::from_str(include_str!("../../../crates/core/curated.json")).unwrap();
+        let card_ids: std::collections::BTreeSet<&str> = cards.as_array().unwrap().iter().filter_map(|card| card["id"].as_str()).collect();
+        let list: serde_json::Value = serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).unwrap();
+        for row in &rows {
+            let id = row["id"].as_str().unwrap();
+            assert!(card_ids.contains(id), "{id} has no card");
+            let app = artcraft_launcher_core::curated::NATIVE_APPS.iter().find(|app| app.id == id).unwrap();
+            for target in row["targets"].as_array().unwrap() {
+                let (system, arch) = target.as_str().unwrap().split_once('/').unwrap();
+                assert!(!list[system][arch].as_array().unwrap().iter().any(|listed| listed == id), "{id} is already proven on {target}");
+                if target == &"linux/x64" {
+                    let linux = artcraft_launcher_core::Platform { os: artcraft_launcher_core::Os::Linux, arch: artcraft_launcher_core::Arch::X64 };
+                    assert!(artcraft_launcher_core::curated::verified_linux_appimage(app, linux), "{id} would never be installable in the session");
+                }
+            }
+        }
+    }
+}
+
 fn main() -> Result<(), String> {
     let mut arguments = std::env::args().skip(1);
     let command = arguments.next().ok_or("usage: auto_check candidates | select")?;

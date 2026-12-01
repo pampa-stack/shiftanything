@@ -4,7 +4,7 @@ use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
     automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
-    platform::pick_asset,
+    platform::{official_craft_suite, pick_asset, pick_asset_for_update},
     protocol::{
         Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
     },
@@ -97,6 +97,15 @@ fn offered_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
 }
 
 fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
+    compatible_asset_inner(app, platform, release, false)
+}
+
+/// [`compatible_asset`] for a copy that is already installed (#204): the offer gate does not apply.
+fn compatible_asset_for_installed<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
+    compatible_asset_inner(app, platform, release, true)
+}
+
+fn compatible_asset_inner<'a>(app: &CraftApp, platform: Platform, release: &'a Release, installed: bool) -> Option<&'a Asset> {
     let allowed = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
@@ -116,9 +125,14 @@ fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release
     if !artcraft_launcher_native::install::recipe_system_supported(app) {
         return None;
     }
-    // `pick_asset` itself applies the offer rule: proven here, or the exact package that passed
-    // the automatic check of this run (#208). Without either it takes nothing.
-    pick_asset(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+    // A copy that is already installed keeps its updates where the app is no longer offered (#204);
+    // a new install goes through `pick_asset`, which itself applies the offer rule: proven here, or
+    // the exact package that passed the automatic check of this run (#208). Without either, nothing.
+    if installed {
+        pick_asset_for_update(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+    } else {
+        pick_asset(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+    }
 }
 
 impl NativeState {
@@ -295,10 +309,21 @@ impl NativeState {
                     Some(LatestRelease::Found(release)) => Some(release),
                     _ => None,
                 };
-                let has_asset = platform.zip(release).and_then(|(platform, release)| compatible_asset(app, platform, release)).is_some();
+                let has_asset = platform
+                    .zip(release)
+                    .and_then(|(platform, release)| {
+                        if installed.is_some() {
+                            compatible_asset_for_installed(app, platform, release)
+                        } else {
+                            compatible_asset(app, platform, release)
+                        }
+                    })
+                    .is_some();
                 let naps2_linux = app.id == NAPS2.id && platform.is_some_and(|platform| platform.os == Os::Linux);
+                // An installed copy counts as installable only for the 15 official Craft apps (#204).
+                let installed_suite_copy = installed.is_some() && official_craft_suite(&app.stems().collect::<Vec<_>>());
                 let installable = self.enabled
-                    && verified.contains(app.id)
+                    && (verified.contains(app.id) || installed_suite_copy)
                     && has_asset
                     && installed.is_none_or(|_| self.installable.get(app.id) == Some(&true))
                     && (!naps2_linux || artcraft_launcher_native::process::is_flatpak_available());
@@ -429,7 +454,9 @@ impl NativeState {
             .iter()
             .filter_map(|app| {
                 let LatestRelease::Found(release) = self.latest.get(app.id)? else { return None };
-                let asset = compatible_asset(app, platform?, release)?;
+                let installed = self.detected.get(app.id).and_then(Option::as_ref).is_some();
+                let asset =
+                    if installed { compatible_asset_for_installed(app, platform?, release)? } else { compatible_asset(app, platform?, release)? };
                 let metadata = ReleaseAsset {
                     tag: release.tag.clone(),
                     version: release.version_label(),
@@ -864,6 +891,39 @@ mod tests {
         assert!(validate_ui_request(&request, &inventory).is_ok());
     }
 
+    /// #208 in the session: an app proven nowhere is not offered, yet its package
+    /// choice reaches the file an automatic-check entry would name (the signed
+    /// list's `offered` union is the switch); and an installed Craft copy keeps
+    /// updating where new installs are not offered (#204, session side).
+    #[test]
+    fn an_unproven_app_is_not_offered_but_its_package_choice_stands_and_an_installed_craft_copy_updates() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let ghost = CraftApp::by_id("ghost-downloader").unwrap();
+        assert!(!verified_installs(Some(linux)).contains("ghost-downloader"), "proven nowhere");
+        let release = Release {
+            version: artcraft_launcher_core::version::parse("1.0"),
+            tag: "v1.0".to_string(),
+            assets: vec![Asset {
+                name: "Ghost-Downloader-v1.0-Linux-x86_64.AppImage".into(),
+                size: 1,
+                url: "https://x/ghost".into(),
+                sha256: Some("a".repeat(64)),
+            }],
+            ..Release::default()
+        };
+        assert!(compatible_asset(ghost, linux, &release).is_some(), "the package the check would name is the one taken");
+        let photo = CraftApp::by_id("photocraft").unwrap();
+        let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };
+        let tarball = Release {
+            version: artcraft_launcher_core::version::parse("0.23.1"),
+            tag: "v0.23.1".to_string(),
+            assets: vec![Asset { name: "photocraft-0.23.1-freebsd-x86_64.tar.gz".into(), size: 1, url: "https://x/photo".into(), sha256: None }],
+            ..Release::default()
+        };
+        assert!(compatible_asset(photo, freebsd, &tarball).is_none(), "no new install on FreeBSD");
+        assert!(compatible_asset_for_installed(photo, freebsd, &tarball).is_some(), "an installed copy still updates");
+    }
+
     #[test]
     fn linux_install_action_requires_an_appimage_for_the_tested_platform_and_recipe() {
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
@@ -900,6 +960,17 @@ mod tests {
         assert!(compatible_asset(&NAPS2, Platform { arch: Arch::Arm64, ..linux }, &release).is_none());
         release.assets.iter_mut().find(|asset| asset.name.ends_with(".flatpak")).unwrap().sha256 = None;
         assert!(compatible_asset(&NAPS2, linux, &release).is_none());
+    }
+
+    /// #204: an official Craft app installed on Mac Intel keeps its update there (the cycled
+    /// universal image), while a fresh install is not offered.
+    #[test]
+    fn an_installed_official_app_keeps_its_update_on_mac_intel() {
+        let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let photo = CraftApp::by_id("photocraft").unwrap();
+        let release = artcraft_launcher_core::release::release_from_sums(photo.repo, "v0.23.1", &[]);
+        assert!(compatible_asset(photo, intel, &release).is_none(), "no new install on Mac Intel");
+        assert!(compatible_asset_for_installed(photo, intel, &release).is_some(), "an installed copy still updates");
     }
 
     #[test]

@@ -24,14 +24,13 @@ use crate::release::Release;
 /// Days an automatic check stays valid: the catalog's own stale threshold.
 pub const STALE_AFTER_DAYS: i64 = 30;
 
-/// Where the hash of a checked package was published.
+/// Where the hash of a checked package was published: only GitHub's digest of
+/// the stored file, from the release API — the hash the launcher reads again
+/// at install time. A `SHA256SUMS.txt`-only entry would never be accepted.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Source {
-    /// GitHub's digest of the stored file, from the release API.
     Digest,
-    /// The publisher's `SHA256SUMS.txt`, which the tool checked the file against.
-    Sums,
 }
 
 /// One passed automatic check, as signed in the v2 catalog file.
@@ -323,11 +322,11 @@ mod tests {
         assert_eq!(json["source"], "digest");
         let back: AutoCheck = serde_json::from_value(json).unwrap();
         assert_eq!(back, entry);
-        let sums: AutoCheck = serde_json::from_value(
+        // A `sums` source no longer exists: such an entry does not even read.
+        assert!(serde_json::from_value::<AutoCheck>(
             serde_json::json!({"date": DAY, "tag": "v1", "asset": "a", "kind": "Dmg", "sha256": "a".repeat(64), "source": "sums", "sample": true}),
         )
-        .unwrap();
-        assert_eq!(sums.source, Source::Sums);
+        .is_err());
         assert!(serde_json::from_value::<AutoCheck>(serde_json::json!({"date": DAY, "tag": "v1", "asset": "a", "kind": "exe", "sha256": "a".repeat(64), "source": "digest", "sample": true})).is_err());
     }
 }

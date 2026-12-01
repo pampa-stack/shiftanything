@@ -13,9 +13,11 @@ use std::{collections::BTreeSet, sync::OnceLock};
 /// «Over»: exactly 1,000 stars is not enough.
 pub const MIN_STARS_EXCLUSIVE: u64 = 1000;
 pub const MAX_AGE_MONTHS: i32 = 6;
-pub const CAP: usize = 150;
+pub const CAP: usize = 500;
 /// A card shows two lines of text (about 45 characters each): longer is cut with an ellipsis.
 pub const MAX_BEGINNER: usize = 90;
+/// #207: the intermediate level sits between the card text and the expert text.
+pub const MAX_INTERMEDIATE: usize = 200;
 pub const MAX_EXPERT: usize = 420;
 const KINDS: [&str; 3] = ["repo", "mcp", "skill"];
 const LEVELS: [&str; 2] = ["base", "avanz"];
@@ -69,6 +71,7 @@ pub struct Compatible {
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Texts {
     pub beginner: Text,
+    pub intermediate: Text,
     pub expert: Text,
 }
 #[derive(Debug, Deserialize, Serialize)]
@@ -196,6 +199,476 @@ pub fn is_declared(spdx: Option<&str>) -> bool {
     !matches!(spdx.unwrap_or("").to_ascii_uppercase().as_str(), "" | "NOASSERTION" | "NONE" | "OTHER")
 }
 
+/// #209 exit criteria: words that always want an accent in Italian (without one, they are a mistake).
+/// «e» as a conjunction is correct and cannot be banned wholesale: the stampo «e» for «è» is caught by the
+/// other words in the same sentence (e.g. «puo») and by the rewrite; here only unambiguous forms.
+const ACCENTI_VIETATI: [&str; 29] = [
+    "puo",
+    "gia",
+    "perche",
+    "cioe",
+    "cosi",
+    "piu",
+    "sara",
+    "avra",
+    "cio",
+    "pero",
+    "affinche",
+    "poiche",
+    "giu",
+    "dovra",
+    "potra",
+    "fara",
+    "vorra",
+    "sapra",
+    "dara",
+    "stara",
+    "andra",
+    "finche",
+    "percio",
+    "giacche",
+    "oltreche",
+    "qualita",
+    "capacita",
+    "vulnerabilita",
+    "societa",
+];
+/// Stampo sentence describing any entry as a standalone installable tool: it betrays the kind (a guide is not installed).
+const STAMPO_INSTALLABILE: [&str; 8] = [
+    "si installa e si usa come strumento a parte",
+    "installed and used as a tool of its own",
+    "si installa o si usa come strumento a parte",
+    "si collega all'assistente come server mcp",
+    "si attiva come skill quando il compito lo richiede",
+    "is installed or used as a tool of its own",
+    "connects to the assistant as an mcp server",
+    "activates as a skill when the task calls for it",
+];
+
+/// Known-good words (lowercase, one per line, sorted): the E_TRONCATO vocabulary, read from the same file as Python.
+fn vocabolario() -> &'static Vec<String> {
+    static DATA: OnceLock<Vec<String>> = OnceLock::new();
+    DATA.get_or_init(|| include_str!("../ai-vocabolario.txt").split_whitespace().map(String::from).collect())
+}
+
+fn minuscola(c: char) -> bool {
+    matches!(c, 'a'..='z' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù')
+}
+
+/// The first cut-off word, if any: lowercase, at least 3 letters, before «,» or end of sentence,
+/// missing from the vocabulary but a prefix of one of its words. Mirrors `parola_tronca` in `tools/ai_catalogo.py`.
+fn parola_tronca(testo: &str) -> Option<String> {
+    let cars: Vec<char> = testo.chars().collect();
+    let vocab = vocabolario();
+    let mut i = 0;
+    while i < cars.len() {
+        if lettera(cars[i]) {
+            let mut fine = i;
+            while fine < cars.len() && lettera(cars[fine]) {
+                fine += 1;
+            }
+            let termine: String = cars[i..fine].iter().collect();
+            if minuscola(cars[i]) && termine.chars().count() >= 3 {
+                let dopo = cars.get(fine);
+                let dopo_dopo = cars.get(fine + 1);
+                let posizione = match dopo {
+                    None => true,
+                    Some(',') => true,
+                    Some('.') | Some('!') | Some('?') => dopo_dopo.is_none_or(|c| matches!(c, ' ' | '\t' | '\n')),
+                    _ => false,
+                };
+                if posizione {
+                    let bassa = termine.to_lowercase();
+                    if vocab.binary_search(&bassa).is_err() {
+                        let punto = vocab.partition_point(|v| v.as_str() < bassa.as_str());
+                        if vocab.get(punto).is_some_and(|v| v.len() > bassa.len() && v.starts_with(&bassa)) {
+                            return Some(termine);
+                        }
+                    }
+                }
+            }
+            i = fine;
+        } else {
+            i += 1;
+        }
+    }
+    None
+}
+
+/// The sentences of a text: split on . ! ? followed by whitespace or end. A dot inside «AGPL-3.0» does not split.
+fn frasi(testo: &str) -> Vec<String> {
+    let chars: Vec<char> = testo.chars().collect();
+    let mut out = Vec::new();
+    let mut corrente = String::new();
+    for indice in 0..chars.len() {
+        let carattere = chars[indice];
+        corrente.push(carattere);
+        if matches!(carattere, '.' | '!' | '?') && chars.get(indice + 1).is_none_or(|c| c.is_whitespace()) {
+            let pezzo = corrente.trim().trim_end_matches(['.', '!', '?']).trim().to_string();
+            if !pezzo.is_empty() {
+                out.push(pezzo);
+            }
+            corrente.clear();
+        }
+    }
+    let pezzo = corrente.trim().trim_end_matches(['.', '!', '?']).trim().to_string();
+    if !pezzo.is_empty() {
+        out.push(pezzo);
+    }
+    out
+}
+
+fn frase_normale(testo: &str) -> String {
+    testo.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// SPDX ids treated as data words by the skeleton detector, like `LICENZE_SPDX` in `tools/ai_catalogo.py`.
+const LICENZE_SPDX: [&str; 19] = [
+    "mit",
+    "apache-2.0",
+    "gpl-2.0",
+    "gpl-3.0",
+    "agpl-3.0",
+    "lgpl-2.1",
+    "lgpl-3.0",
+    "bsd-3-clause",
+    "bsd-2-clause",
+    "cc-by-sa-4.0",
+    "cc-by-4.0",
+    "cc0-1.0",
+    "mpl-2.0",
+    "epl-2.0",
+    "epl-1.0",
+    "unlicense",
+    "isc",
+    "zlib",
+    "artistic-2.0",
+];
+const PAROLE_MINIME_OSSATURA: usize = 4;
+
+/// The sentence without the entry name and without data words (licences, numbers): two templates with
+/// different data collapse here. Mirrors `ossatura` in `tools/ai_catalogo.py`.
+fn ossatura(frase: &str, nome: &str) -> String {
+    let mut testo = frase.to_lowercase();
+    let basso = nome.to_lowercase();
+    if !basso.is_empty() {
+        testo = testo.replace(&basso, " ");
+        testo = testo.replace(&basso.replace(['-', '_'], " "), " ");
+    }
+    let tenute: Vec<&str> = testo
+        .split_whitespace()
+        .filter_map(|parola| {
+            let pulita = parola.trim_matches(['.', ',', ';', ':', '!', '?', '(', ')', '[', ']', '«', '»', '"', '\'', '’', '`']);
+            if pulita.is_empty() || LICENZE_SPDX.contains(&pulita) || pulita.chars().next().is_some_and(|c| c.is_numeric()) {
+                None
+            } else {
+                Some(pulita)
+            }
+        })
+        .collect();
+    if tenute.len() < PAROLE_MINIME_OSSATURA { String::new() } else { tenute.join(" ") }
+}
+
+/// Words opening sentences in our texts (systematic defect 2026-12-01, verified with no false positives):
+/// lowercase/digit + space + one of these without a period before means two glued sentences.
+/// Mirrors `APERTURE` in `tools/ai_catalogo.py`.
+const APERTURE: [&str; 237] = [
+    "Above",
+    "Across",
+    "After",
+    "Against",
+    "Agents",
+    "Aggiorna",
+    "Ai",
+    "Aiuta",
+    "Al",
+    "Along",
+    "Although",
+    "Altra",
+    "Altre",
+    "Altri",
+    "Altro",
+    "Among",
+    "Amongst",
+    "Anche",
+    "Around",
+    "Attiva",
+    "Automatizza",
+    "Bastano",
+    "Because",
+    "Before",
+    "Behind",
+    "Below",
+    "Between",
+    "Beyond",
+    "Blocca",
+    "Built",
+    "Cataloga",
+    "Cattura",
+    "Cerca",
+    "Chains",
+    "Che",
+    "Chi",
+    "Col",
+    "Collega",
+    "Compone",
+    "Condivide",
+    "Confronta",
+    "Contro",
+    "Controlla",
+    "Converte",
+    "Coordina",
+    "Copre",
+    "Coprono",
+    "Costruisce",
+    "Così",
+    "Crea",
+    "Cresce",
+    "Cui",
+    "Dal",
+    "Decompila",
+    "Definisce",
+    "Dei",
+    "Del",
+    "Delega",
+    "Della",
+    "Dentro",
+    "Dialogue",
+    "Disegna",
+    "Dispone",
+    "Dopo",
+    "Dove",
+    "Dunque",
+    "Durante",
+    "Dà",
+    "Each",
+    "Elabora",
+    "Elenca",
+    "Esegue",
+    "Espone",
+    "Estrae",
+    "Every",
+    "Everything",
+    "Evidenzia",
+    "Except",
+    "Fino",
+    "Funziona",
+    "Genera",
+    "Gestisce",
+    "Gira",
+    "Gli",
+    "Graphs",
+    "Guarda",
+    "Guida",
+    "He",
+    "I",
+    "Il",
+    "Impacchetta",
+    "Impara",
+    "Include",
+    "Indicizza",
+    "Infatti",
+    "Ingerisce",
+    "Inoltre",
+    "Insegna",
+    "Instead",
+    "Interroga",
+    "Isola",
+    "It",
+    "Its",
+    "La",
+    "Lavora",
+    "Le",
+    "Legge",
+    "Lessons",
+    "Lo",
+    "Mai",
+    "Mappa",
+    "Meant",
+    "Memorizza",
+    "Memory",
+    "Mentre",
+    "Messaggia",
+    "Modella",
+    "Modifica",
+    "Monta",
+    "Mostra",
+    "Multi",
+    "Multiple",
+    "Muove",
+    "Naviga",
+    "Ne",
+    "Nel",
+    "Offre",
+    "Ogni",
+    "Oltre",
+    "Opinionated",
+    "Ora",
+    "Orchestra",
+    "Orchestration",
+    "Orchestrazione",
+    "Ordina",
+    "Osserva",
+    "Ottimizza",
+    "Parla",
+    "Pensato",
+    "Per",
+    "Però",
+    "Pianifica",
+    "Pilota",
+    "Plus",
+    "Poi",
+    "Porta",
+    "Prima",
+    "Procede",
+    "Produce",
+    "Programma",
+    "Proof",
+    "Quale",
+    "Quali",
+    "Quality",
+    "Qualora",
+    "Quando",
+    "Quanto",
+    "Qui",
+    "Quindi",
+    "Raccoglie",
+    "Raggiunge",
+    "Ragiona",
+    "Real",
+    "Recipes",
+    "Recupera",
+    "Registra",
+    "Regola",
+    "Revisiona",
+    "Richiede",
+    "Riconosce",
+    "Rimodella",
+    "Risponde",
+    "Riutilizza",
+    "Roles",
+    "Scansiona",
+    "Sceglie",
+    "Schedula",
+    "Scritto",
+    "Sebbene",
+    "Segue",
+    "Sempre",
+    "Senza",
+    "Serve",
+    "She",
+    "Si",
+    "Since",
+    "Sites",
+    "Solo",
+    "Sopra",
+    "Sotto",
+    "Spiega",
+    "Subagents",
+    "Sul",
+    "Supporta",
+    "Taglia",
+    "Tale",
+    "Tali",
+    "That",
+    "The",
+    "Them",
+    "There",
+    "These",
+    "They",
+    "This",
+    "Those",
+    "Though",
+    "Through",
+    "Toward",
+    "Towards",
+    "Trova",
+    "Tuttavia",
+    "Tutto",
+    "Una",
+    "Under",
+    "Unless",
+    "Uno",
+    "Until",
+    "Upon",
+    "Usa",
+    "Useful",
+    "Utile",
+    "Valore",
+    "Valuta",
+    "Vede",
+    "Verso",
+    "Vincola",
+    "Virtualizza",
+    "We",
+    "Weights",
+    "While",
+    "Whilst",
+    "Within",
+    "Without",
+    "Worth",
+    "Written",
+    "You",
+    "È",
+];
+
+fn minuscola_o_cifra(c: char) -> bool {
+    matches!(c, 'a'..='z' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù' | '0'..='9')
+}
+
+fn maiuscola(c: char) -> bool {
+    matches!(c, 'A'..='Z' | 'À' | 'È' | 'É' | 'Ì' | 'Ò' | 'Ù')
+}
+
+fn parola_char(c: char) -> bool {
+    minuscola_o_cifra(c) || maiuscola(c) || c == '\'' || c == '-'
+}
+
+fn parola_sguardia(c: char) -> bool {
+    minuscola_o_cifra(c) || maiuscola(c)
+}
+
+fn lettera(c: char) -> bool {
+    matches!(c, 'a'..='z' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù' | 'A'..='Z' | 'À' | 'È' | 'É' | 'Ì' | 'Ò' | 'Ù')
+}
+
+/// The first «lowercase word + sentence opener» pair without a period between, if any.
+/// Same match as `PUNTO` in `tools/ai_catalogo.py`: every candidate start (a lowercase/digit char
+/// not preceded by a word-guard char, like the lookbehind) extends over word chars to a space and an
+/// uppercase word, so «Rust-based It» matches at «based» on both sides.
+fn punto_mancante(testo: &str) -> Option<String> {
+    let cars: Vec<char> = testo.chars().collect();
+    let mut s = 0;
+    while s < cars.len() {
+        if minuscola_o_cifra(cars[s]) && (s == 0 || !parola_sguardia(cars[s - 1])) {
+            let mut j = s;
+            while j < cars.len() && parola_char(cars[j]) {
+                j += 1;
+            }
+            if j < cars.len() && cars[j] == ' ' && j + 1 < cars.len() && maiuscola(cars[j + 1]) {
+                let mut fine = j + 1;
+                while fine < cars.len() && lettera(cars[fine]) {
+                    fine += 1;
+                }
+                let destra: String = cars[j + 1..fine].iter().collect();
+                let alfabetiche: Vec<char> = destra.chars().filter(|c| c.is_alphabetic()).collect();
+                let acronimo = destra.chars().count() > 1 && !alfabetiche.is_empty() && alfabetiche.iter().all(|c| c.is_uppercase());
+                if !acronimo && APERTURE.contains(&destra.as_str()) {
+                    let sinistra: String = cars[s..j].iter().collect();
+                    let coppia = format!("{sinistra} {destra}");
+                    return Some(coppia.chars().take(60).collect());
+                }
+            }
+        }
+        s += 1;
+    }
+    None
+}
+
+fn parole_it(testo: &str) -> Vec<String> {
+    testo.to_lowercase().split(|c: char| !c.is_alphabetic()).filter(|p| !p.is_empty()).map(String::from).collect()
+}
+
 /// Programs that document support for this kind of entry, in the order of `ai-programmi.json`.
 pub fn compatible_with(kind: &str, programs: &Programs) -> Vec<Compatible> {
     let feature = match kind {
@@ -286,10 +759,62 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
         if entry.copyleft != spdx.is_some_and(is_copyleft) {
             return no("E_COPYLEFT", format!("{id}: copyleft non segnalato giusto per {spdx:?}"));
         }
-        for (level, text, max) in [("beginner", &entry.text.beginner, MAX_BEGINNER), ("expert", &entry.text.expert, MAX_EXPERT)] {
+        for (level, text, max) in [
+            ("beginner", &entry.text.beginner, MAX_BEGINNER),
+            ("intermediate", &entry.text.intermediate, MAX_INTERMEDIATE),
+            ("expert", &entry.text.expert, MAX_EXPERT),
+        ] {
             for (language, value) in [("it", &text.it), ("en", &text.en)] {
                 if value.trim().is_empty() || value.chars().count() > max {
                     return no("E_TESTO", format!("{id}: testo {level}/{language} mancante, vuoto o oltre {max} caratteri"));
+                }
+            }
+        }
+        // #209 exit criteria: our own texts, not templates.
+        let nome_basso = entry.name.to_lowercase();
+        for (lingua, value) in [("it", &entry.text.beginner.it), ("en", &entry.text.beginner.en)] {
+            if !nome_basso.is_empty() && value.to_lowercase().trim_start().starts_with(&format!("{nome_basso}:")) {
+                return no("E_BEGINNER_STAMPO", format!("{id}: beginner/{lingua} nella forma «nome: categoria»"));
+            }
+        }
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            let parole = parole_it(&text.it);
+            let mut senza_acc: Vec<&str> = ACCENTI_VIETATI.iter().copied().filter(|v| parole.iter().any(|p| p == v)).collect();
+            senza_acc.sort_unstable();
+            if !senza_acc.is_empty() {
+                return no("E_ACCENTI", format!("{id}: {livello}/it parole senza accento: {}", senza_acc.join(", ")));
+            }
+        }
+        if entry.copyleft || !entry.license.declared {
+            for (lingua, value) in [("it", &entry.text.expert.it), ("en", &entry.text.expert.en)] {
+                if frasi(value).len() != 1 {
+                    return no("E_ESPERTO_FRASI", format!("{id}: expert/{lingua} dev'essere una frase sola (copyleft o licenza assente)"));
+                }
+            }
+        }
+        let tutto = format!(
+            "{} {} {} {} {} {}",
+            entry.text.beginner.it,
+            entry.text.beginner.en,
+            entry.text.intermediate.it,
+            entry.text.intermediate.en,
+            entry.text.expert.it,
+            entry.text.expert.en
+        )
+        .to_lowercase();
+        if STAMPO_INSTALLABILE.iter().any(|stampo| tutto.contains(stampo)) {
+            return no("E_KIND_TESTO", format!("{id}: testo stampo che descrive la voce come strumento installabile a parte"));
+        }
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            for (lingua, value) in [("it", &text.it), ("en", &text.en)] {
+                if let Some(mancante) = punto_mancante(value) {
+                    return no("E_PUNTO", format!("{id}: {livello}/{lingua} senza punto prima di «{mancante}»"));
+                }
+                if let Some(tronca) = parola_tronca(value) {
+                    return no(
+                        "E_TRONCATO",
+                        format!("{id}: {livello}/{lingua} parola tronca «{tronca}» (se è legittima, rigenera ai-vocabolario.txt)"),
+                    );
                 }
             }
         }
@@ -298,6 +823,45 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
         }
         if entry.compatible.iter().any(|program| !program_ids.contains(program.program.as_str())) {
             return no("E_PROGRAMMA", format!("{id}: programma sconosciuto"));
+        }
+    }
+    // No sentence (or whole text) identical across more than 3 entries: the licence uses a formula with the name, so it varies.
+    let mut ripetute: std::collections::BTreeMap<(&str, &str, String), BTreeSet<&str>> = std::collections::BTreeMap::new();
+    for entry in &catalog.entries {
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            for (lingua, value) in [("it", &text.it), ("en", &text.en)] {
+                let mut chiavi = vec![frase_normale(value)];
+                chiavi.extend(frasi(value).iter().map(|frase| frase_normale(frase)));
+                for chiave in chiavi {
+                    ripetute.entry((livello, lingua, chiave)).or_default().insert(entry.id.as_str());
+                }
+            }
+        }
+    }
+    for ((livello, lingua, chiave), ids) in &ripetute {
+        if ids.len() > 3 {
+            let breve: String = chiave.chars().take(50).collect();
+            return no("E_FRASE_DOPPIA", format!("{livello}/{lingua}: «{breve}» ripetuta su {} voci (al massimo 3)", ids.len()));
+        }
+    }
+    // Same skeleton (no name, no data words) on more than 3 entries: the template with changed data.
+    let mut ossature: std::collections::BTreeMap<(&str, &str, String), BTreeSet<&str>> = std::collections::BTreeMap::new();
+    for entry in &catalog.entries {
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            for (lingua, value) in [("it", &text.it), ("en", &text.en)] {
+                for frase in frasi(value) {
+                    let chiave = ossatura(&frase, &entry.name);
+                    if !chiave.is_empty() {
+                        ossature.entry((livello, lingua, chiave)).or_default().insert(entry.id.as_str());
+                    }
+                }
+            }
+        }
+    }
+    for ((livello, lingua, chiave), ids) in &ossature {
+        if ids.len() > 3 {
+            let breve: String = chiave.chars().take(60).collect();
+            return no("E_OSSATURA", format!("{livello}/{lingua}: ossatura «{breve}» su {} voci (al massimo 3)", ids.len()));
         }
     }
     Ok(catalog.entries.len())
@@ -358,10 +922,130 @@ mod tests {
         assert!(seen >= 15, "only {seen} bad files: the folder is not the one the Python script writes");
     }
 
+    fn valido_value() -> serde_json::Value {
+        serde_json::from_str(&std::fs::read_to_string(fixtures().join("valido.json")).unwrap()).unwrap()
+    }
+
+    fn check_value(value: &serde_json::Value) -> Result<usize, String> {
+        let catalog: Catalog = serde_json::from_value(value.clone()).unwrap();
+        check(&catalog, programs().unwrap(), categories().unwrap(), &apps())
+    }
+
     #[test]
-    fn the_real_file_follows_every_rule_and_has_between_100_and_150_entries() {
+    fn intermediate_over_the_max_is_refused() {
+        let mut value = valido_value();
+        value["entries"][0]["text"]["intermediate"]["it"] = serde_json::Value::String("a".repeat(MAX_INTERMEDIATE + 1));
+        assert!(check_value(&value).unwrap_err().starts_with("E_TESTO:"));
+    }
+
+    #[test]
+    fn copyleft_or_undeclared_expert_must_be_one_sentence() {
+        let mut value = valido_value();
+        value["entries"][1]["text"]["expert"]["en"] = "One sentence. And a second one.".into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_ESPERTO_FRASI:"));
+    }
+
+    #[test]
+    fn a_sentence_on_more_than_three_entries_is_refused() {
+        let mut value = valido_value();
+        let mut quarto = value["entries"][0].clone();
+        quarto["id"] = "ai-example-org--quattro".into();
+        quarto["repo"] = "https://github.com/example-org/quattro".into();
+        quarto["name"] = "quattro".into();
+        value["entries"].as_array_mut().unwrap().push(quarto);
+        assert!(check_value(&value).unwrap_err().starts_with("E_FRASE_DOPPIA:"));
+    }
+
+    #[test]
+    fn a_skeleton_with_changed_name_on_more_than_three_entries_is_refused() {
+        let value = valido_value();
+        let nomi = ["server-uno", "skill-due", "repo-tre", "quattro"];
+        let parole = ["alfa", "beta", "gamma", "delta"];
+        let mut voci = value["entries"].as_array().unwrap().clone();
+        let mut quarto = voci[0].clone();
+        quarto["id"] = "ai-example-org--quattro".into();
+        quarto["repo"] = "https://github.com/example-org/quattro".into();
+        quarto["name"] = "quattro".into();
+        voci.push(quarto);
+        for (indice, voce) in voci.iter_mut().enumerate() {
+            voce["text"]["beginner"]["it"] = format!("Testo introduttivo {} per esempi.", parole[indice]).into();
+            voce["text"]["beginner"]["en"] = format!("Introductory text {} for examples.", parole[indice]).into();
+            voce["text"]["intermediate"]["it"] = format!("Testo medio {} per esempi.", parole[indice]).into();
+            voce["text"]["intermediate"]["en"] = format!("Middle text {} for examples.", parole[indice]).into();
+            voce["text"]["expert"]["it"] = format!("{} legge gli esempi ogni giorno.", nomi[indice]).into();
+            voce["text"]["expert"]["en"] = format!("{} reads the examples every {}.", nomi[indice], parole[indice]).into();
+        }
+        let mut value = value;
+        value["entries"] = voci.into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_OSSATURA:"));
+    }
+
+    #[test]
+    fn a_missing_period_between_sentences_is_refused() {
+        let mut value = valido_value();
+        value["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno.".into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_PUNTO:"));
+    }
+
+    #[test]
+    fn punto_mancante_matches_python_edge_cases() {
+        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs", "Rust-based It runs"] {
+            assert!(punto_mancante(testo).is_some(), "{testo}");
+        }
+        for testo in ["Usa Python e Rust.", "usa Python e Rust", "Test 123 MCP ok", "C/C++ code", "end. It runs"] {
+            assert!(punto_mancante(testo).is_none(), "{testo}");
+        }
+    }
+
+    #[test]
+    fn a_text_cut_before_the_tail_is_refused() {
+        let mut value = valido_value();
+        value["entries"][0]["text"]["intermediate"]["it"] = "Cambia solo l'aspetto del termin, e si avvia da solo.".into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_TRONCATO:"));
+    }
+
+    #[test]
+    fn parola_tronca_matches_python_edge_cases() {
+        for (testo, tronca) in [("del termin.", "termin"), ("testo agli assi, e si usa", "assi"), ("codice semant, e si installa", "semant")] {
+            assert_eq!(parola_tronca(testo).as_deref(), Some(tronca), "{testo}");
+        }
+        for testo in ["lavoro fatto, e si integra con Slack.", "Usa Python e Rust.", "Cambia solo l'aspetto del terminale, e si avvia da solo."] {
+            assert!(parola_tronca(testo).is_none(), "{testo}");
+        }
+    }
+
+    #[test]
+    fn template_tails_belong_to_kind_testo() {
+        for coda in [
+            "lavoro fatto, e si installa o si usa come strumento a parte.",
+            "lavoro fatto, e si collega all'assistente come server MCP dopo una breve configurazione.",
+            "lavoro fatto, e si attiva come skill quando il compito lo richiede.",
+            "done work, and it is installed or used as a tool of its own.",
+            "done work, and it connects to the assistant as an MCP server after a short setup.",
+            "done work, and it activates as a skill when the task calls for it.",
+        ] {
+            let mut value = valido_value();
+            let lingua = if coda.starts_with("lavoro") { "it" } else { "en" };
+            value["entries"][0]["text"]["intermediate"][lingua] = coda.into();
+            assert!(check_value(&value).unwrap_err().starts_with("E_KIND_TESTO:"), "{coda}");
+        }
+    }
+
+    #[test]
+    fn the_real_file_follows_every_rule_and_stays_within_the_cap() {
         let catalog = catalog().expect("ai.json");
         assert!((100..=CAP).contains(&catalog.entries.len()), "{} entries", catalog.entries.len());
+    }
+
+    #[test]
+    fn exclusion_reasons_have_accents() {
+        let text = std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ai-testi.json")).unwrap();
+        let json: serde_json::Value = serde_json::from_str(&text).unwrap();
+        for (repo, motivo) in json["esclusi"].as_object().unwrap() {
+            let parole = parole_it(motivo.as_str().unwrap());
+            let male: Vec<&&str> = ACCENTI_VIETATI.iter().filter(|v| parole.iter().any(|p| p.as_str() == **v)).collect();
+            assert!(male.is_empty(), "{repo}: {male:?}");
+        }
     }
 
     #[test]
@@ -435,7 +1119,11 @@ mod tests {
                     .iter()
                     .map(|c| Compatible { program: c.program.clone(), feature: c.feature.clone(), source: c.source.clone() })
                     .collect(),
-                text: Texts { beginner: Text { it: "a".into(), en: "a".into() }, expert: Text { it: "a".into(), en: "a".into() } },
+                text: Texts {
+                    beginner: Text { it: "a".into(), en: "a".into() },
+                    intermediate: Text { it: "a".into(), en: "a".into() },
+                    expert: Text { it: "a".into(), en: "a".into() },
+                },
             });
         }
         let error = check(&many, programs().unwrap(), categories().unwrap(), &[]).unwrap_err();

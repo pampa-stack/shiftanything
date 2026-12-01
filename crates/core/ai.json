@@ -4338,7 +4338,7 @@
       "author": "aaif-goose",
       "repo": "https://github.com/aaif-goose/goose",
       "kind": "mcp",
-      "category": "ai-sicurezza",
+      "category": "ai-codice",
       "level": "avanz",
       "lists": [
         "search-ai-agents",
@@ -11546,7 +11546,7 @@
       "name": "zvec",
       "author": "alibaba",
       "repo": "https://github.com/alibaba/zvec",
-      "kind": "skill",
+      "kind": "repo",
       "category": "ai-memoria",
       "level": "base",
       "lists": [
@@ -11563,46 +11563,15 @@
         "declared": true
       },
       "copyleft": false,
-      "compatible": [
-        {
-          "program": "claude-code",
-          "feature": "skill",
-          "source": "https://code.claude.com/docs/en/skills"
-        },
-        {
-          "program": "codex",
-          "feature": "skill",
-          "source": "https://developers.openai.com/codex/skills"
-        },
-        {
-          "program": "cursor",
-          "feature": "skill",
-          "source": "https://cursor.com/docs/skills"
-        },
-        {
-          "program": "vscode",
-          "feature": "skill",
-          "source": "https://code.visualstudio.com/docs/agent-customization/agent-skills"
-        },
-        {
-          "program": "zed",
-          "feature": "skill",
-          "source": "https://zed.dev/docs/ai/skills"
-        },
-        {
-          "program": "jetbrains",
-          "feature": "skill",
-          "source": "https://junie.jetbrains.com/docs/agent-skills.html"
-        }
-      ],
+      "compatible": [],
       "text": {
         "beginner": {
           "it": "Un database vettoriale in-process, leggero e velocissimo, per la memoria degli agenti.",
           "en": "An embedded vector database, small and quick, for agent memory and RAG."
         },
         "intermediate": {
-          "it": "Usalo come skill per dare memoria semantica all'agente: indicizza testi e cerca per similarità, senza un server esterno.",
-          "en": "Use it as a skill to give the agent semantic memory: index texts and search by similarity, without an external server."
+          "it": "Usalo come database embedded per dare memoria semantica all'agente: indicizza testi e cerca per similarità, senza un server esterno.",
+          "en": "Use it as an embedded database to give the agent semantic memory: index texts and search by similarity, with no external server."
         },
         "expert": {
           "it": "zvec è un database vettoriale in-process, leggero e veloce, pensato per RAG e memoria degli agenti Gira dentro il processo dell'applicazione con indici HNSW/FAISS: niente server da gestire, adatto a ricerca semantica embedded dove conta la latenza La ricerca semantica resta in memoria per latenze minime nelle app.",
@@ -13131,7 +13100,7 @@
       "author": "adongwanai",
       "repo": "https://github.com/adongwanai/AgentGuide",
       "kind": "repo",
-      "category": "ai-memoria",
+      "category": "ai-guide",
       "level": "base",
       "lists": [
         "search-ai-agent",
@@ -14171,7 +14140,7 @@
       "author": "maximhq",
       "repo": "https://github.com/maximhq/bifrost",
       "kind": "repo",
-      "category": "ai-sicurezza",
+      "category": "ai-cloud",
       "level": "avanz",
       "lists": [
         "search-model-context-protocol"
@@ -15975,7 +15944,7 @@
       "author": "luhengshiwo",
       "repo": "https://github.com/luhengshiwo/LLMForEverybody",
       "kind": "repo",
-      "category": "ai-memoria",
+      "category": "ai-guide",
       "level": "base",
       "lists": [
         "search-rag"
@@ -19965,7 +19934,7 @@
       "author": "Paramchoudhary",
       "repo": "https://github.com/Paramchoudhary/ResumeSkills",
       "kind": "skill",
-      "category": "ai-web",
+      "category": "ai-lavoro",
       "level": "base",
       "lists": [
         "awesome-agent-skills"
@@ -23470,7 +23439,7 @@
       "author": "Get-Concord-AI",
       "repo": "https://github.com/Get-Concord-AI/concord-mcp",
       "kind": "mcp",
-      "category": "ai-sicurezza",
+      "category": "ai-codice",
       "level": "avanz",
       "lists": [
         "awesome-mcp-servers",
@@ -24390,7 +24359,7 @@
       "author": "MGdaasLab",
       "repo": "https://github.com/MGdaasLab/WHartTest",
       "kind": "repo",
-      "category": "ai-sicurezza",
+      "category": "ai-codice",
       "level": "avanz",
       "lists": [
         "search-browser-automation"

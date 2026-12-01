@@ -5409,7 +5409,7 @@
     },
     "Paramchoudhary/ResumeSkills": {
       "kind": "skill",
-      "category": "ai-web",
+      "category": "ai-lavoro",
       "level": "base",
       "text": {
         "beginner": {
@@ -6834,7 +6834,7 @@
     },
     "aaif-goose/goose": {
       "kind": "mcp",
-      "category": "ai-sicurezza",
+      "category": "ai-codice",
       "level": "avanz",
       "text": {
         "beginner": {
@@ -6910,7 +6910,7 @@
     },
     "maximhq/bifrost": {
       "kind": "repo",
-      "category": "ai-sicurezza",
+      "category": "ai-cloud",
       "level": "avanz",
       "text": {
         "beginner": {
@@ -7005,7 +7005,7 @@
     },
     "Get-Concord-AI/concord-mcp": {
       "kind": "mcp",
-      "category": "ai-sicurezza",
+      "category": "ai-codice",
       "level": "avanz",
       "text": {
         "beginner": {
@@ -7062,7 +7062,7 @@
     },
     "MGdaasLab/WHartTest": {
       "kind": "repo",
-      "category": "ai-sicurezza",
+      "category": "ai-codice",
       "level": "avanz",
       "text": {
         "beginner": {
@@ -8315,7 +8315,7 @@
       }
     },
     "alibaba/zvec": {
-      "kind": "skill",
+      "kind": "repo",
       "category": "ai-memoria",
       "level": "base",
       "text": {
@@ -8324,8 +8324,8 @@
           "en": "An embedded vector database, small and quick, for agent memory and RAG."
         },
         "intermediate": {
-          "it": "Usalo come skill per dare memoria semantica all'agente: indicizza testi e cerca per similarità, senza un server esterno.",
-          "en": "Use it as a skill to give the agent semantic memory: index texts and search by similarity, without an external server."
+          "it": "Usalo come database embedded per dare memoria semantica all'agente: indicizza testi e cerca per similarità, senza un server esterno.",
+          "en": "Use it as an embedded database to give the agent semantic memory: index texts and search by similarity, with no external server."
         },
         "expert": {
           "it": "zvec è un database vettoriale in-process, leggero e veloce, pensato per RAG e memoria degli agenti Gira dentro il processo dell'applicazione con indici HNSW/FAISS: niente server da gestire, adatto a ricerca semantica embedded dove conta la latenza La ricerca semantica resta in memoria per latenze minime nelle app.",
@@ -8506,7 +8506,7 @@
     },
     "adongwanai/AgentGuide": {
       "kind": "repo",
-      "category": "ai-memoria",
+      "category": "ai-guide",
       "level": "base",
       "text": {
         "beginner": {
@@ -8791,7 +8791,7 @@
     },
     "luhengshiwo/LLMForEverybody": {
       "kind": "repo",
-      "category": "ai-memoria",
+      "category": "ai-guide",
       "level": "base",
       "text": {
         "beginner": {
@@ -8963,19 +8963,19 @@
   },
   "quote": {
     "ai-automazioni": 23,
-    "ai-cloud": 18,
-    "ai-codice": 70,
+    "ai-cloud": 19,
+    "ai-codice": 73,
     "ai-dati": 21,
     "ai-design": 29,
     "ai-doc": 21,
     "ai-framework": 55,
-    "ai-guide": 29,
+    "ai-guide": 31,
     "ai-hack": 7,
     "ai-harness": 19,
-    "ai-lavoro": 20,
-    "ai-memoria": 56,
-    "ai-sicurezza": 24,
+    "ai-lavoro": 21,
+    "ai-memoria": 54,
+    "ai-sicurezza": 20,
     "ai-skill": 30,
-    "ai-web": 39
+    "ai-web": 38
   }
 }

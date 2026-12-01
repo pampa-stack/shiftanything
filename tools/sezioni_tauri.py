@@ -1,7 +1,7 @@
 """Le sezioni App · AI · Explain · Creator | Prompticraft nelle pagine Tauri (#115), con i componenti che ci sono (`specs/sezioni-nuove/DESIGN.md`).
 
 Doop disegna le schede (anche quelle AI: `ai_scheda.py` e `ai_pagine.py`); qui si aggiunge solo ciò che serve a separare le sezioni:
-- la barra delle sezioni (`nav`), con App ed Explain accese e AI, Creator e Prompticraft spente con «In arrivo» (0.23: la sezione AI non era nella 0.22 e Pampa non l'ha ancora approvata su Doop; Explain è pronta con il pannello della #213, quindi la sua voce apre la sezione e `aria-current` la segue: #226);
+- la barra delle sezioni (`nav`), con App, AI ed Explain accese e Creator e Prompticraft spente con «In arrivo» (0.24: la sezione AI si accende con l'installazione a un clic delle voci verificate, #229 #230 #237; Explain apre il pannello e `aria-current` la segue, #226);
 - `data-sections` su ogni opzione dei filtri e su ogni voce della barra laterale, `data-only-section` sugli elementi che esistono in una
   sezione sola (schede Le mie app, SH*FTER, Trova app e Kit nella sezione App; Installati, Starter kit e Classifica spente, il selettore
   delle spiegazioni, il segmento per tipo e i filtri per stelle, livello e programma nella sezione AI);
@@ -28,12 +28,12 @@ AI = ROOT / "crates" / "core" / "ai.json"
 PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 
 # (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
-# AI resta spenta finché Pampa non accende l'installazione con un clic (#211): il motore e la finestra «dove installare»
-# ci sono, la voce nella barra la accende lui quando funziona. Explain è accesa: il pannello della #213 è pronto e la
+# AI è accesa (0.24): l'installazione a un clic delle voci verificate ha le 5 prove (#229, #230, #237).
+# Installati, Starter kit e Classifica restano spente. Explain è accesa: il pannello della #213 è pronto e la
 # voce apre la sezione, così `aria-current` segue la sezione aperta (#226).
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
-    ("ai", {"it": "AI", "en": "AI"}, False),
+    ("ai", {"it": "AI", "en": "AI"}, True),
     ("explain", {"it": "Explain", "en": "Explain"}, True),
     ("creator", {"it": "Creator", "en": "Creator"}, False),
     ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, False),

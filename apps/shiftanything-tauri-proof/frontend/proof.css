@@ -127,7 +127,8 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .ai-explain { height:134px; padding:12px; box-sizing:border-box; cursor:default; overflow-y:auto; }
 .ai-explain:hover { border-color:var(--bd); }
 .ai-explain p { margin:0; font-size:12.5px; line-height:1.5; color:var(--tx); }
-.app[data-section="ai"] .catalog-filters select, .app[data-section="ai"] .bar .inp { border-color:#5f6672; }
+/* #220: the same #5f6672 the AI section already used (3:1 on the window), on every section's filter selects and bar fields. A set AI filter still takes the accent on the next rule. */
+.catalog-filters select, .bar .inp { border-color:#5f6672; }
 .app[data-section="ai"] .catalog-filters select { min-width:112px; max-width:150px; }
 .app[data-section="ai"] .catalog-filters label.is-set select { border-color:var(--acc); background:#102335; }
 .app[data-section="ai"] .catalog-filters label.is-set { color:var(--tx); }
@@ -173,8 +174,8 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
   .app[data-section="explain"]:not(:has(> .launcher-update:not([hidden]))) { grid-template-rows:46px minmax(0,1fr) 26px; }
   .app > .bar { flex-wrap:wrap; height:auto; min-height:46px; row-gap:6px; padding-block:6px; }
   /* A 900 px i figli della griglia non impongono il loro minimo al binario: si stringono
-     alla finestra invece di spingerla oltre. Le colonne del corpo App restano quelle di
-     Doop (lo scorrimento della sezione App è #221, non #225). */
+     alla finestra invece di spingerla oltre. Vale anche per il corpo della sezione App:
+     lo scorrimento laterale di #221 non c'è più dopo #225 / #238. */
   .app > .top, .app > .bar, .app > .body, .app > .status { min-width:0; }
 }
 /* The Explain view hides the catalog toolbar and body and shows the common panel (#226):

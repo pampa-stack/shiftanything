@@ -32,7 +32,7 @@ class Workspace(unittest.TestCase):
         self.cards, self.verified, self.edition = root / "cards.json", root / "verified.json", root / "edition.json"
         self.cards.write_text(json.dumps(CARDS))
         self.verified.write_text(json.dumps(VERIFIED))
-        for name, path in (("CARDS", self.cards), ("VERIFIED", self.verified), ("EDITION", self.edition)):
+        for name, path in (("CARDS", self.cards), ("VERIFIED", self.verified), ("EDITION", self.edition), ("AUTO_CHECKED", root / "auto.json")):
             patch = mock.patch.object(tool, name, path)
             patch.start()
             self.addCleanup(patch.stop)
@@ -128,6 +128,22 @@ class CardsFileTests(Workspace):
         self.assertEqual(document["date"], "2026-12-04")
         self.assertEqual(document["sequence"] // 100, int(document["date"].replace("-", "")))
         self.assertEqual(edition["v2"]["sequence"], document["sequence"])
+
+    def test_the_v2_carries_automatic_checks_and_the_v1_never_does(self):
+        # gamma non è provata su linux/x64 (lo sono alpha e beta): può avere un esito.
+        import controllo_automatico
+
+        auto = {"linux": {"x64": {"gamma": {"date": "2026-12-04", "tag": "v1.0", "asset": "g.AppImage", "kind": "AppImage",
+                                            "sha256": "a" * 64, "source": "digest", "sample": controllo_automatico.in_sample("gamma")}}}}
+        Path(self.dir.name, "auto.json").write_text(json.dumps(auto))
+        _, data = self.build_v2()
+        self.assertEqual(json.loads(data)["auto_checked"], auto)
+        _, v1 = self.build()
+        self.assertNotIn("auto_checked", json.loads(v1))
+        auto["linux"]["x64"]["gamma"]["kind"] = "Deb"
+        Path(self.dir.name, "auto.json").write_text(json.dumps(auto))
+        with self.assertRaises(tool.Refused):
+            self.build_v2()
 
     def test_the_v1_file_does_not_change_when_only_cards_change(self):
         _, v1 = self.build()

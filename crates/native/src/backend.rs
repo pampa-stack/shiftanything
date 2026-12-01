@@ -5269,6 +5269,43 @@ mod tests {
         dest
     }
 
+    /// #208 end to end in the native backend: an app proven nowhere installs only
+    /// after the run's automatic checks name its exact package (tag, file, hash).
+    #[test]
+    fn an_unproven_app_plans_only_its_checked_package() {
+        use std::collections::BTreeMap;
+
+        use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+        use artcraft_launcher_core::release::{Asset, Release};
+
+        let app = CraftApp::by_id("ksnip").expect("Ksnip is in the catalog");
+        let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+        let sha = "a".repeat(64);
+        let release = Release {
+            version: artcraft_launcher_core::version::parse("2.0"),
+            tag: "v2.0".to_string(),
+            assets: vec![Asset { name: "ksnip-2.0-linux-x86_64.AppImage".into(), size: 1, url: "https://x/ksnip".into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let options = BackendOptions { kinds: vec![PackageKind::AppImage], ..Default::default() };
+        assert!(planned_asset(app, &release, platform, &options, None, None).is_none(), "proven nowhere and no check: no plan");
+        let entry = AutoCheck {
+            date: "2026-12-01".into(),
+            tag: "v2.0".into(),
+            asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
+            kind: PackageKind::AppImage,
+            sha256: sha,
+            source: Source::Digest,
+            sample: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);
+        artcraft_launcher_core::auto_check::reset_for_test(auto);
+        let (asset, kind) = planned_asset(app, &release, platform, &options, None, None).expect("the checked package plans");
+        artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
+        assert_eq!((asset.name.as_str(), kind), ("ksnip-2.0-linux-x86_64.AppImage", PackageKind::AppImage));
+    }
+
     #[cfg(windows)]
     #[test]
     fn windows_preference_selects_portable_and_existing_installs_keep_their_format() {

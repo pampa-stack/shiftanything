@@ -1,0 +1,21 @@
+DIGESTS launcher=sha256sum=github 38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+OFFICIAL v0.2.0 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.0/Mouzi_0.2.0_amd64.deb bytes=8833928 sha256=38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+DIGESTS launcher=sha256sum=github 38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+OFFICIAL v0.2.0 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.0/Mouzi_0.2.0_amd64.deb bytes=8833928 sha256=38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+PASS mouzi install 4854 ms "Mouzi installed: 0.2.0"
+DIGESTS launcher=sha256sum=github 38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+OFFICIAL v0.2.0 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.0/Mouzi_0.2.0_amd64.deb bytes=8833928 sha256=38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+PASS mouzi open-old 5013 ms "Launch request accepted"
+DIGESTS launcher=sha256sum=github ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394
+OFFICIAL v0.2.1 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.1/Mouzi_0.2.1_amd64.deb bytes=8849566 sha256=ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394
+DIGESTS launcher=sha256sum=github 38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+OFFICIAL v0.2.0 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.0/Mouzi_0.2.0_amd64.deb bytes=8833928 sha256=38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+DIGESTS launcher=sha256sum=github ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394
+OFFICIAL v0.2.1 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.1/Mouzi_0.2.1_amd64.deb bytes=8849566 sha256=ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394
+DIGESTS launcher=sha256sum=github 38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+OFFICIAL v0.2.0 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.0/Mouzi_0.2.0_amd64.deb bytes=8833928 sha256=38acdf0073574d5b2bf946e4cca811726ab5ef321587857dd53627c3d1b78d0d
+PASS mouzi update 2849 ms "Mouzi updated to 0.2.1"
+DIGESTS launcher=sha256sum=github ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394
+OFFICIAL v0.2.1 Deb https://github.com/hsr88/mouzi/releases/download/v0.2.1/Mouzi_0.2.1_amd64.deb bytes=8849566 sha256=ae47db65e7b10731a5bc0ebd97267589d131d939caa088a5c754a33838fa9394
+PASS mouzi open-new 5057 ms "Launch request accepted"
+FAIL no window open-new

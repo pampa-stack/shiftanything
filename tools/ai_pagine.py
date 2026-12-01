@@ -1,18 +1,20 @@
 """Le parole e i pezzi di pagina della sezione AI (#115), agganciati al generatore delle pagine di Regia (Doop) senza disegnare niente di nuovo.
 
 `ai_scheda.come_app` porta una voce nella forma di app che Doop già disegna; qui si dice a Doop cosa scrivere di diverso per le voci AI:
-`data-section="ai"` e i programmi sugli attributi, il tasto Installa disattivato («in arrivo»), le parole della scheda (Funziona con,
-Ultimo commit, Licenza) e il testo da esperto nel dettaglio. Il codice HTML delle schede resta quello di Doop. Il testo di terzi non
-entra: solo fatti (nome, autore, numeri, licenza) e i nostri testi.
+`data-section="ai"` e i programmi sugli attributi, il tasto Installa (attivo per le voci con installazione verificata in `ai-install.json`,
+«in arrivo» per le altre, #211), le parole della scheda (Funziona con, Ultimo commit, Licenza) e il testo da esperto nel dettaglio.
+Il codice HTML delle schede resta quello di Doop. Il testo di terzi non entra: solo fatti (nome, autore, numeri, licenza) e i nostri testi.
 """
 
+import json
 import re
 from html import escape
 
 import ai_scheda
-from ai_scheda import licenza
+from ai_scheda import ROOT, licenza
 
 SEZIONE = "ai"
+INSTALL = ROOT / "crates/core/ai-install.json"
 GRUPPO = (("Funzione o abilità", "By function or skill"), "ai-")
 TIPO = {  # etichette del tipo di voce (il «controllo» di Doop mostra questo): ai_<tipo>, come `ai_scheda.come_app`
     "mcp": ("Server MCP", "MCP server"),
@@ -21,6 +23,7 @@ TIPO = {  # etichette del tipo di voce (il «controllo» di Doop mostra questo):
 }
 ETICHETTE = {
     "ai": ("Strumento AI", "AI tool"),
+    "ai_installa": ("Installa", "Install"),
     "ai_in_arrivo": ("Installa · in arrivo", "Install · coming soon"),
     "ai_in_arrivo_nota": ("L'installazione arriva in una prossima versione.", "Installation arrives in a later version."),
     "ai_compatibile": ("Funziona con", "Works with"),
@@ -76,13 +79,23 @@ def categorie(design, categorie_ai):
 
 
 def pulsante_in_arrivo(lingua, app):
-    """Il tasto Installa delle voci AI: presente, disattivato, con «in arrivo». Non ha `data-native-app`: il ciclo di
-    `native.js` che riscrive ogni secondo i tasti delle app non lo tocca e non può mostrare «Download non disponibile»."""
+    """Il tasto Installa delle voci AI senza installazione verificata: presente, disattivato, con «in arrivo». Non ha `data-native-app`:
+    il ciclo di `native.js` che riscrive ogni secondo i tasti delle app non lo tocca e non può mostrare «Download non disponibile»."""
     testo = ETICHETTE["ai_in_arrivo"][lingua_indice(lingua)]
     nota = ETICHETTE["ai_in_arrivo_nota"][lingua_indice(lingua)]
     return (
         f'<button class="btn" type="button" data-ai-install="{escape(app["id"])}" disabled '
         f'aria-label="{escape(testo)}" title="{escape(nota)}">{escape(testo)}</button>'
+    )
+
+
+def pulsante_installa(lingua, app, kind):
+    """Il tasto Installa di una voce con installazione verificata (#211): attivo, apre la finestra «dove installare» (`ai-install.js`).
+    Come quello spento non ha `data-native-app`: il ciclo dei tasti delle app di `native.js` non lo tocca."""
+    testo = ETICHETTE["ai_installa"][lingua_indice(lingua)]
+    return (
+        f'<button class="btn" type="button" data-ai-install="{escape(app["id"])}" data-ai-kind="{escape(kind)}" '
+        f'data-ai-name="{escape(app["name"])}" aria-label="{escape(testo)} · {escape(app["name"])}">{escape(testo)}</button>'
     )
 
 
@@ -97,8 +110,10 @@ def badge_licenza(lingua, voce):
 
 
 def applica(design, ai, lingua, programmi):
-    """Collega il generatore alle voci AI per questa lingua: dopo la chiamata `design.listing` le disegna con i suoi componenti."""
+    """Collega il generatore alle voci AI per questa lingua: dopo la chiamata `design.listing` le disegna con i suoi componenti.
+    Il tasto Installa è attivo solo per le voci di `ai-install.json` (installazione verificata, #211); le altre restano «in arrivo»."""
     voci = {voce["id"]: voce for voce in ai["entries"]}
+    installabili = {voce["id"] for voce in json.loads(INSTALL.read_text(encoding="utf-8"))["entries"]}
     originali = {nome: getattr(design, nome) for nome in ("action", "app_attributes", "card", "detail_content")}
 
     def e_ai(app):
@@ -113,7 +128,11 @@ def applica(design, ai, lingua, programmi):
         return f'{base} data-section="{SEZIONE}" data-programs="{escape(programmi_voce)}" data-kind="{escape(voce["kind"])}"'
 
     def azione(lang, app):
-        return pulsante_in_arrivo(lang, app) if e_ai(app) else originali["action"](lang, app)
+        if not e_ai(app):
+            return originali["action"](lang, app)
+        if app["id"] in installabili:
+            return pulsante_installa(lang, app, voci[app["id"]]["kind"])
+        return pulsante_in_arrivo(lang, app)
 
     def scheda(lang, app, **extra):
         html = originali["card"](lang, app, **extra)

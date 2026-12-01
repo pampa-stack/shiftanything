@@ -577,11 +577,14 @@ fn punto_mancante(testo: &str) -> Option<String> {
             let destra: String = cars[i + 1..fine].iter().collect();
             let alfabetiche: Vec<char> = destra.chars().filter(|c| c.is_alphabetic()).collect();
             let acronimo = destra.chars().count() > 1 && !alfabetiche.is_empty() && alfabetiche.iter().all(|c| c.is_uppercase());
-            if let Some(primo) = sinistra.chars().next() {
-                if (primo.is_lowercase() || primo.is_ascii_digit()) && dopo_parola && !acronimo && APERTURE.contains(&destra.as_str()) {
-                    let coppia = format!("{sinistra} {destra}");
-                    return Some(coppia.chars().take(60).collect());
-                }
+            if let Some(primo) = sinistra.chars().next()
+                && (primo.is_lowercase() || primo.is_ascii_digit())
+                && dopo_parola
+                && !acronimo
+                && APERTURE.contains(&destra.as_str())
+            {
+                let coppia = format!("{sinistra} {destra}");
+                return Some(coppia.chars().take(60).collect());
             }
         }
         i += 1;

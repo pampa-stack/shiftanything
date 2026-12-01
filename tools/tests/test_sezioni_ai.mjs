@@ -1,7 +1,9 @@
 // Run: node --test tools/tests/test_sezioni_ai.mjs
 // The sections of the real pages (frontend/it.html, en.html + catalog.js + native.js), in a real browser (#115): the section bar, the AI filters,
-// search, sorting, the Explanations selector, Favorites, the disabled Install button, keyboard, contrast and a narrow window give what a direct
+// search, sorting, the Explanations selector, Favorites, the Install buttons, keyboard, contrast and a narrow window give what a direct
 // calculation on the data gives. Needs Chrome or Chromium (CHROME_BIN, else google-chrome / chromium); without one the tests are skipped, not passed.
+// The AI section is «coming soon» in the shipped bar until Pampa turns it on (#211): the bar tests read the real page, the AI catalog tests read
+// a fixture the Python generator produces with AI active — exactly the page a one-line SEZIONI flip regenerates.
 import {readFileSync, mkdirSync, mkdtempSync, rmSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {spawn, spawnSync} from 'node:child_process';
@@ -16,6 +18,7 @@ const apps = read('crates/core/curated.json');
 const ai = read('crates/core/ai.json');
 const programs = read('crates/core/ai-programmi.json').programs;
 const categories = read('crates/core/ai-categorie.json').categories;
+const installable = new Set(read('crates/core/ai-install.json').entries.map(entry => entry.id));
 const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-browser'].filter(Boolean)
   .find(name => spawnSync(name, ['--version'], {stdio: 'ignore'}).status === 0);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -32,8 +35,10 @@ function invoke(cmd, args) {
   if (cmd === 'native_snapshot') return snapshot();
   if (cmd === 'set_favorite') { args.favorite ? favorites.add(args.appId) : favorites.delete(args.appId); return [...favorites]; }
   if (cmd === 'discovery_data') return {intents: [], work: {kits: [], rankings: [], confirmed: {checked_on: ai.checked_on, rows: []}}};
+  if (cmd === 'ai_install_states') return {};
   return null;
 }
+let fixture = null;  // the AI-active pages the generator produces for the catalog tests
 const server = createServer((request, response) => {
   if (request.method === 'POST') {
     let body = '';
@@ -48,14 +53,14 @@ const server = createServer((request, response) => {
   }
   const path = request.url.split('?')[0].replace(/^\/+/, '') || 'index.html';
   try {
-    const data = readFileSync(join(front, path));
+    const data = readFileSync(fixture && (path === 'it-ai.html' || path === 'en-ai.html') ? join(fixture, path) : join(front, path));
     response.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream');
     response.end(data);
   } catch { response.statusCode = 404; response.end(); }
 });
 
 let browser, profile, debugPort;
-async function openPage(language, width = 1440) {
+async function openPage(language, width = 1440, aiActive = false) {
   const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(resolve => ws.addEventListener('open', resolve));
@@ -69,7 +74,7 @@ async function openPage(language, width = 1440) {
   await send('Network.setCacheDisabled', {cacheDisabled: true});
   await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
   await send('Emulation.setDeviceMetricsOverride', {width, height: 1000, deviceScaleFactor: 1, mobile: false});
-  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}${aiActive ? '-ai' : ''}.html`});
   const run = async expression => {
     const result = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
     if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
@@ -114,6 +119,21 @@ test.before(async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   mkdirSync(join(root, 'target'), {recursive: true});
   profile = mkdtempSync(join(root, 'target', 'sezioni-ai-'));  // dentro la copia di lavoro, ignorata da git
+  // The AI-active fixture: the same generator, the same pages, only the AI flag of SEZIONI flipped —
+  // the one line Pampa changes when he turns the section on. Nothing else is patched by hand.
+  fixture = mkdtempSync(join(root, 'target', 'sezioni-ai-fixture-'));
+  const generate = spawnSync('python3', ['-c', `
+import pathlib, sys
+sys.path.insert(0, 'tools')
+import sezioni_tauri
+sezioni_tauri.SEZIONI = tuple((i, n, True) if i == 'ai' else (i, n, a) for i, n, a in sezioni_tauri.SEZIONI)
+app, ai, programmi = sezioni_tauri.carica()
+out = pathlib.Path(sys.argv[1])
+for lingua in ('it', 'en'):
+    pagina = (sezioni_tauri.FRONTEND / f'{lingua}.html').read_text(encoding='utf-8')
+    (out / f'{lingua}-ai.html').write_text(sezioni_tauri.apply(pagina, lingua, app, ai, programmi), encoding='utf-8')
+`, fixture], {cwd: root, encoding: 'utf8'});
+  if (generate.status !== 0) throw new Error('fixture AI attiva: ' + generate.stderr);
   debugPort = 9400 + Math.floor(Math.random() * 400);
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank'], {stdio: 'ignore'});
   for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
@@ -122,6 +142,7 @@ test.after(async () => {
   if (browser) { const exited = new Promise(resolve => browser.once('exit', resolve)); browser.kill(); await Promise.race([exited, sleep(5000)]); }
   server.close();
   if (profile) rmSync(profile, {recursive: true, force: true, maxRetries: 10, retryDelay: 300});
+  if (fixture) rmSync(fixture, {recursive: true, force: true, maxRetries: 10, retryDelay: 300});
 });
 
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
@@ -145,11 +166,15 @@ for (const language of ['it', 'en']) {
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
       assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
       assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
+      // AI resta «In arrivo» finché Pampa non accende l'installazione con un clic (#211).
       assert.deepEqual(bar.items.map(item => item.disabled), [null, 'true', 'true', 'true', 'true']);
       assert.deepEqual(bar.items.map(item => item.soon), [null, w.soon, w.soon, w.soon, w.soon]);
       assert.ok(bar.items.slice(1).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
       // una voce spenta non cambia sezione e resta focalizzabile
+      await page.run(click('[data-section-soon="ai"]'));
+      await settle();
+      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
       await page.run(click('[data-section-soon="creator"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
@@ -179,7 +204,7 @@ for (const language of ['it', 'en']) {
 
   test(`${language}: la sezione AI: schede, Installa, Spiegazioni`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
-    const page = await openPage(language);
+    const page = await openPage(language, 1440, true);
     try {
       const ids = ai.entries.map(entry => entry.id);
       // da un pannello (Le mie app) un clic su AI porta al catalogo AI: il pannello è della sezione App
@@ -208,11 +233,21 @@ for (const language of ['it', 'en']) {
       assert.equal(await page.run("['stars_min','level_ai','program'].every(n => document.querySelector('[data-filter='+n+']').closest('label').getClientRects().length > 0)"), true);
       assert.equal(await page.run("document.querySelector('[data-catalog-level]').closest('.seg').getClientRects().length"), 0);
 
-      // ogni scheda ha il suo tasto Installa: spento, «in arrivo», senza comando nativo, anche dopo che il ciclo di native.js ha girato
+      // ogni scheda ha il suo tasto Installa: attivo per le voci con installazione verificata (#211), «in arrivo»
+      // per le altre; nessuno porta un comando nativo, anche dopo che il ciclo di native.js ha girato
       await sleep(3000);
-      const install = await page.run("[...document.querySelectorAll('.cell[data-section=\"ai\"] .c-acts > :first-child')].map(b=>({tag:b.tagName,disabled:b.disabled,text:b.textContent,native:b.hasAttribute('data-native-app')}))");
+      const install = await page.run("[...document.querySelectorAll('.cell[data-section=\"ai\"] .c-acts > :first-child')].map(b=>({id:b.dataset.aiInstall,tag:b.tagName,disabled:b.disabled,text:b.textContent,kind:b.dataset.aiKind||null,native:b.hasAttribute('data-native-app')}))");
       assert.equal(install.length, ai.entries.length);
-      assert.ok(install.every(b => b.tag === 'BUTTON' && b.disabled && !b.native && w.install.test(b.text)), 'Installa disattivato con «in arrivo»');
+      assert.ok(install.every(b => b.tag === 'BUTTON' && !b.native), 'nessun comando nativo sui tasti AI');
+      for (const b of install) {
+        if (installable.has(b.id)) {
+          assert.equal(b.disabled, false, b.id);
+          assert.equal(b.text, language === 'it' ? 'Installa' : 'Install', b.id);
+          assert.equal(b.kind, ai.entries.find(entry => entry.id === b.id).kind, b.id);
+        } else {
+          assert.ok(b.disabled && w.install.test(b.text), `${b.id}: Installa disattivato con «in arrivo»`);
+        }
+      }
       // ogni scheda: l'etichetta del livello, il tipo e la funzione sotto il nome
       const cards = await page.run("Object.fromEntries([...document.querySelectorAll('.catalog-grid .cell[data-section=\"ai\"]')].map(c => [c.dataset.app, {level: c.querySelector('[data-ai-level]')?.textContent, tag: c.querySelector('.c-tag').textContent, box: c.querySelector('.ai-explain p')?.textContent}]))");
       for (const entry of ai.entries) {
@@ -259,7 +294,7 @@ for (const language of ['it', 'en']) {
 
   test(`${language}: la sezione AI: i filtri`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
-    const page = await openPage(language);
+    const page = await openPage(language, 1440, true);
     try {
       const ids = ai.entries.map(entry => entry.id);
       await page.run(click('[data-section-tab="ai"]'));
@@ -333,7 +368,7 @@ for (const language of ['it', 'en']) {
 
   test(`${language}: la sezione AI: ricerca, ordinamenti, Preferiti`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
-    const page = await openPage(language);
+    const page = await openPage(language, 1440, true);
     try {
       const ids = ai.entries.map(entry => entry.id);
       await page.run(click('[data-section-tab="ai"]'));

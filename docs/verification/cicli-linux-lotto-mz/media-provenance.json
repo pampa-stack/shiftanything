@@ -1,0 +1,81 @@
+{
+  "catture": [
+    {
+      "file": "mouzi-non-verificata/previous.png",
+      "sha256": "1ac32e893dfe1197cc975a517308f1d6b906bf9ecab7a3b8e52860533750a3d8",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "opendeck/current.png",
+      "sha256": "dab4b2999ba2c8aa300cae577064ca48b7671c8d8edc2b0ab1d77a5773a90253",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "opendeck/previous.png",
+      "sha256": "b7928dfaf6232bf17412e02cad95d1fbea2bf13d09353b2d27fff5b61f77277b",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "rocketchat/current.png",
+      "sha256": "94e5e2971e65f1a40f3df7768ca88243d3f5ca938ba817f9e693472f51627355",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "rocketchat/previous.png",
+      "sha256": "94e5e2971e65f1a40f3df7768ca88243d3f5ca938ba817f9e693472f51627355",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "solomd/current.png",
+      "sha256": "c85df85ac27db3bcb8839eceaa2824c3b12f6218d49fbfcd79f333cd4f8d9258",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "solomd/previous.png",
+      "sha256": "772c613698c633f051e0cffdda2159dfc6727a453891bd683a9b800f4fe3cf9c",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "sonic-visualiser/current.png",
+      "sha256": "a1f4e37a938c1987d0ef2e15026ef4a75f555c2b7bf1191584ac1f4478b20b28",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "sonic-visualiser/previous.png",
+      "sha256": "a1f4e37a938c1987d0ef2e15026ef4a75f555c2b7bf1191584ac1f4478b20b28",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "zeal/current.png",
+      "sha256": "1f26e7379757487878b2d3b1fde5484facf4a4abcf9308fbc94a2363d31f76c6",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    },
+    {
+      "file": "zeal/previous.png",
+      "sha256": "4954085ece5728f409d90904bf77612f4b540369830c21142ebbca21417a457b",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb nel guest Linux usa e getta, xwd -id della sola finestra dell'app"
+    }
+  ]
+}

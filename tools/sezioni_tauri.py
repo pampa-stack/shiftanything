@@ -28,6 +28,8 @@ AI = ROOT / "crates" / "core" / "ai.json"
 PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
 
 # (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
+# AI resta spenta finché Pampa non accende l'installazione con un clic (#211): il motore e la finestra «dove installare»
+# ci sono, la voce nella barra la accende lui quando funziona.
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
     ("ai", {"it": "AI", "en": "AI"}, False),
@@ -420,7 +422,11 @@ def apply(pagina, lingua, app, ai, programmi):
     # il tasto della scheda di una voce AI: «View app» (inglese di Doop) non è una app
     if lingua == "en":
         pagina = re.sub(r'(<button[^>]*data-app-detail="ai-[^"]*"[^>]*>)View app(</button>)', r"\1View details\2", pagina)
-    # 5. la sezione Explain (#213): pannello con i dati ee/spiegazioni, spenta finché la barra la segna «In arrivo»
+    # 5. il modulo della finestra «dove installare» (#211), dopo native.js
+    script_native = '<script defer src="native.js"></script>'
+    assert pagina.count(script_native) == 1, "i moduli nativi di Doop sono cambiati"
+    pagina = pagina.replace(script_native, script_native + pezzo("aiinstall", '<script defer src="ai-install.js"></script>'), 1)
+    # 6. la sezione Explain (#213): pannello con i dati ee/spiegazioni, spenta finché la barra la segna «In arrivo»
     marcatore = '<main class="catalog-detail"'
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
     pagina = pagina.replace(marcatore, pannello_explain(lingua, app) + marcatore, 1)

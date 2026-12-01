@@ -1,0 +1,11 @@
+== /usr/share/applications/SoloMD.desktop
+[Desktop Entry]
+Categories=Office;
+Comment=Lightweight Markdown + plain text editor
+Exec=SoloMD
+StartupWMClass=SoloMD
+Icon=SoloMD
+Name=SoloMD
+Terminal=false
+Type=Application
+MimeType=text/markdown

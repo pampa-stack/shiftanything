@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 4a6364c1be
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 5121bfd2c1
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -193,6 +193,8 @@
   const bodyEl = document.querySelector('.app > .body');
   const toolbarEl = document.querySelector('.app > .bar');
   const explainPanel = document.querySelector('[data-explain-panel]');
+  const pcPanel = document.querySelector('[data-prompticraft-panel]');
+  const statusLead = document.querySelector('footer.status > span:not([class])');
   let section = 'app';
   let kind = 'all';
   let explain = 'beginner';
@@ -216,8 +218,9 @@
       labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     },
   };
-  // Explain reuses the App catalog words: its view hides the catalog, so the words stay untouched (#226).
+  // Explain and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #214).
   sectionText.explain = sectionText.app;
+  sectionText.prompticraft = sectionText.app;
   function announce(text) {
     if (announcer && text) announcer.textContent = text;
   }
@@ -264,12 +267,19 @@
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;
-    // A single `aria-current` follows the open section (#226): the Explain view shows the common
-    // explain panel (there is no separate Explain copy of the bar) and hides the catalog body.
+    // A single `aria-current` follows the open section (#226, #214): Explain and Prompticraft
+    // each show their own panel and hide the catalog body.
     const showingExplain = section === 'explain';
+    const showingPrompticraft = section === 'prompticraft';
+    const showingPanel = showingExplain || showingPrompticraft;
     if (explainPanel) explainPanel.hidden = !showingExplain;
-    if (bodyEl) bodyEl.hidden = showingExplain;
-    if (toolbarEl) toolbarEl.hidden = showingExplain;
+    if (pcPanel) pcPanel.hidden = !showingPrompticraft;
+    if (bodyEl) bodyEl.hidden = showingPanel;
+    if (toolbarEl) toolbarEl.hidden = showingPanel;
+    if (statusLead) {
+      if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
+      statusLead.textContent = showingPrompticraft && pcPanel ? pcPanel.dataset.status : statusLead.dataset.catalogStatus;
+    }
     favoritesOnly = false;
     installOnly = false;
     search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
@@ -281,7 +291,7 @@
       else tab.removeAttribute('aria-current');
     }
     for (const element of document.querySelectorAll('[data-only-section]')) element.hidden = element.dataset.onlySection !== section;
-    if (!showingExplain) {
+    if (!showingPanel) {
       catalogTitle = words.title;
       search.placeholder = words.placeholder;
       search.setAttribute('aria-label', words.placeholder);
@@ -293,7 +303,8 @@
     }
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    announce(announcer?.dataset[section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : 'textApp']);
+    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
     render({ reorder: true });
   }

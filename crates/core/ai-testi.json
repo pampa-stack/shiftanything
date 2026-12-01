@@ -725,8 +725,8 @@
           "en": "Shows what Claude Code is doing: context, tools and active agents."
         },
         "intermediate": {
-          "it": "Plugin per Claude Code che mostra in tempo reale l'uso del contesto, gli strumenti in esecuzione e gli agenti attivi.",
-          "en": "A Claude Code plugin that shows context usage, running tools and active agents in real time."
+          "it": "Installa il plugin e guarda la barra di stato mentre programmi.",
+          "en": "Install the plugin and watch the status bar while you code."
         },
         "expert": {
           "it": "Plugin per Claude Code che mostra in tempo reale l'uso del contesto, gli strumenti in esecuzione e gli agenti attivi. Vive nel terminale dove già gira Claude Code, senza finestre.",
@@ -879,8 +879,8 @@
           "en": "Ask your documents questions without sending anything off your computer."
         },
         "intermediate": {
-          "it": "Strumento per conversare con i propri documenti sul proprio dispositivo con modelli GPT; secondo la descrizione nessun dato lascia il dispositivo.",
-          "en": "A tool for chatting with your own documents on your own device using GPT models; per its description no data leaves the device."
+          "it": "Carica i documenti e chatta senza mandare nulla fuori dal dispositivo.",
+          "en": "Load documents and chat with nothing leaving the device."
         },
         "expert": {
           "it": "Strumento per conversare con i propri documenti sul proprio dispositivo con modelli GPT; secondo la descrizione nessun dato lascia il dispositivo. Gira interamente sul dispositivo senza mandare dati in giro.",
@@ -995,8 +995,8 @@
           "en": "A library for getting many AI agents to cooperate."
         },
         "intermediate": {
-          "it": "Framework per sistemi multi-agente nato per la ricerca su come scalano gli agenti. È una libreria Python per sviluppatori.",
-          "en": "A multi-agent framework born for research into how agents scale. It is a Python library for developers."
+          "it": "Definisci ruoli e compiti in Python e osserva come gli agenti collaborano.",
+          "en": "Define roles and tasks in Python and watch how agents collaborate."
         },
         "expert": {
           "it": "È una libreria Python per sviluppatori. Coordina società di agenti che comunicano per studiare come scalano.",
@@ -1054,8 +1054,8 @@
           "en": "Lets the assistant read a Figma design, to turn it into code."
         },
         "intermediate": {
-          "it": "Richiede un token Figma di sola lettura.",
-          "en": "An MCP server that gives coding agents (Cursor, for example) the layout information of a Figma file. It needs a read-only Figma token."
+          "it": "Crea il token Figma di sola lettura e collegalo al server MCP.",
+          "en": "Create the read-only Figma token and plug it into the MCP server."
         },
         "expert": {
           "it": "Server MCP che fornisce agli agenti di programmazione (per esempio Cursor) le informazioni di layout di un file Figma. Passa dati di layout Figma a Cursor e altri agenti via MCP con TypeScript.",
@@ -1150,8 +1150,8 @@
           "en": "A customisable status line for Claude Code, with themes and useful information."
         },
         "intermediate": {
-          "it": "Barra di stato per la riga di comando di Claude Code con supporto powerline, temi e molte opzioni di personalizzazione. Cambia solo l'aspetto del terminale.",
-          "en": "A status bar for the Claude Code command line, with powerline styling, themes and many ways to customise it. It only changes the terminal's look."
+          "it": "Installa la barra e scegli tema e opzioni di personalizzazione.",
+          "en": "Install the bar and pick theme and custom options."
         },
         "expert": {
           "it": "Cambia solo l'aspetto del terminale. Si configura con temi e mostra git e contesto nella riga di comando.",
@@ -1246,8 +1246,8 @@
           "en": "Shows your coding assistants' tokens and costs, locally."
         },
         "intermediate": {
-          "it": "Strumento locale e gratuito che traccia consumo e costo di token su 37 strumenti e agenti (Claude Code, Cursor e altri).",
-          "en": "Runs on your machine at no charge and totals token consumption and spend over 37 tools and agents, including Claude Code and Cursor."
+          "it": "Installa gratis in locale e controlla spesa e modelli dopo una giornata di codice.",
+          "en": "Install free locally and check spend and models after a coding day."
         },
         "expert": {
           "it": "Strumento locale e gratuito che traccia consumo e costo di token su 37 strumenti e agenti (Claude Code, Cursor e altri). Traccia i costi per modello, progetto e task da CLI in locale e gratis.",
@@ -1420,8 +1420,8 @@
           "en": "Runs Claude Code in an autonomous loop that stops by itself when it is done."
         },
         "intermediate": {
-          "it": "I cicli lunghi consumano molti token: imposta limiti.",
-          "en": "Runs Claude Code in a self-driven development cycle that detects when to stop. Long loops use many tokens: set limits."
+          "it": "Lancia il ciclo su un compito piccolo e imposta limiti stretti di token.",
+          "en": "Start the loop on a small chore with tight token limits."
         },
         "expert": {
           "it": "Ciclo di sviluppo autonomo per Claude Code con rilevamento intelligente della fine. Esegue cicli autonomi rilevando da solo quando fermarsi.",
@@ -1439,8 +1439,8 @@
           "en": "A meta-skill that designs agent teams for a given kind of work."
         },
         "intermediate": {
-          "it": "Meta-skill (plugin per Claude Code) che definisce gli agenti di una squadra per un dominio e genera le skill che usano.",
-          "en": "A meta-skill (a Claude Code plugin) that defines a domain's team of agents and generates the skills they use."
+          "it": "Definisci un dominio di prova e genera la squadra con le sue skill.",
+          "en": "Define a trial domain and generate the team with its skills."
         },
         "expert": {
           "it": "Meta-skill (plugin per Claude Code) che definisce gli agenti di una squadra per un dominio e genera le skill che usano. Definisce squadre per dominio e genera le skill che usano, come plugin.",
@@ -1536,8 +1536,8 @@
           "en": "Manages projects with agents using GitHub issues and parallel working branches."
         },
         "intermediate": {
-          "it": "Sistema di skill per la gestione di progetto con agenti: usa GitHub Issues e git worktree per far procedere più lavori in parallelo.",
-          "en": "A skill system for agent-driven project management: it uses GitHub Issues and git worktrees to run several jobs in parallel."
+          "it": "Installa le skill e apri issue GitHub e worktree: i lavori girano in parallelo da soli.",
+          "en": "Install the skills and open GitHub issues and worktrees: jobs run in parallel on their own."
         },
         "expert": {
           "it": "Sistema di skill per la gestione di progetto con agenti: usa GitHub Issues e git worktree per far procedere più lavori in parallelo. Segue lavori paralleli con issue GitHub e worktree git da riga di comando.",
@@ -1728,8 +1728,8 @@
           "en": "Checks a text and rewrites it to remove the telltale habits of AI-written prose."
         },
         "intermediate": {
-          "it": "Skill che verifica e riscrive i contenuti per eliminare i modelli tipici della scrittura AI; si usa con l'assistente che preferisci.",
-          "en": "A skill that reviews a piece of writing and rewrites it to drop the patterns typical of AI prose; use it with the assistant you prefer."
+          "it": "Passa un testo alla skill e confronta prima e dopo la riscrittura.",
+          "en": "Feed the skill a draft and compare before and after the rewrite."
         },
         "expert": {
           "it": "Skill che verifica e riscrive i contenuti per eliminare i modelli tipici della scrittura AI; si usa con l'assistente che preferisci. Revisiona e riscrive i testi per l'assistente che preferisci usare.",
@@ -1842,8 +1842,8 @@
           "en": "Gives coding assistants a layer for driving mobile devices."
         },
         "intermediate": {
-          "it": "Strato per dispositivi per agenti di programmazione: interfaccia a riga di comando, server MCP e API Node.js tipizzata, per automatizzare app mobili.",
-          "en": "A device layer for coding agents: a command-line tool, an MCP server and a typed Node.js API for automating mobile apps."
+          "it": "Installa CLI o SDK e punta agli emulatori: i test girano su dispositivi veri e virtuali.",
+          "en": "Install the CLI or SDK and target emulators: tests run on real and virtual devices."
         },
         "expert": {
           "it": "Strato per dispositivi per agenti di programmazione: interfaccia a riga di comando, server MCP e API Node.js tipizzata, per automatizzare app mobili. Guida app telefono, web, TV e desktop su hardware e simulatori.",
@@ -1937,8 +1937,8 @@
           "en": "Lets an assistant build and test a game inside Unity."
         },
         "intermediate": {
-          "it": "Strumenti MCP, skill e interfaccia a riga di comando per Unity Engine: ciclo completo di sviluppo e prova guidato da AI.",
-          "en": "MCP tools, skills and a command-line tool for Unity Engine: a full AI-driven develop-and-test loop."
+          "it": "Usa la CLI per configurare in fretta, poi comanda Unity dall'assistente.",
+          "en": "Use the CLI for quick setup, then drive Unity from the assistant."
         },
         "expert": {
           "it": "Strumenti MCP, skill e interfaccia a riga di comando per Unity Engine: ciclo completo di sviluppo e prova guidato da AI. Chiama qualsiasi metodo C# con uso efficiente dei token via CLI.",
@@ -2052,8 +2052,8 @@
           "en": "Lets the assistant create charts of over 25 types."
         },
         "intermediate": {
-          "it": "Server MCP e skill di visualizzazione con più di 25 tipi di grafico basati su AntV, per la generazione di grafici.",
-          "en": "A visualisation MCP server and skills with 25+ chart types built on AntV, for chart generation."
+          "it": "Collega il server MCP e chiedi il grafico per nome: risponde con 25+ tipi AntV.",
+          "en": "Connect the MCP server and ask for a chart by name: it answers with 25+ AntV types."
         },
         "expert": {
           "it": "Server MCP e skill di visualizzazione con più di 25 tipi di grafico basati su AntV, per la generazione di grafici. Genera oltre 25 grafici AntV per analisi dati via MCP e skill.",
@@ -2109,8 +2109,8 @@
           "en": "A Python library for building programs in which several AI agents cooperate."
         },
         "intermediate": {
-          "it": "È codice da integrare nei tuoi progetti.",
-          "en": "A Python framework for multi-agent programming with language models. It is code to build into your projects."
+          "it": "Prova gli esempi multi-agente in Python partendo da quelli pronti.",
+          "en": "Try the multi-agent examples in Python starting from the ready ones."
         },
         "expert": {
           "it": "Framework Python per la programmazione multi-agente con modelli linguistici. Si integra nei progetti come libreria per agenti che dialogano.",
@@ -2147,8 +2147,8 @@
           "en": "Claude Code workflows and settings refined by the author."
         },
         "intermediate": {
-          "it": "Raccolta di flussi di lavoro e configurazioni per Claude Code dell'autore. Da adattare al tuo caso.",
-          "en": "The author's collection of Claude Code workflows and configurations. Adapt them to your case."
+          "it": "Copia un flusso nella tua configurazione e adattalo al tuo caso.",
+          "en": "Copy one flow into your setup and adapt it to your case."
         },
         "expert": {
           "it": "Da adattare al tuo caso. Raccoglie flussi e configurazioni provati dall'autore su Claude Code.",
@@ -2166,8 +2166,8 @@
           "en": "The list of Microsoft's official MCP servers."
         },
         "intermediate": {
-          "it": "Catalogo delle implementazioni MCP ufficiali di Microsoft per scenari di sviluppo con AI.",
-          "en": "A catalog of Microsoft's official MCP server implementations for AI-powered development."
+          "it": "Sfoglia il catalogo e collega il server del servizio che usi.",
+          "en": "Browse the catalog and connect the server for the service you use."
         },
         "expert": {
           "it": "Catalogo delle implementazioni MCP ufficiali di Microsoft per scenari di sviluppo con AI. Cataloga server ufficiali per dati e strumenti nello sviluppo AI.",
@@ -2319,8 +2319,8 @@
           "en": "Lets the assistant search and read scientific papers on arXiv."
         },
         "intermediate": {
-          "it": "Server MCP locale per il lavoro sulla letteratura: lettura per sezioni dei sorgenti LaTeX originali, BibTeX da arXiv e altro.",
-          "en": "A local MCP server for literature work: section reads of the original LaTeX sources, BibTeX from arXiv and more."
+          "it": "Collega il server MCP e cerca per autore, titolo o argomento restando in locale.",
+          "en": "Connect the MCP server and search by author, title or topic while staying local."
         },
         "expert": {
           "it": "Server MCP locale per il lavoro sulla letteratura: lettura per sezioni dei sorgenti LaTeX originali, BibTeX da arXiv e altro. Legge sorgenti LaTeX e BibTeX da arXiv restando in locale.",
@@ -2338,8 +2338,8 @@
           "en": "A TypeScript library for building your own MCP server."
         },
         "intermediate": {
-          "it": "Framework TypeScript per costruire server MCP. È uno strumento per sviluppatori.",
-          "en": "A TypeScript framework for building MCP servers. A tool for developers."
+          "it": "Segui il tutorial TypeScript e costruisci il primo server MCP.",
+          "en": "Follow the TypeScript tutorial and build a first MCP server."
         },
         "expert": {
           "it": "È uno strumento per sviluppatori. Costruisce server e client MCP in TypeScript con poche righe.",
@@ -2357,8 +2357,8 @@
           "en": "Manage, test and monitor AI model prompts."
         },
         "intermediate": {
-          "it": "Piattaforma LLMOps open source pensata per sviluppatori: progettazione dei prompt, versioni, pubblicazione e monitoraggio.",
-          "en": "An open-source LLMOps platform for developers: prompt design, versioning, publishing and monitoring."
+          "it": "Crea un progetto e versiona il primo prompt con monitoraggio.",
+          "en": "Create a project and version a first prompt with monitoring."
         },
         "expert": {
           "it": "Piattaforma LLMOps open source pensata per sviluppatori: progettazione dei prompt, versioni, pubblicazione e monitoraggio. Disegna prompt con versioni e monitoraggio per sviluppatori Node.",
@@ -2376,8 +2376,8 @@
           "en": "From one topic to a paper-collage explainer video, almost entirely automatic."
         },
         "intermediate": {
-          "it": "Skill per Claude Code che trasforma un argomento in un video esplicativo o pubblicitario in stile collage di carta, con una catena di produzione.",
-          "en": "A Claude Code skill that turns a topic into an explainer or ad video in a paper-collage style, with an automated production chain."
+          "it": "Attiva la skill in Claude Code e passa l'argomento: il video si monta da solo su Atlas Cloud.",
+          "en": "Enable the skill in Claude Code and hand it the topic: the video assembles itself on Atlas Cloud."
         },
         "expert": {
           "it": "Skill per Claude Code che trasforma un argomento in un video esplicativo o pubblicitario in stile collage di carta, con una catena di produzione automatica. Produce video collage su Atlas Cloud con ffmpeg tutto automatico.",
@@ -2414,8 +2414,8 @@
           "en": "Runs agents in repeated autonomous loops, with an improved orchestrator."
         },
         "intermediate": {
-          "it": "I cicli lunghi consumano token: imposta limiti.",
-          "en": "A refined take on the Ralph Wiggum technique, orchestrating autonomous agents in repeated cycles. Long loops use tokens: set limits."
+          "it": "Lancia cicli brevi prima di lasciare l'orchestrazione da sola.",
+          "en": "Run short loops before leaving orchestration alone."
         },
         "expert": {
           "it": "Implementazione migliorata della tecnica «Ralph Wiggum» per orchestrare agenti autonomi in cicli. Orchestra agenti autonomi in cicli ripetuti con Claude e Codex.",
@@ -2452,8 +2452,8 @@
           "en": "Teaches the assistant the shadcn/ui components: how they are built and how to use them."
         },
         "intermediate": {
-          "it": "Server MCP che dà ai modelli contesto sulla struttura, l'uso e l'installazione dei componenti shadcn/ui.",
-          "en": "MCP server that lets models learn how shadcn/ui components are structured, used and installed."
+          "it": "Collega il server e chiedi componenti per nome mentre disegni.",
+          "en": "Connect the server and ask for components by name while designing."
         },
         "expert": {
           "it": "Server MCP che dà ai modelli contesto sulla struttura, l'uso e l'installazione dei componenti shadcn/ui. Spiega struttura, uso e installazione per React, Svelte, Vue e Native.",
@@ -2471,8 +2471,8 @@
           "en": "Plan, apply and roll back changes to an ontology."
         },
         "intermediate": {
-          "it": "Strumento MCP per modificare ontologie in produzione con piano, applicazione e ritorno indietro, più un rapporto sul raggio d'azione.",
-          "en": "For people who work with knowledge graphs."
+          "it": "Provalo su un'ontologia di test: piano, applicazione e rollback con rapporto.",
+          "en": "Try it on a test ontology: plan, apply and rollback with a report."
         },
         "expert": {
           "it": "Strumento MCP per modificare ontologie in produzione con piano, applicazione e ritorno indietro, più un rapporto sul raggio d'azione. Per chi lavora con grafi di conoscenza. Pianifica, applica e annulla cambi con rapporto sul raggio d'azione.",
@@ -2529,8 +2529,8 @@
           "en": "Turns almost any file or page into Markdown."
         },
         "intermediate": {
-          "it": "Server MCP per convertire un'ampia gamma di formati in Markdown.",
-          "en": "An MCP server for converting a wide range of formats to Markdown."
+          "it": "Passa file o URL al server e ricevi Markdown pulito.",
+          "en": "Hand files or URLs to the server and get clean Markdown back."
         },
         "expert": {
           "it": "Server MCP per convertire un'ampia gamma di formati in Markdown. Converte quasi ogni formato in Markdown per gli agenti via MCP.",
@@ -2548,8 +2548,8 @@
           "en": "A small, simple AI agent, good for understanding how they work."
         },
         "intermediate": {
-          "it": "Agente di uso generale basato sulle API di OpenAI, volutamente minimale: utile per studiare il ciclo di un agente.",
-          "en": "A general-purpose agent built on the OpenAI API, deliberately minimal: useful for studying an agent's loop."
+          "it": "Serve una chiave OpenAI: lancia il ciclo su un compito semplice.",
+          "en": "It needs an OpenAI key: run the loop on a simple chore."
         },
         "expert": {
           "it": "Agente di uso generale basato sulle API di OpenAI, volutamente minimale: utile per studiare il ciclo di un agente. Gira sulle API OpenAI con un ciclo minimale da studiare e modificare.",
@@ -2681,8 +2681,8 @@
           "en": "56 skills that teach the assistant to make animation and motion graphics."
         },
         "intermediate": {
-          "it": "Pacchetto di 56 skill open source per grafica animata e animazioni con agenti di programmazione.",
-          "en": "A pack of 56 open-source skills for motion graphics and animation with coding agents."
+          "it": "Scegli la skill per l'effetto voluto e lascia che l'agente generi il video.",
+          "en": "Pick the skill for the effect you want and let the agent render the video."
         },
         "expert": {
           "it": "Pacchetto di 56 skill open source per grafica animata e animazioni con agenti di programmazione. Insegna motion graphics e video con Remotion e WebGL agli agenti.",
@@ -2757,8 +2757,8 @@
           "en": "An infinite canvas for coding with editor, terminal and browser."
         },
         "intermediate": {
-          "it": "Ambiente di programmazione a tela zoomabile con pannelli di editor, terminale e browser, pensato per lavorare con agenti.",
-          "en": "A zoomable-canvas coding environment with editor, terminal and browser panels, built for working with agents."
+          "it": "Apri la tela e aggiungi pannelli di editor, terminale e browser per programmare con gli agenti.",
+          "en": "Open the canvas and add editor, terminal and browser panels to code with agents."
         },
         "expert": {
           "it": "Ambiente di programmazione a tela zoomabile con pannelli di editor, terminale e browser, pensato per lavorare con agenti. Dispone editor, terminale e browser su tela infinita per programmare con agenti.",
@@ -2776,8 +2776,8 @@
           "en": "Lets the assistant use the iOS simulator: tap, type and take screenshots."
         },
         "intermediate": {
-          "it": "Server MCP per interagire con il simulatore iOS. Richiede macOS e Xcode.",
-          "en": "An MCP server that lets an agent work with the iOS simulator. It needs macOS and Xcode."
+          "it": "Collega il server all'agente su macOS con Xcode installato.",
+          "en": "Hook the server to the agent on macOS with Xcode aboard."
         },
         "expert": {
           "it": "Richiede macOS e Xcode. Pilota il simulatore iOS per gli agenti, su macOS con Xcode.",
@@ -2833,8 +2833,8 @@
           "en": "A lasting memory for your agents, with search by meaning."
         },
         "intermediate": {
-          "it": "Servizio di memoria persistente open source per pipeline di agenti (LangGraph, CrewAI, AutoGen) e Claude, con ricerca semantica.",
-          "en": "An open-source persistent memory service for agent pipelines (LangGraph, CrewAI, AutoGen) and Claude, with semantic search."
+          "it": "Collega il servizio via MCP o REST e interroga la memoria per concetti.",
+          "en": "Hook the service over MCP or REST and query memory by concepts."
         },
         "expert": {
           "it": "Servizio di memoria persistente open source per pipeline di agenti (LangGraph, CrewAI, AutoGen) e Claude, con ricerca semantica. Memorizza con grafi e SQLite-vec per LangGraph, CrewAI e Claude.",
@@ -2909,8 +2909,8 @@
           "en": "Blocks commands that would delete files or history."
         },
         "intermediate": {
-          "it": "È una protezione in più, non una garanzia.",
-          "en": "A Claude Code plugin that checks commands before execution and blocks destructive Git and file-system ones. An extra safeguard, not a guarantee."
+          "it": "Installa il plugin e prova un comando vietato in un repo di test.",
+          "en": "Install the plugin and try a forbidden command in a throwaway repo."
         },
         "expert": {
           "it": "Plugin per Claude Code che controlla i comandi prima dell'esecuzione e blocca quelli distruttivi su Git e sul file system. Blocca comandi distruttivi e accessi sensibili prima che partano.",
@@ -2947,8 +2947,8 @@
           "en": "Practical tools for Claude Code, Codex and other assistants."
         },
         "intermediate": {
-          "it": "Raccolta di strumenti di produttività per assistenti di programmazione da riga di comando.",
-          "en": "A collection of productivity tools for command-line coding assistants."
+          "it": "Prova gli strumenti da CLI dentro i tuoi progetti con Claude.",
+          "en": "Try the tools from the CLI inside your projects with Claude."
         },
         "expert": {
           "it": "Raccolta di strumenti di produttività per assistenti di programmazione da riga di comando. Raccoglie utility tmux e CLI per Claude Code e Codex.",
@@ -3023,8 +3023,8 @@
           "en": "Find inspiration and create images and videos with recent AI models."
         },
         "intermediate": {
-          "it": "I servizi di generazione possono avere costi.",
-          "en": "An MCP server for creating images and videos with AI models and for finding inspiration. Generation services may have costs."
+          "it": "Collega il server MCP e chiedi immagini o video con un prompt.",
+          "en": "Connect the MCP server and ask for images or video with a prompt."
         },
         "expert": {
           "it": "Server MCP per creare immagini e video con modelli AI e trovare ispirazione. Crea immagini e video con gli ultimi modelli per ChatGPT, Claude e Cursor.",
@@ -6390,8 +6390,8 @@
           "it": "autoclip è l'alternativa open a OpusClip per tagliare short in locale via MCP. Trasforma lunghi in short per TikTok e Reels: sottotitoli, cover e testi di lancio."
         },
         "intermediate": {
-          "en": "Turn long videos into shorts for TikTok and Reels: subtitles, covers, captions.",
-          "it": "Trasforma lunghi in short per TikTok e Reels: sottotitoli, cover e testi di lancio."
+          "it": "Incolla il link del video lungo e scegli formato e stile dei short.",
+          "en": "Paste the long video link and pick format and style for the shorts."
         }
       }
     },

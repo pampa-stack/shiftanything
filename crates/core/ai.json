@@ -10367,8 +10367,8 @@
           "it": "La specifica dei plugin di Cursor, con i plugin ufficiali."
         },
         "expert": {
-          "en": "The Cursor plugin specification with the official plugins as a reference for writing your own, with no licence declared on GitHub.",
-          "it": "La specifica dei plugin di Cursor con i plugin ufficiali come riferimento per scriverne di propri, senza una licenza dichiarata su GitHub."
+          "it": "La specifica descrive come scrivere plugin per Cursor, con quelli ufficiali come esempi funzionanti da studiare e copiare.",
+          "en": "The spec describes how to write Cursor plugins, with the official ones as working examples to study and copy."
         },
         "intermediate": {
           "en": "Read the spec and study the official plugins before writing your own for Cursor.",
@@ -10671,8 +10671,8 @@
           "it": "Trasforma qualsiasi sito in API strutturate: estrai e monitora."
         },
         "expert": {
-          "en": "Maxun turns any website into a structured API to pull data, automate, search and watch the web, no code needed, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Maxun trasforma qualsiasi sito in API strutturate per estrarre, automatizzare, cercare e monitorare il web, anche senza codice, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Maxun gira auto-ospitato con Playwright e trasforma pagine in API senza codice, per estrarre, cercare e monitorare.",
+          "en": "Maxun self-hosts on Playwright and turns pages into APIs with no code, for extraction, search and monitoring."
         },
         "intermediate": {
           "en": "Point maxun at the site with no code: extraction, automation and search on Playwright, self-hosted.",
@@ -10709,8 +10709,8 @@
           "it": "Ricerca NVIDIA: allenare transformer su scala enorme."
         },
         "expert": {
-          "en": "NVIDIA's ongoing research into training transformer models at scale, with no licence declared on GitHub.",
-          "it": "La ricerca continua di NVIDIA sull'addestramento di modelli transformer su larga scala, senza una licenza dichiarata su GitHub."
+          "it": "Il codice di ricerca NVIDIA per parallelismo di modello e training distribuito di transformer su larga scala.",
+          "en": "NVIDIA's research code for model parallelism and distributed training of transformers at scale."
         },
         "intermediate": {
           "en": "Experiment with the research code for large models and model parallelism.",
@@ -10861,8 +10861,8 @@
           "en": "Connect WrenAI to your database and ask questions in plain language: the context layer turns them into SQL, charts and dashboards."
         },
         "expert": {
-          "it": "La «GenBI» open source di Canner per agenti AI: uno strato di contesto aperto che trasforma domande in linguaggio naturale in dashboard, grafici e SQL fidati su oltre 20 sorgenti come BigQuery, DuckDB e PostgreSQL, senza una licenza standard dichiarata su GitHub.",
-          "en": "Canner's open-source GenBI for AI agents: an open context layer turning questions asked in plain language into dashboards, charts and SQL you can trust, across 20+ sources such as BigQuery, DuckDB and PostgreSQL, with no standard licence declared on GitHub."
+          "it": "WrenAI espone text-to-SQL governato via MCP su BigQuery, DuckDB e PostgreSQL, con strato di contesto aperto.",
+          "en": "WrenAI serves governed text-to-SQL over MCP on BigQuery, DuckDB and PostgreSQL, with an open context layer."
         }
       }
     },
@@ -10972,8 +10972,8 @@
           "it": "Memoria nativa per agenti: esecuzioni e chat in stato persistente."
         },
         "expert": {
-          "en": "Memori is the agent-native memory infrastructure, model-agnostic, turning agent runs and conversations into persistent state for enterprises, with no licence declared on GitHub.",
-          "it": "Memori è l'infrastruttura di memoria nativa per agenti, agnostica al modello, che trasforma esecuzioni e conversazioni in stato persistente per le aziende, senza una licenza dichiarata su GitHub."
+          "it": "Memori persiste esecuzioni e conversazioni in stato strutturato per sistemi di produzione, agnostico al modello e in Python.",
+          "en": "Memori persists runs and conversations into structured state for production systems, model-agnostic and in Python."
         },
         "intermediate": {
           "en": "Plug Memori into production systems: model-agnostic, with structured state from execution.",
@@ -12008,8 +12008,8 @@
           "it": "Piattaforma AI per cinema controllabile, dagli short ai live."
         },
         "expert": {
-          "en": "The agentic platform for controllable film production, from shorts to live action, with no licence declared on GitHub.",
-          "it": "La piattaforma agentica per produzione cinematografica controllabile, dagli short ai live-action, senza una licenza dichiarata su GitHub."
+          "it": "La piattaforma copre l'intero flusso dai short ai live-action con flussi hollywoodiani, storyboard e agenti generativi.",
+          "en": "The platform covers the full flow from shorts to live action through Hollywood workflows, storyboards and generative agents."
         },
         "intermediate": {
           "en": "Produce video with agents and Hollywood-style storyboards: short dramas, visual flows.",
@@ -12192,8 +12192,8 @@
           "it": "Il tutorial per chi parte da zero: sviluppare app con i grandi modelli."
         },
         "expert": {
-          "en": "Datawhale's tutorial for newcomer developers on large-model applications, readable online, with no licence declared on GitHub.",
-          "it": "Il tutorial di Datawhale per sviluppatori alle prime armi sulle applicazioni dei grandi modelli, leggibile online, senza una licenza dichiarata su GitHub."
+          "it": "Il tutorial guida i principianti a costruire app su LLM con LangChain e RAG, leggibile online capitolo per capitolo.",
+          "en": "The tutorial walks newcomers through building LLM apps with LangChain and RAG, readable online chapter by chapter."
         },
         "intermediate": {
           "en": "Read Datawhale's tutorial online and build your first LLM app with LangChain and RAG.",
@@ -12418,8 +12418,8 @@
           "it": "L'SDK TypeScript ufficiale per server e client MCP."
         },
         "expert": {
-          "en": "The official SDK for writing MCP servers and clients in TypeScript, with no licence declared on GitHub.",
-          "it": "L'SDK TypeScript ufficiale del protocollo MCP per server e client, senza una licenza dichiarata su GitHub."
+          "it": "L'SDK copre client e server MCP in TypeScript con tipi, trasporti ed esempi mantenuti dal protocollo.",
+          "en": "The SDK covers MCP clients and servers in TypeScript with maintained types, transports and examples."
         },
         "intermediate": {
           "en": "Write MCP servers and clients in TypeScript from the protocol's official SDK.",
@@ -12644,8 +12644,8 @@
           "it": "Guida full-stack alla RAG, con lettura online e pratica."
         },
         "expert": {
-          "en": "Datawhale's hands-on full-stack guide to RAG technology, covering embeddings, models and vector databases, readable online, with no licence declared on GitHub.",
-          "it": "Guida pratica full-stack alla tecnologia RAG di Datawhale, tra embedding, modelli e database vettoriali, leggibile online, senza una licenza dichiarata su GitHub."
+          "it": "La guida full-stack unisce teoria ed esempi con LangChain, LlamaIndex e Milvus, anche multimodali e con Kimi.",
+          "en": "The full-stack guide pairs theory with examples on LangChain, LlamaIndex and Milvus, multimodal and Kimi included."
         },
         "intermediate": {
           "en": "Follow Datawhale's RAG guide with LangChain, LlamaIndex and Milvus: theory and code readable online.",
@@ -12758,8 +12758,8 @@
           "it": "Prima cattura, poi organizza: note Markdown locali con l'AI."
         },
         "expert": {
-          "en": "note-gen is the local-first Markdown app that uses AI to turn scattered records into clear notes, with RAG, MCP and WebDAV sync, under GPL-3.0, so anyone modifying and distributing it must release the source.",
-          "it": "note-gen è l'app Markdown locale che con l'AI trasforma registrazioni sparse in note chiare, con RAG, MCP e sincronia WebDAV, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+          "it": "note-gen raccoglie appunti sparsi e li riscrive in note chiare con RAG locale, sincronizzando via WebDAV.",
+          "en": "note-gen gathers scattered jottings and rewrites them into clear notes with local RAG, syncing over WebDAV."
         },
         "intermediate": {
           "en": "Jot scattered records into note-gen: the AI turns them into clear notes, synced over WebDAV.",
@@ -13381,8 +13381,8 @@
           "it": "Postazione AI locale per chat multi-agente, codice e flussi visuali."
         },
         "expert": {
-          "en": "Ekko Studio is an AI workspace that runs locally, with chat between many agents, coding and visual workflows on desktop and the web, and with no licence declared on GitHub.",
-          "it": "Ekko Studio è la postazione AI locale per chat multi-agente, programmazione e flussi visuali, su desktop e web, senza una licenza dichiarata su GitHub."
+          "it": "Ekko gira in locale su desktop e web con chat multi-agente, codice e flussi visuali in TypeScript e Vue.",
+          "en": "Ekko runs locally on desktop and web with multi-agent chat, coding and visual flows in TypeScript and Vue."
         },
         "intermediate": {
           "en": "Install Ekko on desktop or the web and chat with several agents: code and visual flows in one place.",
@@ -13742,8 +13742,8 @@
           "it": "La postazione agentica open che le aziende fanno propria."
         },
         "expert": {
-          "en": "holaOS is the open-source agentic workspace for enterprises, spanning integrations, MCP and shared memory for any agent and model, with no licence declared on GitHub.",
-          "it": "holaOS è la postazione agentica open source per le aziende, tra integrazioni, MCP e memoria condivisa per ogni agente e modello, senza una licenza dichiarata su GitHub."
+          "it": "holaOS collega oltre 100 integrazioni, browser e file locali con memoria condivisa per ogni agente e modello.",
+          "en": "holaOS links 100+ integrations, browsers and local files with shared memory for every agent and model."
         },
         "intermediate": {
           "en": "Hook up the systems you already run, with 100+ integrations, MCP, a browser and local files on shared memory.",
@@ -13892,8 +13892,8 @@
           "it": "Gateway API e AI open: REST, GraphQL, gRPC e MCP."
         },
         "expert": {
-          "en": "tyk is the open-source API and AI gateway for REST, GraphQL, TCP, gRPC and MCP, with no licence declared on GitHub.",
-          "it": "tyk è il gateway API e AI open source per REST, GraphQL, TCP, gRPC e MCP, senza una licenza dichiarata su GitHub."
+          "it": "tyk instrada REST, GraphQL, TCP, gRPC e MCP in Go su Kubernetes, per microservizi e gateway AI.",
+          "en": "tyk routes REST, GraphQL, TCP, gRPC and MCP in Go on Kubernetes, for microservices and AI gateways."
         },
         "intermediate": {
           "en": "Manage APIs and microservices on Kubernetes with Tyk in Go, MCP included.",
@@ -14344,8 +14344,8 @@
           "it": "Identità, comunicazione e pagamenti per gli agenti AI."
         },
         "expert": {
-          "en": "Bindu is the identity, communication and payments layer for autonomous AI agents, with no licence declared on GitHub: read the repository terms before reusing the code.",
-          "it": "Bindu è lo strato di identità, comunicazione e pagamenti per gli agenti AI autonomi, senza una licenza dichiarata su GitHub: leggi i termini nel repository prima di riusarne il codice."
+          "it": "Bindu dà agli agenti identità, canali di comunicazione e pagamenti, pensando anche ai vincoli dell'AI Act europeo.",
+          "en": "Bindu gives agents identity, messaging channels and payments, minding the EU AI Act's constraints too."
         },
         "intermediate": {
           "en": "Give your agents an identity with Bindu: they message and pay each other, EU AI Act aware.",
@@ -14636,8 +14636,8 @@
           "it": "Il manuale del programmatore 2026: roadmap, AI e colloqui."
         },
         "expert": {
-          "en": "YuPi's handbook for learning to code in 2026: full roadmaps, tutorials on LLM apps and agents, exercises and career tips, with no licence declared on GitHub.",
-          "it": "Il manuale di YuPi per imparare a programmare nel 2026: roadmap complete, tutorial su app LLM e agenti, esercizi e consigli di carriera, senza una licenza dichiarata su GitHub."
+          "it": "Il manuale ordina roadmap da zero a RAG, MCP e agenti con esercizi e domande da colloquio.",
+          "en": "The handbook orders roadmaps from zero to RAG, MCP and agents, with exercises and interview questions."
         },
         "intermediate": {
           "en": "Follow the from-zero roadmaps (Java, Python, C++, frontend) up to RAG, MCP and agent building.",
@@ -14781,8 +14781,8 @@
           "it": "Revisione SQL agentica e governo dei cambi DB: MySQL, PG e altri."
         },
         "expert": {
-          "en": "Yearning is the agentic SQL-review and database-change governance platform for MySQL and PostgreSQL plus TiDB, OceanBase and PolarDB, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Yearning è la piattaforma di revisione SQL agentica e governo dei cambiamenti per MySQL, PostgreSQL, TiDB, OceanBase e PolarDB, con licenza AGPL-3.0: chi la modifica e la offre in rete deve rilasciare il sorgente."
+          "it": "Yearning revisiona SQL con agenti in Go su MySQL, PostgreSQL, TiDB e altri, con audit e governance dei cambi.",
+          "en": "Yearning reviews SQL with agents in Go on MySQL, PostgreSQL, TiDB and more, with audit and change governance."
         },
         "intermediate": {
           "en": "Point Yearning at your databases and have agents review every SQL change before it applies.",
@@ -14823,8 +14823,8 @@
           "en": "A manager of several terminal agents (Claude Code, Codex, OpenCode, Amp), and it is installed or used as a tool of its own."
         },
         "expert": {
-          "it": "Gestore di più agenti da terminale (Claude Code, Codex, OpenCode, Amp).",
-          "en": "A manager of several terminal agents (Claude Code, Codex, OpenCode, Amp)."
+          "it": "claude-squad gestisce più agenti terminali in parallelo da un'unica interfaccia a riga di comando.",
+          "en": "claude-squad manages several terminal agents side by side from one command-line interface."
         }
       }
     },
@@ -14933,8 +14933,8 @@
           "it": "Il motore che fa evolvere gli agenti AI, in modo verificabile."
         },
         "expert": {
-          "en": "Evolver is the self-evolving engine for AI agents, powered by GEP, with auditable evolution built from Genes, Capsules and Events, under GPL-3.0, so anyone modifying and distributing it must release the source.",
-          "it": "Evolver è il motore auto-evolutivo per agenti AI basato su GEP, con evoluzione verificabile fatta di Geni, Capsule ed Eventi, con licenza GPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+          "it": "Evolver fa evolvere gli agenti con GEP in modo verificabile tramite Geni, Capsule ed Eventi da CLI.",
+          "en": "Evolver evolves agents with GEP in auditable fashion through Genes, Capsules and Events from the CLI."
         },
         "intermediate": {
           "en": "Plug evolver into the agent framework: tracked evolution with Genes, Capsules and Events over CLI.",
@@ -14971,8 +14971,8 @@
           "it": "Un centro operativo di sicurezza AI open source: allarmi, triage e indagini."
         },
         "expert": {
-          "en": "AiSOC is the open-source AI SOC: it fuses alerts, sorts them with LLM agents, investigates along MITRE ATT&CK and keeps a replayable decision log, self-hostable with an MCP server too, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "AiSOC è il SOC AI open source: fusione degli allarmi, triage con agenti LLM, indagini secondo MITRE ATT&CK e un registro decisionale rigiocabile, auto-ospitabile anche con server MCP e licenza AGPL-3.0, quindi chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "AiSOC fonde allarmi e indaga con agenti su MITRE ATT&CK senza chiavi API, registrando ogni passo.",
+          "en": "AiSOC fuses alerts and investigates with agents over MITRE ATT&CK with no API keys, logging every step."
         },
         "intermediate": {
           "en": "Self-host AiSOC with no API keys: it fuses alerts, triages with agents and logs every step in a replayable ledger.",
@@ -15263,8 +15263,8 @@
           "en": "Code intelligence with health scores, generated docs and git analysis, with an MCP interface, and it connects to the assistant as an MCP server after a short setup."
         },
         "expert": {
-          "it": "«Intelligenza del codice» con punteggi di salute, documentazione generata e analisi di git, con interfaccia MCP.",
-          "en": "Code intelligence with health scores, generated docs and git analysis, with an MCP interface."
+          "it": "repowise misura la salute del codice con punteggi, documenti generati e analisi git via MCP.",
+          "en": "repowise scores code health with generated docs and git analytics over MCP."
         }
       }
     },
@@ -15372,8 +15372,8 @@
           "it": "Agente di codice desktop, locale: Electron, Rust e plugin."
         },
         "expert": {
-          "en": "PI-Desktop is the local-first desktop coding agent with an Electron and Rust core, pi harness and plugins, under LGPL-3.0, so anyone modifying and distributing it must release the source.",
-          "it": "PI-Desktop è l'agente di programmazione desktop locale con core in Electron e Rust, harness pi e plugin, con licenza LGPL-3.0: chi lo modifica e lo distribuisce deve rilasciare il sorgente."
+          "it": "PI-Desktop unisce host Electron/Rust e harness pi con plugin installabili, tutto in locale e tradotto.",
+          "en": "PI-Desktop joins an Electron/Rust host with the pi harness and installable plugins, all local and translated."
         },
         "intermediate": {
           "en": "Code locally with the pi harness: installable plugins and a translated UI.",
@@ -15960,8 +15960,8 @@
           "it": "Analizza la cronologia delle tue chat con l'AI, prima in locale."
         },
         "expert": {
-          "en": "ChatLab analyzes chat history with AI while keeping data local, through stats and visualizations, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "ChatLab analizza la cronologia chat con l'AI tenendo i dati in locale, tra statistiche e visualizzazioni, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "ChatLab analizza la cronologia chat in locale e ne ricava statistiche e visualizzazioni senza cloud.",
+          "en": "ChatLab reads chat histories locally and draws stats and visualizations from them, with no cloud."
         },
         "intermediate": {
           "en": "Import your chats and have them analyzed locally: stats and visualizations without sending data around.",
@@ -16072,8 +16072,8 @@
           "it": "Estrai dati non strutturati con LLM: API ed ETL pronte."
         },
         "expert": {
-          "en": "Unstract is the LLM-driven extraction of unstructured data for APIs and ETL, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Unstract estrae dati non strutturati con gli LLM per API ed ETL, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Unstract estrae JSON da documenti con OCR via API ed ETL, pensato per pipeline di dati aziendali.",
+          "en": "Unstract pulls JSON from documents with OCR over APIs and ETL, built for enterprise data pipelines."
         },
         "intermediate": {
           "en": "Ship document extraction with OCR and JSON over APIs: ETL pipelines for agents.",
@@ -16296,8 +16296,8 @@
           "it": "Fai domande ai dati in chat: text-to-SQL con LLM e RAG."
         },
         "expert": {
-          "en": "SQLBot is the question-answering system over data using large models and RAG to generate SQL from plain language for conversational analysis, with no licence declared on GitHub.",
-          "it": "SQLBot è il sistema di domande ai dati con grandi modelli e RAG che genera SQL dal linguaggio naturale per analisi conversazionali, senza una licenza dichiarata su GitHub."
+          "it": "SQLBot genera SQL da domande in linguaggio naturale con RAG e DeepSeek, per analisi conversazionali.",
+          "en": "SQLBot generates SQL from plain-language questions with RAG and DeepSeek, for conversational analysis."
         },
         "intermediate": {
           "en": "Point SQLBot at the database and query in plain language: conversational analysis with DeepSeek and RAG.",
@@ -16484,8 +16484,8 @@
           "it": "Video con l'AI da auto-ospitare: da romanzi e script a bozze di montaggio."
         },
         "expert": {
-          "en": "ArcReel is the self-hosted, open-source AI video workspace turning stories into assets, storyboards and video with cross-shot consistency and cost tracking, licensed AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "ArcReel è la postazione video AI open source da auto-ospitare che trasforma storie in asset, storyboard e video con coerenza tra inquadrature e tracciamento dei costi, distribuita con licenza AGPL-3.0: chi la modifica e la offre in rete deve rilasciare il sorgente."
+          "it": "ArcReel gira auto-ospitato in Docker e trasforma storie in asset, storyboard e video con coerenza tra scene.",
+          "en": "ArcReel self-hosts in Docker and turns stories into assets, storyboards and video with cross-shot consistency."
         },
         "intermediate": {
           "en": "Upload a story or script and generate characters, scenes, storyboards and video with cross-shot consistency, plus CapCut drafts.",
@@ -16564,8 +16564,8 @@
           "en": "A desktop pet that watches coding agents (Claude Code, Codex, Cursor and others), and it is installed or used as a tool of its own."
         },
         "expert": {
-          "it": "Animaletto da scrivania che osserva gli agenti di programmazione (Claude Code, Codex, Cursor e altri).",
-          "en": "A desktop pet that watches coding agents (Claude Code, Codex, Cursor and others)."
+          "it": "L'animaletto pixel osserva Claude Code, Codex e Cursor in Electron per avvisare senza guardare i log.",
+          "en": "The pixel pet watches Claude Code, Codex and Cursor in Electron to alert you without reading logs."
         }
       }
     },
@@ -17399,8 +17399,8 @@
           "it": "Motore di ricerca AI nello spazio degli stati, prima sul pentest."
         },
         "expert": {
-          "en": "Cairn is a general-purpose search engine driven by AI over state spaces, first proven on autonomous pentesting, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "Cairn è il motore di ricerca AI generalista negli spazi di stato, validato prima sul penetration test autonomo, con licenza AGPL-3.0: chi lo modifica e lo offre in rete deve rilasciare il sorgente."
+          "it": "Cairn cerca negli spazi di stato con l'AI ed è validato su penetration test e CTF in stile black-box.",
+          "en": "Cairn searches state spaces with AI, validated on black-box pentesting and CTFs."
         },
         "intermediate": {
           "en": "Use Cairn to search state spaces with AI: validated on pentesting and CTFs.",
@@ -17769,8 +17769,8 @@
           "it": "La suite Office open più vicina a Microsoft, nel browser."
         },
         "expert": {
-          "en": "MROffice is the open-source AI office suite closest to Microsoft Office, with a copilot in every editor, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "MROffice sono gli editor open della suite AI più vicina a Microsoft Office, con copilota ovunque, con licenza AGPL-3.0: chi li modifica e li offre in rete deve rilasciare il sorgente."
+          "it": "MROffice modifica veri file Word, Excel, PowerPoint, PDF e codice nel browser con copilota integrato.",
+          "en": "MROffice edits real Word, Excel, PowerPoint, PDF and code files in the browser with a built-in copilot."
         },
         "intermediate": {
           "en": "Edit real Word, Excel and PowerPoint files in the browser, with a copilot in each editor.",
@@ -17849,8 +17849,8 @@
           "en": "Describe the requirement in plain language to DevOpsGPT: the multi-agent system turns it into working software using your DevOps tools."
         },
         "expert": {
-          "it": "Un sistema multi-agente che unisce modelli linguistici e strumenti DevOps per trasformare requisiti in linguaggio naturale in software funzionante, in qualsiasi linguaggio e partendo dal codice esistente, senza una licenza standard dichiarata su GitHub.",
-          "en": "A multi-agent system combining language models with DevOps tools to turn natural-language requirements into working software, in any development language and extending existing code, with no standard licence declared on GitHub."
+          "it": "DevOpsGPT trasforma requisiti in software con agenti multipli e strumenti DevOps, in qualsiasi linguaggio.",
+          "en": "DevOpsGPT turns requirements into software with multiple agents and DevOps tools, in any language."
         }
       }
     },
@@ -18000,8 +18000,8 @@
           "en": "Connect wigolo as an MCP server to the coding agent: web search, fetch and crawl run locally, with no API keys and no cloud."
         },
         "expert": {
-          "it": "Il web pronto all'uso per l'agente di programmazione: ricerca, recupero, scansione e ricerca approfondita in locale via MCP, senza chiavi API e senza cloud, in beta pubblica e senza una licenza standard dichiarata su GitHub.",
-          "en": "The go-to web for AI coding agents: local-first search, fetch, crawl and research over MCP, with no API keys, no cloud and $0 per query, in public beta and with no standard licence declared on GitHub."
+          "it": "wigolo cerca, recupera e scansiona il web in locale via MCP senza chiavi né cloud, ora in beta pubblica.",
+          "en": "wigolo searches, fetches and crawls the web locally over MCP with no keys or cloud, now in public beta."
         }
       }
     },
@@ -18542,8 +18542,8 @@
           "en": "A memory for AI assistants with an MCP interface, built on plain-text files, and it connects to the assistant as an MCP server after a short setup."
         },
         "expert": {
-          "it": "Memoria per assistenti AI con interfaccia MCP, basata su file di testo.",
-          "en": "A memory for AI assistants with an MCP interface, built on plain-text files."
+          "it": "basic-memory salva i ricordi in file Markdown leggibili anche da Obsidian, con Python e MCP.",
+          "en": "basic-memory stores memories in Markdown files that Obsidian can read too, over Python and MCP."
         }
       }
     },
@@ -18726,8 +18726,8 @@
           "it": "L'SDK C# ufficiale per server e client MCP, con Microsoft."
         },
         "expert": {
-          "en": "The official SDK for building MCP servers and clients in C#, maintained with Microsoft, with no licence declared on GitHub.",
-          "it": "L'SDK C# ufficiale del protocollo MCP per server e client, mantenuto con Microsoft, senza una licenza dichiarata su GitHub."
+          "it": "L'SDK copre client e server MCP in C# e .NET con tipi, trasporti ed esempi mantenuti con Microsoft.",
+          "en": "The SDK covers MCP clients and servers in C# and .NET with types, transports and examples kept with Microsoft."
         },
         "intermediate": {
           "en": "Build MCP servers and clients in C# and .NET from the maintained official SDK.",
@@ -19508,8 +19508,8 @@
           "en": "Follow the hands-on lessons across three levels, from beginner to advanced, with checked exercises: every volatile fact is cited to its source."
         },
         "expert": {
-          "it": "Guida indipendente della community a Claude Code in tre livelli, con lezioni pratiche ed esercizi verificati e ogni fatto mutevole citato alla fonte, senza una licenza standard dichiarata su GitHub.",
-          "en": "An independent community guide to Claude Code in three levels, with hands-on lessons, checked exercises and every volatile fact cited to its source, with no standard licence declared on GitHub."
+          "it": "La guida in tre livelli alterna lezioni pratiche ed esercizi verificati, con ogni fatto mutevole citato.",
+          "en": "The three-level guide mixes hands-on lessons with checked exercises, citing every volatile fact."
         }
       }
     },
@@ -19768,8 +19768,8 @@
           "en": "Install the Rust tool and enable the status line in Claude Code: the terminal will show what the agent is doing."
         },
         "expert": {
-          "it": "Uno strumento in Rust che disegna la barra di stato di Claude Code nel terminale, senza una licenza dichiarata su GitHub.",
-          "en": "A status-line tool for Claude Code written in Rust, with no licence declared on GitHub."
+          "it": "Lo strumento in Rust disegna la barra di stato di Claude Code nel terminale con temi e stili powerline.",
+          "en": "The Rust tool draws the Claude Code status line in the terminal, with powerline themes and styles."
         }
       }
     },
@@ -20097,8 +20097,8 @@
           "en": "Hook the model up to the integrations you need over MCP, CLI or API: 1,200+ ready services, each run isolated in a container."
         },
         "expert": {
-          "it": "Collega qualsiasi modello AI a oltre 1.200 integrazioni via MCP, CLI e API, con esecuzione isolata in container, senza una licenza standard dichiarata su GitHub.",
-          "en": "It connects any AI model to 1,200+ integrations over MCP, CLI and API, running them isolated in containers, with no standard licence declared on GitHub."
+          "it": "metorial collega i modelli a oltre 1.200 integrazioni via MCP, CLI e API con esecuzione isolata in container.",
+          "en": "metorial links models to 1,200+ services over MCP, CLI and API with isolated container runs."
         }
       }
     },
@@ -20748,8 +20748,8 @@
           "en": "Connect the MCP server to your coding assistant and index the repository with it: the agent will read the code map before changing anything."
         },
         "expert": {
-          "it": "Una mappa persistente e versionata con Git dell'intero codice e dello schema del database, che gli agenti di programmazione leggono via server MCP e CLI in Go prima di toccare qualsiasi cosa, senza una licenza standard dichiarata su GitHub.",
-          "en": "A Git-versioned, persistent index of all the code and the database schema, which coding agents consult over a local-first MCP server and Go CLI before changing anything, with no standard licence declared on GitHub."
+          "it": "La mappa indicizza codice e schema database in locale con Go, e gli agenti la leggono prima di modificare.",
+          "en": "The map indexes code and database schema locally with Go, and agents read it before changing anything."
         }
       }
     },
@@ -21592,8 +21592,8 @@
           "en": "Enable the skill in your agent and ask it to review your Terraform or OpenTofu modules: it covers testing, CI/CD and production patterns."
         },
         "expert": {
-          "it": "Una skill per agenti che codifica le pratiche di Anton Babenko su Terraform e OpenTofu (test, moduli, CI/CD e schemi di produzione), senza una licenza standard dichiarata su GitHub.",
-          "en": "An agent skill encoding Anton Babenko's Terraform and OpenTofu practices (tests, modules, CI/CD and production setups), with no standard licence declared on GitHub."
+          "it": "La skill applica le pratiche di Babenko a moduli Terraform e OpenTofu, tra test, CI/CD e produzione.",
+          "en": "The skill applies Babenko's practices to Terraform and OpenTofu modules, across testing, CI/CD and production."
         }
       }
     },
@@ -21666,8 +21666,8 @@
           "en": "A local-first web content extraction tool for language models, with an MCP interface, and it connects to the assistant as an MCP server after a short setup."
         },
         "expert": {
-          "it": "Strumento locale di estrazione di contenuti web per modelli linguistici, con interfaccia MCP.",
-          "en": "A local-first web content extraction tool for language models, with an MCP interface."
+          "it": "webclaw estrae contenuti web in locale con Rust via CLI, REST e MCP, con output Markdown pronto per gli LLM.",
+          "en": "webclaw extracts web content locally with Rust over CLI, REST and MCP, with Markdown output ready for LLMs."
         }
       }
     },
@@ -22096,8 +22096,8 @@
           "it": "Sfrutta la finestra enorme di Gemini per file e codebase grandi."
         },
         "expert": {
-          "en": "The MCP server letting AI assistants work with Google Gemini CLI, tapping its massive token window for wide analysis, with no licence declared on GitHub.",
-          "it": "Il server MCP che fa interagire gli assistenti con Gemini CLI, sfruttando la finestra di token per analisi ampie, senza una licenza dichiarata su GitHub."
+          "it": "Il server passa a Gemini CLI file grossi e codebase intere sfruttando la finestra di contesto enorme.",
+          "en": "The server hands big files and whole codebases to Gemini CLI, riding its enormous context window."
         },
         "intermediate": {
           "en": "Connect the MCP server and hand big-file and codebase analysis to Gemini CLI.",
@@ -22174,8 +22174,8 @@
           "en": "Connect LetsFG to the assistant and ask for flights or hotels in chat: it compares every airline and real trip costs before booking for you."
         },
         "expert": {
-          "it": "Un agente di viaggio via MCP che prenota voli e hotel da Claude, ChatGPT o altri assistenti confrontando tutte le compagnie e i costi reali, spesso con gli stessi hotel a prezzi inferiori del 20%, ma prima di pagare ricontrolla sempre prezzi e condizioni sul sito di prenotazione, senza una licenza standard dichiarata su GitHub.",
-          "en": "A travel-booking MCP server that books flights and hotels from Claude, ChatGPT or other agents by comparing every airline and real trip costs, often finding the same hotels 20% cheaper, but always recheck prices and terms on the booking site before paying, with no standard licence declared on GitHub."
+          "it": "LetsFG confronta compagnie e costi reali via MCP e prenota voli e hotel, ma ricontrolla sempre i prezzi finali.",
+          "en": "LetsFG compares airlines and real costs over MCP and books flights and hotels, but always recheck final prices."
         }
       }
     },
@@ -22286,8 +22286,8 @@
           "en": "Read the VILA lab's systematic analysis of Claude Code: it serves to design today's and future agent systems."
         },
         "expert": {
-          "it": "Analisi sistematica e discussione di Claude Code, scritta dal laboratorio universitario VILA per progettare i sistemi ad agenti presenti e futuri, senza una licenza standard dichiarata su GitHub.",
-          "en": "A methodical study of Claude Code, written by the university lab VILA to inform the design of present and future agent systems, with no standard licence declared on GitHub."
+          "it": "Lo studio VILA analizza Claude Code per progettare agenti presenti e futuri, tra principi e pratica.",
+          "en": "The VILA study dissects Claude Code to design present and future agents, across principles and practice."
         }
       }
     },
@@ -22541,8 +22541,8 @@
           "en": "Plan from the spec, then let the agents implement and verify: it works from an app, a browser, a terminal or an IDE."
         },
         "expert": {
-          "it": "Sviluppo guidato da specifiche con gli agenti di programmazione — pianificare, implementare e verificare — da app, browser, terminale, IDE o app agente, senza una licenza standard dichiarata su GitHub.",
-          "en": "Spec-driven development with coding agents — plan, implement and verify — usable from an app, a browser, a terminal, an IDE or an agent app, with no standard licence declared on GitHub."
+          "it": "qualitylayer pianifica da specifiche e fa implementare e verificare agli agenti, da app, browser o terminale.",
+          "en": "qualitylayer plans from specs and has agents implement and verify, from app, browser or terminal."
         }
       }
     },
@@ -22763,8 +22763,8 @@
           "en": "Only point it at sites and code you have the right to analyse: 735 tools in one MCP server demand care."
         },
         "expert": {
-          "it": "Un'area di lavoro per il reverse engineering via MCP con 735 strumenti in 36 domini, pensata per gli agenti e distribuita con licenza AGPL-3.0, quindi chi la modifica e la offre come servizio in rete deve rilasciare il sorgente.",
-          "en": "A reverse-engineering workspace over MCP with 735 tools across 36 domains, built for agents and licensed AGPL-3.0, so anyone who modifies it and offers it as a network service must release the source."
+          "it": "jshookmcp concentra 735 strumenti di reverse engineering in 36 domini in un solo server MCP con ricerca integrata.",
+          "en": "jshookmcp packs 735 reverse-engineering tools across 36 domains into one MCP server with built-in search."
         }
       }
     },
@@ -22944,8 +22944,8 @@
           "en": "Run it with Docker Compose and Postgres, create channels and add agents with approvals: try a small team before widening."
         },
         "expert": {
-          "it": "agentes-chat è un'alternativa a Slack self-hosted con agenti AI e licenza AGPL-3.0, quindi chi la offre in rete deve pubblicare le modifiche al sorgente.",
-          "en": "agentes-chat is a self-hosted Slack alternative with AI agents under AGPL-3.0, so anyone offering it over a network must publish source changes."
+          "it": "agentes-chat unisce chat di team e agenti su Claude, ChatGPT, Gemini o Grok con MCP e computer proprio.",
+          "en": "agentes-chat joins team chat with agents on Claude, ChatGPT, Gemini or Grok, with MCP tools and their own computer."
         }
       }
     },
@@ -23311,8 +23311,8 @@
           "en": "Hand-crafted skills to improve the quality of agent results, and it activates as a skill when the task calls for it."
         },
         "expert": {
-          "it": "Skill curate a mano per migliorare la qualità dei risultati degli agenti.",
-          "en": "Hand-crafted skills to improve the quality of agent results."
+          "it": "Le skill curate migliorano i risultati degli agenti su OpenCode, Cursor e Gemini CLI, con alternativa a CodeRabbit.",
+          "en": "The curated skills lift agent results on OpenCode, Cursor and Gemini CLI, with a CodeRabbit alternative."
         }
       }
     },
@@ -24301,8 +24301,8 @@
           "it": "La suite di sicurezza per agenti OpenClaw, Hermes e cloni."
         },
         "expert": {
-          "en": "The complete security skill suite for OpenClaw agents and variants, spanning audits and integrity checks, under AGPL-3.0, so anyone modifying it and offering it over the network must release the source.",
-          "it": "La suite completa di skill di sicurezza per agenti OpenClaw e simili, tra audit e verifica d'integrità, con licenza AGPL-3.0: chi la modifica e la offre in rete deve rilasciare il sorgente."
+          "it": "clawsec protegge SOUL.md e skill degli agenti OpenClaw con audit, raccomandazioni e verifica d'integrità.",
+          "en": "clawsec guards OpenClaw agents' SOUL.md and skills with audits, recommendations and integrity checks."
         },
         "intermediate": {
           "en": "Protect SOUL.md and the skills: drift detection, live recommendations and automated audits.",
@@ -24413,8 +24413,8 @@
           "it": "Piattaforma AI di test: dai requisiti ai casi eseguibili in automatico."
         },
         "expert": {
-          "en": "WHartTest is the AI-driven test automation platform, from requirements to executable cases, with no licence declared on GitHub.",
-          "it": "WHartTest è la piattaforma di test automatici guidata dall'AI, dai requisiti ai casi eseguibili, senza una licenza dichiarata su GitHub."
+          "it": "WHartTest genera e gestisce casi di test eseguibili dai requisiti, anche con automazione browser.",
+          "en": "WHartTest generates and manages executable test cases from requirements, with browser automation too."
         },
         "intermediate": {
           "en": "Describe the requirements and let it generate and manage test cases, in the browser too.",

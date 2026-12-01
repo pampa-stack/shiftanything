@@ -545,12 +545,12 @@
       ],
       "text": {
         "beginner": {
-          "en": "Think like the laziest senior dev: the best code is never written.",
-          "it": "Pensa come il senior più pigro: il codice migliore è quello mai scritto."
+          "en": "Think like the laziest senior dev: less code written, fewer bugs.",
+          "it": "Pensa come il senior più pigro: meno codice scritto, meno bug."
         },
         "expert": {
-          "en": "Ponytail makes the AI agent reason like the room's laziest senior dev: the best code is the code never written. It installs as a plugin or rule file in Claude Code and Cursor, stepping in before code gets written.",
-          "it": "Ponytail fa ragionare l'agente AI come il senior più pigro della stanza: il codice migliore è quello che non scrivi mai. Si installa come plugin o regola in Claude Code e Cursor e interviene prima che il codice venga scritto."
+          "en": "Ponytail makes the AI agent reason like the room's laziest senior dev: less code written, fewer bugs to keep. It installs as a plugin or rule file in Claude Code and Cursor, stepping in before code gets written.",
+          "it": "Ponytail fa ragionare l'agente AI come il senior più pigro della stanza: meno codice scritto, meno bug da mantenere. Si installa come plugin o regola in Claude Code e Cursor e interviene prima che il codice venga scritto."
         },
         "intermediate": {
           "en": "Enable the skill and let the agent cut the cruft: YAGNI applied to every line before it gets written.",
@@ -696,8 +696,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "Share, discover and collect community prompts, free and open.",
-          "it": "Condividi e raccogli prompt della community, gratis e open."
+          "en": "Share, discover and collect community prompts, open to all.",
+          "it": "Condividi e raccogli prompt della community, open source."
         },
         "expert": {
           "it": "La raccolta community (già «Awesome ChatGPT Prompts») si sfoglia per modello e si auto-ospita per organizzazioni che vogliono privacy completa.",
@@ -1083,7 +1083,7 @@
           "it": "LangChain è la piattaforma per l'ingegneria degli agenti AI, tra catene, strumenti e integrazioni con ogni modello. Le catene si compongono in Python con integrazioni per OpenAI, Anthropic e Gemini."
         },
         "intermediate": {
-          "en": "Compose chains and agents with LangChain: the most-used starting point for LLM apps.",
+          "en": "Compose chains and agents with LangChain: a common starting point for LLM apps.",
           "it": "Componi catene e agenti con LangChain: il punto di partenza più usato per app LLM."
         }
       }
@@ -1153,11 +1153,11 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "100+ agents, skills and RAG apps, all free and open.",
-          "it": "Oltre 100 agenti, skill e app RAG, gratis e open source."
+          "en": "100+ agents, skills and RAG apps, all open and reusable.",
+          "it": "Oltre 100 agenti, skill e app RAG, libere e open source."
         },
         "expert": {
-          "en": "The collection of 100+ AI agents, skills and RAG apps, all free and open. The examples run in Python locally to study agents, skills and RAG hands-on.",
+          "en": "The collection of 100+ AI agents, skills and RAG apps, all open and reusable. The examples run in Python locally to study agents, skills and RAG hands-on.",
           "it": "La raccolta di oltre 100 agenti AI, skill e app RAG, gratuita e open source. Gli esempi sono in Python e si eseguono in locale per studiare agenti, skill e RAG dal vivo."
         },
         "intermediate": {
@@ -1806,15 +1806,15 @@
       "text": {
         "beginner": {
           "en": "Give the agent eyes on the whole internet, with zero API fees.",
-          "it": "Dai all'agente occhi su tutto internet, senza costi API."
+          "it": "Dai all'agente occhi su tutto internet, da riga di comando."
         },
         "expert": {
           "en": "Agent-Reach gives the AI agent eyes over the whole internet through one CLI, with zero API fees. It reads Twitter, Reddit, YouTube and GitHub from the command line with no paid keys.",
-          "it": "Agent-Reach dà all'agente AI occhi su tutta internet via CLI, senza costi di API. Legge Twitter, Reddit, YouTube e GitHub da riga di comando senza chiavi a pagamento."
+          "it": "Agent-Reach dà all'agente AI occhi su tutta internet via CLI, leggendo social, video e codice. Legge Twitter, Reddit, YouTube e GitHub da riga di comando senza chiavi a pagamento."
         },
         "intermediate": {
-          "en": "Read and search Twitter, Reddit, YouTube and GitHub from one free CLI.",
-          "it": "Leggi e cerca su Twitter, Reddit, YouTube e GitHub da una CLI, gratis."
+          "en": "Read and search Twitter, Reddit, YouTube and GitHub from one keyless CLI.",
+          "it": "Leggi e cerca su Twitter, Reddit, YouTube e GitHub da una CLI, senza chiavi da configurare."
         }
       }
     },
@@ -1844,7 +1844,7 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "Gemini's power in the terminal, open and free.",
+          "en": "Gemini's power in the terminal, open and local.",
           "it": "La potenza di Gemini nel tuo terminale, open source."
         },
         "expert": {
@@ -2336,8 +2336,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "A free AI gateway under MIT: one endpoint reaching 375 providers and 1,400+ models.",
-          "it": "Un gateway AI gratuito: un endpoint, 375 provider e oltre 1.400 modelli."
+          "en": "An open AI gateway under MIT: one endpoint reaching 375 providers and 1,400+ models.",
+          "it": "Un gateway AI aperto: un endpoint, 375 provider e oltre 1.400 modelli."
         },
         "expert": {
           "it": "OmniRoute instrada le chiamate verso 375 provider e oltre 1.400 modelli da un solo endpoint, con failover attento alle quote. Funziona con Claude Code, Codex, Cursor e gli altri agenti più diffusi.",
@@ -2495,12 +2495,12 @@
           "it": "Crawler open per agenti: scraping, estrazione e ricerca."
         },
         "expert": {
-          "en": "crawl4ai is the open-source crawler for AI agents, self-hostable or on the free cloud. It pulls clean Markdown with Playwright in Python, locally or with a free cloud key.",
-          "it": "crawl4ai è il crawler open source per agenti AI, auto-ospitabile o su cloud gratis. Estrae Markdown pulito con Playwright in Python, in locale o con chiave gratuita sul cloud."
+          "en": "crawl4ai is the open-source crawler for AI agents, self-hostable or on the cloud. It pulls clean Markdown with Playwright in Python, locally or with a cloud key.",
+          "it": "crawl4ai è il crawler open source per agenti AI, auto-ospitabile o su cloud. Estrae Markdown pulito con Playwright in Python, in locale o con chiave sul cloud."
         },
         "intermediate": {
-          "en": "Self-host the crawler or use the free cloud (1,000 credits): Markdown and MCP for agents.",
-          "it": "Auto-ospita il crawler o usa il cloud gratis (1.000 crediti): Markdown e MCP per gli agenti."
+          "en": "Self-host the crawler or use the cloud: Markdown and MCP for agents.",
+          "it": "Auto-ospita il crawler o usa il cloud: Markdown e MCP per gli agenti."
         }
       }
     },
@@ -2530,10 +2530,10 @@
       "text": {
         "beginner": {
           "en": "Super-agents on the team: they work alone and improve weekly.",
-          "it": "Super-agenti nel team: lavorano da soli e migliorano ogni settimana."
+          "it": "Super-agenti nel team: lavorano da soli nelle chat del team."
         },
         "expert": {
-          "it": "LobeHub inserisce super-agenti con MCP e skill nelle chat del team, dove prendono lavoro in autonomia e migliorano di settimana in settimana.",
+          "it": "LobeHub inserisce super-agenti con MCP e skill nelle chat del team, dove prendono lavoro in autonomia nelle chat del team.",
           "en": "LobeHub drops MCP-and-skill super-agents into team chats, where they take work on their own and improve week after week."
         },
         "intermediate": {
@@ -3270,16 +3270,16 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "Multi-market stock analysis with LLMs, free and scheduled.",
-          "it": "Analisi azionaria multi-mercato con LLM, gratis e schedulata."
+          "en": "Multi-market stock analysis with LLMs, scheduled and automatic.",
+          "it": "Analisi azionaria multi-mercato con LLM, schedulata in automatico."
         },
         "expert": {
           "en": "An LLM-powered stock analysis system across markets, with data, news and dashboards. It runs scheduled at zero cost with multi-source data, news and a decision dashboard.",
-          "it": "Sistema LLM di analisi azionaria su più mercati con dati, news e dashboard. Gira schedulato a costo zero con dati multi-sorgente, notizie e dashboard decisionale."
+          "it": "Sistema LLM di analisi azionaria su più mercati con dati, news e dashboard. Gira schedulato con dati multi-sorgente, notizie e dashboard decisionale."
         },
         "intermediate": {
           "en": "Get news, dashboards and alerts from many sources: it runs alone at zero cost.",
-          "it": "Ricevi notizie, dashboard e notifiche da più fonti: gira da solo a costo zero."
+          "it": "Ricevi notizie, dashboard e notifiche da più fonti: gira da solo in automatico."
         }
       }
     },
@@ -3755,7 +3755,7 @@
       ],
       "text": {
         "beginner": {
-          "it": "Una memoria per agenti: ricorda ciò che è successo e migliora con l'uso.",
+          "it": "Una memoria per agenti: ricorda ciò che è successo e riusa i ricordi.",
           "en": "A memory for agents: it remembers what happened and improves with use."
         },
         "intermediate": {
@@ -3946,12 +3946,12 @@
       ],
       "text": {
         "beginner": {
-          "en": "Top-benchmarked open-source AI memory, free of charge.",
-          "it": "La memoria AI open più testata nei benchmark, e gratis."
+          "en": "Benchmarked open-source AI memory for agents.",
+          "it": "Memoria AI open con benchmark pubblicati."
         },
         "expert": {
-          "en": "mempalace is the open-source AI memory with the best benchmarks, free of charge. It uses ChromaDB in Python over MCP for free, lasting memory.",
-          "it": "mempalace è il sistema di memoria AI open source con i migliori benchmark, gratuito. Usa ChromaDB in Python via MCP per una memoria persistente e gratuita."
+          "en": "mempalace is an open-source AI memory system with published benchmarks. It uses ChromaDB in Python over MCP for lasting memory.",
+          "it": "mempalace è un sistema di memoria AI open source con benchmark pubblicati. Usa ChromaDB in Python via MCP per una memoria persistente."
         },
         "intermediate": {
           "en": "Connect mempalace over MCP with ChromaDB: persistent Python memory for your agents.",
@@ -4981,16 +4981,16 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "The fastest, cheapest open agent harness: 500 agents on $10.",
-          "it": "L'harness open più veloce ed economico: 500 agenti su 10$."
+          "en": "An open agent harness for parallel runs: 500 agents in one run.",
+          "it": "Un harness open per agenti paralleli: 500 agenti in una run."
         },
         "expert": {
-          "it": "openhuman orchestra oltre 500 agenti su una VPS da 10 dollari grazie al runtime in Rust, locale e privato.",
-          "en": "openhuman orchestrates 500+ agents on a $10 VPS through its Rust runtime, local-first and private."
+          "it": "openhuman orchestra oltre 500 agenti su una VPS piccola grazie al runtime in Rust, locale e privato.",
+          "en": "openhuman orchestrates 500+ agents on a small VPS through its Rust runtime, local-first and private."
         },
         "intermediate": {
-          "it": "Esegui oltre 500 agenti su una VPS da 10 dollari: Rust, locale e privato.",
-          "en": "Run 500+ agents on a $10 VPS: Rust, local-first and private."
+          "it": "Esegui oltre 500 agenti su una VPS piccola: Rust, locale e privato.",
+          "en": "Run 500+ agents on a small VPS: Rust, local-first and private."
         }
       }
     },
@@ -5093,8 +5093,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "A powerful AI client for every model: ChatGPT, Claude, Gemini and local Ollama.",
-          "it": "Un client AI potente per ogni modello: ChatGPT, Claude, Gemini e Ollama in locale."
+          "en": "An AI client for every model: ChatGPT, Claude, Gemini and local Ollama.",
+          "it": "Un client AI per ogni modello: ChatGPT, Claude, Gemini e Ollama in locale."
         },
         "expert": {
           "it": "Chatbox parla con ChatGPT, Claude, Gemini, DeepSeek e Ollama locale da un'unica interfaccia desktop multipiattaforma.",
@@ -6958,7 +6958,7 @@
         },
         "expert": {
           "it": "Piattaforma open source di memoria per agenti (grafo di conoscenza e database vettoriale) con interfaccia MCP. Usa piccoli modelli gratis per memoria persistente con grafo e vettori.",
-          "en": "An open-source memory platform for agents (knowledge graph plus vector database) with an MCP interface. It uses small free models for lasting memory with graphs and vectors."
+          "en": "An open-source memory platform for agents (knowledge graph plus vector database) with an MCP interface. It uses small open models for lasting memory with graphs and vectors."
         }
       }
     },
@@ -7022,8 +7022,8 @@
           "it": "La suite Office fatta per gli agenti: Word, Excel e PowerPoint."
         },
         "expert": {
-          "en": "OfficeCLI is the office suite made for AI agents: it reads, edits and automates Word, Excel and PowerPoint in one free binary. The single binary needs no installed Office and talks to Claude and Codex.",
-          "it": "OfficeCLI è la suite Office pensata per gli agenti AI: legge, modifica e automatizza Word, Excel e PowerPoint in un solo binario gratuito. Il binario unico non richiede Office installato e parla con Claude e Codex."
+          "en": "OfficeCLI is the office suite made for AI agents: it reads, edits and automates Word, Excel and PowerPoint in one single binary. The single binary needs no installed Office and talks to Claude and Codex.",
+          "it": "OfficeCLI è la suite Office pensata per gli agenti AI: legge, modifica e automatizza Word, Excel e PowerPoint in un solo binario. Il binario unico non richiede Office installato e parla con Claude e Codex."
         },
         "intermediate": {
           "en": "Read, edit and automate docx, xlsx and pptx with a single binary, no Office install needed.",
@@ -7627,7 +7627,7 @@
         },
         "intermediate": {
           "en": "Scan repos and history with Gitleaks in Go: great in CI/CD to block leaked keys and tokens.",
-          "it": "Scansiona repository e cronologia con Gitleaks in Go: perfetto in CI/CD per bloccare chiavi e token."
+          "it": "Scansiona repository e cronologia con Gitleaks in Go, anche in CI/CD per bloccare chiavi e token."
         }
       }
     },
@@ -7895,7 +7895,7 @@
         },
         "expert": {
           "it": "FastGPT elabora dati e interroga basi di conoscenza con RAG e flussi visuali su Next.js, con i modelli più diffusi.",
-          "en": "FastGPT processes data and queries knowledge bases with RAG and visual flows on Next.js, with the most popular models."
+          "en": "FastGPT processes data and queries knowledge bases with RAG and visual flows on Next.js, with popular models."
         },
         "intermediate": {
           "en": "Build apps on your own data with RAG and visual orchestration, using OpenAI, Claude, DeepSeek or Qwen.",
@@ -8574,8 +8574,8 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "280+ free n8n automation templates: workflows ready to use.",
-          "it": "Oltre 280 modelli n8n gratis: flussi pronti per Gmail, Telegram e AI."
+          "en": "280+ open n8n automation templates: workflows ready to use.",
+          "it": "Oltre 280 modelli n8n da riusare: flussi pronti per Gmail, Telegram e AI."
         },
         "expert": {
           "it": "I 280 modelli coprono email, social, DevOps e chatbot con flussi n8n pronti da importare e adattare.",
@@ -8989,7 +8989,7 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Una piattaforma per agenti AI con memoria, che imparano e migliorano nel tempo.",
+          "it": "Una piattaforma per agenti AI con memoria, che imparano tra sessioni.",
           "en": "A platform for AI agents with memory that learn and improve over time."
         },
         "intermediate": {
@@ -12397,11 +12397,11 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "A free office suite with AI inside: docs, sheets, slides and PDF.",
-          "it": "La suite Office open con AI: Docs, Sheets, Slides e PDF gratis."
+          "en": "An open office suite with AI inside: docs, sheets, slides and PDF.",
+          "it": "La suite Office open con AI: Docs, Sheets, Slides e PDF."
         },
         "expert": {
-          "en": "Genoffice is the free, open-source AI office suite: editors for documents, spreadsheets, slides, PDF, Markdown and HTML with a built-in agent, plus a CLI and skill. It edits real docx, xlsx and pptx with CLI and skills for Claude and Cursor.",
+          "en": "Genoffice is the open-source AI office suite: editors for documents, spreadsheets, slides, PDF, Markdown and HTML with a built-in agent, plus a CLI and skill. It edits real docx, xlsx and pptx with CLI and skills for Claude and Cursor.",
           "it": "Genoffice è la suite Office AI gratuita e open source: editor per Docs, Fogli, Slide, PDF, Markdown e HTML con agente integrato, più CLI e skill. Modifica veri docx, xlsx e pptx con CLI e skill per Claude e Cursor."
         },
         "intermediate": {
@@ -13024,12 +13024,12 @@
           "en": "Shows your coding assistants' tokens and costs, locally."
         },
         "intermediate": {
-          "it": "Installa gratis in locale e controlla spesa e modelli dopo una giornata di codice.",
-          "en": "Install free locally and check spend and models after a coding day."
+          "it": "Installa in locale e controlla spesa e modelli dopo una giornata di codice.",
+          "en": "Install locally and check spend and models after a coding day."
         },
         "expert": {
-          "it": "Strumento locale e gratuito che traccia consumo e costo di token su 37 strumenti e agenti (Claude Code, Cursor e altri). Traccia i costi per modello, progetto e task da CLI in locale e gratis.",
-          "en": "Runs on your machine at no charge and totals token consumption and spend over 37 tools and agents, including Claude Code and Cursor. It tracks spend by model, project and task from a free local CLI."
+          "it": "Strumento locale che traccia consumo e costo di token su 37 strumenti e agenti (Claude Code, Cursor e altri). Traccia i costi per modello, progetto e task da CLI in locale.",
+          "en": "Runs on your machine at no charge and totals token consumption and spend over 37 tools and agents, including Claude Code and Cursor. It tracks spend by model, project and task from a local CLI."
         }
       }
     },
@@ -14279,12 +14279,12 @@
           "it": "Oltre 3.400 icone curate per dashboard e agenti AI."
         },
         "expert": {
-          "en": "A stash of 3,400+ curated dashboard icons and logos, on a free CDN and with an MCP server for agents. New icons land via community contributions.",
+          "en": "A stash of 3,400+ curated dashboard icons and logos, on a CDN and with an MCP server for agents. New icons land via community contributions.",
           "it": "Oltre 3.400 icone e loghi curati per dashboard, su CDN gratuita e con server MCP per gli agenti. Nuove icone in arrivo via contributi della community."
         },
         "intermediate": {
-          "en": "Grab SVG, PNG and WEBP from the free CDN, or ask the agent for icons over the MCP server.",
-          "it": "Prendi SVG, PNG e WEBP dal CDN gratuito, oppure chiedi le icone all'agente via server MCP."
+          "en": "Grab SVG, PNG and WEBP from the CDN, or ask the agent for icons over the MCP server.",
+          "it": "Prendi SVG, PNG e WEBP dal CDN, oppure chiedi le icone all'agente via server MCP."
         }
       }
     },
@@ -14352,11 +14352,11 @@
       "text": {
         "beginner": {
           "en": "A top roundup of LLM resources: courses, books, models.",
-          "it": "La migliore raccolta di risorse LLM, in più lingue."
+          "it": "Un'ampia raccolta di risorse LLM, in più lingue."
         },
         "expert": {
           "en": "A hand-picked roundup of standout LLM resources, spanning multimodal and agents. It gathers books, courses and models including Llama and Mistral, with RAG and MCP sections.",
-          "it": "La sintesi delle migliori risorse sui modelli linguistici, tra multimodale e agenti. Raccoglie libri, corsi e modelli tra cui Llama e Mistral, con sezioni su RAG e MCP."
+          "it": "Una raccolta ragionata di risorse sui modelli linguistici, tra multimodale e agenti. Raccoglie libri, corsi e modelli tra cui Llama e Mistral, con sezioni su RAG e MCP."
         },
         "intermediate": {
           "en": "Study agents, RAG, MCP and training across books, courses and web UIs.",
@@ -14833,7 +14833,7 @@
         },
         "expert": {
           "it": "Sistema di skill per la gestione di progetto con agenti: usa GitHub Issues e git worktree per far procedere più lavori in parallelo. Funziona meglio su progetti già su GitHub.",
-          "en": "A skill system for agent-driven project management: it uses GitHub Issues and git worktrees to run several jobs in parallel. Vibe-coding teams get the most out of it."
+          "en": "A skill system for agent-driven project management: it uses GitHub Issues and git worktrees to run several jobs in parallel. Built for vibe-coding teams."
         }
       }
     },
@@ -15019,8 +15019,8 @@
           "it": "Un solo MCP remoto per Google Ads, Meta Ads, Analytics e Search Console, con login OAuth e scritture approvate. La prova dura 7 giorni senza chiavi API da configurare."
         },
         "intermediate": {
-          "en": "Log in with OAuth, no API keys: approval-gated writes and a 7-day free trial.",
-          "it": "Accedi con OAuth senza chiavi API: scritture approvate e 7 giorni di prova gratis."
+          "en": "Log in with OAuth, no API keys: approval-gated writes by a human.",
+          "it": "Accedi con OAuth senza chiavi API: scritture approvate da un umano."
         }
       }
     },
@@ -15418,7 +15418,7 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "The best of MCP in Chinese: guides, servers, clients.",
+          "en": "A roundup of MCP in Chinese: guides, servers, clients.",
           "it": "Il meglio di MCP in cinese: guide, server e client."
         },
         "expert": {
@@ -16531,16 +16531,16 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "A free coding agent in the terminal, on the best free model around.",
-          "it": "Un agente di codice gratis nel terminale, sul miglior modello free."
+          "en": "A coding agent in the terminal, on the free model of the day.",
+          "it": "Un agente di codice nel terminale, sul modello free del giorno."
         },
         "expert": {
-          "en": "Janus is the free coding agent in the terminal, running on the smartest free model of the day. It switches models itself when a better free one lands.",
-          "it": "Janus è l'agente di programmazione gratuito nel terminale, che gira sul modello free più intelligente del giorno. Cambia modello da solo quando ne esce uno migliore gratis."
+          "en": "Janus is a coding agent in the terminal, running on the free model of the day. It switches models itself when a new one lands.",
+          "it": "Janus è l'agente di programmazione nel terminale, che gira sul modello free del giorno. Cambia modello da solo quando ne esce uno nuovo."
         },
         "intermediate": {
-          "en": "Install Janus and code for free: it picks the smartest free model itself over OpenRouter.",
-          "it": "Installa Janus e programma gratis: sceglie da solo il modello free più intelligente via OpenRouter."
+          "en": "Install Janus and code in the terminal: it picks the free model itself over OpenRouter.",
+          "it": "Installa Janus e programma nel terminale: sceglie da solo il modello free via OpenRouter."
         }
       }
     },
@@ -16901,7 +16901,7 @@
           "en": "An ambitious architecture, suited to experimenters."
         },
         "expert": {
-          "it": "«Agent OS» con interfaccia MCP: l'agente procede per fasi con un'intervista iniziale e verifiche, e migliora da solo. I budget tengono sotto controllo costi e derive.",
+          "it": "«Agent OS» con interfaccia MCP: l'agente procede per fasi con un'intervista iniziale e verifiche, e evolve con un ciclo autonomo. I budget tengono sotto controllo costi e derive.",
           "en": "An agent OS with an MCP interface: the agent moves through stages with an upfront interview and checks, and improves by itself. Budgets keep costs and drift in check."
         }
       }
@@ -16973,7 +16973,7 @@
           "it": "Agenti production senza codice, con Harness Engineering."
         },
         "expert": {
-          "en": "Nexent is the no-code platform that builds production-grade AI agents by itself, with unified tools, skills and memory. Best suited to teams new to agent building.",
+          "en": "Nexent is the no-code platform that builds production-grade AI agents by itself, with unified tools, skills and memory. Suited to teams new to agent building.",
           "it": "Nexent è la piattaforma zero-code che genera agenti AI di livello produzione con strumenti, skill e memoria unificati. Non serve scrivere codice per generare i primi agenti."
         },
         "intermediate": {
@@ -17114,11 +17114,11 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "en": "Interactive AI Gantt charts with no code required, free forever.",
-          "it": "Diagrammi di Gantt interattivi con l'AI, senza scrivere codice: gratis per sempre."
+          "en": "Interactive AI Gantt charts with no code required.",
+          "it": "Diagrammi di Gantt interattivi con l'AI, senza scrivere codice."
         },
         "expert": {
-          "en": "Jantt builds interactive Gantt charts with AI and no code: a BYOK copilot with 10 providers plus Ollama, free cloud rooms, working-calendar CPM and 6 views, also over MCP. It imports and exports JSON for other tools.",
+          "en": "Jantt builds interactive Gantt charts with AI and no code: a BYOK copilot with 10 providers plus Ollama, cloud rooms, working-calendar CPM and 6 views, also over MCP. It imports and exports JSON for other tools.",
           "it": "Jantt crea Gantt interattivi con l'AI senza codice: copilota BYOK con 10 provider più Ollama, stanze cloud gratuite, CPM su calendario lavorativo e 6 viste, anche via MCP. Importa ed esporta in JSON per altri strumenti."
         },
         "intermediate": {
@@ -18336,7 +18336,7 @@
         },
         "expert": {
           "it": "Guida con impostazione, comandi, flussi di lavoro, agenti, skill e consigli da principiante a esperto. Gratis online, con trucchi anche per utenti esperti.",
-          "en": "A guide covering setup, commands, workflows, agents, skills and tips from beginner to advanced. Free online, with tricks for power users too."
+          "en": "A guide covering setup, commands, workflows, agents, skills and tips from beginner to advanced. Online, with tricks for power users too."
         }
       }
     },
@@ -19260,7 +19260,7 @@
         },
         "intermediate": {
           "it": "Usa il token del tuo servizio Grafana: meglio un accesso di sola lettura.",
-          "en": "It uses your Grafana service token: a read-only access is best."
+          "en": "It uses your Grafana service token: a read-only access is enough."
         },
         "expert": {
           "it": "Server MCP ufficiale di Grafana. Scegli tu a quale istanza può accedere.",
@@ -19479,16 +19479,16 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Usa Claude Code con un modello locale, gratis e senza rete.",
-          "en": "Use Claude Code with a local model, free and offline."
+          "it": "Usa Claude Code con un modello locale, tutto sul dispositivo.",
+          "en": "Use Claude Code with a local model, local and offline."
         },
         "intermediate": {
           "it": "La qualità dipende dal modello locale scelto.",
           "en": "Quality depends on the local model you pick."
         },
         "expert": {
-          "it": "Configurazione per far girare Claude Code con un modello locale (Qwen e altri), anche su Apple Silicon. Ideale quando finisci la quota Claude e vuoi continuare gratis.",
-          "en": "A setup for running Claude Code against a local model (Qwen and others), including on Apple Silicon. Ideal when Claude quota runs out and you want to carry on free."
+          "it": "Configurazione per far girare Claude Code con un modello locale (Qwen e altri), anche su Apple Silicon. Ideale quando finisci la quota Claude e vuoi continuare senza quota.",
+          "en": "A setup for running Claude Code against a local model (Qwen and others), including on Apple Silicon. Ideal when Claude quota runs out and you want to carry on without quota."
         }
       }
     },
@@ -20235,7 +20235,7 @@
       "compatible": [],
       "text": {
         "beginner": {
-          "it": "Fa lavorare gli agenti in cicli autonomi ripetuti, con un orchestratore migliorato.",
+          "it": "Fa lavorare gli agenti in cicli autonomi ripetuti, con un orchestratore rivisto.",
           "en": "Runs agents in repeated autonomous loops, with an improved orchestrator."
         },
         "intermediate": {
@@ -20243,7 +20243,7 @@
           "en": "Run short loops before leaving orchestration alone."
         },
         "expert": {
-          "it": "Implementazione migliorata della tecnica «Ralph Wiggum» per orchestrare agenti autonomi in cicli. Si configura una volta e poi gira da solo.",
+          "it": "Implementazione rivista della tecnica «Ralph Wiggum» per orchestrare agenti autonomi in cicli. Si configura una volta e poi gira da solo.",
           "en": "Long loops use tokens: set limits. It orchestrates autonomous agents in repeated loops with Claude and Codex."
         }
       }
@@ -21811,8 +21811,8 @@
       ],
       "text": {
         "beginner": {
-          "it": "Permette all'assistente di cercare voli e hotel migliori da prenotare.",
-          "en": "Lets the assistant search for the best flights and hotels to book."
+          "it": "Permette all'assistente di cercare voli e hotel convenienti da prenotare.",
+          "en": "Lets the assistant search for good-value flights and hotels to book."
         },
         "intermediate": {
           "it": "Collega LetsFG all'assistente e chiedi voli o hotel in chat: confronta ogni compagnia e i costi reali prima di prenotare per te.",
@@ -22948,15 +22948,15 @@
       ],
       "text": {
         "beginner": {
-          "it": "Skill per Claude Code che puntano a risultati migliori dell'agente.",
+          "it": "Skill per Claude Code dedicate alla qualità dei risultati dell'agente.",
           "en": "Claude Code skills aimed at better agent results."
         },
         "intermediate": {
-          "it": "Skill curate a mano per migliorare la qualità dei risultati degli agenti.",
+          "it": "Skill curate a mano per la qualità dei risultati degli agenti.",
           "en": "Hand-crafted skills to improve the quality of agent results."
         },
         "expert": {
-          "it": "Le skill curate migliorano i risultati degli agenti su OpenCode, Cursor e Gemini CLI, con alternativa a CodeRabbit.",
+          "it": "Le skill curate puntano sulla qualità dei risultati degli agenti su OpenCode, Cursor e Gemini CLI, con alternativa a CodeRabbit.",
           "en": "The curated skills lift agent results on OpenCode, Cursor and Gemini CLI, with a CodeRabbit alternative."
         }
       }
@@ -23323,8 +23323,8 @@
           "en": "Connect it to your MCP client and work both ways: from design to framework-aware code and from code back to the Figma canvas."
         },
         "expert": {
-          "it": "figwright è un server MCP gratuito per Figma che lavora in due direzioni: trasforma i design in codice consapevole del framework e riporta il codice sul canvas. Funziona con Claude Code, Cursor, Codex e qualsiasi client MCP: utile per tenere design e implementazione allineati. Pensato per chi passa tutto il giorno tra Figma e l'editor.",
-          "en": "figwright is a free Figma MCP server working in two directions: it turns designs into framework-aware code and brings code back onto the canvas. It runs from Claude Code, Cursor, Codex or any other MCP client: useful to keep design and implementation aligned. Built for those living between Figma and the editor."
+          "it": "figwright è un server MCP per Figma bidirezionale: trasforma i design in codice consapevole del framework e riporta il codice sul canvas. Funziona con Claude Code, Cursor, Codex e qualsiasi client MCP: utile per tenere design e implementazione allineati. Pensato per chi passa tutto il giorno tra Figma e l'editor.",
+          "en": "figwright is a two-way Figma MCP server: it turns designs into framework-aware code and brings code back onto the canvas. It runs from Claude Code, Cursor, Codex or any other MCP client: useful to keep design and implementation aligned. Built for those living between Figma and the editor."
         }
       }
     },

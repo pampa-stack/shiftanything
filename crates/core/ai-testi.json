@@ -1463,8 +1463,8 @@
           "en": "It includes many skills; orchestration multiplies token use."
         },
         "expert": {
-          "it": "Strumento per costruire reti di agenti da Claude Code, Codex e Pi: team persistenti con ruoli. Include molte skill; l'orchestrazione moltiplica l'uso di token.",
-          "en": "Lets you assemble teams of persistent agents, with defined roles, out of Claude Code, Codex and Pi. It includes many skills; orchestration multiplies token use."
+          "it": "Strumento per costruire reti di agenti da Claude Code, Codex e Pi: team persistenti con ruoli Le reti persistenti condividono contesto e lavoro tra Claude Code, Codex e Pi.",
+          "en": "Lets you assemble teams of persistent agents, with defined roles, out of Claude Code, Codex and Pi Persistent nets share context and work across Claude Code, Codex and Pi."
         }
       }
     },
@@ -1501,8 +1501,8 @@
           "en": "More a research project than a finished product."
         },
         "expert": {
-          "it": "Agente autonomo basato su modelli linguistici per compiti complessi, di OpenBMB. È più un progetto di ricerca che un prodotto finito.",
-          "en": "An autonomous language-model agent for complex tasks, from OpenBMB. More a research project than a finished product."
+          "it": "Agente autonomo basato su modelli linguistici per compiti complessi, di OpenBMB Punta a compiti complessi risolti in autonomia dai modelli linguistici.",
+          "en": "An autonomous language-model agent for complex tasks, from OpenBMB It aims at complex tasks solved autonomously by language models."
         }
       }
     },
@@ -1520,8 +1520,8 @@
           "en": "Skills for vulnerability research and audits: they guide the agent through security checks with a specialist firm's method."
         },
         "expert": {
-          "it": "Skill di sicurezza di Trail of Bits (ricerca vulnerabilita, rilevamento, flussi di audit) per assistenti di programmazione. Licenza CC-BY-SA-4.0: attribuzione e condivisione alle stesse condizioni se riusi i testi.",
-          "en": "Trail of Bits security skills (vulnerability research, detection, audit workflows) for coding assistants. Licence CC-BY-SA-4.0: attribution and share-alike if you reuse the texts."
+          "it": "Skill di sicurezza di Trail of Bits (ricerca vulnerabilita, rilevamento, flussi di audit) per assistenti di programmazione Coprono ricerca vulnerabilità, rilevamento e audit per chi programma con l'AI.",
+          "en": "Trail of Bits security skills (vulnerability research, detection, audit workflows) for coding assistants They span vuln research, detection and audits for those coding with AI."
         }
       },
       "name": "Trail of Bits skills"
@@ -1540,8 +1540,8 @@
           "en": "A skill system for agent-driven project management: it uses GitHub Issues and git worktrees to run several jobs in parallel, and it activates as a skill when the task calls for it."
         },
         "expert": {
-          "it": "Sistema di skill per la gestione di progetto con agenti: usa GitHub Issues e git worktree per far procedere più lavori in parallelo.",
-          "en": "A skill system for agent-driven project management: it uses GitHub Issues and git worktrees to run several jobs in parallel."
+          "it": "Sistema di skill per la gestione di progetto con agenti: usa GitHub Issues e git worktree per far procedere più lavori in parallelo Segue lavori paralleli con issue GitHub e worktree git da riga di comando.",
+          "en": "A skill system for agent-driven project management: it uses GitHub Issues and git worktrees to run several jobs in parallel It tracks parallel jobs through GitHub issues and git worktrees from the CLI."
         }
       }
     },
@@ -1578,8 +1578,8 @@
           "en": "It needs a Firecrawl API key; heavy use has a cost."
         },
         "expert": {
-          "it": "Server MCP ufficiale di Firecrawl: ricerca, estrazione (scraping) e interazione con pagine web per gli agenti. Richiede una chiave API Firecrawl; l'uso intensivo ha un costo.",
-          "en": "Firecrawl's official MCP server: search, scraping and interacting with web pages for agents. It needs a Firecrawl API key; heavy use has a cost."
+          "it": "Server MCP ufficiale di Firecrawl: ricerca, estrazione (scraping) e interazione con pagine web per gli agenti Cerca, estrae e mappa il web per gli agenti da qualsiasi client MCP.",
+          "en": "Firecrawl's official MCP server: search, scraping and interacting with web pages for agents It searches, scrapes and maps the web for agents from any MCP client."
         }
       }
     },
@@ -1597,8 +1597,8 @@
           "en": "Meant for games and open research: mind the privacy of pictures of people."
         },
         "expert": {
-          "it": "Skill per agenti che localizza una foto usando la geometria di OpenStreetMap, i profili del terreno e altri indizi. Pensata per giochi e ricerca aperta: attenzione alla privacy delle immagini di persone.",
-          "en": "An agent skill that locates a photo using OpenStreetMap geometry, terrain skylines and other clues. Meant for games and open research: mind the privacy of pictures of people."
+          "it": "Skill per agenti che localizza una foto usando la geometria di OpenStreetMap, i profili del terreno e altri indizi Mostra il ragionamento con geometria, satelliti e street view per ogni foto.",
+          "en": "An agent skill that locates a photo using OpenStreetMap geometry, terrain skylines and other clues It shows its work with geometry, satellites and street view per photo."
         }
       }
     },
@@ -1616,8 +1616,8 @@
           "en": "Since it uses your sessions it can act on accounts you are signed in to: close sensitive ones."
         },
         "expert": {
-          "it": "Server MCP con estensione per browser: le applicazioni AI controllano il browser locale. Poiché usa le tue sessioni, può agire su account in cui sei già entrato: chiudi quelli sensibili.",
-          "en": "An MCP server with a browser extension: AI applications control your local browser. Since it uses your sessions it can act on accounts you are signed in to: close sensitive ones."
+          "it": "Server MCP con estensione per browser: le applicazioni AI controllano il browser locale Le app AI guidano il browser locale via estensione e MCP.",
+          "en": "An MCP server with a browser extension: AI applications control your local browser AI apps drive the local browser over an extension and MCP."
         }
       },
       "name": "Browser MCP"
@@ -1636,8 +1636,8 @@
           "en": "It must be built into the application's code."
         },
         "expert": {
-          "it": "Libreria che difende le applicazioni AI da prompt injection, fughe di dati e comandi dannosi. Va integrata nel codice dell'applicazione.",
-          "en": "A library that defends AI applications against prompt injection, data leaks and harmful commands. It must be built into the application's code."
+          "it": "Libreria che difende le applicazioni AI da prompt injection, fughe di dati e comandi dannosi Si integra nelle app con guardrail contro injection e fughe di dati.",
+          "en": "A library that defends AI applications against prompt injection, data leaks and harmful commands It embeds in apps with guardrails against injections and data leaks."
         }
       }
     },
@@ -1674,8 +1674,8 @@
           "en": "As with any browser tool, the agent acts in pages with whatever you leave open."
         },
         "expert": {
-          "it": "Skill per Claude (basata su Playwright) che permette all'agente di usare un browser. Come per ogni strumento da browser, l'agente agisce nelle pagine con ciò che gli lasci aperto.",
-          "en": "A Claude skill (built on Playwright) that lets the agent use a browser. As with any browser tool, the agent acts in pages with whatever you leave open."
+          "it": "Skill per Claude (basata su Playwright) che permette all'agente di usare un browser Dà all'agente un browser vero via Playwright dentro Claude.",
+          "en": "A Claude skill (built on Playwright) that lets the agent use a browser It hands the agent a real browser over Playwright inside Claude."
         }
       }
     },
@@ -1693,8 +1693,8 @@
           "en": "The service behind it needs an account and a key."
         },
         "expert": {
-          "it": "Server MCP che cerca tra più di 10.000 componenti React e Tailwind e li genera nell'editor. Il servizio dietro richiede un account e una chiave.",
-          "en": "An MCP server that searches 10,000+ React and Tailwind components and generates them in your editor. The service behind it needs an account and a key."
+          "it": "Server MCP che cerca tra più di 10.000 componenti React e Tailwind e li genera nell'editor Trova oltre 10.000 componenti React e Tailwind e li mostra nell'editor.",
+          "en": "An MCP server that searches 10,000+ React and Tailwind components and generates them in your editor It finds 10,000+ React and Tailwind components and renders them in-editor."
         }
       },
       "name": "Magic MCP"
@@ -1713,8 +1713,8 @@
           "en": "Useful for picking a compatible program; always check features against the program's official documentation."
         },
         "expert": {
-          "it": "Elenco curato di client MCP della comunità. Utile per scegliere un programma compatibile; verifica sempre le funzioni sulla documentazione ufficiale del programma.",
-          "en": "A curated community list of MCP clients. Useful for picking a compatible program; always check features against the program's official documentation."
+          "it": "Elenco curato di client MCP della comunità Aiuta a scegliere il client giusto confrontando funzioni e programmi.",
+          "en": "A curated community list of MCP clients It helps pick the right client by comparing features and programs."
         }
       }
     },
@@ -1732,8 +1732,8 @@
           "en": "A skill that reviews a piece of writing and rewrites it to drop the patterns typical of AI prose; use it with the assistant you prefer, and it activates as a skill when the task calls for it."
         },
         "expert": {
-          "it": "Skill che verifica e riscrive i contenuti per eliminare i modelli tipici della scrittura AI; si usa con l'assistente che preferisci.",
-          "en": "A skill that reviews a piece of writing and rewrites it to drop the patterns typical of AI prose; use it with the assistant you prefer."
+          "it": "Skill che verifica e riscrive i contenuti per eliminare i modelli tipici della scrittura AI; si usa con l'assistente che preferisci Revisiona e riscrive i testi per l'assistente che preferisci usare.",
+          "en": "A skill that reviews a piece of writing and rewrites it to drop the patterns typical of AI prose; use it with the assistant you prefer It reviews and rewrites copy for whichever assistant you prefer."
         }
       }
     },
@@ -1751,8 +1751,8 @@
           "en": "An ambitious architecture, suited to experimenters."
         },
         "expert": {
-          "it": "«Agent OS» con interfaccia MCP: l'agente procede per fasi con un'intervista iniziale e verifiche, e migliora da solo. Un'architettura ambiziosa: adatta a chi vuole sperimentare.",
-          "en": "An agent OS with an MCP interface: the agent moves through stages with an upfront interview and checks, and improves by itself. An ambitious architecture, suited to experimenters."
+          "it": "«Agent OS» con interfaccia MCP: l'agente procede per fasi con un'intervista iniziale e verifiche, e migliora da solo Procede per fasi con interviste e budget su 14 runtime via MCP.",
+          "en": "An agent OS with an MCP interface: the agent moves through stages with an upfront interview and checks, and improves by itself It moves in stages with interviews and budgets across 14 MCP runtimes."
         }
       }
     },
@@ -1770,8 +1770,8 @@
           "en": "Always review the text before publishing it under your name."
         },
         "expert": {
-          "it": "Dodici skill per Claude Code e Codex pensate per scrivere contenuti LinkedIn. Rivedi sempre il testo prima di pubblicarlo a tuo nome.",
-          "en": "Twelve skills for Claude Code and Codex built for writing LinkedIn content. Always review the text before publishing it under your name."
+          "it": "Dodici skill per Claude Code e Codex pensate per scrivere contenuti LinkedIn Scrive post e commenti che si notano e analizza il feed.",
+          "en": "Twelve skills for Claude Code and Codex built for writing LinkedIn content It writes posts and comments that get noticed and reads your feed."
         }
       }
     },
@@ -1789,8 +1789,8 @@
           "en": "It uses your account's credentials: assign a token with minimal permissions."
         },
         "expert": {
-          "it": "Server MCP per gli strumenti Atlassian (Confluence e Jira). Usa le credenziali del tuo account: assegna un token con i permessi minimi.",
-          "en": "An MCP server for Atlassian tools (Confluence and Jira). It uses your account's credentials: assign a token with minimal permissions."
+          "it": "Server MCP per gli strumenti Atlassian (Confluence e Jira) Legge e scrive su Confluence e Jira dagli agenti via MCP.",
+          "en": "An MCP server for Atlassian tools (Confluence and Jira) It reads and writes Confluence and Jira from agents over MCP."
         }
       }
     },
@@ -3308,8 +3308,8 @@
           "it": "Un agente di codice gratis nel terminale, sul miglior modello free."
         },
         "expert": {
-          "en": "Janus is the free coding agent in the terminal, running on the smartest free model of the day. MIT is the licence declared for janus.",
-          "it": "Janus è l'agente di programmazione gratuito nel terminale, che gira sul modello free più intelligente del giorno. La licenza MIT è quella dichiarata per janus."
+          "en": "Janus is the free coding agent in the terminal, running on the smartest free model of the day It picks the best free model itself over OpenRouter each day.",
+          "it": "Janus è l'agente di programmazione gratuito nel terminale, che gira sul modello free più intelligente del giorno Sceglie da solo il modello free migliore via OpenRouter ogni giorno."
         },
         "intermediate": {
           "en": "Install Janus and code for free: it picks the smartest free model itself over OpenRouter.",
@@ -3327,8 +3327,8 @@
           "it": "Flussi di codice a zero config per Claude Code e Codex."
         },
         "expert": {
-          "en": "zcf is the code flow with zero configuration for Claude Code and Codex. Anyone reusing zcf will find the MIT licence declared in the repository.",
-          "it": "zcf è il flusso di codice a configurazione zero per Claude Code e Codex. Chi riusa zcf trova la licenza MIT dichiarata nel repository."
+          "en": "zcf is the code flow with zero configuration for Claude Code and Codex It starts Node and TypeScript flows with zero setup for both assistants.",
+          "it": "zcf è il flusso di codice a configurazione zero per Claude Code e Codex Avvia flussi Node e TypeScript senza configurazione per i due assistenti."
         },
         "intermediate": {
           "en": "Start TypeScript and Node workflows with zero setup: CCR and CLI included.",
@@ -3350,8 +3350,8 @@
           "en": "Use it as a CLI or desktop agent workspace with event sourcing: every action is recorded, useful for review and reproducibility."
         },
         "expert": {
-          "it": "Apache Maka (in incubazione) è un workspace per agenti ad alte prestazioni che tiene una registrazione completa di ogni azione, con event-sourcing. Il valore è la tracciabilità: si può rivedere e ricostruire ciò che l'agente ha fatto, utile per collaudo e responsabilità.",
-          "en": "Maka is an incubating Apache project: a fast agent workspace that logs every action through event sourcing. The point is traceability — you can replay and audit what the agent did, which helps testing and accountability."
+          "it": "Apache Maka (in incubazione) è un workspace per agenti ad alte prestazioni che tiene una registrazione completa di ogni azione, con event-sourcing Il valore è la tracciabilità: si può rivedere e ricostruire ciò che l'agente ha fatto, utile per collaudo e responsabilità Registra ogni azione con event-sourcing per revisione e audit.",
+          "en": "Maka is an incubating Apache project: a fast agent workspace that logs every action through event sourcing The point is traceability — you can replay and audit what the agent did, which helps testing and accountability It logs every action with event sourcing for review and audit."
         }
       }
     },
@@ -3365,8 +3365,8 @@
           "it": "Pagamenti API x402 in USDC su Base, controllati dal cliente."
         },
         "expert": {
-          "en": "The client giving buyers control of API payments in USDC on Base through x402. vapi-network adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "Il client per pagamenti API x402 in USDC su Base, controllato dal compratore. vapi-network adotta la licenza Apache-2.0, dichiarata su GitHub."
+          "en": "The client giving buyers control of API payments in USDC on Base through x402 It settles API payments in USDC on Base from CLI and MCP for agents.",
+          "it": "Il client per pagamenti API x402 in USDC su Base, controllato dal compratore Regola pagamenti API in USDC su Base da CLI e MCP per agenti."
         },
         "intermediate": {
           "en": "Pay APIs and agents in USDC from CLI or MCP: agentic payments on Base.",
@@ -5303,8 +5303,8 @@
           "it": "Browser API open per agenti: sandbox completa senza pensieri."
         },
         "expert": {
-          "en": "Steel Browser is the open-source browser API for agents and apps, with a full sandbox. For steel-browser, the declared licence is Apache-2.0.",
-          "it": "Steel Browser è la Browser API open source per agenti e app, con sandbox completa. Per steel-browser la licenza dichiarata è Apache-2.0."
+          "en": "Steel Browser is the open-source browser API for agents and apps, with a full sandbox It automates with Playwright and MCP and no infra to run.",
+          "it": "Steel Browser è la Browser API open source per agenti e app, con sandbox completa Automatizza con Playwright e MCP senza gestire infrastruttura."
         },
         "intermediate": {
           "en": "Automate the web with Playwright and MCP: headless, computer-use and infra included.",
@@ -5326,8 +5326,8 @@
           "en": "Install the extension and the MCP server, then ask the agent to read console and network: useful for debugging web pages."
         },
         "expert": {
-          "it": "browser-tools-mcp espone a un agente via MCP gli strumenti di sviluppo del browser: log della console, traffico di rete, screenshot ed elementi della pagina, tramite un'estensione Chrome. È pensato per il debug assistito: l'agente vede ciò che vede lo sviluppatore.",
-          "en": "browser-tools-mcp exposes browser devtools to an agent over MCP: console logs, network traffic, screenshots and page elements, through a Chrome extension. It is built for assisted debugging: the agent sees what the developer sees."
+          "it": "browser-tools-mcp espone a un agente via MCP gli strumenti di sviluppo del browser: log della console, traffico di rete, screenshot ed elementi della pagina, tramite un'estensione Chrome È pensato per il debug assistito: l'agente vede ciò che vede lo sviluppatore Pensato per Cursor e IDE compatibili che leggono log e rete.",
+          "en": "browser-tools-mcp exposes browser devtools to an agent over MCP: console logs, network traffic, screenshots and page elements, through a Chrome extension It is built for assisted debugging: the agent sees what the developer sees Meant for Cursor and MCP-friendly IDEs reading logs and traffic."
         }
       }
     },
@@ -5345,8 +5345,8 @@
           "en": "Pass a URL or a list and get clean text as CSV, JSON or Markdown: useful for building corpora, mind robots rules."
         },
         "expert": {
-          "it": "trafilatura è uno strumento Python e da riga di comando per crawling, scraping ed estrazione del testo principale dalle pagine, con esportazione in CSV, JSON, HTML, Markdown, TXT e XML. È pensato per corpus e text mining: la qualità dell'estratto è il suo punto forte.",
-          "en": "trafilatura is a Python and command-line tool for crawling, scraping and extracting the main text from pages, exporting to CSV, JSON, HTML, Markdown, TXT and XML. It is built for corpora and text mining: extract quality is its strong point."
+          "it": "trafilatura è uno strumento Python e da riga di comando per crawling, scraping ed estrazione del testo principale dalle pagine, con esportazione in CSV, JSON, HTML, Markdown, TXT e XML È pensato per corpus e text mining: la qualità dell'estratto è il suo punto forte Estrae testo pulito e metadati per corpora e NLP in Python.",
+          "en": "trafilatura is a Python and command-line tool for crawling, scraping and extracting the main text from pages, exporting to CSV, JSON, HTML, Markdown, TXT and XML It is built for corpora and text mining: extract quality is its strong point It pulls clean text and metadata for corpora and NLP in Python."
         }
       }
     },
@@ -5360,8 +5360,8 @@
           "it": "Trasforma pagine web in dati strutturati usando gli LLM."
         },
         "expert": {
-          "en": "llm-scraper turns webpages into structured data with language models and LangChain. llm-scraper ships under the declared MIT licence.",
-          "it": "llm-scraper converte pagine web in dati strutturati con i modelli linguistici e LangChain. llm-scraper è distribuito con licenza MIT dichiarata."
+          "en": "llm-scraper turns webpages into structured data with language models and LangChain It runs on Playwright and LangChain over GPT and OpenAI for clean data.",
+          "it": "llm-scraper converte pagine web in dati strutturati con i modelli linguistici e LangChain Gira con Playwright e LangChain su GPT e OpenAI per dati puliti."
         },
         "intermediate": {
           "en": "Point llm-scraper at the URL with Playwright or Puppeteer: it pulls clean fields even from tricky pages.",
@@ -5702,8 +5702,8 @@
           "it": "Diagrammi di Gantt interattivi con l'AI, senza scrivere codice: gratis per sempre."
         },
         "expert": {
-          "en": "Jantt builds interactive Gantt charts with AI and no code: a BYOK copilot with 10 providers plus Ollama, free cloud rooms, working-calendar CPM and 6 views, also over MCP. The repository declares the MIT licence for Jantt.",
-          "it": "Jantt crea Gantt interattivi con l'AI senza codice: copilota BYOK con 10 provider più Ollama, stanze cloud gratuite, CPM su calendario lavorativo e 6 viste, anche via MCP. Il repository dichiara per Jantt la licenza MIT."
+          "en": "Jantt builds interactive Gantt charts with AI and no code: a BYOK copilot with 10 providers plus Ollama, free cloud rooms, working-calendar CPM and 6 views, also over MCP It draws Gantts with a copilot, cloud rooms and six views.",
+          "it": "Jantt crea Gantt interattivi con l'AI senza codice: copilota BYOK con 10 provider più Ollama, stanze cloud gratuite, CPM su calendario lavorativo e 6 viste, anche via MCP Disegna Gantt con copilota, stanze cloud e sei viste diverse."
         },
         "intermediate": {
           "en": "Describe the project to the copilot (10 providers or local Ollama) and get cloud rooms, a working calendar and 6 views.",
@@ -6139,8 +6139,8 @@
           "it": "Il meglio di MCP in cinese: guide, server e client."
         },
         "expert": {
-          "en": "The Chinese roundup of MCP resources: guides, servers and clients. MIT is the licence declared for awesome-mcp-zh.",
-          "it": "La selezione cinese di risorse MCP: guide, server e client. La licenza MIT è quella dichiarata per awesome-mcp-zh."
+          "en": "The Chinese roundup of MCP resources: guides, servers and clients It explains MCP servers, clients and hosts in Chinese for Claude and DeepSeek.",
+          "it": "La selezione cinese di risorse MCP: guide, server e client Spiega server, client e host MCP in cinese per Claude e DeepSeek."
         },
         "intermediate": {
           "en": "Learn MCP in Chinese for Claude and DeepSeek: hosts, tools and servers explained.",
@@ -6158,8 +6158,8 @@
           "it": "Le skill di Matt Pocock in cinese semplificato, riviste a mano."
         },
         "expert": {
-          "en": "The Chinese localization of Matt Pocock's skills, human-reviewed and kept in sync. The repository declares the MIT licence for mattpocock-skills-zh-cn.",
-          "it": "La localizzazione cinese delle skill di Matt Pocock, rivista da umani e sincronizzata. Il repository dichiara per mattpocock-skills-zh-cn la licenza MIT."
+          "en": "The Chinese localization of Matt Pocock's skills, human-reviewed and kept in sync It tracks the English original with human review on each update.",
+          "it": "La localizzazione cinese delle skill di Matt Pocock, rivista da umani e sincronizzata Segue l'originale inglese con revisioni umane a ogni aggiornamento."
         },
         "intermediate": {
           "en": "Use the translated skills with Claude, Codex or DSH: every update reviewed and synced.",
@@ -6728,8 +6728,8 @@
           "it": "Fai parlare Cursor e Figma: leggi e modifica i design via MCP."
         },
         "expert": {
-          "en": "TalkToFigma is the MCP bridge between AI agents and Figma: it reads designs and edits them programmatically. Check the declared MIT licence of cursor-talk-to-figma-mcp before production use.",
-          "it": "TalkToFigma è l'integrazione MCP tra agenti AI e Figma: legge i design e li modifica programmaticamente. Controlla la licenza MIT dichiarata di cursor-talk-to-figma-mcp prima dell'uso in produzione."
+          "en": "TalkToFigma is the MCP bridge between AI agents and Figma: it reads designs and edits them programmatically It reads and edits Figma files from Cursor, Claude Code and Codex.",
+          "it": "TalkToFigma è l'integrazione MCP tra agenti AI e Figma: legge i design e li modifica programmaticamente Legge e modifica i file Figma da Cursor, Claude Code e Codex."
         },
         "intermediate": {
           "en": "Connect the MCP server to Cursor, Claude Code or Codex: the agent reads Figma files and edits them in code.",
@@ -6937,8 +6937,8 @@
           "it": "Red teaming full-stack per ecosistemi AI: agenti, skill e MCP."
         },
         "expert": {
-          "en": "Tencent's full-stack AI red-teaming platform for AI ecosystems. ai-infra-guard ships under the declared Apache-2.0 licence.",
-          "it": "La piattaforma di Tencent per il red teaming degli ecosistemi AI. ai-infra-guard è distribuito con licenza Apache-2.0 dichiarata."
+          "en": "Tencent's full-stack AI red-teaming platform for AI ecosystems It scans agents, skills, MCP and infra, scoring model jailbreaks too.",
+          "it": "La piattaforma di Tencent per il red teaming degli ecosistemi AI Scansiona agenti, skill, MCP e infrastrutture valutando anche i jailbreak."
         },
         "intermediate": {
           "en": "Scan agents, skills, MCP and infra: the skill also scores LLM jailbreaks.",
@@ -7222,8 +7222,8 @@
           "it": "Oltre 130 sotto-agenti specializzati per Codex."
         },
         "expert": {
-          "en": "The collection of 130+ specialized Codex subagents for development work. The declared licence of awesome-codex-subagents is MIT: read it before reusing the code.",
-          "it": "La raccolta di oltre 130 sotto-agenti specializzati per Codex. La licenza dichiarata di awesome-codex-subagents è MIT: leggila prima di riusarne il codice."
+          "en": "The collection of 130+ specialized Codex subagents for development work Each specialised subagent triggers for precise Codex use cases.",
+          "it": "La raccolta di oltre 130 sotto-agenti specializzati per Codex Ogni sotto-agente specializzato si attiva per casi d'uso precisi di Codex."
         },
         "intermediate": {
           "en": "Pick Codex subagents for the case at hand: skills and tools in one list.",
@@ -7507,8 +7507,8 @@
           "it": "ChatGPT pensa, Codex lavora: pianificazione e harness insieme."
         },
         "expert": {
-          "en": "ChatGPT plans while Codex executes inside its harness, over MCP. codex-with-chatgpt ships under the declared MIT licence.",
-          "it": "ChatGPT pianifica e Codex esegue nel suo harness, via MCP. codex-with-chatgpt è distribuito con licenza MIT dichiarata."
+          "en": "ChatGPT plans while Codex executes inside its harness, over MCP It uses OAuth to let ChatGPT plan while keeping the Codex harness.",
+          "it": "ChatGPT pianifica e Codex esegue nel suo harness, via MCP Usa OAuth per far pianificare ChatGPT tenendo l'harness Codex."
         },
         "intermediate": {
           "en": "Use ChatGPT as the planning brain over OAuth while the Codex harness works.",
@@ -7716,8 +7716,8 @@
           "it": "Configura Home Assistant parlando con Claude o ChatGPT."
         },
         "expert": {
-          "en": "ha-mcp sets up and automates Home Assistant through Claude, ChatGPT and other AI assistants. The declared licence of ha-mcp is MIT: read it before reusing the code.",
-          "it": "ha-mcp configura e automatizza Home Assistant con Claude, ChatGPT e altri assistenti AI. La licenza dichiarata di ha-mcp è MIT: leggila prima di riusarne il codice."
+          "en": "ha-mcp sets up and automates Home Assistant through Claude, ChatGPT and other AI assistants It also sets up over HACS for spoken home automations.",
+          "it": "ha-mcp configura e automatizza Home Assistant con Claude, ChatGPT e altri assistenti AI Si configura anche via HACS per automazioni domestiche parlate."
         },
         "intermediate": {
           "en": "Connect the MCP server and run the home with assistants: configuration and automations, HACS included.",
@@ -8210,8 +8210,8 @@
           "it": "Controllo totale dei dispositivi Android, anche in cluster."
         },
         "expert": {
-          "en": "Lamda is the full-stack Android device-control platform: remote desktop, automation, proxy and networking, with 160+ APIs for multi-device clusters. lamda ships under the declared MIT licence.",
-          "it": "Lamda è la piattaforma Android full-stack per il controllo dei dispositivi: desktop remoto, automazione, proxy e rete, con oltre 160 API per cluster multi-dispositivo. lamda è distribuito con licenza MIT dichiarata."
+          "en": "Lamda is the full-stack Android device-control platform: remote desktop, automation, proxy and networking, with 160+ APIs for multi-device clusters It drives Android fleets with WebRTC, Frida and 160+ APIs across adb and network.",
+          "it": "Lamda è la piattaforma Android full-stack per il controllo dei dispositivi: desktop remoto, automazione, proxy e rete, con oltre 160 API per cluster multi-dispositivo Controlla flotte Android con WebRTC, Frida e oltre 160 API tra adb e rete."
         },
         "intermediate": {
           "en": "Manage Android fleets remotely: WebRTC desktop, UI and OCR automation, built-in Frida and 160+ APIs.",
@@ -8229,8 +8229,8 @@
           "it": "Ads e Analytics in un solo MCP remoto: Google, Meta e GA4."
         },
         "expert": {
-          "en": "One hosted remote MCP for Google Ads, Meta Ads, Analytics and Search Console, with OAuth login and approval-gated writes. The declared licence of google-ads-meta-ads-mcp is MIT: read it before reusing the code.",
-          "it": "Un solo MCP remoto per Google Ads, Meta Ads, Analytics e Search Console, con login OAuth e scritture approvate. La licenza dichiarata di google-ads-meta-ads-mcp è MIT: leggila prima di riusarne il codice."
+          "en": "One hosted remote MCP for Google Ads, Meta Ads, Analytics and Search Console, with OAuth login and approval-gated writes It runs Google and Meta campaigns plus Analytics from Claude, ChatGPT and Cursor.",
+          "it": "Un solo MCP remoto per Google Ads, Meta Ads, Analytics e Search Console, con login OAuth e scritture approvate Gestisce campagne Google e Meta più Analytics da Claude, ChatGPT e Cursor."
         },
         "intermediate": {
           "en": "Log in with OAuth, no API keys: approval-gated writes and a 7-day free trial.",
@@ -8248,8 +8248,8 @@
           "it": "Osservabilità ML e LLM open source: oltre 100 metriche."
         },
         "expert": {
-          "en": "Evidently is an open-source framework for ML and LLM observability: evaluation, testing and monitoring with 100+ metrics and HTML reports. The evidently repository declares the Apache-2.0 licence.",
-          "it": "Evidently è il framework open source per osservare ML e LLM: valutazione, test e monitoraggio con oltre 100 metriche e report HTML. Sul repository di evidently risulta dichiarata la licenza Apache-2.0."
+          "en": "Evidently is an open-source framework for ML and LLM observability: evaluation, testing and monitoring with 100+ metrics and HTML reports It scores drift and quality on notebooks and pipelines with ready reports.",
+          "it": "Evidently è il framework open source per osservare ML e LLM: valutazione, test e monitoraggio con oltre 100 metriche e report HTML Valuta drift e qualità su notebook e pipeline con report pronti."
         },
         "intermediate": {
           "en": "Evaluate, test and monitor AI systems and data pipelines with Evidently: from tabular data to Gen AI.",
@@ -8685,8 +8685,8 @@
           "it": "La migliore raccolta di risorse LLM, in più lingue."
         },
         "expert": {
-          "en": "A hand-picked roundup of standout LLM resources, spanning multimodal and agents. Apache-2.0 is the licence declared for awesome-llm-resources.",
-          "it": "La sintesi delle migliori risorse sui modelli linguistici, tra multimodale e agenti. La licenza Apache-2.0 è quella dichiarata per awesome-llm-resources."
+          "en": "A hand-picked roundup of standout LLM resources, spanning multimodal and agents It gathers books, courses and models including Llama and Mistral, with RAG and MCP sections.",
+          "it": "La sintesi delle migliori risorse sui modelli linguistici, tra multimodale e agenti Raccoglie libri, corsi e modelli tra cui Llama e Mistral, con sezioni su RAG e MCP."
         },
         "intermediate": {
           "en": "Study agents, RAG, MCP and training across books, courses and web UIs.",
@@ -8704,8 +8704,8 @@
           "it": "Il primo world model open source per aziende: memoria per agenti."
         },
         "expert": {
-          "en": "Utopia is the open-source enterprise world model: persistent agent memory with a knowledge graph, RAG and a Rust core, self-hostable. The repository declares the Apache-2.0 licence for utopia.",
-          "it": "Utopia è il world model aziendale open source: memoria persistente per agenti con grafo di conoscenza, RAG e nucleo in Rust, auto-ospitabile. Il repository dichiara per utopia la licenza Apache-2.0."
+          "en": "Utopia is the open-source enterprise world model: persistent agent memory with a knowledge graph, RAG and a Rust core, self-hostable It stores on PostgreSQL with pgvector for agents with semantic search.",
+          "it": "Utopia è il world model aziendale open source: memoria persistente per agenti con grafo di conoscenza, RAG e nucleo in Rust, auto-ospitabile Memorizza su PostgreSQL con pgvector per agenti con ricerca semantica."
         },
         "intermediate": {
           "en": "Self-host Utopia on PostgreSQL with pgvector: a knowledge graph plus semantic search for your agents.",
@@ -8742,8 +8742,8 @@
           "it": "Deep research open sui tuoi dati privati, in Python."
         },
         "expert": {
-          "en": "deep-searcher is the open deep-research alternative for private data. The deep-searcher repository declares the Apache-2.0 licence.",
-          "it": "deep-searcher è l'alternativa open di deep research su dati privati. Sul repository di deep-searcher risulta dichiarata la licenza Apache-2.0."
+          "en": "deep-searcher is the open deep-research alternative for private data It reasons with DeepSeek and Milvus in Python over private vectors.",
+          "it": "deep-searcher è l'alternativa open di deep research su dati privati Ragiona con DeepSeek e Milvus in Python sui vettori privati."
         },
         "intermediate": {
           "en": "Reason and search with DeepSeek and Milvus over your vectors: private agentic RAG.",
@@ -8761,8 +8761,8 @@
           "it": "Trasforma il tuo PC in un server AI privato."
         },
         "expert": {
-          "en": "ODS makes any PC, Mac or Linux box serve as a private AI server, self-hosted. ods ships under the declared Apache-2.0 licence.",
-          "it": "ODS trasforma PC, Mac o Linux in un server AI privato e auto-ospitato. ods è distribuito con licenza Apache-2.0 dichiarata."
+          "en": "ODS makes any PC, Mac or Linux box serve as a private AI server, self-hosted It runs local LLMs, ComfyUI and n8n in Docker on NVIDIA or AMD.",
+          "it": "ODS trasforma PC, Mac o Linux in un server AI privato e auto-ospitato Esegue LLM locali, ComfyUI e n8n in Docker su NVIDIA o AMD."
         },
         "intermediate": {
           "en": "Install ODS with Docker: local LLMs, ComfyUI and n8n on NVIDIA or AMD GPUs.",
@@ -8780,8 +8780,8 @@
           "it": "Agenti di conoscenza auto-ospitati: RAG, grafi e multi-agente."
         },
         "expert": {
-          "en": "Yuxi is the self-hosted, multi-tenant knowledge-agent platform. The repository declares the MIT licence for yuxi.",
-          "it": "Yuxi è la piattaforma di agenti di conoscenza auto-ospitata e multi-tenant. Il repository dichiara per yuxi la licenza MIT."
+          "en": "Yuxi is the self-hosted, multi-tenant knowledge-agent platform It runs on Docker and Neo4j across RAG, graphs and multi-tenant sandboxes.",
+          "it": "Yuxi è la piattaforma di agenti di conoscenza auto-ospitata e multi-tenant Gira con Docker e Neo4j tra RAG, grafi e sandbox multi-tenant."
         },
         "intermediate": {
           "en": "Deploy with Docker and Neo4j: unified RAG, sandboxes and multi-tenant permissions.",
@@ -8799,8 +8799,8 @@
           "it": "I modelli linguistici spiegati a tutti, per passare i colloqui."
         },
         "expert": {
-          "en": "Large-model knowledge sharing within everybody's reach, meant for job interviews. The declared licence of llmforeverybody is Apache-2.0: read it before reusing the code.",
-          "it": "Condivisione di sapere sui grandi modelli alla portata di tutti, pensata per i colloqui di lavoro. La licenza dichiarata di llmforeverybody è Apache-2.0: leggila prima di riusarne il codice."
+          "en": "Large-model knowledge sharing within everybody's reach, meant for job interviews It gathers Q&A for interviews on LLMs, agents and RAG.",
+          "it": "Condivisione di sapere sui grandi modelli alla portata di tutti, pensata per i colloqui di lavoro Raccoglie domande e risposte per colloqui su LLM, agenti e RAG."
         },
         "intermediate": {
           "en": "Review LLM questions and answers before the spring and autumn interviews.",
@@ -8837,8 +8837,8 @@
           "it": "La piattaforma di ricerca AI: serving e raccomandazioni."
         },
         "expert": {
-          "en": "Vespa is the AI search platform for big data and recommendations. For vespa, the declared licence is Apache-2.0.",
-          "it": "Vespa è la piattaforma di ricerca AI per big data e raccomandazioni. Per vespa la licenza dichiarata è Apache-2.0."
+          "en": "Vespa is the AI search platform for big data and recommendations It serves search and recommendations over big data in Java.",
+          "it": "Vespa è la piattaforma di ricerca AI per big data e raccomandazioni Serve ricerche e raccomandazioni su big data in Java."
         },
         "intermediate": {
           "en": "Search big data with Vespa in Java: vectors, RAG and machine learning.",
@@ -8875,8 +8875,8 @@
           "it": "Strumenti MCP e CLI per agenti su progetti iOS e macOS."
         },
         "expert": {
-          "en": "Sentry's MCP server and CLI with tools for agents working on iOS and macOS projects, with Xcode. MIT is the licence declared for mobilebuildmcp.",
-          "it": "Server MCP e CLI di Sentry con strumenti per agenti al lavoro su progetti iOS e macOS, con Xcode. La licenza MIT è quella dichiarata per mobilebuildmcp."
+          "en": "Sentry's MCP server and CLI with tools for agents working on iOS and macOS projects, with Xcode It assists Xcode builds and diagnostics on iOS and macOS projects.",
+          "it": "Server MCP e CLI di Sentry con strumenti per agenti al lavoro su progetti iOS e macOS, con Xcode Assiste build Xcode e diagnostica su progetti iOS e macOS."
         },
         "intermediate": {
           "en": "Connect the server to agents building with Xcode: builds and diagnostics for Apple projects.",
@@ -8894,8 +8894,8 @@
           "it": "Ricerca codice per agenti: accurata e col 99% di token in meno."
         },
         "expert": {
-          "en": "Semble is the fast, accurate code search for agents, at 99% fewer tokens than grep. The repository declares the MIT licence for semble.",
-          "it": "Semble è la ricerca codice veloce e accurata per agenti, con il 99% di token in meno di grep. Il repository dichiara per semble la licenza MIT."
+          "en": "Semble is the fast, accurate code search for agents, at 99% fewer tokens than grep It queries code by meaning over MCP instead of reading whole files.",
+          "it": "Semble è la ricerca codice veloce e accurata per agenti, con il 99% di token in meno di grep Interroga il codice per significato via MCP invece di leggere file interi."
         },
         "intermediate": {
           "en": "Connect semble over MCP: embedding search instead of grep, saving nearly every token.",
@@ -8917,8 +8917,8 @@
           "en": "Run it as a GUI plugin or headless server (also Docker) and let the agent analyse binaries: useful for assisted static analysis."
         },
         "expert": {
-          "it": "ghidra-mcp espone oltre 200 strumenti di Ghidra a un agente via MCP per il reverse engineering: plugin GUI e server headless, caricamento lazy, operazioni batch e integrazione Ghidra Server. Il valore è l'analisi binaria assistita dall'AI, con deployment anche Docker.",
-          "en": "ghidra-mcp exposes 200+ Ghidra tools to an agent over MCP for reverse engineering: GUI plugin and headless server, lazy loading, batch operations and Ghidra Server integration. The value is AI-assisted binary analysis, with Docker deployment too."
+          "it": "ghidra-mcp espone oltre 200 strumenti di Ghidra a un agente via MCP per il reverse engineering: plugin GUI e server headless, caricamento lazy, operazioni batch e integrazione Ghidra Server Il valore è l'analisi binaria assistita dall'AI, con deployment anche Docker Espone oltre 200 strumenti via MCP con plugin e server headless.",
+          "en": "ghidra-mcp exposes 200+ Ghidra tools to an agent over MCP for reverse engineering: GUI plugin and headless server, lazy loading, batch operations and Ghidra Server integration The value is AI-assisted binary analysis, with Docker deployment too It exposes 200+ tools over MCP with plugins and a headless server."
         }
       }
     },
@@ -8932,8 +8932,8 @@
           "it": "Database a grafo OLTP in Rust, con vettori e full-text dentro."
         },
         "expert": {
-          "en": "HelixDB is a Rust-built OLTP graph database pairing native vector search with full-text search on object storage. helix-db adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "HelixDB è il database a grafo OLTP con ricerca vettoriale e full-text native, scritto in Rust su object storage. helix-db adotta la licenza Apache-2.0, dichiarata su GitHub."
+          "en": "HelixDB is a Rust-built OLTP graph database pairing native vector search with full-text search on object storage It queries graph, vectors and text from the CLI for RAG and agents.",
+          "it": "HelixDB è il database a grafo OLTP con ricerca vettoriale e full-text native, scritto in Rust su object storage Interroga grafo, vettori e testo da CLI per RAG e agenti."
         },
         "intermediate": {
           "en": "Query graph, vectors and text with HelixDB: built in Rust on object storage, with a CLI too.",
@@ -8951,8 +8951,8 @@
           "it": "Agenti production senza codice, con Harness Engineering."
         },
         "expert": {
-          "en": "Nexent is the no-code platform that builds production-grade AI agents by itself, with unified tools, skills and memory. The nexent repository declares the MIT licence.",
-          "it": "Nexent è la piattaforma zero-code che genera agenti AI di livello produzione con strumenti, skill e memoria unificati. Sul repository di nexent risulta dichiarata la licenza MIT."
+          "en": "Nexent is the no-code platform that builds production-grade AI agents by itself, with unified tools, skills and memory It spawns agents with unified tools, skills and memory, harness-engineering style.",
+          "it": "Nexent è la piattaforma zero-code che genera agenti AI di livello produzione con strumenti, skill e memoria unificati Genera agenti con tool, skill e memoria unificati secondo l'harness engineering."
         },
         "intermediate": {
           "en": "Generate agents with unified tools, skills and memory: constraints, feedback loops and control planes included.",

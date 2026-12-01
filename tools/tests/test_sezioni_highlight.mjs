@@ -176,13 +176,20 @@ for (const language of ['it', 'en']) {
         if (width === 900) {
           await page.run(click('[data-section-tab="app"]'));
           await sleep(600);
+          // Il riquadro della barra resta sotto il corpo anche quando i pulsanti sbordano (#240):
+          // si confronta il fondo dei pulsanti visibili con il fondo della barra.
           const app = await page.run(`(() => { const bar = document.querySelector('.app > .bar');
             const body = document.querySelector('.app > .body');
             const b = bar.getBoundingClientRect(); const d = body.getBoundingClientRect();
+            const buttons = [...bar.querySelectorAll('button')].filter(el => el.getClientRects().length > 0);
+            const buttonBottom = buttons.reduce((low, el) => Math.max(low, el.getBoundingClientRect().bottom), b.top);
             return {tracks: getComputedStyle(document.querySelector('.app')).gridTemplateRows.split(' ').length,
-              barBottom: Math.round(b.bottom), bodyTop: Math.round(d.top)}; })()`);
+              barBottom: Math.round(b.bottom), bodyTop: Math.round(d.top),
+              buttonBottom: Math.round(buttonBottom), buttons: buttons.length,
+              buttonsInside: buttons.length > 0 && buttonBottom <= b.bottom}; })()`);
           assert.equal(app.tracks, 5, `App a 900 px con avviso: 5 righe: ${app.tracks}`);
           assert.ok(app.bodyTop >= app.barBottom, `App a 900 px con avviso: corpo sotto la barra su due righe`);
+          assert.equal(app.buttonsInside, true, `App a 900 px con avviso: i pulsanti restano nella barra (fondo pulsanti ${app.buttonBottom}, fondo barra ${app.barBottom}, n ${app.buttons})`);
         }
       } finally {
         await page.close();

@@ -238,8 +238,25 @@ fn frase_normale(testo: &str) -> String {
 
 /// SPDX ids treated as data words by the skeleton detector, like `LICENZE_SPDX` in `tools/ai_catalogo.py`.
 const LICENZE_SPDX: [&str; 19] = [
-    "mit", "apache-2.0", "gpl-2.0", "gpl-3.0", "agpl-3.0", "lgpl-2.1", "lgpl-3.0", "bsd-3-clause", "bsd-2-clause",
-    "cc-by-sa-4.0", "cc-by-4.0", "cc0-1.0", "mpl-2.0", "epl-2.0", "epl-1.0", "unlicense", "isc", "zlib", "artistic-2.0",
+    "mit",
+    "apache-2.0",
+    "gpl-2.0",
+    "gpl-3.0",
+    "agpl-3.0",
+    "lgpl-2.1",
+    "lgpl-3.0",
+    "bsd-3-clause",
+    "bsd-2-clause",
+    "cc-by-sa-4.0",
+    "cc-by-4.0",
+    "cc0-1.0",
+    "mpl-2.0",
+    "epl-2.0",
+    "epl-1.0",
+    "unlicense",
+    "isc",
+    "zlib",
+    "artistic-2.0",
 ];
 const PAROLE_MINIME_OSSATURA: usize = 4;
 

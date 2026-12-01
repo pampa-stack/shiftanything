@@ -634,6 +634,12 @@ class Controlli(unittest.TestCase):
         with self.assertRaisesRegex(tool.Errore, "E_PUNTO"):
             self.controlla(ai)
 
+    def test_punto_mancante_casi_limite(self):
+        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs"]:
+            self.assertTrue(tool.punto_mancante(testo), testo)
+        for testo in ["Usa Python e Rust.", "usa Python e Rust", "Test 123 MCP ok", "C/C++ code", "end. It runs"]:
+            self.assertEqual(tool.punto_mancante(testo), "", testo)
+
     def test_testo_troncato_prima_della_coda_e_rifiutato(self):
         ai = valido()
         cattivi()["E_TRONCATO"](ai)

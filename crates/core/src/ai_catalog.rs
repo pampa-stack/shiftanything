@@ -578,32 +578,49 @@ const APERTURE: [&str; 237] = [
     "È",
 ];
 
-fn is_parola_char(c: char) -> bool {
-    c.is_alphanumeric() || c == '\'' || c == '-'
+fn minuscola_o_cifra(c: char) -> bool {
+    matches!(c, 'a'..='z' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù' | '0'..='9')
+}
+
+fn maiuscola(c: char) -> bool {
+    matches!(c, 'A'..='Z' | 'À' | 'È' | 'É' | 'Ì' | 'Ò' | 'Ù')
+}
+
+fn parola_char(c: char) -> bool {
+    minuscola_o_cifra(c) || maiuscola(c) || c == '\'' || c == '-'
+}
+
+fn parola_sguardia(c: char) -> bool {
+    minuscola_o_cifra(c) || maiuscola(c)
+}
+
+fn lettera(c: char) -> bool {
+    matches!(c, 'a'..='z' | 'à' | 'è' | 'é' | 'ì' | 'ò' | 'ù' | 'A'..='Z' | 'À' | 'È' | 'É' | 'Ì' | 'Ò' | 'Ù')
 }
 
 /// The first «lowercase word + sentence opener» pair without a period between, if any.
-/// Mirrors `punto_mancante` in `tools/ai_catalogo.py`.
+/// Same classes as `PUNTO` in `tools/ai_catalogo.py`: lowercase/digit start, word chars,
+/// uppercase start, same acronym rule.
 fn punto_mancante(testo: &str) -> Option<String> {
     let cars: Vec<char> = testo.chars().collect();
     let mut i = 0;
     while i < cars.len() {
-        if cars[i] == ' ' && i + 1 < cars.len() && cars[i + 1].is_uppercase() {
+        if cars[i] == ' ' && i + 1 < cars.len() && maiuscola(cars[i + 1]) {
             let mut inizio = i;
-            while inizio > 0 && is_parola_char(cars[inizio - 1]) {
+            while inizio > 0 && parola_char(cars[inizio - 1]) {
                 inizio -= 1;
             }
-            let dopo_parola = inizio == 0 || !cars[inizio - 1].is_alphanumeric();
+            let dopo_parola = inizio == 0 || !parola_sguardia(cars[inizio - 1]);
             let sinistra: String = cars[inizio..i].iter().collect();
             let mut fine = i + 1;
-            while fine < cars.len() && cars[fine].is_alphanumeric() {
+            while fine < cars.len() && lettera(cars[fine]) {
                 fine += 1;
             }
             let destra: String = cars[i + 1..fine].iter().collect();
             let alfabetiche: Vec<char> = destra.chars().filter(|c| c.is_alphabetic()).collect();
             let acronimo = destra.chars().count() > 1 && !alfabetiche.is_empty() && alfabetiche.iter().all(|c| c.is_uppercase());
             if let Some(primo) = sinistra.chars().next()
-                && (primo.is_lowercase() || primo.is_ascii_digit())
+                && minuscola_o_cifra(primo)
                 && dopo_parola
                 && !acronimo
                 && APERTURE.contains(&destra.as_str())
@@ -934,6 +951,16 @@ mod tests {
         let mut value = valido_value();
         value["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno.".into();
         assert!(check_value(&value).unwrap_err().starts_with("E_PUNTO:"));
+    }
+
+    #[test]
+    fn punto_mancante_matches_python_edge_cases() {
+        for testo in ["Collega l'assistente It runs.", "v2.0 It runs", "città È bella", "dall'AI It runs"] {
+            assert!(punto_mancante(testo).is_some(), "{testo}");
+        }
+        for testo in ["Usa Python e Rust.", "usa Python e Rust", "Test 123 MCP ok", "C/C++ code", "end. It runs"] {
+            assert!(punto_mancante(testo).is_none(), "{testo}");
+        }
     }
 
     #[test]

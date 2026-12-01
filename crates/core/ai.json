@@ -17825,8 +17825,8 @@
           "en": "Use pstack with Claude, Codex or pi to give the agent a rigorous working method: review results against the principles."
         },
         "expert": {
-          "it": "pstack raccoglie skill e principi per un'ingegneria assistita dall'AI rigorosa, usabili con Claude, Codex e pi. Il valore è il metodo: invece di lasciare l'agente libero, gli si danno regole di verifica e qualità per un lavoro affidabile. Si usa con Claude, Codex e pi per verifiche e qualità nel codice.",
-          "en": "pstack collects skills and principles for disciplined engineering with AI, usable from Claude, Codex and pi. The value is method: instead of leaving the agent free, it gets verification and quality rules for reliable work. It runs with Claude, Codex and pi for checks and quality in code."
+          "it": "pstack raccoglie skill e principi per un'ingegneria assistita dall'AI rigorosa, usabili con Claude, Codex e pi. Il valore è il metodo: invece di lasciare l'agente libero, gli si danno regole di verifica e qualità per un lavoro affidabile. Basta collegarlo all'agente per iniziare a usarlo.",
+          "en": "pstack collects skills and principles for disciplined engineering with AI, usable from Claude, Codex and pi. The value is method: instead of leaving the agent free, it gets verification and quality rules for reliable work. Just attach it to the agent to start using it."
         }
       }
     },
@@ -17973,8 +17973,8 @@
           "en": "The service behind it may require an Exa API key."
         },
         "expert": {
-          "it": "Server MCP ufficiale di Exa per ricerca web e scansione, con ricerca di codice. Cerca sul web e scansiona con ricerca di codice per gli agenti.",
-          "en": "Exa's official MCP server for web search and crawling, including code search. It searches the web and crawls with code search for agents."
+          "it": "Server MCP ufficiale di Exa per ricerca web e scansione, con ricerca di codice. Basta la chiave Exa per partire senza altre dipendenze.",
+          "en": "Exa's official MCP server for web search and crawling, including code search. It needs an Exa key to start."
         }
       }
     },
@@ -18111,8 +18111,8 @@
           "en": "Many SKILL.md folders: enable only what you use."
         },
         "expert": {
-          "it": "Pacchetto di skill con riferimento a molti agenti (Claude Code, Codex, Copilot, Gemini, Kimi e altri). Raccoglie versioni per ogni agente, da Claude a Gemini e Kimi.",
-          "en": "A skill pack that names many agents (Claude Code, Codex, Copilot, Gemini, Kimi and more). It collects per-agent versions, from Claude to Gemini and Kimi."
+          "it": "Pacchetto di skill con riferimento a molti agenti (Claude Code, Codex, Copilot, Gemini, Kimi e altri). Ogni agente ha la sua versione con esempi mirati.",
+          "en": "A skill pack that names many agents (Claude Code, Codex, Copilot, Gemini, Kimi and more). Each agent gets its own version with targeted examples."
         }
       }
     },
@@ -18145,8 +18145,8 @@
           "it": "Motore OSINT con l'AI: trova oltre 7.700 identità social sul web."
         },
         "expert": {
-          "en": "Aliens_eye discovers and maps 7,700+ social identities with machine-learning techniques, from the CLI and through an MCP server. It maps accounts and enumerations from Python and Termux with an MCP server.",
-          "it": "Aliens_eye scopre e mappa oltre 7.700 identità social con tecniche di apprendimento automatico, da riga di comando e con server MCP. Mappa account ed enumerazioni da Python e Termux con server MCP."
+          "en": "Aliens_eye discovers and maps 7,700+ social identities with machine-learning techniques, from the CLI and through an MCP server. Use it only for legitimate, authorised investigations.",
+          "it": "Aliens_eye scopre e mappa oltre 7.700 identità social con tecniche di apprendimento automatico, da riga di comando e con server MCP. Da usare solo per indagini legittime e autorizzate."
         },
         "intermediate": {
           "en": "Run it from the CLI (even on Termux) with a username: it maps linked accounts and their ties.",
@@ -18335,8 +18335,8 @@
           "en": "It is reading material: read commands before running them."
         },
         "expert": {
-          "it": "Guida con impostazione, comandi, flussi di lavoro, agenti, skill e consigli da principiante a esperto. Copre setup, comandi e skill dal principiante all'esperto.",
-          "en": "A guide covering setup, commands, workflows, agents, skills and tips from beginner to advanced. It spans setup, commands and skills from beginner to expert."
+          "it": "Guida con impostazione, comandi, flussi di lavoro, agenti, skill e consigli da principiante a esperto. Gratis online, con trucchi anche per utenti esperti.",
+          "en": "A guide covering setup, commands, workflows, agents, skills and tips from beginner to advanced. Free online, with tricks for power users too."
         }
       }
     },
@@ -18559,8 +18559,8 @@
           "en": "It requires the Studio edition of the program."
         },
         "expert": {
-          "it": "Integrazione MCP per DaVinci Resolve Studio. Controlla montaggi e correzioni in DaVinci Resolve Studio da agenti.",
-          "en": "An MCP integration for DaVinci Resolve Studio. It drives edits and grades in DaVinci Resolve Studio from agents."
+          "it": "Integrazione MCP per DaVinci Resolve Studio. Comanda timeline ed effetti senza toccare il mouse.",
+          "en": "An MCP integration for DaVinci Resolve Studio. Drive timelines and effects with no mouse involved."
         }
       }
     },
@@ -18633,8 +18633,8 @@
           "en": "They use a token from your account: grant only the permissions needed."
         },
         "expert": {
-          "it": "Server MCP di Cloudflare, uno per prodotto. Gestisce un server per prodotto Cloudflare dagli assistenti.",
-          "en": "Cloudflare MCP servers, one per product. It runs one server per Cloudflare product from assistants."
+          "it": "Server MCP di Cloudflare, uno per prodotto. Serve un account Cloudflare per collegarsi.",
+          "en": "Cloudflare MCP servers, one per product. It needs a Cloudflare account to attach."
         }
       }
     },
@@ -18671,8 +18671,8 @@
           "en": "A remote server receives your data: check who runs it before connecting."
         },
         "expert": {
-          "it": "Elenco curato di server MCP remoti. Elenca server remoti da confrontare prima di collegarli.",
-          "en": "A curated list of remote MCP servers. It lists remote servers to compare before connecting."
+          "it": "Elenco curato di server MCP remoti. Si sfoglia per trovare server già pronti all'uso.",
+          "en": "A curated list of remote MCP servers. Browse it to find servers ready to plug in."
         }
       }
     },
@@ -18745,8 +18745,8 @@
           "en": "Combines an MCP server and a command-line tool: your local code is indexed into a graph database so assistants get context about the code."
         },
         "expert": {
-          "it": "Server MCP più strumento a riga di comando che indicizza il codice locale in un database a grafo per dare contesto agli assistenti. Indicizza il codice locale in un grafo interrogabile via MCP e CLI.",
-          "en": "Combines an MCP server and a command-line tool: your local code is indexed into a graph database so assistants get context about it. It indexes local code into a queryable graph over MCP and CLI."
+          "it": "Server MCP più strumento a riga di comando che indicizza il codice locale in un database a grafo per dare contesto agli assistenti. Si interroga in linguaggio naturale o via API.",
+          "en": "Combines an MCP server and a command-line tool: your local code is indexed into a graph database so assistants get context about it. Query it in plain words or over APIs."
         }
       }
     },
@@ -18819,8 +18819,8 @@
           "en": "Connect the MCP server and ask for a chart by name: it answers with 25+ AntV types."
         },
         "expert": {
-          "it": "Server MCP e skill di visualizzazione con più di 25 tipi di grafico basati su AntV, per la generazione di grafici. Genera oltre 25 grafici AntV per analisi dati via MCP e skill.",
-          "en": "A visualisation MCP server and skills with 25+ chart types built on AntV, for chart generation. It renders 25+ AntV charts for data analysis over MCP and skills."
+          "it": "Server MCP e skill di visualizzazione con più di 25 tipi di grafico basati su AntV, per la generazione di grafici. Chi lo usa deve solo chiedere: al resto pensa il server.",
+          "en": "A visualisation MCP server and skills with 25+ chart types built on AntV, for chart generation. It runs on desktop with WSL support and central provider management."
         }
       }
     },
@@ -19039,8 +19039,8 @@
           "en": "Add it to your agent and use it when working on SwiftUI interfaces: it encodes proven conventions and patterns."
         },
         "expert": {
-          "it": "SwiftUI-Agent-Skill di Antoine van der Lee è una skill per agenti di codice che raccoglie buone pratiche SwiftUI: struttura delle viste, stato e convenzioni. Il valore è codice SwiftUI più coerente, generato seguendo regole esperte invece di tentativi. Copre viste, stato e convenzioni con esempi da applicare subito.",
-          "en": "Antoine van der Lee's SwiftUI-Agent-Skill is a skill for coding agents that gathers SwiftUI best practices: view structure, state and conventions. The value is more consistent SwiftUI code, generated following expert rules instead of guesswork. It spans views, state and conventions with examples to apply now."
+          "it": "SwiftUI-Agent-Skill di Antoine van der Lee è una skill per agenti di codice che raccoglie buone pratiche SwiftUI: struttura delle viste, stato e convenzioni. Il valore è codice SwiftUI più coerente, generato seguendo regole esperte invece di tentativi. Si attiva da sola quando disegni interfacce.",
+          "en": "Antoine van der Lee's SwiftUI-Agent-Skill is a skill for coding agents that gathers SwiftUI best practices: view structure, state and conventions. The value is more consistent SwiftUI code, generated following expert rules instead of guesswork. It kicks in on its own while you design interfaces."
         }
       }
     },
@@ -19151,8 +19151,8 @@
           "en": "Browse the catalog and connect the server for the service you use."
         },
         "expert": {
-          "it": "Catalogo delle implementazioni MCP ufficiali di Microsoft per scenari di sviluppo con AI. Cataloga server ufficiali per dati e strumenti nello sviluppo AI.",
-          "en": "A catalog of Microsoft's official MCP server implementations for AI-powered development. It catalogs official servers for data and tools in AI development."
+          "it": "Catalogo delle implementazioni MCP ufficiali di Microsoft per scenari di sviluppo con AI. Si sfoglia per servizio prima di collegare i dati aziendali.",
+          "en": "A catalog of Microsoft's official MCP server implementations for AI-powered development. Browse by service before wiring company data."
         }
       }
     },
@@ -19263,8 +19263,8 @@
           "en": "It uses your Grafana service token: a read-only access is best."
         },
         "expert": {
-          "it": "Server MCP ufficiale di Grafana. Interroga dashboard e metriche Grafana dagli agenti via MCP.",
-          "en": "Grafana's official MCP server. It queries Grafana dashboards and metrics from agents over MCP."
+          "it": "Server MCP ufficiale di Grafana. Scegli tu a quale istanza può accedere.",
+          "en": "Grafana's official MCP server. You pick which instance it may touch."
         }
       }
     },
@@ -19411,8 +19411,8 @@
           "en": "It needs Google authorisation: weigh the permissions you grant, especially for mail and files."
         },
         "expert": {
-          "it": "Server MCP che copre i principali servizi Google Workspace: posta, calendario, documenti, fogli, presentazioni, chat, moduli, attività e Drive. Comanda posta, calendario e Drive con OAuth e permessi minimi.",
-          "en": "An MCP server covering the main Google Workspace services: mail, calendar, docs, sheets, slides, chat, forms, tasks and Drive. It drives mail, calendar and Drive with OAuth and minimal scopes."
+          "it": "Server MCP che copre i principali servizi Google Workspace: posta, calendario, documenti, fogli, presentazioni, chat, moduli, attività e Drive. Basta un account Google con i permessi giusti.",
+          "en": "An MCP server covering the main Google Workspace services: mail, calendar, docs, sheets, slides, chat, forms, tasks and Drive. A Google account with the right grants is enough."
         }
       }
     },
@@ -19487,8 +19487,8 @@
           "en": "Quality depends on the local model you pick."
         },
         "expert": {
-          "it": "Configurazione per far girare Claude Code con un modello locale (Qwen e altri), anche su Apple Silicon. Gira con Qwen e Gemma locali anche su Apple Silicon con MLX.",
-          "en": "A setup for running Claude Code against a local model (Qwen and others), including on Apple Silicon. It runs on local Qwen and Gemma even on Apple Silicon with MLX."
+          "it": "Configurazione per far girare Claude Code con un modello locale (Qwen e altri), anche su Apple Silicon. Ideale quando finisci la quota Claude e vuoi continuare gratis.",
+          "en": "A setup for running Claude Code against a local model (Qwen and others), including on Apple Silicon. Ideal when Claude quota runs out and you want to carry on free."
         }
       }
     },
@@ -19561,8 +19561,8 @@
           "en": "Prefer read-only mode on important data."
         },
         "expert": {
-          "it": "Server MCP con accesso configurabile in lettura e scrittura a PostgreSQL e analisi delle prestazioni. Legge e scrive su PostgreSQL con analisi delle prestazioni per agenti.",
-          "en": "An MCP server with configurable read and write access to PostgreSQL and performance analysis. It reads and writes PostgreSQL with performance analysis for agents."
+          "it": "Server MCP con accesso configurabile in lettura e scrittura a PostgreSQL e analisi delle prestazioni. Gli accessi si limitano in configurazione per sicurezza.",
+          "en": "An MCP server with configurable read and write access to PostgreSQL and performance analysis. Access narrows in config for safety."
         }
       }
     },
@@ -19635,8 +19635,8 @@
           "en": "Connect the MCP server to Ableton and ask it to create tracks or arrange clips: try an empty project before touching real sessions."
         },
         "expert": {
-          "it": "ableton-mcp espone Ableton Live a qualsiasi LLM via MCP: creazione di tracce, arrangiamento di clip e composizione. È un ponte tra assistente e DAW: utile per bozze musicali e automazioni, con la cautela di lavorare su copie perché l'agente modifica la sessione. Crea tracce e arrangia clip in Ableton Live da qualsiasi LLM.",
-          "en": "ableton-mcp exposes Ableton Live to any LLM over MCP: track creation, clip arrangement and composition. It is a bridge between assistant and DAW: useful for musical sketches and automation, with the caution of working on copies since the agent edits the session. It makes tracks and arranges clips in Ableton Live from any LLM."
+          "it": "ableton-mcp espone Ableton Live a qualsiasi LLM via MCP: creazione di tracce, arrangiamento di clip e composizione. È un ponte tra assistente e DAW: utile per bozze musicali e automazioni, con la cautela di lavorare su copie perché l'agente modifica la sessione. Funziona con Claude e gli altri LLM senza configurazioni strane.",
+          "en": "ableton-mcp exposes Ableton Live to any LLM over MCP: track creation, clip arrangement and composition. It is a bridge between assistant and DAW: useful for musical sketches and automation, with the caution of working on copies since the agent edits the session. It works with Claude and other LLMs with no odd setup."
         }
       }
     },
@@ -19844,8 +19844,8 @@
           "it": "Automazione Playwright generica per gli agenti di codice."
         },
         "expert": {
-          "en": "The Playwright automation skill for coding agents: generic web tests and flows. It automates generic web tests and flows for coding agents.",
-          "it": "La skill di automazione Playwright per gli agenti di programmazione: test e flussi web generici. Automatizza test e flussi web generici per agenti di programmazione."
+          "en": "The Playwright automation skill for coding agents: generic web tests and flows. It triggers by name when web browsing is needed.",
+          "it": "La skill di automazione Playwright per gli agenti di programmazione: test e flussi web generici. Si attiva per nome quando serve navigare il web."
         },
         "intermediate": {
           "en": "Enable the skill and let the agent browse: e2e tests and web automations with no scripts to write.",
@@ -19922,8 +19922,8 @@
           "en": "Connect the MCP server and search by author, title or topic while staying local."
         },
         "expert": {
-          "it": "Server MCP locale per il lavoro sulla letteratura: lettura per sezioni dei sorgenti LaTeX originali, BibTeX da arXiv e altro. Legge sorgenti LaTeX e BibTeX da arXiv restando in locale.",
-          "en": "A local MCP server for literature work: section reads of the original LaTeX sources, BibTeX from arXiv and more. It reads LaTeX sources and BibTeX from arXiv while staying local."
+          "it": "Server MCP locale per il lavoro sulla letteratura: lettura per sezioni dei sorgenti LaTeX originali, BibTeX da arXiv e altro. Tiene i paper su disco senza caricarli in cloud.",
+          "en": "A local MCP server for literature work: section reads of the original LaTeX sources, BibTeX from arXiv and more. It keeps papers on disk instead of uploading them."
         }
       }
     },
@@ -20029,8 +20029,8 @@
           "en": "Create a project and version a first prompt with monitoring."
         },
         "expert": {
-          "it": "Piattaforma LLMOps open source pensata per sviluppatori: progettazione dei prompt, versioni, pubblicazione e monitoraggio. Disegna prompt con versioni e monitoraggio per sviluppatori Node.",
-          "en": "An open-source LLMOps platform for developers: prompt design, versioning, publishing and monitoring. It shapes prompts with versions and monitoring for Node developers."
+          "it": "Piattaforma LLMOps open source pensata per sviluppatori: progettazione dei prompt, versioni, pubblicazione e monitoraggio. Funziona con OpenAI e altri provider da Node.js.",
+          "en": "An open-source LLMOps platform for developers: prompt design, versioning, publishing and monitoring. It runs on OpenAI and other providers from Node.js."
         }
       }
     },
@@ -20205,8 +20205,8 @@
           "en": "Enable skills by discipline (SEO, social, email, advertising) and use the built-in quality gates: useful for campaigns, not code."
         },
         "expert": {
-          "it": "aaron-marketing-skills raccoglie 120 skill di marketing in sette discipline e otto bot, con otto controlli di qualità (TALE, CORE-EEAT, CITE e altri). Si usa come plugin o skill portabili: il valore è un metodo editoriale ripetibile per contenuti e campagne. Copre sette discipline con bot e controlli di qualità integrati.",
-          "en": "aaron-marketing-skills gathers 120 marketing skills across seven disciplines and eight bots, with eight quality gates (TALE, CORE-EEAT, CITE and others). Use it as a plugin or portable skills: the value is a repeatable editorial method for content and campaigns. It spans seven disciplines with bots and built-in quality gates."
+          "it": "aaron-marketing-skills raccoglie 120 skill di marketing in sette discipline e otto bot, con otto controlli di qualità (TALE, CORE-EEAT, CITE e altri). Si usa come plugin o skill portabili: il valore è un metodo editoriale ripetibile per contenuti e campagne. Pensato per indie e team di crescita, non per grandi agenzie.",
+          "en": "aaron-marketing-skills gathers 120 marketing skills across seven disciplines and eight bots, with eight quality gates (TALE, CORE-EEAT, CITE and others). Use it as a plugin or portable skills: the value is a repeatable editorial method for content and campaigns. Meant for indies and growth teams, not big agencies."
         }
       }
     },
@@ -20243,7 +20243,7 @@
           "en": "Run short loops before leaving orchestration alone."
         },
         "expert": {
-          "it": "Implementazione migliorata della tecnica «Ralph Wiggum» per orchestrare agenti autonomi in cicli. Orchestra agenti autonomi in cicli ripetuti con Claude e Codex.",
+          "it": "Implementazione migliorata della tecnica «Ralph Wiggum» per orchestrare agenti autonomi in cicli. Si configura una volta e poi gira da solo.",
           "en": "Long loops use tokens: set limits. It orchestrates autonomous agents in repeated loops with Claude and Codex."
         }
       }
@@ -20277,8 +20277,8 @@
           "it": "I documenti coreani per l'AI: HWP, PDF e scansioni diventano Markdown."
         },
         "expert": {
-          "en": "Kordoc lets AI read and write Korean official documents: from HWP, HWPX, PDF, Office and scanned images to Markdown, and from Markdown back to HWPX acts, with form filling, old-new comparison and preserved layout, via library, CLI and MCP server. It converts HWP, PDFs and scans to Markdown and back over CLI and MCP.",
-          "it": "Kordoc fa leggere e scrivere all'AI i documenti pubblici coreani: da HWP, HWPX, PDF, Office e immagini scansionate a Markdown, e da Markdown di nuovo ad atti HWPX, con compilazione moduli, confronto vecchio-nuovo e formato preservato, via libreria, CLI e server MCP. Converte HWP, PDF e scansioni in Markdown e viceversa con CLI e MCP."
+          "en": "Kordoc lets AI read and write Korean official documents: from HWP, HWPX, PDF, Office and scanned images to Markdown, and from Markdown back to HWPX acts, with form filling, old-new comparison and preserved layout, via library, CLI and MCP server. The command line alone converts both ways.",
+          "it": "Kordoc fa leggere e scrivere all'AI i documenti pubblici coreani: da HWP, HWPX, PDF, Office e immagini scansionate a Markdown, e da Markdown di nuovo ad atti HWPX, con compilazione moduli, confronto vecchio-nuovo e formato preservato, via libreria, CLI e server MCP. Basta la riga di comando per convertire in entrambe le direzioni."
         },
         "intermediate": {
           "en": "Convert HWP, HWPX, PDF, Office or scans to Markdown, and rebuild Markdown into HWPX official documents with forms kept.",
@@ -20355,8 +20355,8 @@
           "en": "Try it on a test ontology: plan, apply and rollback with a report."
         },
         "expert": {
-          "it": "Strumento MCP per modificare ontologie in produzione con piano, applicazione e ritorno indietro, più un rapporto sul raggio d'azione. Per chi lavora con grafi di conoscenza. Pianifica, applica e annulla cambi con rapporto sul raggio d'azione.",
-          "en": "An MCP tool for changing production ontologies with plan, apply and rollback, plus a blast-radius report. It plans, applies and rolls back edits with a blast-radius report."
+          "it": "Strumento MCP per modificare ontologie in produzione con piano, applicazione e ritorno indietro, più un rapporto sul raggio d'azione. Per chi lavora con grafi di conoscenza. Il rapporto serve anche agli auditor esterni.",
+          "en": "An MCP tool for changing production ontologies with plan, apply and rollback, plus a blast-radius report. Auditors can re-check the report too."
         }
       }
     },
@@ -20503,7 +20503,7 @@
           "en": "Connect the server and ask for components by name while designing."
         },
         "expert": {
-          "it": "Server MCP che dà ai modelli contesto sulla struttura, l'uso e l'installazione dei componenti shadcn/ui. Spiega struttura, uso e installazione per React, Svelte, Vue e Native.",
+          "it": "Server MCP che dà ai modelli contesto sulla struttura, l'uso e l'installazione dei componenti shadcn/ui. Copre React, Svelte, Vue e Native con esempi d'uso.",
           "en": "MCP server that lets models learn how shadcn/ui components are structured, used and installed. It teaches structure, use and setup for React, Svelte, Vue and Native."
         }
       }
@@ -20646,8 +20646,8 @@
           "en": "Use it only on apps you have the right to analyse."
         },
         "expert": {
-          "it": "Plugin di JADX che integra un server MCP, per il reverse engineering di applicazioni mobili. Decompila app mobili con JADX in Java per analisi SAST via MCP.",
-          "en": "A JADX plugin that integrates an MCP server, for reverse engineering mobile apps. It decompiles mobile apps with JADX in Java for SAST over MCP."
+          "it": "Plugin di JADX che integra un server MCP, per il reverse engineering di applicazioni mobili. Serve JADX installato con Java per partire.",
+          "en": "A JADX plugin that integrates an MCP server, for reverse engineering mobile apps. It needs JADX with Java to start."
         }
       }
     },
@@ -20720,8 +20720,8 @@
           "en": "It can write to the database: use a test project or read-only access."
         },
         "expert": {
-          "it": "Server MCP di Supabase (comunità ufficiale) per far lavorare gli assistenti sul progetto Supabase. Lavora sul progetto con SQL e tabelle dalla comunità ufficiale.",
-          "en": "Supabase's community-official MCP server that lets assistants work on a Supabase project. It works on the project with SQL and tables from the official community."
+          "it": "Server MCP di Supabase (comunità ufficiale) per far lavorare gli assistenti sul progetto Supabase. Basta un IDE compatibile per iniziare.",
+          "en": "Supabase's community-official MCP server that lets assistants work on a Supabase project. Any supported IDE is enough to start."
         }
       }
     },
@@ -20832,8 +20832,8 @@
           "en": "It needs an OpenAI key: run the loop on a simple chore."
         },
         "expert": {
-          "it": "Agente di uso generale basato sulle API di OpenAI, volutamente minimale: utile per studiare il ciclo di un agente. Gira sulle API OpenAI con un ciclo minimale da studiare e modificare.",
-          "en": "A general-purpose agent built on the OpenAI API, deliberately minimal: useful for studying an agent's loop. It runs on OpenAI APIs with a minimal loop to study and tweak."
+          "it": "Agente di uso generale basato sulle API di OpenAI, volutamente minimale: utile per studiare il ciclo di un agente. Basta una chiave OpenAI e poche righe per partire.",
+          "en": "A general-purpose agent built on the OpenAI API, deliberately minimal: useful for studying an agent's loop. An OpenAI key and a few lines are enough to start."
         }
       }
     },
@@ -20902,8 +20902,8 @@
           "it": "Accelera Google Antigravity: -34% turni, -31% token, -40% traffico."
         },
         "expert": {
-          "en": "agy-fast is an MCP accelerator that stays out of the way of Google Antigravity: fewer turns, less quota and less traffic with the same experience. It cuts turns and quota on Antigravity while leaving UI and diffs alone.",
-          "it": "agy-fast è l'acceleratore MCP per Google Antigravity: meno turni, meno quota e meno traffico senza cambiare l'esperienza. Taglia turni e quota su Antigravity senza toccare UI né diff."
+          "en": "agy-fast is an MCP accelerator that stays out of the way of Google Antigravity: fewer turns, less quota and less traffic with the same experience. It switches on as a plugin with no UI changes.",
+          "it": "agy-fast è l'acceleratore MCP per Google Antigravity: meno turni, meno quota e meno traffico senza cambiare l'esperienza. Si attiva come plugin senza toccare l'interfaccia."
         },
         "intermediate": {
           "en": "Install the non-invasive MCP plugin: it cuts turns, quota and traffic without touching UI or diffs.",
@@ -21056,8 +21056,8 @@
           "en": "It modifies the program's installation: it may break after an update."
         },
         "expert": {
-          "it": "Strumento per modificare i prompt di sistema di Claude Code, creare set di strumenti personalizzati ed evidenziare modelli di input. Rimodella prompt, set di strumenti e temi di Claude Code da CLI.",
-          "en": "A tool for customising Claude Code's system prompts, creating custom toolsets and highlighting input patterns. It restyles prompts, toolsets and themes of Claude Code from the CLI."
+          "it": "Strumento per modificare i prompt di sistema di Claude Code, creare set di strumenti personalizzati ed evidenziare modelli di input. Si usa da riga di comando con pochi comandi.",
+          "en": "A tool for customising Claude Code's system prompts, creating custom toolsets and highlighting input patterns. You run it from the command line with a few commands."
         }
       }
     },
@@ -21130,8 +21130,8 @@
           "en": "Connect it over MCP to your harness to give the agent desktop control on Linux/X11: confine permissions and try in a VM."
         },
         "expert": {
-          "it": "lcu separa il computer-use di Codex dall'app e lo rende usabile dentro qualsiasi harness via MCP, con automazione del desktop su Linux/X11 e accessibilità. Il valore è il riuso: le stesse capacità di controllo del computer in agenti diversi, con la cautela di isolare l'ambiente. Porta il computer-use di Codex in ogni harness su Linux con accessibilità.",
-          "en": "lcu decouples Codex computer use from the app and makes it usable inside any harness over MCP, with desktop automation on Linux/X11 and accessibility. The value is reuse: the same computer-control capabilities across different agents, with the caution of isolating the environment. It carries Codex computer-use into any harness on Linux with accessibility."
+          "it": "lcu separa il computer-use di Codex dall'app e lo rende usabile dentro qualsiasi harness via MCP, con automazione del desktop su Linux/X11 e accessibilità. Il valore è il riuso: le stesse capacità di controllo del computer in agenti diversi, con la cautela di isolare l'ambiente. Isola bene i permessi prima di farlo girare.",
+          "en": "lcu decouples Codex computer use from the app and makes it usable inside any harness over MCP, with desktop automation on Linux/X11 and accessibility. The value is reuse: the same computer-control capabilities across different agents, with the caution of isolating the environment. Lock down permissions before letting it run."
         }
       }
     },
@@ -21454,8 +21454,8 @@
           "en": "Decide where memories are kept and which data to leave out."
         },
         "expert": {
-          "it": "Sistema di memoria per agenti con interfaccia MCP. Tiene memoria semantica e a lungo termine per gli agenti via MCP.",
-          "en": "A memory system for agents with an MCP interface. It keeps semantic, long-term memory for agents over MCP."
+          "it": "Sistema di memoria per agenti con interfaccia MCP. Ricorda tra sessioni senza database esterni.",
+          "en": "A memory system for agents with an MCP interface. It remembers across sessions with no outside store."
         }
       }
     },
@@ -21523,7 +21523,7 @@
           "en": "It blocks changes that do not follow the method: it can slow down exploratory work."
         },
         "expert": {
-          "it": "Controllo automatico dello sviluppo guidato dai test (TDD) per Claude Code. Blocca modifiche senza test con hook dentro Claude Code.",
+          "it": "Controllo automatico dello sviluppo guidato dai test (TDD) per Claude Code. Blocca i commit senza test appena provi a farli.",
           "en": "Automated test-driven-development enforcement for Claude Code. It blocks untested changes with hooks inside Claude Code."
         }
       }
@@ -21671,7 +21671,7 @@
           "en": "Enable the skills in your assistant for keyword research, metadata and competitor analysis: built for indies and growth teams."
         },
         "expert": {
-          "it": "aso-skills porta skill di App Store Optimization a Cursor, Claude Code e assistenti compatibili, via MCP: ricerca keyword, ottimizzazione dei metadati, analisi dei concorrenti e crescita. È verticale sul marketing di app mobile: il valore è un metodo ASO ripetibile dentro l'assistente. Copre keyword, metadati e concorrenti per indie e team di crescita.",
+          "it": "aso-skills porta skill di App Store Optimization a Cursor, Claude Code e assistenti compatibili, via MCP: ricerca keyword, ottimizzazione dei metadati, analisi dei concorrenti e crescita. È verticale sul marketing di app mobile: il valore è un metodo ASO ripetibile dentro l'assistente. Le skill si attivano per nome dentro l'agente.",
           "en": "aso-skills brings App Store Optimization skills to Cursor, Claude Code and compatible assistants, over MCP: keyword research, metadata optimization, competitor analysis and growth. It is vertical on mobile app marketing: the value is a repeatable ASO method inside the assistant. It spans keywords, metadata and rivals for indies and growth teams."
         }
       }
@@ -21893,8 +21893,8 @@
           "en": "It acts with your cluster's credentials: use read-only access and not on production systems."
         },
         "expert": {
-          "it": "Server MCP per Kubernetes e OpenShift. Gestisce cluster e OpenShift dagli assistenti via MCP.",
-          "en": "An MCP server for Kubernetes and OpenShift. It manages clusters and OpenShift from assistants over MCP."
+          "it": "Server MCP per Kubernetes e OpenShift. Basta puntarlo al cluster per iniziare a usarlo.",
+          "en": "An MCP server for Kubernetes and OpenShift. Just point it at the cluster to start using it."
         }
       }
     },
@@ -21969,8 +21969,8 @@
           "en": "Open the canvas and add editor, terminal and browser panels to code with agents."
         },
         "expert": {
-          "it": "Ambiente di programmazione a tela zoomabile con pannelli di editor, terminale e browser, pensato per lavorare con agenti. Dispone editor, terminale e browser su tela infinita per programmare con agenti.",
-          "en": "A zoomable-canvas coding environment with editor, terminal and browser panels, built for working with agents. It lays editor, terminal and browser on an endless canvas for coding with agents."
+          "it": "Ambiente di programmazione a tela zoomabile con pannelli di editor, terminale e browser, pensato per lavorare con agenti. Lo spazio tiene insieme codice, terminale e anteprime.",
+          "en": "A zoomable-canvas coding environment with editor, terminal and browser panels, built for working with agents. The space holds code, terminal and previews together."
         }
       }
     },
@@ -22043,8 +22043,8 @@
           "en": "Hook the server to the agent on macOS with Xcode aboard."
         },
         "expert": {
-          "it": "Richiede macOS e Xcode. Pilota il simulatore iOS per gli agenti, su macOS con Xcode.",
-          "en": "It needs macOS and Xcode. It drives the iOS simulator for agents, on macOS with Xcode."
+          "it": "Richiede macOS e Xcode. Permette test automatici senza dispositivi fisici.",
+          "en": "It needs macOS and Xcode. It allows automated tests with no physical devices."
         }
       }
     },
@@ -22260,8 +22260,8 @@
           "en": "Hook the service over MCP or REST and query memory by concepts."
         },
         "expert": {
-          "it": "Servizio di memoria persistente open source per pipeline di agenti (LangGraph, CrewAI, AutoGen) e Claude, con ricerca semantica. Memorizza con grafi e SQLite-vec per LangGraph, CrewAI e Claude.",
-          "en": "An open-source persistent memory service for agent pipelines (LangGraph, CrewAI, AutoGen) and Claude, with semantic search. It stores with graphs and SQLite-vec for LangGraph, CrewAI and Claude."
+          "it": "Servizio di memoria persistente open source per pipeline di agenti (LangGraph, CrewAI, AutoGen) e Claude, con ricerca semantica. Consolida i vecchi ricordi senza intervento manuale.",
+          "en": "An open-source persistent memory service for agent pipelines (LangGraph, CrewAI, AutoGen) and Claude, with semantic search. It consolidates old memories with no manual step."
         }
       }
     },
@@ -22482,7 +22482,7 @@
           "en": "A GitLab token with minimal permissions is the prudent choice."
         },
         "expert": {
-          "it": "Server MCP per GitLab con 288 strumenti per progetti, merge request, issue, pipeline e wiki. Offre 288 strumenti via API REST e GraphQL di GitLab.",
+          "it": "Server MCP per GitLab con 288 strumenti per progetti, merge request, issue, pipeline e wiki. Serve un token GitLab con i permessi giusti.",
           "en": "An MCP server for GitLab with 288 tools for projects, merge requests, issues, pipelines and wikis. It offers 288 tools over GitLab's REST and GraphQL APIs."
         }
       }
@@ -22551,7 +22551,7 @@
           "en": "Install the plugin and try a forbidden command in a throwaway repo."
         },
         "expert": {
-          "it": "Plugin per Claude Code che controlla i comandi prima dell'esecuzione e blocca quelli distruttivi su Git e sul file system. Blocca comandi distruttivi e accessi sensibili prima che partano.",
+          "it": "Plugin per Claude Code che controlla i comandi prima dell'esecuzione e blocca quelli distruttivi su Git e sul file system. Si installa come plugin e lavora in silenzio.",
           "en": "An extra safeguard, not a guarantee. It blocks destructive commands and sensitive access before they run."
         }
       }
@@ -22663,8 +22663,8 @@
           "en": "It accesses your personal account: weigh privacy carefully."
         },
         "expert": {
-          "it": "Server MCP per Telegram basato su Telethon: legge chat e gestisce gruppi. Legge chat e gestisce gruppi e media via Telethon e MCP.",
-          "en": "An MCP server for Telegram built on Telethon: it reads chats and manages groups. It reads chats and runs groups and media over Telethon and MCP."
+          "it": "Server MCP per Telegram basato su Telethon: legge chat e gestisce gruppi. Serve un account Telegram con API attivata.",
+          "en": "An MCP server for Telegram built on Telethon: it reads chats and manages groups. Sign in once, then drive chats from any client."
         }
       }
     },
@@ -22813,8 +22813,8 @@
           "en": "It acts on the open project: use version control."
         },
         "expert": {
-          "it": "Plugin MCP che collega l'editor di Unity ad assistenti come Cursor e Claude. Collega Unity a Cursor, Claude e altri IDE via pacchetto MCP.",
-          "en": "An MCP plugin that connects the Unity editor to assistants such as Cursor and Claude. It links Unity to Cursor, Claude and more IDEs over an MCP package."
+          "it": "Plugin MCP che collega l'editor di Unity ad assistenti come Cursor e Claude. Basta un IDE compatibile per iniziare.",
+          "en": "An MCP plugin that connects the Unity editor to assistants such as Cursor and Claude. Any supported IDE is enough to start."
         }
       }
     },
@@ -23026,8 +23026,8 @@
           "it": "Un penetration tester AI che dimostra ogni falla: gli oracoli rieseguono ogni exploit."
         },
         "expert": {
-          "en": "Pentest-ai is an open-source AI pentester that never trusts its own findings: machine oracles re-run each exploit, and only verified bugs produce a replayable proof capsule. Proof capsules replay so each bug verifies on its own.",
-          "it": "Pentest-ai è un penetration tester AI open source che non si fida delle proprie scoperte: oracoli automatici rieseguono ogni exploit e solo i bug verificati producono una capsula di prova rigiocabile. Le capsule di prova si rieseguono per verificare ogni bug in autonomia."
+          "en": "Pentest-ai is an open-source AI pentester that never trusts its own findings: machine oracles re-run each exploit, and only verified bugs produce a replayable proof capsule. Capsules open and replay for independent checks.",
+          "it": "Pentest-ai è un penetration tester AI open source che non si fida delle proprie scoperte: oracoli automatici rieseguono ogni exploit e solo i bug verificati producono una capsula di prova rigiocabile. Le prove si conservano per audit successivi."
         },
         "intermediate": {
           "en": "Connect it as an MCP server and run it against a test target: every verified bug ships with a proof capsule you can replay.",
@@ -23104,7 +23104,7 @@
           "en": "Connect the MCP server and ask for images or video with a prompt."
         },
         "expert": {
-          "it": "Server MCP per creare immagini e video con modelli AI e trovare ispirazione. Crea immagini e video con gli ultimi modelli per ChatGPT, Claude e Cursor.",
+          "it": "Server MCP per creare immagini e video con modelli AI e trovare ispirazione. I costi dipendono dai servizi di generazione usati.",
           "en": "Generation services may have costs. It makes images and videos with the latest models for ChatGPT, Claude and Cursor."
         }
       }
@@ -23175,8 +23175,8 @@
           "it": "Messaggi dal vivo per gli agenti di programmazione."
         },
         "expert": {
-          "en": "Concord-mcp brings live messaging to coding agents, handy for reviews and collaboration. It messages live for reviews and teamwork across agents.",
-          "it": "Concord-mcp porta la messaggistica dal vivo agli agenti di programmazione, utile per revisioni e collaborazione. Messaggia in tempo reale per revisioni e collaborazione tra agenti."
+          "en": "Concord-mcp brings live messaging to coding agents, handy for reviews and collaboration. Use it inside agents with no tooling switch.",
+          "it": "Concord-mcp porta la messaggistica dal vivo agli agenti di programmazione, utile per revisioni e collaborazione. Si usa dentro gli agenti senza cambiare strumenti."
         },
         "intermediate": {
           "en": "Connect concord-mcp to the agent: real-time messages for code reviews and teamwork.",
@@ -23323,8 +23323,8 @@
           "en": "Connect it to your MCP client and work both ways: from design to framework-aware code and from code back to the Figma canvas."
         },
         "expert": {
-          "it": "figwright è un server MCP gratuito per Figma che lavora in due direzioni: trasforma i design in codice consapevole del framework e riporta il codice sul canvas. Funziona con Claude Code, Cursor, Codex e qualsiasi client MCP: utile per tenere design e implementazione allineati. Lavora gratis in due direzioni con plugin Figma e CLI MCP.",
-          "en": "figwright is a free Figma MCP server working in two directions: it turns designs into framework-aware code and brings code back onto the canvas. It runs from Claude Code, Cursor, Codex or any other MCP client: useful to keep design and implementation aligned. It works free both ways with a Figma plugin and MCP CLIs."
+          "it": "figwright è un server MCP gratuito per Figma che lavora in due direzioni: trasforma i design in codice consapevole del framework e riporta il codice sul canvas. Funziona con Claude Code, Cursor, Codex e qualsiasi client MCP: utile per tenere design e implementazione allineati. Pensato per chi passa tutto il giorno tra Figma e l'editor.",
+          "en": "figwright is a free Figma MCP server working in two directions: it turns designs into framework-aware code and brings code back onto the canvas. It runs from Claude Code, Cursor, Codex or any other MCP client: useful to keep design and implementation aligned. Built for those living between Figma and the editor."
         }
       }
     },
@@ -23397,8 +23397,8 @@
           "en": "Set the Brave Search API key and connect it over MCP: the agent can search the web and cite sources."
         },
         "expert": {
-          "it": "brave-search-mcp-server espone la ricerca web di Brave a un assistente via MCP, con risultati e fonti. Il valore è dare all'agente accesso al web aggiornato senza scraping: serve una chiave API e si paga a consumo oltre la soglia gratuita. Espone la ricerca Brave agli assistenti via MCP con risultati citati.",
-          "en": "brave-search-mcp-server exposes Brave web search to an assistant over MCP, with results and sources. The value is giving the agent up-to-date web access without scraping: it needs an API key and is pay-per-use beyond the free tier. It exposes Brave search to assistants over MCP with cited results."
+          "it": "brave-search-mcp-server espone la ricerca web di Brave a un assistente via MCP, con risultati e fonti. Il valore è dare all'agente accesso al web aggiornato senza scraping: serve una chiave API e si paga a consumo oltre la soglia gratuita. Le fonti citate aiutano a verificare le risposte.",
+          "en": "brave-search-mcp-server exposes Brave web search to an assistant over MCP, with results and sources. The value is giving the agent up-to-date web access without scraping: it needs an API key and is pay-per-use beyond the free tier. Cited sources help verify the answers."
         }
       }
     },
@@ -23467,8 +23467,8 @@
           "it": "Collega Claude e GPT ai robot: MCP incontra ROS."
         },
         "expert": {
-          "en": "The MCP server linking Claude and GPT to robots over ROS. It drives ROS and ROS 2 robots from models over MCP.",
-          "it": "Il server MCP che collega Claude e GPT ai robot via ROS. Comanda robot ROS e ROS 2 dai modelli via MCP."
+          "en": "The MCP server linking Claude and GPT to robots over ROS. Any networked robot is enough to start.",
+          "it": "Il server MCP che collega Claude e GPT ai robot via ROS. Basta un robot raggiungibile in rete per iniziare."
         },
         "intermediate": {
           "en": "Connect the MCP server and drive ROS and ROS 2 robots from AI models.",
@@ -23653,8 +23653,8 @@
           "it": "Video Veo e immagini Imagen da Claude e Cursor, via MCP o CLI."
         },
         "expert": {
-          "en": "An MCP server and CLI for Google Flow: Veo 3.1 and Omni video plus Nano Banana and Imagen images from Claude, Cursor, VS Code or the terminal. It renders Veo video and Imagen stills from terminal and assistants.",
-          "it": "Server MCP e CLI per Google Flow: video Veo 3.1 e Omni e immagini Nano Banana e Imagen da Claude, Cursor, VS Code o terminale. Genera video Veo e immagini Imagen da terminale e assistenti."
+          "en": "An MCP server and CLI for Google Flow: Veo 3.1 and Omni video plus Nano Banana and Imagen images from Claude, Cursor, VS Code or the terminal. Access to the service is the only requirement.",
+          "it": "Server MCP e CLI per Google Flow: video Veo 3.1 e Omni e immagini Nano Banana e Imagen da Claude, Cursor, VS Code o terminale. L'accesso al servizio è il solo requisito."
         },
         "intermediate": {
           "en": "Connect the PyPI-hosted MCP server or CLI: generate Veo 3.1 and Omni video plus Nano Banana images from the terminal.",
@@ -23765,8 +23765,8 @@
           "it": "Configurazioni collaudate per Claude Code, Codex e Cursor."
         },
         "expert": {
-          "en": "A battle-tested collection of configs, plugins, hooks and agents for Claude Code, Codex and Cursor, with Kimi, MiniMax and GLM. Configs, hooks and agents inside, plus Kimi, MiniMax and GLM endpoints.",
-          "it": "Raccolta collaudata di configurazioni, plugin, hook e agenti per Claude Code, Codex e Cursor, con Kimi, MiniMax e GLM. Copre config, hook e agenti con API Kimi, MiniMax e GLM."
+          "en": "A battle-tested collection of configs, plugins, hooks and agents for Claude Code, Codex and Cursor, with Kimi, MiniMax and GLM. Copy it into projects with nothing to install.",
+          "it": "Raccolta collaudata di configurazioni, plugin, hook e agenti per Claude Code, Codex e Cursor, con Kimi, MiniMax e GLM. Si copia nei progetti senza installare nulla."
         },
         "intermediate": {
           "en": "Copy configs, plugins, hooks and agents proven in battle, with API support for Kimi, MiniMax and GLM.",
@@ -23839,8 +23839,8 @@
           "it": "Un mouse hardware per gli agenti: controllo USB e dettatura."
         },
         "expert": {
-          "en": "The MCP server for a hardware mouse driven by AI agents on Windows, spanning HID and voice dictation. It moves the cursor and dictates with uMouse hardware on Windows.",
-          "it": "Il server MCP del mouse hardware per agenti AI su Windows, tra HID e dettatura vocale. Muove il cursore e detta con hardware uMouse su Windows."
+          "en": "The MCP server for a hardware mouse driven by AI agents on Windows, spanning HID and voice dictation. It needs matching uMouse hardware to start.",
+          "it": "Il server MCP del mouse hardware per agenti AI su Windows, tra HID e dettatura vocale. Serve hardware uMouse compatibile per partire."
         },
         "intermediate": {
           "en": "Move the cursor with uMouse hardware and dictate by voice: needs matching firmware, on Windows.",
@@ -24132,8 +24132,8 @@
           "it": "Monta i tuoi video chattando: tagli, didascalie e sottotitoli via agente."
         },
         "expert": {
-          "en": "ChatCut's plugin and MCP server for editing video with agents: cuts, captions, subtitles and silence removal from your own footage. It edits with cuts and captions for Codex, ChatGPT and Cursor.",
-          "it": "Il plugin e server MCP di ChatCut per montare video con gli agenti: tagli, didascalie, sottotitoli e rimozione dei silenzi dai tuoi girati. Monta con tagli e sottotitoli per Codex, ChatGPT e Cursor."
+          "en": "ChatCut's plugin and MCP server for editing video with agents: cuts, captions, subtitles and silence removal from your own footage. It runs with Codex, ChatGPT and Cursor inside the assistant.",
+          "it": "Il plugin e server MCP di ChatCut per montare video con gli agenti: tagli, didascalie, sottotitoli e rimozione dei silenzi dai tuoi girati. Funziona con Codex, ChatGPT e Cursor senza uscire dall'assistente."
         },
         "intermediate": {
           "en": "Connect the plugin or MCP server to Codex, Claude Code, Cursor or Gemini CLI and request video edits in plain language.",
@@ -24206,8 +24206,8 @@
           "it": "Comanda Aseprite dall'assistente: pixel art e animazioni via MCP."
         },
         "expert": {
-          "en": "The MCP server linking AI assistants to the Aseprite API, for pixel art, animation and game development. It draws sprites and animations inside Aseprite from assistants.",
-          "it": "Il server MCP che collega gli assistenti AI alle API di Aseprite, per pixel art, animazioni e sviluppo di giochi. Disegna sprite e animazioni dentro Aseprite dagli assistenti."
+          "en": "The MCP server linking AI assistants to the Aseprite API, for pixel art, animation and game development. It needs Aseprite installed to attach.",
+          "it": "Il server MCP che collega gli assistenti AI alle API di Aseprite, per pixel art, animazioni e sviluppo di giochi. Serve Aseprite installato per collegarsi."
         },
         "intermediate": {
           "en": "Connect the MCP server and have the agent draw sprites and animations inside Aseprite.",
@@ -24244,8 +24244,8 @@
           "it": "Uno scanner di sicurezza per i tuoi flussi agentici LLM."
         },
         "expert": {
-          "en": "agentic-radar scans the security of LLM agentic workflows. It scans agent flows from the CLI for red teaming and DevSecOps.",
-          "it": "agentic-radar scansiona la sicurezza dei flussi agentici con LLM. Scansiona flussi agentici da CLI per red teaming e DevSecOps."
+          "en": "agentic-radar scans the security of LLM agentic workflows. Run it from the CLI before shipping a flow to production.",
+          "it": "agentic-radar scansiona la sicurezza dei flussi agentici con LLM. Si lancia da CLI prima di mettere un flusso in produzione."
         },
         "intermediate": {
           "en": "Scan agentic flows from the CLI: AI red teaming and DevSecOps for LLMs.",

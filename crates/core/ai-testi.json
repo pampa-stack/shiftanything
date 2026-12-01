@@ -91,8 +91,8 @@
           "en": "The agent loads each skill only when the task calls for it, which keeps the context light."
         },
         "expert": {
-          "it": "Raccolta di skill (cartelle con un file SKILL.md) presentata come metodologia di sviluppo software per agenti. L'agente carica ogni skill solo quando il compito la richiede, così il contesto resta leggero.",
-          "en": "A collection of skills (folders with a SKILL.md file) presented as a software development methodology for agents. The agent loads each skill only when the task calls for it, which keeps the context light."
+          "it": "Raccolta di skill (cartelle con un file SKILL.md) presentata come metodologia di sviluppo software per agenti Il metodo copre brainstorming, codice e intero ciclo di vita del software con skill componibili.",
+          "en": "A collection of skills (folders with a SKILL.md file) presented as a software development methodology for agents The method spans brainstorming, coding and the full software lifecycle with composable skills."
         }
       }
     },
@@ -110,8 +110,8 @@
           "en": "The repo holds many SKILL.md folders: enable only a few, since every active skill takes context."
         },
         "expert": {
-          "it": "Sistema per ottimizzare gli agenti di programmazione che riunisce skill, memoria, controlli di sicurezza e ricerca. Il repo contiene molte cartelle SKILL.md: conviene attivarne solo alcune, perché ogni skill attiva occupa contesto.",
-          "en": "A system for tuning coding agents that bundles skills, memory, security checks and research. The repo holds many SKILL.md folders: enable only a few, since every active skill takes context."
+          "it": "Sistema per ottimizzare gli agenti di programmazione che riunisce skill, memoria, controlli di sicurezza e ricerca Funziona con Claude Code, Codex, Cursor e altri, con ricerca prima dello sviluppo e controlli di sicurezza.",
+          "en": "A system for tuning coding agents that bundles skills, memory, security checks and research It works with Claude Code, Codex, Cursor and more, with research-first development and security checks."
         }
       }
     },
@@ -149,8 +149,8 @@
           "en": "It also ships an MCP server, so an agent can ask for a file to be converted. Handy for preparing documents before handing them to a model."
         },
         "expert": {
-          "it": "Strumento Python di Microsoft che converte documenti d'ufficio e altri formati in Markdown. Ha anche un server MCP, così un agente può chiedere la conversione di un file. Utile per preparare documenti prima di darli a un modello.",
-          "en": "Microsoft's Python tool that converts office documents and other formats to Markdown. It also ships an MCP server, so an agent can ask for a file to be converted. Handy for preparing documents before handing them to a model."
+          "it": "Strumento Python di Microsoft che converte documenti d'ufficio e altri formati in Markdown Gira come libreria Python o server MCP, con estensioni per LangChain e AutoGen.",
+          "en": "Microsoft's Python tool that converts office documents and other formats to Markdown It runs as a Python library or MCP server, with extensions for LangChain and AutoGen."
         }
       }
     },
@@ -207,8 +207,8 @@
           "en": "23 tools with set roles (CEO, design, QA, release): install the pack and the assistant works with that method, to adapt to your project."
         },
         "expert": {
-          "it": "Pacchetto di skill e strumenti per Claude Code che imita una squadra: ruoli distinti per prodotto, design, ingegneria, QA e documentazione. Opinionated: conviene adottarlo pezzo per pezzo e tenere solo i ruoli che servono, per non gonfiare il contesto.",
-          "en": "A pack of skills and tools for Claude Code that mimics a team: distinct roles for product, design, engineering, QA and documentation. Opinionated: adopt it piece by piece and keep only the roles you need, so context stays lean."
+          "it": "Pacchetto di skill e strumenti per Claude Code che imita una squadra: ruoli distinti per prodotto, design, ingegneria, QA e documentazione Opinionated: conviene adottarlo pezzo per pezzo e tenere solo i ruoli che servono, per non gonfiare il contesto I 23 strumenti coprono CEO, designer, release e QA dentro il flusso di Claude Code.",
+          "en": "A pack of skills and tools for Claude Code that mimics a team: distinct roles for product, design, engineering, QA and documentation Opinionated: adopt it piece by piece and keep only the roles you need, so context stays lean Its 23 tools cover CEO, design, release and QA inside the Claude Code flow."
         }
       }
     },
@@ -226,8 +226,8 @@
           "en": "A skill plus a local proxy: short answers and fewer tokens used, handy when context costs or when you read many outputs in a row."
         },
         "expert": {
-          "it": "Coppia skill/proxy per agenti di programmazione che comprime risposte e uscite degli strumenti (dal motto del progetto, «why use many token when few…»): meno token consumati e contesto più libero, con ogni originale recuperabile. Il rovescio è la perdita di sfumature: meglio su compiti meccanici che su decisioni.",
-          "en": "A skill/proxy pair for coding agents that compresses replies and tool output (quoting the project's motto, «why use many token when few…»): fewer tokens spent and freer context, with every original recoverable. The downside is lost nuance: better on mechanical tasks than on decisions."
+          "it": "Coppia skill/proxy per agenti di programmazione che comprime risposte e uscite degli strumenti (dal motto del progetto, «why use many token when few…»): meno token consumati e contesto più libero, con ogni originale recuperabile Il rovescio è la perdita di sfumature: meglio su compiti meccanici che su decisioni Gira come proxy in locale davanti all'agente.",
+          "en": "A skill/proxy pair for coding agents that compresses replies and tool output (quoting the project's motto, «why use many token when few…»): fewer tokens spent and freer context, with every original recoverable The downside is lost nuance: better on mechanical tasks than on decisions It runs as a local proxy in front of the agent."
         }
       }
     },
@@ -245,8 +245,8 @@
           "en": "Meant to explain a system's architecture without drawing it by hand."
         },
         "expert": {
-          "it": "Skill per agenti che produce diagrammi interattivi (10 tipi) o risposte di una pagina a partire da un'idea, un piano o un repository. Pensata per spiegare l'architettura di un sistema senza disegnarla a mano.",
-          "en": "An agent skill that produces interactive diagrams (10 types) or one-page answers from an idea, a plan or a repository. Meant to explain a system's architecture without drawing it by hand."
+          "it": "Skill per agenti che produce diagrammi interattivi (10 tipi) o risposte di una pagina a partire da un'idea, un piano o un repository Produce 10 tipi di diagrammi più diagnosi, video e walkthrough da riga di comando.",
+          "en": "An agent skill that produces interactive diagrams (10 types) or one-page answers from an idea, a plan or a repository It outputs 10 diagram types plus diagnosis, videos and walkthroughs from the command line."
         }
       }
     },
@@ -303,8 +303,8 @@
           "en": "Its goal is to show what is under the hood of these tools; it is not meant as a replacement."
         },
         "expert": {
-          "it": "Progetto didattico che costruisce passo passo un «agent harness» simile a Claude Code, partendo da pochi comandi di shell. Serve a capire cosa c'è sotto il cofano di questi strumenti; non è pensato come sostituto.",
-          "en": "A teaching project that builds a Claude Code-like agent harness step by step, starting from a few shell commands. Its goal is to show what is under the hood of these tools; it is not meant as a replacement."
+          "it": "Progetto didattico che costruisce passo passo un «agent harness» simile a Claude Code, partendo da pochi comandi di shell Bastano pochi comandi shell per seguire il percorso da zero a uno sull'harness.",
+          "en": "A teaching project that builds a Claude Code-like agent harness step by step, starting from a few shell commands A few shell commands are enough to follow the zero-to-one harness path."
         }
       }
     },
@@ -3080,8 +3080,8 @@
           "it": "La potenza di Gemini nel tuo terminale, open source."
         },
         "expert": {
-          "en": "gemini-cli is the open-source AI agent bringing Gemini's power into the terminal, with API and MCP client and server. The gemini-cli repository declares the Apache-2.0 licence.",
-          "it": "gemini-cli è l'agente AI open source che porta Gemini nel terminale, con API e client/server MCP. Sul repository di gemini-cli risulta dichiarata la licenza Apache-2.0."
+          "en": "gemini-cli is the open-source AI agent bringing Gemini's power into the terminal, with API and MCP client and server It talks to models over the Gemini API and MCP, with client and server built in.",
+          "it": "gemini-cli è l'agente AI open source che porta Gemini nel terminale, con API e client/server MCP Parla con i modelli via API Gemini e MCP, con client e server già integrati."
         },
         "intermediate": {
           "en": "Install gemini-cli and code with the agent in the terminal: it talks to models over API and MCP.",
@@ -3612,8 +3612,8 @@
           "it": "Reverse engineering di tutto con gli agenti, fino ai binari."
         },
         "expert": {
-          "en": "rea pulls apart anything with agents, from how apps behave to native binaries, over MCP and skills. MIT is the licence declared for rea.",
-          "it": "rea fa reverse engineering con gli agenti dal comportamento delle app ai binari nativi, via MCP e skill. La licenza MIT è quella dichiarata per rea."
+          "en": "rea pulls apart anything with agents, from how apps behave to native binaries, over MCP and skills It runs from the command line with dsh plugins and dedicated skills, on Android and JavaScript too.",
+          "it": "rea fa reverse engineering con gli agenti dal comportamento delle app ai binari nativi, via MCP e skill Gira da riga di comando con plugin dsh e skill dedicate, anche su Android e JavaScript."
         },
         "intermediate": {
           "en": "Aim rea at the target from the CLI: from app behavior to native binaries, Android included.",
@@ -3635,8 +3635,8 @@
           "en": "Skills taken from the author's own working folder: practical methods for coding agents, to copy and adapt to your own habits."
         },
         "expert": {
-          "it": "Raccolta di skill per ingegneri (formato cartella SKILL.md) pubblicata da Matt Pocock dalla sua configurazione reale. Valore nel dettaglio pratico: ogni skill risolve un gesto di lavoro concreto, senza framework sopra.",
-          "en": "A collection of skills for engineers (SKILL.md folder format) published by Matt Pocock from his real setup. Its value is practical detail: each skill solves a concrete working gesture, with no framework on top."
+          "it": "Raccolta di skill per ingegneri (formato cartella SKILL.md) pubblicata da Matt Pocock dalla sua configurazione reale Valore nel dettaglio pratico: ogni skill risolve un gesto di lavoro concreto, senza framework sopra Le skill vivono nella directory .agents e si attivano per nome quando il compito le richiede.",
+          "en": "A collection of skills for engineers (SKILL.md folder format) published by Matt Pocock from his real setup Its value is practical detail: each skill solves a concrete working gesture, with no framework on top The skills live in the .agents directory and trigger by name when the task calls for them."
         }
       }
     },
@@ -3650,8 +3650,8 @@
           "it": "Pensa come il senior più pigro: il codice migliore è quello mai scritto."
         },
         "expert": {
-          "en": "Ponytail makes the AI agent reason like the room's laziest senior dev: the best code is the code never written. The declared licence of ponytail is MIT: read it before reusing the code.",
-          "it": "Ponytail fa ragionare l'agente AI come il senior più pigro della stanza: il codice migliore è quello che non scrivi mai. La licenza dichiarata di ponytail è MIT: leggila prima di riusarne il codice."
+          "en": "Ponytail makes the AI agent reason like the room's laziest senior dev: the best code is the code never written It installs as a plugin or rule file in Claude Code and Cursor, stepping in before code gets written.",
+          "it": "Ponytail fa ragionare l'agente AI come il senior più pigro della stanza: il codice migliore è quello che non scrivi mai Si installa come plugin o regola in Claude Code e Cursor e interviene prima che il codice venga scritto."
         },
         "intermediate": {
           "en": "Enable the skill and let the agent cut the cruft: YAGNI applied to every line before it gets written.",
@@ -3669,8 +3669,8 @@
           "it": "Un assistente desktop tutto-in-uno per Claude Code, Codex e altri."
         },
         "expert": {
-          "en": "cc-switch is the cross-platform desktop assistant for Claude Code, Codex, OpenCode and DeepSeek Harness, with provider management. MIT is the licence declared for cc-switch.",
-          "it": "cc-switch è l'assistente desktop multipiattaforma per Claude Code, Codex, OpenCode e DeepSeek Harness, con gestione provider. La licenza MIT è quella dichiarata per cc-switch."
+          "en": "cc-switch is the cross-platform desktop assistant for Claude Code, Codex, OpenCode and DeepSeek Harness, with provider management Written in Rust and Tauri, it runs on desktop with WSL support and central provider management.",
+          "it": "cc-switch è l'assistente desktop multipiattaforma per Claude Code, Codex, OpenCode e DeepSeek Harness, con gestione provider Scritto in Rust e Tauri, gira su desktop con supporto WSL e gestione centralizzata dei provider."
         },
         "intermediate": {
           "en": "Install cc-switch (Rust and Tauri, with WSL support): it manages providers and MCP for the coding agents.",
@@ -3688,8 +3688,8 @@
           "it": "Intelligenza di design per UI/UX professionali multipiattaforma."
         },
         "expert": {
-          "en": "The skill bringing design intelligence to agents for professional interfaces. ui-ux-pro-max-skill ships under the declared MIT licence.",
-          "it": "La skill che porta intelligenza di design agli agenti per interfacce professionali. ui-ux-pro-max-skill è distribuito con licenza MIT dichiarata."
+          "en": "The skill bringing design intelligence to agents for professional interfaces It triggers in Claude, Cursor, Copilot and more from the command line, for cross-platform landings and interfaces.",
+          "it": "La skill che porta intelligenza di design agli agenti per interfacce professionali Si attiva in Claude, Cursor, Copilot e altri da riga di comando, per landing e interfacce multipiattaforma."
         },
         "intermediate": {
           "en": "Enable the skill in Claude, Cursor or Copilot: professional landings and UI instead of bland pages.",
@@ -3707,8 +3707,8 @@
           "it": "Trasforma repo e documenti in grafi di conoscenza interrogabili."
         },
         "expert": {
-          "en": "Graphify is the skill turning codebases, docs, SQL schemas and PDFs into queryable knowledge graphs, for Claude Code, Cursor and Codex plus Gemini CLI. For graphify, the declared licence is Apache-2.0.",
-          "it": "Graphify è la skill che converte codice, documenti, schemi SQL e PDF in grafi di conoscenza interrogabili, per Claude Code, Cursor, Codex e Gemini. Per graphify la licenza dichiarata è Apache-2.0."
+          "en": "Graphify is the skill turning codebases, docs, SQL schemas and PDFs into queryable knowledge graphs, for Claude Code, Cursor and Codex plus Gemini CLI Deterministic AST parsing runs locally and explains every graph edge with no vectors.",
+          "it": "Graphify è la skill che converte codice, documenti, schemi SQL e PDF in grafi di conoscenza interrogabili, per Claude Code, Cursor, Codex e Gemini Il parsing AST deterministico gira in locale e spiega ogni arco del grafo senza vettori."
         },
         "intermediate": {
           "en": "Run the /graphify skill over code, SQL schemas and PDFs: deterministic AST parsing on your machine, with every edge explained.",
@@ -3726,8 +3726,8 @@
           "it": "Dà gusto agli agenti frontend: direzione artistica, non pagine sciatte."
         },
         "expert": {
-          "en": "Skills that lend frontend agents taste through art direction, reference images and browser checks. Check the declared MIT licence of taste-skill before production use.",
-          "it": "Le skill che danno gusto agli agenti di codice: direzione artistica, immagini di riferimento e controlli nel browser. Controlla la licenza MIT dichiarata di taste-skill prima dell'uso in produzione."
+          "en": "Skills that lend frontend agents taste through art direction, reference images and browser checks It works with Claude Code, Codex and Cursor on frontends, against generic AI pages.",
+          "it": "Le skill che danno gusto agli agenti di codice: direzione artistica, immagini di riferimento e controlli nel browser Funziona con Claude Code, Codex e Cursor sui frontend, contro le pagine generiche dell'AI."
         },
         "intermediate": {
           "en": "Enable the skills before having agents draw landings and UI: reference images plus a browser check.",
@@ -3749,8 +3749,8 @@
           "en": "Add the skills to your agent (Claude Code, Cursor, Codex) and use them for recurring engineering tasks: always review the output."
         },
         "expert": {
-          "it": "agent-skills di Addy Osmani raccoglie skill di ingegneria di livello produttivo per agenti di codice, compatibili con Claude Code, Cursor, Codex e Antigravity. Il valore è la cura dei prompt e delle procedure: le skill codificano pratiche collaudate invece di istruzioni improvvisate.",
-          "en": "Addy Osmani's agent-skills collects production-grade engineering skills for coding agents, compatible with Claude Code, Cursor, Codex and Antigravity. The value is the care in prompts and procedures: the skills encode proven practices instead of improvised instructions."
+          "it": "agent-skills di Addy Osmani raccoglie skill di ingegneria di livello produttivo per agenti di codice, compatibili con Claude Code, Cursor, Codex e Antigravity Il valore è la cura dei prompt e delle procedure: le skill codificano pratiche collaudate invece di istruzioni improvvisate Le skill si installano per cartelle e l'agente le carica solo quando servono al compito.",
+          "en": "Addy Osmani's agent-skills collects production-grade engineering skills for coding agents, compatible with Claude Code, Cursor, Codex and Antigravity The value is the care in prompts and procedures: the skills encode proven practices instead of improvised instructions Skills install as folders and the agent loads them only when the task needs them."
         }
       }
     },
@@ -3764,8 +3764,8 @@
           "it": "Contesto persistente tra sessioni per ogni agente."
         },
         "expert": {
-          "en": "claude-mem keeps context across sessions for every agent, compressing with AI. The claude-mem repository declares the Apache-2.0 licence.",
-          "it": "claude-mem mantiene il contesto tra sessioni per ogni agente, comprimendo con l'AI. Sul repository di claude-mem risulta dichiarata la licenza Apache-2.0."
+          "en": "claude-mem keeps context across sessions for every agent, compressing with AI It captures each session and injects the relevant context into future ones, on Claude Code and more.",
+          "it": "claude-mem mantiene il contesto tra sessioni per ogni agente, comprimendo con l'AI Cattura ogni sessione e reinietta il contesto rilevante in quelle future, su Claude Code e altri."
         },
         "intermediate": {
           "en": "Capture what the agent does, compress it with AI and inject it into future sessions.",
@@ -3783,8 +3783,8 @@
           "it": "Un gateway AI gratuito: un endpoint, 375 provider e oltre 1.400 modelli."
         },
         "expert": {
-          "en": "OmniRoute is the free MIT AI gateway: a single endpoint to 375 providers (150+ free) and 1,400+ models across Kimi, Claude, GPT, Gemini, GLM, DeepSeek and MiniMax. It works with the most popular agents.",
-          "it": "OmniRoute è il gateway AI gratuito con licenza MIT: un solo endpoint verso 375 provider (oltre 150 gratis) e più di 1.400 modelli tra Kimi, Claude, GPT, Gemini, GLM, DeepSeek e MiniMax. Funziona con gli agenti più diffusi."
+          "it": "OmniRoute instrada le chiamate verso 375 provider e oltre 1.400 modelli da un solo endpoint, con failover attento alle quote. Funziona con Claude Code, Codex, Cursor e gli altri agenti più diffusi.",
+          "en": "OmniRoute routes calls across 375 providers and 1,400+ models from a single endpoint, with quota-aware failover. It works with Claude Code, Codex, Cursor and the other popular agents."
         },
         "intermediate": {
           "en": "Point Claude Code, Codex, Cursor or Copilot at the single endpoint: quota-aware automatic routing across models.",
@@ -3802,8 +3802,8 @@
           "it": "Proxy CLI che taglia i token del 60-90% sui comandi dev."
         },
         "expert": {
-          "en": "rtk is the CLI proxy in a single Rust binary that cuts token consumption. The repository declares the Apache-2.0 licence for rtk.",
-          "it": "rtk è il proxy CLI in un solo binario Rust che riduce i consumi di token. Il repository dichiara per rtk la licenza Apache-2.0."
+          "en": "rtk is the CLI proxy in a single Rust binary that cuts token consumption It sits between CLI and models with zero dependencies, cutting agent costs on Anthropic and more.",
+          "it": "rtk è il proxy CLI in un solo binario Rust che riduce i consumi di token Si interpone tra CLI e modelli senza dipendenze, tagliando i costi degli agenti su Anthropic e altri."
         },
         "intermediate": {
           "en": "Slip in the zero-dependency Rust binary: same commands, far fewer tokens with Claude.",
@@ -3821,8 +3821,8 @@
           "it": "Agente AI per cercare lavoro: valuta gli annunci sul tuo CV prima che ti candidi."
         },
         "expert": {
-          "en": "Career-ops is the open-source AI job-search agent: it scans job boards, scores each posting 1-5 against your CV, tailors ATS-friendly resumes and letters, and tracks applications. The career-ops repository declares the MIT licence.",
-          "it": "Career-ops è l'agente open source per la ricerca di lavoro: scansiona gli annunci, li valuta da 1 a 5 sul tuo CV, scrive curriculum e lettere compatibili con gli ATS e tiene il registro delle candidature. Sul repository di career-ops risulta dichiarata la licenza MIT."
+          "en": "Career-ops is the open-source AI job-search agent: it scans job boards, scores each posting 1-5 against your CV, tailors ATS-friendly resumes and letters, and tracks applications It runs as a Claude Code skill with application tracking and interview prep.",
+          "it": "Career-ops è l'agente open source per la ricerca di lavoro: scansiona gli annunci, li valuta da 1 a 5 sul tuo CV, scrive curriculum e lettere compatibili con gli ATS e tiene il registro delle candidature Gira come skill per Claude Code con tracciamento delle candidature e preparazione ai colloqui."
         },
         "intermediate": {
           "en": "Upload your CV and let it scan the job boards: a 1-5 score per job, an ATS-friendly resume and cover letter, plus interview prep.",
@@ -3973,8 +3973,8 @@
           "it": "La piattaforma per progettare agenti AI, in Python."
         },
         "expert": {
-          "en": "LangChain is the agent engineering platform, spanning chains, tools and integrations with every model. langchain adopts the MIT licence, as declared on GitHub.",
-          "it": "LangChain è la piattaforma per l'ingegneria degli agenti AI, tra catene, strumenti e integrazioni con ogni modello. langchain adotta la licenza MIT, dichiarata su GitHub."
+          "en": "LangChain is the agent engineering platform, spanning chains, tools and integrations with every model Chains compose in Python with integrations for OpenAI, Anthropic and Gemini.",
+          "it": "LangChain è la piattaforma per l'ingegneria degli agenti AI, tra catene, strumenti e integrazioni con ogni modello Le catene si compongono in Python con integrazioni per OpenAI, Anthropic e Gemini."
         },
         "intermediate": {
           "en": "Compose chains and agents with LangChain: the most-used starting point for LLM apps.",
@@ -3992,8 +3992,8 @@
           "it": "Oltre 100 agenti, skill e app RAG, gratis e open source."
         },
         "expert": {
-          "en": "The collection of 100+ AI agents, skills and RAG apps, all free and open. The repository declares the Apache-2.0 licence for awesome-llm-apps.",
-          "it": "La raccolta di oltre 100 agenti AI, skill e app RAG, gratuita e open source. Il repository dichiara per awesome-llm-apps la licenza Apache-2.0."
+          "en": "The collection of 100+ AI agents, skills and RAG apps, all free and open The examples run in Python locally to study agents, skills and RAG hands-on.",
+          "it": "La raccolta di oltre 100 agenti AI, skill e app RAG, gratuita e open source Gli esempi sono in Python e si eseguono in locale per studiare agenti, skill e RAG dal vivo."
         },
         "intermediate": {
           "en": "Browse the Python collection: ready examples of agents, skills and RAG to study and copy.",
@@ -4011,8 +4011,8 @@
           "it": "Inferenza LLM in C/C++: veloce, ovunque, open source."
         },
         "expert": {
-          "en": "llama.cpp is the open-source engine for language-model inference in C/C++, efficient on any hardware. For llama.cpp, the declared licence is MIT.",
-          "it": "llama.cpp è il motore open source per l'inferenza dei modelli linguistici in C/C++, efficiente su ogni hardware. Per llama.cpp la licenza dichiarata è MIT."
+          "en": "llama.cpp is the open-source engine for language-model inference in C/C++, efficient on any hardware The engine compiles in C/C++ and runs inference locally, with no dedicated servers.",
+          "it": "llama.cpp è il motore open source per l'inferenza dei modelli linguistici in C/C++, efficiente su ogni hardware Il motore compila in C/C++ e fa inferenza in locale, senza server dedicati."
         },
         "intermediate": {
           "en": "Run language models locally with llama.cpp: the C/C++ engine runs on CPU, GPU and even mobile.",
@@ -4030,8 +4030,8 @@
           "it": "Verso la ricerca finanziaria agentica, multi-agente e LLM."
         },
         "expert": {
-          "en": "TradingAgents moves finance research towards multi-agent systems. The repository declares the Apache-2.0 licence for tradingagents.",
-          "it": "TradingAgents porta la ricerca finanziaria verso sistemi multi-agente. Il repository dichiara per tradingagents la licenza Apache-2.0."
+          "en": "TradingAgents moves finance research towards multi-agent systems Multiple agents research and trade financial markets with language models.",
+          "it": "TradingAgents porta la ricerca finanziaria verso sistemi multi-agente Gli agenti multipli ricercano e operano sui mercati finanziari con modelli linguistici."
         },
         "intermediate": {
           "en": "Experiment with agent teams that research and trade financial markets.",
@@ -4049,8 +4049,8 @@
           "it": "L'app open con cui tutti gestiscono gli agenti al lavoro."
         },
         "expert": {
-          "en": "paperclip is the open-source app for managing agents at work, with multi-agent orchestration. paperclip adopts the MIT licence, as declared on GitHub.",
-          "it": "paperclip è l'app open source per gestire gli agenti al lavoro, con orchestrazione multi-agente. paperclip adotta la licenza MIT, dichiarata su GitHub."
+          "en": "paperclip is the open-source app for managing agents at work, with multi-agent orchestration It plugs into Claude Code and Codex over MCP to orchestrate team agent work.",
+          "it": "paperclip è l'app open source per gestire gli agenti al lavoro, con orchestrazione multi-agente Si collega a Claude Code e Codex via MCP per orchestrare il lavoro degli agenti in team."
         },
         "intermediate": {
           "en": "Orchestrate multiple agents with paperclip over MCP: Claude Code, Codex and automated flows.",
@@ -4087,8 +4087,8 @@
           "it": "Serving LLM veloce e parco di memoria: il motore vLLM."
         },
         "expert": {
-          "en": "vLLM is the efficient inference and serving engine for language models. vllm ships under the declared Apache-2.0 licence.",
-          "it": "vLLM è il motore di inferenza e serving efficiente per i modelli linguistici. vllm è distribuito con licenza Apache-2.0 dichiarata."
+          "en": "vLLM is the efficient inference and serving engine for language models It squeezes throughput and memory on PyTorch with CUDA, for sustained high-load serving.",
+          "it": "vLLM è il motore di inferenza e serving efficiente per i modelli linguistici Ottimizza throughput e memoria su PyTorch con CUDA, per serving continuo ad alto carico."
         },
         "intermediate": {
           "en": "Serve Llama and transformers on CUDA and AMD with PyTorch: high throughput, low waste.",
@@ -4110,8 +4110,8 @@
           "en": "Use it for tasks lasting minutes to hours: sandboxes, memory, subagents and coordinated tools, with deep research."
         },
         "expert": {
-          "it": "deer-flow di ByteDance è un harness open source per SuperAgent a lungo orizzonte che ricercano, scrivono codice e creano. Coordina sandbox, memorie, strumenti, skill, sotto-agenti e un message gateway: il valore è gestire compiti complessi che richiedono da minuti a ore.",
-          "en": "ByteDance's deer-flow is an open-source harness for long-horizon SuperAgents that research, code and create. It coordinates sandboxes, memories, tools, skills, subagents and a message gateway: the value is handling complex tasks taking minutes to hours."
+          "it": "deer-flow di ByteDance è un harness open source per SuperAgent a lungo orizzonte che ricercano, scrivono codice e creano Coordina sandbox, memorie, strumenti, skill, sotto-agenti e un message gateway: il valore è gestire compiti complessi che richiedono da minuti a ore Pensato per ricerca e task lunghi con agenti che usano sandbox e memoria persistente.",
+          "en": "ByteDance's deer-flow is an open-source harness for long-horizon SuperAgents that research, code and create It coordinates sandboxes, memories, tools, skills, subagents and a message gateway: the value is handling complex tasks taking minutes to hours Meant for research and long tasks with agents using sandboxes and lasting memory."
         }
       }
     },
@@ -4125,8 +4125,8 @@
           "it": "18 lezioni Microsoft per iniziare a costruire agenti AI."
         },
         "expert": {
-          "en": "Microsoft's 18-lesson course for building AI agents from zero. The ai-agents-for-beginners repository declares the MIT licence.",
-          "it": "Il corso Microsoft in 18 lezioni per costruire agenti AI da zero. Sul repository di ai-agents-for-beginners risulta dichiarata la licenza MIT."
+          "en": "Microsoft's 18-lesson course for building AI agents from zero Lessons run on AutoGen, Semantic Kernel and Foundry with runnable local examples.",
+          "it": "Il corso Microsoft in 18 lezioni per costruire agenti AI da zero Le lezioni usano AutoGen, Semantic Kernel e Foundry con esempi eseguibili in locale."
         },
         "intermediate": {
           "en": "Follow the 18 lessons with AutoGen and Semantic Kernel: agentic RAG and modern frameworks.",
@@ -4144,8 +4144,8 @@
           "it": "Impara l'ingegneria AI: imparala, costruiscila, condividila."
         },
         "expert": {
-          "en": "The course for learning AI engineering by building it from scratch. For ai-engineering-from-scratch, the declared licence is MIT.",
-          "it": "Il corso per imparare l'ingegneria AI costruendola da zero. Per ai-engineering-from-scratch la licenza dichiarata è MIT."
+          "en": "The course for learning AI engineering by building it from scratch The course spans agents, vision and generative AI with projects to build and ship.",
+          "it": "Il corso per imparare l'ingegneria AI costruendola da zero Il corso copre agenti, visione e generative con progetti da costruire e pubblicare."
         },
         "intermediate": {
           "en": "Study agents, vision and generative AI in a from-scratch course, then build real projects.",
@@ -4163,8 +4163,8 @@
           "it": "Comprimi output e log prima che raggiungano l'LLM: meno token."
         },
         "expert": {
-          "en": "Headroom shrinks outputs, logs, files and RAG chunks on the way to the model: same answers with far fewer tokens. The headroom repository declares the Apache-2.0 licence.",
-          "it": "Headroom comprime output, log, file e chunk RAG prima del modello: stesse risposte con molti meno token. Sul repository di headroom risulta dichiarata la licenza Apache-2.0."
+          "en": "Headroom shrinks outputs, logs, files and RAG chunks on the way to the model: same answers with far fewer tokens It slots in as a library, proxy or MCP server between tools and the model.",
+          "it": "Headroom comprime output, log, file e chunk RAG prima del modello: stesse risposte con molti meno token Si usa come libreria, proxy o server MCP tra gli strumenti e il modello."
         },
         "intermediate": {
           "en": "Use Headroom as a library, proxy or MCP server: 20% fewer tokens for agents, up to 95% less on JSON.",
@@ -4946,8 +4946,8 @@
           "en": "Define a task in Python and let the agent browse and act on pages: try test sites before real automations."
         },
         "expert": {
-          "it": "browser-use è un'infrastruttura open source in Python per agenti che controllano il browser, basata su Playwright. L'agente vede la pagina e decide le azioni: utile per automazioni web complesse, con la cautela di limitare i siti e rivedere ciò che fa.",
-          "en": "browser-use is open-source Python infrastructure for agents that control the browser, based on Playwright. The agent sees the page and decides actions: useful for complex web automations, with the caution of limiting sites and reviewing what it does."
+          "it": "browser-use è un'infrastruttura open source in Python per agenti che controllano il browser, basata su Playwright L'agente vede la pagina e decide le azioni: utile per automazioni web complesse, con la cautela di limitare i siti e rivedere ciò che fa Richiede chiavi API dei modelli e credenziali solo per i siti che deve davvero usare.",
+          "en": "browser-use is open-source Python infrastructure for agents that control the browser, based on Playwright The agent sees the page and decides actions: useful for complex web automations, with the caution of limiting sites and reviewing what it does It needs model API keys plus credentials only for the sites it must really use."
         }
       }
     },
@@ -4961,8 +4961,8 @@
           "it": "Scraping web dalla singola richiesta alla scansione completa."
         },
         "expert": {
-          "en": "Scrapling is the Python web-scraping framework, from single requests to large-scale crawling, with selectors and stealth mode. The repository declares the BSD-3-Clause licence for Scrapling.",
-          "it": "Scrapling è il framework Python per lo scraping web, dalla singola richiesta alla scansione su larga scala, con selettori e modalità stealth. Il repository dichiara per Scrapling la licenza BSD-3-Clause."
+          "en": "Scrapling is the Python web-scraping framework, from single requests to large-scale crawling, with selectors and stealth mode It runs in Python on Playwright with selectors and stealth for simple sites and big crawls.",
+          "it": "Scrapling è il framework Python per lo scraping web, dalla singola richiesta alla scansione su larga scala, con selettori e modalità stealth Gira in Python sopra Playwright con selettori e stealth per siti semplici e crawler grandi."
         },
         "intermediate": {
           "en": "Scrape pages with Scrapling in Python: selectors, stealth and Playwright for simple sites and big crawls alike.",
@@ -4980,8 +4980,8 @@
           "it": "Crawler open per agenti: scraping, estrazione e ricerca."
         },
         "expert": {
-          "en": "crawl4ai is the open-source crawler for AI agents, self-hostable or on the free cloud. The declared licence of crawl4ai is Apache-2.0: read it before reusing the code.",
-          "it": "crawl4ai è il crawler open source per agenti AI, auto-ospitabile o su cloud gratis. La licenza dichiarata di crawl4ai è Apache-2.0: leggila prima di riusarne il codice."
+          "en": "crawl4ai is the open-source crawler for AI agents, self-hostable or on the free cloud It pulls clean Markdown with Playwright in Python, locally or with a free cloud key.",
+          "it": "crawl4ai è il crawler open source per agenti AI, auto-ospitabile o su cloud gratis Estrae Markdown pulito con Playwright in Python, in locale o con chiave gratuita sul cloud."
         },
         "intermediate": {
           "en": "Self-host the crawler or use the free cloud (1,000 credits): Markdown and MCP for agents.",
@@ -5725,8 +5725,8 @@
           "en": "It builds an interactive graph of the code: classes, functions and relations are navigated instead of reading files one by one."
         },
         "expert": {
-          "it": "Strumento che analizza un repository e ne produce un grafo di conoscenza interattivo, pensato per insegnare la struttura invece di impressionare con diagrammi. Utile in onboarding e revisioni; la qualita dipende da quanto il codice e regolare.",
-          "en": "A tool that analyses a repository and produces an interactive knowledge graph, meant to teach structure rather than impress with diagrams. Useful for onboarding and reviews; quality depends on how regular the code is."
+          "it": "Strumento che analizza un repository e ne produce un grafo di conoscenza interattivo, pensato per insegnare la struttura invece di impressionare con diagrammi Utile in onboarding e revisioni; la qualita dipende da quanto il codice e regolare Lavora con Claude Code e Codex leggendo il codice in locale per costruire il grafo.",
+          "en": "A tool that analyses a repository and produces an interactive knowledge graph, meant to teach structure rather than impress with diagrams Useful for onboarding and reviews; quality depends on how regular the code is It works with Claude Code and Codex, reading local code to build the graph."
         }
       }
     },
@@ -5740,8 +5740,8 @@
           "it": "Da PDF e immagini a dati strutturati: OCR in 100+ lingue."
         },
         "expert": {
-          "en": "PaddleOCR turns PDFs and images into structured data for AI, with a light toolkit and 100+ languages. The declared licence of paddleocr is Apache-2.0: read it before reusing the code.",
-          "it": "PaddleOCR trasforma PDF e immagini in dati strutturati per l'AI, con toolkit leggero e oltre 100 lingue. La licenza dichiarata di paddleocr è Apache-2.0: leggila prima di riusarne il codice."
+          "en": "PaddleOCR turns PDFs and images into structured data for AI, with a light toolkit and 100+ languages It reads text, tables and layout even in Chinese, with light PP-OCR models.",
+          "it": "PaddleOCR trasforma PDF e immagini in dati strutturati per l'AI, con toolkit leggero e oltre 100 lingue Riconosce testo, tabelle e layout anche in cinese, con modelli PP-OCR leggeri."
         },
         "intermediate": {
           "en": "Extract text and tables for LLMs: a bridge from scans to models, Chinese included.",
@@ -6462,8 +6462,8 @@
           "it": "Il framework dei modelli all'avanguardia: testo, visione e audio."
         },
         "expert": {
-          "en": "Transformers is Hugging Face's framework for defining cutting-edge machine-learning models across text, vision, audio and multimodal work, for inference and training. transformers adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "Transformers è il framework di Hugging Face per i modelli di apprendimento automatico in testo, visione, audio e multimodali, per inferenza e addestramento. transformers adotta la licenza Apache-2.0, dichiarata su GitHub."
+          "en": "Transformers is Hugging Face's framework for defining cutting-edge machine-learning models across text, vision, audio and multimodal work, for inference and training Weights download from the hub and run on PyTorch locally or in the cloud, for inference and training.",
+          "it": "Transformers è il framework di Hugging Face per i modelli di apprendimento automatico in testo, visione, audio e multimodali, per inferenza e addestramento I pesi si scaricano dall'hub e girano su PyTorch in locale o su cloud, per inferenza e training."
         },
         "intermediate": {
           "en": "Use pretrained models from the hub or train new ones: PyTorch, NLP, vision and speech recognition.",
@@ -6481,8 +6481,8 @@
           "it": "Il vocabolario di design per l'agente: niente fuffa AI."
         },
         "expert": {
-          "en": "impeccable gives the coding agent a design vocabulary: steering, critique and audit against AI slop. impeccable ships under the declared Apache-2.0 licence.",
-          "it": "impeccable dà all'agente il vocabolario del design: guida, critica e audit contro la fuffa AI. impeccable è distribuito con licenza Apache-2.0 dichiarata."
+          "en": "impeccable gives the coding agent a design vocabulary: steering, critique and audit against AI slop It runs inside the coding agent while designing, before slop lands in the code.",
+          "it": "impeccable dà all'agente il vocabolario del design: guida, critica e audit contro la fuffa AI Si usa dentro l'agente di programmazione mentre disegna, prima che la fuffa finisca nel codice."
         },
         "intermediate": {
           "en": "Steer with polish, review with critique: the skill catches slop before it ships.",
@@ -6500,8 +6500,8 @@
           "it": "Da documenti o temi a vere slide PowerPoint, con narrazione."
         },
         "expert": {
-          "en": "ppt-master builds real native PowerPoint decks from documents or topics, with charts, tables and audio narration. MIT is the licence declared for ppt-master.",
-          "it": "ppt-master trasforma documenti o argomenti in vere presentazioni PowerPoint native, con grafici, tabelle e narrazione audio. La licenza MIT è quella dichiarata per ppt-master."
+          "en": "ppt-master builds real native PowerPoint decks from documents or topics, with charts, tables and audio narration It uses the user's pptx templates and voices slides from speaker notes.",
+          "it": "ppt-master trasforma documenti o argomenti in vere presentazioni PowerPoint native, con grafici, tabelle e narrazione audio Usa i template pptx dell'utente e genera audio dalle note del relatore per ogni slide."
         },
         "intermediate": {
           "en": "Give it a document or topic: native shapes, transitions, data-backed charts and narrated audio on your templates.",
@@ -6519,8 +6519,8 @@
           "it": "UI locale per eseguire e allenare LLM e modelli diffusion."
         },
         "expert": {
-          "en": "unsloth runs and trains LLMs and diffusion models locally, across many formats and models. The unsloth repository declares the Apache-2.0 licence.",
-          "it": "unsloth esegue e allena LLM e modelli diffusion in locale, con tanti formati e modelli. Sul repository di unsloth risulta dichiarata la licenza Apache-2.0."
+          "en": "unsloth runs and trains LLMs and diffusion models locally, across many formats and models It supports GGUF, MLX, Qwen, DeepSeek and FLUX with fast local finetuning.",
+          "it": "unsloth esegue e allena LLM e modelli diffusion in locale, con tanti formati e modelli Supporta GGUF, MLX, Qwen, DeepSeek e FLUX con fine-tuning veloce in locale."
         },
         "intermediate": {
           "en": "Try GGUF, MLX, Qwen, DeepSeek, Gemma and FLUX with fast local fine-tuning.",
@@ -6823,8 +6823,8 @@
           "it": "Skill di Cloudflare per audit di sicurezza in più fasi, verificati."
         },
         "expert": {
-          "en": "Cloudflare's skill for coding-agent security audits: several independent phases with verified findings in machine-readable form. For security-audit-skill, the declared licence is MIT.",
-          "it": "La skill di Cloudflare per audit di sicurezza degli agenti di programmazione: più fasi indipendenti e scoperte verificate in formato leggibile dalle macchine. Per security-audit-skill la licenza dichiarata è MIT."
+          "en": "Cloudflare's skill for coding-agent security audits: several independent phases with verified findings in machine-readable form It triggers in the coding agent and returns verifiable findings in machine format.",
+          "it": "La skill di Cloudflare per audit di sicurezza degli agenti di programmazione: più fasi indipendenti e scoperte verificate in formato leggibile dalle macchine Si attiva nell'agente di programmazione e restituisce scoperte verificabili in formato macchina."
         },
         "intermediate": {
           "en": "Enable the skill in the coding agent: it runs the audit in independent phases and returns machine-readable findings.",
@@ -7108,8 +7108,8 @@
           "it": "L'elenco curato di riferimento per i server MCP."
         },
         "expert": {
-          "en": "awesome-mcp-servers is the reference curated list for discovering and comparing MCP servers. The awesome-mcp-servers repository declares the MIT licence.",
-          "it": "awesome-mcp-servers è l'elenco curato di riferimento per scoprire e confrontare i server MCP. Sul repository di awesome-mcp-servers risulta dichiarata la licenza MIT."
+          "en": "awesome-mcp-servers is the reference curated list for discovering and comparing MCP servers The list orders hundreds of servers by task, from filesystems to databases.",
+          "it": "awesome-mcp-servers è l'elenco curato di riferimento per scoprire e confrontare i server MCP L'elenco ordina centinaia di server per compito, dai file system ai database."
         },
         "intermediate": {
           "en": "Browse hundreds of servers sorted by task, and open only what your case needs.",
@@ -7245,8 +7245,8 @@
           "en": "An environment for DeepSeek agents built from plugins: add capabilities as separate pieces instead of rewriting the system."
         },
         "expert": {
-          "it": "Harness ufficiale DeepSeek con architettura a plugin (Cordis): estensioni, canali e strumenti si compongono attorno all'agente. Da valutare se si lavora con modelli DeepSeek e si vuole un guscio estendibile e manutenuto dal produttore.",
-          "en": "DeepSeek's official harness with a plugin architecture (Cordis): extensions, channels and tools compose around the agent. Worth evaluating if you work with DeepSeek models and want an extensible shell maintained by the maker."
+          "it": "Harness ufficiale DeepSeek con architettura a plugin (Cordis): estensioni, canali e strumenti si compongono attorno all'agente Da valutare se si lavora con modelli DeepSeek e si vuole un guscio estendibile e manutenuto dal produttore I plugin Cordis girano dentro l'harness con canali e strumenti condivisi tra gli agenti.",
+          "en": "DeepSeek's official harness with a plugin architecture (Cordis): extensions, channels and tools compose around the agent Worth evaluating if you work with DeepSeek models and want an extensible shell maintained by the maker Cordis plugins run inside the harness with channels and tools shared across agents."
         }
       }
     },
@@ -7279,8 +7279,8 @@
           "it": "L'harness originale: sciami multi-giocatore e memoria adattiva."
         },
         "expert": {
-          "en": "Ruflo is the original agent harness: swarms, adaptive memory and self-learning. Anyone reusing ruflo will find the MIT licence declared in the repository.",
-          "it": "Ruflo è l'harness originale per agenti: sciami, memoria adattiva e auto-apprendimento. Chi riusa ruflo trova la licenza MIT dichiarata nel repository."
+          "en": "Ruflo is the original agent harness: swarms, adaptive memory and self-learning It coordinates swarms and flows with vector RAG and adaptive memory on Claude and Codex.",
+          "it": "Ruflo è l'harness originale per agenti: sciami, memoria adattiva e auto-apprendimento Coordina sciami e flussi con RAG vettoriale e memoria adattiva su Claude e Codex."
         },
         "intermediate": {
           "en": "Deploy smart swarms and coordinate autonomous flows with built-in vector RAG.",
@@ -7659,8 +7659,8 @@
           "it": "Il WiFi diventa occhi: presenze e vitali senza videocamere."
         },
         "expert": {
-          "en": "RuView turns commodity WiFi into real-time spatial intelligence, spanning vitals and presence. The declared licence of ruview is MIT: read it before reusing the code.",
-          "it": "RuView trasforma il WiFi in intelligenza spaziale in tempo reale, tra vitali e presenze. La licenza dichiarata di ruview è MIT: leggila prima di riusarne il codice."
+          "en": "RuView turns commodity WiFi into real-time spatial intelligence, spanning vitals and presence It works with ESP32 and dedicated firmware for smart rooms and home safety.",
+          "it": "RuView trasforma il WiFi in intelligenza spaziale in tempo reale, tra vitali e presenze Funziona con ESP32 e firmware dedicato per stanze intelligenti e sicurezza domestica."
         },
         "intermediate": {
           "en": "Use WiFi signals and ESP32 for smart rooms: monitoring and poses with zero video pixels.",
@@ -7830,8 +7830,8 @@
           "it": "Video brevi in HD da un tema: l'AI fa tutto, tu pubblichi."
         },
         "expert": {
-          "en": "MoneyPrinterTurbo generates HD short videos from topics or keywords through automated AI workflows: editing, subtitles and speech synthesis. moneyprinterturbo ships under the declared MIT licence.",
-          "it": "MoneyPrinterTurbo genera brevi video HD da temi o parole chiave con flussi AI automatici: montaggio, sottotitoli e sintesi vocale. moneyprinterturbo è distribuito con licenza MIT dichiarata."
+          "en": "MoneyPrinterTurbo generates HD short videos from topics or keywords through automated AI workflows: editing, subtitles and speech synthesis It edits locally with Python and ffmpeg, with synthetic voices and subtitles for TikTok and Reels.",
+          "it": "MoneyPrinterTurbo genera brevi video HD da temi o parole chiave con flussi AI automatici: montaggio, sottotitoli e sintesi vocale Monta in locale con Python e ffmpeg, con voci sintetiche e sottotitoli per TikTok e Reels."
         },
         "intermediate": {
           "en": "Give it a topic or keyword: automated editing with subtitles, speech synthesis and ffmpeg for TikTok and Reels.",
@@ -7849,8 +7849,8 @@
           "it": "Dai all'agente occhi su tutto internet, senza costi API."
         },
         "expert": {
-          "en": "Agent-Reach gives the AI agent eyes over the whole internet through one CLI, with zero API fees. The agent-reach repository declares the MIT licence.",
-          "it": "Agent-Reach dà all'agente AI occhi su tutta internet via CLI, senza costi di API. Sul repository di agent-reach risulta dichiarata la licenza MIT."
+          "en": "Agent-Reach gives the AI agent eyes over the whole internet through one CLI, with zero API fees It reads Twitter, Reddit, YouTube and GitHub from the command line with no paid keys.",
+          "it": "Agent-Reach dà all'agente AI occhi su tutta internet via CLI, senza costi di API Legge Twitter, Reddit, YouTube e GitHub da riga di comando senza chiavi a pagamento."
         },
         "intermediate": {
           "en": "Read and search Twitter, Reddit, YouTube and GitHub from one free CLI.",

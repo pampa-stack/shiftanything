@@ -555,8 +555,8 @@
           "en": "The MCP server makes it usable from agents such as Claude Code."
         },
         "expert": {
-          "it": "Applicazione web e desktop con un server MCP per creare e modificare diagrammi draw.io in chat. Il server MCP lo rende utilizzabile da agenti come Claude Code.",
-          "en": "A web and desktop app with an MCP server for creating and editing draw.io diagrams by chatting. The MCP server makes it usable from agents such as Claude Code."
+          "it": "Applicazione web e desktop con un server MCP per creare e modificare diagrammi draw.io in chat Disegna ed edita diagrammi draw.io chattando, su web, desktop e MCP.",
+          "en": "A web and desktop app with an MCP server for creating and editing draw.io diagrams by chatting It draws and edits draw.io diagrams by chatting, on web, desktop and MCP."
         }
       }
     },
@@ -574,8 +574,8 @@
           "en": "The configuration sets which model it uses and what it may read and change: check it before giving it access to a project."
         },
         "expert": {
-          "it": "Agente di programmazione open source da usare nell'editor. La configurazione stabilisce quale modello usa e che cosa può leggere e modificare: controllala prima di dargli accesso a un progetto.",
-          "en": "An open-source coding agent to use in your editor. The configuration sets which model it uses and what it may read and change: check it before giving it access to a project."
+          "it": "Agente di programmazione open source da usare nell'editor Si installa nell'editor con CLI e strumenti condivisi per programmare con l'AI.",
+          "en": "An open-source coding agent to use in your editor It installs in the editor with CLI and shared tools for coding with AI."
         }
       },
       "name": "Continue"
@@ -614,8 +614,8 @@
           "en": "More a testbed for ideas than a production tool."
         },
         "expert": {
-          "it": "Progetto di OpenBMB per sviluppare software con la collaborazione di più agenti basati su modelli linguistici (versione 2.0). Più un banco di prova di idee che uno strumento di produzione.",
-          "en": "An OpenBMB project for building software through the collaboration of several language-model agents (version 2.0). More a testbed for ideas than a production tool."
+          "it": "Progetto di OpenBMB per sviluppare software con la collaborazione di più agenti basati su modelli linguistici (versione 2.0) Gli agenti collaborano come una software house virtuale dalla versione 2.0.",
+          "en": "An OpenBMB project for building software through the collaboration of several language-model agents (version 2.0) Agents collaborate like a virtual software house since version 2.0."
         }
       }
     },
@@ -633,8 +633,8 @@
           "en": "It gives the agent access to repos, issues and pull requests with the token you provide: use a token with only the permissions needed."
         },
         "expert": {
-          "it": "Server MCP ufficiale di GitHub. Dà all'agente accesso a repo, issue e pull request con il token che gli fornisci: usa un token con i soli permessi necessari.",
-          "en": "GitHub's official MCP server. It gives the agent access to repos, issues and pull requests with the token you provide: use a token with only the permissions needed."
+          "it": "Server MCP ufficiale di GitHub Il server ufficiale espone l'API GitHub agli agenti via MCP.",
+          "en": "GitHub's official MCP server The official server exposes the GitHub API to agents over MCP."
         }
       },
       "name": "GitHub MCP server"
@@ -653,8 +653,8 @@
           "en": "It needs choices about where data lives and which models to use."
         },
         "expert": {
-          "it": "Piattaforma open source di memoria per agenti (grafo di conoscenza e database vettoriale) con interfaccia MCP. Richiede scelte su dove tenere i dati e su quali modelli usare.",
-          "en": "An open-source memory platform for agents (knowledge graph plus vector database) with an MCP interface. It needs choices about where data lives and which models to use."
+          "it": "Piattaforma open source di memoria per agenti (grafo di conoscenza e database vettoriale) con interfaccia MCP Usa piccoli modelli gratis per memoria persistente con grafo e vettori.",
+          "en": "An open-source memory platform for agents (knowledge graph plus vector database) with an MCP interface It uses small free models for lasting memory with graphs and vectors."
         }
       }
     },
@@ -710,8 +710,8 @@
           "en": "Always check the cited sources: a well-written report can still contain errors."
         },
         "expert": {
-          "it": "Agente autonomo che fa ricerche approfondite su qualsiasi tema con il modello che scegli. Controlla sempre le fonti citate: un rapporto ben scritto può contenere errori.",
-          "en": "An autonomous agent that does deep research on any topic with the model you choose. Always check the cited sources: a well-written report can still contain errors."
+          "it": "Agente autonomo che fa ricerche approfondite su qualsiasi tema con il modello che scegli Cerca sul web in Python e scrive report con fonti citate da verificare.",
+          "en": "An autonomous agent that does deep research on any topic with the model you choose It searches the web in Python and writes reports with cited sources to check."
         }
       }
     },
@@ -729,8 +729,8 @@
           "en": "A Claude Code plugin that shows context usage, running tools and active agents in real time, and it is installed or used as a tool of its own."
         },
         "expert": {
-          "it": "Plugin per Claude Code che mostra in tempo reale l'uso del contesto, gli strumenti in esecuzione e gli agenti attivi.",
-          "en": "A Claude Code plugin that shows context usage, running tools and active agents in real time."
+          "it": "Plugin per Claude Code che mostra in tempo reale l'uso del contesto, gli strumenti in esecuzione e gli agenti attivi Mostra contesto, strumenti e todo in TypeScript dentro la riga di comando.",
+          "en": "A Claude Code plugin that shows context usage, running tools and active agents in real time It shows context, tools and todos in TypeScript inside the command line."
         }
       }
     },
@@ -748,8 +748,8 @@
           "en": "A tool for developers: it is for building connections, not for using them."
         },
         "expert": {
-          "it": "Libreria Python per creare server e client MCP con poco codice. È uno strumento per sviluppatori: serve a costruire collegamenti, non ad usarli.",
-          "en": "A Python library for building MCP servers and clients with little code. A tool for developers: it is for building connections, not for using them."
+          "it": "Libreria Python per creare server e client MCP con poco codice Costruisce server e client MCP in Python con poche righe di codice.",
+          "en": "A Python library for building MCP servers and clients with little code It builds MCP servers and clients in Python with a few lines of code."
         }
       }
     },
@@ -767,8 +767,8 @@
           "en": "Useful before installing third-party skills, but it does not replace reading them yourself."
         },
         "expert": {
-          "it": "Scanner di sicurezza di NVIDIA per le skill degli agenti: cerca vulnerabilità, schemi malevoli e rischi. Utile prima di installare skill di terzi, ma non sostituisce la tua lettura.",
-          "en": "An NVIDIA security scanner for agent skills: it looks for vulnerabilities, malicious patterns and risks. Useful before installing third-party skills, but it does not replace reading them yourself."
+          "it": "Scanner di sicurezza di NVIDIA per le skill degli agenti: cerca vulnerabilità, schemi malevoli e rischi Cerca prompt injection, esfiltrazioni e rischi supply-chain nelle skill.",
+          "en": "An NVIDIA security scanner for agent skills: it looks for vulnerabilities, malicious patterns and risks It hunts prompt injection, exfiltration and supply-chain risks in skills."
         }
       }
     },
@@ -786,8 +786,8 @@
           "en": "Plugin from the Compound Engineering team that works with Claude Code, Codex, Cursor and more: a working method with its own skills. Built for, and it activates as a skill when the task calls for it."
         },
         "expert": {
-          "it": "Plugin ufficiale «Compound Engineering» per Claude Code, Codex, Cursor e altri: un metodo di lavoro con skill dedicate. Pensato per chi usa agenti ogni giorno.",
-          "en": "Plugin from the Compound Engineering team that works with Claude Code, Codex, Cursor and more: a working method with its own skills. Built for people who use agents daily."
+          "it": "Pensato per chi usa agenti ogni giorno Il plugin ufficiale porta il metodo compound in Claude Code, Codex e Cursor.",
+          "en": "Built for people who use agents daily The official plugin brings the compound method to Claude Code, Codex and Cursor."
         }
       }
     },
@@ -3137,8 +3137,8 @@
           "it": "Usa Codex da Claude Code: revisioni o compiti delegati."
         },
         "expert": {
-          "en": "The plugin for driving Codex without leaving Claude Code: code reviews and delegated chores.",
-          "it": "Il plugin per usare Codex dentro Claude Code, per revisionare codice o delegare compiti. La licenza Apache-2.0 è quella dichiarata per codex-plugin-cc."
+          "en": "The plugin for driving Codex without leaving Claude Code: code reviews and delegated chores It hands reviews and chores to Codex while staying in the Claude Code flow.",
+          "it": "Il plugin per usare Codex dentro Claude Code, per revisionare codice o delegare compiti Delega revisioni e task a Codex restando dentro il flusso di Claude Code."
         },
         "intermediate": {
           "en": "Hand Codex reviews and chores without leaving Claude Code.",
@@ -3175,8 +3175,8 @@
           "it": "L'agente di codice AI open che vive nel tuo terminale."
         },
         "expert": {
-          "en": "qwen-code is the open-source AI coding agent in the terminal. qwen-code adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "qwen-code è l'agente di programmazione AI open source nel terminale. qwen-code adotta la licenza Apache-2.0, dichiarata su GitHub."
+          "en": "qwen-code is the open-source AI coding agent in the terminal It codes in the terminal with dev tools and MCP for Qwen agents.",
+          "it": "qwen-code è l'agente di programmazione AI open source nel terminale Programma nel terminale con strumenti dev e MCP per gli agenti Qwen."
         },
         "intermediate": {
           "en": "Code with Qwen in the terminal: an agentic CLI with MCP for dev tools.",
@@ -4429,8 +4429,8 @@
           "it": "Il tuo agente personale per il trading, anche multi-agente."
         },
         "expert": {
-          "en": "Vibe-Trading is the personal trading agent with backtesting and quantitative finance. vibe-trading ships under the declared MIT licence.",
-          "it": "Vibe-Trading è l'agente personale per il trading con backtesting e finanza quantitativa. vibe-trading è distribuito con licenza MIT dichiarata."
+          "en": "Vibe-Trading is the personal trading agent with backtesting and quantitative finance It runs quantitative backtests in Python with multiple agents for algorithmic trading.",
+          "it": "Vibe-Trading è l'agente personale per il trading con backtesting e finanza quantitativa Esegue backtest quantitativi in Python con agenti multipli per trading algoritmico."
         },
         "intermediate": {
           "en": "Test strategies with quantitative backtesting: algorithmic trading in Python with LLMs and MCP.",
@@ -4448,8 +4448,8 @@
           "it": "Programma i modelli linguistici, non limitarti ai prompt."
         },
         "expert": {
-          "en": "DSPy is Stanford's framework for programming models instead of prompting them. dspy adopts the MIT licence, as declared on GitHub.",
-          "it": "DSPy è il framework per programmare i modelli invece di scrivere prompt. dspy adotta la licenza MIT, dichiarata su GitHub."
+          "en": "DSPy is Stanford's framework for programming models instead of prompting them You program it in Python by defining signatures and modules the framework tunes itself.",
+          "it": "DSPy è il framework per programmare i modelli invece di scrivere prompt Si programma in Python definendo firme e moduli che il framework ottimizza da solo."
         },
         "intermediate": {
           "en": "Define DSPy signatures and modules from Stanford: the framework tunes prompts for you.",
@@ -4467,8 +4467,8 @@
           "it": "Serving veloce per LLM e multimodali, anche MoE e DeepSeek."
         },
         "expert": {
-          "en": "SGLang is the high-performance serving framework for language and multimodal models. Check the declared Apache-2.0 licence of sglang before production use.",
-          "it": "SGLang è il framework di serving ad alte prestazioni per modelli linguistici e multimodali. Controlla la licenza Apache-2.0 dichiarata di sglang prima dell'uso in produzione."
+          "en": "SGLang is the high-performance serving framework for language and multimodal models It serves Llama, MoE and multimodal models on CUDA with tuned high-load inference.",
+          "it": "SGLang è il framework di serving ad alte prestazioni per modelli linguistici e multimodali Serve Llama, MoE e multimodali su CUDA con inferenza ottimizzata ad alto carico."
         },
         "intermediate": {
           "en": "Serve models on CUDA and Blackwell with SGLang: tuned inference for Llama and kin.",
@@ -4486,8 +4486,8 @@
           "it": "Il motore di risposte AI: cerca e risponde con le fonti."
         },
         "expert": {
-          "en": "Vane is the AI-powered answering engine, open-source and built on SearXNG. The vane repository declares the MIT licence.",
-          "it": "Vane è il motore di risposte con l'AI, open source e costruito su SearXNG. Sul repository di vane risulta dichiarata la licenza MIT."
+          "en": "Vane is the AI-powered answering engine, open-source and built on SearXNG It queries SearXNG and synthesizes cited answers like an AI search engine.",
+          "it": "Vane è il motore di risposte con l'AI, open source e costruito su SearXNG Interroga SearXNG e sintetizza risposte con citazioni come un motore di ricerca AI."
         },
         "intermediate": {
           "en": "Query Vane like an AI search engine: direct answers built on SearXNG.",
@@ -4509,8 +4509,8 @@
           "en": "Define agents and their interactions and watch every step: the framework aims at visibility and control, not just the result."
         },
         "expert": {
-          "it": "AgentScope è un framework per agenti AI che si possono vedere, capire e di cui fidarsi, con supporto multi-agente e multimodale e integrazione MCP. Il valore è la trasparenza dell'esecuzione: ogni messaggio e decisione è ispezionabile, utile per collaudare sistemi di agenti.",
-          "en": "AgentScope is a framework for AI agents you can see, understand and trust, with multi-agent and multimodal support and MCP integration. The value is execution transparency: every message and decision is inspectable, useful for testing agent systems."
+          "it": "AgentScope è un framework per agenti AI che si possono vedere, capire e di cui fidarsi, con supporto multi-agente e multimodale e integrazione MCP Il valore è la trasparenza dell'esecuzione: ogni messaggio e decisione è ispezionabile, utile per collaudare sistemi di agenti Ogni messaggio resta ispezionabile per collaudare i sistemi.",
+          "en": "AgentScope is a framework for AI agents you can see, understand and trust, with multi-agent and multimodal support and MCP integration The value is execution transparency: every message and decision is inspectable, useful for testing agent systems Every message stays inspectable for testing the systems."
         }
       }
     },
@@ -4524,8 +4524,8 @@
           "it": "Agenti AI autonomi per penetration test complessi."
         },
         "expert": {
-          "en": "pentagi is a system of self-directed AI agents for hard penetration tests. The pentagi repository declares the MIT licence.",
-          "it": "pentagi è il sistema di agenti AI autonomi per penetration test complessi. Sul repository di pentagi risulta dichiarata la licenza MIT."
+          "en": "pentagi is a system of self-directed AI agents for hard penetration tests The multi-agent system in Go and React automates tests with GraphQL probes.",
+          "it": "pentagi è il sistema di agenti AI autonomi per penetration test complessi Il sistema multi-agente in Go e React automatizza i test con sonde GraphQL."
         },
         "intermediate": {
           "en": "Launch the multi-agent system in Go and React: automated security tests with GraphQL.",
@@ -4676,8 +4676,8 @@
           "it": "RAG modulare basata su grafi, dal team Microsoft Research."
         },
         "expert": {
-          "en": "GraphRAG is Microsoft's modular graph-based RAG system. graphrag adopts the MIT licence, as declared on GitHub.",
-          "it": "GraphRAG è il sistema RAG modulare su grafi di Microsoft. graphrag adotta la licenza MIT, dichiarata su GitHub."
+          "en": "GraphRAG is Microsoft's modular graph-based RAG system It builds graphs from documents and queries with GPT for grounded answers.",
+          "it": "GraphRAG è il sistema RAG modulare su grafi di Microsoft Costruisce grafi da documenti e interroga con GPT per risposte fondate."
         },
         "intermediate": {
           "en": "Build RAG on knowledge graphs with graphrag: composable pipelines with GPT and LLMs.",
@@ -4733,8 +4733,8 @@
           "it": "Grafi di conoscenza in tempo reale per gli agenti AI."
         },
         "expert": {
-          "en": "Graphiti keeps live knowledge graphs for AI agents, between RAG and language models. Check the declared Apache-2.0 licence of graphiti before production use.",
-          "it": "Graphiti costruisce grafi di conoscenza in tempo reale per gli agenti AI, tra RAG e modelli linguistici. Controlla la licenza Apache-2.0 dichiarata di graphiti prima dell'uso in produzione."
+          "en": "Graphiti keeps live knowledge graphs for AI agents, between RAG and language models It refreshes nodes and edges live for agents with RAG and models.",
+          "it": "Graphiti costruisce grafi di conoscenza in tempo reale per gli agenti AI, tra RAG e modelli linguistici Aggiorna nodi e relazioni in tempo reale per agenti con RAG e modelli."
         },
         "intermediate": {
           "en": "Build the agent's knowledge graph with Graphiti: nodes and edges updated in real time.",
@@ -4752,8 +4752,8 @@
           "it": "Mappa locale del codice per revisioni AI con meno contesto."
         },
         "expert": {
-          "en": "A code-intelligence graph that stays local, for MCP and CLI, with benchmarked context cuts. code-review-graph adopts the MIT licence, as declared on GitHub.",
-          "it": "Il grafo di conoscenza locale del codice per MCP e CLI, con riduzioni di contesto misurate. code-review-graph adotta la licenza MIT, dichiarata su GitHub."
+          "en": "A code-intelligence graph that stays local, for MCP and CLI, with benchmarked context cuts The incremental map in Python shrinks the context read in reviews.",
+          "it": "Il grafo di conoscenza locale del codice per MCP e CLI, con riduzioni di contesto misurate La mappa incrementale in Python riduce il contesto letto nelle revisioni."
         },
         "intermediate": {
           "en": "Build the incremental graph over MCP or CLI: tools read only what matters.",
@@ -4809,8 +4809,8 @@
           "it": "Framework per orchestrare app LLM pronte alla produzione, a pipeline."
         },
         "expert": {
-          "en": "Haystack is the open-source AI orchestration framework for context-engineered LLM applications: modular pipelines and agents with control over retrieval, routing, memory and generation. haystack ships under the declared Apache-2.0 licence.",
-          "it": "Haystack è il framework open source per orchestrare applicazioni LLM ingegnerizzate sul contesto: pipeline modulari e agenti con controllo su recupero, instradamento, memoria e generazione. haystack è distribuito con licenza Apache-2.0 dichiarata."
+          "en": "Haystack is the open-source AI orchestration framework for context-engineered LLM applications: modular pipelines and agents with control over retrieval, routing, memory and generation It composes pipelines and agents in Python with control over retrieval and memory.",
+          "it": "Haystack è il framework open source per orchestrare applicazioni LLM ingegnerizzate sul contesto: pipeline modulari e agenti con controllo su recupero, instradamento, memoria e generazione Compone pipeline e agenti in Python con controllo su recupero e memoria."
         },
         "intermediate": {
           "en": "Build modular pipelines and agent workflows in Haystack: you keep explicit control of retrieval, routing and memory.",
@@ -5056,8 +5056,8 @@
           "it": "Scraping Python guidato dall'AI: pagine in Markdown per RAG."
         },
         "expert": {
-          "en": "Scrapegraph-ai is the AI-based Python scraper for web crawlers and Markdown. MIT is the licence declared for scrapegraph-ai.",
-          "it": "Scrapegraph-ai è lo scraper Python basato sull'AI per crawler web e Markdown. La licenza MIT è quella dichiarata per scrapegraph-ai."
+          "en": "Scrapegraph-ai is the AI-based Python scraper for web crawlers and Markdown It structures pages into Markdown for crawlers and RAG with language models.",
+          "it": "Scrapegraph-ai è lo scraper Python basato sull'AI per crawler web e Markdown Struttura pagine in Markdown per crawler e RAG con modelli linguistici."
         },
         "intermediate": {
           "en": "Collect and structure pages with LLM crawlers: clean output for RAG and datasets.",
@@ -5075,8 +5075,8 @@
           "it": "Trasforma siti in CLI e usa il tuo browser loggato con l'AI."
         },
         "expert": {
-          "en": "OpenCLI turns any website into a CLI and lets the agent use the logged-in browser. opencli adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "OpenCLI trasforma qualsiasi sito in CLI e fa usare all'agente il browser già autenticato. opencli adotta la licenza Apache-2.0, dichiarata su GitHub."
+          "en": "OpenCLI turns any website into a CLI and lets the agent use the logged-in browser Sites become terminal commands riding the authenticated session.",
+          "it": "OpenCLI trasforma qualsiasi sito in CLI e fa usare all'agente il browser già autenticato I siti diventano comandi da terminale che usano la sessione autenticata."
         },
         "intermediate": {
           "en": "Wrap a site in CLI commands with Playwright: the agent browses already logged in as you.",
@@ -5098,8 +5098,8 @@
           "en": "Include it in the page and ask the agent to click and fill in: useful to automate interfaces without APIs, try a test environment."
         },
         "expert": {
-          "it": "page-agent di Alibaba è un agente GUI JavaScript che vive dentro la pagina web e la controlla con il linguaggio naturale, via MCP. A differenza dell'automazione esterna, legge e agisce sugli elementi della pagina stessa: utile per interfacce senza API, con attenzione ai siti su cui lo si lascia operare.",
-          "en": "Alibaba's page-agent is a JavaScript GUI agent that lives inside the web page and controls it with natural language, over MCP. Unlike external automation, it reads and acts on the page's own elements: useful for interfaces without APIs, with care about the sites you let it operate on."
+          "it": "page-agent di Alibaba è un agente GUI JavaScript che vive dentro la pagina web e la controlla con il linguaggio naturale, via MCP A differenza dell'automazione esterna, legge e agisce sugli elementi della pagina stessa: utile per interfacce senza API, con attenzione ai siti su cui lo si lascia operare Legge e agisce sugli elementi della pagina con JavaScript e TypeScript.",
+          "en": "Alibaba's page-agent is a JavaScript GUI agent that lives inside the web page and controls it with natural language, over MCP Unlike external automation, it reads and acts on the page's own elements: useful for interfaces without APIs, with care about the sites you let it operate on It reads and acts on page elements with JavaScript and TypeScript."
         }
       }
     },
@@ -5113,8 +5113,8 @@
           "it": "L'alternativa open a Semrush e Ahrefs: SEO via MCP e skill."
         },
         "expert": {
-          "en": "open-seo is an open alternative to Semrush and Ahrefs: SEO tools with audits, keywords and backlinks over MCP. The declared licence of open-seo is MIT: read it before reusing the code.",
-          "it": "open-seo è l'alternativa open source a Semrush e Ahrefs: strumenti SEO con audit, keyword e backlink via MCP. La licenza dichiarata di open-seo è MIT: leggila prima di riusarne il codice."
+          "en": "open-seo is an open alternative to Semrush and Ahrefs: SEO tools with audits, keywords and backlinks over MCP It runs audits, keywords and backlinks over MCP without pricey subscriptions.",
+          "it": "open-seo è l'alternativa open source a Semrush e Ahrefs: strumenti SEO con audit, keyword e backlink via MCP Fa audit, keyword e backlink via MCP senza gli abbonamenti costosi."
         },
         "intermediate": {
           "en": "Connect the MCP server to the SEO agent: keyword research, audits and backlinks with no pricey subscriptions.",
@@ -5531,8 +5531,8 @@
           "it": "Computer-use 2.0 su scala: driver open e sandbox per ogni OS."
         },
         "expert": {
-          "en": "cua scales computer-use 2.0 with open drivers, sandboxes and benchmarks for training and evaluation. For cua, the declared licence is MIT.",
-          "it": "cua scala il computer-use con driver open, sandbox e benchmark per training e valutazione. Per cua la licenza dichiarata è MIT."
+          "en": "cua scales computer-use 2.0 with open drivers, sandboxes and benchmarks for training and evaluation It virtualizes macOS with open drivers to train computer-use agents at scale.",
+          "it": "cua scala il computer-use con driver open, sandbox e benchmark per training e valutazione Virtualizza macOS con driver aperti per allenare agenti computer-use su scala."
         },
         "intermediate": {
           "en": "Train and evaluate computer-use agents on virtualized macOS: drivers, sandboxes, benchmarks.",
@@ -5550,8 +5550,8 @@
           "it": "L'infrastruttura di ricerca per l'AI: il database vettoriale open source."
         },
         "expert": {
-          "en": "Chroma is the open-source vector database for AI, with a Rust core: it stores embeddings with metadata and retrieves by semantic similarity. Check the declared Apache-2.0 licence of chroma before production use.",
-          "it": "Chroma è il database vettoriale open source per l'AI, con nucleo in Rust: conserva embedding e metadati e ritrova per somiglianza semantica. Controlla la licenza Apache-2.0 dichiarata di chroma prima dell'uso in produzione."
+          "en": "Chroma is the open-source vector database for AI, with a Rust core: it stores embeddings with metadata and retrieves by semantic similarity It embeds in apps for semantic search over embeddings and metadata.",
+          "it": "Chroma è il database vettoriale open source per l'AI, con nucleo in Rust: conserva embedding e metadati e ritrova per somiglianza semantica Si incorpora nelle app per ricerca semantica su embedding e metadati."
         },
         "intermediate": {
           "en": "Embed Chroma in your app and search it by meaning: indexing and semantic search ready to go.",
@@ -5801,8 +5801,8 @@
           "en": "From a PDF it produces a Claude Code skill: the book's content becomes a reference you can consult while you work."
         },
         "expert": {
-          "it": "Convertitore da libro tecnico (PDF) a skill SKILL.md per Claude Code, pensato per studiare e riusare un testo mentre si programma. La qualita dipende da OCR e struttura del PDF; verifica diritti e licenza del libro prima di ridistribuire la skill.",
-          "en": "A converter from technical book (PDF) to a SKILL.md skill for Claude Code, meant for studying and reusing a text while coding. Quality depends on OCR and PDF structure; check the book's rights and licence before redistributing the skill."
+          "it": "Convertitore da libro tecnico (PDF) a skill SKILL.md per Claude Code, pensato per studiare e riusare un testo mentre si programma Elabora PDF tecnici in skill con gestione documentale e contesto ingegnerizzato.",
+          "en": "A converter from technical book (PDF) to a SKILL.md skill for Claude Code, meant for studying and reusing a text while coding It processes technical PDFs into skills with document handling and engineered context."
         }
       }
     },
@@ -5835,8 +5835,8 @@
           "it": "La suite Office fatta per gli agenti: Word, Excel e PowerPoint."
         },
         "expert": {
-          "en": "OfficeCLI is the office suite made for AI agents: it reads, edits and automates Word, Excel and PowerPoint in one free binary. Anyone reusing officecli will find the Apache-2.0 licence declared in the repository.",
-          "it": "OfficeCLI è la suite Office pensata per gli agenti AI: legge, modifica e automatizza Word, Excel e PowerPoint in un solo binario gratuito. Chi riusa officecli trova la licenza Apache-2.0 dichiarata nel repository."
+          "en": "OfficeCLI is the office suite made for AI agents: it reads, edits and automates Word, Excel and PowerPoint in one free binary The single binary needs no installed Office and talks to Claude and Codex.",
+          "it": "OfficeCLI è la suite Office pensata per gli agenti AI: legge, modifica e automatizza Word, Excel e PowerPoint in un solo binario gratuito Il binario unico non richiede Office installato e parla con Claude e Codex."
         },
         "intermediate": {
           "en": "Read, edit and automate docx, xlsx and pptx with a single binary, no Office install needed.",
@@ -5854,8 +5854,8 @@
           "it": "PDF pronti per l'AI: parsing e accessibilità automatici."
         },
         "expert": {
-          "en": "The open-source PDF parser for AI-ready data, with automated accessibility. For opendataloader-pdf, the declared licence is Apache-2.0.",
-          "it": "Il parser PDF open source per dati pronti all'AI, con accessibilità automatica. Per opendataloader-pdf la licenza dichiarata è Apache-2.0."
+          "en": "The open-source PDF parser for AI-ready data, with automated accessibility It converts to Markdown, JSON and HTML with tables for RAG-ready data.",
+          "it": "Il parser PDF open source per dati pronti all'AI, con accessibilità automatica Converte in Markdown, JSON e HTML con tabelle per dati pronti alla RAG."
         },
         "intermediate": {
           "en": "Convert PDFs to Markdown, JSON and HTML with tables: clean data for RAG.",
@@ -5873,8 +5873,8 @@
           "it": "Impacchetta il repo in un file che l'AI legge volentieri."
         },
         "expert": {
-          "en": "Repomix packs entire repositories into single AI-friendly files. The repomix repository declares the MIT licence.",
-          "it": "Repomix impacchetta l'intero repository in un solo file adatto all'AI. Sul repository di repomix risulta dichiarata la licenza MIT."
+          "en": "Repomix packs entire repositories into single AI-friendly files It packs code and docs into tidy files for Claude, ChatGPT and DeepSeek.",
+          "it": "Repomix impacchetta l'intero repository in un solo file adatto all'AI Impacchetta codice e docs in file ordinati per Claude, ChatGPT e DeepSeek."
         },
         "intermediate": {
           "en": "Feed the codebase to Claude, ChatGPT or DeepSeek in one tidy file.",
@@ -6348,8 +6348,8 @@
           "it": "La guida per mettere a punto e distribuire modelli aperti, anche multimodali."
         },
         "expert": {
-          "en": "Self-llm is the hands-on guide to open large models: fine-tuning (full or LoRA) and deployment on Linux of Chinese and foreign LLMs and multimodal models. For self-llm, the declared licence is Apache-2.0.",
-          "it": "Self-llm è la «guida all'uso» dei grandi modelli aperti: messa a punto (completa o LoRA) e distribuzione su Linux di LLM e multimodali cinesi e stranieri. Per self-llm la licenza dichiarata è Apache-2.0."
+          "en": "Self-llm is the hands-on guide to open large models: fine-tuning (full or LoRA) and deployment on Linux of Chinese and foreign LLMs and multimodal models It spans Qwen, Llama 3, ChatGLM and more with step-by-step Linux guides.",
+          "it": "Self-llm è la «guida all'uso» dei grandi modelli aperti: messa a punto (completa o LoRA) e distribuzione su Linux di LLM e multimodali cinesi e stranieri Copre Qwen, Llama 3, ChatGLM e altri con guide passo passo su Linux."
         },
         "intermediate": {
           "en": "Follow the tutorial on Linux: full or LoRA fine-tuning plus deployment of Qwen, Llama 3, ChatGLM and more.",
@@ -6538,8 +6538,8 @@
           "it": "Il frontend per agenti e UI generative: React, mobile e Slack."
         },
         "expert": {
-          "en": "CopilotKit is the frontend stack for agents and generative UI on React, Angular, mobile and Slack, from the makers of the AG-UI protocol. Check the declared MIT licence of CopilotKit before production use.",
-          "it": "CopilotKit è lo stack frontend per agenti e interfacce generative, su React, Angular, mobile e Slack, dagli autori del protocollo AG-UI. Controlla la licenza MIT dichiarata di CopilotKit prima dell'uso in produzione."
+          "en": "CopilotKit is the frontend stack for agents and generative UI on React, Angular, mobile and Slack, from the makers of the AG-UI protocol It drops into React and Next.js with the AG-UI protocol for interfaces agents keep fresh.",
+          "it": "CopilotKit è lo stack frontend per agenti e interfacce generative, su React, Angular, mobile e Slack, dagli autori del protocollo AG-UI Si integra in React e Next.js con protocollo AG-UI per interfacce che gli agenti aggiornano."
         },
         "intermediate": {
           "en": "Add CopilotKit to your React, Angular or mobile app: agents get a generative UI over the AG-UI protocol.",
@@ -6557,8 +6557,8 @@
           "it": "Slide bellissime sul web con le skill frontend dell'agente."
         },
         "expert": {
-          "en": "The skill crafting beautiful web slides with agents' frontend skills. Check the declared MIT licence of frontend-slides before production use.",
-          "it": "La skill che crea belle slide web con le capacità frontend degli agenti. Controlla la licenza MIT dichiarata di frontend-slides prima dell'uso in produzione."
+          "en": "The skill crafting beautiful web slides with agents' frontend skills It outputs HTML and decks with generative UI inside Claude and the browser.",
+          "it": "La skill che crea belle slide web con le capacità frontend degli agenti Genera HTML e presentazioni con UI generativa dentro Claude e il browser."
         },
         "intermediate": {
           "en": "Generate HTML slides with Claude: generative UI and vibe coding for decks.",
@@ -6576,8 +6576,8 @@
           "it": "Disegna e modifica codice col visuale: design AI-first open."
         },
         "expert": {
-          "en": "Onlook is the open-source, AI-first design tool: build, style and edit code visually with AI. The onlook repository declares the Apache-2.0 licence.",
-          "it": "Onlook è lo strumento di design AI-first open source: costruisci e modella il codice a vista con l'AI. Sul repository di onlook risulta dichiarata la licenza Apache-2.0."
+          "en": "Onlook is the open-source, AI-first design tool: build, style and edit code visually with AI It shapes React and TypeScript visually from Figma, inside the IDE.",
+          "it": "Onlook è lo strumento di design AI-first open source: costruisci e modella il codice a vista con l'AI Modella React e TypeScript a vista partendo da Figma, dentro l'IDE."
         },
         "intermediate": {
           "en": "Build React and TypeScript interfaces visually with the agent: from Figma to code, vibe-style.",
@@ -6861,8 +6861,8 @@
           "it": "Trova i segreti nel git prima che li trovi qualcun altro."
         },
         "expert": {
-          "en": "Gitleaks finds secrets and credentials exposed in git, written in Go for DevSecOps pipelines. gitleaks ships under the declared MIT licence.",
-          "it": "Gitleaks trova segreti e credenziali esposti in git, scritto in Go per pipeline DevSecOps. gitleaks è distribuito con licenza MIT dichiarata."
+          "en": "Gitleaks finds secrets and credentials exposed in git, written in Go for DevSecOps pipelines It scans git in Go and blocks secrets in CI/CD pipelines.",
+          "it": "Gitleaks trova segreti e credenziali esposti in git, scritto in Go per pipeline DevSecOps Scansiona git in Go e blocca segreti nelle pipeline CI/CD."
         },
         "intermediate": {
           "en": "Scan repos and history with Gitleaks in Go: great in CI/CD to block leaked keys and tokens.",
@@ -6880,8 +6880,8 @@
           "it": "Testa prompt, agenti e RAG: red teaming per l'AI."
         },
         "expert": {
-          "en": "promptfoo tests prompts, agents and RAGs with red teaming and model comparisons. The declared licence of promptfoo is MIT: read it before reusing the code.",
-          "it": "promptfoo testa prompt, agenti e RAG con red teaming e confronti tra modelli. La licenza dichiarata di promptfoo è MIT: leggila prima di riusarne il codice."
+          "en": "promptfoo tests prompts, agents and RAGs with red teaming and model comparisons It compares GPT, Claude, Gemini and DeepSeek with declarative CI configs.",
+          "it": "promptfoo testa prompt, agenti e RAG con red teaming e confronti tra modelli Confronta GPT, Claude, Gemini e DeepSeek con config dichiarative in CI."
         },
         "intermediate": {
           "en": "Compare GPT, Claude, Gemini and DeepSeek with declarative configs on CLI and CI/CD.",
@@ -7184,8 +7184,8 @@
           "it": "Oltre 100 sotto-agenti specializzati per Claude Code."
         },
         "expert": {
-          "en": "Over 100 specialized Claude Code subagents for every kind of development, collected in one place. Anyone reusing awesome-claude-code-subagents will find the MIT licence declared in the repository.",
-          "it": "La raccolta di oltre 100 sotto-agenti specializzati per Claude Code, per ogni sviluppo. Chi riusa awesome-claude-code-subagents trova la licenza MIT dichiarata nel repository."
+          "en": "Over 100 specialized Claude Code subagents for every kind of development, collected in one place Subagents span dev cases and get picked per task.",
+          "it": "La raccolta di oltre 100 sotto-agenti specializzati per Claude Code, per ogni sviluppo I sotto-agenti coprono casi di sviluppo e si scelgono per compito."
         },
         "intermediate": {
           "en": "Pick subagents for the dev case at hand: a ready-to-use VoltAgent collection.",
@@ -7336,8 +7336,8 @@
           "it": "Il tuo assistente AI personale: si installa facile, in locale o sul cloud."
         },
         "expert": {
-          "en": "QwenPaw is AgentScope's personal assistant: simple setup locally or in the cloud, several chat apps and extensible capabilities. QwenPaw ships under the declared Apache-2.0 licence.",
-          "it": "QwenPaw è l'assistente personale di AgentScope: installazione semplice in locale o sul cloud, più chat app e capacità estensibili. QwenPaw è distribuito con licenza Apache-2.0 dichiarata."
+          "en": "QwenPaw is AgentScope's personal assistant: simple setup locally or in the cloud, several chat apps and extensible capabilities Skills extend its abilities while the AgentScope harness orchestrates flows across chats.",
+          "it": "QwenPaw è l'assistente personale di AgentScope: installazione semplice in locale o sul cloud, più chat app e capacità estensibili Le skill estendono le capacità e l'harness AgentScope orchestra i flussi tra chat."
         },
         "intermediate": {
           "en": "Install QwenPaw on your machine or in the cloud and plug in the chat apps you use: new skills extend what it can do.",
@@ -7393,8 +7393,8 @@
           "it": "Impara l'harness engineering da zero a uno."
         },
         "expert": {
-          "en": "The tutorial for learning harness engineering from zero to one. learn-harness-engineering adopts the MIT licence, as declared on GitHub.",
-          "it": "Il tutorial per imparare l'harness engineering da zero. learn-harness-engineering adotta la licenza MIT, dichiarata su GitHub."
+          "en": "The tutorial for learning harness engineering from zero to one It teaches frameworks and plugins with zero-to-one agent examples.",
+          "it": "Il tutorial per imparare l'harness engineering da zero Spiega framework e plugin con esempi da zero a uno per agenti."
         },
         "intermediate": {
           "en": "Follow the beginner tutorial: frameworks and plugins for building agent harnesses.",
@@ -7682,8 +7682,8 @@
           "en": "Flash the firmware on an ESP32 board and connect it to the MCP server: meant for hardware prototypes, not desktop use."
         },
         "expert": {
-          "it": "xiaozhi-esp32 porta un assistente vocale su microcontrollori ESP32, con il dialogo gestito via MCP. È un progetto hardware: richiede una scheda compatibile e un po' di cablaggio, e il valore sta nel avere un assistente fisico a basso costo.",
-          "en": "xiaozhi-esp32 brings a voice assistant to ESP32 microcontrollers, with the dialogue handled over MCP. It is a hardware project: it needs a compatible board and some wiring, and the value is a low-cost physical assistant."
+          "it": "xiaozhi-esp32 porta un assistente vocale su microcontrollori ESP32, con il dialogo gestito via MCP È un progetto hardware: richiede una scheda compatibile e un po' di cablaggio, e il valore sta nel avere un assistente fisico a basso costo Il dialogo gira su microcontrollori ESP32 a basso costo.",
+          "en": "xiaozhi-esp32 brings a voice assistant to ESP32 microcontrollers, with the dialogue handled over MCP It is a hardware project: it needs a compatible board and some wiring, and the value is a low-cost physical assistant Dialogue runs on cheap ESP32 microcontrollers."
         }
       }
     },
@@ -7906,8 +7906,8 @@
           "it": "Il bot che si candida al posto tuo mentre dormi, via browser."
         },
         "expert": {
-          "en": "AIHawk is the automated job-application bot: it hunts postings, matches them to the resume and applies while you sleep. For AIHawk, the declared licence is MIT.",
-          "it": "AIHawk è il bot per le candidature automatiche: cerca annunci, valuta la compatibilità col curriculum e si candida mentre dormi. Per AIHawk la licenza dichiarata è MIT."
+          "en": "AIHawk is the automated job-application bot: it hunts postings, matches them to the resume and applies while you sleep It browses job boards with Playwright in Python and applies by itself.",
+          "it": "AIHawk è il bot per le candidature automatiche: cerca annunci, valuta la compatibilità col curriculum e si candida mentre dormi Naviga le bacheche con Playwright in Python e si candida in automatico."
         },
         "intermediate": {
           "en": "Set up AIHawk with a CV and criteria: it finds postings, compares and applies automatically with Playwright.",
@@ -7925,8 +7925,8 @@
           "it": "La CLI della community per le API di Google Workspace."
         },
         "expert": {
-          "en": "The community CLI for Google Workspace APIs, with an agent skill for Calendar, Admin and Chat. cli adopts the Apache-2.0 licence, as declared on GitHub.",
-          "it": "La CLI della community per le API di Google Workspace, con skill per agenti su Calendar, Admin e Chat. cli adotta la licenza Apache-2.0, dichiarata su GitHub."
+          "en": "The community CLI for Google Workspace APIs, with an agent skill for Calendar, Admin and Chat It automates Calendar, Admin and Chat over the Discovery API from the CLI.",
+          "it": "La CLI della community per le API di Google Workspace, con skill per agenti su Calendar, Admin e Chat Automatizza Calendar, Admin e Chat via Discovery API da riga di comando."
         },
         "intermediate": {
           "en": "Automate Calendar, Gmail, Drive and Chat from the command line: an agent skill over the Discovery API.",
@@ -7944,8 +7944,8 @@
           "it": "Orchestra tutto, ovunque: il piano di controllo open dei flussi."
         },
         "expert": {
-          "en": "Kestra is the open-source control plane for flows spanning data and infrastructure work, business processes and AI agents. Anyone reusing kestra will find the Apache-2.0 licence declared in the repository.",
-          "it": "Kestra è il piano di controllo open source per flussi su dati, infrastruttura, processi e agenti AI. Chi riusa kestra trova la licenza Apache-2.0 dichiarata nel repository."
+          "en": "Kestra is the open-source control plane for flows spanning data and infrastructure work, business processes and AI agents It declares event-driven flows in YAML, in any language and versioned.",
+          "it": "Kestra è il piano di controllo open source per flussi su dati, infrastruttura, processi e agenti AI Dichiara flussi in YAML guidati da eventi, in ogni linguaggio e versionati."
         },
         "intermediate": {
           "en": "Declare event-driven flows in YAML, in any language, Git-versioned up to millions of runs.",
@@ -7982,8 +7982,8 @@
           "it": "Computer-use da CLI per agenti, su macOS e Rust."
         },
         "expert": {
-          "en": "Vercel Labs' agent-desktop brings computer use to agents from the command line. Check the declared Apache-2.0 licence of agent-desktop before production use.",
-          "it": "agent-desktop di Vercel Labs porta il computer-use agli agenti da riga di comando. Controlla la licenza Apache-2.0 dichiarata di agent-desktop prima dell'uso in produzione."
+          "en": "Vercel Labs' agent-desktop brings computer use to agents from the command line It automates the macOS desktop over accessibility APIs in Rust from the CLI.",
+          "it": "agent-desktop di Vercel Labs porta il computer-use agli agenti da riga di comando Automatizza il desktop macOS via API di accessibilità in Rust da CLI."
         },
         "intermediate": {
           "en": "Automate the desktop over accessibility APIs: an MCP CLI for agents on macOS.",

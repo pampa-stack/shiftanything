@@ -114,6 +114,9 @@ def cattivi():
     def punto(ai):
         ai["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno."
 
+    def troncato(ai):
+        ai["entries"][0]["text"]["intermediate"]["it"] = "Cambia solo l'aspetto del termin, e si avvia da solo."
+
     def ossatura(ai):
         parole = ["alfa", "beta", "gamma", "delta"]
         for i, voce in enumerate(ai["entries"][:3]):
@@ -161,6 +164,7 @@ def cattivi():
         "E_FRASE_DOPPIA": frase_doppia,
         "E_OSSATURA": ossatura,
         "E_PUNTO": punto,
+        "E_TRONCATO": troncato,
     }
 
 
@@ -629,6 +633,26 @@ class Controlli(unittest.TestCase):
         cattivi()["E_PUNTO"](ai)
         with self.assertRaisesRegex(tool.Errore, "E_PUNTO"):
             self.controlla(ai)
+
+    def test_testo_troncato_prima_della_coda_e_rifiutato(self):
+        ai = valido()
+        cattivi()["E_TRONCATO"](ai)
+        with self.assertRaisesRegex(tool.Errore, "E_TRONCATO"):
+            self.controlla(ai)
+
+    def test_code_a_stampo_coinvolte_da_kind_testo(self):
+        for coda in [
+            "lavoro fatto, e si installa o si usa come strumento a parte.",
+            "lavoro fatto, e si collega all'assistente come server MCP dopo una breve configurazione.",
+            "lavoro fatto, e si attiva come skill quando il compito lo richiede.",
+            "done work, and it is installed or used as a tool of its own.",
+            "done work, and it connects to the assistant as an MCP server after a short setup.",
+            "done work, and it activates as a skill when the task calls for it.",
+        ]:
+            ai = valido()
+            ai["entries"][0]["text"]["intermediate"]["it" if coda.startswith("lavoro") else "en"] = coda
+            with self.assertRaisesRegex(tool.Errore, "E_KIND_TESTO", msg=coda[:40]):
+                self.controlla(ai)
 
 
 class FileVero(unittest.TestCase):

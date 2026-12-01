@@ -234,7 +234,32 @@ const ACCENTI_VIETATI: [&str; 29] = [
     "societa",
 ];
 /// Stampo sentence describing any entry as a standalone installable tool: it betrays the kind (a guide is not installed).
-const STAMPO_INSTALLABILE: [&str; 2] = ["si installa e si usa come strumento a parte", "installed and used as a tool of its own"];
+const STAMPO_INSTALLABILE: [&str; 8] = [
+    "si installa e si usa come strumento a parte",
+    "installed and used as a tool of its own",
+    "si installa o si usa come strumento a parte",
+    "si collega all'assistente come server mcp",
+    "si attiva come skill quando il compito lo richiede",
+    "is installed or used as a tool of its own",
+    "connects to the assistant as an mcp server",
+    "activates as a skill when the task calls for it",
+];
+
+/// True when the text holds a truncated joint (`, e/o si …` / `, and it …` with a lowercase verb):
+/// the spot where the text was cut for the template tail. Mirrors `TRONCO` in `tools/ai_catalogo.py`.
+fn troncato(testo: &str) -> bool {
+    for giunto in [", e si ", ", o si ", ", and it "] {
+        let mut inizio = 0;
+        while let Some(posizione) = testo[inizio..].find(giunto) {
+            let dopo = inizio + posizione + giunto.len();
+            if testo[dopo..].chars().next().is_some_and(|c| c.is_lowercase()) {
+                return true;
+            }
+            inizio = dopo;
+        }
+    }
+    false
+}
 
 /// The sentences of a text: split on . ! ? followed by whitespace or end. A dot inside «AGPL-3.0» does not split.
 fn frasi(testo: &str) -> Vec<String> {
@@ -737,6 +762,9 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
                 if let Some(mancante) = punto_mancante(value) {
                     return no("E_PUNTO", format!("{id}: {livello}/{lingua} senza punto prima di «{mancante}»"));
                 }
+                if troncato(value) {
+                    return no("E_TRONCATO", format!("{id}: {livello}/{lingua} testo troncato prima della coda"));
+                }
             }
         }
         if entry.compatible != compatible_with(&entry.kind, programs) {
@@ -906,6 +934,30 @@ mod tests {
         let mut value = valido_value();
         value["entries"][0]["text"]["expert"]["it"] = "Collega l'assistente ai tuoi esempi Si aggiorna ogni giorno.".into();
         assert!(check_value(&value).unwrap_err().starts_with("E_PUNTO:"));
+    }
+
+    #[test]
+    fn a_text_cut_before_the_tail_is_refused() {
+        let mut value = valido_value();
+        value["entries"][0]["text"]["intermediate"]["it"] = "Cambia solo l'aspetto del termin, e si avvia da solo.".into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_TRONCATO:"));
+    }
+
+    #[test]
+    fn template_tails_belong_to_kind_testo() {
+        for coda in [
+            "lavoro fatto, e si installa o si usa come strumento a parte.",
+            "lavoro fatto, e si collega all'assistente come server MCP dopo una breve configurazione.",
+            "lavoro fatto, e si attiva come skill quando il compito lo richiede.",
+            "done work, and it is installed or used as a tool of its own.",
+            "done work, and it connects to the assistant as an MCP server after a short setup.",
+            "done work, and it activates as a skill when the task calls for it.",
+        ] {
+            let mut value = valido_value();
+            let lingua = if coda.starts_with("lavoro") { "it" } else { "en" };
+            value["entries"][0]["text"]["intermediate"][lingua] = coda.into();
+            assert!(check_value(&value).unwrap_err().starts_with("E_KIND_TESTO:"), "{coda}");
+        }
     }
 
     #[test]

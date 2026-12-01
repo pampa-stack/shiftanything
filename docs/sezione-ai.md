@@ -32,8 +32,9 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
   copyleft o non dichiarata il testo esperto è una frase sola. La licenza non si nomina nei testi: è già un campo della
   scheda. Ogni expert dice qualcosa di tecnico sulla voce (come funziona, su cosa gira, un limite pratico). I controlli,
   uguali in Python e in Rust, rifiutano: beginner nella forma «nome: categoria» (`E_BEGINNER_STAMPO`), parole italiane
-  senza l'accento dovuto (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), la frase stampo che
-  descrive ogni voce come strumento installabile a parte (`E_KIND_TESTO`), qualunque frase ripetuta su più di 3 voci
+  senza l'accento dovuto (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), le frasi stampo
+  per tipo, prese anche dentro la frase (`E_KIND_TESTO`), i testi troncati prima della coda (`E_TRONCATO`),
+  qualunque frase ripetuta su più di 3 voci
   (`E_FRASE_DOPPIA`), qualunque ossatura di frase (senza nome della voce e senza parole-dato: licenze, numeri) uguale
   su più di 3 voci (`E_OSSATURA`) e due frasi incollate senza punto (minuscola/cifra + parola che apre frase, `E_PUNTO`).
   Un controllo automatico rifiuta anche un testo che ripete 8 parole di fila di

@@ -55,7 +55,14 @@ ACCENTI_VIETATI = {
     "qualita", "capacita", "vulnerabilita", "societa",
 }
 # Frase stampo che descrive qualunque voce come strumento installabile a parte: tradisce il kind (una guida non si installa).
-STAMPO_INSTALLABILE = ("si installa e si usa come strumento a parte", "installed and used as a tool of its own")
+STAMPO_INSTALLABILE = (
+    "si installa e si usa come strumento a parte", "installed and used as a tool of its own",
+    "si installa o si usa come strumento a parte", "si collega all'assistente come server mcp",
+    "si attiva come skill quando il compito lo richiede", "is installed or used as a tool of its own",
+    "connects to the assistant as an mcp server", "activates as a skill when the task calls for it",
+)
+# Giunto «, e/o si …» / «, and it …» con verbo minuscolo: il punto dove il testo è stato troncato per la coda.
+TRONCO = re.compile(r", (?:e si|o si|and it) [a-zàèéìòù]")
 RISERVATI = {
     "sponsors", "topics", "orgs", "marketplace", "features", "apps", "settings", "login", "about", "pricing",
     "collections", "trending", "enterprise", "customer-stories", "readme", "security", "site", "contact", "explore",
@@ -334,6 +341,9 @@ def controlla(ai, programmi, categorie, app_curate):
                 mancante = punto_mancante(testi.get(livello, {}).get(lingua, ""))
                 if mancante:
                     no("E_PUNTO", f"{etichetta}: {livello}/{lingua} senza punto prima di «{mancante}»")
+                troncato = TRONCO.search(testi.get(livello, {}).get(lingua, ""))
+                if troncato:
+                    no("E_TRONCATO", f"{etichetta}: {livello}/{lingua} testo troncato prima di «{troncato.group(0)[:40]}»")
         attesi = compatibili(voce["kind"], programmi)
         if voce.get("compatible") != attesi:
             no("E_PROGRAMMA", f"{etichetta}: i programmi non sono quelli della documentazione ufficiale per «{voce['kind']}»")

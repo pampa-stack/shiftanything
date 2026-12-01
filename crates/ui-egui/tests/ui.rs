@@ -955,13 +955,14 @@ fn a_linux_version_row_sizes_only_a_certain_package() {
     }
 }
 
-/// FreeBSD installs only the tarball, so its size is certain.
+/// FreeBSD installs only the tarball, so its size is certain. On MailCraft, which is
+/// still offered there: PhotoCraft itself is no longer offered on FreeBSD (#204).
 #[test]
 fn a_freebsd_version_row_sizes_the_tarball() {
     let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };
-    let r = release_with("photocraft", "0.5.0", &[("freebsd-x86_64.tar.gz", 140)]);
-    let machine = Machine { platform: freebsd, more: vec![photocraft_not_installed()], ..Machine::default() };
-    let (h, _, _) = version_menu_on(machine, r.clone(), vec![r]);
+    let r = release_with("mailcraft", "0.5.0", &[("freebsd-x86_64.tar.gz", 140)]);
+    let machine = Machine { platform: freebsd, more: vec![Event::Detected { app: "mailcraft".into(), installed: None }], ..Machine::default() };
+    let (h, _, _) = version_menu_for("mailcraft", machine, r.clone(), vec![r]);
     let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
     assert!(facts.ends_with(", 2026 · 140 MB"), "{facts:?}");
 }

@@ -267,7 +267,7 @@ fn ossatura(frase: &str, nome: &str) -> String {
     let basso = nome.to_lowercase();
     if !basso.is_empty() {
         testo = testo.replace(&basso, " ");
-        testo = testo.replace(&basso.replace('-', " ").replace('_', " "), " ");
+        testo = testo.replace(&basso.replace(['-', '_'], " "), " ");
     }
     let tenute: Vec<&str> = testo
         .split_whitespace()

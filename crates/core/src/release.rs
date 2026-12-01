@@ -2022,6 +2022,16 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             four_part_version: true,
             ..publisher(c::OWNCLOUD_CLIENT.repo, &["ownCloud GmbH"])
         },
+        "quicklook" => WindowsMsiRecipe {
+            display_names: &["QuickLook"],
+            folders: &["QuickLook"],
+            exes: &["QuickLook.exe"],
+            four_part_version: true,
+            ..publisher(c::QUICKLOOK.repo, &["QL-Win"])
+        },
+        "freelens" => WindowsMsiRecipe { four_part_version: true, ..publisher(c::FREELENS.repo, &["Freelens Authors"]) },
+        "tabularis" => WindowsMsiRecipe { display_names: &["tabularis"], folders: &["tabularis"], ..publisher(c::TABULARIS.repo, &["tabularis"]) },
+        "prism" => WindowsMsiRecipe { ..publisher(c::PRISM.repo, &["Prism"]) },
         _ => return None,
     })
 }
@@ -3494,6 +3504,26 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("owncloud/client", "v7.2.0") => {
             &[("ownCloud-7.2.0.20063.x64.msi", 39_469_056, "633054823376fa1590ed467dc45e44ab8c70b3ea60004727b4849ef61eaa190c")]
+        }
+        ("QL-Win/QuickLook", "4.5.0") => &[("QuickLook-4.5.0.msi", 94_425_456, "130f601eab7c388025351312f949749adebc6429b1042bd2001ac32a17a2748c")],
+        ("QL-Win/QuickLook", "4.6.0") => &[("QuickLook-4.6.0.msi", 104_877_788, "cce9ce043addff4c3c2d74a3a0a4524fb884d41c32ff7c870739b6495ce52db5")],
+        ("freelensapp/freelens", "v2.0.0") => {
+            &[("Freelens-2.0.0-windows-amd64.msi", 187_215_872, "08ccae8beabc2cd9bd789a2a8883ba5c8d9093a92fdfb2abcadd76c38603e483")]
+        }
+        ("freelensapp/freelens", "v2.1.0") => {
+            &[("Freelens-2.1.0-windows-amd64.msi", 185_667_584, "f054f361a6b125eedc1780140af3b4456536b1ceef4d3f8888e1ffa23d0cefdd")]
+        }
+        ("TabularisDB/tabularis", "v0.33.1") => {
+            &[("tabularis_0.33.1_x64_en-US.msi", 28_861_042, "af4b399715dd878d260d63a8e5698f76a0b5bd1dbf07aba836ed2dab160401f6")]
+        }
+        ("TabularisDB/tabularis", "v0.34.0") => {
+            &[("tabularis_0.34.0_x64_en-US.msi", 29_254_250, "f77176b639d41b6626f15c63a0767ba687b4ca307e7a95b497fb78f09df56e49")]
+        }
+        ("FortoGraphy/prism-download-manager", "v1.2.12") => {
+            &[("Prism_1.2.12_x64_en-US.msi", 18_419_712, "dc630a4b8fc633c7afe229ba1e7892f197324fc55d699e24a0656308d677af1b")]
+        }
+        ("FortoGraphy/prism-download-manager", "v1.2.13") => {
+            &[("Prism_1.2.13_x64_en-US.msi", 18_444_288, "aba1ebf6eee3d1eb97eeb3bc646101471b5374801041821be71205b87a3f81eb")]
         }
         _ => &[],
     };

@@ -10,13 +10,20 @@ strumenti del lotto nel repo **non** si tolgono: sono le prove.
 
 - `/tmp/shift-win-lotto3-pacchetti/` (6 MSI scaricati per il
   controllo hash; il ciclo in VM riscarica dagli URL ufficiali)
-- `/tmp/fase1_filter.py`, `/tmp/fase1_check.py`,
-  `/tmp/fase1_check2.py`, `/tmp/fase1_check3.py`,
-  `/tmp/fase1_check4.py`, `/tmp/fase1_search.py`,
-  `/tmp/fase1_search2.py`, `/tmp/fase1_releases.json`,
-  `/tmp/fase1_search.json`, `/tmp/fase1_search2.json`
+- `/tmp/fase1_filter.py`, `/tmp/fase1_check*.py`,
+  `/tmp/fase1_search*.py`, `/tmp/fase1_search*.json`,
+  `/tmp/fase1_releases.json`
   (sonde locali della fase 1; gli esiti restano in
   `candidate-fase1.tsv`)
+- `/tmp/ql-*.ps1`, `/tmp/ql-*.txt`, `/tmp/ql-*.py`,
+  `/tmp/*-probe.txt`, `/tmp/*-pub.txt`,
+  `/tmp/ax42-*.ppm`, `/tmp/ax42-*.png`, `/tmp/vnc-shot.png`,
+  `/tmp/qaiso` (punto di mount, smontare prima),
+  `/tmp/trees/` (cloni `--filter=blob:none` per leggere le
+  strutture repo e i percorsi delle icone),
+  `/tmp/shift-win-lotto3-src.tar.gz`,
+  `/tmp/shift-win-lotto3-releases/`
+  (diagnostica e trasporto; gli esiti restano nel lotto)
 - `target` del worktree creato da `cargo` con
   `CARGO_TARGET_DIR` dentro il worktree: si chiude con
   `cargo clean` (comando del progetto, non rimozione a mano)

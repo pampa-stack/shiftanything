@@ -75,7 +75,8 @@
   ],
   "names": [
    "QuickLook"
-  ]
+  ],
+  "after_launch": "# QuickLook lives in the tray: open Explorer on the job folder, select the first file and press Space for its preview window\nAdd-Type -AssemblyName System.Windows.Forms\n$qlsh = New-Object -ComObject Shell.Application\n$qlexp = $qlsh.Explore(\"C:\\sq\\wax\")\nStart-Sleep 4\n$qlw = @($qlsh.Windows() | Where-Object { $_.LocationURL -like \"*wax*\" })\nif ($qlw.Count) {\n  $qldoc = $qlw[0].Document\n  $qlitem = $qldoc.Folder.Items().Item(0)\n  $qldoc.SelectItem($qlitem, 1)\n  Start-Sleep 2\n  [System.Windows.Forms.SendKeys]::SendWait(\" \")\n}\n"
  },
  {
   "id": "prism",

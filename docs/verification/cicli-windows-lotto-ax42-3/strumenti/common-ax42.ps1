@@ -14,6 +14,10 @@ public static class WAX {
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
   [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT r, int s);
+  public delegate bool EnumWindowsProc(IntPtr h, IntPtr x);
+  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc p, IntPtr x);
+  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll")] public static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);
 }
 "@
 }
@@ -33,15 +37,27 @@ function V {
 }
 function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-Object Name, Id, MainWindowTitle, @{n='FileVersion';e={$_.MainModule.FileVersionInfo.FileVersion}}, @{n='Path';e={$_.Path}} | Format-Table -AutoSize | Out-String -Width 250 }
 # The app's main window, brought to the front; its bounds are what the host crops the capture to.
+# Tray apps have no visible main window: after their hotkey or preview gesture (see the app's
+# after_launch), any other visible top-level window of the process counts, topmost first.
 function Win {
   "### window"
   $w = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and [WAX]::IsWindowVisible($_.MainWindowHandle) })
-  if (-not $w.Count) { 'NO_WINDOW'; return }
-  $h = $w[0].MainWindowHandle
+  if ($w.Count) {
+    $h = $w[0].MainWindowHandle; $title = $w[0].MainWindowTitle
+  } else {
+    $pids = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue | ForEach-Object { $_.Id })
+    $script:found = @()
+    $cb = [WAX+EnumWindowsProc]{ param($hh,$xx) if ([WAX]::IsWindowVisible($hh)) { $script:found += @($hh) }; return $true }
+    [WAX]::EnumWindows($cb, [System.IntPtr]::Zero) | Out-Null
+    $h = $null; $title = $null
+    foreach ($hh in $script:found) { $qp = 0; [WAX]::GetWindowThreadProcessId($hh, [ref]$qp) | Out-Null; if ($pids -contains $qp) { $h = $hh; break } }
+    if (-not $h) { 'NO_WINDOW'; return }
+    $t = New-Object System.Text.StringBuilder 256; [WAX]::GetWindowText($h, $t, 256) | Out-Null; $title = $t.ToString()
+  }
   [WAX]::ShowWindow($h, 9) | Out-Null; [WAX]::SetForegroundWindow($h) | Out-Null; Start-Sleep 3
   $r = New-Object WAX+RECT
   [WAX]::DwmGetWindowAttribute($h, 9, [ref]$r, 16) | Out-Null
-  "WINDOW $($r.L) $($r.T) $($r.R) $($r.B) $($w[0].MainWindowTitle)"
+  "WINDOW $($r.L) $($r.T) $($r.R) $($r.B) $title"
 }
 function Close-App {
   "### close"; Procs

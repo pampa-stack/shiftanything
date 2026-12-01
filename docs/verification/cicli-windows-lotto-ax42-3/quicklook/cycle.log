@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install 4.5.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\quicklook-4.5.0.json
+OFFICIAL https://github.com/QL-Win/QuickLook/releases/download/4.5.0/QuickLook-4.5.0.msi bytes=94425456 sha256=130f601eab7c388025351312f949749adebc6429b1042bd2001ac32a17a2748c
+PINNED 4.5.0 from GitHub
+AFTER version=4.5.0 source=Msi location=C:\Program Files (x86)\QuickLook\QuickLook.exe package={6B6946D5-D3E9-48F9-AA6C-70133B09D730}
+VERIFIED QuickLook-4.5.0.msi 4.5.0 bytes=94425456 sha256=130f601eab7c388025351312f949749adebc6429b1042bd2001ac32a17a2748c
+PASS install 34.2s: QuickLook installed: 4.5.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\quicklook.txt
+### launch
+BEFORE version=4.5.0 source=Msi location=C:\Program Files (x86)\QuickLook\QuickLook.exe package={6B6946D5-D3E9-48F9-AA6C-70133B09D730}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name        Id MainWindowTitle FileVersion Path                                          
+----        -- --------------- ----------- ----                                          
+QuickLook 7424                 4.5.0.0     C:\Program Files (x86)\QuickLook\QuickLook.exe
+
+
+
+### window
+NO_WINDOW
+### close
+
+Name        Id MainWindowTitle FileVersion Path                                          
+----        -- --------------- ----------- ----                                          
+QuickLook 7424                 4.5.0.0     C:\Program Files (x86)\QuickLook\QuickLook.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update 4.6.0
+BEFORE version=4.5.0 source=Msi location=C:\Program Files (x86)\QuickLook\QuickLook.exe package={6B6946D5-D3E9-48F9-AA6C-70133B09D730}
+RELEASE_JSON C:\sq\wax\releases\quicklook-4.6.0.json
+OFFICIAL https://github.com/QL-Win/QuickLook/releases/download/4.6.0/QuickLook-4.6.0.msi bytes=104877788 sha256=cce9ce043addff4c3c2d74a3a0a4524fb884d41c32ff7c870739b6495ce52db5
+AFTER version=4.6.0 source=Msi location=C:\Program Files (x86)\QuickLook\QuickLook.exe package={73BC9DCF-6A8E-4237-ABCE-448CD8A7EDAD}
+VERIFIED QuickLook-4.6.0.msi 4.6.0 bytes=104877788 sha256=cce9ce043addff4c3c2d74a3a0a4524fb884d41c32ff7c870739b6495ce52db5
+PASS update 78.9s: QuickLook updated to 4.6.0
+EXIT=0
+### signature
+SIGNATURE C:\Program Files (x86)\QuickLook\QuickLook.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=4.6.0 source=Msi location=C:\Program Files (x86)\QuickLook\QuickLook.exe package={73BC9DCF-6A8E-4237-ABCE-448CD8A7EDAD}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name        Id MainWindowTitle FileVersion Path                                          
+----        -- --------------- ----------- ----                                          
+QuickLook 6448                 4.6.0.0     C:\Program Files (x86)\QuickLook\QuickLook.exe
+
+
+
+### window
+NO_WINDOW
+### close
+
+Name        Id MainWindowTitle FileVersion Path                                          
+----        -- --------------- ----------- ----                                          
+QuickLook 6448                 4.6.0.0     C:\Program Files (x86)\QuickLook\QuickLook.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=4.6.0 source=Msi location=C:\Program Files (x86)\QuickLook\QuickLook.exe package={73BC9DCF-6A8E-4237-ABCE-448CD8A7EDAD}
+AFTER none
+PASS uninstall 38.4s: QuickLook was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\quicklook.txt
+EXE_PRESENT C:\Program Files (x86)\QuickLook\QuickLook.exe = False
+FOLDER_LEFT C:\Program Files (x86)\QuickLook = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

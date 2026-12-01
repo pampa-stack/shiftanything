@@ -62911,5 +62911,233 @@
         }
       ]
     }
+  },
+  {
+    "id": "quicklook",
+    "name": "QuickLook",
+    "repo": "https://github.com/QL-Win/QuickLook",
+    "author": "QuickLook project",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Vedi in anteprima qualunque file premendo la barra spaziatrice in Esplora file",
+      "en": "Preview any file by pressing the space bar in File Explorer"
+    },
+    "alternatives": [
+      "PowerToys Peek"
+    ],
+    "license": "GPL-3.0",
+    "license_url": "https://github.com/QL-Win/QuickLook/blob/main/LICENSE-GPL.txt",
+    "website": "https://github.com/QL-Win/QuickLook",
+    "releases": "https://github.com/QL-Win/QuickLook/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/QL-Win/QuickLook#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/QL-Win/QuickLook/main/QuickLook/Resources/app.png",
+    "screenshots": [],
+    "media_source": "https://github.com/QL-Win/QuickLook/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/QL-Win/QuickLook/blob/main/README.md"
+    },
+    "stars": {
+      "count": 25974,
+      "source": "https://github.com/QL-Win/QuickLook/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "4.6.0",
+      "date": "2026-11-30",
+      "source": "https://github.com/QL-Win/QuickLook/releases/tag/4.6.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 104877788,
+          "size_max": 104877788
+        }
+      ]
+    }
+  },
+  {
+    "id": "freelens",
+    "name": "Freelens",
+    "repo": "https://github.com/freelensapp/freelens",
+    "author": "Freelens project",
+    "level": "base",
+    "category": "infra",
+    "description": {
+      "it": "Gestisci i cluster Kubernetes in un ambiente desktop con cataloghi e statistiche",
+      "en": "Manage Kubernetes clusters in a desktop workspace with catalogs and insights"
+    },
+    "alternatives": [
+      "Lens"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/freelensapp/freelens/blob/main/LICENSE",
+    "website": "https://freelensapp.github.io/",
+    "releases": "https://github.com/freelensapp/freelens/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/freelensapp/freelens#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/freelensapp/freelens/main/freelens/build/icons/256x256.png",
+    "screenshots": [],
+    "media_source": "https://github.com/freelensapp/freelens/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/freelensapp/freelens/blob/main/README.md"
+    },
+    "stars": {
+      "count": 5882,
+      "source": "https://github.com/freelensapp/freelens/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v2.1.0",
+      "date": "2026-11-21",
+      "source": "https://github.com/freelensapp/freelens/releases/tag/v2.1.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 185667584,
+          "size_max": 185667584
+        }
+      ]
+    }
+  },
+  {
+    "id": "tabularis",
+    "name": "Tabularis",
+    "repo": "https://github.com/TabularisDB/tabularis",
+    "author": "Tabularis project",
+    "level": "base",
+    "category": "dati",
+    "description": {
+      "it": "Interroga database SQL in un'area di lavoro desktop con driver incorporati ed estensioni",
+      "en": "Query SQL databases in a desktop workspace with built-in drivers and extensions"
+    },
+    "alternatives": [
+      "Beekeeper Studio"
+    ],
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/TabularisDB/tabularis/blob/main/LICENSE",
+    "website": "https://tabularis.dev",
+    "releases": "https://github.com/TabularisDB/tabularis/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/TabularisDB/tabularis#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/TabularisDB/tabularis/main/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/TabularisDB/tabularis/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/TabularisDB/tabularis/blob/main/README.md"
+    },
+    "stars": {
+      "count": 5579,
+      "source": "https://github.com/TabularisDB/tabularis/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v0.34.0",
+      "date": "2026-11-26",
+      "source": "https://github.com/TabularisDB/tabularis/releases/tag/v0.34.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 29254250,
+          "size_max": 29254250
+        }
+      ]
+    }
+  },
+  {
+    "id": "prism",
+    "name": "Prism",
+    "repo": "https://github.com/FortoGraphy/prism-download-manager",
+    "author": "Prism project",
+    "level": "base",
+    "category": "rete",
+    "description": {
+      "it": "Scarica file piu' in fretta con scaricamenti a piu' connessioni, dal browser o dall'app",
+      "en": "Download files faster with multi-connection downloads, from the browser or the app"
+    },
+    "alternatives": [
+      "Free Download Manager"
+    ],
+    "license": "MIT",
+    "license_url": "https://github.com/FortoGraphy/prism-download-manager/blob/main/LICENSE",
+    "website": "https://prismdl.site/",
+    "releases": "https://github.com/FortoGraphy/prism-download-manager/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/FortoGraphy/prism-download-manager#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/FortoGraphy/prism-download-manager/main/assets/brand/png/app-icon-256.png",
+    "screenshots": [],
+    "media_source": "https://github.com/FortoGraphy/prism-download-manager/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/FortoGraphy/prism-download-manager/blob/main/README.md"
+    },
+    "stars": {
+      "count": 2786,
+      "source": "https://github.com/FortoGraphy/prism-download-manager/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.2.13",
+      "date": "2026-11-30",
+      "source": "https://github.com/FortoGraphy/prism-download-manager/releases/tag/v1.2.13",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 18444288,
+          "size_max": 18444288
+        }
+      ]
+    }
   }
 ]

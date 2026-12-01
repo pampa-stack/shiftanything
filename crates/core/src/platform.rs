@@ -962,6 +962,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::GEOLIBRE.id,
         crate::curated::WEALTHFOLIO.id,
         crate::curated::OWNCLOUD_CLIENT.id,
+        crate::curated::QUICKLOOK.id,
+        crate::curated::FREELENS.id,
+        crate::curated::TABULARIS.id,
+        crate::curated::PRISM.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1254,6 +1258,10 @@ mod tests {
             "geolibre",
             "wealthfolio",
             "owncloud-client",
+            "quicklook",
+            "freelens",
+            "tabularis",
+            "prism",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1503,6 +1511,10 @@ mod tests {
             ("geolibre", &[("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"), ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi")]),
             ("wealthfolio", &[("v3.13.0", "Wealthfolio_3.13.0_x64_en-US.msi"), ("v3.13.1", "Wealthfolio_3.13.1_x64_en-US.msi")]),
             ("owncloud-client", &[("v7.1.1", "ownCloud-7.1.1.19543.x64.msi"), ("v7.2.0", "ownCloud-7.2.0.20063.x64.msi")]),
+            ("quicklook", &[("4.5.0", "QuickLook-4.5.0.msi"), ("4.6.0", "QuickLook-4.6.0.msi")]),
+            ("freelens", &[("v2.0.0", "Freelens-2.0.0-windows-amd64.msi"), ("v2.1.0", "Freelens-2.1.0-windows-amd64.msi")]),
+            ("tabularis", &[("v0.33.1", "tabularis_0.33.1_x64_en-US.msi"), ("v0.34.0", "tabularis_0.34.0_x64_en-US.msi")]),
+            ("prism", &[("v1.2.12", "Prism_1.2.12_x64_en-US.msi"), ("v1.2.13", "Prism_1.2.13_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

@@ -29,12 +29,14 @@ genera la sua scheda. Le schermate (barra delle sezioni, schede e filtri a scher
   entra nelle schede. Il README di punkpeye è di 1,8 MB: l'API «raw» lo taglia a 512.000 byte, lo script lo legge dal blob git.
 - **Testi nostri**: scritti dalla sola descrizione e dagli argomenti dell'API e dai nomi dei file, mai dal README. Tre livelli:
   principiante (90 caratteri: la card ne mostra due righe), intermedio (200) ed esperto (420). Per le voci con licenza
-  copyleft o non dichiarata il testo esperto è una frase sola, con la licenza nominata. I controlli, uguali in Python e in
-  Rust, rifiutano: beginner nella forma «nome: categoria» (`E_BEGINNER_STAMPO`), parole italiane senza l'accento dovuto
-  (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), la frase stampo che descrive ogni voce come
-  strumento installabile a parte (`E_KIND_TESTO`) e qualunque frase ripetuta su più di 3 voci (`E_FRASE_DOPPIA`). Un
-  controllo automatico rifiuta anche un testo che ripete 8 parole di fila di descrizione, nome o argomenti (non prova ciò
-  che un modello ricorda: è un limite dichiarato).
+  copyleft o non dichiarata il testo esperto è una frase sola. La licenza non si nomina nei testi: è già un campo della
+  scheda. Ogni expert dice qualcosa di tecnico sulla voce (come funziona, su cosa gira, un limite pratico). I controlli,
+  uguali in Python e in Rust, rifiutano: beginner nella forma «nome: categoria» (`E_BEGINNER_STAMPO`), parole italiane
+  senza l'accento dovuto (`E_ACCENTI`), expert non in una frase sola dove serve (`E_ESPERTO_FRASI`), la frase stampo che
+  descrive ogni voce come strumento installabile a parte (`E_KIND_TESTO`), qualunque frase ripetuta su più di 3 voci
+  (`E_FRASE_DOPPIA`) e qualunque ossatura di frase (senza nome della voce e senza parole-dato: licenze, numeri) uguale
+  su più di 3 voci (`E_OSSATURA`). Un controllo automatico rifiuta anche un testo che ripete 8 parole di fila di
+  descrizione, nome o argomenti (non prova ciò che un modello ricorda: è un limite dichiarato).
 - **Licenze**: GPL, LGPL e AGPL hanno il badge «Copyleft» e sono elencate dal rapporto di `costruisci` (35 voci il 30 nov 2026).
   Licenza assente o non standard: «Nessuna licenza dichiarata», mai «libera» (61 voci).
 - **Tipo**: `skill` solo se la voce è un pacchetto di skill (cartelle con `SKILL.md`, controllato sui nomi dei file); `mcp` se è un

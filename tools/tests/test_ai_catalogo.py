@@ -111,6 +111,27 @@ def cattivi():
         quarto["name"] = "quattro"
         ai["entries"].append(quarto)
 
+    def ossatura(ai):
+        parole = ["alfa", "beta", "gamma", "delta"]
+        for i, voce in enumerate(ai["entries"][:3]):
+            voce["text"]["beginner"]["it"] = f"Testo introduttivo {parole[i]} per esempi."
+            voce["text"]["beginner"]["en"] = f"Introductory text {parole[i]} for examples."
+            voce["text"]["intermediate"]["it"] = f"Testo medio {parole[i]} per esempi."
+            voce["text"]["intermediate"]["en"] = f"Middle text {parole[i]} for examples."
+            voce["text"]["expert"]["it"] = f"{voce['name']} legge gli esempi ogni giorno."
+            voce["text"]["expert"]["en"] = f"{voce['name']} reads the examples every {parole[i]}."
+        quarto = copy.deepcopy(ai["entries"][0])
+        quarto["id"] = "ai-example-org--quattro"
+        quarto["repo"] = "https://github.com/example-org/quattro"
+        quarto["name"] = "quattro"
+        quarto["text"]["beginner"]["it"] = "Testo introduttivo delta per esempi."
+        quarto["text"]["beginner"]["en"] = "Introductory text delta for examples."
+        quarto["text"]["intermediate"]["it"] = "Testo medio delta per esempi."
+        quarto["text"]["intermediate"]["en"] = "Middle text delta for examples."
+        quarto["text"]["expert"]["it"] = "quattro legge gli esempi ogni giorno."
+        quarto["text"]["expert"]["en"] = "quattro reads the examples every delta."
+        ai["entries"].append(quarto)
+
     return {
         "E_FORMATO": formato,
         "E_DATA": data,
@@ -135,6 +156,7 @@ def cattivi():
         "E_ESPERTO_FRASI": esperto_frasi,
         "E_KIND_TESTO": kind_stampo,
         "E_FRASE_DOPPIA": frase_doppia,
+        "E_OSSATURA": ossatura,
     }
 
 
@@ -313,14 +335,21 @@ class Costruzione(unittest.TestCase):
         self.assertIn("Esempio/Due", rapporto["esclusi"])
 
     def test_tetto_a_500_per_stelle(self):
+        aggettivi = ["rapido", "leggero", "nuovo", "pratico", "sicuro", "libero", "utile", "chiaro",
+                     "solido", "veloce", "semplice", "potente", "stabile", "flessibile", "moderno",
+                     "attento", "serio", "aperto", "buono", "bravo", "calmo", "dolce", "fiero", "giusto"]
+        nomi = ["prova", "lavoro", "compito", "caso", "progetto", "esempio", "esercizio", "test",
+                "controllo", "verifica", "analisi", "ricerca", "studio", "dati", "codice", "mezzo",
+                "modo", "passo", "aiuto", "guida", "schema", "modello", "sistema", "mestiere"]
         candidati, testi = {}, {"entries": {}, "esclusi": {}}
         for i in range(tool.TETTO + 10):
             nome = f"Org/Repo{i:03d}"
+            agg, cosa = aggettivi[i % 24], nomi[i // 24]
             candidati[nome] = {**fatti(nome=nome, stelle=2000 + i), "liste": ["x"]}
             testi["entries"][nome] = {"kind": "repo", "category": "ai-dati", "level": "base", "text": testo(
-                principiante_it=f"Strumento numero {i} per provare.", esperto_it=f"Approfondimento numero {i}.",
-                principiante_en=f"Tool number {i} to try.", esperto_en=f"Detail number {i}.",
-                intermedio_it=f"Parti dal caso numero {i}.", intermedio_en=f"Start from case number {i}.")}
+                principiante_it=f"Strumento {agg} per {cosa} da provare.", esperto_it=f"Approfondimento {agg} su {cosa}.",
+                principiante_en=f"{agg} tool for {cosa} to try.", esperto_en=f"{agg} detail on {cosa}.",
+                intermedio_it=f"Parti dal {cosa} {agg}.", intermedio_en=f"Start from {agg} {cosa}.")}
         ai, rapporto = tool.costruisci(candidati, testi, PROGRAMMI, CATEGORIE, APP, OGGI)
         self.assertEqual(len(ai["entries"]), tool.TETTO)
         self.assertEqual(len(rapporto["oltre_il_tetto"]), 10)
@@ -581,6 +610,12 @@ class Controlli(unittest.TestCase):
         quarto["name"] = "quattro"
         ai["entries"].append(quarto)
         with self.assertRaisesRegex(tool.Errore, "E_FRASE_DOPPIA"):
+            self.controlla(ai)
+
+    def test_ossatura_con_nome_cambiato_su_piu_di_tre_voci_e_rifiutata(self):
+        ai = valido()
+        cattivi()["E_OSSATURA"](ai)
+        with self.assertRaisesRegex(tool.Errore, "E_OSSATURA"):
             self.controlla(ai)
 
 

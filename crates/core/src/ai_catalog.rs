@@ -236,6 +236,36 @@ fn frase_normale(testo: &str) -> String {
     testo.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
+/// SPDX ids treated as data words by the skeleton detector, like `LICENZE_SPDX` in `tools/ai_catalogo.py`.
+const LICENZE_SPDX: [&str; 19] = [
+    "mit", "apache-2.0", "gpl-2.0", "gpl-3.0", "agpl-3.0", "lgpl-2.1", "lgpl-3.0", "bsd-3-clause", "bsd-2-clause",
+    "cc-by-sa-4.0", "cc-by-4.0", "cc0-1.0", "mpl-2.0", "epl-2.0", "epl-1.0", "unlicense", "isc", "zlib", "artistic-2.0",
+];
+const PAROLE_MINIME_OSSATURA: usize = 4;
+
+/// The sentence without the entry name and without data words (licences, numbers): two templates with
+/// different data collapse here. Mirrors `ossatura` in `tools/ai_catalogo.py`.
+fn ossatura(frase: &str, nome: &str) -> String {
+    let mut testo = frase.to_lowercase();
+    let basso = nome.to_lowercase();
+    if !basso.is_empty() {
+        testo = testo.replace(&basso, " ");
+        testo = testo.replace(&basso.replace('-', " ").replace('_', " "), " ");
+    }
+    let tenute: Vec<&str> = testo
+        .split_whitespace()
+        .filter_map(|parola| {
+            let pulita = parola.trim_matches(['.', ',', ';', ':', '!', '?', '(', ')', '[', ']', '«', '»', '"', '\'', '’', '`']);
+            if pulita.is_empty() || LICENZE_SPDX.contains(&pulita) || pulita.chars().next().is_some_and(|c| c.is_numeric()) {
+                None
+            } else {
+                Some(pulita)
+            }
+        })
+        .collect();
+    if tenute.len() < PAROLE_MINIME_OSSATURA { String::new() } else { tenute.join(" ") }
+}
+
 fn parole_it(testo: &str) -> Vec<String> {
     testo.to_lowercase().split(|c: char| !c.is_alphabetic()).filter(|p| !p.is_empty()).map(String::from).collect()
 }
@@ -402,6 +432,26 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
             return no("E_FRASE_DOPPIA", format!("{livello}/{lingua}: «{breve}» ripetuta su {} voci (al massimo 3)", ids.len()));
         }
     }
+    // Same skeleton (no name, no data words) on more than 3 entries: the template with changed data.
+    let mut ossature: std::collections::BTreeMap<(&str, &str, String), BTreeSet<&str>> = std::collections::BTreeMap::new();
+    for entry in &catalog.entries {
+        for (livello, text) in [("beginner", &entry.text.beginner), ("intermediate", &entry.text.intermediate), ("expert", &entry.text.expert)] {
+            for (lingua, value) in [("it", &text.it), ("en", &text.en)] {
+                for frase in frasi(value) {
+                    let chiave = ossatura(&frase, &entry.name);
+                    if !chiave.is_empty() {
+                        ossature.entry((livello, lingua, chiave)).or_default().insert(entry.id.as_str());
+                    }
+                }
+            }
+        }
+    }
+    for ((livello, lingua, chiave), ids) in &ossature {
+        if ids.len() > 3 {
+            let breve: String = chiave.chars().take(60).collect();
+            return no("E_OSSATURA", format!("{livello}/{lingua}: ossatura «{breve}» su {} voci (al massimo 3)", ids.len()));
+        }
+    }
     Ok(catalog.entries.len())
 }
 
@@ -492,6 +542,30 @@ mod tests {
         quarto["name"] = "quattro".into();
         value["entries"].as_array_mut().unwrap().push(quarto);
         assert!(check_value(&value).unwrap_err().starts_with("E_FRASE_DOPPIA:"));
+    }
+
+    #[test]
+    fn a_skeleton_with_changed_name_on_more_than_three_entries_is_refused() {
+        let value = valido_value();
+        let nomi = ["server-uno", "skill-due", "repo-tre", "quattro"];
+        let parole = ["alfa", "beta", "gamma", "delta"];
+        let mut voci = value["entries"].as_array().unwrap().clone();
+        let mut quarto = voci[0].clone();
+        quarto["id"] = "ai-example-org--quattro".into();
+        quarto["repo"] = "https://github.com/example-org/quattro".into();
+        quarto["name"] = "quattro".into();
+        voci.push(quarto);
+        for (indice, voce) in voci.iter_mut().enumerate() {
+            voce["text"]["beginner"]["it"] = format!("Testo introduttivo {} per esempi.", parole[indice]).into();
+            voce["text"]["beginner"]["en"] = format!("Introductory text {} for examples.", parole[indice]).into();
+            voce["text"]["intermediate"]["it"] = format!("Testo medio {} per esempi.", parole[indice]).into();
+            voce["text"]["intermediate"]["en"] = format!("Middle text {} for examples.", parole[indice]).into();
+            voce["text"]["expert"]["it"] = format!("{} legge gli esempi ogni giorno.", nomi[indice]).into();
+            voce["text"]["expert"]["en"] = format!("{} reads the examples every {}.", nomi[indice], parole[indice]).into();
+        }
+        let mut value = value;
+        value["entries"] = voci.into();
+        assert!(check_value(&value).unwrap_err().starts_with("E_OSSATURA:"));
     }
 
     #[test]

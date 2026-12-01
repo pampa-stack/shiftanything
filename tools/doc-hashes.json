@@ -93,7 +93,7 @@
       "source": "https://github.com/storytold/craft-anything#readme"
     },
     "deckcraft": {
-      "hash": "a05dcc7fed9ac0bfb5f37c340324a80b53c4c7aa",
+      "hash": "ea82d3c4c311e0824033b367ccf96557b89c7375",
       "source": "https://github.com/storytold/deckcraft/blob/main/README.md"
     },
     "deepchat": {
@@ -141,7 +141,7 @@
       "source": "https://docs.espocrm.com/development/api/"
     },
     "figcraft": {
-      "hash": "a9958a42fedfa90a81915c070ecdfe83e00f2e88",
+      "hash": "8e1203848b4f1aa142c9fe9bd58dbac5df8c7d64",
       "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md"
     },
     "filmcraft": {
@@ -205,7 +205,7 @@
       "source": "https://glaxnimate.org/contributing/scripting/"
     },
     "glpi": {
-      "hash": "b5e1725b89c12ba602dc8401fe5650f296473744fcab4a2295c61d30dc66bbf5",
+      "hash": "560c1d34e96679b1be9175d5b3990c4fe43d58d572c3f9de54742637e8c9e121",
       "source": "https://help.glpi-project.org/documentation/modules/configuration/general/api/restful-api-v2"
     },
     "godot-engine": {
@@ -241,7 +241,7 @@
       "source": "https://healthchecks.io/docs/api/"
     },
     "hermes-agent": {
-      "hash": "a1a9f9da5ae46a9a1c5a17f544513bde2c42419de9fa442f7275e86742aa3bb5",
+      "hash": "090b276a3dbde080fed819f952e0d5bf2914b509ce0cb515967a3fabb4b52577",
       "source": "https://hermes-agent.nousresearch.com/docs/reference/cli-commands"
     },
     "heyform": {
@@ -249,7 +249,7 @@
       "source": "https://docs.heyform.net/rest-api"
     },
     "hyperframes": {
-      "hash": "05546371866669b317261bc00cde367406bf340cbd6270c35990bb67256be13c",
+      "hash": "0cfbe8eedffe553a26b85dbde1d991382fa346227584e02345bcecc725df95ea",
       "source": "https://hyperframes.heygen.com/studio"
     },
     "iina": {
@@ -301,7 +301,7 @@
       "source": "https://www.keycloak.org/docs-api/latest/rest-api/index.html"
     },
     "kicad": {
-      "hash": "8f46ed00b2438f2c5294550335257c4c6aef050eefd45a48a2046450250ec0d0",
+      "hash": "470e7e786d022a03483cd3e276b2e046e92787430751a1bd4055efe01126e0de",
       "source": "https://docs.kicad.org/master/en/cli/cli.html"
     },
     "kimai": {
@@ -365,11 +365,11 @@
       "source": "https://github.com/mifi/lossless-cut/blob/v3.70.2/docs/cli.md"
     },
     "magpie": {
-      "hash": "469e948be096f2053b14e54083cc49cbf9174826f9de805971373d080e703e64",
+      "hash": "61688ada0a21afee9ef1f51ba7a2421a1e473ff678aa554da3e610da039cbf13",
       "source": "https://usemagpie.ai/docs/start"
     },
     "mailcraft": {
-      "hash": "f47f7d6fd3317191a01c699a4e5ea8c5239845bc",
+      "hash": "9bf16238910349841a7befdd26068caea73610d8",
       "source": "https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md"
     },
     "matomo": {
@@ -481,7 +481,7 @@
       "source": "https://github.com/getpaseo/paseo/blob/main/README.md#cli"
     },
     "pdfcraft": {
-      "hash": "3492a2e27c86130910250910da28614c0b47940a",
+      "hash": "3763d32ecc6b501123f97658533fd632d54ae4e2",
       "source": "https://github.com/storytold/pdfcraft/blob/main/README.md"
     },
     "penpot": {
@@ -493,7 +493,7 @@
       "source": "https://github.com/arkohut/pensieve/tree/master/skills/pensieve-search"
     },
     "photocraft": {
-      "hash": "dc3daef5540d7cf8dbe555eefdb3b3a51a7ecb8f",
+      "hash": "a3a766a18227c61fa996a7b1993fdee1a6ea27cd",
       "source": "https://github.com/storytold/photocraft/blob/main/docs/control-protocol.md"
     },
     "pi-hole": {
@@ -509,7 +509,7 @@
       "source": "https://devdocs.prestashop-project.org/9/webservice/reference/"
     },
     "qownnotes": {
-      "hash": "4d4bf0fa2c610bcd47a3e2d8b7885ddbc4fa023f80837b58f54943ed29a723dc",
+      "hash": "50cb4fe86847b09350709d1af158ec26a3a7d4b07587fbd85996c181a8999d1e",
       "source": "https://www.qownnotes.org/getting-started/cli-parameters.html"
     },
     "rizzo-flow": {
@@ -549,7 +549,7 @@
       "source": "https://github.com/simple-login/app/blob/v4.83.7/docs/api.md"
     },
     "solidcraft": {
-      "hash": "62c8987e6ba6044c83a849675885976cc124df24",
+      "hash": "55265783d4340bb2750deae9e761816455e940c1",
       "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md"
     },
     "soundcraft": {
@@ -589,7 +589,7 @@
       "source": "https://docs.umami.is/docs/mcp"
     },
     "vectorcraft": {
-      "hash": "a9e9d9649ab0953d7e99e56c20dd5f38814efa20",
+      "hash": "f1fa48869408c35a11acaf6fd2d0307934f22956",
       "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md"
     },
     "vibe-kanban": {
@@ -645,7 +645,7 @@
       "source": "https://yourls.org/docs/guide/advanced/api"
     },
     "zammad": {
-      "hash": "f1e7cee016ea99646ab5b93186194beae3354456007722e0c6e7c9a7025ee472",
+      "hash": "c999e9c3d3cb90653d8648d87182c777163a772dcdffbfd3f0be8f5953efa6c2",
       "source": "https://docs.zammad.org/en/latest/api/mcp.html"
     },
     "zitadel": {

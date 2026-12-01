@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "checked_on": "2026-11-30",
+  "checked_on": "2026-12-01",
   "filter": {
     "min_stars_exclusive": 1000,
     "max_age_months": 6,
@@ -8770,44 +8770,6 @@
         "expert": {
           "it": "stagehand di Browserbase è un SDK per estrarre dati e interagire con qualsiasi sito, integrabile con Claude Code, Codex, Eve e Mastra. Unisce Playwright e AI: il valore è un'automazione web che si adatta alle pagine, con controlli per mantenerla affidabile. Funziona da SDK nei progetti agenti e guida browser veri o cloud.",
           "en": "Browserbase's stagehand is a toolkit for pulling data from and acting on any website, usable from Claude Code, Codex, Eve and Mastra. It blends Playwright with AI: the point is web automation that adapts to pages, with controls to keep it reliable. It works as an SDK in agent projects and drives real or cloud browsers."
-        }
-      }
-    },
-    {
-      "id": "ai-cinnamon--kotaemon",
-      "name": "kotaemon",
-      "author": "Cinnamon",
-      "repo": "https://github.com/Cinnamon/kotaemon",
-      "kind": "repo",
-      "category": "ai-memoria",
-      "level": "base",
-      "lists": [
-        "search-rag"
-      ],
-      "stars": {
-        "count": 25943,
-        "date": "2026-11-30",
-        "source": "https://github.com/Cinnamon/kotaemon/stargazers"
-      },
-      "last_commit": "2026-05-30",
-      "license": {
-        "spdx": "Apache-2.0",
-        "declared": true
-      },
-      "copyleft": false,
-      "compatible": [],
-      "text": {
-        "beginner": {
-          "en": "Chat with your documents: an open-source RAG tool.",
-          "it": "Chiacchiera con i tuoi documenti: strumento RAG open source."
-        },
-        "expert": {
-          "en": "Kotaemon is the open-source RAG tool for chatting with your own documents: it indexes files and answers from them. Replies draw only on loaded files, never on thin air.",
-          "it": "Kotaemon è lo strumento RAG open source per conversare con i propri documenti: indicizza i file e risponde attingendo a essi. Le risposte valgono quanto i documenti che gli dai."
-        },
-        "intermediate": {
-          "en": "Load documents into kotaemon and query the knowledge base in chat: answers come from your files.",
-          "it": "Carica i documenti in kotaemon e interroga la base di conoscenza in chat: le risposte arrivano dai tuoi file."
         }
       }
     },
@@ -17862,10 +17824,10 @@
       }
     },
     {
-      "id": "ai-atilaahmettaner--tradingview-mcp",
-      "name": "tradingview-mcp",
+      "id": "ai-atilaahmettaner--tradingmcp",
+      "name": "tradingmcp",
       "author": "atilaahmettaner",
-      "repo": "https://github.com/atilaahmettaner/tradingview-mcp",
+      "repo": "https://github.com/atilaahmettaner/tradingmcp",
       "kind": "mcp",
       "category": "ai-dati",
       "level": "avanz",
@@ -17873,11 +17835,11 @@
         "awesome-mcp-servers"
       ],
       "stars": {
-        "count": 5356,
-        "date": "2026-11-30",
-        "source": "https://github.com/atilaahmettaner/tradingview-mcp/stargazers"
+        "count": 5359,
+        "date": "2026-12-01",
+        "source": "https://github.com/atilaahmettaner/tradingmcp/stargazers"
       },
-      "last_commit": "2026-11-28",
+      "last_commit": "2026-12-01",
       "license": {
         "spdx": "MIT",
         "declared": true

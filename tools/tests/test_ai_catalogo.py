@@ -54,7 +54,7 @@ def voce(nome, tipo, spdx, **extra):
 
 def valido():
     return {
-        "format": 1, "checked_on": "2026-11-29", "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": 500},
+        "format": 1, "checked_on": "2026-11-29", "filter": {"min_stars_exclusive": 1000, "max_age_months": 6, "cap": tool.TETTO},
         "sources": tool.LISTE,
         "entries": [
             voce("example-org/server-uno", "mcp", "MIT"),
@@ -334,7 +334,7 @@ class Costruzione(unittest.TestCase):
         self.assertEqual(rapporto["gia_nelle_app"], ["cjpais/Handy"])
         self.assertIn("Esempio/Due", rapporto["esclusi"])
 
-    def test_tetto_a_500_per_stelle(self):
+    def test_tetto_trattiene_le_piu_seguite(self):
         aggettivi = ["rapido", "leggero", "nuovo", "pratico", "sicuro", "libero", "utile", "chiaro",
                      "solido", "veloce", "semplice", "potente", "stabile", "flessibile", "moderno",
                      "attento", "serio", "aperto", "buono", "bravo", "calmo", "dolce", "fiero", "giusto"]
@@ -352,8 +352,10 @@ class Costruzione(unittest.TestCase):
                 intermedio_it=f"Parti dal {cosa} {agg}.", intermedio_en=f"Start from {agg} {cosa}.")}
         ai, rapporto = tool.costruisci(candidati, testi, PROGRAMMI, CATEGORIE, APP, OGGI)
         self.assertEqual(len(ai["entries"]), tool.TETTO)
-        self.assertEqual(len(rapporto["oltre_il_tetto"]), 10)
-        self.assertEqual(min(voce["stars"]["count"] for voce in ai["entries"]), 2000 + len(rapporto["oltre_il_tetto"]))
+        self.assertEqual(len(rapporto["oltre_il_tetto"]), len(candidati) - tool.TETTO)
+        stelle = sorted((fatti["stelle"] for fatti in candidati.values()), reverse=True)
+        tenute = sorted((voce["stars"]["count"] for voce in ai["entries"]), reverse=True)
+        self.assertEqual(tenute, stelle[:tool.TETTO])
 
     def test_quote_per_categoria_scelgono_le_voci_con_testi(self):
         candidati, testi = {}, {"entries": {}, "esclusi": {}, "quote": {"ai-dati": 1, "ai-web": 1}}

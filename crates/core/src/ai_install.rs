@@ -111,6 +111,123 @@ pub enum InstallScope {
     Global,
 }
 
+/// One AI operation an agent may ask for. It is the same closed [`crate::automation::Operation`]
+/// a curated app uses: no command, no secret and no free path. Nothing is written until the
+/// request is confirmed. `project` is the destination folder for a project-scope install, never
+/// a path to open.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AiRequest {
+    pub id: String,
+    pub operation: crate::automation::Operation,
+    pub entry: String,
+    pub scope: InstallScope,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tools: Vec<AiTool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
+}
+
+impl AiRequest {
+    /// Request identities are the same shape as a curated automation request.
+    pub fn valid_id(id: &str) -> bool {
+        !id.is_empty() && id.len() <= 64 && id.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+    }
+
+    /// The request names one installable catalog entry and an operation that entry can do.
+    /// A secret, a shell command or any other field is rejected by the schema before this runs.
+    pub fn validate(&self) -> Result<(), String> {
+        if !Self::valid_id(&self.id) {
+            return Err("invalid request identity".into());
+        }
+        if !matches!(
+            self.operation,
+            crate::automation::Operation::Install | crate::automation::Operation::Remove | crate::automation::Operation::Open
+                | crate::automation::Operation::Cancel
+        ) {
+            return Err("this operation is not available for an AI entry".into());
+        }
+        let entry = crate::ai_catalog::entry(&self.entry).ok_or("unknown AI entry")?;
+        if install_spec(&self.entry).is_none() {
+            return Err("this entry has no verified installation yet".into());
+        }
+        self.check_tools(entry)?;
+        self.check_kind(entry.kind.as_str())?;
+        if let Some(project) = &self.project {
+            check_project_shape(project)?;
+        }
+        Ok(())
+    }
+
+    fn check_tools(&self, entry: &crate::ai_catalog::Entry) -> Result<(), String> {
+        if self.tools.len() > AiTool::ALL.len() || self.tools.iter().collect::<std::collections::BTreeSet<_>>().len() != self.tools.len() {
+            return Err("invalid tool list".into());
+        }
+        let allowed = tools_for(entry);
+        if self.tools.iter().any(|tool| !allowed.contains(tool)) {
+            return Err("choose a program this entry works with".into());
+        }
+        Ok(())
+    }
+
+    fn check_kind(&self, kind: &str) -> Result<(), String> {
+        use crate::automation::Operation;
+        match (kind, &self.operation) {
+            ("repo", Operation::Install | Operation::Remove) => {
+                if !self.tools.is_empty() || self.scope != InstallScope::Project || self.project.is_none() {
+                    return Err("a repository install needs a project folder and no client".into());
+                }
+            }
+            ("repo", Operation::Open) => {
+                if !self.tools.is_empty() || self.project.is_some() {
+                    return Err("open takes no path and no client".into());
+                }
+            }
+            ("repo", Operation::Cancel) => return Err("a repository clone has no configuration to undo".into()),
+            ("mcp" | "skill", Operation::Install) => {
+                if self.tools.is_empty() {
+                    return Err("choose at least one program this entry works with".into());
+                }
+                self.check_scope()?;
+            }
+            ("mcp", Operation::Remove | Operation::Cancel) | ("skill", Operation::Remove) => {
+                if self.tools.len() != 1 {
+                    return Err("remove or undo one program at a time".into());
+                }
+                self.check_scope()?;
+            }
+            ("skill", Operation::Cancel) => return Err("undo restores a configuration file".into()),
+            ("mcp" | "skill", Operation::Open) => return Err("open is only for a repository clone the launcher recorded".into()),
+            _ => return Err("unknown entry kind".into()),
+        }
+        Ok(())
+    }
+
+    fn check_scope(&self) -> Result<(), String> {
+        match self.scope {
+            InstallScope::Global if self.project.is_some() => Err("a global install takes no project folder".into()),
+            InstallScope::Project if self.project.is_none() => Err("choose a project folder first".into()),
+            _ => Ok(()),
+        }
+    }
+}
+
+/// The project text an agent sent: absolute, with no `.` or `..` segment. Whether it sits
+/// inside the profile is checked where the folders exist.
+fn check_project_shape(text: &str) -> Result<(), String> {
+    if text.is_empty() || text.contains('\0') || text.len() > 4096 {
+        return Err("the project folder is not a usable path".into());
+    }
+    let path = std::path::Path::new(text);
+    if !path.is_absolute() {
+        return Err("the project folder must be an absolute path".into());
+    }
+    if path.components().any(|part| matches!(part, std::path::Component::CurDir | std::path::Component::ParentDir)) {
+        return Err("the project folder must not contain . or ..".into());
+    }
+    Ok(())
+}
+
 /// How one MCP server starts: a local command, or a remote URL. `env` names the environment
 /// variables the server needs; values are never catalog data (a value in the file is a
 /// `${VAR}` placeholder unless the user explicitly consented to writing a secret).

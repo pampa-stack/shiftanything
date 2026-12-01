@@ -97,7 +97,7 @@ chaiNNer-org/chaiNNer	nel catalogo	GPL-3.0	nessun MSI	scartata	installer Windows
 metabrainz/picard	nel catalogo	GPL-2.0	nessun MSI, tag release-	scartata	installer Windows non MSI
 microsoft/PowerToys	nel catalogo	MIT	nessun MSI	scartata	installer Windows non MSI (exe per utente/macchina)
 siyuan-note/siyuan	nel catalogo	AGPL-3.0	nessuna stabile in elenco	scartata	nessun pacchetto stabile controllabile in questa passata
-drl990114/MarkFlowy	2447 (search)	AGPL-3.0 (da search)	v1.4.1 / v1.4.0: MarkFlowy_v<v>_x64.msi (in release anche offline_installer)	sondata	da confermare in scheda: redattore Markdown locale; pacchetti standard scaricati sull'host, hash uguali al digest; scheda nuova se passa; sorgente non letta
+drl990114/MarkFlowy	2447 (repo API)	AGPL-3.0 (file letto)	v1.4.1 / v1.4.0: MarkFlowy_v<v>_x64.msi	verificata (voce 90)	ciclo passato il 2026-12-01: installa/apri/aggiorna/riapri/rimuovi con ricevute uguali, due finestre lette, rimozione pulita
 QL-Win/QuickLook	25972 (repo API)	GPL-3.0 (API; file da rileggere in scheda)	4.6.0 / 4.5.0: QuickLook-<v>.msi	sondata	da confermare in scheda: anteprima file con la barra spaziatrice; pacchetti e hash sull'host pronti; scheda nuova se passa; sorgente non letta
 freelensapp/freelens	da rilevare in scheda	MIT (file letto)	v2.1.0 / v2.0.0: Freelens-<v>-windows-amd64.msi	sondata	da confermare in scheda: ambiente Kubernetes (precedente Headlamp); pacchetti e hash sull'host pronti; scheda nuova se passa
 rclone/rclone-ui	2474 (search)	Apache-2.0	nessun MSI	scartata	installer Windows non MSI

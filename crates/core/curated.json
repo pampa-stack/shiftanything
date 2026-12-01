@@ -62626,5 +62626,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "markflowy",
+    "name": "MarkFlowy",
+    "repo": "https://github.com/drl990114/MarkFlowy",
+    "author": "MarkFlowy project",
+    "level": "base",
+    "category": "note",
+    "description": {
+      "it": "Scrivi in Markdown in un redattore tranquillo sul tuo computer, con anteprima e flusso senza distrazioni",
+      "en": "Write Markdown on your own computer in a calm editor with preview and an undistracted flow"
+    },
+    "alternatives": [
+      "Typora"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/drl990114/MarkFlowy/blob/main/LICENSE",
+    "website": "https://github.com/drl990114/MarkFlowy",
+    "releases": "https://github.com/drl990114/MarkFlowy/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/drl990114/MarkFlowy#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/drl990114/MarkFlowy/main/apps/desktop/src-tauri/icons/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/drl990114/MarkFlowy/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/drl990114/MarkFlowy/blob/main/README.md"
+    },
+    "stars": {
+      "count": 2447,
+      "source": "https://github.com/drl990114/MarkFlowy/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v1.4.1",
+      "date": "2026-11-29",
+      "source": "https://github.com/drl990114/MarkFlowy/releases/tag/v1.4.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 30261248,
+          "size_max": 30261248
+        }
+      ]
+    }
   }
 ]

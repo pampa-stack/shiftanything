@@ -2525,6 +2525,27 @@ pub const NIGHTINGALE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const MARKFLOWY: crate::CraftApp = crate::CraftApp {
+    id: "markflowy",
+    name: "MarkFlowy",
+    tagline: "Write Markdown locally with a calm, focused editor",
+    repo: "drl990114/MarkFlowy",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [120, 130, 245],
+    ink_light: [60, 65, 122],
+    ink_dark: [201, 205, 251],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "MarkFlowy project",
+    msi_publisher: None,
+    bundle: None,
+    site: None,
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
     id: "atomic-chat",
     name: "Atomic Chat",
@@ -4882,6 +4903,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     GMPUBLISHER,
     FRPC_DESKTOP,
     NIGHTINGALE,
+    MARKFLOWY,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.4.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\markflowy-v1.4.0.json
+OFFICIAL https://github.com/drl990114/MarkFlowy/releases/download/v1.4.0/MarkFlowy_v1.4.0_x64.msi bytes=30236672 sha256=5c18a5f2b19f4bc6e0706a395f961ea64182663d0cd9fff04e30b0feb1fbfd0c
+PINNED v1.4.0 from GitHub
+AFTER version=1.4.0 source=Msi location=C:\Program Files\MarkFlowy\markflowy.exe package={9C007F98-86B7-4448-AE30-BB770753B420}
+VERIFIED MarkFlowy_v1.4.0_x64.msi v1.4.0 bytes=30236672 sha256=5c18a5f2b19f4bc6e0706a395f961ea64182663d0cd9fff04e30b0feb1fbfd0c
+PASS install 6.5s: MarkFlowy installed: 1.4.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\markflowy.txt
+### launch
+BEFORE version=1.4.0 source=Msi location=C:\Program Files\MarkFlowy\markflowy.exe package={9C007F98-86B7-4448-AE30-BB770753B420}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name         Id MainWindowTitle FileVersion Path                                    
+----         -- --------------- ----------- ----                                    
+markflowy 10556 MarkFlowy       1.4.0       C:\Program Files\MarkFlowy\markflowy.exe
+
+
+
+### window
+WINDOW 33 0 1235 802 MarkFlowy
+### close
+
+Name         Id MainWindowTitle FileVersion Path                                    
+----         -- --------------- ----------- ----                                    
+markflowy 10556 MarkFlowy       1.4.0       C:\Program Files\MarkFlowy\markflowy.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### update v1.4.1
+BEFORE version=1.4.0 source=Msi location=C:\Program Files\MarkFlowy\markflowy.exe package={9C007F98-86B7-4448-AE30-BB770753B420}
+RELEASE_JSON C:\sq\wax\releases\markflowy-v1.4.1.json
+OFFICIAL https://github.com/drl990114/MarkFlowy/releases/download/v1.4.1/MarkFlowy_v1.4.1_x64.msi bytes=30261248 sha256=ca480dfe0596c41cc53ac7311e735167f47d7e5a99b1cd7de88c57c272c9798d
+AFTER version=1.4.1 source=Msi location=C:\Program Files\MarkFlowy\markflowy.exe package={1EAF7167-A821-4D92-A2B3-14924A322F2D}
+VERIFIED MarkFlowy_v1.4.1_x64.msi v1.4.1 bytes=30261248 sha256=ca480dfe0596c41cc53ac7311e735167f47d7e5a99b1cd7de88c57c272c9798d
+PASS update 6.8s: MarkFlowy updated to 1.4.1
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\MarkFlowy\markflowy.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=1.4.1 source=Msi location=C:\Program Files\MarkFlowy\markflowy.exe package={1EAF7167-A821-4D92-A2B3-14924A322F2D}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                    
+----       -- --------------- ----------- ----                                    
+markflowy 360 MarkFlowy       1.4.1       C:\Program Files\MarkFlowy\markflowy.exe
+
+
+
+### window
+WINDOW 71 0 1273 802 MarkFlowy
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                    
+----       -- --------------- ----------- ----                                    
+markflowy 360 MarkFlowy       1.4.1       C:\Program Files\MarkFlowy\markflowy.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=1.4.1 source=Msi location=C:\Program Files\MarkFlowy\markflowy.exe package={1EAF7167-A821-4D92-A2B3-14924A322F2D}
+AFTER none
+PASS uninstall 3.1s: MarkFlowy was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\markflowy.txt
+EXE_PRESENT C:\Program Files\MarkFlowy\markflowy.exe = False
+FOLDER_LEFT C:\Program Files\MarkFlowy = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

@@ -51,7 +51,12 @@ fn with(mut base: Value, path: &str, value: Value) -> Value {
 #[test]
 fn the_built_in_cards_sent_back_change_nothing() {
     let all = embedded();
-    let result = merge(&all, &all, &context());
+    let newest = all
+        .iter()
+        .flat_map(|card| ["/release/date", "/stars/date", "/popularity/date"].into_iter().filter_map(|p| card.pointer(p).and_then(Value::as_str)))
+        .filter_map(|text| text.parse::<jiff::civil::Date>().ok())
+        .max();
+    let result = merge(&all, &all, &Context::runtime(newest));
     assert_eq!((result.changed.len(), result.new.len(), result.discarded.len()), (0, 0, 0), "{:?}", result.discarded);
 }
 

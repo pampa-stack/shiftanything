@@ -1851,7 +1851,7 @@
         }
       }
     },
-    "atilaahmettaner/tradingview-mcp": {
+    "atilaahmettaner/tradingmcp": {
       "kind": "mcp",
       "category": "ai-dati",
       "level": "avanz",

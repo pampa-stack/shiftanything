@@ -1,4 +1,4 @@
-// La corsa di #222: un processo che scrive nel profilo non deve far fallire la rimozione.
+// La corsa di #222: il gruppo del browser deve morire prima che si tolga il profilo.
 import {spawn} from 'node:child_process';
 import {existsSync, mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -7,22 +7,54 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
 
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+function profileDir() {
+  return mkdtempSync(join(tmpdir(), 'chrome-profile-'));
+}
 
-test('il profilo si toglie dopo che chi ci scrive è uscito', async () => {
-  const profile = mkdtempSync(join(tmpdir(), 'chrome-profile-'));
+function waitUntil(check) {
+  return new Promise((resolve, reject) => {
+    const deadline = Date.now() + 2000;
+    const tick = () => {
+      if (check()) resolve();
+      else if (Date.now() > deadline) reject(new Error('attesa scaduta'));
+      else setTimeout(tick, 20);
+    };
+    tick();
+  });
+}
+
+test('il nipote che scrive muore col gruppo e il profilo si toglie', async () => {
+  const dir = profileDir();
+  const parent = spawn(process.execPath, ['-e', `
+    const {spawn} = require('child_process');
+    const root = process.argv[1];
+    spawn(process.execPath, ['-e', 'const fs=require("fs"); const root=process.argv[1]; setInterval(()=>{ try{fs.mkdirSync(root+"/Default",{recursive:true});}catch(e){} try{fs.writeFileSync(root+"/Default/x-"+Date.now(),"x");}catch(e){} }, 5);', root], {stdio: 'ignore'});
+    setInterval(() => {}, 1000);
+  `, dir], {detached: true, stdio: 'ignore'});
+  await waitUntil(() => existsSync(join(dir, 'Default')));
+  await closeChromeProfile(parent, dir);
+  assert.equal(parent.exitCode !== null || parent.signalCode !== null, true);
+  assert.equal(existsSync(dir), false);
+});
+
+test('se SIGTERM è ignorato si chiude con SIGKILL', async () => {
+  const dir = profileDir();
   const writer = spawn(process.execPath, ['-e', `
     const fs = require('fs');
     const root = process.argv[1];
-    const timer = setInterval(() => {
-      try { fs.mkdirSync(root + '/Default', {recursive: true}); } catch {}
-      try { fs.writeFileSync(root + '/Default/x-' + Date.now(), 'x'); } catch {}
+    process.on('SIGTERM', () => {});
+    setInterval(() => {
+      try { fs.mkdirSync(root + '/Default', {recursive: true}); } catch (e) {}
+      try { fs.writeFileSync(root + '/Default/x-' + Date.now(), 'x'); } catch (e) {}
     }, 5);
-    process.on('SIGTERM', () => { clearInterval(timer); process.exit(0); });
-  `, profile], {stdio: 'ignore'});
-  await sleep(40);
-  await closeChromeProfile(writer, profile);
-  await sleep(80);
-  assert.equal(writer.exitCode !== null || writer.signalCode !== null, true);
-  assert.equal(existsSync(profile), false);
+  `, dir], {detached: true, stdio: 'ignore'});
+  await waitUntil(() => existsSync(join(dir, 'Default')));
+  await closeChromeProfile(writer, dir);
+  assert.equal(writer.signalCode, 'SIGKILL');
+  assert.equal(existsSync(dir), false);
+});
+
+test('non si cancella un percorso fuori da tmp e target', async () => {
+  await assert.rejects(() => closeChromeProfile(null, '/non-esiste-222'), /fuori da tmp o target/);
+  assert.equal(existsSync('/non-esiste-222'), false);
 });

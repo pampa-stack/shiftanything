@@ -84,7 +84,7 @@ test.before(async () => {
   const profile = join('/tmp', `highlight-test-${process.pid}`);
   test.profile = profile;
   const args = ['--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'];
-  const browser = spawn(chrome, args, {stdio: ['ignore', 'ignore', 'pipe']});
+  const browser = spawn(chrome, args, {detached: true, stdio: ['ignore', 'ignore', 'pipe']});
   test.browser = browser;
   await new Promise((resolve, reject) => {
     browser.stderr.on('data', chunk => { const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/); if (m) { test.debugPort = m[1]; resolve(); } });
@@ -92,8 +92,8 @@ test.before(async () => {
   });
 });
 test.after(async () => {
-  await closeChromeProfile(test.browser, test.profile);
   server.close();
+  await closeChromeProfile(test.browser, test.profile);
 });
 
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');

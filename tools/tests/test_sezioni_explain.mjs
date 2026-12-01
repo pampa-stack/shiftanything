@@ -51,18 +51,24 @@ test('explain: catalogo, ricerca, livelli e ritorno del fuoco', {skip: !chrome &
       return result.result?.result?.value;
     };
     for (let i = 0; i < 120 && !(await run("document.querySelectorAll('[data-explain-app]').length > 0")); i++) await sleep(250);
-    const shown = await run(`(() => { const p = document.querySelector('[data-explain-panel]'); document.querySelector('.body').hidden = true; p.hidden = false;
+    await run(`document.querySelector('[data-section-tab="explain"]').click()`);
+    await sleep(600);
+    const shown = await run(`(() => { const p = document.querySelector('[data-explain-panel]');
+      const current = [...document.querySelectorAll('.sections .section-tab')].filter(tab => tab.hasAttribute('aria-current'));
       return {cards: p.querySelectorAll('[data-explain-app]').length, pending: p.querySelectorAll('[data-explain-pending] li').length,
+        panelHidden: p.hidden, bodyHidden: document.querySelector('.body').hidden, barHidden: document.querySelector('.app > .bar').hidden,
         levels: [...p.querySelectorAll('[data-explain-level]')].map(b => b.dataset.explainLevel),
         tab: document.querySelector('[data-section-tab="explain"]')?.firstChild.textContent,
         tabSoon: !!document.querySelector('[data-section-tab="explain"] .soon-tag'),
-        tabCurrent: document.querySelector('[data-section-tab="explain"]').hasAttribute('aria-current')}; })()`);
+        current: current.map(tab => tab.firstChild.textContent)}; })()`);
     assert.ok(shown.cards > 200, `schede spiegate: ${shown.cards}`);
     assert.equal(shown.cards + shown.pending, explained);
     assert.deepEqual(shown.levels, ['base', 'advanced']);
+    assert.equal(shown.panelHidden, false, 'il clic apre il pannello comune');
+    assert.deepEqual([shown.bodyHidden, shown.barHidden], [true, true], 'il catalogo si nasconde');
     assert.equal(shown.tab, 'Explain', 'la voce Explain è nella barra comune');
     assert.equal(shown.tabSoon, false, 'la voce Explain non dice «In arrivo»');
-    assert.equal(shown.tabCurrent, false, 'a pannello aperto a mano la voce accesa resta App');
+    assert.deepEqual(shown.current, ['Explain'], 'il clic accende solo Explain con aria-current="page"');
     const detail = await run(`(() => { document.querySelector('[data-explain-app="handy"]').click(); const d = document.querySelector('[data-explain-detail]');
       return {blocks: [...d.querySelectorAll('.explain-block h3')].map(h => h.textContent), focus: document.activeElement?.textContent}; })()`);
     assert.deepEqual(detail.blocks.slice(0, 3), ['Logica', 'Codice', 'Design system']);

@@ -59,10 +59,19 @@ const stateOf = `(() => { const tabs = [...document.querySelectorAll('.sections 
     body: !document.querySelector('.app > .body').hidden, bar: !document.querySelector('.app > .bar').hidden,
     status: document.querySelector('[data-section-status]').textContent}; })()`;
 const layoutOf = `(() => { const items = [...document.querySelectorAll('.sections .section-tab')];
-  const boxes = items.map(e => { const r = e.getBoundingClientRect(); return {left: r.left, right: r.right, height: r.height}; });
+  const boxes = items.map(tab => { const r = tab.getBoundingClientRect();
+    const range = document.createRange(); range.selectNodeContents(tab.firstChild);
+    const name = range.getBoundingClientRect();
+    const tag = tab.querySelector('.soon-tag');
+    const tagBox = tag ? tag.getBoundingClientRect() : null;
+    return {left: r.left, right: r.right, top: r.top, height: r.height,
+      nameTop: name.top, nameBottom: name.bottom,
+      tagTop: tagBox ? tagBox.top : null, tagBottom: tagBox ? tagBox.bottom : null}; });
   const settings = document.querySelector('.settings-link').getBoundingClientRect();
   return {inside: boxes.every(box => box.left >= 0 && box.right <= innerWidth && box.height > 0),
     tops: boxes.map(box => Math.round(box.top)),
+    aligned: boxes.filter(box => box.tagTop !== null).map(box => Math.round(box.tagTop - box.nameTop)),
+    overlap: boxes.every(box => box.tagTop === null || (box.tagTop < box.nameBottom && box.tagBottom > box.nameTop)),
     scroll: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth,
     header: document.querySelector('.top').getBoundingClientRect().height,
     settings: [settings.width, settings.height]}; })()`;
@@ -131,6 +140,7 @@ for (const language of ['it', 'en']) {
           assert.equal(layout.inside, true, `${section}: tutte le voci dentro la finestra a ${width} px`);
           assert.ok(new Set(layout.tops).size === 1, `${section}: una sola riga a ${width} px: ${layout.tops}`);
           assert.equal(layout.header, 46, `${section}: la barra resta da 46 px a ${width} px`);
+          assert.equal(layout.overlap, true, `${section}: «In arrivo» sulla stessa riga del nome a ${width} px: ${layout.aligned}`);
           assert.equal(layout.scroll, true, `${section}: niente scorrimento laterale a ${width} px`);
           assert.ok(layout.settings[0] >= 27 && layout.settings[1] >= 27, `${section}: impostazioni non schiacciate: ${layout.settings}`);
         } finally {
@@ -139,4 +149,44 @@ for (const language of ['it', 'en']) {
       }
     });
   }
+
+  test(`${language}: con l'avviso di aggiornamento Explain resta al suo posto`, {skip, timeout: 300000}, async () => {
+    for (const width of [900, 1440]) {
+      const page = await openPage(server.address().port, test.debugPort, language, width);
+      try {
+        // Stesso avviso che native.js mette dopo .top nell'app vera.
+        await page.run(`(() => { const banner = document.createElement('aside'); banner.className = 'launcher-update';
+          banner.textContent = 'Aggiornamento'; document.querySelector('.app > .top').after(banner); })()`);
+        await page.run(click('[data-section-tab="explain"]'));
+        await sleep(600);
+        const grid = await page.run(`(() => { const app = document.querySelector('.app');
+          const panel = document.querySelector('[data-explain-panel]');
+          const banner = document.querySelector('.launcher-update');
+          const status = document.querySelector('.status');
+          const r = el => { const b = el.getBoundingClientRect(); return {top: Math.round(b.top), bottom: Math.round(b.bottom), height: Math.round(b.height)}; };
+          return {tracks: getComputedStyle(app).gridTemplateRows.split(' ').length,
+            panelRow: getComputedStyle(panel).gridRowStart,
+            panel: r(panel), banner: r(banner), status: r(status)}; })()`);
+        assert.equal(grid.tracks, 4, `Explain a ${width} px con avviso: 4 righe, non 5: ${grid.tracks}`);
+        assert.equal(grid.panelRow, '3', `Explain a ${width} px con avviso: pannello in riga 3`);
+        assert.ok(grid.panel.top >= grid.banner.bottom, `Explain a ${width} px con avviso: pannello sotto l'avviso`);
+        assert.ok(grid.status.height >= 20, `Explain a ${width} px con avviso: stato visibile, non a 1 px: ${grid.status.height}`);
+        const scrolled = await page.run(`document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth`);
+        assert.equal(scrolled, true, `Explain a ${width} px con avviso: niente scorrimento laterale`);
+        if (width === 900) {
+          await page.run(click('[data-section-tab="app"]'));
+          await sleep(600);
+          const app = await page.run(`(() => { const bar = document.querySelector('.app > .bar');
+            const body = document.querySelector('.app > .body');
+            const b = bar.getBoundingClientRect(); const d = body.getBoundingClientRect();
+            return {tracks: getComputedStyle(document.querySelector('.app')).gridTemplateRows.split(' ').length,
+              barBottom: Math.round(b.bottom), bodyTop: Math.round(d.top)}; })()`);
+          assert.equal(app.tracks, 5, `App a 900 px con avviso: 5 righe: ${app.tracks}`);
+          assert.ok(app.bodyTop >= app.barBottom, `App a 900 px con avviso: corpo sotto la barra su due righe`);
+        }
+      } finally {
+        await page.close();
+      }
+    }
+  });
 }

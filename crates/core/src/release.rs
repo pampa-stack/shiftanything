@@ -1445,6 +1445,9 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::LOGSEQ_DB,
         crate::curated::GEANY,
         crate::curated::FREAC,
+        crate::curated::SOLOMD,
+        crate::curated::DASHBEAM,
+        crate::curated::KOHARU,
         crate::curated::JITSI_MEET,
         crate::curated::LOCALLY_UNCENSORED,
         crate::curated::OPENMTP,
@@ -1509,6 +1512,7 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
             } else if [
                 crate::curated::PIKA_COLOR,
                 crate::curated::GEANY,
+                crate::curated::KOHARU,
                 crate::curated::LOGSEQ_DB,
                 crate::curated::PLAYCOVER,
                 crate::curated::MULLVAD_BROWSER,
@@ -2558,6 +2562,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("enzo1982/freac", "v1.1.7") => {
             &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
         }
+        ("zhitongblog/solomd", "v5.4.7") => {
+            &[("SoloMD_5.4.7_universal.dmg", 32_726_410, "a287226f6f4723e24109e123e722a018ed59bfa64acc9ceeb310f69ee8f0f175")]
+        }
         ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
             &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
         }
@@ -3338,7 +3345,7 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             &[("SoloMD_5.4.5_x64_en-US.msi", 15_257_600, "f6dad4003e57b7f469fa04f189b791a35419e067d69f6dbdc533bd5d7e8c5910")]
         }
         ("zhitongblog/solomd", "v5.4.6") => {
-            &[("SoloMD_5.4.6_x64_en-US.msi", 15_261_696, "ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22")]
+            &[("SoloMD_5.4.6_x64_en-US.msi", 15_261_696, "ee80ed4ac828522dbd948a3e724a46ec867dd7a9278cbd790f711261a95d9b22"), ("SoloMD_5.4.6_universal.dmg", 32_661_129, "98ffdd1c7d051a60268f75cc2899625078acbca2c038ff48d0a83ea203bacd95")]
         }
         ("nekename/OpenDeck", "v2.14.2") => {
             &[("OpenDeck_2.14.2_x64_en-US.msi", 34_385_920, "b19228e8930fc5ed2d310a297fe97847ad16b3b106eea6dd72ebe3adf8e59af5")]
@@ -3365,10 +3372,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             &[("Wasabi-2.8.5.msi", 98_742_272, "6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9")]
         }
         ("tonyantony300/dashbeam", "v0.7.1") => {
-            &[("DashBeam_0.7.1_x64_en-US.msi", 15_818_752, "624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4")]
+            &[("DashBeam_0.7.1_x64_en-US.msi", 15_818_752, "624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4"), ("DashBeam_0.7.1_aarch64.dmg", 16_561_796, "f28bd7219be1670db9b804257ca2ec1f5fa0a2ba6b1b92fe23f975eec4df68af")]
         }
         ("tonyantony300/dashbeam", "v0.7.2") => {
-            &[("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac")]
+            &[("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac"), ("DashBeam_0.7.2_aarch64.dmg", 16_134_568, "49408eb03b539f6f776f8e984692f3bde533b5db409e870fa8567abeacf2e900")]
         }
         ("SECHAK-AG/capptivo", "v1.0.3") => {
             &[("Capptivo_1.0.3_x64_en-US.msi", 120_619_008, "fb2345131452d441981fb693c96bf40e55af97bba128e09647d8681206149363")]
@@ -3417,10 +3424,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             &[("Open.DroneLog_3.4.0_x64_en-US.msi", 17_829_888, "807df3cd90faf1c7aa9a2a3b30c547c08f32463ef0d1ce36ad8444938fa775ab")]
         }
         ("koharu-rs/koharu", "0.102.1") => {
-            &[("koharu_0.102.1_x64_en-US.msi", 240_660_480, "aa377a7383e5b184189a9a37a4d74f2f6705e1b74c7f6a2a82add26625eae7b5")]
+            &[("koharu_0.102.1_x64_en-US.msi", 240_660_480, "aa377a7383e5b184189a9a37a4d74f2f6705e1b74c7f6a2a82add26625eae7b5"), ("koharu_0.102.1_aarch64.dmg", 207_133_174, "971f57d6e22da47fa0df50f50d8334709e4a94319e794feb46daffb684d5ef26")]
         }
         ("koharu-rs/koharu", "0.102.2") => {
-            &[("koharu_0.102.2_x64_en-US.msi", 240_676_864, "b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780")]
+            &[("koharu_0.102.2_x64_en-US.msi", 240_676_864, "b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780"), ("koharu_0.102.2_aarch64.dmg", 207_138_505, "ddd9da07c68128f6aef6453e36da628ebd171a31b0525ec83f604947b30cb611")]
         }
         ("oliverschwendener/ueli", "v9.29.0") => {
             &[("Ueli-9.29.0.msi", 171_053_056, "800c42a3cfcdb0a49e555706a2742982565d454bdd55118d4519956ac5c51547")]
@@ -3609,6 +3616,7 @@ mod tests {
             (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
             (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
             (curated::LOCALLY_UNCENSORED, ["v3.1.2", "v3.1.3"], "v3.1.4"),
+            (curated::DASHBEAM, ["v0.7.1", "v0.7.2"], "v0.7.3"),
         ] {
             // The chosen package and its kind, from the whole release (MSI and AppImage included).
             let select = |release: &Release, platform: Platform| {

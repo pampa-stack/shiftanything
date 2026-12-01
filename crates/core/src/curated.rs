@@ -2099,10 +2099,10 @@ pub const SOLOMD: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "SoloMD project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("app.solomd"),
     site: Some("https://solomd.app"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("6NQM3XP5RF"),
 };
 
 pub const OPENDECK: crate::CraftApp = crate::CraftApp {
@@ -2204,10 +2204,10 @@ pub const DASHBEAM: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "DashBeam project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("com.dashbeam.desktop"),
     site: Some("https://dashbeam.net"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("9H7RVQAP36"),
 };
 
 pub const CAPPTIVO: crate::CraftApp = crate::CraftApp {
@@ -2414,10 +2414,10 @@ pub const KOHARU: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Koharu project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("Koharu"),
     site: Some("https://koharu.rs"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("koharu"),
+    mac_team: Some("N5PLXFL6MK"),
 };
 
 pub const UELI: crate::CraftApp = crate::CraftApp {

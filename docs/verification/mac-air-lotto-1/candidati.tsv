@@ -1,0 +1,31 @@
+id	repo	esito	preflight
+solomd	zhitongblog/solomd	PASS	Developer ID 6NQM3XP5RF notarizzata, PERMISSION none, universal arm64+x86_64
+dashbeam	tonyantony300/dashbeam	PASS	Developer ID 9H7RVQAP36 notarizzata, PERMISSION none, arm64
+koharu	koharu-rs/koharu	PASS	Developer ID N5PLXFL6MK notarizzata, PERMISSION none, arm64
+wasabi-wallet	WalletWasabi/WalletWasabi	riserva	Developer ID L233B2JQ68 accettata, PERMISSION none, ma CFBundleShortVersionString=2.8 contro release 2.8.5
+mattermost	mattermost/desktop	scartata	permessi microfono/fotocamera/Bluetooth/AppleEvents
+yubico-authenticator	Yubico/yubioath-flutter	scartata	App Sandbox (com.apple.security.app-sandbox)
+ganttproject	bardsoftware/ganttproject	scartata	NSMicrophoneUsageDescription
+beekeeper-studio	beekeeper-studio/beekeeper-studio	scartata	permessi microfono/fotocamera/Bluetooth/audio
+clypra	AIEraDev/Clypra	scartata	permessi microfono/fotocamera/screen capture
+rocketchat	RocketChat/Rocket.Chat.Electron	scartata	permessi microfono/fotocamera/Bluetooth/AppleEvents
+lap	julyx10/lap	scartata	NSAppleEventsUsageDescription
+opendeck	nekename/OpenDeck	scartata	Gatekeeper rejected + NSAppleEventsUsageDescription
+ueli	oliverschwendener/ueli	scartata	Gatekeeper rejected (TeamIdentifier not set) + permessi
+capptivo	SECHAK-AG/capptivo	scartata	Gatekeeper rejected + permessi microfono/fotocamera
+mimi	yuxino/Mimi	scartata	firma Local Development, Gatekeeper rejected, permessi microfono/screen
+markeron	ifer47/markeron	scartata	TeamIdentifier not set, Gatekeeper rejected, nessun ticket
+readany	codedogQBY/ReadAny	scartata	codesign verify FAIL, Gatekeeper rejected
+lrcget	tranxuanthang/lrcget	scartata	TeamIdentifier not set, Gatekeeper rejected
+hula	HuLaSpark/HuLa	scartata	codesign verify FAIL + permessi
+frpc-desktop	luckjiawei/frpc-desktop	scartata	non firmata, Gatekeeper rejected
+open-dronelog	arpanghosh8453/open-dronelog	scartata	codesign verify FAIL, Gatekeeper rejected
+game-save-manager	mcthesw/game-save-manager	scartata	codesign verify FAIL, tag latest non stabile
+qview	jurplel/qView	scartata	TeamIdentifier not set, Gatekeeper rejected
+kensaku	yjid/kensaku	scartata	DMG non montabile con hdiutil attach -readonly -nobrowse
+wxmaxima	wxMaxima-developers/wxmaxima	scartata	DMG non montabile con hdiutil attach -readonly -nobrowse
+frescobaldi	frescobaldi/frescobaldi	scartata (una sola release con DMG)	firmata TB8M9U92AJ e PERMISSION none, ma v4.0.6 non ha DMG: ciclo installa->aggiorna impossibile
+sonic-visualiser	sonic-visualiser/sonic-visualiser	scartata	App Sandbox + NSMicrophoneUsageDescription
+openorienteering-mapper	OpenOrienteering/mapper	scartata	DMG non montabile con hdiutil attach -readonly -nobrowse
+blinko	blinkospace/blinko	scartata	codesign verify FAIL, Gatekeeper rejected
+linux-command-library	SimonSchubert/LinuxCommandLibrary	scartata	TeamIdentifier not set, Gatekeeper rejected

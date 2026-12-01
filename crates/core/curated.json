@@ -37001,9 +37001,9 @@
     },
     "platform_support": {},
     "release": {
-      "version": "v0.10.4",
-      "date": "2026-11-30",
-      "source": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.4",
+      "version": "v0.10.6",
+      "date": "2026-12-01",
+      "source": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.6",
       "packages": []
     }
   },

@@ -113,8 +113,14 @@ fn compatible_asset_with<'a>(
 /// Whether the session offers «Installa» for a new copy of `app` now (#208): offered on this
 /// system — proven, or named by the automatic checks in `auto` — and a package of `release`
 /// the launcher takes for it. The inventory's new-install rule.
-fn session_installable(app: &CraftApp, platform: Platform, release: &Release, auto: &artcraft_launcher_core::auto_check::AutoChecked) -> bool {
-    let offered = verified_installs(Some(platform)).contains(app.id)
+fn session_installable(
+    proven: &std::collections::BTreeSet<String>,
+    app: &CraftApp,
+    platform: Platform,
+    release: &Release,
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+) -> bool {
+    let offered = proven.contains(app.id)
         || artcraft_launcher_core::auto_check::names(platform)
             .is_some_and(|(system, arch)| artcraft_launcher_core::auto_check::ids(auto, system, arch).contains(app.id));
     offered && compatible_asset_with(app, platform, release, auto).is_some()
@@ -353,7 +359,13 @@ impl NativeState {
                         || installed_suite_copy
                         || (installed.is_none()
                             && platform.zip(release).is_some_and(|(platform, release)| {
-                                session_installable(app, platform, release, &artcraft_launcher_core::auto_check::active())
+                                session_installable(
+                                    verified_installs(Some(platform)),
+                                    app,
+                                    platform,
+                                    release,
+                                    &artcraft_launcher_core::auto_check::active(),
+                                )
                             })))
                     && has_asset
                     && installed.is_none_or(|_| self.installable.get(app.id) == Some(&true))
@@ -922,44 +934,28 @@ mod tests {
         assert!(validate_ui_request(&request, &inventory).is_ok());
     }
 
-    /// #208 end to end in the session: an app searched in the catalog (not
-    /// hand-picked) that the session's Linux AppImage filter reaches, with a
-    /// fabricated release the session would take. Today's catalog has every
-    /// such app already proven on Linux x64, so the unproven state is the
-    /// proven set without it; the entry travels the real path
-    /// (`reset_for_test` -> `active` -> `session_installable`, the inventory's
-    /// rule) and the assertion fails if either side of the rule breaks.
+    /// #208 end to end in the session: Dust3D, a real app the session takes on
+    /// Linux x64 (its reviewed release, as in the test below), taken out of the
+    /// proven set — today's catalog has every session-reachable Linux app
+    /// already proven, so the unproven state is built by removing it. Without
+    /// an automatic-check entry it is not installable; with the entry naming
+    /// that exact package (tag, file, hash) it is. The entry travels the real
+    /// path: `reset_for_test` -> `active` -> `session_installable`, the
+    /// inventory's new-install rule.
     #[test]
-    fn an_automatic_check_makes_a_searched_app_installable_in_the_session() {
+    fn an_automatic_check_makes_an_unproven_app_installable_in_the_session() {
         use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
 
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-        let sha = "a".repeat(64);
-        let release_of = |app: &CraftApp| Release {
-            version: artcraft_launcher_core::version::parse("2.0"),
-            tag: "v2.0".to_string(),
-            assets: vec![Asset {
-                name: format!("{}-2.0-linux-x86_64.AppImage", app.id),
-                size: 1,
-                url: "https://x/app".into(),
-                sha256: Some(sha.clone()),
-            }],
-            ..Release::default()
-        };
-        let (app, release) = artcraft_launcher_core::curated::NATIVE_APPS
-            .iter()
-            .find_map(|app| {
-                let release = release_of(app);
-                (verified_linux_appimage(app, linux) && compatible_asset_with(app, linux, &release, &AutoChecked::new()).is_some())
-                    .then_some((app, release))
-            })
-            .expect("a session-reachable Linux AppImage app");
+        let app = CraftApp::by_id("dust3d").unwrap();
+        let release = artcraft_launcher_core::release::release_from_sums(app.repo, "1.1.6", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).expect("the reviewed AppImage");
         let entry = AutoCheck {
             date: "2026-12-01".into(),
-            tag: "v2.0".into(),
-            asset: release.assets[0].name.clone(),
+            tag: release.tag.clone(),
+            asset: asset.name.clone(),
             kind: PackageKind::AppImage,
-            sha256: sha,
+            sha256: asset.sha256.clone().expect("the reviewed hash"),
             source: Source::Digest,
             sample: false,
         };
@@ -967,23 +963,15 @@ mod tests {
             "linux".to_string(),
             std::collections::BTreeMap::from([("x64".to_string(), std::collections::BTreeMap::from([(app.id.to_string(), entry)]))]),
         )]);
-        // Without the check the app is not installable in the session; with it, it is.
-        let unproven = |app: &CraftApp, auto: &AutoChecked| {
-            let offered = artcraft_launcher_core::auto_check::names(linux)
-                .is_some_and(|(system, arch)| artcraft_launcher_core::auto_check::ids(auto, system, arch).contains(app.id));
-            offered && compatible_asset_with(app, linux, &release, auto).is_some()
-        };
-        assert!(!unproven(app, &AutoChecked::new()), "no check: not installable");
-        assert!(unproven(app, &auto), "the checked package installs in the session");
+        let mut unproven = verified_installs(Some(linux)).clone();
+        assert!(unproven.remove(app.id), "the case starts from a proven app, removed here");
+        assert!(!session_installable(&unproven, app, linux, &release, &AutoChecked::new()), "unproven and no check: not installable");
+        assert!(session_installable(&unproven, app, linux, &release, &auto), "the checked package installs");
         // The inventory's own rule, against the run state the test installs.
-        artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
-        assert!(
-            !session_installable(app, linux, &release, &artcraft_launcher_core::auto_check::active())
-                || verified_installs(Some(linux)).contains(app.id)
-        );
         artcraft_launcher_core::auto_check::reset_for_test(auto);
-        assert!(session_installable(app, linux, &release, &artcraft_launcher_core::auto_check::active()), "the run's checks make it installable");
+        assert!(session_installable(&unproven, app, linux, &release, &artcraft_launcher_core::auto_check::active()));
         artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
+        assert!(!session_installable(&unproven, app, linux, &release, &artcraft_launcher_core::auto_check::active()), "the state is reset after");
         // An installed Craft copy keeps its update where new installs are not offered (#204).
         let photo = CraftApp::by_id("photocraft").unwrap();
         let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };

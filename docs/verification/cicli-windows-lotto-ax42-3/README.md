@@ -13,13 +13,13 @@ serve alla build e alle prove della 0.23, nessun job al relay
 e nessun tocco a `C:\sq`. La fase 1 è stata chiusa fuori dalla
 VM; sonde (tranne Sniffnet), build e cicli partono a «VM libera».
 
-## Stato: 5 app passate, +5 (93)
+## Stato: 6 app passate, +6 (94)
 
-Nightingale (89), MarkFlowy (90), DBX (91), GeoLibre (92) e
-Wealthfolio (93) verificate il 1° dicembre 2026. Sniffnet,
-GitHub Desktop e ILSpy scartate in sonda/ciclo con log e motivo
-(vedi sotto e `candidate-fase1.tsv`). Riserve rimaste: nessuna
-pronta; serve nuova scansione se un'altra scelta cade.
+Nightingale (89), MarkFlowy (90), DBX (91), GeoLibre (92),
+Wealthfolio (93) e ownCloud (94) verificate il 1° dicembre 2026.
+Sniffnet, GitHub Desktop e ILSpy scartate in sonda/ciclo con log
+e motivo (vedi sotto e `candidate-fase1.tsv`). Riserve rimaste:
+nessuna pronta; serve nuova scansione se un'altra scelta cade.
 
 ## Le 10 scelte
 
@@ -40,7 +40,7 @@ pubblica. Scarti con motivo in [candidate-fase1.tsv](candidate-fase1.tsv).
 | QuickLook (nuova) | 4.5.0 → 4.6.0 | `QuickLook-<v>.msi` | sonda a VM libera |
 | Freelens (nuova) | v2.0.0 → v2.1.0 | `Freelens-<v>-windows-amd64.msi` | sonda a VM libera |
 | ILSpy (nuova) | v11.1 → v11.2 | `ILSpy_Installer_<v>.0.<build>-x64.msi` | sonda a VM libera |
-| ownCloud client (nuova) | v7.1.1 → v7.2.0 | `ownCloud-<v>.<build>.x64.msi` (il GPO resta fuori) | sonda a VM libera |
+| ownCloud client (nuova) | v7.1.1 → v7.2.0 | `ownCloud-<v>.<build>.x64.msi` (il GPO resta fuori) | ✅ ciclo passato (voce 94) |
 
 Riserve con pacchetti e hash già pronti: Tabularis e Prism (più
 le lontane NetPad, ImHex, FileConverter, Nheko, Pympress, con i

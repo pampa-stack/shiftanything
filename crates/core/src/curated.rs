@@ -2525,6 +2525,27 @@ pub const NIGHTINGALE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const OWNCLOUD_CLIENT: crate::CraftApp = crate::CraftApp {
+    id: "owncloud-client",
+    name: "ownCloud",
+    tagline: "Sync your files with your ownCloud server",
+    repo: "owncloud/client",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [55, 111, 181],
+    ink_light: [28, 74, 132],
+    ink_dark: [155, 199, 249],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "ownCloud",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://owncloud.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const WEALTHFOLIO: crate::CraftApp = crate::CraftApp {
     id: "wealthfolio",
     name: "Wealthfolio",
@@ -4970,6 +4991,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     DBX,
     GEOLIBRE,
     WEALTHFOLIO,
+    OWNCLOUD_CLIENT,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

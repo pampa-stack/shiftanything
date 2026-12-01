@@ -2015,6 +2015,13 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             ..publisher(c::GEOLIBRE.repo, &["geolibre"])
         },
         "wealthfolio" => WindowsMsiRecipe { ..publisher(c::WEALTHFOLIO.repo, &["teymz"]) },
+        "owncloud-client" => WindowsMsiRecipe {
+            display_names: &["ownCloud"],
+            folders: &["ownCloud"],
+            exes: &["owncloud.exe"],
+            four_part_version: true,
+            ..publisher(c::OWNCLOUD_CLIENT.repo, &["ownCloud GmbH"])
+        },
         _ => return None,
     })
 }
@@ -3481,6 +3488,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("wealthfolio/wealthfolio", "v3.13.1") => {
             &[("Wealthfolio_3.13.1_x64_en-US.msi", 65_777_664, "cb836f2c9fe79bff8d9ee14cf78734038b5cdeaf3f2a4082edf03dd2bb444702")]
+        }
+        ("owncloud/client", "v7.1.1") => {
+            &[("ownCloud-7.1.1.19543.x64.msi", 39_407_616, "91520fe07de44348f5df258863c3b1d57686c451ee40341cd02504768e2b235a")]
+        }
+        ("owncloud/client", "v7.2.0") => {
+            &[("ownCloud-7.2.0.20063.x64.msi", 39_469_056, "633054823376fa1590ed467dc45e44ab8c70b3ea60004727b4849ef61eaa190c")]
         }
         _ => &[],
     };

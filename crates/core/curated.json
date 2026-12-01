@@ -62854,5 +62854,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "owncloud-client",
+    "name": "ownCloud",
+    "repo": "https://github.com/owncloud/client",
+    "author": "ownCloud",
+    "level": "base",
+    "category": "sistema",
+    "description": {
+      "it": "Sincronizza i file del tuo computer con il tuo server ownCloud, in automatico e in sicurezza",
+      "en": "Sync your computer files with your ownCloud server, automatically and securely"
+    },
+    "alternatives": [
+      "Seafile"
+    ],
+    "license": "GPL-2.0",
+    "license_url": "https://github.com/owncloud/client/blob/main/COPYING",
+    "website": "https://owncloud.com",
+    "releases": "https://github.com/owncloud/client/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/owncloud/client#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/owncloud/client/main/src/resources/theme/colored/256-owncloud-icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/owncloud/client/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/owncloud/client/blob/main/README.md"
+    },
+    "stars": {
+      "count": 1491,
+      "source": "https://github.com/owncloud/client/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v7.2.0",
+      "date": "2026-11-23",
+      "source": "https://github.com/owncloud/client/releases/tag/v7.2.0",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 39469056,
+          "size_max": 39469056
+        }
+      ]
+    }
   }
 ]

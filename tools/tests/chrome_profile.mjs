@@ -3,10 +3,10 @@
 // process.kill(-pid) raggiunge anche i figli lanciati da un thread diverso
 // da quello principale. Poi si rimuove, con tentativi limitati, solo un
 // percorso sotto la cartella temporanea o sotto target/.
-import {rmSync} from 'node:fs';
+import {realpathSync, rmSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
-import {isAbsolute, relative, resolve} from 'node:path';
+import {basename, dirname, isAbsolute, join, relative, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -14,20 +14,51 @@ const TERM_MS = 8000;
 const KILL_MS = 2000;
 const roots = [
   resolve(tmpdir()),
+  '/tmp',
   resolve(fileURLToPath(new URL('../../target/', import.meta.url))),
 ];
 
 function inside(root, dir) {
-  const rel = relative(root, resolve(dir));
+  const rel = relative(root, dir);
   return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
 }
 
+function real(path) {
+  return realpathSync(path);
+}
+
+function rooted(dir) {
+  return roots.some(root => {
+    try {
+      return inside(real(root), dir);
+    } catch (error) {
+      if (error.code === 'ENOENT') return false;
+      throw error;
+    }
+  });
+}
+
+// Radici e cartella si confrontano dopo realpath, così /tmp e /private/tmp
+// sul Mac sono la stessa cosa. Se la cartella non c'è più, si salta.
 function guarded(dir) {
   if (typeof dir !== 'string' || dir.length === 0) return null;
-  if (!roots.some(root => inside(root, dir))) {
-    throw new Error(`profilo fuori da tmp o target: ${dir}`);
+  const abs = resolve(dir);
+  try {
+    const folder = real(abs);
+    if (!rooted(folder)) throw new Error(`profilo fuori da tmp o target: ${dir}`);
+    return folder;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    let placed;
+    try {
+      placed = join(real(dirname(abs)), basename(abs));
+    } catch (parentError) {
+      if (parentError.code === 'ENOENT') return null;
+      throw parentError;
+    }
+    if (!rooted(placed)) throw new Error(`profilo fuori da tmp o target: ${dir}`);
+    return null;
   }
-  return resolve(dir);
 }
 
 function groupAlive(pid) {

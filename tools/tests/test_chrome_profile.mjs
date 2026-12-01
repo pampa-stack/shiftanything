@@ -1,6 +1,6 @@
 // La corsa di #222: il gruppo del browser deve morire prima che si tolga il profilo.
 import {spawn} from 'node:child_process';
-import {existsSync, mkdtempSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, renameSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
@@ -57,4 +57,18 @@ test('se SIGTERM è ignorato si chiude con SIGKILL', async () => {
 test('non si cancella un percorso fuori da tmp e target', async () => {
   await assert.rejects(() => closeChromeProfile(null, '/non-esiste-222'), /fuori da tmp o target/);
   assert.equal(existsSync('/non-esiste-222'), false);
+});
+
+test('/tmp/x è accettato', async () => {
+  const dir = '/tmp/x';
+  const aside = '/tmp/x-prima-222';
+  const had = existsSync(dir);
+  if (had) renameSync(dir, aside);
+  mkdirSync(dir);
+  try {
+    await closeChromeProfile(null, dir);
+    assert.equal(existsSync(dir), false);
+  } finally {
+    if (had && existsSync(aside)) renameSync(aside, dir);
+  }
 });

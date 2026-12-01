@@ -654,6 +654,12 @@ class FileVero(unittest.TestCase):
                 for valore in livello.values():
                     self.assertNotRegex(valore, r"https?://")
 
+    def test_i_motivi_di_esclusione_hanno_gli_accenti(self):
+        testi = tool.leggi_json(tool.CORE / "ai-testi.json")
+        for repo, motivo in testi.get("esclusi", {}).items():
+            male = sorted(set(__import__("re").findall(r"[a-zàèéìòù]+", motivo.lower())) & tool.ACCENTI_VIETATI)
+            self.assertEqual(male, [], repo)
+
 
 class Programmi(unittest.TestCase):
     def test_ogni_programma_ha_pagine_https_ufficiali(self):

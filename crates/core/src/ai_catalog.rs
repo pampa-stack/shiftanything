@@ -592,6 +592,17 @@ mod tests {
     }
 
     #[test]
+    fn exclusion_reasons_have_accents() {
+        let text = std::fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("ai-testi.json")).unwrap();
+        let json: serde_json::Value = serde_json::from_str(&text).unwrap();
+        for (repo, motivo) in json["esclusi"].as_object().unwrap() {
+            let parole = parole_it(motivo.as_str().unwrap());
+            let male: Vec<&&str> = ACCENTI_VIETATI.iter().filter(|v| parole.iter().any(|p| p.as_str() == **v)).collect();
+            assert!(male.is_empty(), "{repo}: {male:?}");
+        }
+    }
+
+    #[test]
     fn no_ai_id_or_repo_belongs_to_an_app() {
         let apps = crate::curated::apps();
         for entry in &catalog().unwrap().entries {

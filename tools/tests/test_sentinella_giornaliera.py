@@ -99,7 +99,7 @@ class DailyCommandTests(unittest.TestCase):
 
     def seed_ai_files(self):
         (self.seed / "crates" / "core").mkdir(parents=True)
-        for name in ("ai.json", "ai-testi.json", "ai-programmi.json", "ai-categorie.json"):
+        for name in ("ai.json", "ai-testi.json", "ai-programmi.json", "ai-categorie.json", "ai-vocabolario.txt"):
             shutil.copyfile(ROOT / "crates" / "core" / name, self.seed / "crates" / "core" / name)
         today = datetime.now(timezone.utc).date().isoformat()  # the weekly discovery is not due: it would need the lists
         (self.seed / "tools" / "ai-baseline.json").write_text(json.dumps({"last_discovery": today, "link_per_lista": {}}), encoding="utf-8")

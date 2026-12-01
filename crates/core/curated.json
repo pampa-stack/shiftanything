@@ -62797,5 +62797,62 @@
         }
       ]
     }
+  },
+  {
+    "id": "wealthfolio",
+    "name": "Wealthfolio",
+    "repo": "https://github.com/wealthfolio/wealthfolio",
+    "author": "Wealthfolio project",
+    "level": "base",
+    "category": "contabilita",
+    "description": {
+      "it": "Tiene traccia di investimenti, patrimonio e spese sul tuo computer: i dati restano sul dispositivo e non serve alcun account",
+      "en": "Tracks investments, net worth and spending on your own computer: the data stays on the device and needs no account"
+    },
+    "alternatives": [
+      "Sharesight"
+    ],
+    "license": "AGPL-3.0",
+    "license_url": "https://github.com/wealthfolio/wealthfolio/blob/main/LICENSE",
+    "website": "https://wealthfolio.app",
+    "releases": "https://github.com/wealthfolio/wealthfolio/releases",
+    "delivery": "desktop",
+    "agent": [
+      {
+        "kind": "none",
+        "source": "https://github.com/wealthfolio/wealthfolio#readme",
+        "verified_at": "2026-12-01"
+      }
+    ],
+    "functions": {
+      "compare": [],
+      "kit": [],
+      "find": []
+    },
+    "logo": "https://raw.githubusercontent.com/wealthfolio/wealthfolio/main/assets/brand/icon.png",
+    "screenshots": [],
+    "media_source": "https://github.com/wealthfolio/wealthfolio/blob/main/README.md",
+    "review": {
+      "method": "fonti_ufficiali",
+      "date": "2026-12-01",
+      "source": "https://github.com/wealthfolio/wealthfolio/blob/main/README.md"
+    },
+    "stars": {
+      "count": 9841,
+      "source": "https://github.com/wealthfolio/wealthfolio/stargazers",
+      "date": "2026-12-01"
+    },
+    "release": {
+      "version": "v3.13.1",
+      "date": "2026-11-19",
+      "source": "https://github.com/wealthfolio/wealthfolio/releases/tag/v3.13.1",
+      "packages": [
+        {
+          "platform": "windows",
+          "size_min": 65777664,
+          "size_max": 65777664
+        }
+      ]
+    }
   }
 ]

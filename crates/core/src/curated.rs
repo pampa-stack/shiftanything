@@ -2525,6 +2525,27 @@ pub const NIGHTINGALE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const WEALTHFOLIO: crate::CraftApp = crate::CraftApp {
+    id: "wealthfolio",
+    name: "Wealthfolio",
+    tagline: "Track investments, net worth and spending on your own device",
+    repo: "wealthfolio/wealthfolio",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [120, 130, 245],
+    ink_light: [60, 65, 122],
+    ink_dark: [201, 205, 251],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Wealthfolio project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://wealthfolio.app"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const GEOLIBRE: crate::CraftApp = crate::CraftApp {
     id: "geolibre",
     name: "GeoLibre",
@@ -4948,6 +4969,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     MARKFLOWY,
     DBX,
     GEOLIBRE,
+    WEALTHFOLIO,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

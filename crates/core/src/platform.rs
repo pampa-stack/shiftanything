@@ -960,6 +960,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::MARKFLOWY.id,
         crate::curated::DBX.id,
         crate::curated::GEOLIBRE.id,
+        crate::curated::WEALTHFOLIO.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1250,6 +1251,7 @@ mod tests {
             "markflowy",
             "dbx",
             "geolibre",
+            "wealthfolio",
         ] {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
@@ -1497,6 +1499,7 @@ mod tests {
             ("markflowy", &[("v1.4.0", "MarkFlowy_v1.4.0_x64.msi"), ("v1.4.1", "MarkFlowy_v1.4.1_x64.msi")]),
             ("dbx", &[("v0.6.75", "DBX_0.6.75_x64_en-US.msi"), ("v0.6.76", "DBX_0.6.76_x64_en-US.msi")]),
             ("geolibre", &[("v3.10.1", "GeoLibre.Desktop_3.10.1_x64_en-US.msi"), ("v3.11.0", "GeoLibre.Desktop_3.11.0_x64_en-US.msi")]),
+            ("wealthfolio", &[("v3.13.0", "Wealthfolio_3.13.0_x64_en-US.msi"), ("v3.13.1", "Wealthfolio_3.13.1_x64_en-US.msi")]),
         ] {
             let repo = crate::release::reviewed_windows_msi_repo(id).unwrap();
             let select = |release: &Release, platform, kinds: &[PackageKind]| {

@@ -2014,6 +2014,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
             exes: &["geolibre-desktop.exe"],
             ..publisher(c::GEOLIBRE.repo, &["geolibre"])
         },
+        "wealthfolio" => WindowsMsiRecipe { ..publisher(c::WEALTHFOLIO.repo, &["teymz"]) },
         _ => return None,
     })
 }
@@ -3474,6 +3475,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("opengeos/GeoLibre", "v3.11.0") => {
             &[("GeoLibre.Desktop_3.11.0_x64_en-US.msi", 49_660_692, "a00f66c3c1250eec7db67cfc0dbf189ace5b79ba217b21cd6133133e61f209b4")]
+        }
+        ("wealthfolio/wealthfolio", "v3.13.0") => {
+            &[("Wealthfolio_3.13.0_x64_en-US.msi", 65_478_656, "e7a7afd64359d7ea93a8c2407b5a075a2fba9e234d7d2414110d9c9024a7f174")]
+        }
+        ("wealthfolio/wealthfolio", "v3.13.1") => {
+            &[("Wealthfolio_3.13.1_x64_en-US.msi", 65_777_664, "cb836f2c9fe79bff8d9ee14cf78734038b5cdeaf3f2a4082edf03dd2bb444702")]
         }
         _ => &[],
     };

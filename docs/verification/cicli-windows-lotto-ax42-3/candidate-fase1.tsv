@@ -4,7 +4,7 @@ desktop/desktop	22147 (catalogo)	MIT	release-3.7.1 / release-3.7.0: GitHubDeskto
 t8y2/dbx	31963 (repo API)	Apache-2.0 (file letto)	v0.6.76 / v0.6.75: DBX_<v>_x64_en-US.msi (nella stessa release anche un MSI x64 beta, fuori ricevuta)	verificata (voce 91)	ciclo passato il 2026-12-01: installa/apri/aggiorna/riapri/rimuovi con ricevute uguali (versione registrata a quattro numeri 0.6.76.33201), due finestre lette, rimozione pulita
 readest/readest	26839 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
 mountain-loop/yaak	19571 (search)	MIT (file letto)	nessun MSI	scartata	installer Windows non MSI (tag v2026.9.x annuali)
-wealthfolio/wealthfolio	9835 (search)	AGPL-3.0 (file letto)	v3.13.1 / v3.13.0: Wealthfolio_<v>_x64_en-US.msi	sondata	da confermare in scheda: finanza personale locale; pacchetti scaricati sull'host, hash uguali al digest; scheda nuova se passa; sorgente non letta
+wealthfolio/wealthfolio	9841 (repo API)	AGPL-3.0 (file letto)	v3.13.1 / v3.13.0: Wealthfolio_<v>_x64_en-US.msi	verificata (voce 93)	ciclo passato il 2026-12-01: installa/apri/aggiorna/riapri/rimuovi con ricevute uguali, due finestre lette, rimozione pulita
 EcoPasteHub/EcoPaste	7632 (search)	Apache-2.0 (file letto)	nessun MSI, una sola stabile	scartata	installer Windows non MSI
 spieglt/FlyingCarpet	5396 (search)	GPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta
 codeforreal1/compressO	5017 (search)	AGPL-3.0 (file letto)	nessun MSI	scartata	installer Windows non MSI; sorgente non letta

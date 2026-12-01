@@ -369,7 +369,7 @@
       "source": "https://usemagpie.ai/docs/start"
     },
     "mailcraft": {
-      "hash": "9bf16238910349841a7befdd26068caea73610d8",
+      "hash": "afe86b6e15ebecbc1442931ce5886f9cd31efe2e",
       "source": "https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md"
     },
     "matomo": {
@@ -589,7 +589,7 @@
       "source": "https://docs.umami.is/docs/mcp"
     },
     "vectorcraft": {
-      "hash": "9604e3da61682111272a6b055739853f5b43f52c",
+      "hash": "c3f1c89a91f62764e68a0fee58fb95f546a6b861",
       "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md"
     },
     "vibe-kanban": {

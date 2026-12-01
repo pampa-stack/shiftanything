@@ -36781,24 +36781,24 @@
       "windows": "https://github.com/yetone/magpie/releases/tag/v0.1.4915"
     },
     "release": {
-      "version": "v0.1.5297",
+      "version": "v0.1.5312",
       "date": "2026-12-01",
-      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5297",
+      "source": "https://github.com/yetone/magpie/releases/tag/v0.1.5312",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 97905024,
-          "size_max": 106046968
+          "size_min": 98375040,
+          "size_max": 106381848
         },
         {
           "platform": "macos",
-          "size_min": 43658054,
-          "size_max": 53401435
+          "size_min": 43770581,
+          "size_max": 53479084
         },
         {
           "platform": "windows",
-          "size_min": 102251520,
-          "size_max": 111350272
+          "size_min": 102723584,
+          "size_max": 111687168
         }
       ]
     }

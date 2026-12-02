@@ -1,8 +1,9 @@
 // Run: node --test tools/tests/test_sezioni_highlight.mjs
 // #225 + #226: the section bar of the real pages (frontend/it.html, en.html +
 // catalog.js) in a real browser. The open section is the only one with
-// aria-current="page" (App, AI and Explain open their view, Creator/Prompticraft
-// stay "Coming soon" and never take the highlight), and at 900/1280/1440 px
+// aria-current="page" (App, AI, Explain and Prompticraft open their view;
+// Prompticraft keeps «In arrivo» on the bar, Creator stays off and never
+// takes the highlight), and at 900/1280/1440 px
 // every section voice stays on one row inside the 46 px bar with nothing
 // scrolling sideways. Needs Chrome or Chromium (CHROME_BIN); without one the
 // tests are skipped, not passed.
@@ -57,6 +58,7 @@ const stateOf = `(() => { const tabs = [...document.querySelectorAll('.sections 
   return {count: current.length, text: current.map(tab => tab.firstChild.textContent),
     section: document.querySelector('.app').dataset.section,
     panel: !document.querySelector('[data-explain-panel]').hidden,
+    pc: !document.querySelector('[data-prompticraft-panel]').hidden,
     body: !document.querySelector('.app > .body').hidden, bar: !document.querySelector('.app > .bar').hidden,
     status: document.querySelector('[data-section-status]').textContent}; })()`;
 const layoutOf = `(() => { const items = [...document.querySelectorAll('.sections .section-tab')];
@@ -106,22 +108,29 @@ for (const language of ['it', 'en']) {
       const announced = language === 'it' ? 'Sezione Explain' : 'Explain section';
       let state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['App'], 'app'], 'all\u2019inizio una sola voce accesa: App');
-      assert.deepEqual([state.panel, state.body, state.bar], [false, true, true]);
+      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [false, false, true, true]);
       await page.run(click('[data-section-tab="explain"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['Explain'], 'explain'], 'aperta Explain, la voce accesa è Explain');
-      assert.deepEqual([state.panel, state.body, state.bar], [true, false, false], 'il pannello comune si vede, il catalogo no');
+      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [true, false, false, false], 'il pannello comune si vede, il catalogo no');
       assert.ok(state.status.includes(announced), `annuncio: ${state.status}`);
       await page.run(click('[data-section-tab="app"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text, state.section], [1, ['App'], 'app'], 'tornati alle App');
-      assert.deepEqual([state.panel, state.body, state.bar], [false, true, true]);
-      await page.run(click('[data-section-soon="prompticraft"]'));
+      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [false, false, true, true]);
+      const pcAnnounced = language === 'it' ? 'Sezione Prompticraft' : 'Prompticraft section';
+      await page.run(click('[data-section-tab="prompticraft"]'));
       await sleep(400);
       state = await page.run(stateOf);
-      assert.deepEqual([state.count, state.text], [1, ['App']], 'una voce spenta non prende la voce accesa');
+      assert.deepEqual([state.count, state.text, state.section], [1, ['Prompticraft'], 'prompticraft'], 'aperta Prompticraft');
+      assert.deepEqual([state.panel, state.pc, state.body, state.bar], [false, true, false, false], 'il pannello Prompticraft si vede, il catalogo no');
+      assert.ok(state.status.includes(pcAnnounced), `annuncio: ${state.status}`);
+      await page.run(click('[data-section-tab="app"]'));
+      await sleep(400);
+      state = await page.run(stateOf);
+      assert.deepEqual([state.count, state.text], [1, ['App']], 'tornati alle App');
       await page.run(click('[data-section-soon="creator"]'));
       await sleep(400);
       state = await page.run(stateOf);

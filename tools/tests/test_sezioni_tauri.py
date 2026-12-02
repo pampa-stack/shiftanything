@@ -81,25 +81,31 @@ class Pagine(unittest.TestCase):
             self.assertGreater(barra[2].index('role="separator"'), barra[2].index("Creator"))
             for attributi, testo in voci:
                 acceso = "data-section-tab=" in attributi
+                anteprima = 'data-section-tab="prompticraft"' in attributi
                 self.assertEqual("aria-disabled" in attributi, not acceso, testo)
                 self.assertEqual("aria-current" in attributi, 'data-section-tab="app"' in attributi, testo)
                 if not acceso:
                     self.assertIn("aria-describedby=\"section-soon-note\"", attributi)
                     self.assertRegex(testo, "In arrivo|Coming soon")
+                elif anteprima:
+                    # Si apre (#214) e tiene «In arrivo»: l'installazione non c'è ancora (#215).
+                    self.assertIn('aria-describedby="prompticraft-bar-note"', attributi)
+                    self.assertRegex(testo, "In arrivo|Coming soon")
                 else:
                     self.assertNotRegex(testo, "In arrivo|Coming soon")
             # AI è accesa (0.24, #229 #230 #237). Explain è accesa (#226).
-            # Creator e Prompticraft restano «In arrivo».
-            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 3, nome)
-            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 2, nome)
+            # Prompticraft si apre e tiene «In arrivo» (#214). Creator resta spenta.
+            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 4, nome)
+            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 1, nome)
             self.assertIn('data-section-tab="ai"', pagina)
             self.assertNotIn('data-section-soon="ai"', pagina)
             self.assertIn('data-section-tab="explain"', pagina)
             self.assertNotIn('data-section-soon="explain"', pagina)
             self.assertIn('data-section-soon="creator"', pagina)
-            self.assertIn('data-section-soon="prompticraft"', pagina)
+            self.assertIn('data-section-tab="prompticraft"', pagina)
+            self.assertNotIn('data-section-soon="prompticraft"', pagina)
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator", "prompticraft"])
-        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai", "explain"])
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai", "explain", "prompticraft"])
 
     def test_il_modulo_della_finestra_dove_installare_carica_dopo_native(self):
         for nome, pagina in PAGES.items():

@@ -1,0 +1,356 @@
+use super::*;
+use artcraft_launcher_core::ai_install::{AiRequest, AiTool, InstallScope, MARKER_FILE, marker};
+use artcraft_launcher_core::automation::Operation;
+
+struct Sandbox {
+    dir: tempfile::TempDir,
+    home: PathBuf,
+    config: PathBuf,
+    state: PathBuf,
+    project: PathBuf,
+    bridge: PathBuf,
+}
+
+impl Sandbox {
+    fn new() -> Self {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().canonicalize().unwrap();
+        let home = root.join("home");
+        let config = home.join(".config");
+        let state = root.join("state");
+        let project = home.join("progetto");
+        let bridge = root.join("bridge");
+        for folder in [&home, &config, &state, &project, &bridge] {
+            std::fs::create_dir_all(folder).unwrap();
+        }
+        Self { dir, home, config, state, project, bridge }
+    }
+
+    fn root(&self) -> PathBuf {
+        self.dir.path().canonicalize().unwrap()
+    }
+
+    fn roots(&self) -> AiAutomationRoots {
+        let root = self.root();
+        AiAutomationRoots::new(self.home.clone(), self.config.clone(), self.state.clone(), root.clone(), root).unwrap()
+    }
+
+    fn session(&self) -> AiAutomationSession {
+        AiAutomationSession::new(self.roots(), Some(self.bridge.clone())).unwrap()
+    }
+}
+
+fn mcp_entry_id() -> &'static str {
+    "ai-modelcontextprotocol--servers"
+}
+
+fn repo_entry_id() -> &'static str {
+    "ai-openinterpreter--openinterpreter"
+}
+
+fn mcp_with_env_id() -> String {
+    let catalog = ai_catalog::catalog().unwrap();
+    catalog
+        .entries
+        .iter()
+        .find(|entry| entry.kind == "mcp" && install_spec(&entry.id).and_then(|s| s.mcp.as_ref()).is_some_and(|m| !m.env.is_empty()))
+        .unwrap()
+        .id
+        .clone()
+}
+
+#[test]
+fn confirmation_is_required_before_any_file_is_written() {
+    let sb = Sandbox::new();
+    let mut session = sb.session();
+    let req = AiRequest {
+        id: "req-confirm-1".into(),
+        operation: Operation::Install,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode, AiTool::Codex],
+        project: None,
+    };
+
+    // Staging queues the request as awaiting approval without writing any config file.
+    session.request(req.clone()).unwrap();
+    assert_eq!(session.pending(), Some(&req));
+    assert_eq!(session.results().get("req-confirm-1").map(String::as_str), Some("awaiting approval"));
+    assert!(!sb.home.join(".claude.json").exists(), "staging must not write Claude config");
+    assert!(!sb.home.join(".codex/config.toml").exists(), "staging must not write Codex config");
+
+    // Rejecting clears pending and still writes nothing.
+    let rejected = session.decide("req-confirm-1", false).unwrap();
+    assert_eq!(rejected.state, "rejected");
+    assert!(session.pending().is_none());
+    assert!(!sb.home.join(".claude.json").exists(), "rejection must not write Claude config");
+    assert!(!sb.home.join(".codex/config.toml").exists(), "rejection must not write Codex config");
+
+    // A duplicate id is refused even after rejection.
+    assert!(session.request(req.clone()).unwrap_err().contains("already processed"));
+
+    // A fresh request approved via decide writes both configs and updates status.
+    let approved_req = AiRequest { id: "req-confirm-2".into(), ..req };
+    session.request(approved_req).unwrap();
+    let outcome = session.decide("req-confirm-2", true).unwrap();
+    assert!(outcome.errors.is_empty(), "{outcome:?}");
+    assert_eq!(outcome.installed.len(), 2);
+    assert!(sb.home.join(".claude.json").is_file());
+    assert!(sb.home.join(".codex/config.toml").is_file());
+
+    let entries = session.roots().status(Some(mcp_entry_id()), None).unwrap();
+    let claude = entries[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap();
+    let codex = entries[0].tools.iter().find(|t| t.tool == AiTool::Codex).unwrap();
+    assert_eq!(claude.state, "installed");
+    assert_eq!(codex.state, "installed");
+}
+
+#[test]
+fn operations_outside_profile_or_automation_roots_are_refused() {
+    let sb = Sandbox::new();
+    let outside = tempfile::tempdir().unwrap();
+    let outside_proj = outside.path().canonicalize().unwrap();
+
+    // 1. Project outside both home and automation roots is refused.
+    let mut session = sb.session();
+    let outside_req = AiRequest {
+        id: "req-out-1".into(),
+        operation: Operation::Install,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![AiTool::ClaudeCode],
+        project: Some(outside_proj.to_string_lossy().into_owned()),
+    };
+    assert!(session.request(outside_req).is_err());
+    assert!(!outside_proj.join(".mcp.json").exists());
+
+    // 2. Narrow write_root refuses writes to home/project outside write_root while reads inside read_root still work.
+    let allowed_write = sb.home.join("allowed-only");
+    std::fs::create_dir_all(&allowed_write).unwrap();
+    let narrow_roots = AiAutomationRoots::new(sb.home.clone(), sb.config.clone(), sb.state.clone(), sb.root(), allowed_write).unwrap();
+    assert!(narrow_roots.status(Some(mcp_entry_id()), None).is_ok());
+    let mut narrow_session = AiAutomationSession::new(narrow_roots, None).unwrap();
+    let project_req = AiRequest {
+        id: "req-out-2".into(),
+        operation: Operation::Install,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![AiTool::ClaudeCode],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    let err = narrow_session.request(project_req).unwrap_err();
+    assert!(err.contains("automation-write-root"), "{err}");
+    assert!(!sb.project.join(".mcp.json").exists());
+
+    // 3. Narrow read_root refuses even read-only status outside read_root.
+    let read_only_dir = sb.root().join("unrelated-read");
+    std::fs::create_dir_all(&read_only_dir).unwrap();
+    let bad_read_roots = AiAutomationRoots::new(sb.home.clone(), sb.config.clone(), sb.state.clone(), read_only_dir, sb.root()).unwrap();
+    assert!(bad_read_roots.status(Some(mcp_entry_id()), None).unwrap_err().contains("automation-read-root"));
+
+    // 4. A symlink inside the profile pointing outside automation-write-root is refused.
+    #[cfg(unix)]
+    {
+        let escaped_file = outside_proj.join("escaped.json");
+        std::fs::write(&escaped_file, "{}").unwrap();
+        std::os::unix::fs::symlink(&escaped_file, sb.home.join(".claude.json")).unwrap();
+        let mut s = sb.session();
+        let req = AiRequest {
+            id: "req-out-3".into(),
+            operation: Operation::Install,
+            entry: mcp_entry_id().into(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode],
+            project: None,
+        };
+        let err = s.request(req).unwrap_err();
+        assert!(err.contains("escapes") || err.contains("outside"), "{err}");
+        assert_eq!(std::fs::read_to_string(&escaped_file).unwrap(), "{}");
+    }
+}
+
+#[test]
+fn remove_and_undo_restore_previous_configuration_and_records() {
+    let sb = Sandbox::new();
+    let claude_path = sb.home.join(".claude.json");
+    let original = r#"{"mcpServers":{"existing":{"command":"keep-me"}}}"#;
+    std::fs::write(&claude_path, original).unwrap();
+
+    let mut session = sb.session();
+    // Install adds our server alongside existing config.
+    let install = AiRequest {
+        id: "req-u-1".into(),
+        operation: Operation::Install,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode],
+        project: None,
+    };
+    session.request(install).unwrap();
+    session.decide("req-u-1", true).unwrap();
+    let installed_text = std::fs::read_to_string(&claude_path).unwrap();
+    assert!(installed_text.contains("existing") && installed_text.contains("mcpServers"), "{installed_text}");
+
+    // Remove deletes our server while keeping existing config.
+    let remove = AiRequest {
+        id: "req-u-2".into(),
+        operation: Operation::Remove,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode],
+        project: None,
+    };
+    session.request(remove).unwrap();
+    session.decide("req-u-2", true).unwrap();
+    let after_remove = session.roots().status(Some(mcp_entry_id()), None).unwrap();
+    assert_eq!(after_remove[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "not_installed");
+    assert!(std::fs::read_to_string(&claude_path).unwrap().contains("keep-me"));
+
+    // Undo (Operation::Cancel) restores the pre-remove backup: our server comes back!
+    let undo_remove = AiRequest {
+        id: "req-u-3".into(),
+        operation: Operation::Cancel,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode],
+        project: None,
+    };
+    session.request(undo_remove).unwrap();
+    let undone = session.decide("req-u-3", true).unwrap();
+    assert!(undone.undone.is_some());
+    let after_undo_remove = session.roots().status(Some(mcp_entry_id()), None).unwrap();
+    assert_eq!(after_undo_remove[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "installed");
+    assert_eq!(after_undo_remove[0].recorded.len(), 1);
+
+    // A second undo restores the original pre-install file byte for byte!
+    let undo_install = AiRequest {
+        id: "req-u-4".into(),
+        operation: Operation::Cancel,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode],
+        project: None,
+    };
+    session.request(undo_install).unwrap();
+    session.decide("req-u-4", true).unwrap();
+    assert_eq!(std::fs::read_to_string(&claude_path).unwrap(), original);
+    let after_undo_install = session.roots().status(Some(mcp_entry_id()), None).unwrap();
+    assert_eq!(after_undo_install[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "not_installed");
+    assert!(after_undo_install[0].recorded.is_empty());
+}
+
+#[test]
+fn env_variables_keep_placeholders_and_never_write_secrets() {
+    let sb = Sandbox::new();
+    let mut session = sb.session();
+    let entry_id = mcp_with_env_id();
+    let spec = install_spec(&entry_id).unwrap().mcp.as_ref().unwrap();
+    let req = AiRequest {
+        id: "req-env-1".into(),
+        operation: Operation::Install,
+        entry: entry_id,
+        scope: InstallScope::Project,
+        tools: vec![AiTool::ClaudeCode, AiTool::VsCode],
+        project: Some(sb.project.to_string_lossy().into_owned()),
+    };
+    session.request(req).unwrap();
+    session.decide("req-env-1", true).unwrap();
+
+    let claude = std::fs::read_to_string(sb.project.join(".mcp.json")).unwrap();
+    let vscode = std::fs::read_to_string(sb.project.join(".vscode/mcp.json")).unwrap();
+    for var in &spec.env {
+        assert!(claude.contains(&format!("${{{var}}}")), "{claude}");
+        assert!(vscode.contains(&format!("${{env:{var}}}")), "{vscode}");
+    }
+}
+
+#[test]
+fn open_only_opens_a_recorded_marked_repository_inside_roots() {
+    let sb = Sandbox::new();
+    let mut session = sb.session();
+    let open_req = AiRequest {
+        id: "req-open-1".into(),
+        operation: Operation::Open,
+        entry: repo_entry_id().into(),
+        scope: InstallScope::Project,
+        tools: vec![],
+        project: None,
+    };
+    // Nothing recorded yet: refused.
+    assert!(session.request(open_req.clone()).unwrap_err().contains("no repository clone recorded"));
+
+    // Record a clone directory with our marker inside the fake home/project.
+    let clone_dir = sb.project.join("openinterpreter");
+    std::fs::create_dir_all(&clone_dir).unwrap();
+    std::fs::write(clone_dir.join(MARKER_FILE), marker(repo_entry_id(), "https://github.com/OpenInterpreter/open-interpreter").to_string()).unwrap();
+    let record = AiRecord {
+        entry: repo_entry_id().into(),
+        kind: "repo".into(),
+        tool: None,
+        scope: InstallScope::Project,
+        project: Some(sb.project.to_string_lossy().into_owned()),
+        path: clone_dir.to_string_lossy().into_owned(),
+    };
+    session.roots().save_records(&[record]).unwrap();
+
+    let mut opened_path = None;
+    session.request(AiRequest { id: "req-open-2".into(), ..open_req.clone() }).unwrap();
+    let outcome = session
+        .decide_with_opener("req-open-2", true, |path| {
+            opened_path = Some(path.to_path_buf());
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(opened_path, Some(clone_dir.canonicalize().unwrap()));
+    assert_eq!(outcome.opened, Some(clone_dir.canonicalize().unwrap().to_string_lossy().into_owned()));
+
+    // A tampered record pointing outside home/roots is refused.
+    let outside = tempfile::tempdir().unwrap();
+    std::fs::write(outside.path().join(MARKER_FILE), marker(repo_entry_id(), "https://github.com/OpenInterpreter/open-interpreter").to_string())
+        .unwrap();
+    session
+        .roots()
+        .save_records(&[AiRecord {
+            entry: repo_entry_id().into(),
+            kind: "repo".into(),
+            tool: None,
+            scope: InstallScope::Project,
+            project: Some(sb.project.to_string_lossy().into_owned()),
+            path: outside.path().to_string_lossy().into_owned(),
+        }])
+        .unwrap();
+    assert!(session.request(AiRequest { id: "req-open-3".into(), ..open_req }).unwrap_err().contains("outside"));
+}
+
+#[test]
+fn bridge_queues_polls_approves_and_publishes_ai_snapshot() {
+    let sb = Sandbox::new();
+    let mut session = sb.session();
+    let initial = session.publish().unwrap();
+    assert!(!initial.ai.is_empty());
+
+    let req = AiRequest {
+        id: "bridge-1".into(),
+        operation: Operation::Install,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::Cursor],
+        project: None,
+    };
+    crate::automation::queue_ai_in(&sb.bridge, &req).unwrap();
+    assert_eq!(crate::automation::queue_ai_in(&sb.bridge, &req), Err(crate::automation::QueueError::Busy));
+
+    // Polling moves the request to pending (awaiting approval); nothing written yet.
+    let pending = session.poll_bridge().unwrap().unwrap();
+    assert_eq!(pending.id, "bridge-1");
+    assert!(!sb.home.join(".cursor/mcp.json").exists());
+    let snap = crate::automation::published_snapshot_in(&sb.bridge).unwrap();
+    assert_eq!(snap.results.get("bridge-1").map(String::as_str), Some("awaiting approval"));
+
+    // Approval executes and publishes updated AI status + outcome to snapshot.json.
+    session.decide("bridge-1", true).unwrap();
+    let snap = crate::automation::published_snapshot_in(&sb.bridge).unwrap();
+    assert!(snap.results.get("bridge-1").is_some_and(|s| s.starts_with("completed:")));
+    let entry = snap.ai.iter().find(|e| e.id == mcp_entry_id()).unwrap();
+    assert_eq!(entry.tools.iter().find(|t| t.tool == AiTool::Cursor).unwrap().state, "installed");
+}

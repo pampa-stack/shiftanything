@@ -130,6 +130,9 @@ pub struct Snapshot {
     /// Older files and the egui launcher have none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub launcher_update: Option<LauncherUpdate>,
+    /// AI catalog entries' live status and recorded installs (#223). Absent when empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ai: Vec<crate::ai_install::AiInventoryEntry>,
 }
 
 #[cfg(test)]

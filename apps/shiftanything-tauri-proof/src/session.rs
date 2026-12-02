@@ -419,7 +419,7 @@ impl NativeState {
                 },
             );
         }
-        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update }
+        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update, ai: Vec::new() }
     }
 
     fn validate(&self, request: &Request) -> Result<(), String> {

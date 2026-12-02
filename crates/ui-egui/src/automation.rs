@@ -189,6 +189,7 @@ impl LauncherUi {
                 .collect(),
             results: self.automation_results.clone(),
             launcher_update: None,
+            ai: Vec::new(),
         }
     }
 }

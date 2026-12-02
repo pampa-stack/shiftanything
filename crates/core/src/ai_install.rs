@@ -23,12 +23,13 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 /// A client an AI entry can be installed into.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum AiTool {
     ClaudeCode,
     Codex,
     Cursor,
+    #[serde(rename = "vscode", alias = "vs-code")]
     VsCode,
 }
 
@@ -104,7 +105,7 @@ impl AiTool {
 }
 
 /// Where an entry is installed: in one project, or for every project.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum InstallScope {
     Project,
@@ -142,7 +143,9 @@ impl AiRequest {
         }
         if !matches!(
             self.operation,
-            crate::automation::Operation::Install | crate::automation::Operation::Remove | crate::automation::Operation::Open
+            crate::automation::Operation::Install
+                | crate::automation::Operation::Remove
+                | crate::automation::Operation::Open
                 | crate::automation::Operation::Cancel
         ) {
             return Err("this operation is not available for an AI entry".into());
@@ -179,7 +182,7 @@ impl AiRequest {
                 }
             }
             ("repo", Operation::Open) => {
-                if !self.tools.is_empty() || self.project.is_some() {
+                if !self.tools.is_empty() || self.scope != InstallScope::Project || self.project.is_some() {
                     return Err("open takes no path and no client".into());
                 }
             }
@@ -267,6 +270,50 @@ pub struct InstallCatalog {
     pub entries: Vec<InstallSpec>,
 }
 
+/// One AI entry the launcher installed: where, and for which client. `tool` is `None` for a
+/// repo clone, which belongs to no client. `path` is the configuration file, the skill folder or
+/// the clone folder — the only paths removal and «apri» ever touch.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiRecord {
+    pub entry: String,
+    pub kind: String,
+    pub tool: Option<AiTool>,
+    pub scope: InstallScope,
+    pub project: Option<String>,
+    pub path: String,
+}
+
+/// One recorded AI install paired with its live detection state.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiRecordState {
+    #[serde(flatten)]
+    pub record: AiRecord,
+    pub live: String,
+}
+
+/// Live detection state of one AI entry for one client at one scope.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiToolState {
+    pub tool: AiTool,
+    pub scope: InstallScope,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
+    pub state: String,
+    pub file: String,
+}
+
+/// Status of one installable AI catalog entry published on the automation bridge.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiInventoryEntry {
+    pub id: String,
+    pub kind: String,
+    pub installable: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tools: Vec<AiToolState>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub recorded: Vec<AiRecordState>,
+}
+
 /// Whether a target already holds an entry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Detection {
@@ -274,6 +321,16 @@ pub enum Detection {
     Installed,
     /// A server/skill with the same name but a different definition: never overwritten.
     NameConflict,
+}
+
+impl Detection {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Detection::NotInstalled => "not_installed",
+            Detection::Installed => "installed",
+            Detection::NameConflict => "conflict",
+        }
+    }
 }
 
 impl McpSpec {
@@ -580,5 +637,93 @@ mod tests {
         assert_eq!(tools.len(), AiTool::ALL.len());
         let repo = catalog.entries.iter().find(|e| e.kind == "repo").unwrap();
         assert!(tools_for(repo).is_empty());
+    }
+
+    #[test]
+    fn ai_tool_serde_matches_program_id() {
+        for tool in AiTool::ALL {
+            let encoded = serde_json::to_value(tool).unwrap();
+            assert_eq!(encoded, json!(tool.program_id()));
+            assert_eq!(serde_json::from_value::<AiTool>(encoded).unwrap(), tool);
+        }
+        assert_eq!(serde_json::from_value::<AiTool>(json!("vs-code")).unwrap(), AiTool::VsCode);
+    }
+
+    #[test]
+    fn ai_request_validates_closed_operations_tools_and_paths() {
+        use crate::automation::Operation;
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        let mcp = catalog.entries.iter().find(|e| e.kind == "mcp" && install_spec(&e.id).is_some()).unwrap();
+        let skill = catalog.entries.iter().find(|e| e.kind == "skill" && install_spec(&e.id).is_some()).unwrap();
+        let repo = catalog.entries.iter().find(|e| e.kind == "repo" && install_spec(&e.id).is_some()).unwrap();
+        let unverified = catalog.entries.iter().find(|e| install_spec(&e.id).is_none()).unwrap();
+
+        let global_mcp = AiRequest {
+            id: "req-1".into(),
+            operation: Operation::Install,
+            entry: mcp.id.clone(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode, AiTool::Codex],
+            project: None,
+        };
+        assert!(global_mcp.validate().is_ok());
+
+        // Duplicate tool, unknown entry, unverified entry, bad id, unsupported operation are refused.
+        assert!(AiRequest { tools: vec![AiTool::Codex, AiTool::Codex], ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { entry: "ai-missing--entry".into(), ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { entry: unverified.id.clone(), ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { id: "bad/id".into(), ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Update, ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Open, ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { project: Some("/tmp/proj".into()), ..global_mcp.clone() }.validate().is_err());
+
+        // Remove and Cancel (undo) work one program at a time on MCP; Cancel is refused on skills and repos.
+        let remove_mcp = AiRequest { operation: Operation::Remove, tools: vec![AiTool::ClaudeCode], ..global_mcp.clone() };
+        assert!(remove_mcp.validate().is_ok());
+        assert!(AiRequest { operation: Operation::Cancel, ..remove_mcp.clone() }.validate().is_ok());
+        assert!(AiRequest { operation: Operation::Remove, ..global_mcp.clone() }.validate().is_err());
+
+        let skill_req = AiRequest {
+            id: "req-2".into(),
+            operation: Operation::Install,
+            entry: skill.id.clone(),
+            scope: InstallScope::Project,
+            tools: vec![AiTool::ClaudeCode],
+            project: Some("/home/u/proj".into()),
+        };
+        assert!(skill_req.validate().is_ok());
+        assert!(AiRequest { project: Some("relative/proj".into()), ..skill_req.clone() }.validate().is_err());
+        assert!(AiRequest { project: Some("/home/u/../etc".into()), ..skill_req.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Cancel, ..skill_req.clone() }.validate().is_err());
+
+        // Repo install requires project scope and no client; Open takes no path and no client.
+        let repo_install = AiRequest {
+            id: "req-3".into(),
+            operation: Operation::Install,
+            entry: repo.id.clone(),
+            scope: InstallScope::Project,
+            tools: vec![],
+            project: Some("/home/u/proj".into()),
+        };
+        assert!(repo_install.validate().is_ok());
+        let repo_open = AiRequest { operation: Operation::Open, project: None, ..repo_install.clone() };
+        assert!(repo_open.validate().is_ok());
+        assert!(AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate().is_err());
+    }
+
+    #[test]
+    fn ai_request_rejects_secrets_and_unknown_fields() {
+        let base = r#"{"id":"r1","operation":"install","entry":"ai-modelcontextprotocol--servers","scope":"global","tools":["claude-code"]"#;
+        assert!(serde_json::from_str::<AiRequest>(&format!("{base}}}")).is_ok());
+        for extra in [
+            r#","secrets":{"API_KEY":"sk-live"}"#,
+            r#","env":{"API_KEY":"sk-live"}"#,
+            r#","allow_secrets":true"#,
+            r#","command":"sh""#,
+            r#","path":"/etc/passwd""#,
+        ] {
+            assert!(serde_json::from_str::<AiRequest>(&format!("{base}{extra}}}")).is_err(), "{extra}");
+        }
     }
 }

@@ -46,6 +46,14 @@ RANKINGS_PATH = Path(__file__).resolve().with_name("classifica.json")
 if not RANKINGS_PATH.is_file():
     RANKINGS_PATH = Path(__file__).resolve().parents[1] / "crates" / "core" / "classifica.json"
 
+AI_PATH = Path(__file__).resolve().with_name("ai.json")
+if not AI_PATH.is_file():
+    AI_PATH = Path(__file__).resolve().parents[1] / "crates" / "core" / "ai.json"
+
+AI_INSTALL_PATH = Path(__file__).resolve().with_name("ai-install.json")
+if not AI_INSTALL_PATH.is_file():
+    AI_INSTALL_PATH = Path(__file__).resolve().parents[1] / "crates" / "core" / "ai-install.json"
+
 
 def comparison_data():
     MARK_CLIENT()
@@ -162,6 +170,16 @@ def catalog():
     return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
 
+def ai_entries():
+    MARK_CLIENT()
+    return json.loads(AI_PATH.read_text(encoding="utf-8"))["entries"]
+
+
+def ai_install_specs():
+    MARK_CLIENT()
+    return json.loads(AI_INSTALL_PATH.read_text(encoding="utf-8"))["entries"]
+
+
 def has_control(entries, control: str) -> bool:
     """mcp: an official MCP or a community MCP with at least 5 stars; cli/api: any entry of that kind; none: checked and nothing found; unchecked (or the old `unknown`): not checked yet."""
     if control in ("unchecked", "unknown"):
@@ -242,8 +260,8 @@ def get_app(app_id: str) -> dict[str, Any]:
     return {"app": {**app, "agent_label": agent_label(app["agent"])}} if app else {"error": "unknown_app", "app_id": app_id}
 
 
-def configure_bridge(root: Path):
-    """Only these fixed IPC files are accessible; requests never carry shell text or paths."""
+def configure_bridge(root: Path, read_root: Path, write_root: Path):
+    """Only these fixed IPC files are accessible; requests never carry shell text or free paths."""
     import os
     import time
     import uuid
@@ -284,6 +302,23 @@ def configure_bridge(root: Path):
         result["stale"] = abs(time.time() - result.get("updated_at", 0)) > 10
         return result
 
+    def publish_request(name: str, payload: dict[str, Any]) -> dict[str, Any] | None:
+        # Publish only a closed, complete file. link() is atomic and never overwrites
+        # a queued request (including an unexpected symlink).
+        fd, staging = tempfile.mkstemp(prefix=".request-", dir=root)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(payload, stream)
+                stream.flush()
+                os.fsync(stream.fileno())
+            try:
+                os.link(staging, root / name, follow_symlinks=False)
+            except FileExistsError:
+                return {"error": "approval_queue_busy"}
+        finally:
+            os.unlink(staging)
+        return None
+
     @server.tool(annotations=READ_ONLY, structured_output=True)
     def get_inventory() -> dict[str, Any]:
         """Read native versions, jobs and observed outcomes. A stale snapshot is not current state.
@@ -293,19 +328,20 @@ def configure_bridge(root: Path):
 
     @server.tool(annotations=READ_ONLY, structured_output=True)
     def get_request_status(request_id: Annotated[str, Field(max_length=64)]) -> dict[str, Any]:
-        """Approval is not completion. Native outcomes are reported separately for each app."""
+        """Approval is not completion. Native outcomes are reported separately for each app or AI entry."""
         state = snapshot()
         if "error" in state:
             return state
         results = state.get("results", {})
         if request_id in results:
             return {"state": results[request_id], "stale": state["stale"], "outcomes": {key: value for key, value in results.items() if key.startswith(request_id + ":")}}
-        try:
-            pending = read_file("request.json")
-            if pending.get("id") == request_id:
-                return {"state": "queued; awaiting launcher", "stale": state["stale"]}
-        except (OSError, ValueError):
-            pass
+        for pending_name in ("request.json", "ai-request.json"):
+            try:
+                pending = read_file(pending_name)
+                if pending.get("id") == request_id:
+                    return {"state": "queued; awaiting launcher", "stale": state["stale"]}
+            except (OSError, ValueError):
+                pass
         return {"error": "unknown_request"}
 
     @server.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False), structured_output=True)
@@ -335,20 +371,124 @@ def configure_bridge(root: Path):
             if not allowed:
                 return {"error": "invalid_native_state", "app_id": app_id}
         request = {"id": str(uuid.uuid4()), "operation": operation, "apps": app_ids}
-        # Publish only a closed, complete file. link() is atomic and never overwrites
-        # a queued request (including an unexpected symlink).
-        fd, staging = tempfile.mkstemp(prefix=".request-", dir=root)
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as stream:
-                json.dump(request, stream)
-                stream.flush()
-                os.fsync(stream.fileno())
+        busy_error = publish_request("request.json", request)
+        if busy_error is not None:
+            return busy_error
+        return {"request_id": request["id"], "state": "queued; explicit UI approval required", "completed": False}
+
+    @server.tool(annotations=READ_ONLY, structured_output=True)
+    def get_ai_status(
+        entry_id: Annotated[str, Field(max_length=120)] = "",
+        tool: Literal["", "claude-code", "codex", "cursor", "vscode"] = "",
+    ) -> dict[str, Any]:
+        """Read live AI installation status per entry and tool from the launcher snapshot.
+        A stale snapshot is not current state. No secret values are ever read or returned."""
+        catalog_entries = {e["id"]: e for e in ai_entries()}
+        specs = {e["id"]: e for e in ai_install_specs()}
+        if entry_id and entry_id not in catalog_entries:
+            return {"error": "unknown_ai_entry", "entry": entry_id}
+        state = snapshot()
+        if "error" in state:
+            return state
+        ai_rows = state.get("ai", [])
+        if entry_id:
+            ai_rows = [row for row in ai_rows if row.get("id") == entry_id]
+        if tool:
+            ai_rows = [
+                {
+                    **row,
+                    "tools": [t for t in row.get("tools", []) if t.get("tool") == tool],
+                    "recorded": [r for r in row.get("recorded", []) if r.get("tool") == tool],
+                }
+                for row in ai_rows
+            ]
+        result: dict[str, Any] = {"stale": state["stale"], "entries": ai_rows}
+        if entry_id:
+            spec = specs.get(entry_id)
+            result["installable"] = spec is not None
+            result["env"] = (spec.get("mcp") or {}).get("env", []) if spec else []
+        return result
+
+    @server.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=False), structured_output=True)
+    def request_ai_action(
+        operation: Literal["install", "remove", "open", "cancel"],
+        entry: Annotated[str, Field(min_length=1, max_length=120)],
+        scope: Literal["project", "global"] = "project",
+        tools: Annotated[list[Literal["claude-code", "codex", "cursor", "vscode"]], Field(max_length=4)] = [],
+        project: Annotated[str, Field(max_length=4096)] = "",
+    ) -> dict[str, Any]:
+        """Queue an AI catalog action (install, remove, cancel=undo, open recorded repo) for explicit confirmation; never executes it here.
+        No secret values are accepted; project folders must stay within both automation roots; `open` takes no path."""
+        catalog_entries = {e["id"]: e for e in ai_entries()}
+        specs = {e["id"]: e for e in ai_install_specs()}
+        item = catalog_entries.get(entry)
+        if item is None or entry not in specs:
+            return {"error": "unknown_or_unverified_ai_entry", "entry": entry}
+        if len(set(tools)) != len(tools):
+            return {"error": "invalid_tool_list"}
+        allowed_tools = {c["program"] for c in item.get("compatible", [])} & {"claude-code", "codex", "cursor", "vscode"}
+        if any(t not in allowed_tools for t in tools):
+            return {"error": "incompatible_ai_tool"}
+        kind = item["kind"]
+        has_project = bool(project)
+        if kind == "repo":
+            if operation in ("install", "remove"):
+                if tools or scope != "project" or not has_project:
+                    return {"error": "invalid_ai_request"}
+            elif operation == "open":
+                if tools or scope != "project" or has_project:
+                    return {"error": "invalid_ai_request"}
+            else:
+                return {"error": "invalid_ai_operation"}
+        elif kind in ("mcp", "skill"):
+            if operation == "install":
+                if not tools:
+                    return {"error": "invalid_tool_list"}
+            elif (kind == "mcp" and operation in ("remove", "cancel")) or (kind == "skill" and operation == "remove"):
+                if len(tools) != 1:
+                    return {"error": "invalid_tool_list"}
+            else:
+                return {"error": "invalid_ai_operation"}
+            if (scope == "global" and has_project) or (scope == "project" and not has_project):
+                return {"error": "invalid_ai_scope"}
+        else:
+            return {"error": "unknown_ai_kind"}
+        resolved_project = None
+        if has_project:
+            if "\x00" in project:
+                return {"error": "invalid_project_path"}
+            raw = Path(project)
+            if not raw.is_absolute() or any(part in (".", "..") for part in raw.parts):
+                return {"error": "invalid_project_path"}
             try:
-                os.link(staging, root / "request.json", follow_symlinks=False)
-            except FileExistsError:
-                return {"error": "approval_queue_busy"}
-        finally:
-            os.unlink(staging)
+                real = raw.resolve(strict=True)
+            except OSError:
+                return {"error": "invalid_project_path"}
+            if not real.is_dir() or not real.is_relative_to(read_root) or not real.is_relative_to(write_root):
+                return {"error": "path_outside_automation_roots"}
+            try:
+                home = Path.home().resolve(strict=True)
+            except (OSError, RuntimeError):
+                return {"error": "home_unavailable"}
+            if not real.is_relative_to(home):
+                return {"error": "path_outside_home"}
+            resolved_project = str(real)
+        state = snapshot()
+        if "error" in state or state.get("stale"):
+            return {"error": "launcher_unavailable_or_stale"}
+        request: dict[str, Any] = {
+            "id": str(uuid.uuid4()),
+            "operation": operation,
+            "entry": entry,
+            "scope": scope,
+        }
+        if tools:
+            request["tools"] = tools
+        if resolved_project is not None:
+            request["project"] = resolved_project
+        busy_error = publish_request("ai-request.json", request)
+        if busy_error is not None:
+            return busy_error
         return {"request_id": request["id"], "state": "queued; explicit UI approval required", "completed": False}
 
 
@@ -369,10 +509,14 @@ if __name__ == "__main__":
         parser.error("comparison data is outside automation-read-root")
     if not RANKINGS_PATH.resolve(strict=True).is_relative_to(read_root):
         parser.error("rankings are outside automation-read-root")
+    if not AI_PATH.resolve(strict=True).is_relative_to(read_root):
+        parser.error("AI catalog is outside automation-read-root")
+    if not AI_INSTALL_PATH.resolve(strict=True).is_relative_to(read_root):
+        parser.error("AI install specs are outside automation-read-root")
     if args.bridge_root:
         bridge = args.bridge_root.resolve(strict=True)
         if args.bridge_root.is_symlink() or not bridge.is_dir() or not bridge.is_relative_to(read_root) or not bridge.is_relative_to(write_root):
             parser.error("bridge must be a directory within both automation roots")
-        configure_bridge(bridge)
+        configure_bridge(bridge, read_root, write_root)
 
     server.run(transport="stdio")

@@ -2,6 +2,7 @@
 use crate::app_restart::{self, OpenBundles};
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
+    ai_install::AiRequest,
     automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
     curated::{NAPS2, UMI_OCR, verified_linux_appimage},
     platform::{official_craft_suite, pick_asset_for_update, pick_asset_with},
@@ -11,7 +12,11 @@ use artcraft_launcher_core::{
     release::{Asset, Release},
     status::Installed,
 };
-use artcraft_launcher_native::{NativeBackend, automation, install};
+use artcraft_launcher_native::{
+    NativeBackend,
+    ai_automation::{AiAutomationRoots, AiOutcome},
+    automation, install,
+};
 use serde::Serialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -34,6 +39,8 @@ pub struct NativeState {
     pending_from_ui: bool,
     pending_open: OpenBundles,
     deciding: bool,
+    pending_ai: Option<AiRequest>,
+    deciding_ai: bool,
     reopen_after_update: BTreeSet<String>,
     reopening: BTreeSet<String>,
     open_after_install: BTreeSet<String>,
@@ -76,6 +83,7 @@ pub struct Snapshot {
     catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
     install_checks_pending: BTreeSet<String>,
     pending: Option<Request>,
+    pending_ai: Option<AiRequest>,
     offer_open_after_install: bool,
     open_for_update: Vec<String>,
     quitting_for_update: bool,
@@ -224,6 +232,8 @@ impl NativeState {
             pending_from_ui: false,
             pending_open: OpenBundles::new(),
             deciding: false,
+            pending_ai: None,
+            deciding_ai: false,
             reopen_after_update: BTreeSet::new(),
             reopening: BTreeSet::new(),
             open_after_install: BTreeSet::new(),
@@ -419,7 +429,8 @@ impl NativeState {
                 },
             );
         }
-        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update }
+        let ai = crate::ai_install::automation_roots(self.isolated, &self.diagnostics).and_then(|roots| roots.status(None, None)).unwrap_or_default();
+        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update, ai }
     }
 
     fn validate(&self, request: &Request) -> Result<(), String> {
@@ -453,23 +464,15 @@ impl NativeState {
     pub fn snapshot(&mut self, launcher_update: Option<LauncherUpdate>) -> Snapshot {
         self.poll();
         if self.enabled && !self.restarting {
-            if self.pending.is_none() && self.jobs.is_empty() && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL {
+            if self.pending.is_none()
+                && self.pending_ai.is_none()
+                && self.jobs.is_empty()
+                && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL
+            {
                 self.last_update_check = Instant::now();
                 self.backend.send(Command::CheckForUpdates { force: false });
             }
-            if self.pending.is_none()
-                && let Some(request) = automation::take_request()
-            {
-                let outcome = if self.results.contains_key(&request.id) {
-                    Err("request already processed".into())
-                } else {
-                    request.validate().and_then(|()| self.validate(&request))
-                };
-                let id = request.id.clone();
-                if let Err(error) = outcome.and_then(|()| self.set_pending(request, false)) {
-                    self.results.insert(id, format!("rejected: {error}"));
-                }
-            }
+            self.poll_automation_bridge();
         }
         let inventory = self.inventory(launcher_update);
         if self.enabled {
@@ -521,6 +524,7 @@ impl NativeState {
             isolated_profile: self.isolated,
             inventory,
             pending: self.pending.clone(),
+            pending_ai: self.pending_ai.clone(),
             offer_open_after_install: self.pending.as_ref().is_some_and(|request| can_open_after_install(request, self.pending_from_ui, platform)),
             open_for_update: self.pending_open.keys().cloned().collect(),
             quitting_for_update: self.deciding && !self.pending_open.is_empty(),
@@ -548,12 +552,106 @@ impl NativeState {
         }
     }
 
+    fn poll_automation_bridge(&mut self) {
+        if self.pending.is_some() || self.pending_ai.is_some() {
+            return;
+        }
+        if let Some(request) = automation::take_request() {
+            let outcome = if self.results.contains_key(&request.id) {
+                Err("request already processed".into())
+            } else {
+                request.validate().and_then(|()| self.validate(&request))
+            };
+            let id = request.id.clone();
+            if let Err(error) = outcome.and_then(|()| self.set_pending(request, false)) {
+                self.results.insert(id, format!("rejected: {error}"));
+            }
+            return;
+        }
+        if let Some(ai_request) = automation::take_ai_request() {
+            let id = ai_request.id.clone();
+            let outcome = if self.results.contains_key(&id) {
+                Err("request already processed".into())
+            } else {
+                crate::ai_install::automation_roots(self.isolated, &self.diagnostics).and_then(|roots| roots.validate_request(&ai_request))
+            };
+            match outcome {
+                Ok(()) => {
+                    self.results.insert(id, "awaiting approval".into());
+                    self.pending_ai = Some(ai_request);
+                }
+                Err(error) => {
+                    self.results.insert(id, format!("rejected: {error}"));
+                }
+            }
+        }
+    }
+
+    pub fn begin_ai_decision(&mut self, id: &str, approve: bool) -> Result<Option<(AiRequest, AiAutomationRoots)>, String> {
+        if !self.enabled {
+            return Err("Read-only proof".into());
+        }
+        if self.deciding_ai {
+            return Err("The pending AI request is already being processed".into());
+        }
+        let Some(request) = self.pending_ai.as_ref().filter(|req| req.id == id).cloned() else {
+            return Err("Unknown pending AI request".into());
+        };
+        if !approve {
+            self.pending_ai = None;
+            self.results.insert(request.id, "rejected".into());
+            automation::publish(&self.inventory(None));
+            return Ok(None);
+        }
+        self.deciding_ai = true;
+        let roots = match crate::ai_install::automation_roots(self.isolated, &self.diagnostics) {
+            Ok(roots) => roots,
+            Err(error) => {
+                self.deciding_ai = false;
+                self.pending_ai = None;
+                self.results.insert(request.id, format!("rejected: {error}"));
+                automation::publish(&self.inventory(None));
+                return Err(error);
+            }
+        };
+        if let Err(error) = roots.validate_request(&request) {
+            self.deciding_ai = false;
+            self.pending_ai = None;
+            self.results.insert(request.id, format!("rejected: {error}"));
+            automation::publish(&self.inventory(None));
+            return Err(error);
+        }
+        Ok(Some((request, roots)))
+    }
+
+    pub fn finish_ai_decision(&mut self, id: &str, entry: &str, result: Result<AiOutcome, String>) -> Result<(), String> {
+        self.pending_ai = None;
+        self.deciding_ai = false;
+        let out = match result {
+            Ok(outcome) => {
+                self.results.insert(id.to_owned(), outcome.state.clone());
+                self.results.insert(format!("{id}:{entry}"), outcome.state);
+                Ok(())
+            }
+            Err(error) => {
+                let msg = format!("failed: {error}");
+                self.results.insert(id.to_owned(), msg.clone());
+                self.results.insert(format!("{id}:{entry}"), msg);
+                Err(error)
+            }
+        };
+        if self.enabled {
+            automation::publish(&self.inventory(None));
+        }
+        out
+    }
+
     pub fn request(&mut self, operation: Operation, apps: Vec<String>) -> Result<Request, String> {
         if self.restarting {
             return Err("Sh*ftAnything is restarting".into());
         }
         self.poll();
-        if self.pending.is_some() {
+        if self.pending.is_some() || self.pending_ai.is_some() {
             return Err("Another request awaits approval".into());
         }
         self.next_request = self.next_request.checked_add(1).ok_or("Request limit reached")?;
@@ -611,7 +709,14 @@ impl NativeState {
 
     pub fn begin_restart(&mut self) -> bool {
         self.poll();
-        if self.restarting || self.pending.is_some() || !self.jobs.is_empty() || !self.active.is_empty() || !self.reopening.is_empty() {
+        if self.restarting
+            || self.pending.is_some()
+            || self.pending_ai.is_some()
+            || self.deciding_ai
+            || !self.jobs.is_empty()
+            || !self.active.is_empty()
+            || !self.reopening.is_empty()
+        {
             return false;
         }
         self.restarting = true;
@@ -1046,5 +1151,73 @@ mod tests {
         assert!(verified_installs(Some(mac)).contains(app.id));
         assert!(!verified_installs(Some(intel)).contains(app.id));
         assert!(compatible_asset(app, intel, &release).is_none());
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    #[test]
+    fn native_state_takes_ai_requests_publishes_live_ai_inventory_and_requires_confirmation() -> Result<(), Box<dyn std::error::Error>> {
+        const PROFILE: &str = "SHIFT_TEST_AI_BRIDGE_PROFILE";
+        let Some(root) = std::env::var_os(PROFILE) else {
+            let profile = tempfile::tempdir()?;
+            let root = profile.path().canonicalize()?;
+            let home = root.join("home");
+            std::fs::create_dir(&home)?;
+            let mut child = std::process::Command::new(std::env::current_exe()?);
+            child.args(["--exact", "session::tests::native_state_takes_ai_requests_publishes_live_ai_inventory_and_requires_confirmation"]);
+            child.env(PROFILE, &root).env("HOME", &home).env("CFFIXED_USER_HOME", &home);
+            for (key, directory) in
+                [("XDG_CONFIG_HOME", "config"), ("XDG_DATA_HOME", "data"), ("XDG_CACHE_HOME", "cache"), ("XDG_STATE_HOME", "state")]
+            {
+                std::fs::create_dir(home.join(directory))?;
+                child.env(key, home.join(directory));
+            }
+            let output = child.output()?;
+            assert!(output.status.success(), "{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+            return Ok(());
+        };
+        use artcraft_launcher_core::ai_install::{AiTool, InstallScope};
+        let root = PathBuf::from(root);
+        let mut state = NativeState::new(root.clone(), true, true)?;
+        let initial = state.snapshot(None);
+        assert!(!initial.inventory.ai.is_empty(), "snapshot must publish real AI inventory entries");
+        let bridge = automation::directory()?;
+        let claude_path = root.join("home/.claude.json");
+
+        // 1. Queue ai-request.json -> snapshot takes it into pending_ai without writing any file.
+        let req1 = AiRequest {
+            id: "tauri-ai-1".into(),
+            operation: Operation::Install,
+            entry: "ai-modelcontextprotocol--servers".into(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode],
+            project: None,
+        };
+        automation::queue_ai_in(&bridge, &req1).map_err(|e| format!("{e:?}"))?;
+        let staged = state.snapshot(None);
+        assert_eq!(staged.pending_ai.as_ref(), Some(&req1));
+        assert_eq!(staged.inventory.results.get("tauri-ai-1").map(String::as_str), Some("awaiting approval"));
+        assert!(!claude_path.exists(), "staging must not write before approval");
+
+        // 2. Rejecting clears pending_ai and writes nothing.
+        assert!(state.begin_ai_decision("tauri-ai-1", false)?.is_none());
+        assert!(state.pending_ai.is_none());
+        assert_eq!(state.results.get("tauri-ai-1").map(String::as_str), Some("rejected"));
+        assert!(!claude_path.exists(), "rejection must not write");
+
+        // 3. Approving a second queued request executes via native ai_install and publishes installed status.
+        let req2 = AiRequest { id: "tauri-ai-2".into(), ..req1 };
+        automation::queue_ai_in(&bridge, &req2).map_err(|e| format!("{e:?}"))?;
+        let staged2 = state.snapshot(None);
+        assert_eq!(staged2.pending_ai.as_ref(), Some(&req2));
+        let (approved_req, roots) = state.begin_ai_decision("tauri-ai-2", true)?.ok_or("expected approved request")?;
+        let outcome = roots.execute_confirmed(&approved_req);
+        state.finish_ai_decision(&approved_req.id, &approved_req.entry, outcome)?;
+        assert!(claude_path.is_file(), "approved install must write .claude.json");
+
+        let published = state.snapshot(None);
+        assert!(published.inventory.results.get("tauri-ai-2").is_some_and(|s| s.starts_with("completed:")));
+        let entry = published.inventory.ai.iter().find(|e| e.id == "ai-modelcontextprotocol--servers").ok_or("missing entry")?;
+        assert_eq!(entry.tools.iter().find(|t| t.tool == AiTool::ClaudeCode).map(|t| t.state.as_str()), Some("installed"));
+        Ok(())
     }
 }

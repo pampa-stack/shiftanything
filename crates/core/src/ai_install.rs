@@ -23,12 +23,13 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 /// A client an AI entry can be installed into.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum AiTool {
     ClaudeCode,
     Codex,
     Cursor,
+    #[serde(rename = "vscode", alias = "vs-code")]
     VsCode,
 }
 
@@ -104,11 +105,130 @@ impl AiTool {
 }
 
 /// Where an entry is installed: in one project, or for every project.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum InstallScope {
     Project,
     Global,
+}
+
+/// One AI operation an agent may ask for. It is the same closed [`crate::automation::Operation`]
+/// a curated app uses: no command, no secret and no free path. Nothing is written until the
+/// request is confirmed. `project` is the destination folder for a project-scope install, never
+/// a path to open.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AiRequest {
+    pub id: String,
+    pub operation: crate::automation::Operation,
+    pub entry: String,
+    pub scope: InstallScope,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tools: Vec<AiTool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
+}
+
+impl AiRequest {
+    /// Request identities are the same shape as a curated automation request.
+    pub fn valid_id(id: &str) -> bool {
+        !id.is_empty() && id.len() <= 64 && id.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+    }
+
+    /// The request names one installable catalog entry and an operation that entry can do.
+    /// A secret, a shell command or any other field is rejected by the schema before this runs.
+    pub fn validate(&self) -> Result<(), String> {
+        if !Self::valid_id(&self.id) {
+            return Err("invalid request identity".into());
+        }
+        if !matches!(
+            self.operation,
+            crate::automation::Operation::Install
+                | crate::automation::Operation::Remove
+                | crate::automation::Operation::Open
+                | crate::automation::Operation::Cancel
+        ) {
+            return Err("this operation is not available for an AI entry".into());
+        }
+        let entry = crate::ai_catalog::entry(&self.entry).ok_or("unknown AI entry")?;
+        if install_spec(&self.entry).is_none() {
+            return Err("this entry has no verified installation yet".into());
+        }
+        self.check_tools(entry)?;
+        self.check_kind(entry.kind.as_str())?;
+        if let Some(project) = &self.project {
+            check_project_shape(project)?;
+        }
+        Ok(())
+    }
+
+    fn check_tools(&self, entry: &crate::ai_catalog::Entry) -> Result<(), String> {
+        if self.tools.len() > AiTool::ALL.len() || self.tools.iter().collect::<std::collections::BTreeSet<_>>().len() != self.tools.len() {
+            return Err("invalid tool list".into());
+        }
+        let allowed = tools_for(entry);
+        if self.tools.iter().any(|tool| !allowed.contains(tool)) {
+            return Err("choose a program this entry works with".into());
+        }
+        Ok(())
+    }
+
+    fn check_kind(&self, kind: &str) -> Result<(), String> {
+        use crate::automation::Operation;
+        match (kind, &self.operation) {
+            ("repo", Operation::Install | Operation::Remove) => {
+                if !self.tools.is_empty() || self.scope != InstallScope::Project || self.project.is_none() {
+                    return Err("a repository install needs a project folder and no client".into());
+                }
+            }
+            ("repo", Operation::Open) => {
+                if !self.tools.is_empty() || self.scope != InstallScope::Project || self.project.is_some() {
+                    return Err("open takes no path and no client".into());
+                }
+            }
+            ("repo", Operation::Cancel) => return Err("a repository clone has no configuration to undo".into()),
+            ("mcp" | "skill", Operation::Install) => {
+                if self.tools.is_empty() {
+                    return Err("choose at least one program this entry works with".into());
+                }
+                self.check_scope()?;
+            }
+            ("mcp", Operation::Remove | Operation::Cancel) | ("skill", Operation::Remove) => {
+                if self.tools.len() != 1 {
+                    return Err("remove or undo one program at a time".into());
+                }
+                self.check_scope()?;
+            }
+            ("skill", Operation::Cancel) => return Err("undo restores a configuration file".into()),
+            ("mcp" | "skill", Operation::Open) => return Err("open is only for a repository clone the launcher recorded".into()),
+            _ => return Err("unknown entry kind".into()),
+        }
+        Ok(())
+    }
+
+    fn check_scope(&self) -> Result<(), String> {
+        match self.scope {
+            InstallScope::Global if self.project.is_some() => Err("a global install takes no project folder".into()),
+            InstallScope::Project if self.project.is_none() => Err("choose a project folder first".into()),
+            _ => Ok(()),
+        }
+    }
+}
+
+/// The project text an agent sent: absolute, with no `.` or `..` segment. Whether it sits
+/// inside the profile is checked where the folders exist.
+fn check_project_shape(text: &str) -> Result<(), String> {
+    if text.is_empty() || text.contains('\0') || text.len() > 4096 {
+        return Err("the project folder is not a usable path".into());
+    }
+    let path = std::path::Path::new(text);
+    if !path.is_absolute() {
+        return Err("the project folder must be an absolute path".into());
+    }
+    if path.components().any(|part| matches!(part, std::path::Component::CurDir | std::path::Component::ParentDir)) {
+        return Err("the project folder must not contain . or ..".into());
+    }
+    Ok(())
 }
 
 /// How one MCP server starts: a local command, or a remote URL. `env` names the environment
@@ -150,6 +270,50 @@ pub struct InstallCatalog {
     pub entries: Vec<InstallSpec>,
 }
 
+/// One AI entry the launcher installed: where, and for which client. `tool` is `None` for a
+/// repo clone, which belongs to no client. `path` is the configuration file, the skill folder or
+/// the clone folder — the only paths removal and «apri» ever touch.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiRecord {
+    pub entry: String,
+    pub kind: String,
+    pub tool: Option<AiTool>,
+    pub scope: InstallScope,
+    pub project: Option<String>,
+    pub path: String,
+}
+
+/// One recorded AI install paired with its live detection state.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiRecordState {
+    #[serde(flatten)]
+    pub record: AiRecord,
+    pub live: String,
+}
+
+/// Live detection state of one AI entry for one client at one scope.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiToolState {
+    pub tool: AiTool,
+    pub scope: InstallScope,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
+    pub state: String,
+    pub file: String,
+}
+
+/// Status of one installable AI catalog entry published on the automation bridge.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AiInventoryEntry {
+    pub id: String,
+    pub kind: String,
+    pub installable: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tools: Vec<AiToolState>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub recorded: Vec<AiRecordState>,
+}
+
 /// Whether a target already holds an entry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Detection {
@@ -157,6 +321,16 @@ pub enum Detection {
     Installed,
     /// A server/skill with the same name but a different definition: never overwritten.
     NameConflict,
+}
+
+impl Detection {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Detection::NotInstalled => "not_installed",
+            Detection::Installed => "installed",
+            Detection::NameConflict => "conflict",
+        }
+    }
 }
 
 impl McpSpec {
@@ -463,5 +637,93 @@ mod tests {
         assert_eq!(tools.len(), AiTool::ALL.len());
         let repo = catalog.entries.iter().find(|e| e.kind == "repo").unwrap();
         assert!(tools_for(repo).is_empty());
+    }
+
+    #[test]
+    fn ai_tool_serde_matches_program_id() {
+        for tool in AiTool::ALL {
+            let encoded = serde_json::to_value(tool).unwrap();
+            assert_eq!(encoded, json!(tool.program_id()));
+            assert_eq!(serde_json::from_value::<AiTool>(encoded).unwrap(), tool);
+        }
+        assert_eq!(serde_json::from_value::<AiTool>(json!("vs-code")).unwrap(), AiTool::VsCode);
+    }
+
+    #[test]
+    fn ai_request_validates_closed_operations_tools_and_paths() {
+        use crate::automation::Operation;
+        let catalog = crate::ai_catalog::catalog().unwrap();
+        let mcp = catalog.entries.iter().find(|e| e.kind == "mcp" && install_spec(&e.id).is_some()).unwrap();
+        let skill = catalog.entries.iter().find(|e| e.kind == "skill" && install_spec(&e.id).is_some()).unwrap();
+        let repo = catalog.entries.iter().find(|e| e.kind == "repo" && install_spec(&e.id).is_some()).unwrap();
+        let unverified = catalog.entries.iter().find(|e| install_spec(&e.id).is_none()).unwrap();
+
+        let global_mcp = AiRequest {
+            id: "req-1".into(),
+            operation: Operation::Install,
+            entry: mcp.id.clone(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode, AiTool::Codex],
+            project: None,
+        };
+        assert!(global_mcp.validate().is_ok());
+
+        // Duplicate tool, unknown entry, unverified entry, bad id, unsupported operation are refused.
+        assert!(AiRequest { tools: vec![AiTool::Codex, AiTool::Codex], ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { entry: "ai-missing--entry".into(), ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { entry: unverified.id.clone(), ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { id: "bad/id".into(), ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Update, ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Open, ..global_mcp.clone() }.validate().is_err());
+        assert!(AiRequest { project: Some("/tmp/proj".into()), ..global_mcp.clone() }.validate().is_err());
+
+        // Remove and Cancel (undo) work one program at a time on MCP; Cancel is refused on skills and repos.
+        let remove_mcp = AiRequest { operation: Operation::Remove, tools: vec![AiTool::ClaudeCode], ..global_mcp.clone() };
+        assert!(remove_mcp.validate().is_ok());
+        assert!(AiRequest { operation: Operation::Cancel, ..remove_mcp.clone() }.validate().is_ok());
+        assert!(AiRequest { operation: Operation::Remove, ..global_mcp.clone() }.validate().is_err());
+
+        let skill_req = AiRequest {
+            id: "req-2".into(),
+            operation: Operation::Install,
+            entry: skill.id.clone(),
+            scope: InstallScope::Project,
+            tools: vec![AiTool::ClaudeCode],
+            project: Some("/home/u/proj".into()),
+        };
+        assert!(skill_req.validate().is_ok());
+        assert!(AiRequest { project: Some("relative/proj".into()), ..skill_req.clone() }.validate().is_err());
+        assert!(AiRequest { project: Some("/home/u/../etc".into()), ..skill_req.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Cancel, ..skill_req.clone() }.validate().is_err());
+
+        // Repo install requires project scope and no client; Open takes no path and no client.
+        let repo_install = AiRequest {
+            id: "req-3".into(),
+            operation: Operation::Install,
+            entry: repo.id.clone(),
+            scope: InstallScope::Project,
+            tools: vec![],
+            project: Some("/home/u/proj".into()),
+        };
+        assert!(repo_install.validate().is_ok());
+        let repo_open = AiRequest { operation: Operation::Open, project: None, ..repo_install.clone() };
+        assert!(repo_open.validate().is_ok());
+        assert!(AiRequest { operation: Operation::Open, project: Some("/home/u/proj".into()), ..repo_install.clone() }.validate().is_err());
+        assert!(AiRequest { operation: Operation::Open, scope: InstallScope::Global, project: None, ..repo_install }.validate().is_err());
+    }
+
+    #[test]
+    fn ai_request_rejects_secrets_and_unknown_fields() {
+        let base = r#"{"id":"r1","operation":"install","entry":"ai-modelcontextprotocol--servers","scope":"global","tools":["claude-code"]"#;
+        assert!(serde_json::from_str::<AiRequest>(&format!("{base}}}")).is_ok());
+        for extra in [
+            r#","secrets":{"API_KEY":"sk-live"}"#,
+            r#","env":{"API_KEY":"sk-live"}"#,
+            r#","allow_secrets":true"#,
+            r#","command":"sh""#,
+            r#","path":"/etc/passwd""#,
+        ] {
+            assert!(serde_json::from_str::<AiRequest>(&format!("{base}{extra}}}")).is_err(), "{extra}");
+        }
     }
 }

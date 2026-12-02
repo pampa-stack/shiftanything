@@ -8,30 +8,20 @@
 //! `ai-installs.json`; the client's own files stay the source of truth for «già installato».
 
 use artcraft_launcher_core::ai_catalog;
-use artcraft_launcher_core::ai_install::{self, AiTool, Detection, InstallScope};
+use artcraft_launcher_core::ai_install::{self, AiRecord, AiTool, Detection, InstallScope};
 use artcraft_launcher_native::ai_install::{
     self as native, AiRoots, install_mcp, install_skills, installed_skill_names, mcp_state, remove_clone, remove_mcp, remove_skill, repo_folder_name,
     skill_source, undo,
 };
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use crate::session::NativeState;
 
-/// One thing the launcher installed: where, and for which client. `tool` is `None` for a repo
-/// clone, which belongs to no client. `path` is the configuration file, the skill folder or the
-/// clone folder — the only paths removal and «apri» ever touch.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
-pub struct Record {
-    pub entry: String,
-    pub kind: String,
-    pub tool: Option<AiTool>,
-    pub scope: InstallScope,
-    pub project: Option<String>,
-    pub path: String,
-}
+/// One thing the launcher installed: shared with headless AI automation (`crates/core`).
+pub type Record = AiRecord;
 
 /// What one command did: the records it added or removed, and the errors of the parts that
 /// failed. A partial failure keeps what succeeded and says so; the window shows both.
@@ -100,6 +90,20 @@ fn roots_for(isolated: bool, root: &Path, project: Option<PathBuf>) -> Result<Ai
         }
     }
     Ok(roots)
+}
+
+/// Confined automation roots for this launcher profile, reused by the bridge consumer and local API.
+pub fn automation_roots(isolated: bool, root: &Path) -> Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String> {
+    let roots = roots_for(isolated, root, None)?;
+    let bound = if isolated {
+        root.to_path_buf()
+    } else {
+        let home = roots.home.canonicalize().unwrap_or_else(|_| roots.home.clone());
+        let root_real = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
+        let cfg_real = roots.config_dir.canonicalize().unwrap_or_else(|_| roots.config_dir.clone());
+        if root_real.starts_with(&home) && cfg_real.starts_with(&home) { home } else { return Err("profile directories escaped home".into()) }
+    };
+    artcraft_launcher_native::ai_automation::AiAutomationRoots::new(roots.home, roots.config_dir, root.to_path_buf(), bound.clone(), bound)
 }
 
 /// A chosen project folder: absolute, real, a directory, and inside the user's home, so a

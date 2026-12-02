@@ -1,6 +1,7 @@
 //! Loopback-only HTTP/1 server. Checks run in order: Host, browser origin, key, permission.
 use super::audit::{Audit, Entry};
 use super::keys::{Granted, Keys, Permission};
+use artcraft_launcher_core::ai_install::{AiRequest, AiTool, InstallScope};
 use artcraft_launcher_core::automation::{Operation, Request, Snapshot};
 use artcraft_launcher_native::automation::{self, QueueError};
 use http_body_util::{BodyExt, Full, Limited};
@@ -22,17 +23,23 @@ const MAX_CONNECTIONS: usize = 32;
 const BODY_TIMEOUT: Duration = Duration::from_secs(10);
 const CONNECTION_TIMEOUT: Duration = Duration::from_secs(60);
 
-/// Everything a request may touch: keys, the action log and the launcher bridge folder.
+/// Everything a request may touch: keys, the action log, the launcher bridge folder and AI roots.
 pub struct Context {
     pub keys: Arc<Keys>,
     pub audit: Arc<Audit>,
     pub bridge: PathBuf,
+    pub ai_roots: Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String>,
     issued: Mutex<BTreeSet<String>>,
 }
 
 impl Context {
-    pub fn new(keys: Arc<Keys>, audit: Arc<Audit>, bridge: PathBuf) -> Self {
-        Self { keys, audit, bridge, issued: Mutex::default() }
+    pub fn new(
+        keys: Arc<Keys>,
+        audit: Arc<Audit>,
+        bridge: PathBuf,
+        ai_roots: Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String>,
+    ) -> Self {
+        Self { keys, audit, bridge, ai_roots, issued: Mutex::default() }
     }
 }
 
@@ -202,6 +209,10 @@ fn route(context: &Context, granted: &Granted, method: &Method, uri: &hyper::Uri
             None => Reply::error(StatusCode::NOT_FOUND, "unknown_app"),
         }),
         (&Method::GET, ["v1", "inventory"]) => read(&|| inventory(context)),
+        (&Method::GET, ["v1", "ai"]) => read(&|| ai_inventory(context, None)),
+        (&Method::POST, ["v1", "ai", "requests"]) => queue_ai(context, granted, headers, body),
+        (_, ["v1", "ai", "requests"]) => Reply::error(StatusCode::METHOD_NOT_ALLOWED, "method_not_allowed"),
+        (&Method::GET, ["v1", "ai", id]) => read(&|| ai_inventory(context, Some(id))),
         (&Method::GET, ["v1", "requests", id]) => read(&|| {
             // Only an id: results also hold `<id>:<app>` outcomes, which are not requests.
             if id.is_empty() || id.len() > 64 || !id.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'-') {
@@ -210,9 +221,10 @@ fn route(context: &Context, granted: &Granted, method: &Method, uri: &hyper::Uri
             status(context, id)
         }),
         (&Method::POST, ["v1", "requests"]) => queue(context, granted, headers, body),
-        (_, ["v1", "catalog"] | ["v1", "apps", _] | ["v1", "inventory"] | ["v1", "requests"] | ["v1", "requests", _]) => {
-            Reply::error(StatusCode::METHOD_NOT_ALLOWED, "method_not_allowed")
-        }
+        (
+            _,
+            ["v1", "catalog"] | ["v1", "apps", _] | ["v1", "inventory"] | ["v1", "ai"] | ["v1", "ai", _] | ["v1", "requests"] | ["v1", "requests", _],
+        ) => Reply::error(StatusCode::METHOD_NOT_ALLOWED, "method_not_allowed"),
         _ => Reply::error(StatusCode::NOT_FOUND, "not_found"),
     }
 }
@@ -254,6 +266,20 @@ fn inventory(context: &Context) -> Reply {
     Reply::ok(StatusCode::OK, body)
 }
 
+fn ai_inventory(context: &Context, entry_id: Option<&str>) -> Reply {
+    if let Some(id) = entry_id
+        && artcraft_launcher_core::ai_catalog::entry(id).is_none()
+    {
+        return Reply::error(StatusCode::NOT_FOUND, "unknown_ai_entry");
+    }
+    let Some((snapshot, stale)) = snapshot(context) else { return Reply::error(StatusCode::SERVICE_UNAVAILABLE, "launcher_unavailable") };
+    let entries: Vec<_> = match entry_id {
+        Some(id) => snapshot.ai.into_iter().filter(|item| item.id == id).collect(),
+        None => snapshot.ai,
+    };
+    Reply::ok(StatusCode::OK, json!({"entries": entries, "stale": stale}))
+}
+
 fn status(context: &Context, id: &str) -> Reply {
     let Some((snapshot, stale)) = snapshot(context) else { return Reply::error(StatusCode::SERVICE_UNAVAILABLE, "launcher_unavailable") };
     if let Some(state) = snapshot.results.get(id) {
@@ -273,6 +299,18 @@ fn status(context: &Context, id: &str) -> Reply {
 struct Action {
     operation: Operation,
     apps: Vec<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AiAction {
+    operation: Operation,
+    entry: String,
+    scope: InstallScope,
+    #[serde(default)]
+    tools: Vec<AiTool>,
+    #[serde(default)]
+    project: Option<String>,
 }
 
 fn needed(operation: &Operation, permissions: &BTreeSet<Permission>) -> Result<(), &'static str> {
@@ -328,6 +366,54 @@ fn queue(context: &Context, granted: &Granted, headers: &HeaderMap, body: &[u8])
     }
 }
 
+fn queue_ai(context: &Context, granted: &Granted, headers: &HeaderMap, body: &[u8]) -> Reply {
+    let json_body = headers
+        .get(CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .is_some_and(|value| value.split(';').next().is_some_and(|media| media.trim().eq_ignore_ascii_case("application/json")));
+    if !json_body {
+        return Reply::error(StatusCode::UNSUPPORTED_MEDIA_TYPE, "json_required");
+    }
+    let Ok(action) = serde_json::from_slice::<AiAction>(body) else { return Reply::error(StatusCode::BAD_REQUEST, "invalid_body") };
+    if let Err(permission) = needed(&action.operation, &granted.permissions) {
+        return Reply::detail(StatusCode::FORBIDDEN, "permission_missing", permission);
+    }
+    let Some((_, stale)) = snapshot(context) else { return Reply::error(StatusCode::SERVICE_UNAVAILABLE, "launcher_unavailable_or_stale") };
+    if stale {
+        return Reply::error(StatusCode::SERVICE_UNAVAILABLE, "launcher_unavailable_or_stale");
+    }
+    let id = match random_id() {
+        Ok(id) => id,
+        Err(error) => return Reply::detail(StatusCode::INTERNAL_SERVER_ERROR, "internal_error", error),
+    };
+    let request = AiRequest {
+        id: id.clone(),
+        operation: action.operation,
+        entry: action.entry,
+        scope: action.scope,
+        tools: action.tools,
+        project: action.project,
+    };
+    let ai_roots = match &context.ai_roots {
+        Ok(roots) => roots,
+        Err(error) => return Reply::detail(StatusCode::SERVICE_UNAVAILABLE, "ai_roots_unavailable", error.clone()),
+    };
+    if let Err(error) = ai_roots.validate_request(&request) {
+        return Reply::detail(StatusCode::CONFLICT, "invalid_ai_request", error);
+    }
+    match automation::queue_ai_in(&context.bridge, &request) {
+        Ok(()) => {
+            context.issued.lock().unwrap_or_else(PoisonError::into_inner).insert(id.clone());
+            let mut reply =
+                Reply::ok(StatusCode::ACCEPTED, json!({"request_id": id, "state": "queued; explicit UI approval required", "completed": false}));
+            reply.request_id = Some(id);
+            reply
+        }
+        Err(QueueError::Busy) => Reply::error(StatusCode::CONFLICT, "approval_queue_busy"),
+        Err(QueueError::Unavailable(error)) => Reply::detail(StatusCode::SERVICE_UNAVAILABLE, "launcher_unavailable", error),
+    }
+}
+
 fn random_id() -> Result<String, String> {
     let mut bytes = [0u8; 16];
     getrandom::fill(&mut bytes).map_err(|error| error.to_string())?;
@@ -351,8 +437,18 @@ mod tests {
     impl Fixture {
         fn new() -> Self {
             let dir = tempfile::tempdir().unwrap();
-            let bridge = dir.path().join("bridge");
-            std::fs::create_dir(&bridge).unwrap();
+            let root = dir.path().canonicalize().unwrap();
+            let bridge = root.join("bridge");
+            let home = root.join("home");
+            let config = home.join(".config");
+            let project = home.join("progetto");
+            let state = root.join("state");
+            for folder in [&bridge, &home, &config, &project, &state] {
+                std::fs::create_dir_all(folder).unwrap();
+            }
+            let ai_roots = artcraft_launcher_native::ai_automation::AiAutomationRoots::new(home, config, state, root.clone(), root.clone()).unwrap();
+            let ai = ai_roots.status(None, None).unwrap();
+            assert!(!ai.is_empty(), "snapshot AI inventory must be populated");
             let snapshot = Snapshot {
                 updated_at: artcraft_launcher_native::now(),
                 apps: vec![artcraft_launcher_core::automation::InventoryEntry {
@@ -374,15 +470,16 @@ mod tests {
                         at: artcraft_launcher_native::now(),
                     }),
                 }),
+                ai,
             };
             std::fs::write(bridge.join("snapshot.json"), serde_json::to_vec(&snapshot).unwrap()).unwrap();
-            let api = dir.path().join("local-api");
+            let api = root.join("local-api");
             std::fs::create_dir(&api).unwrap();
             let keys = Arc::new(Keys::new(api.join("keys.json"), Box::new(Arc::new(MemoryStore::default()))));
             let (_, read) = keys.create("reader", BTreeSet::from([Permission::Read])).unwrap();
             let (_, install) = keys.create("installer", BTreeSet::from([Permission::Install])).unwrap();
             let audit = Arc::new(Audit::new(&api));
-            let server = Server::start(0, Arc::new(Context::new(keys.clone(), audit, bridge))).unwrap();
+            let server = Server::start(0, Arc::new(Context::new(keys.clone(), audit, bridge, Ok(ai_roots)))).unwrap();
             Self { dir, keys, server, read, install }
         }
 
@@ -545,5 +642,56 @@ mod tests {
         }
         let logged = std::fs::read_to_string(fixture.dir.path().join("local-api/audit.jsonl")).unwrap();
         assert!(logged.contains(&id), "actions are recorded with the key id");
+    }
+
+    #[test]
+    fn ai_endpoints_enforce_permissions_schema_and_bridge_queue() {
+        let fixture = Fixture::new();
+        let headers = [("Content-Type", "application/json")];
+        // Read AI status requires Permission::Read.
+        assert_eq!(fixture.get("/v1/ai", Some(&fixture.install), &[]).0, 403);
+        let (status, body) = fixture.get("/v1/ai/ai-modelcontextprotocol--servers", Some(&fixture.read), &[]);
+        assert_eq!(status, 200, "{body}");
+        assert!(body.contains("\"state\":\"not_installed\""));
+        assert_eq!(fixture.get("/v1/ai/ai-unknown--entry", Some(&fixture.read), &[]).0, 404);
+
+        // Queueing AI actions requires the matching permission, rejects secrets/unknown fields, and writes ai-request.json.
+        let install_body = r#"{"operation":"install","entry":"ai-modelcontextprotocol--servers","scope":"global","tools":["claude-code"]}"#;
+        assert_eq!(fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.read), &headers, install_body).0, 403);
+        let with_secret =
+            r#"{"operation":"install","entry":"ai-modelcontextprotocol--servers","scope":"global","tools":["claude-code"],"secrets":{"K":"v"}}"#;
+        assert_eq!(fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, with_secret).0, 400);
+        let bad_entry = r#"{"operation":"install","entry":"ai-missing--x","scope":"global","tools":["claude-code"]}"#;
+        assert_eq!(fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, bad_entry).0, 409);
+
+        // Paths outside the profile home / automation roots (such as /etc) are refused BEFORE 202 and never queued.
+        let outside_etc =
+            r#"{"operation":"install","entry":"ai-modelcontextprotocol--servers","scope":"project","tools":["claude-code"],"project":"/etc"}"#;
+        let (etc_status, etc_body) = fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, outside_etc);
+        assert_eq!(etc_status, 409, "{etc_body}");
+        let bridge = fixture.dir.path().canonicalize().unwrap().join("bridge");
+        assert!(!bridge.join("ai-request.json").exists(), "/etc must never be queued");
+
+        // A project inside the profile home and automation roots is accepted and queued.
+        let valid_proj = fixture.dir.path().canonicalize().unwrap().join("home/progetto");
+        let proj_body = serde_json::json!({
+            "operation": "install",
+            "entry": "ai-modelcontextprotocol--servers",
+            "scope": "project",
+            "tools": ["claude-code"],
+            "project": valid_proj.to_string_lossy(),
+        })
+        .to_string();
+        let (p_status, p_body) = fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, &proj_body);
+        assert_eq!(p_status, 202, "{p_body}");
+        assert!(artcraft_launcher_native::automation::take_ai_request_in(&bridge).is_some());
+
+        let (status, body) = fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, install_body);
+        assert_eq!(status, 202, "{body}");
+        let queued = artcraft_launcher_native::automation::take_ai_request_in(&bridge).unwrap();
+        assert!(body.contains(&queued.id));
+        assert_eq!(queued.operation, Operation::Install);
+        assert_eq!(queued.entry, "ai-modelcontextprotocol--servers");
+        assert_eq!(queued.tools, vec![AiTool::ClaudeCode]);
     }
 }

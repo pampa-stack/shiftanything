@@ -170,6 +170,18 @@ async fn decide_native_action(request_id: String, approve: bool, open_after_inst
     state.lock().map_err(|e| e.to_string())?.decide(&request_id, approve, open_after_install.unwrap_or(false), quit_results)
 }
 #[tauri::command]
+async fn decide_ai_action(request_id: String, approve: bool, app: tauri::AppHandle) -> Result<(), String> {
+    let state = app.state::<Mutex<NativeState>>();
+    let work = state.lock().map_err(|e| e.to_string())?.begin_ai_decision(&request_id, approve)?;
+    let Some((request, roots)) = work else { return Ok(()) };
+    let entry = request.entry.clone();
+    let result = match tauri::async_runtime::spawn_blocking(move || roots.execute_confirmed(&request)).await {
+        Ok(outcome) => outcome,
+        Err(error) => Err(error.to_string()),
+    };
+    state.lock().map_err(|e| e.to_string())?.finish_ai_decision(&request_id, &entry, result)
+}
+#[tauri::command]
 fn check_native_updates(state: tauri::State<'_, Mutex<NativeState>>) -> Result<(), String> {
     state.lock().map_err(|error| error.to_string())?.check_updates()
 }
@@ -258,7 +270,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
     catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
-    let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle)?);
+    let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle, isolated)?);
     let api_at_start = api.clone();
     let api_at_exit = api.clone();
     let catalog_media = media::Media::new(state.catalog_media());
@@ -296,6 +308,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             record_visual_metrics,
             request_native_action,
             decide_native_action,
+            decide_ai_action,
             set_favorite,
             set_language,
             check_native_updates,

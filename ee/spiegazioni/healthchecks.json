@@ -1,0 +1,617 @@
+{
+ "checked": {
+  "commit": "51a503531d845fc11d5ef270d576c59c300e3620",
+  "content_sha256": "512c09e81aff2be774a6c8b0627ed6f2c7d583736143e048ba5095ddd78635ba"
+ },
+ "commit": "51a503531d845fc11d5ef270d576c59c300e3620",
+ "faq": [
+  {
+   "answer": {
+    "en": "It tells you whether your scheduled jobs ran and finished on time. If they do not, it sends you an alert.",
+    "it": "Serve a sapere se i tuoi lavori programmati sono partiti e hanno finito in tempo. Se non lo fanno, ti manda un avviso."
+   },
+   "cites": [
+    {
+     "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+     "lines": "6",
+     "path": "README.md",
+     "quote": "Healthchecks is a cron job monitoring service. It listens for HTTP requests"
+    },
+    {
+     "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "When a ping does not arrive on time, Healthchecks sends out alerts."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They live in the database you set up. The docker-compose file expects a PostgreSQL database, while the README says the basic setup uses an SQLite file. The body of a signal can be uploaded to an external file store if you configure one. Notifications leave for the external services you set up in your channels, through network requests.",
+    "it": "Stanno nel database che configuri. Il file docker-compose prevede un database PostgreSQL, mentre il README indica un file SQLite come impostazione di base. Il corpo dei segnali può essere caricato su un archivio di file esterno, se lo configuri. Le notifiche escono verso i servizi esterni che configuri nei canali, tramite richieste di rete."
+   },
+   "cites": [
+    {
+     "blob": "4e2052db2b02363b1f4c6ed0c696f91c80e3e639",
+     "lines": "6",
+     "path": "docker/docker-compose.yml",
+     "quote": "image: postgres:16"
+    },
+    {
+     "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+     "lines": "120",
+     "path": "README.md",
+     "quote": "With the default configuration, Healthchecks stores data in a SQLite file"
+    },
+    {
+     "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+     "lines": "22",
+     "path": "hc/api/transports.py",
+     "quote": "If body has not been uploaded to object storage yet, wait 5 seconds"
+    },
+    {
+     "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+     "lines": "151",
+     "path": "hc/api/transports.py",
+     "quote": "r = curl.request("
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A server to run it on, for example through Docker, a database, and an outgoing mail service, which is needed to send login links and alerts.",
+    "it": "Un server dove installarla, per esempio tramite Docker, un database e un servizio di posta in uscita, necessario per inviare i link di accesso e gli avvisi."
+   },
+   "cites": [
+    {
+     "blob": "18b0f9dbb0af22087fc5bcbb4c46f6e4baa94fa1",
+     "lines": "56",
+     "path": "docker/Dockerfile",
+     "quote": "CMD [ \"/opt/healthchecks/run.sh\"]"
+    },
+    {
+     "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+     "lines": "168",
+     "path": "README.md",
+     "quote": "Healthchecks must be able to send email messages, so it can send out login"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "healthchecks",
+ "model": "claude-haiku-5-5",
+ "release": "v5.0.3",
+ "repo": "https://github.com/healthchecks/healthchecks",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a9aac472cca11d89cac4e05582dbeb392319a373",
+       "lines": "222",
+       "path": "hc/api/models.py",
+       "quote": "alert_after = models.DateTimeField(null=True, blank=True, editable=False)"
+      },
+      {
+       "blob": "a9aac472cca11d89cac4e05582dbeb392319a373",
+       "lines": "223",
+       "path": "hc/api/models.py",
+       "quote": "status = models.CharField(max_length=6, choices=STATUSES, default=\"new\")"
+      }
+     ],
+     "text": {
+      "en": "The Check model has an `alert_after` field that can be empty, and a `status` field whose default value is \"new\".",
+      "it": "Il modello Check ha il campo `alert_after`, che può essere vuoto, e il campo `status` con valore predefinito \"new\"."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a9aac472cca11d89cac4e05582dbeb392319a373",
+       "lines": "52",
+       "path": "hc/api/models.py",
+       "quote": "\"email\": (\"Email\", \"hc.integrations.email.transport.Email\"),"
+      },
+      {
+       "blob": "a9aac472cca11d89cac4e05582dbeb392319a373",
+       "lines": "78",
+       "path": "hc/api/models.py",
+       "quote": "\"webhook\": (\"Webhook\", \"hc.integrations.webhook.transport.Webhook\"),"
+      }
+     ],
+     "text": {
+      "en": "The TRANSPORTS dictionary maps channel types to a label and a string holding the path of the class.",
+      "it": "Il dizionario TRANSPORTS associa i tipi di canale a un'etichetta e a una stringa con il percorso della classe."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+       "lines": "66",
+       "path": "hc/api/transports.py",
+       "quote": "def notify(self, flip: Flip, notification: Notification) -> None:"
+      },
+      {
+       "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+       "lines": "74",
+       "path": "hc/api/transports.py",
+       "quote": "raise NotImplementedError()"
+      }
+     ],
+     "text": {
+      "en": "The base class Transport declares `notify` and leaves it for subclasses to implement.",
+      "it": "La classe base Transport dichiara `notify` e lo lascia da implementare nelle sottoclassi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7952200b2f15ff7c20925e76730b6dc7830e2797",
+       "lines": "12",
+       "path": "hc/api/middleware.py",
+       "quote": "if request.path == \"/health\":"
+      },
+      {
+       "blob": "7952200b2f15ff7c20925e76730b6dc7830e2797",
+       "lines": "14",
+       "path": "hc/api/middleware.py",
+       "quote": "c.execute(\"SELECT 1\")"
+      }
+     ],
+     "text": {
+      "en": "HealthMiddleware replies OK to requests on the `/health` path after running a SELECT 1 query on the database.",
+      "it": "HealthMiddleware risponde OK alla richiesta sul percorso `/health` dopo una query SELECT 1 al database."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7b6145b8eff4498e4bcf38761933ee9c5b78a320",
+       "lines": "18",
+       "path": "docker/run.sh",
+       "quote": "./manage.py sendalerts --skip-checks &"
+      },
+      {
+       "blob": "7b6145b8eff4498e4bcf38761933ee9c5b78a320",
+       "lines": "27",
+       "path": "docker/run.sh",
+       "quote": "gunicorn hc.wsgi:application &"
+      }
+     ],
+     "text": {
+      "en": "The alert sender runs as its own process next to the web server, and the same startup script launches both.",
+      "it": "Il programma degli avvisi gira come processo separato, accanto al server web, e viene avviato dallo stesso script."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b6145b8eff4498e4bcf38761933ee9c5b78a320",
+       "lines": "15",
+       "path": "docker/run.sh",
+       "quote": "./manage.py migrate"
+      },
+      {
+       "blob": "7b6145b8eff4498e4bcf38761933ee9c5b78a320",
+       "lines": "18",
+       "path": "docker/run.sh",
+       "quote": "./manage.py sendalerts --skip-checks &"
+      }
+     ],
+     "text": {
+      "en": "The startup script applies the database migrations first, before it starts the other processes.",
+      "it": "Lo script di avvio applica per prima cosa le migrazioni del database, prima di far partire gli altri processi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4e2052db2b02363b1f4c6ed0c696f91c80e3e639",
+       "lines": "6",
+       "path": "docker/docker-compose.yml",
+       "quote": "image: postgres:16"
+      },
+      {
+       "blob": "4e2052db2b02363b1f4c6ed0c696f91c80e3e639",
+       "lines": "15",
+       "path": "docker/docker-compose.yml",
+       "quote": "dockerfile: docker/Dockerfile"
+      }
+     ],
+     "text": {
+      "en": "The docker-compose file defines two services: a PostgreSQL 16 database and the web app, built from the Dockerfile.",
+      "it": "Il file docker-compose definisce due servizi: un database PostgreSQL 16 e l'app web, costruita a partire dal Dockerfile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+       "lines": "10",
+       "path": "hc/api/transports.py",
+       "quote": "from hc.lib import curl"
+      },
+      {
+       "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+       "lines": "151",
+       "path": "hc/api/transports.py",
+       "quote": "r = curl.request("
+      }
+     ],
+     "text": {
+      "en": "Messages to external services go out as HTTP requests made through the internal curl module.",
+      "it": "Gli invii verso servizi esterni passano da richieste HTTP fatte con il modulo interno curl."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "2",
+       "path": "static/css/variables.css",
+       "quote": "color-scheme: light;"
+      },
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "85",
+       "path": "static/css/variables.css",
+       "quote": "color-scheme: dark;"
+      },
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "93",
+       "path": "static/css/variables.css",
+       "quote": "--body-bg: hsl(240, 6%, 10%);"
+      }
+     ],
+     "text": {
+      "en": "In `variables.css` the CSS variables sit under :root for the light theme and under body.dark for the dark one.",
+      "it": "In `variables.css` le variabili CSS stanno sotto :root per il tema chiaro e sotto body.dark per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "41",
+       "path": "static/css/variables.css",
+       "quote": "--link-color: #0091EA;"
+      },
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "124",
+       "path": "static/css/variables.css",
+       "quote": "--link-color: hsl(202.8, 100%, 55%);"
+      }
+     ],
+     "text": {
+      "en": "The `--link-color` variable is #0091EA in the light theme and hsl(202.8, 100%, 55%) in the dark theme.",
+      "it": "La variabile `--link-color` vale #0091EA nel tema chiaro e hsl(202.8, 100%, 55%) nel tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cc2f8c4beb3c3eb44e1de7d2b66a00627b39a045",
+       "lines": "22",
+       "path": "templates/base.html",
+       "quote": "<link rel=\"stylesheet\" href=\"{% static 'css/variables.css' %}\" type=\"text/css\">"
+      },
+      {
+       "blob": "cc2f8c4beb3c3eb44e1de7d2b66a00627b39a045",
+       "lines": "24",
+       "path": "templates/base.html",
+       "quote": "<link rel=\"stylesheet\" href=\"{% static 'css/base.css' %}\" type=\"text/css\">"
+      }
+     ],
+     "text": {
+      "en": "`base.html` loads `variables.css` before `base.css`.",
+      "it": "`base.html` carica `variables.css` prima di `base.css`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc62cc9e4ddf1c48e98b9250797c7f5a31b1f815",
+       "lines": "83",
+       "path": "hc/accounts/models.py",
+       "quote": "class Profile(models.Model):"
+      },
+      {
+       "blob": "dc62cc9e4ddf1c48e98b9250797c7f5a31b1f815",
+       "lines": "110",
+       "path": "hc/accounts/models.py",
+       "quote": "theme = models.CharField(max_length=10, null=True, blank=True)"
+      }
+     ],
+     "text": {
+      "en": "The `Profile` model has an optional `theme` field that can stay empty.",
+      "it": "Il modello `Profile` ha un campo `theme` opzionale, che può restare vuoto."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "2",
+       "path": "static/css/variables.css",
+       "quote": "color-scheme: light;"
+      },
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "85",
+       "path": "static/css/variables.css",
+       "quote": "color-scheme: dark;"
+      }
+     ],
+     "text": {
+      "en": "The app has two color sets: a light one by default and a dark one, used when the page is in dark mode.",
+      "it": "L'app ha due set di colori: uno chiaro, usato di base, e uno scuro, attivo quando la pagina è in modalità scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "10",
+       "path": "static/css/variables.css",
+       "quote": "--body-bg: #FFF;"
+      },
+      {
+       "blob": "5599d562e428b81b11d442bfa1c36376613ed370",
+       "lines": "74",
+       "path": "static/css/variables.css",
+       "quote": "--text-color: #333;"
+      }
+     ],
+     "text": {
+      "en": "The main colors are stored as variables, for example the background and text colors.",
+      "it": "I colori principali sono salvati in variabili, per esempio quelle per lo sfondo e per il testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "48ac5f8339c2142ae769afc1f640b2a090bedc82",
+       "lines": "2",
+       "path": "static/js/appearance.js",
+       "quote": "$(\"input[type=radio][name=theme]\").change(function() {"
+      },
+      {
+       "blob": "48ac5f8339c2142ae769afc1f640b2a090bedc82",
+       "lines": "3",
+       "path": "static/js/appearance.js",
+       "quote": "this.form.submit();"
+      }
+     ],
+     "text": {
+      "en": "When the theme choice changes, the form is submitted automatically.",
+      "it": "Quando cambia la scelta del tema, il modulo viene inviato automaticamente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc62cc9e4ddf1c48e98b9250797c7f5a31b1f815",
+       "lines": "83",
+       "path": "hc/accounts/models.py",
+       "quote": "class Profile(models.Model):"
+      },
+      {
+       "blob": "dc62cc9e4ddf1c48e98b9250797c7f5a31b1f815",
+       "lines": "110",
+       "path": "hc/accounts/models.py",
+       "quote": "theme = models.CharField(max_length=10, null=True, blank=True)"
+      }
+     ],
+     "text": {
+      "en": "The theme preference is saved in the user's profile.",
+      "it": "La preferenza del tema viene salvata nel profilo dell'utente."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "203",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "while self.handle_going_down() and not self.shutdown:"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "207",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "while self.process_one_flip() and not self.shutdown:"
+      }
+     ],
+     "text": {
+      "en": "The `sendalerts` command runs a loop: first it creates flips for overdue checks via `handle_going_down`, then it processes unprocessed flips via `process_one_flip`.",
+      "it": "Il comando `sendalerts` lavora in un ciclo: prima crea i flip per i controlli scaduti con `handle_going_down`, poi elabora i flip non ancora trattati con `process_one_flip`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "135",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "q = Check.objects.filter(alert_after__lt=now()).exclude(status=\"down\")"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "142",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "q = Check.objects.filter(id=check.id, status=old_status)"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "165",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "num_updated = q.update(alert_after=None, status=\"down\")"
+      }
+     ],
+     "text": {
+      "en": "handle_going_down looks for checks whose `alert_after` has passed and whose status is not down, then updates the status with a query conditioned on the old status.",
+      "it": "handle_going_down cerca i controlli con `alert_after` già passato e stato diverso da down, poi aggiorna lo stato con una query condizionata sul vecchio stato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "111",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "q = Flip.objects.filter(id=flip.id, processed=None)"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "112",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "num_updated = q.update(processed=now())"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "119",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "f = self.executor.submit(notify, flip)"
+      }
+     ],
+     "text": {
+      "en": "process_one_flip marks the flip as processed with an update on rows still lacking `processed`, then hands `notify` to a ThreadPoolExecutor.",
+      "it": "process_one_flip segna il flip come elaborato con un update su righe ancora senza `processed`, poi passa `notify` a un ThreadPoolExecutor."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+       "lines": "179",
+       "path": "hc/api/transports.py",
+       "quote": "tries_left = 3 if retry else 1"
+      },
+      {
+       "blob": "0e876585f33de11ae00a0e52ac2f6bbfb85e806d",
+       "lines": "192",
+       "path": "hc/api/transports.py",
+       "quote": "tries_left = 0 if e.permanent else tries_left - 1"
+      }
+     ],
+     "text": {
+      "en": "The request method of the HttpTransport class makes at most three attempts when `retry` is true, and only one otherwise.",
+      "it": "Il metodo request della classe HttpTransport fa al massimo tre tentativi quando `retry` è vero, e uno solo altrimenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+       "lines": "6",
+       "path": "README.md",
+       "quote": "Healthchecks is a cron job monitoring service. It listens for HTTP requests"
+      },
+      {
+       "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "When a ping does not arrive on time, Healthchecks sends out alerts."
+      }
+     ],
+     "text": {
+      "en": "Healthchecks watches scheduled jobs such as cron jobs. If a job does not check in on time, the app sends an alert.",
+      "it": "Healthchecks controlla i lavori programmati, per esempio i cron: se un lavoro non dà segni di vita in tempo, l'app manda un avviso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+       "lines": "36",
+       "path": "README.md",
+       "quote": "Each check has configurable Period and Grace Time parameters."
+      },
+      {
+       "blob": "ec579b9494e756e75df8d942615a16647d377b4f",
+       "lines": "37",
+       "path": "README.md",
+       "quote": "Grace Time specifies how long to wait before sending out alerts"
+      }
+     ],
+     "text": {
+      "en": "A check has a period, the expected gap between signals, and a grace time, the extra wait before an alert goes out.",
+      "it": "Un controllo ha un periodo, cioè il tempo atteso tra un segnale e il successivo, e un margine di tolleranza prima che parta l'avviso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b6145b8eff4498e4bcf38761933ee9c5b78a320",
+       "lines": "18",
+       "path": "docker/run.sh",
+       "quote": "./manage.py sendalerts --skip-checks &"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "170",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "flip = Flip(owner=check)"
+      },
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "43",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "error = ch.notify(flip)"
+      }
+     ],
+     "text": {
+      "en": "A separate background program checks the timing. When a check has expired, it records the status change, then sends alerts to the channels.",
+      "it": "Un programma separato controlla i tempi in background: quando un controllo è scaduto, registra il cambio di stato e poi invia gli avvisi ai canali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4f2158e10b3bf460c528d1e58557e1e4ac7aeef7",
+       "lines": "47",
+       "path": "hc/api/management/commands/sendalerts.py",
+       "quote": "logs.append(f\"  {code8} ({ch.kind}) Error in {secs:.1f}s: {error}\")"
+      }
+     ],
+     "text": {
+      "en": "If sending to one channel fails, the error goes into the log and the next channel is tried.",
+      "it": "Se l'invio a un canale fallisce, l'errore finisce nel registro e il programma passa al canale successivo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.0.3"
+}

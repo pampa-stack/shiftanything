@@ -53,6 +53,7 @@
 	Open {version}	Abrir {version}
 	Open {installed} without updating. {latest} stays available.	Abrir {installed} sin actualizar. {latest} sigue disponible.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} ya está disponible, pero ArtCraft Launcher no puede instalarla sobre esta copia.
+	{latest} has no verified package for this system yet.	{latest} aún no tiene un paquete verificado para este sistema.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher no puede instalar la versión {version} sobre esta copia.
 	Download for {os}	Descargar para {os}
 	Download	Descargar
@@ -165,6 +166,7 @@
 	Stop waiting; the update can be started again later	Dejar de esperar; la actualización se puede volver a iniciar más tarde
 	Download again	Volver a descargar
 	Install cancelled	Instalación cancelada
+	Cancelled: Windows didn't get permission. Nothing was changed.	Cancelado: Windows no obtuvo permiso. No se cambió nada.
 	Install cancelled. The download is kept for the next try.	Instalación cancelada. La descarga se guarda para el próximo intento.
 	Update cancelled	Actualización cancelada
 	Uninstall cancelled	Desinstalación cancelada
@@ -478,39 +480,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	Definido por {name} en el entorno.
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	Las fuentes que no has instalado muestran su vista previa desde este servidor, y las instalaciones lo prueban primero. Vacío: el servidor predeterminado.
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	Activar las versiones preliminares
+	Enable developer builds?	¿Activar las versiones preliminares?
+	Install developer build	Instalar versión preliminar
+	New builds as the apps evolve. Stable copies stay separate.	Compilaciones nuevas a medida que evolucionan las aplicaciones. Las copias estables siguen aparte.
+	No developer build is available yet.	Aún no hay ninguna versión preliminar disponible.
+	Only this developer build will be removed. Stable copies and user data are kept.	Solo se quitará esta versión preliminar. Las copias estables y los datos del usuario se conservan.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Solo se pueden instalar compilaciones verificadas y aisladas. Desactivarlo nunca borra las copias instaladas ni sus datos.
+	Open stable	Abrir la versión estable
+	Developer Builds	Versiones preliminares
+	Developer Build	Versión preliminar
+	Developer builds are off. Installed copies and their data are kept.	Las versiones preliminares están desactivadas. Las copias instaladas y sus datos se conservan.
+	Developer build installation is unavailable on this platform.	La instalación de versiones preliminares no está disponible en esta plataforma.
+	Show installed copy	Mostrar la copia instalada
+	Stable	Estable
+	These are developer builds. They will have issues and may lose work.	Son versiones preliminares. Tendrán errores y podrías perder trabajo.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	Se instalan por separado, con ajustes propios. Haz copias de seguridad: los archivos guardados con una compilación más reciente pueden no abrirse en las versiones estables.
+	Try nightly builds	Probar las compilaciones nocturnas
+	Turn off developer builds	Desactivar las versiones preliminares
+	Uninstall developer build	Desinstalar versión preliminar
+	Uninstall developer build?	¿Desinstalar la versión preliminar?
+	Uninstall developer build…	Desinstalar versión preliminar…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	Las versiones preliminares están desactivadas.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Las copias instaladas y sus datos se conservan. Para descubrir compilaciones nuevas, activa las versiones preliminares en Ajustes.
+	Installed developer build	Versión preliminar instalada
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Las compilaciones nocturnas usan una instalación y unos ajustes aparte. Las actualizaciones estables no cambian.
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	No se pudieron comprobar las versiones preliminares.
+	No developer builds are available yet.	Aún no hay versiones preliminares disponibles.
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	El canal de versiones preliminares se actualiza automáticamente cada noche con el código más reciente. Puede tener errores, problemas de rendimiento y estabilidad, y funciones sin terminar. Usa el canal estable para el trabajo importante.
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -524,158 +526,178 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	Compilaciones nocturnas
-	Discover nightly builds (Developer Builds page)	Buscar compilaciones nocturnas (página Developer Builds)
+	Discover nightly builds (Developer Builds page)	Buscar compilaciones nocturnas (página Versiones preliminares)
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	Instalaciones, ajustes y datos separados. Al desactivar se conservan las copias instaladas y sus datos.
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	Las versiones preliminares aún no están disponibles en esta plataforma.
 	Betas and release candidates can replace your stable installation.	Las betas y las versiones candidatas pueden reemplazar la instalación estable.
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	El resultado verificado anterior está desactualizado. Comprueba de nuevo antes de instalar.
+	Last verified: {ago}	Última verificación: {ago}
+	Last attempt: {ago}	Último intento: {ago}
+	Retry available in {minutes} min	Reintento disponible en {minutes} min
 	Announcements	Anuncios
 	No announcements	No hay anuncios
 @plural	Announcements, {n} unread|Announcements, {n} unread	Anuncios, {n} sin leer|Anuncios, {n} sin leer
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	¿Volver a {version}?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} no está publicada, así que, si falla la vuelta a {chosen}, el iniciador reinstala {fallback}. Lo más probable es que esa sea la versión que tienes.
+	Go back	Volver
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} ya no está publicada, así que no se podría restaurar si falla la vuelta atrás.
+	Going back to an older version of {app} isn't available for this kind of install yet.	Volver a una versión anterior de {app} aún no está disponible para este tipo de instalación.
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	Control por agente
+	Alternative to	Alternativa a
+	Basic	Básico
+	Catalog	Catálogo
+	Category	Categoría
+	GitHub stars	Estrellas de GitHub
+	Managed installation not available	Instalación gestionada no disponible
+	My apps	Mis aplicaciones
+	Publisher	Editor
+	Reset filters	Restablecer filtros
+	Search	Buscar
+	Quit Sh*ftAnything	Salir de Sh*ftAnything
+	Show Sh*ftAnything	Mostrar Sh*ftAnything
+	All apps	Todas las aplicaciones
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} actualización disponible|Sh*ftAnything · {n} actualizaciones disponibles
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	Solicitud del agente
+	Approve this action in the launcher	Aprueba esta acción en el iniciador
+	Reject	Rechazar
+	Approve	Aprobar
+	Connect agent	Conectar agente
+	Search the catalog and request app actions. Approve each action in this launcher.	Busca en el catálogo y solicita acciones de las aplicaciones. Aprueba cada acción en este iniciador.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requiere uv. Copia esta configuración en tu cliente MCP y mantén abierto el iniciador.
+	Copy configuration	Copiar configuración
+	Preview unavailable	Vista previa no disponible
+	Media source	Origen del contenido multimedia
+	Manage app	Gestionar aplicación
+	Featured	Destacadas
+	Setup unavailable	Configuración no disponible
+	Check connection	Comprobar conexión
+	Documentation	Documentación
+	Agent contacted this launcher in the last minute	Un agente contactó con este iniciador en el último minuto
+	No recent agent call. Ask your client to call get_inventory.	Ninguna llamada reciente de un agente. Pide a tu cliente que llame a get_inventory.
+	Examples	Ejemplos
+	Copy examples	Copiar ejemplos
+	Request history	Historial de solicitudes
+	No requests in this session	No hay solicitudes en esta sesión
 
-	Desktop app	Desktop app
+	Desktop app	Aplicación de escritorio
+	Browser app	Aplicación web
+	Open in browser	Abrir en el navegador
 
-	Last update	Last update
+	Last update	Última actualización
 
-	Download size	Download size
+	Download size	Tamaño de descarga
 
-	Source code	Source code
+	Source code	Código fuente
 
-	Self-hosted	Self-hosted
+	Self-hosted	Autoalojado
 
-	Contact	Contact
+	Contact	Contacto
 
-	Popularity	Popularity
+	Popularity	Popularidad
 
-	MCP available	MCP available
+	MCP available	MCP disponible
 
-	CLI control	CLI control
+	CLI control	Control por CLI
 
-	API control	API control
+	API control	Control por API
 
-	Control unverified	Control unverified
+	Control unverified	Control sin verificar
 
-	License	License
+	No API, CLI or MCP found	No se encontró ninguna API, CLI ni MCP
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Community MCP	MCP de la comunidad
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	License not stated	Licencia no indicada
 
-	Absent	Absent
-	Add a feature	Add a feature
-	All required features confirmed	All required features confirmed
-	Choose catalog apps	Choose catalog apps
-	Choose what matters. Compare documented features.	Choose what matters. Compare documented features.
-	Compare manually	Compare manually
-	Comparison data unavailable	Comparison data unavailable
-	Complete requirements first, then documented coverage and name.	Complete requirements first, then documented coverage and name.
-	Confirmed	Confirmed
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Coverage counts confirmed features only. Partial and unverified remain separate.
-	Documented coverage	Documented coverage
-	Evidence checked	Evidence checked
-	Features to compare	Features to compare
-	Manual comparison: no evidence profile. No percentage is calculated.	Manual comparison: no evidence profile. No percentage is calculated.
-	No verified evidence	No verified evidence
-	Paid software	Paid software
-	Partial	Partial
-	Required	Required
-	Required feature not confirmed	Required feature not confirmed
-	Required features	Required features
-	Select a documented profile or start a manual comparison.	Select a documented profile or start a manual comparison.
-	Select at least one feature. No percentage is calculated.	Select at least one feature. No percentage is calculated.
-	Source	Source
-	Unverified	Unverified
+	License	Licencia
 
-	Manual comparison. Reuse documented features or add your own.	Manual comparison. Reuse documented features or add your own.
-	No apps selected	No apps selected
-	Remove feature	Remove feature
-	Reuse a documented feature	Reuse a documented feature
+	Start Sh*ftAnything when I log in	Iniciar Sh*ftAnything al iniciar sesión
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Hide Sh*ftAnything from the Dock while in the background	Ocultar Sh*ftAnything del Dock mientras está en segundo plano
+
+	Absent	Ausente
+	Add a feature	Añadir una función
+	All required features confirmed	Todas las funciones requeridas están confirmadas
+	Choose catalog apps	Elegir aplicaciones del catálogo
+	Choose what matters. Compare documented features.	Elige lo que importa. Compara las funciones documentadas.
+	Compare manually	Comparar manualmente
+	Comparison data unavailable	Datos de comparación no disponibles
+	Complete requirements first, then documented coverage and name.	Primero los requisitos completos, luego la cobertura documentada y el nombre.
+	Confirmed	Confirmada
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	La cobertura cuenta las funciones confirmadas entre las que tienen un estado documentado. Las funciones no encontradas aparecen como «Por verificar» y no la reducen.
+	To verify: {n}	Por verificar: {n}
+	Documented coverage	Cobertura documentada
+	Evidence checked	Evidencia comprobada
+	Features to compare	Funciones que comparar
+	Manual comparison: no evidence profile. No percentage is calculated.	Comparación manual: sin perfil de evidencia. No se calcula ningún porcentaje.
+	No verified evidence	Sin evidencia verificada
+	Paid software	Software de pago
+	Partial	Parcial
+	Required	Obligatoria
+	Required feature not confirmed	Función obligatoria sin confirmar
+	Required features	Funciones obligatorias
+	Select a documented profile or start a manual comparison.	Selecciona un perfil documentado o empieza una comparación manual.
+	Select at least one feature. No percentage is calculated.	Selecciona al menos una función. No se calcula ningún porcentaje.
+	Source	Fuente
+	Unverified	Sin verificar
+
+	Manual comparison. Reuse documented features or add your own.	Comparación manual. Reutiliza funciones documentadas o añade las tuyas.
+	No apps selected	Ninguna aplicación seleccionada
+	Remove feature	Quitar función
+	Reuse a documented feature	Reutilizar una función documentada
+	No alternatives have documented full support for any selected feature.	Ninguna alternativa tiene compatibilidad completa documentada con alguna de las funciones seleccionadas.
+
+	Open-source alternatives	Alternativas de código abierto
+	Sources / details	Fuentes / detalles
+	Workflow Kits	Kits de flujo de trabajo
+	Workflow kit data unavailable	Datos de los kits de flujo de trabajo no disponibles
+	Choose a role and find an app for each stage.	Elige un rol y encuentra una aplicación para cada etapa.
+	Ranking	Clasificación
+	Review installation	Revisar la instalación
+	Selected apps	Aplicaciones seleccionadas
+	Stage	Etapa
+	Open source alternatives	Alternativas de código abierto
+	Sources checked	Fuentes comprobadas
+	App unavailable in catalog	Aplicación no disponible en el catálogo
+	Documented features	Funciones documentadas
+	Installable	Instalable
+	Select	Seleccionar
+	In progress	En curso
+	Unmanaged installation	Instalación no gestionada
+	Install only these new apps using the native installer. Existing apps will not be updated.	Instala solo estas aplicaciones nuevas con el instalador nativo. Las aplicaciones existentes no se actualizarán.
+	App state changed. Review your selection again.	El estado de una aplicación cambió. Revisa de nuevo tu selección.
+	Install selected apps	Instalar las aplicaciones seleccionadas
+	Compare in SH*FTER	Comparar en SH*FTER
+	Confirmed open source alternatives	Alternativas de código abierto confirmadas
+	Confirmed alternatives	Alternativas confirmadas
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	Una fila por cada software de pago en SH*FTER. Cuenta las aplicaciones del catálogo con al menos una función confirmada por una fuente: no mide la popularidad ni la calidad.
+	Backup and recovery	Copias de seguridad y recuperación
+	Accounting and invoicing	Contabilidad y facturación
+	CRM and ERP	CRM y ERP
+	E-commerce	Comercio electrónico
+	Projects and tasks	Proyectos y tareas
+	Notes and wikis	Notas y wikis
+	Architecture, CAD and BIM	Arquitectura, CAD y BIM
+	Mapping and GIS	Cartografía y SIG
+	Accessibility and reading	Accesibilidad y lectura
+	Education and science	Educación y ciencia
+	Not supported on this device	No compatible con este dispositivo
+	Recipe to integrate	Receta para integrar
 
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	Favoritas
+	Add to favorites	Añadir a favoritas
+	Remove from favorites	Quitar de favoritas
+	From your system's software sources	De las fuentes de software del sistema
+	Origin can't be told	Origen desconocido
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} está instalado desde las fuentes de software de tu sistema ({origin}). ArtCraft Launcher lo deja en manos de apt: actualízalo o quítalo allí.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} está instalado como paquete del sistema, pero apt no tiene listas de paquetes aquí (no se ha ejecutado apt update), así que ArtCraft Launcher no puede saber de dónde viene y no lo toca. Ejecuta apt update y vuelve a comprobar.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} está instalado como paquete del sistema cuya versión no ofrece ninguna fuente de software, mientras que las fuentes listan otras versiones. ArtCraft Launcher no puede saber si viene de ellas o se instaló a mano, así que no lo toca. Actualízalo o quítalo con apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} está instalado como paquete del sistema, pero apt no dijo de dónde viene, así que ArtCraft Launcher no lo toca. Inténtalo de nuevo, o actualízalo o quítalo con apt.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} está instalado como paquete del sistema cuya versión no ofrece exactamente ninguna fuente de software, pero una fuente lista el mismo número de versión con otra revisión. ArtCraft Launcher no puede saber cuál es y no lo toca. Actualízalo o quítalo con apt.

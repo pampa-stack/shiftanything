@@ -1,19 +1,26 @@
 //! Typed lifecycle adapter. The core approval contract and native installer remain authoritative.
+use crate::app_restart::{self, OpenBundles};
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
-    automation::{InventoryEntry, Operation, Request, Snapshot as Inventory},
-    curated::verified_linux_appimage,
-    platform::{pick_asset, recipe_platform_verified},
-    protocol::{Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease},
+    ai_install::AiRequest,
+    automation::{InventoryEntry, LauncherUpdate, Operation, Request, Snapshot as Inventory},
+    curated::{NAPS2, UMI_OCR, verified_linux_appimage},
+    platform::{official_craft_suite, pick_asset_for_update, pick_asset_with},
+    protocol::{
+        Backend, BackendOptions, CANCELLED, Command, Event, INSTALL_CANCELLED, InstallLocations, JobPhase, LatestRelease, PERMISSION_DECLINED,
+    },
     release::{Asset, Release},
     status::Installed,
 };
-use artcraft_launcher_native::{NativeBackend, automation};
+use artcraft_launcher_native::{
+    NativeBackend,
+    ai_automation::{AiAutomationRoots, AiOutcome},
+    automation, install,
+};
 use serde::Serialize;
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::{Path, PathBuf},
-    sync::OnceLock,
     time::{Duration, Instant},
 };
 
@@ -30,9 +37,18 @@ pub struct NativeState {
     cancellations: BTreeMap<String, String>,
     pending: Option<Request>,
     pending_from_ui: bool,
+    pending_open: OpenBundles,
+    deciding: bool,
+    pending_ai: Option<AiRequest>,
+    deciding_ai: bool,
+    reopen_after_update: BTreeSet<String>,
+    reopening: BTreeSet<String>,
     open_after_install: BTreeSet<String>,
     next_request: u64,
     last_update_check: Instant,
+    initial_detection_complete: bool,
+    initial_release_check_complete: bool,
+    restarting: bool,
     enabled: bool,
     isolated: bool,
     pub diagnostics: PathBuf,
@@ -63,47 +79,100 @@ pub struct Snapshot {
     inventory: Inventory,
     release_assets: BTreeMap<String, ReleaseAsset>,
     verified_installs: &'static BTreeSet<String>,
+    offered_installs: &'static BTreeSet<String>,
+    catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
+    install_checks_pending: BTreeSet<String>,
     pending: Option<Request>,
+    pending_ai: Option<AiRequest>,
     offer_open_after_install: bool,
+    open_for_update: Vec<String>,
+    quitting_for_update: bool,
     progress: BTreeMap<String, Progress>,
     favorites: std::collections::BTreeSet<String>,
 }
 
-/// Completed package cycles, distinct from today's package availability.
+/// Completed package cycles, distinct from today's package availability. The list is the one built
+/// into the app or a newer signed one chosen at start-up (see `catalog_list`).
 fn verified_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
-    type Evidence = BTreeMap<String, BTreeMap<String, BTreeSet<String>>>;
-    static EVIDENCE: OnceLock<Option<Evidence>> = OnceLock::new();
-    static NONE: BTreeSet<String> = BTreeSet::new();
-    let Some(platform) = platform else { return &NONE };
-    let evidence = EVIDENCE.get_or_init(|| match serde_json::from_str(include_str!("../verified-platforms.json")) {
-        Ok(evidence) => Some(evidence),
-        Err(error) => {
-            eprintln!("Invalid embedded package verification evidence: {error}");
-            None
-        }
-    });
-    evidence
-        .as_ref()
-        .and_then(|evidence| evidence.get(&platform.os.label().to_ascii_lowercase()))
-        .and_then(|architectures| architectures.get(&platform.arch.label().to_ascii_lowercase()))
-        .unwrap_or(&NONE)
+    crate::catalog_list::verified(platform)
+}
+
+/// Offered «Installa» on this system (#208): proven, or passed the automatic check. The button is
+/// the same for both and no label tells them apart; `verified_installs` stays proven-only for the
+/// status text that says so.
+fn offered_installs(platform: Option<Platform>) -> &'static BTreeSet<String> {
+    crate::catalog_list::offered(platform)
 }
 
 fn compatible_asset<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
-    let allowed = if platform.os == Os::Linux {
-        if !verified_linux_appimage(app, platform) {
-            return None;
+    compatible_asset_with(app, platform, release, &artcraft_launcher_core::auto_check::active())
+}
+
+/// [`compatible_asset`] against the automatic checks in `auto`, for a caller (a test) that keeps its own.
+fn compatible_asset_with<'a>(
+    app: &CraftApp,
+    platform: Platform,
+    release: &'a Release,
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+) -> Option<&'a Asset> {
+    compatible_asset_inner(app, platform, release, false, auto)
+}
+
+/// Whether the session offers «Installa» for a new copy of `app` now (#208): offered on this
+/// system — proven, or named by the automatic checks in `auto` — and a package of `release`
+/// the launcher takes for it. The inventory's new-install rule.
+fn session_installable(
+    proven: &std::collections::BTreeSet<String>,
+    app: &CraftApp,
+    platform: Platform,
+    release: &Release,
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+) -> bool {
+    let offered = proven.contains(app.id)
+        || artcraft_launcher_core::auto_check::names(platform)
+            .is_some_and(|(system, arch)| artcraft_launcher_core::auto_check::ids(auto, system, arch).contains(app.id));
+    offered && compatible_asset_with(app, platform, release, auto).is_some()
+}
+
+/// [`compatible_asset`] for a copy that is already installed (#204): the offer gate does not apply.
+fn compatible_asset_for_installed<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
+    compatible_asset_inner(app, platform, release, true, &artcraft_launcher_core::auto_check::active())
+}
+
+fn compatible_asset_inner<'a>(
+    app: &CraftApp,
+    platform: Platform,
+    release: &'a Release,
+    installed: bool,
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+) -> Option<&'a Asset> {
+    let allowed = match platform.os {
+        Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
+        Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
+        Os::Linux if artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some() => &[PackageKind::TarGzFolder],
+        Os::Linux
+            if platform.arch == artcraft_launcher_core::Arch::X64
+                && artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == PackageKind::Deb) =>
+        {
+            &[PackageKind::Deb]
         }
-        &[PackageKind::AppImage]
-    } else {
-        platform.download_kinds()
+        Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
+        Os::Linux => return None,
+        _ => platform.download_kinds(),
     };
     let stems: Vec<_> = app.stems().collect();
     let kinds: Vec<_> = allowed.iter().copied().filter(|kind| app.installs(*kind)).collect();
-    if !artcraft_launcher_native::install::recipe_system_supported(app) || !recipe_platform_verified(&stems, platform) {
+    if !artcraft_launcher_native::install::recipe_system_supported(app) {
         return None;
     }
-    pick_asset(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+    // A copy that is already installed keeps its updates where the app is no longer offered (#204);
+    // a new install goes through `pick_asset`, which itself applies the offer rule: proven here, or
+    // the exact package that passed the automatic check of this run (#208). Without either, nothing.
+    if installed {
+        pick_asset_for_update(release, &stems, platform, &kinds).map(|(asset, _)| asset)
+    } else {
+        pick_asset_with(release, &stems, platform, &kinds, auto).map(|(asset, _)| asset)
+    }
 }
 
 impl NativeState {
@@ -161,9 +230,18 @@ impl NativeState {
             cancellations: BTreeMap::new(),
             pending: None,
             pending_from_ui: false,
+            pending_open: OpenBundles::new(),
+            deciding: false,
+            pending_ai: None,
+            deciding_ai: false,
+            reopen_after_update: BTreeSet::new(),
+            reopening: BTreeSet::new(),
             open_after_install: BTreeSet::new(),
             next_request: 0,
             last_update_check: Instant::now(),
+            initial_detection_complete: false,
+            initial_release_check_complete: false,
+            restarting: false,
             enabled,
             isolated,
             favorites: crate::favorites::Favorites::load(&root)?,
@@ -183,22 +261,45 @@ impl NativeState {
                 Event::Installable { app, installable } => {
                     self.installable.insert(app, installable);
                 }
+                // Stable detection publishes its MCP state after the installed-app scan.
+                Event::Mcp { .. } => self.initial_detection_complete = true,
+                Event::CheckFinished { .. } => self.initial_release_check_complete = true,
                 Event::Progress { app, phase } => {
                     self.jobs.insert(app, phase);
                 }
                 Event::JobFinished { app, result } => {
+                    if self.reopening.remove(&app) {
+                        let message = match result {
+                            Ok(_) => "completed: app updated and reopened".into(),
+                            Err(error) => format!("updated; could not reopen: {error}"),
+                        };
+                        self.results.insert(format!("app:{app}"), message);
+                        continue;
+                    }
+                    let reopen = self.reopen_after_update.remove(&app) && result.is_ok();
                     let launch = self.open_after_install.remove(&app) && result.is_ok();
                     self.finish_job(&app, result);
-                    if launch && let Err(error) = self.open_installed_bundle(&app) {
-                        self.results.insert(format!("app:{app}"), format!("installed; could not open: {error}"));
+                    if reopen || launch {
+                        match self.open_installed_bundle(&app) {
+                            Ok(()) if reopen => {
+                                self.reopening.insert(app);
+                            }
+                            Err(error) => {
+                                let verb = if reopen { "updated; could not reopen" } else { "installed; could not open" };
+                                self.results.insert(format!("app:{app}"), format!("{verb}: {error}"));
+                            }
+                            Ok(()) => {}
+                        }
                     }
                 }
                 Event::Notice { app, result } => {
+                    self.reopen_after_update.remove(&app);
                     self.open_after_install.remove(&app);
                     self.finish_job(&app, result);
                 }
                 Event::Occupied { app, .. } | Event::GoBackFallback { app, .. } => {
                     // This proof never consents to overwriting an unrelated destination or downgrading.
+                    self.reopen_after_update.remove(&app);
                     self.open_after_install.remove(&app);
                     self.record_job_end(&app, "rejected: destination or version requires additional consent".into(), false);
                 }
@@ -211,13 +312,8 @@ impl NativeState {
     }
 
     fn finish_job(&mut self, app: &str, result: Result<String, String>) {
-        let stopped = result.as_ref().is_err_and(|error| error == CANCELLED);
-        let message = match result {
-            Ok(message) => format!("completed: {message}"),
-            Err(error) if error == CANCELLED || error == INSTALL_CANCELLED => CANCELLED.into(),
-            Err(error) => format!("failed: {error}"),
-        };
-        self.record_job_end(app, message, stopped);
+        let stopped = stopped(&result);
+        self.record_job_end(app, job_message(result), stopped);
     }
 
     fn record_job_end(&mut self, app: &str, message: String, stopped: bool) {
@@ -244,9 +340,9 @@ impl NativeState {
         Ok(())
     }
 
-    fn inventory(&self) -> Inventory {
+    fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
-        let verified = verified_installs(platform);
+        let verified = offered_installs(platform);
         let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
             .iter()
             .map(|app| {
@@ -255,9 +351,35 @@ impl NativeState {
                     Some(LatestRelease::Found(release)) => Some(release),
                     _ => None,
                 };
-                let has_asset = platform.zip(release).and_then(|(platform, release)| compatible_asset(app, platform, release)).is_some();
-                let installable =
-                    self.enabled && verified.contains(app.id) && has_asset && installed.is_none_or(|_| self.installable.get(app.id) == Some(&true));
+                let has_asset = platform
+                    .zip(release)
+                    .and_then(|(platform, release)| {
+                        if installed.is_some() {
+                            compatible_asset_for_installed(app, platform, release)
+                        } else {
+                            compatible_asset(app, platform, release)
+                        }
+                    })
+                    .is_some();
+                let naps2_linux = app.id == NAPS2.id && platform.is_some_and(|platform| platform.os == Os::Linux);
+                // An installed copy counts as installable only for the 15 official Craft apps (#204).
+                let installed_suite_copy = installed.is_some() && official_craft_suite(&app.stems().collect::<Vec<_>>());
+                let installable = self.enabled
+                    && (verified.contains(app.id)
+                        || installed_suite_copy
+                        || (installed.is_none()
+                            && platform.zip(release).is_some_and(|(platform, release)| {
+                                session_installable(
+                                    verified_installs(Some(platform)),
+                                    app,
+                                    platform,
+                                    release,
+                                    &artcraft_launcher_core::auto_check::active(),
+                                )
+                            })))
+                    && has_asset
+                    && installed.is_none_or(|_| self.installable.get(app.id) == Some(&true))
+                    && (!naps2_linux || artcraft_launcher_native::process::is_flatpak_available());
                 let update_available = installable
                     && installed.zip(release).is_some_and(|(installed, release)| {
                         !installed.externally_managed
@@ -267,7 +389,7 @@ impl NativeState {
                                 .zip(release.version.as_ref())
                                 .is_some_and(|(old, new)| artcraft_launcher_core::version::is_update(new, old))
                     });
-                InventoryEntry {
+                let mut entry = InventoryEntry {
                     id: app.id.into(),
                     detected: self.detected.contains_key(app.id),
                     installed: installed.is_some(),
@@ -275,11 +397,15 @@ impl NativeState {
                     installable,
                     update_available,
                     can_open: None,
-                    can_remove: None,
-                    installed_version: installed.and_then(|entry| entry.version.as_ref()).map(ToString::to_string),
-                    latest_version: release.and_then(|entry| entry.version.as_ref()).map(ToString::to_string),
+                    can_remove: naps2_linux.then(|| installed.is_some_and(|copy| install::managed_elsewhere(app, copy, true).is_none())),
+                    installed_version: installed.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
+                    latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
+                    newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
+                    left_alone: None,
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
-                }
+                };
+                entry.note_left_alone(installed);
+                entry
             })
             .collect();
         for id in artcraft_launcher_core::flathub::IDS {
@@ -297,18 +423,21 @@ impl NativeState {
                     can_remove: Some(state.can_remove),
                     installed_version: state.installed_version_label,
                     latest_version: None,
+                    newer_without_package: None,
+                    left_alone: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
         }
-        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone() }
+        let ai = crate::ai_install::automation_roots(self.isolated, &self.diagnostics).and_then(|roots| roots.status(None, None)).unwrap_or_default();
+        Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update, ai }
     }
 
     fn validate(&self, request: &Request) -> Result<(), String> {
         if !self.enabled {
             return Err("Read-only proof".into());
         }
-        validate_ui_request(request, &self.inventory())?;
+        validate_ui_request(request, &self.inventory(None))?;
         if request.operation == Operation::Cancel && self.cancellations.contains_key(&request.apps[0]) {
             return Err("Cancellation already requested".into());
         }
@@ -327,44 +456,53 @@ impl NativeState {
             return Err("Native lifecycle is disabled in this profile".into());
         }
         self.last_update_check = Instant::now();
+        self.backend.send(Command::Detect);
         self.backend.send(Command::CheckForUpdates { force: true });
         Ok(())
     }
 
-    pub fn snapshot(&mut self) -> Snapshot {
+    pub fn snapshot(&mut self, launcher_update: Option<LauncherUpdate>) -> Snapshot {
         self.poll();
-        if self.enabled {
-            if self.pending.is_none() && self.jobs.is_empty() && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL {
+        if self.enabled && !self.restarting {
+            if self.pending.is_none()
+                && self.pending_ai.is_none()
+                && self.jobs.is_empty()
+                && self.last_update_check.elapsed() >= UPDATE_CHECK_INTERVAL
+            {
                 self.last_update_check = Instant::now();
                 self.backend.send(Command::CheckForUpdates { force: false });
             }
-            if self.pending.is_none()
-                && let Some(request) = automation::take_request()
-            {
-                let outcome = if self.results.contains_key(&request.id) {
-                    Err("request already processed".into())
-                } else {
-                    request.validate().and_then(|()| self.validate(&request))
-                };
-                match outcome {
-                    Ok(()) => {
-                        self.results.insert(request.id.clone(), "awaiting approval".into());
-                        self.pending = Some(request);
-                        self.pending_from_ui = false;
-                    }
-                    Err(error) => {
-                        self.results.insert(request.id, format!("rejected: {error}"));
-                    }
-                }
-            }
-            automation::publish(&self.inventory());
+            self.poll_automation_bridge();
+        }
+        let inventory = self.inventory(launcher_update);
+        if self.enabled {
+            automation::publish(&inventory);
         }
         let platform = self.backend.platform();
+        let verified = offered_installs(platform);
+        let install_checks_pending = if self.enabled {
+            inventory
+                .apps
+                .iter()
+                .filter(|app| verified.contains(&app.id) && !app.installed)
+                .filter(|app| {
+                    let detecting = !self.initial_detection_complete && !app.detected;
+                    let checking_release =
+                        !self.initial_release_check_complete && !self.latest.contains_key(&app.id) && self.backend.flatpak_status(&app.id).is_none();
+                    detecting || checking_release
+                })
+                .map(|app| app.id.clone())
+                .collect()
+        } else {
+            BTreeSet::new()
+        };
         let release_assets = artcraft_launcher_core::curated::NATIVE_APPS
             .iter()
             .filter_map(|app| {
                 let LatestRelease::Found(release) = self.latest.get(app.id)? else { return None };
-                let asset = compatible_asset(app, platform?, release)?;
+                let installed = self.detected.get(app.id).and_then(Option::as_ref).is_some();
+                let asset =
+                    if installed { compatible_asset_for_installed(app, platform?, release)? } else { compatible_asset(app, platform?, release)? };
                 let metadata = ReleaseAsset {
                     tag: release.tag.clone(),
                     version: release.version_label(),
@@ -378,12 +516,18 @@ impl NativeState {
             platform,
             release_assets,
             verified_installs: verified_installs(platform),
+            offered_installs: verified,
+            catalog: crate::catalog_list::info(),
+            install_checks_pending,
             detected: self.detected.clone(),
             lifecycle_enabled: self.enabled,
             isolated_profile: self.isolated,
-            inventory: self.inventory(),
+            inventory,
             pending: self.pending.clone(),
+            pending_ai: self.pending_ai.clone(),
             offer_open_after_install: self.pending.as_ref().is_some_and(|request| can_open_after_install(request, self.pending_from_ui, platform)),
+            open_for_update: self.pending_open.keys().cloned().collect(),
+            quitting_for_update: self.deciding && !self.pending_open.is_empty(),
             favorites: self.favorites.ids().clone(),
             progress: self
                 .jobs
@@ -408,24 +552,195 @@ impl NativeState {
         }
     }
 
+    fn poll_automation_bridge(&mut self) {
+        if self.pending.is_some() || self.pending_ai.is_some() {
+            return;
+        }
+        if let Some(request) = automation::take_request() {
+            let outcome = if self.results.contains_key(&request.id) {
+                Err("request already processed".into())
+            } else {
+                request.validate().and_then(|()| self.validate(&request))
+            };
+            let id = request.id.clone();
+            if let Err(error) = outcome.and_then(|()| self.set_pending(request, false)) {
+                self.results.insert(id, format!("rejected: {error}"));
+            }
+            return;
+        }
+        if let Some(ai_request) = automation::take_ai_request() {
+            let id = ai_request.id.clone();
+            let outcome = if self.results.contains_key(&id) {
+                Err("request already processed".into())
+            } else {
+                crate::ai_install::automation_roots(self.isolated, &self.diagnostics).and_then(|roots| roots.validate_request(&ai_request))
+            };
+            match outcome {
+                Ok(()) => {
+                    self.results.insert(id, "awaiting approval".into());
+                    self.pending_ai = Some(ai_request);
+                }
+                Err(error) => {
+                    self.results.insert(id, format!("rejected: {error}"));
+                }
+            }
+        }
+    }
+
+    pub fn begin_ai_decision(&mut self, id: &str, approve: bool) -> Result<Option<(AiRequest, AiAutomationRoots)>, String> {
+        if !self.enabled {
+            return Err("Read-only proof".into());
+        }
+        if self.deciding_ai {
+            return Err("The pending AI request is already being processed".into());
+        }
+        let Some(request) = self.pending_ai.as_ref().filter(|req| req.id == id).cloned() else {
+            return Err("Unknown pending AI request".into());
+        };
+        if !approve {
+            self.pending_ai = None;
+            self.results.insert(request.id, "rejected".into());
+            automation::publish(&self.inventory(None));
+            return Ok(None);
+        }
+        self.deciding_ai = true;
+        let roots = match crate::ai_install::automation_roots(self.isolated, &self.diagnostics) {
+            Ok(roots) => roots,
+            Err(error) => {
+                self.deciding_ai = false;
+                self.pending_ai = None;
+                self.results.insert(request.id, format!("rejected: {error}"));
+                automation::publish(&self.inventory(None));
+                return Err(error);
+            }
+        };
+        if let Err(error) = roots.validate_request(&request) {
+            self.deciding_ai = false;
+            self.pending_ai = None;
+            self.results.insert(request.id, format!("rejected: {error}"));
+            automation::publish(&self.inventory(None));
+            return Err(error);
+        }
+        Ok(Some((request, roots)))
+    }
+
+    pub fn finish_ai_decision(&mut self, id: &str, entry: &str, result: Result<AiOutcome, String>) -> Result<(), String> {
+        self.pending_ai = None;
+        self.deciding_ai = false;
+        let out = match result {
+            Ok(outcome) => {
+                self.results.insert(id.to_owned(), outcome.state.clone());
+                self.results.insert(format!("{id}:{entry}"), outcome.state);
+                Ok(())
+            }
+            Err(error) => {
+                let msg = format!("failed: {error}");
+                self.results.insert(id.to_owned(), msg.clone());
+                self.results.insert(format!("{id}:{entry}"), msg);
+                Err(error)
+            }
+        };
+        if self.enabled {
+            automation::publish(&self.inventory(None));
+        }
+        out
+    }
+
     pub fn request(&mut self, operation: Operation, apps: Vec<String>) -> Result<Request, String> {
+        if self.restarting {
+            return Err("Sh*ftAnything is restarting".into());
+        }
         self.poll();
-        if self.pending.is_some() {
+        if self.pending.is_some() || self.pending_ai.is_some() {
             return Err("Another request awaits approval".into());
         }
         self.next_request = self.next_request.checked_add(1).ok_or("Request limit reached")?;
         let request = Request { id: format!("ui-{}", self.next_request), operation, apps };
         self.validate(&request)?;
-        self.results.insert(request.id.clone(), "awaiting approval".into());
-        self.pending = Some(request.clone());
-        self.pending_from_ui = true;
+        self.set_pending(request.clone(), true)?;
         Ok(request)
     }
 
-    pub fn decide(&mut self, id: &str, approve: bool, open_after_install: bool) -> Result<(), String> {
+    fn set_pending(&mut self, request: Request, from_ui: bool) -> Result<(), String> {
+        let open = if matches!(request.operation, Operation::Update | Operation::UpdateAll) {
+            let apps = request.apps.iter().filter_map(|id| {
+                let installed = self.detected.get(id)?.as_ref()?;
+                Some((id.as_str(), installed.location.as_str()))
+            });
+            app_restart::detect(apps)?
+        } else {
+            OpenBundles::new()
+        };
+        self.results.insert(request.id.clone(), "awaiting approval".into());
+        self.pending = Some(request);
+        self.pending_open = open;
+        self.pending_from_ui = from_ui;
+        Ok(())
+    }
+
+    pub fn begin_decision(&mut self, id: &str, approve: bool) -> Result<OpenBundles, String> {
         self.poll();
-        let request = self.pending.as_ref().filter(|request| request.id == id).ok_or("Unknown pending request")?.clone();
+        let request = self.pending.as_ref().filter(|request| request.id == id).ok_or("Unknown pending request")?;
+        if self.deciding {
+            return Err("The pending request is already being processed".into());
+        }
+        self.deciding = true;
+        if !approve {
+            return Ok(OpenBundles::new());
+        }
+        let current = self.validate(request).and_then(|()| {
+            for (id, approved_path) in &self.pending_open {
+                let current = self.detected.get(id).and_then(Option::as_ref).and_then(|entry| Path::new(&entry.location).canonicalize().ok());
+                if current.as_deref() != Some(Path::new(approved_path)) {
+                    return Err("The app location changed. Check for updates again.".into());
+                }
+            }
+            Ok(self.pending_open.clone())
+        });
+        if let Err(error) = &current {
+            self.deciding = false;
+            self.pending = None;
+            self.pending_open.clear();
+            self.pending_from_ui = false;
+            self.results.insert(id.into(), format!("rejected: {error}"));
+        }
+        current
+    }
+
+    pub fn begin_restart(&mut self) -> bool {
+        self.poll();
+        if self.restarting
+            || self.pending.is_some()
+            || self.pending_ai.is_some()
+            || self.deciding_ai
+            || !self.jobs.is_empty()
+            || !self.active.is_empty()
+            || !self.reopening.is_empty()
+        {
+            return false;
+        }
+        self.restarting = true;
+        true
+    }
+
+    /// Reopens the session when an update could not hand over to the new version.
+    #[cfg(signed_updates)]
+    pub fn cancel_restart(&mut self) {
+        self.restarting = false;
+    }
+
+    pub fn decide(
+        &mut self,
+        id: &str,
+        approve: bool,
+        open_after_install: bool,
+        quit_results: BTreeMap<String, Result<(), String>>,
+    ) -> Result<(), String> {
+        self.poll();
+        let mut request = self.pending.as_ref().filter(|request| request.id == id && self.deciding).ok_or("Unknown pending request")?.clone();
         self.pending = None;
+        self.deciding = false;
+        let open = std::mem::take(&mut self.pending_open);
         let from_ui = std::mem::take(&mut self.pending_from_ui);
         if !approve {
             self.results.insert(request.id, "rejected".into());
@@ -434,6 +749,19 @@ impl NativeState {
         if let Err(error) = self.validate(&request) {
             self.results.insert(request.id, format!("rejected: {error}"));
             return Err(error);
+        }
+        for app in open.keys() {
+            let result = quit_results.get(app).ok_or("No quit confirmation received").and_then(|result| result.as_ref().map_err(String::as_str));
+            if let Err(error) = result {
+                request.apps.retain(|id| id != app);
+                let result = format!("failed: {error}");
+                self.results.insert(format!("{}:{app}", request.id), result.clone());
+                self.results.insert(format!("app:{app}"), result);
+            }
+        }
+        if request.apps.is_empty() {
+            self.results.insert(request.id, "failed: no app closed for update".into());
+            return Ok(());
         }
         let command = match request.operation {
             Operation::Install | Operation::Update | Operation::UpdateAll => {
@@ -450,6 +778,7 @@ impl NativeState {
         for id in request.apps {
             if request.operation == Operation::Cancel {
                 self.open_after_install.remove(&id);
+                self.reopen_after_update.remove(&id);
                 self.cancellations.insert(id, request.id.clone());
                 continue;
             }
@@ -457,6 +786,9 @@ impl NativeState {
                 self.jobs.insert(id.clone(), JobPhase::Queued);
             }
             self.results.remove(&format!("app:{id}"));
+            if open.contains_key(&id) {
+                self.reopen_after_update.insert(id.clone());
+            }
             self.active.insert(id, request.id.clone());
         }
         println!("APPROVED {} {:?}", request.id, command);
@@ -492,23 +824,159 @@ fn validate_ui_request(request: &Request, inventory: &Inventory) -> Result<(), S
     Ok(())
 }
 
+/// Whether a job ended without changing anything, so an agent that asked to cancel it hears that
+/// the cancellation held. Windows not getting permission ends a job that way too.
+fn stopped(result: &Result<String, String>) -> bool {
+    result.as_ref().is_err_and(|error| error == CANCELLED || error == PERMISSION_DECLINED)
+}
+
+/// What a finished job reports, in the window and to agents. Windows not getting permission (#66)
+/// is a cancellation with its reason, so it is neither a success nor a silent "cancelled".
+fn job_message(result: Result<String, String>) -> String {
+    match result {
+        Ok(message) => format!("completed: {message}"),
+        Err(error) if error == CANCELLED || error == INSTALL_CANCELLED => CANCELLED.into(),
+        Err(error) if error == PERMISSION_DECLINED => format!("{CANCELLED}: {PERMISSION_DECLINED}"),
+        Err(error) => format!("failed: {error}"),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use artcraft_launcher_core::Arch;
 
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    #[test]
+    fn restart_waits_for_catalog_operations_and_reserves_the_idle_session() -> Result<(), Box<dyn std::error::Error>> {
+        const PROFILE: &str = "SHIFT_TEST_RESTART_PROFILE";
+        let Some(root) = std::env::var_os(PROFILE) else {
+            // Exercise the real isolated backend without changing the test runner's environment.
+            let profile = tempfile::tempdir()?;
+            let root = profile.path().canonicalize()?;
+            let home = root.join("home");
+            std::fs::create_dir(&home)?;
+            let mut child = std::process::Command::new(std::env::current_exe()?);
+            child.args(["--exact", "session::tests::restart_waits_for_catalog_operations_and_reserves_the_idle_session"]);
+            child.env(PROFILE, &root).env("HOME", &home).env("CFFIXED_USER_HOME", &home);
+            for (key, directory) in
+                [("XDG_CONFIG_HOME", "config"), ("XDG_DATA_HOME", "data"), ("XDG_CACHE_HOME", "cache"), ("XDG_STATE_HOME", "state")]
+            {
+                std::fs::create_dir(home.join(directory))?;
+                child.env(key, home.join(directory));
+            }
+            let output = child.output()?;
+            assert!(output.status.success(), "{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+            return Ok(());
+        };
+        let mut state = NativeState::new(root.into(), false, true)?;
+        let app = "handy".to_owned();
+        let id = "ui-1".to_owned();
+        state.pending = Some(Request { id: id.clone(), operation: Operation::Update, apps: vec![app.clone()] });
+        state.pending_open.insert(app.clone(), "/temporary/Fixture.app".into());
+        assert!(!state.begin_restart(), "must wait for the consent dialog");
+        assert!(state.begin_decision(&id, false)?.is_empty(), "rejection must never request a quit");
+        assert!(state.begin_decision(&id, false).is_err(), "a second decision must not override the first");
+        state.decide(&id, false, false, BTreeMap::new())?;
+        assert!(state.pending.is_none() && state.pending_open.is_empty());
+        assert_eq!(state.results.get(&id).map(String::as_str), Some("rejected"));
+        for phase in
+            [JobPhase::Queued, JobPhase::Downloading { done: 1, total: 2 }, JobPhase::Reconnecting { done: 1, total: 2 }, JobPhase::Installing]
+        {
+            state.jobs.insert(app.clone(), phase);
+            assert!(!state.begin_restart(), "must wait during {phase:?}");
+        }
+        state.jobs.clear();
+        state.active.insert(app.clone(), id);
+        assert!(!state.begin_restart(), "must wait for an active native operation without progress");
+        state.finish_job(&app, Err(CANCELLED.into()));
+        state.reopening.insert(app.clone());
+        assert!(!state.begin_restart(), "must wait for a relaunch to finish");
+        state.reopening.remove(&app);
+        assert!(state.begin_restart(), "cancelled jobs must release the restart");
+        assert!(!state.begin_restart(), "the same restart cannot be reserved twice");
+        assert_eq!(state.request(Operation::Install, vec![app]).unwrap_err(), "Sh*ftAnything is restarting");
+        Ok(())
+    }
+
+    #[test]
+    fn a_declined_windows_permission_reaches_agents_as_a_cancellation_with_its_reason() {
+        let declined = job_message(Err(PERMISSION_DECLINED.into()));
+        assert!(declined.starts_with(CANCELLED) && declined.contains(PERMISSION_DECLINED), "{declined}");
+        assert!(!declined.starts_with("completed") && !declined.starts_with("failed"), "{declined}");
+        // The person's own cancel and a dismissed password prompt elsewhere stay plain cancels.
+        assert_eq!(job_message(Err(CANCELLED.into())), CANCELLED);
+        assert_eq!(job_message(Err(INSTALL_CANCELLED.into())), CANCELLED);
+        // An agent that asked to cancel while Windows was asking hears that nothing changed.
+        assert!(stopped(&Err(PERMISSION_DECLINED.into())) && stopped(&Err(CANCELLED.into())));
+        assert!(!stopped(&Err("failed".into())) && !stopped(&Ok("done".into())));
+    }
+
     #[test]
     fn installation_evidence_is_scoped_to_catalog_app_and_target() {
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         assert!(verified_installs(Some(mac)).contains("naps2"));
-        assert!(!verified_installs(Some(linux)).contains("naps2"));
+        assert!(verified_installs(Some(linux)).contains("naps2"));
+        assert!(!verified_installs(Some(Platform { arch: Arch::Arm64, ..linux })).contains("naps2"));
         assert!(verified_installs(Some(linux)).contains("photocraft"));
         assert!(!verified_installs(Some(Platform { arch: Arch::Arm64, ..linux })).contains("photocraft"));
-        assert!(verified_installs(Some(Platform { os: Os::Windows, ..linux })).is_empty());
+        assert!(verified_installs(Some(windows)).contains("photocraft"));
+        // Windows evidence names only apps whose official x64 MSI the launcher installs.
+        for id in verified_installs(Some(windows)) {
+            assert!(artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some(), "{id} has no reviewed Windows x64 MSI");
+        }
+        // And the other way round: the launcher installs a reviewed Windows MSI only for an app whose
+        // whole Windows cycle passed and is in the evidence.
+        for app in artcraft_launcher_core::hosted_catalog::apps() {
+            if artcraft_launcher_core::release::windows_msi_recipe(app.id).is_some() {
+                assert!(verified_installs(Some(windows)).contains(app.id), "{} has a Windows MSI recipe but no verified Windows cycle", app.id);
+            }
+        }
+        assert!(verified_installs(Some(Platform { arch: Arch::Arm64, ..windows })).is_empty());
         let catalog = artcraft_launcher_core::curated::apps();
-        for id in verified_installs(Some(mac)).iter().chain(verified_installs(Some(linux))) {
+        for id in verified_installs(Some(mac)).iter().chain(verified_installs(Some(linux))).chain(verified_installs(Some(windows))) {
             assert!(catalog.iter().any(|app| &app.id == id), "verification refers to unknown app {id}");
+        }
+    }
+
+    /// The Debian packages of the AX42 lot are offered on Linux x64 only, and only the file with a receipt.
+    #[test]
+    fn the_window_offers_a_lot_debian_package_on_linux_x64_only() {
+        use artcraft_launcher_core::linux_lot::RECIPES;
+        use artcraft_launcher_core::release::parse_github_release;
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let recipe = RECIPES.iter().find(|recipe| recipe.kind == PackageKind::Deb).unwrap();
+        let app = CraftApp::by_id(recipe.id).unwrap();
+        let receipt = artcraft_launcher_core::linux_lot::receipts_of(recipe.id).next().unwrap();
+        let release_of = |name: &str| {
+            let url = format!("https://github.com/{}/releases/download/{}/{name}", recipe.repo, receipt.tag);
+            let json = serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": name, "size": receipt.size, "browser_download_url": url}]});
+            parse_github_release(&json.to_string(), recipe.repo).unwrap()
+        };
+        assert_eq!(compatible_asset(app, linux, &release_of(&receipt.name)).map(|asset| asset.name.as_str()), Some(receipt.name.as_str()));
+        // Not on another processor or system, and not a file without a receipt.
+        for platform in [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::Windows, arch: Arch::X64 }] {
+            assert!(compatible_asset(app, platform, &release_of(&receipt.name)).is_none(), "{platform:?}");
+        }
+        assert!(compatible_asset(app, linux, &release_of("other_amd64.deb")).is_none());
+    }
+
+    #[test]
+    fn the_window_offers_umi_ocrs_reviewed_archive_on_linux_x64_only() {
+        let receipt = &artcraft_launcher_core::pending::UMI_OCR_ARCHIVES[1];
+        let url = format!("https://github.com/{}/releases/download/{}/{}", UMI_OCR.repo, receipt.tag, receipt.name);
+        let json =
+            serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": receipt.name, "size": receipt.size, "browser_download_url": url}]});
+        let release = artcraft_launcher_core::release::parse_github_release(&json.to_string(), UMI_OCR.repo).unwrap();
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        assert_eq!(compatible_asset(&UMI_OCR, linux, &release).map(|asset| asset.name.as_str()), Some(receipt.name));
+        for platform in
+            [Platform { arch: Arch::Arm64, ..linux }, Platform { os: Os::MacOs, arch: Arch::Arm64 }, Platform { os: Os::Windows, arch: Arch::X64 }]
+        {
+            assert!(compatible_asset(&UMI_OCR, platform, &release).is_none(), "{platform:?}");
         }
     }
 
@@ -543,6 +1011,8 @@ mod tests {
             can_remove: None,
             installed_version: None,
             latest_version: Some("33.0.3".into()),
+            newer_without_package: None,
+            left_alone: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -559,12 +1029,65 @@ mod tests {
                 can_remove: Some(true),
                 installed_version: Some("33.0.2".into()),
                 latest_version: None,
+                newer_without_package: None,
+                left_alone: None,
                 job: None,
             },
         );
         assert_eq!(inventory.apps.len(), 1);
         let request = Request { id: "update-obs".into(), operation: Operation::Update, apps: vec!["obs".into()] };
         assert!(validate_ui_request(&request, &inventory).is_ok());
+    }
+
+    /// #208 end to end in the session: Dust3D, a real app the session takes on
+    /// Linux x64 (its reviewed release, as in the test below), taken out of the
+    /// proven set — today's catalog has every session-reachable Linux app
+    /// already proven, so the unproven state is built by removing it. Without
+    /// an automatic-check entry it is not installable; with the entry naming
+    /// that exact package (tag, file, hash) it is. The entry travels the real
+    /// path: `reset_for_test` -> `active` -> `session_installable`, the
+    /// inventory's new-install rule.
+    #[test]
+    fn an_automatic_check_makes_an_unproven_app_installable_in_the_session() {
+        use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = CraftApp::by_id("dust3d").unwrap();
+        let release = artcraft_launcher_core::release::release_from_sums(app.repo, "1.1.6", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).expect("the reviewed AppImage");
+        let entry = AutoCheck {
+            date: "2026-12-01".into(),
+            tag: release.tag.clone(),
+            asset: asset.name.clone(),
+            kind: PackageKind::AppImage,
+            sha256: asset.sha256.clone().expect("the reviewed hash"),
+            source: Source::Digest,
+            sample: false,
+        };
+        let auto: AutoChecked = std::collections::BTreeMap::from([(
+            "linux".to_string(),
+            std::collections::BTreeMap::from([("x64".to_string(), std::collections::BTreeMap::from([(app.id.to_string(), entry)]))]),
+        )]);
+        let mut unproven = verified_installs(Some(linux)).clone();
+        assert!(unproven.remove(app.id), "the case starts from a proven app, removed here");
+        assert!(!session_installable(&unproven, app, linux, &release, &AutoChecked::new()), "unproven and no check: not installable");
+        assert!(session_installable(&unproven, app, linux, &release, &auto), "the checked package installs");
+        // The inventory's own rule, against the run state the test installs.
+        artcraft_launcher_core::auto_check::reset_for_test(auto);
+        assert!(session_installable(&unproven, app, linux, &release, &artcraft_launcher_core::auto_check::active()));
+        artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
+        assert!(!session_installable(&unproven, app, linux, &release, &artcraft_launcher_core::auto_check::active()), "the state is reset after");
+        // An installed Craft copy keeps its update where new installs are not offered (#204).
+        let photo = CraftApp::by_id("photocraft").unwrap();
+        let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };
+        let tarball = Release {
+            version: artcraft_launcher_core::version::parse("0.23.1"),
+            tag: "v0.23.1".to_string(),
+            assets: vec![Asset { name: "photocraft-0.23.1-freebsd-x86_64.tar.gz".into(), size: 1, url: "https://x/photo".into(), sha256: None }],
+            ..Release::default()
+        };
+        assert!(compatible_asset(photo, freebsd, &tarball).is_none(), "no new install on FreeBSD");
+        assert!(compatible_asset_for_installed(photo, freebsd, &tarball).is_some(), "an installed copy still updates");
     }
 
     #[test]
@@ -574,11 +1097,127 @@ mod tests {
         let designcraft = CraftApp::by_id("designcraft").unwrap();
         let untested = CraftApp::by_id("kopia").unwrap();
         let image = |name: &str| Release { assets: vec![Asset { name: name.into(), ..Default::default() }], ..Default::default() };
-        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_some());
+        // PhotoCraft's and DesignCraft's Linux AppImages go by receipts since #123: the reviewed releases.
+        let reviewed = |app: &CraftApp, tag: &str| artcraft_launcher_core::release::release_from_sums(app.repo, tag, &[]);
+        assert!(compatible_asset(photo, platform, &reviewed(photo, "v0.23.1")).is_some());
+        assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.AppImage")).is_none(), "no receipt, no AppImage");
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
         assert!(compatible_asset(photo, platform, &image("photocraft-0.23.1-linux-x86_64.deb")).is_none());
         assert!(compatible_asset(photo, Platform { arch: Arch::Arm64, ..platform }, &image("photocraft-0.23.1-linux-aarch64.AppImage")).is_none());
-        assert!(compatible_asset(designcraft, platform, &image("designcraft-0.21.1-linux-x86_64.AppImage")).is_some());
+        assert!(compatible_asset(designcraft, platform, &reviewed(designcraft, "v0.21.1")).is_some());
         assert!(compatible_asset(untested, platform, &image("kopia-0.23.1-linux-x86_64.AppImage")).is_none());
+        for (id, tag) in [("dust3d", "1.1.6"), ("invoke-community", "v1.8.5"), ("openwork-desktop", "v0.18.73"), ("rawtherapee", "5.13")] {
+            let app = CraftApp::by_id(id).unwrap();
+            assert!(verified_installs(Some(platform)).contains(id));
+            let mut release = artcraft_launcher_core::release::release_from_sums(app.repo, tag, &[]);
+            assert!(compatible_asset(app, platform, &release).is_some());
+            release.assets.iter_mut().find(|asset| asset.name.ends_with(".AppImage")).unwrap().sha256 = None;
+            assert!(compatible_asset(app, platform, &release).is_none());
+        }
+    }
+
+    #[test]
+    fn naps2_offers_only_the_reviewed_package_for_its_platform() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let mut release = artcraft_launcher_core::release::release_from_sums(NAPS2.repo, "v8.6.1", &[]);
+        assert_eq!(compatible_asset(&NAPS2, linux, &release).unwrap().name, "naps2-8.6.1-linux-x64.flatpak");
+        assert_eq!(compatible_asset(&NAPS2, mac, &release).unwrap().name, "naps2-8.6.1-mac-arm64.pkg");
+        assert!(compatible_asset(&NAPS2, Platform { arch: Arch::Arm64, ..linux }, &release).is_none());
+        release.assets.iter_mut().find(|asset| asset.name.ends_with(".flatpak")).unwrap().sha256 = None;
+        assert!(compatible_asset(&NAPS2, linux, &release).is_none());
+    }
+
+    /// #204: an official Craft app installed on Mac Intel keeps its update there (the cycled
+    /// universal image), while a fresh install is not offered.
+    #[test]
+    fn an_installed_official_app_keeps_its_update_on_mac_intel() {
+        let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let photo = CraftApp::by_id("photocraft").unwrap();
+        let release = artcraft_launcher_core::release::release_from_sums(photo.repo, "v0.23.1", &[]);
+        assert!(compatible_asset(photo, intel, &release).is_none(), "no new install on Mac Intel");
+        assert!(compatible_asset_for_installed(photo, intel, &release).is_some(), "an installed copy still updates");
+    }
+
+    #[test]
+    fn ruffle_install_offer_exposes_only_the_reviewed_apple_silicon_archive() {
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let intel = Platform { arch: Arch::X64, ..mac };
+        let app = CraftApp::by_id("ruffle").unwrap();
+        let release = artcraft_launcher_core::release::release_from_sums(app.repo, "v0.8.0", &[]);
+        let offer = compatible_asset(app, mac, &release).unwrap();
+        assert_eq!(offer.name, "ruffle-0.8.0-macos-universal.tar.gz");
+        assert_eq!(offer.size, 33_797_959);
+        assert!(verified_installs(Some(mac)).contains(app.id));
+        assert!(!verified_installs(Some(intel)).contains(app.id));
+        assert!(compatible_asset(app, intel, &release).is_none());
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
+    #[test]
+    fn native_state_takes_ai_requests_publishes_live_ai_inventory_and_requires_confirmation() -> Result<(), Box<dyn std::error::Error>> {
+        const PROFILE: &str = "SHIFT_TEST_AI_BRIDGE_PROFILE";
+        let Some(root) = std::env::var_os(PROFILE) else {
+            let profile = tempfile::tempdir()?;
+            let root = profile.path().canonicalize()?;
+            let home = root.join("home");
+            std::fs::create_dir(&home)?;
+            let mut child = std::process::Command::new(std::env::current_exe()?);
+            child.args(["--exact", "session::tests::native_state_takes_ai_requests_publishes_live_ai_inventory_and_requires_confirmation"]);
+            child.env(PROFILE, &root).env("HOME", &home).env("CFFIXED_USER_HOME", &home);
+            for (key, directory) in
+                [("XDG_CONFIG_HOME", "config"), ("XDG_DATA_HOME", "data"), ("XDG_CACHE_HOME", "cache"), ("XDG_STATE_HOME", "state")]
+            {
+                std::fs::create_dir(home.join(directory))?;
+                child.env(key, home.join(directory));
+            }
+            let output = child.output()?;
+            assert!(output.status.success(), "{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+            return Ok(());
+        };
+        use artcraft_launcher_core::ai_install::{AiTool, InstallScope};
+        let root = PathBuf::from(root);
+        let mut state = NativeState::new(root.clone(), true, true)?;
+        let initial = state.snapshot(None);
+        assert!(!initial.inventory.ai.is_empty(), "snapshot must publish real AI inventory entries");
+        let bridge = automation::directory()?;
+        let claude_path = root.join("home/.claude.json");
+
+        // 1. Queue ai-request.json -> snapshot takes it into pending_ai without writing any file.
+        let req1 = AiRequest {
+            id: "tauri-ai-1".into(),
+            operation: Operation::Install,
+            entry: "ai-modelcontextprotocol--servers".into(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode],
+            project: None,
+        };
+        automation::queue_ai_in(&bridge, &req1).map_err(|e| format!("{e:?}"))?;
+        let staged = state.snapshot(None);
+        assert_eq!(staged.pending_ai.as_ref(), Some(&req1));
+        assert_eq!(staged.inventory.results.get("tauri-ai-1").map(String::as_str), Some("awaiting approval"));
+        assert!(!claude_path.exists(), "staging must not write before approval");
+
+        // 2. Rejecting clears pending_ai and writes nothing.
+        assert!(state.begin_ai_decision("tauri-ai-1", false)?.is_none());
+        assert!(state.pending_ai.is_none());
+        assert_eq!(state.results.get("tauri-ai-1").map(String::as_str), Some("rejected"));
+        assert!(!claude_path.exists(), "rejection must not write");
+
+        // 3. Approving a second queued request executes via native ai_install and publishes installed status.
+        let req2 = AiRequest { id: "tauri-ai-2".into(), ..req1 };
+        automation::queue_ai_in(&bridge, &req2).map_err(|e| format!("{e:?}"))?;
+        let staged2 = state.snapshot(None);
+        assert_eq!(staged2.pending_ai.as_ref(), Some(&req2));
+        let (approved_req, roots) = state.begin_ai_decision("tauri-ai-2", true)?.ok_or("expected approved request")?;
+        let outcome = roots.execute_confirmed(&approved_req);
+        state.finish_ai_decision(&approved_req.id, &approved_req.entry, outcome)?;
+        assert!(claude_path.is_file(), "approved install must write .claude.json");
+
+        let published = state.snapshot(None);
+        assert!(published.inventory.results.get("tauri-ai-2").is_some_and(|s| s.starts_with("completed:")));
+        let entry = published.inventory.ai.iter().find(|e| e.id == "ai-modelcontextprotocol--servers").ok_or("missing entry")?;
+        assert_eq!(entry.tools.iter().find(|t| t.tool == AiTool::ClaudeCode).map(|t| t.state.as_str()), Some("installed"));
+        Ok(())
     }
 }

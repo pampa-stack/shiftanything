@@ -1,0 +1,62 @@
+### detect
+BEFORE none
+EXIT=0
+### install 1.5.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\rustdesk-1.5.1.json
+OFFICIAL https://github.com/rustdesk/rustdesk/releases/download/1.5.1/rustdesk-1.5.1-x86_64.msi bytes=26718208 sha256=71069183cbc6124273138684ab4032d2211e83efa035886f9c774fe1d3eba3f0
+AFTER version=1.5.1 source=Msi location=C:\Program Files\RustDesk\rustdesk.exe package={6F0E22B3-63FC-4F2F-9B91-F5DFC22A5B51}
+VERIFIED rustdesk-1.5.1-x86_64.msi 1.5.1 bytes=26718208 sha256=71069183cbc6124273138684ab4032d2211e83efa035886f9c774fe1d3eba3f0
+PASS install 5.9s: RustDesk installed: 1.5.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\rustdesk.txt
+### launch old
+BEFORE version=1.5.1 source=Msi location=C:\Program Files\RustDesk\rustdesk.exe package={6F0E22B3-63FC-4F2F-9B91-F5DFC22A5B51}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+RustDesk 1540                 1.5.1+68   
+RustDesk 6204 RustDesk        1.5.1+68   
+RustDesk 7416                 1.5.1+68   
+RustDesk 8000                 1.5.1+68   
+
+
+
+KILLED 4
+### update 1.5.3
+BEFORE version=1.5.1 source=Msi location=C:\Program Files\RustDesk\rustdesk.exe package={6F0E22B3-63FC-4F2F-9B91-F5DFC22A5B51}
+RELEASE_JSON C:/sq/w50/releases\rustdesk-1.5.3.json
+OFFICIAL https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.msi bytes=26734592 sha256=27f6bfb48a93d524860dd7f4a79e349be14b6dc71295746cf132a060ba4869c8
+AFTER version=1.5.3 source=Msi location=C:\Program Files\RustDesk\rustdesk.exe package={7B0E2EAF-882B-4C9A-BDED-2B671C95707F}
+VERIFIED rustdesk-1.5.3-x86_64.msi 1.5.3 bytes=26734592 sha256=27f6bfb48a93d524860dd7f4a79e349be14b6dc71295746cf132a060ba4869c8
+PASS update 7.6s: RustDesk updated to 1.5.3
+EXIT=0
+### launch new
+BEFORE version=1.5.3 source=Msi location=C:\Program Files\RustDesk\rustdesk.exe package={7B0E2EAF-882B-4C9A-BDED-2B671C95707F}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+RustDesk 2032                 1.5.3+71   
+RustDesk 2688 RustDesk        1.5.3+71   
+RustDesk 4592                 1.5.3+71   
+RustDesk 7180                 1.5.3+71   
+
+
+
+KILLED 4
+### uninstall
+BEFORE version=1.5.3 source=Msi location=C:\Program Files\RustDesk\rustdesk.exe package={7B0E2EAF-882B-4C9A-BDED-2B671C95707F}
+AFTER none
+PASS uninstall 3.0s: RustDesk was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\rustdesk.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

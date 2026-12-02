@@ -1,0 +1,531 @@
+{
+ "checked": {
+  "commit": "5f8ee3b04f383d0228771ad004ab339a22ccd1f7",
+  "content_sha256": "c33b3a59914d22d5221b764a03b0d0c457c39f733db0206294115609c1bd8aba"
+ },
+ "commit": "5f8ee3b04f383d0228771ad004ab339a22ccd1f7",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a graphical window for Neovim: it uses the same Neovim, with a few graphical improvements where possible and the same behaviour as the terminal.",
+    "it": "È una finestra grafica per Neovim: usa lo stesso Neovim, con qualche miglioramento grafico dove possibile e lo stesso comportamento del terminale."
+   },
+   "cites": [
+    {
+     "blob": "de7c5a14afcefb25e1c72164779e9113f4f7b9a1",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "This is a simple graphical user interface for"
+    },
+    {
+     "blob": "de7c5a14afcefb25e1c72164779e9113f4f7b9a1",
+     "lines": "8",
+     "path": "README.md",
+     "quote": "Where possible there are some graphical"
+    }
+   ],
+   "question": {
+    "en": "What is Neovide for?",
+    "it": "A cosa serve Neovide?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Usually in a config.toml file in the user's configuration folder. If the NEOVIDE_CONFIG variable points to an existing file, Neovide uses that file.",
+    "it": "Di solito in un file config.toml nella cartella di configurazione dell'utente. Se la variabile NEOVIDE_CONFIG punta a un file esistente, Neovide usa quel file."
+   },
+   "cites": [
+    {
+     "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+     "lines": "28",
+     "path": "src/settings/config.rs",
+     "quote": "const CONFIG_FILE: &str = \"config.toml\";"
+    },
+    {
+     "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+     "lines": "44",
+     "path": "src/settings/config.rs",
+     "quote": "env::var(\"NEOVIDE_CONFIG\")"
+    }
+   ],
+   "question": {
+    "en": "Where are my settings saved?",
+    "it": "Dove sono salvate le mie impostazioni?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need Neovim 0.12 or a later version installed on your computer.",
+    "it": "Serve Neovim 0.12 o una versione successiva installata sul computer."
+   },
+   "cites": [
+    {
+     "blob": "de7c5a14afcefb25e1c72164779e9113f4f7b9a1",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Neovide requires Neovim **0.12+**"
+    },
+    {
+     "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+     "lines": "82",
+     "path": "src/bridge/mod.rs",
+     "quote": "const NEOVIM_REQUIRED_VERSION: (u64, u64, u64) = (0, 12, 0);"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "neovide",
+ "model": "claude-haiku-5-5",
+ "release": "0.17.5",
+ "repo": "https://github.com/neovide/neovide",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "114",
+       "path": "src/bridge/mod.rs",
+       "quote": "Tokio runtime for neovim RPC loops and sessions for each route."
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "117",
+       "path": "src/bridge/mod.rs",
+       "quote": "pub struct NeovimRuntime {"
+      }
+     ],
+     "text": {
+      "en": "`NeovimRuntime` owns the Tokio runtime used for the Neovim RPC loops and creates a session for each route.",
+      "it": "`NeovimRuntime` possiede il runtime Tokio usato per i cicli RPC di Neovim e crea una sessione per ogni route."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "503",
+       "path": "src/bridge/mod.rs",
+       "quote": "Attach a replacement session to an existing route handler."
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "504",
+       "path": "src/bridge/mod.rs",
+       "quote": "wrapper calls this after the old session reports exit."
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "511",
+       "path": "src/bridge/mod.rs",
+       "quote": "pub fn replace_session("
+      }
+     ],
+     "text": {
+      "en": "`replace_session` attaches a new session to an existing route handler once the previous session has exited.",
+      "it": "`replace_session` collega una nuova sessione a un handler di route già esistente, quando la sessione precedente è terminata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "373",
+       "path": "src/bridge/mod.rs",
+       "quote": "session.io_handle.await.ok();"
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "376",
+       "path": "src/bridge/mod.rs",
+       "quote": "proxy.send_event(EventPayload::for_route(UserEvent::NeovimExited, route_id)).ok();"
+      }
+     ],
+     "text": {
+      "en": "run waits for the Neovim I/O stream to finish and then sends `NeovimExited` to the window.",
+      "it": "run aspetta la fine del flusso di I/O di Neovim e poi invia `NeovimExited` alla finestra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "02a03f0bbb1605a51e92ab324da3c2c9eef2b645",
+       "lines": "170",
+       "path": "src/renderer/mod.rs",
+       "quote": "pub enum DrawCommand {"
+      },
+      {
+       "blob": "02a03f0bbb1605a51e92ab324da3c2c9eef2b645",
+       "lines": "171",
+       "path": "src/renderer/mod.rs",
+       "quote": "UpdateCursor(Cursor),"
+      }
+     ],
+     "text": {
+      "en": "`DrawCommand` is the enum that lists the drawing commands sent to the renderer, for example `UpdateCursor`.",
+      "it": "`DrawCommand` è l'enum che elenca i comandi di disegno inviati al renderer, per esempio `UpdateCursor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "167",
+       "path": "src/settings/config.rs",
+       "quote": "pub fn watch_config_file(init_config: Config, event_loop_proxy: EventLoopProxy<EventPayload>) {"
+      },
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "168",
+       "path": "src/settings/config.rs",
+       "quote": "std::thread::spawn(move || watcher_thread(init_config, event_loop_proxy));"
+      },
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "319",
+       "path": "src/settings/config.rs",
+       "quote": "watching the directory rather than the config file itself"
+      }
+     ],
+     "text": {
+      "en": "`watch_config_file` starts a background thread that watches the configuration folder, not only the file itself.",
+      "it": "`watch_config_file` avvia un thread in background che controlla la cartella del file di configurazione, non solo il file."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "215",
+       "path": "src/main.rs",
+       "quote": "The bridge is responsible for the connection to the neovim process itself."
+      }
+     ],
+     "text": {
+      "en": "The part called bridge handles the connection with the Neovim program: it starts it and talks to it.",
+      "it": "La parte chiamata bridge gestisce il collegamento con il programma Neovim: lo avvia e gli parla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "240",
+       "path": "src/main.rs",
+       "quote": "The renderer is responsible for drawing the editor's output to the screen. It uses skia"
+      }
+     ],
+     "text": {
+      "en": "The renderer draws the editor result on screen, using a dedicated graphics library.",
+      "it": "Il renderer disegna sullo schermo il risultato dell'editor, usando una libreria grafica dedicata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "245",
+       "path": "src/main.rs",
+       "quote": "The window is responsible for rendering and gathering input events from the user."
+      }
+     ],
+     "text": {
+      "en": "The window part shows the drawing and collects the user's input events.",
+      "it": "La parte finestra mostra il disegno e raccoglie gli eventi di input dell'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "258",
+       "path": "src/main.rs",
+       "quote": "The settings system is live updated from global variables in neovim with the prefix"
+      },
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "259",
+       "path": "src/main.rs",
+       "quote": "\"neovide\". They allow us to configure and manage"
+      }
+     ],
+     "text": {
+      "en": "Settings are changed from inside Neovim, through global variables that start with the neovide prefix.",
+      "it": "Le impostazioni si cambiano dall'interno di Neovim, con variabili globali che iniziano con il prefisso neovide."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a8fc6be5eb9f68e171cac2db02de622d7416ca67",
+       "lines": "36",
+       "path": "website/theme/custom.css",
+       "quote": "border-radius: 20px;"
+      }
+     ],
+     "text": {
+      "en": "The button-hover class on the site has corners rounded by 20 pixels.",
+      "it": "La classe button-hover del sito ha angoli arrotondati di 20 pixel."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "393",
+       "path": "src/bridge/mod.rs",
+       "quote": "mundy::ColorScheme::Dark => Some(\"dark\"),"
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "394",
+       "path": "src/bridge/mod.rs",
+       "quote": "mundy::ColorScheme::Light => Some(\"light\"),"
+      }
+     ],
+     "text": {
+      "en": "background_from_preferences maps the system colour preference to dark or light.",
+      "it": "background_from_preferences converte la preferenza di colore del sistema in dark o light."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a8fc6be5eb9f68e171cac2db02de622d7416ca67",
+       "lines": "56",
+       "path": "website/theme/custom.css",
+       "quote": ".button-hover.color {"
+      },
+      {
+       "blob": "a8fc6be5eb9f68e171cac2db02de622d7416ca67",
+       "lines": "57",
+       "path": "website/theme/custom.css",
+       "quote": "background-image: linear-gradient(to right, #fc6076, #ff9a44, #ef9d43, #e75516);"
+      }
+     ],
+     "text": {
+      "en": "The documentation site has a class with a warm colour gradient, from pink through orange to red.",
+      "it": "Il sito della documentazione ha una classe con una sfumatura di colori caldi, dal rosa all'arancio fino al rosso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "02a03f0bbb1605a51e92ab324da3c2c9eef2b645",
+       "lines": "672",
+       "path": "src/renderer/mod.rs",
+       "quote": "DrawCommand::DefaultStyleChanged(new_style) => {"
+      },
+      {
+       "blob": "02a03f0bbb1605a51e92ab324da3c2c9eef2b645",
+       "lines": "673",
+       "path": "src/renderer/mod.rs",
+       "quote": "self.grid_renderer.default_style = Arc::new(new_style);"
+      }
+     ],
+     "text": {
+      "en": "The base style, meaning the background and text colours, is updated when Neovim sends it.",
+      "it": "Lo stile di base, cioè i colori di sfondo e testo, viene aggiornato quando Neovim lo comunica."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "179",
+       "path": "src/main.rs",
+       "quote": "cmd_line::handle_command_line_arguments(args().collect(), settings)?;"
+      },
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "183",
+       "path": "src/main.rs",
+       "quote": "if let Some(status) = cmd_line::maybe_passthrough_to_neovim(&cmdline_settings)? {"
+      },
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "184",
+       "path": "src/main.rs",
+       "quote": "std::process::exit(cmd_line::exit_status_code(status));"
+      }
+     ],
+     "text": {
+      "en": "preflight reads the command line arguments and, in some cases, exits with the status returned by Neovim.",
+      "it": "preflight legge gli argomenti della riga di comando e, in alcuni casi, esce con lo stato restituito da Neovim."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "309",
+       "path": "src/main.rs",
+       "quote": "fn maybe_handoff(settings: &Settings) -> HandoffOutcome {"
+      },
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "333",
+       "path": "src/main.rs",
+       "quote": "ipc::handoff::HandoffResult::Accepted => HandoffOutcome::Exit,"
+      },
+      {
+       "blob": "23a4bf03fd8ea98f6d6ac38d1319232b310dda8d",
+       "lines": "191",
+       "path": "src/main.rs",
+       "quote": "HandoffOutcome::Exit => std::process::exit(0),"
+      }
+     ],
+     "text": {
+      "en": "On macOS, `maybe_handoff` can hand the request to an instance that is already open and then close the current process.",
+      "it": "Su macOS, `maybe_handoff` può consegnare la richiesta a un'istanza già aperta e poi chiudere il processo corrente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "221",
+       "path": "src/bridge/mod.rs",
+       "quote": "async fn create_neovim_session("
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "293",
+       "path": "src/bridge/mod.rs",
+       "quote": "settings.read_initial_values(&session.neovim).await?;"
+      }
+     ],
+     "text": {
+      "en": "`create_neovim_session` creates the Neovim session, then calls `read_initial_values` to read the settings values from the Neovim process.",
+      "it": "`create_neovim_session` crea la sessione Neovim, poi chiama `read_initial_values` per leggere i valori delle impostazioni dal processo Neovim."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "82",
+       "path": "src/bridge/mod.rs",
+       "quote": "const NEOVIM_REQUIRED_VERSION: (u64, u64, u64) = (0, 12, 0);"
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "264",
+       "path": "src/bridge/mod.rs",
+       "quote": "if !api_information.version.has_version(major, minor, patch, Some(0)) {"
+      },
+      {
+       "blob": "3105b20f853b92180cd48b8123fe2f4961e15cdc",
+       "lines": "267",
+       "path": "src/bridge/mod.rs",
+       "quote": "Neovide requires nvim version {major}.{minor}.{patch} or higher"
+      }
+     ],
+     "text": {
+      "en": "create_neovim_session checks that Neovim is at least the required version and fails with an error if it is older.",
+      "it": "create_neovim_session controlla che Neovim abbia almeno la versione richiesta e fallisce con un errore se è più vecchio."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "de7c5a14afcefb25e1c72164779e9113f4f7b9a1",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "This is a simple graphical user interface for"
+      },
+      {
+       "blob": "de7c5a14afcefb25e1c72164779e9113f4f7b9a1",
+       "lines": "8",
+       "path": "README.md",
+       "quote": "Where possible there are some graphical"
+      },
+      {
+       "blob": "de7c5a14afcefb25e1c72164779e9113f4f7b9a1",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "functionally it should act like the terminal UI."
+      }
+     ],
+     "text": {
+      "en": "Neovide is a graphical interface for Neovim: where possible it adds some visual improvements, but in use it behaves like Neovim in a terminal.",
+      "it": "Neovide è un'interfaccia grafica per Neovim: dove possibile aggiunge qualche miglioramento visivo, ma nell'uso si comporta come Neovim nel terminale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "343",
+       "path": "src/settings/config.rs",
+       "quote": "if !events_relevant_to_config(&events, &config_path) {"
+      },
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "357",
+       "path": "src/settings/config.rs",
+       "quote": "// notify if font changed"
+      },
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "358",
+       "path": "src/settings/config.rs",
+       "quote": "if config.font != previous_config.font {"
+      }
+     ],
+     "text": {
+      "en": "When you change the configuration file, Neovide notices it and sends the changes to the window. For example, if you change the font, the window updates it.",
+      "it": "Quando cambi il file di configurazione, Neovide se ne accorge e manda alla finestra le modifiche. Per esempio, se cambi il tipo di carattere, la finestra lo aggiorna."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "293",
+       "path": "src/settings/config.rs",
+       "quote": "Error while trying to open config file"
+      },
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "161",
+       "path": "src/settings/config.rs",
+       "quote": "Err(Some(err)) => eprintln!(\"{err}\"),"
+      },
+      {
+       "blob": "87dc14aa578140de874075cd145aa8bff7bb7355",
+       "lines": "164",
+       "path": "src/settings/config.rs",
+       "quote": "config.unwrap_or_default()"
+      }
+     ],
+     "text": {
+      "en": "If the configuration file cannot be read, Neovide shows an error message and uses the default settings.",
+      "it": "Se il file di configurazione non si riesce a leggere, Neovide mostra un messaggio di errore e usa le impostazioni predefinite."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "0.17.5"
+}

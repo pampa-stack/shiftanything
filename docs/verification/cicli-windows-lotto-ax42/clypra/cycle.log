@@ -1,0 +1,87 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.7.3
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\clypra-v1.7.3.json
+OFFICIAL https://github.com/AIEraDev/Clypra/releases/download/v1.7.3/Clypra_1.7.3_x64_en-US.msi bytes=95244288 sha256=44ab37a1e4d7a2766e8afff14dccaf1da9c8e3847c620926e5bd38e2b83a3e28
+PINNED v1.7.3 from GitHub
+AFTER version=1.7.3 source=Msi location=C:\Program Files\Clypra\clypra.exe package={76975F4B-DFA8-4EF6-83C8-0D046ADEABBD}
+VERIFIED Clypra_1.7.3_x64_en-US.msi v1.7.3 bytes=95244288 sha256=44ab37a1e4d7a2766e8afff14dccaf1da9c8e3847c620926e5bd38e2b83a3e28
+PASS install 16.8s: Clypra installed: 1.7.3
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\clypra.txt
+### launch
+BEFORE version=1.7.3 source=Msi location=C:\Program Files\Clypra\clypra.exe package={76975F4B-DFA8-4EF6-83C8-0D046ADEABBD}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name     Id MainWindowTitle FileVersion Path                              
+----     -- --------------- ----------- ----                              
+clypra 6236                 1.7.3       C:\Program Files\Clypra\clypra.exe
+
+
+
+### window
+WINDOW 7 41 1293 793 
+### close
+
+Name     Id MainWindowTitle FileVersion Path                              
+----     -- --------------- ----------- ----                              
+clypra 6236                 1.7.3       C:\Program Files\Clypra\clypra.exe
+
+
+
+CLOSED 1
+### update v1.7.4
+BEFORE version=1.7.3 source=Msi location=C:\Program Files\Clypra\clypra.exe package={76975F4B-DFA8-4EF6-83C8-0D046ADEABBD}
+RELEASE_JSON C:\sq\wax\releases\clypra-v1.7.4.json
+OFFICIAL https://github.com/AIEraDev/Clypra/releases/download/v1.7.4/Clypra_1.7.4_x64_en-US.msi bytes=95567872 sha256=0beec67e236d42dd92a961c8381df7a6b5c2ad1083553ba4d5db80756a9633c7
+AFTER version=1.7.4 source=Msi location=C:\Program Files\Clypra\clypra.exe package={9313EBA2-710D-4F3B-8C6A-FABC5F370C3C}
+VERIFIED Clypra_1.7.4_x64_en-US.msi v1.7.4 bytes=95567872 sha256=0beec67e236d42dd92a961c8381df7a6b5c2ad1083553ba4d5db80756a9633c7
+PASS update 7.9s: Clypra updated to 1.7.4
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Clypra\clypra.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=1.7.4 source=Msi location=C:\Program Files\Clypra\clypra.exe package={9313EBA2-710D-4F3B-8C6A-FABC5F370C3C}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+clypra 14664                 1.7.4       C:\Program Files\Clypra\clypra.exe
+
+
+
+### window
+WINDOW 7 41 1293 793 
+### close
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+clypra 14664                 1.7.4       C:\Program Files\Clypra\clypra.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=1.7.4 source=Msi location=C:\Program Files\Clypra\clypra.exe package={9313EBA2-710D-4F3B-8C6A-FABC5F370C3C}
+AFTER none
+PASS uninstall 2.5s: Clypra was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\clypra.txt
+EXE_PRESENT C:\Program Files\Clypra\clypra.exe = False
+UNINSTALL_ENTRIES_LEFT=0

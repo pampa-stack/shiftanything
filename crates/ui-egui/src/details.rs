@@ -392,6 +392,10 @@ impl LauncherUi {
                         self.version_lock(ui, app.id);
                     });
                 }
+                // Why the launcher leaves an installed system package alone (#161).
+                if let Some((_, why)) = crate::card_parts::left_alone_note(entry) {
+                    ui.add(egui::Label::new(RichText::new(why).size(12.5).color(t.muted)).wrap());
+                }
             });
             if wide {
                 // The main button and its menu, at the right, level with the name.

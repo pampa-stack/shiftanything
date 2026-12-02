@@ -68,6 +68,8 @@
 	Check for updates	Aggiornamenti
 
 	Desktop app	App desktop
+	Browser app	App nel browser
+	Open in browser	Apri nel browser
 
 	Last update	Ultimo aggiornamento
 
@@ -92,6 +94,12 @@
 	API control	Controllo API
 
 	Control unverified	Controllo non verificato
+
+	No API, CLI or MCP found	Nessuna API, CLI o MCP trovata
+
+	Community MCP	MCP della community
+
+	License not stated	licenza non indicata
 
 	License	Licenza
 	AI agents	Agenti AI
@@ -189,7 +197,8 @@
 	Comparison data unavailable	Dati di confronto non disponibili
 	Complete requirements first, then documented coverage and name.	Prima i requisiti completi, poi copertura documentata e nome.
 	Confirmed	Confermata
-	Coverage counts confirmed features only. Partial and unverified remain separate.	La copertura conta solo le funzioni confermate. Parziali e non verificate restano separate.
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	La copertura conta le funzioni confermate su quelle con uno stato documentato. Le funzioni non trovate compaiono come «Da verificare» e non la abbassano.
+	To verify: {n}	Da verificare: {n}
 	Documented coverage	Copertura documentata
 	Evidence checked	Fonti controllate
 	Features to compare	Funzioni da confrontare
@@ -211,6 +220,7 @@
 	Reuse a documented feature	Riusa una funzione documentata
 
 	Open-source alternatives	Alternative open source
+	No alternatives have documented full support for any selected feature.	Nessuna alternativa con supporto completo documentato per almeno una delle funzioni selezionate.
 	Sources / details	Fonti / scheda
 	Workflow Kits	Kit di lavoro
 	Workflow kit data unavailable	Dati dei kit non disponibili
@@ -231,6 +241,9 @@
 	App state changed. Review your selection again.	Lo stato delle app è cambiato. Rivedi la selezione.
 	Install selected apps	Installa app selezionate
 	Compare in SH*FTER	Confronta in SH*FTER
+	Confirmed open source alternatives	Alternative libere confermate
+	Confirmed alternatives	Alternative confermate
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	Una riga per ogni software a pagamento dello SH*FTER. Conta le app del catalogo con almeno una funzione confermata da una fonte: non misura popolarità né qualità.
 	Installed	Installata
 	Backup and recovery	Backup e ripristino
 	Accounting and invoicing	Contabilità e fatture
@@ -250,3 +263,31 @@
 	Favorites	Preferiti
 	Add to favorites	Aggiungi ai preferiti
 	Remove from favorites	Rimuovi dai preferiti
+
+	Checked {ago}	Controllato {ago}
+	Checked {ago} · using {sources}	Controllato {ago} · tramite {sources}
+	{a} and {b}	{a} e {b}
+	Next GitHub check at {time}	Prossimo controllo GitHub alle {time}
+	Next check at {time}	Prossimo controllo alle {time}
+	just now	adesso
+	yesterday	ieri
+	{month} {day}, {year}	{day} {month} {year}
+month	Jan	gen
+month	Feb	feb
+month	Mar	mar
+month	Apr	apr
+month	May	mag
+month	Jun	giu
+month	Jul	lug
+month	Aug	ago
+month	Sep	set
+month	Oct	ott
+month	Nov	nov
+month	Dec	dic
+
+@plural	{n} min ago|{n} min ago	{n} min fa|{n} min fa
+@plural	{n} h ago|{n} h ago	{n} h fa|{n} h fa
+@plural	{n} day ago|{n} days ago	{n} giorno fa|{n} giorni fa
+
+	Cancelled: Windows didn't get permission. Nothing was changed.	Annullata: Windows non ha avuto il permesso. Nulla è cambiato.
+	{latest} has no verified package for this system yet.	La {latest} non ha ancora un pacchetto verificato per questo sistema.

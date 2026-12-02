@@ -1,0 +1,62 @@
+### detect
+BEFORE none
+EXIT=0
+### install v4.3.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\bruno-v4.3.0.json
+OFFICIAL https://github.com/usebruno/bruno/releases/download/v4.3.0/bruno_4.3.0_x64_win.msi bytes=135000064 sha256=551768b18db4232133511d2422c4a407c40f7867dac001368ed8eafb2cee1efa
+AFTER version=4.3.0 source=Msi location=C:\Program Files\Bruno\bruno.exe package={AC8E5932-36F3-434C-96AD-A02F868DC613}
+VERIFIED bruno_4.3.0_x64_win.msi v4.3.0 bytes=135000064 sha256=551768b18db4232133511d2422c4a407c40f7867dac001368ed8eafb2cee1efa
+PASS install 8.5s: Bruno installed: 4.3.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\bruno.txt
+### launch old
+BEFORE version=4.3.0 source=Msi location=C:\Program Files\Bruno\bruno.exe package={AC8E5932-36F3-434C-96AD-A02F868DC613}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill old
+
+Name    Id MainWindowTitle FileVersion
+----    -- --------------- -----------
+Bruno 3600                 4.3.0      
+Bruno 5948                 4.3.0      
+Bruno 6288 Bruno           4.3.0      
+Bruno 8352                 4.3.0      
+
+
+
+KILLED 4
+### update v4.4.0
+BEFORE version=4.3.0 source=Msi location=C:\Program Files\Bruno\bruno.exe package={AC8E5932-36F3-434C-96AD-A02F868DC613}
+RELEASE_JSON C:/sq/w50/releases\bruno-v4.4.0.json
+OFFICIAL https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.msi bytes=157818880 sha256=c3c8e78d42913d811dbcba3c697d1b0d7df112157c1bd7be257819906fb70848
+AFTER version=4.4.0 source=Msi location=C:\Program Files\Bruno\bruno.exe package={6FE80AC2-27CF-4243-9160-92FEF30DE0E2}
+VERIFIED bruno_4.4.0_x64_win.msi v4.4.0 bytes=157818880 sha256=c3c8e78d42913d811dbcba3c697d1b0d7df112157c1bd7be257819906fb70848
+PASS update 10.5s: Bruno updated to 4.4.0
+EXIT=0
+### launch new
+BEFORE version=4.4.0 source=Msi location=C:\Program Files\Bruno\bruno.exe package={6FE80AC2-27CF-4243-9160-92FEF30DE0E2}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name    Id MainWindowTitle FileVersion
+----    -- --------------- -----------
+Bruno 2380 Bruno           4.4.0      
+Bruno 4108                 4.4.0      
+Bruno 5276                 4.4.0      
+Bruno 7652                 4.4.0      
+
+
+
+KILLED 4
+### uninstall
+BEFORE version=4.4.0 source=Msi location=C:\Program Files\Bruno\bruno.exe package={6FE80AC2-27CF-4243-9160-92FEF30DE0E2}
+AFTER none
+PASS uninstall 2.1s: Bruno was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\bruno.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

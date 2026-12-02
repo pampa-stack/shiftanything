@@ -1,0 +1,14 @@
+CURL_EXIT=0
+FILE LinuxCommandLibrary-4.9.2-windows.msi bytes=66424512 sha256=c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf
+PROP UpgradeCode={B028691D-4284-309B-86AA-E839378457E6}
+PROP ALLUSERS=1
+PROP Manufacturer=Unknown
+PROP ProductCode={BE6942EE-9240-31F7-B887-618633FE9BEF}
+PROP ProductName=LinuxCommandLibrary
+PROP ProductVersion=4.9.2
+MSIEXEC_INSTALL_EXIT=0
+REG {BE6942EE-9240-31F7-B887-618633FE9BEF} | DisplayName=LinuxCommandLibrary | Publisher=Unknown | DisplayVersion=4.9.2 | InstallLocation=C:\Program Files\LinuxCommandLibrary\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\LinuxCommandLibrary
+EXE LinuxCommandLibrary.exe FileVersion=4.9.2 Signed=NotSigned
+MSIEXEC_REMOVE {BE6942EE-9240-31F7-B887-618633FE9BEF} EXIT=0
+LEFT 0 uninstall records

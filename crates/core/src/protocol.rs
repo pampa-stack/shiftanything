@@ -222,6 +222,12 @@ pub const CANCELLED: &str = "cancelled";
 /// The `JobFinished` error of an install whose system prompt (password, Windows Installer) the
 /// user dismissed after the download finished (not a failure).
 pub const INSTALL_CANCELLED: &str = "install cancelled";
+/// The `JobFinished` error of a Windows install, update or removal that Windows didn't get
+/// permission for: its permission prompt (UAC) was declined, or Windows Installer, asking for
+/// that permission itself, ended as cancelled (1602) or, for a removal, without the administrator
+/// it needs (1603 with error 1730). Nothing was changed. A cancellation the person has to be told
+/// about, not a success.
+pub const PERMISSION_DECLINED: &str = "permission declined";
 
 /// Whether a `JobFinished` error means the job paused rather than failed: the download is kept
 /// and Resume sends the request that started the job again ([`Command::InstallChosen`] included,
@@ -240,6 +246,30 @@ pub enum Origin {
     GitHub,
     /// The LibreOffice release directory.
     TheDocumentFoundation,
+    /// Zotero's official macOS release channel.
+    Zotero,
+    /// Blender Foundation's release archive.
+    Blender,
+    /// GIMP's official stable version index.
+    Gimp,
+    /// Krita's official downloads page.
+    Krita,
+    /// VideoLAN's stable macOS release directory.
+    VideoLan,
+    /// Inkscape’s stable macOS download channel.
+    Inkscape,
+    /// KDE’s official Kdenlive stable release feed.
+    Kdenlive,
+    /// iTerm2’s official modern stable appcast.
+    ITerm2,
+    /// Itsycal’s official, OS-specific stable appcast.
+    Itsycal,
+    /// Signal Desktop’s stable macOS feed.
+    Signal,
+    /// Mozilla’s official stable Firefox release index.
+    Mozilla,
+    /// Element's official stable macOS package index.
+    Element,
 }
 
 impl Origin {
@@ -248,6 +278,18 @@ impl Origin {
             Self::ArtCraftApi => "ArtCraft API",
             Self::GitHub => "GitHub",
             Self::TheDocumentFoundation => "The Document Foundation",
+            Self::Zotero => "Zotero",
+            Self::Blender => "Blender Foundation",
+            Self::Gimp => "GIMP",
+            Self::Krita => "Krita",
+            Self::VideoLan => "VideoLAN",
+            Self::Inkscape => "Inkscape",
+            Self::Kdenlive => "KDE",
+            Self::ITerm2 => "iTerm2",
+            Self::Itsycal => "Mowglii",
+            Self::Signal => "Signal",
+            Self::Mozilla => "Mozilla",
+            Self::Element => "Element",
         }
     }
 }
@@ -264,6 +306,30 @@ pub enum Source {
     GitHubPages,
     /// The LibreOffice release directory.
     TheDocumentFoundation,
+    /// Zotero's official macOS release channel.
+    Zotero,
+    /// Blender Foundation's release archive.
+    Blender,
+    /// GIMP's official stable version index.
+    Gimp,
+    /// Krita's official downloads page.
+    Krita,
+    /// VideoLAN's stable macOS release directory.
+    VideoLan,
+    /// Inkscape’s stable macOS download channel.
+    Inkscape,
+    /// KDE’s official Kdenlive stable release feed.
+    Kdenlive,
+    /// iTerm2’s official modern stable appcast.
+    ITerm2,
+    /// Itsycal’s official, OS-specific stable appcast.
+    Itsycal,
+    /// Signal Desktop’s stable macOS feed.
+    Signal,
+    /// Mozilla’s official stable Firefox release index.
+    Mozilla,
+    /// Element's official stable macOS package index.
+    Element,
     /// Saved answers from an earlier check.
     Cache,
 }
@@ -275,6 +341,18 @@ impl Source {
             Self::GitHubApi => "GitHub",
             Self::GitHubPages => "GitHub (release pages)",
             Self::TheDocumentFoundation => "The Document Foundation",
+            Self::Zotero => "Zotero",
+            Self::Blender => "Blender Foundation",
+            Self::Gimp => "GIMP",
+            Self::Krita => "Krita",
+            Self::VideoLan => "VideoLAN",
+            Self::Inkscape => "Inkscape",
+            Self::Kdenlive => "KDE",
+            Self::ITerm2 => "iTerm2",
+            Self::Itsycal => "Mowglii",
+            Self::Signal => "Signal",
+            Self::Mozilla => "Mozilla",
+            Self::Element => "Element",
             Self::Cache => "saved results",
         }
     }

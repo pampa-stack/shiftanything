@@ -1,0 +1,19 @@
+CURL_EXIT=0
+FILE Oink-0.3.7-windows-x64.msi bytes=36025664 sha256=8eb52960d4ff412b22ba466e71f32b60a22a54811b837ff709fdf3318a58fbd6
+PROP ALLUSERS=1
+PROP Manufacturer=Oink contributors
+PROP ProductCode={8DCCA1F5-A7D1-5DE0-958A-6B0AA237AFA4}
+PROP ProductName=Oink
+PROP ProductVersion=0.4.44861
+PROP UpgradeCode={4D39E4BE-6792-4CD6-B344-A5E95A270EA6}
+MSIEXEC_INSTALL_EXIT=0
+REG {8DCCA1F5-A7D1-5DE0-958A-6B0AA237AFA4} | DisplayName=Oink | Publisher=Oink contributors | DisplayVersion=0.3.7 | InstallLocation=C:\Program Files\Oink\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Oink
+EXE oink-agent.exe FileVersion= Signed=NotSigned
+EXE oink-crash-collector.exe FileVersion= Signed=NotSigned
+EXE oink-service.exe FileVersion= Signed=NotSigned
+EXE oink-update-worker.exe FileVersion= Signed=NotSigned
+EXE oink.exe FileVersion=0.3.7 Signed=NotSigned
+LNK Oink.lnk -> C:\Program Files\Oink\oink.exe
+MSIEXEC_REMOVE {8DCCA1F5-A7D1-5DE0-958A-6B0AA237AFA4} EXIT=0
+LEFT 0 uninstall records

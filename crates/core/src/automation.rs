@@ -27,7 +27,7 @@ impl Request {
         }
         let mut ids = std::collections::HashSet::new();
         for id in &self.apps {
-            let entry = crate::curated::apps().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
+            let entry = crate::curated::bundled().iter().find(|a| &a.id == id).ok_or("unknown curated app")?;
             let has_recipe = crate::CraftApp::by_id(id)
                 .is_some_and(|native| entry.repo.trim_end_matches('/') == format!("https://github.com/{}", native.repo))
                 || crate::flathub::approved_catalog_identity(entry);
@@ -38,6 +38,17 @@ impl Request {
         Ok(())
     }
 }
+impl InventoryEntry {
+    /// Says that the installed system package is one the launcher leaves alone (#161) and that it can't be
+    /// removed through the launcher. Every inventory built from detected copies calls this.
+    pub fn note_left_alone(&mut self, installed: Option<&crate::Installed>) {
+        if let Some(why) = installed.and_then(|copy| copy.left_alone.as_ref()) {
+            self.left_alone = Some(why.code().to_string());
+            self.can_remove = Some(false);
+        }
+    }
+}
+
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 pub struct InventoryEntry {
     pub id: String,
@@ -52,6 +63,14 @@ pub struct InventoryEntry {
     pub can_remove: Option<bool>,
     pub installed_version: Option<String>,
     pub latest_version: Option<String>,
+    /// The newer release `latest_version` stands in for, when that one has no package the
+    /// launcher takes on this system (#105).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub newer_without_package: Option<String>,
+    /// Why the launcher leaves the installed system package alone (#161): `system_sources` (a software
+    /// source offers that version) or `origin_unknown`. Such a copy is never updated, replaced or removed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub left_alone: Option<String>,
     pub job: Option<String>,
 }
 impl Request {
@@ -77,11 +96,43 @@ impl Request {
     }
 }
 
+/// The outcome of the launcher's own last check for a newer version. Codes only: no text from the network, no addresses.
+#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+pub struct UpdateCheck {
+    /// `up_to_date` (the check worked, nothing new), `available` (it worked, a newer version exists) or `failed`.
+    pub outcome: String,
+    /// Only for `failed`: `network`, `server`, `release` or `other`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    /// Unix seconds when the check finished.
+    pub at: i64,
+}
+
+/// What an agent may know about the launcher's own update, the same state the window shows.
+#[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+pub struct LauncherUpdate {
+    pub current: String,
+    pub status: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub available_version: Option<String>,
+    /// Absent until the first check ends (and for builds that do not check at all).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_check: Option<UpdateCheck>,
+}
+
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 pub struct Snapshot {
     pub updated_at: i64,
     pub apps: Vec<InventoryEntry>,
     pub results: std::collections::BTreeMap<String, String>,
+    /// Older files and the egui launcher have none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub launcher_update: Option<LauncherUpdate>,
+    /// AI catalog entries' live status and recorded installs (#223). Absent when empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ai: Vec<crate::ai_install::AiInventoryEntry>,
 }
 
 #[cfg(test)]
@@ -119,6 +170,36 @@ mod tests {
             assert!(remove.validate_state(&snapshot).is_ok());
         }
     }
+    /// #161: an agent can open a system package the launcher leaves alone, but not install over it,
+    /// update or remove it; the inventory built from the detected copy says why.
+    #[test]
+    fn a_system_package_left_alone_can_be_opened_but_not_updated_or_removed() {
+        let copy = crate::Installed {
+            version: crate::version::parse("2.0.1"),
+            source: crate::InstallSource::Deb,
+            location: "/usr/bin/handy".into(),
+            package: Some("handy".into()),
+            externally_managed: true,
+            origin: None,
+            installation: None,
+            left_alone: Some(crate::LeftAlone::FromSources { origin: "noble/universe · archive.ubuntu.com".into() }),
+        };
+        let mut entry =
+            InventoryEntry { id: "handy".into(), detected: true, installed: true, compatible: true, installable: false, ..Default::default() };
+        entry.note_left_alone(Some(&copy));
+        assert_eq!(entry.left_alone.as_deref(), Some("system_sources"));
+        let snapshot = Snapshot { apps: vec![entry.clone()], ..Default::default() };
+        assert!(request(Operation::Open).validate_state(&snapshot).is_ok());
+        for operation in [Operation::Install, Operation::Update, Operation::UpdateAll, Operation::Remove] {
+            let label = format!("{operation:?}");
+            assert!(request(operation).validate_state(&snapshot).is_err(), "{label}");
+        }
+        // A copy the launcher manages leaves the entry as it was: it can be removed.
+        let mut managed = InventoryEntry { id: "handy".into(), detected: true, installed: true, ..Default::default() };
+        managed.note_left_alone(Some(&crate::Installed { left_alone: None, externally_managed: false, ..copy }));
+        assert_eq!((managed.left_alone, managed.can_remove), (None, None));
+    }
+
     #[test]
     fn operations_require_the_expected_native_state() {
         let mut state = inventory();
@@ -158,5 +239,26 @@ mod tests {
         assert!(req.validate().is_err());
         assert!(serde_json::from_str::<Request>(r#"{"id":"test","operation":"shell","apps":["handy"]}"#).is_err());
         assert!(serde_json::from_str::<Request>(r#"{"id":"test","operation":"open","apps":["handy"],"command":"echo"}"#).is_err());
+    }
+    #[test]
+    fn the_launcher_update_state_reaches_agents_and_old_files_still_read() {
+        let state = LauncherUpdate {
+            current: "0.22.0".into(),
+            status: "error".into(),
+            error: Some("check_failed".into()),
+            available_version: None,
+            last_check: Some(UpdateCheck { outcome: "failed".into(), reason: Some("network".into()), at: 1_700_000_000 }),
+        };
+        let written = serde_json::to_value(Snapshot { launcher_update: Some(state.clone()), ..Default::default() }).unwrap();
+        assert_eq!(written["launcher_update"]["last_check"]["outcome"], "failed");
+        assert_eq!(written["launcher_update"]["last_check"]["reason"], "network");
+        assert_eq!(serde_json::from_value::<Snapshot>(written).unwrap().launcher_update, Some(state));
+        // A snapshot from before this field, and one from a launcher that does not report it.
+        let old: Snapshot = serde_json::from_str(r#"{"updated_at":1,"apps":[],"results":{}}"#).unwrap();
+        assert!(old.launcher_update.is_none());
+        assert!(serde_json::to_value(old).unwrap().get("launcher_update").is_none());
+        // A check that worked has no reason.
+        let worked = serde_json::to_value(UpdateCheck { outcome: "up_to_date".into(), reason: None, at: 5 }).unwrap();
+        assert!(worked.get("reason").is_none());
     }
 }

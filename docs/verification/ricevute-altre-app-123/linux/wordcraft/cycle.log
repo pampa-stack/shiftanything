@@ -1,0 +1,17 @@
+2026-11-29T19:45:42+00:00	DISK AVAILABLE 21201260544
+OFFICIAL v0.18.1 https://github.com/storytold/wordcraft/releases/download/v0.18.1/wordcraft-0.18.1-linux-x86_64.AppImage bytes=112032248 sha256=bbc5c15b06d4403cfd5a59475bdf9264a49c2bcf1f92d123311b50a9dce3c888
+FILE /home/qa/shift123/profile-wordcraft/Applications/wordcraft-0.18.1-linux-x86_64.AppImage version=0.18.1 bytes=112032248 sha256=bbc5c15b06d4403cfd5a59475bdf9264a49c2bcf1f92d123311b50a9dce3c888
+PASS wordcraft install 4091 ms WordCraft installed: 0.18.1
+OFFICIAL v0.18.1 https://github.com/storytold/wordcraft/releases/download/v0.18.1/wordcraft-0.18.1-linux-x86_64.AppImage bytes=112032248 sha256=bbc5c15b06d4403cfd5a59475bdf9264a49c2bcf1f92d123311b50a9dce3c888
+PASS wordcraft open-old 5055 ms Launch request accepted
+2026-11-29T19:46:13+00:00	GUI open-old window=4194306 WordCraft
+OFFICIAL v0.19.1 https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-linux-x86_64.AppImage bytes=122628600 sha256=10176ffa8b8b4e0d298516c656b201959bb8280444f059d7b8838b6a691590de
+OFFICIAL v0.18.1 https://github.com/storytold/wordcraft/releases/download/v0.18.1/wordcraft-0.18.1-linux-x86_64.AppImage bytes=112032248 sha256=bbc5c15b06d4403cfd5a59475bdf9264a49c2bcf1f92d123311b50a9dce3c888
+FILE /home/qa/shift123/profile-wordcraft/Applications/wordcraft-0.19.1-linux-x86_64.AppImage version=0.19.1 bytes=122628600 sha256=10176ffa8b8b4e0d298516c656b201959bb8280444f059d7b8838b6a691590de
+PASS wordcraft update 2649 ms WordCraft updated to 0.19.1
+OFFICIAL v0.19.1 https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-linux-x86_64.AppImage bytes=122628600 sha256=10176ffa8b8b4e0d298516c656b201959bb8280444f059d7b8838b6a691590de
+PASS wordcraft open-new 5031 ms Launch request accepted
+2026-11-29T19:46:44+00:00	GUI open-new window=4194306 WordCraft
+OFFICIAL v0.19.1 https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-linux-x86_64.AppImage bytes=122628600 sha256=10176ffa8b8b4e0d298516c656b201959bb8280444f059d7b8838b6a691590de
+PASS wordcraft remove 81 ms WordCraft was removed
+2026-11-29T19:46:46+00:00	PASS NATIVE APPIMAGE CYCLE wordcraft; DATA PRESERVED

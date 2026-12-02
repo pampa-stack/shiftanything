@@ -1,19 +1,23 @@
 """Controlla i rilasci stabili e raccoglie proposte SH*FTER dai changelog ufficiali."""
 
 import argparse
+import hashlib
+import http.client
 import json
 import re
 import subprocess
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/?")
+# `release.source` di una scheda GitHub: la release letta nel repo che la pubblica, che può non essere quello del codice (#136).
+SOURCE_TAG = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/releases/tag/([^\s?#]+)")
 FLATPAK = re.compile(r"https://flathub\.org/apps/([\w.-]+)")
 VERSION = re.compile(r"(?:[vV]|release-)?(\d+(?:\.\d+)*)(?:\+[\w.-]+)?")
 GODOT_REPO = "godotengine/godot"
@@ -41,6 +45,8 @@ FEATURE = re.compile(
     r"supports?\b|new\b|remove(?:s|d)?\b|deprecat(?:e|es|ed)\b)", re.I
 )
 MAX_FLATHUB_BYTES = 4 * 1024 * 1024
+MAX_PAGE_BYTES = 3 * 1024 * 1024
+MIN_PAGE_TEXT = 200
 EVIDENCE_STATES = {"supported", "partial", "unsupported", "unverified"}
 
 
@@ -75,6 +81,16 @@ def github(repo, *, tag=None):
         if "(HTTP 404)" in result.stderr:
             return None
         raise ValueError(f"GitHub API non disponibile per {repo}: {result.stderr.strip()}")
+    return json.loads(result.stdout)
+
+
+def github_api(endpoint):
+    result = subprocess.run(
+        ["gh", "api", "--hostname", "github.com", "-X", "GET", endpoint],
+        check=False, capture_output=True, text=True, timeout=30,
+    )
+    if result.returncode:
+        raise ValueError(f"GitHub API non disponibile per {endpoint.split('?')[0]}")
     return json.loads(result.stdout)
 
 
@@ -273,6 +289,26 @@ def release_for(app):
     return None
 
 
+def missing_tag(app):
+    """(repo, tag) se la scheda indica una release GitHub che non esiste nel repo della sua fonte, altrimenti None.
+
+    Il tag si cerca dove la fonte lo pubblica (`release.source`), non nel `repo` della scheda: invoke-community
+    ha il codice in invoke-ai/InvokeAI e i pacchetti in invoke-ai/launcher (v1.8.5 esiste solo lì). Un 404 della
+    release non basta: la pagina `/releases/tag/<tag>` esiste per ogni tag git, quindi si guarda anche il tag.
+    Ogni altro errore di rete o di GitHub alza ValueError e non vale come assenza. Si guardano solo le fonti
+    `https://github.com/<repo>/releases/tag/<tag>`: Flathub, GitLab e le pagine `/tree/...` restano fuori."""
+    found = SOURCE_TAG.fullmatch((app.get("release") or {}).get("source") or "")
+    if not found:
+        return None
+    repo, tag = found[1], unquote(found[2])
+    if github(repo, tag=tag):
+        return None
+    refs = github_api(f"repos/{repo}/git/matching-refs/tags/{quote(tag, safe='/@+')}")
+    if any(isinstance(ref, dict) and ref.get("ref") == f"refs/tags/{tag}" for ref in refs):
+        return None
+    return repo, tag
+
+
 def notes_baseline(document):
     if not isinstance(document, dict) or document.get("schema") != 1 or not isinstance(document.get("apps"), dict):
         raise ValueError("Baseline dei changelog non valida")
@@ -332,8 +368,20 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
             raise ValueError(f"Regole approvate duplicate: {'/'.join(target)}")
         targets.add(target)
         approved[target[:2]].append(rule)
-    report = {"checked": [], "changes": [], "unchanged": [], "skipped": [], "size_errors": [], "shifter_updates": []}
+    report = {"checked": [], "changes": [], "unchanged": [], "skipped": [], "size_errors": [], "shifter_updates": [],
+              "tag_inesistente": [], "tag_non_controllati": []}
     proposals = []
+
+    def check_tag(app):
+        """Una scheda la cui release non si è riletta in questo giro: il suo tag deve comunque esistere (#136)."""
+        try:
+            missing = missing_tag(app)
+        except (OSError, ValueError, subprocess.TimeoutExpired):
+            report["tag_non_controllati"].append(app["id"])
+            return
+        if missing:
+            report["tag_inesistente"].append({"id": app["id"], "repo": missing[0], "tag": missing[1]})
+
     for app in catalog:
         app_id = app["id"]
         if selected and app_id not in selected:
@@ -345,6 +393,7 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
             continue
         if result is None:
             report["skipped"].append({"id": app_id, "reason": "no_stable_supported_source"})
+            check_tag(app)
             continue
         before = app.get("release") or {}
         release, lines = result
@@ -356,11 +405,13 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
             old_key = version_key(previous_preview[1])
         if old_version and old_key is None:
             report["skipped"].append({"id": app_id, "reason": "incomparable_current_version"})
+            check_tag(app)
             continue
         same_version = old_key == new_key and previous_preview is None
         if old_version and not same_version and (new_key < old_key or release["date"] < (before.get("date") or "")):
             report["skipped"].append({"id": app_id, "reason": "rollback", "current": old_version,
                                       "observed": release["version"], "source": release["source"]})
+            check_tag(app)
             continue
 
         distribution_before = [channel.copy() for channel in (app.get("distribution") or [])]
@@ -414,6 +465,156 @@ def refresh(catalog, shifter, baseline, selected, as_of, rules=()):
     return report, proposals, {"schema": 1, "apps": notes}
 
 
+class VisibleText(HTMLParser):
+    """Text a reader sees in the page body, without scripts, styles, menus or banners."""
+
+    SKIP = {"script", "style", "noscript", "template", "svg", "head", "nav", "header", "footer", "aside",
+            "form", "iframe", "button", "select", "dialog"}
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    MAIN = {"main", "article"}
+    # HTML5 lets these omit the closing tag: a sibling of the same kind ends the previous one.
+    SELF_CLOSING = {"p", "li", "td", "th", "tr", "option", "dt", "dd"}
+    MAX_DEPTH = 500
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.open = Counter()
+        self.skipped = 0
+        self.main = 0
+        self.main_text = []
+        self.all_text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID:
+            return
+        if tag in self.SELF_CLOSING and self.stack and self.stack[-1] == tag:
+            self.mark_closed(self.stack.pop())
+        if len(self.stack) >= self.MAX_DEPTH:
+            raise ValueError("Pagina con annidamento eccessivo")
+        self.stack.append(tag)
+        self.open[tag] += 1
+        self.skipped += tag in self.SKIP
+        self.main += tag in self.MAIN
+
+    def handle_endtag(self, tag):
+        # Close up to the matching tag, so a missing </p> inside a footer cannot hide the rest of the page.
+        if self.open[tag] > 0:
+            while (closed := self.stack.pop()) != tag:
+                self.mark_closed(closed)
+            self.mark_closed(tag)
+
+    def mark_closed(self, tag):
+        self.open[tag] -= 1
+        self.skipped -= tag in self.SKIP
+        self.main -= tag in self.MAIN
+
+    def handle_data(self, data):
+        if not self.skipped:
+            self.all_text.append(data)
+            if self.main:
+                self.main_text.append(data)
+
+    def text(self):
+        everything = " ".join("".join(self.all_text).split())
+        content = " ".join("".join(self.main_text).split())
+        # A side <article> (related post) must not stand in for the whole page.
+        return content if len(content) * 2 >= len(everything) else everything
+
+
+def page_hash(payload, content_type):
+    """SHA-256 of the visible text of an HTML page, or of the raw bytes of a plain-text or Markdown file."""
+    kind = content_type.split(";")[0].strip().lower()
+    if kind in {"text/html", "application/xhtml+xml"}:
+        parser = VisibleText()
+        parser.feed(payload.decode("utf-8", errors="replace"))
+        parser.close()
+        text = parser.text()
+        if len(text) < MIN_PAGE_TEXT:
+            raise ValueError("Pagina senza testo leggibile (forse costruita da JavaScript)")
+        payload = text.encode("utf-8")
+    elif not kind.startswith("text/"):
+        raise ValueError(f"Tipo di pagina non ammesso: {kind or 'sconosciuto'}")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def fetch_page(url):
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if parts.scheme != "https" or not host or host == "localhost" or ":" in host or re.fullmatch(r"[\d.]+", host):
+        raise ValueError("Pagina non ammessa")
+    request = Request(url, headers={"Accept": "text/html,text/plain,*/*;q=0.5", "User-Agent": "ShiftAnything-Catalog/1.0"})
+    with build_opener(SameOriginRedirect()).open(request, timeout=20) as res:
+        payload = res.read(MAX_PAGE_BYTES + 1)
+        if len(payload) > MAX_PAGE_BYTES:
+            raise ValueError(f"Pagina troppo grande: {url}")
+        return page_hash(payload, res.headers.get("Content-Type") or "")
+
+
+def github_page_hash(parts):
+    """Git object id of a documentation file, folder or README: stable until its content changes."""
+    segments = [unquote(part) for part in parts.path.strip("/").split("/")]
+    if len(segments) < 2:
+        raise ValueError("Pagina GitHub non valida")
+    repo = "/".join(segments[:2])
+    if len(segments) >= 5 and segments[2] in {"blob", "tree"}:
+        endpoint = f"repos/{repo}/contents/{quote('/'.join(segments[4:]))}?ref={quote(segments[3], safe='')}"
+    elif len(segments) == 2:
+        endpoint = f"repos/{repo}/readme"
+    else:
+        raise ValueError("Pagina GitHub non supportata")
+    data = github_api(endpoint)
+    if isinstance(data, dict) and isinstance(data.get("sha"), str):
+        return data["sha"]
+    if isinstance(data, list):
+        entries = sorted(f"{item['name']}:{item['sha']}" for item in data)
+        return hashlib.sha256("\n".join(entries).encode("utf-8")).hexdigest()
+    raise ValueError("Risposta GitHub non valida")
+
+
+def doc_hash(url):
+    parts = urlsplit(url)
+    if parts.scheme == "https" and parts.netloc == "github.com":
+        return github_page_hash(parts)
+    return fetch_page(url)
+
+
+def check_docs(catalog, baseline, selected):
+    """Compare each agent documentation page with the committed hash; a new page or source is only recorded."""
+    previous = baseline.get("apps") or {}
+    known = {app["id"] for app in catalog}
+    checked = set()
+    pages, changes, skipped = {app_id: entry for app_id, entry in previous.items() if app_id in known}, [], []
+    for app in catalog:
+        app_id = app["id"]
+        if selected and app_id not in selected:
+            continue
+        sources = [entry.get("source") for entry in app.get("agent") or [] if entry.get("source")]
+        if not sources:
+            continue
+        url = sources[0]
+        try:
+            digest = doc_hash(url)
+        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+            skipped.append({"id": app_id, "reason": "doc_source_error"})
+            continue
+        checked.add(app_id)
+        pages[app_id] = {"source": url, "hash": digest}
+        before = previous.get(app_id)
+        if before and before.get("source") == url and before.get("hash") != digest:
+            changes.append({"id": app_id, "source": url, "before": before["hash"], "after": digest})
+    return {"doc_checked": sorted(checked), "doc_changes": changes, "doc_skipped": skipped}, {"schema": 1, "apps": pages}
+
+
+def docs_baseline(document):
+    if not isinstance(document, dict) or document.get("schema") != 1 or not isinstance(document.get("apps"), dict):
+        raise ValueError("Baseline delle pagine non valida")
+    for entry in document["apps"].values():
+        if not isinstance(entry, dict) or not isinstance(entry.get("source"), str) or not isinstance(entry.get("hash"), str):
+            raise ValueError("Riga della baseline delle pagine non valida")
+    return document
+
+
 def publish(output, files):
     if output.exists() or output.is_symlink():
         raise FileExistsError(f"Destinazione già presente: {output}")
@@ -439,6 +640,10 @@ def main(argv=None):
     parser.add_argument("--approved", type=Path, default=Path(__file__).with_name("release-evidence.json"),
                         help="Regole con versione, fonte e testo del changelog approvati")
     parser.add_argument("--baseline", type=Path, help="release-notes.json di un controllo precedente")
+    parser.add_argument("--docs-baseline", type=Path,
+                        help="doc-hashes.json con gli hash delle pagine di documentazione; attiva il controllo delle pagine")
+    parser.add_argument("--ai-baseline", type=Path,
+                        help="ai-baseline.json (data dell'ultima scoperta delle voci AI, #115); attiva il controllo della sezione AI")
     parser.add_argument("--app", action="append", default=[], help="Limita il controllo a un ID ripetibile")
     parser.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(UTC).date(),
                         help="Data della verifica delle dimensioni Flathub (AAAA-MM-GG, predefinito UTC)")
@@ -453,9 +658,24 @@ def main(argv=None):
         if not isinstance(rules, list):
             raise ValueError("Le regole approvate devono essere un elenco")
         report, proposals, notes = refresh(catalog, shifter, baseline, set(args.app), args.as_of.isoformat(), rules)
+        files = {"curated.json": catalog, "shifter.json": shifter, "shifter-proposals.json": proposals,
+                 "release-notes.json": notes}
+        if args.docs_baseline:
+            docs_report, files["doc-hashes.json"] = check_docs(
+                catalog, docs_baseline(json_file(args.docs_baseline)), set(args.app))
+            report.update(docs_report)
+        if args.ai_baseline and not args.app:
+            import ai_catalogo
+            try:
+                changes, files["ai-baseline.json"] = ai_catalogo.cambi_sentinella(
+                    json_file(ai_catalogo.AI), json_file(ai_catalogo.PROGRAMMI), json_file(ai_catalogo.CATEGORIE),
+                    [(app["id"], app["repo"]) for app in catalog], json_file(ai_catalogo.TESTI), args.as_of, json_file(args.ai_baseline))
+                report["ai_changes"] = changes
+            except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+                # Le voci AI non fermano le release delle app: il motivo resta nel rapporto e nella riga di riepilogo.
+                report["ai_skipped"] = f"{type(error).__name__}: {error}"[:200]
         if args.output:
-            publish(args.output, {"curated.json": catalog, "shifter.json": shifter, "shifter-proposals.json": proposals,
-                                  "release-notes.json": notes, "release-report.json": report})
+            publish(args.output, {**files, "release-report.json": report})
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"Snapshot interrotto: {error}\n")
     print(json.dumps({"catalog": report, "shifter_proposals": proposals}, ensure_ascii=False, indent=2))

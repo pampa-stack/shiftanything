@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install 3.22.4
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\nomacs-3.22.4.json
+OFFICIAL https://github.com/nomacs/nomacs/releases/download/3.22.4/nomacs-setup-x64.msi bytes=47542272 sha256=a6645a9cc94c40e2b5a612580cb3f4038c6b02bd69f6907b7cc6d52293a95504
+AFTER version=3.22.4 source=Msi location=C:\Program Files\nomacs\bin\nomacs.exe package={F7C6EDE3-87D5-4D11-B988-84BBFBDB9FDD}
+VERIFIED nomacs-setup-x64.msi 3.22.4 bytes=47542272 sha256=a6645a9cc94c40e2b5a612580cb3f4038c6b02bd69f6907b7cc6d52293a95504
+PASS install 3.4s: nomacs installed: 3.22.4
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\nomacs.txt
+### launch old
+BEFORE version=3.22.4 source=Msi location=C:\Program Files\nomacs\bin\nomacs.exe package={F7C6EDE3-87D5-4D11-B988-84BBFBDB9FDD}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name      Id MainWindowTitle       FileVersion
+----      -- ---------------       -----------
+nomacs 11088 nomacs | Image Lounge 3.22.4     
+
+
+
+KILLED 1
+### update 3.22.5
+BEFORE version=3.22.4 source=Msi location=C:\Program Files\nomacs\bin\nomacs.exe package={F7C6EDE3-87D5-4D11-B988-84BBFBDB9FDD}
+RELEASE_JSON C:/sq/w50/releases\nomacs-3.22.5.json
+OFFICIAL https://github.com/nomacs/nomacs/releases/download/3.22.5/nomacs-setup-x64.msi bytes=48074752 sha256=3ba0af4ca851de8497bc096df835b262653346db4c836c605f344f778d95ccf2
+AFTER version=3.22.5 source=Msi location=C:\Program Files\nomacs\bin\nomacs.exe package={B225F5B6-596A-4387-BBD2-BC24A59380B2}
+VERIFIED nomacs-setup-x64.msi 3.22.5 bytes=48074752 sha256=3ba0af4ca851de8497bc096df835b262653346db4c836c605f344f778d95ccf2
+PASS update 4.9s: nomacs updated to 3.22.5
+EXIT=0
+### launch new
+BEFORE version=3.22.5 source=Msi location=C:\Program Files\nomacs\bin\nomacs.exe package={B225F5B6-596A-4387-BBD2-BC24A59380B2}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name     Id MainWindowTitle       FileVersion
+----     -- ---------------       -----------
+nomacs 1248 nomacs | Image Lounge 3.22.5     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=3.22.5 source=Msi location=C:\Program Files\nomacs\bin\nomacs.exe package={B225F5B6-596A-4387-BBD2-BC24A59380B2}
+AFTER none
+PASS uninstall 1.7s: nomacs was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\nomacs.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

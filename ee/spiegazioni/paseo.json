@@ -1,0 +1,495 @@
+{
+ "checked": {
+  "commit": "57bdc689cc2db3b310e3588cf535137114a317d4",
+  "content_sha256": "79365ec6e24cafb84cb1d97f7014adcdd7542c259e9d03782daff0f2ff1f9316"
+ },
+ "commit": "57bdc689cc2db3b310e3588cf535137114a317d4",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you run and watch several coding agents from one place, even from your phone, while they run on your computer.",
+    "it": "Serve a far lavorare e controllare più agenti di programmazione da un solo punto, anche dal telefono, mentre girano sul tuo computer."
+   },
+   "cites": [
+    {
+     "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+     "lines": "3",
+     "path": "docs/architecture.md",
+     "quote": "Clients (mobile app, CLI, desktop app) connect to the daemon"
+    },
+    {
+     "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+     "lines": "39",
+     "path": "docs/architecture.md",
+     "quote": "Local server that spawns and manages agent processes and exposes the WebSocket API."
+    }
+   ],
+   "question": {
+    "en": "What is Paseo for?",
+    "it": "A cosa serve Paseo?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your data stays on your computer: the code does not leave your machine, and there is no telemetry or tracking.",
+    "it": "Restano sul tuo computer: il codice non lascia la tua macchina e l'app non include telemetria né tracciamento."
+   },
+   "cites": [
+    {
+     "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+     "lines": "5",
+     "path": "docs/architecture.md",
+     "quote": "Your code never leaves your machine."
+    },
+    {
+     "blob": "16360205f31cc89cca153d8dc74173bee1c399a6",
+     "lines": "51",
+     "path": "README.md",
+     "quote": "No telemetry, tracking, or forced login."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "At least one coding agent installed on your computer and set up with your own login details, plus the Paseo program running.",
+    "it": "Almeno un agente di programmazione installato sul computer e configurato con le tue credenziali, poi il programma Paseo in esecuzione."
+   },
+   "cites": [
+    {
+     "blob": "16360205f31cc89cca153d8dc74173bee1c399a6",
+     "lines": "87",
+     "path": "README.md",
+     "quote": "You need at least one agent CLI installed and configured with your credentials:"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "paseo",
+ "model": "claude-haiku-5-5",
+ "release": "v0.18.1",
+ "repo": "https://github.com/getpaseo/paseo",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "16360205f31cc89cca153d8dc74173bee1c399a6",
+       "lines": "199",
+       "path": "README.md",
+       "quote": "Paseo daemon (agent process orchestration, WebSocket API, MCP server)"
+      },
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "58",
+       "path": "docs/architecture.md",
+       "quote": "All paths are under"
+      }
+     ],
+     "text": {
+      "en": "The `packages/server` package holds the daemon, and its modules live under `packages/server/src/`.",
+      "it": "Il pacchetto `packages/server` contiene il daemon, e i suoi moduli stanno sotto `packages/server/src/`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "107",
+       "path": "docs/architecture.md",
+       "quote": "The source of truth for WebSocket messages, binary frame codecs, endpoint parsing,"
+      }
+     ],
+     "text": {
+      "en": "packages/protocol is the single source for WebSocket messages, binary frame codecs and timeline types shared with the daemon and clients.",
+      "it": "packages/protocol è la fonte unica di messaggi WebSocket, codec dei frame binari e tipi di timeline condivisi con daemon e client."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "92",
+       "path": "docs/architecture.md",
+       "quote": "WebSocket connection management, hello handshake, binary frame routing"
+      }
+     ],
+     "text": {
+      "en": "`server/websocket-server.ts` manages WebSocket connections, the hello handshake and routing of binary frames.",
+      "it": "`server/websocket-server.ts` gestisce le connessioni WebSocket, l'handshake di saluto e l'instradamento dei frame binari."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "102",
+       "path": "docs/architecture.md",
+       "quote": "Outbound relay connection with E2E encryption"
+      }
+     ],
+     "text": {
+      "en": "The relay link is outbound and end-to-end encrypted, handled by `server/relay-transport.ts`.",
+      "it": "Il collegamento verso il relay è in uscita e cifrato end-to-end, gestito da `server/relay-transport.ts`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "37",
+       "path": "docs/architecture.md",
+       "quote": "Components at a glance"
+      }
+     ],
+     "text": {
+      "en": "The project is split into parts: the program running on your computer, the phone and desktop apps, and the command-line tool.",
+      "it": "Il progetto è diviso in parti: il programma che gira sul computer, le app per telefono e computer, e lo strumento da riga di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "69",
+       "path": "docs/architecture.md",
+       "quote": "Terminals do not live in the daemon process"
+      },
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "70",
+       "path": "docs/architecture.md",
+       "quote": "survives daemon restarts, crashes and upgrades"
+      }
+     ],
+     "text": {
+      "en": "Terminals keep running even if the main program restarts, crashes or gets updated.",
+      "it": "I terminali restano attivi anche quando il programma principale si riavvia, si blocca o viene aggiornato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "107",
+       "path": "docs/architecture.md",
+       "quote": "The source of truth for WebSocket messages, binary frame codecs, endpoint parsing,"
+      }
+     ],
+     "text": {
+      "en": "The apps and the program on your computer share one definition of messages, kept in a single place, so they stay in step.",
+      "it": "Le app e il programma sul computer usano una definizione condivisa dei messaggi, tenuta in un unico punto, così restano allineati."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "03f56c3db1c1bcf5e3e32820220eb6a2d4a9e2f9",
+       "lines": "159",
+       "path": "packages/app/src/components/ui/button.tsx",
+       "quote": "export function Button({"
+      },
+      {
+       "blob": "03f56c3db1c1bcf5e3e32820220eb6a2d4a9e2f9",
+       "lines": "30",
+       "path": "packages/app/src/components/ui/button.tsx",
+       "quote": "type ButtonVariant ="
+      }
+     ],
+     "text": {
+      "en": "The `Button` component defines its five variants through the `ButtonVariant` type, with values such as default, secondary and outline.",
+      "it": "Il componente `Button` definisce le cinque varianti tramite il tipo `ButtonVariant`, con valori come default, secondary e outline."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1bff0292bd551c7301b07dcad98756677273723",
+       "lines": "572",
+       "path": "packages/app/src/styles/theme.ts",
+       "quote": "export const FONT_SIZE = {"
+      },
+      {
+       "blob": "a1bff0292bd551c7301b07dcad98756677273723",
+       "lines": "595",
+       "path": "packages/app/src/styles/theme.ts",
+       "quote": "export const ICON_STROKE_WIDTH = 1.5;"
+      }
+     ],
+     "text": {
+      "en": "The `FONT_SIZE` and `ICON_STROKE_WIDTH` constants in `theme.ts` fix the text size scale and the icon stroke width.",
+      "it": "Le costanti `FONT_SIZE` e `ICON_STROKE_WIDTH` in `theme.ts` fissano la scala dei caratteri e lo spessore delle icone."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1bff0292bd551c7301b07dcad98756677273723",
+       "lines": "392",
+       "path": "packages/app/src/styles/theme.ts",
+       "quote": "export function buildDarkSemanticColors(tint: DarkThemeConfig) {"
+      }
+     ],
+     "text": {
+      "en": "The `buildDarkSemanticColors` function derives the dark theme's semantic colors from a tint configuration.",
+      "it": "La funzione `buildDarkSemanticColors` ricava i colori semantici del tema scuro da una tinta di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "23",
+       "path": "docs/design.md",
+       "quote": "A pressable styled to look like a button is wrong"
+      },
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "57",
+       "path": "docs/design.md",
+       "quote": "It has five variants. Each has one job."
+      }
+     ],
+     "text": {
+      "en": "Making a pressable element look like a button by hand is a mistake; the `Button` component should be used.",
+      "it": "Un elemento premibile dipinto a mano come pulsante è sbagliato: va usato il componente `Button`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "3",
+       "path": "docs/design.md",
+       "quote": "every color, font size, weight, spacing step, radius, icon size"
+      },
+      {
+       "blob": "a1bff0292bd551c7301b07dcad98756677273723",
+       "lines": "572",
+       "path": "packages/app/src/styles/theme.ts",
+       "quote": "export const FONT_SIZE = {"
+      }
+     ],
+     "text": {
+      "en": "The design has one source: colors, text sizes, weights, spacing, corners and icon sizes live in a single token file.",
+      "it": "Il design ha una sola fonte: colori, dimensioni del testo, pesi, spaziature, raggi e icone stanno in un unico file di token."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "13",
+       "path": "docs/design.md",
+       "quote": "Consistency comes from component reuse"
+      }
+     ],
+     "text": {
+      "en": "Elements that appear on many screens, like buttons and rows, are shared components rather than hand-made copies.",
+      "it": "Gli elementi che ritornano in tante schermate, come pulsanti e righe, sono componenti riutilizzati e non copie fatte a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "57",
+       "path": "docs/design.md",
+       "quote": "It has five variants. Each has one job."
+      },
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "49",
+       "path": "docs/design.md",
+       "quote": "Accent is the one CTA per surface."
+      }
+     ],
+     "text": {
+      "en": "The button comes in five styles, each with a single purpose, and the main color appears at most once per page.",
+      "it": "Il pulsante ha cinque stili, ognuno con un solo compito, e il colore principale compare al massimo una volta per pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1bff0292bd551c7301b07dcad98756677273723",
+       "lines": "266",
+       "path": "packages/app/src/styles/theme.ts",
+       "quote": "export function buildLightSemanticColors(tint: LightThemeConfig) {"
+      },
+      {
+       "blob": "a1bff0292bd551c7301b07dcad98756677273723",
+       "lines": "392",
+       "path": "packages/app/src/styles/theme.ts",
+       "quote": "export function buildDarkSemanticColors(tint: DarkThemeConfig) {"
+      },
+      {
+       "blob": "5d9dd3b3096be67df901f577c7d1ee46975534fe",
+       "lines": "47",
+       "path": "docs/design.md",
+       "quote": "A theme states places and identity"
+      }
+     ],
+     "text": {
+      "en": "The light and dark themes compute derived colors from a small set of base values, so the tones stay consistent.",
+      "it": "Il tema chiaro e quello scuro calcolano i colori derivati da una base ristretta di valori, così i rapporti tra le tinte restano coerenti."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "52",
+       "path": "docs/architecture.md",
+       "quote": "Manages agent lifecycle (create, run, stop, resume, archive)"
+      },
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "96",
+       "path": "docs/architecture.md",
+       "quote": "Agent lifecycle state machine, timeline tracking, subscriber management"
+      }
+     ],
+     "text": {
+      "en": "The daemon handles agent creation, running, stopping, resuming and archiving through `server/agent/agent-manager.ts`.",
+      "it": "Il daemon gestisce il ciclo di vita degli agenti: creazione, esecuzione, arresto, ripresa e archiviazione, tramite `server/agent/agent-manager.ts`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e2bf7c971f9763e09dd4dfd071203bf0a46b10d7",
+       "lines": "3",
+       "path": "docs/permissions.md",
+       "quote": "The daemon authorizes principals with semantic permissions."
+      },
+      {
+       "blob": "e2bf7c971f9763e09dd4dfd071203bf0a46b10d7",
+       "lines": "40",
+       "path": "docs/permissions.md",
+       "quote": "Permissions are additive allows. Missing authority denies the operation."
+      }
+     ],
+     "text": {
+      "en": "Permissions are purely additive: when a principal lacks one, the operation is refused, and no deny rule overrides an allow.",
+      "it": "I permessi funzionano solo come autorizzazioni additive: se a un principal manca un permesso, l'operazione viene negata, e non esistono regole di divieto che prevalgono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "97",
+       "path": "docs/architecture.md",
+       "quote": "File-backed JSON persistence at"
+      }
+     ],
+     "text": {
+      "en": "Agent state is saved in local files managed by `server/agent/agent-storage.ts`, using JSON persistence.",
+      "it": "Lo stato degli agenti viene salvato in file locali gestiti da `server/agent/agent-storage.ts`, con persistenza basata su JSON."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "91",
+       "path": "docs/architecture.md",
+       "quote": "Daemon initialization: HTTP server, WS server, agent manager, storage, relay"
+      }
+     ],
+     "text": {
+      "en": "On startup, `server/bootstrap.ts` sets up the HTTP server, the WebSocket server, the agent manager, storage and the relay.",
+      "it": "All'avvio, `server/bootstrap.ts` crea il server HTTP, il server WebSocket, il gestore degli agenti, lo storage e il relay."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "3",
+       "path": "docs/architecture.md",
+       "quote": "Paseo is a client-server system for monitoring and controlling local AI coding agents."
+      }
+     ],
+     "text": {
+      "en": "Paseo is a program that runs on your computer and keeps an eye on coding agents that work with artificial intelligence.",
+      "it": "Paseo è un programma che gira sul tuo computer e tiene sotto controllo gli agenti di programmazione basati su intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "3",
+       "path": "docs/architecture.md",
+       "quote": "Clients (mobile app, CLI, desktop app) connect to the daemon"
+      },
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "39",
+       "path": "docs/architecture.md",
+       "quote": "Local server that spawns and manages agent processes and exposes the WebSocket API."
+      }
+     ],
+     "text": {
+      "en": "You can control it from your phone, your desktop or a terminal: all of these tools connect to the same program on your computer.",
+      "it": "Puoi usarlo dal telefono, dal computer o dal terminale: tutti questi strumenti si collegano allo stesso programma sul tuo computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "5",
+       "path": "docs/architecture.md",
+       "quote": "Your code never leaves your machine."
+      }
+     ],
+     "text": {
+      "en": "Your code stays on your computer, because Paseo works locally.",
+      "it": "Il tuo codice non esce dal tuo computer, perché Paseo funziona in locale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f74d6456c9feda77ed55bcd1c481903b398f20d4",
+       "lines": "53",
+       "path": "docs/architecture.md",
+       "quote": "Streams agent output in real time via a timeline model"
+      }
+     ],
+     "text": {
+      "en": "You can follow each agent's output live, as it is produced.",
+      "it": "Puoi seguire in diretta quello che scrive ogni agente, perché il suo output arriva man mano che viene prodotto."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.18.1"
+}

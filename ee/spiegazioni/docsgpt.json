@@ -1,0 +1,469 @@
+{
+ "checked": {
+  "commit": "38f6cc49a4b11f4db9ed7da487a5a977ae0c5bd7",
+  "content_sha256": "000711ed1500d60caac49e5c130833b0bea1b466f4ac3de175376c3db56e2e25"
+ },
+ "commit": "38f6cc49a4b11f4db9ed7da487a5a977ae0c5bd7",
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps you build AI assistants that answer from your own sources and show which documents they used.",
+    "it": "Serve a creare assistenti AI che rispondono con le tue fonti e ti mostrano da quali documenti arrivano."
+   },
+   "cites": [
+    {
+     "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "DocsGPT turns your documents, sites and connected apps into AI agents that answer with sources."
+    },
+    {
+     "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+     "lines": "80",
+     "path": "README.md",
+     "quote": "every answer cites the documents it came from."
+    }
+   ],
+   "question": {
+    "en": "What is DocsGPT for?",
+    "it": "A cosa serve DocsGPT?"
+   }
+  },
+  {
+   "answer": {
+    "en": "With the Docker Compose install, Postgres and Redis listen only on your own machine by default, and the app port uses the same local address.",
+    "it": "Con l'installazione Docker Compose, Postgres e Redis ascoltano solo sulla tua macchina per impostazione predefinita, e anche la porta dell'app usa lo stesso indirizzo locale."
+   },
+   "cites": [
+    {
+     "blob": "aaff8c434e54565be9839b710e75fcb9d0fc884f",
+     "lines": "3",
+     "path": "deployment/docker-compose.yaml",
+     "quote": "Postgres and Redis on 127.0.0.1 only."
+    },
+    {
+     "blob": "aaff8c434e54565be9839b710e75fcb9d0fc884f",
+     "lines": "69",
+     "path": "deployment/docker-compose.yaml",
+     "quote": "${DOCSGPT_BIND:-127.0.0.1}:7091:7091"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The standard install needs Docker, plus either a key from a model provider or a local model.",
+    "it": "Per l'installazione standard serve Docker, più una chiave di un fornitore di modelli oppure un modello locale."
+   },
+   "cites": [
+    {
+     "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+     "lines": "68",
+     "path": "README.md",
+     "quote": "The installer above checks for"
+    },
+    {
+     "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+     "lines": "82",
+     "path": "README.md",
+     "quote": "or local models through Ollama, vLLM and other OpenAI-compatible servers."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "docsgpt",
+ "model": "claude-haiku-5-5",
+ "release": "1.2.0",
+ "repo": "https://github.com/arc53/DocsGPT",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "122",
+       "path": "docsgpt/app.py",
+       "quote": "app = Flask(__name__)"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "124",
+       "path": "docsgpt/app.py",
+       "quote": "app.register_blueprint(answer)"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "126",
+       "path": "docsgpt/app.py",
+       "quote": "app.register_blueprint(connector)"
+      }
+     ],
+     "text": {
+      "en": "`app.py` creates the Flask application and registers blueprints such as `answer` and `connector`.",
+      "it": "`app.py` crea l'applicazione Flask e registra blueprint come `answer` e `connector`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "64",
+       "path": "docsgpt/app.py",
+       "quote": "# Self-bootstrap the user-data Postgres DB. Runs before any blueprint or"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "68",
+       "path": "docsgpt/app.py",
+       "quote": "ensure_database_ready("
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "70",
+       "path": "docsgpt/app.py",
+       "quote": "create_db=settings.AUTO_CREATE_DB,"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "66",
+       "path": "docsgpt/app.py",
+       "quote": "Gated by AUTO_CREATE_DB / AUTO_MIGRATE settings"
+      }
+     ],
+     "text": {
+      "en": "`app.py` calls `ensure_database_ready` before any blueprint touches the engine, and `AUTO_CREATE_DB` and `AUTO_MIGRATE` gate the work.",
+      "it": "`app.py` chiama `ensure_database_ready` prima che un blueprint tocchi il motore, e `AUTO_CREATE_DB` e `AUTO_MIGRATE` regolano il lavoro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "86",
+       "path": "docsgpt/app.py",
+       "quote": "if settings.AUTO_VECTOR_SCHEMA:"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "89",
+       "path": "docsgpt/app.py",
+       "quote": "ensure_vector_schema(logger=_vector_schema_log)"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "96",
+       "path": "docsgpt/app.py",
+       "quote": "_vector_schema_log.exception("
+      }
+     ],
+     "text": {
+      "en": "`app.py` runs `ensure_vector_schema` only when `AUTO_VECTOR_SCHEMA` is set, and on failure it logs the exception instead of re-raising it.",
+      "it": "`app.py` esegue `ensure_vector_schema` solo se `AUTO_VECTOR_SCHEMA` è attivo e, in caso di errore, registra l'eccezione senza rilanciarla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "116",
+       "path": "docsgpt/app.py",
+       "quote": "It logs an ERROR when LLM_PROVIDER names a provider but chats"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "117",
+       "path": "docsgpt/app.py",
+       "quote": "would still go to the hosted DocsGPT API"
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "120",
+       "path": "docsgpt/app.py",
+       "quote": "check_model_setup()"
+      }
+     ],
+     "text": {
+      "en": "`app.py` calls `check_model_setup` at startup; the comment above the call describes an error message for when `LLM_PROVIDER` is set but requests would fall back to the hosted service.",
+      "it": "`app.py` chiama `check_model_setup` all'avvio; il commento sopra la chiamata descrive un messaggio di errore per quando `LLM_PROVIDER` è impostato ma le richieste ricadrebbero sul servizio ospitato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "aaff8c434e54565be9839b710e75fcb9d0fc884f",
+       "lines": "18",
+       "path": "deployment/docker-compose.yaml",
+       "quote": "Vite dev server with hot reload over the bind mount below."
+      },
+      {
+       "blob": "aaff8c434e54565be9839b710e75fcb9d0fc884f",
+       "lines": "27",
+       "path": "deployment/docker-compose.yaml",
+       "quote": "VITE_API_HOST=http://localhost:7091"
+      }
+     ],
+     "text": {
+      "en": "The web interface is a Vite app set up to call the server on port 7091.",
+      "it": "L'interfaccia web è un'app Vite configurata per chiamare il server sulla porta 7091."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "aaff8c434e54565be9839b710e75fcb9d0fc884f",
+       "lines": "103",
+       "path": "deployment/docker-compose.yaml",
+       "quote": "command: celery -A docsgpt.app.celery worker -l INFO -B -Q docsgpt,parsing,embeddings,ingest,analytics"
+      }
+     ],
+     "text": {
+      "en": "A separate worker runs Celery and listens to a list of queues, including the one named ingest.",
+      "it": "Un lavoratore separato esegue Celery e ascolta un elenco di code, tra cui quella chiamata ingest."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "64",
+       "path": "docsgpt/app.py",
+       "quote": "Self-bootstrap the user-data Postgres DB."
+      },
+      {
+       "blob": "4967a177b4c95ea828a6aecbae92e5b5c8f9caa0",
+       "lines": "68",
+       "path": "docsgpt/app.py",
+       "quote": "ensure_database_ready("
+      }
+     ],
+     "text": {
+      "en": "User data is kept in a Postgres database, which the app prepares when it starts.",
+      "it": "I dati degli utenti stanno in un database Postgres, che l'app prepara quando si avvia."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3b7842d3b80923894e4e6d5c58cead06c2d15109",
+       "lines": "33",
+       "path": "frontend/DESIGN.md",
+       "quote": "Defined in `src/index.css` (`:root` for light, `.dark` for dark) and exposed"
+      }
+     ],
+     "text": {
+      "en": "`src/index.css` sets `:root` for the light values and `.dark` for the dark values.",
+      "it": "`src/index.css` imposta `:root` per i valori chiari e `.dark` per quelli scuri."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2fd2c59836779630e7544839249862db19706ccd",
+       "lines": "10",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "const buttonVariantOptions = {"
+      },
+      {
+       "blob": "2fd2c59836779630e7544839249862db19706ccd",
+       "lines": "42",
+       "path": "frontend/src/components/ui/button.tsx",
+       "quote": "default: 'bg-primary text-primary-foreground hover:bg-primary/90',"
+      }
+     ],
+     "text": {
+      "en": "In `button.tsx`, `buttonVariantOptions` maps the `default` variant to the classes `bg-primary` and `text-primary-foreground`.",
+      "it": "In `button.tsx`, `buttonVariantOptions` associa la variante `default` alle classi `bg-primary` e `text-primary-foreground`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8b59971da873d88aff3a990d72e85fc9e5bede4d",
+       "lines": "20",
+       "path": "docs/app/theme.css",
+       "quote": "--color-fd-primary: #7d54d1; /* --primary, the brand purple */"
+      },
+      {
+       "blob": "8b59971da873d88aff3a990d72e85fc9e5bede4d",
+       "lines": "49",
+       "path": "docs/app/theme.css",
+       "quote": "--color-fd-primary: #b89cf8;"
+      }
+     ],
+     "text": {
+      "en": "In `theme.css`, `--color-fd-primary` is `#7d54d1` in light mode and `#b89cf8` in dark mode.",
+      "it": "In `theme.css`, `--color-fd-primary` vale `#7d54d1` nel tema chiaro e `#b89cf8` in quello scuro."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "3b7842d3b80923894e4e6d5c58cead06c2d15109",
+       "lines": "33",
+       "path": "frontend/DESIGN.md",
+       "quote": "Defined in `src/index.css` (`:root` for light, `.dark` for dark) and exposed"
+      }
+     ],
+     "text": {
+      "en": "The app's colours are defined in one file, with one set for light mode and one for dark mode.",
+      "it": "I colori dell'app sono definiti in un solo file, con una serie per il tema chiaro e una per quello scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3b7842d3b80923894e4e6d5c58cead06c2d15109",
+       "lines": "18",
+       "path": "frontend/DESIGN.md",
+       "quote": "Colours come from the theme"
+      },
+      {
+       "blob": "3b7842d3b80923894e4e6d5c58cead06c2d15109",
+       "lines": "19",
+       "path": "frontend/DESIGN.md",
+       "quote": "tokens, never from the raw Tailwind palette."
+      }
+     ],
+     "text": {
+      "en": "Components take their colours from the theme, not from colour codes typed directly into the code.",
+      "it": "I componenti prendono i colori dal tema e non da codici colore scritti direttamente nel codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8b59971da873d88aff3a990d72e85fc9e5bede4d",
+       "lines": "2",
+       "path": "docs/app/theme.css",
+       "quote": "The docs use the DocsGPT app's colour tokens"
+      }
+     ],
+     "text": {
+      "en": "The documentation site uses the app's colours, so it looks like part of the same product.",
+      "it": "Il sito della documentazione usa gli stessi colori dell'app, quindi sembra parte dello stesso prodotto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "82",
+       "path": "README.md",
+       "quote": "OpenAI, Anthropic, Google, Groq, OpenRouter, or local models through Ollama"
+      },
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "82",
+       "path": "README.md",
+       "quote": "or local models through Ollama, vLLM and other OpenAI-compatible servers."
+      }
+     ],
+     "text": {
+      "en": "The README lists providers such as OpenAI, Anthropic and Google, plus local models served by Ollama, vLLM and OpenAI-compatible servers.",
+      "it": "Il README elenca fornitori come OpenAI, Anthropic e Google, più i modelli locali serviti da Ollama, vLLM e server compatibili con OpenAI."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "83",
+       "path": "README.md",
+       "quote": "flag, redact or block PII, secrets, prompt injection and ungrounded answers."
+      }
+     ],
+     "text": {
+      "en": "The README describes guardrails that can flag, hide or block sensitive data such as personal information.",
+      "it": "Il README descrive guardrail che possono segnalare, oscurare o bloccare dati sensibili come le informazioni personali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e5224f2919b465d0e5e64c7514d02d2a5e3d6358",
+       "lines": "22",
+       "path": ".env-template",
+       "quote": "# Embedding model. Leave it commented out and DocsGPT picks one for you: a"
+      }
+     ],
+     "text": {
+      "en": "The `.env-template` file says that if EMBEDDINGS_NAME stays commented out, DocsGPT chooses the embedding model itself.",
+      "it": "Il file .env-template dice che, se EMBEDDINGS_NAME resta commentato, DocsGPT sceglie da solo il modello di embedding."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "61",
+       "path": "README.md",
+       "quote": "DocsGPT turns your documents, sites and connected apps into AI agents that answer with sources."
+      }
+     ],
+     "text": {
+      "en": "DocsGPT lets you create AI assistants that answer using your documents, sites and connected apps.",
+      "it": "DocsGPT permette di creare assistenti AI che rispondono usando i tuoi documenti, siti e app collegate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "80",
+       "path": "README.md",
+       "quote": "every answer cites the documents it came from."
+      }
+     ],
+     "text": {
+      "en": "Each answer points back to the documents it was drawn from, so you can check it.",
+      "it": "Ogni risposta indica i documenti da cui è stata ricavata, così puoi controllarla."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "63",
+       "path": "README.md",
+       "quote": "It runs entirely in your environment with the model of your choice"
+      },
+      {
+       "blob": "8dbe0bffb2209679c0ee82b05f5491aa86e42585",
+       "lines": "82",
+       "path": "README.md",
+       "quote": "or local models through Ollama, vLLM and other OpenAI-compatible servers."
+      }
+     ],
+     "text": {
+      "en": "You choose the model: a cloud service, or a local model on your own computer or server.",
+      "it": "Puoi scegliere il modello da usare: un servizio cloud oppure un modello locale sul tuo computer o server."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.2.0"
+}

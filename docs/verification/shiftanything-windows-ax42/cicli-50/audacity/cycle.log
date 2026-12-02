@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install Audacity-4.0.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\audacity-Audacity-4.0.1.json
+OFFICIAL https://github.com/audacity/audacity/releases/download/Audacity-4.0.1/audacity-win-4.0.1-x86_64.msi bytes=49795072 sha256=efb652bf04168f5d4893f28b7cefaaf5ef385d9251544540ac774e3bf54793a3
+AFTER version=4.0.1 source=Msi location=C:\Program Files\Audacity 4\bin\Audacity4.exe package={74683A1C-A26F-4CF8-9DF9-1B80B14A43D3}
+VERIFIED audacity-win-4.0.1-x86_64.msi Audacity-4.0.1 bytes=49795072 sha256=efb652bf04168f5d4893f28b7cefaaf5ef385d9251544540ac774e3bf54793a3
+PASS install 8.7s: Audacity 4 installed: 4.0.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\audacity.txt
+### launch old
+BEFORE version=4.0.1 source=Msi location=C:\Program Files\Audacity 4\bin\Audacity4.exe package={74683A1C-A26F-4CF8-9DF9-1B80B14A43D3}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name               Id MainWindowTitle FileVersion
+----               -- --------------- -----------
+Audacity4        9276 Audacity 4.0    4.0.1      
+crashpad_handler 4668                            
+
+
+
+KILLED 2
+### update Audacity-4.0.2
+BEFORE version=4.0.1 source=Msi location=C:\Program Files\Audacity 4\bin\Audacity4.exe package={74683A1C-A26F-4CF8-9DF9-1B80B14A43D3}
+RELEASE_JSON C:/sq/w50/releases\audacity-Audacity-4.0.2.json
+OFFICIAL https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi bytes=49823744 sha256=ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22
+AFTER version=4.0.2 source=Msi location=C:\Program Files\Audacity 4\bin\Audacity4.exe package={6CECECEA-CC25-46AF-AACE-DD7EA6FB83D3}
+VERIFIED audacity-win-4.0.2-x86_64.msi Audacity-4.0.2 bytes=49823744 sha256=ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22
+PASS update 14.2s: Audacity 4 updated to 4.0.2
+EXIT=0
+### launch new
+BEFORE version=4.0.2 source=Msi location=C:\Program Files\Audacity 4\bin\Audacity4.exe package={6CECECEA-CC25-46AF-AACE-DD7EA6FB83D3}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name               Id MainWindowTitle FileVersion
+----               -- --------------- -----------
+Audacity4         964 Audacity 4.0    4.0.2      
+crashpad_handler 4996                            
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=4.0.2 source=Msi location=C:\Program Files\Audacity 4\bin\Audacity4.exe package={6CECECEA-CC25-46AF-AACE-DD7EA6FB83D3}
+AFTER none
+PASS uninstall 8.1s: Audacity 4 was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\audacity.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

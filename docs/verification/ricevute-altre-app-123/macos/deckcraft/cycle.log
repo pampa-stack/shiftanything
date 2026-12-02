@@ -1,0 +1,121 @@
+DMG deckcraft-0.19.1-macos-universal.dmg bytes=114480941 sha256=a5233f28b031b74edc4a07df2a0068d43b82ccadfdac865f145765d28b2ce746
+PASS GITHUB DIGEST v0.19.1 deckcraft-0.19.1-macos-universal.dmg
+DMG deckcraft-0.20.0-macos-universal.dmg bytes=124264814 sha256=e820ee8f0d4cf938de1e759607a45e6361111c938eca1491c796d5825d6ead86
+PASS GITHUB DIGEST v0.20.0 deckcraft-0.20.0-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.19.1 Dmg https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-macos-universal.dmg 114480941 a5233f28b031b74edc4a07df2a0068d43b82ccadfdac865f145765d28b2ce746
+PASS OFFICIAL v0.20.0 Dmg https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-macos-universal.dmg 124264814 e820ee8f0d4cf938de1e759607a45e6361111c938eca1491c796d5825d6ead86
+NATIVE ORIGIN deckcraft GitHub
+PASS OFFICIAL v0.19.1 Dmg https://github.com/storytold/deckcraft/releases/download/v0.19.1/deckcraft-0.19.1-macos-universal.dmg 114480941 a5233f28b031b74edc4a07df2a0068d43b82ccadfdac865f145765d28b2ce746
+BUNDLE <worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app
+PASS NATIVE deckcraft install: DeckCraft installed: 0.19.1; package_bytes=114480941; elapsed=16.529s
+Identifier=ai.storyteller.deckcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.19.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE deckcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app
+PROCESSES 44529 <worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app/Contents/MacOS/DeckCraft;
+VERSION WHILE OPEN 0.19.1
+WINDOWS [0] id:8716 "DeckCraft" (1440x900 @ 36,46) screen:0
+TEXT DeckCraft (pid 44529, ai.storyteller.deckcraft)
+TEXT   Window: id:8716 "DeckCraft" (1440x900 @ 36,46)
+TEXT   Visible elements: 48  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.deckcraft (pid 44529)
+TEXT Window: "DeckCraft", App: DeckCraft.
+TEXT 
+TEXT Showing the first 25 of 48 elements.
+TEXT 0 standard window DeckCraft
+TEXT 	1 container Window title bar
+TEXT 	2 button Home
+TEXT 	3 button (disabled) Save (⌘S)
+TEXT 	4 button Export
+TEXT 	5 button (disabled) Undo (⌘Z)
+TEXT 	6 button (disabled) Redo (⌘Y)
+TEXT 	7 button (disabled) Start from Beginning (⌘⇧Enter)
+TEXT 	8 button Customize Quick Access Toolbar
+TEXT 	9 button Search commands (⇧⌘P)
+TEXT 	10 button Present
+TEXT 	11 button (disabled) Comments
+TEXT 	12 button Light/Dark appearance
+TEXT 	13 toggle button (settable) Home, Value: 1
+TEXT 	14 toggle button (settable) New, Value: 0
+TEXT 	15 toggle button (settable) Open, Value: 0
+TEXT 	16 toggle button (settable) Options, Value: 0
+TEXT 	17 toggle button (settable) About, Value: 0
+TEXT 	18 text DeckCraft
+TEXT 	19 text New
+TEXT 	20 text More themes  →
+TEXT 	21 button Blank Presentation
+TEXT 	22 button DeckCraft
+TEXT 	23 button Harbor
+TEXT 	24 button Ember
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN deckcraft ArtCraftApi
+OFFERED v0.20.0 newer_without_package=None
+PASS OFFICIAL v0.20.0 Dmg https://github.com/storytold/deckcraft/releases/download/v0.20.0/deckcraft-0.20.0-macos-universal.dmg 124264814 e820ee8f0d4cf938de1e759607a45e6361111c938eca1491c796d5825d6ead86
+BUNDLE <worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app
+PASS NATIVE deckcraft update: DeckCraft updated to 0.20.0; package_bytes=124264814; elapsed=18.384s
+Identifier=ai.storyteller.deckcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.20.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE deckcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app
+PROCESSES 45207 <worktree>/.proof123mac/profile-deckcraft.61ngOkPa/Applications/DeckCraft.app/Contents/MacOS/DeckCraft;
+VERSION WHILE OPEN 0.20.0
+WINDOWS [0] id:8729 "DeckCraft" (1440x900 @ 36,46) screen:0
+TEXT DeckCraft (pid 45207, ai.storyteller.deckcraft)
+TEXT   Window: id:8729 "DeckCraft" (1440x900 @ 36,46)
+TEXT   Visible elements: 39  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.deckcraft (pid 45207)
+TEXT Window: "DeckCraft", App: DeckCraft.
+TEXT 
+TEXT Showing the first 25 of 39 elements.
+TEXT 0 standard window DeckCraft
+TEXT 	1 container Window title bar
+TEXT 	2 button Home
+TEXT 	3 button (disabled) Save (⌘S)
+TEXT 	4 button Export
+TEXT 	5 button (disabled) Undo (⌘Z)
+TEXT 	6 button (disabled) Redo (⌘Y)
+TEXT 	7 button (disabled) Start from Beginning (⌘⇧Enter)
+TEXT 	8 button Customize Quick Access Toolbar
+TEXT 	9 button Search commands (⇧⌘P)
+TEXT 	10 button Present
+TEXT 	11 button (disabled) Comments
+TEXT 	12 button Light/Dark appearance
+TEXT 	13 toggle button (settable) Home, Value: 1
+TEXT 	14 toggle button (settable) New, Value: 0
+TEXT 	15 toggle button (settable) Open, Value: 0
+TEXT 	16 toggle button (settable) Options, Value: 0
+TEXT 	17 toggle button (settable) About, Value: 0
+TEXT 	18 text DeckCraft
+TEXT 	19 text New
+TEXT 	20 text More themes  →
+TEXT 	21 button Blank Presentation
+TEXT 	22 button DeckCraft
+TEXT 	23 button Harbor
+TEXT 	24 button Ember
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE deckcraft remove: DeckCraft was removed; package_bytes=0; elapsed=0.104s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.deckcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE deckcraft, private Trash and synthetic data preserved

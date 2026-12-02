@@ -1,0 +1,6 @@
+title=Bolt
+WM_CLASS(STRING) = "bolt", "bolt"
+WM_NAME(UTF8_STRING) = "Bolt"
+_NET_WM_PID(CARDINAL) = 44
+  Width: 1200
+  Height: 800

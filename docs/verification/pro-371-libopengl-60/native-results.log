@@ -1,0 +1,38 @@
+APPROVED ui-1 InstallExpected { apps: ["orca-slicer"], installed: false }
+NATIVE orca-slicer: completed: OrcaSlicer installed: 2.5.3
+APPROVED ui-2 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: failed: Couldn't open OrcaSlicer: it closed right after it started (exit code 1). It said:
+Error: missing host OpenGL runtime library libOpenGL.so.0.
+On Ubuntu/Pop!_OS/Debian, install: libopengl0
+On Arch/CachyOS, install: libglvnd
+APPROVED ui-3 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: completed: Launch request accepted
+APPROVED ui-1 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: completed: Launch request accepted
+APPROVED ui-1 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: failed: Couldn't open OrcaSlicer: it closed right after it started (exit code 1). It said:
+Error: missing host OpenGL runtime library libOpenGL.so.0.
+On Ubuntu/Pop!_OS/Debian, install: libopengl0
+On Arch/CachyOS, install: libglvnd
+APPROVED ui-2 InstallExpected { apps: ["lightcraft"], installed: false }
+NATIVE lightcraft: failed: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+APPROVED ui-3 InstallExpected { apps: ["lightcraft"], installed: false }
+NATIVE lightcraft: failed: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+APPROVED ui-4 InstallExpected { apps: ["localsend"], installed: false }
+NATIVE localsend: completed: LocalSend installed: 1.19.0
+APPROVED ui-5 Launch { app: "localsend", args: [] }
+NATIVE localsend: completed: Launch request accepted
+APPROVED ui-1 Launch { app: "localsend", args: [] }
+NATIVE localsend: completed: Launch request accepted
+APPROVED ui-2 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: failed: Couldn't open OrcaSlicer: it closed right after it started (exit code 1). It said:
+Error: missing host OpenGL runtime library libOpenGL.so.0.
+On Ubuntu/Pop!_OS/Debian, install: libopengl0
+On Arch/CachyOS, install: libglvnd
+APPROVED ui-1 Launch { app: "orca-slicer", args: [] }
+NATIVE orca-slicer: failed: Couldn't open OrcaSlicer: it closed right after it started (exit code 1). It said:
+Error: missing host OpenGL runtime library libOpenGL.so.0.
+On Ubuntu/Pop!_OS/Debian, install: libopengl0
+On Arch/CachyOS, install: libglvnd
+APPROVED ui-2 Launch { app: "localsend", args: [] }
+NATIVE localsend: completed: Launch request accepted

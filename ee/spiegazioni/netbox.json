@@ -1,0 +1,383 @@
+{
+ "checked": {
+  "commit": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
+  "content_sha256": "9ef7ddba952b2a6fa514ec210e201ec5230c3edd572ec4c6739c66698262fe07"
+ },
+ "commit": "4cfaa8f7b45fc2e8bf95309909880c70e80bef64",
+ "faq": [
+  {
+   "answer": {
+    "en": "It documents in one place how a network is built, so the people who manage it know where everything is.",
+    "it": "Serve a documentare in un unico posto come è fatta una rete, così chi la gestisce sa dove si trova ogni cosa."
+   },
+   "cites": [
+    {
+     "blob": "ebb94245bf48776203a382723fe740a54bd31fab",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "NetBox exists to empower network engineers."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The data goes into the database set in the installation configuration, on the server where the app runs.",
+    "it": "I dati finiscono nel database indicato nella configurazione dell'installazione, sul server dove gira l'app."
+   },
+   "cites": [
+    {
+     "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+     "lines": "115",
+     "path": "netbox/netbox/settings.py",
+     "quote": "DATABASES = getattr(configuration, 'DATABASES', {'default': DATABASE})"
+    },
+    {
+     "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+     "lines": "77",
+     "path": "netbox/netbox/settings.py",
+     "quote": "The database configuration must be defined using DATABASE or DATABASES."
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with Python 3.12 or newer, a database, and a configuration with allowed addresses and a secret key.",
+    "it": "Serve un server con Python 3.12 o successivo, un database e una configurazione con gli indirizzi consentiti e una chiave segreta."
+   },
+   "cites": [
+    {
+     "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+     "lines": "55",
+     "path": "netbox/netbox/settings.py",
+     "quote": "NetBox requires Python 3.12 or later."
+    },
+    {
+     "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+     "lines": "73",
+     "path": "netbox/netbox/settings.py",
+     "quote": "for parameter in ('ALLOWED_HOSTS', 'SECRET_KEY', 'REDIS'):"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "netbox",
+ "model": "claude-haiku-5-5",
+ "release": "v4.7.6",
+ "repo": "https://github.com/netbox-community/netbox",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "73",
+       "path": "netbox/netbox/settings.py",
+       "quote": "for parameter in ('ALLOWED_HOSTS', 'SECRET_KEY', 'REDIS'):"
+      },
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "75",
+       "path": "netbox/netbox/settings.py",
+       "quote": "raise ImproperlyConfigured(f\"Required parameter {parameter} is missing from configuration.\")"
+      }
+     ],
+     "text": {
+      "en": "`settings.py` reads the required parameters `ALLOWED_HOSTS`, `SECRET_KEY` and `REDIS` and stops startup if they are missing.",
+      "it": "`settings.py` legge i parametri obbligatori `ALLOWED_HOSTS`, `SECRET_KEY` e `REDIS` e interrompe l'avvio se mancano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "115",
+       "path": "netbox/netbox/settings.py",
+       "quote": "DATABASES = getattr(configuration, 'DATABASES', {'default': DATABASE})"
+      }
+     ],
+     "text": {
+      "en": "`DATABASES` is read with `getattr` and defaults to a single database named `default`.",
+      "it": "`DATABASES` viene letto con `getattr` e ha come valore predefinito un solo database chiamato `default`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cd7ded8311f10e2d65f2880e9ddbf69455dfa95",
+       "lines": "74",
+       "path": "netbox/users/models/tokens.py",
+       "quote": "For legacy v1 tokens, this field stores the plaintext 40-char token value."
+      }
+     ],
+     "text": {
+      "en": "The `plaintext` field of the Token model is only for legacy v1 tokens and is not used for v2.",
+      "it": "Il campo `plaintext` del modello Token serve solo per i token legacy v1, mentre per i v2 non viene usato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "73",
+       "path": "netbox/netbox/settings.py",
+       "quote": "for parameter in ('ALLOWED_HOSTS', 'SECRET_KEY', 'REDIS'):"
+      }
+     ],
+     "text": {
+      "en": "At startup the program checks that some essential settings are present, otherwise it stops.",
+      "it": "All'avvio il programma controlla che alcune impostazioni essenziali siano presenti, altrimenti si ferma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "77",
+       "path": "netbox/netbox/settings.py",
+       "quote": "The database configuration must be defined using DATABASE or DATABASES."
+      }
+     ],
+     "text": {
+      "en": "The data is saved in a database, which must be set in the configuration.",
+      "it": "I dati vengono salvati in un database, che deve essere indicato nella configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "55",
+       "path": "netbox/netbox/settings.py",
+       "quote": "NetBox requires Python 3.12 or later."
+      }
+     ],
+     "text": {
+      "en": "To work it needs Python version 3.12 or newer.",
+      "it": "Per funzionare serve Python in versione 3.12 o successiva."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a04f5db82b0e2ff863c97ae26e42cd4064a93f73",
+       "lines": "34",
+       "path": "netbox/project-static/styles/_variables.scss",
+       "quote": "$primary: $dark-teal;"
+      },
+      {
+       "blob": "a04f5db82b0e2ff863c97ae26e42cd4064a93f73",
+       "lines": "32",
+       "path": "netbox/project-static/styles/_variables.scss",
+       "quote": "$dark-teal: #00857D;"
+      }
+     ],
+     "text": {
+      "en": "`$primary` in `_variables.scss` points to `$dark-teal`, which in the file has the hex value 00857D.",
+      "it": "`$primary` in `_variables.scss` punta a `$dark-teal`, che nel file ha il valore esadecimale 00857D."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "af0027b8a231dda95c1eb15300ae38c951e0416c",
+       "lines": "23",
+       "path": "netbox/project-static/src/colorMode.ts",
+       "quote": "document.documentElement.setAttribute('data-bs-theme', targetMode);"
+      }
+     ],
+     "text": {
+      "en": "`colorMode.ts` sets the `data-bs-theme` attribute on the root element of the document.",
+      "it": "`colorMode.ts` imposta l'attributo `data-bs-theme` sull'elemento radice del documento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "af0027b8a231dda95c1eb15300ae38c951e0416c",
+       "lines": "52",
+       "path": "netbox/project-static/src/colorMode.ts",
+       "quote": "export function setColorMode(mode: ColorMode): void {"
+      },
+      {
+       "blob": "af0027b8a231dda95c1eb15300ae38c951e0416c",
+       "lines": "56",
+       "path": "netbox/project-static/src/colorMode.ts",
+       "quote": "new CustomEvent<ColorModeData>('netbox.colorModeChanged', {"
+      }
+     ],
+     "text": {
+      "en": "`setColorMode` saves the choice and dispatches the `netbox.colorModeChanged` event to the page.",
+      "it": "`setColorMode` salva la scelta e invia l'evento `netbox.colorModeChanged` alla pagina."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a04f5db82b0e2ff863c97ae26e42cd4064a93f73",
+       "lines": "34",
+       "path": "netbox/project-static/styles/_variables.scss",
+       "quote": "$primary: $dark-teal;"
+      }
+     ],
+     "text": {
+      "en": "The main color of the interface is a dark teal.",
+      "it": "Il colore principale dell'interfaccia è un verde acqua scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a04f5db82b0e2ff863c97ae26e42cd4064a93f73",
+       "lines": "4",
+       "path": "netbox/project-static/styles/_variables.scss",
+       "quote": "$font-family-sans-serif: 'Inter', system-ui, sans-serif;"
+      }
+     ],
+     "text": {
+      "en": "The main font is Inter, with a system font as a backup.",
+      "it": "Il carattere principale è Inter, con un carattere di sistema come riserva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "af0027b8a231dda95c1eb15300ae38c951e0416c",
+       "lines": "19",
+       "path": "netbox/project-static/src/colorMode.ts",
+       "quote": "return localStorage.setItem(COLOR_MODE_KEY, mode);"
+      }
+     ],
+     "text": {
+      "en": "The interface switches between light and dark mode and the browser remembers the choice made.",
+      "it": "L'interfaccia passa dalla modalità chiara a quella scura e il browser ricorda la scelta fatta."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3cd7ded8311f10e2d65f2880e9ddbf69455dfa95",
+       "lines": "28",
+       "path": "netbox/users/models/tokens.py",
+       "quote": "class Token(models.Model):"
+      },
+      {
+       "blob": "3cd7ded8311f10e2d65f2880e9ddbf69455dfa95",
+       "lines": "69",
+       "path": "netbox/users/models/tokens.py",
+       "quote": "write_enabled = models.BooleanField("
+      }
+     ],
+     "text": {
+      "en": "The `Token` model links each user to multiple API tokens, with an expiration date and a write flag.",
+      "it": "Il modello `Token` associa a ogni utente più token API, con una data di scadenza e un flag di scrittura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3cd7ded8311f10e2d65f2880e9ddbf69455dfa95",
+       "lines": "43",
+       "path": "netbox/users/models/tokens.py",
+       "quote": "related_name='tokens'"
+      }
+     ],
+     "text": {
+      "en": "The user field of the model uses a relation name that lets you reach the tokens from the user.",
+      "it": "Il campo utente del modello usa un nome di relazione che permette di raggiungere i token dall'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "46ae23a5c2e191418a6635c5c8d1b3925d9cae06",
+       "lines": "63",
+       "path": "netbox/netbox/settings.py",
+       "quote": "configuration = load_configuration("
+      }
+     ],
+     "text": {
+      "en": "The configuration is loaded by `load_configuration` at startup, in `settings.py`.",
+      "it": "La configurazione viene caricata da `load_configuration` all'avvio, in `settings.py`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "ebb94245bf48776203a382723fe740a54bd31fab",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "NetBox offers a cohesive, extensive, and accessible data model for all things networked."
+      },
+      {
+       "blob": "ebb94245bf48776203a382723fe740a54bd31fab",
+       "lines": "46",
+       "path": "README.md",
+       "quote": "Racks, devices, cables, IP addresses"
+      }
+     ],
+     "text": {
+      "en": "NetBox is an organized archive where you record how the network is built: devices, cables, addresses and sites.",
+      "it": "NetBox è un archivio ordinato dove si registra come è fatta la rete: apparecchi, cavi, indirizzi e sedi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ebb94245bf48776203a382723fe740a54bd31fab",
+       "lines": "34",
+       "path": "README.md",
+       "quote": "NetBox does not interact with network nodes directly"
+      }
+     ],
+     "text": {
+      "en": "The app does not control the network itself: it keeps a description of how it should be.",
+      "it": "L'app non controlla la rete in prima persona: conserva la descrizione di come dovrebbe essere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ebb94245bf48776203a382723fe740a54bd31fab",
+       "lines": "58",
+       "path": "README.md",
+       "quote": "NetBox includes a fully customizable permission system"
+      }
+     ],
+     "text": {
+      "en": "The permission system can be customized by role, which decides who can do what.",
+      "it": "Il sistema di permessi si può personalizzare per ruolo, e così si decide chi può fare cosa."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.7.6"
+}

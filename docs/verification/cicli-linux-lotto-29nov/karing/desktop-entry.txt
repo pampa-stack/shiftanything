@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Karing
+Comment=Manage your proxy profiles in a graphical client
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/karing/profile/Applications/karing_1.2.26.2933_linux_amd64.AppImage" %F
+Terminal=false
+Categories=Network;
+StartupWMClass=Karing
+X-ArtCraft-Launcher=true

@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.24.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\vectorcraft-v0.24.0.json
+OFFICIAL https://github.com/storytold/vectorcraft/releases/download/v0.24.0/vectorcraft-0.24.0-windows-x64.msi bytes=129368064 sha256=76c02477095f5b97c56927edb24b1e04bdeb780c323f3ba532c88d933e73a7ce
+AFTER version=0.24.0 source=Msi location=C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe package={63605774-A5F9-4731-A7A3-1D1E1FE41BFC}
+VERIFIED vectorcraft-0.24.0-windows-x64.msi v0.24.0 bytes=129368064 sha256=76c02477095f5b97c56927edb24b1e04bdeb780c323f3ba532c88d933e73a7ce
+PASS install 5.6s: VectorCraft installed: 0.24.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\vectorcraft.txt
+### launch old
+BEFORE version=0.24.0 source=Msi location=C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe package={63605774-A5F9-4731-A7A3-1D1E1FE41BFC}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name          Id MainWindowTitle
+----          -- ---------------
+vectorcraft 8896 VectorCraft    
+
+
+
+KILLED 1
+### update v0.24.1
+BEFORE version=0.24.0 source=Msi location=C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe package={63605774-A5F9-4731-A7A3-1D1E1FE41BFC}
+RELEASE_JSON C:/sq/w50/releases\vectorcraft-v0.24.1.json
+OFFICIAL https://github.com/storytold/vectorcraft/releases/download/v0.24.1/vectorcraft-0.24.1-windows-x64.msi bytes=130002944 sha256=72756c96d8533d7bb347f013e7f24e8be7d91dfe080849bb259fdb9d5cedee62
+AFTER version=0.24.1 source=Msi location=C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe package={D7053F6B-4F2F-4C5D-B062-9AA65EBC7597}
+VERIFIED vectorcraft-0.24.1-windows-x64.msi v0.24.1 bytes=130002944 sha256=72756c96d8533d7bb347f013e7f24e8be7d91dfe080849bb259fdb9d5cedee62
+PASS update 6.7s: VectorCraft updated to 0.24.1
+EXIT=0
+### launch new
+BEFORE version=0.24.1 source=Msi location=C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe package={D7053F6B-4F2F-4C5D-B062-9AA65EBC7597}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name          Id MainWindowTitle
+----          -- ---------------
+vectorcraft 5040 VectorCraft    
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.24.1 source=Msi location=C:\Program Files\ArtCraft\VectorCraft\vectorcraft.exe package={D7053F6B-4F2F-4C5D-B062-9AA65EBC7597}
+AFTER none
+PASS uninstall 1.3s: VectorCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\vectorcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

@@ -1,0 +1,17 @@
+2026-11-29T19:28:40+00:00	DISK AVAILABLE 21201334272
+OFFICIAL v0.20.1 https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-linux-x86_64.AppImage bytes=71125496 sha256=e7a5d244500fe45ccabfa85c632c25ecda1fb03799c318d9ad541f65b150e78f
+FILE /home/qa/shift123/profile-cadcraft/Applications/cadcraft-0.20.1-linux-x86_64.AppImage version=0.20.1 bytes=71125496 sha256=e7a5d244500fe45ccabfa85c632c25ecda1fb03799c318d9ad541f65b150e78f
+PASS cadcraft install 2501 ms CADCraft installed: 0.20.1
+OFFICIAL v0.20.1 https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-linux-x86_64.AppImage bytes=71125496 sha256=e7a5d244500fe45ccabfa85c632c25ecda1fb03799c318d9ad541f65b150e78f
+PASS cadcraft open-old 5037 ms Launch request accepted
+2026-11-29T19:29:10+00:00	GUI open-old window=4194306 CADCraft
+OFFICIAL v0.21.0 https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.AppImage bytes=85723640 sha256=ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee
+OFFICIAL v0.20.1 https://github.com/storytold/cadcraft/releases/download/v0.20.1/cadcraft-0.20.1-linux-x86_64.AppImage bytes=71125496 sha256=e7a5d244500fe45ccabfa85c632c25ecda1fb03799c318d9ad541f65b150e78f
+FILE /home/qa/shift123/profile-cadcraft/Applications/cadcraft-0.21.0-linux-x86_64.AppImage version=0.21.0 bytes=85723640 sha256=ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee
+PASS cadcraft update 4199 ms CADCraft updated to 0.21.0
+OFFICIAL v0.21.0 https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.AppImage bytes=85723640 sha256=ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee
+PASS cadcraft open-new 5059 ms Launch request accepted
+2026-11-29T19:29:44+00:00	GUI open-new window=4194306 CADCraft
+OFFICIAL v0.21.0 https://github.com/storytold/cadcraft/releases/download/v0.21.0/cadcraft-0.21.0-linux-x86_64.AppImage bytes=85723640 sha256=ff4123478f18e5a7e9d0678c1dd9131ede72868f2bfd4201e09b89be9c5c75ee
+PASS cadcraft remove 80 ms CADCraft was removed
+2026-11-29T19:29:46+00:00	PASS NATIVE APPIMAGE CYCLE cadcraft; DATA PRESERVED

@@ -1,0 +1,120 @@
+DMG wordcraft-0.18.1-macos-universal.dmg bytes=132189627 sha256=89f6e0a910f8ad5a815d8024c79324d205b56fcd2e05deed010e9016f5813dec
+PASS GITHUB DIGEST v0.18.1 wordcraft-0.18.1-macos-universal.dmg
+DMG wordcraft-0.19.1-macos-universal.dmg bytes=144499906 sha256=df13cabf63bb2591045ebf6782c17440e7ecee9556550d6dd2affecd983825b2
+PASS GITHUB DIGEST v0.19.1 wordcraft-0.19.1-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.18.1 Dmg https://github.com/storytold/wordcraft/releases/download/v0.18.1/wordcraft-0.18.1-macos-universal.dmg 132189627 89f6e0a910f8ad5a815d8024c79324d205b56fcd2e05deed010e9016f5813dec
+PASS OFFICIAL v0.19.1 Dmg https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-macos-universal.dmg 144499906 df13cabf63bb2591045ebf6782c17440e7ecee9556550d6dd2affecd983825b2
+NATIVE ORIGIN wordcraft GitHub
+PASS OFFICIAL v0.18.1 Dmg https://github.com/storytold/wordcraft/releases/download/v0.18.1/wordcraft-0.18.1-macos-universal.dmg 132189627 89f6e0a910f8ad5a815d8024c79324d205b56fcd2e05deed010e9016f5813dec
+BUNDLE <worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app
+PASS NATIVE wordcraft install: WordCraft installed: 0.18.1; package_bytes=132189627; elapsed=18.177s
+Identifier=ai.storyteller.wordcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.18.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE wordcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app
+PROCESSES 47151 <worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app/Contents/MacOS/WordCraft;
+VERSION WHILE OPEN 0.18.1
+WINDOWS [0] id:8742 "WordCraft" (1416x886 @ 48,48) screen:0
+TEXT WordCraft (pid 47151, ai.storyteller.wordcraft)
+TEXT   Window: id:8742 "WordCraft" (1416x886 @ 48,48)
+TEXT   Visible elements: 34  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.wordcraft (pid 47151)
+TEXT Window: "WordCraft", App: WordCraft.
+TEXT 
+TEXT Showing the first 25 of 34 elements.
+TEXT 0 standard window WordCraft
+TEXT 	1 button Home
+TEXT 	2 button Nuovo
+TEXT 	3 button Apri
+TEXT 	4 button (disabled) Informazioni
+TEXT 	5 button (disabled) Ripristina
+TEXT 	6 button (disabled) Salva
+TEXT 	7 button (disabled) Salva con nome
+TEXT 	8 button (disabled) Stampa
+TEXT 	9 button (disabled) Esporta
+TEXT 	10 button (disabled) Chiudi
+TEXT 	11 button Opzioni
+TEXT 	12 button Informazioni
+TEXT 	13 button Community Discord
+TEXT 	14 text Buonasera
+TEXT 	15 button Documento vuoto
+TEXT 	16 button Manuale Studio (esempio)
+TEXT 	17 button Lettera
+TEXT 	18 button Curriculum
+TEXT 	19 text Altri modelli →
+TEXT 	20 text Recenti
+TEXT 	21 text I documenti che apri compariranno qui.
+TEXT 	22 text WordCraft
+TEXT 	23 text by ArtCraft
+TEXT 	24 text AGGIORNA
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN wordcraft ArtCraftApi
+OFFERED v0.19.1 newer_without_package=None
+PASS OFFICIAL v0.19.1 Dmg https://github.com/storytold/wordcraft/releases/download/v0.19.1/wordcraft-0.19.1-macos-universal.dmg 144499906 df13cabf63bb2591045ebf6782c17440e7ecee9556550d6dd2affecd983825b2
+BUNDLE <worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app
+PASS NATIVE wordcraft update: WordCraft updated to 0.19.1; package_bytes=144499906; elapsed=18.440s
+Identifier=ai.storyteller.wordcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.19.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE wordcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app
+PROCESSES 47668 <worktree>/.proof123mac/profile-wordcraft.FRATYp3p/Applications/WordCraft.app/Contents/MacOS/WordCraft;
+VERSION WHILE OPEN 0.19.1
+WINDOWS [0] id:8755 "WordCraft" (1416x886 @ 48,48) screen:0
+TEXT WordCraft (pid 47668, ai.storyteller.wordcraft)
+TEXT   Window: id:8755 "WordCraft" (1416x886 @ 48,48)
+TEXT   Visible elements: 25  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.wordcraft (pid 47668)
+TEXT Window: "WordCraft", App: WordCraft.
+TEXT 
+TEXT 0 standard window WordCraft
+TEXT 	1 button Home
+TEXT 	2 button Nuovo
+TEXT 	3 button Apri
+TEXT 	4 button (disabled) Informazioni
+TEXT 	5 button (disabled) Ripristina
+TEXT 	6 button (disabled) Salva
+TEXT 	7 button (disabled) Salva con nome
+TEXT 	8 button (disabled) Stampa
+TEXT 	9 button (disabled) Esporta
+TEXT 	10 button (disabled) Chiudi
+TEXT 	11 button Opzioni
+TEXT 	12 button Informazioni
+TEXT 	13 button Community Discord
+TEXT 	14 text Buonasera
+TEXT 	15 button Documento vuoto
+TEXT 	16 button Manuale Studio (esempio)
+TEXT 	17 button Lettera
+TEXT 	18 button Curriculum
+TEXT 	19 text Altri modelli →
+TEXT 	20 text Recenti
+TEXT 	21 text I documenti che apri compariranno qui.
+TEXT 	22 close button
+TEXT 	23 full screen button, Secondary Actions: zoom the window
+TEXT 	24 minimize button
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE wordcraft remove: WordCraft was removed; package_bytes=0; elapsed=0.116s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.wordcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE wordcraft, private Trash and synthetic data preserved

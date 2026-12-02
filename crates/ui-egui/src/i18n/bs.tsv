@@ -136,6 +136,7 @@
 	Stop waiting; the update can be started again later	Prestani čekati; ažuriranje se može ponovo pokrenuti kasnije
 	Download again	Preuzmi ponovo
 	Install cancelled	Instalacija otkazana
+	Cancelled: Windows didn't get permission. Nothing was changed.	Otkazano: Windows nije dobio dozvolu. Ništa nije promijenjeno.
 	Install cancelled. The download is kept for the next try.	Instalacija otkazana. Preuzimanje je sačuvano za sljedeći pokušaj.
 	Update cancelled	Ažuriranje otkazano
 	Uninstall cancelled	Deinstalacija otkazana
@@ -423,6 +424,7 @@ materialcraft	Preview materials in 2D and on 3D models.	Pregledajte materijale u
 	The Craft gateway (craft-ai-mcp) is not installed beside the launcher.	Craft gateway (craft-ai-mcp) nije instaliran pored pokretača.
 	Waiting for another download…	Čeka se drugo preuzimanje…
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Izašla je verzija {latest}, ali ArtCraft Launcher je ne može instalirati preko ove kopije.
+	{latest} has no verified package for this system yet.	Verzija {latest} još nema provjeren paket za ovaj sistem.
 	{name} launch options	{name}: opcije pokretanja
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} nije otvoren: navodnik u opcijama pokretanja nije zatvoren.
 
@@ -471,39 +473,39 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Set by {name} in the environment.	Postavljeno varijablom {name} u okruženju.
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	Fontovi koje niste instalirali prikazuju pregled s ovog servera, a instalacije ga prvo pokušavaju. Prazno znači zadani server.
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	Omogući predizdanja
+	Enable developer builds?	Omogućiti predizdanja?
+	Install developer build	Instaliraj predizdanje
+	New builds as the apps evolve. Stable copies stay separate.	Nove verzije kako se aplikacije razvijaju. Stabilne kopije ostaju odvojene.
+	No developer build is available yet.	Predizdanje još nije dostupno.
+	Only this developer build will be removed. Stable copies and user data are kept.	Bit će uklonjeno samo ovo predizdanje. Stabilne kopije i korisnički podaci se zadržavaju.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Mogu se instalirati samo provjerene, izolirane verzije. Isključivanje nikada ne briše instalirane kopije niti njihove podatke.
+	Open stable	Otvori stabilnu verziju
+	Developer Builds	Predizdanja
+	Developer Build	Predizdanje
+	Developer builds are off. Installed copies and their data are kept.	Predizdanja su isključena. Instalirane kopije i njihovi podaci se zadržavaju.
+	Developer build installation is unavailable on this platform.	Instalacija predizdanja nije dostupna na ovoj platformi.
+	Show installed copy	Prikaži instaliranu kopiju
+	Stable	Stabilna
+	These are developer builds. They will have issues and may lose work.	Ovo su predizdanja. Imat će grešaka i možete izgubiti svoj rad.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	Instaliraju se odvojeno, s vlastitim postavkama. Napravite sigurnosne kopije: datoteke sačuvane u novijoj verziji možda se neće otvoriti u stabilnim verzijama.
+	Try nightly builds	Isprobaj noćne verzije
+	Turn off developer builds	Isključi predizdanja
+	Uninstall developer build	Deinstaliraj predizdanje
+	Uninstall developer build?	Deinstalirati predizdanje?
+	Uninstall developer build…	Deinstaliraj predizdanje…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	Predizdanja su isključena.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Instalirane kopije i njihovi podaci se zadržavaju. Da otkrijete nove verzije, omogućite predizdanja u Postavkama.
+	Installed developer build	Instalirano predizdanje
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Noćne verzije koriste zasebnu instalaciju i zasebne postavke. Stabilna ažuriranja ostaju nepromijenjena.
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	Nije moguće provjeriti predizdanja.
+	No developer builds are available yet.	Predizdanja još nisu dostupna.
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	Kanal predizdanja se automatski ažurira svake noći najnovijim kodom. Može imati greške, probleme s performansama i stabilnošću te nedovršen rad. Za važan posao koristite stabilni kanal.
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -517,127 +519,172 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	Noćne verzije
-	Discover nightly builds (Developer Builds page)	Otkrij noćne verzije (stranica Developer Builds)
+	Discover nightly builds (Developer Builds page)	Otkrij noćne verzije (stranica Predizdanja)
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	Odvojene instalacije, postavke i podaci. Isključivanje zadržava instalirane kopije i njihove podatke.
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	Predizdanja još nisu dostupna na ovoj platformi.
 	Betas and release candidates can replace your stable installation.	Bete i kandidati za izdanje mogu zamijeniti vašu stabilnu instalaciju.
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	Prethodni provjereni rezultat je zastario. Provjerite ponovo prije instalacije.
+	Last verified: {ago}	Posljednja provjera: {ago}
+	Last attempt: {ago}	Posljednji pokušaj: {ago}
+	Retry available in {minutes} min	Ponovni pokušaj moguć za {minutes} min
 	Announcements	Obavještenja
 	No announcements	Nema obavještenja
 @plural	Announcements, {n} unread|Announcements, {n} unread	Obavještenja, {n} nepročitano|Obavještenja, {n} nepročitana|Obavještenja, {n} nepročitanih
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	Vratiti se na {version}?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} nije objavljena, pa ako povratak na {chosen} ne uspije, pokretač umjesto toga ponovo instalira {fallback}. To je najvjerovatnije verzija koju imate.
+	Go back	Vrati se
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} više nije objavljena, pa se ne bi mogla vratiti ako povratak ne uspije.
+	Going back to an older version of {app} isn't available for this kind of install yet.	Povratak na stariju verziju aplikacije {app} još nije dostupan za ovu vrstu instalacije.
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	Kontrola agenta
+	Alternative to	Alternativa za
+	Basic	Osnovno
+	Catalog	Katalog
+	Category	Kategorija
+	GitHub stars	GitHub zvjezdice
+	Managed installation not available	Upravljana instalacija nije dostupna
+	My apps	Moje aplikacije
+	Publisher	Izdavač
+	Reset filters	Poništi filtere
+	Search	Traži
+	Quit Sh*ftAnything	Zatvori Sh*ftAnything
+	Show Sh*ftAnything	Prikaži Sh*ftAnything
+	All apps	Sve aplikacije
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · dostupno {n} ažuriranje|Sh*ftAnything · dostupna {n} ažuriranja|Sh*ftAnything · dostupno {n} ažuriranja
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	Zahtjev agenta
+	Approve this action in the launcher	Odobrite ovu radnju u pokretaču
+	Reject	Odbij
+	Approve	Odobri
+	Connect agent	Poveži agenta
+	Search the catalog and request app actions. Approve each action in this launcher.	Pretražite katalog i zatražite radnje aplikacija. Svaku radnju odobrite u ovom pokretaču.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Zahtijeva uv. Kopirajte ovu konfiguraciju u svoj MCP klijent, pa ostavite pokretač otvoren.
+	Copy configuration	Kopiraj konfiguraciju
+	Preview unavailable	Pregled nije dostupan
+	Media source	Izvor medija
+	Manage app	Upravljaj aplikacijom
+	Featured	Izdvojeno
+	Setup unavailable	Postavljanje nije dostupno
+	Check connection	Provjeri vezu
+	Documentation	Dokumentacija
+	Agent contacted this launcher in the last minute	Agent je kontaktirao ovaj pokretač u posljednjoj minuti
+	No recent agent call. Ask your client to call get_inventory.	Nema nedavnog poziva agenta. Zamolite svoj klijent da pozove get_inventory.
+	Examples	Primjeri
+	Copy examples	Kopiraj primjere
+	Request history	Historija zahtjeva
+	No requests in this session	Nema zahtjeva u ovoj sesiji
 
-	Desktop app	Desktop app
+	Desktop app	Desktop aplikacija
+	Browser app	Web aplikacija
+	Open in browser	Otvori u pregledniku
 
-	Last update	Last update
+	Last update	Posljednje ažuriranje
 
-	Download size	Download size
+	Download size	Veličina preuzimanja
 
-	Source code	Source code
+	Source code	Izvorni kod
 
-	Self-hosted	Self-hosted
+	Self-hosted	Samostalno hostirano
 
-	Contact	Contact
+	Contact	Kontakt
 
-	Popularity	Popularity
+	Popularity	Popularnost
 
-	MCP available	MCP available
+	MCP available	MCP dostupan
 
-	CLI control	CLI control
+	CLI control	CLI kontrola
 
-	API control	API control
+	API control	API kontrola
 
-	Control unverified	Control unverified
+	Control unverified	Kontrola nije provjerena
 
-	License	License
+	No API, CLI or MCP found	API, CLI ni MCP nisu pronađeni
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Community MCP	MCP zajednice
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	License not stated	Licenca nije navedena
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	License	Licenca
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Start Sh*ftAnything when I log in	Pokreni Sh*ftAnything pri prijavi
+
+	Hide Sh*ftAnything from the Dock while in the background	Sakrij Sh*ftAnything iz Docka dok radi u pozadini
+
+	Open-source alternatives	Alternative otvorenog koda
+	Sources / details	Izvori / detalji
+	Workflow Kits	Kompleti radnih tokova
+	Workflow kit data unavailable	Podaci o kompletima radnih tokova nisu dostupni
+	Choose a role and find an app for each stage.	Odaberite ulogu i pronađite aplikaciju za svaku fazu.
+	Ranking	Rang-lista
+	Review installation	Pregledaj instalaciju
+	Selected apps	Odabrane aplikacije
+	Stage	Faza
+	Open source alternatives	Alternative otvorenog koda
+	Sources checked	Provjereni izvori
+	App unavailable in catalog	Aplikacija nije dostupna u katalogu
+	Documented features	Dokumentovane mogućnosti
+	Installable	Moguće instalirati
+	Select	Odaberi
+	In progress	U toku
+	Unmanaged installation	Neupravljana instalacija
+	Install only these new apps using the native installer. Existing apps will not be updated.	Instalirajte samo ove nove aplikacije pomoću izvornog instalatera. Postojeće aplikacije neće biti ažurirane.
+	App state changed. Review your selection again.	Stanje aplikacije se promijenilo. Ponovo pregledajte svoj odabir.
+	Install selected apps	Instaliraj odabrane aplikacije
+	Compare in SH*FTER	Uporedi u SH*FTER
+	Confirmed open source alternatives	Potvrđene alternative otvorenog koda
+	Confirmed alternatives	Potvrđene alternative
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	Jedan red za svaki plaćeni softver u SH*FTER. Broji aplikacije iz kataloga koje imaju barem jednu mogućnost potvrđenu izvorom: ne mjeri popularnost ni kvalitet.
+	Backup and recovery	Sigurnosne kopije i oporavak
+	Accounting and invoicing	Računovodstvo i fakturisanje
+	CRM and ERP	CRM i ERP
+	E-commerce	E-trgovina
+	Projects and tasks	Projekti i zadaci
+	Notes and wikis	Bilješke i wikiji
+	Architecture, CAD and BIM	Arhitektura, CAD i BIM
+	Mapping and GIS	Kartografija i GIS
+	Accessibility and reading	Pristupačnost i čitanje
+	Education and science	Obrazovanje i nauka
+	Not supported on this device	Nije podržano na ovom uređaju
+	Recipe to integrate	Recept za integraciju
+
+	Favorites	Favoriti
+	Add to favorites	Dodaj u favorite
+	Remove from favorites	Ukloni iz favorita
+
+	Absent	Odsutno
+	Add a feature	Dodaj mogućnost
+	All required features confirmed	Sve obavezne mogućnosti su potvrđene
+	Choose what matters. Compare documented features.	Odaberi šta je bitno. Uporedi dokumentovane mogućnosti.
+	Compare manually	Uporedi ručno
+	Comparison data unavailable	Podaci za poređenje nisu dostupni
+	Confirmed	Potvrđeno
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	Pokrivenost računa potvrđene mogućnosti među onima s dokumentiranim stanjem. Mogućnosti koje nisu pronađene prikazuju se kao „Za provjeru“ i ne smanjuju je.
+	To verify: {n}	Za provjeru: {n}
+	Documented coverage	Dokumentovana pokrivenost
+	Evidence checked	Dokazi provjereni
+	Features to compare	Mogućnosti za poređenje
+	Manual comparison. Reuse documented features or add your own.	Ručno poređenje. Ponovo koristi dokumentovane mogućnosti ili dodaj svoje.
+	No alternatives have documented full support for any selected feature.	Nijedna alternativa nema dokumentovanu potpunu podršku ni za jednu od odabranih mogućnosti.
+	No verified evidence	Nema provjerenih dokaza
+	Paid software	Plaćeni softver
+	Partial	Djelimično
+	Remove feature	Ukloni mogućnost
+	Required	Obavezno
+	Required feature not confirmed	Obavezna mogućnost nije potvrđena
+	Required features	Obavezne mogućnosti
+	Reuse a documented feature	Ponovo koristi dokumentovanu mogućnost
+	Select a documented profile or start a manual comparison.	Odaberi dokumentovani profil ili započni ručno poređenje.
+	Select at least one feature. No percentage is calculated.	Odaberi najmanje jednu mogućnost. Procenat se ne računa.
+	Source	Izvor
+	Unverified	Neprovjereno
+	From your system's software sources	Iz softverskih izvora sistema
+	Origin can't be told	Porijeklo se ne može utvrditi
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je instaliran iz softverskih izvora vašeg sistema ({origin}). ArtCraft Launcher ga prepušta aptu: ažurirajte ga ili uklonite tamo.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} je instaliran kao sistemski paket, ali apt ovdje nema liste paketa (apt update nije pokrenut), pa ArtCraft Launcher ne može utvrditi odakle potiče i ne dira ga. Pokrenite apt update, pa provjerite ponovo.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju verziju nijedan softverski izvor ne nudi, iako izvori navode druge njegove verzije. ArtCraft Launcher ne može utvrditi potiče li iz njih ili je instaliran ručno, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} je instaliran kao sistemski paket, ali apt nije rekao odakle potiče, pa ga ArtCraft Launcher ne dira. Pokušajte ponovo ili ga ažurirajte ili uklonite pomoću apt.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju tačnu verziju nijedan softverski izvor ne nudi, ali jedan izvor navodi isti broj verzije s drugom revizijom. ArtCraft Launcher ne može utvrditi o kojem je riječ, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.

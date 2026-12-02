@@ -1,0 +1,33 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v0.40.18 Dmg https://github.com/ollama/ollama/releases/download/v0.40.18/Ollama.dmg 232758599 78880366c6ecc18891bf32eb6dd7d132938aaf55fa8bc9007503701ad6d7d1ed
+PASS OFFICIAL v0.40.19 Dmg https://github.com/ollama/ollama/releases/download/v0.40.19/Ollama.dmg 233223838 c938989f515977d56e8b4000573c9643b02aa0e8961f7c76c9c82e6aa7213bbf
+NATIVE ORIGIN ollama GitHub
+PASS OFFICIAL v0.40.18 Dmg https://github.com/ollama/ollama/releases/download/v0.40.18/Ollama.dmg 232758599 78880366c6ecc18891bf32eb6dd7d132938aaf55fa8bc9007503701ad6d7d1ed
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-ollama.noaIzt2J/Applications/Ollama.app
+PASS NATIVE ollama install: Ollama installed: 0.40.18; package_bytes=232758599; elapsed=42.085s
+Identifier=com.electron.ollama
+TeamIdentifier=3MU9H2V9Y9
+/private/tmp/shift55-mac.MzaKfoFJ/profile-ollama.noaIzt2J/Applications/Ollama.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Infra Technologies, Inc (3MU9H2V9Y9)
+BUNDLE VERSION 0.40.18
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN ollama GitHub
+PASS OFFICIAL v0.40.19 Dmg https://github.com/ollama/ollama/releases/download/v0.40.19/Ollama.dmg 233223838 c938989f515977d56e8b4000573c9643b02aa0e8961f7c76c9c82e6aa7213bbf
+BUNDLE /private/tmp/shift55-mac.MzaKfoFJ/profile-ollama.noaIzt2J/Applications/Ollama.app
+PASS NATIVE ollama update: Ollama updated to 0.40.19; package_bytes=233223838; elapsed=37.979s
+Identifier=com.electron.ollama
+TeamIdentifier=3MU9H2V9Y9
+/private/tmp/shift55-mac.MzaKfoFJ/profile-ollama.noaIzt2J/Applications/Ollama.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Infra Technologies, Inc (3MU9H2V9Y9)
+BUNDLE VERSION 0.40.19
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE ollama open: Launch request accepted; bundle=/private/tmp/shift55-mac.MzaKfoFJ/profile-ollama.noaIzt2J/Applications/Ollama.app
+PROCESSES 39840 /private/tmp/shift55-mac.MzaKfoFJ/profile-ollama.noaIzt2J/Applications/Ollama.app/Contents/MacOS/Ollama;
+OLLAMA API 
+LISTENING 
+CAPTURE -m PNG image data, 2940 x 1912, 8-bit/color RGBA, non-interlaced
+PASS NATIVE ollama remove: Ollama was removed; package_bytes=0; elapsed=0.117s
+PASS NATIVE CYCLE ollama, private Trash and synthetic data preserved

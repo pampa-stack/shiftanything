@@ -5,9 +5,10 @@ Licensed under the MIT License or the Apache License, Version 2.0, at your optio
 
 The ArtCraft name, wordmark, logo and "A" mark (docs/brand/) are trademarks of the ArtCraft Team.
 They are NOT open source and are NOT covered by the MIT or Apache-2.0 license above. This includes
-everywhere ArtCraft Launcher shows them: the app icon (assets/app-icon/, the blue "A" mark), the
-ArtCraft logo in the window header and the "A" mark used as the tray / menu-bar icon
-(docs/brand/artcraft-mark-64.png, artcraft-mark-black-44.png).
+everywhere they appear. Since #138 and #151 no package shows the ArtCraft mark or logo: the app icon
+(assets/app-icon/), the tray icon, the DMG background, the MSI art, the update dialog and the Pre-Release
+icon of the launcher come from the Sh*ftAnything icon (assets/shiftanything/icon.png, ATTRIBUTION.md).
+The files stay in docs/brand/ as part of copies of the repository, and nothing reads them.
 Their terms are in docs/brand/LICENSE-brand.txt; forks and modified versions must remove them.
 
 Third-party material
@@ -25,6 +26,79 @@ Craft App Suite app icons (assets/app-icons/*.png) — from each app's repositor
 (github.com/storytold/<app>), MIT OR Apache-2.0, Copyright (c) 2026 ArtCraft Team and the <App>
 contributors.
 
+
+Neovide 0.17.4 app icon (rendered from upstream SVG)
+--------------------------------------------------
+MIT License
+
+Copyright (c) 2023 Neovide Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+OpenScreen v2.4.0 app icon (unmodified upstream PNG)
+--------------------------------------------------
+MIT License
+
+Copyright (c) 2025 Siddharth Vaddem
+Copyright (c) 2025-2026 OpenScreen contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Umi-OCR v2.1.5 app icon (256 px frame of the upstream .ico, scaled to 128 px)
+------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2023 hiroi-sora
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 egui icon font subset (dependency asset)
 ----------------------------------------
@@ -417,6 +491,9 @@ MIT OR Apache-2.0; https://github.com/tauri-apps/tauri/tree/tauri-v2.12.5.
 Unmodified build-time MPL-2.0 dependencies: cssparser 0.37.0,
 cssparser-macros 0.7.1, dtoa-short 0.3.5, selectors 0.38.0.
 Their exact source archives are available at https://crates.io/crates/<name>/<version>.
+Local API: keyring 4.2.0, keyring-core 1.1.0 and the apple-native, windows-native and
+zbus-secret-service keyring stores (open-source-cooperative), secret-service 5.2.0
+(hwchen/secret-service-rs) and RustCrypto crates, all MIT OR Apache-2.0; hyper 1 (MIT).
 Licence texts: apps/shiftanything-tauri-proof/licenses/.
 Proof design/media provenance: apps/shiftanything-tauri-proof/media-provenance.json.
 Bundled font notices remain in assets/fonts/. Original upstream credits are preserved.
@@ -611,6 +688,16 @@ SOFTWARE.
 
 Termix v26.11.3 catalog icon
 Copyright Termix contributors. Licensed under the Apache License, Version 2.0 (LICENSE-APACHE).
+
+MarkEdit v1.37.1 and Capso v1.2.11 catalog media
+Copyright (c) 2023 MarkEdit.app
+Copyright (c) 2026 lzhgus
+Their catalog media are distributed under the MIT terms in LICENSE-MIT.
+
+Vorssaint Tools v3.4.5 catalog media
+Original icon and preview by the Vorssaint Tools project.
+Source: https://github.com/vorssaint/vorssaint-utils/tree/v3.4.5/docs/assets/readme
+The catalog media are distributed under the GPL version 3 printed below.
 
 simplewall v.3.8.7 main icon
 Original icon by the simplewall project, extracted as PNG for the catalog.

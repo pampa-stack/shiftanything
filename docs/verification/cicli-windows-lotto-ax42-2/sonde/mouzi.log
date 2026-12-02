@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE Mouzi_0.2.1_x64_en-US.msi bytes=6848512 sha256=9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88
+PROP UpgradeCode={6CB86107-E50B-5A03-97D2-9163B8F06320}
+PROP ALLUSERS=1
+PROP Manufacturer=mouzi
+PROP ProductCode={CAB66424-1D63-4915-A306-BA10F582F592}
+PROP ProductName=Mouzi
+PROP ProductVersion=0.2.1
+MSIEXEC_INSTALL_EXIT=0
+REG {CAB66424-1D63-4915-A306-BA10F582F592} | DisplayName=Mouzi | Publisher=mouzi | DisplayVersion=0.2.1 | InstallLocation=C:\Program Files\Mouzi\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Mouzi
+EXE mouzi.exe FileVersion=0.2.1 Signed=NotSigned
+LNK Mouzi.lnk -> C:\Program Files\Mouzi\mouzi.exe
+LNK Mouzi.lnk -> C:\Program Files\Mouzi\mouzi.exe
+MSIEXEC_REMOVE {CAB66424-1D63-4915-A306-BA10F582F592} EXIT=0
+LEFT 0 uninstall records

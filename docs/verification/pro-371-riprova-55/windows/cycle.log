@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.21.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\lightcraft-v0.21.1.json
+OFFICIAL https://github.com/storytold/lightcraft/releases/download/v0.21.1/lightcraft-0.21.1-windows-x64.msi bytes=99999744 sha256=16b8f4e12c93120b2db5a5f567798d1d1f33e2f55ddee901f1c8c0f072558a25
+AFTER version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\LightCraft\lightcraft.exe package={C9504483-D622-4974-9895-C685BA97ECBF}
+VERIFIED lightcraft-0.21.1-windows-x64.msi v0.21.1 bytes=99999744 sha256=16b8f4e12c93120b2db5a5f567798d1d1f33e2f55ddee901f1c8c0f072558a25
+PASS install 5.7s: LightCraft installed: 0.21.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\lightcraft.txt
+### launch old
+BEFORE version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\LightCraft\lightcraft.exe package={C9504483-D622-4974-9895-C685BA97ECBF}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### kill old
+
+Name         Id MainWindowTitle                 FileVersion
+----         -- ---------------                 -----------
+lightcraft 5992 LightCraft — LightCraft Library 0.21.1     
+
+
+
+KILLED 1
+### update v0.22.0
+BEFORE version=0.21.1 source=Msi location=C:\Program Files\ArtCraft\LightCraft\lightcraft.exe package={C9504483-D622-4974-9895-C685BA97ECBF}
+RELEASE_JSON C:/sq/w50/releases\lightcraft-v0.22.0.json
+OFFICIAL https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-windows-x64.msi bytes=108363776 sha256=4b5aac051e096b1fd61951ab193b9223f3699cccc9f4d024bb8af8ee691effff
+AFTER version=0.22.0 source=Msi location=C:\Program Files\ArtCraft\LightCraft\lightcraft.exe package={5BAC6F53-3F05-4E3F-BC03-129B184FBF34}
+VERIFIED lightcraft-0.22.0-windows-x64.msi v0.22.0 bytes=108363776 sha256=4b5aac051e096b1fd61951ab193b9223f3699cccc9f4d024bb8af8ee691effff
+PASS update 7.3s: LightCraft updated to 0.22.0
+EXIT=0
+### launch new
+BEFORE version=0.22.0 source=Msi location=C:\Program Files\ArtCraft\LightCraft\lightcraft.exe package={5BAC6F53-3F05-4E3F-BC03-129B184FBF34}
+PASS launch 2.4s: Launch request accepted
+EXIT=0
+### kill new
+
+Name         Id MainWindowTitle                 FileVersion
+----         -- ---------------                 -----------
+lightcraft 5888 LightCraft — LightCraft Library 0.22.0     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.22.0 source=Msi location=C:\Program Files\ArtCraft\LightCraft\lightcraft.exe package={5BAC6F53-3F05-4E3F-BC03-129B184FBF34}
+AFTER none
+PASS uninstall 1.3s: LightCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\lightcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

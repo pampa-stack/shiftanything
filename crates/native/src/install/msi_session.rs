@@ -71,7 +71,7 @@ pub(crate) struct Entry {
     /// The SHA-256 the package was downloaded against; the elevated side checks it again before
     /// Windows Installer touches the file.
     sha256: String,
-    /// Where the package installs, when a single install passes a folder (`INSTALLFOLDER`).
+    /// Where the package installs, when a single install passes a vendor folder property.
     destination: Option<PathBuf>,
     /// The Windows Installer context to keep; `None` takes the package's own default.
     scope: Option<MsiScope>,
@@ -130,7 +130,7 @@ fn sibling(manifest: &Path, extension: &str) -> PathBuf {
 /// installing one by one.
 #[cfg(windows)]
 pub(super) fn call(_command: &[OsString], targets: &[OsString]) -> Vec<Result<(), String>> {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use artcraft_launcher_core::protocol::PERMISSION_DECLINED;
 
     let (mut outcomes, joined, mut held) = join(targets, &signed_by_this_launcher);
     let Some((_, first)) = joined.first() else {
@@ -151,7 +151,7 @@ pub(super) fn call(_command: &[OsString], targets: &[OsString]) -> Vec<Result<()
         Prompt::Declined => {
             log::info!("the shared permission prompt was declined");
             for (at, _) in &joined {
-                outcomes[*at] = Err(CANCELLED.to_string());
+                outcomes[*at] = Err(PERMISSION_DECLINED.to_string());
             }
         }
         Prompt::Failed(e) => {
@@ -530,7 +530,7 @@ fn checked_install(entry: &Entry, signed: &dyn Fn(&Path) -> Result<(), String>, 
         // open until the end of this closure is the whole job.
         let _held = super::msi_batch::hold(&msi, &entry.sha256)?;
         signed(&msi)?;
-        let line = super::msi_batch::line(&msi, entry.destination.as_deref(), entry.scope)?;
+        let line = super::msi_batch::line(&entry.app, &msi, entry.destination.as_deref(), entry.scope)?;
         log::info!("{}: installing under the shared prompt", entry.app);
         run(&line)
     })();

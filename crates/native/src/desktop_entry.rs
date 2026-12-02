@@ -18,10 +18,23 @@ pub const MARKER: &str = "X-ArtCraft-Launcher=true";
 
 /// The menu categories and the window class each app's own `.desktop` file declares.
 pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
+    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+        return (recipe.categories, recipe.wm_class);
+    }
     if let Some(meta) = artcraft_launcher_core::hosted_catalog::metadata(app.id) {
         return (meta.desktop_categories.as_str(), Some(meta.startup_wm_class.as_str()));
     }
     match app.id {
+        "opencode" => ("Development;", Some("ai.opencode.desktop")),
+        "orca" => ("Development;IDE;", Some("orca")),
+        "dust3d" => ("Graphics;", Some("Dust3D")),
+        "rawtherapee" => ("Graphics;Photography;", None),
+        "mister-download-manager" => ("Network;FileTransfer;", None),
+        "openpencil" => ("Graphics;", Some("OpenPencil")),
+        "ultimaker-cura" => ("Graphics;3DGraphics;Engineering;", Some("UltiMaker-Cura")),
+        "paseo" => ("Development;", Some("Paseo")),
+        "t3code" => ("Development;", Some("com.t3tools.T3Code")),
+        "voice-studio" => ("Audio;", Some("VoiceStudio")),
         "pencil2d" => ("Graphics;2DGraphics;VectorGraphics;RasterGraphics;Qt;", Some("Pencil2D")),
         "openshot-video-editor" => ("GNOME;GTK;AudioVideo;Video;AudioVideoEditing;", Some("openshot")),
         "musescore" => ("AudioVideo;Audio;Music;Qt;", Some("MuseScore4")),
@@ -32,8 +45,11 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "audacity" => ("AudioVideo;Audio;AudioVideoEditing;", Some("Audacity4")),
         "drawio" => ("Graphics;", Some("draw-io")),
         "nextcloud-desktop" => ("Utility;X-SuSE-SyncUtility;", Some("Nextcloud")),
+        "neovide" => ("Development;TextEditor;", Some("neovide")),
+        "openscreen" => ("AudioVideo;Video;Recorder;", Some("openscreen")),
         "cryptomator" => ("Utility;Security;FileTools;", Some("org.cryptomator.launcher.Cryptomator$MainApp")),
         "joplin" => ("Office;", Some("appimagekit-joplin")),
+        "logseq-db" => ("Office;", Some("logseq")),
         "notepadnext" => ("Qt;TextEditor;Utility;", Some("NotepadNext")),
         "rapidraw" => ("Graphics;Photography;", Some("RapidRAW")),
         "rustdesk" => ("Utility;Network;", Some("rustdesk")),
@@ -56,6 +72,21 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "texturecraft" => ("Graphics;3DGraphics;", Some("texturecraft")),
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
+        "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
+        "rizzo-pii" => ("Office;Utility;", Some("App")),
+        "bolt-diy" => ("Development;", Some("bolt")),
+        "openhands-canvas" => ("Development;", Some("openhands-agent-canvas")),
+        "openclaw" => ("Network;Utility;", Some("Openclaw-desktop")),
+        "openmausbot" => ("Development;", Some("com.openmausbot.app")),
+        "atomic-chat" => ("Network;", Some("Atomic-Chat")),
+        "aiderdesk" => ("Development;", Some("aider-desk")),
+        "locally-uncensored" => ("Utility;", Some("Locally-uncensored")),
+        "epicenter-whispering" => ("AudioVideo;Utility;", Some("Whispering")),
+        "karing" => ("Network;", Some("Karing")),
+        "localai" => ("Development;", Some("local-ai-launcher")),
+        "deepchat" => ("Network;Chat;", Some("deepchat")),
+        "codenomad" => ("Development;", Some("codenomad-tauri")),
+        // LOT-DESKTOP-END
         _ => ("Graphics;", None),
     }
 }
@@ -141,6 +172,11 @@ pub fn render(app: &CraftApp, appimage: &Path, icon: bool) -> Option<String> {
     text.push_str(" %F\n");
     if icon {
         text.push_str(&format!("Icon={}\n", app.linux_desktop_id()));
+    } else if let (Some(file), Some(folder)) =
+        (artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.icon), appimage.parent())
+    {
+        // No icon from the catalog: the app's own, from its folder.
+        text.push_str(&format!("Icon={}\n", value(&folder.join(file).display().to_string())));
     }
     text.push_str("Terminal=false\n");
     text.push_str(&format!("Categories={categories}\n"));
@@ -199,6 +235,30 @@ mod tests {
 
     use super::*;
 
+    /// The window class each lot app declared when it was opened for its cycle
+    /// (`docs/verification/cicli-linux-lotto-29nov/<app>/previous-window.txt`): the menu entry names it,
+    /// so the desktop can match the window to the entry.
+    #[test]
+    fn the_lot_menu_entries_name_the_window_class_each_app_declared() {
+        for (id, class) in [
+            ("localai", "local-ai-launcher"),
+            ("karing", "Karing"),
+            ("locally-uncensored", "Locally-uncensored"),
+            ("openclaw", "Openclaw-desktop"),
+            ("rizzo-pii", "App"),
+            ("openhands-canvas", "openhands-agent-canvas"),
+            ("aiderdesk", "aider-desk"),
+            ("atomic-chat", "Atomic-Chat"),
+            ("openmausbot", "com.openmausbot.app"),
+            ("epicenter-whispering", "Whispering"),
+            ("bolt-diy", "bolt"),
+        ] {
+            let app = CraftApp::by_id(id).unwrap();
+            let text = render(app, Path::new("/home/ana/Applications/app.AppImage"), false).unwrap();
+            assert!(text.lines().any(|line| line == format!("StartupWMClass={class}")), "{id}: {text}");
+        }
+    }
+
     fn app(id: &str) -> &'static CraftApp {
         CraftApp::by_id(id).unwrap()
     }
@@ -230,6 +290,16 @@ mod tests {
         // The spec forbids `=` in the executable name or path, even quoted.
         assert_eq!(exec_quote(Path::new("/opt/artcraft=beta/app")), None);
         assert!(render(app("photocraft"), Path::new("/a/line\nbreak.AppImage"), true).is_none());
+    }
+
+    #[test]
+    fn desktop_entries_match_their_x11_windows() {
+        for (id, class) in [("neovide", "neovide"), ("openscreen", "openscreen"), ("logseq-db", "logseq"), ("umi-ocr", "Umi-OCR")] {
+            let app = app(id);
+            let text = render(app, Path::new("/home/ana/Applications/app.AppImage"), true).unwrap();
+            assert!(text.lines().any(|line| line.strip_prefix("StartupWMClass=") == Some(class)));
+            assert!(text.lines().any(|line| line.strip_prefix("Icon=") == Some(app.linux_desktop_id().as_str())));
+        }
     }
 
     #[test]

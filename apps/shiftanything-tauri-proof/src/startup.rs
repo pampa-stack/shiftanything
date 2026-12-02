@@ -23,6 +23,27 @@ pub(crate) fn start(args: Vec<OsString>) -> Result<Option<Launch>, StartupError>
         println!("shiftanything {}", env!("CARGO_PKG_VERSION"));
         return Ok(None);
     }
+    if args.len() == 1 && args[0] == "--check-update-channel" {
+        crate::launcher_update::check_packaged_channel()?;
+        return Ok(None);
+    }
+    #[cfg(target_os = "linux")]
+    if args.first().is_some_and(|flag| flag == "--install-update-deb") {
+        // The elevated half of an update, run by pkexec before any window exists.
+        let [_, package, sha256, version] = args.as_slice() else { return Err("Expected --install-update-deb <package> <sha256> <version>".into()) };
+        let (Some(sha256), Some(version)) = (sha256.to_str(), version.to_str()) else {
+            return Err("--install-update-deb takes UTF-8 arguments".into());
+        };
+        if let Err(error) = crate::launcher_update::install_update_deb(Path::new(package), sha256, version) {
+            if let Some(code) = crate::launcher_update::elevated_exit_code(error) {
+                // The launcher that asked for root reads this code to tell the user what happened.
+                eprintln!("Error: {error:?}");
+                std::process::exit(code);
+            }
+            return Err(error.into());
+        }
+        return Ok(None);
+    }
     #[cfg(windows)]
     if !args.is_empty() {
         return windows_arguments(&args);
@@ -59,6 +80,23 @@ fn windows_arguments(args: &[OsString]) -> Result<Option<Launch>, StartupError> 
 
 fn finder_launch(args: &[OsString]) -> bool {
     cfg!(target_os = "macos") && args.len() == 1 && args[0].as_encoded_bytes().starts_with(b"-psn_")
+}
+
+pub(crate) fn relaunch(executable: &Path) -> io::Result<()> {
+    use std::process::{Command, Stdio};
+
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    let mut command = Command::new(executable);
+    if !finder_launch(&args) {
+        command.args(args);
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        command.process_group(0);
+    }
+    command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn()?;
+    Ok(())
 }
 
 fn desktop() -> Result<Option<Launch>, StartupError> {

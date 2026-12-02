@@ -1,0 +1,48 @@
+2026-11-29T01:14:19+00:00 super-productivity AVAILABLE 23144685568
+super-productivity before install: Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false }
+super-productivity JobFinished: Ok("Flathub app installed")
+super-productivity after install: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 2, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.2.0"), update_available: false, can_remove: true, can_open: true })
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+2026-11-29T01:15:15+00:00 super-productivity current-install a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e
+/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e/export/share/applications/com.super_productivity.SuperProductivity.desktop
+/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e/export/share/icons/hicolor/scalable/apps/com.super_productivity.SuperProductivity.svg
+Updating app/com.super_productivity.SuperProductivity/x86_64/stable
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+2026-11-29T01:15:17+00:00 super-productivity previous 33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8
+super-productivity before external: Status { installable: false, installed: Some(Installed { version: Some(Version { major: 20, minor: 1, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8", package: Some("com.super_productivity.SuperProductivity"), externally_managed: true, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.1.0"), update_available: false, can_remove: false, can_open: true }
+super-productivity JobFinished: Err("Approved action rejected: native installation state changed")
+super-productivity JobFinished: Err("This Flatpak is managed outside the launcher")
+super-productivity after external: Some(Status { installable: false, installed: Some(Installed { version: Some(Version { major: 20, minor: 1, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8", package: Some("com.super_productivity.SuperProductivity"), externally_managed: true, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.1.0"), update_available: false, can_remove: false, can_open: true })
+Ignoring invalid max threads value 4294967295 > max (100000).
+super-productivity before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 1, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.1.0"), update_available: true, can_remove: true, can_open: true }
+super-productivity JobFinished: Ok("Launch request accepted")
+super-productivity after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 1, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.1.0"), update_available: true, can_remove: true, can_open: true })
+  Map State: IsViewable
+com.super_productivity.SuperProductivity
+com.super_productivity.SuperProductivity
+2026-11-29T01:15:28+00:00 super-productivity previous GUI WM_NAME(UTF8_STRING) = "Super Productivity"
+WM_CLASS(STRING) = "superproductivity", "superproductivity"
+2026-11-29T01:15:28+00:00 super-productivity AVAILABLE 20432998400
+super-productivity before update: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 1, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/33d0c4f8fc49bb51cb2f26c5e49a260fc1912fa9fed585cb5136e15cb9f47ab8", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.1.0"), update_available: true, can_remove: true, can_open: true }
+super-productivity JobFinished: Ok("Flathub app updated")
+super-productivity after update: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 2, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.2.0"), update_available: false, can_remove: true, can_open: true })
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+2026-11-29T01:15:32+00:00 super-productivity current a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e
+/home/qa/profiles/super-productivity-after210/.var/app/com.super_productivity.SuperProductivity/fixture.txt: OK
+super-productivity before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 2, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.2.0"), update_available: false, can_remove: true, can_open: true }
+super-productivity JobFinished: Ok("Launch request accepted")
+super-productivity after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 2, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.2.0"), update_available: false, can_remove: true, can_open: true })
+  Map State: IsViewable
+com.super_productivity.SuperProductivity
+com.super_productivity.SuperProductivity
+2026-11-29T01:15:43+00:00 super-productivity current GUI WM_NAME(UTF8_STRING) = "Super Productivity"
+WM_CLASS(STRING) = "superproductivity", "superproductivity"
+super-productivity before remove: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 20, minor: 2, patch: 0 }), source: Flatpak, location: "/home/qa/profiles/super-productivity-after210/data/flatpak/app/com.super_productivity.SuperProductivity/x86_64/stable/a9e7bb21f564692f7f3d98f649fc069753feab4416e80147db7d98e847fb942e", package: Some("com.super_productivity.SuperProductivity"), externally_managed: false, origin: Some("flathub"), installation: Some("user") }), installed_version_label: Some("v20.2.0"), update_available: false, can_remove: true, can_open: true }
+super-productivity JobFinished: Ok("Flathub app removed")
+super-productivity after remove: Some(Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false })
+/home/qa/profiles/super-productivity-after210/.var/app/com.super_productivity.SuperProductivity/fixture.txt: OK
+2026-11-29T01:15:43+00:00 super-productivity PASS signed native cycle, two GUI opens and synthetic data retained
+2026-11-29T01:15:45+00:00 super-productivity EXIT 0 remove

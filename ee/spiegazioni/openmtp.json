@@ -1,0 +1,557 @@
+{
+ "checked": {
+  "commit": "b465eb5c4b2a3c2408b580607a55719e4f5f4104",
+  "content_sha256": "bde4ad8eb80ec6b23adab7833591a4d67870504853a9b590c479a7957ff32797"
+ },
+ "commit": "b465eb5c4b2a3c2408b580607a55719e4f5f4104",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for copying files between a Mac and an Android phone, with two side-by-side panels to see both sides.",
+    "it": "Serve a copiare file tra il Mac e un telefono Android, con due pannelli affiancati per vedere entrambi i lati."
+   },
+   "cites": [
+    {
+     "blob": "94b0299a49a65cfb401fd40e542485d6c0b4ef13",
+     "lines": "5",
+     "path": "package.json",
+     "quote": "OpenMTP | Android File Transfer for macOS"
+    },
+    {
+     "blob": "0b2482544a3ae08eeea8e58b5a7c7e85b72e5a47",
+     "lines": "26",
+     "path": "README.md",
+     "quote": "Split pane views for both Local Computer and Android device"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are kept in a file called settings.json, inside an app folder in the user's Library on a Mac, under Application Support. If usage statistics are on, the app sends events to the Mixpanel service. Update checks go through GitHub.",
+    "it": "Le impostazioni stanno in un file chiamato settings.json, dentro una cartella dell'app nella Libreria dell'utente su Mac, sotto Application Support. Se le statistiche d'uso sono attive, l'app invia eventi al servizio Mixpanel. Il controllo degli aggiornamenti passa da GitHub."
+   },
+   "cites": [
+    {
+     "blob": "4e1c30e6791d7dac7103eade23edd16d0be30782",
+     "lines": "30",
+     "path": "app/constants/paths.js",
+     "quote": "const settingsFile = join(profileDir, `./settings.json`);"
+    },
+    {
+     "blob": "d501dc775642bb8990d3f308dd9e9bd6f83dfd2b",
+     "lines": "10",
+     "path": "app/utils/files.js",
+     "quote": "return join(homeDir, 'Library', 'Application Support', APP_BUNDLE_ID);"
+    },
+    {
+     "blob": "7e4e784113be04ec3553ed4c935409a57f6e1501",
+     "lines": "49",
+     "path": "app/services/analytics/index.js",
+     "quote": "await this.mixpanelAnalytics.sendEvent(key, _value);"
+    },
+    {
+     "blob": "fea65a73779ec63fb8794b391487235d990597db",
+     "lines": "57",
+     "path": "electron-builder-config.js",
+     "quote": "provider: 'github',"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac running macOS, and the README lists macOS 11.0 or later. You also need an Android phone connected with a cable. On older macOS versions the app switches to Legacy mode.",
+    "it": "Serve un Mac con macOS, e il README indica macOS 11.0 o successivo. Serve anche un telefono Android collegato con un cavo. Su versioni più vecchie di macOS l'app passa alla modalità Legacy."
+   },
+   "cites": [
+    {
+     "blob": "0b2482544a3ae08eeea8e58b5a7c7e85b72e5a47",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "System Requirements: macOS 11.0 (Big Sur) or higher"
+    },
+    {
+     "blob": "0b2482544a3ae08eeea8e58b5a7c7e85b72e5a47",
+     "lines": "21",
+     "path": "README.md",
+     "quote": "Plug and Play via USB"
+    },
+    {
+     "blob": "bd17729dd79ffac669e3e3b231daaf6d869a65f6",
+     "lines": "85",
+     "path": "app/main.dev.js",
+     "quote": "const shouldEnableKalamMode = isKalamModeSupported();"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "openmtp",
+ "model": "claude-haiku-5-5",
+ "release": "v3.3.0",
+ "repo": "https://github.com/ganeshrvel/openmtp",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b0a0df692c4445bd96674c1aa7557e79b5def292",
+       "lines": "15",
+       "path": "app/data/file-explorer/controllers/FileExplorerController.js",
+       "quote": "this.repository = new FileExplorerRepository();"
+      }
+     ],
+     "text": {
+      "en": "`FileExplorerController` creates a `FileExplorerRepository` instance in its constructor, stored in `this.repository`.",
+      "it": "`FileExplorerController` crea nel costruttore un'istanza di `FileExplorerRepository`, salvata in `this.repository`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4d27a2ed519a136acd0fee8d44291e46c8dc5552",
+       "lines": "32",
+       "path": "app/data/file-explorer/repositories/FileExplorerRepository.js",
+       "quote": "return this.kalamMtpDataSource.initialize();"
+      }
+     ],
+     "text": {
+      "en": "In the Kalam branch, `FileExplorerRepository` initializes the phone through `kalamMtpDataSource`.",
+      "it": "Nel ramo Kalam, `FileExplorerRepository` inizializza il telefono tramite `kalamMtpDataSource`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e57acc722ef6d5638e476deb1ce26c30b961973",
+       "lines": "13",
+       "path": "app/data/file-explorer/data-sources/FileExplorerKalamDataSource.js",
+       "quote": "this.kalamFfi = new Kalam();"
+      },
+      {
+       "blob": "7e57acc722ef6d5638e476deb1ce26c30b961973",
+       "lines": "46",
+       "path": "app/data/file-explorer/data-sources/FileExplorerKalamDataSource.js",
+       "quote": "return this.kalamFfi.initialize();"
+      }
+     ],
+     "text": {
+      "en": "`FileExplorerKalamDataSource` creates a `Kalam` and calls `initialize` on it.",
+      "it": "`FileExplorerKalamDataSource` crea un `Kalam` e chiama `initialize` su di lui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3df72dd97a3fc1034c552bdc401c7f855143e3ba",
+       "lines": "11",
+       "path": "ffi/kalam/src/Kalam.js",
+       "quote": "this.lib = koffi.load(this.libPath);"
+      },
+      {
+       "blob": "3df72dd97a3fc1034c552bdc401c7f855143e3ba",
+       "lines": "17",
+       "path": "ffi/kalam/src/Kalam.js",
+       "quote": "this.fnDictionary = Object.freeze({"
+      }
+     ],
+     "text": {
+      "en": "`Kalam` loads the library with `koffi.load` and defines native function signatures in `fnDictionary`.",
+      "it": "`Kalam` carica la libreria con `koffi.load` e definisce le firme delle funzioni native in `fnDictionary`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b0a0df692c4445bd96674c1aa7557e79b5def292",
+       "lines": "15",
+       "path": "app/data/file-explorer/controllers/FileExplorerController.js",
+       "quote": "this.repository = new FileExplorerRepository();"
+      },
+      {
+       "blob": "4d27a2ed519a136acd0fee8d44291e46c8dc5552",
+       "lines": "32",
+       "path": "app/data/file-explorer/repositories/FileExplorerRepository.js",
+       "quote": "return this.kalamMtpDataSource.initialize();"
+      }
+     ],
+     "text": {
+      "en": "File code is split into parts: a controller receives requests and passes work to a repository that talks to the phone.",
+      "it": "Il codice dei file è diviso in parti: un controllore riceve le richieste e passa il lavoro a un archivio che parla con il telefono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4e1c30e6791d7dac7103eade23edd16d0be30782",
+       "lines": "30",
+       "path": "app/constants/paths.js",
+       "quote": "const settingsFile = join(profileDir, `./settings.json`);"
+      },
+      {
+       "blob": "0051a95a12a1ad9c74553ce35af536be166e4dde",
+       "lines": "25",
+       "path": "app/classes/Storage.js",
+       "quote": "return JSON.parse(_stream);"
+      }
+     ],
+     "text": {
+      "en": "User settings are saved in a text file inside a folder belonging to the user.",
+      "it": "Le impostazioni scelte dall'utente sono salvate in un file di testo dentro una cartella dell'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3df72dd97a3fc1034c552bdc401c7f855143e3ba",
+       "lines": "8",
+       "path": "ffi/kalam/src/Kalam.js",
+       "quote": "export class Kalam {"
+      },
+      {
+       "blob": "3df72dd97a3fc1034c552bdc401c7f855143e3ba",
+       "lines": "11",
+       "path": "ffi/kalam/src/Kalam.js",
+       "quote": "this.lib = koffi.load(this.libPath);"
+      }
+     ],
+     "text": {
+      "en": "To talk to the phone, the program loads a native library called Kalam.",
+      "it": "Per parlare con il telefono, il programma carica una libreria nativa chiamata Kalam."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bd17729dd79ffac669e3e3b231daaf6d869a65f6",
+       "lines": "5",
+       "path": "app/main.dev.js",
+       "quote": "import { app, BrowserWindow, ipcMain, nativeTheme } from 'electron';"
+      }
+     ],
+     "text": {
+      "en": "The program is built with Electron, a system that uses web technologies to make desktop apps.",
+      "it": "Il programma è costruito con Electron, un sistema che usa tecnologie web per creare app da computer."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d23d36e664132a9d9dee0d2eaf769ae7ea1904ba",
+       "lines": "102",
+       "path": "app/containers/App/styles/index.js",
+       "quote": "export const materialUiTheme = ({ ...args }) => {"
+      },
+      {
+       "blob": "d23d36e664132a9d9dee0d2eaf769ae7ea1904ba",
+       "lines": "105",
+       "path": "app/containers/App/styles/index.js",
+       "quote": "const palette = getCurrentThemePalette(appThemeMode);"
+      }
+     ],
+     "text": {
+      "en": "`materialUiTheme` builds the Material UI theme from the palette returned by `getCurrentThemePalette`.",
+      "it": "`materialUiTheme` costruisce il tema di Material UI partendo dalla palette di `getCurrentThemePalette`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d23d36e664132a9d9dee0d2eaf769ae7ea1904ba",
+       "lines": "132",
+       "path": "app/containers/App/styles/index.js",
+       "quote": "'--app-bg-color': palette.background.paper,"
+      },
+      {
+       "blob": "de31aef7579c80d58e97224bb60b489cc4a00542",
+       "lines": "15",
+       "path": "app/styles/scss/base/_variables.scss",
+       "quote": "$appBgColor: var(--app-bg-color) !default;"
+      }
+     ],
+     "text": {
+      "en": "The background color is passed as the CSS variable `--app-bg-color`, then read by the style files.",
+      "it": "Il colore di sfondo passa come variabile CSS `--app-bg-color`, poi viene letto dai file di stile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fb72f23b9fb9caf413f576ae2184235467683ce1",
+       "lines": "11",
+       "path": "app/helpers/theme.js",
+       "quote": "export const getAppThemeMode = (appThemeModeSettings) => {"
+      },
+      {
+       "blob": "fb72f23b9fb9caf413f576ae2184235467683ce1",
+       "lines": "13",
+       "path": "app/helpers/theme.js",
+       "quote": "const { shouldUseDarkColors } = remote?.nativeTheme ?? nativeTheme ?? {};"
+      }
+     ],
+     "text": {
+      "en": "`getAppThemeMode` returns the chosen mode if it is light or dark; otherwise it reads `shouldUseDarkColors` from `nativeTheme`.",
+      "it": "`getAppThemeMode` restituisce la modalità scelta se è chiara o scura; altrimenti legge `shouldUseDarkColors` da `nativeTheme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c53f1e4fca90dcb421ca1732555cf5375c84d233",
+       "lines": "9",
+       "path": "app/components/Snackbars/styles/SnackbarThemeWrapper.js",
+       "quote": "backgroundColor: theme.palette.snackbar.error,"
+      }
+     ],
+     "text": {
+      "en": "`SnackbarThemeWrapper` uses `theme.palette.snackbar.error` as the background color for errors.",
+      "it": "`SnackbarThemeWrapper` usa `theme.palette.snackbar.error` come colore di sfondo degli errori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "bd2856a1fa88c60fdf73834103825ecc41c1fc34",
+       "lines": "33",
+       "path": "app/containers/Settings/reducers.js",
+       "quote": "appThemeMode: APP_THEME_MODE_TYPE.auto,"
+      },
+      {
+       "blob": "fb72f23b9fb9caf413f576ae2184235467683ce1",
+       "lines": "13",
+       "path": "app/helpers/theme.js",
+       "quote": "const { shouldUseDarkColors } = remote?.nativeTheme ?? nativeTheme ?? {};"
+      }
+     ],
+     "text": {
+      "en": "The app has a light and a dark theme, and by default it follows the choice made on the Mac.",
+      "it": "L'app ha un tema chiaro e uno scuro, e di base segue la scelta fatta sul Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d23d36e664132a9d9dee0d2eaf769ae7ea1904ba",
+       "lines": "16",
+       "path": "app/containers/App/styles/index.js",
+       "quote": "export const getColorPalette = () => {"
+      },
+      {
+       "blob": "d23d36e664132a9d9dee0d2eaf769ae7ea1904ba",
+       "lines": "98",
+       "path": "app/containers/App/styles/index.js",
+       "quote": "export const getCurrentThemePalette = (appThemeMode) => {"
+      }
+     ],
+     "text": {
+      "en": "The colors are listed in two groups, one for the light theme and one for the dark theme.",
+      "it": "I colori sono elencati in due gruppi, uno per il tema chiaro e uno per il tema scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1870e79829bfcfd0253c1ed615fdff1bda29ba20",
+       "lines": "1",
+       "path": "app/styles/scss/app.global.scss",
+       "quote": "@import './themes/fonts';"
+      },
+      {
+       "blob": "de31aef7579c80d58e97224bb60b489cc4a00542",
+       "lines": "9",
+       "path": "app/styles/scss/base/_variables.scss",
+       "quote": "$roboto: 'Roboto', sans-serif;"
+      }
+     ],
+     "text": {
+      "en": "Text uses the Roboto font, loaded from the app's main style sheet.",
+      "it": "Il testo usa il font Roboto, caricato dal foglio di stile principale dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c53f1e4fca90dcb421ca1732555cf5375c84d233",
+       "lines": "9",
+       "path": "app/components/Snackbars/styles/SnackbarThemeWrapper.js",
+       "quote": "backgroundColor: theme.palette.snackbar.error,"
+      },
+      {
+       "blob": "d23d36e664132a9d9dee0d2eaf769ae7ea1904ba",
+       "lines": "23",
+       "path": "app/containers/App/styles/index.js",
+       "quote": "const snackbarError = `#f33950`;"
+      }
+     ],
+     "text": {
+      "en": "Error notices use a red color defined in the theme colors.",
+      "it": "Gli avvisi di errore usano un rosso definito nei colori del tema."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "bd17729dd79ffac669e3e3b231daaf6d869a65f6",
+       "lines": "39",
+       "path": "app/main.dev.js",
+       "quote": "const isDeviceBootable = bootTheDevice();"
+      },
+      {
+       "blob": "bd17729dd79ffac669e3e3b231daaf6d869a65f6",
+       "lines": "17",
+       "path": "app/main.dev.js",
+       "quote": "import { bootLoader } from './helpers/bootHelper';"
+      }
+     ],
+     "text": {
+      "en": "At startup, `main.dev.js` calls `bootTheDevice` to prepare the environment, through `bootLoader`.",
+      "it": "All'avvio, `main.dev.js` chiama `bootTheDevice` per preparare l'ambiente, tramite `bootLoader`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "21c5c0314ac696a0f2550c335f35f69677ecef74",
+       "lines": "8",
+       "path": "app/helpers/storageHelper.js",
+       "quote": "export const settingsStorage = new Storage(settingsFile, false);"
+      },
+      {
+       "blob": "0051a95a12a1ad9c74553ce35af536be166e4dde",
+       "lines": "25",
+       "path": "app/classes/Storage.js",
+       "quote": "return JSON.parse(_stream);"
+      }
+     ],
+     "text": {
+      "en": "`settingsStorage` is an instance of `Storage` and reads a JSON file.",
+      "it": "`settingsStorage` è un'istanza di `Storage` e legge un file in formato JSON."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e77996c0dd24ede68a188e13afa35c269a8fe27d",
+       "lines": "103",
+       "path": "app/helpers/binaries.js",
+       "quote": "export function isKalamModeSupported() {"
+      },
+      {
+       "blob": "e77996c0dd24ede68a188e13afa35c269a8fe27d",
+       "lines": "104",
+       "path": "app/helpers/binaries.js",
+       "quote": "return macosVersion.is(KALAM_MODE_MIN_MACOS_VERSION);"
+      }
+     ],
+     "text": {
+      "en": "`isKalamModeSupported` returns the result of a check on the macOS version.",
+      "it": "`isKalamModeSupported` restituisce il risultato di un controllo sulla versione di macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fe7071bf271f12f39da4e4bfc8c6889f2a4691ad",
+       "lines": "2",
+       "path": "app/classes/AppUpdate.js",
+       "quote": "import { autoUpdater } from 'electron-updater';"
+      }
+     ],
+     "text": {
+      "en": "`AppUpdate` uses `autoUpdater` from the electron-updater library for updates.",
+      "it": "`AppUpdate` usa `autoUpdater` della libreria electron-updater per gli aggiornamenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "94b0299a49a65cfb401fd40e542485d6c0b4ef13",
+       "lines": "5",
+       "path": "package.json",
+       "quote": "OpenMTP | Android File Transfer for macOS"
+      }
+     ],
+     "text": {
+      "en": "OpenMTP is an app for copying files between a Mac and an Android phone connected with a cable.",
+      "it": "OpenMTP è un'app per copiare file tra un Mac e un telefono Android collegato con un cavo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0b2482544a3ae08eeea8e58b5a7c7e85b72e5a47",
+       "lines": "21",
+       "path": "README.md",
+       "quote": "Plug and Play via USB"
+      }
+     ],
+     "text": {
+      "en": "According to the README, connecting the phone with a cable is enough, with no complicated steps.",
+      "it": "Secondo il README basta collegare il telefono con il cavo, senza passaggi complicati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0b2482544a3ae08eeea8e58b5a7c7e85b72e5a47",
+       "lines": "26",
+       "path": "README.md",
+       "quote": "Split pane views for both Local Computer and Android device"
+      }
+     ],
+     "text": {
+      "en": "The window shows two side-by-side panels, one for the Mac files and one for the phone files.",
+      "it": "La finestra mostra due pannelli affiancati, uno per i file del Mac e uno per quelli del telefono."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fea65a73779ec63fb8794b391487235d990597db",
+       "lines": "57",
+       "path": "electron-builder-config.js",
+       "quote": "provider: 'github',"
+      },
+      {
+       "blob": "fe7071bf271f12f39da4e4bfc8c6889f2a4691ad",
+       "lines": "2",
+       "path": "app/classes/AppUpdate.js",
+       "quote": "import { autoUpdater } from 'electron-updater';"
+      }
+     ],
+     "text": {
+      "en": "The program can check for new versions published on GitHub, as set in the publishing configuration.",
+      "it": "Il programma può controllare nuove versioni pubblicate su GitHub, come indicato nella configurazione di pubblicazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.3.0"
+}

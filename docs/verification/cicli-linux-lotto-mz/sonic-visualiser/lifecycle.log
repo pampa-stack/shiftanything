@@ -1,0 +1,121 @@
+2026-11-30T19:47:41+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=16870969344
+DIGESTS launcher=sha256sum (GitHub publishes none) ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+OFFICIAL sv_v5.2 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2/sonic-visualiser_5.2_amd64.deb bytes=4978208 sha256=ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED sonic-visualiser refuse-install 681 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum (GitHub publishes none) ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+OFFICIAL sv_v5.2 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2/sonic-visualiser_5.2_amd64.deb bytes=4978208 sha256=ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+DETECTED before install: None None
+  libb2-1 libdouble-conversion3 libfftw3-double3 libfishsound1 libid3tag0
+  libinput-bin libinput10 liblo7 liblrdf0 libmad0 libmd4c0 libmtdev1t64
+  liboggz2 libopengl0 libopusfile0 libpcre2-16-0 libpcre2-8-0 libqt6core6t64
+  libqt6dbus6t64 libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6
+  libqt6qmlmodels6 libqt6quick6 libqt6svg6 libqt6waylandclient6
+  libqt6waylandcompositor6 libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libsamplerate0
+  libserd-0-0 libsord-0-0 libts0t64 libwacom-common libwacom9 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1
+  libxkbcommon-x11-0 libyajl2 libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins
+  qt6-translations-l10n qt6-wayland
+Suggested packages:
+  libfftw3-bin libfftw3-dev liblo-dev liblrdf0-dev qt6-qmltooling-plugins
+  raptor2-utils serdi sordi libwacom-bin
+  libb2-1 libdouble-conversion3 libfftw3-double3 libfishsound1 libid3tag0
+  libinput-bin libinput10 liblo7 liblrdf0 libmad0 libmd4c0 libmtdev1t64
+  liboggz2 libopengl0 libopusfile0 libpcre2-16-0 libqt6core6t64 libqt6dbus6t64
+  libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6 libqt6qmlmodels6
+  libqt6quick6 libqt6svg6 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libsamplerate0
+  libserd-0-0 libsord-0-0 libts0t64 libwacom-common libwacom9 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1
+  libxkbcommon-x11-0 libyajl2 libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins
+  qt6-translations-l10n qt6-wayland sonic-visualiser
+  libpcre2-8-0
+1 upgraded, 52 newly installed, 0 to remove and 79 not upgraded.
+Running kernel seems to be up-to-date.
+Restarting services...
+ /etc/needrestart/restart.d/systemd-manager
+ systemctl restart cron.service multipathd.service packagekit.service polkit.service ssh.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-timesyncd.service systemd-udevd.service udisks2.service
+Service restarts being deferred:
+ systemctl restart ModemManager.service
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+No containers need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #13: sshd[5736], Xvfb[6811]
+ qa @ user manager service: systemd[3026]
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after install: Some(Version { major: 5, minor: 2, patch: 0 }) Deb "/usr/bin/sonic-visualiser"
+DPKG sonic-visualiser 5.2 sonic-visualiser_5.2_amd64.deb bytes=4978208 sha256=ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+PASS sonic-visualiser install 22137 ms "Sonic Visualiser installed: 5.2.0"
+Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum (GitHub publishes none) ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+OFFICIAL sv_v5.2 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2/sonic-visualiser_5.2_amd64.deb bytes=4978208 sha256=ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+DETECTED before open-old: Some("5.2.0") Some((Deb, "/usr/bin/sonic-visualiser"))
+PASS sonic-visualiser open-old 5056 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=234354 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194320 title=Welcome to Sonic Visualiser
+DIGESTS launcher=sha256sum (GitHub publishes none) 32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+OFFICIAL sv_v5.2.1 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.1/sonic-visualiser_5.2.1_amd64.deb bytes=4975082 sha256=32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+DIGESTS launcher=sha256sum (GitHub publishes none) ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+OFFICIAL sv_v5.2 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2/sonic-visualiser_5.2_amd64.deb bytes=4978208 sha256=ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+DETECTED before refuse-update: Some("5.2.0") Some((Deb, "/usr/bin/sonic-visualiser"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED sonic-visualiser refuse-update 681 ms still Some("5.2.0"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum (GitHub publishes none) 32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+OFFICIAL sv_v5.2.1 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.1/sonic-visualiser_5.2.1_amd64.deb bytes=4975082 sha256=32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+DIGESTS launcher=sha256sum (GitHub publishes none) ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+OFFICIAL sv_v5.2 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2/sonic-visualiser_5.2_amd64.deb bytes=4978208 sha256=ef75acaefa5021fd7d0d249ba0d368d8d1c253f6ce86a5b7c3185a8902d0da72
+DETECTED before update: Some("5.2.0") Some((Deb, "/usr/bin/sonic-visualiser"))
+  sonic-visualiser
+1 upgraded, 0 newly installed, 0 to remove and 79 not upgraded.
+Running kernel seems to be up-to-date.
+Restarting services...
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+No containers need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #13: sshd[5736], Xvfb[6811]
+ qa @ user manager service: systemd[3026]
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after update: Some(Version { major: 5, minor: 2, patch: 1 }) Deb "/usr/bin/sonic-visualiser"
+DPKG sonic-visualiser 5.2.1 sonic-visualiser_5.2.1_amd64.deb bytes=4975082 sha256=32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+PASS sonic-visualiser update 2688 ms "Sonic Visualiser updated to 5.2.1"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum (GitHub publishes none) 32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+OFFICIAL sv_v5.2.1 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.1/sonic-visualiser_5.2.1_amd64.deb bytes=4975082 sha256=32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+DETECTED before open-new: Some("5.2.1") Some((Deb, "/usr/bin/sonic-visualiser"))
+PASS sonic-visualiser open-new 5054 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=234354 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194320 title=Welcome to Sonic Visualiser
+DIGESTS launcher=sha256sum (GitHub publishes none) 32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+OFFICIAL sv_v5.2.1 Deb https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.1/sonic-visualiser_5.2.1_amd64.deb bytes=4975082 sha256=32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf
+DETECTED before remove: Some("5.2.1") Some((Deb, "/usr/bin/sonic-visualiser"))
+  libb2-1 libdouble-conversion3 libfftw3-double3 libfishsound1 libid3tag0
+  libinput-bin libinput10 liblo7 liblrdf0 libmad0 libmd4c0 libmtdev1t64
+  liboggz2 libopengl0 libopusfile0 libpcre2-16-0 libqt6core6t64 libqt6dbus6t64
+  libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6 libqt6qmlmodels6
+  libqt6quick6 libqt6svg6 libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libsamplerate0
+  libserd-0-0 libsord-0-0 libts0t64 libwacom-common libwacom9 libxcb-icccm4
+  libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1
+  libxkbcommon-x11-0 libyajl2 libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins
+  qt6-translations-l10n qt6-wayland
+Use 'apt autoremove' to remove them.
+  sonic-visualiser
+0 upgraded, 0 newly installed, 1 to remove and 79 not upgraded.
+Removing sonic-visualiser (5.2.1) ...
+PASS sonic-visualiser remove 2047 ms "Sonic Visualiser was removed"
+2026-11-30T19:49:52+00:00	PASS NATIVE CYCLE sonic-visualiser; DATA KEPT

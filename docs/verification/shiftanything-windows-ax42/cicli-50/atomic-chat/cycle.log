@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.4.7
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\atomic-chat-v2.4.7.json
+OFFICIAL https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.4.7/Atomic.Chat_2.4.7_x64_en-US.msi bytes=257335296 sha256=05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d
+AFTER version=2.4.7 source=Msi location=C:\Program Files\Atomic Chat\Atomic-Chat.exe package={F19CD129-F148-4C20-ADF9-AB0EAB2D35CA}
+VERIFIED Atomic.Chat_2.4.7_x64_en-US.msi v2.4.7 bytes=257335296 sha256=05d102bd063236e50c397e9ce7e8b39b1a22cab32701749df17d893922222d9d
+PASS install 9.7s: Atomic Chat installed: 2.4.7
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\atomic-chat.txt
+### launch old
+BEFORE version=2.4.7 source=Msi location=C:\Program Files\Atomic Chat\Atomic-Chat.exe package={F19CD129-F148-4C20-ADF9-AB0EAB2D35CA}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name                   Id MainWindowTitle FileVersion
+----                   -- --------------- -----------
+Atomic-Chat          6752 Atomic Chat     2.4.7      
+atomic-chat-app-core 3252                 1.4.4      
+
+
+
+KILLED 2
+### update v2.5.2
+BEFORE version=2.4.7 source=Msi location=C:\Program Files\Atomic Chat\Atomic-Chat.exe package={F19CD129-F148-4C20-ADF9-AB0EAB2D35CA}
+RELEASE_JSON C:/sq/w50/releases\atomic-chat-v2.5.2.json
+OFFICIAL https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.5.2/Atomic.Chat_2.5.2_x64_en-US.msi bytes=257912832 sha256=050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539
+AFTER version=2.5.2 source=Msi location=C:\Program Files\Atomic Chat\Atomic-Chat.exe package={650BD956-AFDB-4E88-9704-515917F0049E}
+VERIFIED Atomic.Chat_2.5.2_x64_en-US.msi v2.5.2 bytes=257912832 sha256=050bad4e6cb44658a4e6470cf788b73fcf00e203cdd4690823820d33a7a87539
+PASS update 11.8s: Atomic Chat updated to 2.5.2
+EXIT=0
+### launch new
+BEFORE version=2.5.2 source=Msi location=C:\Program Files\Atomic Chat\Atomic-Chat.exe package={650BD956-AFDB-4E88-9704-515917F0049E}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name                    Id MainWindowTitle FileVersion
+----                    -- --------------- -----------
+Atomic-Chat          11196 Atomic Chat     2.5.2      
+atomic-chat-app-core  9620                 1.4.4      
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=2.5.2 source=Msi location=C:\Program Files\Atomic Chat\Atomic-Chat.exe package={650BD956-AFDB-4E88-9704-515917F0049E}
+AFTER none
+PASS uninstall 2.0s: Atomic Chat was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\atomic-chat.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

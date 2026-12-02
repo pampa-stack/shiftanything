@@ -10,6 +10,11 @@ publish = false
 [lints]
 workspace = true
 
+[features]
+# The tests' example app (`catalog::EXAMPLE_APP`, #172). Only a `[dev-dependencies]` entry turns it on,
+# so no shipped binary holds it; the crate's own tests see it through `cfg(test)`.
+test-support = []
+
 [dependencies]
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -21,6 +26,8 @@ jiff = { workspace = true }
 base64 = "0.22"
 ed25519-dalek = { version = "2.2", default-features = false, features = ["std", "fast", "pem"] }
 sha2 = "0.10"
+# Git's own blob hash for the files an explanation cites (the v2 explanation format; same RustCrypto family as sha2).
+sha1 = "0.10"
 toml = { version = "=1.1.8", default-features = false, features = ["parse", "serde", "std"] }
 unicode-normalization = "0.1.26"
 

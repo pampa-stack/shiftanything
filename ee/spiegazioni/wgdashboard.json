@@ -1,0 +1,597 @@
+{
+ "checked": {
+  "commit": "0018a9b1e280f8a09a63d63d32866a56047d6570",
+  "content_sha256": "b21d5fb2abfc55b528ed6f81376d31e78e6f54b6b066fd8a4565485940fe4afa"
+ },
+ "commit": "0018a9b1e280f8a09a63d63d32866a56047d6570",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you view and manage the WireGuard setups of a server in a web panel, without using a terminal.",
+    "it": "Serve a vedere e gestire in un pannello web le configurazioni WireGuard di un server, senza usare il terminale."
+   },
+   "cites": [
+    {
+     "blob": "eddc2dcfad3b87d120b044df6a5098877fbc1ede",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "to view and manage all WireGuard configurations in an easy way"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The database connection reads wg-dashboard.ini from the current folder and creates the db folder in that same folder. The default database is an SQLite file inside db. Ping sends the target address to an online geolocation service over HTTP without encryption. The update endpoint queries the latest release of the online repository.",
+    "it": "La connessione al database legge wg-dashboard.ini dalla cartella corrente e crea la cartella db nella stessa cartella. Il database predefinito è un file SQLite dentro db. Il ping invia l'indirizzo di destinazione a un servizio online di geolocalizzazione via HTTP senza cifratura. L'endpoint di aggiornamento interroga l'ultima release del repository online."
+   },
+   "cites": [
+    {
+     "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+     "lines": "7",
+     "path": "src/modules/DatabaseConnection.py",
+     "quote": "parser.read_file(open('wg-dashboard.ini', \"r+\"))"
+    },
+    {
+     "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+     "lines": "9",
+     "path": "src/modules/DatabaseConnection.py",
+     "quote": "sqlitePath = os.path.join(\"db\")"
+    },
+    {
+     "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+     "lines": "1406",
+     "path": "src/dashboard.py",
+     "quote": "requests.get(f\"http://ip-api.com/json/{result.address}?field=city\")"
+    },
+    {
+     "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+     "lines": "1470",
+     "path": "src/dashboard.py",
+     "quote": "req.urlopen(\"https://api.github.com/repos/WGDashboard/WGDashboard/releases/latest\", timeout=5)"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Linux server from the Debian or Red Hat families for the install script, with WireGuard tools and Python. The script also mentions experimental support for a lightweight Linux distribution. Alternatively, you can use the container image built from the image build file.",
+    "it": "Serve un server Linux di una delle famiglie Debian o Red Hat per lo script di installazione, con gli strumenti WireGuard e Python. Lo script indica anche un supporto sperimentale per una distribuzione Linux leggera. In alternativa si può usare l'immagine container costruita dal file di costruzione."
+   },
+   "cites": [
+    {
+     "blob": "39f67ef869b40337086fd466f66db41d8bcd7e81",
+     "lines": "66",
+     "path": "src/wgd.sh",
+     "quote": "Currently the install script only support Debian-based, Red Hat-based OS"
+    },
+    {
+     "blob": "39f67ef869b40337086fd466f66db41d8bcd7e81",
+     "lines": "66",
+     "path": "src/wgd.sh",
+     "quote": "With experimental support for Alpine Linux."
+    },
+    {
+     "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+     "lines": "155",
+     "path": "src/dashboard.py",
+     "quote": "if which('wg') is not None and which('wg-quick') is not None:"
+    },
+    {
+     "blob": "acdce9d3e871cbdeba5c9a087f7d1bd3bec680dc",
+     "lines": "113",
+     "path": "docker/Dockerfile",
+     "quote": "FROM python:3.15-alpine3.24 AS final"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "wgdashboard",
+ "model": "claude-haiku-5-5",
+ "release": "v4.3.4",
+ "repo": "https://github.com/WGDashboard/WGDashboard",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+       "lines": "5",
+       "path": "src/modules/DatabaseConnection.py",
+       "quote": "def ConnectionString(database)"
+      },
+      {
+       "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+       "lines": "13",
+       "path": "src/modules/DatabaseConnection.py",
+       "quote": "if parser.get(\"Database\", \"type\") == \"postgresql\":"
+      }
+     ],
+     "text": {
+      "en": "`ConnectionString` in DatabaseConnection.py picks the database type by reading the `type` entry of the Database section.",
+      "it": "`ConnectionString` in DatabaseConnection.py sceglie il tipo di database leggendo la voce `type` della sezione Database."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "150",
+       "path": "src/dashboard.py",
+       "quote": "def ProtocolsEnabled()"
+      },
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "155",
+       "path": "src/dashboard.py",
+       "quote": "if which('wg') is not None and which('wg-quick') is not None:"
+      }
+     ],
+     "text": {
+      "en": "`ProtocolsEnabled` in dashboard.py adds `wg` to the list when the wg and wg-quick commands are found.",
+      "it": "`ProtocolsEnabled` in dashboard.py aggiunge `wg` alla lista quando trova i comandi wg e wg-quick."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a4a30df1d8c49cc45b6fb5688698e50436762d2",
+       "lines": "25",
+       "path": "src/modules/DashboardConfig.py",
+       "quote": "self.__default = {"
+      },
+      {
+       "blob": "4a4a30df1d8c49cc45b6fb5688698e50436762d2",
+       "lines": "34",
+       "path": "src/modules/DashboardConfig.py",
+       "quote": "\"wg_conf_path\": \"/etc/wireguard\","
+      }
+     ],
+     "text": {
+      "en": "`DashboardConfig` in DashboardConfig.py keeps the starting values of the settings in `__default`, such as `wg_conf_path`.",
+      "it": "`DashboardConfig` in DashboardConfig.py tiene in `__default` i valori iniziali delle impostazioni, come `wg_conf_path`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ebaf43cda371a61e3fca009e52935798f3c44dea",
+       "lines": "8",
+       "path": "src/modules/DashboardWebHooks.py",
+       "quote": "import requests"
+      },
+      {
+       "blob": "ebaf43cda371a61e3fca009e52935798f3c44dea",
+       "lines": "17",
+       "path": "src/modules/DashboardWebHooks.py",
+       "quote": "PayloadURL: str = ''"
+      }
+     ],
+     "text": {
+      "en": "The webhook module imports the `requests` library and defines a `PayloadURL` field for the destination address.",
+      "it": "Il modulo dei webhook importa la libreria `requests` e definisce il campo `PayloadURL` per l'indirizzo di destinazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "93",
+       "path": "src/dashboard.py",
+       "quote": "app = Flask(\"WGDashboard\","
+      },
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "37",
+       "path": "src/dashboard.py",
+       "quote": "from client import createClientBlueprint"
+      }
+     ],
+     "text": {
+      "en": "The server side is written in Python, and the web app is created in the file dashboard.py.",
+      "it": "Il lato server è scritto in Python e l'app web viene creata nel file dashboard.py."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acdce9d3e871cbdeba5c9a087f7d1bd3bec680dc",
+       "lines": "92",
+       "path": "docker/Dockerfile",
+       "quote": "FROM node:26-alpine3.24 AS frontend-builder"
+      },
+      {
+       "blob": "acdce9d3e871cbdeba5c9a087f7d1bd3bec680dc",
+       "lines": "99",
+       "path": "docker/Dockerfile",
+       "quote": "# Build the admin frontend"
+      },
+      {
+       "blob": "acdce9d3e871cbdeba5c9a087f7d1bd3bec680dc",
+       "lines": "103",
+       "path": "docker/Dockerfile",
+       "quote": "# Build the client frontend"
+      }
+     ],
+     "text": {
+      "en": "The web interfaces are built in the same stage of the image build file, with two build commands one after the other: one for administration and one for clients.",
+      "it": "Le interfacce web sono costruite nella stessa fase del file di costruzione, con due comandi di costruzione uno dopo l'altro: una per l'amministrazione e una per i client."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+       "lines": "9",
+       "path": "src/modules/DatabaseConnection.py",
+       "quote": "sqlitePath = os.path.join(\"db\")"
+      },
+      {
+       "blob": "e3d7d1a0aff3333a7e1cd435459742ef777f1e3c",
+       "lines": "13",
+       "path": "src/modules/DatabaseConnection.py",
+       "quote": "if parser.get(\"Database\", \"type\") == \"postgresql\":"
+      }
+     ],
+     "text": {
+      "en": "App data lives in a database: by default it is an SQLite file in the db folder, but an external server can be used.",
+      "it": "I dati dell'app stanno in un database: di base è un file SQLite nella cartella db, ma si può usare un server esterno."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "21",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "@property --brandColor1 {"
+      },
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "23",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "initial-value: #009dff;"
+      },
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "29",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "initial-value: #F94647;"
+      }
+     ],
+     "text": {
+      "en": "`--brandColor1` and --brandColor2 are declared with `@property` in main.css, with blue and red starting values.",
+      "it": "`--brandColor1` e --brandColor2 sono dichiarate con `@property` in main.css, con valori iniziali blu e rosso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "132489be97c841cf316a4d7ee94b045d31406929",
+       "lines": "101",
+       "path": "src/static/app/src/css/dashboard.css",
+       "quote": "[data-bs-theme=\"dark\"].main,"
+      },
+      {
+       "blob": "132489be97c841cf316a4d7ee94b045d31406929",
+       "lines": "104",
+       "path": "src/static/app/src/css/dashboard.css",
+       "quote": "background-color: #1b1e21;"
+      }
+     ],
+     "text": {
+      "en": "The dark theme is switched on by the `data-bs-theme` attribute, and in dashboard.css it sets the background to a dark gray.",
+      "it": "Il tema scuro si attiva con l'attributo `data-bs-theme` e in dashboard.css porta lo sfondo a un grigio scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0f96b7e749fbc787d3363f519676d9fb110e1074",
+       "lines": "14",
+       "path": "src/static/app/src/components/settingsComponent/dashboardTheme.vue",
+       "quote": "async switchTheme(value){"
+      },
+      {
+       "blob": "0f96b7e749fbc787d3363f519676d9fb110e1074",
+       "lines": "15",
+       "path": "src/static/app/src/components/settingsComponent/dashboardTheme.vue",
+       "quote": "await fetchPost(\"/api/updateDashboardConfigurationItem\", {"
+      }
+     ],
+     "text": {
+      "en": "The `switchTheme` function sends the choice with `fetchPost` to an endpoint that updates the configuration.",
+      "it": "La funzione `switchTheme` invia la scelta con `fetchPost` a un endpoint che aggiorna la configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cef105e99d378fb69833afa689b8f1b7e36b89ec",
+       "lines": "3",
+       "path": "src/static/app/src/components/configurationComponents/peerTagComponents/peerTagColorPicker.vue",
+       "quote": "const props = defineProps(['colors', 'group'])"
+      },
+      {
+       "blob": "cef105e99d378fb69833afa689b8f1b7e36b89ec",
+       "lines": "28",
+       "path": "src/static/app/src/components/configurationComponents/peerTagComponents/peerTagColorPicker.vue",
+       "quote": "@click=\"group.BackgroundColor = color\""
+      }
+     ],
+     "text": {
+      "en": "The component receives `colors` and `group` as props and, on click, assigns `BackgroundColor` on the group.",
+      "it": "Il componente riceve `colors` e `group` come props e, al clic, assegna `BackgroundColor` al gruppo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0f96b7e749fbc787d3363f519676d9fb110e1074",
+       "lines": "38",
+       "path": "src/static/app/src/components/settingsComponent/dashboardTheme.vue",
+       "quote": "@click=\"this.switchTheme('light')\""
+      },
+      {
+       "blob": "0f96b7e749fbc787d3363f519676d9fb110e1074",
+       "lines": "17",
+       "path": "src/static/app/src/components/settingsComponent/dashboardTheme.vue",
+       "quote": "key: \"dashboard_theme\","
+      }
+     ],
+     "text": {
+      "en": "The theme can be light or dark: two buttons in the settings change the choice, which is saved on the server.",
+      "it": "Il tema può essere chiaro o scuro: due pulsanti nelle impostazioni cambiano la scelta, che viene salvata sul server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "23",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "initial-value: #009dff;"
+      },
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "29",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "initial-value: #F94647;"
+      },
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "47",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "background: linear-gradient(var(--degree), var(--brandColor1) var(--distance1), var(--brandColor2) 100%);"
+      }
+     ],
+     "text": {
+      "en": "The brand color is a blend from blue to red, used on buttons.",
+      "it": "Il colore di marca è una sfumatura dal blu al rosso, usata nei pulsanti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cef105e99d378fb69833afa689b8f1b7e36b89ec",
+       "lines": "26",
+       "path": "src/static/app/src/components/configurationComponents/peerTagComponents/peerTagColorPicker.vue",
+       "quote": ":style=\"{'background-color': color}\""
+      },
+      {
+       "blob": "cef105e99d378fb69833afa689b8f1b7e36b89ec",
+       "lines": "32",
+       "path": "src/static/app/src/components/configurationComponents/peerTagComponents/peerTagColorPicker.vue",
+       "quote": "class=\"bi bi-check-circle m-auto\""
+      }
+     ],
+     "text": {
+      "en": "Peer tags choose their color from a grid of small colored squares, and the selected one shows a check mark.",
+      "it": "Le etichette dei peer scelgono il colore da una griglia di quadratini colorati; quello selezionato mostra un segno di spunta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9f596c6cb9d70adbbfb4b26d739c127c5dbe349",
+       "lines": "18",
+       "path": "src/static/client/src/assets/main.css",
+       "quote": "font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont"
+      },
+      {
+       "blob": "132489be97c841cf316a4d7ee94b045d31406929",
+       "lines": "2",
+       "path": "src/static/app/src/css/dashboard.css",
+       "quote": "\"Segoe UI Emoji\", \"Segoe UI Symbol\";"
+      }
+     ],
+     "text": {
+      "en": "The Plus Jakarta Sans font is used by the client portal, while the admin panel uses the system fonts of the computer.",
+      "it": "Il font Plus Jakarta Sans è usato dal portale client, mentre il pannello di amministrazione usa i font di sistema del computer."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "98",
+       "path": "src/dashboard.py",
+       "quote": "def peerInformationBackgroundThread():"
+      },
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "211",
+       "path": "src/dashboard.py",
+       "quote": "WireguardConfigurations: dict[str, WireguardConfiguration] = {}"
+      },
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "112",
+       "path": "src/dashboard.py",
+       "quote": "c.getPeersLatestHandshake()"
+      }
+     ],
+     "text": {
+      "en": "The `peerInformationBackgroundThread` thread in dashboard.py loops over the configurations in `WireguardConfigurations` and refreshes their peers.",
+      "it": "Il thread `peerInformationBackgroundThread` in dashboard.py scorre le configurazioni in `WireguardConfigurations` e ne aggiorna i peer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "133",
+       "path": "src/dashboard.py",
+       "quote": "def peerJobScheduleBackgroundThread():"
+      },
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "141",
+       "path": "src/dashboard.py",
+       "quote": "time.sleep(180)"
+      }
+     ],
+     "text": {
+      "en": "The `peerJobScheduleBackgroundThread` thread waits 180 seconds after each execution cycle.",
+      "it": "Il thread `peerJobScheduleBackgroundThread` attende 180 secondi dopo ciascun ciclo di esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "116",
+       "path": "src/dashboard.py",
+       "quote": "if DashboardConfig.GetConfig('WireGuardConfiguration', 'peer_tracking')[1] is True:"
+      },
+      {
+       "blob": "4a4a30df1d8c49cc45b6fb5688698e50436762d2",
+       "lines": "87",
+       "path": "src/modules/DashboardConfig.py",
+       "quote": "\"peer_tracking\": \"false\""
+      }
+     ],
+     "text": {
+      "en": "The `peer_tracking` setting is read with `GetConfig` before peers are tracked.",
+      "it": "La voce `peer_tracking` viene letta con `GetConfig` prima di tracciare i peer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a77b9d343c48a0ca3b0033ad6f17db1cadc26781",
+       "lines": "29",
+       "path": "src/modules/WireguardConfiguration.py",
+       "quote": "class WireguardConfiguration:"
+      },
+      {
+       "blob": "a77b9d343c48a0ca3b0033ad6f17db1cadc26781",
+       "lines": "72",
+       "path": "src/modules/WireguardConfiguration.py",
+       "quote": "self.configPath = os.path.join(self.__getProtocolPath(), f'{self.Name}.conf')"
+      }
+     ],
+     "text": {
+      "en": "`WireguardConfiguration` builds the configuration file path in `configPath` by joining the protocol folder and the name.",
+      "it": "`WireguardConfiguration` costruisce il percorso del file di configurazione in `configPath`, unendo la cartella del protocollo e il nome."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "eddc2dcfad3b87d120b044df6a5098877fbc1ede",
+       "lines": "37",
+       "path": "README.md",
+       "quote": "to view and manage all WireGuard configurations in an easy way"
+      }
+     ],
+     "text": {
+      "en": "The program lets you view and manage a server's WireGuard setups in a web panel, without typing commands in a terminal.",
+      "it": "Il programma serve a vedere e gestire in un pannello web le configurazioni WireGuard di un server, senza dover digitare comandi nel terminale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "191f3b2f67ce33a10c9c2435e9221a194528830e",
+       "lines": "108",
+       "path": "src/modules/Utilities.py",
+       "quote": "subprocess.check_output(f\"wg genkey\", shell=True,"
+      }
+     ],
+     "text": {
+      "en": "When a new key is needed, the program creates it using the wg tool already installed on the server.",
+      "it": "Quando serve una chiave nuova, il programma la genera usando lo strumento wg già installato sul server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "98",
+       "path": "src/dashboard.py",
+       "quote": "def peerInformationBackgroundThread():"
+      },
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "112",
+       "path": "src/dashboard.py",
+       "quote": "c.getPeersLatestHandshake()"
+      }
+     ],
+     "text": {
+      "en": "A background thread checks the state of the peers and reads their last contact. So, for example, you can see when a device last connected.",
+      "it": "Un thread in background controlla lo stato dei peer e ne legge l'ultimo contatto. Così, per esempio, si vede quando un dispositivo si è collegato l'ultima volta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a900056fdec1cde5bd3c362237c8f2d6ac68e23f",
+       "lines": "116",
+       "path": "src/dashboard.py",
+       "quote": "if DashboardConfig.GetConfig('WireGuardConfiguration', 'peer_tracking')[1] is True:"
+      },
+      {
+       "blob": "4a4a30df1d8c49cc45b6fb5688698e50436762d2",
+       "lines": "87",
+       "path": "src/modules/DashboardConfig.py",
+       "quote": "\"peer_tracking\": \"false\""
+      }
+     ],
+     "text": {
+      "en": "Peer tracking is switched on with the peer_tracking setting, which is off by default.",
+      "it": "Il tracciamento dei peer si accende con la voce peer_tracking, che di base è disattivata."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v4.3.4"
+}

@@ -1,0 +1,10 @@
+# The guest the opens run in: Ubuntu 24.04 with the test tools (Xvfb, xfwm4, xdotool, ImageMagick) and only
+# libraries that a stock Ubuntu 24.04 desktop already has (`controlla_immagine.sh` checks the list against
+# `apt-get install -s ubuntu-desktop-minimal`). What an app needs beyond that is declared in its recipe
+# (`libraries`, `programs`) and added to this image for that app only, in a layer of its own.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+ARG TOOLS="xvfb xauth xdotool x11-utils x11-apps xfwm4 dbus dbus-x11 imagemagick python3 python3-pil ca-certificates procps xz-utils"
+ARG STOCK="libgtk-3-0t64 libglib2.0-0t64 libx11-6 libxext6 libxrandr2 libxi6 libxtst6 libxt6t64 libice6 libsm6 libxcursor1 libxrender1 libxfixes3 libxcomposite1 libxdamage1 libfontconfig1 libfreetype6 libicu74 libxkbcommon0 libxkbcommon-x11-0 libinput10 libegl1 libgl1 libglx0 libopengl0 libgl1-mesa-dri libgbm1 libdrm2 libasound2t64 libpulse0 libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdbus-1-3 libcairo2 libpango-1.0-0 libgdk-pixbuf-2.0-0 libxcb1 libxcb-render0 libxcb-shm0 libxcb-xkb1 libxcb-glx0 libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libxcb-sync1 libxcb-util1 libx11-xcb1 libgssapi-krb5-2 libssl3t64 zlib1g libstdc++6 libsecret-1-0 libnotify4 libayatana-appindicator3-1 libwayland-client0 libwebkit2gtk-4.1-0 libsndfile1 fonts-dejavu-core adwaita-icon-theme shared-mime-info"
+RUN apt-get update && apt-get install -y --no-install-recommends $TOOLS $STOCK && rm -rf /var/lib/apt/lists/* && useradd -m -u 1001 qa
+USER qa

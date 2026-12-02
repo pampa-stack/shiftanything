@@ -1,8 +1,15 @@
 //! Local desktop launcher with approved native lifecycle operations.
+#![cfg_attr(all(target_os = "windows", not(debug_assertions)), windows_subsystem = "windows")]
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+mod ai_install;
+mod app_restart;
 mod catalog_links;
+mod catalog_list;
 mod discovery;
 mod favorites;
+mod github_stats;
+mod launcher_update;
+mod local_api;
 mod media;
 mod session;
 mod shifter;
@@ -14,7 +21,7 @@ use artcraft_launcher_core::mcp_config::{McpConfigFormat, catalog_config};
 use serde::{Deserialize, Serialize};
 use session::NativeState;
 use std::sync::Mutex;
-use tauri::{WebviewUrl, WebviewWindowBuilder};
+use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
 #[derive(Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -25,6 +32,8 @@ enum SocialLink {
     Reddit,
     X,
     Discord,
+    Github,
+    Releases,
 }
 impl SocialLink {
     fn url(&self) -> &'static str {
@@ -35,6 +44,8 @@ impl SocialLink {
             Self::Reddit => "https://www.reddit.com/user/Comfortable_Ice_4281/",
             Self::X => "https://x.com/Pampaeyes",
             Self::Discord => "https://discord.gg/Xrg2kksz2m",
+            Self::Github => "https://github.com/pampa-stack/shiftanything",
+            Self::Releases => "https://github.com/pampa-stack/shiftanything/releases",
         }
     }
 }
@@ -54,7 +65,20 @@ fn dispatch_social_link(link: SocialLink, opener: impl FnOnce(&std::ffi::OsStr) 
 #[tauri::command]
 fn catalog_snapshot() -> Result<serde_json::Value, String> {
     eprintln!("Native catalog requested");
-    serde_json::from_str(include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/../../crates/core/curated.json"))).map_err(|e| e.to_string())
+    Ok(serde_json::Value::Array(artcraft_launcher_core::curated::snapshot_values()))
+}
+/// The AI section's entries, the programs they are compatible with and the categories (#115). Read-only, no argument.
+/// A broken `ai.json` is an error the page shows in the section, never an empty list.
+#[tauri::command]
+fn ai_snapshot() -> Result<serde_json::Value, String> {
+    use artcraft_launcher_core::ai_catalog;
+    let catalog = ai_catalog::catalog().map_err(str::to_owned)?;
+    Ok(serde_json::json!({
+        "checked_on": catalog.checked_on,
+        "entries": catalog.entries,
+        "programs": ai_catalog::programs().map_err(str::to_owned)?.programs,
+        "categories": ai_catalog::categories().map_err(str::to_owned)?.categories,
+    }))
 }
 #[tauri::command]
 fn discovery_data() -> Result<serde_json::Value, String> {
@@ -110,9 +134,14 @@ fn open_mcp_docs(client: McpClient) -> Result<(), String> {
     artcraft_launcher_native::process::open(std::ffi::OsStr::new(client.docs()))
 }
 #[tauri::command]
-fn native_snapshot(state: tauri::State<'_, Mutex<NativeState>>) -> Result<session::Snapshot, String> {
+fn native_snapshot(
+    state: tauri::State<'_, Mutex<NativeState>>,
+    updater: tauri::State<'_, launcher_update::LauncherUpdater>,
+) -> Result<session::Snapshot, String> {
+    // Asked before the native lock is taken, so the two locks are never held together.
+    let launcher_update = updater.agent_view();
     let mut state = state.lock().map_err(|e| e.to_string())?;
-    let snapshot = state.snapshot();
+    let snapshot = state.snapshot(launcher_update);
     if state.isolated_profile() {
         artcraft_launcher_native::paths::write_atomic(
             &state.diagnostics.join("native-state.json"),
@@ -126,13 +155,31 @@ fn request_native_action(operation: Operation, apps: Vec<String>, state: tauri::
     state.lock().map_err(|e| e.to_string())?.request(operation, apps)
 }
 #[tauri::command]
-fn decide_native_action(
-    request_id: String,
-    approve: bool,
-    open_after_install: Option<bool>,
-    state: tauri::State<'_, Mutex<NativeState>>,
-) -> Result<(), String> {
-    state.lock().map_err(|e| e.to_string())?.decide(&request_id, approve, open_after_install.unwrap_or(false))
+async fn decide_native_action(request_id: String, approve: bool, open_after_install: Option<bool>, app: tauri::AppHandle) -> Result<(), String> {
+    let state = app.state::<Mutex<NativeState>>();
+    let bundles = state.lock().map_err(|e| e.to_string())?.begin_decision(&request_id, approve)?;
+    let quit_results = if bundles.is_empty() {
+        Default::default()
+    } else {
+        let ids: Vec<_> = bundles.keys().cloned().collect();
+        match tauri::async_runtime::spawn_blocking(move || app_restart::quit_for_update(&bundles)).await {
+            Ok(results) => results,
+            Err(error) => ids.into_iter().map(|id| (id, Err(error.to_string()))).collect(),
+        }
+    };
+    state.lock().map_err(|e| e.to_string())?.decide(&request_id, approve, open_after_install.unwrap_or(false), quit_results)
+}
+#[tauri::command]
+async fn decide_ai_action(request_id: String, approve: bool, app: tauri::AppHandle) -> Result<(), String> {
+    let state = app.state::<Mutex<NativeState>>();
+    let work = state.lock().map_err(|e| e.to_string())?.begin_ai_decision(&request_id, approve)?;
+    let Some((request, roots)) = work else { return Ok(()) };
+    let entry = request.entry.clone();
+    let result = match tauri::async_runtime::spawn_blocking(move || roots.execute_confirmed(&request)).await {
+        Ok(outcome) => outcome,
+        Err(error) => Err(error.to_string()),
+    };
+    state.lock().map_err(|e| e.to_string())?.finish_ai_decision(&request_id, &entry, result)
 }
 #[tauri::command]
 fn check_native_updates(state: tauri::State<'_, Mutex<NativeState>>) -> Result<(), String> {
@@ -189,10 +236,14 @@ struct VisualReport {
 // A bounded diagnostic write to one fixed file in this proof's private profile. No path argument.
 #[tauri::command]
 fn record_visual_metrics(report: VisualReport, state: tauri::State<'_, Mutex<NativeState>>) -> Result<(), String> {
-    if report.cards.len() > artcraft_launcher_core::curated::apps().len()
+    let ai = artcraft_launcher_core::ai_catalog::catalog().map(|catalog| catalog.entries.len()).unwrap_or(0);
+    if report.cards.len() > artcraft_launcher_core::curated::apps().len() + ai
         || report.navigation.len() > 8
         || report.navigation.iter().any(|s| s.len() > 80)
-        || report.cards.iter().any(|card| !artcraft_launcher_core::curated::apps().iter().any(|app| app.id == card.id))
+        || report.cards.iter().any(|card| {
+            !artcraft_launcher_core::curated::apps().iter().any(|app| app.id == card.id)
+                && artcraft_launcher_core::ai_catalog::entry(&card.id).is_none()
+        })
     {
         return Err("Invalid visual report".into());
     }
@@ -211,39 +262,70 @@ fn local_navigation(url: &tauri::Url) -> bool {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let Some(launch) = startup::start(std::env::args_os().skip(1).collect())? else { return Ok(()) };
+    // Package replacement can invalidate current_exe() on the old process.
+    let executable = std::env::current_exe();
     let isolated = launch.isolated;
     let capture_window = launch.capture_window;
     let lifecycle = launch.lifecycle;
+    // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
+    catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
+    let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle, isolated)?);
+    let api_at_start = api.clone();
+    let api_at_exit = api.clone();
     let catalog_media = media::Media::new(state.catalog_media());
+    let project_stats = github_stats::Store::new(&launch.root);
     println!("DESKTOP_PID={}", std::process::id());
     let page = format!("{}.html", launch.language);
     let webview_directory = launch.root.join("webview");
+    let mut context = tauri::generate_context!();
+    let launcher_updater = launcher_update::configure(&mut context, isolated);
     let builder = tauri::Builder::default();
     #[cfg(target_os = "macos")]
     let builder = builder.activate_ignoring_other_apps(false);
-    builder
+    let exit_code = builder
         .manage(Mutex::new(state))
         .manage(catalog_media)
+        .manage(project_stats)
+        .manage(launcher_updater)
+        .manage(api)
         .invoke_handler(tauri::generate_handler![
             catalog_snapshot,
+            ai_snapshot,
+            ai_install::ai_install_states,
+            ai_install::ai_install_overview,
+            ai_install::ai_install,
+            ai_install::ai_remove,
+            ai_install::ai_undo,
+            ai_install::ai_choose_folder,
+            ai_install::ai_open_folder,
             media::fetch_catalog_media,
             discovery_data,
+            github_stats::project_stats,
             open_social_link,
             open_catalog_link,
             native_snapshot,
             record_visual_metrics,
             request_native_action,
             decide_native_action,
+            decide_ai_action,
             set_favorite,
             set_language,
             check_native_updates,
+            launcher_update::launcher_update_state,
+            launcher_update::launcher_update_check,
+            launcher_update::launcher_update_install,
+            launcher_update::launcher_update_restart,
             mcp_configuration,
             mcp_connection,
             open_mcp_docs,
             shifter::shifter_workspace,
             shifter::compare_shifter,
-            shifter::open_shifter_source
+            shifter::open_shifter_source,
+            local_api::local_api_state,
+            local_api::local_api_set_enabled,
+            local_api::local_api_create_key,
+            local_api::local_api_revoke_key
         ])
         .setup(move |app| {
             #[cfg(target_os = "macos")]
@@ -256,13 +338,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .focused(!isolated)
                 .incognito(isolated)
                 .data_directory(webview_directory)
+                .initialization_script(catalog_list::page_script())
                 .on_navigation(local_navigation)
                 .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
                 .build()?;
+            launcher_update::start(app.handle())?;
+            // Reading the keyring may wait on a system prompt: never on the main thread.
+            std::thread::spawn(move || api_at_start.ensure());
             println!("Local-only window created; native lifecycle enabled: {lifecycle}");
             Ok(())
         })
-        .run(tauri::generate_context!())?;
+        .build(context)?
+        .run_return(|_, _| {});
+    api_at_exit.stop();
+    if exit_code == launcher_update::RESTART_EXIT_CODE {
+        // The new process must be able to acquire the same desktop instance lock.
+        drop(launch);
+        startup::relaunch(&executable?)?;
+    } else if exit_code != 0 {
+        std::process::exit(exit_code);
+    }
     Ok(())
 }
 #[cfg(test)]

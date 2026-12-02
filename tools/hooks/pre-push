@@ -1,0 +1,26 @@
+#!/bin/sh
+# controllo-catture-108: hook pre-push di git. Ferma le immagini fatte sui Mac e le catture a schermo intero prima che arrivino su
+# GitHub (#108). Si installa con tools/installa-hook-catture.sh; regole e eccezioni in docs/catture-immagini.md.
+# Usa il controllo del ramo base (origin/HEAD, altrimenti origin/f/pro-371-next-verification): così un ramo non cambia il controllo
+# che lo giudica. Se il ramo base non lo ha ancora, usa quello del ramo in cui si è. Se non c'è da nessuna parte (prima dell'unione
+# della PR #108) avvisa e lascia passare, perché non c'è niente da lanciare.
+top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "controllo delle immagini: non sono in un repo git, push non controllato" >&2; exit 0; }
+base=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || echo "origin/f/pro-371-next-verification")
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)' 2>/dev/null; then
+  echo "controllo delle immagini: serve python3 (3.8 o più nuovo) per controllare il push. Installarlo: il controllo si rifà sui controlli delle PR, ma un push fermato qui costa meno." >&2
+  exit 1
+fi
+if git cat-file -e "$base:tools/controllo_catture.py" 2>/dev/null; then
+  tmp=$(mktemp -d) || exit 1
+  git show "$base:tools/controllo_catture.py" > "$tmp/controllo_catture.py" || { rm -rf "$tmp"; exit 1; }
+  git show "$base:tools/catture-eccezioni.json" > "$tmp/catture-eccezioni.json" 2>/dev/null || echo '{"gruppi": []}' > "$tmp/catture-eccezioni.json"
+  python3 "$tmp/controllo_catture.py" --radice "$top" --elenco "$tmp/catture-eccezioni.json" pre-push "$@"
+  code=$?
+  rm -rf "$tmp"
+  exit "$code"
+fi
+if [ -f "$top/tools/controllo_catture.py" ]; then
+  exec python3 "$top/tools/controllo_catture.py" --radice "$top" pre-push "$@"
+fi
+echo "controllo delle immagini: tools/controllo_catture.py non c'è in questo ramo né in $base, push non controllato" >&2
+exit 0

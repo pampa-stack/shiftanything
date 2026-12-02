@@ -1,0 +1,15 @@
+CURL_EXIT=0
+FILE ferrite-windows-x64.msi bytes=15601664 sha256=a53f8fb0955a06e437d3dc1b3063e4df6b5f7b85d57443c18d345dc38284d459
+PROP UpgradeCode={F3BB1E73-ED17-4000-A000-000000000001}
+PROP ALLUSERS=1
+PROP Manufacturer=OlaProeis
+PROP ProductCode={696352CE-2DE0-48BC-A4FD-97740930BF20}
+PROP ProductName=Ferrite
+PROP ProductVersion=0.3.1.0
+MSIEXEC_INSTALL_EXIT=0
+REG {696352CE-2DE0-48BC-A4FD-97740930BF20} | DisplayName=Ferrite | Publisher=OlaProeis | DisplayVersion=0.3.1.0 | InstallLocation=C:\Program Files\Ferrite\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Ferrite
+EXE ferrite.exe FileVersion= Signed=NotSigned
+LNK Ferrite.lnk -> C:\Program Files\Ferrite\ferrite.exe
+MSIEXEC_REMOVE {696352CE-2DE0-48BC-A4FD-97740930BF20} EXIT=0
+LEFT 0 uninstall records

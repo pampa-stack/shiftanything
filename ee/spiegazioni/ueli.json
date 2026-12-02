@@ -1,0 +1,557 @@
+{
+ "checked": {
+  "commit": "9b54c3d28e9cedf12ecd4505e98cbf9605d9ac6e",
+  "content_sha256": "c44cf5d0fcdbec0529d0a04c0a46fab597482a85e63753d2ec0f511c62c581df"
+ },
+ "commit": "9b54c3d28e9cedf12ecd4505e98cbf9605d9ac6e",
+ "faq": [
+  {
+   "answer": {
+    "en": "Ueli lets you search for and start applications, files and other entries from the keyboard. It also has extensions, for example a color converter.",
+    "it": "Ueli serve a cercare e avviare applicazioni, file e altre voci dalla tastiera. Ha anche estensioni, per esempio un convertitore di colori."
+   },
+   "cites": [
+    {
+     "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+     "lines": "3",
+     "path": "README.md",
+     "quote": "Ueli is a cross-platform keystroke launcher."
+    },
+    {
+     "blob": "7fddf20b6dc314fa0dca91a4f34b1161d1859814",
+     "lines": "3",
+     "path": "docs/Extensions/ColorConverter/README.md",
+     "quote": "This extension allows you to convert colors into different formats."
+    },
+    {
+     "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+     "lines": "61",
+     "path": "README.md",
+     "quote": "[File Search](docs/Extensions/FileSearch/README.md)"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are kept in a file named ueli9.settings.json in the app data folder managed by the system. The search index is kept in searchIndex.json in the same folder. A ueli9.config.json file in the home folder can point to a different settings file. The cited lines also show one outgoing connection to an online service: exchange rates, used by the currency converter.",
+    "it": "Le impostazioni stanno in un file chiamato ueli9.settings.json nella cartella dati dell'app gestita dal sistema. L'indice di ricerca sta in searchIndex.json nella stessa cartella. Un file ueli9.config.json nella cartella home può indicare un altro file di impostazioni. Le righe citate mostrano anche un'uscita verso un servizio online: i tassi di cambio valute, usati dal convertitore valute."
+   },
+   "cites": [
+    {
+     "blob": "8d054f8934d4ea45e648c1a18cc390bc0d1aca9e",
+     "lines": "9",
+     "path": "src/main/Core/SettingsFile/Resolver/DefaultSettingsFilePathResolver.ts",
+     "quote": "return join(this.app.getPath(\"userData\"), \"ueli9.settings.json\");"
+    },
+    {
+     "blob": "4f9a0a79afcbafc08ba849cdb6301db96346e3d4",
+     "lines": "16",
+     "path": "src/main/Core/SearchIndex/SearchIndexFile.ts",
+     "quote": "return join(this.app.getPath(\"userData\"), \"searchIndex.json\");"
+    },
+    {
+     "blob": "83f597280e78b4d55e859772932c1c22933a1b77",
+     "lines": "15",
+     "path": "src/main/Core/SettingsFile/Resolver/CustomSettingsFilePathResolver.ts",
+     "quote": "this.configFilePath = join(this.app.getPath(\"home\"), \"ueli9.config.json\");"
+    },
+    {
+     "blob": "299ebe285a09905fccbbcdcc712cbe68dcb2b5fa",
+     "lines": "3",
+     "path": "docs/Extensions/CurrencyConversion/README.md",
+     "quote": "The exchange rates are provided by"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer with Windows, macOS or Linux. On Linux, global shortcuts may not work under Wayland. Translation needs an API key from an online service, and the currency converter uses an online connection.",
+    "it": "Serve un computer con Windows, macOS o Linux. Su Linux le scorciatoie globali possono non funzionare con Wayland. Per la traduzione serve una chiave API di un servizio online, mentre il convertitore valute usa una connessione online."
+   },
+   "cites": [
+    {
+     "blob": "299ebe285a09905fccbbcdcc712cbe68dcb2b5fa",
+     "lines": "22",
+     "path": "docs/Extensions/CurrencyConversion/README.md",
+     "quote": "Supported operating systems:"
+    },
+    {
+     "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+     "lines": "80",
+     "path": "README.md",
+     "quote": "Global hotkeys may not work under Wayland sessions."
+    },
+    {
+     "blob": "50da6bd15a5144380dbb0cc2760467962c64e180",
+     "lines": "3",
+     "path": "docs/Extensions/DeeplTranslator/README.md",
+     "quote": "When opening this extension for the first time you have to enter your API key."
+    },
+    {
+     "blob": "299ebe285a09905fccbbcdcc712cbe68dcb2b5fa",
+     "lines": "3",
+     "path": "docs/Extensions/CurrencyConversion/README.md",
+     "quote": "The exchange rates are provided by"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "ueli",
+ "model": "claude-haiku-5-5",
+ "release": "v9.29.1",
+ "repo": "https://github.com/oliverschwendener/ueli",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8d054f8934d4ea45e648c1a18cc390bc0d1aca9e",
+       "lines": "9",
+       "path": "src/main/Core/SettingsFile/Resolver/DefaultSettingsFilePathResolver.ts",
+       "quote": "return join(this.app.getPath(\"userData\"), \"ueli9.settings.json\");"
+      }
+     ],
+     "text": {
+      "en": "`DefaultSettingsFilePathResolver` builds the `ueli9.settings.json` path inside the userData folder.",
+      "it": "`DefaultSettingsFilePathResolver` costruisce il percorso `ueli9.settings.json` dentro la cartella userData."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "83f597280e78b4d55e859772932c1c22933a1b77",
+       "lines": "15",
+       "path": "src/main/Core/SettingsFile/Resolver/CustomSettingsFilePathResolver.ts",
+       "quote": "this.configFilePath = join(this.app.getPath(\"home\"), \"ueli9.config.json\");"
+      },
+      {
+       "blob": "83f597280e78b4d55e859772932c1c22933a1b77",
+       "lines": "38",
+       "path": "src/main/Core/SettingsFile/Resolver/CustomSettingsFilePathResolver.ts",
+       "quote": "private getConfig(): Config {"
+      }
+     ],
+     "text": {
+      "en": "`CustomSettingsFilePathResolver` reads `ueli9.config.json` from the home folder and can point to another settings file.",
+      "it": "`CustomSettingsFilePathResolver` legge `ueli9.config.json` dalla cartella home e può indicare un altro file di impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "28",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": "private readonly defaultSettings: Settings = {"
+      },
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "29",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": "formats: [\"HEX\", \"HSL\", \"RGB\"],"
+      }
+     ],
+     "text": {
+      "en": "`ColorConverterExtension` uses `defaultSettings` with the HEX, HSL and RGB formats.",
+      "it": "`ColorConverterExtension` usa `defaultSettings` con i formati HEX, HSL e RGB."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4cc22682edc934b70d611e58ba603ca15e181539",
+       "lines": "14",
+       "path": "src/main/Core/SettingsManager/SettingsManagerModule.ts",
+       "quote": "const settingsManager = new SettingsManager("
+      },
+      {
+       "blob": "4cc22682edc934b70d611e58ba603ca15e181539",
+       "lines": "21",
+       "path": "src/main/Core/SettingsManager/SettingsManagerModule.ts",
+       "quote": "moduleRegistry.register(\"SettingsManager\", settingsManager);"
+      }
+     ],
+     "text": {
+      "en": "`SettingsManagerModule` creates `SettingsManager` and registers it in the module registry.",
+      "it": "`SettingsManagerModule` crea `SettingsManager` e lo registra nel registro dei moduli."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4c99ab9b945d35cbc0569bd17394d09b7d335a43",
+       "lines": "9",
+       "path": "src/main/index.ts",
+       "quote": "await app.whenReady();"
+      },
+      {
+       "blob": "c68cf2e96f1fd1c653c08d3dcce922c921ffd95e",
+       "lines": "7",
+       "path": "src/renderer/Core/Theme/ThemeProvider.tsx",
+       "quote": "export const ThemeProvider = ({ children }"
+      }
+     ],
+     "text": {
+      "en": "The program is split into a part that works behind the scenes and a graphical part that uses the themes.",
+      "it": "Il programma è diviso in una parte che lavora dietro le quinte e in una parte grafica che usa i temi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d054f8934d4ea45e648c1a18cc390bc0d1aca9e",
+       "lines": "9",
+       "path": "src/main/Core/SettingsFile/Resolver/DefaultSettingsFilePathResolver.ts",
+       "quote": "return join(this.app.getPath(\"userData\"), \"ueli9.settings.json\");"
+      }
+     ],
+     "text": {
+      "en": "Settings are saved in a file inside the app's data folder.",
+      "it": "Le impostazioni sono salvate in un file dentro la cartella dei dati dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "14",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": "public readonly id = \"ColorConverter\";"
+      },
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "16",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": "public readonly name = \"Color Converter\";"
+      }
+     ],
+     "text": {
+      "en": "The color converter has an internal id and a visible name, which is Color Converter.",
+      "it": "Il convertitore di colori ha un identificativo interno e un nome visibile, cioè Color Converter."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e47ce094fa704a797231d41b1e82bd59df225461",
+       "lines": "5",
+       "path": "src/renderer/Core/Theme/themes.ts",
+       "quote": "export const themeMap: ThemeMap = {"
+      },
+      {
+       "blob": "e47ce094fa704a797231d41b1e82bd59df225461",
+       "lines": "11",
+       "path": "src/renderer/Core/Theme/themes.ts",
+       "quote": "dark: { theme: webDarkTheme, accentColor: \"#4F82C8\" },"
+      },
+      {
+       "blob": "e47ce094fa704a797231d41b1e82bd59df225461",
+       "lines": "8",
+       "path": "src/renderer/Core/Theme/themes.ts",
+       "quote": "light: { theme: teamsLightTheme, accentColor: \"#5B5FC7\" },"
+      }
+     ],
+     "text": {
+      "en": "`themeMap` maps each theme name to an object with `dark` and `light` variants, each with a `theme` and an `accentColor`.",
+      "it": "`themeMap` associa a ciascun nome di tema un oggetto con varianti `dark` e `light`, ciascuna con `theme` e `accentColor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "556e0c8041256fc397e6c60fb89e6490df0d9585",
+       "lines": "5",
+       "path": "src/renderer/Core/Theme/getFluentUiTheme.ts",
+       "quote": "export const getFluentUiTheme = (shouldUseDarkColors: boolean)"
+      },
+      {
+       "blob": "556e0c8041256fc397e6c60fb89e6490df0d9585",
+       "lines": "15",
+       "path": "src/renderer/Core/Theme/getFluentUiTheme.ts",
+       "quote": "return shouldUseDarkColors ? dark.theme : light.theme;"
+      }
+     ],
+     "text": {
+      "en": "`getFluentUiTheme` picks the light or dark variant using `shouldUseDarkColors`.",
+      "it": "`getFluentUiTheme` sceglie la variante chiara o scura usando `shouldUseDarkColors`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c68cf2e96f1fd1c653c08d3dcce922c921ffd95e",
+       "lines": "23",
+       "path": "src/renderer/Core/Theme/ThemeProvider.tsx",
+       "quote": "addEventListener(\"change\", colorSchemeChangeListener);"
+      },
+      {
+       "blob": "c68cf2e96f1fd1c653c08d3dcce922c921ffd95e",
+       "lines": "24",
+       "path": "src/renderer/Core/Theme/ThemeProvider.tsx",
+       "quote": "window.ContextBridge.ipcRenderer.on(\"settingUpdated[appearance.themeName]\", themeNameChangeListener);"
+      }
+     ],
+     "text": {
+      "en": "`ThemeProvider` listens for the `change` event on the dark color scheme query and for the `settingUpdated` event of the theme name.",
+      "it": "`ThemeProvider` ascolta il cambio del tema scuro del sistema e l'evento `settingUpdated` per il nome del tema."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f3543c3256d5b75ff6fbd92caad619794b654e12",
+       "lines": "1",
+       "path": "src/main/Core/NativeTheme/NativeThemeSource.ts",
+       "quote": "export type NativeThemeSource = \"system\" | \"light\" | \"dark\";"
+      },
+      {
+       "blob": "bd837dc7965a125a246b9b6404528a7897a967c6",
+       "lines": "12",
+       "path": "src/main/Core/NativeTheme/NativeThemeModule.ts",
+       "quote": "\"appearance.themeSource\", \"system\");"
+      }
+     ],
+     "text": {
+      "en": "Ueli can look light or dark, and by default it follows the system setting.",
+      "it": "Ueli può mostrarsi in tema chiaro o scuro, e di base segue l'impostazione del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e47ce094fa704a797231d41b1e82bd59df225461",
+       "lines": "6",
+       "path": "src/renderer/Core/Theme/themes.ts",
+       "quote": "\"Microsoft Teams\": {"
+      },
+      {
+       "blob": "e47ce094fa704a797231d41b1e82bd59df225461",
+       "lines": "11",
+       "path": "src/renderer/Core/Theme/themes.ts",
+       "quote": "dark: { theme: webDarkTheme, accentColor: \"#4F82C8\" },"
+      },
+      {
+       "blob": "e47ce094fa704a797231d41b1e82bd59df225461",
+       "lines": "10",
+       "path": "src/renderer/Core/Theme/themes.ts",
+       "quote": "\"Fluent UI Web\": {"
+      }
+     ],
+     "text": {
+      "en": "There are two built-in themes, and each one has a light and a dark version.",
+      "it": "Ci sono due temi predefiniti, e ciascuno ha una versione chiara e una scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "556e0c8041256fc397e6c60fb89e6490df0d9585",
+       "lines": "13",
+       "path": "src/renderer/Core/Theme/getFluentUiTheme.ts",
+       "quote": "Object.keys(themeMap).includes(themeName) ? themeMap[themeName] : defaultTheme;"
+      }
+     ],
+     "text": {
+      "en": "If the saved theme is not in the list, Ueli uses the default theme.",
+      "it": "Se il tema salvato non è nella lista, Ueli usa il tema predefinito."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4c99ab9b945d35cbc0569bd17394d09b7d335a43",
+       "lines": "29",
+       "path": "src/main/index.ts",
+       "quote": "const moduleRegistry = Core.ModuleRegistryModule.bootstrap();"
+      },
+      {
+       "blob": "4c99ab9b945d35cbc0569bd17394d09b7d335a43",
+       "lines": "74",
+       "path": "src/main/index.ts",
+       "quote": "Core.SettingsFileModule.bootstrap(moduleRegistry);"
+      },
+      {
+       "blob": "4c99ab9b945d35cbc0569bd17394d09b7d335a43",
+       "lines": "98",
+       "path": "src/main/index.ts",
+       "quote": "Extensions.ExtensionLoader.bootstrap(moduleRegistry);"
+      }
+     ],
+     "text": {
+      "en": "The entry point calls the bootstrap functions of `ModuleRegistryModule`, `SettingsFileModule` and `ExtensionLoader` in order.",
+      "it": "Il punto di avvio chiama in ordine i bootstrap di `ModuleRegistryModule`, `SettingsFileModule` ed `ExtensionLoader`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4cc22682edc934b70d611e58ba603ca15e181539",
+       "lines": "12",
+       "path": "src/main/Core/SettingsManager/SettingsManagerModule.ts",
+       "quote": "const safeStorageEncryption = moduleRegistry.get(\"SafeStorageEncryption\");"
+      },
+      {
+       "blob": "4cc22682edc934b70d611e58ba603ca15e181539",
+       "lines": "14",
+       "path": "src/main/Core/SettingsManager/SettingsManagerModule.ts",
+       "quote": "const settingsManager = new SettingsManager("
+      }
+     ],
+     "text": {
+      "en": "`SettingsManager` also receives `SafeStorageEncryption` from the module registry.",
+      "it": "`SettingsManager` riceve anche `SafeStorageEncryption` dal registro dei moduli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "85",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": "public getInstantSearchResultItems(searchTerm: string): InstantSearchResultItems {"
+      },
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "90",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": ".convertFromString(searchTerm)"
+      },
+      {
+       "blob": "e862809c7fd7f54f99f2f2f2510380dd83eb3b3b",
+       "lines": "127",
+       "path": "src/main/Extensions/ColorConverter/ColorConverterExtension.ts",
+       "quote": "private getEnabledColorFormats(): string[] {"
+      }
+     ],
+     "text": {
+      "en": "`getInstantSearchResultItems` calls `convertFromString` and then filters the formats with `getEnabledColorFormats`.",
+      "it": "`getInstantSearchResultItems` chiama `convertFromString` e poi filtra i formati con `getEnabledColorFormats`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f84f6f75ef6578e598fb81a23548ad006e560cc9",
+       "lines": "15",
+       "path": "src/main/Core/ExtensionManager/ExtensionManagerModule.ts",
+       "quote": "const searchIndex = moduleRegistry.get(\"SearchIndex\");"
+      },
+      {
+       "blob": "f84f6f75ef6578e598fb81a23548ad006e560cc9",
+       "lines": "20",
+       "path": "src/main/Core/ExtensionManager/ExtensionManagerModule.ts",
+       "quote": "const extensionManager = new ExtensionManager(extensionRegistry, searchIndex, settingsManager, logger);"
+      }
+     ],
+     "text": {
+      "en": "`ExtensionManagerModule` creates an `ExtensionManager` from the extension registry, the search index and the settings.",
+      "it": "`ExtensionManagerModule` crea un `ExtensionManager` usando registro delle estensioni, indice di ricerca e impostazioni."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "3",
+       "path": "README.md",
+       "quote": "Ueli is a cross-platform keystroke launcher."
+      }
+     ],
+     "text": {
+      "en": "Ueli is a program for finding and starting things with the keyboard.",
+      "it": "Ueli è un programma per cercare e avviare cose usando la tastiera."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "30",
+       "path": "README.md",
+       "quote": "Use the hotkey \"Alt+Space\" to show/hide Ueli."
+      }
+     ],
+     "text": {
+      "en": "Press Alt+Space to show or hide the search window.",
+      "it": "Premi la scorciatoia Alt+Spazio per mostrare o nascondere la finestra di ricerca."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "29",
+       "path": "README.md",
+       "quote": "you can start typing for what you're looking for."
+      },
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "31",
+       "path": "README.md",
+       "quote": "Use the arrow keys to navigate up and down in the search result list."
+      },
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "32",
+       "path": "README.md",
+       "quote": "Press \"Enter\" to launch the selected item."
+      }
+     ],
+     "text": {
+      "en": "Type what you look for, pick a result with the arrows and press Enter to start it.",
+      "it": "Scrivi cosa cerchi, scegli un risultato con le frecce e premi Invio per avviarlo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "36",
+       "path": "README.md",
+       "quote": "Toggle the switch to enable/disable an extension."
+      },
+      {
+       "blob": "084b1a6eea7dbb1dcfbf99f1ceddb486a40f6706",
+       "lines": "53",
+       "path": "README.md",
+       "quote": "[Application Search](docs/Extensions/ApplicationSearch/README.md)"
+      }
+     ],
+     "text": {
+      "en": "You can switch extensions on or off, for example the one for searching applications.",
+      "it": "Puoi attivare o disattivare le estensioni, ad esempio quella per cercare applicazioni."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v9.29.1"
+}

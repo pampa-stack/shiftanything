@@ -1,0 +1,635 @@
+{
+ "checked": {
+  "commit": "3015ffced9efc0f01f5aa9ec7769bcc2d49224e1",
+  "content_sha256": "ba2b55473484c42d0fab484567e14b8506f68c2f7dac6f6fb9fc23535b127700"
+ },
+ "commit": "3015ffced9efc0f01f5aa9ec7769bcc2d49224e1",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you read updates from the sites you follow in one place, without visiting them one by one.",
+    "it": "Serve a leggere in un unico posto le novità dei siti che segui, senza doverli visitare uno per uno."
+   },
+   "cites": [
+    {
+     "blob": "1e7b491c67ae23dde97228e1505781765d9bc8a3",
+     "lines": "5",
+     "path": "README.md",
+     "quote": "NetNewsWire is a free and open-source feed reader for macOS and iOS."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On your computer: the app creates a Themes folder in its data and keeps local databases. Some requests leave for outside services: updates download feeds from the sites you follow, and the Reader View extractor sends the article link to Feedbin's service.",
+    "it": "Sul tuo computer: l'app crea una cartella Themes nei dati dell'app e tiene database locali. Alcune richieste escono verso servizi esterni: gli aggiornamenti scaricano i feed dai siti che segui, e l'estrattore della Reader View invia il link dell'articolo al servizio di Feedbin."
+   },
+   "cites": [
+    {
+     "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+     "lines": "95",
+     "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+     "quote": "let folderPath = Platform.dataSubfolder(forApplication: nil, folderName: \"Themes\")!"
+    },
+    {
+     "blob": "d64fb95a4a0db5a28f3a531058f3f2e18a625b20",
+     "lines": "18",
+     "path": "Shared/AppDelegate+Shared.swift",
+     "quote": "Vacuum every database the app owns — the app-level error-log, HTML-metadata,"
+    },
+    {
+     "blob": "6878ab2e8c519d9400f17c0cf96093f3660c16cf",
+     "lines": "39",
+     "path": "Shared/Article Extractor/ArticleExtractor.swift",
+     "quote": "let clientURL = \"https://extract.feedbin.com/parser\""
+    },
+    {
+     "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+     "lines": "105",
+     "path": "Shared/Timer/AccountRefreshTimer.swift",
+     "quote": "AccountManager.shared.refreshAllWithoutWaiting()"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "An internet connection, because the app downloads feeds from sites, plus the addresses of the sites or feeds you want to follow. The code also has a function that imports a default list of feeds.",
+    "it": "Una connessione a internet, perché l'app scarica i feed dai siti, e gli indirizzi dei siti o dei feed che vuoi seguire. Nel codice c'è anche una funzione che importa un elenco di feed predefiniti."
+   },
+   "cites": [
+    {
+     "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+     "lines": "105",
+     "path": "Shared/Timer/AccountRefreshTimer.swift",
+     "quote": "AccountManager.shared.refreshAllWithoutWaiting()"
+    },
+    {
+     "blob": "40a015ef8dfa151417b0ba25fbd9e8e6304a54ab",
+     "lines": "17",
+     "path": "Shared/Importers/DefaultFeedsImporter.swift",
+     "quote": "AccountManager.shared.defaultAccount.importOPML(defaultFeedsURL) { _ in }"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "netnewswire",
+ "model": "claude-haiku-5-5",
+ "release": "mac-7.3.1",
+ "repo": "https://github.com/Ranchero-Software/NetNewsWire",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+       "lines": "83",
+       "path": "Shared/Timer/AccountRefreshTimer.swift",
+       "quote": "RunLoop.main.add(timer, forMode: .common)"
+      },
+      {
+       "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+       "lines": "105",
+       "path": "Shared/Timer/AccountRefreshTimer.swift",
+       "quote": "AccountManager.shared.refreshAllWithoutWaiting()"
+      }
+     ],
+     "text": {
+      "en": "`AccountRefreshTimer` keeps a `Timer` on the main run loop and, when it fires, calls `refreshAllWithoutWaiting`.",
+      "it": "`AccountRefreshTimer` tiene un `Timer` nel run loop principale e, quando scatta, chiama `refreshAllWithoutWaiting`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6878ab2e8c519d9400f17c0cf96093f3660c16cf",
+       "lines": "39",
+       "path": "Shared/Article Extractor/ArticleExtractor.swift",
+       "quote": "let clientURL = \"https://extract.feedbin.com/parser\""
+      },
+      {
+       "blob": "6878ab2e8c519d9400f17c0cf96093f3660c16cf",
+       "lines": "42",
+       "path": "Shared/Article Extractor/ArticleExtractor.swift",
+       "quote": "let signature = articleLinkToUse.hmacUsingSHA1(key: SecretKey.mercuryClientSecret)"
+      }
+     ],
+     "text": {
+      "en": "`ArticleExtractor` sends the article link to an outside service run by Feedbin, signing the request with `hmacUsingSHA1`.",
+      "it": "`ArticleExtractor` invia il link dell'articolo a un servizio esterno di Feedbin, firmando la richiesta con `hmacUsingSHA1`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+       "lines": "18",
+       "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+       "quote": "final class ArticleThemesManager: NSObject, NSFilePresenter, Sendable {"
+      },
+      {
+       "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+       "lines": "119",
+       "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+       "quote": "NSFileCoordinator.addFilePresenter(self)"
+      },
+      {
+       "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+       "lines": "122",
+       "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+       "quote": "func presentedSubitemDidChange(at url: URL) {"
+      }
+     ],
+     "text": {
+      "en": "`ArticleThemesManager` is an `NSFilePresenter`: it receives system notices when the themes folder changes, through `presentedSubitemDidChange`.",
+      "it": "`ArticleThemesManager` è un `NSFilePresenter`: riceve gli avvisi del sistema quando la cartella dei temi cambia, tramite `presentedSubitemDidChange`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e628d86505eec01f6dc3d662cdd85a4cd7c2127d",
+       "lines": "67",
+       "path": "Shared/ArticleStyles/ArticleTheme.swift",
+       "quote": "_ = url.startAccessingSecurityScopedResource()"
+      },
+      {
+       "blob": "e628d86505eec01f6dc3d662cdd85a4cd7c2127d",
+       "lines": "90",
+       "path": "Shared/ArticleStyles/ArticleTheme.swift",
+       "quote": "self.info = try PropertyListDecoder().decode(ArticleThemePlist.self, from: data)"
+      }
+     ],
+     "text": {
+      "en": "`ArticleTheme` opens the theme URL with security-scoped access and reads Info.plist with `PropertyListDecoder`.",
+      "it": "`ArticleTheme` apre l'URL del tema con accesso con ambito di sicurezza e legge Info.plist con `PropertyListDecoder`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "46ec73f9afcb928f4c62e0d655826a514afca698",
+       "lines": "9",
+       "path": "Mac/MainWindow/ArticleThemesManager+Menu.swift",
+       "quote": "import AppKit"
+      },
+      {
+       "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+       "lines": "10",
+       "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+       "quote": "import Synchronization"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders: Shared holds the common parts, and Mac holds the parts specific to the computer.",
+      "it": "Il codice è diviso per cartelle: Shared contiene le parti comuni, Mac quelle specifiche del computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5b44bc19c7007378c4204d38aa091485c9c3ea36",
+       "lines": "19",
+       "path": "Shared/Article Rendering/ArticleRenderer.swift",
+       "quote": "@MainActor struct ArticleRenderer {"
+      },
+      {
+       "blob": "5b44bc19c7007378c4204d38aa091485c9c3ea36",
+       "lines": "21",
+       "path": "Shared/Article Rendering/ArticleRenderer.swift",
+       "quote": "typealias Rendering = (style: String, html: String, title: String, baseURL: String)"
+      }
+     ],
+     "text": {
+      "en": "An article page is assembled by ArticleRenderer, which produces HTML ready to display.",
+      "it": "La pagina di un articolo viene composta da ArticleRenderer, che produce HTML pronto da mostrare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+       "lines": "18",
+       "path": "Shared/Timer/AccountRefreshTimer.swift",
+       "quote": "private var internalTimer: Timer?"
+      },
+      {
+       "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+       "lines": "105",
+       "path": "Shared/Timer/AccountRefreshTimer.swift",
+       "quote": "AccountManager.shared.refreshAllWithoutWaiting()"
+      }
+     ],
+     "text": {
+      "en": "Feed updates are handled by a timer that, when it fires, asks the accounts to refresh.",
+      "it": "Gli aggiornamenti dei feed sono gestiti da un timer che, quando scatta, chiede agli account di aggiornarsi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d64fb95a4a0db5a28f3a531058f3f2e18a625b20",
+       "lines": "18",
+       "path": "Shared/AppDelegate+Shared.swift",
+       "quote": "Vacuum every database the app owns — the app-level error-log, HTML-metadata,"
+      },
+      {
+       "blob": "d64fb95a4a0db5a28f3a531058f3f2e18a625b20",
+       "lines": "30",
+       "path": "Shared/AppDelegate+Shared.swift",
+       "quote": "await AccountManager.shared.vacuumAccountDatabases()"
+      }
+     ],
+     "text": {
+      "en": "App data lives in databases, which the code can compact (vacuum) to free up space.",
+      "it": "I dati dell'app stanno in database, che il codice può compattare per liberare spazio."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "43",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--line-length: 36;"
+      },
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "8",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "max-width: calc(var(--line-length) * 1em);"
+      }
+     ],
+     "text": {
+      "en": "`--line-length` in stylesheet.css sets the maximum text width in units of the text size.",
+      "it": "`--line-length` nel foglio stylesheet.css fissa la larghezza massima del testo, in unità di dimensione del testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "519",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--accent-color: rgba( 8, 106, 238, 1);"
+      },
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "527",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--accent-color: rgba( 94, 158, 244, 1);"
+      },
+      {
+       "blob": "4f1440c52e779ba4b95f2a0e17930e3df1605b64",
+       "lines": "18",
+       "path": "Mac/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"appearance\" : \"luminosity\","
+      },
+      {
+       "blob": "4f1440c52e779ba4b95f2a0e17930e3df1605b64",
+       "lines": "19",
+       "path": "Mac/Resources/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"value\" : \"dark\""
+      }
+     ],
+     "text": {
+      "en": "`--accent-color` has one value for light mode and one for dark mode in the macOS block, and AccentColor in Assets has a dark variant.",
+      "it": "`--accent-color` ha un valore per la modalità chiara e uno per la scura nel blocco macOS, e AccentColor in Assets ha una variante scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "47",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--code-background-color: #eee;"
+      },
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "62",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--code-background-color: #333;"
+      }
+     ],
+     "text": {
+      "en": "`--code-background-color` is #eee in light mode and #333 in the dark block.",
+      "it": "`--code-background-color` vale #eee in chiaro e #333 nel blocco scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "de814b06c6480e89c24cb7834469d88b120b2df9",
+       "lines": "49",
+       "path": "Shared/Article Rendering/template.html",
+       "quote": "<div id=\"bodyContainer\" class=\"articleBody [[text_size_class]]\">[[body]]</div>"
+      },
+      {
+       "blob": "5b44bc19c7007378c4204d38aa091485c9c3ea36",
+       "lines": "212",
+       "path": "Shared/Article Rendering/ArticleRenderer.swift",
+       "quote": "return try! MacroProcessor.renderedText(withTemplate: template(), substitutions: articleSubstitutions())"
+      }
+     ],
+     "text": {
+      "en": "The template.html file holds the body placeholder, which `MacroProcessor` fills with the article text.",
+      "it": "Il modello template.html contiene il segnaposto del corpo, che `MacroProcessor` riempie con il testo dell'articolo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "736e20614c4585e45899c3b9ef86cf6d88621069",
+       "lines": "16",
+       "path": "Shared/UserInterfaceColorPalette.swift",
+       "quote": "case automatic = 0 // Follows the system"
+      },
+      {
+       "blob": "736e20614c4585e45899c3b9ef86cf6d88621069",
+       "lines": "17",
+       "path": "Shared/UserInterfaceColorPalette.swift",
+       "quote": "case light = 1"
+      },
+      {
+       "blob": "736e20614c4585e45899c3b9ef86cf6d88621069",
+       "lines": "18",
+       "path": "Shared/UserInterfaceColorPalette.swift",
+       "quote": "case dark = 2"
+      }
+     ],
+     "text": {
+      "en": "The app can follow the computer's light or dark mode, or stay fixed on one of them.",
+      "it": "L'app può seguire la modalità chiara o scura del computer, oppure restare fissa su una delle due."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "45",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--header-color: rgba(0, 0, 0, 0.66);"
+      },
+      {
+       "blob": "2fdf328573450b51d94eee6f9a0c5b404df2a22e",
+       "lines": "57",
+       "path": "Shared/Article Rendering/stylesheet.css",
+       "quote": "--header-color: rgba(94, 158, 244, 1);"
+      }
+     ],
+     "text": {
+      "en": "In dark mode the article header color turns blue, instead of faded black.",
+      "it": "Nella modalità scura il colore dell'intestazione degli articoli diventa azzurro, invece del nero attenuato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "20baa80d37cf882e3f53d02bd9424503ed9fde40",
+       "lines": "15",
+       "path": "Themes/Gray.nnwtheme/Info.plist",
+       "quote": "<key>grayscaleIcon</key>"
+      },
+      {
+       "blob": "c2566a5423aaa6fa025b7e383bf7d765910210f9",
+       "lines": "26",
+       "path": "Technotes/Themes.md",
+       "quote": "When `true`, the feed icon or author avatar in the article view is grayscale."
+      }
+     ],
+     "text": {
+      "en": "The Gray theme shows author and feed icons in grayscale.",
+      "it": "Il tema Gray mostra le icone di autori e feed in scala di grigi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c2566a5423aaa6fa025b7e383bf7d765910210f9",
+       "lines": "5",
+       "path": "Technotes/Themes.md",
+       "quote": "An `.nnwtheme` comprises of these files:"
+      },
+      {
+       "blob": "c2566a5423aaa6fa025b7e383bf7d765910210f9",
+       "lines": "7",
+       "path": "Technotes/Themes.md",
+       "quote": "- `template.html`"
+      }
+     ],
+     "text": {
+      "en": "A theme is a .nnwtheme folder with a template, a stylesheet and an Info.plist file.",
+      "it": "Un tema è una cartella .nnwtheme con modello, foglio di stile e Info.plist."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5b44bc19c7007378c4204d38aa091485c9c3ea36",
+       "lines": "19",
+       "path": "Shared/Article Rendering/ArticleRenderer.swift",
+       "quote": "@MainActor struct ArticleRenderer {"
+      },
+      {
+       "blob": "5b44bc19c7007378c4204d38aa091485c9c3ea36",
+       "lines": "191",
+       "path": "Shared/Article Rendering/ArticleRenderer.swift",
+       "quote": "let html = try! MacroProcessor.renderedText(withTemplate: page.html, substitutions: substitutions)"
+      }
+     ],
+     "text": {
+      "en": "`ArticleRenderer` builds an article's page: pageHTML hands the template and the values to `MacroProcessor`.",
+      "it": "`ArticleRenderer` costruisce la pagina di un articolo: pageHTML passa il modello e i valori a `MacroProcessor`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+       "lines": "188",
+       "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+       "quote": "let allThemeNames = appThemeNames.union(installedThemeNames)"
+      },
+      {
+       "blob": "8e0f8eab054dd0ffb8079f9666cd9874008eb6d5",
+       "lines": "190",
+       "path": "Shared/ArticleStyles/ArticleThemesManager.swift",
+       "quote": "let sortedThemeNames = allThemeNames.sorted(by: { $0.compare($1, options: .caseInsensitive) == .orderedAscending })"
+      }
+     ],
+     "text": {
+      "en": "`ArticleThemesManager` merges the themes bundled with the app with the installed ones, then sorts them by name.",
+      "it": "`ArticleThemesManager` unisce i temi del bundle dell'app con quelli installati, poi li ordina per nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e628d86505eec01f6dc3d662cdd85a4cd7c2127d",
+       "lines": "84",
+       "path": "Shared/ArticleStyles/ArticleTheme.swift",
+       "quote": "self.template = Self.stringAtPath(template7_3URL.path) ?? Self.stringAtPath(templateURL.path)"
+      },
+      {
+       "blob": "c2566a5423aaa6fa025b7e383bf7d765910210f9",
+       "lines": "41",
+       "path": "Technotes/Themes.md",
+       "quote": "NetNewsWire 7.3 and later use this file instead of"
+      }
+     ],
+     "text": {
+      "en": "`ArticleTheme` loads `template7.3.html` when a theme includes it, otherwise `template.html`.",
+      "it": "`ArticleTheme` carica `template7.3.html` se il tema lo contiene, altrimenti `template.html`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4f3e2892b32edda208fff84423406cf79b350835",
+       "lines": "36",
+       "path": "Shared/ArticleStyles/ArticleThemeDownloader.swift",
+       "quote": "private static let maximumThemeSize = 10_000_000"
+      },
+      {
+       "blob": "4f3e2892b32edda208fff84423406cf79b350835",
+       "lines": "41",
+       "path": "Shared/ArticleStyles/ArticleThemeDownloader.swift",
+       "quote": "guard url.isHTTPOrHTTPSURL() else {"
+      },
+      {
+       "blob": "4f3e2892b32edda208fff84423406cf79b350835",
+       "lines": "50",
+       "path": "Shared/ArticleStyles/ArticleThemeDownloader.swift",
+       "quote": "let downloadResponse = try await Downloader.shared.download(url, userAgentStyle: .browser)"
+      },
+      {
+       "blob": "4f3e2892b32edda208fff84423406cf79b350835",
+       "lines": "111",
+       "path": "Shared/ArticleStyles/ArticleThemeDownloader.swift",
+       "quote": "try Zip.unzipFile(zipLocation, destination: destination, overwrite: true, password: nil, progress: nil, fileOutputHandler: nil)"
+      }
+     ],
+     "text": {
+      "en": "`ArticleThemeDownloader` downloads a theme from an http or https URL, capped at 10 MB, then unzips it.",
+      "it": "`ArticleThemeDownloader` scarica un tema da un URL http o https, con un tetto di 10 MB, poi lo decomprime."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1e7b491c67ae23dde97228e1505781765d9bc8a3",
+       "lines": "5",
+       "path": "README.md",
+       "quote": "NetNewsWire is a free and open-source feed reader for macOS and iOS."
+      }
+     ],
+     "text": {
+      "en": "NetNewsWire is a news reader that gathers the updates from the sites you follow in one place.",
+      "it": "NetNewsWire è un lettore di notizie che raccoglie in un unico posto le novità dei siti che segui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1e7b491c67ae23dde97228e1505781765d9bc8a3",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "It supports [RSS](https://cyber.harvard.edu/rss/rss.html)"
+      },
+      {
+       "blob": "1e7b491c67ae23dde97228e1505781765d9bc8a3",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "[Atom](https://datatracker.ietf.org/doc/html/rfc4287)"
+      },
+      {
+       "blob": "1e7b491c67ae23dde97228e1505781765d9bc8a3",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "[JSON Feed](https://jsonfeed.org/)"
+      }
+     ],
+     "text": {
+      "en": "Sources are feeds: the app reads the RSS, Atom and JSON Feed formats.",
+      "it": "Le fonti sono feed: l'app legge i formati RSS, Atom e JSON Feed."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "53ae2a8eea60544c3c02dd261a6de8dc240b33f2",
+       "lines": "12",
+       "path": "Shared/Timer/RefreshInterval.swift",
+       "quote": "case manually = 1"
+      },
+      {
+       "blob": "53ae2a8eea60544c3c02dd261a6de8dc240b33f2",
+       "lines": "13",
+       "path": "Shared/Timer/RefreshInterval.swift",
+       "quote": "case every30Minutes = 3"
+      },
+      {
+       "blob": "53ae2a8eea60544c3c02dd261a6de8dc240b33f2",
+       "lines": "17",
+       "path": "Shared/Timer/RefreshInterval.swift",
+       "quote": "case every8Hours = 7"
+      },
+      {
+       "blob": "22c189341a5e8edc2a8ab7a6c407a51ee5ec5047",
+       "lines": "66",
+       "path": "Shared/Timer/AccountRefreshTimer.swift",
+       "quote": "let refreshInterval = AppDefaults.refreshInterval"
+      }
+     ],
+     "text": {
+      "en": "News refreshes on its own at intervals you can set, from 30 minutes to 8 hours, or by hand.",
+      "it": "Le notizie si aggiornano da sole a intervalli che puoi impostare, da 30 minuti a 8 ore, oppure a mano."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "46ec73f9afcb928f4c62e0d655826a514afca698",
+       "lines": "13",
+       "path": "Mac/MainWindow/ArticleThemesManager+Menu.swift",
+       "quote": "The default theme, a separator, then the other themes. The current theme is checked."
+      }
+     ],
+     "text": {
+      "en": "To change how articles look, pick a theme: the menu lists the default theme first, then the others, and marks the one in use.",
+      "it": "Per cambiare l'aspetto degli articoli scegli un tema: il menu mette per primo il tema predefinito, poi gli altri, e segna quello in uso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "mac-7.3.1"
+}

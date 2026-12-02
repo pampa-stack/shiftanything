@@ -4,7 +4,9 @@
   const it = document.documentElement.lang === 'it';
   const status = document.querySelector('.status > span');
   window.addEventListener('error', event => {status.textContent = `Proof error: ${event.message}`;});
-  for (const node of document.querySelector('.bar .seg').children) node.textContent = node.textContent.toUpperCase();
+  // The tab labels are upper case in the text itself (the visual check reads it); the «coming soon» tags inside a tab keep their markup.
+  const upper = node => { for (const child of node.childNodes) { if (child.nodeType === Node.TEXT_NODE) child.nodeValue = child.nodeValue.toUpperCase(); else upper(child); } };
+  for (const node of document.querySelector('.bar .seg').children) upper(node);
   const note = it ? 'Prova di sola lettura' : 'Read-only proof';
   const catalogById = new Map();
   for (const node of document.querySelectorAll('[data-view]:not([data-view="manage"])')) {
@@ -53,7 +55,7 @@
       language: document.documentElement.lang,
       viewport: {x:0,y:0,width:innerWidth,height:innerHeight},
       header:rect(document.querySelector('.top')), toolbar:rect(document.querySelector('.bar')), rail:rect(document.querySelector('.rail')),
-      navigation:[...document.querySelector('.bar .seg').children].map(node => node.textContent.trim()),
+      navigation:[...document.querySelector('.bar .seg').children].filter(node => !node.hidden && !node.classList.contains('sr-only')).map(node => node.textContent.trim()),
       cards:cards.map(cell => ({id:cell.dataset.app,rect:rect(cell),preview:rect(cell.querySelector('.preview-shot')),
         logo_loaded:(cell.querySelector('.product-icon')?.naturalWidth ?? 0) > 1,
         preview_loaded:(cell.querySelector('.preview-shot img')?.naturalWidth ?? 0) > 1})),
@@ -88,23 +90,26 @@
       window.dispatchEvent(new CustomEvent('native-favorites',{detail:ids}));
     } catch(error) {actionError=String(error);status.textContent=actionError;}
   });
-  window.nativeAppActivity = appActivity;
   window.showDownloadProgress = showDownloadProgress;
   let paintKey;
   let requesting = false;
   const confirmation = document.createElement('dialog');
   confirmation.className = 'native-confirmation';
-  confirmation.innerHTML = `<form method="dialog"><h2></h2><p></p><label class="native-first-open" hidden><input type="checkbox"> ${it?'Apri dopo l’installazione e mostra nel Dock':'Open after installation and show in the Dock'}</label><div class="native-decision"><button type="button" data-reject>${it?'Rifiuta':'Reject'}</button><button type="button" data-approve>${it?'Approva':'Approve'}</button></div></form>`;
+  confirmation.setAttribute('aria-labelledby', 'native-confirmation-title');
+  confirmation.innerHTML = `<form method="dialog"><h2 id="native-confirmation-title"></h2><p></p><label class="native-first-open" hidden><input type="checkbox"> ${it?'Apri dopo l’installazione e mostra nel Dock':'Open after installation and show in the Dock'}</label><div class="native-decision"><button type="button" data-reject>${it?'Rifiuta':'Reject'}</button><button type="button" data-approve>${it?'Approva':'Approve'}</button></div></form>`;
   const firstOpen = confirmation.querySelector('.native-first-open');
   const launchCheckbox = firstOpen.querySelector('input');
   document.body.append(confirmation);
   const labels = it ? {install:'Installa',update:'Aggiorna',open:'Apri',remove:'Rimuovi',cancel:'Annulla operazione',update_all:'Aggiorna tutte'} : {install:'Install',update:'Update',open:'Open',remove:'Remove',cancel:'Cancel operation',update_all:'Update all'};
   let pendingId;
+  let pendingAiId;
   const sizeFormatter = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 1});
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
   const https = url => typeof url === 'string' && url.startsWith('https://');
-  const projectGuide = entry => [entry?.review?.source, entry?.website, entry?.repo].find(https);
+  // A card that came from the signed file (`remote`) never sends the main button to its `website`: only to its repository
+  // or to a source inside it. Its website is a secondary link in the detail page.
+  const projectGuide = entry => [entry?.review?.source, entry?.remote ? undefined : entry?.website, entry?.repo].find(https);
   function manualDownload(entry, platform) {
     const release = entry?.release?.source;
     if (https(release) && /^https:\/\/github\.com\/[^/]+\/[^/]+\/releases(?:[/?#]|$)/.test(release)) {
@@ -112,7 +117,7 @@
     }
     const channel = entry?.distribution?.find(item => item.platform === platform && https(item.source));
     if (channel) return {label:it?'Fonte ufficiale':'Official source', target:channel.source};
-    const target = [entry?.repo, entry?.website].find(https);
+    const target = [entry?.repo, entry?.remote ? undefined : entry?.website].find(https);
     if (!target) return {label:it?'Download non disponibile':'Download unavailable'};
     return {label:target.startsWith('https://github.com/') ? 'GitHub' : (it?'Fonte ufficiale':'Official source'), target};
   }
@@ -221,7 +226,8 @@
     }
     setText(output, label || fallback);
     let bar = container.querySelector('progress');
-    if (progress?.phase !== 'downloading' && progress?.phase !== 'reconnecting') {
+    const phase = progress?.phase;
+    if (phase !== 'downloading' && phase !== 'reconnecting' && phase !== 'installing') {
       bar?.remove();
       return;
     }
@@ -230,32 +236,24 @@
       bar.max = 100;
       container.append(bar);
     }
-    bar.setAttribute('aria-label', `${phases[progress.phase]} · ${appName}`);
-    const percent = downloadPercent(progress);
+    bar.setAttribute('aria-label', `${phases[phase]} · ${appName}`);
+    const percent = phase === 'installing' ? undefined : downloadPercent(progress);
     if (percent === undefined) bar.removeAttribute('value');
     else if (bar.position < 0 || bar.value !== percent) bar.value = percent;
   }
-  function appActivity(snapshot, id) {
-    const live = progressLabel(snapshot.progress[id]);
-    if (live) return {label:live};
-    const detail = snapshot.inventory.results['app:'+id];
-    if (!detail) return {};
-    let label;
-    if (detail === 'cancelled') label = it?'Operazione annullata':'Action cancelled';
-    else if (detail.startsWith('installed; could not open:')) label = it?'Installata. Apertura non riuscita.':'Installed. Could not open.';
-    else if (detail.startsWith('completed:')) label = it?'Operazione completata':'Action completed';
-    else if (detail.startsWith('rejected:')) label = it?'Operazione rifiutata':'Action rejected';
-    else label = it?'Operazione non riuscita':'Action failed';
-    return {label,detail};
-  }
+  const {appActivity, cardMessage} = window.shiftActivity.create({it, progressLabel});
+  window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
-    if (catalogById.get(appId)?.delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
+    const delivery = catalogById.get(appId)?.delivery;
+    if (delivery === 'web') return it?'Nessun download':'No download';
+    if (delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
     const system = platformLabels[snapshot.platform?.os];
     return !system ? unavailableSize : it?`Dimensione non rilevata · ${system}`:`Size unavailable · ${system}`;
   }
   function updateCatalogReleases(snapshot) {
     let datesChanged = false;
-    for (const node of document.querySelectorAll('.catalog-grid .cell[data-app], .catalog-row[data-app]')) {
+    // The AI section (#115) has no installer and no package: its cards keep the commit date and the licence Doop drew.
+    for (const node of document.querySelectorAll('.catalog-grid .cell[data-app]:not([data-section="ai"]), .catalog-row[data-app]:not([data-section="ai"])')) {
       const release = releasePresentation(snapshot, node.dataset.app);
       if (release) {
         if (node.dataset.release !== release.day) {
@@ -271,26 +269,45 @@
     }
     if (datesChanged) document.querySelector('[data-catalog]').dispatchEvent(new Event('releases-changed'));
   }
+  // The newest release has no verified package for this system, so an older one is offered (#105).
+  function standInNote(snapshot, app) {
+    const newer = app?.newer_without_package;
+    const offered = app?.latest_version;
+    if (!newer || !offered || app.installed_version === newer) return undefined;
+    const system = platformLabels[snapshot.platform?.os] || (it?'questo sistema':'this system');
+    return it ? `La ${newer} non ha ancora un pacchetto verificato per ${system}: qui la più recente è la ${offered}.`
+      : `${newer} has no verified package for ${system} yet; ${offered} is the newest here.`;
+  }
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
     const platform = snapshot.platform?.os?.toLowerCase();
-    if (app?.job) return {label:it?'In corso…':'Working…', enabled:false};
-    if (app?.installed) return {label:labels.open, enabled:Boolean(app.detected && snapshot.lifecycle_enabled && app.can_open !== false)};
+    if (app?.job) return {label:it?'In corso…':'Working…', enabled:false, busy:true};
+    const standIn = standInNote(snapshot, app);
+    if (app?.installed) {
+      const available = app.detected && snapshot.lifecycle_enabled;
+      if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update', reason:standIn};
+      return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open', reason:standIn};
+    }
     if (platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
       && !entry.release?.packages?.some(pkg => pkg.platform === platform)
       && !entry.distribution?.some(channel => channel.platform === platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
     }
-    if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install'};
+    if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
+    if (entry?.delivery === 'web' && !entry.remote && https(entry.website)) {
+      return {label:it?'Apri nel browser':'Open in browser', target:entry.website};
+    }
     const guide = entry?.delivery === 'self-hosted' && projectGuide(entry);
     if (guide) {
       return {
-        label:it?'Guida per il server':'Server setup guide',
-        reason:it?'Si configura su un server.':'Requires setup on a server.',
+        label:it?'Guida di configurazione':'Setup guide',
+        reason:it?'Si configura sul proprio computer o server seguendo la guida del progetto.':'Set it up on your computer or server using the project guide.',
         target:guide,
       };
     }
-    if (verified && snapshot.lifecycle_enabled && app && !app.detected) return {label:it?'Rilevamento…':'Detecting…', enabled:false};
+    if (snapshot.install_checks_pending?.includes(appId)) {
+      return {label:labels.install, enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
+    }
     return {
       ...manualDownload(entry, platform),
       reason:verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.')
@@ -300,42 +317,44 @@
   function showInstallStatus(button, action, verified, platformReady, progress) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');
     const heart = surface?.querySelector('button[data-favorite-app]');
-    if (heart && platformReady) {
+    if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop') {
       let badge = heart.previousElementSibling;
       if (!badge?.classList.contains('install-indicator')) {
         badge = document.createElement('span');
         badge.className = 'install-indicator';
         heart.before(badge);
       }
-      const ready = verified && (action.operation === 'install' || action.label === labels.open && action.enabled);
+      const ready = verified && action.enabled === true && Boolean(action.operation);
       const label = ready ? (it?'Installazione verificata':'Installation verified')
         : verified ? (it?'Installazione provata. Controlla lo stato del pacchetto.':'Installation tested. Check package status.')
           : (it?'Installazione non ancora verificata':'Installation not yet verified');
       badge.dataset.verified = String(ready);
+      badge.dataset.tested = String(verified);
       badge.title = label;
       badge.setAttribute('role','img');
       badge.setAttribute('aria-label',label);
-      setText(badge, verified?'✓':'–');
     }
     const actions = button.parentElement;
+    const appId = button.dataset.nativeApp;
+    const activity = appActivity(current, appId);
+    const message = cardMessage(activity, action.reason);
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
-    if (!reason && (action.reason || reserveSpace || progress)) {
+    if (!reason && (message || reserveSpace || progress)) {
       reason = document.createElement('span');
       reason.className = 'install-reason download-progress';
       actions.append(reason);
     }
     if (reason) {
-      reason.hidden = !action.reason && !reserveSpace && !progress;
-      const appId = button.dataset.nativeApp;
-      showDownloadProgress(reason, progress, catalogById.get(appId)?.name || appId, action.reason);
+      reason.hidden = !message && !reserveSpace && !progress;
+      showDownloadProgress(reason, progress, catalogById.get(appId)?.name || appId, message);
     }
   }
   function render(snapshot, {force = false} = {}) {
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.offer_open_after_install, snapshot.progress, snapshot.favorites, snapshot.verified_installs]);
+      snapshot.pending, snapshot.pending_ai, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;
@@ -349,8 +368,9 @@
     }
     const inventory = new Map(snapshot.inventory.apps.map(app => [app.id,app]));
     const verified = new Set(snapshot.verified_installs);
+    const offered = new Set(snapshot.offered_installs ?? snapshot.verified_installs);
     const installableIds = snapshot.inventory.apps.filter(app => {
-      const action = primaryAction(snapshot, app.id, app, verified.has(app.id));
+      const action = primaryAction(snapshot, app.id, app, offered.has(app.id));
       return action.enabled && action.operation === 'install';
     }).map(app => app.id);
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
@@ -359,7 +379,7 @@
     if (primary && !detail.querySelector('.native-management')) {
       const controls = document.createElement('div');
       controls.className = 'native-management';
-      for (const operation of ['update','remove','cancel']) {
+      for (const operation of ['remove','cancel']) {
         const button = document.createElement('button');
         button.type='button'; button.className='btn'; button.dataset.nativeApp=primary.dataset.nativeApp; button.dataset.nativeOperation=operation;
         controls.append(button);
@@ -388,11 +408,15 @@
       const operation = button.dataset.nativeOperation;
       if (!operation) {
         const proven = verified.has(button.dataset.nativeApp);
-        const action = primaryAction(snapshot, button.dataset.nativeApp, app, proven);
+        const action = primaryAction(snapshot, button.dataset.nativeApp, app, offered.has(button.dataset.nativeApp));
         if (button.textContent !== action.label) button.textContent = action.label;
         button.disabled = !(action.enabled || action.target);
         button.title = progressLabel(snapshot.progress[app?.id]) || action.reason || action.label;
-        button.classList.toggle('solid', action.enabled && action.operation === 'install');
+        button.classList.toggle('solid', action.operation === 'install' && action.enabled === true);
+        if (action.operation) button.dataset.nativePrimaryOperation = action.operation;
+        else delete button.dataset.nativePrimaryOperation;
+        if (action.busy) button.setAttribute('aria-busy', 'true');
+        else button.removeAttribute('aria-busy');
         if (action.target) button.dataset.externalTarget = action.target;
         else delete button.dataset.externalTarget;
         showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp]);
@@ -402,12 +426,16 @@
       const allowed = app?.detected && (operation === 'cancel' ? !!app.job : !app.job && ({install:!app.installed && app.compatible && app.installable,open:app.installed && app.can_open !== false,remove:app.installed && app.can_remove !== false,update:app.installed && app.compatible && app.installable && app.update_available})[operation]);
       const cancelling = operation === 'cancel' && snapshot.progress[app?.id]?.phase === 'cancelling';
       button.disabled = !snapshot.lifecycle_enabled || !allowed || cancelling;
-      button.hidden = !snapshot.lifecycle_enabled || !allowed;
+      const visible = operation === 'open' ? app?.installed
+        : operation === 'update' ? app?.installed && app.update_available && !app.job : allowed;
+      button.hidden = !snapshot.lifecycle_enabled || !visible;
       button.title = progressLabel(snapshot.progress[app?.id]) || (allowed ? labels[operation] : it?'Azione non disponibile nello stato nativo corrente':'Action unavailable in the current native state');
     }
+    document.documentElement.dataset.nativeStarted = '';
     const controls = detail?.querySelector('.native-management');
     if (controls) controls.hidden = [...controls.children].every(child => child.hidden);
     if (snapshot.pending) {
+      pendingAiId = undefined;
       if (pendingId !== snapshot.pending.id) launchCheckbox.checked = Boolean(snapshot.offer_open_after_install);
       firstOpen.hidden = !snapshot.offer_open_after_install;
       pendingId = snapshot.pending.id;
@@ -415,17 +443,59 @@
       const destination = snapshot.isolated_profile
         ? (it ? ' · Azione nel profilo temporaneo.' : ' · Action in the temporary profile.')
         : (it ? ' · Azione su questo computer.' : ' · Action on this computer.');
-      confirmation.querySelector('p').textContent = snapshot.pending.apps.map(id => catalogById.get(id)?.name || id).join(', ') + destination;
+      const names = ids => ids.map(id => catalogById.get(id)?.name || id).join(', ');
+      const openApps = snapshot.open_for_update ?? [];
+      const closing = snapshot.quitting_for_update;
+      const text = openApps.length
+        ? names(openApps) + (closing
+          ? (it ? ' · Chiusura in corso. Rispondi all’eventuale richiesta di salvataggio.' : ' · Closing. Respond to any save prompt.')
+          : (it ? ' · Le app aperte verranno chiuse e riaperte dopo l’aggiornamento. Salva il lavoro prima di continuare.' : ' · Open apps will quit and reopen after updating. Save your work before you continue.'))
+        : names(snapshot.pending.apps) + destination;
+      const otherApps = snapshot.pending.apps.filter(id => !openApps.includes(id));
+      const otherUpdates = openApps.length && otherApps.length
+        ? (it ? ' Aggiorna anche ' : ' Also update ') + names(otherApps) + '.'
+        : '';
+      confirmation.querySelector('p').textContent = text + otherUpdates;
+      const approveButton = confirmation.querySelector('[data-approve]');
+      approveButton.textContent = openApps.length ? (it ? 'Chiudi e aggiorna' : 'Quit and update') : (it ? 'Approva' : 'Approve');
+      approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = Boolean(closing);
       if (!confirmation.open) confirmation.showModal();
-    } else { pendingId=undefined; if (confirmation.open) confirmation.close(); }
+    } else if (snapshot.pending_ai) {
+      pendingId = undefined;
+      pendingAiId = snapshot.pending_ai.id;
+      firstOpen.hidden = true;
+      const ai = snapshot.pending_ai;
+      const aiLabels = it
+        ? {install:'Installa voce AI', remove:'Rimuovi voce AI', cancel:'Annulla ultima scrittura AI', open:'Apri cartella registrata AI'}
+        : {install:'Install AI entry', remove:'Remove AI entry', cancel:'Undo last AI write', open:'Open recorded AI folder'};
+      confirmation.querySelector('h2').textContent = aiLabels[ai.operation] || labels[ai.operation];
+      const parts = [ai.entry];
+      if (ai.tools?.length) parts.push(ai.tools.join(', '));
+      parts.push(ai.scope === 'global' ? (it ? 'globale' : 'global') : (ai.project || (it ? 'progetto' : 'project')));
+      const destination = snapshot.isolated_profile
+        ? (it ? ' · Azione nel profilo temporaneo.' : ' · Action in the temporary profile.')
+        : (it ? ' · Azione su questo computer.' : ' · Action on this computer.');
+      confirmation.querySelector('p').textContent = parts.join(' · ') + destination;
+      const approveButton = confirmation.querySelector('[data-approve]');
+      approveButton.textContent = it ? 'Approva' : 'Approve';
+      approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = false;
+      if (!confirmation.open) confirmation.showModal();
+    } else { pendingId=undefined; pendingAiId=undefined; if (confirmation.open) confirmation.close(); }
   }
   document.addEventListener('app-detail-open', () => { if (current) render(current, {force:true}); });
   async function decide(approve) {
-    if (!pendingId || requesting) return;
+    if ((!pendingId && !pendingAiId) || requesting) return;
     requesting=true;
     try {
-      const openAfterInstall = approve && !firstOpen.hidden && launchCheckbox.checked;
-      await invoke('decide_native_action',{requestId:pendingId,approve,openAfterInstall});
+      if (pendingAiId) {
+        await invoke('decide_ai_action',{requestId:pendingAiId,approve});
+      } else {
+        const openAfterInstall = approve && !firstOpen.hidden && launchCheckbox.checked;
+        if (approve && current?.open_for_update?.length) {
+          render({...current,quitting_for_update:true}, {force:true});
+        }
+        await invoke('decide_native_action',{requestId:pendingId,approve,openAfterInstall});
+      }
       render(await invoke('native_snapshot'));
     }
     catch(error) { actionError=String(error); status.textContent=actionError; }
@@ -440,38 +510,288 @@
     const button=event.target.closest('[data-native-app]');
     if (!button || button.disabled || requesting) return;
     event.preventDefault(); event.stopImmediatePropagation(); requesting=true; actionError='';
-    const app=current?.inventory.apps.find(app=>app.id===button.dataset.nativeApp);
     try {
       if (button.dataset.externalTarget) {
         await invoke('open_catalog_link', {appId:button.dataset.nativeApp,target:button.dataset.externalTarget});
       } else {
-        await invoke('request_native_action',{operation:button.dataset.nativeOperation || (app?.installed?'open':'install'),apps:[button.dataset.nativeApp]});
+        const operation = button.dataset.nativeOperation || button.dataset.nativePrimaryOperation;
+        if (!operation) return;
+        await invoke('request_native_action',{operation,apps:[button.dataset.nativeApp]});
         render(await invoke('native_snapshot'));
       }
     } catch(error) {actionError=String(error);status.textContent=actionError;}
     finally {requesting=false;}
   },true);
-  async function start() {
-    status.textContent = `${note} · Rust…`;
-    const catalog = await invoke('catalog_snapshot');
-    for (const app of catalog) catalogById.set(app.id, app);
-    const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]')].map(node => node.dataset.app));
-    if (catalog.length !== ids.size || catalog.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
-    async function poll() {
-    const snapshot = await invoke('native_snapshot');
-    render(snapshot);
-    const progress = Object.entries(snapshot.progress).map(([id, job]) =>
-      `${catalogById.get(id)?.name || id} · ${progressLabel(job)}`).join(' · ');
-    if (snapshot.isolated_profile) {
-      const profile = snapshot.lifecycle_enabled ? (it?'Profilo temporaneo':'Temporary profile') : note;
-      setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}`);
-    } else {
-      setText(status, progress || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
+  async function startLauncherUpdater() {
+    const banner = document.createElement('aside');
+    banner.className = 'launcher-update';
+    banner.hidden = true;
+    banner.setAttribute('aria-label', it ? 'Aggiornamento di Sh*ftAnything' : 'Sh*ftAnything update');
+    const message = document.createElement('div');
+    message.setAttribute('role', 'status');
+    const title = document.createElement('strong');
+    const detail = document.createElement('p');
+    message.append(title, detail);
+    const action = document.createElement('button');
+    action.type = 'button';
+    banner.append(message, action);
+    document.querySelector('.app > .top').after(banner);
+
+    // The outcome of the last check, in the footer next to the verified-list line (#91): a failed check used to be hidden, so it
+    // looked the same as one that found nothing. It is its own status region, and the banner above is left as it is.
+    const checkInfo = document.createElement('span');
+    checkInfo.dataset.updateCheck = '';
+    checkInfo.setAttribute('role', 'status');
+    document.querySelector('.status .footer-brand').before(checkInfo);
+
+    let update;
+    let eventCount = 0;
+    let pending = '';
+    let commandError = '';
+    function renderUpdate() {
+      if (!update) return;
+      const {available, status: phase, error} = update;
+      const checkLine = window.shiftFormat?.updateCheckLine(update) || {text: '', title: ''};
+      // Always on the page, even when empty, like the verified-list line: a region that appears with its text already in it is not always announced.
+      setText(checkInfo, checkLine.text);
+      if (checkInfo.title !== checkLine.title) checkInfo.title = checkLine.title;
+      const restarting = phase === 'restart_pending' || phase === 'restarting';
+      const hiddenError = !commandError && ['channel_disabled', 'installation_unsupported', 'check_failed'].includes(error);
+      banner.hidden = hiddenError || (!available && !['downloading', 'ready', 'error'].includes(phase) && !commandError);
+      title.textContent = available
+        ? (it ? `Aggiornamento Sh*ftAnything ${available.version}` : `Sh*ftAnything ${available.version} update`)
+        : (it ? 'Aggiornamento di Sh*ftAnything' : 'Sh*ftAnything update');
+
+      const failed = phase === 'error' || Boolean(commandError);
+      if (phase === 'ready' && (error === 'restart_failed' || commandError)) {
+        detail.textContent = it ? 'Riavvio non riuscito. Puoi riprovare.' : 'Restart failed. You can try again.';
+      } else if (phase === 'restart_pending') {
+        detail.textContent = it ? 'Riavvio al termine delle operazioni in corso.' : 'Restarting after current operations finish.';
+      } else if (phase === 'restarting') {
+        detail.textContent = it ? 'Riavvio in corso…' : 'Restarting…';
+      } else if (failed) {
+        const errors = {
+          installation_cancelled: ['Installazione annullata.', 'Installation cancelled.'],
+          installation_permissions: ['Serve il permesso per aggiornare Sh*ftAnything.', 'Permission is required to update Sh*ftAnything.'],
+          installation_recovery_required: ['Impossibile sostituire il launcher. La copia precedente è stata conservata.', 'The launcher could not be replaced. The previous copy was preserved.'],
+          download_or_signature_failed: ['Download interrotto o firma non valida.', 'Download interrupted or invalid signature.'],
+          package_changed: ['Il pacchetto è cambiato durante la richiesta della password. Nessuna modifica fatta.', 'The package changed while the password was requested. No changes were made.'],
+          release_invalid: ['Il pacchetto di aggiornamento non ha superato la verifica.', 'The update package failed verification.'],
+        };
+        const text = errors[error] || ['Aggiornamento non riuscito.', 'Update failed.'];
+        detail.textContent = text[it ? 0 : 1];
+      } else if (phase === 'ready') {
+        detail.textContent = it ? 'Aggiornamento installato. Riavvia Sh*ftAnything per applicarlo.'
+          : 'Update installed. Restart Sh*ftAnything to apply it.';
+      } else if (phase === 'checking' || pending === 'launcher_update_check') {
+        detail.textContent = it ? 'Ricerca aggiornamenti in corso…' : 'Checking for updates…';
+      } else if (phase === 'downloading' || pending === 'launcher_update_install') {
+        detail.textContent = it ? 'Download e installazione in corso…' : 'Downloading and installing…';
+      } else {
+        detail.textContent = it ? `Versione in uso: ${update.current}` : `Current version: ${update.current}`;
+      }
+      action.hidden = !failed && !['available', 'downloading', 'ready'].includes(phase) && !restarting;
+      action.disabled = Boolean(pending) || restarting || (!failed && (phase === 'downloading' || phase === 'checking'));
+      action.textContent = phase === 'ready' || restarting ? (it ? 'Riavvia' : 'Restart')
+        : failed ? (it ? 'Riprova' : 'Retry') : (it ? 'Installa' : 'Install');
     }
-    status.title = actionError;
-    setTimeout(() => poll().catch(error => {status.textContent=String(error);}),1000);
+
+    function acceptUpdate(next) {
+      update = next;
+      commandError = '';
+      renderUpdate();
     }
-    await poll();
+
+    async function runUpdate(command) {
+      if (pending) return;
+      pending = command;
+      commandError = '';
+      renderUpdate();
+      const previousEventCount = eventCount;
+      try {
+        const result = await invoke(command);
+        if (eventCount === previousEventCount) {
+          const next = result?.status ? result : await invoke('launcher_update_state');
+          if (eventCount === previousEventCount) acceptUpdate(next);
+        }
+      } catch (error) {
+        if (eventCount === previousEventCount || update.status !== 'error') {
+          commandError = String(error);
+        }
+      } finally {
+        pending = '';
+        renderUpdate();
+      }
+    }
+
+    action.addEventListener('click', () => {
+      if (update?.status === 'ready') {
+        void runUpdate('launcher_update_restart');
+      } else if (commandError || update?.status === 'error') {
+        void runUpdate('launcher_update_check');
+      } else if (update?.status === 'available') {
+        void runUpdate('launcher_update_install');
+      }
+    });
+
+    const previousEventCount = eventCount;
+    const listen = window.__TAURI__.event?.listen;
+    if (listen) {
+      try {
+        await listen('shift-launcher-update', ({payload}) => {
+          eventCount++;
+          acceptUpdate(payload);
+        });
+      } catch (error) {
+        console.warn('Launcher update events unavailable', error);
+      }
+    }
+    const initial = await invoke('launcher_update_state');
+    if (eventCount === previousEventCount) acceptUpdate(initial);
+    if (update.status === 'idle') await runUpdate('launcher_update_check');
   }
+
+  function startProjectStats() {
+    const region = document.createElement('div');
+    region.className = 'project-stats';
+    region.setAttribute('role', 'group');
+    region.setAttribute('aria-label', it ? 'Statistiche Sh*ftAnything su GitHub' : 'Sh*ftAnything stats on GitHub');
+    // Unmodified Invertocat White PNG from https://brand.github.com/foundations/logo
+    region.innerHTML = '<button class="btn project-stat" type="button" data-project-page="github"><img src="brand/github.png" alt="" width="12" height="12"><span>—</span></button>'
+      + '<button class="btn project-stat" type="button" data-project-page="releases"><i class="project-download" aria-hidden="true"></i><span>—</span></button>'
+      + '<span class="project-stats-note" hidden></span>';
+    document.querySelector('.header-actions').prepend(region);
+    const formatter = new Intl.NumberFormat(document.documentElement.lang, {useGrouping:true});
+    const buttons = [...region.querySelectorAll('[data-project-page]')];
+    const note = region.querySelector('.project-stats-note');
+    let previous = {};
+    function paint(snapshot) {
+      previous = snapshot;
+      const labels = it ? ['Stelle GitHub', 'Download GitHub, aggiornamenti inclusi'] : ['GitHub stars', 'GitHub downloads, including updates'];
+      const counts = [snapshot.counts?.stars, snapshot.counts?.downloads];
+      note.hidden = !snapshot.stale || !snapshot.counts;
+      note.textContent = it ? 'Cache' : 'Cached';
+      buttons.forEach((button, index) => {
+        const count = counts[index] == null ? null : formatter.format(counts[index]);
+        const freshness = snapshot.stale ? (it ? ' · ultimo dato salvato' : ' · last saved count') : '';
+        const label = count == null ? (it ? 'dato non disponibile' : 'count unavailable') : count + freshness;
+        button.querySelector('span').textContent = count ?? '—';
+        button.setAttribute('aria-label', `${labels[index]} · ${label}`);
+        button.title = `${labels[index]} · ${label}`;
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      invoke('open_social_link', {link:button.dataset.projectPage}).catch(error => {status.textContent=String(error);});
+    }));
+    async function refresh() {
+      try { paint(await invoke('project_stats', {refresh:true})); }
+      catch { paint({...previous, stale:true}); }
+      setTimeout(refresh, 15 * 60 * 1000);
+    }
+    paint({});
+    invoke('project_stats', {refresh:false}).then(paint).catch(() => {}).finally(refresh);
+  }
+
+  const catalogData = window.shiftCatalogData = invoke('catalog_snapshot');
+  const aiData = window.shiftAiData = invoke('ai_snapshot').then(data => ({data}), error => ({error:String(error)}));
+  // Begin local IPC now, then paint after the other deferred modules have registered their listeners.
+  const listenersReady = new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
+
+  let aiNotice = '';
+  async function start() {
+    status.textContent = it ? 'Caricamento del catalogo…' : 'Loading catalog…';
+    const startTime = performance.now();
+    const [catalog, firstSnapshot, ai] = await Promise.all([catalogData, invoke('native_snapshot'), aiData, listenersReady]);
+    for (const app of catalog) catalogById.set(app.id, app);
+    const ids = new Set([...document.querySelectorAll('.catalog-grid [data-app]:not([data-section="ai"])')].map(node => node.dataset.app));
+    // A card from the signed file that could not be drawn (cards.js) is left out of the comparison: it must not stop the installs of the others.
+    const undrawn = new Set(window.__shiftCardsDrawn?.failed || []);
+    const expected = catalog.filter(app => !undrawn.has(app.id));
+    if (expected.length !== ids.size || expected.some(app => !ids.has(app.id))) throw Error('Native catalog differs from the local template');
+    // The AI entries (#115): a broken file is said in the section, never an empty list.
+    const aiIds = new Set([...document.querySelectorAll('.catalog-grid [data-section="ai"]')].map(node => node.dataset.app));
+    const aiEntries = ai.data?.entries;
+    // 0.23: with the AI voice «Coming soon» the section is already off with its own reason; a broken file is only said when the voice is active.
+    if (document.querySelector('[data-section-tab="ai"]') && (!aiEntries || aiEntries.length !== aiIds.size || aiEntries.some(entry => !aiIds.has(entry.id)))) {
+      // The reason stays in the status bar (poll() writes it on every update) and the AI item is off but still focusable, with the reason as its description.
+      aiNotice = (it ? 'Sezione AI non disponibile: ' : 'AI section unavailable: ') + (ai.error || (it ? 'elenco e pagina diversi' : 'list and page differ'));
+      const note = document.createElement('span');
+      note.id = 'section-ai-note';
+      note.className = 'sr-only';
+      note.textContent = aiNotice;
+      document.querySelector('.sections')?.append(note);
+      for (const tab of document.querySelectorAll('[data-section-tab="ai"], [data-section-soon="ai"]')) {
+        tab.setAttribute('aria-disabled', 'true');
+        tab.setAttribute('aria-describedby', 'section-ai-note');
+        tab.title = aiNotice;
+        // A tab that is already «coming soon» keeps its own tag: the reason is the description, not a second label.
+        if (!tab.querySelector('.soon-tag')) {
+          const off = document.createElement('em');
+          off.className = 'soon-tag';
+          off.textContent = it ? 'Non disponibile' : 'Unavailable';
+          tab.append(off);
+        }
+      }
+    }
+
+    // The verified-apps list in use: its date, count for this system and where it came from (#10).
+    const catalogInfo = document.createElement('span');
+    catalogInfo.dataset.catalogInfo = '';
+    catalogInfo.setAttribute('role', 'status');
+    status.after(catalogInfo);
+    function paintCatalogInfo(snapshot) {
+      setText(catalogInfo, window.shiftFormat?.catalogLine(snapshot.catalog, snapshot.platform?.os || '', undefined, undrawn.size) || '');
+      // Narrow windows cut this line with an ellipsis (see proof.css): the whole text stays in the tooltip.
+      if (catalogInfo.title !== catalogInfo.textContent) catalogInfo.title = catalogInfo.textContent;
+    }
+
+    // The status bar is the live region: a newly declined or failed operation is announced there once,
+    // and stays until another job runs.
+    let seenResults;
+    let notice = '';
+    let noticeApp;
+    let noticeResult;
+    function announceNotices(snapshot) {
+      const results = snapshot.inventory.results;
+      const before = seenResults === undefined ? results : seenResults;
+      for (const [key, value] of Object.entries(results)) {
+        if (!key.startsWith('app:') || before[key] === value) continue;
+        const id = key.slice(4);
+        const activity = appActivity({progress: {}, inventory: {results: {[key]: value}}}, id);
+        if (activity.notice || activity.failed) {
+          noticeApp = id;
+          noticeResult = value;
+          notice = `${catalogById.get(id)?.name || id} · ${activity.label}`;
+        }
+      }
+      seenResults = {...results};
+      // A running job's next result is new even when it reads the same as the last one.
+      for (const id of Object.keys(snapshot.progress)) delete seenResults['app:'+id];
+      // The notice stays until that app runs a job again, even while other apps are busy.
+      if (noticeApp && snapshot.progress[noticeApp]) notice = '';
+      // A result that is gone or replaced (Open clears it without a job) takes its notice away too.
+      if (noticeApp && results['app:'+noticeApp] !== noticeResult) notice = '';
+    }
+    function poll(snapshot) {
+      render(snapshot);
+      const progress = Object.entries(snapshot.progress).map(([id, job]) =>
+        `${catalogById.get(id)?.name || id} · ${progressLabel(job)}`).join(' · ');
+      announceNotices(snapshot);
+      if (snapshot.isolated_profile) {
+        const profile = snapshot.lifecycle_enabled ? (it?'Profilo temporaneo':'Temporary profile') : note;
+        setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}${aiNotice ? ' · ' + aiNotice : ''}`);
+      } else {
+        setText(status, [progress, notice, aiNotice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
+      }
+      status.title = actionError;
+      paintCatalogInfo(snapshot);
+      const interval = snapshot.install_checks_pending?.length && performance.now() - startTime < 2000 ? 200 : 1000;
+      setTimeout(() => invoke('native_snapshot').then(poll).catch(error => {status.textContent=String(error);}), interval);
+    }
+
+    poll(firstSnapshot);
+  }
+  startLauncherUpdater().catch(error => console.warn('Launcher update unavailable', error));
+  startProjectStats();
   start().catch(error => { status.textContent=String(error); });
 })();

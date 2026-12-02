@@ -1,0 +1,524 @@
+{
+  "lot": 1,
+  "apps": {
+    "meetily": [
+      {
+        "kind": "none",
+        "source": "https://meetily.ai/pro/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "normcap": [
+      {
+        "kind": "none",
+        "source": "https://github.com/dynobo/normcap",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "drawio": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://www.drawio.com/docs/manual/generate/drawio-mcp-server/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "kdenlive": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/AMMIROSOH/Kdenlive-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/AMMIROSOH/Kdenlive-mcp",
+        "stars": 20,
+        "license": "Apache-2.0"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/IO-AtelierTech/kdenlive-automation",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/IO-AtelierTech/kdenlive-automation",
+        "stars": 5,
+        "license": "MIT"
+      }
+    ],
+    "uptime": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/louislam/uptime-kuma/wiki/Prometheus-API-Keys",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/davidfuchs/mcp-uptime-kuma",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/davidfuchs/mcp-uptime-kuma",
+        "stars": 72,
+        "license": "MIT"
+      }
+    ],
+    "cutter": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/ap425q/CutterMCP",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/ap425q/CutterMCP",
+        "stars": 34,
+        "license": "Apache-2.0"
+      }
+    ],
+    "fractal": [
+      {
+        "kind": "none",
+        "source": "https://gitlab.gnome.org/World/fractal/-/raw/main/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "tokodon": [
+      {
+        "kind": "none",
+        "source": "https://invent.kde.org/network/tokodon/-/raw/master/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "element": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/mjknowles/matrix-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "oauth",
+        "repo": "https://github.com/mjknowles/matrix-mcp-server",
+        "stars": 58,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/rosquillas/element-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/rosquillas/element-mcp-server",
+        "stars": 2,
+        "license": "MIT"
+      }
+    ],
+    "jitsi-meet": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe-commands",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/tntclaus/jitsi-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/tntclaus/jitsi-mcp-server",
+        "stars": 6,
+        "license": "MIT"
+      }
+    ],
+    "evolution": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/GNOME/evolution/master/docs/evolution.1",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "geary": [
+      {
+        "kind": "none",
+        "source": "https://github.com/GNOME/geary",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gnome-contacts": [
+      {
+        "kind": "none",
+        "source": "https://github.com/GNOME/gnome-contacts",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "kontact": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://invent.kde.org/pim/kmail/-/raw/master/src/kmkernel.h",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "evince": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/GNOME/evince/master/shell/ev-gdbus.xml",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "okular": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://invent.kde.org/graphics/okular/-/raw/master/part/part.h",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "papers": [
+      {
+        "kind": "none",
+        "source": "https://man.archlinux.org/man/papers.1.en",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "xournal": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://man.archlinux.org/man/xournalpp.1.en",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "rnote": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/flxzt/rnote/main/crates/rnote-cli/src/cli.rs",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "apostrophe": [
+      {
+        "kind": "none",
+        "source": "https://github.com/ApostropheEditor/Apostrophe",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "gnome-text-editor": [
+      {
+        "kind": "none",
+        "source": "https://apps.gnome.org/TextEditor/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "kate": [
+      {
+        "kind": "none",
+        "source": "https://man.archlinux.org/man/kate.1.en",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "vscodium": [
+      {
+        "kind": "none",
+        "source": "https://raw.githubusercontent.com/VSCodium/vscodium/master/docs/usage.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "workbench": [
+      {
+        "kind": "none",
+        "source": "https://github.com/sonnyp/Workbench",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "builder": [
+      {
+        "kind": "none",
+        "source": "https://github.com/GNOME/gnome-builder",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "bottles": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.usebottles.com/advanced/cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "gnome-boxes": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/EF-Code/boxes-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/EF-Code/boxes-mcp",
+        "stars": 0,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/btafoya/boxes-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/btafoya/boxes-mcp",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "filezilla": [
+      {
+        "kind": "none",
+        "source": "https://man.archlinux.org/man/filezilla.1.en",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "filelight": [
+      {
+        "kind": "none",
+        "source": "https://github.com/KDE/filelight",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "flatseal": [
+      {
+        "kind": "none",
+        "source": "https://github.com/tchx84/Flatseal",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "warehouse": [
+      {
+        "kind": "none",
+        "source": "https://github.com/flattool/warehouse",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "firmware": [
+      {
+        "kind": "none",
+        "source": "https://man.archlinux.org/man/gnome-firmware.1.en",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "czkawka": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/qarmin/czkawka/blob/master/czkawka_cli/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/mitchellv3/mcp-czkawka",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/mitchellv3/mcp-czkawka",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "localsend": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/localsend/protocol",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/localsend/localsend",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "raspberry-pi-imager": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.raspberrypi.com/documentation/computers/imager.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "yakuake": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://invent.kde.org/utilities/yakuake/-/raw/master/app/sessionstack.h",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "mission-center": [
+      {
+        "kind": "none",
+        "source": "https://gitlab.com/mission-center-devs/mission-center/-/raw/main/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "remmina": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://man.archlinux.org/man/remmina.1.en",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "darktable": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-cli/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.darktable.org/usermanual/development/en/special-topics/program-invocation/darktable-mcp/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/w1ne/darktable-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/w1ne/darktable-mcp",
+        "stars": 17,
+        "license": "MIT"
+      }
+    ],
+    "rawtherapee": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://rawpedia.pixls.us/command-line_options/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/lucamarien/rawtherapee-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/lucamarien/rawtherapee-mcp-server",
+        "stars": 6,
+        "license": "MIT"
+      }
+    ],
+    "digikam": [
+      {
+        "kind": "none",
+        "source": "https://manpages.debian.org/trixie/digikam/digikam.1.en.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "shotwell": [
+      {
+        "kind": "none",
+        "source": "https://man.archlinux.org/man/shotwell.1.en",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "loupe": [
+      {
+        "kind": "none",
+        "source": "https://github.com/GNOME/loupe",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "snapshot": [
+      {
+        "kind": "none",
+        "source": "https://github.com/GNOME/snapshot",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "koko": [
+      {
+        "kind": "none",
+        "source": "https://apps.kde.org/koko/",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "icon-library": [
+      {
+        "kind": "none",
+        "source": "https://gitlab.gnome.org/World/design/icon-library/-/raw/master/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "color-palette": [
+      {
+        "kind": "none",
+        "source": "https://gitlab.gnome.org/World/design/palette/-/raw/master/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "scribus": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/scribusproject/scribus/master/resources/manpages/scribus.1",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": false,
+        "source": "https://sources.debian.org/data/non-free/s/scribus-doc/1.5.6.1%2Bdfsg-1/doc/en/scripter1.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/caewa/scribus-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/caewa/scribus-mcp",
+        "stars": 4,
+        "license": "MIT"
+      }
+    ],
+    "synfig-studio": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://wiki.synfig.org/Synfig_CLI_syntax",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "drawing": [
+      {
+        "kind": "none",
+        "source": "https://github.com/maoschanz/drawing",
+        "verified_at": "2026-11-28"
+      }
+    ]
+  }
+}

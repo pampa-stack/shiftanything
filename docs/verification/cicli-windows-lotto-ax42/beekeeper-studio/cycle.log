@@ -1,0 +1,105 @@
+### detect
+BEFORE none
+EXIT=0
+### install v6.3.2
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\beekeeper-studio-v6.3.2.json
+OFFICIAL https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.2/Beekeeper-Studio-6.3.2.msi bytes=295075840 sha256=f87f04462fffe9c2a27b3996de79cb3567e7459523e60ab101a98c5ec4812658
+PINNED v6.3.2 from GitHub
+AFTER version=6.3.2 source=Msi location=C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe package={CD504BA7-6215-4ACC-ACCB-21251D8AF8D2}
+VERIFIED Beekeeper-Studio-6.3.2.msi v6.3.2 bytes=295075840 sha256=f87f04462fffe9c2a27b3996de79cb3567e7459523e60ab101a98c5ec4812658
+PASS install 52.3s: Beekeeper Studio installed: 6.3.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\beekeeper-studio.txt
+### launch
+BEFORE version=6.3.2 source=Msi location=C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe package={CD504BA7-6215-4ACC-ACCB-21251D8AF8D2}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name                Id MainWindowTitle                 FileVersion Path                                                  
+----                -- ---------------                 ----------- ----                                                  
+Beekeeper Studio  9368                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio  9964                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 13968 Beekeeper Studio - Free Version 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 14404                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 14576                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+
+
+
+### window
+WINDOW 39 0 1241 753 Beekeeper Studio - Free Version
+### close
+
+Name                Id MainWindowTitle                 FileVersion Path                                                  
+----                -- ---------------                 ----------- ----                                                  
+Beekeeper Studio  9368                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio  9964                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 13968 Beekeeper Studio - Free Version 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 14404                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 14576                                 6.3.2       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+
+
+
+CLOSED 5
+CLOSED_FIREWALL_PROMPT 0
+### update v6.3.3
+BEFORE version=6.3.2 source=Msi location=C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe package={CD504BA7-6215-4ACC-ACCB-21251D8AF8D2}
+RELEASE_JSON C:\sq\wax\releases\beekeeper-studio-v6.3.3.json
+OFFICIAL https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.3/Beekeeper-Studio-6.3.3.msi bytes=294379520 sha256=5863a9148289977ea6145a44c0132eaddb0e4aad54bc451ffd609218424b8903
+AFTER version=6.3.3 source=Msi location=C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe package={60E1913C-5DBC-4960-8287-194F0A44C85C}
+VERIFIED Beekeeper-Studio-6.3.3.msi v6.3.3 bytes=294379520 sha256=5863a9148289977ea6145a44c0132eaddb0e4aad54bc451ffd609218424b8903
+PASS update 61.9s: Beekeeper Studio updated to 6.3.3
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Status : Valid
+Signer : CN="Beekeeper Studio, Inc", O="Beekeeper Studio, Inc", S=Texas, C=US, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US, SERIALNUMBER=4754116
+
+
+
+
+### launch
+BEFORE version=6.3.3 source=Msi location=C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe package={60E1913C-5DBC-4960-8287-194F0A44C85C}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name                Id MainWindowTitle                 FileVersion Path                                                  
+----                -- ---------------                 ----------- ----                                                  
+Beekeeper Studio  5564 Beekeeper Studio - Free Version 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio  8168                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio  8752                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 12080                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 12656                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+
+
+
+### window
+WINDOW 39 0 1241 753 Beekeeper Studio - Free Version
+### close
+
+Name                Id MainWindowTitle                 FileVersion Path                                                  
+----                -- ---------------                 ----------- ----                                                  
+Beekeeper Studio  5564 Beekeeper Studio - Free Version 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio  8168                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio  8752                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 12080                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+Beekeeper Studio 12656                                 6.3.3       C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe
+
+
+
+CLOSED 5
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=6.3.3 source=Msi location=C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe package={60E1913C-5DBC-4960-8287-194F0A44C85C}
+AFTER none
+PASS uninstall 22.6s: Beekeeper Studio was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\beekeeper-studio.txt
+EXE_PRESENT C:\Program Files\Beekeeper Studio\Beekeeper Studio.exe = False
+UNINSTALL_ENTRIES_LEFT=0

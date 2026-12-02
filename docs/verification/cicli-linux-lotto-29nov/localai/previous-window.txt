@@ -1,0 +1,6 @@
+title=LocalAI Launcher
+WM_CLASS(STRING) = "local-ai-launcher", "local-ai-launcher"
+WM_NAME(UTF8_STRING) = "LocalAI Launcher"
+_NET_WM_PID(CARDINAL) = 44
+  Width: 1100
+  Height: 720

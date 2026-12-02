@@ -1,0 +1,357 @@
+{
+ "checked": {
+  "commit": "64e5a6b21a3cae6d06c18fbdd6b43c52e9142479",
+  "content_sha256": "19531a3b1f61744fd1f6f2520bbd4b245dc2aa81b60efa0daf60f9420a3f7ac9"
+ },
+ "commit": "64e5a6b21a3cae6d06c18fbdd6b43c52e9142479",
+ "generated_at": "2026-11-29",
+ "id": "magpie",
+ "model": "claude-haiku-5-5",
+ "release": "v0.1.5076",
+ "repo": "https://github.com/yetone/magpie",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "25-25",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "A plugin calls `pluginrt.Register(Manifest)` from `init`."
+      }
+     ],
+     "text": {
+      "en": "Each plugin registers itself with `pluginrt.Register(Manifest)` from `init`, and `plugins/all` imports them all.",
+      "it": "Ogni plugin si registra con `pluginrt.Register(Manifest)` dentro `init`, e `plugins/all` li importa tutti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "27-27",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "Then on: each wanted plugin whose requirements are provided"
+      }
+     ],
+     "text": {
+      "en": "`Runtime.Reconcile(on, config)` turns off unwanted plugins first, then turns on those whose requirements are ready, repeating while it can.",
+      "it": "`Runtime.Reconcile(on, config)` spegne prima i plugin non più voluti, poi accende quelli i cui requisiti sono pronti, ripetendo finché possibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "29-29",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "rows of `{id, enabled, config}` holding only what the user set"
+      }
+     ],
+     "text": {
+      "en": "The `plugins.yml` file has the fields `preset`, `settled` and `plugins`, and `config.go` handles it.",
+      "it": "Il file `plugins.yml` ha i campi `preset`, `settled` e `plugins`, e il modulo `config.go` lo gestisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "40-42",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "`internal/gui/assets/kernel.js` loads after `i18n.js` and before the"
+      }
+     ],
+     "text": {
+      "en": "The window loads `internal/gui/assets/kernel.js`, which creates `window.magpie` before the plugin scripts and `app.js`.",
+      "it": "La finestra carica `internal/gui/assets/kernel.js`, che crea `window.magpie` prima dei plugin e di `app.js`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "3-4",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "magpie's built-in plugins are the parts of magpie not everyone needs, each"
+      }
+     ],
+     "text": {
+      "en": "Magpie is built from parts that a user can switch off, each kept as a separate package.",
+      "it": "Magpie è fatto di parti che si possono accendere o spegnere, ognuna tenuta come pacchetto separato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b6e07608d48749c2233dc2322c62c68f8180c31f",
+       "lines": "25-28",
+       "path": "main.go",
+       "quote": "cli.Main(version)"
+      }
+     ],
+     "text": {
+      "en": "The main file is short: it starts the command program and passes it the app version.",
+      "it": "Il file principale è breve: avvia il programma dei comandi e gli passa la versione dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "7-7",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "`plugins.yml` says which are on."
+      },
+      {
+       "blob": "276e404476c0a8519f57ea77f57688d1a4667c7c",
+       "lines": "29-29",
+       "path": "docs/subsystems/plugin-runtime.md",
+       "quote": "rows of `{id, enabled, config}` holding only what the user set"
+      }
+     ],
+     "text": {
+      "en": "The plugin choices live in a text file that holds only the changes the user made.",
+      "it": "Le scelte sui plugin stanno in un file di testo che contiene solo le modifiche fatte dall'utente."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "2-6",
+       "path": "internal/gui/assets/app.css",
+       "quote": "--bg: #f4f4f6;"
+      },
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "21-21",
+       "path": "internal/gui/assets/app.css",
+       "quote": "--fg: #1c1c21;"
+      }
+     ],
+     "text": {
+      "en": "Colours are CSS custom properties defined on `:root`, such as `--bg` for the background and `--fg` for text.",
+      "it": "I colori sono variabili CSS definite in `:root`, come `--bg` per lo sfondo e `--fg` per il testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "57-58",
+       "path": "internal/gui/assets/app.css",
+       "quote": "@media (prefers-color-scheme: dark) {"
+      }
+     ],
+     "text": {
+      "en": "In dark mode, inside `@media` with `prefers-color-scheme: dark`, the same variables are overridden on `:root`.",
+      "it": "Nel tema scuro, sotto `@media` con `prefers-color-scheme: dark`, le stesse variabili vengono sovrascritte su `:root`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "54-55",
+       "path": "internal/gui/assets/app.css",
+       "quote": "--c1: #4f46e5; --c2: #0ea5e9;"
+      }
+     ],
+     "text": {
+      "en": "Chart colours run from `--c1` to `--c7`, meant to tell apart providers, agents and models.",
+      "it": "I colori dei grafici vanno da `--c1` a `--c7`, pensati per distinguere provider, agenti e modelli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "37-42",
+       "path": "internal/gui/assets/app.css",
+       "quote": "a failed state's dot is drawn as an x, not a red dot alone: to a"
+      }
+     ],
+     "text": {
+      "en": "A failed state is drawn as an X shape with `--x-mark`, besides the `--red` colour, for readers who cannot tell red from green.",
+      "it": "Lo stato di errore usa la forma di una X con `--x-mark`, oltre al colore `--red`, per chi non distingue il rosso dal verde."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "57-58",
+       "path": "internal/gui/assets/app.css",
+       "quote": "@media (prefers-color-scheme: dark) {"
+      }
+     ],
+     "text": {
+      "en": "The look switches between light and dark to follow the system colour setting.",
+      "it": "L'aspetto cambia da chiaro a scuro seguendo l'impostazione di colore del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "1-1",
+       "path": "internal/gui/assets/app.css",
+       "quote": "magpie — one quiet surface, real logos, controls that read as pop-up buttons."
+      }
+     ],
+     "text": {
+      "en": "The style aims for a calm surface, with real logos and controls that look like pop-up buttons.",
+      "it": "Lo stile vuole una superficie sobria, con loghi veri e comandi che sembrano pulsanti a comparsa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bff6230eeb37666ff6a184a4337f4cdf641cbcd9",
+       "lines": "16-17",
+       "path": "internal/gui/assets/app.css",
+       "quote": "than --muted, so it reads at 4.5:1 or better on every surface it sits on"
+      }
+     ],
+     "text": {
+      "en": "Secondary text is chosen so it stays easy to read on every background.",
+      "it": "I testi secondari sono scelti in modo da restare leggibili su ogni sfondo."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "695e6a977477e0ca243de58503b2493fea4cd351",
+       "lines": "3-4",
+       "path": "docs/subsystems/gateway-routing.md",
+       "quote": "serves Chat Completions, Responses, Anthropic Messages and Gemini. It finds"
+      }
+     ],
+     "text": {
+      "en": "The default local endpoint is `127.0.0.1:3425` and serves the Chat Completions, Responses, Anthropic Messages and Gemini APIs.",
+      "it": "L'endpoint locale predefinito è `127.0.0.1:3425` e serve le API di Chat Completions, Responses, Anthropic Messages e Gemini."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "695e6a977477e0ca243de58503b2493fea4cd351",
+       "lines": "5-5",
+       "path": "docs/subsystems/gateway-routing.md",
+       "quote": "the provider, key or account and model for each request."
+      },
+      {
+       "blob": "695e6a977477e0ca243de58503b2493fea4cd351",
+       "lines": "7-7",
+       "path": "docs/subsystems/gateway-routing.md",
+       "quote": "fails before any of the reply is sent, the gateway moves to the next"
+      }
+     ],
+     "text": {
+      "en": "For each request the gateway picks the provider, key or account and model, and if an upstream fails before any reply is sent it moves to the next candidate.",
+      "it": "Per ogni richiesta il gateway sceglie provider, chiave o account e modello; se un upstream fallisce prima della risposta, passa al candidato successivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "695e6a977477e0ca243de58503b2493fea4cd351",
+       "lines": "44-45",
+       "path": "docs/subsystems/gateway-routing.md",
+       "quote": "A found group is a model two or more providers serve, unless the user asks"
+      },
+      {
+       "blob": "695e6a977477e0ca243de58503b2493fea4cd351",
+       "lines": "44-46",
+       "path": "docs/subsystems/gateway-routing.md",
+       "quote": "for groups of one too (`AutoGroupsOfOne` in providers.json,"
+      }
+     ],
+     "text": {
+      "en": "An automatic group is a model served by two or more providers; with `AutoGroupsOfOne` in `providers.json` single-provider models are included too.",
+      "it": "Un gruppo automatico è un modello servito da due o più provider; con `AutoGroupsOfOne` in `providers.json` si includono anche i modelli di un solo provider."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "fc4ab62940c9c6ce1ff536ea6f25113337f4be70",
+       "lines": "10-10",
+       "path": "README.md",
+       "quote": "Add every plan you pay for once, and every agent can use all of them."
+      }
+     ],
+     "text": {
+      "en": "Once a plan is added, every agent can use it.",
+      "it": "Una volta aggiunto un piano, tutti gli agenti possono usarlo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc4ab62940c9c6ce1ff536ea6f25113337f4be70",
+       "lines": "43-43",
+       "path": "README.md",
+       "quote": "so the agent never sees the error."
+      },
+      {
+       "blob": "fc4ab62940c9c6ce1ff536ea6f25113337f4be70",
+       "lines": "43-43",
+       "path": "README.md",
+       "quote": "With one account and no group there is nothing to move to"
+      }
+     ],
+     "text": {
+      "en": "When a plan runs out, the system switches to another one without the agent seeing an error, but only if you have a routing group.",
+      "it": "Se un piano finisce, il sistema passa a un altro senza che l'agente veda l'errore, ma solo se hai un gruppo di instradamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc4ab62940c9c6ce1ff536ea6f25113337f4be70",
+       "lines": "42-42",
+       "path": "README.md",
+       "quote": "magpie edits the one key that matters in the agent's own config."
+      }
+     ],
+     "text": {
+      "en": "You pick a model for each agent from one list, and the app changes only the right key in that agent's settings file.",
+      "it": "Puoi scegliere un modello per ogni agente da un solo elenco, e l'app cambia solo la chiave giusta nel file dell'agente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fc4ab62940c9c6ce1ff536ea6f25113337f4be70",
+       "lines": "44-44",
+       "path": "README.md",
+       "quote": "keys, passwords and emails in a prompt are masked on your computer before the request leaves it"
+      }
+     ],
+     "text": {
+      "en": "If you turn on masking under Settings → Privacy, keys, passwords and emails are hidden on your computer before the request is sent.",
+      "it": "Se attivi la maschera in Impostazioni → Privacy, chiavi, password ed email vengono oscurate sul tuo computer prima dell'invio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.1.5076"
+}

@@ -101,6 +101,9 @@ fn cmd_ci() -> Result<(), String> {
         ("fmt", Box::new(|| cargo_step(&["fmt", "--all", "--", "--check"]))),
         ("clippy", Box::new(|| cargo_step(&["clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]))),
         ("test", Box::new(|| cargo_step(&["test", "--workspace"]))),
+        // `--workspace` turns on core's `test-support` feature (the other crates' dev-dependencies ask for it), so this
+        // alone runs core's integration tests as a shipped build sees it: the tests' example app is not there (#172).
+        ("test-core-as-shipped", Box::new(|| cargo_step(&["test", "-p", "artcraft-launcher-core", "--test", "it"]))),
         ("wasm", Box::new(cmd_wasm)),
     ];
     let mut done = Vec::new();

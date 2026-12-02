@@ -1,0 +1,329 @@
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app generates the CSS for GitHub's Markdown style."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app includes a meta tag for viewport and a style block with padding and responsiveness."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app includes a code block example with proper indentation and HTML entity conversion."
+    },
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Il programma fornisce un file CSS per riprodurre il stile della Markdown di GitHub."
+    },
+    {
+      "reason": "the copied line is not in \"index.html\"",
+      "text": "Il programma supporta la sintassi markdown con features come code blocks, header, e liste."
+    },
+    {
+      "reason": "the copied line has fewer than 12 characters",
+      "text": "Il programma include set di temi per luci e bui, con opzioni per colori scambianti."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "logic.base",
+  "seconds": 354.222446133
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Il file `github-markdown.css` include set di temi per il design GitHub."
+    },
+    {
+      "reason": "text: it: contains < or >; en: contains < or >",
+      "text": "(not kept)"
+    },
+    {
+      "reason": "text: it: contains a link (links are built from the citations); en: contains a link (links are built from the citations)",
+      "text": "(not kept)"
+    },
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Il file `github-markdown.css` è il CSS principale per il stile GitHub."
+    },
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Il file `github-markdown.css` è utilizzato per generare il stile GitHub."
+    },
+    {
+      "reason": "the copied line is not in \"index.html\"",
+      "text": "Il file `github-markdown.css` è incluso nel codice per renderizzare il Markdown."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "logic.advanced",
+  "seconds": 268.15889168
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "This repository provides the CSS files for styling GitHub Markdown, enabling users to replicate the GitHub Markdown styl"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The repository includes a detailed explanation of how the CSS is generated, with instructions for installing and using i"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The repository includes examples of Markdown elements like headers, code blocks, and tables, demonstrating how they are "
+    },
+    {
+      "reason": "the copied line is not in \"index.html\"",
+      "text": "Il'app utilizza code blocks per scrivere su programmazione o markup."
+    },
+    {
+      "reason": "the copied line is not in \"index.html\"",
+      "text": "Il'app supporta la sintassi highlighting per diversi linguaggi."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b81e7bb21f9f9954724ba743aa5736a42e62ecae",
+          "lines": "5-5",
+          "path": "readme.md",
+          "quote": "**The CSS is generated. Contributions should go to [this repo](https://github.com/sindresorhus/generate-github-markdown-css).**"
+        }
+      ],
+      "text": {
+        "en": "This app is composed of the GitHub Markdown CSS library.",
+        "it": "Quest'app è composta dal library GitHub Markdown CSS."
+      }
+    }
+  ],
+  "none": null,
+  "question": "code.base",
+  "seconds": 281.295647194
+}
+{
+  "attempts": 1,
+  "discarded": [
+    {
+      "reason": "file \"css/github-markdown.css\" is not in the source",
+      "text": "La funzione `github-markdown.css` è importata nel file `readme.md` per rendere il stile di GitHub."
+    },
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Il file `readme.md` include un esempio di codice con un'importazione del file CSS."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b81e7bb21f9f9954724ba743aa5736a42e62ecae",
+          "lines": "55-55",
+          "path": "readme.md",
+          "quote": "There are 7 themes provided in this package:"
+        }
+      ],
+      "text": {
+        "en": "The file `readme.md` describes the available themes and their specifications.",
+        "it": "Il file `readme.md` descrive le temi disponibili e le loro specifiche."
+      }
+    }
+  ],
+  "none": null,
+  "question": "code.advanced",
+  "seconds": 210.887944021
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "block without EN, FILE, LINE",
+      "text": ""
+    },
+    {
+      "reason": "block without EN, FILE, LINE",
+      "text": ""
+    },
+    {
+      "reason": "block without EN, FILE, LINE",
+      "text": ""
+    },
+    {
+      "reason": "no meaningful word of the sentence is in the cited line or its path",
+      "text": "Il design usa colori luminosi per il modo light e scuro per il modo dark, con bordi e margini standard."
+    },
+    {
+      "reason": "the copied line is not in \"index.html\"",
+      "text": "Istruttura con padding e margini fissi, come 45px di spazio in alto e 15px per dispositivi mobili."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "9bd368307c046dd7208d527498b47750430d3515",
+          "lines": "8-8",
+          "path": "index.html",
+          "quote": "<link rel=\"stylesheet\" href=\"github-markdown.css\">"
+        }
+      ],
+      "text": {
+        "en": "Structure with CSS classes like markdown-body, applying default styles for light and dark modes.",
+        "it": "Istruttura con classi CSS come markdown-body, che applica stili di default per il modo light e dark."
+      }
+    }
+  ],
+  "none": null,
+  "question": "design.base",
+  "seconds": 346.984389244
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "file \"assets/github-markdown.css\" is not in the source",
+      "text": "Il sistema di design include temi predefiniti con colori e contrasti, definiti in file CSS."
+    },
+    {
+      "reason": "file \"assets/github-markdown.css\" is not in the source",
+      "text": "Il tema predefinito usa media queries per switchare tra luce e scuro, definito in un file CSS."
+    },
+    {
+      "reason": "file \"assets/github-markdown.css\" is not in the source",
+      "text": "Il componente markdown-body è definito in un file CSS con stile specifico."
+    },
+    {
+      "reason": "file \"sindresorhus--github-markdown-css-7f38dcb9054b\" is not in the source",
+      "text": "Il sistema di design include temi predefiniti come github-markdown.css e github-markdown-light.css."
+    },
+    {
+      "reason": "file \"sindresorhus--github-markdown-css-7f38dcb9054b\" is not in the source",
+      "text": "I colori e temi sono definiti in file CSS come github-markdown.css e github-markdown-light.css."
+    },
+    {
+      "reason": "file \"sindresorhus--github-markdown-css-7f38dcb9054b\" is not in the source",
+      "text": "I componenti come blocchi di testo e classi CSS sono definiti nei file CSS del repository."
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "design.advanced",
+  "seconds": 347.093174004
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Quest'applicazione è per replicare il stile della Markdown di GitHub."
+    },
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Quest'applicazione è per utenti che desiderano visualizzare Markdown con il stile di GitHub."
+    },
+    {
+      "reason": "the copied line is not in \"readme.md\"",
+      "text": "Quest'applicazione è per sviluppatori che desiderano personalizzare il styling della Markdown."
+    },
+    {
+      "reason": "file \"README.md\" is not in the source",
+      "text": "Quest'applicazione è per riprodurre il stile del markdown di GitHub"
+    },
+    {
+      "reason": "the copied line is not in \"github-markdown.css\"",
+      "text": "L'applicazione genera il CSS necessario per riprodurre il stile di GitHub"
+    },
+    {
+      "reason": "file \"README.md\" is not in the source",
+      "text": "L'applicazione è per persone che desiderano utilizzare il markdown con un stile specifico"
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "faq.1",
+  "seconds": 269.743333376
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Install the package using npm"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Use CDN to include the CSS file"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Download the CSS file manually"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "Install the app with npm"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app uses a generated CSS file"
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app requires running a dev command to update the CSS"
+    }
+  ],
+  "kept": [],
+  "none": null,
+  "question": "faq.2",
+  "seconds": 220.664729634
+}
+{
+  "attempts": 2,
+  "discarded": [
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app uses github-markdown.css to style the rendered Markdown."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app installs by downloading the manual CSS file."
+    },
+    {
+      "reason": "the Italian sentence is the English one",
+      "text": "The app generates the CSS file from the generate-github-markdown-css repository."
+    },
+    {
+      "reason": "block without LINE",
+      "text": ""
+    },
+    {
+      "reason": "file \"github-markdown-css\" is not in the source",
+      "text": "Il repository ha una struttura di folder che indica dove salvare i file CSS."
+    }
+  ],
+  "kept": [
+    {
+      "cites": [
+        {
+          "blob": "b81e7bb21f9f9954724ba743aa5736a42e62ecae",
+          "lines": "1-1",
+          "path": "readme.md",
+          "quote": "# github-markdown-css"
+        }
+      ],
+      "text": {
+        "en": "The repository reads the README.md file to obtain installation instructions.",
+        "it": "Il repository legge il file README.md per ottenere le istruzioni di installazione."
+      }
+    }
+  ],
+  "none": null,
+  "question": "faq.3",
+  "seconds": 363.321774061
+}

@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE Frpc-Desktop_2.0.3_x64_en-US.msi bytes=7000064 sha256=52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b
+PROP UpgradeCode={75773725-DE39-5B05-A52E-72F46EDF6705}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={ECF5C01C-2B4B-4B5B-942C-DBCDD20B65BC}
+PROP ProductName=Frpc-Desktop
+PROP ProductVersion=2.0.3
+MSIEXEC_INSTALL_EXIT=0
+REG {ECF5C01C-2B4B-4B5B-942C-DBCDD20B65BC} | DisplayName=Frpc-Desktop | Publisher=(persona fisica, omesso) | DisplayVersion=2.0.3 | InstallLocation=C:\Program Files\Frpc-Desktop\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Frpc-Desktop
+EXE frpc-desktop.exe FileVersion=2.0.3 Signed=NotSigned
+LNK Frpc-Desktop.lnk -> C:\Program Files\Frpc-Desktop\frpc-desktop.exe
+LNK Frpc-Desktop.lnk -> C:\Program Files\Frpc-Desktop\frpc-desktop.exe
+MSIEXEC_REMOVE {ECF5C01C-2B4B-4B5B-942C-DBCDD20B65BC} EXIT=0
+LEFT 0 uninstall records

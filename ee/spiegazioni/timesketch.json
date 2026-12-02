@@ -1,0 +1,543 @@
+{
+ "checked": {
+  "commit": "6586589b04d013f83d01d0f3434fa9e423ebc4ed",
+  "content_sha256": "786fe3bdff8ae5e2667a41c843ca58979aa69f04ef1933d7225b693a49abcc76"
+ },
+ "commit": "6586589b04d013f83d01d0f3434fa9e423ebc4ed",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets several people analyse forensic event timelines together, organised in shared projects and annotated with notes, tags and stars.",
+    "it": "Serve a più persone per analizzare insieme linee temporali di eventi forensi, organizzate in progetti condivisi e annotate con note, etichette e stelle."
+   },
+   "cites": [
+    {
+     "blob": "75f90809ed1a403154efc672dcf6e4715d20f6f6",
+     "lines": "7",
+     "path": "timesketch.ini",
+     "quote": "Timesketch is a web based tool for collaborative forensic"
+    },
+    {
+     "blob": "d2ea1b034d50e0efaeccd588588acda63f1145ff",
+     "lines": "18",
+     "path": "README.md",
+     "quote": "Using sketches you and your collaborators can easily organize your timelines"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are in timesketch.conf, found through the TIMESKETCH_SETTINGS variable or a default system path. Investigation data lives in a PostgreSQL or MySQL database and in OpenSearch search indexes; Plaso files waiting to be processed pass through a temporary folder. OpenTelemetry telemetry is enabled only if TIMESKETCH_OTEL_MODE starts with otlp-. Other external services (models, log upload, Google sign-in, email, MISP, Hashlookup) are off or empty in the example file.",
+    "it": "Le impostazioni stanno nel file timesketch.conf, indicato dalla variabile TIMESKETCH_SETTINGS o da un percorso di sistema predefinito. I dati d'indagine stanno in un database PostgreSQL o MySQL e negli indici di ricerca OpenSearch; i file di Plaso in attesa di elaborazione passano da una cartella temporanea. La telemetria OpenTelemetry è attiva solo se TIMESKETCH_OTEL_MODE inizia con otlp-. Altri servizi esterni (modelli, caricamento log, accesso Google, email, MISP, Hashlookup) sono disattivati o vuoti nel file di esempio."
+   },
+   "cites": [
+    {
+     "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+     "lines": "98",
+     "path": "timesketch/app.py",
+     "quote": "# Where to find the config file"
+    },
+    {
+     "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+     "lines": "25",
+     "path": "data/timesketch.conf",
+     "quote": "# NOTE: SQLite should only be used in development. Use PostgreSQL or MySQL in"
+    },
+    {
+     "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+     "lines": "218",
+     "path": "data/timesketch.conf",
+     "quote": "# Folder for temporarily storage of Plaso dump files before being processed and"
+    },
+    {
+     "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+     "lines": "251",
+     "path": "timesketch/lib/telemetry.py",
+     "quote": "return otel_mode.startswith(\"otlp-\")"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server running the app's Python code, a PostgreSQL or MySQL database, and OpenSearch to search events. Redis is needed for uploading and processing Plaso files, which is disabled by default.",
+    "it": "Serve un server con il codice Python dell'app, un database PostgreSQL o MySQL e OpenSearch per cercare negli eventi. Redis serve per il caricamento e l'elaborazione dei file di Plaso, che è disattivato di default."
+   },
+   "cites": [
+    {
+     "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+     "lines": "25",
+     "path": "data/timesketch.conf",
+     "quote": "# NOTE: SQLite should only be used in development. Use PostgreSQL or MySQL in"
+    },
+    {
+     "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+     "lines": "35",
+     "path": "data/timesketch.conf",
+     "quote": "OPENSEARCH_HOSTS = [{\"host\": \"opensearch\", \"port\": 9200}]"
+    },
+    {
+     "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+     "lines": "215",
+     "path": "data/timesketch.conf",
+     "quote": "# how to reach the Redis database used by the distributed task queue."
+    },
+    {
+     "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+     "lines": "216",
+     "path": "data/timesketch.conf",
+     "quote": "UPLOAD_ENABLED = False"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "timesketch",
+ "model": "claude-haiku-5-5",
+ "release": "20261014",
+ "repo": "https://github.com/google/timesketch",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "79",
+       "path": "timesketch/app.py",
+       "quote": "telemetry.setup_telemetry("
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "80",
+       "path": "timesketch/app.py",
+       "quote": "telemetry.instrument_flask_app(app)"
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "192",
+       "path": "timesketch/app.py",
+       "quote": "app.register_blueprint(spa_views)"
+      }
+     ],
+     "text": {
+      "en": "create_app calls `setup_telemetry` and `instrument_flask_app` before registering the blueprints.",
+      "it": "create_app chiama `setup_telemetry` e `instrument_flask_app` prima di registrare i blueprint."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "197",
+       "path": "timesketch/app.py",
+       "quote": "for route in V1_API_ROUTES:"
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "198",
+       "path": "timesketch/app.py",
+       "quote": "api_v1.add_resource(*route)"
+      }
+     ],
+     "text": {
+      "en": "The routes in `V1_API_ROUTES` are added to `api_v1` one at a time.",
+      "it": "Le rotte di `V1_API_ROUTES` vengono aggiunte a `api_v1` una alla volta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "178",
+       "path": "timesketch/app.py",
+       "quote": "configure_engine("
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "179",
+       "path": "timesketch/app.py",
+       "quote": "app.config[\"SQLALCHEMY_DATABASE_URI\"],"
+      }
+     ],
+     "text": {
+      "en": "`configure_engine` receives the `SQLALCHEMY_DATABASE_URI` value from the configuration.",
+      "it": "`configure_engine` riceve il valore di `SQLALCHEMY_DATABASE_URI` dalla configurazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "50",
+       "path": "timesketch/app.py",
+       "quote": "def create_app("
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "98",
+       "path": "timesketch/app.py",
+       "quote": "# Where to find the config file"
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "96",
+       "path": "timesketch/app.py",
+       "quote": "config = os.environ[\"TIMESKETCH_SETTINGS\"]"
+      }
+     ],
+     "text": {
+      "en": "The server is built by one setup function that reads a configuration file.",
+      "it": "Il server nasce da una funzione di impostazione che legge un file di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "385",
+       "path": "timesketch/app.py",
+       "quote": "def create_celery_app():"
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "404",
+       "path": "timesketch/app.py",
+       "quote": "with app.app_context():"
+      }
+     ],
+     "text": {
+      "en": "Some background jobs run in separate worker processes with the same app context.",
+      "it": "Alcuni lavori in background girano in processi separati, con lo stesso contesto dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+       "lines": "30",
+       "path": "data/timesketch.conf",
+       "quote": "# Configure where your OpenSearch server is located."
+      },
+      {
+       "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+       "lines": "35",
+       "path": "data/timesketch.conf",
+       "quote": "OPENSEARCH_HOSTS = [{\"host\": \"opensearch\", \"port\": 9200}]"
+      }
+     ],
+     "text": {
+      "en": "Event search goes through OpenSearch, a separate service named in the settings file.",
+      "it": "La ricerca degli eventi passa per OpenSearch, un servizio separato indicato nel file di impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "246",
+       "path": "timesketch/app.py",
+       "quote": "return User.session.get(User, user_id)"
+      }
+     ],
+     "text": {
+      "en": "Login loads the user from the database using their id.",
+      "it": "Il login carica l'utente dal database usando il suo identificativo."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "169",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": ".dark-info-card {"
+      },
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "173",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "border:1px solid #174366;"
+      }
+     ],
+     "text": {
+      "en": "`dark-info-card` sets a dark background, white text, 6px corners and a border.",
+      "it": "`dark-info-card` imposta sfondo scuro, testo bianco, angoli di 6 pixel e un bordo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "212",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "$llm-gradient: linear-gradient(90deg,"
+      },
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "221",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "--llm-gradient: #{$llm-gradient};"
+      }
+     ],
+     "text": {
+      "en": "`--llm-gradient` is a CSS variable built from the SCSS variable `$llm-gradient`.",
+      "it": "`--llm-gradient` è una variabile CSS creata a partire dalla variabile SCSS `$llm-gradient`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "5",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "// Search History tree"
+      },
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "40",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "border-left: 1px solid #d4d4d4;"
+      }
+     ],
+     "text": {
+      "en": "`tree` draws grey connecting lines for the search history.",
+      "it": "`tree` disegna linee di collegamento grigie per la cronologia delle ricerche."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "75",
+       "path": "timesketch/app.py",
+       "quote": "template_folder = \"frontend-ng/dist\""
+      },
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "163",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": ".light-info-card {"
+      },
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "169",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": ".dark-info-card {"
+      }
+     ],
+     "text": {
+      "en": "In the default interface, served when the v3 flag is not set, there are light and dark helper classes, for example for info cards.",
+      "it": "Nell'interfaccia predefinita, servita quando non si attiva il flag v3, ci sono classi di supporto chiare e scure, per esempio per le schede informative."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "212",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "$llm-gradient: linear-gradient(90deg,"
+      },
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "221",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "--llm-gradient: #{$llm-gradient};"
+      }
+     ],
+     "text": {
+      "en": "A multi-colour linear gradient is defined as a root CSS variable.",
+      "it": "Una sfumatura lineare a più colori è definita come variabile CSS di root."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ac976840c231d6ccf2018a053c8a43b36e3306e1",
+       "lines": "173",
+       "path": "timesketch/frontend-ng/src/assets/main.scss",
+       "quote": "border:1px solid #174366;"
+      }
+     ],
+     "text": {
+      "en": "The dark info card also uses white text and a dark blue border.",
+      "it": "Anche la scheda scura usa testo bianco e un bordo blu scuro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "50",
+       "path": "timesketch/app.py",
+       "quote": "def create_app("
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "67",
+       "path": "timesketch/app.py",
+       "quote": "# Determine which frontend assets to serve"
+      },
+      {
+       "blob": "218b4c6ea5563e078f22d9bc52d2b9bd268894cd",
+       "lines": "72",
+       "path": "timesketch/app.py",
+       "quote": "template_folder = \"frontend-v3/dist\""
+      }
+     ],
+     "text": {
+      "en": "`create_app` picks the frontend folder based on the legacy_ui and v3_ui flags, then builds the app.",
+      "it": "`create_app` sceglie la cartella del frontend in base ai flag legacy_ui e v3_ui, poi crea l'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+       "lines": "242",
+       "path": "timesketch/lib/telemetry.py",
+       "quote": "def is_enabled() -> bool:"
+      },
+      {
+       "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+       "lines": "248",
+       "path": "timesketch/lib/telemetry.py",
+       "quote": "if not HAS_OTEL:"
+      },
+      {
+       "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+       "lines": "251",
+       "path": "timesketch/lib/telemetry.py",
+       "quote": "return otel_mode.startswith(\"otlp-\")"
+      }
+     ],
+     "text": {
+      "en": "`is_enabled` returns false when `HAS_OTEL` is false, meaning the OpenTelemetry libraries cannot be imported; otherwise it checks TIMESKETCH_OTEL_MODE.",
+      "it": "`is_enabled` restituisce falso se `HAS_OTEL` è falso, cioè se le librerie OpenTelemetry non si importano; altrimenti controlla TIMESKETCH_OTEL_MODE."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+       "lines": "254",
+       "path": "timesketch/lib/telemetry.py",
+       "quote": "class SQLAlchemyRedactingProcessor(SpanProcessor):"
+      },
+      {
+       "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+       "lines": "259",
+       "path": "timesketch/lib/telemetry.py",
+       "quote": "processor drops the db.statement attribute before the span is exported."
+      },
+      {
+       "blob": "883cb44ae2aa91fa65a9e4f9fd2dd9734d287d69",
+       "lines": "267",
+       "path": "timesketch/lib/telemetry.py",
+       "quote": "attributes.pop(\"db.statement\", None)"
+      }
+     ],
+     "text": {
+      "en": "`SQLAlchemyRedactingProcessor` removes the `db.statement` attribute from spans before export.",
+      "it": "`SQLAlchemyRedactingProcessor` toglie l'attributo `db.statement` dagli span prima dell'esportazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "75f90809ed1a403154efc672dcf6e4715d20f6f6",
+       "lines": "7",
+       "path": "timesketch.ini",
+       "quote": "Timesketch is a web based tool for collaborative forensic"
+      }
+     ],
+     "text": {
+      "en": "Timesketch is a web tool that lets several people analyse forensic event timelines together.",
+      "it": "Timesketch è uno strumento web per analizzare insieme linee temporali di eventi forensi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2ea1b034d50e0efaeccd588588acda63f1145ff",
+       "lines": "18",
+       "path": "README.md",
+       "quote": "Using sketches you and your collaborators can easily organize your timelines"
+      }
+     ],
+     "text": {
+      "en": "Work is grouped into sketches that are shared with colleagues.",
+      "it": "Il lavoro è raccolto in progetti chiamati sketch, condivisi tra i colleghi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2ea1b034d50e0efaeccd588588acda63f1145ff",
+       "lines": "18",
+       "path": "README.md",
+       "quote": "Add meaning to your raw data with rich annotations, comments, tags and stars."
+      }
+     ],
+     "text": {
+      "en": "Events can get notes, comments, tags and stars so that they carry meaning.",
+      "it": "Si possono aggiungere note, commenti, etichette e stelle agli eventi per dar loro un significato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+       "lines": "456",
+       "path": "data/timesketch.conf",
+       "quote": "# Configure a LLM provider for a specific LLM enabled feature, or the"
+      },
+      {
+       "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+       "lines": "505",
+       "path": "data/timesketch.conf",
+       "quote": "# Setting this to True will upload sketch logs directly to Google's Cloud"
+      },
+      {
+       "blob": "dc2841aa931f37e3f3588cf85976cfc7a92978b0",
+       "lines": "401",
+       "path": "data/timesketch.conf",
+       "quote": "ENABLE_EMAIL_NOTIFICATIONS = False"
+      }
+     ],
+     "text": {
+      "en": "The settings file includes optional external services, such as language models, uploading logs to a Google cloud and email notifications.",
+      "it": "Il file di impostazioni prevede servizi esterni opzionali, come modelli linguistici, caricamento log sul cloud di Google e notifiche email."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "20261014"
+}

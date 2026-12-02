@@ -1,0 +1,649 @@
+{
+ "checked": {
+  "commit": "bf18c22fd995c2dfd29ed6242f4e84f29d5148f2",
+  "content_sha256": "2209b61ce394b995af0ee460070b00e618d67b9e0420076247ae4cbcda4cb4c2"
+ },
+ "commit": "bf18c22fd995c2dfd29ed6242f4e84f29d5148f2",
+ "faq": [
+  {
+   "answer": {
+    "en": "It shows which files, folders, connections and devices the running programs are using, and lets you filter that list.",
+    "it": "Serve a vedere quali file, cartelle, connessioni e dispositivi stanno usando i programmi in esecuzione, e a filtrare questo elenco."
+   },
+   "cites": [
+    {
+     "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "is a native Mac app that shows all open files"
+    },
+    {
+     "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+     "lines": "17",
+     "path": "README.md",
+     "quote": "Filter by name, access mode, volume, type, location, or using regular expressions"
+    }
+   ],
+   "question": {
+    "en": "What is Sloth for?",
+    "it": "A cosa serve Sloth?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The list is read from the system on your Mac while you use the app. There is also an external link: the app is set up to read update information from the project website. There is also an option, dnsLookup, that is off by default: if you turn it on, lsof resolves addresses and ports through DNS.",
+    "it": "L'elenco viene letto dal sistema sul tuo Mac mentre usi l'app. C'è anche un collegamento esterno: l'app è configurata per leggere le informazioni sugli aggiornamenti dal sito del progetto. C'è poi un'opzione, dnsLookup, spenta di default: se la attivi, lsof risolve indirizzi e porte tramite DNS."
+   },
+   "cites": [
+    {
+     "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+     "lines": "61",
+     "path": "source/LsofTask.m",
+     "quote": "[lsof setLaunchPath:LSOF_PATH];"
+    },
+    {
+     "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+     "lines": "40",
+     "path": "resources/Info.plist",
+     "quote": "sveinbjorn.org/files/appcasts/SlothAppcast.xml"
+    },
+    {
+     "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+     "lines": "414",
+     "path": "source/LsofTask.m",
+     "quote": "[DEFAULTS boolForKey:@\"dnsLookup\"] == NO) {"
+    },
+    {
+     "blob": "8eb83ce3fe966b22b2b8778c3ba32a939e68b77d",
+     "lines": "29",
+     "path": "resources/Defaults.plist",
+     "quote": "<key>dnsLookup</key>"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS 11 or later, but the app bundle declares 11.5 as the minimum version, so macOS 11.5 or newer is the safe choice. To scan with root privileges there is an authentication step inside the app.",
+    "it": "Serve un Mac con macOS 11 o successivo, ma il bundle dichiara 11.5 come versione minima, quindi conviene usare almeno macOS 11.5. Per analizzare anche con privilegi di root c'è un'autenticazione dentro l'app."
+   },
+   "cites": [
+    {
+     "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+     "lines": "43",
+     "path": "README.md",
+     "quote": "macOS 11 or later, Developer ID signed and notarized"
+    },
+    {
+     "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+     "lines": "30",
+     "path": "resources/Info.plist",
+     "quote": "<string>11.5</string>"
+    },
+    {
+     "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "In-app authentication to scan with root privileges"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "sloth",
+ "model": "claude-haiku-5-5",
+ "release": "3.6",
+ "repo": "https://github.com/sveinbjornt/Sloth",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4d0688a0a7ce8f9555e17e6e48320e4e506f9d77",
+       "lines": "31",
+       "path": "source/main.m",
+       "quote": "@import Cocoa;"
+      },
+      {
+       "blob": "4d0688a0a7ce8f9555e17e6e48320e4e506f9d77",
+       "lines": "34",
+       "path": "source/main.m",
+       "quote": "return NSApplicationMain(argc, argv);"
+      }
+     ],
+     "text": {
+      "en": "`main.m` imports `Cocoa` and calls `NSApplicationMain`.",
+      "it": "`main.m` importa `Cocoa` e chiama `NSApplicationMain`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "109",
+       "path": "source/SlothController.m",
+       "quote": "[[NSBundle mainBundle] pathForResource:"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "111",
+       "path": "source/SlothController.m",
+       "quote": "[DEFAULTS registerDefaults:d];"
+      },
+      {
+       "blob": "8eb83ce3fe966b22b2b8778c3ba32a939e68b77d",
+       "lines": "33",
+       "path": "resources/Defaults.plist",
+       "quote": "showCurrentWorkingDirectories"
+      }
+     ],
+     "text": {
+      "en": "`SlothController` calls `registerDefaults` after building the path to `Defaults.plist`.",
+      "it": "`SlothController` chiama `registerDefaults` dopo aver costruito il percorso di `Defaults.plist`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9142a5e4520fa7f27fc5a5315b0124221f2a2ba4",
+       "lines": "37",
+       "path": "source/Common.h",
+       "quote": "#define LSOF_PATH"
+      },
+      {
+       "blob": "9142a5e4520fa7f27fc5a5315b0124221f2a2ba4",
+       "lines": "47",
+       "path": "source/Common.h",
+       "quote": "[NSUserDefaults standardUserDefaults]"
+      }
+     ],
+     "text": {
+      "en": "`Common.h` defines `DEFAULTS` as a shortcut to the preferences and `LSOF_PATH` as the fixed path of the lsof command.",
+      "it": "`Common.h` definisce `DEFAULTS` come scorciatoia per le preferenze e `LSOF_PATH` come percorso fisso del comando lsof."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "54",
+       "path": "source/Util/IconUtils.m",
+       "quote": "primary icon assets and fallbacks in case they're"
+      },
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "56",
+       "path": "source/Util/IconUtils.m",
+       "quote": "get the best of both worlds: The old icons when running on an older"
+      }
+     ],
+     "text": {
+      "en": "`IconUtils` builds a dictionary of icons with _loadIcons, using fallback paths.",
+      "it": "`IconUtils` costruisce con _loadIcons un dizionario di icone con percorsi di riserva."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4d0688a0a7ce8f9555e17e6e48320e4e506f9d77",
+       "lines": "34",
+       "path": "source/main.m",
+       "quote": "return NSApplicationMain(argc, argv);"
+      }
+     ],
+     "text": {
+      "en": "The program starts from a very short file that launches the Mac interface.",
+      "it": "Il programma parte da un file molto breve che avvia l'interfaccia del Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "109",
+       "path": "source/SlothController.m",
+       "quote": "[[NSBundle mainBundle] pathForResource:"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "111",
+       "path": "source/SlothController.m",
+       "quote": "[DEFAULTS registerDefaults:d];"
+      },
+      {
+       "blob": "8eb83ce3fe966b22b2b8778c3ba32a939e68b77d",
+       "lines": "33",
+       "path": "resources/Defaults.plist",
+       "quote": "showCurrentWorkingDirectories"
+      }
+     ],
+     "text": {
+      "en": "The starting settings are in a dedicated file that is read when the main class initializes.",
+      "it": "Le impostazioni di partenza stanno in un file dedicato, letto quando la classe principale si inizializza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "48",
+       "path": "source/SlothController.m",
+       "quote": "__weak IBOutlet NSWindow *window;"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "78",
+       "path": "source/SlothController.m",
+       "quote": "__weak IBOutlet NSOutlineView *outlineView;"
+      }
+     ],
+     "text": {
+      "en": "Windows and buttons are connected to the code through links called outlets.",
+      "it": "Le finestre e i pulsanti sono collegati al codice tramite collegamenti chiamati outlet."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9142a5e4520fa7f27fc5a5315b0124221f2a2ba4",
+       "lines": "47",
+       "path": "source/Common.h",
+       "quote": "[NSUserDefaults standardUserDefaults]"
+      }
+     ],
+     "text": {
+      "en": "The settings the user chooses are saved in the macOS preferences.",
+      "it": "Le impostazioni scelte dall'utente vengono salvate nelle preferenze di macOS."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "63",
+       "path": "source/Util/IconUtils.m",
+       "quote": "@{ @\"path\": FILE_ICON_PATH, @\"template\": @YES },"
+      },
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "61",
+       "path": "source/Util/IconUtils.m",
+       "quote": "iconSettings = @{"
+      }
+     ],
+     "text": {
+      "en": "`IconUtils` describes icons per item type in `iconSettings`, with a path or name and a template flag.",
+      "it": "`IconUtils` descrive le icone per tipo di elemento in `iconSettings`, con percorso o nome e un flag template."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "150",
+       "path": "source/SlothController.m",
+       "quote": "[[NSImage imageNamed:@\"Kill\"] setTemplate:YES];"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "151",
+       "path": "source/SlothController.m",
+       "quote": "[[NSImage imageNamed:@\"Kill\"] setSize:NSMakeSize(20, 20)];"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "153",
+       "path": "source/SlothController.m",
+       "quote": "[[NSImage imageNamed:@\"Info\"] setSize:NSMakeSize(20, 20)];"
+      }
+     ],
+     "text": {
+      "en": "In applicationDidFinishLaunching the Kill and Info icons are marked as template images and set to 20 by 20 points.",
+      "it": "In applicationDidFinishLaunching le icone Kill e Info vengono marcate come template e portate a 20 per 20 punti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+       "lines": "33",
+       "path": "resources/Info.plist",
+       "quote": "NSMainNibFile"
+      },
+      {
+       "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+       "lines": "34",
+       "path": "resources/Info.plist",
+       "quote": "<string>MainMenu</string>"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "48",
+       "path": "source/SlothController.m",
+       "quote": "__weak IBOutlet NSWindow *window;"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "78",
+       "path": "source/SlothController.m",
+       "quote": "__weak IBOutlet NSOutlineView *outlineView;"
+      }
+     ],
+     "text": {
+      "en": "`NSMainNibFile` in Info.plist names `MainMenu` as the interface file, and `SlothController` declares `IBOutlet` links to the window and the list.",
+      "it": "`NSMainNibFile` in Info.plist indica `MainMenu` come file di interfaccia, e `SlothController` dichiara i collegamenti `IBOutlet` verso la finestra e la lista."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "156",
+       "path": "source/SlothController.m",
+       "quote": "on launch since we (infuriatingly) can't use bindings for it"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "157",
+       "path": "source/SlothController.m",
+       "quote": "[self checkItemWithTitle:[DEFAULTS stringForKey:@\"interfaceSize\"] inMenu:interfaceSizeSubmenu];"
+      }
+     ],
+     "text": {
+      "en": "`checkItemWithTitle` marks the menu entry saved in `interfaceSize`, because a comment says bindings cannot be used here.",
+      "it": "`checkItemWithTitle` segna nel menu la voce salvata in `interfaceSize`, perché un commento dice che qui i binding non si possono usare."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "08e2e14d96bdb32a9c4deced4a18b0e072bc9b24",
+       "lines": "33",
+       "path": "resources/Info.plist",
+       "quote": "NSMainNibFile"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "48",
+       "path": "source/SlothController.m",
+       "quote": "__weak IBOutlet NSWindow *window;"
+      }
+     ],
+     "text": {
+      "en": "The main window is loaded from an interface file kept separate from the code.",
+      "it": "La finestra principale viene caricata da un file di interfaccia separato dal codice."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "35",
+       "path": "source/Util/IconUtils.m",
+       "quote": "#define CORE_TYPES_RESOURCE(X)"
+      },
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "80",
+       "path": "source/Util/IconUtils.m",
+       "quote": "@{ @\"name\": @\"Pipe\", @\"template\": @YES }"
+      },
+      {
+       "blob": "8f76d1e9a88bfc923afeed1a4b8300d6e911c1e7",
+       "lines": "83",
+       "path": "source/Util/IconUtils.m",
+       "quote": "@{ @\"name\": @\"Socket\", @\"template\": @YES }"
+      }
+     ],
+     "text": {
+      "en": "Many icons come from the system, while others are images from the app: pipes and sockets, for example, are loaded by name.",
+      "it": "Molte icone arrivano dal sistema, altre sono immagini dell'app: pipe e socket, per esempio, vengono caricate per nome."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "148",
+       "path": "source/SlothController.m",
+       "quote": "For some reason, Interface Builder isn't respecting image"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "150",
+       "path": "source/SlothController.m",
+       "quote": "[[NSImage imageNamed:@\"Kill\"] setTemplate:YES];"
+      }
+     ],
+     "text": {
+      "en": "Some button icons are set by hand in the code, because Apple's visual builder does not handle them well.",
+      "it": "Alcune icone dei pulsanti vengono impostate a mano nel codice, perché il costruttore grafico di Apple non le gestisce bene."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "157",
+       "path": "source/SlothController.m",
+       "quote": "[self checkItemWithTitle:[DEFAULTS stringForKey:@\"interfaceSize\"] inMenu:interfaceSizeSubmenu];"
+      }
+     ],
+     "text": {
+      "en": "The interface size menu is checked according to the saved preference.",
+      "it": "Il menu della dimensione dell'interfaccia viene segnato in base alla preferenza salvata."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "266",
+       "path": "source/SlothController.m",
+       "quote": "Run lsof asynchronously in the background"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "270",
+       "path": "source/SlothController.m",
+       "quote": "LsofTask *task = [LsofTask new];"
+      },
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "274",
+       "path": "source/SlothController.m",
+       "quote": "dispatch_async(dispatch_get_main_queue(), ^{"
+      }
+     ],
+     "text": {
+      "en": "The main window starts `LsofTask` on a background queue and updates the list on the main queue.",
+      "it": "La schermata principale avvia `LsofTask` in una coda in background e aggiorna la lista nella coda principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "77",
+       "path": "source/LsofTask.m",
+       "quote": "Parse-friendly lsof output has the following format:"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "123",
+       "path": "source/LsofTask.m",
+       "quote": "switch (prefix) {"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "413",
+       "path": "source/LsofTask.m",
+       "quote": "NSMutableArray *arguments = [LSOF_ARGS mutableCopy];"
+      }
+     ],
+     "text": {
+      "en": "`LsofTask` runs `lsof` with output suited to parsing, then parse reads the lines by prefix with a `switch`.",
+      "it": "`LsofTask` esegue `lsof` con output adatto al parsing e poi parse legge le righe in base al prefisso con uno `switch`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "51",
+       "path": "source/LsofTask.m",
+       "quote": "STPrivilegedTask *task = [[STPrivilegedTask alloc] init];"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "54",
+       "path": "source/LsofTask.m",
+       "quote": "[task launchWithAuthorization:authRef];"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "60",
+       "path": "source/LsofTask.m",
+       "quote": "NSTask *lsof = [[NSTask alloc] init];"
+      }
+     ],
+     "text": {
+      "en": "When an authorization reference exists, `LsofTask` uses `STPrivilegedTask` with `launchWithAuthorization`, otherwise `NSTask`.",
+      "it": "Quando esiste un riferimento di autorizzazione, `LsofTask` usa `STPrivilegedTask` con `launchWithAuthorization`, altrimenti `NSTask`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "135",
+       "path": "source/LsofTask.m",
+       "quote": "currentProcess = [Item new];"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "138",
+       "path": "source/LsofTask.m",
+       "quote": "currentProcess[@\"children\"] = [NSMutableArray array];"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "93",
+       "path": "source/LsofTask.m",
+       "quote": "Each child is a dictionary containing file/socket info."
+      }
+     ],
+     "text": {
+      "en": "A process becomes an `Item` with a `children` list that holds its files.",
+      "it": "Un processo diventa un `Item` con una lista `children` che contiene i suoi file."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "is a native Mac app that shows all open files"
+      }
+     ],
+     "text": {
+      "en": "Sloth is a Mac app that shows which files, folders, connections and devices the running programs are using.",
+      "it": "Sloth è un'app per Mac che mostra quali file, cartelle, connessioni e dispositivi stanno usando i programmi in esecuzione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+       "lines": "28",
+       "path": "README.md",
+       "quote": "shown in a sortable, searchable outline"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "77",
+       "path": "source/LsofTask.m",
+       "quote": "Parse-friendly lsof output has the following format:"
+      }
+     ],
+     "text": {
+      "en": "The app takes this list from a system command and shows it in a list you can sort and search.",
+      "it": "L'app prende questo elenco da un comando di sistema e lo mostra in una lista che puoi ordinare e cercare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "182",
+       "path": "source/LsofTask.m",
+       "quote": "txt files are program code, such as the application binary itself or a shared library"
+      },
+      {
+       "blob": "31ef94da9f53c3c29284cf4e9965a304b235ba32",
+       "lines": "183",
+       "path": "source/LsofTask.m",
+       "quote": "showProcessBinaries"
+      }
+     ],
+     "text": {
+      "en": "If the option to show program files is turned off, those files are skipped.",
+      "it": "Se l'opzione per mostrare i file dei programmi è spenta, questi file vengono saltati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4150f4db11bae890d0f7aa9bc71ee327e93c4efd",
+       "lines": "297",
+       "path": "source/SlothController.m",
+       "quote": "if (secInterval == 0) { // Manual updates only"
+      }
+     ],
+     "text": {
+      "en": "If the refresh interval is zero, the program starts no automatic refresh.",
+      "it": "Se l'intervallo di aggiornamento è zero, il programma non avvia alcun aggiornamento automatico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e5d2138147942708373ef28643bfb76d4f0ed34",
+       "lines": "17",
+       "path": "README.md",
+       "quote": "Filter by name, access mode, volume, type, location, or using regular expressions"
+      }
+     ],
+     "text": {
+      "en": "You can filter the list by name, type or location, including with regular expressions.",
+      "it": "Puoi filtrare la lista per nome, tipo o posizione, anche con espressioni regolari."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.6"
+}

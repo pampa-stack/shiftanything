@@ -46,6 +46,7 @@ fn backend(root: &Path, channel: InstallChannel) -> NativeBackend {
 }
 fn detected(record: &crate::manifest::Record) -> Installed {
     Installed {
+        left_alone: None,
         version: version::parse(&record.version),
         source: InstallSource::Launcher,
         location: record.path.display().to_string(),

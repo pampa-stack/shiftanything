@@ -1,0 +1,11 @@
+tool: ['comparison_profiles', 'kit_rankings', 'compare_apps', 'catalog_filters', 'search_apps', 'get_app']
+shifter_checked_on: 2026-11-28 | righe: 103
+    1. Adobe Acrobat Pro         7 alternative  profilo=acrobat  app=naps2,okular,pdf4qt,pdfarranger
+    2. Adobe Premiere Pro        6 alternative  profilo=premiere  app=filmcraft,flowblade,kdenlive,openshot-video-editor
+    3. Arq Backup                6 alternative  profilo=arq  app=backrest,d-j-dup-backups,duplicati,kopia
+    4. Linear                    6 alternative  profilo=linear  app=kanboard,kaneo,leantime,openproject
+    5. Adobe Audition            5 alternative  profilo=audition  app=ardour,audacity,qtractor,soundcraft
+design-it (published, POLI.design · Experience Design Academy): Figma 91%; Adobe Illustrator 29%; Adobe Photoshop 25%
+architecture-aibd (published, American Institute of Building Design): Chief Architect 33.9%; SoftPlan 19.4%; Revit 12.1%
+companies-moss (published, Moss): Adobe · suite 68.4%; Figma 35.7%
+id sconosciuto: unknown_ranking ['confirmed', 'design-it', 'architecture-aibd', 'companies-moss']

@@ -15,7 +15,12 @@ fn scoped_mcp_egui_approval_executes_native_fixture_lifecycle() {
         events: Vec<Event>,
     }
     fn latest(version: &str) -> Event {
-        let json = serde_json::json!({"tag_name": format!("v{version}"), "assets":[{"name":format!("photocraft-{version}-macos-universal.dmg"),"browser_download_url":format!("https://github.com/storytold/photocraft/releases/download/v{version}/photocraft-{version}-macos-universal.dmg")}]}).to_string();
+        // PhotoCraft installs on macOS only a disk image with a receipt (#123): the fixture's
+        // releases list the reviewed images of the versions it stands in for.
+        let tag = format!("v{version}");
+        let receipt = artcraft_launcher_core::mac_receipts::RECEIPTS.iter().find(|r| r.repo == "storytold/photocraft" && r.tag == tag).unwrap();
+        let asset = artcraft_launcher_core::mac_receipts::asset_of(receipt);
+        let json = serde_json::json!({"tag_name": tag, "assets":[{"name": asset.name, "size": asset.size, "digest": format!("sha256:{}", receipt.sha256), "browser_download_url": asset.url}]}).to_string();
         Event::Latest {
             app: "photocraft".into(),
             latest: LatestRelease::Found(artcraft_launcher_core::release::parse_github_release(&json, "storytold/photocraft").unwrap()),
@@ -47,12 +52,12 @@ fn scoped_mcp_egui_approval_executes_native_fixture_lifecycle() {
                     let mut manifest = crate::manifest::Manifest::default();
                     manifest
                         .apps
-                        .insert("photocraft".into(), record(if installed { "0.7.0" } else { "0.6.0" }, PackageKind::Dmg, placed, vec![], false));
+                        .insert("photocraft".into(), record(if installed { "0.23.1" } else { "0.23.0" }, PackageKind::Dmg, placed, vec![], false));
                     self.installed = crate::detect::detect(photocraft(), &manifest, &crate::detect::Snapshot::default());
                     assert!(self.installed.is_some());
-                    assert_eq!(self.installed.as_ref().unwrap().version.as_ref().unwrap().to_string(), if installed { "0.7.0" } else { "0.6.0" });
+                    assert_eq!(self.installed.as_ref().unwrap().version.as_ref().unwrap().to_string(), if installed { "0.23.1" } else { "0.23.0" });
                     self.detected();
-                    Ok(if installed { "fixture updated to 0.7.0" } else { "fixture installed at 0.6.0" }.into())
+                    Ok(if installed { "fixture updated to 0.23.1" } else { "fixture installed at 0.23.0" }.into())
                 }
                 Command::Launch { app, args } => {
                     assert_eq!(app, "photocraft");
@@ -65,7 +70,7 @@ fn scoped_mcp_egui_approval_executes_native_fixture_lifecycle() {
                         std::thread::sleep(std::time::Duration::from_millis(10));
                     }
                     assert_eq!(std::fs::read_to_string(marker).unwrap(), "launched");
-                    self.events.push(latest("0.7.0"));
+                    self.events.push(latest("0.23.1"));
                     Ok("fixture executable really ran".into())
                 }
                 Command::Uninstall { app } => {
@@ -129,7 +134,7 @@ fn scoped_mcp_egui_approval_executes_native_fixture_lifecycle() {
     let uv = serde_json::from_str::<serde_json::Value>(&config).unwrap()["mcpServers"]["shiftanything"]["command"].as_str().unwrap().to_owned();
     assert!(Path::new(&uv).is_absolute());
     std::fs::write(&config_path, config).unwrap();
-    let mut backend = Fixture { root: root.into(), images: [dmg(root, "0.6.0"), dmg(root, "0.7.0")], installed: None, events: vec![latest("0.6.0")] };
+    let mut backend = Fixture { root: root.into(), images: [dmg(root, "0.23.0"), dmg(root, "0.23.1")], installed: None, events: vec![latest("0.23.0")] };
     backend.detected();
     let mut backend = Some(backend);
     let mut host = ScopedHost(root.join("automation"));

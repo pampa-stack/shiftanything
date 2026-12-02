@@ -1,0 +1,6 @@
+title=chaiNNer - Untitled
+WM_CLASS(STRING) = "chainner", "chainner"
+WM_NAME(UTF8_STRING) = "chaiNNer - Untitled"
+_NET_WM_PID(CARDINAL) = 53951
+  Width: 1280
+  Height: 720

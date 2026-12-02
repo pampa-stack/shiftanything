@@ -8,10 +8,13 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 pub mod agents;
+pub mod ai_automation;
+pub mod ai_install;
 pub mod backend;
 pub mod desktop_entry;
 pub mod detect;
 pub mod downloads;
+pub mod explain;
 pub mod feed_throttle;
 pub mod flatpak;
 mod github_budget;
@@ -46,6 +49,7 @@ pub mod proxy;
 pub mod queue;
 pub mod screenshots;
 pub mod self_update;
+pub mod shift_catalog;
 pub mod single_instance;
 pub mod source;
 

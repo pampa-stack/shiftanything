@@ -1,0 +1,375 @@
+{
+ "checked": {
+  "commit": "441357f16bac9cf38005b9447508a7cdfb80cc72",
+  "content_sha256": "57f8d9ba569f10e260170be3308a40989d2d456fc581e07bb61c2ad2fd3c51db"
+ },
+ "commit": "441357f16bac9cf38005b9447508a7cdfb80cc72",
+ "design_none": {
+  "en": "The repository contains only the engine without a graphical interface: the dashboard is a separate project, so there is no design system here.",
+  "it": "Il repository contiene solo il motore senza interfaccia grafica: la dashboard è un progetto separato, quindi qui non c'è un design system."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It runs an online shop with orders, payments, gift cards and customers, and its rules can be extended.",
+    "it": "Serve a gestire un negozio online con ordini, pagamenti, buoni regalo e clienti, e le sue regole si possono estendere."
+   },
+   "cites": [
+    {
+     "blob": "70166439af7e3d3bbf5be3ceb34a8a4ca8527a60",
+     "lines": "117",
+     "path": "README.md",
+     "quote": "Flexible order model, split payments, multi-warehouse, returns, and more."
+    },
+    {
+     "blob": "70166439af7e3d3bbf5be3ceb34a8a4ca8527a60",
+     "lines": "81",
+     "path": "README.md",
+     "quote": "APIs are the only way to interact, configure, or extend the backend."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It stays in the database of the server where you install the program, which by default is PostgreSQL and is configured with environment variables.",
+    "it": "Stanno nel database del server su cui installi il programma, che di default è PostgreSQL e si configura con variabili d'ambiente."
+   },
+   "cites": [
+    {
+     "blob": "91ae9955be9807b755cd17906b2a39e6d6494ac5",
+     "lines": "137",
+     "path": "saleor/settings.py",
+     "quote": "DATABASE_CONNECTION_DEFAULT_NAME: dj_database_url.config("
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a server with Python 3.12 and a database; the documentation has step-by-step installation instructions.",
+    "it": "Serve un server con Python 3.12 e un database; la documentazione contiene istruzioni passo passo per l'installazione."
+   },
+   "cites": [
+    {
+     "blob": "4569f982bd7b9f7c1b5e04e40e504cb34b785899",
+     "lines": "9",
+     "path": "pyproject.toml",
+     "quote": "requires-python = \">=3.12,<3.13\""
+    },
+    {
+     "blob": "70166439af7e3d3bbf5be3ceb34a8a4ca8527a60",
+     "lines": "131",
+     "path": "README.md",
+     "quote": "for step-by-step installation and deployment instructions"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "saleor",
+ "model": "claude-haiku-5-5",
+ "release": "3.23.50",
+ "repo": "https://github.com/saleor/saleor",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9c1566ff11b2f6d20ffd2270d0fee52ed05546c4",
+       "lines": "16",
+       "path": "saleor/graphql/core/context.py",
+       "quote": "class SaleorContext(HttpRequest):"
+      }
+     ],
+     "text": {
+      "en": "`SaleorContext` extends Django's `HttpRequest`, so the GraphQL context is an enriched request.",
+      "it": "`SaleorContext` estende `HttpRequest` di Django, quindi il contesto GraphQL è una richiesta arricchita."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "49f8d311fbf3a2e9d3c8e415f5b0ade98e97b492",
+       "lines": "14",
+       "path": "saleor/core/tokens.py",
+       "quote": "class BaseTokenGenerator(_base_token_generator_cls):"
+      },
+      {
+       "blob": "49f8d311fbf3a2e9d3c8e415f5b0ade98e97b492",
+       "lines": "22",
+       "path": "saleor/core/tokens.py",
+       "quote": "This overrides Django's default salt"
+      }
+     ],
+     "text": {
+      "en": "`BaseTokenGenerator` extends Django's token generator and replaces the default salt, to create separate scopes.",
+      "it": "`BaseTokenGenerator` estende il generatore di token di Django e sostituisce il salt predefinito, per creare ambiti separati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0060d17cec9adf5cd8b77ddaadc3bf83fd755516",
+       "lines": "17",
+       "path": "saleor/core/jwt.py",
+       "quote": "from .jwt_manager import get_jwt_manager"
+      },
+      {
+       "blob": "53b333dd94841b1ae29824211b946e5508d2f213",
+       "lines": "230",
+       "path": "saleor/core/jwt_manager.py",
+       "quote": "def get_jwt_manager"
+      }
+     ],
+     "text": {
+      "en": "`get_jwt_manager` returns the JWT manager; the `jwt` module imports it from `jwt_manager`.",
+      "it": "`get_jwt_manager` restituisce il gestore dei JWT; il modulo `jwt` lo importa da `jwt_manager`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4a78f3c0bbd59e7c86fa46ebba18ca1595329ac2",
+       "lines": "8",
+       "path": "docs/adr/0008-webhook-identifier-is-an-app-only-pointer.md",
+       "quote": "Webhook.identifier` is unique per app, not globally"
+      },
+      {
+       "blob": "4a78f3c0bbd59e7c86fa46ebba18ca1595329ac2",
+       "lines": "6",
+       "path": "docs/adr/0008-webhook-identifier-is-an-app-only-pointer.md",
+       "quote": "an app referencing its own webhook"
+      }
+     ],
+     "text": {
+      "en": "`Webhook.identifier` is unique per app and not globally, so it is accepted only from the app that owns the webhook.",
+      "it": "`Webhook.identifier` è unico per app e non globalmente, quindi viene accettato solo dall'app che possiede il webhook."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8e7696d365e632eaf1f05d3b95974277f5507c54",
+       "lines": "22",
+       "path": "saleor/graphql/api.py",
+       "quote": "from .account.schema import AccountMutations, AccountQueries"
+      },
+      {
+       "blob": "8e7696d365e632eaf1f05d3b95974277f5507c54",
+       "lines": "38",
+       "path": "saleor/graphql/api.py",
+       "quote": "from .order.schema import OrderMutations, OrderQueries"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders by area, such as orders, accounts and payments, and each area handles its own rules.",
+      "it": "Il codice è diviso in cartelle per area, come ordini, account e pagamenti, e ogni area gestisce le sue regole."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a7117e6abb9321926dca543ccc83940237d5b2b4",
+       "lines": "4",
+       "path": "saleor/celeryconf.py",
+       "quote": "from celery import Celery"
+      },
+      {
+       "blob": "3dccc32b2ef1e08d924946180e15fa32c1bf75f0",
+       "lines": "2",
+       "path": ".env.example",
+       "quote": "CELERY_BROKER_URL=redis://localhost:6379/1"
+      }
+     ],
+     "text": {
+      "en": "Some slow operations run in the background, outside the user's request, through a queue system.",
+      "it": "Alcune operazioni lente vengono svolte in background, fuori dalla richiesta dell'utente, da un sistema di code."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91ae9955be9807b755cd17906b2a39e6d6494ac5",
+       "lines": "137",
+       "path": "saleor/settings.py",
+       "quote": "DATABASE_CONNECTION_DEFAULT_NAME: dj_database_url.config("
+      },
+      {
+       "blob": "91ae9955be9807b755cd17906b2a39e6d6494ac5",
+       "lines": "130",
+       "path": "saleor/settings.py",
+       "quote": "DATABASE_URL_REPLICA_ENV_NAME = \"DATABASE_URL_REPLICA\""
+      }
+     ],
+     "text": {
+      "en": "The data is saved in a database, by default PostgreSQL, and the database address comes from environment variables.",
+      "it": "I dati sono salvati in un database, di default PostgreSQL, e l'indirizzo del database arriva dalle variabili d'ambiente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4569f982bd7b9f7c1b5e04e40e504cb34b785899",
+       "lines": "9",
+       "path": "pyproject.toml",
+       "quote": "requires-python = \">=3.12,<3.13\""
+      }
+     ],
+     "text": {
+      "en": "The program requires Python 3.12, as stated in the project configuration file.",
+      "it": "Il programma richiede Python 3.12, come indicato nel file di configurazione del progetto."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8e7696d365e632eaf1f05d3b95974277f5507c54",
+       "lines": "22",
+       "path": "saleor/graphql/api.py",
+       "quote": "from .account.schema import AccountMutations, AccountQueries"
+      },
+      {
+       "blob": "8e7696d365e632eaf1f05d3b95974277f5507c54",
+       "lines": "38",
+       "path": "saleor/graphql/api.py",
+       "quote": "from .order.schema import OrderMutations, OrderQueries"
+      }
+     ],
+     "text": {
+      "en": "The GraphQL schema merges the queries and mutations of each area, such as `AccountQueries` and `OrderQueries`.",
+      "it": "Lo schema GraphQL unisce le query e le mutation di ogni area, come `AccountQueries` e `OrderQueries`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e7696d365e632eaf1f05d3b95974277f5507c54",
+       "lines": "29",
+       "path": "saleor/graphql/api.py",
+       "quote": "from .core.federation.schema import build_federated_schema"
+      },
+      {
+       "blob": "63fd7ec44de8de1370f177f1d0007f70d8a3b5a2",
+       "lines": "52",
+       "path": "saleor/graphql/core/federation/schema.py",
+       "quote": "def build_federated_schema("
+      }
+     ],
+     "text": {
+      "en": "`build_federated_schema` builds the federated schema that the API module imports.",
+      "it": "`build_federated_schema` costruisce lo schema federato che il modulo API importa."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b0bf33bc05ed55e6b9b2700312833ab0063a573",
+       "lines": "89",
+       "path": "saleor/plugins/manager.py",
+       "quote": "class PluginsManager(PaymentInterface):"
+      }
+     ],
+     "text": {
+      "en": "The plugin manager `PluginsManager` implements `PaymentInterface`, so it exposes payment methods.",
+      "it": "Il gestore dei plugin `PluginsManager` implementa `PaymentInterface`, quindi espone i metodi di pagamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0060d17cec9adf5cd8b77ddaadc3bf83fd755516",
+       "lines": "23",
+       "path": "saleor/core/jwt.py",
+       "quote": "JWT_REFRESH_TOKEN_COOKIE_NAME = \"refreshToken\""
+      }
+     ],
+     "text": {
+      "en": "The refresh token travels in a cookie named `refreshToken`, defined by `JWT_REFRESH_TOKEN_COOKIE_NAME`.",
+      "it": "Il token di rinnovo viaggia in un cookie chiamato `refreshToken`, definito da `JWT_REFRESH_TOKEN_COOKIE_NAME`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "70166439af7e3d3bbf5be3ceb34a8a4ca8527a60",
+       "lines": "81",
+       "path": "README.md",
+       "quote": "APIs are the only way to interact, configure, or extend the backend."
+      }
+     ],
+     "text": {
+      "en": "Saleor is an engine for selling online that does not come with a ready storefront: whoever uses it connects their own website or app.",
+      "it": "Saleor è un motore per vendere online che non include una vetrina pronta: chi lo usa collega il proprio sito o la propria app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "70166439af7e3d3bbf5be3ceb34a8a4ca8527a60",
+       "lines": "113",
+       "path": "README.md",
+       "quote": "Decoupled project [repo]"
+      }
+     ],
+     "text": {
+      "en": "The staff management part is a separate project from the engine.",
+      "it": "La parte di gestione per il personale è un progetto separato dal motore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6f7ae4f39b598cefd3f750ad56267cec19bddc2d",
+       "lines": "5",
+       "path": "docs/adr/0003-manual-assignment-only-no-auto-assign.md",
+       "quote": "explicit staff action"
+      }
+     ],
+     "text": {
+      "en": "Example: a gift card is assigned to a person only when a staff member does it by hand, never automatically.",
+      "it": "Esempio: un buono regalo viene assegnato a una persona solo quando un membro del personale lo fa a mano, mai in automatico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "70166439af7e3d3bbf5be3ceb34a8a4ca8527a60",
+       "lines": "122",
+       "path": "README.md",
+       "quote": "Flexible API architecture allows integration of any payment method."
+      }
+     ],
+     "text": {
+      "en": "The system accepts payments through different providers, because it can connect any payment method.",
+      "it": "Il sistema accetta pagamenti tramite fornitori diversi, perché può collegare qualsiasi metodo di pagamento."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "3.23.50"
+}

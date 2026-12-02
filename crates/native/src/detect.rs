@@ -19,18 +19,29 @@ use crate::manifest::Manifest;
 pub struct Snapshot {
     #[allow(dead_code)]
     packages: Vec<crate::packages::Package>,
+    /// What apt offers for the installed Debian packages the catalog knows (#161), asked once.
+    #[allow(dead_code)]
+    apt: crate::packages::AptView,
 }
 
 impl Snapshot {
     pub fn take() -> Self {
         #[cfg(target_os = "linux")]
         {
-            Self { packages: linux::packages() }
+            let packages = linux::packages();
+            let apt = linux::apt_view(&packages);
+            Self { packages, apt }
         }
         #[cfg(not(target_os = "linux"))]
         {
             Self::default()
         }
+    }
+
+    /// A system as the tests describe it: installed packages and what apt answers (only the Linux tests use it).
+    #[cfg(all(test, target_os = "linux"))]
+    pub(crate) fn from_parts(packages: Vec<crate::packages::Package>, apt: crate::packages::AptView) -> Self {
+        Self { packages, apt }
     }
 }
 
@@ -45,7 +56,7 @@ pub fn detect(app: &CraftApp, manifest: &Manifest, snapshot: &Snapshot) -> Optio
     #[cfg(windows)]
     return windows::detect(app).map(|found| with_recorded_release(found, manifest.releases.get(app.id)));
     #[cfg(target_os = "linux")]
-    return linux::detect(app, snapshot);
+    return linux::detect(app, snapshot, manifest);
     #[cfg(target_os = "freebsd")]
     return freebsd::detect(app);
     #[allow(unreachable_code)]
@@ -61,12 +72,19 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
     #[cfg(target_os = "macos")]
     if matches!(
         rec.kind,
-        artcraft_launcher_core::PackageKind::Dmg | artcraft_launcher_core::PackageKind::MacZip | artcraft_launcher_core::PackageKind::MacPkg
+        artcraft_launcher_core::PackageKind::Dmg
+            | artcraft_launcher_core::PackageKind::MacZip
+            | artcraft_launcher_core::PackageKind::MacPkg
+            | artcraft_launcher_core::PackageKind::MacTarGz
+            | artcraft_launcher_core::PackageKind::MacTarXz
     ) {
         return macos::read_bundle(app, &rec.path);
     }
     Some(Installed {
-        version: version::parse(&rec.version),
+        left_alone: None,
+        // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
+        version: version::parse(&rec.version)
+            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,
@@ -137,7 +155,22 @@ const PUBLISHER: &str = "Learning Machines LLC";
 /// installers have registered.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn is_installer_entry(app: &CraftApp, display_name: &str, publisher: &str) -> bool {
-    publisher == app.msi_publisher.unwrap_or(PUBLISHER) && app.names().any(|n| n == display_name)
+    if let Some(recipe) = artcraft_launcher_core::release::windows_msi_recipe(app.id)
+        && (!recipe.publishers.is_empty() || !recipe.display_names.is_empty() || recipe.display_prefix.is_some())
+    {
+        let publisher_matches =
+            if recipe.publishers.is_empty() { publisher == app.msi_publisher.unwrap_or(PUBLISHER) } else { recipe.publishers.contains(&publisher) };
+        let name_matches = recipe.display_names.contains(&display_name)
+            || recipe.display_prefix.is_some_and(|prefix| display_name.starts_with(prefix))
+            || app.names().any(|n| n == display_name);
+        return publisher_matches && name_matches;
+    }
+    publisher == app.msi_publisher.unwrap_or(PUBLISHER)
+        && if app.uses_tdf_releases() {
+            display_name.strip_prefix("LibreOffice ").and_then(libreoffice_msi_version).is_some()
+        } else {
+            app.names().any(|n| n == display_name)
+        }
 }
 
 /// Where a Windows install of `app` may keep its exe, in the order to try: the entry's
@@ -146,9 +179,16 @@ fn is_installer_entry(app: &CraftApp, display_name: &str, publisher: &str) -> bo
 /// and in each folder `<stem>.exe` for each stem, current first. Doesn't touch the disk.
 #[cfg_attr(not(windows), allow(dead_code))]
 fn exe_candidates(app: &CraftApp, location: Option<&Path>, program_files: &[PathBuf]) -> Vec<PathBuf> {
-    let in_program_files = program_files.iter().flat_map(|root| app.names().map(move |n| root.join(n)));
+    let recipe = artcraft_launcher_core::release::windows_msi_recipe(app.id);
+    let folders = recipe.map_or(&[][..], |recipe| recipe.folders);
+    let in_program_files = program_files.iter().flat_map(|root| folders.iter().copied().chain(app.names()).map(move |n| root.join(n)));
     let dirs = location.map(Path::to_path_buf).into_iter().chain(in_program_files);
-    dirs.flat_map(|d| app.stems().map(move |s| d.join(format!("{s}.exe")))).collect()
+    if app.uses_tdf_releases() {
+        return dirs.map(|dir| dir.join("program").join("soffice.exe")).collect();
+    }
+    let exes = recipe.map_or(&[][..], |recipe| recipe.exes);
+    dirs.flat_map(|d| exes.iter().map(|exe| d.join(exe)).collect::<Vec<_>>().into_iter().chain(app.stems().map(move |s| d.join(format!("{s}.exe")))))
+        .collect()
 }
 
 /// The folder under `ArtCraft` that the MSI installs to when it is not the display name: the launcher
@@ -234,27 +274,98 @@ pub mod macos {
         if !app.bundle_ids().any(|b| b == id) {
             return None;
         }
+        // OpenWork's public, Cloud, and Enterprise builds share the bundle identifier.
+        let openwork = artcraft_launcher_core::curated::OPENWORK_DESKTOP;
+        if (app.id, app.repo) == (openwork.id, openwork.repo) && dict.get("CFBundleExecutable").and_then(plist::Value::as_string) != Some("OpenWork")
+        {
+            return None;
+        }
+        let curated = (app.id, app.repo);
+        let dbeaver = artcraft_launcher_core::curated::DBEAVER_CE;
+        let prusa = artcraft_launcher_core::curated::PRUSA_SLICER;
+        let onlyoffice = artcraft_launcher_core::curated::ONLYOFFICE;
+        if (curated == (dbeaver.id, dbeaver.repo) && id != "org.jkiss.dbeaver.core.product")
+            || (curated == (prusa.id, prusa.repo) && id != artcraft_launcher_core::curated::PRUSA_SLICER_MAC_BUNDLE)
+            || (curated == (onlyoffice.id, onlyoffice.repo) && id != artcraft_launcher_core::curated::ONLYOFFICE_MAC_BUNDLE)
+        {
+            return None;
+        }
         // `<App>Version` carries the full version including a pre-release suffix;
-        // CFBundleShortVersionString only has the numbers.
+        // CFBundleShortVersionString only has the numbers. An empty value leaves CFBundleVersion authoritative.
         let full_keys: Vec<String> = app.mac_bundle_names().map(|n| format!("{n}Version")).collect();
-        let text = full_keys
-            .iter()
-            .map(String::as_str)
-            .chain(["CFBundleShortVersionString", "CFBundleVersion"])
-            .find_map(|k| dict.get(k).and_then(plist::Value::as_string));
+        let text = if app.uses_kdenlive_releases() {
+            dict.get("CFBundleVersion").and_then(plist::Value::as_string)
+        } else {
+            full_keys
+                .iter()
+                .map(String::as_str)
+                .chain(["CFBundleShortVersionString", "CFBundleVersion"])
+                .find_map(|k| dict.get(k)?.as_string().filter(|value| !value.trim().is_empty()))
+        };
+        let karing = artcraft_launcher_core::curated::KARING;
+        let version = if curated == (karing.id, karing.repo) {
+            dict.get("CFBundleShortVersionString").and_then(plist::Value::as_string).and_then(|core| {
+                let build = dict.get("CFBundleVersion")?.as_string()?;
+                version::parse_karing(&format!("{core}.{build}"))
+            })
+        } else {
+            text.and_then(|text| bundle_version(app, text))
+        };
+        let logseq_db = artcraft_launcher_core::curated::LOGSEQ_DB;
+        // The legacy file edition and the database edition share an identifier and bundle name.
+        if curated == (logseq_db.id, logseq_db.repo) && !version.as_ref().is_some_and(|version| version.major >= 2) {
+            return None;
+        }
         Some(Installed {
-            version: text.and_then(|text| bundle_version(app, text)),
+            version,
             source: InstallSource::MacApp,
             location: path.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })
     }
 
     fn bundle_version(app: &CraftApp, text: &str) -> Option<version::Version> {
-        use artcraft_launcher_core::curated::DOSBOX_STAGING;
+        use artcraft_launcher_core::curated::{DBEAVER_CE, DOSBOX_STAGING, FLOORP, GNUCASH, PRUSA_SLICER, SYNCTHING_MACOS};
+
+        if app.uses_kdenlive_releases() {
+            return artcraft_launcher_core::release::kdenlive_mac_version(text);
+        }
+        if (app.id, app.repo) == (DBEAVER_CE.id, DBEAVER_CE.repo) {
+            return version::parse_dbeaver(text);
+        }
+        if (app.id, app.repo) == (SYNCTHING_MACOS.id, SYNCTHING_MACOS.repo) {
+            return artcraft_launcher_core::release::syncthing_macos_version(text);
+        }
+        if (app.id, app.repo) == (PRUSA_SLICER.id, PRUSA_SLICER.repo) {
+            let label = text.strip_prefix("PrusaSlicer ").unwrap_or(text).strip_prefix("PrusaSlicer-")?;
+            return artcraft_launcher_core::release::prusa_slicer_version(label);
+        }
+        // Floorp's short version includes the Firefox engine version after an '@': three numbers
+        // (`160.0.1`) or, for a first engine release, two (`161.0`).
+        if (app.id, app.repo) == (FLOORP.id, FLOORP.repo)
+            && let Some((label, engine)) = text.split_once('@')
+            && let Ok(floorp_version) = version::Version::parse(label)
+            && floorp_version.pre.is_empty()
+            && floorp_version.build.is_empty()
+            && (2..=3).contains(&engine.split('.').count())
+            && engine.split('.').all(|part| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit()))
+        {
+            return Some(floorp_version);
+        }
+        // GnuCash appends a numeric macOS package revision to its two-component release tag.
+        if (app.id, app.repo) == (GNUCASH.id, GNUCASH.repo)
+            && let Some((tag, revision)) = text.rsplit_once('-')
+            && !revision.is_empty()
+            && revision.bytes().all(|byte| byte.is_ascii_digit())
+            && let Some(parsed) = version::parse(tag)
+            && tag == format!("{}.{}", parsed.major, parsed.minor)
+        {
+            return Some(parsed);
+        }
 
         // Stable DOSBox Staging bundles append the five-character git commit (e.g. 0.83.1-8888e).
         if (app.id, app.repo) == (DOSBOX_STAGING.id, DOSBOX_STAGING.repo)
@@ -266,6 +377,10 @@ pub mod macos {
             && parsed.build.is_empty()
         {
             return Some(parsed);
+        }
+        let zen = artcraft_launcher_core::curated::ZEN;
+        if (app.id, app.repo) == (zen.id, zen.repo) {
+            return artcraft_launcher_core::release::zen_release_version(text).or_else(|| version::parse(text));
         }
         if !app.uses_tdf_releases() {
             return version::parse(text);
@@ -280,6 +395,89 @@ pub mod macos {
             return None;
         }
         artcraft_launcher_core::release::libreoffice_stable_version(stable)
+    }
+
+    #[test]
+    fn reviewed_bundle_versions_match_their_publisher_tags() {
+        use artcraft_launcher_core::curated::{DBEAVER_CE, FLOORP, GNUCASH, HANDY, PRUSA_SLICER};
+
+        for (app, text, label) in [
+            (DBEAVER_CE, "26.2.5", "26.2.5"),
+            (DBEAVER_CE, "26.2.5.2", "26.2.5.2"),
+            (FLOORP, "12.21.1@159.0.1", "12.21.1"),
+            (FLOORP, "12.21.2@160.0.1", "12.21.2"),
+            (FLOORP, "12.21.3@161.0", "12.21.3"),
+            (GNUCASH, "5.16-3", "5.16.0"),
+            (GNUCASH, "5.17-1", "5.17.0"),
+            (PRUSA_SLICER, "PrusaSlicer PrusaSlicer-2.9.7", "2.9.7"),
+            (PRUSA_SLICER, "PrusaSlicer-2.9.6", "2.9.6"),
+        ] {
+            assert_eq!(bundle_version(&app, text).as_ref().map(version::label).as_deref(), Some(label));
+        }
+        assert!(bundle_version(&DBEAVER_CE, "26.2.5.2.1").is_none());
+        assert!(bundle_version(&FLOORP, "12.21.2@invalid").is_none());
+        for engine in ["161", "161.0b1", "161..0", "161.0.1.2"] {
+            assert!(bundle_version(&FLOORP, &format!("12.21.3@{engine}")).is_none());
+        }
+        assert!(bundle_version(&HANDY, "12.21.2@160.0.1").is_none());
+        assert!(bundle_version(&PRUSA_SLICER, "PrusaSlicer-2.9.7-rc.1").is_none());
+        assert_eq!(bundle_version(&GNUCASH, "5.17-rc.1").as_ref().map(version::label).as_deref(), Some("5.17.0-rc.1"));
+    }
+
+    #[test]
+    fn logseq_db_detection_leaves_file_edition_bundles_alone() {
+        use artcraft_launcher_core::curated::LOGSEQ_DB;
+
+        let root = tempfile::tempdir().unwrap();
+        let bundle = root.path().join("Logseq.app");
+        let contents = bundle.join("Contents");
+        std::fs::create_dir_all(&contents).unwrap();
+        for (label, expected) in [("0.10.15", false), ("1.0.0", false), ("", false), ("invalid", false), ("2.0.2", true)] {
+            let dict = plist::Dictionary::from_iter([
+                ("CFBundleIdentifier", plist::Value::String("com.logseq.logseq".into())),
+                ("CFBundleShortVersionString", plist::Value::String(label.into())),
+            ]);
+            plist::Value::Dictionary(dict).to_file_xml(contents.join("Info.plist")).unwrap();
+            assert_eq!(read_bundle(&LOGSEQ_DB, &bundle).is_some(), expected, "{label}");
+        }
+    }
+
+    #[test]
+    fn empty_short_bundle_version_falls_back_to_bundle_version() {
+        use artcraft_launcher_core::curated::FREECAD;
+
+        let root = tempfile::tempdir().unwrap();
+        let bundle = root.path().join("FreeCAD.app");
+        let contents = bundle.join("Contents");
+        std::fs::create_dir_all(&contents).unwrap();
+        let mut info = plist::Dictionary::new();
+        info.insert("CFBundleIdentifier".into(), FREECAD.bundle.unwrap().into());
+        info.insert("CFBundleVersion".into(), "1.1.3".into());
+
+        for (short, expected) in [("", Some("1.1.3")), ("1.1.4", Some("1.1.4")), ("invalid", None)] {
+            info.insert("CFBundleShortVersionString".into(), short.into());
+            plist::Value::Dictionary(info.clone()).to_file_xml(contents.join("Info.plist")).unwrap();
+            assert_eq!(read_bundle(&FREECAD, &bundle).unwrap().version, expected.and_then(version::parse));
+        }
+    }
+
+    #[test]
+    fn renamed_openwork_cloud_or_enterprise_is_not_detected_as_public() {
+        use artcraft_launcher_core::curated::OPENWORK_DESKTOP;
+
+        let root = tempfile::tempdir().unwrap();
+        let bundle = root.path().join("OpenWork.app");
+        let contents = bundle.join("Contents");
+        std::fs::create_dir_all(&contents).unwrap();
+        let mut info = plist::Dictionary::new();
+        info.insert("CFBundleIdentifier".into(), OPENWORK_DESKTOP.bundle.unwrap().into());
+        info.insert("CFBundleShortVersionString".into(), "0.18.73".into());
+
+        for (name, expected) in [("OpenWork", true), ("OpenWork Cloud", false), ("OpenWork Enterprise", false)] {
+            info.insert("CFBundleExecutable".into(), name.into());
+            plist::Value::Dictionary(info.clone()).to_file_xml(contents.join("Info.plist")).unwrap();
+            assert_eq!(read_bundle(&OPENWORK_DESKTOP, &bundle).is_some(), expected, "{name}");
+        }
     }
 
     #[test]
@@ -318,6 +516,44 @@ fn newest_first(a: Option<&version::Version>, b: Option<&version::Version>) -> s
     }
 }
 
+#[cfg(any(windows, test))]
+fn msi_display_version(app: &CraftApp, text: &str) -> Option<version::Version> {
+    if app.uses_tdf_releases() {
+        return libreoffice_msi_version(text);
+    }
+    // Some official MSIs register the release X.Y.Z with a fourth number (`5.14.3.0`, `1.19.7.6591`).
+    if artcraft_launcher_core::release::windows_msi_recipe(app.id).is_some_and(|recipe| recipe.four_part_version)
+        && let Some((core, build)) = text.trim().rsplit_once('.')
+        && !build.is_empty()
+        && build.bytes().all(|b| b.is_ascii_digit())
+        && core.split('.').count() == 3
+        && let Ok(parsed) = version::Version::parse(core)
+    {
+        return Some(parsed);
+    }
+    // The official draw.io MSI registers X.Y.Z.0 for the upstream release X.Y.Z.
+    if app.id == "drawio"
+        && let Some(core) = text.trim().strip_suffix(".0")
+        && let Ok(parsed) = version::Version::parse(core)
+        && parsed.pre.is_empty()
+        && parsed.build.is_empty()
+    {
+        return Some(parsed);
+    }
+    version::parse(text)
+}
+
+#[cfg_attr(not(any(windows, test)), allow(dead_code))]
+fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
+    // The MSI registers all four numeric components. The release channel names the first three.
+    let (stable, build) = raw.rsplit_once('.')?;
+    let parsed_build = build.parse::<u32>().ok()?;
+    if parsed_build.to_string() != build {
+        return None;
+    }
+    artcraft_launcher_core::release::libreoffice_stable_version(stable)
+}
+
 #[cfg(windows)]
 pub mod windows {
     use std::path::PathBuf;
@@ -325,7 +561,9 @@ pub mod windows {
     use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, KEY_WOW64_64KEY};
     use winreg::{HKEY, RegKey};
 
-    use super::{CraftApp, InstallSource, Installed, exe_candidates, install_dir_keys, is_installer_entry, suite_folders, version};
+    use super::{
+        CraftApp, InstallSource, Installed, exe_candidates, install_dir_keys, is_installer_entry, msi_display_version, suite_folders, version,
+    };
 
     const UNINSTALL: &str = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
 
@@ -408,7 +646,11 @@ pub mod windows {
                 if !is_installer_entry(app, &name, &publisher) || out.iter().any(|m: &MsiInstall| m.product_code == code) {
                     continue;
                 }
-                let version = key.get_value::<String, _>("DisplayVersion").ok().and_then(|v| version::parse(&v));
+                let display_version: String = key.get_value("DisplayVersion").unwrap_or_default();
+                if app.uses_tdf_releases() && name.strip_prefix("LibreOffice ") != Some(display_version.as_str()) {
+                    continue;
+                }
+                let version = msi_display_version(app, &display_version);
                 let location: String = key.get_value("InstallLocation").unwrap_or_default();
                 let exe =
                     exe_path(app, (!location.is_empty()).then(|| PathBuf::from(location)).or_else(|| install_dir(app, hive, flags)), hive, flags);
@@ -536,6 +778,7 @@ pub mod windows {
             location,
             package: Some(m.product_code),
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })
@@ -547,7 +790,7 @@ pub mod linux {
     use std::path::{Path, PathBuf};
     use std::time::Duration;
 
-    use super::{CraftApp, InstallSource, Installed, Snapshot, appimage_version, parse_cli_version, version};
+    use super::{CraftApp, InstallSource, Installed, Manifest, Snapshot, appimage_version, parse_cli_version, version};
     use crate::packages::{self, Package};
     use crate::process::capture;
 
@@ -635,7 +878,11 @@ pub mod linux {
     }
 
     /// Where a package put the app's binary: on `PATH`, else `/usr/bin/<id>`.
-    fn binary_on_path(id: &str) -> String {
+    pub(crate) fn binary_on_path(id: &str) -> String {
+        // A package that keeps its program outside `PATH` (`/usr/sbin/rescuezilla`) names the full path.
+        if Path::new(id).is_absolute() {
+            return id.to_string();
+        }
         crate::process::which(id).unwrap_or_else(|| PathBuf::from("/usr/bin").join(id)).display().to_string()
     }
 
@@ -680,6 +927,46 @@ pub mod linux {
         out
     }
 
+    /// What apt offers for the installed Debian packages in `packages` (and the canary package),
+    /// from one `apt-cache madison` call. Nothing is asked when no such package is installed.
+    pub fn apt_view(packages: &[Package]) -> packages::AptView {
+        let names: Vec<String> = packages.iter().filter(|p| p.manager == InstallSource::Deb).map(|p| p.name.clone()).collect();
+        if names.is_empty() {
+            return packages::AptView::default();
+        }
+        packages::AptView::from_output(&names, ask_madison(&names).as_deref())
+    }
+
+    pub(crate) fn ask_madison(names: &[String]) -> Option<String> {
+        let mut args = vec!["madison", packages::APT_CANARY];
+        args.extend(names.iter().map(String::as_str));
+        capture("apt-cache", &args, Duration::from_secs(10))
+    }
+
+    /// The version dpkg reports for the installed package `name`, exactly as it prints it (epoch and
+    /// revision included); `None` when the package isn't installed.
+    pub(crate) fn installed_deb_version(name: &str) -> Option<String> {
+        let out = capture("dpkg-query", &["-W", "-f", "${db:Status-Status}|${Version}\n", name], Duration::from_secs(5))?;
+        let (status, version) = out.lines().next()?.split_once('|')?;
+        (status == "installed" && !version.is_empty()).then(|| version.to_string())
+    }
+
+    /// Why the launcher leaves the installed Debian package `package` alone, if it does. A name the
+    /// snapshot didn't ask about (the owner of an app's binary) is asked about now.
+    fn left_alone(package: &Package, snapshot: &Snapshot, manifest: &Manifest, app: &CraftApp) -> Option<artcraft_launcher_core::LeftAlone> {
+        if package.manager != InstallSource::Deb {
+            return None;
+        }
+        let owned =
+            manifest.system_packages.get(app.id).map(|copy| packages::OwnedCopy { package: copy.package.as_str(), version: copy.version.as_str() });
+        if snapshot.apt.has_asked(&package.name) {
+            return packages::decide_origin(&package.name, &package.version, &snapshot.apt, owned);
+        }
+        let asked = vec![package.name.clone()];
+        let view = packages::AptView::from_output(&asked, ask_madison(&asked).as_deref());
+        packages::decide_origin(&package.name, &package.version, &view, owned)
+    }
+
     /// AppImages of `app` in any of the usual folders, newest first.
     pub fn appimages(app: &CraftApp) -> Vec<(PathBuf, Option<version::Version>)> {
         appimages_in(app, &appimage_dirs())
@@ -688,7 +975,7 @@ pub mod linux {
     /// How the app is installed, in this order: an AppImage the launcher put down, a package
     /// (deb, rpm, pacman or Flatpak), a package the launcher knows no name for but which owns the
     /// app's binary ([`owned_install`]), else a binary found on disk.
-    pub fn detect(app: &CraftApp, snapshot: &Snapshot) -> Option<Installed> {
+    pub fn detect(app: &CraftApp, snapshot: &Snapshot, manifest: &Manifest) -> Option<Installed> {
         if let Some((path, version)) = appimages(app).into_iter().next() {
             return Some(appimage_install(app, path, version, |bin, app| {
                 let (program, args) = appimage_probe_command(bin, crate::process::in_sandbox())?;
@@ -700,17 +987,24 @@ pub mod linux {
         let order = [InstallSource::Deb, InstallSource::Rpm, InstallSource::Pacman, InstallSource::Flatpak];
         if let Some(p) = packages::find(app, &snapshot.packages, &order) {
             // A Flatpak runs under the id it was found under, which may be an older one.
-            let location = if p.manager == InstallSource::Flatpak { p.name.clone() } else { binary_on_path(app.id) };
-            let externally_managed = p.manager == InstallSource::Flatpak
-                && p.origin.as_deref().is_none_or(|origin| {
-                    if packages::is_flatpark_origin(origin) {
-                        return true;
-                    }
-                    let scope = packages::flatpak_scope(p.installation.as_deref());
-                    crate::process::capture_flatpak(&["remotes", &scope, "--show-disabled", "--columns=name,url"], Duration::from_secs(10))
-                        .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
-                });
+            let location = if p.manager == InstallSource::Flatpak {
+                p.name.clone()
+            } else {
+                binary_on_path(artcraft_launcher_core::linux_lot::executable(app.id))
+            };
+            let left_alone = left_alone(p, snapshot, manifest, app);
+            let externally_managed = left_alone.is_some()
+                || p.manager == InstallSource::Flatpak
+                    && p.origin.as_deref().is_none_or(|origin| {
+                        if packages::is_flatpark_origin(origin) {
+                            return true;
+                        }
+                        let scope = packages::flatpak_scope(p.installation.as_deref());
+                        crate::process::capture_flatpak(&["remotes", &scope, "--show-disabled", "--columns=name,url"], Duration::from_secs(10))
+                            .is_none_or(|remotes| packages::remote_manages_flatpak(origin, &remotes))
+                    });
             return Some(Installed {
+                left_alone,
                 version: packages::version_of(p),
                 source: p.manager,
                 location,
@@ -722,7 +1016,7 @@ pub mod linux {
         }
         // Before any binary is run to learn a version, the package database is asked whether a
         // package owns it (see [`owned_install`]).
-        if let Some(installed) = owned_install(app) {
+        if let Some(installed) = owned_install(app, snapshot, manifest) {
             return Some(installed);
         }
         detect_system_install(app)
@@ -740,6 +1034,7 @@ pub mod linux {
     ) -> Installed {
         let version = version.or_else(|| probe(&path, app));
         Installed {
+            left_alone: None,
             version,
             source: InstallSource::AppImage,
             location: path.display().to_string(),
@@ -762,16 +1057,19 @@ pub mod linux {
     /// that happens the binary is never run to learn a version — `--version` starts apps that
     /// don't support the flag (#1298) — so the package database is asked which package owns the
     /// file, and the install is reported under that manager with the package's own version.
-    fn owned_install(app: &CraftApp) -> Option<Installed> {
+    fn owned_install(app: &CraftApp, snapshot: &Snapshot, manifest: &Manifest) -> Option<Installed> {
         let bin = find_binary(app.id)?;
         let owned =
             [owned_by_dpkg(&bin), owned_by_rpm(&bin), has_pacman_db().then(|| owned_by_pacman(&bin)).flatten()].into_iter().flatten().next()?;
+        // The owner of the binary has any name: it is asked about like a package found by name (#161).
+        let left_alone = left_alone(&owned, snapshot, manifest, app);
         Some(Installed {
+            left_alone: left_alone.clone(),
             version: packages::version_of(&owned),
             source: owned.manager,
             location: bin.display().to_string(),
             package: Some(owned.name),
-            externally_managed: false,
+            externally_managed: left_alone.is_some(),
             origin: None,
             installation: None,
         })
@@ -782,7 +1080,7 @@ pub mod linux {
         let bin = bin.to_str()?;
         let t = Duration::from_secs(5);
         let name = packages::parse_dpkg_search(&capture("dpkg-query", &["-S", bin], t)?, bin)?;
-        let version = capture("dpkg-query", &["-W", "-f", "${Version}\n", &name], t).filter(|v| !v.trim().is_empty())?;
+        let version = packages::first_version(&capture("dpkg-query", &["-W", "-f", "${Version}\n", &name], t)?)?;
         Some(Package { manager: InstallSource::Deb, name, version, user: false, origin: None, installation: None })
     }
 
@@ -807,6 +1105,7 @@ pub mod linux {
     fn detect_system_install(app: &CraftApp) -> Option<Installed> {
         let bin = find_binary(app.id)?;
         Some(Installed {
+            left_alone: None,
             version: binary_version(&bin, app),
             source: InstallSource::Binary,
             location: bin.display().to_string(),
@@ -850,6 +1149,7 @@ pub mod freebsd {
             location: bin.display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         })
@@ -876,6 +1176,85 @@ mod linux_tests {
         let latest = version::parse("0.9.0").unwrap();
         assert_eq!(installed.version.as_ref().unwrap().to_string(), "0.7.0");
         assert_eq!(status(Some(&installed), Latest::Found { version: Some(&latest), has_asset: true }), AppStatus::UpdateAvailable);
+    }
+
+    fn debian_package(name: &str, version: &str) -> crate::packages::Package {
+        crate::packages::Package {
+            manager: InstallSource::Deb,
+            name: name.into(),
+            version: version.into(),
+            user: false,
+            origin: None,
+            installation: None,
+        }
+    }
+
+    /// `apt-cache madison dpkg flameshot` on Ubuntu 24.04.
+    const UBUNTU_MADISON: &str = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        flameshot | 12.1.0-2build2 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n";
+
+    fn ubuntu_with_input_remapper(madison: Option<&str>) -> Snapshot {
+        Snapshot::from_parts(
+            vec![debian_package("flameshot", "12.1.0-2build2")],
+            crate::packages::AptView::from_output(&["flameshot".to_string()], madison),
+        )
+    }
+
+    /// #161: Ubuntu 24.04 has `flameshot` 12.1.0-2build2. The launcher mustn't offer to replace it with the
+    /// release's 13.0.0 (`apt-get install --allow-downgrades` would), nor to remove it, and says why.
+    #[test]
+    fn the_distributions_package_with_the_apps_name_gets_no_update_and_a_reason() {
+        use artcraft_launcher_core::LeftAlone;
+        use artcraft_launcher_core::status::{AppStatus, Latest, status};
+        let app = CraftApp::by_id("flameshot").expect("flameshot is in the catalog");
+        let found = detect(app, &Manifest::default(), &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).expect("installed");
+        assert_eq!((found.source, found.version.as_ref().map(ToString::to_string).as_deref()), (InstallSource::Deb, Some("12.1.0")));
+        assert!(matches!(found.left_alone, Some(LeftAlone::FromSources { .. })), "{found:?}");
+        let newer = version::parse("13.0.0").unwrap();
+        assert_eq!(status(Some(&found), Latest::Found { version: Some(&newer), has_asset: true }), AppStatus::Installed);
+        for uninstall in [false, true] {
+            assert!(crate::install::managed_elsewhere(app, &found, uninstall).is_some_and(|why| why.contains("software sources")), "{uninstall}");
+        }
+        // The plan offers no package for it, so no update or install can start.
+        let deb = [artcraft_launcher_core::PackageKind::Deb];
+        assert!(crate::install::choose_kinds_with(app, Some(&found), None, &deb, &deb, false).is_empty());
+    }
+
+    /// The same system, after the launcher installed that package itself: its record wins over apt, so the copy
+    /// it manages is still its own and updates; a record of another version doesn't.
+    #[test]
+    fn a_copy_the_launcher_installed_stays_its_own_even_when_an_archive_offers_the_version() {
+        use artcraft_launcher_core::status::{AppStatus, Latest, status};
+        let app = CraftApp::by_id("flameshot").unwrap();
+        let mut manifest = Manifest::default();
+        manifest
+            .system_packages
+            .insert(app.id.into(), crate::manifest::OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() });
+        let found = detect(app, &manifest, &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).unwrap();
+        assert_eq!(found.left_alone, None);
+        assert!(!found.externally_managed);
+        let newer = version::parse("13.0.0").unwrap();
+        assert_eq!(status(Some(&found), Latest::Found { version: Some(&newer), has_asset: true }), AppStatus::UpdateAvailable);
+        manifest.system_packages.get_mut(app.id).unwrap().version = "12.0.0".into();
+        assert!(detect(app, &manifest, &ubuntu_with_input_remapper(Some(UBUNTU_MADISON))).unwrap().left_alone.is_some());
+    }
+
+    /// No lists, no answer: the launcher doesn't call the package its own on a guess, and says it can't tell.
+    #[test]
+    fn without_apt_lists_a_package_is_left_alone_as_unknown_not_taken() {
+        use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+        let app = CraftApp::by_id("flameshot").unwrap();
+        for (answer, why) in [(Some(""), UnknownOrigin::NoIndex), (None, UnknownOrigin::NoAnswer)] {
+            let found = detect(app, &Manifest::default(), &ubuntu_with_input_remapper(answer)).unwrap();
+            assert_eq!(found.left_alone, Some(LeftAlone::UnknownOrigin(why)));
+            assert!(found.externally_managed);
+        }
+    }
+
+    #[test]
+    fn a_program_named_with_its_full_path_is_not_looked_up_on_path() {
+        assert_eq!(linux::binary_on_path("/usr/sbin/rescuezilla"), "/usr/sbin/rescuezilla");
+        assert!(linux::binary_on_path("surely-not-a-program-here").ends_with("/usr/bin/surely-not-a-program-here"));
     }
 
     #[test]
@@ -973,12 +1352,48 @@ mod tests {
 
     use super::*;
 
+    /// Karing's records keep four version numbers; reading them back is what lets an update to
+    /// the next revision be recognised as an update.
+    #[test]
+    fn a_launcher_record_with_karing_four_numbers_reads_back_as_that_version() {
+        let dir = std::env::temp_dir().join(format!("karing-record-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("karing.AppImage");
+        std::fs::write(&file, b"x").unwrap();
+        let record = |version: &str| crate::manifest::Record {
+            version: version.into(),
+            kind: artcraft_launcher_core::PackageKind::AppImage,
+            path: file.clone(),
+            installed_at: 0,
+            files: Vec::new(),
+            needs_root: false,
+        };
+        let karing = artcraft_launcher_core::curated::KARING;
+        let read = |version: &str| {
+            let mut manifest = Manifest::default();
+            manifest.apps.insert(karing.id.into(), record(version));
+            from_manifest(&karing, &manifest).and_then(|found| found.version)
+        };
+        let two = read("1.2.26.2933").unwrap();
+        let three = read("1.2.26.2934").unwrap();
+        assert_eq!(artcraft_launcher_core::version::label(&two), "1.2.26.2933");
+        assert!(artcraft_launcher_core::version::is_newer(&three, &two));
+        // Only Karing's records are read this way.
+        let mut other = Manifest::default();
+        other.apps.insert("dbeaver-ce".into(), record("26.2.5.2"));
+        let dbeaver = artcraft_launcher_core::curated::DBEAVER_CE;
+        assert!(from_manifest(&dbeaver, &other).and_then(|found| found.version).is_none());
+        assert!(read("not a version").is_none());
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     /// A release candidate the launcher installed through Windows Installer, which registered it
     /// as `0.24.0`, reads as the candidate again; any other copy keeps what Windows reports.
     #[test]
     fn an_installer_copy_of_a_pre_release_reads_as_the_release_the_launcher_installed() {
         const CODE: &str = "{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}";
         let msi = |v: &str, code: &str| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),
@@ -1007,6 +1422,7 @@ mod tests {
     fn a_recorded_release_describes_only_the_copy_it_matches() {
         const CODE: &str = "{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}";
         let msi = |v: &str| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::Msi,
             location: String::new(),
@@ -1043,6 +1459,66 @@ mod tests {
         let mut versions = vec![None, old.clone(), new.clone(), None];
         versions.sort_by(|a, b| newest_first(a.as_ref(), b.as_ref()));
         assert_eq!(versions, vec![new, old, None, None]);
+    }
+
+    #[test]
+    fn drawio_msi_display_version_matches_upstream_release() {
+        use artcraft_launcher_core::curated::DRAWIO;
+
+        assert_eq!(msi_display_version(&DRAWIO, "31.5.2.0"), version::parse("31.5.2"));
+        assert_eq!(msi_display_version(&DRAWIO, "32.7.4.0"), version::parse("32.7.4"));
+        assert_eq!(msi_display_version(&DRAWIO, "32.7.4"), version::parse("32.7.4"));
+        for unsupported in ["32.7.4.1", "32.7.4.0.0", "32.7.4-rc.0.0", "32.7.4.0+build"] {
+            // Legitimate semver suffixes still use the shared parser unchanged.
+            assert_eq!(msi_display_version(&DRAWIO, unsupported), version::parse(unsupported));
+        }
+        assert_eq!(msi_display_version(SUITE.iter().find(|app| app.id == "photocraft").unwrap(), "32.7.4.0"), None);
+    }
+
+    #[test]
+    fn libreoffice_requires_the_four_component_msi_identity_and_nested_executable() {
+        use artcraft_launcher_core::curated::LIBREOFFICE;
+
+        let publisher = "The Document Foundation";
+        assert!(is_installer_entry(&LIBREOFFICE, "LibreOffice 26.8.2.2", publisher));
+        assert!(is_installer_entry(&LIBREOFFICE, "LibreOffice 26.8.3.1", publisher));
+        assert!(!is_installer_entry(&LIBREOFFICE, "LibreOffice 26.8.3.1", "Other"));
+        for fake in ["26.8.3", "26.8.3.01", "26.8.3.1-dev", "26.8.3.1 Help Pack"] {
+            assert!(!is_installer_entry(&LIBREOFFICE, &format!("LibreOffice {fake}"), publisher));
+            assert_eq!(msi_display_version(&LIBREOFFICE, fake), None);
+        }
+        assert_eq!(msi_display_version(&LIBREOFFICE, "26.8.2.2"), version::parse("26.8.2"));
+        assert_eq!(msi_display_version(&LIBREOFFICE, "26.8.3.1"), version::parse("26.8.3"));
+        let program_files = PathBuf::from("Program Files");
+        let root = Path::new("Custom Office");
+        assert_eq!(
+            exe_candidates(&LIBREOFFICE, Some(root), std::slice::from_ref(&program_files)),
+            [root.join("program").join("soffice.exe"), program_files.join("LibreOffice").join("program").join("soffice.exe")],
+        );
+    }
+
+    #[test]
+    fn reviewed_third_party_msis_match_their_registered_identity() {
+        use artcraft_launcher_core::curated::{CRYPTOMATOR, DESKREEN, MEETILY, VSCODIUM, ZULIP};
+
+        assert_eq!(msi_display_version(&ZULIP, "5.14.3.0"), version::parse("5.14.3"));
+        assert_eq!(msi_display_version(&CRYPTOMATOR, "1.19.7.6591"), version::parse("1.19.7"));
+        for unsupported in ["5.14.3.0.1", "5.14.3.x", "5.14.3."] {
+            assert_eq!(msi_display_version(&ZULIP, unsupported), None);
+        }
+        assert_eq!(msi_display_version(SUITE.iter().find(|app| app.id == "photocraft").unwrap(), "1.19.7.6591"), None);
+
+        assert!(is_installer_entry(&MEETILY, "meetily", "Meetily"));
+        assert!(is_installer_entry(&MEETILY, "meetily", "meetily"));
+        assert!(!is_installer_entry(&MEETILY, "meetily", "Other"));
+        assert!(is_installer_entry(&VSCODIUM, "VSCodium 1.143.17232 (x64)", "VSCodium"));
+        assert!(!is_installer_entry(&VSCODIUM, "VSCodium 1.143.17232 (x64)", "Other"));
+        assert!(!is_installer_entry(&VSCODIUM, "Codium 1.143.17232", "VSCodium"));
+        assert!(!is_installer_entry(&ZULIP, "Zulip", "Learning Machines LLC"));
+
+        let program_files = PathBuf::from("Program Files");
+        let candidates = exe_candidates(&DESKREEN, None, std::slice::from_ref(&program_files));
+        assert_eq!(candidates.first(), Some(&program_files.join("deskreen-ce").join("Deskreen CE.exe")));
     }
 
     /// A file without VERSIONINFO, or one that isn't there, has no version.

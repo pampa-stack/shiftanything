@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.51.1
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\solidcraft-v0.51.1.json
+OFFICIAL https://github.com/tangency-labs/solidcraft/releases/download/v0.51.1/solidcraft-0.51.1-windows-x64.msi bytes=181358592 sha256=448645a9032c2f63be557f9cee1fb46b6679c88546baca5083437dbe61f8123f
+AFTER version=0.51.1 source=Msi location=C:\Program Files\SolidCraft\solidcraft.exe package={60CC59DC-D9A3-4D48-AEBA-5FCB8DAB42C1}
+VERIFIED solidcraft-0.51.1-windows-x64.msi v0.51.1 bytes=181358592 sha256=448645a9032c2f63be557f9cee1fb46b6679c88546baca5083437dbe61f8123f
+PASS install 6.8s: SolidCraft installed: 0.51.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\solidcraft.txt
+### launch old
+BEFORE version=0.51.1 source=Msi location=C:\Program Files\SolidCraft\solidcraft.exe package={60CC59DC-D9A3-4D48-AEBA-5FCB8DAB42C1}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+solidcraft 8476 SolidCraft      0.51.1     
+
+
+
+KILLED 1
+### update v0.51.2
+BEFORE version=0.51.1 source=Msi location=C:\Program Files\SolidCraft\solidcraft.exe package={60CC59DC-D9A3-4D48-AEBA-5FCB8DAB42C1}
+RELEASE_JSON C:/sq/w50/releases\solidcraft-v0.51.2.json
+OFFICIAL https://github.com/tangency-labs/solidcraft/releases/download/v0.51.2/solidcraft-0.51.2-windows-x64.msi bytes=182046720 sha256=ca18a50274e62f14ef0f2567d22492aea499befd66014f22bdcf3f417b8a6874
+AFTER version=0.51.2 source=Msi location=C:\Program Files\SolidCraft\solidcraft.exe package={99F24FB0-C961-4C45-84F1-F5BFBC3E140C}
+VERIFIED solidcraft-0.51.2-windows-x64.msi v0.51.2 bytes=182046720 sha256=ca18a50274e62f14ef0f2567d22492aea499befd66014f22bdcf3f417b8a6874
+PASS update 12.0s: SolidCraft updated to 0.51.2
+EXIT=0
+### launch new
+BEFORE version=0.51.2 source=Msi location=C:\Program Files\SolidCraft\solidcraft.exe package={99F24FB0-C961-4C45-84F1-F5BFBC3E140C}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+solidcraft 1284 SolidCraft      0.51.2     
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=0.51.2 source=Msi location=C:\Program Files\SolidCraft\solidcraft.exe package={99F24FB0-C961-4C45-84F1-F5BFBC3E140C}
+AFTER none
+PASS uninstall 1.2s: SolidCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\solidcraft.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

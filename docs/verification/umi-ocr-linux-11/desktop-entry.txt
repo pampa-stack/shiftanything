@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Umi-OCR
+Comment=Offline OCR for images, screenshots and PDFs
+Exec="/fixture/data/shiftanything/apps/umi-ocr/umi-ocr.sh" %F
+Icon=ai.storyteller.umi-ocr
+Terminal=false
+Categories=Graphics;Scanning;OCR;
+StartupWMClass=Umi-OCR
+X-ArtCraft-Launcher=true

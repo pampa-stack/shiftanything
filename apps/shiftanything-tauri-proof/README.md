@@ -54,4 +54,6 @@ Esportazione opzionale dal riferimento Regia in sola lettura (nessuna API Doop):
 PYTHONDONTWRITEBYTECODE=1 python3 tools/export_tauri_proof.py /Users/pampa/Progetti/Regia/orchestratore/specs/launcher-scale-anything /tmp/shift-media-render-clean-20261126
 ```
 
+Dopo il generatore, `tools/etichette_tauri.py` imposta il badge di controllo agente di ogni scheda dal catalogo (MCP ufficiale, MCP della community da 5 stelle con licenza, CLI, API, niente trovato); da solo aggiorna le pagine già esportate, con `--check` fallisce se sono vecchie.
+
 L'esportazione usa font e marchi già autorizzati nel repo; immagini e sorgenti design sono registrate con hash/URL in `media-provenance.json`. Icona shell: stessa icona autorizzata, conversione RGBA senza modifica del disegno. Licenze font in `frontend/fonts/OFL-*.txt`; dipendenze in `licenses/`, `ATTRIBUTION.md` e `NOTICE` alla radice. Nessuna lettura di credenziali.

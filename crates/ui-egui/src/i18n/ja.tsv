@@ -55,6 +55,7 @@
 	Open {version}	{version} を開く
 	Open {installed} without updating. {latest} stays available.	更新せずに {installed} を開きます。{latest} は後からでもインストールできます。
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} が公開されていますが、ArtCraft Launcher はこのコピーに上書きしてインストールできません。
+	{latest} has no verified package for this system yet.	{latest} には、このシステム向けの検証済みパッケージがまだありません。
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher はバージョン {version} をこのコピーに上書きしてインストールできません。
 	Download for {os}	{os} 版をダウンロード
 	Download	ダウンロード
@@ -168,6 +169,7 @@
 	Stop waiting; the update can be started again later	待機を中止します。更新は後で再開できます
 	Download again	再ダウンロード
 	Install cancelled	インストールをキャンセルしました
+	Cancelled: Windows didn't get permission. Nothing was changed.	キャンセルしました: Windows に許可が与えられませんでした。何も変更されていません。
 	Install cancelled. The download is kept for the next try.	インストールをキャンセルしました。ダウンロードしたファイルは次回のために保持されます。
 	Update cancelled	更新をキャンセルしました
 	Uninstall cancelled	アンインストールをキャンセルしました
@@ -500,39 +502,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	環境変数 {name} で設定されています。
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	インストールしていないフォントは、このサーバーからプレビューを表示します。インストール時もまずこのサーバーを試します。空欄の場合は既定のサーバーを使います。
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	プレビュー版を有効にする
+	Enable developer builds?	プレビュー版を有効にしますか？
+	Install developer build	プレビュー版をインストール
+	New builds as the apps evolve. Stable copies stay separate.	アプリの進化に合わせた新しいビルドです。安定版のコピーは別に保たれます。
+	No developer build is available yet.	利用できるプレビュー版はまだありません。
+	Only this developer build will be removed. Stable copies and user data are kept.	このプレビュー版だけが削除されます。安定版のコピーとユーザーデータは残ります。
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	検証済みで分離されたビルドだけをインストールできます。オフにしても、インストール済みのコピーとそのデータは削除されません。
+	Open stable	安定版を開く
+	Developer Builds	プレビュー版
+	Developer Build	プレビュー版
+	Developer builds are off. Installed copies and their data are kept.	プレビュー版はオフです。インストール済みのコピーとそのデータは残ります。
+	Developer build installation is unavailable on this platform.	このプラットフォームではプレビュー版をインストールできません。
+	Show installed copy	インストール済みのコピーを表示
+	Stable	安定版
+	These are developer builds. They will have issues and may lose work.	これらはプレビュー版です。不具合があり、作業内容が失われることもあります。
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	別々に、独自の設定でインストールされます。バックアップを取ってください。新しいビルドで保存したファイルは、安定版では開けない場合があります。
+	Try nightly builds	ナイトリービルドを試す
+	Turn off developer builds	プレビュー版をオフにする
+	Uninstall developer build	プレビュー版をアンインストール
+	Uninstall developer build?	プレビュー版をアンインストールしますか？
+	Uninstall developer build…	プレビュー版をアンインストール…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	プレビュー版はオフです。
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	インストール済みのコピーとそのデータは残ります。新しいビルドを探すには、設定でプレビュー版をオンにしてください。
+	Installed developer build	インストール済みのプレビュー版
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	ナイトリービルドは、別のインストールと別の設定を使います。安定版の更新は変わりません。
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	プレビュー版を確認できませんでした。
+	No developer builds are available yet.	利用できるプレビュー版はまだありません。
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	プレリリースチャンネルは、毎晩最新のコードで自動的に更新されます。バグ、パフォーマンスや安定性の問題、未完成の機能が含まれている場合があります。重要な作業には、安定版チャンネルをご利用ください。
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -546,158 +548,178 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	ナイトリービルド
-	Discover nightly builds (Developer Builds page)	ナイトリービルドを探す（Developer Builds ページ）
+	Discover nightly builds (Developer Builds page)	ナイトリービルドを探す（プレビュー版 ページ）
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	インストール先、設定、データは別々です。オフにしてもインストール済みのコピーとそのデータは保持されます。
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	プレビュー版はこのプラットフォームではまだ利用できません。
 	Betas and release candidates can replace your stable installation.	ベータ版やリリース候補版は、安定版のインストールを置き換える場合があります。
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	前回の検証結果は古くなっています。インストールする前にもう一度確認してください。
+	Last verified: {ago}	最終検証: {ago}
+	Last attempt: {ago}	最終試行: {ago}
+	Retry available in {minutes} min	{minutes} 分後に再試行できます
 	Announcements	お知らせ
 	No announcements	お知らせはありません
 @plural	Announcements, {n} unread|Announcements, {n} unread	お知らせ、未読 {n} 件
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	{version} に戻しますか？
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} は公開されていないため、{chosen} への切り替えに失敗した場合、ランチャーは代わりに {fallback} を再インストールします。多くの場合、それが現在お使いのバージョンです。
+	Go back	前のバージョンに戻す
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} はすでに公開されていないため、元に戻す操作に失敗した場合、復元できません。
+	Going back to an older version of {app} isn't available for this kind of install yet.	この種類のインストールでは、{app} を古いバージョンに戻す機能はまだ使えません。
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	エージェント制御
+	Alternative to	代替対象
+	Basic	基本
+	Catalog	カタログ
+	Category	カテゴリ
+	GitHub stars	GitHub スター数
+	Managed installation not available	管理付きインストールは利用できません
+	My apps	マイアプリ
+	Publisher	公開元
+	Reset filters	フィルターをリセット
+	Search	検索
+	Quit Sh*ftAnything	Sh*ftAnything を終了
+	Show Sh*ftAnything	Sh*ftAnything を表示
+	All apps	すべてのアプリ
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · {n} 件の更新があります
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	エージェントのリクエスト
+	Approve this action in the launcher	この操作をランチャーで承認してください
+	Reject	拒否
+	Approve	承認
+	Connect agent	エージェントを接続
+	Search the catalog and request app actions. Approve each action in this launcher.	カタログを検索し、アプリの操作をリクエストします。各操作はこのランチャーで承認してください。
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	uv が必要です。この設定を MCP クライアントにコピーし、ランチャーを開いたままにしてください。
+	Copy configuration	設定をコピー
+	Preview unavailable	プレビューは利用できません
+	Media source	メディアのソース
+	Manage app	アプリを管理
+	Featured	注目
+	Setup unavailable	セットアップは利用できません
+	Check connection	接続を確認
+	Documentation	ドキュメント
+	Agent contacted this launcher in the last minute	直近 1 分以内にエージェントがこのランチャーに接続しました
+	No recent agent call. Ask your client to call get_inventory.	最近のエージェント呼び出しはありません。クライアントから get_inventory を呼び出してください。
+	Examples	例
+	Copy examples	例をコピー
+	Request history	リクエスト履歴
+	No requests in this session	このセッションにリクエストはありません
 
-	Desktop app	Desktop app
+	Desktop app	デスクトップアプリ
+	Browser app	ブラウザーアプリ
+	Open in browser	ブラウザーで開く
 
-	Last update	Last update
+	Last update	最終更新
 
-	Download size	Download size
+	Download size	ダウンロードサイズ
 
-	Source code	Source code
+	Source code	ソースコード
 
-	Self-hosted	Self-hosted
+	Self-hosted	セルフホスト
 
-	Contact	Contact
+	Contact	連絡先
 
-	Popularity	Popularity
+	Popularity	人気度
 
-	MCP available	MCP available
+	MCP available	MCP 対応
 
-	CLI control	CLI control
+	CLI control	CLI で制御
 
-	API control	API control
+	API control	API で制御
 
-	Control unverified	Control unverified
+	Control unverified	制御は未検証
 
-	License	License
+	No API, CLI or MCP found	API、CLI、MCP が見つかりません
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Community MCP	コミュニティ MCP
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	License not stated	ライセンス未記載
 
-	Absent	Absent
-	Add a feature	Add a feature
-	All required features confirmed	All required features confirmed
-	Choose catalog apps	Choose catalog apps
-	Choose what matters. Compare documented features.	Choose what matters. Compare documented features.
-	Compare manually	Compare manually
-	Comparison data unavailable	Comparison data unavailable
-	Complete requirements first, then documented coverage and name.	Complete requirements first, then documented coverage and name.
-	Confirmed	Confirmed
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Coverage counts confirmed features only. Partial and unverified remain separate.
-	Documented coverage	Documented coverage
-	Evidence checked	Evidence checked
-	Features to compare	Features to compare
-	Manual comparison: no evidence profile. No percentage is calculated.	Manual comparison: no evidence profile. No percentage is calculated.
-	No verified evidence	No verified evidence
-	Paid software	Paid software
-	Partial	Partial
-	Required	Required
-	Required feature not confirmed	Required feature not confirmed
-	Required features	Required features
-	Select a documented profile or start a manual comparison.	Select a documented profile or start a manual comparison.
-	Select at least one feature. No percentage is calculated.	Select at least one feature. No percentage is calculated.
-	Source	Source
-	Unverified	Unverified
+	License	ライセンス
 
-	Manual comparison. Reuse documented features or add your own.	Manual comparison. Reuse documented features or add your own.
-	No apps selected	No apps selected
-	Remove feature	Remove feature
-	Reuse a documented feature	Reuse a documented feature
+	Start Sh*ftAnything when I log in	ログイン時に Sh*ftAnything を起動
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Hide Sh*ftAnything from the Dock while in the background	バックグラウンド中は Sh*ftAnything を Dock に表示しない
+
+	Absent	なし
+	Add a feature	機能を追加
+	All required features confirmed	必須機能はすべて確認済み
+	Choose catalog apps	カタログのアプリを選択
+	Choose what matters. Compare documented features.	重視する点を選び、文書化された機能を比較します。
+	Compare manually	手動で比較
+	Comparison data unavailable	比較データを利用できません
+	Complete requirements first, then documented coverage and name.	必須要件の充足を優先し、次に文書化された対応範囲、名前の順に並べます。
+	Confirmed	確認済み
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	対応範囲は、状態が文書化されている機能のうち、確認済みのものを数えます。見つからなかった機能は「要確認」として表示され、対応範囲を下げません。
+	To verify: {n}	要確認: {n}
+	Documented coverage	文書化された対応範囲
+	Evidence checked	確認した根拠
+	Features to compare	比較する機能
+	Manual comparison: no evidence profile. No percentage is calculated.	手動比較: 根拠プロファイルがないため、割合は計算されません。
+	No verified evidence	検証済みの根拠なし
+	Paid software	有料ソフトウェア
+	Partial	一部対応
+	Required	必須
+	Required feature not confirmed	必須機能が未確認
+	Required features	必須機能
+	Select a documented profile or start a manual comparison.	文書化されたプロファイルを選ぶか、手動比較を始めてください。
+	Select at least one feature. No percentage is calculated.	機能を 1 つ以上選んでください。割合は計算されません。
+	Source	ソース
+	Unverified	未検証
+
+	Manual comparison. Reuse documented features or add your own.	手動比較です。文書化された機能を再利用するか、独自の機能を追加してください。
+	No apps selected	アプリが選択されていません
+	Remove feature	機能を削除
+	Reuse a documented feature	文書化された機能を再利用
+	No alternatives have documented full support for any selected feature.	選択した機能のいずれについても、完全な対応が文書で確認できる代替ソフトはありません。
+
+	Open-source alternatives	オープンソースの代替
+	Sources / details	ソース / 詳細
+	Workflow Kits	ワークフローキット
+	Workflow kit data unavailable	ワークフローキットのデータを利用できません
+	Choose a role and find an app for each stage.	役割を選ぶと、各段階に合ったアプリが見つかります。
+	Ranking	ランキング
+	Review installation	インストールを確認
+	Selected apps	選択したアプリ
+	Stage	段階
+	Open source alternatives	オープンソースの代替
+	Sources checked	確認したソース
+	App unavailable in catalog	アプリはカタログで利用できません
+	Documented features	文書化された機能
+	Installable	インストール可能
+	Select	選択
+	In progress	進行中
+	Unmanaged installation	管理対象外のインストール
+	Install only these new apps using the native installer. Existing apps will not be updated.	ネイティブインストーラーで、これらの新しいアプリだけをインストールします。既存のアプリは更新されません。
+	App state changed. Review your selection again.	アプリの状態が変わりました。選択内容をもう一度確認してください。
+	Install selected apps	選択したアプリをインストール
+	Compare in SH*FTER	SH*FTER で比較
+	Confirmed open source alternatives	確認済みのオープンソースの代替
+	Confirmed alternatives	確認済みの代替
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	SH*FTER の有料ソフトウェア 1 つにつき 1 行です。ソースで確認された機能が 1 つ以上あるカタログのアプリを数えます。人気度や品質を測るものではありません。
+	Backup and recovery	バックアップと復元
+	Accounting and invoicing	会計と請求書発行
+	CRM and ERP	CRM と ERP
+	E-commerce	電子商取引
+	Projects and tasks	プロジェクトとタスク
+	Notes and wikis	ノートと Wiki
+	Architecture, CAD and BIM	建築、CAD、BIM
+	Mapping and GIS	地図作成と GIS
+	Accessibility and reading	アクセシビリティと読書
+	Education and science	教育と科学
+	Not supported on this device	このデバイスでは未対応
+	Recipe to integrate	統合用レシピ
 
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	お気に入り
+	Add to favorites	お気に入りに追加
+	Remove from favorites	お気に入りから削除
+	From your system's software sources	システムのソフトウェアソースから
+	Origin can't be told	入手元を特定できません
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} はシステムのソフトウェアソース（{origin}）からインストールされています。ArtCraft Launcher は apt に任せます。更新や削除は apt で行ってください。
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} はシステムパッケージとしてインストールされていますが、ここでは apt にパッケージリストがありません（apt update が実行されていません）。そのため ArtCraft Launcher は入手元を特定できず、手を加えません。apt update を実行してから、もう一度確認してください。
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにもこのバージョンがないシステムパッケージとしてインストールされています（ソースには別のバージョンがあります）。ArtCraft Launcher はソース由来か手動インストールかを特定できないため、手を加えません。更新や削除は apt で行ってください。
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} はシステムパッケージとしてインストールされていますが、apt が入手元を返さなかったため、ArtCraft Launcher は手を加えません。もう一度試すか、apt で更新または削除してください。
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにも正確なバージョンがないシステムパッケージとしてインストールされていますが、あるソースに同じバージョン番号で別のリビジョンがあります。ArtCraft Launcher はどちらか特定できないため、手を加えません。更新や削除は apt で行ってください。

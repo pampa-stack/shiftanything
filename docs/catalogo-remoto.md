@@ -1,0 +1,203 @@
+# L'elenco delle app verificate e le schede nuove si aggiornano da soli (#10, #81)
+
+Le versioni dell'app sono uguali su Mac, Linux e Windows. Quali app sono **verificate** per ogni
+sistema (`apps/shiftanything-tauri-proof/verified-platforms.json`) e le **schede** delle app
+(`crates/core/curated.json`: testi, numeri, link) sono dati firmati che l'app scarica all'avvio, così
+una nuova verifica o una scheda nuova arrivano a tutti senza una nuova uscita.
+
+Ci sono due file, nella release `catalogo` di `pampa-stack/shiftanything`:
+
+| File | Chi lo legge | Cosa porta |
+|---|---|---|
+| `shift-catalog-v1.signed` | la 0.22.0 | solo l'elenco delle verificate (6 KB) |
+| `shift-catalog-v2.signed` | dalla 0.23 | l'elenco delle verificate e le schede (circa 1 MB) |
+
+Il v1 si pubblica sempre, uguale a prima: la 0.22.0 non si accorge del v2. L'app nuova scarica solo il v2.
+
+## Cosa fa l'app
+
+1. All'avvio, prima della finestra e con un tetto di 3 secondi di attesa, legge la copia salvata
+   (riverificata) e prova a scaricare `shift-catalog-v2.signed` dalla release `catalogo`. Una richiesta, un solo
+   salto verso il CDN delle release GitHub. Se il file arriva dopo i 3 secondi (fino a 20) lo verifica e lo salva
+   per l'avvio dopo; senza questo, con una linea sotto circa 3 Mbit/s il file da 1 MB non arriverebbe mai.
+2. Usa il file valido più nuovo; altrimenti la copia salvata; altrimenti l'elenco incorporato
+   (`verified-platforms.json`, le schede di `curated.json` e `catalog-edition.json`). Lo stato vale per tutto il processo.
+3. Fonde le schede del file con quelle incorporate (sotto) **prima** di aprire la finestra e prima che qualunque
+   parte dell'app legga `curated::apps()`; la pagina riceve le schede nuove e i campi cambiati con
+   `initialization_script`. Se `apps()` fosse già stata letta, le schede nuove non si applicano e la barra lo dice.
+4. Due avvii nello stesso istante possono scrivere la copia salvata uno dopo l'altro: l'app rilegge la copia subito
+   prima di scrivere e non la fa mai tornare indietro per effetto dell'ultimo scrittore, ma una corsa strettissima
+   può lasciare per un'esecuzione una sequenza più bassa; l'avvio dopo la ripara (non c'è un blocco sul file).
+5. La barra di stato dice la data dell'elenco, quante app verificate per questo sistema, da dove viene
+   («scaricato ora», «copia salvata», «incorporato nell'app» con il motivo), quante schede nuove, aggiornate e
+   scartate, e avvisa se l'elenco ha più di 30 giorni.
+
+Il file è una riga con la firma Ed25519 in base64, poi i byte firmati (JSON). Campi comuni: `format`,
+`sequence` (solo cresce), `date`, `verified_platforms` (sistema → architettura → id), `counts`.
+Il v2 (`format` 2) aggiunge `cards` e `card_count`. Campi nuovi si ignorano; un cambio che rompe la lettura ha
+un altro nome di file (`-v3`), pubblicato accanto agli altri.
+
+**`sequence` del v2** = `AAAAMMGGnn` (la data e un numero del giorno, 01-99) e dice lo stesso giorno di `date`.
+`date` può essere al massimo domani (UTC): chi avesse la chiave non può bloccare l'elenco con un numero enorme,
+il file giusto del giorno dopo vince. Con l'orologio del computer indietro di oltre un giorno il file si rifiuta
+(«data nel futuro») e si usa la copia o l'incorporato. Le schede del file si applicano solo se la sua `sequence`
+è maggiore di quella dell'edizione incorporata; con la stessa si applica soltanto l'elenco delle verificate.
+
+## Le schede nel file (v2)
+
+Il file porta tutte le schede di `curated.json` con **le sole chiavi della scheda** (non `functions`: i dati di
+SH*FTER, Kit e Trova app restano incorporati). L'app le confronta con le sue.
+
+**Una scheda che l'app ha già.** Si parte dalla scheda incorporata e si sovrascrivono **solo** questi campi
+(`EDITABLE` in `crates/core/src/shift_cards.rs`):
+
+| Campo | Regola |
+|---|---|
+| `description.it`, `description.en` | testo, 1–400 byte |
+| `alternatives` | fino a 6 voci da 1–60 byte, senza doppioni |
+| `stars.count`, `stars.date` | conteggio ≤ 10^10, data valida e ≤ domani |
+| `release.version`, `release.date`, `release.packages` | versione di testo 1–40; fino a 6 pacchetti con sistema noto e misure ≤ 2^40 |
+| `release.source` | uguale all'incorporato oppure `<repo>/releases` o `<repo>/releases/tag/<x>` della repo della scheda (maiuscole ignorate), mai un download |
+| `popularity.count`, `popularity.date` | come le stelle |
+
+Un conteggio senza la sua data non sostituisce uno che ce l'ha. Il pulsante principale e la guida di una scheda
+nuova non usano mai il suo `website` (vanno alla repo o a una fonte dentro la repo): `native.js` lo sa dal campo `remote`.
+
+Un campo assente o `null` nell'incorporata **resta bloccato**: il file non può aggiungerlo. Un dato con data più
+vecchia di quella incorporata non la sostituisce (decide la data, non il conteggio).
+
+Se cambia `id`, `name`, `repo`, `distribution` o `delivery` la scheda viene **scartata col motivo** (la barra dice
+quante, `stderr` dice quali e perché) e resta quella incorporata. Ogni altro campo che il file cambia (sito,
+immagini, licenza, agente, link delle stelle…) si ignora: la scheda incorporata vince, senza scartare.
+
+**Una scheda nuova** (un id che questa versione non ha) compare in fondo, senza «Installa»:
+
+- id `^[a-z0-9][a-z0-9-]{1,63}$`, mai `__proto__`/`constructor`/…, mai l'id di una ricetta (native, Flathub,
+  `former_ids`, catalogo ospitato, il launcher) né di un'altra scheda del file. Una ricetta senza scheda, come
+  `materialcraft`, non può essere rubata da una scheda nuova, e nemmeno il suo nome o la sua repo.
+- tutti i campi obbligatori; `category` e `level` già esistenti; `delivery` solo `desktop` o `self-hosted`;
+  `repo` esattamente `https://github.com/<proprietario>/<repo>` e diversa da ogni altra (maiuscole ignorate);
+  `name` e `author` di soli caratteri latini, e il nome (normalizzato NFKC, minuscolo, solo lettere e cifre)
+  diverso da ogni altro; il confronto non si lascia ingannare da accenti, lettere simili (`ı`, `ø`, `ł`) né da cifre
+  per lettere (`0` per `o`, `1`/`I` per `l`).
+- link: `website` libero (host senza `xn--`); `logo`, `screenshots`, `media_source`, `license_url`, `review`,
+  `release.source`, `stars.source`, `distribution`, `platform_support`, `agent` solo dentro la repo
+  (`github.com/<repo>/…`, `raw.githubusercontent.com/<repo>/…`, `api.github.com/repos/<repo>`), su `flathub.org`
+  (distribuzione, popolarità, licenza, piattaforme, release) o `formulae.brew.sh` (distribuzione). Mai l'host del
+  `website`, così il «sito ufficiale» di una scheda nuova non diventa il pulsante di download.
+- chiavi sconosciute si scartano, non si conservano; l'`agent` passa da `agent_control::validate` e solo su GitHub.
+- la pagina scrive «Aggiunta online, non ancora verificata» sulla scheda e nel dettaglio.
+
+**Regole di ogni link che arriva dal file**: `https`, ≤ 300 byte, solo `A-Z a-z 0-9 - . _ ~ : / ? # = & + %`,
+`%` solo come `%XX` e mai `%2e`, `%2f`, `%5c`; niente `\`, spazi, utente, porta, indirizzo numerico, segmenti `.`
+e `..`, virgola, `;`, `!`, `$`, `(`, `)`, `*`, `[`, `]`, `'` (su Windows i link passano da `explorer.exe`).
+L'ultima etichetta dell'host comincia con una lettera: `127.1`, `0x7f.1` o `1.0x2` il browser li legge come indirizzi
+numerici e non passano.
+**Regole di ogni testo**: niente caratteri di controllo né di inversione del testo, spazi a larghezza zero, U+2028/9.
+Il testo non è HTML: la pagina lo scrive con `textContent` e `setAttribute`, mai come markup (`cards.js` non usa
+`innerHTML`; un test lo controlla e una prova in Chromium usa testi ostili).
+
+## Cosa non può fare
+
+- **Non porta ricette.** Nessuna ricetta, identità Flathub, pacchetto o checksum vengono dal file. Un id verificato
+  senza ricetta in questa versione dell'app si ignora (e conta come «richiede una nuova versione»). Un tipo di
+  installazione nuovo (come la ricetta NAPS2) richiede ancora una nuova uscita. Tutto ciò che decide
+  un'installazione (`Request::validate`, `approved_catalog_identity`, le ricette) legge solo le schede incorporate
+  (`curated::bundled()`): una scheda del file non è mai installabile.
+- **Non cambia i controlli di installazione**: asset adatto alla piattaforma, checksum, firma del produttore su Mac
+  e Windows valgono come prima.
+- **Non va indietro**: un file con `sequence` più bassa di quella già vista è rifiutato; con la stessa `sequence`
+  solo se i byte sono identici (per il v2 incorporato i byte non sono noti: vale la copia salvata).
+- **Non cambia dove punta un link di una scheda esistente** (salvo la pagina delle uscite della sua repo), né il suo
+  nome, l'autore, la categoria o le immagini.
+- Se il v2 non è pubblicato, è rifiutato o non arriva, l'app nuova usa la copia salvata o l'incorporato (non ripiega
+  sul v1): il v2 si pubblica prima dell'uscita dell'app.
+
+Le schede nuove passano regole più strette di quelle incorporate (logo e catture nella repo, repo su GitHub, link
+di licenza e recensione nella repo…): oggi 128 delle 591 schede, mandate come nuove a un'app che non le ha, le
+passerebbero. Per le altre l'app mostra «scartate» e aspetta la prossima uscita, che le incorpora. Vale per chi
+cura il catalogo: una scheda pensata per arrivare dal file deve avere logo e catture nella sua repo.
+
+Una scheda esistente che cambia `release.packages` può togliere un sistema all'elenco: con `platform_scope_complete` la
+pagina mostra «Non supportata» per quel sistema. È dello stesso ordine del rischio qui sotto (chi ha la chiave può
+anche togliere l'app dall'elenco delle verificate). Due avvii nello stesso istante: chi trova il file di blocco
+(`shift-catalog-v2.lock`, ripreso dopo un minuto se resta orfano) non scrive la copia e non aspetta.
+
+**Rischio che resta**: chi ha la chiave privata può dichiarare «verificata» una ricetta già compilata che non ha avuto
+il ciclo di prova completo; può scrivere testi ingannevoli su qualunque scheda e aggiungere una scheda nuova con un
+`website` a sua scelta (un link secondario: il clic apre il browser di sistema, non scarica né installa). Non può far
+installare un pacchetto diverso né un'app senza ricetta. Una firma prova chi ha scritto il file, non quando: un server
+può servire a lungo un file vecchio (l'app avvisa oltre 30 giorni; per il v2 il giorno nella `sequence` limita i file
+dal futuro). Non c'è scadenza firmata né chiave di ricambio nel file: cambiare chiave richiede una nuova uscita dell'app.
+
+Tetti (`crates/core/src/shift_catalog.rs`, `shift_cards.rs`): file 4 MiB, 2.000 id per piattaforma, 2.000 schede,
+8 sistemi, 8 architetture, id di 80 caratteri, firma 128 byte. Con le 591 schede il v2 pesa circa 1,07 MB.
+
+## Chiave
+
+Una chiave Ed25519 nuova, solo di Sh*ftAnything (non quella di getartcraft.com). **La chiave di
+produzione esiste dal 29 nov 2026**: la privata sta in 1Password (cassaforte Promptica, voce
+«Sh*ftAnything — firma catalogo») e la firma la fa la regia sul Pro con `op`; non entra mai nella
+repo, nei log o in argv. La pubblica è in `crates/core/assets/shift-catalog-public-key.pem`. Se quel
+file torna a non contenere un blocco `-----BEGIN PUBLIC KEY-----`, l'app non scarica niente e usa
+l'elenco incorporato (motivo «aggiornamento online non ancora attivo»). Finché la release
+`catalogo` non ha il file, l'app mostra «nessun elenco online ancora» e usa quello incorporato.
+
+Se serve una chiave nuova (rotazione, che richiede una nuova uscita dell'app): una volta, su una macchina fidata: la privata passa da un pipe direttamente in
+1Password e non tocca mai il disco.
+
+```sh
+openssl genpkey -algorithm ED25519 | op document create - --title "Sh*ftAnything firma catalogo" --vault "<cassaforte>"
+op document get "Sh*ftAnything firma catalogo" --vault "<cassaforte>" | openssl pkey -pubout   # la pubblica da mettere nel file .pem
+```
+
+## Pubblicare un nuovo elenco
+
+Serve `pip install cryptography` (lo script firma con quella). Dalla radice della repo:
+
+```sh
+python3 tools/catalogo_remoto.py build --out /tmp/catalogo        # scrive shift-catalog-v1.json e shift-catalog-v2.json
+git add apps/shiftanything-tauri-proof/catalog-edition.json        # l'edizione va committata PRIMA di firmare
+SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --vault '<cassaforte>')" sh -c '
+  python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v1.json --out /tmp/catalogo/shift-catalog-v1.signed
+  python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v2.json --out /tmp/catalogo/shift-catalog-v2.signed'
+for f in v1 v2; do python3 tools/catalogo_remoto.py verify --in /tmp/catalogo/shift-catalog-$f.signed --public-key crates/core/assets/shift-catalog-public-key.pem; done
+gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --latest=false --title "Elenco delle app verificate" --notes "File firmati letti dall'app all'avvio. Non è una versione."
+gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/shift-catalog-v2.signed --clobber
+```
+
+- `build` rilegge `verified-platforms.json` e le schede, rifiuta id senza scheda, doppioni, chiavi doppie nei JSON e
+  oltre i tetti. Se i dati non sono cambiati non alza le `sequence` e produce gli stessi file. Il v1 cambia solo
+  quando cambia l'elenco delle verificate: le schede non lo toccano (la 0.22.0 non scarica niente di più). La
+  `sequence` del v2 (`AAAAMMGGnn`) sale se cambiano le schede o le piattaforme. **Il file dell'edizione
+  (`catalog-edition.json`) va committato prima di firmare**: lo script non può sapere se lo è, e due file diversi con la
+  stessa `sequence` sarebbero rifiutati da chi ha già visto il primo.
+- `sign` non firma se i conteggi non tornano, se il file non è quello dell'edizione, se le schede non sono quelle di
+  `curated.json`, se la data del v2 è dopo domani, se la chiave pubblica nel repo non è ancora configurata o se la
+  privata non le corrisponde (tutte le app rifiuterebbero il file).
+- Se GitHub cambiasse il dominio del CDN delle release, l'app non scaricherebbe più (motivo mostrato: rete; il log dice «outside GitHub's release CDN»): servirebbe una nuova uscita. Durante `--clobber` il file può rispondere 404 per qualche secondo: l'app usa la copia salvata.
+- La release `catalogo` va creata con `--latest=false`: altrimenti diventerebbe la «latest» che
+  l'aggiornamento dell'app legge (`latest.json`).
+- `python3 tools/catalogo_remoto.py check` (e il test `RealDataTests`) fallisce se `verified-platforms.json` cambia
+  senza `build`, o se le schede non hanno la forma giusta; **non** chiede una nuova edizione a ogni modifica di
+  `curated.json` (le stelle e le uscite cambiano ogni giorno: sarebbe un conflitto su ogni PR).
+
+**All'uscita dell'app** (prima di pubblicare la versione): `python3 tools/catalogo_remoto.py check --release`
+(l'edizione v2 incorporata deve coincidere con le schede incorporate), poi pubblicare il v1 e il v2 come sopra
+**prima** dell'uscita, così chi aggiorna trova subito il v2.
+
+## Prova in locale (build di prova)
+
+La feature `catalog-test-endpoint` (solo build di debug: in rilascio il codice non compila, e `build.rs` la rifiuta nel profilo release)
+permette un server su 127.0.0.1 e una chiave pubblica da file di prova:
+
+```sh
+python3 tools/catalogo_prova_locale.py --out /tmp/prova --serve buono &      # file v2 firmati con una chiave di prova che esiste solo in quell'esecuzione
+SHIFT_CATALOG_TEST_BASE=http://127.0.0.1:8099/ SHIFT_CATALOG_TEST_PUBLIC_KEY_FILE=/tmp/prova/prova.pub.pem \
+  cargo run -p shiftanything-tauri-proof --features catalog-test-endpoint
+```
+
+In un profilo di verifica isolato l'app usa sempre l'elenco incorporato (la barra dice «profilo di prova: nessun download»), tranne con questa feature e con entrambe le variabili impostate (cartella dati del profilo). Il server serve `shift-catalog-v2.signed` firmato con la chiave di prova: tutte le schede vere più una cambiata, una con un campo di identità cambiato (da scartare), una nuova e una nuova con testo ostile. Con una firma rotta
+l'app mostra l'elenco incorporato e il motivo. `--stress` cambia le stelle di tutte le schede (misura del tempo di disegno nel caso peggiore).
+
+Il catalogo del launcher egui (getartcraft.com) è un altro file: vedi [hosted-catalog.md](hosted-catalog.md).

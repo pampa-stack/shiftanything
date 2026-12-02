@@ -41,6 +41,12 @@ impl Backend for Fake {
     }
 }
 
+/// Where the example app's card goes (#172): right after LightCraft's, as the app these scenarios
+/// used to update sat among the others, so cards are above and below it.
+fn example_place() -> usize {
+    SUITE.iter().position(|app| app.id == "lightcraft").expect("LightCraft is in the suite") + 1
+}
+
 struct NoHost;
 impl Host for NoHost {}
 
@@ -54,6 +60,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         html_url: format!("https://github.com/storytold/{id}/releases/tag/v{v}"),
         notes: "## What's Changed\n* Faster things by @a in https://github.com/storytold/x/pull/1".into(),
         prerelease: false,
+        newer_without_package: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,
@@ -67,17 +74,21 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     let versions = [
-        ("photocraft", "0.5.0"),
+        // ExampleCraft and LightCraft wait for updates: on macOS PhotoCraft and EffectCraft install
+        // only a disk image with a receipt (#123), and LightCraft stays on the generic rule on Mac
+        // until it has receipts (#123). SoundCraft, on the same generic rule, is the app with a
+        // download only (a release, nothing installed); CADCraft is the one with no release.
+        ("examplecraft", "0.5.0"),
         ("vectorcraft", "0.7.0"),
         ("filmcraft", "0.4.0"),
-        ("lightcraft", "0.4.0"),
+        ("effectcraft", "0.4.0"),
         ("pdfcraft", "0.4.0"),
-        ("effectcraft", "0.6.0"),
+        ("lightcraft", "0.6.0"),
         ("designcraft", "0.4.0"),
         ("wordcraft", "0.3.0"),
         ("deckcraft", "0.3.0"),
         ("gridcraft", "0.3.0"),
-        ("cadcraft", "0.3.0"),
+        ("soundcraft", "0.3.0"),
     ];
     for (i, (id, v)) in versions.iter().enumerate() {
         ev.push(Event::Latest {
@@ -86,10 +97,11 @@ fn events() -> Vec<Event> {
             from: Origin::ArtCraftApi,
         });
     }
-    ev.push(Event::Latest { app: "soundcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
-    let installed = [("photocraft", "0.4.1"), ("lightcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("effectcraft", "0.5.0")];
-    for app in &SUITE {
+    ev.push(Event::Latest { app: "cadcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
+    let installed = [("examplecraft", "0.4.1"), ("effectcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("lightcraft", "0.5.0")];
+    for app in SUITE.iter().chain(std::iter::once(&artcraft_launcher_core::catalog::EXAMPLE_APP)) {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
@@ -135,6 +147,9 @@ fn harness_language(
                 let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), s);
                 // These scenarios exercise management; discovery has separate catalog coverage.
                 launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
+                // The tests' example app (#172) has no card in the catalog: it takes the place in the list that
+                // the app these scenarios used to update had, below LightCraft with cards above and below it.
+                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, example_place());
                 *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
@@ -174,7 +189,7 @@ fn german_switches_persists_and_keeps_install_actions() {
     assert_eq!(restored.language, "de");
     h.get_by_label("Fertig").click();
     h.run_steps(3);
-    h.get_by_label("Bildbearbeitung");
+    h.get_by_label("Motion Graphics und visuelle Effekte");
     h.get_by_label_contains("Zuletzt geprüft: vor 3 Min. · über ArtCraft API");
     h.get_by_label("Auf 0.5.0 aktualisieren");
     // Product names stay in English.
@@ -192,7 +207,7 @@ fn german_switches_persists_and_keeps_install_actions() {
             _ => vec![],
         })
         .collect();
-    assert_eq!(installs, ["photocraft", "effectcraft"]);
+    assert_eq!(installs, ["lightcraft", "examplecraft"]);
 
     let (mut table, _) = harness_language(ViewMode::Table, egui::Theme::Light, true, &restored.language, Vec::new());
     table.run_steps(6);
@@ -200,11 +215,11 @@ fn german_switches_persists_and_keeps_install_actions() {
     assert!(table.query_all_by_label_contains(". Okt. 2026").count() >= 1);
     snapshot(&mut table, "table-de-light");
     // Kept downloads: German retry labels are long, but a button never outgrows its slot (#956).
-    let kept = ["photocraft", "vectorcraft"].map(|app| Event::ReadyToInstall { app: app.into(), ready: true });
+    let kept = ["examplecraft", "soundcraft"].map(|app| Event::ReadyToInstall { app: app.into(), ready: true });
     let (mut retry, _) = harness_language(ViewMode::Table, egui::Theme::Light, true, &restored.language, kept.into());
     retry.run_steps(6);
     let slot = retry.get_by_label("Installation wiederholen").rect().width();
-    for app in ["PhotoCraft", "VectorCraft"] {
+    for app in ["ExampleCraft", "SoundCraft"] {
         let menu = retry.get_by_label(&format!("Weitere Aktionen für {app}")).rect();
         let main = main_button_in_line(&retry, menu, app);
         assert!(main.right() > menu.left() - 20.0, "{app}: {main:?} isn't beside the menu {menu:?}");
@@ -231,7 +246,7 @@ fn german_switches_persists_and_keeps_install_actions() {
 }
 
 /// German's "ÖFFNEN | AKTUALISIEREN" doesn't fit side by side in the table's action slot, so
-/// PhotoCraft's row stacks them: Open, naming its version, above Update, both clear of the `⋯`
+/// ExampleCraft's row stacks them: Open, naming its version, above Update, both clear of the `⋯`
 /// menu, in a row tall enough for both. Open only opens. Called from the one test above: the UI
 /// language is process-wide, so the German checks share a test.
 fn a_table_update_too_narrow_to_sit_side_by_side_stacks() {
@@ -240,27 +255,27 @@ fn a_table_update_too_narrow_to_sit_side_by_side_stacks() {
     let keep = "0.4.1 ohne Aktualisierung öffnen. 0.5.0 bleibt verfügbar.";
     let open = h.get_by_label(keep).rect();
     let update = h.get_by_label("Auf 0.5.0 aktualisieren").rect();
-    let menu = h.get_by_label("Weitere Aktionen für PhotoCraft").rect();
+    let menu = h.get_by_label("Weitere Aktionen für ExampleCraft").rect();
     assert!(open.bottom() <= update.top() && (open.left() - update.left()).abs() < 0.5, "Open above Update: {open:?} {update:?}");
     assert!(open.right() <= menu.left() && update.right() <= menu.left(), "both clear of the menu {menu:?}: {open:?} {update:?}");
     assert!(open.top() < menu.center().y && update.bottom() > menu.center().y, "the menu sits beside the pair: {menu:?}");
-    // Up-to-date LightCraft keeps a one-line row.
-    let light = h.get_by_label("Weitere Aktionen für LightCraft").rect();
-    assert!(update.bottom() - open.top() > light.height() * 1.5, "PhotoCraft's row grew for two buttons");
+    // Up-to-date EffectCraft keeps a one-line row.
+    let light = h.get_by_label("Weitere Aktionen für EffectCraft").rect();
+    assert!(update.bottom() - open.top() > light.height() * 1.5, "ExampleCraft's row grew for two buttons");
     // The pair stays inside its own row: the next row's controls start below it.
     let next = h
         .query_all_by_label_contains("Weitere Aktionen für")
         .map(|n| n.rect())
         .filter(|r| r.top() > menu.top())
         .min_by(|a, b| a.top().total_cmp(&b.top()))
-        .expect("a row below PhotoCraft's");
+        .expect("a row below ExampleCraft's");
     assert!(update.bottom() < next.top(), "Update {update:?} runs into the next row {next:?}");
 
     sent.borrow_mut().clear();
     h.get_by_label(keep).click();
     h.run_steps(2);
     let sent = sent.borrow();
-    assert!(sent.iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "photocraft")), "{sent:?}");
+    assert!(sent.iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "examplecraft")), "{sent:?}");
     assert!(!sent.iter().any(|c| matches!(c, Command::Install { .. })), "{sent:?}");
 }
 
@@ -291,12 +306,12 @@ fn main_button_in_line(h: &Harness<'static, Option<LauncherUi>>, menu: egui::Rec
 fn main_buttons_fit_the_narrowest_window(language: &str) {
     use artcraft_launcher_ui_egui::i18n::{fmt, t};
     for view in [ViewMode::Table, ViewMode::Grid] {
-        let kept = ["photocraft", "vectorcraft"].map(|app| Event::ReadyToInstall { app: app.into(), ready: true });
+        let kept = ["examplecraft", "soundcraft"].map(|app| Event::ReadyToInstall { app: app.into(), ready: true });
         let (mut h, _) = harness_language(view, egui::Theme::Dark, true, language, kept.into());
         h.set_size(egui::vec2(720.0, 1600.0));
         h.run_steps(8);
         let slot = h.get_by_label(t("Retry install")).rect().width();
-        for app in ["PhotoCraft", "VectorCraft", "EffectCraft"] {
+        for app in ["ExampleCraft", "SoundCraft", "LightCraft"] {
             let menu = h.get_by_label(&fmt(t("More actions for {name}"), &[("name", app)])).rect();
             let main = main_button_in_line(&h, menu, &format!("{language} {view:?} {app}"));
             assert!(main.width() <= slot + 0.5, "{language} {view:?} {app}: {main:?} wider than Install ({slot})");

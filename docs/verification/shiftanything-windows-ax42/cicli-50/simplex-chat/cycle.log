@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install v7.1.4
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\simplex-chat-v7.1.4.json
+OFFICIAL https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.4/simplex-desktop-windows-x86_64.msi bytes=265969664 sha256=3979dda4c44f67e7bfcb5c8fd2378537b72af6e7e3c73118344935a2e5c31b0b
+AFTER version=7.1.4 source=Msi location=C:\Program Files\SimpleX\SimpleX.exe package={B39D7432-269A-3A52-9211-5E38D2892697}
+VERIFIED simplex-desktop-windows-x86_64.msi v7.1.4 bytes=265969664 sha256=3979dda4c44f67e7bfcb5c8fd2378537b72af6e7e3c73118344935a2e5c31b0b
+PASS install 16.8s: SimpleX Chat installed: 7.1.4
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\simplex-chat.txt
+### launch old
+BEFORE version=7.1.4 source=Msi location=C:\Program Files\SimpleX\SimpleX.exe package={B39D7432-269A-3A52-9211-5E38D2892697}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name      Id MainWindowTitle FileVersion
+----      -- --------------- -----------
+SimpleX 2812                 7.1.4      
+SimpleX 9412 SimpleX         7.1.4      
+
+
+
+KILLED 2
+### update v7.1.5
+BEFORE version=7.1.4 source=Msi location=C:\Program Files\SimpleX\SimpleX.exe package={B39D7432-269A-3A52-9211-5E38D2892697}
+RELEASE_JSON C:/sq/w50/releases\simplex-chat-v7.1.5.json
+OFFICIAL https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.5/simplex-desktop-windows-x86_64.msi bytes=224718848 sha256=8a05b66924a6eaa425a0ea3920a4e4d0d7028bb2ed29e2cb009dfd2a6308849a
+AFTER version=7.1.5 source=Msi location=C:\Program Files\SimpleX\SimpleX.exe package={DBFDC97E-2D3D-326F-9EBC-97F53641E3A2}
+VERIFIED simplex-desktop-windows-x86_64.msi v7.1.5 bytes=224718848 sha256=8a05b66924a6eaa425a0ea3920a4e4d0d7028bb2ed29e2cb009dfd2a6308849a
+PASS update 19.6s: SimpleX Chat updated to 7.1.5
+EXIT=0
+### launch new
+BEFORE version=7.1.5 source=Msi location=C:\Program Files\SimpleX\SimpleX.exe package={DBFDC97E-2D3D-326F-9EBC-97F53641E3A2}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### kill new
+
+Name      Id MainWindowTitle FileVersion
+----      -- --------------- -----------
+SimpleX 7132 SimpleX         7.1.5      
+SimpleX 9268                 7.1.5      
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=7.1.5 source=Msi location=C:\Program Files\SimpleX\SimpleX.exe package={DBFDC97E-2D3D-326F-9EBC-97F53641E3A2}
+AFTER none
+PASS uninstall 4.5s: SimpleX Chat was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\simplex-chat.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

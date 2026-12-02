@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.0.2
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\frpc-desktop-v2.0.2.json
+OFFICIAL https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.2/Frpc-Desktop_2.0.2_x64_en-US.msi bytes=6975488 sha256=d8e27c71ed5884e913645ffc174d12811cf888c3f4e001f3446522cd439e941b
+PINNED v2.0.2 from GitHub
+AFTER version=2.0.2 source=Msi location=C:\Program Files\Frpc-Desktop\frpc-desktop.exe package={2345621A-5BF0-4BEA-850F-28D037A29143}
+VERIFIED Frpc-Desktop_2.0.2_x64_en-US.msi v2.0.2 bytes=6975488 sha256=d8e27c71ed5884e913645ffc174d12811cf888c3f4e001f3446522cd439e941b
+PASS install 16.9s: Frpc Desktop installed: 2.0.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\frpc-desktop.txt
+### launch
+BEFORE version=2.0.2 source=Msi location=C:\Program Files\Frpc-Desktop\frpc-desktop.exe package={2345621A-5BF0-4BEA-850F-28D037A29143}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name           Id MainWindowTitle FileVersion Path                                          
+----           -- --------------- ----------- ----                                          
+frpc-desktop 9232 Frpc-Desktop    2.0.2       C:\Program Files\Frpc-Desktop\frpc-desktop.exe
+
+
+
+### window
+WINDOW 137 61 1189 793 Frpc-Desktop
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                          
+----           -- --------------- ----------- ----                                          
+frpc-desktop 9232 Frpc-Desktop    2.0.2       C:\Program Files\Frpc-Desktop\frpc-desktop.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v2.0.3
+BEFORE version=2.0.2 source=Msi location=C:\Program Files\Frpc-Desktop\frpc-desktop.exe package={2345621A-5BF0-4BEA-850F-28D037A29143}
+RELEASE_JSON C:\sq\wax\releases\frpc-desktop-v2.0.3.json
+OFFICIAL https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_x64_en-US.msi bytes=7000064 sha256=52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b
+AFTER version=2.0.3 source=Msi location=C:\Program Files\Frpc-Desktop\frpc-desktop.exe package={ECF5C01C-2B4B-4B5B-942C-DBCDD20B65BC}
+VERIFIED Frpc-Desktop_2.0.3_x64_en-US.msi v2.0.3 bytes=7000064 sha256=52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b
+PASS update 2.6s: Frpc Desktop updated to 2.0.3
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\Frpc-Desktop\frpc-desktop.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=2.0.3 source=Msi location=C:\Program Files\Frpc-Desktop\frpc-desktop.exe package={ECF5C01C-2B4B-4B5B-942C-DBCDD20B65BC}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name            Id MainWindowTitle FileVersion Path                                          
+----            -- --------------- ----------- ----                                          
+frpc-desktop 11424 Frpc-Desktop    2.0.3       C:\Program Files\Frpc-Desktop\frpc-desktop.exe
+
+
+
+### window
+WINDOW 85 61 1137 793 Frpc-Desktop
+### close
+
+Name            Id MainWindowTitle FileVersion Path                                          
+----            -- --------------- ----------- ----                                          
+frpc-desktop 11424 Frpc-Desktop    2.0.3       C:\Program Files\Frpc-Desktop\frpc-desktop.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=2.0.3 source=Msi location=C:\Program Files\Frpc-Desktop\frpc-desktop.exe package={ECF5C01C-2B4B-4B5B-942C-DBCDD20B65BC}
+AFTER none
+PASS uninstall 1.7s: Frpc Desktop was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\frpc-desktop.txt
+EXE_PRESENT C:\Program Files\Frpc-Desktop\frpc-desktop.exe = False
+FOLDER_LEFT C:\Program Files\Frpc-Desktop = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

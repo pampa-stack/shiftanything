@@ -1,0 +1,121 @@
+DMG vectorcraft-0.24.0-macos-universal.dmg bytes=177522295 sha256=f1a0471273742dad0d4d37934b5a60cd75ae163d8e5e1b8cf3739a47197baf12
+PASS GITHUB DIGEST v0.24.0 vectorcraft-0.24.0-macos-universal.dmg
+DMG vectorcraft-0.24.1-macos-universal.dmg bytes=178405039 sha256=8dee5996b0d95fc0a8bc8b9d95cac24834a623cb08036a0cea8bb6c0e974caad
+PASS GITHUB DIGEST v0.24.1 vectorcraft-0.24.1-macos-universal.dmg
+26.4
+assessments enabled
+PASS OFFICIAL v0.24.0 Dmg https://github.com/storytold/vectorcraft/releases/download/v0.24.0/vectorcraft-0.24.0-macos-universal.dmg 177522295 f1a0471273742dad0d4d37934b5a60cd75ae163d8e5e1b8cf3739a47197baf12
+PASS OFFICIAL v0.24.1 Dmg https://github.com/storytold/vectorcraft/releases/download/v0.24.1/vectorcraft-0.24.1-macos-universal.dmg 178405039 8dee5996b0d95fc0a8bc8b9d95cac24834a623cb08036a0cea8bb6c0e974caad
+NATIVE ORIGIN vectorcraft GitHub
+PASS OFFICIAL v0.24.0 Dmg https://github.com/storytold/vectorcraft/releases/download/v0.24.0/vectorcraft-0.24.0-macos-universal.dmg 177522295 f1a0471273742dad0d4d37934b5a60cd75ae163d8e5e1b8cf3739a47197baf12
+BUNDLE <worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app
+PASS NATIVE vectorcraft install: VectorCraft installed: 0.24.0; package_bytes=177522295; elapsed=31.179s
+Identifier=ai.storyteller.vectorcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.24.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE vectorcraft open-old: Launch request accepted; bundle=<worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app
+PROCESSES 52815 <worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app/Contents/MacOS/VectorCraft;
+VERSION WHILE OPEN 0.24.0
+WINDOWS [0] id:8795 "VectorCraft" (1512x949 @ 0,33) screen:0
+TEXT VectorCraft (pid 52815, ai.storyteller.vectorcraft)
+TEXT   Window: id:8795 "VectorCraft" (1512x949 @ 0,33)
+TEXT   Visible elements: 115  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.vectorcraft (pid 52815)
+TEXT Window: "VectorCraft", App: VectorCraft.
+TEXT 
+TEXT Showing the first 25 of 115 elements.
+TEXT 0 standard window VectorCraft
+TEXT 	1 toggle button (settable) Home, Value: 1
+TEXT 	2 container Cambia area di lavoro
+TEXT 	3 button Cerca comandi e strumenti  (⇧⌘/)
+TEXT 	4 container Unisciti alla comunità di ArtCraft su Discord (discord.gg/artcraft)
+TEXT 	5 pop up button Zoom, Value: 100%
+TEXT 	6 pop up button Rotazione, Value: 0°
+TEXT 	7 button (disabled) Prima tavola da disegno
+TEXT 	8 button (disabled) Tavola da disegno precedente
+TEXT 	9 pop up button (disabled) Tavola da disegno, Value: –
+TEXT 	10 button (disabled) Tavola da disegno successiva
+TEXT 	11 button (disabled) Ultima tavola da disegno
+TEXT 	12 text Strumento Selezione
+TEXT 	13 text rendering 0.0 ms
+TEXT 	14 text interfaccia 0.5 ms
+TEXT 	15 text – fps
+TEXT 	16 text Clic sull'oggetto per selezionarlo  |  ⇧Clic per selezionare più oggetti  |  ⌥Trascina l'oggetto per duplicarlo
+TEXT 	17 button Alterna colonna singola/doppia
+TEXT 	18 button Trascina per rendere mobile la barra degli strumenti
+TEXT 	19 toggle button (settable) Strumento Selezione (V), Value: 1
+TEXT 	20 toggle button (settable) Strumento Selezione diretta (A), Value: 0
+TEXT 	21 toggle button (settable) Strumento Lazo (Q), Value: 0
+TEXT 	22 toggle button (settable) Strumento Rettangolo (M), Value: 0
+TEXT 	23 toggle button (settable) Strumento Ellisse (L), Value: 0
+TEXT 	24 toggle button (settable) Strumento Poligono, Value: 0
+TEXT 
+TEXT No UI element is currently focused.
+NATIVE ORIGIN vectorcraft ArtCraftApi
+OFFERED v0.24.1 newer_without_package=None
+PASS OFFICIAL v0.24.1 Dmg https://github.com/storytold/vectorcraft/releases/download/v0.24.1/vectorcraft-0.24.1-macos-universal.dmg 178405039 8dee5996b0d95fc0a8bc8b9d95cac24834a623cb08036a0cea8bb6c0e974caad
+BUNDLE <worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app
+PASS NATIVE vectorcraft update: VectorCraft updated to 0.24.1; package_bytes=178405039; elapsed=23.403s
+Identifier=ai.storyteller.vectorcraft
+TeamIdentifier=DJ6XS33FX8
+<worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.24.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+INFO.PLIST usage keys: none
+BUNDLE helpers: none
+PASS NATIVE vectorcraft open-new: Launch request accepted; bundle=<worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app
+PROCESSES 57285 <worktree>/.proof123mac/profile-vectorcraft.QSLgo6CS/Applications/VectorCraft.app/Contents/MacOS/VectorCraft;
+VERSION WHILE OPEN 0.24.1
+WINDOWS [0] id:8808 "VectorCraft" (1512x949 @ 0,33) screen:0
+TEXT VectorCraft (pid 57285, ai.storyteller.vectorcraft)
+TEXT   Window: id:8808 "VectorCraft" (1512x949 @ 0,33)
+TEXT   Visible elements: 115  Focused: none  Coordinates: window
+TEXT   Truncated: no
+TEXT   Screenshot skipped (--no-screenshot)
+TEXT 
+TEXT App=ai.storyteller.vectorcraft (pid 57285)
+TEXT Window: "VectorCraft", App: VectorCraft.
+TEXT 
+TEXT Showing the first 25 of 115 elements.
+TEXT 0 standard window VectorCraft
+TEXT 	1 toggle button (settable) Home, Value: 1
+TEXT 	2 container Cambia area di lavoro
+TEXT 	3 button Cerca comandi e strumenti  (⇧⌘/)
+TEXT 	4 container Unisciti alla comunità di ArtCraft su Discord (discord.gg/artcraft)
+TEXT 	5 pop up button Zoom, Value: 100%
+TEXT 	6 pop up button Rotazione, Value: 0°
+TEXT 	7 button (disabled) Prima tavola da disegno
+TEXT 	8 button (disabled) Tavola da disegno precedente
+TEXT 	9 pop up button (disabled) Tavola da disegno, Value: –
+TEXT 	10 button (disabled) Tavola da disegno successiva
+TEXT 	11 button (disabled) Ultima tavola da disegno
+TEXT 	12 text Strumento Selezione
+TEXT 	13 text rendering 0.0 ms
+TEXT 	14 text interfaccia 0.4 ms
+TEXT 	15 text – fps
+TEXT 	16 text Clic sull'oggetto per selezionarlo  |  ⇧Clic per selezionare più oggetti  |  ⌥Trascina l'oggetto per duplicarlo
+TEXT 	17 button Alterna colonna singola/doppia
+TEXT 	18 button Trascina per rendere mobile la barra degli strumenti
+TEXT 	19 toggle button (settable) Strumento Selezione (V), Value: 1
+TEXT 	20 toggle button (settable) Strumento Selezione diretta (A), Value: 0
+TEXT 	21 toggle button (settable) Strumento Lazo (Q), Value: 0
+TEXT 	22 toggle button (settable) Strumento Rettangolo (M), Value: 0
+TEXT 	23 toggle button (settable) Strumento Ellisse (L), Value: 0
+TEXT 	24 toggle button (settable) Strumento Poligono, Value: 0
+TEXT 
+TEXT No UI element is currently focused.
+PASS NATIVE vectorcraft remove: VectorCraft was removed; package_bytes=0; elapsed=0.102s
+SYSTEM FOLDER REMOVED <user cache>/ai.storyteller.vectorcraft
+OUTSIDE THE WORKTREE nothing
+PASS NATIVE CYCLE vectorcraft, private Trash and synthetic data preserved

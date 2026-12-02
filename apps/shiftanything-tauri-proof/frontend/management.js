@@ -8,7 +8,7 @@
   const panel = document.createElement('main');
   panel.className = 'main native-apps';
   panel.hidden = true;
-  panel.innerHTML = `<div class="mhead"><h1 tabindex="-1">${it?'Le mie app':'My apps'}</h1><div class="manage-tools"><button class="btn" data-native-check>${it?'Cerca aggiornamenti':'Check for updates'}</button><button class="btn solid" data-native-bulk>${it?'Aggiorna tutte':'Update all'}</button></div></div><p class="manage-status" role="status" aria-live="polite"></p><div class="manage-group" data-native-pending-group hidden><h2>${it?'Installazioni in corso':'Installations in progress'} · <span data-native-pending-count>0</span></h2><div data-native-installs></div></div><div class="manage-group"><h2>${it?'Aggiornamenti':'Updates'} · <span data-native-update-count>0</span></h2><div data-native-updates></div></div><div class="manage-group"><h2>${it?'Installate senza aggiornamenti':'Installed without updates'} · <span data-native-installed-count>0</span></h2><div data-native-installed></div></div>`;
+  panel.innerHTML = `<div class="mhead"><h1 tabindex="-1">${it?'Le mie app':'My apps'}</h1><div class="manage-tools"><button class="btn" data-native-check>${it?'Cerca aggiornamenti':'Check for updates'}</button><button class="btn" data-native-bulk disabled>${it?'Aggiorna tutte':'Update all'}</button></div></div><p class="manage-status" role="status" aria-live="polite"></p><div class="manage-group" data-native-pending-group hidden><h2>${it?'Installazioni in corso':'Installations in progress'} · <span data-native-pending-count>0</span></h2><div data-native-installs></div></div><div class="manage-group"><h2>${it?'Aggiornamenti':'Updates'} · <span data-native-update-count>0</span></h2><div data-native-updates></div></div><div class="manage-group"><h2>${it?'Installate senza aggiornamenti':'Installed without updates'} · <span data-native-installed-count>0</span></h2><div data-native-installed></div></div>`;
   catalogBody.after(panel);
   let snapshot;
   let catalog;
@@ -34,6 +34,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.view = 'manage';
+      if (node.dataset.onlySection) button.dataset.onlySection = node.dataset.onlySection;
       button.setAttribute('aria-pressed','false');
       button.textContent = node.textContent;
       node.replaceWith(button);
@@ -104,15 +105,14 @@
       source.dataset.catalogLink = app.id;
       actions.append(source);
     }
-    if (app.installed && app.update_available) {
+    if (app.installed && app.update_available && !app.job) {
       const update = action(app, 'update', it?'Aggiorna':'Update');
       update.disabled ||= !app.detected || !app.installable || !app.compatible;
-      update.classList.toggle('solid', !update.disabled);
       actions.append(update);
     }
     if (app.installed) {
       const open = action(app, 'open', it?'Apri':'Open');
-      open.disabled ||= app.can_open === false;
+      open.disabled ||= !app.detected || app.can_open === false;
       actions.append(open);
     }
     const details = text('button', it?'Scheda':'Details', 'btn');
@@ -193,5 +193,5 @@
     } catch (error) { status.textContent = String(error); }
   });
   window.addEventListener('native-snapshot', event => {snapshot=event.detail;render();});
-  invoke('catalog_snapshot').then(data => {catalog=data;render();}).catch(error => {panel.querySelector('.manage-status').textContent=String(error);});
+  window.shiftCatalogData.then(data => {catalog=data;render();}).catch(error => {panel.querySelector('.manage-status').textContent=String(error);});
 })();

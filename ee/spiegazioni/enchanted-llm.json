@@ -1,0 +1,541 @@
+{
+ "checked": {
+  "commit": "84d0e26df7b2add017bedb8ca1f60d824ed337a6",
+  "content_sha256": "d329c188cbf4b3362ceef09863b552f5f9d234f5842d03049d905c41bd4ce41c"
+ },
+ "commit": "84d0e26df7b2add017bedb8ca1f60d824ed337a6",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you chat with AI models that run on a server you control, with an interface similar to ChatGPT.",
+    "it": "Serve a chattare con modelli di intelligenza artificiale che girano su un server che controlli tu, con un'interfaccia simile a quella di ChatGPT."
+   },
+   "cites": [
+    {
+     "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "It's essentially ChatGPT app UI that connects to your private models."
+    },
+    {
+     "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "Note: You will need to run your own Ollama server to use the app."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Conversations are saved in a database on the device. Settings, such as the server address and the access token, are saved in the device preferences. Requests go to the server set in the settings. The file PRIVACY.md states that the app does not track the activities of its users and collects no private information outside the Apple ecosystem.",
+    "it": "Le conversazioni sono salvate in un database sul dispositivo. Le impostazioni, come l'indirizzo del server e il token di accesso, sono salvate nelle preferenze del dispositivo. Le richieste vanno al server indicato nelle impostazioni. Il file PRIVACY.md dichiara che l'app non traccia le attività degli utenti e che non raccoglie informazioni private al di fuori dell'ecosistema Apple."
+   },
+   "cites": [
+    {
+     "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+     "lines": "26",
+     "path": "Enchanted/Services/SwiftDataService.swift",
+     "quote": "let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)"
+    },
+    {
+     "blob": "8d301625a2cf817fa0bb2480d0ee8a56645fb5ce",
+     "lines": "16",
+     "path": "Enchanted/UI/Shared/Settings/Settings.swift",
+     "quote": "private var ollamaUri: String = \"\""
+    },
+    {
+     "blob": "8d301625a2cf817fa0bb2480d0ee8a56645fb5ce",
+     "lines": "21",
+     "path": "Enchanted/UI/Shared/Settings/Settings.swift",
+     "quote": "@AppStorage(\"ollamaBearerToken\") private var ollamaBearerToken: String = \"\""
+    },
+    {
+     "blob": "92a9ac0977fa44f095f66204d681caa8820746c5",
+     "lines": "1",
+     "path": "PRIVACY.md",
+     "quote": "Enchanted does not track activity or actions from its users. No private information is collected by the app outside the Apple ecosystem."
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need an Apple device, with macOS, iOS or visionOS. You also need an Ollama server, meaning a program that runs the models, version 0.1.14 or later. The server can run on your computer, but the device with the app must be able to reach it.",
+    "it": "Serve un dispositivo Apple, con macOS, iOS o visionOS. Serve anche un server Ollama, cioè un programma che fa girare i modelli, nella versione 0.1.14 o successiva. Il server può stare sul tuo computer, ma il dispositivo con l'app deve riuscire a raggiungerlo."
+   },
+   "cites": [
+    {
+     "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "elegant macOS/iOS/visionOS app for working with privately hosted models"
+    },
+    {
+     "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+     "lines": "98",
+     "path": "README.md",
+     "quote": "Enchanted requires Ollama v0.1.14 or later."
+    },
+    {
+     "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+     "lines": "20",
+     "path": "README.md",
+     "quote": "Note: You will need to run your own Ollama server to use the app."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "enchanted-llm",
+ "model": "claude-haiku-5-5",
+ "release": "v1.8.2",
+ "repo": "https://github.com/gluonfield/enchanted",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+       "lines": "11",
+       "path": "Enchanted/Services/SwiftDataService.swift",
+       "quote": "final actor SwiftDataService: ModelActor {"
+      },
+      {
+       "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+       "lines": "19",
+       "path": "Enchanted/Services/SwiftDataService.swift",
+       "quote": "let sharedModelContainer: ModelContainer = {"
+      },
+      {
+       "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+       "lines": "26",
+       "path": "Enchanted/Services/SwiftDataService.swift",
+       "quote": "let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)"
+      }
+     ],
+     "text": {
+      "en": "`SwiftDataService` is an `actor`, and it builds a `ModelContainer` with a schema that lists the data types.",
+      "it": "`SwiftDataService` è un `actor`, e costruisce un `ModelContainer` con uno schema che elenca i tipi di dati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "16",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "static let shared = ConversationStore(swiftDataService: SwiftDataService.shared)"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "35",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "init(swiftDataService: SwiftDataService) {"
+      }
+     ],
+     "text": {
+      "en": "`ConversationStore` receives `SwiftDataService` in its initializer, and the shared instance passes it in ready to use.",
+      "it": "`ConversationStore` riceve `SwiftDataService` nel suo costruttore, e l'istanza condivisa lo passa già pronto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "166",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "if await OllamaService.shared.ollamaKit.reachable() {"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "171",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "self.generation = OllamaService.shared.ollamaKit.chat(data: request)"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "180",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "self?.handleReceive(response)"
+      }
+     ],
+     "text": {
+      "en": "`ConversationStore` calls `reachable` before `chat`, and the response pieces pass through `handleReceive`.",
+      "it": "`ConversationStore` chiama `reachable` prima di `chat`, e i pezzi di risposta passano da `handleReceive`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "34c6f32866bcf2de02eb396a9748fccf30517465",
+       "lines": "11",
+       "path": "Enchanted/UI/Shared/ApplicationEntry.swift",
+       "quote": "struct ApplicationEntry: View {"
+      },
+      {
+       "blob": "2e3fb4365f784a761ef5afb9e9d849ce9ce3635f",
+       "lines": "11",
+       "path": "Enchanted/Services/OllamaService.swift",
+       "quote": "class OllamaService: @unchecked Sendable {"
+      },
+      {
+       "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+       "lines": "11",
+       "path": "Enchanted/Services/SwiftDataService.swift",
+       "quote": "final actor SwiftDataService: ModelActor {"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "15",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "final class ConversationStore: Sendable {"
+      }
+     ],
+     "text": {
+      "en": "The code is split into folders: the interface, the services for the server and the database, and the stores that hold the app's state.",
+      "it": "Il codice è diviso in cartelle: l'interfaccia, i servizi per il server e per il database, e gli store che tengono lo stato dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+       "lines": "26",
+       "path": "Enchanted/Services/SwiftDataService.swift",
+       "quote": "let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)"
+      },
+      {
+       "blob": "d90719400979f622ddebea5e5b4f5715e1dd7ab7",
+       "lines": "22",
+       "path": "Enchanted/Services/SwiftDataService.swift",
+       "quote": "ConversationSD.self,"
+      }
+     ],
+     "text": {
+      "en": "Conversation data is saved in a database on the device.",
+      "it": "I dati delle conversazioni vengono salvati in un database sul dispositivo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "179",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "}, receiveValue: { [weak self] response in"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "195",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "currentMessageBuffer = currentMessageBuffer + responseContent"
+      }
+     ],
+     "text": {
+      "en": "Answers arrive in pieces: the app receives one piece at a time and adds it to the text of the message.",
+      "it": "Le risposte arrivano a pezzi: l'app riceve un pezzo alla volta e lo aggiunge al testo del messaggio."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c301b2cd7cc575b468c65b90d12a98992dcef643",
+       "lines": "12",
+       "path": "Enchanted/Models/AppColorScheme.swift",
+       "quote": "case light, dark, system"
+      },
+      {
+       "blob": "c301b2cd7cc575b468c65b90d12a98992dcef643",
+       "lines": "29",
+       "path": "Enchanted/Models/AppColorScheme.swift",
+       "quote": "var toiOSFormat: ColorScheme? {"
+      }
+     ],
+     "text": {
+      "en": "`AppColorScheme` is an enum with the cases `light`, `dark` and `system`, and `toiOSFormat` converts it to an optional `ColorScheme`.",
+      "it": "`AppColorScheme` è un enum con i casi `light`, `dark` e `system`, e `toiOSFormat` lo converte in un `ColorScheme` opzionale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "34c6f32866bcf2de02eb396a9748fccf30517465",
+       "lines": "12",
+       "path": "Enchanted/UI/Shared/ApplicationEntry.swift",
+       "quote": "@AppStorage(\"colorScheme\") private var colorScheme: AppColorScheme = .system"
+      },
+      {
+       "blob": "34c6f32866bcf2de02eb396a9748fccf30517465",
+       "lines": "49",
+       "path": "Enchanted/UI/Shared/ApplicationEntry.swift",
+       "quote": ".preferredColorScheme(colorScheme.toiOSFormat)"
+      }
+     ],
+     "text": {
+      "en": "`ApplicationEntry` applies `preferredColorScheme` using the value of `colorScheme` read from `AppStorage`.",
+      "it": "`ApplicationEntry` applica `preferredColorScheme` con il valore di `colorScheme` letto da `AppStorage`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5fa7634e55d1b8aab468c08a7bf619d464c33fce",
+       "lines": "18",
+       "path": "Enchanted/Assets.xcassets/Colors/grayCustom.colorset/Contents.json",
+       "quote": "\"appearance\" : \"luminosity\","
+      },
+      {
+       "blob": "5fa7634e55d1b8aab468c08a7bf619d464c33fce",
+       "lines": "19",
+       "path": "Enchanted/Assets.xcassets/Colors/grayCustom.colorset/Contents.json",
+       "quote": "\"value\" : \"dark\""
+      }
+     ],
+     "text": {
+      "en": "grayCustom has two entries with the same colour components: a base one, and one tied to the `luminosity` appearance with the value `dark`.",
+      "it": "grayCustom ha due voci con gli stessi componenti di colore: una base, e una legata all'aspetto `luminosity` con valore `dark`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c301b2cd7cc575b468c65b90d12a98992dcef643",
+       "lines": "12",
+       "path": "Enchanted/Models/AppColorScheme.swift",
+       "quote": "case light, dark, system"
+      },
+      {
+       "blob": "34c6f32866bcf2de02eb396a9748fccf30517465",
+       "lines": "12",
+       "path": "Enchanted/UI/Shared/ApplicationEntry.swift",
+       "quote": "private var colorScheme: AppColorScheme = .system"
+      }
+     ],
+     "text": {
+      "en": "The app has a theme setting: light, dark, or the one from the system.",
+      "it": "L'app ha un'impostazione per il tema: chiaro, scuro oppure quello del sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "196baa008628de0cc8b778158bb65a90709101ce",
+       "lines": "12",
+       "path": "Enchanted/Extensions/Colours+Extension.swift",
+       "quote": "static let primary = Color(.label)"
+      },
+      {
+       "blob": "0f308546f1a8ca3bf6d46c16b323ee7e97c1ff23",
+       "lines": "24",
+       "path": "Enchanted/Assets.xcassets/Colors/gray2Custom.colorset/Contents.json",
+       "quote": "\"reference\" : \"systemGray2Color\""
+      }
+     ],
+     "text": {
+      "en": "The app uses Apple's system colours, for example for text, and also some custom greys.",
+      "it": "L'app usa i colori di sistema di Apple, per esempio per il testo, e anche alcuni grigi personalizzati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5fa7634e55d1b8aab468c08a7bf619d464c33fce",
+       "lines": "19",
+       "path": "Enchanted/Assets.xcassets/Colors/grayCustom.colorset/Contents.json",
+       "quote": "\"value\" : \"dark\""
+      }
+     ],
+     "text": {
+      "en": "One of the custom greys has an entry for the dark appearance, but with the same colour values as the base entry, so the grey does not change.",
+      "it": "Uno dei grigi personalizzati ha una voce per l'aspetto scuro, ma con gli stessi valori di colore della voce base, quindi il grigio non cambia."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "110",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "func sendPrompt(userPrompt: String, model: LanguageModelSD"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "155",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "assistantMessage.conversation = conversation"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "168",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "var request = OKChatRequestData(model: model.name, messages: messageHistory)"
+      }
+     ],
+     "text": {
+      "en": "`sendPrompt` in `ConversationStore` creates the user message and the empty assistant message, then builds an `OKChatRequestData` with the history.",
+      "it": "`sendPrompt` in `ConversationStore` crea il messaggio dell'utente e quello vuoto dell'assistente, poi costruisce un `OKChatRequestData` con la cronologia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e3fb4365f784a761ef5afb9e9d849ce9ce3635f",
+       "lines": "21",
+       "path": "Enchanted/Services/OllamaService.swift",
+       "quote": "func initEndpoint(url: String? = nil"
+      },
+      {
+       "blob": "2e3fb4365f784a761ef5afb9e9d849ce9ce3635f",
+       "lines": "23",
+       "path": "Enchanted/Services/OllamaService.swift",
+       "quote": "let localStorageUrl = UserDefaults.standard.string(forKey: \"ollamaUri\")"
+      },
+      {
+       "blob": "2e3fb4365f784a761ef5afb9e9d849ce9ce3635f",
+       "lines": "24",
+       "path": "Enchanted/Services/OllamaService.swift",
+       "quote": "let bearerToken = UserDefaults.standard.string(forKey: \"ollamaBearerToken\")"
+      }
+     ],
+     "text": {
+      "en": "`initEndpoint` in `OllamaService` reads `ollamaUri` and `ollamaBearerToken` from `UserDefaults`.",
+      "it": "`initEndpoint` in `OllamaService` legge `ollamaUri` e `ollamaBearerToken` da `UserDefaults`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9780f942d8b5de891ed5cf4c5231250f55592d20",
+       "lines": "31",
+       "path": "Enchanted/Stores/AppStore.swift",
+       "quote": "pingInterval = Double(storedIntervalString) ?? 5"
+      },
+      {
+       "blob": "9780f942d8b5de891ed5cf4c5231250f55592d20",
+       "lines": "45",
+       "path": "Enchanted/Stores/AppStore.swift",
+       "quote": "timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { _ in"
+      }
+     ],
+     "text": {
+      "en": "`AppStore` starts a `Timer` for the reachability check, and its interval comes from `pingInterval`.",
+      "it": "`AppStore` avvia un `Timer` per il controllo di raggiungibilità, e il suo intervallo arriva da `pingInterval`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+       "lines": "12",
+       "path": "README.md",
+       "quote": "It's essentially ChatGPT app UI that connects to your private models."
+      },
+      {
+       "blob": "abb0e5edbb407bf585f3a6807c888b6df58d81a0",
+       "lines": "20",
+       "path": "README.md",
+       "quote": "Note: You will need to run your own Ollama server to use the app."
+      }
+     ],
+     "text": {
+      "en": "The app is a chat interface that sends your questions to an Ollama server, a program that runs artificial intelligence models.",
+      "it": "L'app è un'interfaccia di chat che manda le tue domande a un server Ollama, cioè un programma che fa girare modelli di intelligenza artificiale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8d301625a2cf817fa0bb2480d0ee8a56645fb5ce",
+       "lines": "16",
+       "path": "Enchanted/UI/Shared/Settings/Settings.swift",
+       "quote": "private var ollamaUri: String = \"\""
+      },
+      {
+       "blob": "2e3fb4365f784a761ef5afb9e9d849ce9ce3635f",
+       "lines": "22",
+       "path": "Enchanted/Services/OllamaService.swift",
+       "quote": "let defaultUrl = \"http://localhost:11434\""
+      }
+     ],
+     "text": {
+      "en": "In the settings you write the address of your server and the app saves it on the device. If the field is empty, it uses a default address that points to the device itself.",
+      "it": "Nelle impostazioni scrivi l'indirizzo del tuo server e l'app lo salva sul dispositivo. Se il campo è vuoto, usa un indirizzo predefinito che punta al dispositivo stesso."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "166",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "if await OllamaService.shared.ollamaKit.reachable() {"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "185",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "self.handleError(\"Server unreachable\")"
+      }
+     ],
+     "text": {
+      "en": "Before sending the question, the app checks that the server answers. If it does not answer, it shows an error message.",
+      "it": "Prima di inviare la domanda, l'app verifica che il server risponda. Se non risponde, mostra un messaggio di errore."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "22",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "/// Throttling UI updates seem to fix the issue."
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "179",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "}, receiveValue: { [weak self] response in"
+      },
+      {
+       "blob": "c9043ea35e3298bdac92680fa2f263b68b880357",
+       "lines": "197",
+       "path": "Enchanted/Stores/ConversationStore.swift",
+       "quote": "throttler.throttle { [weak self] in"
+      }
+     ],
+     "text": {
+      "en": "The answer appears in pieces while the model writes it. The app updates the screen with a short pause, because doing it non-stop can freeze the interface.",
+      "it": "La risposta compare a pezzi mentre il modello la scrive. L'app aggiorna lo schermo con una piccola pausa, perché farlo di continuo può bloccare l'interfaccia."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.8.2"
+}

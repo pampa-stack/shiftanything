@@ -1,0 +1,2 @@
+1. a cache vuota: download vietato (ConnectionError: vietata dalla guardia)
+2. con il vocabolario in TIKTOKEN_CACHE_DIR: caricato senza rete, 'hello world' = 2 token

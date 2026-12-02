@@ -1,0 +1,258 @@
+//! The verified-apps list and the cards in use for this run (#10, #81): the ones built into the app, a saved
+//! copy, or the signed file downloaded at start-up. Chosen once, before the window, and never changed after.
+use artcraft_launcher_core::{
+    Platform, curated,
+    shift_cards::{self, Context, Merged},
+    shift_catalog::{Active, Catalog, CatalogInfo, Format, Reject, Source},
+};
+use artcraft_launcher_native::{paths::Paths, shift_catalog};
+use std::{collections::BTreeSet, sync::OnceLock};
+
+#[cfg(all(feature = "catalog-test-endpoint", not(debug_assertions)))]
+compile_error!("catalog-test-endpoint is for test builds only: it must not be enabled in a release build");
+
+static ACTIVE: OnceLock<Active> = OnceLock::new();
+static OFFERED: OnceLock<std::collections::BTreeMap<(String, String), BTreeSet<String>>> = OnceLock::new();
+/// What the page draws from the file (#81): `{new: [card…], patches: [{id, …}…]}`, as JSON.
+static PAGE: OnceLock<String> = OnceLock::new();
+static NONE: BTreeSet<String> = BTreeSet::new();
+const NO_CARDS: &str = r#"{"new":[],"patches":[]}"#;
+
+/// The list built into the app, as the v2 file sees it: the same verified apps, the v2 edition's sequence and no known bytes.
+fn bundled() -> Catalog {
+    Catalog::bundled_v2_with(
+        include_str!("../verified-platforms.json"),
+        include_str!("../catalog-edition.json"),
+        Some(include_str!("../auto-checked-platforms.json")),
+    )
+    .unwrap_or_else(|why| {
+        eprintln!("Invalid embedded verified-apps list: {why}");
+        Catalog {
+            sequence: 0,
+            date: "1970-01-01".into(),
+            verified: Default::default(),
+            body_sha256: String::new(),
+            cards: Vec::new(),
+            auto_checked: Default::default(),
+        }
+    })
+}
+
+fn platform_names(platform: Option<Platform>) -> Option<(String, String)> {
+    platform.map(|p| (p.os.label().to_ascii_lowercase(), p.arch.label().to_ascii_lowercase()))
+}
+
+/// Only an id with a recipe compiled into this version can be listed as installable: a native
+/// recipe, or an approved Flathub identity for its card. This is a filter on what a signed file can
+/// name, not the install gate: every install request is still checked by
+/// `automation::Request::validate` (which also pins the repository), then by asset, checksum and
+/// publisher checks. (A stricter copy of `validate` here would drop `invoke-community`, whose
+/// recipe downloads from `invoke-ai/launcher` while its card points at `invoke-ai/InvokeAI`.)
+fn has_recipe(id: &str) -> bool {
+    use artcraft_launcher_core::flathub;
+    // Only the cards built into this version: a card from the signed file never has a recipe.
+    curated::NATIVE_APPS.iter().any(|app| app.id == id)
+        || curated::bundled().iter().any(|card| card.id == id && flathub::approved_catalog_identity(card))
+}
+
+/// The list built into the app, without looking at the network or at any saved copy.
+fn bundled_only(reason: Option<Reject>) -> (Active, Merged) {
+    let names = platform_names(Platform::current());
+    let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
+    (Active::new(&bundled(), Source::Bundled, reason, platform, shift_catalog::today(), has_recipe), Merged::default())
+}
+
+/// The cards of the chosen file, read against the cards built into this version and installed before anything reads
+/// them. Only a file newer than the built-in edition brings cards; an older or equal one only its verified list.
+fn brings_cards(catalog: &Catalog, built_in: &Catalog) -> bool {
+    !catalog.cards.is_empty() && catalog.sequence > built_in.sequence
+}
+
+fn cards_of(catalog: &Catalog, built_in: &Catalog) -> (Merged, bool) {
+    if !brings_cards(catalog, built_in) {
+        return (Merged::default(), false);
+    }
+    let merged = shift_cards::merge(&curated::bundled_values(), &catalog.cards, &Context::runtime(shift_catalog::today()));
+    for card in &merged.discarded {
+        eprintln!("card {} of the signed file not used: {} ({})", card.id, card.code, card.field);
+    }
+    let applied = curated::install_remote(merged.changed.clone(), merged.new.clone());
+    (merged, applied)
+}
+
+fn finish(active: Active, catalog: &Catalog) -> (Active, Merged) {
+    let (merged, applied) = cards_of(catalog, &bundled());
+    (active.with_cards(merged.info(applied)), if applied { merged } else { Merged::default() })
+}
+
+fn build(paths: &Paths) -> (Active, Merged) {
+    let names = platform_names(Platform::current());
+    let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
+    let (active, catalog) = shift_catalog::load_at_startup(Format::V2, paths, &bundled(), platform, shift_catalog::today(), has_recipe);
+    finish(active, &catalog)
+}
+
+/// Reads the list once, at start-up. A verification profile (isolated) never downloads from GitHub
+/// and never touches the user's saved copy: it uses the list built into the app, so a proof gives
+/// the same result on every machine. Only the test build, with both test variables set, may
+/// download, from its loopback server and into the profile's own folder. Tests do not call this:
+/// they see the list built into the app.
+pub fn init(isolated: bool, root: &std::path::Path) {
+    ACTIVE.get_or_init(|| {
+        let (active, merged) = chosen(isolated, root);
+        // The automatic checks of this run (#208): chosen once, before anything asks for a package.
+        let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
+        let page = serde_json::json!({"new": merged.new, "patches": merged.patches});
+        let _ = PAGE.set(serde_json::to_string(&page).unwrap_or_else(|_| NO_CARDS.into()));
+        active
+    });
+}
+
+fn chosen(isolated: bool, root: &std::path::Path) -> (Active, Merged) {
+    if isolated {
+        #[cfg(feature = "catalog-test-endpoint")]
+        if let Some(found) = test_endpoint(&Paths::under(root)) {
+            return found;
+        }
+        let _ = root;
+        return bundled_only(Some(Reject::IsolatedProfile));
+    }
+    match Paths::new() {
+        Ok(paths) => build(&paths),
+        Err(_) => bundled_only(Some(Reject::NoStorage)),
+    }
+}
+
+fn active() -> &'static Active {
+    ACTIVE.get_or_init(|| {
+        let (active, _) = bundled_only(None);
+        // Same first choice as `init`: the run's automatic checks stand from the first read.
+        let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
+        active
+    })
+}
+
+/// The script the window runs before the page's own: what the page draws from the signed file (#81).
+pub fn page_script() -> String {
+    format!("window.__shiftCards={};", PAGE.get().map_or(NO_CARDS, String::as_str))
+}
+
+pub fn info() -> &'static CatalogInfo {
+    &active().info
+}
+
+/// Verified app ids for this system and architecture.
+pub fn verified(platform: Option<Platform>) -> &'static BTreeSet<String> {
+    let Some((system, architecture)) = platform_names(platform) else { return &NONE };
+    active().ids(&system, &architecture).unwrap_or(&NONE)
+}
+
+/// App ids offered «Installa» on this system (#208): proven, or passed the
+/// automatic check. Internal only: the page shows the same button for both.
+pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
+    let Some((system, architecture)) = platform_names(platform) else { return &NONE };
+    let offered = OFFERED.get_or_init(|| {
+        let mut map: std::collections::BTreeMap<(String, String), BTreeSet<String>> = Default::default();
+        for (system, architectures) in &active().verified {
+            for architecture in architectures.keys() {
+                let mut ids: BTreeSet<String> = active().ids(system, architecture).cloned().unwrap_or_default();
+                ids.extend(active().auto_ids(system, architecture));
+                map.insert((system.clone(), architecture.clone()), ids);
+            }
+        }
+        for (system, architectures) in &active().auto {
+            for architecture in architectures.keys() {
+                let entry = map.entry((system.clone(), architecture.clone())).or_default();
+                entry.extend(active().auto_ids(system, architecture));
+            }
+        }
+        map
+    });
+    offered.get(&(system, architecture)).unwrap_or(&NONE)
+}
+
+/// Test builds only: a loopback server and a public key from a file, to prove the whole path
+/// (download, signature, fallback) on a real window. Both variables must be set, or nothing changes.
+#[cfg(feature = "catalog-test-endpoint")]
+fn test_endpoint(paths: &Paths) -> Option<(Active, Merged)> {
+    use artcraft_launcher_core::shift_catalog::{MAX_BODY_BYTES, key_from_pem};
+    let base = std::env::var("SHIFT_CATALOG_TEST_BASE").ok()?;
+    let key_file = std::env::var_os("SHIFT_CATALOG_TEST_PUBLIC_KEY_FILE")?;
+    if !artcraft_launcher_native::http::is_loopback(&base) || !base.ends_with('/') {
+        eprintln!("SHIFT_CATALOG_TEST_BASE must be a loopback http:// address ending in /");
+        return None;
+    }
+    let key = std::fs::read_to_string(key_file)
+        .map_err(|_| artcraft_launcher_core::shift_catalog::Reject::KeyNotConfigured)
+        .and_then(|pem| key_from_pem(&pem));
+    let url = format!("{base}{}", Format::V2.file_name());
+    let budget = shift_catalog::STARTUP_BUDGET;
+    let fetch: shift_catalog::Fetch = Box::new(move || {
+        artcraft_launcher_native::http::Http::new()?.get_release_asset(&url, &base, MAX_BODY_BYTES + 129, shift_catalog::DOWNLOAD_BUDGET)
+    });
+    let names = platform_names(Platform::current());
+    let platform = names.as_ref().map(|(system, architecture)| (system.as_str(), architecture.as_str()));
+    let (catalog, source, reason) = shift_catalog::choose_as(
+        Format::V2,
+        &shift_catalog::cache_path_for(paths, Format::V2),
+        &bundled(),
+        key,
+        Some(fetch),
+        budget,
+        shift_catalog::today(),
+    );
+    Some(finish(Active::new(&catalog, source, reason, platform, shift_catalog::today(), has_recipe), &catalog))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use artcraft_launcher_core::{Arch, Os};
+
+    #[test]
+    fn the_list_built_into_the_app_is_valid_and_every_listed_app_has_a_recipe() {
+        let catalog = bundled();
+        assert!(catalog.sequence >= 1 && !catalog.verified.is_empty(), "the embedded list or its edition is unreadable");
+        for (system, architectures) in &catalog.verified {
+            for (architecture, ids) in architectures {
+                for id in ids {
+                    assert!(has_recipe(id), "{id} is verified for {system}/{architecture} but this version has no recipe for it");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_built_in_v2_edition_is_a_day_sequence_and_only_a_newer_file_brings_cards() {
+        let built_in = bundled();
+        assert_eq!(built_in.sequence / 100, built_in.date.replace('-', "").parse::<u64>().unwrap_or(0), "{} {}", built_in.sequence, built_in.date);
+        assert!(built_in.cards.is_empty() && built_in.baseline().body_sha256.is_none());
+        let file = |sequence: u64| Catalog { sequence, cards: vec![serde_json::json!({"id": "x"})], ..built_in.clone() };
+        assert!(brings_cards(&file(built_in.sequence + 1), &built_in));
+        assert!(!brings_cards(&file(built_in.sequence), &built_in), "the same edition: its cards are the ones built in");
+        assert!(!brings_cards(&Catalog { cards: vec![], ..file(built_in.sequence + 1) }, &built_in));
+    }
+
+    #[test]
+    fn a_card_from_the_file_has_no_recipe_even_with_a_recipe_id_or_a_flathub_identity() {
+        assert!(!has_recipe("prova-scheda-nuova"));
+        assert!(has_recipe("photocraft"));
+        let remote: artcraft_launcher_core::curated::App = serde_json::from_value(serde_json::json!({
+            "id": "kopia", "name": "Kopia", "author": "x", "level": "base", "delivery": "desktop", "category": "backup",
+            "description": {"it": "a", "en": "b"}, "alternatives": [], "license": "MIT", "repo": "https://github.com/kopia/kopia",
+            "website": "https://kopia.io/", "logo": "https://raw.githubusercontent.com/kopia/kopia/main/l.png", "screenshots": [],
+            "license_url": "https://github.com/kopia/kopia", "media_source": null, "agent": [], "remote": true
+        }))
+        .unwrap();
+        assert!(!artcraft_launcher_core::flathub::approved_catalog_identity(&remote));
+    }
+
+    #[test]
+    fn tests_see_the_embedded_list_and_never_the_network() {
+        let linux = Some(Platform { os: Os::Linux, arch: Arch::X64 });
+        assert!(verified(linux).contains("photocraft"));
+        assert!(verified(Some(Platform { os: Os::Linux, arch: Arch::Arm64 })).is_empty());
+        assert_eq!(info().source, Source::Bundled);
+        assert!(verified(None).is_empty());
+    }
+}

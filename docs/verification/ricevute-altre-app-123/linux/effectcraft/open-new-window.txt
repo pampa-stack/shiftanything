@@ -1,0 +1,3 @@
+EffectCraft - Untitled Project.ecproj
+  Width: 1376
+  Height: 832

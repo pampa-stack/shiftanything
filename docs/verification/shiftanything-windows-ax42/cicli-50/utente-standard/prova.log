@@ -1,0 +1,27 @@
+# Prova da utente standard, guest Windows 11 dell'AX42, 29 nov 2026 03:31-03:39 (ora del guest)
+SETUP ShiftAnything-0.21.0-windows-x64-setup.exe 46962046 byte sha256 8886a29776fa0ee825704679b71f6551d8dffb8d1e6631bf80d10d70876b9689 Authenticode NotSigned
+SETUP_RECEIPT commit f734e24d34d158e7ed423102c79822b3dc79e9fc authenticode off (release-nsis.ps1)
+INSTALL_AS ShiftQa50 (utente standard, non nel gruppo Administrators) con /S
+HKCU_UNINSTALL DisplayName ShiftAnything, DisplayVersion 0.21.0, InstallLocation "C:\Users\ShiftQa50\AppData\Local\ShiftAnything"
+PROCESS ShiftAnything.exe owner=ShiftQa50 path=C:\Users\ShiftQa50\AppData\Local\ShiftAnything\ShiftAnything.exe
+UPDATER_STATE {"current":"0.21.0","available":null,"status":"error","error":"check_failed"}
+UPDATER_STATE_AFTER_CHECK {"current":"0.21.0","available":null,"status":"error","error":"check_failed"}
+UPDATER_NOTE check_failed: l'endpoint di prova della PR #17 (trycloudflare) non esiste piu'. Non e' installation_unsupported: il canale e' configurato e la copia installata e' riconosciuta.
+LOCAL_ADMINS DESKTOP-36VK9R3\Administrator (account disattivato: in questa VM nessun amministratore puo' rispondere alla richiesta UAC)
+
+## NAPS2 8.6.1 (MSI solo per tutto il computer)
+CLICK Install -> conferma del launcher "Install / NAPS2 · Action on this computer" -> Approve
+UAC "Do you want to allow this app to make changes to your device?" file 166e61c.msi, "Verified publisher: NAPS2 Software", "To continue, enter an admin username and password.", solo il pulsante No
+UAC_ANSWER No
+MSI_LOG Command Line: ... ALLUSERS=1 ... ; Installation success or error status: 1602 (annullata dall'utente)
+LAUNCHER_AFTER stato "Ready", la scheda torna a "Install"; nessun messaggio dice che l'installazione non e' avvenuta
+REGISTRY nessuna voce NAPS2 in HKLM Uninstall
+
+## Zulip 5.14.3 (MSI con doppio ambito, per utente o per computer)
+CLICK Install -> conferma "Install / Zulip · Action on this computer" -> Approve
+MSI_LOG Command Line: ... ALLUSERS=1 ... ; PROPERTY CHANGE: Modifying ALLUSERS property. Its current value is '2'. Its new value: '1'.
+UAC "Do you want to allow this app to make changes to your device?" file 166e61d.msi, "Verified publisher: Kandra Labs, Inc.", "To continue, enter an admin username and password.", solo il pulsante No
+UAC_ANSWER No
+MSI_LOG Installation success or error status: 1602
+LAUNCHER_AFTER stato "Ready", la scheda torna a "Install", nessun messaggio
+REGISTRY nessuna voce Zulip in HKLM Uninstall

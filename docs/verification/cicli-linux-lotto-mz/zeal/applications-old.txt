@@ -1,0 +1,4 @@
+total 132508
+drwxr-xr-x 2 qa qa      4096 Nov 30 20:32 .
+drwxr-x--- 9 qa qa      4096 Nov 30 20:32 ..
+-rwxr-xr-x 1 qa qa 135678456 Nov 30 20:32 Zeal-0.9.1-x86_64.AppImage

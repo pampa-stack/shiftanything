@@ -56,6 +56,7 @@
 	Open {version}	{version} ვერსიის გახსნა
 	Open {installed} without updating. {latest} stays available.	{installed} ვერსიის გახსნა განახლების გარეშე. {latest} ვერსია ხელმისაწვდომი რჩება.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} უკვე გამოვიდა, მაგრამ ArtCraft Launcher ვერ დააინსტალირებს მას ამ ასლის ნაცვლად.
+	{latest} has no verified package for this system yet.	{latest}-ს ამ სისტემისთვის შემოწმებული პაკეტი ჯერ არ აქვს.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher ვერ დააინსტალირებს {version} ვერსიას ამ ასლის ნაცვლად.
 	Download for {os}	ჩამოტვირთვა {os}-ისთვის
 	Download	ჩამოტვირთვა
@@ -162,6 +163,7 @@
 	Stop waiting; the update can be started again later	ლოდინის შეწყვეტა; განახლების დაწყება მოგვიანებითაც შეიძლება
 	Download again	ხელახლა ჩამოტვირთვა
 	Install cancelled	ინსტალაცია გაუქმდა
+	Cancelled: Windows didn't get permission. Nothing was changed.	გაუქმდა: Windows-მა ნებართვა ვერ მიიღო. არაფერი შეცვლილა.
 	Install cancelled. The download is kept for the next try.	ინსტალაცია გაუქმდა. ჩამოტვირთული ფაილი შემდეგი ცდისთვის შენახულია.
 	Update cancelled	განახლება გაუქმდა
 	Uninstall cancelled	დეინსტალაცია გაუქმდა
@@ -497,39 +499,39 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Set by {name} in the environment.	დაყენებულია გარემოში {name}-ით.
 	Fonts you haven't installed show their previews from this server, and installs try it first. Empty uses the default server.	დაუინსტალირებელი შრიფტების გადახედვა ამ სერვერიდან ჩანს და ინსტალაციაც ჯერ მას ცდის. ცარიელი ნიშნავს ნაგულისხმევ სერვერს.
 
-# New pre-release UI: explicit English fallback; translations are supplied through craft-i18n.
-	Enable developer builds	Enable developer builds
-	Enable developer builds?	Enable developer builds?
-	Install developer build	Install developer build
-	New builds as the apps evolve. Stable copies stay separate.	New builds as the apps evolve. Stable copies stay separate.
-	No developer build is available yet.	No developer build is available yet.
-	Only this developer build will be removed. Stable copies and user data are kept.	Only this developer build will be removed. Stable copies and user data are kept.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.
-	Open stable	Open stable
-	Developer Builds	Developer Builds
-	Developer Build	Developer Build
-	Developer builds are off. Installed copies and their data are kept.	Developer builds are off. Installed copies and their data are kept.
-	Developer build installation is unavailable on this platform.	Developer build installation is unavailable on this platform.
-	Show installed copy	Show installed copy
-	Stable	Stable
-	These are developer builds. They will have issues and may lose work.	These are developer builds. They will have issues and may lose work.
-	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.
-	Try nightly builds	Try nightly builds
-	Turn off developer builds	Turn off developer builds
-	Uninstall developer build	Uninstall developer build
-	Uninstall developer build?	Uninstall developer build?
-	Uninstall developer build…	Uninstall developer build…
+# New pre-release UI (translated here; craft-i18n may refine the wording).
+	Enable developer builds	წინასწარი ვერსიების ჩართვა
+	Enable developer builds?	ჩაირთოს წინასწარი ვერსიები?
+	Install developer build	წინასწარი ვერსიის ინსტალაცია
+	New builds as the apps evolve. Stable copies stay separate.	ახალი აწყობები აპლიკაციების განვითარებასთან ერთად. სტაბილური ასლები ცალკე რჩება.
+	No developer build is available yet.	წინასწარი ვერსია ჯერ ხელმისაწვდომი არ არის.
+	Only this developer build will be removed. Stable copies and user data are kept.	წაიშლება მხოლოდ ეს წინასწარი ვერსია. სტაბილური ასლები და მომხმარებლის მონაცემები შენარჩუნდება.
+	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	დაინსტალირდება მხოლოდ შემოწმებული, იზოლირებული აწყობები. გამორთვა არასოდეს შლის დაინსტალირებულ ასლებს ან მათ მონაცემებს.
+	Open stable	სტაბილურის გახსნა
+	Developer Builds	წინასწარი ვერსიები
+	Developer Build	წინასწარი ვერსია
+	Developer builds are off. Installed copies and their data are kept.	წინასწარი ვერსიები გამორთულია. დაინსტალირებული ასლები და მათი მონაცემები შენარჩუნებულია.
+	Developer build installation is unavailable on this platform.	წინასწარი ვერსიების ინსტალაცია ამ პლატფორმაზე მიუწვდომელია.
+	Show installed copy	დაინსტალირებული ასლის ჩვენება
+	Stable	სტაბილური
+	These are developer builds. They will have issues and may lose work.	ეს წინასწარი ვერსიებია. მათ ექნებათ ხარვეზები და სამუშაო შეიძლება დაიკარგოს.
+	They install separately with separate settings. Keep backups: files saved by a newer build may not open in stable versions.	ისინი ცალკე და საკუთარი პარამეტრებით ინსტალირდება. შეინახეთ სარეზერვო ასლები: უფრო ახალი აწყობით შენახული ფაილები შეიძლება სტაბილურ ვერსიებში არ გაიხსნას.
+	Try nightly builds	ღამის აწყობების გასინჯვა
+	Turn off developer builds	წინასწარი ვერსიების გამორთვა
+	Uninstall developer build	წინასწარი ვერსიის დეინსტალაცია
+	Uninstall developer build?	წინასწარი ვერსიის დეინსტალაცია?
+	Uninstall developer build…	წინასწარი ვერსიის დეინსტალაცია…
 
-# Nightly UI clarification (English fallback; translations are maintained in craft-i18n)
-	Developer builds are off.	Developer builds are off.
-	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.
-	Installed developer build	Installed developer build
-	Nightly builds use a separate install and settings. Stable updates stay unchanged.	Nightly builds use a separate install and settings. Stable updates stay unchanged.
+# Nightly UI clarification (translated here; craft-i18n may refine the wording)
+	Developer builds are off.	წინასწარი ვერსიები გამორთულია.
+	Installed copies and their data are kept. To discover new builds, enable developer builds in Settings.	დაინსტალირებული ასლები და მათი მონაცემები შენარჩუნებულია. ახალი აწყობების მოსაძებნად ჩართეთ წინასწარი ვერსიები პარამეტრებში.
+	Installed developer build	დაინსტალირებული წინასწარი ვერსია
+	Nightly builds use a separate install and settings. Stable updates stay unchanged.	ღამის აწყობები ცალკე ინსტალაციასა და ცალკე პარამეტრებს იყენებს. სტაბილური განახლებები უცვლელი რჩება.
 
-# Availability-only Developer Builds destination. English fallback, except the channel paragraph:
+# Availability-only Developer Builds destination. Translated here, except the channel paragraph:
 # its translation predates the rename to Developer Builds and is kept until storytold/craft-i18n updates it.
-	Could not check for developer builds.	Could not check for developer builds.
-	No developer builds are available yet.	No developer builds are available yet.
+	Could not check for developer builds.	წინასწარი ვერსიების შემოწმება ვერ მოხერხდა.
+	No developer builds are available yet.	წინასწარი ვერსიები ჯერ ხელმისაწვდომი არ არის.
 	The developer channel is updated automatically every night with the latest code. It may have bugs, performance and stability issues, and unfinished work. Please use the stable channel for important work.	წინასწარი ვერსიების არხი ყოველ ღამე ავტომატურად განახლდება უახლესი კოდით. მასში შეიძლება იყოს შეცდომები, წარმადობისა და სტაბილურობის პრობლემები და დაუსრულებელი ფუნქციები. მნიშვნელოვანი სამუშაოსთვის გამოიყენეთ სტაბილური არხი.
 
 # Approved consent Copy A: translated paragraphs. The translations predate the rename to Developer Builds
@@ -543,158 +545,178 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 # Distinct nightly discovery; ordinary beta/RC filtering remains unchanged.
 	Nightly builds	ღამის აწყობები
-	Discover nightly builds (Developer Builds page)	ღამის აწყობების მოძიება (Developer Builds გვერდი)
+	Discover nightly builds (Developer Builds page)	ღამის აწყობების მოძიება (წინასწარი ვერსიები გვერდი)
 	Separate installs, settings and data. Turning this off keeps installed copies and their data.	ცალკე ინსტალაციები, პარამეტრები და მონაცემები. გამორთვა ინარჩუნებს დაინსტალირებულ ასლებსა და მათ მონაცემებს.
-	Developer builds aren't available on this platform yet.	Developer builds aren't available on this platform yet.
+	Developer builds aren't available on this platform yet.	წინასწარი ვერსიები ამ პლატფორმაზე ჯერ ხელმისაწვდომი არ არის.
 	Betas and release candidates can replace your stable installation.	ბეტა და გამოშვების კანდიდატმა ვერსიებმა შეიძლება ჩაანაცვლოს თქვენი სტაბილური ინსტალაცია.
 
-# Nightly status (English fallback; localization is maintained upstream).
-	Previous verified result is stale. Check again before installing.	Previous verified result is stale. Check again before installing.
-	Last verified: {ago}	Last verified: {ago}
-	Last attempt: {ago}	Last attempt: {ago}
-	Retry available in {minutes} min	Retry available in {minutes} min
+# Nightly status (translated here; craft-i18n may refine the wording).
+	Previous verified result is stale. Check again before installing.	წინა შემოწმებული შედეგი მოძველებულია. ინსტალაციამდე კვლავ შეამოწმეთ.
+	Last verified: {ago}	ბოლო შემოწმება: {ago}
+	Last attempt: {ago}	ბოლო მცდელობა: {ago}
+	Retry available in {minutes} min	ხელახლა ცდა შესაძლებელია {minutes} წუთში
 	Announcements	განცხადებები
 	No announcements	განცხადებები არ არის
 @plural	Announcements, {n} unread|Announcements, {n} unread	განცხადებები, {n} წაუკითხავი|განცხადებები, {n} წაუკითხავი
-# Going back from a copy whose version has no release of its own (English fallback; translations are maintained in craft-i18n).
-	Go back to {version}?	Go back to {version}?
-	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.
-	Go back	Go back
-	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} isn't published any more, so it couldn't be put back if going back fails.
-	Going back to an older version of {app} isn't available for this kind of install yet.	Going back to an older version of {app} isn't available for this kind of install yet.
+# Going back from a copy whose version has no release of its own (translated here; craft-i18n may refine the wording).
+	Go back to {version}?	დაბრუნდეს {version}-ზე?
+	{app} {installed} isn't published, so if going back to {chosen} fails, the launcher reinstalls {fallback} instead. That's most likely the version you have.	{app} {installed} გამოქვეყნებული არ არის, ამიტომ თუ {chosen}-ზე დაბრუნება ვერ მოხერხდა, გამშვები სანაცვლოდ {fallback}-ს ხელახლა დააინსტალირებს. სავარაუდოდ, ეს არის თქვენთან არსებული ვერსია.
+	Go back	დაბრუნება
+	{app} {version} isn't published any more, so it couldn't be put back if going back fails.	{app} {version} აღარ არის გამოქვეყნებული, ამიტომ დაბრუნების ჩაშლის შემთხვევაში მისი აღდგენა ვერ მოხერხდება.
+	Going back to an older version of {app} isn't available for this kind of install yet.	{app}-ის უფრო ძველ ვერსიაზე დაბრუნება ინსტალაციის ამ ტიპისთვის ჯერ ხელმისაწვდომი არ არის.
 
-# Sh*ftAnything catalog (English fallback).
-	Agent control	Agent control
-	Alternative to	Alternative to
-	Basic	Basic
-	Catalog	Catalog
-	Category	Category
-	GitHub stars	GitHub stars
-	Managed installation not available	Managed installation not available
-	My apps	My apps
-	Publisher	Publisher
-	Reset filters	Reset filters
-	Search	Search
-	Quit Sh*ftAnything	Quit Sh*ftAnything
-	Show Sh*ftAnything	Show Sh*ftAnything
-	All apps	All apps
+# Sh*ftAnything catalog (translated here; craft-i18n may refine the wording).
+	Agent control	აგენტის მართვა
+	Alternative to	ალტერნატივა
+	Basic	ძირითადი
+	Catalog	კატალოგი
+	Category	კატეგორია
+	GitHub stars	GitHub-ის ვარსკვლავები
+	Managed installation not available	მართული ინსტალაცია მიუწვდომელია
+	My apps	ჩემი აპლიკაციები
+	Publisher	გამომცემელი
+	Reset filters	ფილტრების განულება
+	Search	ძიება
+	Quit Sh*ftAnything	Sh*ftAnything-იდან გასვლა
+	Show Sh*ftAnything	Sh*ftAnything-ის ჩვენება
+	All apps	ყველა აპლიკაცია
 
 @plural	Sh*ftAnything · {n} update available|Sh*ftAnything · {n} updates available	Sh*ftAnything · ხელმისაწვდომია {n} განახლება|Sh*ftAnything · ხელმისაწვდომია {n} განახლება
-	Agent request	Agent request
-	Approve this action in the launcher	Approve this action in the launcher
-	Reject	Reject
-	Approve	Approve
-	Connect agent	Connect agent
-	Search the catalog and request app actions. Approve each action in this launcher.	Search the catalog and request app actions. Approve each action in this launcher.
-	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.
-	Copy configuration	Copy configuration
-	Preview unavailable	Preview unavailable
-	Media source	Media source
-	Manage app	Manage app
-	Featured	Featured
-	Setup unavailable	Setup unavailable
-	Check connection	Check connection
-	Documentation	Documentation
-	Agent contacted this launcher in the last minute	Agent contacted this launcher in the last minute
-	No recent agent call. Ask your client to call get_inventory.	No recent agent call. Ask your client to call get_inventory.
-	Examples	Examples
-	Copy examples	Copy examples
-	Request history	Request history
-	No requests in this session	No requests in this session
+	Agent request	აგენტის მოთხოვნა
+	Approve this action in the launcher	დაადასტურეთ ეს მოქმედება გამშვებში
+	Reject	უარყოფა
+	Approve	დადასტურება
+	Connect agent	აგენტის დაკავშირება
+	Search the catalog and request app actions. Approve each action in this launcher.	მოძებნეთ კატალოგში და მოითხოვეთ აპლიკაციების მოქმედებები. თითოეული მოქმედება დაადასტურეთ ამ გამშვებში.
+	Requires uv. Copy this configuration into your MCP client, then keep the launcher open.	საჭიროა uv. დააკოპირეთ ეს კონფიგურაცია თქვენს MCP კლიენტში და გამშვები გახსნილი დატოვეთ.
+	Copy configuration	კონფიგურაციის კოპირება
+	Preview unavailable	გადახედვა მიუწვდომელია
+	Media source	მედიის წყარო
+	Manage app	აპლიკაციის მართვა
+	Featured	გამორჩეული
+	Setup unavailable	დაყენება მიუწვდომელია
+	Check connection	კავშირის შემოწმება
+	Documentation	დოკუმენტაცია
+	Agent contacted this launcher in the last minute	აგენტმა ბოლო ერთ წუთში დაუკავშირდა ამ გამშვებს
+	No recent agent call. Ask your client to call get_inventory.	აგენტის ბოლო გამოძახება არ არის. სთხოვეთ თქვენს კლიენტს get_inventory-ის გამოძახება.
+	Examples	მაგალითები
+	Copy examples	მაგალითების კოპირება
+	Request history	მოთხოვნების ისტორია
+	No requests in this session	ამ სესიაში მოთხოვნები არ არის
 
-	Desktop app	Desktop app
+	Desktop app	დესკტოპ აპლიკაცია
+	Browser app	ვებაპლიკაცია
+	Open in browser	ბრაუზერში გახსნა
 
-	Last update	Last update
+	Last update	ბოლო განახლება
 
-	Download size	Download size
+	Download size	ჩამოტვირთვის ზომა
 
-	Source code	Source code
+	Source code	საწყისი კოდი
 
-	Self-hosted	Self-hosted
+	Self-hosted	საკუთარ სერვერზე განთავსებული
 
-	Contact	Contact
+	Contact	კონტაქტი
 
-	Popularity	Popularity
+	Popularity	პოპულარობა
 
-	MCP available	MCP available
+	MCP available	MCP ხელმისაწვდომია
 
-	CLI control	CLI control
+	CLI control	CLI-ით მართვა
 
-	API control	API control
+	API control	API-ით მართვა
 
-	Control unverified	Control unverified
+	Control unverified	მართვა შეუმოწმებელია
 
-	License	License
+	No API, CLI or MCP found	API, CLI და MCP ვერ მოიძებნა
 
-	Start Sh*ftAnything when I log in	Start Sh*ftAnything when I log in
+	Community MCP	საზოგადოების MCP
 
-	Hide Sh*ftAnything from the Dock while in the background	Hide Sh*ftAnything from the Dock while in the background
+	License not stated	ლიცენზია მითითებული არ არის
 
-	Absent	Absent
-	Add a feature	Add a feature
-	All required features confirmed	All required features confirmed
-	Choose catalog apps	Choose catalog apps
-	Choose what matters. Compare documented features.	Choose what matters. Compare documented features.
-	Compare manually	Compare manually
-	Comparison data unavailable	Comparison data unavailable
-	Complete requirements first, then documented coverage and name.	Complete requirements first, then documented coverage and name.
-	Confirmed	Confirmed
-	Coverage counts confirmed features only. Partial and unverified remain separate.	Coverage counts confirmed features only. Partial and unverified remain separate.
-	Documented coverage	Documented coverage
-	Evidence checked	Evidence checked
-	Features to compare	Features to compare
-	Manual comparison: no evidence profile. No percentage is calculated.	Manual comparison: no evidence profile. No percentage is calculated.
-	No verified evidence	No verified evidence
-	Paid software	Paid software
-	Partial	Partial
-	Required	Required
-	Required feature not confirmed	Required feature not confirmed
-	Required features	Required features
-	Select a documented profile or start a manual comparison.	Select a documented profile or start a manual comparison.
-	Select at least one feature. No percentage is calculated.	Select at least one feature. No percentage is calculated.
-	Source	Source
-	Unverified	Unverified
+	License	ლიცენზია
 
-	Manual comparison. Reuse documented features or add your own.	Manual comparison. Reuse documented features or add your own.
-	No apps selected	No apps selected
-	Remove feature	Remove feature
-	Reuse a documented feature	Reuse a documented feature
+	Start Sh*ftAnything when I log in	Sh*ftAnything-ის გაშვება სისტემაში შესვლისას
 
-	Open-source alternatives	Open-source alternatives
-	Sources / details	Sources / details
-	Workflow Kits	Workflow Kits
-	Workflow kit data unavailable	Workflow kit data unavailable
-	Choose a role and find an app for each stage.	Choose a role and find an app for each stage.
-	Ranking	Ranking
-	Review installation	Review installation
-	Selected apps	Selected apps
-	Stage	Stage
-	Open source alternatives	Open source alternatives
-	Sources checked	Sources checked
-	App unavailable in catalog	App unavailable in catalog
-	Documented features	Documented features
-	Installable	Installable
-	Select	Select
-	In progress	In progress
-	Unmanaged installation	Unmanaged installation
-	Install only these new apps using the native installer. Existing apps will not be updated.	Install only these new apps using the native installer. Existing apps will not be updated.
-	App state changed. Review your selection again.	App state changed. Review your selection again.
-	Install selected apps	Install selected apps
-	Compare in SH*FTER	Compare in SH*FTER
-	Backup and recovery	Backup and recovery
-	Accounting and invoicing	Accounting and invoicing
-	CRM and ERP	CRM and ERP
-	E-commerce	E-commerce
-	Projects and tasks	Projects and tasks
-	Notes and wikis	Notes and wikis
-	Architecture, CAD and BIM	Architecture, CAD and BIM
-	Mapping and GIS	Mapping and GIS
-	Accessibility and reading	Accessibility and reading
-	Education and science	Education and science
-	Not supported on this device	Not supported on this device
-	Recipe to integrate	Recipe to integrate
+	Hide Sh*ftAnything from the Dock while in the background	Sh*ftAnything-ის დამალვა Dock-იდან, სანამ ფონურ რეჟიმშია
+
+	Absent	არ არის
+	Add a feature	ფუნქციის დამატება
+	All required features confirmed	ყველა აუცილებელი ფუნქცია დადასტურებულია
+	Choose catalog apps	კატალოგის აპლიკაციების არჩევა
+	Choose what matters. Compare documented features.	აირჩიეთ, რა არის მნიშვნელოვანი. შეადარეთ დოკუმენტირებული ფუნქციები.
+	Compare manually	ხელით შედარება
+	Comparison data unavailable	შედარების მონაცემები მიუწვდომელია
+	Complete requirements first, then documented coverage and name.	ჯერ შესრულებული მოთხოვნები, შემდეგ დოკუმენტირებული დაფარვა და სახელი.
+	Confirmed	დადასტურებულია
+	Coverage counts confirmed features out of those with a documented state. Features not found are shown as To verify and do not lower it.	დაფარვა ითვლის დადასტურებულ ფუნქციებს იმათგან, რომლებსაც დოკუმენტირებული სტატუსი აქვს. ვერმოძებნილი ფუნქციები ჩანს როგორც „გადასამოწმებელია“ და დაფარვას არ ამცირებს.
+	To verify: {n}	გადასამოწმებელია: {n}
+	Documented coverage	დოკუმენტირებული დაფარვა
+	Evidence checked	შემოწმებული მტკიცებულებები
+	Features to compare	შესადარებელი ფუნქციები
+	Manual comparison: no evidence profile. No percentage is calculated.	ხელით შედარება: მტკიცებულების პროფილი არ არის. პროცენტი არ ითვლება.
+	No verified evidence	შემოწმებული მტკიცებულება არ არის
+	Paid software	ფასიანი პროგრამა
+	Partial	ნაწილობრივი
+	Required	აუცილებელი
+	Required feature not confirmed	აუცილებელი ფუნქცია არ არის დადასტურებული
+	Required features	აუცილებელი ფუნქციები
+	Select a documented profile or start a manual comparison.	აირჩიეთ დოკუმენტირებული პროფილი ან დაიწყეთ ხელით შედარება.
+	Select at least one feature. No percentage is calculated.	აირჩიეთ მინიმუმ ერთი ფუნქცია. პროცენტი არ ითვლება.
+	Source	წყარო
+	Unverified	შეუმოწმებელი
+
+	Manual comparison. Reuse documented features or add your own.	ხელით შედარება. ხელახლა გამოიყენეთ დოკუმენტირებული ფუნქციები ან დაამატეთ საკუთარი.
+	No apps selected	აპლიკაციები არჩეული არ არის
+	Remove feature	ფუნქციის წაშლა
+	Reuse a documented feature	დოკუმენტირებული ფუნქციის ხელახლა გამოყენება
+	No alternatives have documented full support for any selected feature.	არც ერთ ალტერნატივას არ აქვს არჩეული ფუნქციებიდან რომელიმეს სრული დოკუმენტირებული მხარდაჭერა.
+
+	Open-source alternatives	ღია კოდის ალტერნატივები
+	Sources / details	წყაროები / დეტალები
+	Workflow Kits	სამუშაო პროცესის ნაკრებები
+	Workflow kit data unavailable	სამუშაო პროცესის ნაკრების მონაცემები მიუწვდომელია
+	Choose a role and find an app for each stage.	აირჩიეთ როლი და თითოეული ეტაპისთვის იპოვეთ აპლიკაცია.
+	Ranking	რეიტინგი
+	Review installation	ინსტალაციის გადამოწმება
+	Selected apps	არჩეული აპლიკაციები
+	Stage	ეტაპი
+	Open source alternatives	ღია კოდის ალტერნატივები
+	Sources checked	შემოწმებული წყაროები
+	App unavailable in catalog	აპლიკაცია კატალოგში მიუწვდომელია
+	Documented features	დოკუმენტირებული ფუნქციები
+	Installable	დაინსტალირებადი
+	Select	არჩევა
+	In progress	მიმდინარეობს
+	Unmanaged installation	არამართული ინსტალაცია
+	Install only these new apps using the native installer. Existing apps will not be updated.	დააინსტალირეთ მხოლოდ ეს ახალი აპლიკაციები მშობლიური ინსტალერით. არსებული აპლიკაციები არ განახლდება.
+	App state changed. Review your selection again.	აპლიკაციის მდგომარეობა შეიცვალა. კვლავ გადაამოწმეთ თქვენი არჩევანი.
+	Install selected apps	არჩეული აპლიკაციების ინსტალაცია
+	Compare in SH*FTER	შედარება SH*FTER-ში
+	Confirmed open source alternatives	დადასტურებული ღია კოდის ალტერნატივები
+	Confirmed alternatives	დადასტურებული ალტერნატივები
+	One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality.	თითო სტრიქონი SH*FTER-ში არსებული თითო ფასიანი პროგრამისთვის. ითვლის კატალოგის იმ აპლიკაციებს, რომელთაც წყაროთი დადასტურებული მინიმუმ ერთი ფუნქცია აქვთ: ის არ ზომავს პოპულარობას ან ხარისხს.
+	Backup and recovery	სარეზერვო ასლი და აღდგენა
+	Accounting and invoicing	ბუღალტერია და ინვოისები
+	CRM and ERP	CRM და ERP
+	E-commerce	ელექტრონული კომერცია
+	Projects and tasks	პროექტები და ამოცანები
+	Notes and wikis	შენიშვნები და ვიკი
+	Architecture, CAD and BIM	არქიტექტურა, CAD და BIM
+	Mapping and GIS	რუკების შექმნა და GIS
+	Accessibility and reading	ხელმისაწვდომობა და კითხვა
+	Education and science	განათლება და მეცნიერება
+	Not supported on this device	ამ მოწყობილობაზე არ არის მხარდაჭერილი
+	Recipe to integrate	ინტეგრაციის რეცეპტი
 
 
-	Favorites	Favorites
-	Add to favorites	Add to favorites
-	Remove from favorites	Remove from favorites
+	Favorites	რჩეულები
+	Add to favorites	რჩეულებში დამატება
+	Remove from favorites	რჩეულებიდან წაშლა
+	From your system's software sources	სისტემის პროგრამული წყაროებიდან
+	Origin can't be told	წარმოშობა უცნობია
+	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} დაყენებულია თქვენი სისტემის პროგრამული წყაროებიდან ({origin}). ArtCraft Launcher მას apt-ს უტოვებს: განაახლეთ ან წაშალეთ იქ.
+	{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again.	{app} დაყენებულია სისტემურ პაკეტად, მაგრამ apt-ს აქ პაკეტების სია არ აქვს (apt update არ გაშვებულა), ამიტომ ArtCraft Launcher ვერ ადგენს, საიდან მოვიდა და არ ეხება. გაუშვით apt update და თავიდან შეამოწმეთ.
+	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} დაყენებულია სისტემურ პაკეტად, რომლის ვერსიას არც ერთი პროგრამული წყარო არ სთავაზობს, მაშინ როცა წყაროებში მისი სხვა ვერსიებია. ArtCraft Launcher ვერ ადგენს, მათგან მოვიდა თუ ხელით დაყენდა, ამიტომ არ ეხება. განაახლეთ ან წაშალეთ apt-ით.
+	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} დაყენებულია სისტემურ პაკეტად, მაგრამ apt-მა არ თქვა, საიდან მოვიდა, ამიტომ ArtCraft Launcher არ ეხება. სცადეთ თავიდან ან განაახლეთ ან წაშალეთ apt-ით.
+	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} დაყენებულია სისტემურ პაკეტად, რომლის ზუსტ ვერსიას არც ერთი პროგრამული წყარო არ სთავაზობს, მაგრამ ერთ-ერთ წყაროში იგივე ვერსიის ნომერია სხვა რევიზიით. ArtCraft Launcher ვერ ადგენს, რომელია, ამიტომ არ ეხება. განაახლეთ ან წაშალეთ apt-ით.

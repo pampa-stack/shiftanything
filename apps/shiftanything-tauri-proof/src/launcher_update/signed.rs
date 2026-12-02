@@ -1,0 +1,636 @@
+use super::CheckError;
+#[cfg(target_os = "linux")]
+use super::deb;
+use base64::{Engine as _, engine::general_purpose::STANDARD};
+#[cfg(not(windows))]
+use std::path::Path;
+use std::path::PathBuf;
+#[cfg(not(windows))]
+use std::process::Command;
+use std::time::Duration;
+use tauri::{AppHandle, Context, Url, Wry};
+use tauri_plugin_updater::{Update, UpdaterExt};
+
+/// A download is cut when no byte arrives for this long, so a slow line that is still alive finishes.
+const DOWNLOAD_IDLE: Duration = Duration::from_secs(30);
+/// Time to reach the server before the first byte; the same for the check and the download.
+const CONNECT_LIMIT: Duration = Duration::from_secs(15);
+/// The longest a whole download may take, however alive the line is. It bounds time and nothing else:
+/// the updater plugin keeps the whole body in memory and checks the signature only at the end, so a
+/// server that never stops sending is held back by this and the idle limit, not by a size.
+const DOWNLOAD_TOTAL: Duration = Duration::from_secs(30 * 60);
+
+const ENDPOINT: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_ENDPOINT");
+const PUBLIC_KEY: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY");
+#[cfg(target_os = "macos")]
+const TARGET: &str = "darwin-aarch64";
+#[cfg(target_os = "linux")]
+const TARGET: &str = "linux-x86_64-deb";
+#[cfg(windows)]
+const TARGET: &str = "windows-x86_64";
+
+#[derive(Clone)]
+pub(super) struct Channel {
+    endpoint: Url,
+}
+
+fn channel<'a>(endpoint: Option<&str>, public_key: Option<&'a str>) -> Result<(Channel, &'a str), &'static str> {
+    let (endpoint, public_key) = match (endpoint, public_key) {
+        (None, None) => return Err("channel_disabled"),
+        (Some(endpoint), Some(public_key)) => (endpoint, public_key.trim()),
+        _ => return Err("channel_invalid"),
+    };
+    let endpoint = Url::parse(endpoint).map_err(|_| "channel_invalid")?;
+    if !trusted_url(&endpoint) || endpoint.query().is_some() {
+        return Err("channel_invalid");
+    }
+    let decoded = STANDARD.decode(public_key).map_err(|_| "channel_invalid")?;
+    let decoded = std::str::from_utf8(&decoded).map_err(|_| "channel_invalid")?;
+    minisign_verify::PublicKey::decode(decoded).map_err(|_| "channel_invalid")?;
+    Ok((Channel { endpoint }, public_key))
+}
+
+fn trusted_url(url: &Url) -> bool {
+    url.scheme() == "https" && url.has_host() && url.username().is_empty() && url.password().is_none() && url.fragment().is_none()
+}
+
+/// Packages come from the same host that serves the signed manifest.
+fn trusted_download(endpoint: &Url, download: &Url) -> bool {
+    trusted_url(download) && download.host_str() == endpoint.host_str() && download.port_or_known_default() == endpoint.port_or_known_default()
+}
+
+pub(super) fn check_packaged_channel() -> Result<(), &'static str> {
+    let (channel, _) = channel(ENDPOINT, PUBLIC_KEY)?;
+    println!("{TARGET} {}", channel.endpoint);
+    Ok(())
+}
+
+pub(super) fn configure(context: &mut Context<Wry>, isolated: bool) -> Result<Channel, &'static str> {
+    if isolated {
+        return Err("channel_disabled");
+    }
+    let (channel, public_key) = channel(ENDPOINT, PUBLIC_KEY)?;
+    if !check_only_proof() {
+        installed_path().map_err(|_| "installation_unsupported")?;
+    }
+    context.config_mut().plugins.0.insert("updater".into(), plugin_config(public_key));
+    Ok(channel)
+}
+
+/// A debug build started with `SHIFT_UPDATE_CHECK_PROOF=1` checks for updates even where it is not the installed package, so a
+/// proof can watch a real check on a plain build. Installing still needs the installed package (`install` asks `installed_path`)
+/// and refuses. A release build has no such branch.
+fn check_only_proof() -> bool {
+    cfg!(debug_assertions) && std::env::var_os("SHIFT_UPDATE_CHECK_PROOF").is_some_and(|value| value == "1")
+}
+
+/// The updater plugin's settings. Its `Config` accepts unknown keys, so a misspelt flag would be dropped silently.
+fn plugin_config(public_key: &str) -> serde_json::Value {
+    serde_json::json!({
+        "pubkey": public_key,
+        "requireSignedVersion": true,
+    })
+}
+
+/// The limits on every request of the updater, the download included: how long to reach the server and
+/// how long a connection may be silent. The caller sets `https_only` before this.
+fn limits(client: reqwest::ClientBuilder, idle: Duration) -> reqwest::ClientBuilder {
+    client.connect_timeout(CONNECT_LIMIT).read_timeout(idle)
+}
+
+/// A body that arrived whole but is not what was asked for (not JSON) against one that did not arrive whole: `reqwest` calls
+/// both a decode error, and only the first has the JSON parser's error among its causes.
+fn unreadable_content(error: &reqwest::Error) -> bool {
+    let mut cause = std::error::Error::source(error);
+    while let Some(inner) = cause {
+        if inner.is::<serde_json::Error>() {
+            return true;
+        }
+        cause = inner.source();
+    }
+    false
+}
+
+/// Why a check failed, in a word the window can say to anyone: `network` (no complete answer from the server: nothing
+/// reached, or the line stopped before the answer was whole), `server` (it answered, with an error status, a file that cannot
+/// be read, or none for this platform: for us, GitHub) or `other`. The plugin does not check any signature here: that happens at the download.
+fn classify(error: &tauri_plugin_updater::Error) -> &'static str {
+    use tauri_plugin_updater::Error;
+    match error {
+        Error::Reqwest(error)
+            if error.is_connect()
+                || error.is_timeout()
+                || error.is_request()
+                || error.is_body()
+                || (error.is_decode() && !unreadable_content(error)) =>
+        {
+            "network"
+        }
+        // The server was reached and what came back is wrong. A client that could not even be built (no certificate store, a bad
+        // address) is ours, not GitHub's: it stays `other`.
+        Error::Reqwest(error) if error.is_decode() || error.is_status() || error.is_redirect() => "server",
+        Error::ReleaseNotFound
+        | Error::TargetNotFound(_)
+        | Error::TargetsNotFound(_)
+        | Error::Serialization(_)
+        | Error::Semver(_)
+        | Error::Network(_) => "server",
+        _ => "other",
+    }
+}
+
+pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Update>, CheckError> {
+    let builder = app.updater_builder();
+    // Keep the launcher usable if Windows refuses to start the setup; a successful start exits the process.
+    #[cfg(windows)]
+    let builder = builder.on_before_exit(|| {});
+    let invalid_channel = |_| CheckError { code: "channel_invalid", reason: "other" };
+    let updater = builder
+        .endpoints(vec![channel.endpoint.clone()])
+        .map_err(invalid_channel)?
+        .timeout(Duration::from_secs(15))
+        .target(TARGET)
+        .configure_client(|client| limits(client.https_only(true), DOWNLOAD_IDLE))
+        .build()
+        .map_err(invalid_channel)?;
+    let mut update = updater.check().await.map_err(|error| CheckError { code: "check_failed", reason: classify(&error) })?;
+    if let Some(update) = &mut update {
+        if !trusted_download(&channel.endpoint, &update.download_url) || update.signature.trim().is_empty() {
+            return Err(CheckError { code: "release_invalid", reason: "release" });
+        }
+        update.timeout = Some(DOWNLOAD_TOTAL);
+    }
+    Ok(update)
+}
+
+/// A downloaded package whose signature and signed version the updater plugin verified.
+/// macOS and Linux apply it at once; Windows keeps the setup until the launcher is idle.
+pub(super) struct Staged {
+    #[cfg(windows)]
+    update: Update,
+    #[cfg(windows)]
+    bytes: Vec<u8>,
+}
+
+pub(super) async fn install(update: Update) -> Result<Staged, &'static str> {
+    let path = installed_path().map_err(|_| "installation_unsupported")?;
+    let bytes = update.download(|_, _| {}, || {}).await.map_err(|_| "download_or_signature_failed")?;
+    #[cfg(windows)]
+    {
+        let _ = path;
+        if !nsis_setup(&bytes) {
+            return Err("release_invalid");
+        }
+        Ok(Staged { update, bytes })
+    }
+    #[cfg(not(windows))]
+    {
+        tauri::async_runtime::spawn_blocking(move || apply(&path, &update.version, &bytes)).await.map_err(|_| "installation_failed")??;
+        Ok(Staged {})
+    }
+}
+
+/// Starts the updated launcher. Returns only when that could not start.
+pub(super) fn finish(app: &AppHandle, staged: Staged) -> Result<(), &'static str> {
+    #[cfg(windows)]
+    {
+        let _ = app;
+        // The plugin runs the setup with /P /UPDATE /R: it waits for this process, replaces the
+        // installed files and starts the new version. On success the plugin exits this process.
+        staged.update.install(&staged.bytes).map_err(|_| "installation_failed")
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = staged;
+        app.exit(super::RESTART_EXIT_CODE);
+        Ok(())
+    }
+}
+
+#[cfg(any(windows, test))]
+fn nsis_setup(bytes: &[u8]) -> bool {
+    // A PE image carrying the NSIS first-header signature. This only filters the format:
+    // the plugin's minisign check of the signed version is what authenticates the package.
+    const NSIS: &[u8] = b"\xEF\xBE\xAD\xDENullsoftInst";
+    bytes.starts_with(b"MZ") && bytes.windows(NSIS.len()).any(|window| window == NSIS)
+}
+
+#[cfg(not(windows))]
+fn checked_output(binary: &str, args: &[&str], path: &Path) -> Result<String, &'static str> {
+    let output = Command::new(binary).args(args).arg(path).output().map_err(|_| "installation_failed")?;
+    if !output.status.success() {
+        return Err("installation_failed");
+    }
+    String::from_utf8(output.stdout).map_err(|_| "installation_failed")
+}
+
+#[cfg(target_os = "macos")]
+fn installed_path() -> Result<PathBuf, &'static str> {
+    if !cfg!(target_arch = "aarch64") {
+        return Err("installation_unsupported");
+    }
+    let exe = std::env::current_exe().and_then(std::fs::canonicalize).map_err(|_| "installation_unsupported")?;
+    let macos = exe.parent().filter(|p| p.ends_with("Contents/MacOS")).ok_or("installation_unsupported")?;
+    let app = macos.parent().and_then(Path::parent).filter(|p| p.extension().is_some_and(|ext| ext == "app")).ok_or("installation_unsupported")?;
+    const ID: &str = "it.promptica.shiftanything";
+    if plist_value(app, "CFBundleIdentifier")? != ID
+        || exe.file_name().and_then(|p| p.to_str()) != Some(plist_value(app, "CFBundleExecutable")?.as_str())
+    {
+        return Err("installation_unsupported");
+    }
+    Ok(app.to_owned())
+}
+
+#[cfg(target_os = "macos")]
+fn plist_value(app: &Path, key: &str) -> Result<String, &'static str> {
+    let plist = app.join("Contents/Info.plist");
+    checked_output("/usr/bin/plutil", &["-extract", key, "raw", "-o", "-"], &plist).map(|text| text.trim().to_owned())
+}
+
+#[cfg(target_os = "macos")]
+fn apply(app: &Path, version: &str, bytes: &[u8]) -> Result<(), &'static str> {
+    let parent = app.parent().ok_or("installation_unsupported")?;
+    let staging = tempfile::tempdir_in(parent).map_err(|_| "installation_permissions")?;
+    let archive = staging.path().join("update.tar.gz");
+    std::fs::write(&archive, bytes).map_err(|_| "installation_failed")?;
+    let status = Command::new("/usr/bin/tar")
+        .arg("--mac-metadata")
+        .arg("-xzpf")
+        .arg(&archive)
+        .arg("-C")
+        .arg(staging.path())
+        .status()
+        .map_err(|_| "release_invalid")?;
+    if !status.success() {
+        return Err("release_invalid");
+    }
+    let replacement = staging.path().join("Sh*ftAnything.app");
+    if !std::fs::symlink_metadata(&replacement).is_ok_and(|metadata| metadata.is_dir())
+        || plist_value(&replacement, "CFBundleIdentifier")? != "it.promptica.shiftanything"
+        || plist_value(&replacement, "CFBundleShortVersionString")? != version
+        || plist_value(&replacement, "CFBundleExecutable")? != "ShiftAnything"
+    {
+        return Err("release_invalid");
+    }
+    let source = Command::new("/usr/bin/codesign").args(["-dv", "--verbose=4"]).arg(app).output().map_err(|_| "installation_failed")?;
+    let details = String::from_utf8(source.stderr).map_err(|_| "installation_failed")?;
+    let team = details
+        .lines()
+        .find_map(|line| line.strip_prefix("TeamIdentifier="))
+        .filter(|team| team.len() == 10 && team.bytes().all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit()))
+        .ok_or("installation_unsupported")?;
+    let requirement = format!("=anchor apple generic and identifier \"it.promptica.shiftanything\" and certificate leaf[subject.OU] = \"{team}\"");
+    checked_output("/usr/bin/codesign", &["--verify", "--strict", "--deep", "--all-architectures", "-R", &requirement], &replacement)
+        .map_err(|_| "release_invalid")?;
+    let assessment = Command::new("/usr/sbin/spctl")
+        .args(["--assess", "--type", "execute", "--ignore-cache", "--no-cache", "-vv"])
+        .arg(&replacement)
+        .output()
+        .map_err(|_| "release_invalid")?;
+    if !assessment.status.success() || !String::from_utf8_lossy(&assessment.stderr).lines().any(|line| line == "source=Notarized Developer ID") {
+        return Err("release_invalid");
+    }
+    let executable = replacement.join("Contents/MacOS/ShiftAnything");
+    let description = checked_output("/usr/bin/file", &["-b"], &executable).map_err(|_| "release_invalid")?;
+    if !description.contains("Mach-O") || !description.split(|c: char| !c.is_ascii_alphanumeric()).any(|token| token == "arm64") {
+        return Err("release_invalid");
+    }
+    use rustix::fs::{CWD, RenameFlags, renameat_with};
+    renameat_with(CWD, app, CWD, &replacement, RenameFlags::EXCHANGE).map_err(|_| "installation_permissions")
+}
+
+#[cfg(target_os = "linux")]
+fn installed_path() -> Result<PathBuf, &'static str> {
+    const PATH: &str = "/usr/bin/shiftanything";
+    let exe = std::env::current_exe().and_then(std::fs::canonicalize).map_err(|_| "installation_unsupported")?;
+    if !cfg!(target_arch = "x86_64") || exe != Path::new(PATH) || !Path::new("/usr/bin/pkexec").is_file() {
+        return Err("installation_unsupported");
+    }
+    let package = checked_output("/usr/bin/dpkg-query", &["-S"], &exe)?;
+    if package.trim() != "shiftanything: /usr/bin/shiftanything" {
+        return Err("installation_unsupported");
+    }
+    if !installed_version(env!("CARGO_PKG_VERSION"))? {
+        return Err("installation_unsupported");
+    }
+    Ok(exe)
+}
+
+#[cfg(target_os = "linux")]
+fn installed_version(version: &str) -> Result<bool, &'static str> {
+    let installed =
+        checked_output("/usr/bin/dpkg-query", &["-W", "--showformat=${db:Status-Status}\t${Version}\t${Architecture}"], Path::new("shiftanything"))?;
+    Ok(installed == format!("installed\t{version}\tamd64"))
+}
+
+#[cfg(target_os = "linux")]
+fn apply(exe: &Path, version: &str, bytes: &[u8]) -> Result<(), &'static str> {
+    let staging = tempfile::tempdir().map_err(|_| "installation_failed")?;
+    let path = staging.path().join("shiftanything.deb");
+    std::fs::write(&path, bytes).map_err(|_| "installation_failed")?;
+    // Fails before the password prompt when the signed package isn't this release. Root checks again on its own copy.
+    deb::describes_this_release(Path::new(deb::DPKG_DEB), &path, version)?;
+    // The file above can be rewritten by any process of this user while the prompt is open. Root installs a copy
+    // of it that matches the SHA-256 of the bytes verified here, never the file itself (see `deb`).
+    let result = Command::new("/usr/bin/pkexec")
+        .arg(exe)
+        .arg("--install-update-deb")
+        .arg(&path)
+        .arg(deb::sha256_hex(bytes))
+        .arg(version)
+        .stdin(std::process::Stdio::null())
+        .status()
+        .map_err(|_| "installation_failed")?;
+    match result.code() {
+        Some(0) if installed_version(version)? => Ok(()),
+        code => Err(elevated_error(code)),
+    }
+}
+
+/// What the interface is told when the root half did not install the update. `pkexec` exits 126 when the
+/// password prompt is dismissed and 127 when it can't ask; the root half has a code of its own for a package
+/// that changed (see `deb::PACKAGE_CHANGED_EXIT_CODE`); everything else is a failed installation.
+#[cfg(target_os = "linux")]
+fn elevated_error(code: Option<i32>) -> &'static str {
+    match code {
+        Some(126) => "installation_cancelled",
+        Some(127) => "installation_permissions",
+        Some(deb::PACKAGE_CHANGED_EXIT_CODE) => "package_changed",
+        _ => "installation_failed",
+    }
+}
+
+#[cfg(windows)]
+const UNINSTALL_KEY: &str = concat!(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\", env!("SHIFT_WINDOWS_PRODUCT"));
+
+/// Only the per-user NSIS installation registered for this exact executable and version can update itself.
+#[cfg(windows)]
+fn installed_path() -> Result<PathBuf, &'static str> {
+    if !cfg!(target_arch = "x86_64") {
+        return Err("installation_unsupported");
+    }
+    let exe = std::env::current_exe().and_then(std::fs::canonicalize).map_err(|_| "installation_unsupported")?;
+    // Read through the registry API, so no console opens and paths with accented or non-Latin characters compare exactly.
+    // A path that is not valid Unicode cannot be read back as a String and fails safe as installation_unsupported.
+    let key = winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER).open_subkey(UNINSTALL_KEY).map_err(|_| "installation_unsupported")?;
+    let value = |name: &str| key.get_value::<String, _>(name).map_err(|_| "installation_unsupported");
+    let folder = PathBuf::from(value("InstallLocation")?.trim_matches('"'));
+    let registered = std::fs::canonicalize(folder.join(value("MainBinaryName")?)).map_err(|_| "installation_unsupported")?;
+    let uninstaller = folder.join("uninstall.exe");
+    if registered != exe || !uninstaller.is_file() || value("DisplayVersion")? != env!("CARGO_PKG_VERSION") {
+        return Err("installation_unsupported");
+    }
+    Ok(exe)
+}
+
+#[cfg(test)]
+mod tests {
+    #[cfg(target_os = "linux")]
+    use super::elevated_error;
+    use super::{
+        DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, classify, limits, nsis_setup, plugin_config, trusted_download, trusted_url,
+        unreadable_content,
+    };
+    use base64::Engine as _;
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_codes_of_the_root_half_reach_the_interface_as_different_errors() {
+        use super::super::deb::dedicated_exit_code;
+        assert_eq!(elevated_error(Some(126)), "installation_cancelled");
+        assert_eq!(elevated_error(Some(127)), "installation_permissions");
+        for code in [Some(1), Some(100), Some(2), None] {
+            assert_eq!(elevated_error(code), "installation_failed");
+        }
+        // The error the root half reports for a package that changed is the one the interface is told.
+        let code = dedicated_exit_code("package_changed");
+        assert_eq!(elevated_error(code), "package_changed");
+        assert_ne!(elevated_error(code), elevated_error(dedicated_exit_code("installation_failed")));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_interface_explains_in_both_languages_the_errors_the_root_half_and_the_download_can_report() {
+        let script = include_str!("../../frontend/native.js");
+        let codes = [elevated_error(Some(126)), elevated_error(Some(127)), elevated_error(super::super::deb::dedicated_exit_code("package_changed"))];
+        assert_eq!(codes, ["installation_cancelled", "installation_permissions", "package_changed"]);
+        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed"]) {
+            let line = script
+                .lines()
+                .find(|line| line.trim_start().starts_with(&format!("{code}:")))
+                .unwrap_or_else(|| panic!("native.js has no text for {code}"));
+            let inside =
+                line.split_once('[').and_then(|(_, rest)| rest.rsplit_once(']')).map(|(inside, _)| inside).expect("a pair of texts in brackets");
+            let (italian, english) = inside.split_once("', '").unwrap_or_else(|| panic!("{code} has two texts: {line}"));
+            let (italian, english) = (italian.trim_start_matches('\''), english.trim_end_matches('\''));
+            assert!(!italian.is_empty() && !english.is_empty() && italian != english, "{code}: {line}");
+        }
+    }
+
+    #[test]
+    fn the_plugin_reads_the_signed_version_requirement() {
+        let config: tauri_plugin_updater::Config = serde_json::from_value(plugin_config("bWluaXNpZ24=")).unwrap();
+        assert!(config.require_signed_version);
+        assert_eq!(config.pubkey, "bWluaXNpZ24=");
+        assert!(!config.allow_downgrades);
+    }
+
+    const URL: &str = "https://example.invalid/latest.json";
+
+    /// The public key of the minisign-verify test suite: a real key, valid as a channel's key.
+    fn real_key() -> String {
+        STANDARD.encode("untrusted comment: minisign public key E7620F1842B4E81F\nRWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3\n")
+    }
+
+    #[test]
+    fn channel_fails_closed_for_partial_and_invalid_configurations() {
+        let key = real_key();
+        let not_utf8 = STANDARD.encode([0xff, 0xfe]);
+        // Neither half set is the one way to say "no channel"; anything else half-set is a broken build.
+        assert_eq!(channel(None, None).err(), Some("channel_disabled"));
+        let invalid = [
+            (Some(URL), None),
+            (None, Some(key.as_str())),
+            (Some(URL), Some("bad key")),
+            (Some(URL), Some("bWluaXNpZ24=")),
+            (Some(URL), Some(not_utf8.as_str())),
+            (Some("http://example.invalid/latest.json"), Some(key.as_str())),
+            (Some("https://example.invalid/latest.json?channel=beta"), Some(key.as_str())),
+            (Some("https://user:pass@example.invalid/latest.json"), Some(key.as_str())),
+            (Some("not a url"), Some(key.as_str())),
+        ];
+        for (endpoint, key) in invalid {
+            assert_eq!(channel(endpoint, key).err(), Some("channel_invalid"), "{endpoint:?} {key:?}");
+        }
+    }
+
+    #[test]
+    fn a_complete_configuration_opens_the_channel_on_its_endpoint_and_trims_the_key() {
+        let key = real_key();
+        let padded = format!("  {key}\n");
+        let (channel, accepted) = channel(Some(URL), Some(&padded)).unwrap();
+        assert_eq!(channel.endpoint.as_str(), URL);
+        assert_eq!(accepted, key);
+    }
+
+    #[test]
+    fn update_request_urls_are_https_and_credential_free() {
+        for (url, expected) in [
+            ("https://example.invalid/latest.json", true),
+            ("https://user:pass@example.invalid/latest.json", false),
+            ("https://example.invalid/latest.json#fragment", false),
+            ("http://example.invalid/latest.json", false),
+            ("file:///tmp/launcher/latest.json", false),
+        ] {
+            assert_eq!(trusted_url(&url.parse().unwrap()), expected);
+        }
+    }
+
+    #[test]
+    fn packages_must_come_from_the_manifest_host() {
+        let endpoint = "https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json".parse().unwrap();
+        for (url, expected) in [
+            ("https://github.com/pampa-stack/shiftanything/releases/download/v1.0.0/setup.exe", true),
+            ("https://example.invalid/setup.exe", false),
+            ("https://github.com:8443/setup.exe", false),
+            ("http://github.com/setup.exe", false),
+        ] {
+            assert_eq!(trusted_download(&endpoint, &url.parse().unwrap()), expected, "{url}");
+        }
+    }
+
+    #[test]
+    fn windows_update_must_be_an_nsis_setup() {
+        let mut setup = b"MZ\x90\0".to_vec();
+        setup.extend_from_slice(&[0; 64]);
+        assert!(!nsis_setup(&setup));
+        setup.extend_from_slice(b"\xEF\xBE\xAD\xDENullsoftInst");
+        assert!(nsis_setup(&setup));
+        assert!(!nsis_setup(&setup[2..]));
+    }
+
+    /// A server on a free local port that sends `chunks` pieces of 10 bytes, `gap` apart; with
+    /// `silent_after`, it goes quiet for 5 seconds after that many pieces.
+    fn serve(chunks: usize, gap: Duration, silent_after: Option<usize>) -> std::net::SocketAddr {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            let Ok((mut socket, _)) = listener.accept() else { return };
+            let mut request = [0u8; 1024];
+            let _ = socket.read(&mut request);
+            let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", chunks * 10);
+            let _ = socket.write_all(head.as_bytes());
+            for sent in 0..chunks {
+                if silent_after == Some(sent) {
+                    std::thread::sleep(Duration::from_secs(5));
+                }
+                if socket.write_all(&[b'x'; 10]).and_then(|()| socket.flush()).is_err() {
+                    return;
+                }
+                std::thread::sleep(gap);
+            }
+        });
+        address
+    }
+
+    fn fetch(client: reqwest::ClientBuilder, address: std::net::SocketAddr) -> Result<usize, reqwest::Error> {
+        // The updater plugin installs this when it builds its client; a client built here needs it too.
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        tauri::async_runtime::block_on(async {
+            let mut response = client.build()?.get(format!("http://{address}/")).send().await?;
+            let mut received = 0;
+            while let Some(chunk) = response.chunk().await? {
+                received += chunk.len();
+            }
+            Ok(received)
+        })
+    }
+
+    #[test]
+    fn a_slow_line_that_keeps_sending_finishes_where_a_total_limit_would_have_cut_it() {
+        let (idle, total) = (Duration::from_secs(2), Duration::from_millis(700));
+        // 10 pieces, 100 ms apart: about a second in all, longer than the total limit below.
+        let cut = fetch(reqwest::Client::builder().timeout(total), serve(10, Duration::from_millis(100), None));
+        assert!(cut.is_err_and(|error| error.is_timeout()), "the download must outlast the total limit for this test to mean anything");
+        assert_eq!(fetch(limits(reqwest::Client::builder(), idle), serve(10, Duration::from_millis(100), None)).unwrap(), 100);
+    }
+
+    #[test]
+    fn a_line_that_goes_silent_is_cut_after_the_idle_time_not_the_total_time() {
+        let result = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2)));
+        // This client has no total limit, so only the idle limit can have cut it.
+        assert!(result.is_err_and(|error| error.is_timeout()));
+    }
+
+    /// Errors a check really gives, made by the same client code: a port nobody listens on, a line that goes silent
+    /// and an answer that is not JSON. (`updater.check()` never gives a signature error: that is checked at the download.)
+    #[test]
+    fn a_failed_check_is_told_by_why_from_the_errors_the_plugin_really_gives() {
+        use tauri_plugin_updater::Error;
+        let closed = {
+            let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            listener.local_addr().unwrap()
+        };
+        let refused = fetch(reqwest::Client::builder(), closed).unwrap_err();
+        assert!(refused.is_connect(), "the premise: a closed port is a connect error");
+        assert_eq!(classify(&Error::Reqwest(refused)), "network");
+
+        let silent = fetch(limits(reqwest::Client::builder(), Duration::from_millis(500)), serve(6, Duration::from_millis(50), Some(2))).unwrap_err();
+        assert!(silent.is_timeout(), "the premise: a silent line is a timeout");
+        assert_eq!(classify(&Error::Reqwest(silent)), "network");
+
+        // The line drops after the headers, with the body half sent: the answer never arrived whole.
+        let cut = {
+            use std::io::{Read, Write};
+            let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            let address = listener.local_addr().unwrap();
+            std::thread::spawn(move || {
+                let Ok((mut socket, _)) = listener.accept() else { return };
+                let _ = socket.read(&mut [0u8; 1024]);
+                let _ = socket.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\nConnection: close\r\n\r\nxxxxxxxxxx");
+            });
+            fetch(reqwest::Client::builder(), address).unwrap_err()
+        };
+        assert!(cut.is_body() || cut.is_decode(), "the premise: a body cut short is a body or decode error, never a connect one");
+        assert!(!unreadable_content(&cut), "the premise: a cut body is not unreadable content");
+        assert_eq!(classify(&Error::Reqwest(cut)), "network");
+
+        // The server answers 200 with something that is not the release file.
+        let _ = rustls::crypto::ring::default_provider().install_default();
+        let garbled = tauri::async_runtime::block_on(async {
+            let address = serve(1, Duration::ZERO, None);
+            reqwest::Client::new().get(format!("http://{address}/")).send().await?.json::<serde_json::Value>().await
+        })
+        .unwrap_err();
+        assert!(garbled.is_decode(), "the premise: a body that is not JSON is a decode error");
+        assert_eq!(classify(&Error::Reqwest(garbled)), "server");
+
+        // A client that could not be built (here: an address that does not parse) never reached any server.
+        let unbuilt = tauri::async_runtime::block_on(reqwest::Client::new().get("http://[::1").send()).unwrap_err();
+        assert!(unbuilt.is_builder(), "the premise: a bad address is a builder error");
+        assert_eq!(classify(&Error::Reqwest(unbuilt)), "other");
+
+        // A 404 or 5xx is not an error of its own: the plugin ends with `ReleaseNotFound`.
+        assert_eq!(classify(&Error::ReleaseNotFound), "server");
+        assert_eq!(classify(&Error::TargetNotFound("linux-x86_64-deb".into())), "server");
+        assert_eq!(classify(&Error::Network("503".into())), "server");
+        assert_eq!(classify(&Error::EmptyEndpoints), "other");
+    }
+
+    /// The two limits only matter if `check` applies them to the update it hands back. Building a real
+    /// `Update` needs a running app, so this reads the function itself: the idle limit goes into the
+    /// client of every request, and the total limit is the one the download uses.
+    #[test]
+    fn the_check_applies_the_idle_limit_to_the_client_and_the_total_limit_to_the_download() {
+        // A Windows checkout may have CRLF line ends; without this the end is not found and the test would read itself.
+        let source = include_str!("signed.rs").replace("\r\n", "\n");
+        let start = source.find("pub(super) async fn check(").expect("check is in this file");
+        let end = start + source[start..].find("\n}\n").expect("check ends in this file");
+        let check = &source[start..end];
+        assert!(check.contains("on_before_exit"), "Windows must keep the launcher usable when the setup does not start");
+        assert!(check.contains("limits(client.https_only(true), DOWNLOAD_IDLE)"), "the idle limit isn't applied to the updater's client");
+        assert!(check.contains("update.timeout = Some(DOWNLOAD_TOTAL)"), "the download's total limit isn't the reviewed one");
+        assert!(DOWNLOAD_TOTAL > DOWNLOAD_IDLE);
+    }
+}

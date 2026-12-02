@@ -1,0 +1,304 @@
+2026-11-30T20:53:30+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=16195190784
+DIGESTS launcher=sha256sum=github 4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+OFFICIAL 4.19.3 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.3/rocketchat-4.19.3-linux-amd64.deb bytes=98373952 sha256=4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED rocketchat refuse-install 2646 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+OFFICIAL 4.19.3 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.3/rocketchat-4.19.3-linux-amd64.deb bytes=98373952 sha256=4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+DETECTED before install: None None
+  aspell aspell-en dictionaries-common emacsen-common enchant-2
+  glib-networking glib-networking-common glib-networking-services
+  gstreamer1.0-gl gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+  gstreamer1.0-x hunspell-en-us libaa1 libaspell15 libasyncns0 libatomic1
+  libavc1394-0 libb2-1 libcaca0 libcdparanoia0 libdouble-conversion3 libdv4t64
+  libenchant-2-2 libfftw3-double3 libfishsound1 libflac12t64 libgraphene-1.0-0
+  libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-0
+  libgstreamer-plugins-good1.0-0 libharfbuzz-icu0 libhunspell-1.7-0 libhyphen0
+  libid3tag0 libiec61883-0 libinput-bin libinput10 libjavascriptcoregtk-4.1-0
+  liblo7 liblrdf0 libmad0 libmanette-0.2-0 libmd4c0 libmp3lame0 libmpg123-0t64
+  libmtdev1t64 libogg0 liboggz2 libopengl0 libopus0 libopusfile0
+  liborc-0.4-0t64 libpcre2-16-0 libproxy1v5 libpulse0 libqt6core6t64
+  libqt6dbus6t64 libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6
+  libqt6qmlmodels6 libqt6quick6 libqt6svg6 libqt6waylandclient6
+  libqt6waylandcompositor6 libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libraw1394-11
+  libsamplerate0 libserd-0-0 libshout3 libsndfile1 libsord-0-0 libsoup-3.0-0
+  libsoup-3.0-common libspeex1 libtag1v5 libtag1v5-vanilla libtheora0
+  libts0t64 libtwolame0 libv4l-0t64 libv4lconvert0t64 libvisual-0.4-0
+  libvorbis0a libvorbisenc2 libvpx9 libwacom-common libwacom9 libwavpack1
+  libwayland-server0 libwebkit2gtk-4.1-0 libxcb-icccm4 libxcb-image0
+  libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxkbcommon-x11-0 libyajl2
+  libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins qt6-translations-l10n
+  qt6-wayland xdg-dbus-proxy
+Use 'apt autoremove' to remove them.
+  cpp cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-13-base
+  libauthen-sasl-perl libclone-perl libdata-dump-perl libencode-locale-perl
+  libfile-basedir-perl libfile-desktopentry-perl libfile-listing-perl
+  libfile-mimeinfo-perl libfont-afm-perl libhtml-form-perl libhtml-format-perl
+  libhtml-parser-perl libhtml-tagset-perl libhtml-tree-perl
+  libhttp-cookies-perl libhttp-daemon-perl libhttp-date-perl
+  libhttp-message-perl libhttp-negotiate-perl libio-html-perl
+  libio-socket-ssl-perl libio-stringy-perl libipc-system-simple-perl libisl23
+  liblwp-mediatypes-perl liblwp-protocol-https-perl libmailtools-perl libmpc3
+  libnet-dbus-perl libnet-http-perl libnet-smtp-ssl-perl libnet-ssleay-perl
+  libtie-ixhash-perl libtimedate-perl libtry-tiny-perl liburi-perl libwww-perl
+  libwww-robotrules-perl libx11-protocol-perl libxml-parser-perl
+  libxml-twig-perl libxml-xpathengine-perl libxss1 perl-openssl-defaults
+  x11-xserver-utils xdg-utils zutty
+Suggested packages:
+  cpp-doc gcc-13-locales cpp-13-doc libdigest-hmac-perl libgssapi-perl
+  libio-compress-brotli-perl libcrypt-ssleay-perl libsub-name-perl
+  libbusiness-isbn-perl libregexp-ipv6-perl libauthen-ntlm-perl
+  libunicode-map8-perl libunicode-string-perl xml-twig-tools debhelper nickle
+  cairo-5c xorg-docs-core
+  cpp cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu gcc-13-base
+  libauthen-sasl-perl libclone-perl libdata-dump-perl libencode-locale-perl
+  libfile-basedir-perl libfile-desktopentry-perl libfile-listing-perl
+  libfile-mimeinfo-perl libfont-afm-perl libhtml-form-perl libhtml-format-perl
+  libhtml-parser-perl libhtml-tagset-perl libhtml-tree-perl
+  libhttp-cookies-perl libhttp-daemon-perl libhttp-date-perl
+  libhttp-message-perl libhttp-negotiate-perl libio-html-perl
+  libio-socket-ssl-perl libio-stringy-perl libipc-system-simple-perl libisl23
+  liblwp-mediatypes-perl liblwp-protocol-https-perl libmailtools-perl libmpc3
+  libnet-dbus-perl libnet-http-perl libnet-smtp-ssl-perl libnet-ssleay-perl
+  libtie-ixhash-perl libtimedate-perl libtry-tiny-perl liburi-perl libwww-perl
+  libwww-robotrules-perl libx11-protocol-perl libxml-parser-perl
+  libxml-twig-perl libxml-xpathengine-perl libxss1 perl-openssl-defaults
+  rocketchat x11-xserver-utils xdg-utils zutty
+0 upgraded, 53 newly installed, 0 to remove and 79 not upgraded.
+update-alternatives: using /usr/bin/zutty to provide /usr/bin/x-terminal-emulator (x-terminal-emulator) in auto mode
+update-alternatives: using /usr/bin/xdg-open to provide /usr/bin/open (open) in auto mode
+Running kernel seems to be up-to-date.
+Restarting services...
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+No containers need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #13: Xvfb[6811]
+ qa @ user manager service: systemd[3026]
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after install: Some(Version { major: 4, minor: 19, patch: 3 }) Deb "/opt/Rocket.Chat/rocketchat-desktop"
+DPKG rocketchat 4.19.3 rocketchat-4.19.3-linux-amd64.deb bytes=98373952 sha256=4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+PASS rocketchat install 19992 ms "Rocket.Chat installed: 4.19.3"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github 4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+OFFICIAL 4.19.3 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.3/rocketchat-4.19.3-linux-amd64.deb bytes=98373952 sha256=4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+DETECTED before open-old: Some("4.19.3") Some((Deb, "/opt/Rocket.Chat/rocketchat-desktop"))
+Ignoring invalid max threads value 4294967295 > max (100000).
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.822: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.822: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+(xdg-desktop-portal-gtk:22495): Gtk-WARNING **: 20:53:59.837: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.856: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.856: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.856: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.856: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.856: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:22499): Gtk-WARNING **: 20:53:59.868: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.871: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.871: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.871: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:22501): Gtk-WARNING **: 20:53:59.884: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.886: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.886: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.886: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+(xdg-desktop-portal-gtk:22503): Gtk-WARNING **: 20:53:59.898: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.899: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.899: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.899: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+(xdg-desktop-portal-gtk:22510): Gtk-WARNING **: 20:53:59.913: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.916: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.916: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.916: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+(xdg-desktop-portal-gtk:22513): Gtk-WARNING **: 20:53:59.927: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.931: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.931: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.931: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+(xdg-desktop-portal-gtk:22515): Gtk-WARNING **: 20:53:59.947: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.948: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.948: No skeleton to export
+(xdg-desktop-portal-gtk:22517): Gtk-WARNING **: 20:53:59.963: cannot open display: 
+(xdg-desktop-portal-gtk:22519): Gtk-WARNING **: 20:53:59.970: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.971: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.971: No skeleton to export
+[W][04833.789919] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][04833.790185] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.972: Failed connect to PipeWire: Couldn't create PipeWire context
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.972: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+(xdg-desktop-portal-gtk:22521): Gtk-WARNING **: 20:53:59.988: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.989: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.989: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:53:59.989: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+(xdg-desktop-portal-gtk:22523): Gtk-WARNING **: 20:54:00.005: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:54:00.006: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:54:00.006: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:54:00.006: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+(xdg-desktop-portal-gtk:22525): Gtk-WARNING **: 20:54:00.022: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:54:00.023: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:22469): xdg-desktop-portal-WARNING **: 20:54:00.023: No skeleton to export
+PASS rocketchat open-old 1049 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=600000 non_blank=1 identical_in_a_row=2
+GUI open-old window=4194309 title=Rocket.Chat
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=2
+DIGESTS launcher=sha256sum=github de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+OFFICIAL 4.19.4 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.4/rocketchat-4.19.4-linux-amd64.deb bytes=98392656 sha256=de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+DIGESTS launcher=sha256sum=github 4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+OFFICIAL 4.19.3 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.3/rocketchat-4.19.3-linux-amd64.deb bytes=98373952 sha256=4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+DETECTED before refuse-update: Some("4.19.3") Some((Deb, "/opt/Rocket.Chat/rocketchat-desktop"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED rocketchat refuse-update 2526 ms still Some("4.19.3"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+OFFICIAL 4.19.4 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.4/rocketchat-4.19.4-linux-amd64.deb bytes=98392656 sha256=de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+DIGESTS launcher=sha256sum=github 4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+OFFICIAL 4.19.3 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.3/rocketchat-4.19.3-linux-amd64.deb bytes=98373952 sha256=4600bb0c88b7e86811e99b258cff81628086626609403b0f7bbe06556549007d
+DETECTED before update: Some("4.19.3") Some((Deb, "/opt/Rocket.Chat/rocketchat-desktop"))
+  aspell aspell-en dictionaries-common emacsen-common enchant-2
+  glib-networking glib-networking-common glib-networking-services
+  gstreamer1.0-gl gstreamer1.0-plugins-base gstreamer1.0-plugins-good
+  gstreamer1.0-x hunspell-en-us libaa1 libaspell15 libasyncns0 libatomic1
+  libavc1394-0 libb2-1 libcaca0 libcdparanoia0 libdouble-conversion3 libdv4t64
+  libenchant-2-2 libfftw3-double3 libfishsound1 libflac12t64 libgraphene-1.0-0
+  libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-0
+  libgstreamer-plugins-good1.0-0 libharfbuzz-icu0 libhunspell-1.7-0 libhyphen0
+  libid3tag0 libiec61883-0 libinput-bin libinput10 libjavascriptcoregtk-4.1-0
+  liblo7 liblrdf0 libmad0 libmanette-0.2-0 libmd4c0 libmp3lame0 libmpg123-0t64
+  libmtdev1t64 libogg0 liboggz2 libopengl0 libopus0 libopusfile0
+  liborc-0.4-0t64 libpcre2-16-0 libproxy1v5 libpulse0 libqt6core6t64
+  libqt6dbus6t64 libqt6gui6t64 libqt6network6t64 libqt6opengl6t64 libqt6qml6
+  libqt6qmlmodels6 libqt6quick6 libqt6svg6 libqt6waylandclient6
+  libqt6waylandcompositor6 libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libraw1394-11
+  libsamplerate0 libserd-0-0 libshout3 libsndfile1 libsord-0-0 libsoup-3.0-0
+  libsoup-3.0-common libspeex1 libtag1v5 libtag1v5-vanilla libtheora0
+  libts0t64 libtwolame0 libv4l-0t64 libv4lconvert0t64 libvisual-0.4-0
+  libvorbis0a libvorbisenc2 libvpx9 libwacom-common libwacom9 libwavpack1
+  libwayland-server0 libwebkit2gtk-4.1-0 libxcb-icccm4 libxcb-image0
+  libxcb-keysyms1 libxcb-render-util0 libxcb-xkb1 libxkbcommon-x11-0 libyajl2
+  libzix-0-0 qt6-gtk-platformtheme qt6-qpa-plugins qt6-translations-l10n
+  qt6-wayland xdg-dbus-proxy
+Use 'apt autoremove' to remove them.
+  rocketchat
+1 upgraded, 0 newly installed, 0 to remove and 79 not upgraded.
+Running kernel seems to be up-to-date.
+Restarting services...
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+No containers need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #13: Xvfb[6811]
+ qa @ user manager service: systemd[3026]
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DETECTED after update: Some(Version { major: 4, minor: 19, patch: 4 }) Deb "/opt/Rocket.Chat/rocketchat-desktop"
+DPKG rocketchat 4.19.4 rocketchat-4.19.4-linux-amd64.deb bytes=98392656 sha256=de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+PASS rocketchat update 9419 ms "Rocket.Chat updated to 4.19.4"
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+DIGESTS launcher=sha256sum=github de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+OFFICIAL 4.19.4 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.4/rocketchat-4.19.4-linux-amd64.deb bytes=98392656 sha256=de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+DETECTED before open-new: Some("4.19.4") Some((Deb, "/opt/Rocket.Chat/rocketchat-desktop"))
+Ignoring invalid max threads value 4294967295 > max (100000).
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.845: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.845: The preferred method to match portal implementations to desktop environments is to use the portals.conf(5) configuration file
+(xdg-desktop-portal-gtk:24417): Gtk-WARNING **: 20:58:57.854: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.864: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.864: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.864: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.864: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.864: Choosing gtk.portal for org.freedesktop.impl.portal.FileChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:24422): Gtk-WARNING **: 20:58:57.870: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.871: Failed to create file chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.871: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.871: Choosing gtk.portal for org.freedesktop.impl.portal.AppChooser as a last-resort fallback
+(xdg-desktop-portal-gtk:24425): Gtk-WARNING **: 20:58:57.878: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.879: Failed to create app chooser proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.879: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.879: Choosing gtk.portal for org.freedesktop.impl.portal.Print as a last-resort fallback
+(xdg-desktop-portal-gtk:24427): Gtk-WARNING **: 20:58:57.886: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.886: Failed to create print proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.887: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.887: Choosing gtk.portal for org.freedesktop.impl.portal.Notification as a last-resort fallback
+(xdg-desktop-portal-gtk:24429): Gtk-WARNING **: 20:58:57.893: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.894: Failed to create notification proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.894: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.894: Choosing gtk.portal for org.freedesktop.impl.portal.Inhibit as a last-resort fallback
+(xdg-desktop-portal-gtk:24431): Gtk-WARNING **: 20:58:57.902: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.903: Failed to create inhibit proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.903: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.903: Choosing gtk.portal for org.freedesktop.impl.portal.Access as a last-resort fallback
+(xdg-desktop-portal-gtk:24434): Gtk-WARNING **: 20:58:57.910: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.911: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.911: No skeleton to export
+(xdg-desktop-portal-gtk:24436): Gtk-WARNING **: 20:58:57.920: cannot open display: 
+(xdg-desktop-portal-gtk:24439): Gtk-WARNING **: 20:58:57.927: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.928: Failed to create access proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.928: No skeleton to export
+[W][05131.741448] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][05131.741488] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.928: Failed connect to PipeWire: Couldn't create PipeWire context
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.928: Choosing gtk.portal for org.freedesktop.impl.portal.Account as a last-resort fallback
+(xdg-desktop-portal-gtk:24441): Gtk-WARNING **: 20:58:57.935: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.936: Failed to create account proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.936: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.936: Choosing gtk.portal for org.freedesktop.impl.portal.Email as a last-resort fallback
+(xdg-desktop-portal-gtk:24443): Gtk-WARNING **: 20:58:57.942: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.943: Failed to create email proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.943: No skeleton to export
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.943: Choosing gtk.portal for org.freedesktop.impl.portal.DynamicLauncher as a last-resort fallback
+(xdg-desktop-portal-gtk:24448): Gtk-WARNING **: 20:58:57.952: cannot open display: 
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.954: Failed to create dynamic_launcher proxy: Error calling StartServiceByName for org.freedesktop.impl.portal.desktop.gtk: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+(/usr/libexec/xdg-desktop-portal:24381): xdg-desktop-portal-WARNING **: 20:58:57.954: No skeleton to export
+PASS rocketchat open-new 687 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=600000 non_blank=1 identical_in_a_row=2
+GUI open-new window=4194309 title=Rocket.Chat
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=2
+DIGESTS launcher=sha256sum=github de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+OFFICIAL 4.19.4 Deb https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.4/rocketchat-4.19.4-linux-amd64.deb bytes=98392656 sha256=de18eb1cdc3d674fd9e4e6bec3ecf6b15333f91c859c1fd61f13ca4283fb239c
+DETECTED before remove: Some("4.19.4") Some((Deb, "/opt/Rocket.Chat/rocketchat-desktop"))
+  alsa-topology-conf alsa-ucm-conf aspell aspell-en cpp cpp-13
+  cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu dictionaries-common
+  emacsen-common enchant-2 gcc-13-base glib-networking glib-networking-common
+  glib-networking-services gstreamer1.0-gl gstreamer1.0-plugins-base
+  gstreamer1.0-plugins-good gstreamer1.0-x hunspell-en-us libaa1
+  libasound2-data libasound2t64 libaspell15 libasyncns0 libatomic1
+  libavc1394-0 libb2-1 libcaca0 libcdparanoia0 libdouble-conversion3 libdv4t64
+  libegl-mesa0 libegl1 libenchant-2-2 libfftw3-double3 libfile-basedir-perl
+  libfile-desktopentry-perl libfile-mimeinfo-perl libfishsound1 libflac12t64
+  libgles2 libgraphene-1.0-0 libgstreamer-gl1.0-0
+  libgstreamer-plugins-base1.0-0 libgstreamer-plugins-good1.0-0
+  libharfbuzz-icu0 libhunspell-1.7-0 libhyphen0 libid3tag0 libiec61883-0
+  libinput-bin libinput10 libio-stringy-perl libipc-system-simple-perl
+  libisl23 libjavascriptcoregtk-4.1-0 liblo7 liblrdf0 libmad0 libmanette-0.2-0
+  libmd4c0 libmp3lame0 libmpc3 libmpg123-0t64 libmtdev1t64 libnet-dbus-perl
+  libogg0 liboggz2 libopengl0 libopus0 libopusfile0 liborc-0.4-0t64
+  libpcre2-16-0 libpipewire-0.3-0t64 libpipewire-0.3-common libproxy1v5
+  libpulse0 libqt6core6t64 libqt6dbus6t64 libqt6gui6t64 libqt6network6t64
+  libqt6opengl6t64 libqt6qml6 libqt6qmlmodels6 libqt6quick6 libqt6svg6
+  libqt6waylandclient6 libqt6waylandcompositor6
+  libqt6waylandeglclienthwintegration6
+  libqt6waylandeglcompositorhwintegration6 libqt6widgets6t64
+  libqt6wlshellintegration6 libqt6xml6t64 libraptor2-0 libraw1394-11
+  libsamplerate0 libsecret-1-0 libsecret-common libserd-0-0 libshout3
+  libsndfile1 libsord-0-0 libsoup-3.0-0 libsoup-3.0-common libspa-0.2-modules
+  libspeex1 libtag1v5 libtag1v5-vanilla libtheora0 libtie-ixhash-perl
+  libts0t64 libtwolame0 libv4l-0t64 libv4lconvert0t64 libvisual-0.4-0
+  libvorbis0a libvorbisenc2 libvpx9 libwacom-common libwacom9 libwavpack1
+  libwayland-server0 libwebkit2gtk-4.1-0 libwebrtc-audio-processing1
+  libx11-protocol-perl libxcb-icccm4 libxcb-image0 libxcb-keysyms1
+  libxcb-render-util0 libxcb-xkb1 libxkbcommon-x11-0 libxml-parser-perl
+  libxml-twig-perl libxml-xpathengine-perl libxss1 libyajl2 libzix-0-0
+  qt6-gtk-platformtheme qt6-qpa-plugins qt6-translations-l10n qt6-wayland
+  x11-xserver-utils xdg-dbus-proxy xdg-desktop-portal xdg-desktop-portal-gtk
+  xdg-utils zutty
+Use 'apt autoremove' to remove them.
+  rocketchat
+0 upgraded, 0 newly installed, 1 to remove and 79 not upgraded.
+Removing rocketchat (4.19.4) ...
+PASS rocketchat remove 1886 ms "Rocket.Chat was removed"
+2026-11-30T21:03:39+00:00	PASS NATIVE CYCLE rocketchat; DATA KEPT

@@ -1,0 +1,15 @@
+CURL_EXIT=0
+FILE gmpublisher_3.0.0_x64_en-US.msi bytes=6795264 sha256=aedd49df741a1904098e9a16509d9fec598eb50919ceed2146a3d8ced1948bb8
+PROP UpgradeCode={9C296848-ABD3-4538-92D0-3BC4E408F34C}
+PROP ALLUSERS=1
+PROP Manufacturer=(persona fisica, omesso)
+PROP ProductCode={7B1DD05F-1AEA-4337-B3A9-351B61838A8D}
+PROP ProductName=gmpublisher
+PROP ProductVersion=3.0.0
+MSIEXEC_INSTALL_EXIT=0
+REG {7B1DD05F-1AEA-4337-B3A9-351B61838A8D} | DisplayName=gmpublisher | Publisher=(persona fisica, omesso) | DisplayVersion=3.0.0 | InstallLocation=C:\Program Files\gmpublisher\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\gmpublisher
+EXE gmpublisher.exe FileVersion=3.0.0 Signed=NotSigned
+LNK gmpublisher.lnk -> C:\Program Files\gmpublisher\gmpublisher.exe
+MSIEXEC_REMOVE {7B1DD05F-1AEA-4337-B3A9-351B61838A8D} EXIT=0
+LEFT 0 uninstall records

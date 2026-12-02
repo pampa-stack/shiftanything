@@ -1,0 +1,3110 @@
+{
+  "format": 1,
+  "checked_on": "2026-11-30",
+  "criteria": {
+    "min_followers_exclusive": 10000,
+    "max_inactivity_months": 3,
+    "public_only": true,
+    "note": {
+      "it": "Oltre 10.000 seguaci su almeno un canale ufficiale (10.000 esatti non bastano); ultimo contenuto entro 3 mesi da checked_on su almeno un canale; solo profili pubblici; paese null se non dichiarato. Italiani: cercati 15, verificati 11 al 2026-11-30 (niente canali fuori tema per riempire). Numeri YouTube letti con vidIQ (pagina distinta dal canale) il 2026-11-30; newsletter dal sito dell'editore.",
+      "en": "Over 10,000 followers on at least one official channel (exactly 10,000 is not enough); latest content within 3 months of checked_on on at least one channel; public profiles only; country null when not declared. Italian: 15 sought, 11 verified on 2026-11-30 (no off-topic fillers). YouTube counts read with vidIQ (a page distinct from the channel) on 2026-11-30; newsletters from the publisher's site."
+    }
+  },
+  "sources": [
+    "JoseDeFreitas/awesome-youtubers",
+    "punkpeye/awesome-mcp-servers",
+    "hesreallyhim/awesome-claude-code",
+    "e2b-dev/awesome-ai-agents"
+  ],
+  "entries": [
+    {
+      "id": "creator-adam-enfroy",
+      "name": "Adam Enfroy",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AdamEnfroy",
+          "followers": 243000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AdamEnfroy/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-10-10"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Adam Enfroy: blogging e business online con AI.",
+        "en": "Adam Enfroy: blogging and online business with AI."
+      },
+      "country_source": "https://www.youtube.com/@AdamEnfroy/about"
+    },
+    {
+      "id": "creator-ai-and-games",
+      "name": "AI and Games",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AIandGames",
+          "followers": 231000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AIandGames/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-03"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "AI and Games: AI nei videogiochi raccontata da un ricercatore.",
+        "en": "AI and Games: AI in games told by a researcher."
+      }
+    },
+    {
+      "id": "creator-ai-andy",
+      "name": "AI Andy",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@TheAIAndy",
+          "followers": 214000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@TheAIAndy/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-20"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "AI Andy: strumenti AI provati per il lavoro quotidiano.",
+        "en": "AI Andy: AI tools tested for everyday work."
+      }
+    },
+    {
+      "id": "creator-ai-code-king",
+      "name": "AI Code King",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AICodeKing",
+          "followers": 135000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AICodeKing/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "AI Code King: strumenti di programmazione AI provati in video.",
+        "en": "AI Code King: AI coding tools tested on video."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-ai-coding-daily",
+      "name": "AI Coding Daily",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AICodingDaily",
+          "followers": 16900,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AICodingDaily/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "AI Coding Daily: programmazione con AI in video quotidiani.",
+        "en": "AI Coding Daily: AI coding in daily videos."
+      }
+    },
+    {
+      "id": "creator-ai-coffee-break",
+      "name": "AI Coffee Break",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AICoffeeBreak",
+          "followers": 65500,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AICoffeeBreak/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-09-27"
+        }
+      ],
+      "country": "DE",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "formazione-ml"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "AI Coffee Break: paper ML spiegati da una ricercatrice.",
+        "en": "AI Coffee Break: ML papers explained by a researcher."
+      },
+      "country_source": "https://www.youtube.com/@AICoffeeBreak/about"
+    },
+    {
+      "id": "creator-ai-explained",
+      "name": "AI Explained",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aiexplained-official",
+          "followers": 461000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@aiexplained-official/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-19"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "strumenti-notizie"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "AI Explained: analisi critiche di modelli e paper di frontiera.",
+        "en": "AI Explained: critical analysis of frontier models and papers."
+      },
+      "country_source": "https://www.youtube.com/@aiexplained-official/about"
+    },
+    {
+      "id": "creator-ai-foundations",
+      "name": "AI Foundations",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ai-foundations",
+          "followers": 377000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@ai-foundations/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "AI Foundations: AI per creator e imprenditori in video chiari.",
+        "en": "AI Foundations: AI for creators and founders in clear videos."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-ai-jason",
+      "name": "AI Jason",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AIJasonZ",
+          "followers": 235000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AIJasonZ/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-09-23"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "AI Jason: workflow con agenti costruiti sullo schermo.",
+        "en": "AI Jason: agent workflows built on screen."
+      }
+    },
+    {
+      "id": "creator-aitrepreneur",
+      "name": "AItrepreneur",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aitrepreneur",
+          "followers": 170000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@aitrepreneur/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-21"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "AItrepreneur: business e automazioni con AI.",
+        "en": "AItrepreneur: business and automations with AI."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-all-about-ai",
+      "name": "All About AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@AllAboutAI",
+          "followers": 227000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@AllAboutAI/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-26"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "All About AI: esperimenti con agenti e strumenti AI.",
+        "en": "All About AI: experiments with AI agents and tools."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-andy-stapleton",
+      "name": "Andy Stapleton",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@DrAndyStapleton",
+          "followers": 391000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@DrAndyStapleton/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Andy Stapleton: AI per ricercatori e dottorandi.",
+        "en": "Andy Stapleton: AI for researchers and PhD students."
+      }
+    },
+    {
+      "id": "creator-antirez",
+      "name": "Salvatore Sanfilippo",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@antirez",
+          "followers": 87000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@antirez/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it",
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "ricerca"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Salvatore Sanfilippo: programmazione e riflessioni AI in italiano e inglese.",
+        "en": "Salvatore Sanfilippo: programming and AI reflections in Italian and English."
+      },
+      "country_source": "https://www.youtube.com/@antirez/about"
+    },
+    {
+      "id": "creator-ben-ai",
+      "name": "Ben AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@BenAI92",
+          "followers": 297000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@BenAI92/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Ben AI: sistemi di automazione AI per agenzie.",
+        "en": "Ben AI: AI automation systems for agencies."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-ben-tossell",
+      "name": "Ben Tossell",
+      "channels": [
+        {
+          "type": "newsletter",
+          "url": "https://bensbites.com/subscribe",
+          "followers": 118000,
+          "followers_source": "https://bensbites.com/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "newsletter"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Ben Tossell: newsletter su prodotti e chi costruisce con l'AI.",
+        "en": "Ben Tossell: newsletter on products and people building with AI."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-bijan-bowen",
+      "name": "Bijan Bowen",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@BijanBowen",
+          "followers": 83300,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@BijanBowen/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-26"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Bijan Bowen: esperimenti di programmazione con AI e robotica.",
+        "en": "Bijan Bowen: AI coding and robotics experiments."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-brock-mesarich",
+      "name": "Brock Mesarich",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@BrockMesarich",
+          "followers": 162000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@BrockMesarich/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-26"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Brock Mesarich: sistemi AI per automazione aziendale.",
+        "en": "Brock Mesarich: AI systems for business automation."
+      },
+      "country_source": "https://www.youtube.com/@BrockMesarich/about"
+    },
+    {
+      "id": "creator-bycloud",
+      "name": "bycloud",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@bycloudAI",
+          "followers": 239000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@bycloudAI/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-25"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "bycloud: notizie e spiegazioni AI in video brevi.",
+        "en": "bycloud: AI news and explainers in short videos."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-code-emporium",
+      "name": "Code Emporium",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@CodeEmporium",
+          "followers": 159000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@CodeEmporium/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-10-12"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "formazione-ml"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Code Emporium: paper di machine learning spiegati in video.",
+        "en": "Code Emporium: machine learning papers explained on video."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-codebasics",
+      "name": "codebasics",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@codebasics",
+          "followers": 1590000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@codebasics/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "codebasics: corsi di data science e AI in inglese semplice.",
+        "en": "codebasics: data science and AI courses in simple English."
+      },
+      "country_source": "https://www.youtube.com/@codebasics/about"
+    },
+    {
+      "id": "creator-coldfusion",
+      "name": "ColdFusion",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ColdFusion",
+          "followers": 5270000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@ColdFusion/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "AU",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "ColdFusion: documentari su aziende tech e AI.",
+        "en": "ColdFusion: documentaries on tech companies and AI."
+      },
+      "country_source": "https://www.youtube.com/@ColdFusion/about"
+    },
+    {
+      "id": "creator-cole-medin",
+      "name": "Cole Medin",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ColeMedin",
+          "followers": 234000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@ColeMedin/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Cole Medin: agenti e programmazione con AI in progetti aperti.",
+        "en": "Cole Medin: AI agents and coding in open projects."
+      },
+      "country_source": "https://www.youtube.com/@ColeMedin/about"
+    },
+    {
+      "id": "creator-corbin-brown",
+      "name": "Corbin Brown",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@corbin_brown",
+          "followers": 194000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@corbin_brown/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.youtube.com/@corbin_brown/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Corbin Brown: tutorial approfonditi di programmazione con AI.",
+        "en": "Corbin Brown: deep AI coding tutorials."
+      }
+    },
+    {
+      "id": "creator-curious-refuge",
+      "name": "Curious Refuge",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@CuriousRefuge",
+          "followers": 279000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@CuriousRefuge/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Curious Refuge: cinema e video con strumenti AI.",
+        "en": "Curious Refuge: film and video with AI tools."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-daniel-bourke",
+      "name": "Daniel Bourke",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@mrdbourke",
+          "followers": 254000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@mrdbourke/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-01"
+        }
+      ],
+      "country": "AU",
+      "country_source": "https://www.youtube.com/@mrdbourke/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Daniel Bourke: machine learning e deep learning con corsi pratici.",
+        "en": "Daniel Bourke: machine learning and deep learning with practical courses."
+      }
+    },
+    {
+      "id": "creator-data-professor",
+      "name": "Data Professor",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@DataProfessor",
+          "followers": 223000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@DataProfessor/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Data Professor: data science e AI applicata con esempi.",
+        "en": "Data Professor: applied data science and AI with examples."
+      },
+      "country_source": "https://www.youtube.com/@DataProfessor/about"
+    },
+    {
+      "id": "creator-dave-ebbelaar",
+      "name": "Dave Ebbelaar",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@DaveEbbelaar",
+          "followers": 312000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@DaveEbbelaar/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-23"
+        }
+      ],
+      "country": "NL",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Dave Ebbelaar: sistemi AI pratici per aziende.",
+        "en": "Dave Ebbelaar: practical AI systems for businesses."
+      },
+      "country_source": "https://www.youtube.com/@DaveEbbelaar/about"
+    },
+    {
+      "id": "creator-david-shapiro",
+      "name": "David Shapiro",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@DaveShap",
+          "followers": 194000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@DaveShap/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-15"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.youtube.com/@DaveShap/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "David Shapiro: agenti, allineamento e futuro dell'AI.",
+        "en": "David Shapiro: agents, alignment and the future of AI."
+      }
+    },
+    {
+      "id": "creator-derek-cheung",
+      "name": "Derek Cheung",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@derekcheungsa",
+          "followers": 445000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@derekcheungsa/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-22"
+        }
+      ],
+      "country": "CA",
+      "country_source": "https://www.youtube.com/@derekcheungsa/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Derek Cheung: agenti AI e automazioni per aziende.",
+        "en": "Derek Cheung: AI agents and automations for businesses."
+      }
+    },
+    {
+      "id": "creator-dwarkesh-patel",
+      "name": "Dwarkesh Patel",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@DwarkeshPatel",
+          "followers": 1480000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@DwarkeshPatel/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "business"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Dwarkesh Patel: interviste profonde su AI, economia e ricerca.",
+        "en": "Dwarkesh Patel: deep interviews on AI, economics and research."
+      },
+      "country_source": "https://www.youtube.com/@DwarkeshPatel/about"
+    },
+    {
+      "id": "creator-edoardo-midali",
+      "name": "Edoardo Midali",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@EdoardoMidali",
+          "followers": 180000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@EdoardoMidali/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Edoardo Midali: programmazione e AI in italiano con progetti.",
+        "en": "Edoardo Midali: programming and AI in Italian with projects."
+      },
+      "country_source": "https://www.youtube.com/@EdoardoMidali/about"
+    },
+    {
+      "id": "creator-egor-howell",
+      "name": "Egor Howell",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@EgorHowell",
+          "followers": 73400,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@EgorHowell/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Egor Howell: data science e machine learning pratici.",
+        "en": "Egor Howell: practical data science and machine learning."
+      },
+      "country_source": "https://www.youtube.com/@EgorHowell/about"
+    },
+    {
+      "id": "creator-fahd-mirza",
+      "name": "Fahd Mirza",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@FahdMirza",
+          "followers": 752000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@FahdMirza/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "AU",
+      "country_source": "https://www.youtube.com/@FahdMirza/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Fahd Mirza: tutorial quotidiani su strumenti AI open source.",
+        "en": "Fahd Mirza: daily tutorials on open-source AI tools."
+      }
+    },
+    {
+      "id": "creator-fireship",
+      "name": "Fireship",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@Fireship",
+          "followers": 4340000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@Fireship/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Fireship: notizie per sviluppatori e AI in video brevissimi.",
+        "en": "Fireship: developer and AI news in very short videos."
+      },
+      "country_source": "https://www.youtube.com/@Fireship/about"
+    },
+    {
+      "id": "creator-francesco-ciulla",
+      "name": "Francesco Ciulla",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@FrancescoCiulla",
+          "followers": 342000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@FrancescoCiulla/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it",
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Francesco Ciulla: DevOps, programmazione e AI dall'Italia.",
+        "en": "Francesco Ciulla: DevOps, programming and AI from Italy."
+      },
+      "country_source": "https://www.youtube.com/@FrancescoCiulla/about"
+    },
+    {
+      "id": "creator-gabrysolution",
+      "name": "GabrySolution",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@gabrysolution",
+          "followers": 79400,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@gabrysolution/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "GabrySolution: agenti e marketing AI in italiano per imprenditori.",
+        "en": "GabrySolution: AI agents and marketing in Italian for founders."
+      },
+      "country_source": "https://www.youtube.com/@gabrysolution/about"
+    },
+    {
+      "id": "creator-giulia-gasperini",
+      "name": "Giulia Gasperini",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/channel/UCufrtz_nfghLLRPxbSt1cTw",
+          "followers": 26400,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/UCufrtz_nfghLLRPxbSt1cTw/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-26"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Giulia Gasperini: marketing e agenti AI in italiano.",
+        "en": "Giulia Gasperini: AI marketing and agents in Italian."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-greg-isenberg",
+      "name": "Greg Isenberg",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@GregIsenberg",
+          "followers": 748000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@GregIsenberg/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-25"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Greg Isenberg: interviste e idee su startup, comunità e AI.",
+        "en": "Greg Isenberg: interviews and ideas on startups, communities and AI."
+      },
+      "country_source": "https://www.youtube.com/@GregIsenberg/about"
+    },
+    {
+      "id": "creator-igor-papo",
+      "name": "Igor Papo",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@IgorPapo",
+          "followers": 26400,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@IgorPapo/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Igor Papo: podcast italiano su AI, marketing e creator economy.",
+        "en": "Igor Papo: Italian podcast on AI, marketing and the creator economy."
+      },
+      "country_source": "https://www.youtube.com/@IgorPapo/about"
+    },
+    {
+      "id": "creator-indydevdan",
+      "name": "IndyDevDan",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@IndyDevDan",
+          "followers": 155000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@IndyDevDan/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-23"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "IndyDevDan: ingegneria di agenti e programmazione con AI.",
+        "en": "IndyDevDan: agent engineering and AI coding."
+      },
+      "country_source": "https://www.youtube.com/@IndyDevDan/about"
+    },
+    {
+      "id": "creator-james-briggs",
+      "name": "James Briggs",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@JamesBriggs",
+          "followers": 82300,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@JamesBriggs/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "James Briggs: tutorial su LLM, RAG e vettori.",
+        "en": "James Briggs: tutorials on LLMs, RAG and vectors."
+      },
+      "country_source": "https://www.youtube.com/@JamesBriggs/about"
+    },
+    {
+      "id": "creator-jono-catliff",
+      "name": "Jono Catliff",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@JonoCatliff",
+          "followers": 159000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@JonoCatliff/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "CA",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Jono Catliff: automazioni vendibili con n8n e agenti.",
+        "en": "Jono Catliff: sellable automations with n8n and agents."
+      },
+      "country_source": "https://www.youtube.com/@JonoCatliff/about"
+    },
+    {
+      "id": "creator-julian-goldie",
+      "name": "Julian Goldie",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@JulianGoldieSEO",
+          "followers": 445000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@JulianGoldieSEO/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-30"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Julian Goldie: SEO e contenuti con strumenti AI.",
+        "en": "Julian Goldie: SEO and content with AI tools."
+      },
+      "country_source": "https://www.youtube.com/@JulianGoldieSEO/about"
+    },
+    {
+      "id": "creator-karen-x-cheng",
+      "name": "Karen X Cheng",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@karenxcheng",
+          "followers": 1070000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@karenxcheng/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-16"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "immagini-video"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Karen X Cheng: video creativi fatti con AI e montaggio.",
+        "en": "Karen X Cheng: creative videos made with AI and editing."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-keith-galli",
+      "name": "Keith Galli",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@KeithGalli",
+          "followers": 258000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@KeithGalli/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-09-21"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Keith Galli: dati e machine learning con progetti Python.",
+        "en": "Keith Galli: data and machine learning with Python projects."
+      },
+      "country_source": "https://www.youtube.com/@KeithGalli/about"
+    },
+    {
+      "id": "creator-krish-naik",
+      "name": "Krish Naik",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@krishnaik06",
+          "followers": 1540000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@krishnaik06/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "IN",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Krish Naik: corsi completi di ML, deep learning e AI generativa.",
+        "en": "Krish Naik: full courses on ML, deep learning and generative AI."
+      },
+      "country_source": "https://www.youtube.com/@krishnaik06/about"
+    },
+    {
+      "id": "creator-latent-space",
+      "name": "Latent Space",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@LatentSpacePod",
+          "followers": 556000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@LatentSpacePod/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "ricerca"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Latent Space: podcast per chi costruisce con LLM e agenti.",
+        "en": "Latent Space: podcast for people building with LLMs and agents."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-lennys-podcast",
+      "name": "Lenny's Podcast",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@LennysPodcast",
+          "followers": 656000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@LennysPodcast/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Lenny's Podcast: prodotto, crescita e AI con ospiti operatori.",
+        "en": "Lenny's Podcast: product, growth and AI with operator guests."
+      },
+      "country_source": "https://www.youtube.com/@LennysPodcast/about"
+    },
+    {
+      "id": "creator-lex-fridman",
+      "name": "Lex Fridman",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@lexfridman",
+          "followers": 5080000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@lexfridman/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-19"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Lex Fridman: interviste lunghe a ricercatori e costruttori AI.",
+        "en": "Lex Fridman: long interviews with AI researchers and builders."
+      },
+      "country_source": "https://www.youtube.com/@lexfridman/about"
+    },
+    {
+      "id": "creator-liam-ottley",
+      "name": "Liam Ottley",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@LiamOttley",
+          "followers": 874000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@LiamOttley/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": "NZ",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Liam Ottley: agenzie di automazione AI raccontate passo passo.",
+        "en": "Liam Ottley: AI automation agencies told step by step."
+      },
+      "country_source": "https://www.youtube.com/@LiamOttley/about"
+    },
+    {
+      "id": "creator-machine-learning-tv",
+      "name": "Machine Learning TV",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@MachineLearningTV",
+          "followers": 41000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@MachineLearningTV/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-09-23"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Machine Learning TV: tutorial brevi di machine learning e deep learning.",
+        "en": "Machine Learning TV: short machine learning and deep learning tutorials."
+      }
+    },
+    {
+      "id": "creator-marco-montemagno",
+      "name": "Marco Montemagno",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@mmontemagno",
+          "followers": 915000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@mmontemagno/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Marco Montemagno: lavoro, business e agenti AI in italiano.",
+        "en": "Marco Montemagno: work, business and AI agents in Italian."
+      },
+      "country_source": "https://www.youtube.com/@mmontemagno/about"
+    },
+    {
+      "id": "creator-matt-wolfe",
+      "name": "Matt Wolfe",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@mreflow",
+          "followers": 1040000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@mreflow/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Matt Wolfe: notizie e strumenti AI spiegati per chi lavora.",
+        "en": "Matt Wolfe: AI news and tools explained for working people."
+      },
+      "country_source": "https://www.youtube.com/@mreflow/about"
+    },
+    {
+      "id": "creator-matteo-ai",
+      "name": "Matteo AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@matteo-ai-69",
+          "followers": 11500,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@matteo-ai-69/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Matteo AI: programmazione con AI in italiano.",
+        "en": "Matteo AI: AI coding in Italian."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-matthew-berman",
+      "name": "Matthew Berman",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@matthew_berman",
+          "followers": 647000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@matthew_berman/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Matthew Berman: prove e spiegazioni di modelli e agenti nuovi.",
+        "en": "Matthew Berman: tests and explainers of new models and agents."
+      }
+    },
+    {
+      "id": "creator-mattvidpro",
+      "name": "MattVidPro",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@MattVidPro",
+          "followers": 305000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@MattVidPro/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "immagini-video",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "MattVidPro: prove pratiche di strumenti AI per immagini e video.",
+        "en": "MattVidPro: hands-on tests of AI image and video tools."
+      },
+      "country_source": "https://www.youtube.com/@MattVidPro/about"
+    },
+    {
+      "id": "creator-mervin-praison",
+      "name": "Mervin Praison",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@MervinPraison",
+          "followers": 82400,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@MervinPraison/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Mervin Praison: agenti AI e framework open source.",
+        "en": "Mervin Praison: AI agents and open-source frameworks."
+      },
+      "country_source": "https://www.youtube.com/@MervinPraison/about"
+    },
+    {
+      "id": "creator-ml-street-talk",
+      "name": "Machine Learning Street Talk",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@MachineLearningStreetTalk",
+          "followers": 222000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@MachineLearningStreetTalk/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-26"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Machine Learning Street Talk: dibattiti lunghi su ricerca e filosofia ML.",
+        "en": "Machine Learning Street Talk: long debates on ML research and philosophy."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-nate-b-jones",
+      "name": "Nate B. Jones",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@NateBJones",
+          "followers": 329000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@NateBJones/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Nate B. Jones: commenti e strategie su agenti e modelli AI.",
+        "en": "Nate B. Jones: commentary and strategy on AI agents and models."
+      }
+    },
+    {
+      "id": "creator-nate-herk",
+      "name": "Nate Herk",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@NateHerk",
+          "followers": 1150000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@NateHerk/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Nate Herk: automazioni e agenti per piccole aziende.",
+        "en": "Nate Herk: automations and agents for small businesses."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-nathan-labenz",
+      "name": "Nathan Labenz",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@CognitiveRevolutionPodcast",
+          "followers": 45800,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@CognitiveRevolutionPodcast/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "agenti"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Nathan Labenz: podcast su capacità e rischi degli agenti AI.",
+        "en": "Nathan Labenz: podcast on AI agent capabilities and risks."
+      },
+      "country_source": "https://www.youtube.com/@CognitiveRevolutionPodcast/about"
+    },
+    {
+      "id": "creator-nick-saraev",
+      "name": "Nick Saraev",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@NickSaraev",
+          "followers": 659000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@NickSaraev/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "CA",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Nick Saraev: automazione avanzata per agenzie e freelance.",
+        "en": "Nick Saraev: advanced automation for agencies and freelancers."
+      },
+      "country_source": "https://www.youtube.com/@NickSaraev/about"
+    },
+    {
+      "id": "creator-olivio-sarikas",
+      "name": "Olivio Sarikas",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@OlivioSarikas",
+          "followers": 249000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@OlivioSarikas/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "DE",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Olivio Sarikas: arte AI e Stable Diffusion con tutorial.",
+        "en": "Olivio Sarikas: AI art and Stable Diffusion tutorials."
+      },
+      "country_source": "https://www.youtube.com/@OlivioSarikas/about"
+    },
+    {
+      "id": "creator-paul-j-lipsky",
+      "name": "Paul J. Lipsky",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@PaulJLipsky",
+          "followers": 538000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@PaulJLipsky/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.youtube.com/@PaulJLipsky/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Paul J. Lipsky: strumenti AI per lavoro e contenuti.",
+        "en": "Paul J. Lipsky: AI tools for work and content."
+      }
+    },
+    {
+      "id": "creator-piero-savastano",
+      "name": "Piero Savastano",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@pierosavastano",
+          "followers": 20000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@pierosavastano/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-14"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai",
+        "ricerca"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Piero Savastano: agenti AI e machine learning in italiano, autore di Cheshire Cat.",
+        "en": "Piero Savastano: AI agents and machine learning in Italian, Cheshire Cat author."
+      },
+      "country_source": "https://www.youtube.com/@pierosavastano/about"
+    },
+    {
+      "id": "creator-raffaele-gaito",
+      "name": "Raffaele Gaito",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@raffaelegaito",
+          "followers": 208000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@raffaelegaito/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Raffaele Gaito: crescita, marketing e strumenti AI in italiano.",
+        "en": "Raffaele Gaito: growth, marketing and AI tools in Italian."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-rational-animations",
+      "name": "Rational Animations",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@RationalAnimations",
+          "followers": 505000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@RationalAnimations/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Rational Animations: animazioni su AI e razionalità.",
+        "en": "Rational Animations: animations on AI and rationality."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-riley-brown",
+      "name": "Riley Brown",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@rileybrownai",
+          "followers": 317000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@rileybrownai/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Riley Brown: app create con AI senza partire dal codice.",
+        "en": "Riley Brown: apps made with AI without starting from code."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-ritvik-math",
+      "name": "ritvikmath",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@RitvikMath",
+          "followers": 214000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@RitvikMath/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-10-26"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "ritvikmath: data science e probabilità in video chiari.",
+        "en": "ritvikmath: data science and probability in clear videos."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-robert-miles",
+      "name": "Robert Miles",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@RobertMilesAI",
+          "followers": 174000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@RobertMilesAI/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-22"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Robert Miles: sicurezza e allineamento AI spiegati bene.",
+        "en": "Robert Miles: AI safety and alignment explained well."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-robert-scoble",
+      "name": "Robert Scoble",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@Scobleizer",
+          "followers": 23200,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@Scobleizer/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-09-29"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Robert Scoble: video e commenti su AI e tecnologia immersiva.",
+        "en": "Robert Scoble: videos and commentary on AI and immersive technology."
+      },
+      "country_source": "https://www.youtube.com/@Scobleizer/about"
+    },
+    {
+      "id": "creator-sabrina-ramonov",
+      "name": "Sabrina Ramonov",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@sabrina_ramonov",
+          "followers": 463000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@sabrina_ramonov/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Sabrina Ramonov: prompt, agenti e automazioni per solopreneur.",
+        "en": "Sabrina Ramonov: prompts, agents and automations for solopreneurs."
+      }
+    },
+    {
+      "id": "creator-sam-witteveen",
+      "name": "Sam Witteveen",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SamWitteveenAI",
+          "followers": 145000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SamWitteveenAI/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "programmazione-ai"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Sam Witteveen: LLM e agenti con codice e architetture.",
+        "en": "Sam Witteveen: LLMs and agents with code and architectures."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-sebastian-kamph",
+      "name": "Sebastian Kamph",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SebastianKamph",
+          "followers": 182000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SebastianKamph/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": "SE",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Sebastian Kamph: immagini AI e flussi creativi spiegati bene.",
+        "en": "Sebastian Kamph: AI images and creative workflows explained well."
+      },
+      "country_source": "https://www.youtube.com/@SebastianKamph/about"
+    },
+    {
+      "id": "creator-sebastian-raschka",
+      "name": "Sebastian Raschka",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SebastianRaschka",
+          "followers": 103000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SebastianRaschka/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-10-17"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "formazione-ml"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Sebastian Raschka: lezioni video su LLM e ricerca, autore di Ahead of AI.",
+        "en": "Sebastian Raschka: video lectures on LLMs and research, author of Ahead of AI."
+      },
+      "country_source": "https://www.youtube.com/@SebastianRaschka/about"
+    },
+    {
+      "id": "creator-sentdex",
+      "name": "Sentdex",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@Sentdex",
+          "followers": 1440000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@Sentdex/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Sentdex: Python e machine learning con progetti veri.",
+        "en": "Sentdex: Python and machine learning with real projects."
+      },
+      "country_source": "https://www.youtube.com/@Sentdex/about"
+    },
+    {
+      "id": "creator-serrano-academy",
+      "name": "Serrano Academy",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SerranoAcademy",
+          "followers": 198000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SerranoAcademy/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "ricerca"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Serrano Academy: matematica dell'AI spiegata con esempi visivi.",
+        "en": "Serrano Academy: AI maths explained with visual examples."
+      },
+      "country_source": "https://www.youtube.com/@SerranoAcademy/about"
+    },
+    {
+      "id": "creator-simon-scrapes",
+      "name": "Simon Scrapes",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SimonScrapes",
+          "followers": 108000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SimonScrapes/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "GB",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Simon Scrapes: automazione AI per aziende con n8n.",
+        "en": "Simon Scrapes: AI automation for businesses with n8n."
+      },
+      "country_source": "https://www.youtube.com/@SimonScrapes/about"
+    },
+    {
+      "id": "creator-skill-leap-ai",
+      "name": "Skill Leap AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SkillLeapAI",
+          "followers": 346000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SkillLeapAI/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-25"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Skill Leap AI: corsi rapidi su strumenti AI nuovi.",
+        "en": "Skill Leap AI: quick courses on new AI tools."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-sonny-sangha",
+      "name": "Sonny Sangha",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SonnySangha",
+          "followers": 531000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SonnySangha/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "GB",
+      "country_source": "https://www.youtube.com/@SonnySangha/about",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Sonny Sangha: app costruite con AI e strumenti per sviluppatori.",
+        "en": "Sonny Sangha: apps built with AI and developer tools."
+      }
+    },
+    {
+      "id": "creator-statquest",
+      "name": "StatQuest",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@StatQuest",
+          "followers": 1720000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@StatQuest/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-18"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "ricerca"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "StatQuest: statistica e machine learning passo passo.",
+        "en": "StatQuest: statistics and machine learning step by step."
+      },
+      "country_source": "https://www.youtube.com/@StatQuest/about"
+    },
+    {
+      "id": "creator-sundas-khalid",
+      "name": "Sundas Khalid",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@SundasKhalid",
+          "followers": 363000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@SundasKhalid/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Sundas Khalid: carriera data e AI spiegata semplice.",
+        "en": "Sundas Khalid: data careers and AI explained simply."
+      },
+      "country_source": "https://www.youtube.com/@SundasKhalid/about"
+    },
+    {
+      "id": "creator-techprincess",
+      "name": "Techprincess",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@techprincess",
+          "followers": 245000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@techprincess/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-28"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "immagini-video"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Techprincess: tecnologia e AI raccontate in italiano.",
+        "en": "Techprincess: technology and AI told in Italian."
+      },
+      "country_source": "https://www.youtube.com/@techprincess/about"
+    },
+    {
+      "id": "creator-the-ai-advantage",
+      "name": "The AI Advantage",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aiadvantage",
+          "followers": 498000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@aiadvantage/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "The AI Advantage: ChatGPT e strumenti AI per il lavoro quotidiano.",
+        "en": "The AI Advantage: ChatGPT and AI tools for daily work."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-the-ai-grid",
+      "name": "The AI Grid",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@TheAiGrid",
+          "followers": 416000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@TheAiGrid/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "The AI Grid: novità e fughe di notizie sui modelli AI.",
+        "en": "The AI Grid: news and leaks about AI models."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-the-ai-search",
+      "name": "The AI Search",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@theAIsearch",
+          "followers": 778000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@theAIsearch/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "The AI Search: notizie AI quotidiane in video brevi.",
+        "en": "The AI Search: daily AI news in short videos."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-the-py-coach",
+      "name": "The PyCoach",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ThePyCoach",
+          "followers": 42100,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@ThePyCoach/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "The PyCoach: Python per dati e machine learning.",
+        "en": "The PyCoach: Python for data and machine learning."
+      },
+      "country_source": "https://www.youtube.com/@ThePyCoach/about"
+    },
+    {
+      "id": "creator-theoretically-media",
+      "name": "Theoretically Media",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@TheoreticallyMedia",
+          "followers": 202000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@TheoreticallyMedia/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-19"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Theoretically Media: nuovi modelli video e immagini provati subito.",
+        "en": "Theoretically Media: new video and image models tested at launch."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-tina-huang",
+      "name": "Tina Huang",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@Tinahuang1",
+          "followers": 1390000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@Tinahuang1/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "programmazione-ai",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Tina Huang: carriera, dati e AI spiegati a chi inizia.",
+        "en": "Tina Huang: careers, data and AI explained for beginners."
+      },
+      "country_source": "https://www.youtube.com/@Tinahuang1/about"
+    },
+    {
+      "id": "creator-to-learn-ai-automation",
+      "name": "To Learn AI AutoMation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@tolearnaiautomation",
+          "followers": 34500,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@tolearnaiautomation/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "To Learn AI AutoMation: automazioni AI passo passo per il lavoro.",
+        "en": "To Learn AI AutoMation: step-by-step AI automations for work."
+      }
+    },
+    {
+      "id": "creator-two-minute-papers",
+      "name": "Two Minute Papers",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@TwoMinutePapers",
+          "followers": 1850000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@TwoMinutePapers/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-27"
+        }
+      ],
+      "country": "HU",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Two Minute Papers: paper di ricerca raccontati in pochi minuti.",
+        "en": "Two Minute Papers: research papers told in a few minutes."
+      },
+      "country_source": "https://www.youtube.com/@TwoMinutePapers/about"
+    },
+    {
+      "id": "creator-underscore",
+      "name": "Underscore_",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@Underscore_",
+          "followers": 974000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@Underscore_/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-20"
+        }
+      ],
+      "country": "FR",
+      "languages": [
+        "fr"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Underscore_: talk francese su tecnologia e AI.",
+        "en": "Underscore_: French talk show on technology and AI."
+      },
+      "country_source": "https://www.youtube.com/@Underscore_/about"
+    },
+    {
+      "id": "creator-universo-programado",
+      "name": "Universo Programado",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@UniversoProgramado",
+          "followers": 614000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@UniversoProgramado/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-10"
+        }
+      ],
+      "country": "BR",
+      "languages": [
+        "pt"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml",
+        "ricerca"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Universo Programado: machine learning e matematica in portoghese.",
+        "en": "Universo Programado: machine learning and maths in Portuguese."
+      },
+      "country_source": "https://www.youtube.com/@UniversoProgramado/about"
+    },
+    {
+      "id": "creator-vaibhav-sisinty",
+      "name": "Vaibhav Sisinty",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@vaibhavsisinty",
+          "followers": 894000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@vaibhavsisinty/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "IN",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Vaibhav Sisinty: notizie AI in formato breve per un pubblico largo.",
+        "en": "Vaibhav Sisinty: AI news in short form for a broad audience."
+      },
+      "country_source": "https://www.youtube.com/@vaibhavsisinty/about"
+    },
+    {
+      "id": "creator-web-dev-cody",
+      "name": "Web Dev Cody",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@WebDevCody",
+          "followers": 270000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@WebDevCody/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-25"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Web Dev Cody: app web costruite con strumenti AI.",
+        "en": "Web Dev Cody: web apps built with AI tools."
+      },
+      "country_source": "https://www.youtube.com/@WebDevCody/about"
+    },
+    {
+      "id": "creator-welch-labs",
+      "name": "Welch Labs",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@WelchLabs",
+          "followers": 916000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@WelchLabs/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "formazione-ml"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "Welch Labs: storia e matematica del machine learning a immagini.",
+        "en": "Welch Labs: ML history and maths told with visuals."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-wes-roth",
+      "name": "Wes Roth",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@WesRoth",
+          "followers": 336000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@WesRoth/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-26"
+        }
+      ],
+      "country": "US",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Wes Roth: commenti su ricerca e mosse delle grandi aziende AI.",
+        "en": "Wes Roth: commentary on research and big AI company moves."
+      },
+      "country_source": "https://www.youtube.com/@WesRoth/about"
+    },
+    {
+      "id": "creator-world-of-ai",
+      "name": "World of AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@intheworldofai",
+          "followers": 257000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@intheworldofai/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "agenti"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "World of AI: novità e prove di strumenti AI open source.",
+        "en": "World of AI: news and tests of open-source AI tools."
+      },
+      "country_source": null
+    },
+    {
+      "id": "creator-xavier-mitjana",
+      "name": "Xavier Mitjana",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@XavierMitjana",
+          "followers": 399000,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@XavierMitjana/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-11-29"
+        }
+      ],
+      "country": "ES",
+      "languages": [
+        "es"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Xavier Mitjana: strumenti AI in spagnolo per professionisti.",
+        "en": "Xavier Mitjana: AI tools in Spanish for professionals."
+      },
+      "country_source": "https://www.youtube.com/@XavierMitjana/about"
+    },
+    {
+      "id": "creator-zero2launch",
+      "name": "Zero2Launch",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@zero2launchagenticagent",
+          "followers": 27900,
+          "followers_source": "https://vidiq.com/youtube-stats/channel/@zero2launchagenticagent/",
+          "followers_checked_on": "2026-11-30",
+          "last_content_on": "2026-09-13"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Zero2Launch: automazioni agentiche per piccole attività.",
+        "en": "Zero2Launch: agentic automations for small businesses."
+      }
+    }
+  ]
+}

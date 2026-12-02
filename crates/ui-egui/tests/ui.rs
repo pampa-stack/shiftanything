@@ -197,6 +197,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         html_url: format!("https://github.com/{repo}/releases/tag/v{v}"),
         notes: "## What's Changed\n* Faster things by @a in https://github.com/storytold/x/pull/1".into(),
         prerelease: false,
+        newer_without_package: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,
@@ -206,33 +207,52 @@ fn release(id: &str, v: &str, at: i64) -> Release {
     }
 }
 
+/// `id`'s release `v` as the launcher reviewed it: the packages with a receipt (#104, #123), as a
+/// release on GitHub lists them. On macOS a Craft app with receipts takes only these.
+fn reviewed_release(id: &str, v: &str, at: i64) -> Release {
+    let mut reviewed = release(id, v, at);
+    reviewed.assets = artcraft_launcher_core::release::release_from_sums(&format!("storytold/{id}"), &format!("v{v}"), &[]).assets;
+    assert!(reviewed.assets.iter().any(|asset| asset.name.ends_with(".dmg")), "{id} {v} has a reviewed disk image");
+    reviewed
+}
+
 /// A realistic mix: updates, up-to-date apps, a download in progress, one app with no release.
+/// PhotoCraft and EffectCraft wait for updates, VectorCraft, PDFCraft and DesignCraft offer
+/// installs and WordCraft is up to date, with releases that have a receipt (#123). SoundCraft has the
+/// kept download of an app not installed: on macOS it stays on the generic rule until it has
+/// receipts (#123), so its made-up release installs; CADCraft, with receipts, is the app with no
+/// release.
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     let versions = [
-        ("photocraft", "0.5.0"),
-        ("vectorcraft", "0.7.0"),
+        ("photocraft", "0.23.1"),
+        ("vectorcraft", "0.24.1"),
         ("filmcraft", "0.4.0"),
         ("lightcraft", "0.4.0"),
-        ("pdfcraft", "0.4.0"),
-        ("effectcraft", "0.6.0"),
-        ("designcraft", "0.4.0"),
-        ("wordcraft", "0.3.0"),
+        ("pdfcraft", "0.22.0"),
+        ("effectcraft", "0.26.0"),
+        ("designcraft", "0.22.0"),
+        ("wordcraft", "0.19.1"),
         ("deckcraft", "0.3.0"),
         ("gridcraft", "0.3.0"),
-        ("cadcraft", "0.3.0"),
+        ("soundcraft", "0.3.0"),
     ];
     for (i, (id, v)) in versions.iter().enumerate() {
         ev.push(Event::Latest {
             app: (*id).into(),
-            latest: LatestRelease::Found(release(id, v, NOW - 86_400 - i as i64 * 600)),
+            latest: LatestRelease::Found(if matches!(*id, "photocraft" | "effectcraft" | "vectorcraft" | "pdfcraft" | "designcraft" | "wordcraft") {
+                reviewed_release(id, v, NOW - 86_400 - i as i64 * 600)
+            } else {
+                release(id, v, NOW - 86_400 - i as i64 * 600)
+            }),
             from: Origin::ArtCraftApi,
         });
     }
-    ev.push(Event::Latest { app: "soundcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
-    let installed = [("photocraft", "0.4.1"), ("lightcraft", "0.4.0"), ("wordcraft", "0.3.0"), ("effectcraft", "0.5.0")];
+    ev.push(Event::Latest { app: "cadcraft".into(), latest: LatestRelease::None, from: Origin::ArtCraftApi });
+    let installed = [("photocraft", "0.23.0"), ("lightcraft", "0.4.0"), ("wordcraft", "0.19.1"), ("effectcraft", "0.25.1")];
     for app in &SUITE {
         let inst = installed.iter().find(|(id, _)| *id == app.id).map(|(_, v)| Installed {
+            left_alone: None,
             version: version::parse(v),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
@@ -246,7 +266,7 @@ fn events() -> Vec<Event> {
     ev.push(Event::Progress { app: "filmcraft".into(), phase: JobPhase::Downloading { done: 48 << 20, total: 131 << 20 } });
     ev.push(Event::Paused { app: "deckcraft".into(), download: Some(PausedDownload { done: 30 << 20, total: 120 << 20 }) });
     ev.push(Event::Progress { app: "gridcraft".into(), phase: JobPhase::Reconnecting { done: 10 << 20, total: 90 << 20 } });
-    ev.push(Event::ReadyToInstall { app: "cadcraft".into(), ready: true });
+    ev.push(Event::ReadyToInstall { app: "soundcraft".into(), ready: true });
     ev.push(Event::CheckFinished { at: NOW - 180, source: Source::GitHubApi, rate_limited_until: None });
     ev
 }
@@ -261,6 +281,7 @@ fn gallery_events() -> Vec<Event> {
         {
             let app = artcraft_launcher_core::CraftApp::by_id(app).unwrap();
             *installed = Some(Installed {
+                left_alone: None,
                 version: version::parse("0.4.0"),
                 source: InstallSource::MacApp,
                 location: format!("/fixture/Applications/{}.app", app.name),
@@ -358,6 +379,8 @@ fn harness_full(
     artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
     let sent = Rc::new(RefCell::new(Vec::new()));
     let sent2 = sent.clone();
+    // The tests' example app has no card in the catalog (#172): a test that detects it gets its card.
+    let example = events.iter().any(|e| matches!(e, Event::Detected { app, .. } if app == artcraft_launcher_core::catalog::EXAMPLE_APP_ID));
     let fake = Fake { events, sent: sent2, manage, pictures, asked: Vec::new(), downloads: Default::default(), clock: Rc::new(Cell::new(NOW)) };
     let mut backend: Option<Box<dyn Backend>> = Some(match platform {
         Some(platform) => Box::new(PlatformFake { inner: fake, platform }),
@@ -377,7 +400,11 @@ fn harness_full(
                 } else {
                     artcraft_launcher_ui_egui::theme::ThemeChoice::Light
                 };
-                *state = Some(manager(ui.ctx(), b, s));
+                let mut launcher = manager(ui.ctx(), b, s);
+                if example {
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, usize::MAX);
+                }
+                *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
                 l.logic(&ui.ctx().clone(), &mut HeaderHost(bar, discord_url));
@@ -415,7 +442,12 @@ fn folder_harness(picked: Rc<RefCell<Option<String>>>) -> (Harness<'static, Opti
     let sent = Rc::new(RefCell::new(Vec::new()));
     let mut backend = Some(Fake {
         events: vec![
-            Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(release("photocraft", "0.6.0", NOW)), from: Origin::GitHub },
+            // A release PhotoCraft installs on macOS: one with a receipt (#123).
+            Event::Latest {
+                app: "photocraft".into(),
+                latest: LatestRelease::Found(reviewed_release("photocraft", "0.23.1", NOW)),
+                from: Origin::GitHub,
+            },
             Event::Detected { app: "photocraft".into(), installed: None },
         ],
         sent: sent.clone(),
@@ -545,9 +577,11 @@ impl Backend for VersionsFake {
     }
 }
 
-/// A PhotoCraft release with a published checksum, so the selector offers it.
-fn signed_photocraft(v: &str) -> Release {
-    let mut r = release("photocraft", v, NOW);
+/// An ExampleCraft release with a published checksum, so the selector offers it. ExampleCraft is
+/// the tests' example app (#172): a release nobody cycled is taken for it on every system, while
+/// PhotoCraft installs on macOS only a disk image with a receipt (#123).
+fn signed_example(v: &str) -> Release {
+    let mut r = release("examplecraft", v, NOW);
     r.assets[0].sha256 = Some("0".repeat(64));
     r
 }
@@ -577,16 +611,20 @@ impl Default for Machine {
     }
 }
 
-/// The suite on `machine` with `latest` as PhotoCraft's checked release (if any) and `answer` as
-/// every version list.
 fn versions_harness(machine: Machine, latest: Option<Release>, answer: Vec<Release>) -> VersionsHarness {
+    versions_harness_for("photocraft", machine, latest, answer)
+}
+
+/// The suite on `machine` with the target app's checked release (if any) and published versions.
+fn versions_harness_for(id: &str, machine: Machine, latest: Option<Release>, answer: Vec<Release>) -> VersionsHarness {
     struct DummyHost;
     impl Host for DummyHost {}
     let Machine { platform, theme, preferred, more, launcher_kind } = machine;
+    let example = id == artcraft_launcher_core::catalog::EXAMPLE_APP_ID;
     let mut ev = events();
     ev.extend(more);
     if let Some(latest) = latest {
-        ev.push(Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
+        ev.push(Event::Latest { app: id.into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
     }
     let sent = Rc::new(RefCell::new(Vec::new()));
     let queue = Rc::new(RefCell::new(ev));
@@ -595,7 +633,11 @@ fn versions_harness(machine: Machine, latest: Option<Release>, answer: Vec<Relea
         move |ui, state: &mut Option<LauncherUi>| {
             if let Some(backend) = backend.take() {
                 let settings = Settings { notify: false, preferred_kinds: preferred.clone(), ..Default::default() };
-                *state = Some(manager(ui.ctx(), Box::new(backend), settings));
+                let mut launcher = manager(ui.ctx(), Box::new(backend), settings);
+                if example {
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, usize::MAX);
+                }
+                *state = Some(launcher);
             }
             if let Some(launcher) = state {
                 launcher.logic(ui.ctx(), &mut DummyHost);
@@ -605,25 +647,56 @@ fn versions_harness(machine: Machine, latest: Option<Release>, answer: Vec<Relea
         None,
     );
     h.run_steps(6);
-    if h.query_by_label("More actions for PhotoCraft").is_none() {
-        discover_management(&mut h, "photocraft");
+    if example {
+        assert!(
+            h.query_by_label(&version_actions_label(id)).is_some(),
+            "the example app's card is in the window: it has no page to reach through discovery"
+        );
+    } else if h.query_by_label(&version_actions_label(id)).is_none() {
+        discover_management(&mut h, id);
     }
     (h, sent, queue)
 }
 
-/// The suite (PhotoCraft 0.4.1 installed) with `latest` as PhotoCraft's checked release and
-/// `answer` as its published versions, opened on PhotoCraft's expanded version menu.
+/// The suite with ExampleCraft 0.4.1 installed, `latest` as its checked release and `answer` as
+/// its published versions, opened on its expanded version menu.
 fn version_menu(latest: Release, answer: Vec<Release>) -> VersionsHarness {
-    version_menu_on(Machine::default(), latest, answer)
+    version_menu_for("examplecraft", Machine { more: vec![example_installed()], ..Machine::default() }, latest, answer)
+}
+
+/// ExampleCraft 0.4.1, installed by the launcher on this Mac.
+fn example_installed() -> Event {
+    Event::Detected {
+        app: "examplecraft".into(),
+        installed: Some(Installed {
+            left_alone: None,
+            version: version::parse("0.4.1"),
+            source: InstallSource::MacApp,
+            location: "/Applications/ExampleCraft.app".into(),
+            package: None,
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        }),
+    }
 }
 
 /// [`version_menu`] on `machine`.
 fn version_menu_on(machine: Machine, latest: Release, answer: Vec<Release>) -> VersionsHarness {
-    let (mut h, sent, queue) = versions_harness(machine, Some(latest), answer);
-    // Not installed, PhotoCraft's card is further down.
-    h.get_by_label("More actions for PhotoCraft").scroll_to_me();
+    version_menu_for("photocraft", machine, latest, answer)
+}
+
+fn version_actions_label(id: &str) -> String {
+    let app = artcraft_launcher_core::CraftApp::by_id(id).unwrap();
+    format!("More actions for {}", app.name)
+}
+
+fn version_menu_for(id: &str, machine: Machine, latest: Release, answer: Vec<Release>) -> VersionsHarness {
+    let (mut h, sent, queue) = versions_harness_for(id, machine, Some(latest), answer);
+    let actions = version_actions_label(id);
+    h.get_by_label(&actions).scroll_to_me();
     h.run_steps(3);
-    h.get_by_label("More actions for PhotoCraft").click();
+    h.get_by_label(&actions).click();
     h.run_steps(3);
     h.get_by_label("Choose version").click();
     h.run_steps(4);
@@ -647,7 +720,7 @@ fn launcher_menu_on(machine: Machine, answer: Vec<Release>) -> VersionsHarness {
 #[test]
 fn closing_the_dialog_without_installing_drops_the_chosen_version() {
     // As on a real machine: the checked release is still the newest when the older one is picked.
-    let (mut h, sent, _) = version_menu(signed_photocraft("0.5.0"), vec![signed_photocraft("0.5.0"), signed_photocraft("0.4.0")]);
+    let (mut h, sent, _) = version_menu(signed_example("0.5.0"), vec![signed_example("0.5.0"), signed_example("0.4.0")]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.4.0").next().unwrap().click();
     h.run_steps(4);
     assert!(h.query_all_by_label("Install version v0.4.0").count() > 0, "the dialog offers the chosen version");
@@ -657,7 +730,7 @@ fn closing_the_dialog_without_installing_drops_the_chosen_version() {
     assert!(h.query_by_label("Version").is_none(), "Close closes the dialog");
     assert!(h.query_by_label("Install version v0.4.0").is_none(), "the card goes back to its own action");
     let configured = sent.borrow().iter().rev().find_map(|c| match c {
-        Command::Configure(o) => Some(o.versions.get("photocraft").cloned()),
+        Command::Configure(o) => Some(o.versions.get("examplecraft").cloned()),
         _ => None,
     });
     assert_eq!(configured, Some(None), "the choice from before (latest release) is restored");
@@ -667,8 +740,8 @@ fn closing_the_dialog_without_installing_drops_the_chosen_version() {
 #[test]
 fn choosing_an_app_version_turns_its_main_action_into_install() {
     // A newer release takes the "latest release" label, so v0.4.0 is a plain pin.
-    let pin = signed_photocraft("0.4.0");
-    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_photocraft("0.5.0"), pin]);
+    let pin = signed_example("0.4.0");
+    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_example("0.5.0"), pin]);
     assert!(h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.5.0 (latest release)").next().is_some());
     sent.borrow_mut().clear();
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.4.0").next().unwrap().click();
@@ -687,18 +760,19 @@ fn choosing_an_app_version_turns_its_main_action_into_install() {
         .expect("the dialog offers Install for the chosen version")
         .click();
     h.run_steps(4);
-    assert!(sent.borrow().iter().any(|c| matches!(c, Command::Install { app } if app == "photocraft")));
-    assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "photocraft")));
+    assert!(sent.borrow().iter().any(|c| matches!(c, Command::Install { app } if app == "examplecraft")));
+    assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Launch { app, .. } if app == "examplecraft")));
     assert!(h.query_by_label("Version").is_none(), "installing closes the dialog");
     assert!(h.query_by_label("Install version v0.4.0").is_some(), "installing from the dialog keeps the chosen version");
     // Once the pinned version is the installed copy, the card opens it again.
     let opens = h.query_all_by_label("Open").count();
     queue.borrow_mut().push(Event::Detected {
-        app: "photocraft".into(),
+        app: "examplecraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.0"),
             source: InstallSource::MacApp,
-            location: "/Applications/PhotoCraft.app".into(),
+            location: "/Applications/ExampleCraft.app".into(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -707,7 +781,7 @@ fn choosing_an_app_version_turns_its_main_action_into_install() {
     });
     h.run_steps(4);
     assert!(h.query_by_label("Install version v0.4.0").is_none(), "an installed pin is not offered again");
-    assert_eq!(h.query_all_by_label("Open").count(), opens + 1, "PhotoCraft shows Open");
+    assert_eq!(h.query_all_by_label("Open").count(), opens + 1, "ExampleCraft shows Open");
 }
 
 /// The date and size painted beside the version row named `label`, and their colour. `None` when
@@ -750,12 +824,13 @@ fn contrast(a: egui::Color32, b: egui::Color32) -> f32 {
 #[test]
 fn version_rows_show_the_release_date_and_download_size() {
     // A release that publishes neither a date nor its size keeps a plain row.
-    let mut undated = signed_photocraft("0.4.0");
+    let mut undated = signed_example("0.4.0");
     undated.published_at = None;
     undated.assets[0].size = 0;
     for theme in [egui::Theme::Dark, egui::Theme::Light] {
-        let answer = vec![signed_photocraft("0.5.0"), undated.clone(), signed_photocraft("0.3.0")];
-        let (mut h, _, _) = version_menu_on(Machine { theme, ..Machine::default() }, signed_photocraft("0.5.0"), answer);
+        let answer = vec![signed_example("0.5.0"), undated.clone(), signed_example("0.3.0")];
+        let machine = Machine { theme, more: vec![example_installed()], ..Machine::default() };
+        let (mut h, _, _) = version_menu_for("examplecraft", machine, signed_example("0.5.0"), answer);
         // The row's name stays the version; its date and the size of this Mac's download ride beside
         // it, drawn and as its description. The day itself depends on the zone the test runs in.
         let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
@@ -793,22 +868,29 @@ fn release_with(stem: &str, v: &str, assets: &[(&str, u64)]) -> Release {
     r
 }
 
-/// A PhotoCraft release for Windows with an MSI of 120 MB and a portable ZIP of 90 MB.
-fn windows_photocraft(v: &str) -> Release {
-    release_with("photocraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
+/// Synthetic MSI (120 MB) and portable ZIP (90 MB) for generic Windows version tests.
+/// PhotoCraft only accepts its separately tested, reviewed Windows packages.
+fn windows_example(v: &str) -> Release {
+    release_with("examplecraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
 }
 
 fn photocraft_installed(source: InstallSource) -> Event {
+    version_app_installed("photocraft", source)
+}
+
+fn version_app_installed(id: &str, source: InstallSource) -> Event {
+    let app = artcraft_launcher_core::CraftApp::by_id(id).unwrap();
     let installed = Installed {
+        left_alone: None,
         version: version::parse("0.4.1"),
         source,
-        location: "C:/Users/me/PhotoCraft".into(),
+        location: format!("C:/Users/me/{}", app.name),
         package: None,
         externally_managed: false,
         origin: None,
         installation: None,
     };
-    Event::Detected { app: "photocraft".into(), installed: Some(installed) }
+    Event::Detected { app: id.into(), installed: Some(installed) }
 }
 
 fn photocraft_not_installed() -> Event {
@@ -828,9 +910,11 @@ fn a_version_row_sizes_the_package_this_install_would_use() {
         (None, vec![], "120 MB", "a fresh install takes the MSI by default"),
     ];
     for (source, preferred, size, why) in cases {
-        let more = vec![source.map_or_else(photocraft_not_installed, photocraft_installed)];
+        let more = vec![
+            source.map_or_else(|| Event::Detected { app: "mailcraft".into(), installed: None }, |source| version_app_installed("mailcraft", source)),
+        ];
         let machine = Machine { platform: windows, preferred, more, ..Machine::default() };
-        let (h, _, _) = version_menu_on(machine, windows_photocraft("0.5.0"), vec![windows_photocraft("0.5.0")]);
+        let (h, _, _) = version_menu_for("mailcraft", machine, windows_mailcraft("0.5.0"), vec![windows_mailcraft("0.5.0")]);
         let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
         assert!(facts.ends_with(&format!(" · {size}")), "{why}: {facts:?}");
         assert_eq!(painted_facts(&h, "v0.5.0 (latest release)").map(|(text, _)| text), Some(facts), "{why}");
@@ -843,28 +927,58 @@ fn a_version_row_sizes_the_package_this_install_would_use() {
 #[test]
 fn a_linux_version_row_sizes_only_a_certain_package() {
     let linux = Platform { os: Os::Linux, arch: Arch::X64 };
-    let r = release_with("photocraft", "0.5.0", &[("linux-x86_64.AppImage", 150), ("linux-x86_64.deb", 100)]);
+    // PhotoCraft's Linux AppImage goes by receipts since #123, so the release carries the reviewed
+    // 0.23.1 AppImage (132,164,088 bytes) next to a package of the same release.
+    let mut r = release("photocraft", "0.23.1", NOW);
+    r.assets = artcraft_launcher_core::release::release_from_sums("storytold/photocraft", "v0.23.1", &[])
+        .assets
+        .into_iter()
+        .filter(|asset| asset.name.ends_with("-linux-x86_64.AppImage"))
+        .chain([Asset {
+            name: "photocraft-0.23.1-linux-x86_64.deb".into(),
+            url: "https://x/photocraft-0.23.1-linux-x86_64.deb".into(),
+            size: 100 << 20,
+            sha256: Some("0".repeat(64)),
+        }])
+        .collect();
     let cases = [
         (photocraft_not_installed(), None, "a fresh install depends on the package managers"),
         (photocraft_installed(InstallSource::Deb), None, "a package depends on the package managers"),
-        (photocraft_installed(InstallSource::AppImage), Some("150 MB"), "an AppImage updates as an AppImage"),
+        (photocraft_installed(InstallSource::AppImage), Some("126 MB"), "an AppImage updates as an AppImage"),
     ];
     for (detected, size, why) in cases {
         let machine = Machine { platform: linux, more: vec![detected], ..Machine::default() };
         let (h, _, _) = version_menu_on(machine, r.clone(), vec![r.clone()]);
-        let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
+        let facts = row_facts(&h, "v0.23.1 (latest release)").unwrap_or_default();
         let tail = size.map_or_else(|| ", 2026".to_string(), |size| format!(", 2026 · {size}"));
         assert!(facts.starts_with("Oct ") && facts.ends_with(&tail), "{why}: {facts:?}");
     }
 }
 
-/// FreeBSD installs only the tarball, so its size is certain.
+/// FreeBSD installs only the tarball, so its size is certain. On the tests' example app,
+/// which the generic rule takes on every system (#172): it needs no written exception to be
+/// offered there, unlike MailCraft (#234). The manager lists installed copies, so the fixture
+/// installs 0.4.1 the way the launcher would (a tarball copy); no details page is needed, as
+/// the harness adds the example card straight to the manager.
 #[test]
 fn a_freebsd_version_row_sizes_the_tarball() {
     let freebsd = Platform { os: Os::FreeBsd, arch: Arch::X64 };
-    let r = release_with("photocraft", "0.5.0", &[("freebsd-x86_64.tar.gz", 140)]);
-    let machine = Machine { platform: freebsd, more: vec![photocraft_not_installed()], ..Machine::default() };
-    let (h, _, _) = version_menu_on(machine, r.clone(), vec![r]);
+    let r = release_with("examplecraft", "0.5.0", &[("freebsd-x86_64.tar.gz", 140)]);
+    let installed = Event::Detected {
+        app: "examplecraft".into(),
+        installed: Some(Installed {
+            left_alone: None,
+            version: version::parse("0.4.1"),
+            source: InstallSource::Launcher,
+            location: "/usr/local/ExampleCraft".into(),
+            package: None,
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        }),
+    };
+    let machine = Machine { platform: freebsd, more: vec![installed], ..Machine::default() };
+    let (h, _, _) = version_menu_for("examplecraft", machine, r.clone(), vec![r]);
     let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
     assert!(facts.ends_with(", 2026 · 140 MB"), "{facts:?}");
 }
@@ -917,9 +1031,9 @@ fn the_launcher_version_list_sizes_what_its_self_update_downloads() {
 /// copy the backend can't replace with the chosen version (installed outside the launcher, say),
 /// it is greyed out, says why on hover, and clicking it sends no install.
 fn the_version_dialog_wont_install_a_version_the_install_would_refuse() {
-    let pin = signed_photocraft("0.4.0");
-    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_photocraft("0.5.0"), pin]);
-    queue.borrow_mut().push(Event::Installable { app: "photocraft".into(), installable: false });
+    let pin = signed_example("0.4.0");
+    let (mut h, sent, queue) = version_menu(pin.clone(), vec![signed_example("0.5.0"), pin]);
+    queue.borrow_mut().push(Event::Installable { app: "examplecraft".into(), installable: false });
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.4.0").next().unwrap().click();
     h.run_steps(8);
     sent.borrow_mut().clear();
@@ -937,12 +1051,64 @@ fn the_version_dialog_wont_install_a_version_the_install_would_refuse() {
     assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Install { .. })), "{:?}", sent.borrow());
 }
 
-/// Windows, with PhotoCraft as Windows Installer registered it: `v` holds only what the registry has.
-fn windows_with_msi_photocraft(v: &str) -> Machine {
+/// The same synthetic Windows packages for MailCraft, the suite app in the discovery catalog
+/// without reviewed Windows MSIs: a fresh install is reached through discovery.
+fn windows_mailcraft(v: &str) -> Release {
+    release_with("mailcraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
+}
+
+/// On Windows an app with reviewed x64 MSIs (VectorCraft, GridCraft) installs only those: its
+/// version list offers a reviewed release, and not a newer release of the same app whose
+/// packages aren't reviewed, which an app without receipts would offer. The generic version
+/// tests use ExampleCraft and MailCraft for that reason.
+#[test]
+fn an_app_with_reviewed_windows_msis_offers_only_reviewed_releases() {
+    use artcraft_launcher_core::release::release_from_sums;
+    for (id, repo, name, installed_tag, reviewed_tag) in [
+        ("vectorcraft", "storytold/vectorcraft", "VectorCraft", "0.24.0", "v0.24.1"),
+        ("gridcraft", "storytold/gridcraft", "GridCraft", "0.19.0", "v0.19.1"),
+    ] {
+        let reviewed = release_from_sums(repo, reviewed_tag, &[]);
+        assert!(!reviewed.assets.is_empty(), "{id} {reviewed_tag} has reviewed receipts");
+        let made_up = release_with(id, "0.99.0", &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)]);
+        let installed = Installed {
+            left_alone: None,
+            version: version::parse(installed_tag),
+            source: InstallSource::Msi,
+            location: format!(r"C:\Program Files\ArtCraft\{name}\{id}.exe"),
+            package: Some("{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}".into()),
+            externally_managed: false,
+            origin: None,
+            installation: None,
+        };
+        let machine = Machine {
+            platform: Platform { os: Os::Windows, arch: Arch::X64 },
+            // The suite's events leave a GridCraft download reconnecting; end it so the card is idle.
+            more: vec![
+                Event::JobFinished { app: id.into(), result: Err(artcraft_launcher_core::protocol::CANCELLED.into()) },
+                Event::Detected { app: id.into(), installed: Some(installed) },
+            ],
+            ..Default::default()
+        };
+        let (h, _, _) = version_menu_for(id, machine, reviewed.clone(), vec![reviewed, made_up]);
+        // The made-up release is the newest stable one; it can't install here, so no row is the
+        // latest and the reviewed release is listed by its tag. Without the restriction the
+        // made-up release would be listed, as the latest.
+        let button = |label: &str| h.query_all_by_role_and_label(egui::accesskit::Role::Button, label).next().is_some();
+        assert!(button(reviewed_tag), "{id}: the reviewed release is offered");
+        for hidden in ["v0.99.0", "v0.99.0 (latest release)"] {
+            assert!(!button(hidden), "{id}: a newer release without reviewed MSIs is not offered ({hidden})");
+        }
+    }
+}
+
+/// Windows, with ExampleCraft as Windows Installer registered it: `v` holds only what the registry has.
+fn windows_with_msi_example(v: &str) -> Machine {
     let installed = Installed {
+        left_alone: None,
         version: version::parse(v),
         source: InstallSource::Msi,
-        location: r"C:\Program Files\ArtCraft\PhotoCraft\photocraft.exe".into(),
+        location: r"C:\Program Files\ArtCraft\ExampleCraft\examplecraft.exe".into(),
         package: Some("{6B1C1C1E-0E0B-4B6B-9C59-2C1D2E3F4A5B}".into()),
         externally_managed: false,
         origin: None,
@@ -950,16 +1116,16 @@ fn windows_with_msi_photocraft(v: &str) -> Machine {
     };
     Machine {
         platform: Platform { os: Os::Windows, arch: Arch::X64 },
-        more: vec![Event::Detected { app: "photocraft".into(), installed: Some(installed) }],
+        more: vec![Event::Detected { app: "examplecraft".into(), installed: Some(installed) }],
         ..Default::default()
     }
 }
 
-/// PhotoCraft's published releases in #1617: a release candidate and the latest release.
+/// A release candidate and the latest stable release in the scenario from #1617.
 fn rc_and_latest() -> (Release, Release) {
-    let mut rc = windows_photocraft("0.24.0-rc.1");
+    let mut rc = windows_example("0.24.0-rc.1");
     rc.prerelease = true;
-    (rc, windows_photocraft("0.23.1"))
+    (rc, windows_example("0.23.1"))
 }
 
 /// The installs `sent` asked for.
@@ -983,25 +1149,25 @@ fn dialog_button<'h>(h: &'h Harness<'static, Option<LauncherUi>>, label: &'h str
 /// with the install beside it greyed out and saying why (#1616).
 fn a_chosen_version_that_cant_go_back_keeps_open_on_the_card() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, _) = versions_harness(windows_with_msi_photocraft("0.24.0"), Some(rc.clone()), vec![rc, latest]);
+    let (mut h, sent, _) = versions_harness_for("examplecraft", windows_with_msi_example("0.24.0"), Some(rc.clone()), vec![rc, latest]);
     h.state_mut()
         .as_mut()
         .expect("the harness built the launcher")
         .settings
         .versions
-        .insert("photocraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.24.0-rc.1".into()));
+        .insert("examplecraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.24.0-rc.1".into()));
     h.run_steps(8);
-    h.get_by_label("More actions for PhotoCraft").scroll_to_me();
+    h.get_by_label("More actions for ExampleCraft").scroll_to_me();
     h.run_steps(3);
     let install = h.get_by_label("Install version v0.24.0-rc.1");
     assert!(install.accesskit_node().is_disabled(), "going back would be refused");
     install.hover();
     h.run_steps(4);
-    h.get_by_label_contains("PhotoCraft 0.24.0 isn't published any more");
+    h.get_by_label_contains("ExampleCraft 0.24.0 isn't published any more");
     sent.borrow_mut().clear();
     h.get_by_label("Open 0.24.0").click();
     h.run_steps(3);
-    assert_eq!(launches_and_installs(&sent, "photocraft"), (1, 0), "Open works: {:?}", sent.borrow());
+    assert_eq!(launches_and_installs(&sent, "examplecraft"), (1, 0), "Open works: {:?}", sent.borrow());
     sent.borrow_mut().clear();
     h.get_by_label("Install version v0.24.0-rc.1").click();
     h.run_steps(3);
@@ -1014,18 +1180,18 @@ fn a_chosen_version_that_cant_go_back_keeps_open_on_the_card() {
 /// next release is offered as an update again (#1617).
 fn going_back_to_the_latest_release_keeps_following_releases() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_on(windows_with_msi_photocraft("0.24.0-rc.1"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("examplecraft", windows_with_msi_example("0.24.0-rc.1"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     sent.borrow_mut().clear();
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
-    let picked = Command::InstallChosen { app: "photocraft".into(), tag: "v0.23.1".into(), fallback: None };
+    let picked = Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: None };
     assert_eq!(installs(&sent), [picked], "{:?}", sent.borrow());
-    assert_eq!(h.state().as_ref().unwrap().settings.versions.get("photocraft"), None, "still following the latest release");
+    assert_eq!(h.state().as_ref().unwrap().settings.versions.get("examplecraft"), None, "still following the latest release");
     // Rolled back, and a newer release comes out: it is an update again.
-    let mut back = windows_with_msi_photocraft("0.23.1").more;
-    back.push(Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(windows_photocraft("0.23.2")), from: Origin::GitHub });
+    let mut back = windows_with_msi_example("0.23.1").more;
+    back.push(Event::Latest { app: "examplecraft".into(), latest: LatestRelease::Found(windows_example("0.23.2")), from: Origin::GitHub });
     queue.borrow_mut().extend(back);
     h.run_steps(6);
     h.get_by_label_contains("Update to 0.23.2");
@@ -1036,16 +1202,16 @@ fn going_back_to_the_latest_release_keeps_following_releases() {
 /// latest release once the person agrees that a failure puts the 0.24.0 release candidate back.
 fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_on(windows_with_msi_photocraft("0.24.0"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("examplecraft", windows_with_msi_example("0.24.0"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
     queue.borrow_mut().extend([
-        Event::GoBackFallback { app: "photocraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
+        Event::GoBackFallback { app: "examplecraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
         Event::JobFinished {
-            app: "photocraft".into(),
-            result: Err("PhotoCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
+            app: "examplecraft".into(),
+            result: Err("ExampleCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
         },
     ]);
     h.run_steps(6);
@@ -1054,12 +1220,12 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
     sent.borrow_mut().clear();
     h.get_by_label("Go back").click();
     h.run_steps(4);
-    let agreed = Command::InstallChosen { app: "photocraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
+    let agreed = Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
     assert_eq!(installs(&sent), std::slice::from_ref(&agreed), "{:?}", sent.borrow());
     // The connection drops mid-download: Resume asks for the same release by name, with the same answer.
     queue.borrow_mut().extend([
-        Event::Paused { app: "photocraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
-        Event::JobFinished { app: "photocraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED.into()) },
+        Event::Paused { app: "examplecraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
+        Event::JobFinished { app: "examplecraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED.into()) },
     ]);
     h.run_steps(6);
     sent.borrow_mut().clear();
@@ -1072,7 +1238,7 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
         h.run_steps(3);
     }
     assert!(installs(&sent).contains(&agreed), "{:?}", sent.borrow());
-    assert!(!installs(&sent).contains(&Command::Install { app: "photocraft".into() }), "{:?}", sent.borrow());
+    assert!(!installs(&sent).contains(&Command::Install { app: "examplecraft".into() }), "{:?}", sent.borrow());
 }
 
 #[test]
@@ -1081,28 +1247,28 @@ fn a_stuck_copy_goes_back_to_the_latest_release_after_a_warning() {
 /// and the same fallback rather than a plain install (#1621).
 fn a_connection_caused_pause_keeps_the_agreed_version() {
     let (rc, latest) = rc_and_latest();
-    let (mut h, sent, queue) = version_menu_on(windows_with_msi_photocraft("0.24.0"), latest.clone(), vec![rc, latest]);
+    let (mut h, sent, queue) = version_menu_for("examplecraft", windows_with_msi_example("0.24.0"), latest.clone(), vec![rc, latest]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
     queue.borrow_mut().extend([
-        Event::GoBackFallback { app: "photocraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
+        Event::GoBackFallback { app: "examplecraft".into(), installed: "0.24.0".into(), chosen: "v0.23.1".into(), fallback: "v0.24.0-rc.1".into() },
         Event::JobFinished {
-            app: "photocraft".into(),
-            result: Err("PhotoCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
+            app: "examplecraft".into(),
+            result: Err("ExampleCraft 0.24.0 isn't published, so going back waits for your answer.".into()),
         },
     ]);
     h.run_steps(6);
     sent.borrow_mut().clear();
     h.get_by_label("Go back").click();
     h.run_steps(4);
-    let agreed = Command::InstallChosen { app: "photocraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
+    let agreed = Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: Some("v0.24.0-rc.1".into()) };
     assert_eq!(installs(&sent), std::slice::from_ref(&agreed), "{:?}", sent.borrow());
     // The connection keeps dropping: the download pauses, and the job ends as a pause that says so.
     queue.borrow_mut().extend([
-        Event::Paused { app: "photocraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
-        Event::JobFinished { app: "photocraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED_BY_CONNECTION.into()) },
+        Event::Paused { app: "examplecraft".into(), download: Some(PausedDownload { done: 10 << 20, total: 120 << 20 }) },
+        Event::JobFinished { app: "examplecraft".into(), result: Err(artcraft_launcher_core::protocol::PAUSED_BY_CONNECTION.into()) },
     ]);
     h.run_steps(6);
     h.get_by_label_contains("the connection keeps dropping");
@@ -1116,7 +1282,7 @@ fn a_connection_caused_pause_keeps_the_agreed_version() {
         h.run_steps(3);
     }
     assert!(installs(&sent).contains(&agreed), "{:?}", sent.borrow());
-    assert!(!installs(&sent).contains(&Command::Install { app: "photocraft".into() }), "{:?}", sent.borrow());
+    assert!(!installs(&sent).contains(&Command::Install { app: "examplecraft".into() }), "{:?}", sent.borrow());
 }
 
 #[test]
@@ -1124,18 +1290,19 @@ fn a_connection_caused_pause_keeps_the_agreed_version() {
 /// waits while the check still has an older release on screen.
 fn the_dialog_waits_for_the_latest_release_it_names() {
     let (rc, latest) = rc_and_latest();
-    let older = windows_photocraft("0.23.0");
-    let (mut h, sent, queue) = version_menu_on(windows_with_msi_photocraft("0.24.0-rc.1"), older.clone(), vec![rc, latest.clone(), older]);
+    let older = windows_example("0.23.0");
+    let (mut h, sent, queue) =
+        version_menu_for("examplecraft", windows_with_msi_example("0.24.0-rc.1"), older.clone(), vec![rc, latest.clone(), older]);
     h.query_all_by_role_and_label(egui::accesskit::Role::Button, "v0.23.1 (latest release)").next().expect("the latest release is offered").click();
     h.run_steps(4);
     assert!(dialog_button(&h, "Install version v0.23.1").accesskit_node().is_disabled(), "v0.23.0 is still the checked release");
     assert!(h.query_by_label("Install version v0.23.0").is_none(), "the older checked release is never offered");
-    queue.borrow_mut().push(Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
+    queue.borrow_mut().push(Event::Latest { app: "examplecraft".into(), latest: LatestRelease::Found(latest), from: Origin::GitHub });
     h.run_steps(4);
     sent.borrow_mut().clear();
     dialog_button(&h, "Install version v0.23.1").click();
     h.run_steps(4);
-    assert_eq!(installs(&sent), [Command::InstallChosen { app: "photocraft".into(), tag: "v0.23.1".into(), fallback: None }]);
+    assert_eq!(installs(&sent), [Command::InstallChosen { app: "examplecraft".into(), tag: "v0.23.1".into(), fallback: None }]);
 }
 
 #[test]
@@ -1144,25 +1311,26 @@ fn the_dialog_waits_for_the_latest_release_it_names() {
 fn a_system_package_cant_go_back_and_says_why() {
     let mut ev = events();
     ev.push(Event::Detected {
-        app: "photocraft".into(),
+        app: "examplecraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.1"),
             source: InstallSource::Deb,
-            location: "/usr/bin/photocraft".into(),
-            package: Some("photocraft".into()),
+            location: "/usr/bin/examplecraft".into(),
+            package: Some("examplecraft".into()),
             externally_managed: false,
             origin: None,
             installation: None,
         }),
     });
-    ev.push(Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(release("photocraft", "0.4.0", NOW)), from: Origin::GitHub });
+    ev.push(Event::Latest { app: "examplecraft".into(), latest: LatestRelease::Found(release("examplecraft", "0.4.0", NOW)), from: Origin::GitHub });
     let (mut h, sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     h.state_mut()
         .as_mut()
         .expect("the harness built the launcher")
         .settings
         .versions
-        .insert("photocraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.4.0".into()));
+        .insert("examplecraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.4.0".into()));
     h.run_steps(8);
     let install = h.get_by_label("Install version v0.4.0");
     assert!(install.accesskit_node().is_disabled(), "a system package can't go back");
@@ -1286,7 +1454,12 @@ fn the_install_folder_fields_default_to_the_hosts_answer() {
     let mut backend = Some(Fake {
         downloads: Default::default(),
         events: vec![
-            Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(release("photocraft", "0.6.0", NOW)), from: Origin::GitHub },
+            // A release PhotoCraft installs on macOS: one with a receipt (#123).
+            Event::Latest {
+                app: "photocraft".into(),
+                latest: LatestRelease::Found(reviewed_release("photocraft", "0.23.1", NOW)),
+                from: Origin::GitHub,
+            },
             Event::Detected { app: "photocraft".into(), installed: None },
         ],
         sent: sent.clone(),
@@ -1407,9 +1580,9 @@ fn windows_package_harness(
 #[test]
 fn the_install_folder_default_follows_the_package_the_backend_falls_back_to() {
     let (mut h, initial) =
-        windows_package_harness(&[("photocraft", &["photocraft-0.6.0-windows-x86.msi"])], vec![artcraft_launcher_core::PackageKind::PortableZip]);
+        windows_package_harness(&[("mailcraft", &["mailcraft-0.6.0-windows-x86.msi"])], vec![artcraft_launcher_core::PackageKind::PortableZip]);
     h.run_steps(8);
-    discover_management(&mut h, "photocraft");
+    discover_management(&mut h, "mailcraft");
     h.get_by_label("Install").scroll_to_me();
     h.run_steps(3);
     h.get_by_label("Install").click();
@@ -1434,10 +1607,10 @@ fn settings_shows_a_default_folder_only_when_every_app_shares_it() {
         h.run_steps(3);
         initial.take()
     };
-    let x64 = ["photocraft-0.6.0-windows-x64.msi", "photocraft-0.6.0-windows-x86.msi"];
-    let shared = open_settings_browse(&[("photocraft", &x64), ("vectorcraft", &["vectorcraft-0.6.0-windows-x64.msi"])]);
+    let x64 = ["materialcraft-0.6.0-windows-x64.msi", "materialcraft-0.6.0-windows-x86.msi"];
+    let shared = open_settings_browse(&[("materialcraft", &x64), ("mailcraft", &["mailcraft-0.6.0-windows-x64.msi"])]);
     assert_eq!(shared, Some(Some("Msi X64".into())));
-    let mixed = open_settings_browse(&[("photocraft", &x64), ("vectorcraft", &["vectorcraft-0.6.0-windows-x86.msi"])]);
+    let mixed = open_settings_browse(&[("materialcraft", &x64), ("mailcraft", &["mailcraft-0.6.0-windows-x86.msi"])]);
     assert_eq!(mixed, Some(None));
 }
 
@@ -1613,7 +1786,7 @@ fn drive_accesskit_click(
 fn the_same_download_is_sent_once_across_discarded_passes_but_again_next_frame() {
     let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(8);
-    let at = h.get_by_label("Update to 0.5.0").rect().center();
+    let at = h.get_by_label("Update to 0.23.1").rect().center();
     let ctx = h.ctx.clone();
     let mut launcher = h.state_mut().take().expect("the harness built the launcher");
 
@@ -1648,7 +1821,7 @@ fn opening_an_app_counts_once_across_discarded_passes() {
 fn the_actual_update_button_queues_once_across_a_discarded_pass() {
     let (mut h, sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.run_steps(8);
-    let target = accesskit_target(&h, "Update to 0.5.0");
+    let target = accesskit_target(&h, "Update to 0.23.1");
     let ctx = h.ctx.clone();
     let mut launcher = h.state_mut().take().expect("the harness built the launcher");
     sent.borrow_mut().clear();
@@ -1677,8 +1850,8 @@ fn the_actual_open_button_launches_once_across_a_discarded_pass() {
     assert_eq!(launcher.settings.launches.values().copied().sum::<u32>(), before + 1, "the launch count increments once");
 }
 
-/// What the Open half beside PhotoCraft's update reads out (0.4.1 installed, 0.5.0 out).
-const KEEP_PHOTOCRAFT: &str = "Open 0.4.1 without updating. 0.5.0 stays available.";
+/// What the Open half beside PhotoCraft's update reads out (0.23.0 installed, 0.23.1 out).
+const KEEP_PHOTOCRAFT: &str = "Open 0.23.0 without updating. 0.23.1 stays available.";
 
 /// The commands `sent` holds for `app`: how many launches and how many installs, counting a
 /// batched `InstallAll` (always used on Linux) that includes it.
@@ -1705,7 +1878,7 @@ fn an_update_can_open_the_installed_copy_without_updating() {
         let (mut h, sent) = harness(view, egui::Theme::Dark, true);
         h.run_steps(8);
         let open = h.get_by_label(KEEP_PHOTOCRAFT).rect();
-        let update = h.get_by_label("Update to 0.5.0").rect();
+        let update = h.get_by_label("Update to 0.23.1").rect();
         let menu = h.get_by_label("More actions for PhotoCraft").rect();
         assert!((open.center().y - update.center().y).abs() < 1.0, "{view:?}: one line: {open:?} {update:?}");
         assert!(open.right() < update.left() && update.right() < menu.left(), "{view:?}: Open, Update, menu: {open:?} {update:?} {menu:?}");
@@ -1716,7 +1889,7 @@ fn an_update_can_open_the_installed_copy_without_updating() {
         assert_eq!(launches_and_installs(&sent, "photocraft"), (1, 0), "{view:?}: Open launches and installs nothing: {:?}", sent.borrow());
 
         sent.borrow_mut().clear();
-        h.get_by_label("Update to 0.5.0").click();
+        h.get_by_label("Update to 0.23.1").click();
         h.run_steps(2);
         assert_eq!(launches_and_installs(&sent, "photocraft"), (0, 1), "{view:?}: Update installs: {:?}", sent.borrow());
     }
@@ -1733,13 +1906,13 @@ fn only_a_waiting_update_splits_the_main_button() {
     h.run_steps(8);
     let splits: Vec<String> = h.query_all_by_label_contains("without updating").filter_map(|n| n.accesskit_node().label()).collect();
     assert_eq!(splits.len(), 2, "PhotoCraft and EffectCraft wait for updates: {splits:?}");
-    assert!(splits.iter().any(|l| l == "Open 0.5.0 without updating. 0.6.0 stays available."), "{splits:?}");
+    assert!(splits.iter().any(|l| l == "Open 0.25.1 without updating. 0.26.0 stays available."), "{splits:?}");
     // LightCraft and WordCraft are up to date: each still has one plain Open.
     assert!(h.query_all_by_label("Open").count() >= 2);
     h.get_by_label("Retry install");
 
     sent.borrow_mut().clear();
-    h.get_by_label("Retry update to 0.6.0").click();
+    h.get_by_label("Retry update to 0.26.0").click();
     h.run_steps(2);
     assert_eq!(launches_and_installs(&sent, "effectcraft"), (0, 1), "{:?}", sent.borrow());
 }
@@ -1751,11 +1924,11 @@ fn a_newer_release_without_a_download_here_is_not_offered_as_an_update() {
     let ev = no_photocraft_download_here(events());
     let (mut h, sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     h.run_steps(8);
-    assert!(h.query_by_label("Update to 0.5.0").is_none(), "nothing to install here");
+    assert!(h.query_by_label("Update to 0.23.1").is_none(), "nothing to install here");
     assert!(h.query_by_label(KEEP_PHOTOCRAFT).is_none(), "no split without an update");
-    h.get_by_label("Update to 0.6.0");
+    h.get_by_label("Update to 0.26.0");
     h.get_by_label("Update 1 app");
-    h.get_by_label_contains("0.4.1 · latest 0.5.0");
+    h.get_by_label_contains("0.23.0 · latest 0.23.1");
     // PhotoCraft's main button is a plain Open, which launches it.
     // Cards share a row, so PhotoCraft's Open is the one right before its own menu.
     let menu = h.get_by_label("More actions for PhotoCraft").rect();
@@ -1777,17 +1950,17 @@ fn the_backends_installability_answer_decides_an_update() {
     ev.push(Event::Installable { app: "photocraft".into(), installable: false });
     let (mut h, _sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     h.run_steps(8);
-    assert!(h.query_by_label("Update to 0.5.0").is_none(), "the backend can't install it");
+    assert!(h.query_by_label("Update to 0.23.1").is_none(), "the backend can't install it");
     assert!(h.query_by_label(KEEP_PHOTOCRAFT).is_none());
     h.get_by_label("Update 1 app");
     // Still a sign the release is out: a quiet note beside the installed version, saying why.
-    h.get_by_label_contains("0.4.1 · latest 0.5.0").hover();
+    h.get_by_label_contains("0.23.0 · latest 0.23.1").hover();
     h.run_steps(4);
     h.get_by_label_contains(OUT_OF_REACH_TIP);
 }
 
 /// The tooltip on the note beside a copy behind a release it can't take.
-const OUT_OF_REACH_TIP: &str = "0.5.0 is out, but ArtCraft Launcher can't install it over this copy.";
+const OUT_OF_REACH_TIP: &str = "0.23.1 is out, but ArtCraft Launcher can't install it over this copy.";
 
 #[test]
 /// The note beside a copy behind a release it can't take shows in the table too.
@@ -1796,7 +1969,7 @@ fn the_table_notes_a_newer_release_that_cant_install_here() {
     ev.push(Event::Installable { app: "photocraft".into(), installable: false });
     let (mut h, _) = harness_with(ev, ViewMode::Table, egui::Theme::Dark, true, 1.0);
     h.run_steps(8);
-    h.get_by_label("0.4.1 · latest 0.5.0").hover();
+    h.get_by_label("0.23.0 · latest 0.23.1").hover();
     h.run_steps(4);
     h.get_by_label_contains(OUT_OF_REACH_TIP);
 }
@@ -1809,6 +1982,7 @@ fn a_repository_copy_gets_no_out_of_reach_note() {
     ev.push(Event::Detected {
         app: "lightcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.3.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.lightcraft".into(),
@@ -1834,22 +2008,22 @@ fn a_kept_version_gets_no_out_of_reach_note_and_says_why_it_cant_install() {
     ev.push(Event::Installable { app: "photocraft".into(), installable: false });
     let (mut h, sent) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     h.run_steps(8);
-    h.get_by_label_contains("0.4.1 · latest 0.5.0");
+    h.get_by_label_contains("0.23.0 · latest 0.23.1");
     h.state_mut()
         .as_mut()
         .expect("the harness built the launcher")
         .settings
         .versions
-        .insert("photocraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.5.0".into()));
+        .insert("photocraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.23.1".into()));
     h.run_steps(4);
-    assert!(h.query_by_label_contains("latest 0.5.0").is_none(), "no note while a version is kept");
-    let install = h.get_by_label("Install version v0.5.0");
+    assert!(h.query_by_label_contains("latest 0.23.1").is_none(), "no note while a version is kept");
+    let install = h.get_by_label("Install version v0.23.1");
     assert!(install.accesskit_node().is_disabled(), "it can't replace this copy");
     install.hover();
     h.run_steps(4);
-    h.get_by_label_contains("can't install version v0.5.0 over this copy");
+    h.get_by_label_contains("can't install version v0.23.1 over this copy");
     sent.borrow_mut().clear();
-    h.get_by_label("Install version v0.5.0").click();
+    h.get_by_label("Install version v0.23.1").click();
     h.run_steps(2);
     assert_eq!(launches_and_installs(&sent, "photocraft"), (0, 0), "a greyed-out Install sends nothing: {:?}", sent.borrow());
 }
@@ -1862,6 +2036,7 @@ fn a_repository_flatpak_keeps_reinstall() {
     ev.push(Event::Detected {
         app: "lightcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.4.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.lightcraft".into(),
@@ -2052,8 +2227,8 @@ fn keeps_working_with_no_window_then_draws_in_a_new_one() {
         ui,
     );
     h.run_steps(4);
-    h.get_by_label("Update to 0.5.0");
-    h.get_by_label("Update to 0.6.0");
+    h.get_by_label("Update to 0.23.1");
+    h.get_by_label("Update to 0.26.0");
 }
 
 #[test]
@@ -2065,10 +2240,10 @@ fn grid_shows_every_status_and_installs_on_click() {
     assert!(h.query_by_label("VectorCraft details").is_none(), "absent apps belong to discovery");
     h.get_by_label("Retry install");
     assert_eq!(h.query_all_by_label("Installed · up to date").count(), 0, "an installed app carries no badge");
-    h.get_by_label("Update to 0.5.0");
-    h.get_by_label("Update to 0.6.0");
+    h.get_by_label("Update to 0.23.1");
+    h.get_by_label("Update to 0.26.0");
     // The version sits in the card's top strip, and the date under the description.
-    h.get_by_label("0.4.1 → 0.5.0");
+    h.get_by_label("0.23.0 → 0.23.1");
     assert!(h.query_all_by_label("v0.4.0").count() >= 2);
     // Written like every other date ("Oct 7, 2026"); the day itself depends on the zone the test runs in.
     let updated: Vec<String> = h.query_all_by_label_contains("Last updated: ").filter_map(|n| n.accesskit_node().value()).collect();
@@ -2150,7 +2325,7 @@ fn a_kept_download_offers_retry_install_and_download_again() {
     assert!(sent.borrow().is_empty());
     h.get_all_by_role_and_label(egui::accesskit::Role::Button, "Install").last().unwrap().click();
     h.run_steps(2);
-    assert_eq!(*sent.borrow(), [Command::Install { app: "cadcraft".into() }]);
+    assert_eq!(*sent.borrow(), [Command::Install { app: "soundcraft".into() }]);
     sent.borrow_mut().clear();
     // The … menu beside it.
     let beside = |r: egui::Rect| row.y_range().contains(r.center().y) && (row.right()..row.right() + 60.0).contains(&r.left());
@@ -2159,10 +2334,10 @@ fn a_kept_download_offers_retry_install_and_download_again() {
     snapshot(&mut h, "grid-retry-install-menu-dark");
     h.get_by_label("Download again").click();
     h.run_steps(3);
-    assert_eq!(*sent.borrow(), [Command::Cancel { app: "cadcraft".into() }]);
+    assert_eq!(*sent.borrow(), [Command::Cancel { app: "soundcraft".into() }]);
     h.get_all_by_role_and_label(egui::accesskit::Role::Button, "Install").last().unwrap().click();
     h.run_steps(2);
-    assert_eq!(*sent.borrow(), [Command::Cancel { app: "cadcraft".into() }, Command::Install { app: "cadcraft".into() }]);
+    assert_eq!(*sent.borrow(), [Command::Cancel { app: "soundcraft".into() }, Command::Install { app: "soundcraft".into() }]);
     // Apps without a kept download don't offer it.
     assert_eq!(h.query_all_by_label("Retry install").count(), 1);
 }
@@ -2170,10 +2345,10 @@ fn a_kept_download_offers_retry_install_and_download_again() {
 #[test]
 fn a_dismissed_install_prompt_is_not_called_a_cancelled_download() {
     let finished = |app: &str, why: &str| Event::JobFinished { app: app.into(), result: Err(why.into()) };
-    // The password prompt was dismissed with the download kept (cadcraft) and without (pdfcraft);
+    // The password prompt was dismissed with the download kept (soundcraft) and without (pdfcraft);
     // a download was cancelled (vectorcraft).
     let mut ev = events();
-    ev.push(finished("cadcraft", INSTALL_CANCELLED));
+    ev.push(finished("soundcraft", INSTALL_CANCELLED));
     ev.push(finished("pdfcraft", INSTALL_CANCELLED));
     ev.push(finished("vectorcraft", CANCELLED));
     let (mut h, _) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
@@ -2197,8 +2372,8 @@ fn a_kept_update_installs_on_retry_and_an_up_to_date_app_is_not_downloaded_again
     h.run_steps(8);
     snapshot(&mut h, "table-retry-update-dark");
     sent.borrow_mut().clear();
-    assert!(h.query_by_label("Update to 0.6.0").is_none());
-    h.get_by_label("Retry update to 0.6.0").click();
+    assert!(h.query_by_label("Update to 0.26.0").is_none());
+    h.get_by_label("Retry update to 0.26.0").click();
     h.run_steps(2);
     assert_eq!(*sent.borrow(), [Command::Install { app: "effectcraft".into() }]);
     // WordCraft is up to date: its menu offers Reinstall, which uses the kept file.
@@ -2217,18 +2392,19 @@ fn a_kept_update_installs_on_retry_and_an_up_to_date_app_is_not_downloaded_again
 fn a_retry_update_button_keeps_to_its_slot_and_leaves_room_for_the_menu() {
     for view in [ViewMode::Table, ViewMode::Grid] {
         let mut ev = events();
-        // Two-digit minor, as in the report: "Retry update to 0.12.0".
+        // Two-digit minor, as in the report: "Retry update to 0.12.0". LightCraft stays on the
+        // generic rule on Mac until it has receipts (#123), so a made-up release installs.
         ev.push(Event::Latest {
-            app: "effectcraft".into(),
-            latest: LatestRelease::Found(release("effectcraft", "0.12.0", NOW)),
+            app: "lightcraft".into(),
+            latest: LatestRelease::Found(release("lightcraft", "0.12.0", NOW)),
             from: Origin::ArtCraftApi,
         });
-        ev.push(Event::ReadyToInstall { app: "effectcraft".into(), ready: true });
+        ev.push(Event::ReadyToInstall { app: "lightcraft".into(), ready: true });
         let (mut h, _) = harness_with(ev, view, egui::Theme::Dark, true, 1.0);
         h.run_steps(8);
         let retry = h.get_by_label("Retry update to 0.12.0").rect();
         let install = h.get_by_label("Retry install").rect();
-        let menu = h.get_by_label("More actions for EffectCraft").rect();
+        let menu = h.get_by_label("More actions for LightCraft").rect();
         assert!(retry.width() <= install.width() + 0.5, "{view:?}: retry {retry:?} wider than install {install:?}");
         assert!(retry.right() <= menu.left(), "{view:?}: retry {retry:?} overlaps menu {menu:?}");
     }
@@ -2310,7 +2486,7 @@ fn table_view_and_light_theme() {
     let (mut h, sent) = harness(ViewMode::Table, egui::Theme::Light, true);
     h.run_steps(8);
     snapshot(&mut h, "table-light");
-    h.get_by_label("Update to 0.5.0").click();
+    h.get_by_label("Update to 0.23.1").click();
     h.run_steps(2);
     assert!(sent.borrow().contains(&Command::Install { app: "photocraft".into() }));
     h.get_all_by_label("Open").next().unwrap().click();
@@ -2714,8 +2890,8 @@ fn every_table_column_sorts_both_ways() {
     assert!(h.query_by_label("Latest").is_none());
     h.get_by_label("Version");
     assert!(h.query_all_by_label("0.4.0").count() >= 2);
-    h.get_by_label("0.4.1 → 0.5.0");
-    h.get_by_label("0.5.0 → 0.6.0");
+    h.get_by_label("0.23.0 → 0.23.1");
+    h.get_by_label("0.25.1 → 0.26.0");
     snapshot(&mut h, "table-sorted-status");
     // App: Z to A on the second click.
     h.get_by_label("App").click();
@@ -3298,6 +3474,7 @@ fn a_freebsd_system_binary_is_not_offered_an_update_it_would_refuse() {
         ..release("photocraft", "0.5.0", NOW - 86_400)
     };
     let system = Installed {
+        left_alone: None,
         version: version::parse("0.4.1"),
         source: InstallSource::Binary,
         location: "/usr/local/bin/photocraft".into(),
@@ -4038,6 +4215,39 @@ fn every_page_opens_and_pages_through_its_pictures() {
     }
 }
 
+/// A window far under the desktop minimum (720) still keeps the anchored `⋯` off the button, the
+/// pin and the discard square. The web build has no 720 floor, and a minimum on the main button
+/// used to paint it across that menu (#239).
+#[test]
+fn a_narrow_row_keeps_the_menu_off_the_button() {
+    let (mut h, _sent) = harness(ViewMode::Grid, egui::Theme::Dark, true);
+    h.set_size(egui::vec2(240.0, 900.0));
+    h.run_steps(8);
+    let window_right = h.ctx.content_rect().right();
+    for (menu_label, main_label, pin_label) in
+        [("More actions for LightCraft", "Open", "Pin LightCraft to top"), ("More actions for DeckCraft", "Resume", "Pin DeckCraft to top")]
+    {
+        h.get_by_label(menu_label).scroll_to_me();
+        h.run_steps(4);
+        let menu = h.get_by_label(menu_label).rect();
+        let on_row = |label: &str| {
+            h.get_all_by_label(label)
+                .find(|node| (node.rect().center().y - menu.center().y).abs() < 1.0)
+                .unwrap_or_else(|| panic!("{label} is not on the menu row {menu:?}"))
+                .rect()
+        };
+        let main = on_row(main_label);
+        let pin = on_row(pin_label);
+        assert!(main.width() < 120.0, "{menu_label}: the row has to be under the old floor, or this checks nothing: {main:?}");
+        assert!(main.right() <= menu.left() && pin.right() <= menu.left(), "{menu_label}: the menu covers a control: {main:?} {pin:?} {menu:?}");
+        assert!(menu.right() <= window_right, "{menu_label}: the menu left the window: {menu:?}");
+        if menu_label.ends_with("DeckCraft") {
+            let discard = on_row("Discard download");
+            assert!(discard.right() <= menu.left(), "DeckCraft: discard runs under the menu: {discard:?} {menu:?}");
+        }
+    }
+}
+
 /// The drawer and the enlarged picture at sizes far below what the desktop window allows (its minimum is
 /// 720 x 500, but the web build has no such floor) and far above, resized while they are open.
 #[test]
@@ -4396,27 +4606,29 @@ fn selected_version_action_previews_its_checked_download_plan() {
             .unwrap()
             .settings
             .versions
-            .insert("photocraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.5.0".into()));
+            .insert("photocraft".into(), artcraft_launcher_core::protocol::VersionTrack::Pinned("v0.23.1".into()));
         // Keep PhotoCraft's action visible in either view.
         h.get_by_role(egui::accesskit::Role::TextInput).click();
         h.get_by_role(egui::accesskit::Role::TextInput).type_text("PhotoCraft");
         h.run_steps(4);
-        let pos = h.get_by_label("Install version v0.5.0").rect().center();
+        let pos = h.get_by_label("Install version v0.23.1").rect().center();
         assert!(h.ctx.content_rect().contains(pos), "the selected-version action must be visible");
         h.hover_at(pos);
         h.run_steps(40);
-        h.get_by_label("Disk image (.dmg) · 150 MB");
+        h.get_by_label("Disk image (.dmg) · 261 MB");
     }
 }
 
 #[test]
 fn install_and_update_actions_preview_download_sizes() {
     for view in [ViewMode::Grid, ViewMode::Table] {
-        for label in ["Install", "Update to 0.5.0"] {
+        for label in ["Install", "Update to 0.23.1"] {
             let (mut h, _) = harness(view, egui::Theme::Dark, true);
             h.run_steps(4);
             if view == ViewMode::Grid {
-                assert!(h.query_all_by_label("Download size: 150 MB").count() >= 2);
+                // The reviewed updates of PhotoCraft (0.23.1) and EffectCraft (0.26.0), #123.
+                h.get_by_label("Download size: 261 MB");
+                h.get_by_label("Download size: 98 MB");
             }
             if label == "Install" {
                 discover_management(&mut h, "vectorcraft");
@@ -4432,8 +4644,8 @@ fn install_and_update_actions_preview_download_sizes() {
             assert!(h.ctx.content_rect().contains(pos), "the download action must be visible before hovering");
             h.hover_at(pos);
             h.run_steps(40);
-            h.get_by_label("Disk image (.dmg) · 150 MB");
-            if label == "Update to 0.5.0" {
+            h.get_by_label(if label == "Install" { "Disk image (.dmg) · 170 MB" } else { "Disk image (.dmg) · 261 MB" });
+            if label == "Update to 0.23.1" {
                 snapshot(&mut h, if view == ViewMode::Grid { "download-size-grid" } else { "download-size-table" });
             }
         }
@@ -4450,6 +4662,11 @@ fn unknown_download_sizes_are_not_presented_as_one_kilobyte() {
             }
         }
     }
+    // A reviewed release whose size is unknown is no receipt any more, so the update here is
+    // LightCraft's: it stays on the generic rule on Mac until it has receipts (#123).
+    let mut lightcraft = release("lightcraft", "0.5.0", NOW);
+    lightcraft.assets[0].size = 0;
+    ev.push(Event::Latest { app: "lightcraft".into(), latest: LatestRelease::Found(lightcraft), from: Origin::ArtCraftApi });
     let (mut h, _) = harness_with(ev, ViewMode::Grid, egui::Theme::Dark, true, 1.0);
     h.run_steps(4);
     h.hover_at(h.get_by_label("Update to 0.5.0").rect().center());
@@ -4479,19 +4696,19 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
             self.0.now()
         }
         fn download_size(&self, app: &str) -> Option<(PackageKind, u64)> {
-            (app == "photocraft").then_some(self.1).flatten()
+            (app == "materialcraft").then_some(self.1).flatten()
         }
     }
     for (manage, installer_size, has_plan) in
         [(false, 100 << 20, true), (false, 0, true), (true, 100 << 20, true), (true, 0, true), (true, 100 << 20, false)]
     {
-        let mut r = release("photocraft", "0.5.0", NOW);
+        let mut r = release("materialcraft", "0.5.0", NOW);
         r.assets = [("windows-x64.msi", installer_size), ("windows-x64-portable.zip", 2 << 30), ("linux-x86_64.AppImage", 3 << 20)]
             .into_iter()
             .map(|(suffix, size)| Asset {
-                name: format!("photocraft-0.5.0-{suffix}"),
+                name: format!("materialcraft-0.5.0-{suffix}"),
                 size,
-                url: format!("https://github.com/storytold/photocraft/releases/download/v0.5.0/photocraft-0.5.0-{suffix}"),
+                url: format!("https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-{suffix}"),
                 sha256: None,
             })
             .collect();
@@ -4499,13 +4716,14 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
         let mut backend = Some(Windows(
             Fake {
                 events: vec![
-                    Event::Latest { app: "photocraft".into(), latest: LatestRelease::Found(r), from: Origin::ArtCraftApi },
+                    Event::Latest { app: "materialcraft".into(), latest: LatestRelease::Found(r), from: Origin::ArtCraftApi },
                     Event::Detected {
-                        app: "photocraft".into(),
+                        app: "materialcraft".into(),
                         installed: Some(Installed {
+                            left_alone: None,
                             version: version::parse("0.4.0"),
                             source: InstallSource::MacApp,
-                            location: "/fixture/PhotoCraft.app".into(),
+                            location: "/fixture/MaterialCraft.app".into(),
                             package: None,
                             externally_managed: false,
                             origin: None,
@@ -4540,7 +4758,7 @@ fn download_size_preview_uses_the_managed_plan_or_manual_platform_formats() {
         h.run_steps(4);
         // Keep the target card in view regardless of the suite's alphabetical order.
         h.get_by_role(egui::accesskit::Role::TextInput).click();
-        h.get_by_role(egui::accesskit::Role::TextInput).type_text("PhotoCraft");
+        h.get_by_role(egui::accesskit::Role::TextInput).type_text("MaterialCraft");
         h.run_steps(4);
         if manage && has_plan && installer_size > 0 {
             h.get_by_label("Download size: 100 MB");
@@ -4578,10 +4796,20 @@ fn web_download_actions_also_preview_known_sizes() {
     for view in [ViewMode::Grid, ViewMode::Table] {
         let (mut h, _) = harness(view, egui::Theme::Dark, false);
         h.run_steps(4);
-        let pos = h.get_all_by_label("Download for macOS").next().unwrap().rect().center();
+        // VectorCraft's card, with its reviewed 0.24.1 image (#123).
+        h.get_by_label("More actions for VectorCraft").scroll_to_me();
+        h.run_steps(4);
+        let menu = h.get_by_label("More actions for VectorCraft").rect();
+        let pos = h
+            .get_all_by_label("Download for macOS")
+            .filter(|n| (n.rect().center().y - menu.center().y).abs() < 20.0 && n.rect().right() <= menu.left())
+            .max_by(|a, b| a.rect().right().total_cmp(&b.rect().right()))
+            .expect("VectorCraft's download")
+            .rect()
+            .center();
         h.hover_at(pos);
         h.run_steps(40);
-        h.get_by_label("Disk image (.dmg) · 150 MB");
+        h.get_by_label("Disk image (.dmg) · 170 MB");
     }
 }
 
@@ -4616,12 +4844,12 @@ fn changelog_shortcuts_zoom_only_the_notes_text() {
     h.get_by_label("Release notes").click();
     h.run_steps(4);
     assert_eq!(
-        h.query_all_by_role_and_label(egui::accesskit::Role::Image, "PhotoCraft 0.5.0").count(),
+        h.query_all_by_role_and_label(egui::accesskit::Role::Image, "PhotoCraft 0.23.1").count(),
         0,
         "the Notes hero icon is decorative and must not repeat the release heading"
     );
     assert_eq!(
-        h.query_all_by_role_and_label(egui::accesskit::Role::Label, "PhotoCraft 0.5.0").count(),
+        h.query_all_by_role_and_label(egui::accesskit::Role::Label, "PhotoCraft 0.23.1").count(),
         1,
         "the release heading appears exactly once"
     );
@@ -4772,7 +5000,9 @@ fn a_not_installed_card_is_grey_until_the_pointer_is_over_it() {
     let (mut h, _) = harness(ViewMode::Grid, egui::Theme::Dark, true);
     h.set_size(egui::vec2(1180.0, 1100.0));
     h.run_steps(8);
-    let icon = h.get_by_label("CADCraft icon").rect();
+    // DeckCraft's card: not installed, its download paused. CADCraft, which had this place, is the
+    // fixture's app with no release since SoundCraft took its kept download (#123).
+    let icon = h.get_by_label("DeckCraft icon").rect();
     // The most colourful pixel in the icon: how far apart its red, green and blue are.
     let colour = |h: &mut Harness<'_, Option<LauncherUi>>| {
         let image = h.render().unwrap();
@@ -5279,7 +5509,7 @@ fn work_kits_only_submit_new_native_apps_after_one_confirmation() {
     h.run_steps(5);
     assert!(h.query_by_label("Select · PhotoCraft").is_none(), "installed apps are never selected for an implicit update");
     assert!(h.query_by_label("Select · GIMP").is_none(), "curated presence alone grants no recipe");
-    h.get_by_label("Self-hosted");
+    assert!(h.query_all_by_label("Self-hosted").next().is_some());
     h.get_by_label("Select · VectorCraft").click_accesskit();
     h.get_by_label("Select · DesignCraft").click_accesskit();
     h.run_steps(4);
@@ -5296,6 +5526,7 @@ fn work_kits_only_submit_new_native_apps_after_one_confirmation() {
     queue.borrow_mut().push(Event::Detected {
         app: "vectorcraft".into(),
         installed: Some(Installed {
+            left_alone: None,
             version: version::parse("0.7.0"),
             source: InstallSource::MacApp,
             location: "/fixture/VectorCraft.app".into(),
@@ -5359,6 +5590,16 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         snapshot(&mut h, &format!("kits-architect-{language}"));
         h.get_by_label(ranking).click_accesskit();
         h.run_steps(4);
+        // The first tab is generated from SH*FTER, so paid software without a survey still has a row.
+        let confirmed = if language == "it" { "Alternative libere confermate" } else { "Confirmed open source alternatives" };
+        assert!(h.get_all_by_label(confirmed).count() >= 2, "tab and heading name what is counted");
+        // The table builds only the rows on screen, so look for the first row of the ranking, whatever product SH*FTER ranks first.
+        let data = artcraft_launcher_core::shifter::data().unwrap();
+        let first = data.confirmed_alternatives().into_iter().next().map(|(profile, _)| profile.name.clone()).unwrap();
+        h.get_by_label(&format!("{compare} · {first}"));
+        snapshot(&mut h, &format!("kits-confirmed-{language}"));
+        h.get_by_label(if language == "it" { "Design · Italia" } else { "Design · Italy" }).click_accesskit();
+        h.run_steps(3);
         h.get_by_label("POLI.design · Experience Design Academy");
         snapshot(&mut h, &format!("kits-ranking-{language}"));
         h.get_by_label(if language == "it" { "Architettura · AIBD" } else { "Architecture · AIBD" }).click_accesskit();
@@ -5372,9 +5613,175 @@ fn work_kits_surveys_details_and_comparison_work_in_both_languages() {
         snapshot(&mut h, &format!("kits-ranking-moss-{language}"));
         h.get_by_label("Designer").click_accesskit();
         h.run_steps(3);
-        h.get_all_by_label(compare).next().unwrap().click_accesskit();
+        h.get_by_label(&format!("{compare} · Adobe Photoshop")).click_accesskit();
         h.run_steps(4);
         assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter);
         h.get_by_label(if language == "it" { "Funzioni da confrontare" } else { "Features to compare" });
+        // A paid product that had no SH*FTER profile before the kits were cross-checked.
+        h.get_by_label(kits).click_accesskit();
+        h.run_steps(3);
+        h.get_by_label(architect).click_accesskit();
+        h.run_steps(4);
+        h.get_by_label(&format!("{compare} · AutoCAD")).click_accesskit();
+        h.run_steps(4);
+        assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter);
+        h.get_by_label("LibreCAD");
+        // Since the proofs of #85 every AutoCAD function has a proof for some app (CadCraft documents all four), so all four open
+        // checked. "Not found" is out of the denominator and listed as "to verify": FreeCAD has two documented functions (one
+        // confirmed, one partial) and two to verify; LibreCAD one confirmed and three to verify. Neither shows 1 of 4.
+        let to_verify = |n: usize| if language == "it" { format!("Da verificare: {n}") } else { format!("To verify: {n}") };
+        h.get_by_label("1/2");
+        h.get_by_label(&to_verify(2));
+        h.get_by_label("1/1");
+        h.get_by_label(&to_verify(3));
+        assert!(h.query_by_label("1/4").is_none(), "{language}: functions not found are not in the denominator");
+        snapshot(&mut h, &format!("shifter-autocad-{language}"));
     }
+}
+
+/// The window and the agent tool must show the same ranking: `classifica.json` is what `kit_rankings` serves.
+/// This reads what is on screen (labels and their positions) and fails on another number, a missing row or another order.
+#[test]
+fn the_ranking_window_shows_what_the_agent_tool_serves() {
+    let served: serde_json::Value = serde_json::from_str(include_str!("../../core/classifica.json")).unwrap();
+    let rankings = served["rankings"].as_array().unwrap();
+    assert!(rankings.len() >= 2 && rankings[0]["id"] == "confirmed");
+    let catalog: Vec<serde_json::Value> = serde_json::from_str(include_str!("../../core/curated.json")).unwrap();
+    let app_name = |id: &str| catalog.iter().find(|app| app["id"] == id).map(|app| app["name"].as_str().unwrap().to_string());
+    for (language, kits, ranking_tab, details) in
+        [("en", "Workflow Kits", "Ranking", "App details"), ("it", "Kit di lavoro", "Classifica", "Vedi scheda")]
+    {
+        let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
+        // Tall enough for every row: the table only builds the rows that are on screen.
+        h.set_size(egui::vec2(1440.0, 32000.0));
+        h.state_mut().as_mut().unwrap().settings.language = language.into();
+        h.run_steps(4);
+        h.get_by_role_and_label(egui::accesskit::Role::Button, kits).click_accesskit();
+        h.run_steps(4);
+        h.get_by_label(ranking_tab).click_accesskit();
+        h.run_steps(4);
+        for (index, ranking) in rankings.iter().enumerate() {
+            let name = ranking["name"][language].as_str().unwrap();
+            if index > 0 {
+                h.get_by_label(name).click_accesskit();
+                h.run_steps(4);
+            } else {
+                // The text under the title of the generated ranking is what the tool says it does and does not count.
+                assert!(h.query_all_by_label(name).count() >= 2, "{language}: tab and heading carry the served name");
+                assert!(h.query_all_by_label(ranking["scope"][language].as_str().unwrap()).count() == 1, "{language}: the served scope is on screen");
+            }
+            let rows = ranking["rows"].as_array().unwrap();
+            let percent = ranking["unit"] == "percent";
+            let mut tops = vec![];
+            for row in rows {
+                let paid = row["paid"].as_str().unwrap();
+                let figure = row["value"].as_f64().unwrap().to_string();
+                let figure = match (percent, language) {
+                    (false, _) => figure,
+                    (true, "it") => format!("{figure}%").replace('.', ","),
+                    (true, _) => format!("{figure}%"),
+                };
+                let paid_nodes: Vec<_> = h.query_all_by_label(paid).map(|node| (node.rect().top(), node.rect().left())).collect();
+                let top = h
+                    .query_all_by_label(&figure)
+                    .map(|node| (node.rect().top(), node.rect().left()))
+                    .find(|(top, left)| paid_nodes.iter().any(|(paid_top, paid_left)| (paid_top - top).abs() < 3.0 && left > paid_left))
+                    .unwrap_or_else(|| panic!("{language}/{name}: no row shows {paid} with {figure}"))
+                    .0;
+                tops.push(top);
+            }
+            assert!(tops.windows(2).all(|pair| pair[0] < pair[1]), "{language}/{name}: rows are not in the served order");
+            // The apps of each row, in the served order, between this row's figure and the next one's.
+            for (position, row) in rows.iter().enumerate() {
+                let (from, to) = (tops[position] - 3.0, tops.get(position + 1).map_or(f32::MAX, |next| next - 3.0));
+                let expected: Vec<String> = row["apps"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter_map(|id| app_name(id.as_str().unwrap()))
+                    .map(|app| format!("{details} · {app}"))
+                    .collect();
+                let mut shown: Vec<_> = h
+                    .query_all_by_label_contains(&format!("{details} · "))
+                    .filter(|node| (from..to).contains(&node.rect().top()))
+                    .map(|node| (node.rect().top(), node.accesskit_node().label().unwrap_or_default().to_string()))
+                    .collect();
+                shown.sort_by(|a, b| a.0.total_cmp(&b.0));
+                let shown: Vec<_> = shown.into_iter().map(|(_, label)| label).collect();
+                assert_eq!(shown, expected, "{language}/{name}: apps of {}", row["paid"]);
+            }
+            let compare = if language == "it" { "Confronta in SH*FTER · " } else { "Compare in SH*FTER · " };
+            let buttons = h.query_all_by_label_contains(compare).count();
+            let with_profile = rows.iter().filter(|row| !row["compare_profile"].is_null()).count();
+            assert_eq!(buttons, with_profile, "{language}/{name}: every row with a profile has its compare button, and only those");
+            if percent {
+                assert_eq!(h.query_all_by_label_contains("%").count(), rows.len(), "{language}/{name}: no other figure on screen");
+            }
+        }
+    }
+}
+
+/// Kits and SH*FTER in every complete language: their buttons stay inside the window, and the
+/// comparison opens SH*FTER with its own translated heading. With `ARTCRAFT_LAUNCHER_SNAPSHOTS`
+/// set, each language's Kits tab, ranking and SH*FTER page are saved as PNGs to look at.
+#[test]
+fn kits_and_shifter_fit_the_window_in_every_complete_language() {
+    use artcraft_launcher_ui_egui::i18n::{LANGUAGES, lang_from_tag, tr};
+    const WIDTH: f32 = 1440.0;
+    let inside = |h: &Harness<'_, Option<LauncherUi>>, code: &str, page: &str| {
+        for button in h.query_all_by_role(egui::accesskit::Role::Button) {
+            let rect = button.rect();
+            assert!(
+                rect.left() >= 0.0 && rect.right() <= WIDTH,
+                "{code} {page}: a button leaves the window: {:?} {rect:?}",
+                button.accesskit_node().label()
+            );
+        }
+    };
+    let open_kits = |code: &str, kits: &str| {
+        let (mut h, _, _) = versions_harness(Machine::default(), None, vec![]);
+        h.set_size(egui::vec2(WIDTH, 900.0));
+        h.state_mut().as_mut().unwrap().settings.language = code.into();
+        h.run_steps(4);
+        h.get_by_role_and_label(egui::accesskit::Role::Button, kits).click_accesskit();
+        h.run_steps(5);
+        h
+    };
+    let mut checked = 0;
+    for info in LANGUAGES.iter().filter(|l| l.complete_menus) {
+        let code = info.code;
+        let lang = lang_from_tag(code).expect("a registered language");
+        let (kits, ranking, compare) = (tr(lang, "Workflow Kits"), tr(lang, "Ranking"), tr(lang, "Compare in SH*FTER"));
+        assert_ne!(kits, "Workflow Kits", "{code}: the Kits tab is translated");
+        if lang.needs_cjk_font() && !artcraft_launcher_ui_egui::theme::cjk_font_available(lang) {
+            // Without a system font the UI stays in English (see `traditional_chinese.rs`). A runner
+            // that has the fonts sets `ARTCRAFT_REQUIRE_FONTS` so that a skip becomes a failure.
+            assert!(
+                !std::env::var("ARTCRAFT_REQUIRE_FONTS").is_ok_and(|v| !v.is_empty()),
+                "{code}: no system font, but ARTCRAFT_REQUIRE_FONTS is set"
+            );
+            eprintln!("{code}: no system font on this machine, skipped");
+            continue;
+        }
+        checked += 1;
+        let mut h = open_kits(code, kits);
+        h.check_accessibility();
+        inside(&h, code, "kits");
+        snapshot(&mut h, &format!("kits-designer-{code}"));
+        h.get_by_label(ranking).click_accesskit();
+        h.run_steps(4);
+        inside(&h, code, "ranking");
+        snapshot(&mut h, &format!("kits-ranking-{code}"));
+
+        let mut h = open_kits(code, kits);
+        h.get_by_label(&format!("{compare} · Adobe Photoshop")).click_accesskit();
+        h.run_steps(4);
+        assert_eq!(h.state().as_ref().unwrap().page(), artcraft_launcher_ui_egui::Page::Shifter, "{code}");
+        h.get_by_label(tr(lang, "Features to compare"));
+        h.check_accessibility();
+        inside(&h, code, "SH*FTER");
+        snapshot(&mut h, &format!("shifter-photoshop-{code}"));
+    }
+    // The ten languages in Latin and Cyrillic script need no system font, so they always run.
+    assert!(checked >= 10, "only {checked} languages were checked");
 }

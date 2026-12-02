@@ -1,0 +1,172 @@
+id	repo	stelle	motivo
+bespoke-synth	BespokeSynth/BespokeSynth	4775	Chiavi di permesso (microfono, fotocamera) o App Sandbox, scartate dal filtro
+celestia	CelestiaProject/Celestia	2416	Chiavi di permesso (microfono, fotocamera) o App Sandbox, scartate dal filtro
+money-manager-ex	moneymanagerex/moneymanagerex	2300	DMG con licenza da accettare, che il launcher non monta (ticket della regia)
+pdfsam-basic	torakiki/pdfsam	4688	DMG con licenza da accettare, che il launcher non monta (ticket della regia)
+ultimaker-cura	Ultimaker/Cura	7090	DMG con licenza da accettare, che il launcher non monta (ticket della regia)
+atomic-chat	AtomicBot-ai/Atomic-Chat	2125	Finestra di permesso dopo l'apertura
+angryip	angryip/ipscan	5216	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+caesium	Lymphatus/caesium-image-compressor	6510	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+carla	falkTX/Carla	2206	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+chainner	chaiNNer-org/chaiNNer	6197	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+darktable	darktable-org/darktable	13508	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+dosbox-x	joncampbell123/dosbox-x	3822	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+drawpile	drawpile/Drawpile	1363	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+dust3d	huxingyi/dust3d	3645	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+famistudio	BleuBleu/FamiStudio	1982	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+filee	KnifeLemon/Filee	31571	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+fontforge	fontforge/fontforge	8105	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+furnace	tildearrow/furnace	3936	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+goxel	guillaumechereau/goxel	3245	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+hydrogen	hydrogen-music/hydrogen	1362	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+leocad	leozide/leocad	2943	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+librecad	LibreCAD/LibreCAD	6646	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+mandelbulber	buddhi1980/mandelbulber2	1090	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+mister-download-manager	anefzaoui/misterdownloadmanager	18516	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+nomacs	nomacs/nomacs	3357	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+notepadnext	dail8859/NotepadNext	14826	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+nuclear	nukeop/nuclear	19015	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+openhands-canvas	OpenHands/OpenHands	94423	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+parabolic	NickvisionApps/Parabolic	7835	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+peazip	peazip/PeaZip	8202	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+pixelorama	Orama-Interactive/Pixelorama	11212	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+qownnotes	pbek/QOwnNotes	5977	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+rapidraw	CyberTimon/RapidRAW	11276	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+rssguard	martinrotter/rssguard	2858	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+synfig-studio	synfig/synfig	2479	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+xournal	xournalpp/xournalpp	15734	Firma Developer ID assente, di sviluppo o rifiutata da Gatekeeper
+cardinal	DISTRHO/Cardinal	3282	Installer o PKG, non un bundle da copiare
+gpt4all	nomic-ai/gpt4all	77347	Installer o PKG, non un bundle da copiare
+nextcloud-desktop	nextcloud/desktop	3982	Installer o PKG, non un bundle da copiare
+surge-xt	surge-synthesizer/surge	4173	Installer o PKG, non un bundle da copiare
+logseq	logseq/logseq	45717	L'ultima release del repo è un'altra edizione (Logseq DB)
+alpaca	Jeffser/Alpaca	1671	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+ardour	Ardour/ardour	5463	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+audacious	audacious-media-player/audacious	1318	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+back-in-time	bit-team/backintime	2682	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+bleachbit	bleachbit/bleachbit	7618	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+bottles	bottlesdevs/Bottles	9113	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+celluloid	celluloid-player/celluloid	1494	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+cherrytree	giuspen/cherrytree	4009	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+cloudcompare	CloudCompare/CloudCompare	4893	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+easyeffects	wwmm/easyeffects	10555	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+enchanted-llm	gluonfield/enchanted	6023	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+everywhere	Sylinko/Everywhere	6371	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+flatseal	tchx84/Flatseal	1825	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+flow-launcher	Flow-Launcher/Flow.Launcher	16104	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+flowblade	jliljebl/flowblade	3111	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+foliate	johnfactotum/foliate	8899	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+ghidra	NationalSecurityAgency/ghidra	101435	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+gifski	sindresorhus/Gifski	8616	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+grass-gis	OSGeo/grass	1196	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+gromit	bk138/gromit-mpx	1437	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+hermes-agent	NousResearch/hermes-agent	266378	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+hydrus	hydrusnetwork/hydrus	3288	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+imageoptim	ImageOptim/ImageOptim	10048	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+input-remapper	sezanzeb/input-remapper	6072	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+koboldcpp	LostRuins/koboldcpp	12407	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+kooha	SeaDve/Kooha	3568	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+librepcb	LibrePCB/LibrePCB	3067	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+live-captions	abb128/LiveCaptions	1815	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+meshroom	alicevision/Meshroom	13116	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+mixxx-dj-software	mixxxdj/mixxx	7446	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+mumble	mumble-voip/mumble	8445	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+natron	NatronGitHub/Natron	5776	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+nvda	nvaccess/nvda	2697	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+olive	olive-editor/olive	9166	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+open-brush	icosa-foundation/open-brush	1148	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+openshot-video-editor	OpenShot/openshot-qt	6844	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+opensnitch	evilsocket/opensnitch	14336	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+opentabletdriver	OpenTabletDriver/OpenTabletDriver	4293	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+opentoonz	opentoonz/opentoonz	8381	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+openvpn-gui	OpenVPN/openvpn-gui	1844	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+outline-vpn	OutlineFoundation/outline-apps	9298	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+pdf4qt	JakubMelka/PDF4QT	1537	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+pdfarranger	pdfarranger/pdfarranger	6085	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+photodemon	tannerhelland/PhotoDemon	2439	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+pock	pock/pock	10175	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+portmaster	safing/portmaster	14153	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+powertoys	microsoft/PowerToys	141442	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+qalculate	Qalculate/qalculate-gtk	1264	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+qbittorrent	qbittorrent/qBittorrent	41965	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+rescuezilla	rescuezilla/rescuezilla	2855	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+rnote	flxzt/rnote	11915	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+saber	saber-notes/saber	5084	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+screentogif	NickeManarin/ScreenToGif	28000	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+sharex	ShareX/ShareX	41394	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+shutter-encoder	paulpacifico/shutter-encoder	2938	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+simplewall	henrypp/simplewall	9378	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+sketchybar	FelixKratz/SketchyBar	12647	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+softether-vpn-client	SoftEtherVPN/SoftEtherVPN_Stable	2273	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+speech-note	mkiol/dsnote	1722	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+strawberry-music-player	strawberrymusicplayer/strawberry	4102	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+sumatrapdf	sumatrapdfreader/sumatrapdf	18072	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+system-informer	winsiderss/systeminformer	16590	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+tailscale-linux	tailscale/tailscale	39685	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+taskexplorer	DavidXanatos/TaskExplorer	3860	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+text-grab	TheJoeFin/Text-Grab	5100	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+textgen	oobabooga/textgen	47757	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+tigervnc	TigerVNC/tigervnc	7759	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+timeshift	linuxmint/timeshift	4355	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+trayscale	DeedleFake/trayscale	1094	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+ultravnc	ultravnc/UltraVNC	1556	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+umi-ocr	hiroi-sora/Umi-OCR	49017	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+ungoogled-chromium	ungoogled-software/ungoogled-chromium	28369	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+video-downloader	Unrud/video-downloader	1242	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+virt-manager	virt-manager/virt-manager	3318	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+vokoscreenng	vkohaupt/vokoscreenNG	1528	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+wireguard-windows	WireGuard/wireguard-windows	2926	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+zim	zim-desktop-wiki/zim-desktop-wiki	2206	Nessun DMG o zip Mac nelle ultime release stabili su GitHub
+mesh-lab	cnr-isti-vclab/meshlab	5940	Nome del bundle diverso a ogni versione
+jasp	jasp-stats/jasp-desktop	1021	Pacchetto oltre 500 MB (tetto di 3 GB occupati sul Mac di prova)
+nimbalyst	nimbalyst/nimbalyst	2116	Pacchetto oltre 500 MB (tetto di 3 GB occupati sul Mac di prova)
+qgis	qgis/QGIS	14895	Pacchetto oltre 500 MB (tetto di 3 GB occupati sul Mac di prova)
+aerospace	nikitabobko/AeroSpace	23982	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+amnezia-vpn	amnezia-vpn/amnezia-client	16129	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+background-music	kyleneideck/BackgroundMusic	19405	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+boring-notch	TheBoredTeam/boring.notch	11488	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+clipy	Clipy/Clipy	8990	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+copyq	hluk/CopyQ	12707	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+deskflow	deskflow/deskflow	31810	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+dozer	Mortennn/Dozer	8719	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+easytier	EasyTier/EasyTier	15002	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+esearch	xushengfeng/eSearch	7503	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+eul	gao-sun/eul	9958	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+flameshot	flameshot-org/flameshot	31732	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+gui-for-singbox	GUI-for-Cores/GUI.for.SingBox	8238	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+karabiner-elements	pqrs-org/Karabiner-Elements	23177	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+ksnip	ksnip/ksnip	3389	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+lulu	objective-see/LuLu	13683	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+normcap	dynobo/normcap	2782	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+openinterminal	Ji4n1ng/OpenInTerminal	7060	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+quickrecorder	lihaoyun6/QuickRecorder	8814	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+sniffnet	GyulyVGC/sniffnet	43339	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+sonobus	sonosaurus/sonobus	2252	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+tunnelblick	Tunnelblick/Tunnelblick	3309	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+xbar	matryer/xbar	18085	Permessi di sistema per natura (accessibilità, schermo, rete o VPN, driver, estensioni), non scaricate
+czkawka	qarmin/czkawka	35544	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+mpv	mpv-player/mpv	38310	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+nicotine	nicotine-plus/nicotine-plus	3264	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+openra	OpenRA/OpenRA	17842	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+rawtherapee	RawTherapee/RawTherapee	4311	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+restic-browser	emuell/restic-browser	1330	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+seamly	FashionFreedom/Seamly2D	1061	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+sioyek	ahrm/sioyek	10042	Più app nello stesso DMG, oppure un archivio dentro l'archivio
+ganttproject	bardsoftware/ganttproject	1130	Solo Intel (x86_64) in una delle due versioni
+openrefine	OpenRefine/OpenRefine	12122	Solo Intel (x86_64) in una delle due versioni
+pencil2d	pencil2d/pencil	1930	Solo Intel (x86_64) in una delle due versioni
+lmms	LMMS/lmms	10740	Ultime release Mac del 2019-2021, non provate
+openscad	openscad/openscad	10747	Ultime release Mac del 2019-2021, non provate
+qview	jurplel/qView	3765	Ultime release Mac del 2019-2021, non provate
+bolt-diy	stackblitz-labs/bolt.diy	20145	Una sola release stabile con pacchetto Mac, o solo pre-release
+codenomad	NeuralNomadsAI/CodeNomad	2683	Una sola release stabile con pacchetto Mac, o solo pre-release
+doop	doop-design/doop	2337	Una sola release stabile con pacchetto Mac, o solo pre-release
+freetube	FreeTubeApp/FreeTube	22577	Una sola release stabile con pacchetto Mac, o solo pre-release
+friction	friction2d/friction	2122	Una sola release stabile con pacchetto Mac, o solo pre-release
+libresprite	LibreSprite/LibreSprite	8866	Una sola release stabile con pacchetto Mac, o solo pre-release
+openutau	openutau/OpenUtau	4656	Una sola release stabile con pacchetto Mac, o solo pre-release
+freac	enzo1982/freac	2024	Verificate in questo lotto
+geany	geany/geany	3766	Verificate in questo lotto
+jitsi-meet	jitsi/jitsi-meet-electron	1638	Verificate in questo lotto
+locally-uncensored	PurpleDoubleD/locally-uncensored	4735	Verificate in questo lotto
+cutter	rizinorg/cutter	20273	Versione del bundle con suffisso di build (#141)

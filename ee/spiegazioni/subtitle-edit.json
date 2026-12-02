@@ -1,0 +1,523 @@
+{
+ "checked": {
+  "commit": "57273b24c6a107eef8d2ec995bb6ea01f351434f",
+  "content_sha256": "eb399960bf456f3c4b93c57cc3c9c0bf190372ff64a9a0700292032c56076264"
+ },
+ "commit": "57273b24c6a107eef8d2ec995bb6ea01f351434f",
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you create, edit, sync, translate and convert subtitle files.",
+    "it": "Serve a creare, modificare, sincronizzare, tradurre e convertire file di sottotitoli."
+   },
+   "cites": [
+    {
+     "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+     "lines": "6",
+     "path": "docs/faq.md",
+     "quote": "provides tools for creating, editing, synchronizing, translating, and converting subtitles"
+    }
+   ],
+   "question": {
+    "en": "What is Subtitle Edit for?",
+    "it": "A cosa serve Subtitle Edit?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings and data are kept in a folder specific to your system. Core features run on your device, but optional online services (translation, speech-to-text, text-to-speech, text recognition in images, dictionaries) send only the data needed to the provider you pick. For some video functions the program may ask to download FFmpeg.",
+    "it": "Le impostazioni e i dati restano in una cartella del sistema del tuo computer. Le funzioni principali girano sul tuo dispositivo, ma i servizi online facoltativi (traduzione, voce in testo, testo in voce, riconoscimento del testo nelle immagini, dizionari) inviano solo i dati necessari al fornitore che scegli. Per alcune funzioni video il programma può chiedere di scaricare FFmpeg."
+   },
+   "cites": [
+    {
+     "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+     "lines": "18",
+     "path": "docs/faq.md",
+     "quote": "Subtitle Edit stores settings and data in a platform-specific data folder"
+    },
+    {
+     "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+     "lines": "82",
+     "path": "README.md",
+     "quote": "run entirely on your device"
+    },
+    {
+     "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+     "lines": "84",
+     "path": "README.md",
+     "quote": "If you choose to use optional third-party online services within Subtitle Edit"
+    },
+    {
+     "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+     "lines": "64",
+     "path": "docs/faq.md",
+     "quote": "Some functions in Subtitle Edit will prompt for downloading FFmpeg."
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On Windows you need Windows 10 version 22H2 or newer. On macOS you need version 12 or newer. On Linux you can use the Flatpak package, which includes everything, or the native builds, which need mpv and ffmpeg installed separately.",
+    "it": "Su Windows serve Windows 10 nella versione 22H2 o successiva. Su macOS serve la versione 12 o successiva. Su Linux puoi usare il pacchetto Flatpak, che include il necessario, oppure le versioni native, che richiedono mpv e ffmpeg installati a parte."
+   },
+   "cites": [
+    {
+     "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+     "lines": "13",
+     "path": "docs/faq.md",
+     "quote": "Windows 10 (version 22H2 / build 19045) and later"
+    },
+    {
+     "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+     "lines": "25",
+     "path": "README.md",
+     "quote": "**Minimum macOS version**: 12 (Monterey) or newer"
+    },
+    {
+     "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+     "lines": "41",
+     "path": "README.md",
+     "quote": "It bundles all required dependencies (mpv, ffmpeg)"
+    },
+    {
+     "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+     "lines": "50",
+     "path": "README.md",
+     "quote": "Requires mpv and ffmpeg (ffmpeg is normally already installed) to enable video functionality."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "subtitle-edit",
+ "model": "claude-haiku-5-5",
+ "release": "v5.4.0",
+ "repo": "https://github.com/SubtitleEdit/subtitleedit",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9bcabccf16aec8e85be6165158a0653ab5f55a51",
+       "lines": "4",
+       "path": "src/libse/LibSE.csproj",
+       "quote": "<TargetFrameworks>netstandard2.1;net10.0</TargetFrameworks>"
+      }
+     ],
+     "text": {
+      "en": "`LibSE` is built for `netstandard2.1` and `net10.0`.",
+      "it": "`LibSE` viene compilata per `netstandard2.1` e `net10.0`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "44acbe5135a1ea41b781f98d5ce400dd84dac676",
+       "lines": "6",
+       "path": "SubtitleEdit.sln",
+       "quote": "\"UI\", \"src\\ui\\UI.csproj\""
+      },
+      {
+       "blob": "44acbe5135a1ea41b781f98d5ce400dd84dac676",
+       "lines": "34",
+       "path": "SubtitleEdit.sln",
+       "quote": "\"SeConv\", \"src\\seconv\\SeConv.csproj\""
+      }
+     ],
+     "text": {
+      "en": "The solution includes the `UI`, LibSE, LibUiLogic and `SeConv` projects.",
+      "it": "La soluzione include i progetti `UI`, LibSE, LibUiLogic e `SeConv`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b87e8c773189415be724b4d09f720b8a5b637494",
+       "lines": "18",
+       "path": "src/libuilogic/LibUiLogic.csproj",
+       "quote": "<PackageReference Include=\"WeCantSpell.Hunspell\" Version=\"7.0.1\" />"
+      }
+     ],
+     "text": {
+      "en": "`LibUiLogic` depends on the `WeCantSpell.Hunspell` package, version 7.0.1.",
+      "it": "`LibUiLogic` dipende dal pacchetto `WeCantSpell.Hunspell`, versione 7.0.1."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b87e8c773189415be724b4d09f720b8a5b637494",
+       "lines": "11",
+       "path": "src/libuilogic/LibUiLogic.csproj",
+       "quote": "LibraryImport's generated marshalling (Ocr/AppleVision) is unsafe code."
+      },
+      {
+       "blob": "b87e8c773189415be724b4d09f720b8a5b637494",
+       "lines": "12",
+       "path": "src/libuilogic/LibUiLogic.csproj",
+       "quote": "<AllowUnsafeBlocks>true</AllowUnsafeBlocks>"
+      }
+     ],
+     "text": {
+      "en": "In the `LibUiLogic` project `AllowUnsafeBlocks` is enabled, and the comment gives as the reason the marshalling code generated by LibraryImport for Ocr/AppleVision.",
+      "it": "Nel progetto `LibUiLogic` è attivo `AllowUnsafeBlocks`: il commento indica come causa il codice di marshalling generato da LibraryImport per Ocr/AppleVision."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "44acbe5135a1ea41b781f98d5ce400dd84dac676",
+       "lines": "6",
+       "path": "SubtitleEdit.sln",
+       "quote": "\"UI\", \"src\\ui\\UI.csproj\""
+      },
+      {
+       "blob": "44acbe5135a1ea41b781f98d5ce400dd84dac676",
+       "lines": "30",
+       "path": "SubtitleEdit.sln",
+       "quote": "\"LibSE\", \"src\\libse\\LibSE.csproj\""
+      },
+      {
+       "blob": "44acbe5135a1ea41b781f98d5ce400dd84dac676",
+       "lines": "153",
+       "path": "SubtitleEdit.sln",
+       "quote": "\"LibUiLogic\", \"src\\libuilogic\\LibUiLogic.csproj\""
+      }
+     ],
+     "text": {
+      "en": "The program is split into several projects: the interface, the subtitle format library and the interface logic.",
+      "it": "Il programma è diviso in più progetti: l'interfaccia, la libreria dei formati e la logica dell'interfaccia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5791e2c6370c2dd5d684a6d86e068a34a84341ba",
+       "lines": "1",
+       "path": "Themes/Dark/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#E4E4E4"
+      },
+      {
+       "blob": "f9d4ec8651ded8905bb0e66b869511faff285fad",
+       "lines": "1",
+       "path": "Themes/Classic/Save.svg",
+       "quote": "<stop offset=\"0\" stop-color=\"#7CCB5B\"/>"
+      }
+     ],
+     "text": {
+      "en": "The Dark theme and the Classic theme each have their own version of the save icon.",
+      "it": "Il tema Dark e il tema Classic hanno ciascuno una propria versione dell'icona di salvataggio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da8dfa2672f76384ab23294d999aaaac60d36ac6",
+       "lines": "16",
+       "path": "src/ui/UI.csproj",
+       "quote": "<AvaloniaXaml Remove=\"Assets\\Themes\\**\" />"
+      },
+      {
+       "blob": "da8dfa2672f76384ab23294d999aaaac60d36ac6",
+       "lines": "62",
+       "path": "src/ui/UI.csproj",
+       "quote": "Everything under Assets ships as an embedded Avalonia resource."
+      }
+     ],
+     "text": {
+      "en": "Resources in the Assets folder, except the themes subfolder, are included in the program as embedded resources.",
+      "it": "Le risorse nella cartella Assets, esclusa la sottocartella dei temi, vengono incluse nel programma come risorse incorporate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da8dfa2672f76384ab23294d999aaaac60d36ac6",
+       "lines": "4",
+       "path": "src/ui/UI.csproj",
+       "quote": "<TargetFramework>net10.0</TargetFramework>"
+      }
+     ],
+     "text": {
+      "en": "The main project is built for version 10 of the Microsoft platform that runs the program.",
+      "it": "Il progetto principale è compilato per la versione 10 della piattaforma di Microsoft che esegue il programma."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5791e2c6370c2dd5d684a6d86e068a34a84341ba",
+       "lines": "1",
+       "path": "Themes/Dark/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#E4E4E4"
+      }
+     ],
+     "text": {
+      "en": "`Save.svg` in the Dark theme uses stroke #E4E4E4 on the main path.",
+      "it": "`Save.svg` del tema Dark usa stroke #E4E4E4 sul tracciato principale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f9d4ec8651ded8905bb0e66b869511faff285fad",
+       "lines": "1",
+       "path": "Themes/Classic/Save.svg",
+       "quote": "<stop offset=\"0\" stop-color=\"#F7F8FA\"/>"
+      },
+      {
+       "blob": "f9d4ec8651ded8905bb0e66b869511faff285fad",
+       "lines": "1",
+       "path": "Themes/Classic/Save.svg",
+       "quote": "<linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7CCB5B\"/>"
+      }
+     ],
+     "text": {
+      "en": "In the Classic theme `Save.svg` defines two `linearGradient` elements: `g1` for the tray, from #F7F8FA to #DDE1E7, and `g2` for the green arrow, starting at #7CCB5B.",
+      "it": "Nel tema Classic `Save.svg` definisce due `linearGradient`: `g1` per il vassoio, da #F7F8FA a #DDE1E7, e `g2` per la freccia verde, che parte da #7CCB5B."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2dc91c2995c695e4c822745f02a27112b761f81f",
+       "lines": "1",
+       "path": "Themes/MidnightCinema/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#EADFCD"
+      },
+      {
+       "blob": "5791e2c6370c2dd5d684a6d86e068a34a84341ba",
+       "lines": "1",
+       "path": "Themes/Dark/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#E4E4E4"
+      }
+     ],
+     "text": {
+      "en": "`Save.svg` in the MidnightCinema theme has the same main path as Dark, with stroke #EADFCD.",
+      "it": "`Save.svg` nel tema MidnightCinema ha lo stesso tracciato principale del tema Dark, con stroke #EADFCD."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5791e2c6370c2dd5d684a6d86e068a34a84341ba",
+       "lines": "1",
+       "path": "Themes/Dark/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#E4E4E4"
+      }
+     ],
+     "text": {
+      "en": "In the Dark theme, the save icon has a light gray outline.",
+      "it": "Nel tema Dark l'icona di salvataggio ha un contorno grigio chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f9d4ec8651ded8905bb0e66b869511faff285fad",
+       "lines": "1",
+       "path": "Themes/Classic/Save.svg",
+       "quote": "<stop offset=\"0\" stop-color=\"#F7F8FA\"/>"
+      },
+      {
+       "blob": "f9d4ec8651ded8905bb0e66b869511faff285fad",
+       "lines": "1",
+       "path": "Themes/Classic/Save.svg",
+       "quote": "<linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7CCB5B\"/>"
+      }
+     ],
+     "text": {
+      "en": "In the Classic theme the save icon is different: a light gray tray with a gradient and a green arrow.",
+      "it": "Nel tema Classic l'icona di salvataggio è diversa: un vassoio grigio chiaro con sfumatura e una freccia verde."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2dc91c2995c695e4c822745f02a27112b761f81f",
+       "lines": "1",
+       "path": "Themes/MidnightCinema/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#EADFCD"
+      },
+      {
+       "blob": "5791e2c6370c2dd5d684a6d86e068a34a84341ba",
+       "lines": "1",
+       "path": "Themes/Dark/Save.svg",
+       "quote": "M6 4H22L28 10V26Q28 28 26 28H6Q4 28 4 26V6Q4 4 6 4Z\" fill=\"none\" stroke=\"#E4E4E4"
+      }
+     ],
+     "text": {
+      "en": "In the MidnightCinema theme, the icon has the same shape as in Dark, but with a beige outline.",
+      "it": "Nel tema MidnightCinema l'icona ha la stessa forma del tema Dark, ma con un contorno beige."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "9bcabccf16aec8e85be6165158a0653ab5f55a51",
+       "lines": "12",
+       "path": "src/libse/LibSE.csproj",
+       "quote": "Subtitle Edit's subtitle library - read/write 300+ subtitle formats"
+      },
+      {
+       "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+       "lines": "28",
+       "path": "docs/faq.md",
+       "quote": "Subtitle Edit supports over 380 subtitle formats"
+      }
+     ],
+     "text": {
+      "en": "`LibSE` reads and writes over 300 formats, while the app documentation lists over 380 for the program as a whole.",
+      "it": "`LibSE` legge e scrive oltre 300 formati di sottotitoli, mentre la documentazione dell'app ne dichiara oltre 380 per l'insieme del programma."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da8dfa2672f76384ab23294d999aaaac60d36ac6",
+       "lines": "93",
+       "path": "src/ui/UI.csproj",
+       "quote": "<ProjectReference Include=\"..\\libse\\LibSE.csproj\" />"
+      },
+      {
+       "blob": "da8dfa2672f76384ab23294d999aaaac60d36ac6",
+       "lines": "94",
+       "path": "src/ui/UI.csproj",
+       "quote": "<ProjectReference Include=\"..\\libuilogic\\LibUiLogic.csproj\" />"
+      }
+     ],
+     "text": {
+      "en": "UI references the `LibSE` and `LibUiLogic` projects.",
+      "it": "UI dipende dai progetti `LibSE` e `LibUiLogic` tramite riferimenti di progetto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b87e8c773189415be724b4d09f720b8a5b637494",
+       "lines": "7",
+       "path": "src/libuilogic/LibUiLogic.csproj",
+       "quote": "<RootNamespace>Nikse.SubtitleEdit.UiLogic</RootNamespace>"
+      }
+     ],
+     "text": {
+      "en": "The root namespace of `LibUiLogic` is `Nikse.SubtitleEdit.UiLogic`.",
+      "it": "Il namespace radice di `LibUiLogic` è `Nikse.SubtitleEdit.UiLogic`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "da8dfa2672f76384ab23294d999aaaac60d36ac6",
+       "lines": "108",
+       "path": "src/ui/UI.csproj",
+       "quote": "Themes.zip / Dictionaries.zip / Ocr.zip / Languages.zip are generated from their source"
+      }
+     ],
+     "text": {
+      "en": "At build time, the Themes, Dictionaries, Ocr and Languages folders are turned into zip files generated by AssetZips.targets.",
+      "it": "In compilazione, le cartelle Themes, Dictionaries, Ocr e Languages diventano file zip generati da AssetZips.targets."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+       "lines": "6",
+       "path": "docs/faq.md",
+       "quote": "Subtitle Edit is a free, open-source subtitle editor."
+      }
+     ],
+     "text": {
+      "en": "It is a free program with open source code for editing subtitle files.",
+      "it": "Subtitle Edit è un programma gratuito e con codice aperto per modificare i file dei sottotitoli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+       "lines": "28",
+       "path": "docs/faq.md",
+       "quote": "Subtitle Edit supports over 380 subtitle formats"
+      },
+      {
+       "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+       "lines": "32",
+       "path": "docs/faq.md",
+       "quote": "Choose a new format from the format dropdown"
+      }
+     ],
+     "text": {
+      "en": "It supports more than 380 subtitle types, and you can switch a file to another format and save it.",
+      "it": "Supporta oltre 380 formati di sottotitoli, e puoi cambiare il formato di un file e salvarlo in un altro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7cf7762feb35b9c2431b147ecbc9f26953396d97",
+       "lines": "38",
+       "path": "docs/faq.md",
+       "quote": "to import Blu-ray SUP, VobSub, or other image-based subtitles"
+      }
+     ],
+     "text": {
+      "en": "It can take subtitles that are images, such as those from Blu-ray discs, and turn them into text with automatic recognition.",
+      "it": "Può prendere sottotitoli che sono immagini, come quelli dei dischi Blu-ray, e trasformarli in testo con un riconoscimento automatico."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+       "lines": "79",
+       "path": "README.md",
+       "quote": "is an offline, open-source application."
+      },
+      {
+       "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+       "lines": "82",
+       "path": "README.md",
+       "quote": "run entirely on your device"
+      },
+      {
+       "blob": "ce4d9c11326771cdf02e9944decd27e66d98e48e",
+       "lines": "84",
+       "path": "README.md",
+       "quote": "If you choose to use optional third-party online services within Subtitle Edit"
+      }
+     ],
+     "text": {
+      "en": "The main functions work without internet: editing, conversion and playback stay on your computer. Only optional online services, if you choose them, send data to the provider.",
+      "it": "Le funzioni principali funzionano senza connessione: modifica, conversione e riproduzione restano sul tuo computer. Solo i servizi online facoltativi, se li scegli, inviano dati al fornitore."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v5.4.0"
+}

@@ -1,0 +1,60 @@
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+26.4
+assessments enabled
+PASS OFFICIAL v3.1.2 Dmg https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.2/LU_3.1.2_aarch64.dmg 33050189 8f95bfc3875762f972fc7d48e05f3f36c1f8e043224d4831bb95efe02870bc08
+PASS OFFICIAL v3.1.3 Dmg https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/LU_3.1.3_aarch64.dmg 34061898 ac011b24f685d5f7d517883df27b1beabcbd4478951ca046b6cf44e10c90a6e3
+NATIVE ORIGIN locally-uncensored GitHub
+PASS OFFICIAL v3.1.2 Dmg https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.2/LU_3.1.2_aarch64.dmg 33050189 8f95bfc3875762f972fc7d48e05f3f36c1f8e043224d4831bb95efe02870bc08
+BUNDLE <profile>/Applications/LU.app
+PASS NATIVE locally-uncensored install: Locally Uncensored installed: 3.1.2; package_bytes=33050189; elapsed=29.241s
+APPLICATIONS LU.app 
+ARCHS arm64
+Identifier=com.purpledoubled.locally-uncensored
+TeamIdentifier=LYJNXS4YGD
+<profile>/Applications/LU.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: David Drobnitza (LYJNXS4YGD)
+BUNDLE VERSION 3.1.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN locally-uncensored GitHub
+OFFERED v3.1.3 newer_without_package=None
+PASS OFFICIAL v3.1.3 Dmg https://github.com/PurpleDoubleD/locally-uncensored/releases/download/v3.1.3/LU_3.1.3_aarch64.dmg 34061898 ac011b24f685d5f7d517883df27b1beabcbd4478951ca046b6cf44e10c90a6e3
+BUNDLE <profile>/Applications/LU.app
+PASS NATIVE locally-uncensored update: Locally Uncensored updated to 3.1.3; package_bytes=34061898; elapsed=14.282s
+APPLICATIONS LU.app 
+ARCHS arm64
+Identifier=com.purpledoubled.locally-uncensored
+TeamIdentifier=LYJNXS4YGD
+<profile>/Applications/LU.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: David Drobnitza (LYJNXS4YGD)
+BUNDLE VERSION 3.1.3
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE locally-uncensored open: Launch request accepted; bundle=<profile>/Applications/LU.app
+PROCESSES 10373 <profile>/Applications/LU.app/Contents/MacOS/locally-uncensored;
+WINDOWS [0] id:8543 "LU" (640x641 @ 436,154) screen:0 
+A11Y LU (pid 10373, com.purpledoubled.locally-uncensored)
+A11Y   Window: id:8543 "LU" (640x641 @ 436,154)
+A11Y   Visible elements: 9  Focused: none  Coordinates: window
+A11Y   Truncated: no
+A11Y   Screenshot skipped (--no-screenshot)
+A11Y 
+A11Y App=com.purpledoubled.locally-uncensored (pid 10373)
+A11Y Window: "LU", App: LU.
+A11Y 
+A11Y 0 standard window LU
+A11Y 	1 scroll area
+A11Y 		2 HTML content Locally Uncensored
+A11Y 			3 heading LU by LU Labs
+A11Y 			4 text Private, local AI chat that works right away. No extra software to install. Your chats stay on your machine.
+A11Y 			5 button Get Started
+A11Y 	6 close button
+A11Y 	7 zoom button (disabled)
+A11Y 	8 minimize button
+A11Y 
+A11Y No UI element is currently focused.
+TCC requests=['Accessibility:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'Microphone:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 3.1.3
+PASS NATIVE locally-uncensored remove: Locally Uncensored was removed; package_bytes=0; elapsed=0.111s
+PASS NOTHING LEFT OUTSIDE THE PROFILE
+PASS NATIVE CYCLE locally-uncensored, private Trash and synthetic data preserved

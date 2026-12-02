@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Filee
+Comment=Local drag-and-drop converter for images and other files
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee/Filee" %F
+Icon=/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/filee/profile/data/shiftanything/apps/filee/filee.png
+Terminal=false
+Categories=Utility;FileTools;
+StartupWMClass=Filee
+X-ArtCraft-Launcher=true

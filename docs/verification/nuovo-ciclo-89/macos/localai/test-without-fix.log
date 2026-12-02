@@ -1,0 +1,11 @@
+# 29 Nov 2026, MacBook Air: cargo test -p artcraft-launcher-native --lib --no-fail-fast -- localai_disk_images
+# Without the fix (crates/core/src/curated.rs as in efa09035):
+test install::macos::localai_disk_images_yield_the_app_under_its_old_and_new_name ... FAILED
+thread 'install::macos::localai_disk_images_yield_the_app_under_its_old_and_new_name' (78770986) panicked at crates/native/src/install.rs:3233:13:
+assertion `left == right` failed: LocalAI
+  left: Err("the disk image does not contain an app directory")
+ right: Ok("<tmp>/Applications/LocalAI.app")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.03s
+# With the fix:
+test install::macos::localai_disk_images_yield_the_app_under_its_old_and_new_name ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 632 filtered out; finished in 0.06s

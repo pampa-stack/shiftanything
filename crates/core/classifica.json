@@ -1,0 +1,1454 @@
+{
+  "shifter_checked_on": "2026-11-29",
+  "kits_checked_on": "2026-11-28",
+  "rankings": [
+    {
+      "id": "confirmed",
+      "kind": "computed",
+      "unit": "count",
+      "name": {
+        "it": "Alternative libere confermate",
+        "en": "Confirmed open source alternatives"
+      },
+      "metric": {
+        "it": "Alternative confermate",
+        "en": "Confirmed alternatives"
+      },
+      "scope": {
+        "it": "Una riga per ogni software a pagamento dello SH*FTER. Conta le app del catalogo con almeno una funzione confermata da una fonte: non misura popolarità né qualità.",
+        "en": "One row for each paid software in SH*FTER. It counts the catalog apps with at least one feature confirmed by a source: it does not measure popularity or quality."
+      },
+      "publisher": null,
+      "source": null,
+      "rows": [
+        {
+          "position": 1,
+          "paid": "Arq Backup",
+          "value": 8,
+          "apps": [
+            "backrest",
+            "d-j-dup-backups",
+            "duplicati",
+            "kopia",
+            "pika-backup",
+            "plakar-community",
+            "restic-browser",
+            "vorta"
+          ],
+          "compare_profile": "arq"
+        },
+        {
+          "position": 2,
+          "paid": "Cursor",
+          "value": 8,
+          "apps": [
+            "aiderdesk",
+            "aionui",
+            "nimbalyst",
+            "openchamber",
+            "opencode",
+            "openhands-canvas",
+            "orca",
+            "zed"
+          ],
+          "compare_profile": "cursor"
+        },
+        {
+          "position": 3,
+          "paid": "LM Studio",
+          "value": 8,
+          "apps": [
+            "alpaca",
+            "atomic-chat",
+            "gpt4all",
+            "jan",
+            "localai",
+            "ollama",
+            "osaurus",
+            "textgen"
+          ],
+          "compare_profile": "lm-studio"
+        },
+        {
+          "position": 4,
+          "paid": "Adobe Acrobat Pro",
+          "value": 7,
+          "apps": [
+            "naps2",
+            "okular",
+            "pdf4qt",
+            "pdfarranger",
+            "pdfcraft",
+            "pdfsam-basic",
+            "xournal"
+          ],
+          "compare_profile": "acrobat"
+        },
+        {
+          "position": 5,
+          "paid": "Conductor",
+          "value": 7,
+          "apps": [
+            "codenomad",
+            "nimbalyst",
+            "openchamber",
+            "orca",
+            "paseo",
+            "t3code",
+            "vibe-kanban"
+          ],
+          "compare_profile": "conductor"
+        },
+        {
+          "position": 6,
+          "paid": "Linear",
+          "value": 7,
+          "apps": [
+            "kanboard",
+            "kaneo",
+            "leantime",
+            "openproject",
+            "plane",
+            "vibe-kanban",
+            "wekan"
+          ],
+          "compare_profile": "linear"
+        },
+        {
+          "position": 7,
+          "paid": "Adobe Premiere Pro",
+          "value": 6,
+          "apps": [
+            "filmcraft",
+            "flowblade",
+            "kdenlive",
+            "openshot-video-editor",
+            "shotcut",
+            "subtitle-edit"
+          ],
+          "compare_profile": "premiere"
+        },
+        {
+          "position": 8,
+          "paid": "Asana",
+          "value": 6,
+          "apps": [
+            "kanboard",
+            "kaneo",
+            "leantime",
+            "plane",
+            "vikunja",
+            "wekan"
+          ],
+          "compare_profile": "asana"
+        },
+        {
+          "position": 9,
+          "paid": "Notion",
+          "value": 6,
+          "apps": [
+            "appflowy",
+            "docmost",
+            "joplin",
+            "logseq",
+            "siyuan",
+            "trilium"
+          ],
+          "compare_profile": "notion"
+        },
+        {
+          "position": 10,
+          "paid": "QuickTime Player",
+          "value": 6,
+          "apps": [
+            "celluloid",
+            "iina",
+            "losslesscut",
+            "quickrecorder",
+            "showtime",
+            "vlc"
+          ],
+          "compare_profile": "quicktime-player"
+        },
+        {
+          "position": 11,
+          "paid": "Adobe After Effects",
+          "value": 5,
+          "apps": [
+            "blender",
+            "effectcraft",
+            "friction",
+            "glaxnimate",
+            "natron"
+          ],
+          "compare_profile": "adobe-after-effects"
+        },
+        {
+          "position": 12,
+          "paid": "Adobe Audition",
+          "value": 5,
+          "apps": [
+            "ardour",
+            "audacity",
+            "qtractor",
+            "soundcraft",
+            "tenacity"
+          ],
+          "compare_profile": "audition"
+        },
+        {
+          "position": 13,
+          "paid": "Adobe Lightroom Classic",
+          "value": 5,
+          "apps": [
+            "darktable",
+            "digikam",
+            "lightcraft",
+            "rapidraw",
+            "rawtherapee"
+          ],
+          "compare_profile": "lightroom"
+        },
+        {
+          "position": 14,
+          "paid": "CleanShot X",
+          "value": 5,
+          "apps": [
+            "capso",
+            "flameshot",
+            "ksnip",
+            "macshot",
+            "normcap"
+          ],
+          "compare_profile": "cleanshot"
+        },
+        {
+          "position": 15,
+          "paid": "Figma",
+          "value": 5,
+          "apps": [
+            "doop",
+            "drawio",
+            "figcraft",
+            "openpencil",
+            "penpot"
+          ],
+          "compare_profile": "figma"
+        },
+        {
+          "position": 16,
+          "paid": "1Password",
+          "value": 4,
+          "apps": [
+            "aliasvault",
+            "keepassxc",
+            "secrets",
+            "vaultwarden"
+          ],
+          "compare_profile": "1password"
+        },
+        {
+          "position": 17,
+          "paid": "Adobe Photoshop",
+          "value": 4,
+          "apps": [
+            "gimp",
+            "krita",
+            "photocraft",
+            "photodemon"
+          ],
+          "compare_profile": "photoshop"
+        },
+        {
+          "position": 18,
+          "paid": "AnyDesk",
+          "value": 4,
+          "apps": [
+            "meshcentral",
+            "remmina",
+            "rustdesk",
+            "ultravnc"
+          ],
+          "compare_profile": "anydesk"
+        },
+        {
+          "position": 19,
+          "paid": "Autodesk Fusion",
+          "value": 4,
+          "apps": [
+            "free",
+            "mesh-lab",
+            "openscad",
+            "solvespace"
+          ],
+          "compare_profile": "autodesk-fusion"
+        },
+        {
+          "position": 20,
+          "paid": "ChatGPT",
+          "value": 4,
+          "apps": [
+            "anythingllm",
+            "jan",
+            "librechat",
+            "osaurus"
+          ],
+          "compare_profile": "chatgpt"
+        },
+        {
+          "position": 21,
+          "paid": "Loom",
+          "value": 4,
+          "apps": [
+            "kooha",
+            "obs",
+            "openscreen",
+            "recordly"
+          ],
+          "compare_profile": "loom"
+        },
+        {
+          "position": 22,
+          "paid": "Microsoft Excel",
+          "value": 4,
+          "apps": [
+            "gridcraft",
+            "libreoffice",
+            "onlyoffice",
+            "openrefine"
+          ],
+          "compare_profile": "microsoft-excel"
+        },
+        {
+          "position": 23,
+          "paid": "NotebookLM",
+          "value": 4,
+          "apps": [
+            "anythingllm",
+            "docsgpt",
+            "open-notebook",
+            "ragflow"
+          ],
+          "compare_profile": "notebooklm"
+        },
+        {
+          "position": 24,
+          "paid": "Okta",
+          "value": 4,
+          "apps": [
+            "authelia",
+            "casdoor",
+            "pocket-id",
+            "zitadel"
+          ],
+          "compare_profile": "okta"
+        },
+        {
+          "position": 25,
+          "paid": "Site24x7",
+          "value": 4,
+          "apps": [
+            "beszel",
+            "gatus",
+            "healthchecks",
+            "uptime"
+          ],
+          "compare_profile": "site24x7"
+        },
+        {
+          "position": 26,
+          "paid": "TeamViewer",
+          "value": 4,
+          "apps": [
+            "guacamole",
+            "meshcentral",
+            "remmina",
+            "rustdesk"
+          ],
+          "compare_profile": "teamviewer"
+        },
+        {
+          "position": 27,
+          "paid": "Trello",
+          "value": 4,
+          "apps": [
+            "kanboard",
+            "kaneo",
+            "vikunja",
+            "wekan"
+          ],
+          "compare_profile": "trello"
+        },
+        {
+          "position": 28,
+          "paid": "Adobe Illustrator",
+          "value": 3,
+          "apps": [
+            "inks",
+            "libreoffice",
+            "vectorcraft"
+          ],
+          "compare_profile": "illustrator"
+        },
+        {
+          "position": 29,
+          "paid": "AutoCAD",
+          "value": 3,
+          "apps": [
+            "cadcraft",
+            "free",
+            "librecad"
+          ],
+          "compare_profile": "autocad"
+        },
+        {
+          "position": 30,
+          "paid": "Bartender",
+          "value": 3,
+          "apps": [
+            "dozer",
+            "hidden-bar",
+            "ice"
+          ],
+          "compare_profile": "bartender"
+        },
+        {
+          "position": 31,
+          "paid": "BetterTouchTool",
+          "value": 3,
+          "apps": [
+            "karabiner-elements",
+            "linearmouse",
+            "vorssaint"
+          ],
+          "compare_profile": "bettertouchtool"
+        },
+        {
+          "position": 32,
+          "paid": "Datadog",
+          "value": 3,
+          "apps": [
+            "beszel",
+            "grafana",
+            "openobserve"
+          ],
+          "compare_profile": "datadog"
+        },
+        {
+          "position": 33,
+          "paid": "Evernote",
+          "value": 3,
+          "apps": [
+            "cherrytree",
+            "joplin",
+            "trilium"
+          ],
+          "compare_profile": "evernote"
+        },
+        {
+          "position": 34,
+          "paid": "Final Cut Pro",
+          "value": 3,
+          "apps": [
+            "filmcraft",
+            "kdenlive",
+            "shotcut"
+          ],
+          "compare_profile": "final-cut-pro"
+        },
+        {
+          "position": 35,
+          "paid": "HubSpot CRM",
+          "value": 3,
+          "apps": [
+            "espocrm",
+            "frappe-crm",
+            "krayin"
+          ],
+          "compare_profile": "hubspot-crm"
+        },
+        {
+          "position": 36,
+          "paid": "Little Snitch",
+          "value": 3,
+          "apps": [
+            "lulu",
+            "opensnitch",
+            "portmaster"
+          ],
+          "compare_profile": "little-snitch"
+        },
+        {
+          "position": 37,
+          "paid": "Magnet",
+          "value": 3,
+          "apps": [
+            "amethyst",
+            "loop-macos",
+            "rectangle"
+          ],
+          "compare_profile": "magnet"
+        },
+        {
+          "position": 38,
+          "paid": "Mailchimp",
+          "value": 3,
+          "apps": [
+            "keila",
+            "listmonk",
+            "sendportal"
+          ],
+          "compare_profile": "mailchimp"
+        },
+        {
+          "position": 39,
+          "paid": "Microsoft PowerPoint",
+          "value": 3,
+          "apps": [
+            "deckcraft",
+            "libreoffice",
+            "onlyoffice"
+          ],
+          "compare_profile": "microsoft-powerpoint"
+        },
+        {
+          "position": 40,
+          "paid": "Microsoft Word",
+          "value": 3,
+          "apps": [
+            "libreoffice",
+            "onlyoffice",
+            "wordcraft"
+          ],
+          "compare_profile": "microsoft-word"
+        },
+        {
+          "position": 41,
+          "paid": "Moom",
+          "value": 3,
+          "apps": [
+            "amethyst",
+            "loop-macos",
+            "rectangle"
+          ],
+          "compare_profile": "moom"
+        },
+        {
+          "position": 42,
+          "paid": "Obsidian",
+          "value": 3,
+          "apps": [
+            "logseq-db",
+            "qownnotes",
+            "siyuan"
+          ],
+          "compare_profile": "obsidian"
+        },
+        {
+          "position": 43,
+          "paid": "Parallels Desktop",
+          "value": 3,
+          "apps": [
+            "gnome-boxes",
+            "utm",
+            "virtualbuddy"
+          ],
+          "compare_profile": "parallels"
+        },
+        {
+          "position": 44,
+          "paid": "Paste",
+          "value": 3,
+          "apps": [
+            "clipy",
+            "copyq",
+            "maccy"
+          ],
+          "compare_profile": "paste"
+        },
+        {
+          "position": 45,
+          "paid": "Power BI",
+          "value": 3,
+          "apps": [
+            "apache-superset",
+            "grafana",
+            "libreoffice"
+          ],
+          "compare_profile": "power-bi"
+        },
+        {
+          "position": 46,
+          "paid": "Typeform",
+          "value": 3,
+          "apps": [
+            "formbricks",
+            "heyform",
+            "opnform"
+          ],
+          "compare_profile": "typeform"
+        },
+        {
+          "position": 47,
+          "paid": "Wispr Flow",
+          "value": 3,
+          "apps": [
+            "handy",
+            "openwhispr",
+            "epicenter-whispering"
+          ],
+          "compare_profile": "wispr-flow"
+        },
+        {
+          "position": 48,
+          "paid": "Zoom",
+          "value": 3,
+          "apps": [
+            "element",
+            "jami",
+            "jitsi-meet"
+          ],
+          "compare_profile": "zoom"
+        },
+        {
+          "position": 49,
+          "paid": "Ableton Live",
+          "value": 2,
+          "apps": [
+            "lmms",
+            "qtractor"
+          ],
+          "compare_profile": "ableton-live"
+        },
+        {
+          "position": 50,
+          "paid": "Adobe Analytics",
+          "value": 2,
+          "apps": [
+            "matomo",
+            "plausible-ce"
+          ],
+          "compare_profile": "adobe-analytics"
+        },
+        {
+          "position": 51,
+          "paid": "Adobe InDesign",
+          "value": 2,
+          "apps": [
+            "designcraft",
+            "scribus"
+          ],
+          "compare_profile": "adobe-indesign"
+        },
+        {
+          "position": 52,
+          "paid": "Adobe Media Encoder",
+          "value": 2,
+          "apps": [
+            "handbrake",
+            "shutter-encoder"
+          ],
+          "compare_profile": "adobe-media-encoder"
+        },
+        {
+          "position": 53,
+          "paid": "Altium Designer",
+          "value": 2,
+          "apps": [
+            "kicad",
+            "librepcb"
+          ],
+          "compare_profile": "altium-designer"
+        },
+        {
+          "position": 54,
+          "paid": "Apple Compressor",
+          "value": 2,
+          "apps": [
+            "handbrake",
+            "shutter-encoder"
+          ],
+          "compare_profile": "apple-compressor"
+        },
+        {
+          "position": 55,
+          "paid": "ArcGIS Pro",
+          "value": 2,
+          "apps": [
+            "grass-gis",
+            "qgis"
+          ],
+          "compare_profile": "arcgis-pro"
+        },
+        {
+          "position": 56,
+          "paid": "Aseprite",
+          "value": 2,
+          "apps": [
+            "libresprite",
+            "pixelorama"
+          ],
+          "compare_profile": "aseprite"
+        },
+        {
+          "position": 57,
+          "paid": "Autodesk Maya",
+          "value": 2,
+          "apps": [
+            "blender",
+            "dust3d"
+          ],
+          "compare_profile": "autodesk-maya"
+        },
+        {
+          "position": 58,
+          "paid": "Buffer",
+          "value": 2,
+          "apps": [
+            "mixpost-lite",
+            "postiz"
+          ],
+          "compare_profile": "buffer"
+        },
+        {
+          "position": 59,
+          "paid": "DataGrip",
+          "value": 2,
+          "apps": [
+            "db-browser-for-sqlite",
+            "dbeaver-ce"
+          ],
+          "compare_profile": "datagrip"
+        },
+        {
+          "position": 60,
+          "paid": "FL Studio",
+          "value": 2,
+          "apps": [
+            "hydrogen",
+            "lmms"
+          ],
+          "compare_profile": "fl-studio"
+        },
+        {
+          "position": 61,
+          "paid": "FreshBooks",
+          "value": 2,
+          "apps": [
+            "invoiceplane",
+            "invoiceshelf"
+          ],
+          "compare_profile": "freshbooks"
+        },
+        {
+          "position": 62,
+          "paid": "Granola",
+          "value": 2,
+          "apps": [
+            "meetily",
+            "vibe-transcribe"
+          ],
+          "compare_profile": "granola"
+        },
+        {
+          "position": 63,
+          "paid": "iStat Menus",
+          "value": 2,
+          "apps": [
+            "sloth",
+            "stats"
+          ],
+          "compare_profile": "istat-menus"
+        },
+        {
+          "position": 64,
+          "paid": "JetBrains IDEs",
+          "value": 2,
+          "apps": [
+            "codeedit",
+            "zed"
+          ],
+          "compare_profile": "jetbrains-ides"
+        },
+        {
+          "position": 65,
+          "paid": "Jira",
+          "value": 2,
+          "apps": [
+            "openproject",
+            "plane"
+          ],
+          "compare_profile": "jira"
+        },
+        {
+          "position": 66,
+          "paid": "Lucidchart",
+          "value": 2,
+          "apps": [
+            "drawio",
+            "excalidraw"
+          ],
+          "compare_profile": "lucidchart"
+        },
+        {
+          "position": 67,
+          "paid": "Microsoft Project",
+          "value": 2,
+          "apps": [
+            "ganttproject",
+            "openproject"
+          ],
+          "compare_profile": "microsoft-project"
+        },
+        {
+          "position": 68,
+          "paid": "Miro",
+          "value": 2,
+          "apps": [
+            "drawio",
+            "excalidraw"
+          ],
+          "compare_profile": "miro"
+        },
+        {
+          "position": 69,
+          "paid": "OpenVPN Connect",
+          "value": 2,
+          "apps": [
+            "softether-vpn-client",
+            "wireguard-windows"
+          ],
+          "compare_profile": "openvpn-connect"
+        },
+        {
+          "position": 70,
+          "paid": "Otter.ai",
+          "value": 2,
+          "apps": [
+            "meetily",
+            "vibe-transcribe"
+          ],
+          "compare_profile": "otter-ai"
+        },
+        {
+          "position": 71,
+          "paid": "Plex Pass",
+          "value": 2,
+          "apps": [
+            "jellyfin",
+            "vlc"
+          ],
+          "compare_profile": "plex-pass"
+        },
+        {
+          "position": 72,
+          "paid": "Portainer Business Edition",
+          "value": 2,
+          "apps": [
+            "headlamp",
+            "portainer-ce"
+          ],
+          "compare_profile": "portainer-business-edition"
+        },
+        {
+          "position": 73,
+          "paid": "Pro Tools",
+          "value": 2,
+          "apps": [
+            "ardour",
+            "soundcraft"
+          ],
+          "compare_profile": "pro-tools"
+        },
+        {
+          "position": 74,
+          "paid": "Simplify3D",
+          "value": 2,
+          "apps": [
+            "orca-slicer",
+            "prusaslicer"
+          ],
+          "compare_profile": "simplify3d"
+        },
+        {
+          "position": 75,
+          "paid": "Tableau",
+          "value": 2,
+          "apps": [
+            "apache-superset",
+            "grafana"
+          ],
+          "compare_profile": "tableau"
+        },
+        {
+          "position": 76,
+          "paid": "Tailscale",
+          "value": 2,
+          "apps": [
+            "easytier",
+            "netbird"
+          ],
+          "compare_profile": "tailscale"
+        },
+        {
+          "position": 77,
+          "paid": "TextSniper",
+          "value": 2,
+          "apps": [
+            "normcap",
+            "text-grab"
+          ],
+          "compare_profile": "textsniper"
+        },
+        {
+          "position": 78,
+          "paid": "Witch",
+          "value": 2,
+          "apps": [
+            "alttab",
+            "dockdoor"
+          ],
+          "compare_profile": "witch"
+        },
+        {
+          "position": 79,
+          "paid": "ABBYY FineReader PDF",
+          "value": 1,
+          "apps": [
+            "normcap"
+          ],
+          "compare_profile": "abbyy-finereader-pdf"
+        },
+        {
+          "position": 80,
+          "paid": "Adobe Acrobat Reader",
+          "value": 1,
+          "apps": [
+            "sumatrapdf"
+          ],
+          "compare_profile": "adobe-acrobat-reader"
+        },
+        {
+          "position": 81,
+          "paid": "AirDroid Personal",
+          "value": 1,
+          "apps": [
+            "localsend"
+          ],
+          "compare_profile": "airdroid-personal"
+        },
+        {
+          "position": 82,
+          "paid": "Archicad",
+          "value": 1,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "archicad"
+        },
+        {
+          "position": 83,
+          "paid": "Audirvāna Origin",
+          "value": 1,
+          "apps": [
+            "navidrome"
+          ],
+          "compare_profile": "audirvana-origin"
+        },
+        {
+          "position": 84,
+          "paid": "Autodesk ReCap Pro",
+          "value": 1,
+          "apps": [
+            "mesh-lab"
+          ],
+          "compare_profile": "autodesk-recap-pro"
+        },
+        {
+          "position": 85,
+          "paid": "Backblaze Computer Backup",
+          "value": 1,
+          "apps": [
+            "kopia"
+          ],
+          "compare_profile": "backblaze-computer-backup"
+        },
+        {
+          "position": 86,
+          "paid": "Bluebeam Revu",
+          "value": 1,
+          "apps": [
+            "okular"
+          ],
+          "compare_profile": "bluebeam-revu"
+        },
+        {
+          "position": 87,
+          "paid": "BookFusion Advanced",
+          "value": 1,
+          "apps": [
+            "calibre"
+          ],
+          "compare_profile": "bookfusion-advanced"
+        },
+        {
+          "position": 88,
+          "paid": "Camtasia",
+          "value": 1,
+          "apps": [
+            "subtitle-edit"
+          ],
+          "compare_profile": "camtasia"
+        },
+        {
+          "position": 89,
+          "paid": "Chief Architect",
+          "value": 1,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "chief-architect"
+        },
+        {
+          "position": 90,
+          "paid": "Cloudflare Application Services",
+          "value": 1,
+          "apps": [
+            "nginx-proxy-manager"
+          ],
+          "compare_profile": "cloudflare-application-services"
+        },
+        {
+          "position": 91,
+          "paid": "Cronitor",
+          "value": 1,
+          "apps": [
+            "healthchecks"
+          ],
+          "compare_profile": "cronitor"
+        },
+        {
+          "position": 92,
+          "paid": "DaisyDisk",
+          "value": 1,
+          "apps": [
+            "filelight"
+          ],
+          "compare_profile": "daisydisk"
+        },
+        {
+          "position": 93,
+          "paid": "Descript",
+          "value": 1,
+          "apps": [
+            "kdenlive"
+          ],
+          "compare_profile": "descript"
+        },
+        {
+          "position": 94,
+          "paid": "Dropbox Business",
+          "value": 1,
+          "apps": [
+            "nextcloud-files"
+          ],
+          "compare_profile": "dropbox-business"
+        },
+        {
+          "position": 95,
+          "paid": "EndNote",
+          "value": 1,
+          "apps": [
+            "zotero"
+          ],
+          "compare_profile": "endnote"
+        },
+        {
+          "position": 96,
+          "paid": "Enscape",
+          "value": 1,
+          "apps": [
+            "blender"
+          ],
+          "compare_profile": "enscape"
+        },
+        {
+          "position": 97,
+          "paid": "EZTitles",
+          "value": 1,
+          "apps": [
+            "subtitle-edit"
+          ],
+          "compare_profile": "eztitles"
+        },
+        {
+          "position": 98,
+          "paid": "Hootsuite",
+          "value": 1,
+          "apps": [
+            "postiz"
+          ],
+          "compare_profile": "hootsuite"
+        },
+        {
+          "position": 99,
+          "paid": "HubSpot Marketing Hub",
+          "value": 1,
+          "apps": [
+            "mautic"
+          ],
+          "compare_profile": "hubspot-marketing-hub"
+        },
+        {
+          "position": 100,
+          "paid": "KeyShot",
+          "value": 1,
+          "apps": [
+            "blender"
+          ],
+          "compare_profile": "keyshot"
+        },
+        {
+          "position": 101,
+          "paid": "Logic Pro",
+          "value": 1,
+          "apps": [
+            "ardour"
+          ],
+          "compare_profile": "logic-pro"
+        },
+        {
+          "position": 102,
+          "paid": "Lumion",
+          "value": 1,
+          "apps": [
+            "blender"
+          ],
+          "compare_profile": "lumion"
+        },
+        {
+          "position": 103,
+          "paid": "Lunar Pro",
+          "value": 1,
+          "apps": [
+            "monitorcontrol"
+          ],
+          "compare_profile": "lunar-pro"
+        },
+        {
+          "position": 104,
+          "paid": "Microsoft OneDrive for Business",
+          "value": 1,
+          "apps": [
+            "nextcloud-files"
+          ],
+          "compare_profile": "microsoft-onedrive-for-business"
+        },
+        {
+          "position": 105,
+          "paid": "Postman",
+          "value": 1,
+          "apps": [
+            "bruno"
+          ],
+          "compare_profile": "postman"
+        },
+        {
+          "position": 106,
+          "paid": "Procreate",
+          "value": 1,
+          "apps": [
+            "krita"
+          ],
+          "compare_profile": "procreate"
+        },
+        {
+          "position": 107,
+          "paid": "Quizlet Plus",
+          "value": 1,
+          "apps": [
+            "anki"
+          ],
+          "compare_profile": "quizlet-plus"
+        },
+        {
+          "position": 108,
+          "paid": "Resilio Sync Home",
+          "value": 1,
+          "apps": [
+            "syncthing"
+          ],
+          "compare_profile": "resilio-sync-home"
+        },
+        {
+          "position": 109,
+          "paid": "Revit",
+          "value": 1,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "revit"
+        },
+        {
+          "position": 110,
+          "paid": "Riverside",
+          "value": 1,
+          "apps": [
+            "obs"
+          ],
+          "compare_profile": "riverside"
+        },
+        {
+          "position": 111,
+          "paid": "Serum",
+          "value": 1,
+          "apps": [
+            "surge-xt"
+          ],
+          "compare_profile": "serum"
+        },
+        {
+          "position": 112,
+          "paid": "Sip",
+          "value": 1,
+          "apps": [
+            "pika-color"
+          ],
+          "compare_profile": "sip"
+        },
+        {
+          "position": 113,
+          "paid": "Snagit",
+          "value": 1,
+          "apps": [
+            "sharex"
+          ],
+          "compare_profile": "snagit"
+        },
+        {
+          "position": 114,
+          "paid": "SoftPlan",
+          "value": 1,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "softplan"
+        },
+        {
+          "position": 115,
+          "paid": "Sublime Text",
+          "value": 1,
+          "apps": [
+            "kate"
+          ],
+          "compare_profile": "sublime-text"
+        },
+        {
+          "position": 116,
+          "paid": "Unity",
+          "value": 1,
+          "apps": [
+            "godot-engine"
+          ],
+          "compare_profile": "unity"
+        },
+        {
+          "position": 117,
+          "paid": "Unreal Engine",
+          "value": 1,
+          "apps": [
+            "godot-engine"
+          ],
+          "compare_profile": "unreal-engine"
+        },
+        {
+          "position": 118,
+          "paid": "Warp",
+          "value": 1,
+          "apps": [
+            "iterm2"
+          ],
+          "compare_profile": "warp"
+        }
+      ]
+    },
+    {
+      "id": "design-it",
+      "kind": "published",
+      "unit": "percent",
+      "name": {
+        "it": "Design · Italia",
+        "en": "Design · Italy"
+      },
+      "metric": {
+        "it": "Uso dichiarato",
+        "en": "Reported use"
+      },
+      "scope": {
+        "it": "529 partecipanti al sondaggio aperto 2026. Estratto per le app del kit.",
+        "en": "529 participants in the 2026 open survey. Extract for apps in the kit."
+      },
+      "publisher": "POLI.design · Experience Design Academy",
+      "source": "https://xdapolidesign.com/wp-content/uploads/2026/09/Stato-UX-Italia-2026-Experience-Design-Academy.pdf#page=39",
+      "rows": [
+        {
+          "position": 1,
+          "paid": "Figma",
+          "value": 91,
+          "apps": [
+            "figcraft",
+            "doop",
+            "openpencil",
+            "penpot"
+          ],
+          "compare_profile": "figma"
+        },
+        {
+          "position": 2,
+          "paid": "Adobe Illustrator",
+          "value": 29,
+          "apps": [
+            "inks",
+            "vectorcraft"
+          ],
+          "compare_profile": "illustrator"
+        },
+        {
+          "position": 3,
+          "paid": "Adobe Photoshop",
+          "value": 25,
+          "apps": [
+            "gimp",
+            "photocraft",
+            "krita"
+          ],
+          "compare_profile": "photoshop"
+        },
+        {
+          "position": 4,
+          "paid": "Adobe InDesign",
+          "value": 6,
+          "apps": [
+            "scribus",
+            "designcraft"
+          ],
+          "compare_profile": "adobe-indesign"
+        }
+      ]
+    },
+    {
+      "id": "architecture-aibd",
+      "kind": "published",
+      "unit": "percent",
+      "name": {
+        "it": "Architettura · AIBD",
+        "en": "Architecture · AIBD"
+      },
+      "metric": {
+        "it": "Software principale",
+        "en": "Primary software"
+      },
+      "scope": {
+        "it": "165 risposte da progettisti di edilizia residenziale, 2026. Estratto per le app del kit.",
+        "en": "165 responses from residential building designers, 2026. Extract for apps in the kit."
+      },
+      "publisher": "American Institute of Building Design",
+      "source": "https://american-institute-of-building-design-aibd.kit.com/posts/2026-architectural-software-survey-results-are-in",
+      "rows": [
+        {
+          "position": 1,
+          "paid": "Chief Architect",
+          "value": 33.9,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "chief-architect"
+        },
+        {
+          "position": 2,
+          "paid": "SoftPlan",
+          "value": 19.4,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "softplan"
+        },
+        {
+          "position": 3,
+          "paid": "Revit",
+          "value": 12.1,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "revit"
+        },
+        {
+          "position": 4,
+          "paid": "AutoCAD",
+          "value": 10.9,
+          "apps": [
+            "librecad",
+            "free"
+          ],
+          "compare_profile": "autocad"
+        },
+        {
+          "position": 5,
+          "paid": "Archicad",
+          "value": 6.1,
+          "apps": [
+            "free"
+          ],
+          "compare_profile": "archicad"
+        }
+      ]
+    },
+    {
+      "id": "companies-moss",
+      "kind": "published",
+      "unit": "percent",
+      "name": {
+        "it": "Aziende · spesa rilevata",
+        "en": "Companies · recorded spending"
+      },
+      "metric": {
+        "it": "Aziende con acquisti",
+        "en": "Companies with purchases"
+      },
+      "scope": {
+        "it": "Aziende europee della categoria Design nel campione Moss. Dati di pagamento fino a maggio 2026. Estratto di due fornitori.",
+        "en": "European companies in the Design category in the Moss sample. Payment data through May 2026. Two vendors shown."
+      },
+      "publisher": "Moss",
+      "source": "https://www.getmoss.com/vendor-market-spend/design-tools",
+      "rows": [
+        {
+          "position": 1,
+          "paid": "Adobe · suite",
+          "value": 68.4,
+          "apps": [
+            "gimp",
+            "photocraft",
+            "inks",
+            "vectorcraft",
+            "scribus",
+            "designcraft"
+          ],
+          "compare_profile": null
+        },
+        {
+          "position": 2,
+          "paid": "Figma",
+          "value": 35.7,
+          "apps": [
+            "figcraft",
+            "doop",
+            "openpencil",
+            "penpot"
+          ],
+          "compare_profile": "figma"
+        }
+      ]
+    }
+  ]
+}

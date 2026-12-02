@@ -1,0 +1,4 @@
+total 392344
+drwxr-xr-x  2 qa qa      4096 Nov 29 19:27 .
+drwxr-x--- 10 qa qa      4096 Nov 29 19:26 ..
+-rwxr-xr-x  1 qa qa 401749554 Nov 29 19:27 DeepChat-1.1.4-linux-x86_64.AppImage

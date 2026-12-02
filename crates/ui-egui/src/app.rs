@@ -3,8 +3,8 @@
 use std::time::Duration;
 
 use artcraft_launcher_core::protocol::{
-    Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, McpAgents, PAUSED, Source,
-    is_paused,
+    Backend, BackendOptions, CANCELLED, Capabilities, Command, Event, INSTALL_CANCELLED, JobPhase, LatestRelease, McpAgents, PAUSED,
+    PERMISSION_DECLINED, Source, is_paused,
 };
 use artcraft_launcher_core::release::Release;
 use artcraft_launcher_core::status::AppStatus;
@@ -83,6 +83,18 @@ pub trait Host {
     }
     fn automation_request(&mut self) -> Option<artcraft_launcher_core::automation::Request> {
         None
+    }
+    fn automation_ai_request(&mut self) -> Option<artcraft_launcher_core::ai_install::AiRequest> {
+        None
+    }
+    fn automation_ai_inventory(&mut self) -> Vec<artcraft_launcher_core::ai_install::AiInventoryEntry> {
+        Vec::new()
+    }
+    fn automation_ai_validate(&self, request: &artcraft_launcher_core::ai_install::AiRequest) -> Result<(), String> {
+        request.validate()
+    }
+    fn automation_ai_execute(&mut self, _request: &artcraft_launcher_core::ai_install::AiRequest) -> Result<String, String> {
+        Err("AI automation is available in the desktop launcher".into())
     }
     fn automation_publish(&mut self, _snapshot: &artcraft_launcher_core::automation::Snapshot) {}
 }
@@ -232,6 +244,7 @@ pub struct LauncherUi {
     pub(crate) automation_connection: Option<Result<bool, String>>,
     pub(crate) automation_config: Option<Result<String, String>>,
     pub(crate) automation_pending: Option<artcraft_launcher_core::automation::Request>,
+    pub(crate) automation_ai_pending: Option<artcraft_launcher_core::ai_install::AiRequest>,
     pub(crate) automation_expected: std::collections::HashMap<String, bool>,
     pub(crate) automation_links: std::collections::HashMap<String, Vec<String>>,
     pub(crate) automation_results: std::collections::BTreeMap<String, String>,
@@ -374,6 +387,7 @@ impl LauncherUi {
             automation_connection: None,
             automation_config: None,
             automation_pending: None,
+            automation_ai_pending: None,
             automation_expected: std::collections::HashMap::new(),
             automation_links: std::collections::HashMap::new(),
             automation_results: std::collections::BTreeMap::new(),
@@ -872,6 +886,8 @@ impl LauncherUi {
                 self.toast(tl!("Install cancelled. The download is kept for the next try."), false);
             }
             Err(e) if e == INSTALL_CANCELLED => self.toast(tl!("Install cancelled"), false),
+            // Windows didn't get permission: said plainly, so nobody thinks the change went in (#66).
+            Err(e) if e == PERMISSION_DECLINED => self.toast(tl!("Cancelled: Windows didn't get permission. Nothing was changed."), true),
             // The Replace dialog, or the question about going back, says it all.
             Err(_) if matches!(&self.dialog, Some(Dialog::Replace { app: a, .. } | Dialog::GoBackFallback { app: a, .. }) if *a == app) => {}
             Err(e) => self.toast(e, true),
@@ -1195,6 +1211,16 @@ impl LauncherUi {
         self.search = needle.to_string();
     }
 
+    /// Test hook: adds a card for an app the catalog does not list (the tests' example app, #172),
+    /// at `index` in the list (past the end puts it last). Does nothing if the card is already there.
+    /// The launcher itself never calls it.
+    #[doc(hidden)]
+    pub fn add_entry_for_test(&mut self, app: &'static artcraft_launcher_core::CraftApp, index: usize) {
+        if !self.entries.iter().any(|entry| entry.app.id == app.id) {
+            self.entries.insert(index.min(self.entries.len()), AppEntry::new(app));
+        }
+    }
+
     /// The ids to show, filtered and sorted. Pinned apps stay first in the user's pin order;
     /// the active sort (and the grid's installed / not-installed split) applies only to the rest.
     pub(crate) fn visible_ids(&self) -> Vec<&'static str> {
@@ -1282,21 +1308,61 @@ impl LauncherUi {
         let mut api = false;
         let mut github = false;
         let mut tdf = false;
+        let mut zotero = false;
+        let mut blender = false;
+        let mut gimp = false;
+        let mut krita = false;
+        let mut videolan = false;
+        let mut inkscape = false;
+        let mut kdenlive = false;
+        let mut iterm2 = false;
+        let mut itsycal = false;
+        let mut signal = false;
+        let mut mozilla = false;
+        let mut element = false;
         for e in &self.entries {
             if matches!(e.latest, Some(LatestRelease::Found(_) | LatestRelease::None)) {
                 match e.origin {
                     Some(Origin::ArtCraftApi) => api = true,
                     Some(Origin::GitHub) => github = true,
                     Some(Origin::TheDocumentFoundation) => tdf = true,
+                    Some(Origin::Zotero) => zotero = true,
+                    Some(Origin::Blender) => blender = true,
+                    Some(Origin::Gimp) => gimp = true,
+                    Some(Origin::Krita) => krita = true,
+                    Some(Origin::VideoLan) => videolan = true,
+                    Some(Origin::Inkscape) => inkscape = true,
+                    Some(Origin::Kdenlive) => kdenlive = true,
+                    Some(Origin::ITerm2) => iterm2 = true,
+                    Some(Origin::Itsycal) => itsycal = true,
+                    Some(Origin::Signal) => signal = true,
+                    Some(Origin::Mozilla) => mozilla = true,
+                    Some(Origin::Element) => element = true,
                     None => {}
                 }
             }
         }
-        [(api, Origin::ArtCraftApi), (github, Origin::GitHub), (tdf, Origin::TheDocumentFoundation)]
-            .into_iter()
-            .filter(|&(present, _)| present)
-            .map(|(_, origin)| origin.label().to_string())
-            .reduce(|first, next| crate::i18n::fmt(tl!("{a} and {b}"), &[("a", &first), ("b", &next)]))
+        [
+            (api, Origin::ArtCraftApi),
+            (github, Origin::GitHub),
+            (tdf, Origin::TheDocumentFoundation),
+            (zotero, Origin::Zotero),
+            (blender, Origin::Blender),
+            (gimp, Origin::Gimp),
+            (krita, Origin::Krita),
+            (videolan, Origin::VideoLan),
+            (inkscape, Origin::Inkscape),
+            (kdenlive, Origin::Kdenlive),
+            (iterm2, Origin::ITerm2),
+            (itsycal, Origin::Itsycal),
+            (signal, Origin::Signal),
+            (mozilla, Origin::Mozilla),
+            (element, Origin::Element),
+        ]
+        .into_iter()
+        .filter(|&(present, _)| present)
+        .map(|(_, origin)| origin.label().to_string())
+        .reduce(|first, next| crate::i18n::fmt(tl!("{a} and {b}"), &[("a", &first), ("b", &next)]))
     }
 
     pub(crate) fn count(&self, filter: Filter) -> usize {
@@ -1809,7 +1875,7 @@ mod tests {
             screenshot(&mut h, "shifter");
             h.get_by_label(if language == "it" { "Fonti · PhotoCraft" } else { "Sources · PhotoCraft" }).click_accesskit();
             h.run_steps(3);
-            assert!(h.query_all_by_label(if language == "it" { "Assente" } else { "Absent" }).next().is_some());
+            assert!(h.query_all_by_label(if language == "it" { "Parziale" } else { "Partial" }).next().is_some());
             screenshot(&mut h, "shifter-sources");
             h.key_press(egui::Key::Escape);
             h.run_steps(3);
@@ -1826,20 +1892,45 @@ mod tests {
             } else {
                 "Manual comparison. Reuse documented features or add your own."
             });
-            h.get_by_role_and_label(egui::accesskit::Role::TextInput, if language == "it" { "Aggiungi una funzione" } else { "Add a feature" })
-                .click();
-            h.get_by_role_and_label(egui::accesskit::Role::TextInput, if language == "it" { "Aggiungi una funzione" } else { "Add a feature" })
-                .type_text("Fixture feature");
+            let (add_feature, add, empty, reuse, search) = if language == "it" {
+                (
+                    "Aggiungi una funzione",
+                    "Aggiungi",
+                    "Nessuna alternativa con supporto completo documentato per almeno una delle funzioni selezionate.",
+                    "Riusa una funzione documentata",
+                    "Cerca app, categoria o alternativa",
+                )
+            } else {
+                (
+                    "Add a feature",
+                    "Add",
+                    "No alternatives have documented full support for any selected feature.",
+                    "Reuse a documented feature",
+                    "Search apps",
+                )
+            };
+            h.get_by_role_and_label(egui::accesskit::Role::TextInput, add_feature).click();
+            h.get_by_role_and_label(egui::accesskit::Role::TextInput, add_feature).type_text("Fixture feature");
             h.run_steps(3);
-            h.get_by_label(if language == "it" { "Aggiungi" } else { "Add" }).click_accesskit();
+            h.get_by_label(add).click_accesskit();
             h.run_steps(3);
-            let search = if language == "it" { "Cerca app, categoria o alternativa" } else { "Search apps" };
+            h.get_by_label(empty);
+            let details = if language == "it" { "Vedi scheda · PhotoCraft" } else { "App details · PhotoCraft" };
+            assert!(h.query_by_label(details).is_none(), "no comparison row without positive coverage");
+
+            h.get_by_label(reuse).click_accesskit();
+            h.run_steps(3);
+            let (_, layers) = artcraft_launcher_core::shifter::data().unwrap().feature("photoshop:layers").unwrap();
+            h.get_by_label(&format!("Adobe Photoshop · {}", layers.name.in_language(language))).click_accesskit();
+            h.run_steps(3);
             h.get_by_role_and_label(egui::accesskit::Role::TextInput, search).click();
             h.get_by_role_and_label(egui::accesskit::Role::TextInput, search).type_text("PhotoCraft");
             h.run_steps(3);
+            // `custom:` has no proof for any app: it is "to verify" and stays out of the denominator (1 of 1, not 1 of 2).
+            h.get_by_label(if language == "it" { "100% · 1/1 · Da verificare: 1" } else { "100% · 1/1 · To verify: 1" });
             assert!(h.query_all_by_label("—").next().is_some());
             assert!(h.query_by_label(if language == "it" { "Non verificato" } else { "Unverified" }).is_none());
-            h.get_by_label(if language == "it" { "Vedi scheda · PhotoCraft" } else { "App details · PhotoCraft" }).click_accesskit();
+            h.get_by_label(details).click_accesskit();
             h.run_steps(3);
             assert!(h.state().as_ref().unwrap().curated.detail.as_deref() == Some("photocraft"));
         }
@@ -1973,9 +2064,43 @@ mod tests {
     fn assert_catalog_control_badges(h: &Harness<'_, Option<LauncherUi>>, language: &str) {
         use egui_kittest::kittest::Queryable;
         assert!(h.query_all_by_label(if language == "it" { "Controllo CLI" } else { "CLI control" }).next().is_some());
-        assert!(h.query_all_by_label(if language == "it" { "Controllo non verificato" } else { "Control unverified" }).next().is_some());
+        // Every app is checked now: "not verified" is gone, and "nothing found" is the answer for the ones with no control.
+        assert!(h.query_all_by_label(if language == "it" { "Controllo non verificato" } else { "Control unverified" }).next().is_none());
+        assert!(h.query_all_by_label(if language == "it" { "Nessuna API, CLI o MCP trovata" } else { "No API, CLI or MCP found" }).next().is_some());
         let platform_rects: Vec<_> = ["macOS", "Windows", "Linux"].iter().map(|label| h.query_all_by_label(label).next().unwrap().rect()).collect();
         assert!(platform_rects.windows(2).all(|pair| pair[0].right() <= pair[1].left()), "platforms read macOS, Windows, Linux from left to right");
+    }
+
+    /// On a narrow card (two columns in a window of about 920 points) a community MCP label beside a long licence
+    /// left no room for the platform icons: they were drawn over the label and past the window edge. A short label
+    /// that fits stays on the row, centred like the licence beside it (it used to sit about 5 points higher).
+    #[test]
+    fn a_narrow_card_keeps_its_label_and_platform_icons_apart_and_inside() {
+        use egui_kittest::kittest::Queryable;
+        let searched = |language: &str, width: f32, query: &str| {
+            let mut h = picker_harness(language, width);
+            h.run_steps(3);
+            let search = if language == "it" { "Cerca app, categoria o alternativa" } else { "Search apps" };
+            h.get_by_label(search).focus();
+            h.run_steps(2);
+            h.get_by_label(search).type_text(query);
+            h.run_steps(4);
+            h
+        };
+        for language in ["en", "it"] {
+            for width in [920.0, 960.0, 1000.0] {
+                let h = searched(language, width, "UltiMaker Cura");
+                let label = h.get_by_label_contains(if language == "it" { "MCP della community" } else { "Community MCP" }).rect();
+                for platform in ["macOS", "Windows", "Linux"] {
+                    let icon = h.get_by_label(platform).rect();
+                    assert!(!icon.intersects(label), "{language} {width}: {platform} {icon:?} over the label {label:?}");
+                    assert!(icon.right() <= width, "{language} {width}: {platform} {icon:?} past the window");
+                }
+                let h = searched(language, width, "PhotoCraft");
+                let (short, licence) = (h.get_by_label("MCP").rect(), h.get_by_label("MIT / Apache-2.0").rect());
+                assert!((short.center().y - licence.center().y).abs() < 1.0, "{language} {width}: MCP {short:?} off the licence row {licence:?}");
+            }
+        }
     }
 
     #[test]
@@ -2132,6 +2257,97 @@ mod tests {
         ui.automation_links.insert("photocraft".into(), vec!["dialog-cancel".into()]);
         ui.automation_dialog_closed(&Dialog::Install { app: "photocraft".into(), folder: String::new() });
         assert_eq!(ui.automation_results["dialog-cancel:photocraft"], "cancelled before native operation");
+    }
+
+    #[test]
+    fn ai_agent_request_requires_approval_and_publishes_ai_inventory() {
+        use artcraft_launcher_core::ai_install::{AiInventoryEntry, AiRequest, AiTool, AiToolState, InstallScope};
+        use artcraft_launcher_core::automation::{Operation, Snapshot};
+        use egui_kittest::kittest::Queryable;
+
+        struct AiHost {
+            queued: Rc<RefCell<Option<AiRequest>>>,
+            executed: Rc<RefCell<Vec<String>>>,
+            published: Rc<RefCell<Option<Snapshot>>>,
+        }
+        impl Host for AiHost {
+            fn automation_ai_request(&mut self) -> Option<AiRequest> {
+                self.queued.borrow_mut().take()
+            }
+            fn automation_ai_inventory(&mut self) -> Vec<AiInventoryEntry> {
+                vec![AiInventoryEntry {
+                    id: "ai-modelcontextprotocol--servers".into(),
+                    kind: "mcp".into(),
+                    installable: true,
+                    tools: vec![AiToolState {
+                        tool: AiTool::ClaudeCode,
+                        scope: InstallScope::Global,
+                        project: None,
+                        state: if self.executed.borrow().is_empty() { "not_installed" } else { "installed" }.into(),
+                        file: ".claude.json".into(),
+                    }],
+                    recorded: Vec::new(),
+                }]
+            }
+            fn automation_ai_execute(&mut self, request: &AiRequest) -> Result<String, String> {
+                self.executed.borrow_mut().push(request.id.clone());
+                Ok(format!("completed: installed {}", request.entry))
+            }
+            fn automation_publish(&mut self, snapshot: &Snapshot) {
+                *self.published.borrow_mut() = Some(snapshot.clone());
+            }
+        }
+
+        let queued = Rc::new(RefCell::new(None));
+        let executed = Rc::new(RefCell::new(Vec::new()));
+        let published = Rc::new(RefCell::new(None));
+        let mut host = AiHost { queued: queued.clone(), executed: executed.clone(), published: published.clone() };
+        let mut h = Harness::builder().with_size(egui::vec2(1280.0, 860.0)).build_ui_state(
+            move |ui, state: &mut Option<LauncherUi>| {
+                let app = state.get_or_insert_with(|| {
+                    let mut launcher = LauncherUi::new(
+                        ui.ctx(),
+                        Box::new(Recorder { sent: Rc::new(RefCell::new(Vec::new())) }),
+                        Settings { language: "en".into(), ..Settings::default() },
+                    );
+                    launcher.caps.manage_apps = true;
+                    launcher
+                });
+                app.logic(ui.ctx(), &mut host);
+                app.ui(ui, &mut host);
+            },
+            None,
+        );
+        h.run_steps(4);
+        assert!(!published.borrow().as_ref().unwrap().ai.is_empty(), "egui snapshot must publish live AI inventory");
+
+        // 1. Queued AI request enters pending without executing; Reject does not execute.
+        let req1 = AiRequest {
+            id: "egui-ai-1".into(),
+            operation: Operation::Install,
+            entry: "ai-modelcontextprotocol--servers".into(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode],
+            project: None,
+        };
+        *queued.borrow_mut() = Some(req1.clone());
+        h.run_steps(4);
+        assert!(executed.borrow().is_empty(), "queued AI request must wait for explicit approval");
+        assert_eq!(h.state().as_ref().unwrap().automation_results["egui-ai-1"], "awaiting approval");
+        h.get_by_label("Reject").click_accesskit();
+        h.run_steps(3);
+        assert!(executed.borrow().is_empty(), "rejected AI request must not execute");
+        assert_eq!(h.state().as_ref().unwrap().automation_results["egui-ai-1"], "rejected");
+
+        // 2. Approved AI request executes via Host and updates published snapshot AI state.
+        *queued.borrow_mut() = Some(AiRequest { id: "egui-ai-2".into(), ..req1 });
+        h.run_steps(4);
+        h.get_by_label("Approve").click_accesskit();
+        h.run_steps(3);
+        assert_eq!(*executed.borrow(), vec!["egui-ai-2".to_string()]);
+        assert!(h.state().as_ref().unwrap().automation_results["egui-ai-2"].starts_with("completed:"));
+        let snap = published.borrow().clone().unwrap();
+        assert_eq!(snap.ai[0].tools[0].state, "installed");
     }
 
     /// Opens Settings and its language combo through visible labels, leaving the picker open for a

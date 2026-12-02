@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.7.10
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\mimi-v1.7.10.json
+OFFICIAL https://github.com/yuxino/Mimi/releases/download/v1.7.10/mimi_1.7.10_x64_en-US.msi bytes=5455872 sha256=f8855fe157c09d13f7bd4a60c28e89c542948ae13471c86489358d2639f3fb71
+PINNED v1.7.10 from GitHub
+AFTER version=1.7.10 source=Msi location=C:\Program Files\mimi\mimi.exe package={19D2668A-A409-4898-A1DE-C9A8B9A9902B}
+VERIFIED mimi_1.7.10_x64_en-US.msi v1.7.10 bytes=5455872 sha256=f8855fe157c09d13f7bd4a60c28e89c542948ae13471c86489358d2639f3fb71
+PASS install 12.0s: Mimi installed: 1.7.10
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\mimi.txt
+### launch
+BEFORE version=1.7.10 source=Msi location=C:\Program Files\mimi\mimi.exe package={19D2668A-A409-4898-A1DE-C9A8B9A9902B}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name    Id MainWindowTitle FileVersion Path                          
+----    -- --------------- ----------- ----                          
+mimi 15328 Mimi            1.7.10      C:\Program Files\mimi\mimi.exe
+
+
+
+### window
+WINDOW 259 0 1021 752 Mimi
+### close
+
+Name    Id MainWindowTitle FileVersion Path                          
+----    -- --------------- ----------- ----                          
+mimi 15328 Mimi            1.7.10      C:\Program Files\mimi\mimi.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v1.7.11
+BEFORE version=1.7.10 source=Msi location=C:\Program Files\mimi\mimi.exe package={19D2668A-A409-4898-A1DE-C9A8B9A9902B}
+RELEASE_JSON C:\sq\wax\releases\mimi-v1.7.11.json
+OFFICIAL https://github.com/yuxino/Mimi/releases/download/v1.7.11/mimi_1.7.11_x64_en-US.msi bytes=5459968 sha256=d34db871054ae93420ae252583170118d20ee81503fc83688450fb2b0310415a
+AFTER version=1.7.11 source=Msi location=C:\Program Files\mimi\mimi.exe package={BA759404-BCF1-40FE-B5CD-45EDC480AED1}
+VERIFIED mimi_1.7.11_x64_en-US.msi v1.7.11 bytes=5459968 sha256=d34db871054ae93420ae252583170118d20ee81503fc83688450fb2b0310415a
+PASS update 2.9s: Mimi updated to 1.7.11
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\mimi\mimi.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=1.7.11 source=Msi location=C:\Program Files\mimi\mimi.exe package={BA759404-BCF1-40FE-B5CD-45EDC480AED1}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name   Id MainWindowTitle FileVersion Path                          
+----   -- --------------- ----------- ----                          
+mimi 4344 Mimi            1.7.11      C:\Program Files\mimi\mimi.exe
+
+
+
+### window
+WINDOW 259 0 1021 752 Mimi
+### close
+
+Name   Id MainWindowTitle FileVersion Path                          
+----   -- --------------- ----------- ----                          
+mimi 4344 Mimi            1.7.11      C:\Program Files\mimi\mimi.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=1.7.11 source=Msi location=C:\Program Files\mimi\mimi.exe package={BA759404-BCF1-40FE-B5CD-45EDC480AED1}
+AFTER none
+PASS uninstall 1.8s: Mimi was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\mimi.txt
+EXE_PRESENT C:\Program Files\mimi\mimi.exe = False
+FOLDER_LEFT C:\Program Files\mimi = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

@@ -1,8 +1,11 @@
-// Prompticraft (#214). The install button is disabled in the page and has no handler:
-// ExplainCraft has no signed release with SHA256SUMS.txt (#215), so nothing is downloaded.
+// Prompticraft (#214). Off buttons use aria-disabled="true" (no disabled) so keyboard Tab reaches
+// them and reads their aria-describedby reason; ExplainCraft has no signed release with SHA256SUMS.txt (#215).
 (() => {
   const panel = document.querySelector('[data-prompticraft-panel]');
   if (!panel) return;
+  panel.addEventListener('click', event => {
+    if (event.target.closest('[aria-disabled="true"]')) event.preventDefault();
+  });
   const tabs = [...panel.querySelectorAll('[data-pc-tab]')];
   const views = {
     apps: panel.querySelector('[data-pc-view="apps"]'),

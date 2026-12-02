@@ -91,8 +91,9 @@ class Prompticraft(unittest.TestCase):
                 bottoni = re.findall(rf'<button\b[^>]*class="pc-off"[^>]*>{social}<em class="soon-tag">', pc)
                 self.assertEqual(len(bottoni), 2, f"{lingua}: {social} sta nella colonna e nella scheda Community")
                 for b in bottoni:
-                    self.assertIn("disabled", b)
+                    self.assertNotIn(" disabled", b)
                     self.assertIn('aria-disabled="true"', b)
+                    self.assertIn("aria-describedby=", b)
                     self.assertNotIn("href=", b)
 
     def test_installa_e_aggiornamenti_restano_spenti_e_senza_finto_download(self):
@@ -104,20 +105,42 @@ class Prompticraft(unittest.TestCase):
             pagina, pc = pannello(lingua)
             self.assertRegex(
                 pc,
-                r'<button type="button" class="btn solid" disabled aria-describedby="pc-install-note">',
+                r'<button type="button" class="btn solid" aria-disabled="true" aria-describedby="pc-install-note">',
                 lingua,
             )
             self.assertRegex(
                 pc,
-                r'<button type="button" class="btn" disabled aria-describedby="pc-updates-note">',
+                r'<button type="button" class="btn" aria-disabled="true" aria-describedby="pc-updates-note">',
                 lingua,
             )
+            self.assertNotIn(" disabled", pc, f"{lingua}: i tasti spenti usano aria-disabled, non disabled, così Tab li raggiunge")
             # La voce nella barra si apre (#214) ma tiene «In arrivo» finché #215 non ha una release firmata.
             self.assertRegex(
                 pagina,
                 r'data-section-tab="prompticraft"[^>]*aria-describedby="prompticraft-bar-note">Prompticraft<em class="soon-tag">(?:In arrivo|Coming soon)</em></button>',
                 lingua,
             )
+
+    def test_colori_da_token_e_fuoco_su_pc_off(self):
+        proof_css = (FRONT / "proof.css").read_text(encoding="utf-8")
+        inizio = proof_css.index("/* Prompticraft (#214")
+        fine = proof_css.index("/* The footer lines", inizio)
+        blocco_pc = re.sub(r"/\*.*?\*/", "", proof_css[inizio:fine], flags=re.S)
+        self.assertIn(".pc-off:focus-visible", blocco_pc)
+        self.assertNotRegex(blocco_pc, r"#[0-9a-fA-F]{3,6}\b")
+        design_css = (FRONT / "design.css").read_text(encoding="utf-8")
+        for token in (
+            "--color-chrome",
+            "--color-control-line",
+            "--color-on-light",
+            "--color-acc-soft",
+            "--color-acc-line",
+            "--color-acc-tint",
+            "--color-link",
+            "--color-brand-star",
+            "--color-scrim",
+        ):
+            self.assertIn(f"{token}:", design_css)
 
     def test_nessun_id_duplicato_nel_pannello_e_pagine_aggiornate(self):
         for lingua in ("it", "en"):

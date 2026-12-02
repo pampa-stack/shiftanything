@@ -345,7 +345,7 @@ def pannello_prompticraft(lingua):
     """La sezione della tavola 08. I tasti Discord e Reddit non hanno un indirizzo."""
     def bottone_spento(nome, nota_id):
         return (
-            f'<button type="button" class="pc-off" disabled aria-disabled="true" aria-describedby="{nota_id}">{escape(nome)}'
+            f'<button type="button" class="pc-off" aria-disabled="true" aria-describedby="{nota_id}">{escape(nome)}'
             f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         )
 
@@ -385,7 +385,7 @@ def pannello_prompticraft(lingua):
         f'<button type="button" role="tab" id="pc-tab-apps" class="on" data-pc-tab="apps" aria-selected="true" aria-controls="pc-apps" tabindex="0">{escape(pt("apps", lingua))}</button>'
         f'<button type="button" role="tab" id="pc-tab-mine" data-pc-tab="mine" aria-selected="false" aria-controls="pc-mine" tabindex="-1">{escape(pt("mie", lingua))}</button>'
         f'<button type="button" role="tab" id="pc-tab-community" data-pc-tab="community" aria-selected="false" aria-controls="pc-community" tabindex="-1">{escape(pt("community", lingua))}</button>'
-        f'</div><button type="button" class="btn" disabled aria-describedby="pc-updates-note">{escape(pt("aggiornamenti", lingua))}'
+        f'</div><button type="button" class="btn" aria-disabled="true" aria-describedby="pc-updates-note">{escape(pt("aggiornamenti", lingua))}'
         f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         f'<span id="pc-updates-note" class="sr-only">{escape(pt("aggiornamenti_nota", lingua))}</span>'
         f'<span class="sr-only" role="status" aria-live="polite" data-pc-live></span></div>'
@@ -404,7 +404,7 @@ def pannello_prompticraft(lingua):
         f'<p class="pc-note">{escape(pt("non_artcraft", lingua))}</p>'
         f'<dl class="pc-meta"><div><dt>{escape(pt("stato", lingua))}</dt><dd>{escape(pt("stato_valore", lingua))}</dd></div>'
         f'<div><dt>{escape(pt("motore", lingua))}</dt><dd>Explain</dd></div></dl>'
-        f'<div class="pc-actions"><button type="button" class="btn solid" disabled aria-describedby="pc-install-note">{escape(pt("installa", lingua))}'
+        f'<div class="pc-actions"><button type="button" class="btn solid" aria-disabled="true" aria-describedby="pc-install-note">{escape(pt("installa", lingua))}'
         f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         f'<button type="button" class="btn" data-pc-sheet>{escape(pt("scheda", lingua))}</button></div>'
         f'<p id="pc-install-note" class="pc-install-note">{escape(pt("installa_nota", lingua))}</p></article>'

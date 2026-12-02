@@ -128,11 +128,13 @@ for (const language of ['it', 'en']) {
           statusText: document.querySelector('footer.status > span:not([class])').textContent,
           iconOk: !!img && img.complete && img.naturalWidth > 0 && img.getAttribute('src') === 'brand/explain-e.svg',
           prompticaLogos: panel.querySelectorAll('img[src*="promptica"]').length,
-          installDisabled: installBtn.disabled,
+          installAriaDisabled: installBtn.getAttribute('aria-disabled') === 'true' && !installBtn.disabled,
           installDescribedBy: installBtn.getAttribute('aria-describedby'),
-          updatesDisabled: updatesBtn.disabled,
+          installReason: document.getElementById(installBtn.getAttribute('aria-describedby'))?.textContent || '',
+          updatesAriaDisabled: updatesBtn.getAttribute('aria-disabled') === 'true' && !updatesBtn.disabled,
+          updatesReason: document.getElementById(updatesBtn.getAttribute('aria-describedby'))?.textContent || '',
           offCount: offBtns.length,
-          offAllDisabled: offBtns.every(b => b.disabled && b.getAttribute('aria-disabled') === 'true' && !b.hasAttribute('href')),
+          offAllAriaDisabled: offBtns.every(b => !b.disabled && b.getAttribute('aria-disabled') === 'true' && !b.hasAttribute('href') && !!document.getElementById(b.getAttribute('aria-describedby'))?.textContent),
           hasUpstreamLink: links.includes('https://github.com/AsyncFuncAI/deepwiki-open'),
           hasLicenseLink: links.includes('https://github.com/AsyncFuncAI/deepwiki-open/blob/main/LICENSE'),
           desktopOrder: card.right <= next.left + 1 && next.right <= side.left + 1,
@@ -149,16 +151,71 @@ for (const language of ['it', 'en']) {
       assert.equal(opened.statusText, 'Prompticraft · 1 app');
       assert.equal(opened.iconOk, true, 'icona Tasto E caricata');
       assert.equal(opened.prompticaLogos, 0, 'nessun logo Promptica nella sezione');
-      assert.equal(opened.installDisabled, true, 'Installa con un clic resta spento');
+      assert.equal(opened.installAriaDisabled, true, 'Installa con un clic usa aria-disabled="true" senza disabled');
       assert.equal(opened.installDescribedBy, 'pc-install-note');
-      assert.equal(opened.updatesDisabled, true, 'Aggiornamenti resta spento');
+      assert.ok(opened.installReason.includes('SHA256SUMS.txt'), 'motivo di Installa leggibile in aria-describedby');
+      assert.equal(opened.updatesAriaDisabled, true, 'Aggiornamenti usa aria-disabled="true" senza disabled');
+      assert.ok(opened.updatesReason.length > 0, 'motivo di Aggiornamenti leggibile in aria-describedby');
       assert.equal(opened.offCount, 2, 'Discord e Reddit presenti nella colonna');
-      assert.equal(opened.offAllDisabled, true, 'Discord e Reddit spenti senza indirizzo');
+      assert.equal(opened.offAllAriaDisabled, true, 'Discord e Reddit con aria-disabled="true", motivo e senza indirizzo');
       assert.equal(opened.hasUpstreamLink, true, 'link al repo deepwiki-open');
       assert.equal(opened.hasLicenseLink, true, 'link alla licenza MIT');
       assert.equal(opened.desktopOrder, true, 'a 1440 px: scheda, Prossima app, colonna di destra');
       assert.equal(opened.noHorizontalScroll, true, 'nessuno scorrimento orizzontale a 1440 px');
       assert.equal(opened.topBarOneRow, true, 'barra delle sezioni su una riga a 1440 px');
+
+      // Tastiera (Tab reale): raggiunge Aggiornamenti, Installa con un clic e Discord/Reddit con motivo e anello di fuoco visibile; clic/Invio non fa nulla
+      await run("document.querySelector('[data-pc-tab=\"apps\"]').focus()");
+      let reachedInstall = null;
+      let reachedUpdates = null;
+      let reachedOff = null;
+      for (let step = 0; step < 25; step++) {
+        await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9});
+        await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9});
+        const focused = await run(`(() => {
+          const el = document.activeElement;
+          if (!el) return null;
+          const style = getComputedStyle(el);
+          const desc = el.getAttribute('aria-describedby');
+          return {
+            isInstall: el.matches('.pc-actions .btn.solid'),
+            isUpdates: el.matches('.pc-tools > .btn'),
+            isOff: el.matches('.pc-off'),
+            ariaDisabled: el.getAttribute('aria-disabled'),
+            reason: desc ? (document.getElementById(desc)?.textContent || '') : '',
+            outlineStyle: style.outlineStyle,
+            outlineWidth: parseFloat(style.outlineWidth) || 0,
+            focusVisible: el.matches(':focus-visible'),
+          };
+        })()`);
+        if (focused?.isUpdates && !reachedUpdates) reachedUpdates = focused;
+        if (focused?.isInstall && !reachedInstall) reachedInstall = focused;
+        if (focused?.isOff && !reachedOff) reachedOff = focused;
+        if (reachedUpdates && reachedInstall && reachedOff) break;
+      }
+      assert.ok(reachedUpdates, 'Tab raggiunge Aggiornamenti');
+      assert.equal(reachedUpdates.ariaDisabled, 'true');
+      assert.ok(reachedUpdates.reason.length > 0);
+      assert.ok(reachedInstall, 'Tab raggiunge Installa con un clic');
+      assert.equal(reachedInstall.ariaDisabled, 'true');
+      assert.ok(reachedInstall.reason.includes('SHA256SUMS.txt'), 'da Tab si legge il motivo di Installa');
+      assert.equal(reachedInstall.focusVisible, true);
+      assert.ok(reachedInstall.outlineStyle !== 'none' && reachedInstall.outlineWidth >= 2, 'anello di fuoco visibile su Installa');
+      assert.ok(reachedOff, 'Tab raggiunge Discord/Reddit spenti');
+      assert.equal(reachedOff.ariaDisabled, 'true');
+      assert.ok(reachedOff.reason.length > 0);
+      assert.equal(reachedOff.focusVisible, true);
+      assert.ok(reachedOff.outlineStyle !== 'none' && reachedOff.outlineWidth >= 2, 'anello di fuoco visibile su .pc-off');
+      const afterInstallClick = await run(`(() => {
+        const panel = document.querySelector('[data-prompticraft-panel]');
+        panel.querySelector('.pc-actions .btn.solid').click();
+        return {
+          section: document.querySelector('.app').dataset.section,
+          dialogOpen: panel.querySelector('[data-pc-info]').open,
+          status: document.querySelector('footer.status > span:not([class])').textContent,
+        };
+      })()`);
+      assert.deepEqual(afterInstallClick, {section: 'prompticraft', dialogOpen: false, status: 'Prompticraft · 1 app'});
 
       // Schede: clic e tastiera (ArrowRight / End / Home)
       const tabSwitch = await run(`(() => {

@@ -129,16 +129,16 @@ class Pagine(unittest.TestCase):
             for chiave in ("provider", "category", "stars_min", "level_ai", "program", "sort"):
                 self.assertEqual(len(re.findall(rf'<select data-filter="{chiave}"', pagina)), 1, f"{nome} {chiave}")
             self.assertEqual(re.findall(r'data-catalog-kind="(\w+)"', pagina), ["all", "repo", "mcp", "skill"])
-            self.assertEqual(len(re.findall(r'data-explain="(?:beginner|expert)"', pagina)), 2)
+            self.assertEqual(re.findall(r'data-explain="(\w+)"', pagina), ["beginner", "intermediate", "expert"])
 
-    def test_il_riquadro_di_ogni_scheda_ha_i_due_testi_della_voce(self):
+    def test_il_riquadro_di_ogni_scheda_ha_i_tre_testi_della_voce(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
-            riquadri = re.findall(r'<div class="preview-shot ai-explain" data-ai-explain data-beginner="([^"]*)" data-expert="([^"]*)"><p>([^<]*)</p></div>', pagina)
+            riquadri = re.findall(r'<div class="preview-shot ai-explain" data-ai-explain data-beginner="([^"]*)" data-intermediate="([^"]*)" data-expert="([^"]*)"><p>([^<]*)</p></div>', pagina)
             self.assertEqual(len(riquadri), len(AI_IDS), nome)
-            attesi = [(escape(v["text"]["beginner"][nome]), escape(v["text"]["expert"][nome])) for v in AI["entries"]]
-            self.assertEqual(sorted((a, b) for a, b, _ in riquadri), sorted(attesi))
-            self.assertTrue(all(a == c for a, _, c in riquadri), "all'inizio si vede il testo da principiante")
+            attesi = [tuple(escape(v["text"][livello][nome]) for livello in ("beginner", "intermediate", "expert")) for v in AI["entries"]]
+            self.assertEqual(sorted((a, b, c) for a, b, c, _ in riquadri), sorted(attesi))
+            self.assertTrue(all(a == d for a, _, _, d in riquadri), "all'inizio si vede il testo da principiante")
 
     def test_il_tasto_della_scheda_di_una_voce_ai_non_dice_app(self):
         self.assertEqual(re.findall(r'<button[^>]*data-app-detail="ai-[^"]*"[^>]*>View app</button>', PAGES["en"]), [])

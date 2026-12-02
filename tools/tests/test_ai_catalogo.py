@@ -600,6 +600,24 @@ class Controlli(unittest.TestCase):
         with self.assertRaisesRegex(tool.Errore, "E_TETTO"):
             self.controlla(ai)
 
+    def test_intermedio_mancante_o_copiato_e_rifiutato(self):
+        for lingua in ("it", "en"):
+            for altro in (None, "beginner", "expert"):
+                with self.subTest(lingua=lingua, altro=altro):
+                    ai = valido()
+                    testi = ai["entries"][0]["text"]
+                    if altro is None:
+                        del testi["intermediate"][lingua]
+                    else:
+                        testi["intermediate"][lingua] = " " + testi[altro][lingua] + " "
+                    with self.assertRaisesRegex(tool.Errore, "E_TESTO" if altro is None else "E_INTERMEDIO_COPIA"):
+                        self.controlla(ai)
+
+    def test_il_livello_intermedio_della_voce_e_indipendente_dal_testo(self):
+        ai = valido()
+        ai["entries"][0]["level"] = "intermedio"
+        self.controlla(ai)
+
     def test_intermedio_oltre_il_massimo_e_rifiutato(self):
         ai = valido()
         ai["entries"][0]["text"]["intermediate"]["it"] = "a" * (tool.MAX_INTERMEDIO + 1)

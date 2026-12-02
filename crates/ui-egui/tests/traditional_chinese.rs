@@ -205,7 +205,9 @@ fn traditional_chinese_switches_persists_and_keeps_install_actions() {
     assert_eq!(restored.language, "zh-TW");
     h.get_by_label("完成").click();
     h.run_steps(3);
-    h.get_by_label("程序化材質設計");
+    // EffectCraft is installed in this harness, so its tagline is on the grid. MaterialCraft is
+    // in the catalog, but the managed grid only draws an app that is installed or has a job.
+    h.get_by_label("動態圖像與視覺特效");
     h.get_by_label_contains("上次檢查：3 分鐘前");
     h.get_by_label("更新至 0.5.0");
     // Product names stay in English.

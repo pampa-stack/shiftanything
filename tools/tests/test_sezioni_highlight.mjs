@@ -12,6 +12,7 @@ import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {closeChromeProfile} from './chrome_profile.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -81,8 +82,9 @@ test.before(async () => {
   if (!chrome) return;
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const profile = join('/tmp', `highlight-test-${process.pid}`);
+  test.profile = profile;
   const args = ['--headless=new', '--no-sandbox', '--disable-gpu', `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'];
-  const browser = spawn(chrome, args, {stdio: ['ignore', 'ignore', 'pipe']});
+  const browser = spawn(chrome, args, {detached: true, stdio: ['ignore', 'ignore', 'pipe']});
   test.browser = browser;
   await new Promise((resolve, reject) => {
     browser.stderr.on('data', chunk => { const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/); if (m) { test.debugPort = m[1]; resolve(); } });
@@ -90,8 +92,8 @@ test.before(async () => {
   });
 });
 test.after(async () => {
-  if (test.browser) { const exited = new Promise(resolve => test.browser.once('exit', resolve)); test.browser.kill(); await Promise.race([exited, sleep(5000)]); }
   server.close();
+  await closeChromeProfile(test.browser, test.profile);
 });
 
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');

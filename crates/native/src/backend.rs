@@ -5271,6 +5271,10 @@ mod tests {
 
     /// #208 end to end in the native backend: an app proven nowhere installs only
     /// after the run's automatic checks name its exact package (tag, file, hash).
+    ///
+    /// The plan is for Linux x64 on an explicit [`install::SystemKinds`]. [`planned_asset`]
+    /// asks this machine instead (`available_kinds` is `cfg(target_os)`), and a Mac has no
+    /// AppImage, so the checked package would not plan there.
     #[test]
     fn an_unproven_app_plans_only_its_checked_package() {
         use std::collections::BTreeMap;
@@ -5280,6 +5284,8 @@ mod tests {
 
         let app = CraftApp::by_id("ksnip").expect("Ksnip is in the catalog");
         let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+        // AppImage only, as a Linux x64 host would offer it. Not `SystemKinds::now()`: that reads the machine.
+        let system = install::SystemKinds { available: vec![PackageKind::AppImage], can_pacman: false };
         let sha = "a".repeat(64);
         let release = Release {
             version: artcraft_launcher_core::version::parse("2.0"),
@@ -5288,7 +5294,7 @@ mod tests {
             ..Release::default()
         };
         let options = BackendOptions { kinds: vec![PackageKind::AppImage], ..Default::default() };
-        assert!(planned_asset(app, &release, platform, &options, None, None).is_none(), "proven nowhere and no check: no plan");
+        assert!(planned_asset_on(app, &release, platform, &options, (None, None), Some(&system)).is_none(), "proven nowhere and no check: no plan");
         let entry = AutoCheck {
             date: "2026-12-01".into(),
             tag: "v2.0".into(),
@@ -5301,7 +5307,7 @@ mod tests {
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);
         artcraft_launcher_core::auto_check::reset_for_test(auto);
-        let (asset, kind) = planned_asset(app, &release, platform, &options, None, None).expect("the checked package plans");
+        let (asset, kind) = planned_asset_on(app, &release, platform, &options, (None, None), Some(&system)).expect("the checked package plans");
         artcraft_launcher_core::auto_check::reset_for_test(AutoChecked::new());
         assert_eq!((asset.name.as_str(), kind), ("ksnip-2.0-linux-x86_64.AppImage", PackageKind::AppImage));
     }

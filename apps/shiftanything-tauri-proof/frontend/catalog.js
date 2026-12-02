@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 5121bfd2c1
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 0eb66149b8
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -194,7 +194,6 @@
   const toolbarEl = document.querySelector('.app > .bar');
   const explainPanel = document.querySelector('[data-explain-panel]');
   const pcPanel = document.querySelector('[data-prompticraft-panel]');
-  const statusLead = document.querySelector('footer.status > span:not([class])');
   let section = 'app';
   let kind = 'all';
   let explain = 'beginner';
@@ -276,9 +275,16 @@
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
     if (bodyEl) bodyEl.hidden = showingPanel;
     if (toolbarEl) toolbarEl.hidden = showingPanel;
+    // footer.status sits after catalog.js in the document, so query it when switching sections (#214).
+    const statusLead = document.querySelector('footer.status > span:not([class])');
     if (statusLead) {
-      if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
-      statusLead.textContent = showingPrompticraft && pcPanel ? pcPanel.dataset.status : statusLead.dataset.catalogStatus;
+      if (showingPrompticraft && pcPanel) {
+        if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
+        statusLead.textContent = pcPanel.dataset.status;
+      } else if (statusLead.dataset.catalogStatus) {
+        statusLead.textContent = statusLead.dataset.catalogStatus;
+        delete statusLead.dataset.catalogStatus;
+      }
     }
     favoritesOnly = false;
     installOnly = false;

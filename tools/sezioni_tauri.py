@@ -254,7 +254,7 @@ PC_TESTI = {
     "desktop": {"it": "App desktop", "en": "Desktop app"},
     "mit": {"it": "Open source · MIT", "en": "Open source · MIT"},
     "basata": {"it": "Basata su", "en": "Based on"},
-    "basata_nome": {"it": "deepwiki-open di AsyncFuncAI (MIT)", "en": "deepwiki-open by AsyncFuncAI (MIT)"},
+    "basata_repo": {"it": "deepwiki-open di AsyncFuncAI", "en": "deepwiki-open by AsyncFuncAI"},
     "non_artcraft": {
         "it": "ExplainCraft non è un prodotto ArtCraft.",
         "en": "ExplainCraft is not an ArtCraft product.",
@@ -275,9 +275,17 @@ PC_TESTI = {
     },
     "scheda_di": {"it": "Scheda di ExplainCraft", "en": "ExplainCraft card"},
     "attribuzione": {"it": "Attribuzione, sempre visibile.", "en": "Attribution, always visible."},
-    "attribuzione_testo": {
-        "it": "ExplainCraft è deepwiki-open, licenza MIT, preparato da Promptica. Licenza e autori originali stanno nella scheda e nella finestra «Informazioni».",
-        "en": "ExplainCraft is deepwiki-open, MIT license, prepared by Promptica. The license and the original authors stay on the card and in the About window.",
+    "attribuzione_prima": {
+        "it": "ExplainCraft è deepwiki-open (",
+        "en": "ExplainCraft is deepwiki-open (",
+    },
+    "attribuzione_dopo": {
+        "it": "), ",
+        "en": "), ",
+    },
+    "attribuzione_fine": {
+        "it": ", preparato da Promptica. Licenza e autori originali stanno nella scheda e nella finestra «Informazioni».",
+        "en": ", prepared by Promptica. The license and original authors stay on the card and in the About window.",
     },
     "aggiungiamo": {"it": "Cosa aggiungiamo noi:", "en": "What we add:"},
     "aggiungiamo_testo": {
@@ -315,8 +323,9 @@ PC_TESTI = {
     "info": {"it": "Informazioni · ExplainCraft", "en": "About · ExplainCraft"},
     "chiudi": {"it": "Chiudi", "en": "Close"},
     "stato_barra": {"it": "Prompticraft · 1 app", "en": "Prompticraft · 1 app"},
-    "github": {"it": "GitHub · AsyncFuncAI/deepwiki-open", "en": "GitHub · AsyncFuncAI/deepwiki-open"},
-    "licenza": {"it": "Licenza MIT", "en": "MIT license"},
+    "github": {"it": "GitHub", "en": "GitHub"},
+    "github_url": {"it": "github.com/AsyncFuncAI/deepwiki-open", "en": "github.com/AsyncFuncAI/deepwiki-open"},
+    "licenza": {"it": "licenza MIT", "en": "MIT license"},
 }
 
 
@@ -324,50 +333,74 @@ def pt(chiave, lingua):
     return PC_TESTI[chiave][lingua]
 
 
-def link_upstream(lingua, href, testo):
+def link_upstream(lingua, href, testo, titolo=None):
+    etichetta = pt(testo, lingua) if testo in PC_TESTI else testo
+    attr_titolo = f' title="{escape(titolo)}"' if titolo else ""
     return (
-        f'<a href="{escape(href)}" target="_blank" rel="noopener noreferrer">{escape(pt(testo, lingua) if testo in PC_TESTI else testo)}</a>'
+        f'<a href="{escape(href)}" target="_blank" rel="noopener noreferrer"{attr_titolo}>{escape(etichetta)}</a>'
     )
 
 
 def pannello_prompticraft(lingua):
     """La sezione della tavola 08. I tasti Discord e Reddit non hanno un indirizzo."""
-    def bottone_spento(nome):
+    def bottone_spento(nome, nota_id):
         return (
-            f'<button type="button" class="pc-off" disabled aria-disabled="true">{escape(nome)}'
+            f'<button type="button" class="pc-off" disabled aria-disabled="true" aria-describedby="{nota_id}">{escape(nome)}'
             f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         )
 
-    community = (
-        f'<section class="pc-community"><h2>{escape(pt("community", lingua))}</h2>'
-        f'<p>{escape(pt("community_testo", lingua))}</p>'
-        f'<div class="pc-off-row">{bottone_spento("Discord")}{bottone_spento("Reddit")}</div></section>'
+    def blocco_community(nota_id):
+        return (
+            f'<div class="pc-community-wrap">'
+            f'<h2 class="pc-kicker">{escape(pt("community", lingua))}</h2>'
+            f'<section class="pc-community" aria-label="{escape(pt("community", lingua))}">'
+            f'<p id="{nota_id}">{escape(pt("community_testo", lingua))}</p>'
+            f'<div class="pc-off-row">{bottone_spento("Discord", nota_id)}{bottone_spento("Reddit", nota_id)}</div>'
+            f'</section></div>'
+        )
+
+    attribuzione_html = (
+        f'{escape(pt("attribuzione_prima", lingua))}'
+        f'{link_upstream(lingua, UPSTREAM, "github_url")}'
+        f'{escape(pt("attribuzione_dopo", lingua))}'
+        f'{link_upstream(lingua, UPSTREAM_LICENSE, "licenza")}'
+        f'{escape(pt("attribuzione_fine", lingua))}'
+    )
+    basata_html = (
+        f'{escape(pt("basata", lingua))} · '
+        f'{link_upstream(lingua, UPSTREAM, "basata_repo")} '
+        f'({link_upstream(lingua, UPSTREAM_LICENSE, "MIT")})'
     )
     passi = "".join(
-        f'<li><h3>{escape(pt(titolo, lingua))}</h3><p>{escape(pt(testo, lingua))}</p></li>'
-        for titolo, testo in (("passo1", "passo1_testo"), ("passo2", "passo2_testo"), ("passo3", "passo3_testo"))
+        f'<li><span class="pc-step-num" aria-hidden="true">{indice}</span>'
+        f'<h3>{escape(pt(titolo, lingua))}</h3><p>{escape(pt(testo, lingua))}</p></li>'
+        for indice, (titolo, testo) in enumerate(
+            (("passo1", "passo1_testo"), ("passo2", "passo2_testo"), ("passo3", "passo3_testo")),
+            start=1,
+        )
     )
     html = (
         f'<section class="pc-panel" data-prompticraft-panel hidden aria-labelledby="pc-title" data-status="{escape(pt("stato_barra", lingua))}">'
-        f'<div class="pc-head"><h1 id="pc-title">Prompticraft</h1><p>{escape(pt("lede", lingua))}</p></div>'
         f'<div class="pc-tools"><div class="pc-tabs" role="tablist" aria-label="{escape(pt("schede", lingua))}">'
-        f'<button type="button" role="tab" class="on" data-pc-tab="apps" aria-selected="true" aria-controls="pc-apps" tabindex="0">{escape(pt("apps", lingua))}</button>'
-        f'<button type="button" role="tab" data-pc-tab="mine" aria-selected="false" aria-controls="pc-mine" tabindex="-1">{escape(pt("mie", lingua))}</button>'
-        f'<button type="button" role="tab" data-pc-tab="community" aria-selected="false" aria-controls="pc-community" tabindex="-1">{escape(pt("community", lingua))}</button>'
+        f'<button type="button" role="tab" id="pc-tab-apps" class="on" data-pc-tab="apps" aria-selected="true" aria-controls="pc-apps" tabindex="0">{escape(pt("apps", lingua))}</button>'
+        f'<button type="button" role="tab" id="pc-tab-mine" data-pc-tab="mine" aria-selected="false" aria-controls="pc-mine" tabindex="-1">{escape(pt("mie", lingua))}</button>'
+        f'<button type="button" role="tab" id="pc-tab-community" data-pc-tab="community" aria-selected="false" aria-controls="pc-community" tabindex="-1">{escape(pt("community", lingua))}</button>'
         f'</div><button type="button" class="btn" disabled aria-describedby="pc-updates-note">{escape(pt("aggiornamenti", lingua))}'
         f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         f'<span id="pc-updates-note" class="sr-only">{escape(pt("aggiornamenti_nota", lingua))}</span>'
         f'<span class="sr-only" role="status" aria-live="polite" data-pc-live></span></div>'
-        f'<div class="pc-view" id="pc-apps" role="tabpanel" data-pc-view="apps">'
+        f'<div class="pc-body">'
+        f'<div class="pc-view" id="pc-apps" role="tabpanel" aria-labelledby="pc-tab-apps" data-pc-view="apps">'
         f'<div class="pc-stage">'
-        f'<article class="pc-card"><header class="pc-card-head"><img src="brand/explain-e.svg" alt="" width="42" height="42">'
+        f'<div class="pc-head"><h1 id="pc-title">Prompticraft</h1><p>{escape(pt("lede", lingua))}</p></div>'
+        f'<article class="pc-card" aria-labelledby="pc-explaincraft"><header class="pc-card-head"><img src="brand/explain-e.svg" alt="" width="44" height="44">'
         f'<div><h2 id="pc-explaincraft">ExplainCraft</h2>'
-        f'<p class="pc-by">Promptica · {link_upstream(lingua, UPSTREAM, "github")}</p>'
+        f'<p class="pc-by">Promptica · {link_upstream(lingua, UPSTREAM, "github", "AsyncFuncAI/deepwiki-open")}</p>'
         f'<p class="pc-sub">{escape(pt("sottotitolo", lingua))}</p></div></header>'
-        f'<div class="pc-does"><p class="pc-kicker">{escape(pt("cosa", lingua))}</p><p>{escape(pt("cosa_testo", lingua))}</p></div>'
+        f'<div class="pc-does"><p class="pc-kicker pc-kicker-acc">{escape(pt("cosa", lingua))}</p><p>{escape(pt("cosa_testo", lingua))}</p></div>'
         f'<p class="pc-badges"><span class="bdg">{escape(pt("desktop", lingua))}</span>'
         f'<span class="bdg acc">{escape(pt("mit", lingua))}</span></p>'
-        f'<p class="pc-based">{escape(pt("basata", lingua))} · {link_upstream(lingua, UPSTREAM, "basata_nome")}</p>'
+        f'<p class="pc-based">{basata_html}</p>'
         f'<p class="pc-note">{escape(pt("non_artcraft", lingua))}</p>'
         f'<dl class="pc-meta"><div><dt>{escape(pt("stato", lingua))}</dt><dd>{escape(pt("stato_valore", lingua))}</dd></div>'
         f'<div><dt>{escape(pt("motore", lingua))}</dt><dd>Explain</dd></div></dl>'
@@ -375,21 +408,22 @@ def pannello_prompticraft(lingua):
         f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         f'<button type="button" class="btn" data-pc-sheet>{escape(pt("scheda", lingua))}</button></div>'
         f'<p id="pc-install-note" class="pc-install-note">{escape(pt("installa_nota", lingua))}</p></article>'
-        f'<div class="pc-next"><p class="pc-next-title">{escape(pt("prossima", lingua))}</p><p>{escape(pt("prossima_testo", lingua))}</p></div>'
+        f'<div class="pc-next"><span class="pc-next-mark" aria-hidden="true"></span>'
+        f'<p class="pc-next-title">{escape(pt("prossima", lingua))}</p><p>{escape(pt("prossima_testo", lingua))}</p></div>'
         f'<aside class="pc-side" aria-label="{escape(pt("scheda_di", lingua))}">'
         f'<div class="pc-side-main"><h2 class="pc-kicker">{escape(pt("scheda_di", lingua))}</h2>'
-        f'<div class="pc-box pc-attr"><p><strong>{escape(pt("attribuzione", lingua))}</strong> {escape(pt("attribuzione_testo", lingua))} '
-        f'{link_upstream(lingua, UPSTREAM, "github")} · {link_upstream(lingua, UPSTREAM_LICENSE, "licenza")}</p></div>'
+        f'<div class="pc-box pc-attr"><p><strong>{escape(pt("attribuzione", lingua))}</strong> {attribuzione_html}</p></div>'
         f'<div class="pc-box"><p><strong>{escape(pt("aggiungiamo", lingua))}</strong> {escape(pt("aggiungiamo_testo", lingua))}</p></div></div>'
-        f'{community}</aside>'
-        f'<section class="pc-steps" aria-labelledby="pc-steps-title"><h2 id="pc-steps-title">{escape(pt("passi", lingua))}</h2>'
-        f'<p>{escape(pt("passi_nota", lingua))}</p><ol>{passi}</ol></section>'
+        f'{blocco_community("pc-community-note")}</aside>'
+        f'<section class="pc-steps" aria-labelledby="pc-steps-title"><h2 id="pc-steps-title" class="pc-kicker">{escape(pt("passi", lingua))}</h2>'
+        f'<p class="pc-steps-note">{escape(pt("passi_nota", lingua))}</p><ol>{passi}</ol></section>'
         f'</div></div>'
-        f'<div class="pc-view" id="pc-mine" role="tabpanel" data-pc-view="mine" hidden><p class="pc-empty">{escape(pt("vuote", lingua))}</p></div>'
-        f'<div class="pc-view" id="pc-community" role="tabpanel" data-pc-view="community" hidden>{community}</div>'
+        f'<div class="pc-view pc-view-pad" id="pc-mine" role="tabpanel" aria-labelledby="pc-tab-mine" data-pc-view="mine" hidden><p class="pc-empty">{escape(pt("vuote", lingua))}</p></div>'
+        f'<div class="pc-view pc-view-pad" id="pc-community" role="tabpanel" aria-labelledby="pc-tab-community" data-pc-view="community" hidden>{blocco_community("pc-community-tab-note")}</div>'
+        f'</div>'
         f'<dialog class="pc-info" data-pc-info aria-labelledby="pc-info-title"><h2 id="pc-info-title">{escape(pt("info", lingua))}</h2>'
-        f'<p>{escape(pt("attribuzione_testo", lingua))} {link_upstream(lingua, UPSTREAM, "github")} · {link_upstream(lingua, UPSTREAM_LICENSE, "licenza")}</p>'
-        f'<p class="pc-based">{escape(pt("basata", lingua))} · {link_upstream(lingua, UPSTREAM, "basata_nome")}</p>'
+        f'<p>{attribuzione_html}</p>'
+        f'<p class="pc-based">{basata_html}</p>'
         f'<p>{escape(pt("non_artcraft", lingua))}</p>'
         f'<button type="button" class="btn" data-pc-info-close>{escape(pt("chiudi", lingua))}</button></dialog>'
         f'</section>'
@@ -748,7 +782,6 @@ SEZIONE_JS = f"""  {MARCA_JS}
   const toolbarEl = document.querySelector('.app > .bar');
   const explainPanel = document.querySelector('[data-explain-panel]');
   const pcPanel = document.querySelector('[data-prompticraft-panel]');
-  const statusLead = document.querySelector('footer.status > span:not([class])');
   let section = 'app';
   let kind = 'all';
   let explain = 'beginner';
@@ -830,9 +863,16 @@ SEZIONE_JS = f"""  {MARCA_JS}
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
     if (bodyEl) bodyEl.hidden = showingPanel;
     if (toolbarEl) toolbarEl.hidden = showingPanel;
+    // footer.status sits after catalog.js in the document, so query it when switching sections (#214).
+    const statusLead = document.querySelector('footer.status > span:not([class])');
     if (statusLead) {{
-      if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
-      statusLead.textContent = showingPrompticraft && pcPanel ? pcPanel.dataset.status : statusLead.dataset.catalogStatus;
+      if (showingPrompticraft && pcPanel) {{
+        if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
+        statusLead.textContent = pcPanel.dataset.status;
+      }} else if (statusLead.dataset.catalogStatus) {{
+        statusLead.textContent = statusLead.dataset.catalogStatus;
+        delete statusLead.dataset.catalogStatus;
+      }}
     }}
     favoritesOnly = false;
     installOnly = false;

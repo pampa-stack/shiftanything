@@ -11,6 +11,7 @@ import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {waitFor} from './wait_for.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -81,8 +82,10 @@ async function openPage(language, width = 1440, aiActive = false) {
     if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
     return result.result?.result?.value;
   };
-  for (let i = 0; i < 160 && !(await run("!!document.querySelector('[data-catalog-info]')")); i++) await sleep(250);
-  await sleep(800);
+  await waitFor(async () => {
+    assert.equal(await run("document.readyState === 'complete' && !!document.querySelector('[data-catalog-info]') && document.querySelector('.app')?.dataset.section === 'app'"), true);
+    assert.deepEqual(await run(visible), apps.map(app => app.id));
+  });
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }
 
@@ -91,7 +94,6 @@ const options = name => `[...document.querySelector('[data-filter=${name}]').opt
 const choose = (name, value) => `(()=>{const s=document.querySelector('[data-filter=${name}]');s.value=${JSON.stringify(value)};s.dispatchEvent(new Event('change',{bubbles:true}))})()`;
 const same = (actual, expected, message) => assert.deepEqual([...actual].sort(), [...expected].sort(), message);
 const click = selector => `document.querySelector(${JSON.stringify(selector)}).click()`;
-const settle = () => sleep(350);
 const words = {
   it: {empty: 'Nessuna voce corrisponde ai filtri.', emptyFavorites: 'Salva una voce con il cuore per ritrovarla qui.', emptyApps: 'Salva un’app con il cuore per ritrovarla qui.', soon: 'In arrivo', level: {base: 'Principiante', avanz: 'Esperto'}, install: /in arrivo/i, unit: 'voci'},
   en: {empty: 'No entries match your filters.', emptyFavorites: 'Save an entry with the heart to find it here.', emptyApps: null, soon: 'Coming soon', level: {base: 'Beginner', avanz: 'Expert'}, install: /coming soon/i, unit: 'entries'},
@@ -173,15 +175,18 @@ for (const language of ['it', 'en']) {
       assert.ok(bar.items.filter(item => item.disabled || item.soon).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
       await page.run(click('[data-section-tab="prompticraft"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').firstChild.textContent"), 'Prompticraft');
-      assert.equal(await page.run("document.querySelector('[data-prompticraft-panel]').hidden"), false);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').firstChild.textContent"), 'Prompticraft');
+        assert.equal(await page.run("document.querySelector('[data-prompticraft-panel]').hidden"), false);
+      });
       await page.run(click('[data-section-tab="app"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
+      });
       await page.run(click('[data-section-soon="creator"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
+      });
       assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=explain]'); b.focus(); return document.activeElement === b; })()"), true);
 
       // App: le stesse schede di curated.json nello stesso ordine, gli stessi autori e le stesse categorie di prima; niente di AI visibile
@@ -213,30 +218,32 @@ for (const language of ['it', 'en']) {
       const ids = ai.entries.map(entry => entry.id);
       // da un pannello (Le mie app) un clic su AI porta al catalogo AI: il pannello è della sezione App
       await page.run(click('button[data-view="manage"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.body').hidden"), true, 'il pannello Le mie app è aperto');
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.body').hidden"), true, 'il pannello Le mie app è aperto');
+      });
       await page.run(click('[data-section-tab="ai"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.body').hidden"), false, 'il catalogo è tornato');
-      assert.equal(await page.run("document.querySelector('.native-apps')?.hidden ?? true"), true);
-      assert.equal(await page.run("document.activeElement === document.querySelector('[data-section-tab=ai]')"), true, 'il fuoco resta sulla voce premuta');
-      assert.equal(await page.run("document.querySelector('[data-section-tab=ai]').getAttribute('aria-current')"), 'page');
-      assert.equal(await page.run("document.querySelector('[data-section-tab=app]').hasAttribute('aria-current')"), false);
-      same(await page.run(visible), ids, 'tutte le voci AI');
-      same(await page.run(options('provider')), new Set(ai.entries.map(entry => entry.author)), 'autori della sezione AI');
-      same(await page.run(options('category')), new Set(ai.entries.map(entry => entry.category)), 'categorie della sezione AI');
-      assert.ok((await page.run("document.querySelector('[data-section-status]').textContent")).length > 0, 'cambio di sezione annunciato');
-      assert.equal(await page.run("document.querySelector('[data-section-status]').getAttribute('aria-live')"), 'polite');
-      assert.equal(await page.run("document.querySelector('[data-result-count]').closest('[aria-live]') !== null"), true);
-      assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
-      // schede della sezione AI: Catalogo e Preferiti attive, le altre tre spente con «in arrivo»; le schede della sezione App sono nascoste
-      assert.deepEqual(await page.run("[...document.querySelectorAll('.bar .seg > *')].filter(e => !e.hidden && !e.classList.contains('sr-only')).map(e => [e.dataset.aiSoon ?? 'on', e.getAttribute('aria-disabled'), e.hasAttribute('aria-pressed') && e.getAttribute('aria-pressed')])").then(rows => rows.map(([a, b]) => [a, b])), [['on', null], ['on', null], ['installed', 'true'], ['starter', 'true'], ['ranking', 'true']]);
-      assert.equal(await page.run("document.querySelectorAll('[data-ai-soon] .soon-tag').length"), 3);
-      assert.equal(await page.run("[...document.querySelectorAll('[data-ai-soon] .soon-tag')].every(e => e.textContent.trim().toLowerCase().includes(" + JSON.stringify(w.soon.toLowerCase().replace('in ', 'in ')) + "))"), true);
-      // i tre filtri nuovi e il segmento per tipo si vedono, quello Tutte · Base · Avanzate no
-      assert.equal(await page.run("['stars_min','level_ai','program'].every(n => document.querySelector('[data-filter='+n+']').closest('label').getClientRects().length > 0)"), true);
-      assert.equal(await page.run("document.querySelector('[data-catalog-level]').closest('.seg').getClientRects().length"), 0);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.body').hidden"), false, 'il catalogo è tornato');
+        assert.equal(await page.run("document.querySelector('.native-apps')?.hidden ?? true"), true);
+        assert.equal(await page.run("document.activeElement === document.querySelector('[data-section-tab=ai]')"), true, 'il fuoco resta sulla voce premuta');
+        assert.equal(await page.run("document.querySelector('[data-section-tab=ai]').getAttribute('aria-current')"), 'page');
+        assert.equal(await page.run("document.querySelector('[data-section-tab=app]').hasAttribute('aria-current')"), false);
+        same(await page.run(visible), ids, 'tutte le voci AI');
+        same(await page.run(options('provider')), new Set(ai.entries.map(entry => entry.author)), 'autori della sezione AI');
+        same(await page.run(options('category')), new Set(ai.entries.map(entry => entry.category)), 'categorie della sezione AI');
+        assert.ok((await page.run("document.querySelector('[data-section-status]').textContent")).length > 0, 'cambio di sezione annunciato');
+        assert.equal(await page.run("document.querySelector('[data-section-status]').getAttribute('aria-live')"), 'polite');
+        assert.equal(await page.run("document.querySelector('[data-result-count]').closest('[aria-live]') !== null"), true);
+        assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
+        // schede della sezione AI: Catalogo e Preferiti attive, le altre tre spente con «in arrivo»; le schede della sezione App sono nascoste
+        assert.deepEqual(await page.run("[...document.querySelectorAll('.bar .seg > *')].filter(e => !e.hidden && !e.classList.contains('sr-only')).map(e => [e.dataset.aiSoon ?? 'on', e.getAttribute('aria-disabled'), e.hasAttribute('aria-pressed') && e.getAttribute('aria-pressed')])").then(rows => rows.map(([a, b]) => [a, b])), [['on', null], ['on', null], ['installed', 'true'], ['starter', 'true'], ['ranking', 'true']]);
+        assert.equal(await page.run("document.querySelectorAll('[data-ai-soon] .soon-tag').length"), 3);
+        assert.equal(await page.run("[...document.querySelectorAll('[data-ai-soon] .soon-tag')].every(e => e.textContent.trim().toLowerCase().includes(" + JSON.stringify(w.soon.toLowerCase().replace('in ', 'in ')) + "))"), true);
+        // i tre filtri nuovi e il segmento per tipo si vedono, quello Tutte · Base · Avanzate no
+        assert.equal(await page.run("['stars_min','level_ai','program'].every(n => document.querySelector('[data-filter='+n+']').closest('label').getClientRects().length > 0)"), true);
+        assert.equal(await page.run("document.querySelector('[data-catalog-level]').closest('.seg').getClientRects().length"), 0);
 
+      });
       // ogni scheda ha il suo tasto Installa: attivo per le voci con installazione verificata (#211), «in arrivo»
       // per le altre; nessuno porta un comando nativo, anche dopo che il ciclo di native.js ha girato
       await sleep(3000);
@@ -265,31 +272,39 @@ for (const language of ['it', 'en']) {
       const beginnerHeights = await heights();
       assert.ok(beginnerHeights.every(([, box]) => box === 134), 'il riquadro è alto 134 px come l\'anteprima');
       await page.run(click('[data-explain="expert"]'));
-      await settle();
-      assert.deepEqual(await heights(), beginnerHeights, 'passando a Esperto le altezze non cambiano');
-      const expert = await page.run("Object.fromEntries([...document.querySelectorAll('.cell[data-section=\"ai\"] .ai-explain p')].map(p => [p.closest('.cell').dataset.app, p.textContent]))");
-      for (const entry of ai.entries) assert.equal(expert[entry.id], entry.text.expert[language], entry.id);
-      assert.deepEqual(await page.run("[...document.querySelectorAll('[data-explain]')].map(b => b.getAttribute('aria-pressed'))"), ['false', 'true']);
-      assert.equal(await page.run("document.querySelector('[data-section-status]').textContent.length > 0"), true);
-      same(await page.run(visible), ids, 'le spiegazioni non cambiano quali schede si vedono');
+      await waitFor(async () => {
+        assert.deepEqual(await heights(), beginnerHeights, 'passando a Esperto le altezze non cambiano');
+        const expert = await page.run("Object.fromEntries([...document.querySelectorAll('.cell[data-section=\"ai\"] .ai-explain p')].map(p => [p.closest('.cell').dataset.app, p.textContent]))");
+        for (const entry of ai.entries) assert.equal(expert[entry.id], entry.text.expert[language], entry.id);
+        assert.deepEqual(await page.run("[...document.querySelectorAll('[data-explain]')].map(b => b.getAttribute('aria-pressed'))"), ['false', 'true']);
+        assert.equal(await page.run("document.querySelector('[data-section-status]').textContent.length > 0"), true);
+        same(await page.run(visible), ids, 'le spiegazioni non cambiano quali schede si vedono');
+      });
       await page.run(click('[data-explain="beginner"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.cell[data-section=ai] .ai-explain p').textContent"), ai.entries[0].text.beginner[language]);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.cell[data-section=ai] .ai-explain p').textContent"), ai.entries[0].text.beginner[language]);
+      });
       // un clic su una scheda spenta non fa niente: il dettaglio aperto resta aperto
       await page.run("document.querySelector('.cell[data-section=ai] [data-app-detail]').click()");
-      await settle();
-      assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false);
+      });
       await page.run(click('[data-ai-soon="starter"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false, 'una scheda spenta non chiude il dettaglio');
-      assert.equal(await page.run("document.querySelector('[data-ai-soon=starter]').hasAttribute('aria-pressed')"), false, 'una scheda spenta non diventa un tasto a due stati');
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false, 'una scheda spenta non chiude il dettaglio');
+        assert.equal(await page.run("document.querySelector('[data-ai-soon=starter]').hasAttribute('aria-pressed')"), false, 'una scheda spenta non diventa un tasto a due stati');
+      });
       // il cambio di sezione con il dettaglio aperto porta il fuoco sulla voce premuta, non sul corpo della pagina
       await page.run(click('[data-section-tab="app"]'));
-      await sleep(900);
-      assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), true);
-      assert.equal(await page.run("document.activeElement === document.querySelector('[data-section-tab=app]')"), true);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), true);
+        assert.equal(await page.run("document.activeElement === document.querySelector('[data-section-tab=app]')"), true);
+      });
       await page.run(click('[data-section-tab="ai"]'));
-      await sleep(900);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
+        same(await page.run(visible), ids, 'sezione AI pronta');
+      });
 
     } finally {
       await page.close();
@@ -302,42 +317,51 @@ for (const language of ['it', 'en']) {
     try {
       const ids = ai.entries.map(entry => entry.id);
       await page.run(click('[data-section-tab="ai"]'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
+        same(await page.run(visible), ids, 'sezione AI pronta');
+      });
       // filtri: programma, stelle (oltre la soglia), tipo, livello, autore, categoria
       for (const program of programs) {
         await page.run(choose('program', program.id));
-        await settle();
-        same(await page.run(visible), ai.entries.filter(entry => entry.compatible.some(c => c.program === program.id)).map(entry => entry.id), `programma ${program.id}`);
+        await waitFor(async () => {
+          same(await page.run(visible), ai.entries.filter(entry => entry.compatible.some(c => c.program === program.id)).map(entry => entry.id), `programma ${program.id}`);
+        });
       }
       await page.run(choose('program', ''));
       for (const minimum of [1000, 5000, 10000, 50000]) {
         await page.run(choose('stars_min', String(minimum)));
-        await settle();
-        same(await page.run(visible), ai.entries.filter(entry => entry.stars.count > minimum).map(entry => entry.id), `stelle oltre ${minimum}`);
+        await waitFor(async () => {
+          same(await page.run(visible), ai.entries.filter(entry => entry.stars.count > minimum).map(entry => entry.id), `stelle oltre ${minimum}`);
+        });
       }
       await page.run(choose('stars_min', ''));
       for (const kind of ['repo', 'mcp', 'skill']) {
         await page.run(click(`[data-catalog-kind="${kind}"]`));
-        await settle();
-        same(await page.run(visible), ai.entries.filter(entry => entry.kind === kind).map(entry => entry.id), `tipo ${kind}`);
-        assert.equal(await page.run(`document.querySelector('[data-catalog-kind="${kind}"]').getAttribute('aria-pressed')`), 'true');
+        await waitFor(async () => {
+          same(await page.run(visible), ai.entries.filter(entry => entry.kind === kind).map(entry => entry.id), `tipo ${kind}`);
+          assert.equal(await page.run(`document.querySelector('[data-catalog-kind="${kind}"]').getAttribute('aria-pressed')`), 'true');
+        });
       }
       await page.run(click('[data-catalog-kind="all"]'));
       for (const level of ['base', 'avanz']) {
         await page.run(choose('level_ai', level));
-        await settle();
-        same(await page.run(visible), ai.entries.filter(entry => entry.level === level).map(entry => entry.id), `livello ${level}`);
+        await waitFor(async () => {
+          same(await page.run(visible), ai.entries.filter(entry => entry.level === level).map(entry => entry.id), `livello ${level}`);
+        });
       }
       await page.run(choose('level_ai', ''));
       const author = ai.entries[7].author;
       await page.run(choose('provider', author));
-      await settle();
-      same(await page.run(visible), ai.entries.filter(entry => entry.author === author).map(entry => entry.id), `autore ${author}`);
+      await waitFor(async () => {
+        same(await page.run(visible), ai.entries.filter(entry => entry.author === author).map(entry => entry.id), `autore ${author}`);
+      });
       await page.run(choose('provider', ''));
       const category = ai.entries[3].category;
       await page.run(choose('category', category));
-      await settle();
-      same(await page.run(visible), ai.entries.filter(entry => entry.category === category).map(entry => entry.id), `categoria ${category}`);
+      await waitFor(async () => {
+        same(await page.run(visible), ai.entries.filter(entry => entry.category === category).map(entry => entry.id), `categoria ${category}`);
+      });
       await page.run(choose('category', ''));
 
       // due filtri insieme; un filtro impostato ha bordo e fondo d'accento; nessun risultato dice il testo vuoto; Azzera filtri toglie tutto
@@ -345,25 +369,28 @@ for (const language of ['it', 'en']) {
       await page.run(choose('stars_min', '10000'));
       await page.run(click('[data-catalog-kind="mcp"]'));
       await page.run(choose('level_ai', 'avanz'));
-      await settle();
-      same(await page.run(visible), ai.entries.filter(entry => entry.compatible.some(c => c.program === 'cursor') && entry.stars.count > 10000 && entry.kind === 'mcp' && entry.level === 'avanz').map(entry => entry.id), 'quattro filtri insieme');
-      assert.equal(await page.run("[...document.querySelectorAll('.catalog-filters label.is-set')].length"), 3);
-      const set = await page.run("(() => { const s = getComputedStyle(document.querySelector('[data-filter=program]')); const n = getComputedStyle(document.querySelector('[data-filter=provider]')); return [s.borderColor, s.backgroundColor, n.borderColor, n.backgroundColor]; })()");
-      assert.notEqual(set[0], set[2], 'il bordo di un filtro impostato cambia');
-      assert.notEqual(set[1], set[3], 'il fondo di un filtro impostato cambia');
+      await waitFor(async () => {
+        same(await page.run(visible), ai.entries.filter(entry => entry.compatible.some(c => c.program === 'cursor') && entry.stars.count > 10000 && entry.kind === 'mcp' && entry.level === 'avanz').map(entry => entry.id), 'quattro filtri insieme');
+        assert.equal(await page.run("[...document.querySelectorAll('.catalog-filters label.is-set')].length"), 3);
+        const set = await page.run("(() => { const s = getComputedStyle(document.querySelector('[data-filter=program]')); const n = getComputedStyle(document.querySelector('[data-filter=provider]')); return [s.borderColor, s.backgroundColor, n.borderColor, n.backgroundColor]; })()");
+        assert.notEqual(set[0], set[2], 'il bordo di un filtro impostato cambia');
+        assert.notEqual(set[1], set[3], 'il fondo di un filtro impostato cambia');
+      });
       await page.run(choose('program', 'jetbrains'));
       await page.run(click('[data-catalog-kind="repo"]'));
-      await settle();
-      assert.deepEqual(await page.run(visible), [], 'i repo non hanno programmi');
-      assert.equal(await page.run("document.querySelector('[data-empty]').hidden"), false);
-      assert.equal(await page.run("document.querySelector('[data-empty]').textContent"), w.empty);
-      assert.equal(await page.run("document.querySelector('[data-result-count]').textContent"), '0');
+      await waitFor(async () => {
+        assert.deepEqual(await page.run(visible), [], 'i repo non hanno programmi');
+        assert.equal(await page.run("document.querySelector('[data-empty]').hidden"), false);
+        assert.equal(await page.run("document.querySelector('[data-empty]').textContent"), w.empty);
+        assert.equal(await page.run("document.querySelector('[data-result-count]').textContent"), '0');
+      });
       await page.run(click('[data-reset-filters]'));
-      await settle();
-      same(await page.run(visible), ids, 'Azzera filtri');
-      assert.deepEqual(await page.run("['stars_min','level_ai','program','provider','category'].map(n => document.querySelector('[data-filter='+n+']').value)"), ['', '', '', '', '']);
-      assert.equal(await page.run("document.querySelector('[data-catalog-kind=all]').getAttribute('aria-pressed')"), 'true');
-      assert.equal(await page.run("document.querySelector('[data-filter=sort]').value"), 'stars');
+      await waitFor(async () => {
+        same(await page.run(visible), ids, 'Azzera filtri');
+        assert.deepEqual(await page.run("['stars_min','level_ai','program','provider','category'].map(n => document.querySelector('[data-filter='+n+']').value)"), ['', '', '', '', '']);
+        assert.equal(await page.run("document.querySelector('[data-catalog-kind=all]').getAttribute('aria-pressed')"), 'true');
+        assert.equal(await page.run("document.querySelector('[data-filter=sort]').value"), 'stars');
+      });
 
     } finally {
       await page.close();
@@ -376,51 +403,80 @@ for (const language of ['it', 'en']) {
     try {
       const ids = ai.entries.map(entry => entry.id);
       await page.run(click('[data-section-tab="ai"]'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
+        same(await page.run(visible), ids, 'sezione AI pronta');
+      });
       // ricerca per nome; ordinamenti: più stelle, più recenti, nome
       const wanted = ai.entries[11];
       await page.run(`(()=>{const s=document.querySelector('[data-catalog-search]');s.value=${JSON.stringify(wanted.name)};s.dispatchEvent(new Event('input',{bubbles:true}))})()`);
-      await sleep(600);
-      assert.ok((await page.run(visible)).includes(wanted.id), 'la ricerca per nome trova la voce');
+      await waitFor(async () => {
+        assert.ok((await page.run(visible)).includes(wanted.id), 'la ricerca per nome trova la voce');
+      });
       await page.run(click('[data-reset-filters]'));
       assert.deepEqual(await page.run("[...document.querySelector('[data-filter=sort]').options].map(o => o.value)"), ['stars', 'latest', 'name']);
-      const order = async value => { await page.run(choose('sort', value)); await settle(); return page.run(visible); };
+      const order = async (value, check) => {
+        await page.run(choose('sort', value));
+        await waitFor(check);
+      };
       const byId = id => ai.entries.find(entry => entry.id === id);
-      const stars = (await order('stars')).map(id => byId(id).stars.count);
-      assert.deepEqual(stars, [...stars].sort((a, b) => b - a), 'ordinate per stelle');
-      const dates = (await order('latest')).map(id => byId(id).last_commit);
-      assert.deepEqual(dates, [...dates].sort().reverse(), 'ordinate per ultimo commit');
-      const names = (await order('name')).map(id => byId(id).name);
-      assert.deepEqual(names, [...names].sort(collator(language).compare), 'ordinate per nome');
-      await page.run(choose('sort', 'stars'));
+      await order('stars', async () => {
+        const stars = (await page.run(visible)).map(id => byId(id).stars.count);
+        assert.equal(stars.length, ids.length);
+        assert.deepEqual(stars, [...stars].sort((a, b) => b - a), 'ordinate per stelle');
+      });
+      await order('latest', async () => {
+        const dates = (await page.run(visible)).map(id => byId(id).last_commit);
+        assert.equal(dates.length, ids.length);
+        assert.deepEqual(dates, [...dates].sort().reverse(), 'ordinate per ultimo commit');
+      });
+      await order('name', async () => {
+        const names = (await page.run(visible)).map(id => byId(id).name);
+        assert.equal(names.length, ids.length);
+        assert.deepEqual(names, [...names].sort(collator(language).compare), 'ordinate per nome');
+      });
+      await order('stars', async () => {
+        const stars = (await page.run(visible)).map(id => byId(id).stars.count);
+        assert.equal(stars.length, ids.length);
+        assert.deepEqual(stars, [...stars].sort((a, b) => b - a));
+      });
 
       // Preferiti: un id AI si salva e compare nei Preferiti della sezione AI soltanto; il testo del vuoto è quello della sezione
       await page.run("document.querySelector('.cell[data-section=\"ai\"] .favorite-btn').click()");
-      await sleep(600);
+      await waitFor(async () => {
+        assert.equal(favorites.has(ai.entries[0].id), true);
+        assert.equal(await page.run("document.querySelector('.cell[data-section=ai] .favorite-btn').getAttribute('aria-pressed')"), 'true');
+      });
       await page.run(click('[data-favorites-only]'));
-      await settle();
-      same(await page.run(visible), [ai.entries[0].id], 'Preferiti AI');
+      await waitFor(async () => {
+        same(await page.run(visible), [ai.entries[0].id], 'Preferiti AI');
+      });
       await page.run(click('[data-section-tab="app"]'));
-      await sleep(900);
-      assert.deepEqual(await page.run(visible), apps.map(app => app.id), 'di nuovo tutte le app, nello stesso ordine');
+      await waitFor(async () => {
+        assert.deepEqual(await page.run(visible), apps.map(app => app.id), 'di nuovo tutte le app, nello stesso ordine');
+      });
       await page.run(click('[data-favorites-only]'));
-      await settle();
-      same(await page.run(visible), [], 'nessun Preferito AI nella sezione App');
-      if (w.emptyApps) assert.equal(await page.run("document.querySelector('[data-empty]').textContent"), w.emptyApps);
+      await waitFor(async () => {
+        same(await page.run(visible), [], 'nessun Preferito AI nella sezione App');
+        if (w.emptyApps) assert.equal(await page.run("document.querySelector('[data-empty]').textContent"), w.emptyApps);
+      });
       await page.run("document.querySelector('.cell[data-app=\"" + apps[0].id + "\"] .favorite-btn').click()");
-      await sleep(600);
+      await waitFor(() => { assert.equal(favorites.has(apps[0].id), true); });
       await page.run(click('[data-section-tab="ai"]'));
-      await sleep(900);
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
+      });
       await page.run(click('[data-reset-filters]'));
       await page.run(click('[data-favorites-only]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('[data-empty]').hidden"), true);
-      same(await page.run(visible), [ai.entries[0].id], 'Preferiti AI, con un preferito anche nelle app');
+      await waitFor(async () => {
+        assert.equal(await page.run("document.querySelector('[data-empty]').hidden"), true);
+        same(await page.run(visible), [ai.entries[0].id], 'Preferiti AI, con un preferito anche nelle app');
+      });
       await page.run("document.querySelector('.cell[data-app=\"" + ai.entries[0].id + "\"] .favorite-btn').click()");
-      await sleep(600);
-      await settle();
-      assert.deepEqual(await page.run(visible), []);
-      assert.equal(await page.run("document.querySelector('[data-empty]').textContent"), w.emptyFavorites, 'il vuoto dei Preferiti AI non dipende dai preferiti delle app');
+      await waitFor(async () => {
+        assert.deepEqual(await page.run(visible), []);
+        assert.equal(await page.run("document.querySelector('[data-empty]').textContent"), w.emptyFavorites, 'il vuoto dei Preferiti AI non dipende dai preferiti delle app');
+      });
     } finally {
       await page.close();
     }
@@ -434,7 +490,11 @@ for (const language of ['it', 'en']) {
       if (!soon) {
         await page.run(click('[data-section-tab="ai"]'));
         await page.run(choose('program', 'cursor'));
-        await settle();
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('.app').dataset.section"), 'ai');
+          assert.equal(await page.run("document.querySelector('[data-filter=program]').value"), 'cursor');
+          same(await page.run(visible), ai.entries.filter(entry => entry.compatible.some(c => c.program === 'cursor')).map(entry => entry.id), 'programma Cursor pronto');
+        });
       }
       // testo da 4,5:1 e bordi dei campi da 3:1 (regola 21). Con AI «In arrivo» restano i controlli generici
       // della sezione App, incluso il soon-tag nuovo sulla voce AI; le prove AI-specifiche si riprendono all'accensione.
@@ -464,30 +524,31 @@ for (const language of ['it', 'en']) {
       // finestra stretta: tutte le voci della barra entrano, niente scorre di lato, la colonna delle categorie sparisce nella sezione AI
       for (const width of [900, 830, 819]) {
         await page.send('Emulation.setDeviceMetricsOverride', {width, height: 1000, deviceScaleFactor: 1, mobile: false});
-        await sleep(500);
-        const layout = await page.run(`(() => { const items = [...document.querySelectorAll('.sections .section-tab')]; return {
-          inside: items.every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height > 0; }),
-          scroll: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth,
-          header: document.querySelector('.top').getBoundingClientRect().height,
-          rail: getComputedStyle(document.querySelector('.rail')).display,
-          mcp: document.querySelector('.agent-link').getBoundingClientRect().width,
-          mcpName: document.querySelector('.agent-link').innerText.trim(),
-          settings: (r => [r.width, r.height])(document.querySelector('.settings-link').getBoundingClientRect()),
-          category: document.querySelector('[data-filter=category]').getClientRects().length > 0,
-          filtersInside: [...document.querySelectorAll('.catalog-filters > *:not([hidden])')].every(e => e.getBoundingClientRect().right <= innerWidth) }; })()`);
-        assert.equal(layout.inside, true, `voci della barra dentro la finestra a ${width} px`);
-        assert.equal(layout.header, 46, `la barra resta da 46 px a ${width} px`);
-        // Nella App lo scorrimento laterale a 900 px c'è già prima di questa PR (misurato: 911 px sulla base):
-        // con AI «In arrivo» si copre ciò che la PR cambia, la barra con il soon-tag nuovo; il resto si riprende all'accensione.
-        if (!soon) {
-          assert.equal(layout.scroll, true, `nessuno scorrimento laterale a ${width} px`);
-          assert.equal(layout.rail, 'none', `colonna delle categorie nascosta a ${width} px`);
-          assert.equal(layout.category, true);
-          assert.equal(layout.filtersInside, true, `filtri dentro la finestra a ${width} px`);
-        }
-        assert.ok(layout.settings[0] >= 27 && layout.settings[1] >= 27, `l'icona delle impostazioni non si schiaccia a ${width} px: ${layout.settings}`);
-        if (width < 820) assert.equal(layout.mcpName, 'MCP', 'sotto 820 px il tasto dice MCP');
-        else assert.match(layout.mcpName, /MCP/);
+        await waitFor(async () => {
+          const layout = await page.run(`(() => { const items = [...document.querySelectorAll('.sections .section-tab')]; return {
+            inside: items.every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height > 0; }),
+            scroll: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth,
+            header: document.querySelector('.top').getBoundingClientRect().height,
+            rail: getComputedStyle(document.querySelector('.rail')).display,
+            mcp: document.querySelector('.agent-link').getBoundingClientRect().width,
+            mcpName: document.querySelector('.agent-link').innerText.trim(),
+            settings: (r => [r.width, r.height])(document.querySelector('.settings-link').getBoundingClientRect()),
+            category: document.querySelector('[data-filter=category]').getClientRects().length > 0,
+            filtersInside: [...document.querySelectorAll('.catalog-filters > *:not([hidden])')].every(e => e.getBoundingClientRect().right <= innerWidth) }; })()`);
+          assert.equal(layout.inside, true, `voci della barra dentro la finestra a ${width} px`);
+          assert.equal(layout.header, 46, `la barra resta da 46 px a ${width} px`);
+          // Nella App lo scorrimento laterale a 900 px c'è già prima di questa PR (misurato: 911 px sulla base):
+          // con AI «In arrivo» si copre ciò che la PR cambia, la barra con il soon-tag nuovo; il resto si riprende all'accensione.
+          if (!soon) {
+            assert.equal(layout.scroll, true, `nessuno scorrimento laterale a ${width} px`);
+            assert.equal(layout.rail, 'none', `colonna delle categorie nascosta a ${width} px`);
+            assert.equal(layout.category, true);
+            assert.equal(layout.filtersInside, true, `filtri dentro la finestra a ${width} px`);
+          }
+          assert.ok(layout.settings[0] >= 27 && layout.settings[1] >= 27, `l'icona delle impostazioni non si schiaccia a ${width} px: ${layout.settings}`);
+          if (width < 820) assert.equal(layout.mcpName, 'MCP', 'sotto 820 px il tasto dice MCP');
+          else assert.match(layout.mcpName, /MCP/);
+        });
       }
     } finally {
       await page.close();
@@ -505,16 +566,18 @@ test('un ai.json rotto non lascia una sezione vuota: il motivo si vede solo dove
         assert.match(await page.run("document.querySelector('[data-section-soon=\"ai\"]').textContent"), /Coming soon/);
         assert.equal(await page.run("document.querySelector('[data-section-soon=\"ai\"]').getAttribute('aria-describedby')"), 'section-soon-note');
         await page.run(click('[data-section-soon="ai"]'));
-        await settle();
-        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
+        });
         await sleep(2500);
         assert.doesNotMatch(await page.run("document.querySelector('.status').textContent"), /AI section unavailable/, 'niente avviso AI con la voce in arrivo');
       } else {
         assert.equal(await page.run("document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-disabled')"), 'true');
         assert.match(await page.run("document.getElementById(document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-describedby')).textContent"), /AI section unavailable: E_STELLE/);
         await page.run(click('[data-section-tab="ai"]'));
-        await settle();
-        assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
+        await waitFor(async () => {
+          assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
+        });
         // il motivo resta nella barra di stato dopo gli aggiornamenti di 1 secondo
         await sleep(2500);
         assert.match(await page.run("document.querySelector('.status').textContent"), /AI section unavailable: E_STELLE/);

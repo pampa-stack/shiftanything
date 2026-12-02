@@ -289,6 +289,7 @@ for (const language of ['it', 'en']) {
       await page.run(click(cardButton(skillEntry.id)));
       await waitFor(async () => {
         const state = await page.run(dialogState);
+        assert.equal(state.open, true);
         assert.ok(state.summary.includes('skills'), state.summary);
       });
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));
@@ -299,6 +300,7 @@ for (const language of ['it', 'en']) {
       await page.run(click(cardButton(repoEntry.id)));
       await waitFor(async () => {
         const state = await page.run(dialogState);
+        assert.equal(state.open, true);
         assert.equal(state.scopeVisible, false);
         assert.equal(state.folderVisible, true);
         assert.equal(state.tools.length, 0);
@@ -319,6 +321,7 @@ for (const language of ['it', 'en']) {
       await page.run(click(cardButton(repoEntry.id)));
       await waitFor(async () => {
         const state = await page.run(dialogState);
+        assert.equal(state.open, true);
         assert.equal(state.records.length, 1);
         assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.open]);
       });
@@ -341,6 +344,7 @@ for (const language of ['it', 'en']) {
       await page.run(click(cardButton(mcpEntry.id)));
       await waitFor(async () => {
         const state = await page.run(dialogState);
+        assert.equal(state.open, true);
         assert.ok(state.tools.every(tool => tool.disabled && !tool.checked));
         assert.equal(state.noPrograms, words.noPrograms);
         assert.equal(state.confirm.disabled, true);
@@ -357,6 +361,7 @@ for (const language of ['it', 'en']) {
       await waitFor(async () => {
         const state = await page.run(dialogState);
         assert.equal(state.confirm.disabled, true);
+        assert.equal(state.open, true);
         assert.equal(state.confirm.title, words.readOnly);
       });
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));

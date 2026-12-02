@@ -102,6 +102,7 @@
   document.body.append(confirmation);
   const labels = it ? {install:'Installa',update:'Aggiorna',open:'Apri',remove:'Rimuovi',cancel:'Annulla operazione',update_all:'Aggiorna tutte'} : {install:'Install',update:'Update',open:'Open',remove:'Remove',cancel:'Cancel operation',update_all:'Update all'};
   let pendingId;
+  let pendingAiId;
   const sizeFormatter = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 1});
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
@@ -353,7 +354,7 @@
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
+      snapshot.pending, snapshot.pending_ai, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;
@@ -434,6 +435,7 @@
     const controls = detail?.querySelector('.native-management');
     if (controls) controls.hidden = [...controls.children].every(child => child.hidden);
     if (snapshot.pending) {
+      pendingAiId = undefined;
       if (pendingId !== snapshot.pending.id) launchCheckbox.checked = Boolean(snapshot.offer_open_after_install);
       firstOpen.hidden = !snapshot.offer_open_after_install;
       pendingId = snapshot.pending.id;
@@ -458,18 +460,42 @@
       approveButton.textContent = openApps.length ? (it ? 'Chiudi e aggiorna' : 'Quit and update') : (it ? 'Approva' : 'Approve');
       approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = Boolean(closing);
       if (!confirmation.open) confirmation.showModal();
-    } else { pendingId=undefined; if (confirmation.open) confirmation.close(); }
+    } else if (snapshot.pending_ai) {
+      pendingId = undefined;
+      pendingAiId = snapshot.pending_ai.id;
+      firstOpen.hidden = true;
+      const ai = snapshot.pending_ai;
+      const aiLabels = it
+        ? {install:'Installa voce AI', remove:'Rimuovi voce AI', cancel:'Annulla ultima scrittura AI', open:'Apri cartella registrata AI'}
+        : {install:'Install AI entry', remove:'Remove AI entry', cancel:'Undo last AI write', open:'Open recorded AI folder'};
+      confirmation.querySelector('h2').textContent = aiLabels[ai.operation] || labels[ai.operation];
+      const parts = [ai.entry];
+      if (ai.tools?.length) parts.push(ai.tools.join(', '));
+      parts.push(ai.scope === 'global' ? (it ? 'globale' : 'global') : (ai.project || (it ? 'progetto' : 'project')));
+      const destination = snapshot.isolated_profile
+        ? (it ? ' · Azione nel profilo temporaneo.' : ' · Action in the temporary profile.')
+        : (it ? ' · Azione su questo computer.' : ' · Action on this computer.');
+      confirmation.querySelector('p').textContent = parts.join(' · ') + destination;
+      const approveButton = confirmation.querySelector('[data-approve]');
+      approveButton.textContent = it ? 'Approva' : 'Approve';
+      approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = false;
+      if (!confirmation.open) confirmation.showModal();
+    } else { pendingId=undefined; pendingAiId=undefined; if (confirmation.open) confirmation.close(); }
   }
   document.addEventListener('app-detail-open', () => { if (current) render(current, {force:true}); });
   async function decide(approve) {
-    if (!pendingId || requesting) return;
+    if ((!pendingId && !pendingAiId) || requesting) return;
     requesting=true;
     try {
-      const openAfterInstall = approve && !firstOpen.hidden && launchCheckbox.checked;
-      if (approve && current?.open_for_update?.length) {
-        render({...current,quitting_for_update:true}, {force:true});
+      if (pendingAiId) {
+        await invoke('decide_ai_action',{requestId:pendingAiId,approve});
+      } else {
+        const openAfterInstall = approve && !firstOpen.hidden && launchCheckbox.checked;
+        if (approve && current?.open_for_update?.length) {
+          render({...current,quitting_for_update:true}, {force:true});
+        }
+        await invoke('decide_native_action',{requestId:pendingId,approve,openAfterInstall});
       }
-      await invoke('decide_native_action',{requestId:pendingId,approve,openAfterInstall});
       render(await invoke('native_snapshot'));
     }
     catch(error) { actionError=String(error); status.textContent=actionError; }

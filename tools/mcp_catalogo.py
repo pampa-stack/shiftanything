@@ -466,6 +466,12 @@ def configure_bridge(root: Path, read_root: Path, write_root: Path):
                 return {"error": "invalid_project_path"}
             if not real.is_dir() or not real.is_relative_to(read_root) or not real.is_relative_to(write_root):
                 return {"error": "path_outside_automation_roots"}
+            try:
+                home = Path.home().resolve(strict=True)
+            except (OSError, RuntimeError):
+                return {"error": "home_unavailable"}
+            if not real.is_relative_to(home):
+                return {"error": "path_outside_home"}
             resolved_project = str(real)
         state = snapshot()
         if "error" in state or state.get("stale"):

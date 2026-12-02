@@ -73,7 +73,7 @@ pub fn publish(snapshot: &Snapshot) {
     publish_in(&root, snapshot);
 }
 
-pub(crate) fn publish_in(root: &std::path::Path, snapshot: &Snapshot) {
+pub fn publish_in(root: &std::path::Path, snapshot: &Snapshot) {
     if std::fs::symlink_metadata(root).is_ok_and(|metadata| metadata.file_type().is_symlink()) {
         return;
     }

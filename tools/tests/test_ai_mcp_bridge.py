@@ -13,6 +13,7 @@ Needs the `mcp` package (`uv run --with mcp==1.30.0 python -m unittest discover 
 
 import asyncio
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -49,8 +50,11 @@ class AiBridgeTools(unittest.TestCase):
         async def scenario():
             with tempfile.TemporaryDirectory(prefix=".mcp-ai-proof-", dir=ROOT) as folder:
                 bridge = Path(folder)
-                allowed_project = bridge / "proj"
-                allowed_project.mkdir()
+                fake_home = bridge / "home"
+                allowed_project = fake_home / "proj"
+                allowed_project.mkdir(parents=True)
+                in_root_outside_home = bridge / "outside-home"
+                in_root_outside_home.mkdir()
                 outside_dir = tempfile.TemporaryDirectory()
                 self.addCleanup(outside_dir.cleanup)
 
@@ -77,6 +81,7 @@ class AiBridgeTools(unittest.TestCase):
                     (bridge / "snapshot.json").write_text(json.dumps(state), encoding="utf-8")
 
                 publish()
+                env = {**os.environ, "HOME": str(fake_home)}
                 params = StdioServerParameters(
                     command=sys.executable,
                     args=[
@@ -88,6 +93,7 @@ class AiBridgeTools(unittest.TestCase):
                         "--bridge-root",
                         str(bridge),
                     ],
+                    env=env,
                 )
                 async with stdio_client(params) as (reader, writer):
                     async with ClientSession(reader, writer) as session:
@@ -120,6 +126,18 @@ class AiBridgeTools(unittest.TestCase):
                             project=outside_dir.name,
                         )
                         self.assertEqual(outside_res["error"], "path_outside_automation_roots")
+                        self.assertFalse((bridge / "ai-request.json").exists())
+
+                        # Project inside automation roots yet outside HOME is also refused before queueing.
+                        outside_home_res = await call(
+                            "request_ai_action",
+                            operation="install",
+                            entry="ai-modelcontextprotocol--servers",
+                            scope="project",
+                            tools=["claude-code"],
+                            project=str(in_root_outside_home),
+                        )
+                        self.assertEqual(outside_home_res["error"], "path_outside_home")
                         self.assertFalse((bridge / "ai-request.json").exists())
 
                         # `open` with a caller-supplied path is refused.

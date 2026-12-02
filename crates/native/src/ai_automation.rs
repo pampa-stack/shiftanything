@@ -248,8 +248,15 @@ impl AiAutomationRoots {
             return Ok(());
         }
         let project = self.validate_project(request.project.as_deref(), true)?;
+        let project_text = project.as_ref().map(|p| p.to_string_lossy().into_owned());
         let roots = self.ai_roots(project.clone());
         self.check_write(&self.records_path())?;
+        if request.operation == Operation::Remove && !self.has_matching_record(request, project_text.as_deref(), false)? {
+            return Err("nothing the launcher installed here to remove".into());
+        }
+        if request.operation == Operation::Cancel && !self.has_matching_record(request, project_text.as_deref(), true)? {
+            return Err("nothing the launcher installed here to undo".into());
+        }
         match entry.kind.as_str() {
             "mcp" => {
                 self.check_write(&backup_dir(&roots))?;
@@ -278,6 +285,18 @@ impl AiAutomationRoots {
         Ok(())
     }
 
+    fn has_matching_record(&self, request: &AiRequest, project_text: Option<&str>, mcp_only: bool) -> Result<bool, String> {
+        let tool = request.tools.first().copied();
+        let records = self.load_records()?;
+        Ok(records.iter().any(|r| {
+            r.entry == request.entry
+                && r.tool == tool
+                && r.scope == request.scope
+                && r.project.as_deref() == project_text
+                && (!mcp_only || r.kind == "mcp")
+        }))
+    }
+
     /// Resolve the recorded repository clone for `entry_id`, verifying it still exists, stays inside
     /// `home` and `read_root`, and carries this entry's marker.
     pub fn resolve_recorded_repo(&self, entry_id: &str) -> Result<PathBuf, String> {
@@ -299,6 +318,17 @@ impl AiAutomationRoots {
             return Err("the recorded clone folder no longer carries this entry's marker".into());
         }
         Ok(real)
+    }
+
+    /// Execute a request that has already been explicitly confirmed by the user (GUI dialog or
+    /// headless approval gate). Revalidates request, roots and records before touching disk.
+    pub fn execute_confirmed(&self, request: &AiRequest) -> Result<AiOutcome, String> {
+        self.execute(request, |path| crate::process::open(path.as_os_str()))
+    }
+
+    /// Execute an explicitly confirmed request with a custom opener (for tests and headless proofs).
+    pub fn execute_confirmed_with_opener(&self, request: &AiRequest, opener: impl FnOnce(&Path) -> Result<(), String>) -> Result<AiOutcome, String> {
+        self.execute(request, opener)
     }
 
     fn execute(&self, request: &AiRequest, opener: impl FnOnce(&Path) -> Result<(), String>) -> Result<AiOutcome, String> {
@@ -436,7 +466,6 @@ impl AiAutomationRoots {
     }
 
     fn execute_remove(&self, request: &AiRequest) -> Result<AiOutcome, String> {
-        let entry = ai_catalog::entry(&request.entry).ok_or("unknown AI entry")?;
         let project_path = self.validate_project(request.project.as_deref(), true)?;
         let roots = self.ai_roots(project_path);
         let project_text = roots.project.as_ref().map(|p| p.to_string_lossy().into_owned());
@@ -461,7 +490,7 @@ impl AiAutomationRoots {
             }
         }
         if !matched_any {
-            self.remove_unrecorded(&roots, entry, request, &mut outcome)?;
+            return Err("nothing the launcher installed here to remove".into());
         }
         self.save_records(&keep)?;
         outcome.state = if outcome.errors.is_empty() {
@@ -496,65 +525,17 @@ impl AiAutomationRoots {
         }
     }
 
-    fn remove_unrecorded(&self, roots: &AiRoots, entry: &ai_catalog::Entry, request: &AiRequest, outcome: &mut AiOutcome) -> Result<(), String> {
-        let tool = request.tools.first().copied();
-        let project_text = roots.project.as_ref().map(|p| p.to_string_lossy().into_owned());
-        match entry.kind.as_str() {
-            "mcp" => {
-                let tool = tool.ok_or("choose a program to remove")?;
-                let mcp = install_spec(&request.entry).and_then(|s| s.mcp.as_ref()).ok_or("no verified spec to remove")?;
-                let path = roots.config_path(tool, request.scope)?;
-                self.check_write(&path)?;
-                remove_mcp(roots, tool, request.scope, mcp)?;
-                outcome.removed.push(AiRecord {
-                    entry: request.entry.clone(),
-                    kind: "mcp".into(),
-                    tool: Some(tool),
-                    scope: request.scope,
-                    project: project_text,
-                    path: path.to_string_lossy().into_owned(),
-                });
-            }
-            "skill" => {
-                let tool = tool.ok_or("choose a program to remove")?;
-                let dir = roots.skills_dir(tool, request.scope)?;
-                self.check_write(&dir)?;
-                for name in installed_skill_names(&dir, &request.entry) {
-                    remove_skill(&dir, &name, &request.entry)?;
-                    outcome.removed.push(AiRecord {
-                        entry: request.entry.clone(),
-                        kind: "skill".into(),
-                        tool: Some(tool),
-                        scope: request.scope,
-                        project: project_text.clone(),
-                        path: dir.join(&name).to_string_lossy().into_owned(),
-                    });
-                }
-            }
-            "repo" => {
-                let project = roots.project.as_deref().ok_or("choose a project folder first")?;
-                let name = repo_folder_name(&entry.repo).ok_or("the repository address has no folder name")?;
-                let dest = project.join(name);
-                self.check_write(&dest)?;
-                remove_clone(&dest, &request.entry)?;
-                outcome.removed.push(AiRecord {
-                    entry: request.entry.clone(),
-                    kind: "repo".into(),
-                    tool: None,
-                    scope: InstallScope::Project,
-                    project: project_text,
-                    path: dest.to_string_lossy().into_owned(),
-                });
-            }
-            other => return Err(format!("unknown entry kind {other}")),
-        }
-        Ok(())
-    }
-
     fn execute_undo(&self, request: &AiRequest) -> Result<AiOutcome, String> {
         let tool = *request.tools.first().ok_or("choose a program to undo")?;
         let project_path = self.validate_project(request.project.as_deref(), true)?;
         let project_text = project_path.as_ref().map(|p| p.to_string_lossy().into_owned());
+        let mut records = self.load_records()?;
+        if !records
+            .iter()
+            .any(|r| r.entry == request.entry && r.tool == Some(tool) && r.scope == request.scope && r.project == project_text && r.kind == "mcp")
+        {
+            return Err("nothing the launcher installed here to undo".into());
+        }
         let roots = self.ai_roots(project_path);
         let path = roots.config_path(tool, request.scope)?;
         self.check_write(&path)?;
@@ -562,7 +543,6 @@ impl AiAutomationRoots {
         let mcp = install_spec(&request.entry).and_then(|s| s.mcp.as_ref()).ok_or("this MCP entry has no verified command")?;
         undo(&roots, &path, &mcp.name)?;
         // Keep `ai-installs.json` aligned with the restored file state.
-        let mut records = self.load_records()?;
         let live = mcp_state(&roots, tool, request.scope, mcp).unwrap_or(Detection::NotInstalled);
         let record = AiRecord {
             entry: request.entry.clone(),

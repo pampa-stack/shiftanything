@@ -92,6 +92,20 @@ fn roots_for(isolated: bool, root: &Path, project: Option<PathBuf>) -> Result<Ai
     Ok(roots)
 }
 
+/// Confined automation roots for this launcher profile, reused by the bridge consumer and local API.
+pub fn automation_roots(isolated: bool, root: &Path) -> Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String> {
+    let roots = roots_for(isolated, root, None)?;
+    let bound = if isolated {
+        root.to_path_buf()
+    } else {
+        let home = roots.home.canonicalize().unwrap_or_else(|_| roots.home.clone());
+        let root_real = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
+        let cfg_real = roots.config_dir.canonicalize().unwrap_or_else(|_| roots.config_dir.clone());
+        if root_real.starts_with(&home) && cfg_real.starts_with(&home) { home } else { return Err("profile directories escaped home".into()) }
+    };
+    artcraft_launcher_native::ai_automation::AiAutomationRoots::new(roots.home, roots.config_dir, root.to_path_buf(), bound.clone(), bound)
+}
+
 /// A chosen project folder: absolute, real, a directory, and inside the user's home, so a
 /// project-scope write can never land in a system folder. Canonicalized so a symlink cannot
 /// move the write somewhere else after the check.

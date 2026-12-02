@@ -682,6 +682,20 @@ struct DesktopHost {
     /// Settings asks once per app's package, and the macOS answer probes the disk. There are
     /// only a handful of distinct questions (format and architecture).
     default_folders: Vec<DefaultFolderAnswer>,
+    /// Cached AI inventory refreshed at most once per second (invalidated on AI action execution).
+    ai_inventory_cache: Option<(i64, Vec<artcraft_launcher_core::ai_install::AiInventoryEntry>)>,
+}
+
+fn desktop_ai_roots() -> Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String> {
+    let roots = artcraft_launcher_native::ai_install::AiRoots::system(None).ok_or("this computer has no home directory")?;
+    let state_dir = artcraft_launcher_native::paths::Paths::new()?.data;
+    let home = roots.home.canonicalize().unwrap_or_else(|_| roots.home.clone());
+    let cfg = roots.config_dir.canonicalize().unwrap_or_else(|_| roots.config_dir.clone());
+    let data = state_dir.canonicalize().unwrap_or_else(|_| state_dir.clone());
+    if !cfg.starts_with(&home) || !data.starts_with(&home) {
+        return Err("profile directories escaped home".into());
+    }
+    artcraft_launcher_native::ai_automation::AiAutomationRoots::new(roots.home, roots.config_dir, state_dir, home.clone(), home)
 }
 
 impl Host for DesktopHost {
@@ -693,6 +707,27 @@ impl Host for DesktopHost {
     }
     fn automation_request(&mut self) -> Option<artcraft_launcher_core::automation::Request> {
         artcraft_launcher_native::automation::take_request()
+    }
+    fn automation_ai_request(&mut self) -> Option<artcraft_launcher_core::ai_install::AiRequest> {
+        artcraft_launcher_native::automation::take_ai_request()
+    }
+    fn automation_ai_inventory(&mut self) -> Vec<artcraft_launcher_core::ai_install::AiInventoryEntry> {
+        let now = artcraft_launcher_native::now();
+        if let Some((at, entries)) = &self.ai_inventory_cache
+            && *at == now
+        {
+            return entries.clone();
+        }
+        let entries = desktop_ai_roots().and_then(|roots| roots.status(None, None)).unwrap_or_default();
+        self.ai_inventory_cache = Some((now, entries.clone()));
+        entries
+    }
+    fn automation_ai_validate(&self, request: &artcraft_launcher_core::ai_install::AiRequest) -> Result<(), String> {
+        desktop_ai_roots()?.validate_request(request)
+    }
+    fn automation_ai_execute(&mut self, request: &artcraft_launcher_core::ai_install::AiRequest) -> Result<String, String> {
+        self.ai_inventory_cache = None;
+        desktop_ai_roots()?.execute_confirmed(request).map(|outcome| outcome.state)
     }
     fn automation_publish(&mut self, snapshot: &artcraft_launcher_core::automation::Snapshot) {
         artcraft_launcher_native::automation::publish(snapshot);
@@ -804,7 +839,7 @@ impl Launcher {
             system_theme: system_theme::Monitor::default(),
             ui: LauncherUi::new(&windowless, backend, Settings::default()),
             tray: None,
-            host: DesktopHost { tray: false, quit: false, default_folders: Vec::new() },
+            host: DesktopHost { tray: false, quit: false, default_folders: Vec::new(), ai_inventory_cache: None },
             starts,
             windowless,
             run_again,

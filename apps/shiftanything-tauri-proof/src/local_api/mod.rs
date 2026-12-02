@@ -19,12 +19,14 @@ struct Settings {
 }
 
 pub struct LocalApi {
+    profile_root: PathBuf,
     directory: PathBuf,
     keys: Arc<Keys>,
     audit: Arc<audit::Audit>,
     server: Mutex<Option<server::Server>>,
     error: Mutex<Option<String>>,
     lifecycle: bool,
+    isolated: bool,
 }
 
 #[derive(Serialize)]
@@ -44,7 +46,7 @@ pub struct Created {
 }
 
 impl LocalApi {
-    pub fn new(root: &Path, lifecycle: bool) -> Result<Self, String> {
+    pub fn new(root: &Path, lifecycle: bool, isolated: bool) -> Result<Self, String> {
         let directory = root.join("local-api");
         if std::fs::symlink_metadata(&directory).is_ok_and(|metadata| metadata.file_type().is_symlink()) {
             return Err("local API directory is a symlink".into());
@@ -56,12 +58,14 @@ impl LocalApi {
             std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700)).map_err(|error| error.to_string())?;
         }
         Ok(Self {
+            profile_root: root.to_path_buf(),
             keys: Arc::new(Keys::new(directory.join("keys.json"), Box::new(SystemKeyring))),
             audit: Arc::new(audit::Audit::new(&directory)),
             directory,
             server: Mutex::default(),
             error: Mutex::default(),
             lifecycle,
+            isolated,
         })
     }
 
@@ -81,7 +85,8 @@ impl LocalApi {
         }
         let started = self.keys.load().and_then(|()| {
             let bridge = artcraft_launcher_native::automation::directory()?;
-            server::Server::start(PORT, Arc::new(server::Context::new(self.keys.clone(), self.audit.clone(), bridge)))
+            let ai_roots = crate::ai_install::automation_roots(self.isolated, &self.profile_root);
+            server::Server::start(PORT, Arc::new(server::Context::new(self.keys.clone(), self.audit.clone(), bridge, ai_roots)))
         });
         let mut error = self.error.lock().unwrap_or_else(PoisonError::into_inner);
         match started {

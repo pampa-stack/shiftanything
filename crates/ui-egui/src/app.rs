@@ -84,6 +84,18 @@ pub trait Host {
     fn automation_request(&mut self) -> Option<artcraft_launcher_core::automation::Request> {
         None
     }
+    fn automation_ai_request(&mut self) -> Option<artcraft_launcher_core::ai_install::AiRequest> {
+        None
+    }
+    fn automation_ai_inventory(&mut self) -> Vec<artcraft_launcher_core::ai_install::AiInventoryEntry> {
+        Vec::new()
+    }
+    fn automation_ai_validate(&self, request: &artcraft_launcher_core::ai_install::AiRequest) -> Result<(), String> {
+        request.validate()
+    }
+    fn automation_ai_execute(&mut self, _request: &artcraft_launcher_core::ai_install::AiRequest) -> Result<String, String> {
+        Err("AI automation is available in the desktop launcher".into())
+    }
     fn automation_publish(&mut self, _snapshot: &artcraft_launcher_core::automation::Snapshot) {}
 }
 
@@ -232,6 +244,7 @@ pub struct LauncherUi {
     pub(crate) automation_connection: Option<Result<bool, String>>,
     pub(crate) automation_config: Option<Result<String, String>>,
     pub(crate) automation_pending: Option<artcraft_launcher_core::automation::Request>,
+    pub(crate) automation_ai_pending: Option<artcraft_launcher_core::ai_install::AiRequest>,
     pub(crate) automation_expected: std::collections::HashMap<String, bool>,
     pub(crate) automation_links: std::collections::HashMap<String, Vec<String>>,
     pub(crate) automation_results: std::collections::BTreeMap<String, String>,
@@ -374,6 +387,7 @@ impl LauncherUi {
             automation_connection: None,
             automation_config: None,
             automation_pending: None,
+            automation_ai_pending: None,
             automation_expected: std::collections::HashMap::new(),
             automation_links: std::collections::HashMap::new(),
             automation_results: std::collections::BTreeMap::new(),
@@ -2243,6 +2257,97 @@ mod tests {
         ui.automation_links.insert("photocraft".into(), vec!["dialog-cancel".into()]);
         ui.automation_dialog_closed(&Dialog::Install { app: "photocraft".into(), folder: String::new() });
         assert_eq!(ui.automation_results["dialog-cancel:photocraft"], "cancelled before native operation");
+    }
+
+    #[test]
+    fn ai_agent_request_requires_approval_and_publishes_ai_inventory() {
+        use artcraft_launcher_core::ai_install::{AiInventoryEntry, AiRequest, AiTool, AiToolState, InstallScope};
+        use artcraft_launcher_core::automation::{Operation, Snapshot};
+        use egui_kittest::kittest::Queryable;
+
+        struct AiHost {
+            queued: Rc<RefCell<Option<AiRequest>>>,
+            executed: Rc<RefCell<Vec<String>>>,
+            published: Rc<RefCell<Option<Snapshot>>>,
+        }
+        impl Host for AiHost {
+            fn automation_ai_request(&mut self) -> Option<AiRequest> {
+                self.queued.borrow_mut().take()
+            }
+            fn automation_ai_inventory(&mut self) -> Vec<AiInventoryEntry> {
+                vec![AiInventoryEntry {
+                    id: "ai-modelcontextprotocol--servers".into(),
+                    kind: "mcp".into(),
+                    installable: true,
+                    tools: vec![AiToolState {
+                        tool: AiTool::ClaudeCode,
+                        scope: InstallScope::Global,
+                        project: None,
+                        state: if self.executed.borrow().is_empty() { "not_installed" } else { "installed" }.into(),
+                        file: ".claude.json".into(),
+                    }],
+                    recorded: Vec::new(),
+                }]
+            }
+            fn automation_ai_execute(&mut self, request: &AiRequest) -> Result<String, String> {
+                self.executed.borrow_mut().push(request.id.clone());
+                Ok(format!("completed: installed {}", request.entry))
+            }
+            fn automation_publish(&mut self, snapshot: &Snapshot) {
+                *self.published.borrow_mut() = Some(snapshot.clone());
+            }
+        }
+
+        let queued = Rc::new(RefCell::new(None));
+        let executed = Rc::new(RefCell::new(Vec::new()));
+        let published = Rc::new(RefCell::new(None));
+        let mut host = AiHost { queued: queued.clone(), executed: executed.clone(), published: published.clone() };
+        let mut h = Harness::builder().with_size(egui::vec2(1280.0, 860.0)).build_ui_state(
+            move |ui, state: &mut Option<LauncherUi>| {
+                let app = state.get_or_insert_with(|| {
+                    let mut launcher = LauncherUi::new(
+                        ui.ctx(),
+                        Box::new(Recorder { sent: Rc::new(RefCell::new(Vec::new())) }),
+                        Settings { language: "en".into(), ..Settings::default() },
+                    );
+                    launcher.caps.manage_apps = true;
+                    launcher
+                });
+                app.logic(ui.ctx(), &mut host);
+                app.ui(ui, &mut host);
+            },
+            None,
+        );
+        h.run_steps(4);
+        assert!(!published.borrow().as_ref().unwrap().ai.is_empty(), "egui snapshot must publish live AI inventory");
+
+        // 1. Queued AI request enters pending without executing; Reject does not execute.
+        let req1 = AiRequest {
+            id: "egui-ai-1".into(),
+            operation: Operation::Install,
+            entry: "ai-modelcontextprotocol--servers".into(),
+            scope: InstallScope::Global,
+            tools: vec![AiTool::ClaudeCode],
+            project: None,
+        };
+        *queued.borrow_mut() = Some(req1.clone());
+        h.run_steps(4);
+        assert!(executed.borrow().is_empty(), "queued AI request must wait for explicit approval");
+        assert_eq!(h.state().as_ref().unwrap().automation_results["egui-ai-1"], "awaiting approval");
+        h.get_by_label("Reject").click_accesskit();
+        h.run_steps(3);
+        assert!(executed.borrow().is_empty(), "rejected AI request must not execute");
+        assert_eq!(h.state().as_ref().unwrap().automation_results["egui-ai-1"], "rejected");
+
+        // 2. Approved AI request executes via Host and updates published snapshot AI state.
+        *queued.borrow_mut() = Some(AiRequest { id: "egui-ai-2".into(), ..req1 });
+        h.run_steps(4);
+        h.get_by_label("Approve").click_accesskit();
+        h.run_steps(3);
+        assert_eq!(*executed.borrow(), vec!["egui-ai-2".to_string()]);
+        assert!(h.state().as_ref().unwrap().automation_results["egui-ai-2"].starts_with("completed:"));
+        let snap = published.borrow().clone().unwrap();
+        assert_eq!(snap.ai[0].tools[0].state, "installed");
     }
 
     /// Opens Settings and its language combo through visible labels, leaving the picker open for a

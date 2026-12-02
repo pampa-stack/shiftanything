@@ -23,17 +23,23 @@ const MAX_CONNECTIONS: usize = 32;
 const BODY_TIMEOUT: Duration = Duration::from_secs(10);
 const CONNECTION_TIMEOUT: Duration = Duration::from_secs(60);
 
-/// Everything a request may touch: keys, the action log and the launcher bridge folder.
+/// Everything a request may touch: keys, the action log, the launcher bridge folder and AI roots.
 pub struct Context {
     pub keys: Arc<Keys>,
     pub audit: Arc<Audit>,
     pub bridge: PathBuf,
+    pub ai_roots: Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String>,
     issued: Mutex<BTreeSet<String>>,
 }
 
 impl Context {
-    pub fn new(keys: Arc<Keys>, audit: Arc<Audit>, bridge: PathBuf) -> Self {
-        Self { keys, audit, bridge, issued: Mutex::default() }
+    pub fn new(
+        keys: Arc<Keys>,
+        audit: Arc<Audit>,
+        bridge: PathBuf,
+        ai_roots: Result<artcraft_launcher_native::ai_automation::AiAutomationRoots, String>,
+    ) -> Self {
+        Self { keys, audit, bridge, ai_roots, issued: Mutex::default() }
     }
 }
 
@@ -388,7 +394,11 @@ fn queue_ai(context: &Context, granted: &Granted, headers: &HeaderMap, body: &[u
         tools: action.tools,
         project: action.project,
     };
-    if let Err(error) = request.validate() {
+    let ai_roots = match &context.ai_roots {
+        Ok(roots) => roots,
+        Err(error) => return Reply::detail(StatusCode::SERVICE_UNAVAILABLE, "ai_roots_unavailable", error.clone()),
+    };
+    if let Err(error) = ai_roots.validate_request(&request) {
         return Reply::detail(StatusCode::CONFLICT, "invalid_ai_request", error);
     }
     match automation::queue_ai_in(&context.bridge, &request) {
@@ -427,8 +437,18 @@ mod tests {
     impl Fixture {
         fn new() -> Self {
             let dir = tempfile::tempdir().unwrap();
-            let bridge = dir.path().join("bridge");
-            std::fs::create_dir(&bridge).unwrap();
+            let root = dir.path().canonicalize().unwrap();
+            let bridge = root.join("bridge");
+            let home = root.join("home");
+            let config = home.join(".config");
+            let project = home.join("progetto");
+            let state = root.join("state");
+            for folder in [&bridge, &home, &config, &project, &state] {
+                std::fs::create_dir_all(folder).unwrap();
+            }
+            let ai_roots = artcraft_launcher_native::ai_automation::AiAutomationRoots::new(home, config, state, root.clone(), root.clone()).unwrap();
+            let ai = ai_roots.status(None, None).unwrap();
+            assert!(!ai.is_empty(), "snapshot AI inventory must be populated");
             let snapshot = Snapshot {
                 updated_at: artcraft_launcher_native::now(),
                 apps: vec![artcraft_launcher_core::automation::InventoryEntry {
@@ -450,28 +470,16 @@ mod tests {
                         at: artcraft_launcher_native::now(),
                     }),
                 }),
-                ai: vec![artcraft_launcher_core::ai_install::AiInventoryEntry {
-                    id: "ai-modelcontextprotocol--servers".into(),
-                    kind: "mcp".into(),
-                    installable: true,
-                    tools: vec![artcraft_launcher_core::ai_install::AiToolState {
-                        tool: AiTool::ClaudeCode,
-                        scope: InstallScope::Global,
-                        project: None,
-                        state: "not_installed".into(),
-                        file: ".claude.json".into(),
-                    }],
-                    recorded: Vec::new(),
-                }],
+                ai,
             };
             std::fs::write(bridge.join("snapshot.json"), serde_json::to_vec(&snapshot).unwrap()).unwrap();
-            let api = dir.path().join("local-api");
+            let api = root.join("local-api");
             std::fs::create_dir(&api).unwrap();
             let keys = Arc::new(Keys::new(api.join("keys.json"), Box::new(Arc::new(MemoryStore::default()))));
             let (_, read) = keys.create("reader", BTreeSet::from([Permission::Read])).unwrap();
             let (_, install) = keys.create("installer", BTreeSet::from([Permission::Install])).unwrap();
             let audit = Arc::new(Audit::new(&api));
-            let server = Server::start(0, Arc::new(Context::new(keys.clone(), audit, bridge))).unwrap();
+            let server = Server::start(0, Arc::new(Context::new(keys.clone(), audit, bridge, Ok(ai_roots)))).unwrap();
             Self { dir, keys, server, read, install }
         }
 
@@ -656,9 +664,30 @@ mod tests {
         let bad_entry = r#"{"operation":"install","entry":"ai-missing--x","scope":"global","tools":["claude-code"]}"#;
         assert_eq!(fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, bad_entry).0, 409);
 
+        // Paths outside the profile home / automation roots (such as /etc) are refused BEFORE 202 and never queued.
+        let outside_etc =
+            r#"{"operation":"install","entry":"ai-modelcontextprotocol--servers","scope":"project","tools":["claude-code"],"project":"/etc"}"#;
+        let (etc_status, etc_body) = fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, outside_etc);
+        assert_eq!(etc_status, 409, "{etc_body}");
+        let bridge = fixture.dir.path().canonicalize().unwrap().join("bridge");
+        assert!(!bridge.join("ai-request.json").exists(), "/etc must never be queued");
+
+        // A project inside the profile home and automation roots is accepted and queued.
+        let valid_proj = fixture.dir.path().canonicalize().unwrap().join("home/progetto");
+        let proj_body = serde_json::json!({
+            "operation": "install",
+            "entry": "ai-modelcontextprotocol--servers",
+            "scope": "project",
+            "tools": ["claude-code"],
+            "project": valid_proj.to_string_lossy(),
+        })
+        .to_string();
+        let (p_status, p_body) = fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, &proj_body);
+        assert_eq!(p_status, 202, "{p_body}");
+        assert!(artcraft_launcher_native::automation::take_ai_request_in(&bridge).is_some());
+
         let (status, body) = fixture.send("POST", "/v1/ai/requests", &fixture.host(), Some(&fixture.install), &headers, install_body);
         assert_eq!(status, 202, "{body}");
-        let bridge = fixture.dir.path().join("bridge");
         let queued = artcraft_launcher_native::automation::take_ai_request_in(&bridge).unwrap();
         assert!(body.contains(&queued.id));
         assert_eq!(queued.operation, Operation::Install);

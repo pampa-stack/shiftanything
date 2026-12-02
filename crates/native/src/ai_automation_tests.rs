@@ -170,14 +170,54 @@ fn operations_outside_profile_or_automation_roots_are_refused() {
 }
 
 #[test]
-fn remove_and_undo_restore_previous_configuration_and_records() {
+fn remove_and_undo_require_a_record_and_restore_previous_configuration() {
     let sb = Sandbox::new();
     let claude_path = sb.home.join(".claude.json");
+    let mcp = install_spec(mcp_entry_id()).unwrap().mcp.as_ref().unwrap();
+
+    // 1. A hand-written server (not recorded in ai-installs.json) is NEVER removed, even if its spec matches.
+    let hand_written = serde_json::json!({
+        "mcpServers": {
+            "existing": {"command": "keep-me"},
+            &mcp.name: mcp.to_json(AiTool::ClaudeCode),
+        }
+    })
+    .to_string();
+    std::fs::write(&claude_path, &hand_written).unwrap();
+    let mut session = sb.session();
+    let remove_unrecorded = AiRequest {
+        id: "req-unrec-rem".into(),
+        operation: Operation::Remove,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode],
+        project: None,
+    };
+    assert!(session.request(remove_unrecorded).unwrap_err().contains("nothing the launcher installed here to remove"));
+    assert_eq!(std::fs::read_to_string(&claude_path).unwrap(), hand_written);
+
+    // 2. A backup created outside our record (no entry in ai-installs.json) is NEVER restored by cancel/undo.
     let original = r#"{"mcpServers":{"existing":{"command":"keep-me"}}}"#;
     std::fs::write(&claude_path, original).unwrap();
+    let raw_roots = AiRoots { home: sb.home.clone(), config_dir: sb.config.clone(), project: None };
+    crate::ai_install::install_mcp(&raw_roots, AiTool::ClaudeCode, InstallScope::Global, mcp, &BTreeMap::new(), false).unwrap();
+    let after_raw = std::fs::read_to_string(&claude_path).unwrap();
+    let undo_unrecorded = AiRequest {
+        id: "req-unrec-undo".into(),
+        operation: Operation::Cancel,
+        entry: mcp_entry_id().into(),
+        scope: InstallScope::Global,
+        tools: vec![AiTool::ClaudeCode],
+        project: None,
+    };
+    assert!(session.request(undo_unrecorded).unwrap_err().contains("nothing the launcher installed here to undo"));
+    assert_eq!(std::fs::read_to_string(&claude_path).unwrap(), after_raw);
 
-    let mut session = sb.session();
-    // Install adds our server alongside existing config.
+    // 3. Recorded install -> cancel (undo) restores the pre-install file byte for byte and clears the record.
+    let sb2 = Sandbox::new();
+    let claude2 = sb2.home.join(".claude.json");
+    std::fs::write(&claude2, original).unwrap();
+    let mut session2 = sb2.session();
     let install = AiRequest {
         id: "req-u-1".into(),
         operation: Operation::Install,
@@ -186,57 +226,35 @@ fn remove_and_undo_restore_previous_configuration_and_records() {
         tools: vec![AiTool::ClaudeCode],
         project: None,
     };
-    session.request(install).unwrap();
-    session.decide("req-u-1", true).unwrap();
-    let installed_text = std::fs::read_to_string(&claude_path).unwrap();
-    assert!(installed_text.contains("existing") && installed_text.contains("mcpServers"), "{installed_text}");
+    session2.request(install.clone()).unwrap();
+    session2.decide("req-u-1", true).unwrap();
+    let installed_text = std::fs::read_to_string(&claude2).unwrap();
+    assert!(installed_text.contains("existing") && installed_text.contains(&mcp.name), "{installed_text}");
 
-    // Remove deletes our server while keeping existing config.
-    let remove = AiRequest {
-        id: "req-u-2".into(),
-        operation: Operation::Remove,
-        entry: mcp_entry_id().into(),
-        scope: InstallScope::Global,
-        tools: vec![AiTool::ClaudeCode],
-        project: None,
-    };
-    session.request(remove).unwrap();
-    session.decide("req-u-2", true).unwrap();
-    let after_remove = session.roots().status(Some(mcp_entry_id()), None).unwrap();
-    assert_eq!(after_remove[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "not_installed");
-    assert!(std::fs::read_to_string(&claude_path).unwrap().contains("keep-me"));
-
-    // Undo (Operation::Cancel) restores the pre-remove backup: our server comes back!
-    let undo_remove = AiRequest {
-        id: "req-u-3".into(),
-        operation: Operation::Cancel,
-        entry: mcp_entry_id().into(),
-        scope: InstallScope::Global,
-        tools: vec![AiTool::ClaudeCode],
-        project: None,
-    };
-    session.request(undo_remove).unwrap();
-    let undone = session.decide("req-u-3", true).unwrap();
+    let undo_install = AiRequest { id: "req-u-2".into(), operation: Operation::Cancel, ..install.clone() };
+    session2.request(undo_install).unwrap();
+    let undone = session2.decide("req-u-2", true).unwrap();
     assert!(undone.undone.is_some());
-    let after_undo_remove = session.roots().status(Some(mcp_entry_id()), None).unwrap();
-    assert_eq!(after_undo_remove[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "installed");
-    assert_eq!(after_undo_remove[0].recorded.len(), 1);
+    assert_eq!(std::fs::read_to_string(&claude2).unwrap(), original);
+    let after_undo = session2.roots().status(Some(mcp_entry_id()), None).unwrap();
+    assert_eq!(after_undo[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "not_installed");
+    assert!(after_undo[0].recorded.is_empty());
+    // A second undo without a record is refused.
+    assert!(session2.request(AiRequest { id: "req-u-3".into(), operation: Operation::Cancel, ..install.clone() }).is_err());
 
-    // A second undo restores the original pre-install file byte for byte!
-    let undo_install = AiRequest {
-        id: "req-u-4".into(),
-        operation: Operation::Cancel,
-        entry: mcp_entry_id().into(),
-        scope: InstallScope::Global,
-        tools: vec![AiTool::ClaudeCode],
-        project: None,
-    };
-    session.request(undo_install).unwrap();
-    session.decide("req-u-4", true).unwrap();
-    assert_eq!(std::fs::read_to_string(&claude_path).unwrap(), original);
-    let after_undo_install = session.roots().status(Some(mcp_entry_id()), None).unwrap();
-    assert_eq!(after_undo_install[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "not_installed");
-    assert!(after_undo_install[0].recorded.is_empty());
+    // 4. Recorded install -> remove deletes our server while keeping existing config, and clears the record.
+    session2.request(AiRequest { id: "req-u-4".into(), ..install.clone() }).unwrap();
+    session2.decide("req-u-4", true).unwrap();
+    let remove = AiRequest { id: "req-u-5".into(), operation: Operation::Remove, ..install.clone() };
+    session2.request(remove).unwrap();
+    session2.decide("req-u-5", true).unwrap();
+    let after_remove = session2.roots().status(Some(mcp_entry_id()), None).unwrap();
+    assert_eq!(after_remove[0].tools.iter().find(|t| t.tool == AiTool::ClaudeCode).unwrap().state, "not_installed");
+    assert!(after_remove[0].recorded.is_empty());
+    assert!(std::fs::read_to_string(&claude2).unwrap().contains("keep-me"));
+    // Without a record left, both remove and cancel are refused.
+    assert!(session2.request(AiRequest { id: "req-u-6".into(), operation: Operation::Remove, ..install.clone() }).is_err());
+    assert!(session2.request(AiRequest { id: "req-u-7".into(), operation: Operation::Cancel, ..install }).is_err());
 }
 
 #[test]

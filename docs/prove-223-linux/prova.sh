@@ -8,7 +8,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 mkdir -p "$ROOT/target"
 PROVA="$(mktemp -d "$ROOT/target/ai-223-prova-XXXXXX")"
-mkdir -p "$PROVA/home/.config" "$PROVA/home/progetto" "$PROVA/state" "$PROVA/bridge"
+mkdir -p "$PROVA/home/.config" "$PROVA/home/progetto" "$PROVA/fuori-home" "$PROVA/state" "$PROVA/bridge"
 export CARGO_TARGET_DIR="$ROOT/target"
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-3}"
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -32,6 +32,7 @@ echo '== 2. Ciclo completo via bridge MCP stdio (stato, conferma, rifiuto, fuori
 uv run --with mcp==1.30.0 python - "$ROOT" "$PROVA" "$BIN" "$FAKE" "$STATE" "$BRIDGE" "$PROJ" <<'PY'
 import asyncio
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -59,6 +60,7 @@ def run_exec(*extra, check=True):
 
 async def main():
     run_exec("publish")
+    env = {**os.environ, "HOME": fake}
     params = StdioServerParameters(
         command=sys.executable,
         args=[
@@ -67,6 +69,7 @@ async def main():
             "--automation-write-root", prova,
             "--bridge-root", bridge,
         ],
+        env=env,
     )
     async with stdio_client(params) as (reader, writer):
         async with ClientSession(reader, writer) as session:
@@ -77,13 +80,14 @@ async def main():
                 assert not res.isError, res
                 return res.structuredContent
 
-            # a) Stato iniziale: not_installed su claude-code e codex
+            # a) Stato iniziale: non vuoto, not_installed su claude-code e codex
             st = await call("get_ai_status", entry_id="ai-modelcontextprotocol--servers")
+            assert st["entries"], st
             states = {t["tool"]: t["state"] for t in st["entries"][0]["tools"]}
             assert states["claude-code"] == "not_installed" and states["codex"] == "not_installed", states
             print("PASS stato iniziale:", states)
 
-            # b) Operazione fuori dalle radici: rifiutata senza accodare
+            # b) Operazione fuori dalle radici e fuori dalla HOME: rifiutate senza accodare
             out = await call(
                 "request_ai_action",
                 operation="install",
@@ -94,7 +98,17 @@ async def main():
             )
             assert out["error"] == "path_outside_automation_roots", out
             assert not (Path(bridge) / "ai-request.json").exists()
-            print("PASS rifiuto fuori radici:", out)
+            out_home = await call(
+                "request_ai_action",
+                operation="install",
+                entry="ai-modelcontextprotocol--servers",
+                scope="project",
+                tools=["claude-code"],
+                project=str(Path(prova) / "fuori-home"),
+            )
+            assert out_home["error"] == "path_outside_home", out_home
+            assert not (Path(bridge) / "ai-request.json").exists()
+            print("PASS rifiuto fuori radici e fuori HOME:", out, out_home)
 
             # c) Conferma richiesta: accoda -> nessun file scritto -> rifiuta -> ancora nessun file
             q_rej = await call(
@@ -129,20 +143,54 @@ async def main():
             assert states_after["claude-code"] == "installed" and states_after["codex"] == "installed", states_after
             print("PASS install MCP globale:", states_after)
 
-            # e) Installa MCP di progetto (claude-code)
+            # e) Annulla (operation=cancel) su installazione registrata: ripristina lo stato pre-installazione
+            q_undo = await call(
+                "request_ai_action",
+                operation="cancel",
+                entry="ai-modelcontextprotocol--servers",
+                scope="global",
+                tools=["claude-code"],
+            )
+            run_exec("process", "--approve")
+            st_undo = await call("get_ai_status", entry_id="ai-modelcontextprotocol--servers", tool="claude-code")
+            assert st_undo["entries"][0]["tools"][0]["state"] == "not_installed", st_undo
+            assert not (Path(fake) / ".claude.json").exists()
+            # Reinstalla claude-code globale per i controlli CLI finali
+            q_re = await call(
+                "request_ai_action",
+                operation="install",
+                entry="ai-modelcontextprotocol--servers",
+                scope="global",
+                tools=["claude-code"],
+            )
+            run_exec("process", "--approve")
+            print("PASS annulla ripristina configurazione MCP e reinstallazione OK")
+
+            # f) Installa MCP di progetto (claude-code, codex) + rimozione registrata di codex
             q_proj = await call(
                 "request_ai_action",
                 operation="install",
                 entry="ai-modelcontextprotocol--servers",
                 scope="project",
-                tools=["claude-code"],
+                tools=["claude-code", "codex"],
                 project=proj,
             )
             run_exec("process", "--approve")
             assert (Path(proj) / ".mcp.json").is_file()
-            print("PASS install MCP di progetto:", Path(proj) / ".mcp.json")
+            assert (Path(proj) / ".codex" / "config.toml").is_file()
+            q_rem = await call(
+                "request_ai_action",
+                operation="remove",
+                entry="ai-modelcontextprotocol--servers",
+                scope="project",
+                tools=["codex"],
+                project=proj,
+            )
+            run_exec("process", "--approve")
+            assert "mcp-reference-servers" not in (Path(proj) / ".codex" / "config.toml").read_text(encoding="utf-8")
+            print("PASS install MCP di progetto e rimozione registrata:", Path(proj) / ".mcp.json")
 
-            # f) Skill globale (ai-obra--superpowers)
+            # g) Skill globale (ai-obra--superpowers)
             q_skill = await call(
                 "request_ai_action",
                 operation="install",
@@ -155,33 +203,7 @@ async def main():
             assert (Path(fake) / ".agents" / "skills").is_dir()
             print("PASS install skill globale")
 
-            # g) Rimozione MCP globale (claude-code) + verifica stato
-            q_rem = await call(
-                "request_ai_action",
-                operation="remove",
-                entry="ai-modelcontextprotocol--servers",
-                scope="global",
-                tools=["claude-code"],
-            )
-            run_exec("process", "--approve")
-            st_rem = await call("get_ai_status", entry_id="ai-modelcontextprotocol--servers", tool="claude-code")
-            assert st_rem["entries"][0]["tools"][0]["state"] == "not_installed", st_rem
-            print("PASS rimozione MCP globale (claude-code)")
-
-            # h) Annulla (operation=cancel): ripristina la copia di riserva di claude-code!
-            q_undo = await call(
-                "request_ai_action",
-                operation="cancel",
-                entry="ai-modelcontextprotocol--servers",
-                scope="global",
-                tools=["claude-code"],
-            )
-            run_exec("process", "--approve")
-            st_undo = await call("get_ai_status", entry_id="ai-modelcontextprotocol--servers", tool="claude-code")
-            assert st_undo["entries"][0]["tools"][0]["state"] == "installed", st_undo
-            print("PASS annulla ripristina configurazione MCP (claude-code)")
-
-            # i) Repo clone + apri solo percorso registrato (percorso libero rifiutato!)
+            # h) Repo clone + apri solo percorso registrato (percorso libero rifiutato!)
             q_repo = await call(
                 "request_ai_action",
                 operation="install",
@@ -214,7 +236,7 @@ asyncio.run(main())
 PY
 
 echo '== 3. I CLI veri rileggono la configurazione scritta nella HOME finta'
-echo '--- claude mcp list (globale, dopo annulla)'
+echo '--- claude mcp list (globale)'
 HOME="$FAKE" claude mcp list </dev/null
 echo '--- codex mcp list (globale)'
 HOME="$FAKE" codex mcp list </dev/null

@@ -48,7 +48,7 @@ filtri, ricerca, i tre ordinamenti, le Spiegazioni, i Preferiti, i tasti Install
 
 ## Differenze da DESIGN.md (decise e scritte)
 
-- Livello a due valori (Principiante, Esperto): i dati hanno `base` e `avanz`, non «Intermedio».
+- Tre spiegazioni per voce (Principiante, Intermedio, Esperto), in entrambe le lingue (#207). Il livello della voce è indipendente: il filtro accetta `base`, `intermedio` e `avanz`; le classificazioni editoriali esistenti restano quelle del catalogo.
 - Categorie: quelle dei dati (12), non le 11 di DESIGN.
 - «Si installa» non c'è: la scheda mostra la licenza finché non c'è l'installazione.
 - Segmenti con `aria-pressed`, come il resto della pagina, non `role="tablist"`/`aria-selected`.

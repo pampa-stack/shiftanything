@@ -20,7 +20,7 @@ pub const MAX_BEGINNER: usize = 90;
 pub const MAX_INTERMEDIATE: usize = 200;
 pub const MAX_EXPERT: usize = 420;
 const KINDS: [&str; 3] = ["repo", "mcp", "skill"];
-const LEVELS: [&str; 2] = ["base", "avanz"];
+const LEVELS: [&str; 3] = ["base", "intermedio", "avanz"];
 
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Catalog {
@@ -38,7 +38,7 @@ pub struct Entry {
     /// `repo`, `mcp` or `skill`.
     pub kind: String,
     pub category: String,
-    /// `base` or `avanz`: who the entry suits (the same meaning as for the apps).
+    /// `base`, `intermedio` or `avanz`: who the entry suits, independently of the explanation text.
     pub level: String,
     pub lists: Vec<String>,
     pub stars: Stars,
@@ -770,6 +770,14 @@ pub fn check(catalog: &Catalog, programs: &Programs, categories: &Categories, ap
                 }
             }
         }
+        for (language, intermediate, beginner, expert) in [
+            ("it", &entry.text.intermediate.it, &entry.text.beginner.it, &entry.text.expert.it),
+            ("en", &entry.text.intermediate.en, &entry.text.beginner.en, &entry.text.expert.en),
+        ] {
+            if intermediate.trim() == beginner.trim() || intermediate.trim() == expert.trim() {
+                return no("E_INTERMEDIO_COPIA", format!("{id}: intermediate/{language} uguale a beginner o expert"));
+            }
+        }
         // #209 exit criteria: our own texts, not templates.
         let nome_basso = entry.name.to_lowercase();
         for (lingua, value) in [("it", &entry.text.beginner.it), ("en", &entry.text.beginner.en)] {
@@ -929,6 +937,37 @@ mod tests {
     fn check_value(value: &serde_json::Value) -> Result<usize, String> {
         let catalog: Catalog = serde_json::from_value(value.clone()).unwrap();
         check(&catalog, programs().unwrap(), categories().unwrap(), &apps())
+    }
+
+    #[test]
+    fn intermediate_is_required_in_both_languages_by_the_schema() {
+        for language in ["it", "en"] {
+            let mut value = valido_value();
+            value["entries"][0]["text"]["intermediate"].as_object_mut().unwrap().remove(language);
+            assert!(serde_json::from_value::<Catalog>(value).is_err());
+        }
+        let mut value = valido_value();
+        value["entries"][0]["text"].as_object_mut().unwrap().remove("intermediate");
+        assert!(serde_json::from_value::<Catalog>(value).is_err());
+    }
+
+    #[test]
+    fn intermediate_cannot_copy_either_neighbour_in_either_language() {
+        for language in ["it", "en"] {
+            for other in ["beginner", "expert"] {
+                let mut value = valido_value();
+                let copy = value["entries"][0]["text"][other][language].as_str().unwrap();
+                value["entries"][0]["text"]["intermediate"][language] = format!(" {copy} ").into();
+                assert!(check_value(&value).unwrap_err().starts_with("E_INTERMEDIO_COPIA:"));
+            }
+        }
+    }
+
+    #[test]
+    fn the_entry_level_can_be_intermediate_independently_of_its_text() {
+        let mut value = valido_value();
+        value["entries"][0]["level"] = "intermedio".into();
+        assert_eq!(check_value(&value), Ok(3));
     }
 
     #[test]

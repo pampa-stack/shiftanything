@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI editorial explanations",
+  "type": "object",
+  "required": [
+    "entries"
+  ],
+  "properties": {
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "object",
+            "required": [
+              "beginner",
+              "intermediate",
+              "expert"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "beginner": {
+                "type": "object",
+                "required": [
+                  "it",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 90
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 90
+                  }
+                }
+              },
+              "intermediate": {
+                "type": "object",
+                "required": [
+                  "it",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 200
+                  }
+                }
+              },
+              "expert": {
+                "type": "object",
+                "required": [
+                  "it",
+                  "en"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "it": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 420
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S",
+                    "maxLength": 420
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

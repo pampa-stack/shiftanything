@@ -4,7 +4,7 @@
 // calculation on the data gives. Needs Chrome or Chromium (CHROME_BIN, else google-chrome / chromium); without one the tests are skipped, not passed.
 // The AI section is «coming soon» in the shipped bar until Pampa turns it on (#211): the bar tests read the real page, the AI catalog tests read
 // a fixture the Python generator produces with AI active — exactly the page a one-line SEZIONI flip regenerates.
-import {readFileSync, mkdirSync, mkdtempSync} from 'node:fs';
+import {readFileSync, mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
@@ -93,8 +93,8 @@ const same = (actual, expected, message) => assert.deepEqual([...actual].sort(),
 const click = selector => `document.querySelector(${JSON.stringify(selector)}).click()`;
 const settle = () => sleep(350);
 const words = {
-  it: {empty: 'Nessuna voce corrisponde ai filtri.', emptyFavorites: 'Salva una voce con il cuore per ritrovarla qui.', emptyApps: 'Salva un’app con il cuore per ritrovarla qui.', soon: 'In arrivo', level: {base: 'Principiante', avanz: 'Esperto'}, install: /in arrivo/i, unit: 'voci'},
-  en: {empty: 'No entries match your filters.', emptyFavorites: 'Save an entry with the heart to find it here.', emptyApps: null, soon: 'Coming soon', level: {base: 'Beginner', avanz: 'Expert'}, install: /coming soon/i, unit: 'entries'},
+  it: {empty: 'Nessuna voce corrisponde ai filtri.', emptyFavorites: 'Salva una voce con il cuore per ritrovarla qui.', emptyApps: 'Salva un’app con il cuore per ritrovarla qui.', soon: 'In arrivo', level: {base: 'Principiante', intermedio: 'Intermedio', avanz: 'Esperto'}, install: /in arrivo/i, unit: 'voci'},
+  en: {empty: 'No entries match your filters.', emptyFavorites: 'Save an entry with the heart to find it here.', emptyApps: null, soon: 'Coming soon', level: {base: 'Beginner', intermedio: 'Intermediate', avanz: 'Expert'}, install: /coming soon/i, unit: 'entries'},
 };
 // contrast of the text of an element against the first opaque background behind it, and of a border against the background around it
 const contrastScript = `(() => {
@@ -269,7 +269,7 @@ for (const language of ['it', 'en']) {
       assert.deepEqual(await heights(), beginnerHeights, 'passando a Esperto le altezze non cambiano');
       const expert = await page.run("Object.fromEntries([...document.querySelectorAll('.cell[data-section=\"ai\"] .ai-explain p')].map(p => [p.closest('.cell').dataset.app, p.textContent]))");
       for (const entry of ai.entries) assert.equal(expert[entry.id], entry.text.expert[language], entry.id);
-      assert.deepEqual(await page.run("[...document.querySelectorAll('[data-explain]')].map(b => b.getAttribute('aria-pressed'))"), ['false', 'true']);
+      assert.deepEqual(await page.run("[...document.querySelectorAll('[data-explain]')].map(b => b.getAttribute('aria-pressed'))"), ['false', 'false', 'true']);
       assert.equal(await page.run("document.querySelector('[data-section-status]').textContent.length > 0"), true);
       same(await page.run(visible), ids, 'le spiegazioni non cambiano quali schede si vedono');
       await page.run(click('[data-explain="beginner"]'));
@@ -295,6 +295,47 @@ for (const language of ['it', 'en']) {
       await page.close();
     }
   });
+
+  for (const width of [1440, 900]) {
+    test(`${language}: Intermedio a ${width}px cambia i testi senza cambiare il livello delle voci`, {skip, timeout: 900000}, async () => {
+      const page = await openPage(language, width, true);
+      try {
+        await page.run(click('[data-section-tab="ai"]'));
+        await settle();
+        const before = await page.run(visible);
+        await page.run("document.querySelector('[data-explain=beginner]').focus()");
+        await keyPress(page, 'ArrowRight')();
+        await settle();
+        assert.equal(await page.run("document.activeElement.dataset.explain"), 'intermediate');
+        assert.deepEqual(await page.run("[...document.querySelectorAll('[data-explain]')].map(b=>b.getAttribute('aria-pressed'))"), ['false', 'true', 'false']);
+        const texts = await page.run("Object.fromEntries([...document.querySelectorAll('[data-ai-explain]')].map(box=>[box.closest('.cell').dataset.app,box.textContent]))");
+        for (const entry of ai.entries) assert.equal(texts[entry.id], entry.text.intermediate[language], entry.id);
+        assert.deepEqual(await page.run(visible), before, 'il testo non filtra le voci');
+        assert.equal(await page.run("document.querySelector('[data-section-status]').textContent"), language === 'it' ? 'Spiegazioni intermedie' : 'Intermediate explanations');
+        const bounds = await page.run("[...document.querySelectorAll('[data-explain]')].map(b=>{const r=b.getBoundingClientRect();return [r.left,r.right,r.top,r.bottom]})");
+        assert.ok(bounds.every(([left,right,top,bottom])=>left>=0 && right<=width && bottom>top), 'i tre pulsanti sono visibili');
+        await page.send('Accessibility.enable');
+        const tree = (await page.send('Accessibility.getFullAXTree')).result;
+        if (process.env.AI_CAPTURE_DIR) {
+          mkdirSync(process.env.AI_CAPTURE_DIR, {recursive:true});
+          writeFileSync(join(process.env.AI_CAPTURE_DIR, `ai-intermediate-${language}-${width}-accessibility.json`), JSON.stringify(tree, null, 2));
+        }
+        const intermediate = tree.nodes.find(n=>n.name?.value===(language==='it'?'INTERMEDIO':'INTERMEDIATE') && n.role?.value==='button');
+        assert.ok(intermediate, 'Intermedio è presente nell’albero accessibile');
+        assert.equal(intermediate.properties.find(p=>p.name==='pressed')?.value.value, 'true');
+        if (process.env.AI_CAPTURE_DIR) {
+          mkdirSync(process.env.AI_CAPTURE_DIR, {recursive:true});
+          const stem = join(process.env.AI_CAPTURE_DIR, `ai-intermediate-${language}-${width}`);
+          const shot = await page.send('Page.captureScreenshot', {format:'png'});
+          writeFileSync(`${stem}.png`, Buffer.from(shot.result.data, 'base64'));
+        }
+        await page.run(choose('level_ai', 'intermedio'));
+        await settle();
+        same(await page.run(visible), ai.entries.filter(e=>e.level==='intermedio').map(e=>e.id), 'il livello della voce è un filtro indipendente');
+        assert.equal(await page.run("document.querySelector('[data-explain=intermediate]').getAttribute('aria-pressed')"), 'true');
+      } finally { await page.close(); }
+    });
+  }
 
   test(`${language}: la sezione AI: i filtri`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
@@ -323,7 +364,7 @@ for (const language of ['it', 'en']) {
         assert.equal(await page.run(`document.querySelector('[data-catalog-kind="${kind}"]').getAttribute('aria-pressed')`), 'true');
       }
       await page.run(click('[data-catalog-kind="all"]'));
-      for (const level of ['base', 'avanz']) {
+      for (const level of ['base', 'intermedio', 'avanz']) {
         await page.run(choose('level_ai', level));
         await settle();
         same(await page.run(visible), ai.entries.filter(entry => entry.level === level).map(entry => entry.id), `livello ${level}`);

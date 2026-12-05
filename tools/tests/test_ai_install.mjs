@@ -11,6 +11,7 @@ import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {waitFor} from './wait_for.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -128,14 +129,17 @@ async function openPage(language, width = 1440) {
     if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
     return result.result?.result?.value;
   };
-  for (let i = 0; i < 160 && !(await run("!!document.querySelector('[data-catalog-info]')")); i++) await sleep(250);
-  await sleep(800);
+  await waitFor(async () => {
+    assert.equal(await run("document.readyState === 'complete' && !!document.querySelector('.ai-install-dialog') && !!document.querySelector('[data-catalog-info]') && !!document.querySelector('[data-section-tab=ai]') && !!document.querySelector('.cell[data-section=ai] [data-ai-install]')"), true);
+  });
   await run(`document.querySelector('[data-section-tab="ai"]').click()`);
-  await sleep(500);
+  await waitFor(async () => {
+    assert.equal(await run("document.querySelector('.app').dataset.section"), 'ai');
+    assert.equal(await run("document.querySelector('[data-section-tab=ai]').getAttribute('aria-current')"), 'page');
+  });
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }
 const click = selector => `document.querySelector(${JSON.stringify(selector)}).click()`;
-const settle = () => sleep(400);
 const cardButton = id => `.cell[data-section="ai"][data-app="${id}"] [data-ai-install]`;
 const dialogState = `(() => { const d = document.querySelector('.ai-install-dialog'); return {
   open: d.open, title: d.querySelector('#ai-install-title').textContent,
@@ -192,57 +196,67 @@ for (const language of ['it', 'en']) {
     const page = await openPage(language);
     try {
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
-      let state = await page.run(dialogState);
-      assert.equal(state.open, true);
-      assert.ok(state.title.includes(mcpEntry.name), state.title);
-      assert.equal(state.scope, 'project');
-      assert.equal(state.folderVisible, true);
-      // i programmi trovati sono scelti, gli altri restano visibili ma spenti con «Non trovato»
-      assert.deepEqual(state.tools.map(tool => [tool.id, tool.checked, tool.disabled]),
-        [['claude-code', true, false], ['codex', false, true], ['cursor', true, false], ['vscode', false, true]]);
-      assert.ok(state.summary.includes('.mcp.json'), state.summary);
-      assert.equal(state.confirm.disabled, true, 'senza cartella non si installa');
-      assert.equal(state.confirm.title, words.choose);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.ok(state.title.includes(mcpEntry.name), state.title);
+        assert.equal(state.scope, 'project');
+        assert.equal(state.folderVisible, true);
+        // i programmi trovati sono scelti, gli altri restano visibili ma spenti con «Non trovato»
+        assert.deepEqual(state.tools.map(tool => [tool.id, tool.checked, tool.disabled]),
+          [['claude-code', true, false], ['codex', false, true], ['cursor', true, false], ['vscode', false, true]]);
+        assert.ok(state.summary.includes('.mcp.json'), state.summary);
+        assert.equal(state.confirm.disabled, true, 'senza cartella non si installa');
+        assert.equal(state.confirm.title, words.choose);
+      });
       // «Scegli cartella» chiede al comando nativo e abilita Installa
       await page.run(click('.ai-install-choose'));
-      await settle();
-      state = await page.run(dialogState);
-      assert.equal(state.path, CHOSEN);
-      assert.equal(state.confirm.disabled, false);
-      assert.ok(state.confirm.text.includes(CHOSEN.split('/').pop()), state.confirm.text);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.path, CHOSEN);
+        assert.equal(state.confirm.disabled, false);
+        assert.ok(state.confirm.text.includes(CHOSEN.split('/').pop()), state.confirm.text);
+      });
       await page.run(click('[data-ai-confirm]'));
-      await settle();
-      const install = calls.filter(call => call.cmd === 'ai_install');
-      assert.equal(install.length, 1);
-      assert.deepEqual(install[0].args, {entryId: mcpEntry.id, scope: 'project', project: CHOSEN, tools: ['claude-code', 'cursor']});
-      state = await page.run(dialogState);
-      assert.equal(state.open, false, 'una installazione pulita chiude la finestra');
-      const button = await page.run(`(() => { const b = document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))}); return {text: b.textContent, installed: b.classList.contains('ai-installed'), label: b.getAttribute('aria-label')}; })()`);
-      assert.equal(button.text, words.installed);
-      assert.equal(button.installed, true);
-      assert.ok(button.label.startsWith(words.installed), button.label);
+      await waitFor(async () => {
+        const install = calls.filter(call => call.cmd === 'ai_install');
+        assert.equal(install.length, 1);
+        assert.deepEqual(install[0].args, {entryId: mcpEntry.id, scope: 'project', project: CHOSEN, tools: ['claude-code', 'cursor']});
+        const state = await page.run(dialogState);
+        assert.equal(state.open, false, 'una installazione pulita chiude la finestra');
+        const button = await page.run(`(() => { const b = document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))}); return {text: b.textContent, installed: b.classList.contains('ai-installed'), label: b.getAttribute('aria-label')}; })()`);
+        assert.equal(button.text, words.installed);
+        assert.equal(button.installed, true);
+        assert.ok(button.label.startsWith(words.installed), button.label);
+      });
       // Gestisci: la finestra mostra il record con Rimuovi e Annulla; Rimuovi toglie e il tasto torna Installa
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
-      state = await page.run(dialogState);
-      assert.equal(state.open, true);
-      assert.equal(state.records.length, 2);
-      assert.ok(state.records[0].text.includes(CHOSEN));
-      assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.remove, words.undo]);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.records.length, 2);
+        assert.ok(state.records[0].text.includes(CHOSEN));
+        assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.remove, words.undo]);
+      });
       await page.run(click('.ai-install-record button'));
-      await settle();
-      const remove = calls.filter(call => call.cmd === 'ai_remove');
-      assert.equal(remove.length, 1);
-      assert.equal(remove[0].args.entryId, mcpEntry.id);
-      // un programma resta installato: il tasto dice ancora Gestisci; via anche quello, torna Installa
-      assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))}).textContent`), words.installed);
+      await waitFor(async () => {
+        const remove = calls.filter(call => call.cmd === 'ai_remove');
+        assert.equal(remove.length, 1);
+        assert.equal(remove[0].args.entryId, mcpEntry.id);
+        // un programma resta installato: il tasto dice ancora Gestisci; via anche quello, torna Installa
+        assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))}).textContent`), words.installed);
+        assert.equal((await page.run(dialogState)).records.length, 1);
+        assert.equal((await page.run(dialogState)).confirm.disabled, false);
+      });
       await page.run(click('.ai-install-record button'));
-      await settle();
-      assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 2);
+      await waitFor(async () => {
+        assert.equal(calls.filter(call => call.cmd === 'ai_remove').length, 2);
+        assert.equal((await page.run(dialogState)).records.length, 0);
+      });
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));
-      await settle();
-      assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))}).textContent`), words.install);
+      await waitFor(async () => {
+        assert.equal(await page.run(`document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))}).textContent`), words.install);
+      });
     } finally {
       await page.close();
     }
@@ -254,47 +268,68 @@ for (const language of ['it', 'en']) {
     try {
       // globale: niente cartella, il tasto dice «Installa globale»
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).open, true);
+      });
       await page.run(`document.querySelector('.ai-install-dialog input[name="ai-scope"][value="global"]').click()`);
-      await settle();
-      let state = await page.run(dialogState);
-      assert.equal(state.scope, 'global');
-      assert.equal(state.folderVisible, false);
-      assert.equal(state.confirm.disabled, false);
-      assert.equal(state.confirm.text, words.global);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.scope, 'global');
+        assert.equal(state.folderVisible, false);
+        assert.equal(state.confirm.disabled, false);
+        assert.equal(state.confirm.text, words.global);
+      });
       await page.run(click('[data-ai-confirm]'));
-      await settle();
-      assert.deepEqual(calls.filter(call => call.cmd === 'ai_install').at(-1).args, {entryId: mcpEntry.id, scope: 'global', project: null, tools: ['claude-code', 'cursor']});
+      await waitFor(async () => {
+        assert.equal(calls.filter(call => call.cmd === 'ai_install').length, 1);
+        assert.deepEqual(calls.filter(call => call.cmd === 'ai_install').at(-1).args, {entryId: mcpEntry.id, scope: 'global', project: null, tools: ['claude-code', 'cursor']});
+        assert.equal((await page.run(dialogState)).open, false);
+      });
       // skill: il riepilogo parla di cartelle skill, non di configurazioni
       await page.run(click(cardButton(skillEntry.id)));
-      await settle();
-      state = await page.run(dialogState);
-      assert.ok(state.summary.includes('skills'), state.summary);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.ok(state.summary.includes('skills'), state.summary);
+      });
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).open, false);
+      });
       // repo: niente scelta di programmi né globale, solo la cartella; dopo l'installazione «Apri»
       await page.run(click(cardButton(repoEntry.id)));
-      await settle();
-      state = await page.run(dialogState);
-      assert.equal(state.scopeVisible, false);
-      assert.equal(state.folderVisible, true);
-      assert.equal(state.tools.length, 0);
-      assert.ok(state.summary.includes(repoEntry.repo), state.summary);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.scopeVisible, false);
+        assert.equal(state.folderVisible, true);
+        assert.equal(state.tools.length, 0);
+        assert.ok(state.summary.includes(repoEntry.repo), state.summary);
+      });
       await page.run(click('.ai-install-choose'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).path, CHOSEN);
+        assert.equal((await page.run(dialogState)).confirm.disabled, false);
+      });
       await page.run(click('[data-ai-confirm]'));
-      await settle();
-      const repoInstall = calls.filter(call => call.cmd === 'ai_install' && call.args.entryId === repoEntry.id);
-      assert.equal(repoInstall.length, 1);
-      assert.equal(repoInstall[0].args.scope, 'project');
+      await waitFor(async () => {
+        const repoInstall = calls.filter(call => call.cmd === 'ai_install' && call.args.entryId === repoEntry.id);
+        assert.equal(repoInstall.length, 1);
+        assert.equal(repoInstall[0].args.scope, 'project');
+        assert.equal((await page.run(dialogState)).open, false);
+      });
       await page.run(click(cardButton(repoEntry.id)));
-      await settle();
-      state = await page.run(dialogState);
-      assert.equal(state.records.length, 1);
-      assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.open]);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.equal(state.records.length, 1);
+        assert.deepEqual(state.records[0].buttons.map(b => b.text), [words.open]);
+      });
       await page.run(click('.ai-install-record button'));
-      await settle();
-      assert.equal(calls.filter(call => call.cmd === 'ai_open_folder').length, 1);
+      await waitFor(async () => {
+        assert.equal(calls.filter(call => call.cmd === 'ai_open_folder').length, 1);
+        assert.equal((await page.run(dialogState)).confirm.disabled, false);
+      });
     } finally {
       await page.close();
     }
@@ -307,52 +342,70 @@ for (const language of ['it', 'en']) {
       // nessun programma trovato: le caselle restano visibili e spente, il motivo è scritto, Installa è spento
       found = new Set();
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
-      let state = await page.run(dialogState);
-      assert.ok(state.tools.every(tool => tool.disabled && !tool.checked));
-      assert.equal(state.noPrograms, words.noPrograms);
-      assert.equal(state.confirm.disabled, true);
-      assert.equal(state.confirm.title, words.noPrograms);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.ok(state.tools.every(tool => tool.disabled && !tool.checked));
+        assert.equal(state.noPrograms, words.noPrograms);
+        assert.equal(state.confirm.disabled, true);
+        assert.equal(state.confirm.title, words.noPrograms);
+      });
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).open, false);
+      });
       // sola lettura: il motivo è sul tasto
       found = new Set(['claude-code']);
       lifecycle = false;
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
-      state = await page.run(dialogState);
-      assert.equal(state.confirm.disabled, true);
-      assert.equal(state.confirm.title, words.readOnly);
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.confirm.disabled, true);
+        assert.equal(state.open, true);
+        assert.equal(state.confirm.title, words.readOnly);
+      });
       await page.run(click('.ai-install-dialog [data-ai-cancel]'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).open, false);
+      });
       lifecycle = true;
       // errore parziale: la finestra resta aperta e lo dice nel riquadro role=alert
       installErrors = ['Codex: the configuration is not valid JSON; it is left unchanged'];
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).open, true);
+        assert.ok((await page.run(dialogState)).title.includes(mcpEntry.name));
+      });
       await page.run(click('.ai-install-choose'));
-      await settle();
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).path, CHOSEN);
+        assert.equal((await page.run(dialogState)).confirm.disabled, false);
+      });
       await page.run(click('[data-ai-confirm]'));
-      await settle();
-      state = await page.run(dialogState);
-      assert.equal(state.open, true);
-      assert.ok(state.error.includes('Codex'), state.error);
-      assert.equal(await page.run(`document.querySelector('.ai-install-error').getAttribute('role')`), 'alert');
+      await waitFor(async () => {
+        const state = await page.run(dialogState);
+        assert.equal(state.open, true);
+        assert.notEqual(state.error, null);
+        assert.ok(state.error.includes('Codex'), state.error);
+        assert.equal(await page.run(`document.querySelector('.ai-install-error').getAttribute('role')`), 'alert');
+      });
       // Esc chiude e il fuoco torna al tasto della scheda
       await page.send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27});
       await page.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27});
-      await settle();
-      assert.equal(await page.run(dialogState).then(s => s.open), false);
-      assert.equal(await page.run(`document.activeElement === document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))})`), true);
+      await waitFor(async () => {
+        assert.equal(await page.run(dialogState).then(s => s.open), false);
+        assert.equal(await page.run(`document.activeElement === document.querySelector(${JSON.stringify(cardButton(mcpEntry.id))})`), true);
+      });
       // finestra stretta: la finestra di dialogo entra, niente scorre di lato
       await page.send('Emulation.setDeviceMetricsOverride', {width: 900, height: 1000, deviceScaleFactor: 1, mobile: false});
-      await sleep(400);
       await page.run(click(cardButton(mcpEntry.id)));
-      await settle();
-      const layout = await page.run(`(() => { const r = document.querySelector('.ai-install-dialog').getBoundingClientRect(); return {
-        inside: r.left >= 0 && r.right <= innerWidth, scroll: document.documentElement.scrollWidth <= innerWidth}; })()`);
-      assert.equal(layout.inside, true);
-      assert.equal(layout.scroll, true);
+      await waitFor(async () => {
+        assert.equal((await page.run(dialogState)).open, true);
+        const layout = await page.run(`(() => { const r = document.querySelector('.ai-install-dialog').getBoundingClientRect(); return {
+          inside: r.left >= 0 && r.right <= innerWidth, scroll: document.documentElement.scrollWidth <= innerWidth}; })()`);
+        assert.equal(layout.inside, true);
+        assert.equal(layout.scroll, true);
+      });
     } finally {
       await page.close();
     }

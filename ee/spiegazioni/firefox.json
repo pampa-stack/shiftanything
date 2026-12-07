@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
-  "content_sha256": "e7018b6ddadb204cc6bb44773d6f0bbcb3f598f46df37a406e32d2139a403181"
+  "content_sha256": "8f84701eb50f7b8bd4f97f56e0c9e969ce25889cff5a1fbde8f8f5dacc7b68e6"
  },
  "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
  "faq": [
@@ -56,24 +56,29 @@
   },
   {
    "answer": {
-    "en": "For desktop use, choose a package compatible with your system and processor: supported platforms include Linux x86-64 or ARM64, macOS 10.15 or later on x86-64 or ARM64, and Windows x86, x86-64 or ARM64.",
-    "it": "Per il desktop scegli un pacchetto compatibile con sistema e processore: le piattaforme supportate comprendono Linux x86-64 o ARM64, macOS 10.15 o successivo su x86-64 o ARM64, e Windows x86, x86-64 o ARM64."
+    "en": "To use it, you need Windows 10 or later, macOS 10.15 or later, or GNU/Linux. Recommended disk space is 500 MB on Windows and 200 MB on macOS. GNU/Linux requirements may vary by distribution, and the page does not state a disk space requirement.",
+    "it": "Per usarlo serve Windows 10 o successivo, macOS 10.15 o successivo oppure GNU/Linux. Sono consigliati 500 MB di spazio su disco su Windows e 200 MB su macOS. Per GNU/Linux i requisiti possono variare con la distribuzione e la pagina non indica lo spazio su disco."
    },
    "cites": [
     {
-     "quote": "Linux x86-64 (gcc and clang), Linux/AArch64 (clang)",
-     "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
-     "url": "https://source.firefox.dev/docs/build/buildsystem/supported-configurations.html"
+     "quote": "Windows 10 or later",
+     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
+     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
     },
     {
-     "quote": "macOS 10.15 and later on x86-64 and AArch64 (clang)",
-     "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
-     "url": "https://source.firefox.dev/docs/build/buildsystem/supported-configurations.html"
+     "quote": "macOS 10.15 or later",
+     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
+     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
     },
     {
-     "quote": "Windows/x86, x86-64 and AArch64 (clang-cl)",
-     "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
-     "url": "https://source.firefox.dev/docs/build/buildsystem/supported-configurations.html"
+     "quote": "500MB of hard drive space",
+     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
+     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
+    },
+    {
+     "quote": "200 MB hard drive space GNU/Linux Software Requirements",
+     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
+     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
     }
    ],
    "question": {

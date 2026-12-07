@@ -331,6 +331,18 @@ pub mod macos {
     fn bundle_version(app: &CraftApp, text: &str) -> Option<version::Version> {
         use artcraft_launcher_core::curated::{DBEAVER_CE, DOSBOX_STAGING, FLOORP, GNUCASH, PRUSA_SLICER, SYNCTHING_MACOS};
 
+        // Cutter's signed stable bundles include the seven-character source revision (#141).
+        let cutter = artcraft_launcher_core::curated::CUTTER;
+        if (app.id, app.repo) == (cutter.id, cutter.repo)
+            && let Some((label, hash)) = text.split_once("-HEAD-")
+            && hash.len() == 7
+            && hash.bytes().all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+            && let Ok(parsed) = version::Version::parse(label)
+            && parsed.pre.is_empty()
+            && parsed.build.is_empty()
+        {
+            return Some(parsed);
+        }
         if app.uses_kdenlive_releases() {
             return artcraft_launcher_core::release::kdenlive_mac_version(text);
         }
@@ -395,6 +407,21 @@ pub mod macos {
             return None;
         }
         artcraft_launcher_core::release::libreoffice_stable_version(stable)
+    }
+
+    #[test]
+    fn cutter_source_revision_is_not_a_prerelease_of_its_stable_bundle() {
+        use artcraft_launcher_core::curated::{CUTTER, HANDY};
+        for label in ["2.4.1-HEAD-a5f88d1", "2.5.0-HEAD-a6f6ad7"] {
+            let stable = label.split_once("-HEAD-").unwrap().0;
+            assert_eq!(bundle_version(&CUTTER, label), version::parse(stable));
+            for other in [HANDY, CraftApp { repo: "example/foreign", ..CUTTER }] {
+                assert_eq!(bundle_version(&other, label), version::parse(label));
+            }
+        }
+        for label in ["2.5.0-HEAD-abcdef", "2.5.0-HEAD-abcdef12", "2.5.0-HEAD-abcdefg", "2.5.0-rc.1-HEAD-a6f6ad7", "2.5.0+build-HEAD-a6f6ad7"] {
+            assert_eq!(bundle_version(&CUTTER, label), version::parse(label));
+        }
     }
 
     #[test]

@@ -1,0 +1,11 @@
+2026-12-07T22:54:39+01:00
+OWN LOCAL BUILD: not a third-party catalog qualification
+0.25.0
+CODESIGN_EXIT=0
+Identifier=it.promptica.shiftanything
+TeamIdentifier=not set
+<build-release-air>/bundle-air/Sh*ftAnything.app: rejected
+GATEKEEPER_EXIT=3
+PERMISSION none
+PERMISSION_FILTER_EXIT=0
+APP NEVER OPENED; conservative extension of catalog gate to local UI build

@@ -1,0 +1,3 @@
+2026-12-07T22:34:44+01:00
+ARTIFACT 38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307 128926511 https://github.com/openutau/OpenUtau/releases/download/0.1.576/OpenUtau-osx-arm64.dmg
+STOP image has a software licence agreement

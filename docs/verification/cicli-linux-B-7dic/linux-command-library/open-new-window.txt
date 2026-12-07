@@ -1,0 +1,2 @@
+WM_CLASS(STRING) = "com-linuxcommandlibrary-MainKt", "com-linuxcommandlibrary-MainKt"
+WM_NAME(STRING) = "Linux Command Library"

@@ -1090,6 +1090,7 @@ const LINUX_LOT_APPIMAGES: &[crate::CraftApp] = &[
     crate::curated::OPENHANDS_CANVAS,
     crate::curated::BOLT_DIY,
     crate::curated::RIZZO_PII,
+    crate::curated::LINUX_COMMAND_LIBRARY,
     // LOT-APPS-END
 ];
 
@@ -1470,6 +1471,8 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::KOHARU,
         crate::curated::DOOP,
         crate::curated::SOLOMD,
+        crate::curated::CUTTER,
+        crate::curated::DASHBEAM,
     ];
     RECIPES
         .iter()
@@ -2590,6 +2593,15 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("tonyantony300/dashbeam", "v0.7.3") => {
+            &[("DashBeam_0.7.3_aarch64.dmg", 16_889_010, "3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f")]
+        }
+        ("rizinorg/cutter", "v2.4.1") => {
+            &[("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9")]
+        }
+        ("rizinorg/cutter", "v2.5.0") => {
+            &[("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452")]
+        }
         ("koharu-rs/koharu", "0.116.3") => {
             &[("Koharu_0.116.3_aarch64.dmg", 208_934_305, "d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff")]
         }
@@ -3429,9 +3441,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("tonyantony300/dashbeam", "v0.7.1") => {
             &[("DashBeam_0.7.1_x64_en-US.msi", 15_818_752, "624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4")]
         }
-        ("tonyantony300/dashbeam", "v0.7.2") => {
-            &[("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac")]
-        }
+        ("tonyantony300/dashbeam", "v0.7.2") => &[
+            ("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac"),
+            ("DashBeam_0.7.2_aarch64.dmg", 16_134_568, "49408eb03b539f6f776f8e984692f3bde533b5db409e870fa8567abeacf2e900"),
+        ],
         ("SECHAK-AG/capptivo", "v1.0.3") => {
             &[("Capptivo_1.0.3_x64_en-US.msi", 120_619_008, "fb2345131452d441981fb693c96bf40e55af97bba128e09647d8681206149363")]
         }
@@ -3444,12 +3457,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("mcthesw/game-save-manager", "v1.8.0") => {
             &[("RGSM_1.8.0_x64_en-US.msi", 12_746_752, "55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449")]
         }
-        ("SimonSchubert/LinuxCommandLibrary", "v4.9.1") => {
-            &[("LinuxCommandLibrary-4.9.1-windows.msi", 65_485_381, "4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3")]
-        }
-        ("SimonSchubert/LinuxCommandLibrary", "v4.9.2") => {
-            &[("LinuxCommandLibrary-4.9.2-windows.msi", 66_424_512, "c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf")]
-        }
+        ("SimonSchubert/LinuxCommandLibrary", "v4.9.1") => &[
+            ("LinuxCommandLibrary-4.9.1-windows.msi", 65_485_381, "4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3"),
+            ("LinuxCommandLibrary-4.9.1-linux.AppImage", 66_611_704, "189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc"),
+        ],
+        ("SimonSchubert/LinuxCommandLibrary", "v4.9.2") => &[
+            ("LinuxCommandLibrary-4.9.2-windows.msi", 66_424_512, "c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf"),
+            ("LinuxCommandLibrary-4.9.2-linux.AppImage", 67_516_920, "ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7"),
+        ],
         ("hsr88/mouzi", "v0.2.0") => &[("Mouzi_0.2.0_x64_en-US.msi", 6_836_224, "47d7a7a43b1cfdc0a97f8338a1433c22096afa9dd26f0ea809b7c3dd47ff4283")],
         ("hsr88/mouzi", "v0.2.1") => &[("Mouzi_0.2.1_x64_en-US.msi", 6_848_512, "9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88")],
         ("HuLaSpark/HuLa", "v3.0.8") => {
@@ -4074,6 +4089,7 @@ mod tests {
             curated::ATOMIC_CHAT,
             curated::BOLT_DIY,
             curated::KARING,
+            curated::LINUX_COMMAND_LIBRARY,
             curated::LOCALAI,
             curated::LOCALLY_UNCENSORED,
             curated::OPENCLAW,
@@ -4099,6 +4115,7 @@ mod tests {
             (OPENHANDS_CANVAS, &["v1.45.0", "v1.46.0"][..], "v1.47.0"),
             (BOLT_DIY, &["v1.0.2", "v1.0.3"][..], "v1.0.4"),
             (RIZZO_PII, &["v2.1.0", "v2.2.0"][..], "v2.3.0"),
+            (LINUX_COMMAND_LIBRARY, &["v4.9.1", "v4.9.2"][..], "v4.9.3"),
             // LOT-TABLE-END
         ] {
             assert!(linux_lot_appimage(&[app.id]) && recipe_platform_verified(&[app.id], linux));

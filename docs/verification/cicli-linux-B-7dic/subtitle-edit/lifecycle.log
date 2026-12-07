@@ -1,0 +1,22 @@
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) 93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+OFFICIAL v5.3.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.3.0/SubtitleEdit-Linux-x64.tar.gz bytes=61521435 sha256=93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+FOLDER /home/ubuntu/linb/subtitle/cycle/profile/data/shiftanything/apps/subtitle-edit version=5.3.0 archive=SubtitleEdit-Linux-x64.tar.gz bytes=61521435 sha256=93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889 identity-file-sha256=d8d1d12b25bde21a8f3dd84f11f8fb5fc54fa66299aa6b121dd4a01edac43f57
+PASS subtitle-edit install 882 ms Subtitle Edit installed: 5.3.0
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) 93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+OFFICIAL v5.3.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.3.0/SubtitleEdit-Linux-x64.tar.gz bytes=61521435 sha256=93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+PASS subtitle-edit open-old 5024 ms Launch request accepted
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548
+OFFICIAL v5.4.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Linux-x64.tar.gz bytes=64318489 sha256=e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) 93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+OFFICIAL v5.3.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.3.0/SubtitleEdit-Linux-x64.tar.gz bytes=61521435 sha256=93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+FOLDER /home/ubuntu/linb/subtitle/cycle/profile/data/shiftanything/apps/subtitle-edit version=5.4.0 archive=SubtitleEdit-Linux-x64.tar.gz bytes=64318489 sha256=e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548 identity-file-sha256=a2c2abdd044cc91637e85390adfd1eb0773f6b22cc1b944e09ceaccc68bd3f4e
+PASS subtitle-edit update 1729 ms Subtitle Edit updated to 5.4.0
+/home/ubuntu/linb/subtitle/cycle/profile/synthetic.txt: OK
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548
+OFFICIAL v5.4.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Linux-x64.tar.gz bytes=64318489 sha256=e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548
+PASS subtitle-edit open-new 5023 ms Launch request accepted
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548
+OFFICIAL v5.4.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Linux-x64.tar.gz bytes=64318489 sha256=e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548
+PASS subtitle-edit remove 40 ms Subtitle Edit was removed
+/home/ubuntu/linb/subtitle/cycle/profile/synthetic.txt: OK
+PASS cycle, synthetic data retained

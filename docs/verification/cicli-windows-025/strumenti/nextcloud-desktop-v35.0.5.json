@@ -1,0 +1,12 @@
+{
+  "tag_name": "v35.0.5",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Nextcloud-35.0.5-x64.msi",
+      "size": 62865408,
+      "digest": "sha256:e9e5d62e902ac5f713d919c4f7d2615de6e38b9c763603427e11e5a524242879",
+      "browser_download_url": "https://github.com/nextcloud-releases/desktop/releases/download/v35.0.5/Nextcloud-35.0.5-x64.msi"
+    }
+  ]
+}

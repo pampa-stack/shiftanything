@@ -952,7 +952,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 43] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 44] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -966,6 +966,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 43] = [
     ("locally-uncensored", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("mailcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("nextcloud-desktop", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1620,6 +1621,7 @@ mod tests {
             ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
             ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
             ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
+            ("nextcloud-desktop", &[("v35.0.3", "Nextcloud-35.0.3-x64.msi"), ("v35.0.5", "Nextcloud-35.0.5-x64.msi")]),
             ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
             ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
             ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),

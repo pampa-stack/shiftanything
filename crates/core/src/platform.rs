@@ -1993,6 +1993,7 @@ mod tests {
             (crate::curated::VOICE_STUDIO, &["v0.5.7", "v0.5.8"]),
             (crate::curated::CLASH_VERGE_REV, &["v2.5.9", "v2.5.10"]),
             (crate::curated::ORCA, &["v1.4.279", "v1.4.280", "v1.4.281"]),
+            (crate::curated::CUTTER, &["v2.4.1", "v2.5.0"]),
         ] {
             let selects = |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::Dmg]).is_some();
             for tag in tags {

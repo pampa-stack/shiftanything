@@ -2105,6 +2105,27 @@ pub const LRCGET: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const CUTTER: crate::CraftApp = crate::CraftApp {
+    id: "cutter",
+    name: "Cutter",
+    tagline: "Inspect and analyse executable files",
+    repo: "rizinorg/cutter",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 90],
+    ink_light: [35, 65, 45],
+    ink_dark: [181, 205, 189],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Cutter contributors",
+    msi_publisher: None,
+    bundle: Some("re.rizin.cutter"),
+    site: Some("https://cutter.re/"),
+    mac_bundle_name: None,
+    mac_team: Some("7C89959B9X"),
+};
+
 pub const DOOP: crate::CraftApp = crate::CraftApp {
     id: "doop",
     name: "Doop",
@@ -4884,6 +4905,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     LAP,
     LRCGET,
     SOLOMD,
+    CUTTER,
     DOOP,
     OPENDECK,
     BEEKEEPER_STUDIO,

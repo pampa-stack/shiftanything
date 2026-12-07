@@ -1,0 +1,7 @@
+$ python3 tools/catalogo_remoto.py check --release
+Exit 0
+$ python3 tools/funzioni_catalogo.py verifica
+i tre file coincidono col catalogo
+Exit 0
+$ cargo fmt --all --check
+Exit 0

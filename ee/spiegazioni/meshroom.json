@@ -1,0 +1,208 @@
+{
+ "checked": {
+  "commit": "024b6f398c67bec4968a29a2c5744e49e2bab9b8",
+  "content_sha256": "3c4e9cb0779657daa14af8309475bcfdea14503936eb020a433fbde9634a0feb"
+ },
+ "commit": "024b6f398c67bec4968a29a2c5744e49e2bab9b8",
+ "faq": [
+  {
+   "answer": {
+    "en": "It organizes processing into connected blocks; the reconstruction plugin turns photographs into three dimensional models.",
+    "it": "Organizza elaborazioni a blocchi; il plugin di ricostruzione trasforma fotografie in modelli tridimensionali."
+   },
+   "cites": [
+    {
+     "quote": "transform collections of regular 2D photographs into detailed 3D models",
+     "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+     "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Intermediate results are cached; processing can also be sent to a render farm. The optional geolocation plugin downloads external maps, elevation data and geographic models.",
+    "it": "I risultati intermedi sono conservati in cache; il lavoro può anche essere inviato a una farm. Il plugin geografico opzionale scarica mappe, rilievi e modelli geografici esterni."
+   },
+   "cites": [
+    {
+     "quote": "cached intermediate results are reused",
+     "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+     "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+    },
+    {
+     "quote": "Meshroom supports both local and distributed execution",
+     "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+     "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+    },
+    {
+     "quote": "extracts GPS data from photographs and downloads contextual geographic information",
+     "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+     "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You can download a prebuilt release; reconstruction needs photographs of the scene from multiple viewpoints.",
+    "it": "Puoi scaricare una versione già compilata; per la ricostruzione servono fotografie della scena da più punti di vista."
+   },
+   "cites": [
+    {
+     "quote": "download pre-compiled binaries for the latest release",
+     "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+     "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+    },
+    {
+     "quote": "**3D Reconstruction** from multi-view images",
+     "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+     "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-12-07",
+ "id": "meshroom",
+ "mode": "docs",
+ "model": "codex",
+ "release": "v2025.1.0",
+ "repo": "https://github.com/alicevision/Meshroom",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Extend Meshroom's capabilities by creating your own nodes in Python or by integrating external command-line tools.",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Plugins can define nodes in `Python` or integrate command line tools.",
+      "it": "I plugin possono definire nodi in `Python` oppure integrare strumenti eseguiti da riga di comando."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Extend Meshroom's capabilities by creating your own nodes in Python or by integrating external command-line tools.",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Extensions add operations to the processing workflow.",
+      "it": "Le estensioni aggiungono operazioni al percorso di elaborazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "**Graph Editor**: The central area",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      },
+      {
+       "quote": "**Node Editor**: It contains multiple tabs with:",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `Graph Editor` composes the graph; the `Node Editor` groups tabs for attributes, logs and statistics.",
+      "it": "Il `Graph Editor` compone il grafo; il `Node Editor` raccoglie schede per attributi, log e statistiche."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "The central area where nodes are placed and connected",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      },
+      {
+       "quote": "Displays the attributes and parameters of the selected node.",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "One panel connects blocks; another shows parameters, logs and information for the selected block.",
+      "it": "Un pannello serve a collegare i blocchi; un altro mostra parametri, registri e informazioni sul blocco selezionato."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "only the affected downstream nodes are invalidated",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      },
+      {
+       "quote": "cached intermediate results are reused",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Changing an attribute invalidates the affected downstream nodes; valid intermediate results are reused.",
+      "it": "Cambiare un attributo invalida i nodi a valle coinvolti; i risultati intermedi ancora validi vengono riutilizzati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "each node represents a specific operation",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "Build a sequence of operations by connecting blocks: an image processing workflow becomes a visible path.",
+      "it": "Costruisci una sequenza di operazioni collegando blocchi: per esempio, una lavorazione di immagini diventa un percorso visibile."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Meshroom supports both local and distributed execution",
+       "sha256": "ba0a51e3482a4d5a62733a945abab25b2e34ddc04032594e326f4b15ca69c6b4",
+       "url": "https://raw.githubusercontent.com/alicevision/Meshroom/024b6f398c67bec4968a29a2c5744e49e2bab9b8/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can process on your computer or distribute work across a render farm.",
+      "it": "Puoi elaborare sul computer oppure distribuire il lavoro su una farm di calcolo."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2025.1.0"
+}

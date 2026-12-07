@@ -11,5 +11,15 @@
     "tag": "client_macos/v1.23.0-rc.1",
     "versione": "1.23.0",
     "motivo": "La versione della scheda (1.23.0) è quella del Mac App Store: in OutlineFoundation/outline-apps non esiste un tag con quel nome, e dopo client_macos/v1.19.5 il client pubblica solo tag rc (letti con gh api il 30 nov 2026). Si spiega il codice del tag rc di macOS, client_macos/v1.23.0-rc.1 (l'unico rc macOS di 1.23.0, commit 40b2a230); non è un tag stabile."
+  },
+  "firefox": {
+    "tag": "FIREFOX_161_0_RELEASE",
+    "versione": "161.0",
+    "motivo": "Il repository Mozilla usa il formato FIREFOX_<versione con underscore>_RELEASE, non v161.0. Tag verificato con git ls-remote; commit 9c70d5d48c866afc2e581d6b7ff6de98a1371d99."
+  },
+  "mullvad-browser": {
+    "tag": "16.0.3",
+    "versione": "16.0.3",
+    "motivo": "Il repository Mullvad pubblica il tag di release senza prefisso v: 16.0.3. Tag annotato verificato con git ls-remote; commit dereferenziato d049dd26e9836b8ae025b2addc44ad52672c84ac."
   }
 }

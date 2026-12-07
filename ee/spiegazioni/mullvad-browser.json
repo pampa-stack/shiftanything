@@ -1,0 +1,228 @@
+{
+ "checked": {
+  "commit": "d049dd26e9836b8ae025b2addc44ad52672c84ac",
+  "content_sha256": "07b1f28a840a0b5e6d590565e363989305822ee2aa5f2954dabddb20df425315"
+ },
+ "commit": "d049dd26e9836b8ae025b2addc44ad52672c84ac",
+ "faq": [
+  {
+   "answer": {
+    "en": "It provides browsing defenses against trackers and device identification. A VPN is optional and the browser alone does not hide your IP address.",
+    "it": "Serve a navigare con difese contro tracker e riconoscimento del dispositivo. Una VPN è facoltativa e il browser da solo non nasconde il tuo indirizzo IP."
+   },
+   "cites": [
+    {
+     "quote": "a browser designed to minimize tracking and fingerprints",
+     "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+     "url": "https://mullvad.net/en/browser"
+    },
+    {
+     "quote": "if you don't use a trustworthy VPN in combination with the Mullvad Browser your IP address won't be masked.",
+     "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+     "url": "https://mullvad.net/en/browser"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Bookmarks and preferences remain in profiles; on Windows and repository based Linux installations you can locate them through about:profiles. Cookies do not persist between sessions and telemetry is removed. Encrypted DNS uses a configurable external service.",
+    "it": "Segnalibri e preferenze restano nei profili; su Windows e Linux con installazione da repository puoi trovarli dalla pagina about:profiles. I cookie non restano tra sessioni e la telemetria è rimossa. Il DNS cifrato usa un servizio esterno configurabile."
+   },
+   "cites": [
+    {
+     "quote": "profile folders which contain your bookmarks, preferences etc.",
+     "sha256": "636c2ba5f838d080bb57b0b5801e76de1af7744f3ee586451f8a52004e8eb32d",
+     "url": "https://mullvad.net/en/help/install-mullvad-browser"
+    },
+    {
+     "quote": "Private mode is enabled by default and no cookies are saved between your sessions.",
+     "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+     "url": "https://mullvad.net/en/browser"
+    },
+    {
+     "quote": "have therefore removed telemetry.",
+     "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+     "url": "https://mullvad.net/en/browser"
+    },
+    {
+     "quote": "How to change the DNS from Quad9",
+     "sha256": "636c2ba5f838d080bb57b0b5801e76de1af7744f3ee586451f8a52004e8eb32d",
+     "url": "https://mullvad.net/en/help/install-mullvad-browser"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It is available for supported Linux, macOS and Windows versions. You can also use it without a VPN.",
+    "it": "È disponibile per le versioni supportate di Linux, macOS e Windows. Puoi usarlo anche senza una VPN."
+   },
+   "cites": [
+    {
+     "quote": "Mullvad Browser is currently available for supported versions of Linux, macOS and Windows.",
+     "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+     "url": "https://mullvad.net/en/browser"
+    },
+    {
+     "quote": "You can use it with a trustworthy VPN, or without.",
+     "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+     "url": "https://mullvad.net/en/browser"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-12-07",
+ "id": "mullvad-browser",
+ "mode": "docs",
+ "model": "codex",
+ "release": "16.0.3",
+ "repo": "https://github.com/mullvad/mullvad-browser",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Mullvad Browser uses uBlock Origin to block third-party trackers.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      },
+      {
+       "quote": "If you want to change your secure DNS",
+       "sha256": "636c2ba5f838d080bb57b0b5801e76de1af7744f3ee586451f8a52004e8eb32d",
+       "url": "https://mullvad.net/en/help/install-mullvad-browser"
+      },
+      {
+       "quote": "If you want to disable secure DNS because you already use a VPN",
+       "sha256": "636c2ba5f838d080bb57b0b5801e76de1af7744f3ee586451f8a52004e8eb32d",
+       "url": "https://mullvad.net/en/help/install-mullvad-browser"
+      }
+     ],
+     "text": {
+      "en": "Tracker blocking uses `uBlock Origin`; the guide allows changing the encrypted DNS provider or disabling it when using a VPN.",
+      "it": "Il blocco dei tracker usa `uBlock Origin`; la guida permette di cambiare il fornitore del DNS cifrato o disattivarlo quando si usa una VPN."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Mullvad Browser uses uBlock Origin to block third-party trackers.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      },
+      {
+       "quote": "have therefore removed telemetry.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      }
+     ],
+     "text": {
+      "en": "An integrated component blocks third party trackers; the browser has removed telemetry.",
+      "it": "Un componente integrato blocca i sistemi di tracciamento di terze parti; il browser ha rimosso la telemetria."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "This is known as letterboxing",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      },
+      {
+       "quote": "it is a feature to stop tracking scripts from uniquely identifying you via your browser window size.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      }
+     ],
+     "text": {
+      "en": "`letterboxing` adds bands around websites to limit identification based on window size.",
+      "it": "Il `letterboxing` introduce bande attorno ai siti per limitare l’identificazione basata sulla misura della finestra."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "it is a feature to stop tracking scripts from uniquely identifying you via your browser window size.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      }
+     ],
+     "text": {
+      "en": "Gray bands around pages reduce the possibility of identifying you from the window dimensions.",
+      "it": "Le bande grigie intorno alle pagine riducono la possibilità di identificarti dalle dimensioni della finestra."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "We use different techniques to give similar fingerprints to all users.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      }
+     ],
+     "text": {
+      "en": "Fingerprinting defenses aim to align browser fingerprints across users.",
+      "it": "Le difese contro il fingerprinting cercano di uniformare le impronte dei browser degli utenti."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "a browser designed to minimize tracking and fingerprints",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      },
+      {
+       "quote": "We use different techniques to give similar fingerprints to all users.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      }
+     ],
+     "text": {
+      "en": "The browser aims to reduce tracking and make your device less distinguishable from those of other users.",
+      "it": "Il browser cerca di ridurre il tracciamento e di rendere meno riconoscibile il dispositivo tra quelli degli altri utenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Private mode is enabled by default and no cookies are saved between your sessions.",
+       "sha256": "a471c2f143c6f8bc91dc135d6ec804f967b47fca3327a7763d0b13b02a8d06d6",
+       "url": "https://mullvad.net/en/browser"
+      }
+     ],
+     "text": {
+      "en": "Private browsing starts enabled; cookies are not retained between sessions.",
+      "it": "La navigazione privata è già attiva; i cookie non vengono conservati tra una sessione e l’altra."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "16.0.3"
+}

@@ -1,0 +1,225 @@
+{
+ "checked": {
+  "commit": "84b03d96cd4c390ebe475a4b5db5735e5535e9a6",
+  "content_sha256": "eeda85450c6820d437d5878641e7db8941cc59b98cb7bad94aa79f1d4707741a"
+ },
+ "commit": "84b03d96cd4c390ebe475a4b5db5735e5535e9a6",
+ "faq": [
+  {
+   "answer": {
+    "en": "It prepares operating system images; you can also point it at a repository containing your own images.",
+    "it": "Serve a preparare immagini del sistema operativo; puoi anche indicare un archivio con le tue immagini."
+   },
+   "cites": [
+    {
+     "quote": "Raspberry Pi Imaging Utility",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    },
+    {
+     "quote": "use the application with your own images",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Telemetry starts enabled and sends information about the selected system and your computer. The external service keeps daily counters and logs the last 1,500 requests for one week; you can disable collection in the options.",
+    "it": "La telemetria è attiva inizialmente e invia informazioni sul sistema scelto e sul computer. Il servizio esterno conserva contatori giornalieri e registra le ultime 1.500 richieste per una settimana; puoi disattivare la raccolta nelle opzioni."
+   },
+   "cites": [
+    {
+     "quote": "collects anonymous metrics (telemetry) by default",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    },
+    {
+     "quote": "The host operating system version",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    },
+    {
+     "quote": "The last 1,500 requests to the service are logged for one week",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    },
+    {
+     "quote": "Untoggle \"Enable anonymous statistics (telemetry) collection\"",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Downloads are available for Windows, macOS and Ubuntu; on the board’s operating system you can install it through the package manager.",
+    "it": "Sono disponibili download per Windows, macOS e Ubuntu; sul sistema della scheda puoi installarla dal gestore dei pacchetti."
+   },
+   "cites": [
+    {
+     "quote": "Download the latest version for Windows, macOS and Ubuntu",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    },
+    {
+     "quote": "sudo apt update && sudo apt install rpi-imager",
+     "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+     "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-12-07",
+ "id": "raspberry-pi-imager",
+ "mode": "docs",
+ "model": "codex",
+ "release": "v2.0.12",
+ "repo": "https://github.com/raspberrypi/rpi-imager",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "only stores an incrementing counter",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "for each URL, operating system name and category per day",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "The last 1,500 requests to the service are logged for one week",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      }
+     ],
+     "text": {
+      "en": "The metrics service keeps daily counters by address, operating system name and category; it also logs the last 1,500 requests for one week.",
+      "it": "Il servizio delle metriche mantiene contatori giornalieri per indirizzo, nome del sistema e categoria; registra anche le ultime 1.500 richieste per una settimana."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "collects anonymous metrics (telemetry) by default",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "The most convenient way to opt-out of anonymous metric collection is via the Raspberry Pi Imager UI:",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app sends anonymous statistics by default; you can disable collection in its options.",
+      "it": "L’app invia statistiche anonime per impostazione iniziale; puoi disattivare questa raccolta dalle opzioni."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Select \"App Options\"",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "Press \"Save\"",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `App Options` panel provides the telemetry control; `Save` confirms the change.",
+      "it": "Il pannello `App Options` offre il controllo della telemetria; `Save` conferma la modifica."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Select \"App Options\"",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "Untoggle \"Enable anonymous statistics (telemetry) collection\"",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "Press \"Save\"",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      }
+     ],
+     "text": {
+      "en": "In the app options you can turn off anonymous statistics and save the choice.",
+      "it": "Nelle opzioni dell’app puoi spegnere le statistiche anonime e salvare la scelta."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "If the application is started with \"--repo [your own URL]\" it will use a custom image repository.",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can start it with `--repo` to select an alternative image repository.",
+      "it": "Puoi avviarla con `--repo` per scegliere un archivio di immagini alternativo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Raspberry Pi Imaging Utility",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      },
+      {
+       "quote": "The URL of the OS you have selected",
+       "sha256": "bf3315397dea81fbbe911a60a9b2537244b2b27b7c890c2833db3e6b0f3d3ba2",
+       "url": "https://raw.githubusercontent.com/raspberrypi/rpi-imager/84b03d96cd4c390ebe475a4b5db5735e5535e9a6/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app is a utility for preparing operating system images for the board.",
+      "it": "L’app è un’utilità per preparare immagini del sistema operativo per la scheda."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.0.12"
+}

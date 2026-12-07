@@ -1,0 +1,238 @@
+{
+ "checked": {
+  "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
+  "content_sha256": "01618c9fe635166b4d44eef5f599d7e89e9da4ee2775fe491d3bcb394006985e"
+ },
+ "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to browse websites; automation tools can also drive it to inspect and control browsing.",
+    "it": "Serve a consultare siti web; può anche essere pilotato da strumenti di automazione per ispezionare e controllare la navigazione."
+   },
+   "cites": [
+    {
+     "quote": "is a fast, reliable and private web browser",
+     "sha256": "aa18ee50d40d12baf0dca7b7303cd6bbf5d50627d2aab5797d3271890c496018",
+     "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/9c70d5d48c866afc2e581d6b7ff6de98a1371d99/README.md"
+    },
+    {
+     "quote": "Firefox supports several remote protocols, which allow to inspect and control",
+     "sha256": "3cae38e4caa742fb7477dc9f595634f376b0bb88fe965a4fa0beca43afd93450",
+     "url": "https://firefox-source-docs.mozilla.org/remote/index.html"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Persistent data is kept in the profile, with caches possibly separate. Defaults are AppData Mozilla Firefox Profiles on Windows, .mozilla/firefox on Linux and Library Application Support Firefox Profiles on macOS. Telemetry sends performance and usage measurements in pings.",
+    "it": "I dati persistenti stanno nel profilo, con cache eventualmente separate. I percorsi predefiniti sono AppData Mozilla Firefox Profiles su Windows, .mozilla/firefox su Linux e Library Application Support Firefox Profiles su macOS. La telemetria invia misure di prestazioni e uso tramite ping."
+   },
+   "cites": [
+    {
+     "quote": "The default locations for profile root directories are:",
+     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+    },
+    {
+     "quote": "Linux: ~/.mozilla/firefox",
+     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+    },
+    {
+     "quote": "collect performance metrics and other information about how Firefox performs",
+     "sha256": "af90fdfd4ed84f46a7c89e5c6405a088522ebbc0c74aefb56fac3581470f2a67",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html"
+    },
+    {
+     "quote": "The data is being sent in so-called pings.",
+     "sha256": "af90fdfd4ed84f46a7c89e5c6405a088522ebbc0c74aefb56fac3581470f2a67",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "To open multiple instances at once, assign different profiles: a profile already in use is locked. This rule applies on desktop and Android.",
+    "it": "Per aprire più istanze contemporanee devi assegnare profili diversi: un profilo già in uso viene bloccato. Questa regola riguarda desktop e Android."
+   },
+   "cites": [
+    {
+     "quote": "This is true on both Android and Desktop.",
+     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+    },
+    {
+     "quote": "Many instances of the same Gecko application can run at the same time as long as they use different profiles.",
+     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+    },
+    {
+     "quote": "Profiles are locked using OS file locking mechanisms",
+     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-12-07",
+ "id": "firefox",
+ "mode": "docs",
+ "model": "codex",
+ "release": "161.0",
+ "repo": "https://github.com/mozilla-firefox/firefox",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "The first layer uses the Toolkit Profile Service",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      },
+      {
+       "quote": "This is called at startup and it selects the profile directories to use",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      },
+      {
+       "quote": "The second layer is the Selectable Profile Service . This service is only used on Desktop.",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      }
+     ],
+     "text": {
+      "en": "The `Toolkit Profile Service` chooses profile directories at startup; the selectable profiles service manages switching between desktop profiles.",
+      "it": "Il `Toolkit Profile Service` sceglie le cartelle del profilo all’avvio; il servizio dei profili selezionabili gestisce il passaggio tra profili sul desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The data is being sent in so-called pings. When pings cannot be sent immediately, caching is implemented as well.",
+       "sha256": "af90fdfd4ed84f46a7c89e5c6405a088522ebbc0c74aefb56fac3581470f2a67",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html"
+      }
+     ],
+     "text": {
+      "en": "Telemetry transmits measurements in pings and can cache them when immediate transmission is unavailable.",
+      "it": "La telemetria trasmette misure tramite ping e può accodarle in cache quando non riesce a inviarle subito."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Gecko based applications store almost all of their persistent data inside a profile.",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      },
+      {
+       "quote": "one directory is used for persistent data while the second is used for caches that can safely be deleted.",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      }
+     ],
+     "text": {
+      "en": "Persistent data is grouped into profiles; a second directory can hold disposable caches.",
+      "it": "I dati persistenti sono raccolti in profili; una seconda cartella può contenere le cache eliminabili."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "the about:profiles page allows users to view and manage the toolkit profiles",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      },
+      {
+       "quote": "The about:newprofile , about:editprofile , about:deleteprofile , and about:profilemanager pages are used to manage Selectable Profiles.",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      }
+     ],
+     "text": {
+      "en": "The `about:profiles` page manages Toolkit service profiles; `about:newprofile` and `about:editprofile` manage selectable profiles.",
+      "it": "La pagina `about:profiles` gestisce i profili del servizio Toolkit; le pagine `about:newprofile` e `about:editprofile` gestiscono i profili selezionabili."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "the about:profiles page allows users to view and manage the toolkit profiles",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      },
+      {
+       "quote": "Users can create additional Selectable Profiles using the Profiles menu",
+       "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
+       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+      }
+     ],
+     "text": {
+      "en": "An internal page lets you view and manage profiles; on desktop a menu lets you create more.",
+      "it": "Una pagina interna permette di vedere e gestire i profili; sul desktop un menu consente di crearne altri."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Firefox supports several remote protocols, which allow to inspect and control",
+       "sha256": "3cae38e4caa742fb7477dc9f595634f376b0bb88fe965a4fa0beca43afd93450",
+       "url": "https://firefox-source-docs.mozilla.org/remote/index.html"
+      }
+     ],
+     "text": {
+      "en": "Remote protocols let external tools inspect and drive the browser.",
+      "it": "I protocolli remoti permettono a strumenti esterni di ispezionare e pilotare il browser."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "is a fast, reliable and private web browser",
+       "sha256": "aa18ee50d40d12baf0dca7b7303cd6bbf5d50627d2aab5797d3271890c496018",
+       "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/9c70d5d48c866afc2e581d6b7ff6de98a1371d99/README.md"
+      },
+      {
+       "quote": "Firefox supports several remote protocols, which allow to inspect and control",
+       "sha256": "3cae38e4caa742fb7477dc9f595634f376b0bb88fe965a4fa0beca43afd93450",
+       "url": "https://firefox-source-docs.mozilla.org/remote/index.html"
+      }
+     ],
+     "text": {
+      "en": "It is a browser for opening websites. It also offers protocols for control by automation tools.",
+      "it": "È un browser per aprire siti web. Offre anche protocolli per controllarlo da strumenti di automazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "FIREFOX_161_0_RELEASE"
+}

@@ -1845,6 +1845,20 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "normcap" => WindowsMsiRecipe {
+            display_names: &["NormCap"],
+            folders: &["NormCap"],
+            exes: &["NormCap.exe"],
+            ..publisher("dynobo/normcap", &["dynobo"])
+        },
+        "mailcraft" => publisher("UCSLabs/mailcraft", &["MailCraft contributors"]),
+        "nextcloud-desktop" => WindowsMsiRecipe {
+            display_names: &["Nextcloud"],
+            folders: &["Nextcloud"],
+            exes: &["nextcloud.exe"],
+            four_part_version: true,
+            ..publisher(c::NEXTCLOUD_DESKTOP_RELEASES_REPO, &["Nextcloud GmbH"])
+        },
         "keepassxc" => recipe(c::KEEPASSXC.repo),
         "drawio" => recipe(c::DRAWIO.repo),
         "libreoffice" => recipe(c::LIBREOFFICE.repo),
@@ -2019,6 +2033,10 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
 
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
+    #[cfg(feature = "test-support")]
+    if crate::test_windows::matches(id) {
+        return None;
+    }
     windows_msi_recipe(id).map(|recipe| recipe.repo)
 }
 
@@ -2091,6 +2109,18 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 // Official package receipts apply only to the original repository, tag and exact asset.
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("dynobo/normcap", "v0.5.9") => {
+            &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
+        }
+        ("dynobo/normcap", "v0.6.0") => {
+            &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")]
+        }
+        ("UCSLabs/mailcraft", "v0.15.0") => {
+            &[("mailcraft-0.15.0-windows-x64.msi", 29_908_992, "3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c")]
+        }
+        ("UCSLabs/mailcraft", "v0.16.0") => {
+            &[("mailcraft-0.16.0-windows-x64.msi", 32_894_976, "ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927")]
+        }
         ("magiksoft/aider-desk", "v0.92.0") => &[
             ("aider-desk-0.92.0-macos-arm64.dmg", 339_492_455, "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6"),
             ("aider-desk-0.92.0-x86_64.AppImage", 355_730_213, "fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587"),
@@ -3069,8 +3099,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("nextcloud-releases/desktop", "v35.0.2") => {
             &[("Nextcloud-35.0.2-x86_64.AppImage", 63_248_888, "cd62e276ecc8172b3075043abeec789024355bba3d0cd9ad8b3c850e9ad0d7d8")]
         }
-        ("nextcloud-releases/desktop", "v35.0.3") => {
-            &[("Nextcloud-35.0.3-x86_64.AppImage", 63_248_888, "334e83b145c991ae80ec9db9483334066d2562335e2191362824ccd10aa16e54")]
+        ("nextcloud-releases/desktop", "v35.0.3") => &[
+            ("Nextcloud-35.0.3-x86_64.AppImage", 63_248_888, "334e83b145c991ae80ec9db9483334066d2562335e2191362824ccd10aa16e54"),
+            ("Nextcloud-35.0.3-x64.msi", 62_775_296, "09dbaecd4585078f33cbcd62482fc244d2146a92aeef2f3324a68478b12685d2"),
+        ],
+        ("nextcloud-releases/desktop", "v35.0.5") => {
+            &[("Nextcloud-35.0.5-x64.msi", 62_865_408, "e9e5d62e902ac5f713d919c4f7d2615de6e38b9c763603427e11e5a524242879")]
         }
         ("dail8859/NotepadNext", "v0.14") => {
             &[("NotepadNext-v0.14-x86_64.AppImage", 34_466_296, "a5a60f66cda70852998fd929d8ab6cb99dc77638c7903f82aac9e0e468816bd7")]

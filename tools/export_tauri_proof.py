@@ -207,7 +207,7 @@ for language in ['it', 'en']:
     page = etichette_tauri.apply(page, agents, language)
     page = sezioni_tauri.apply(page, language, curated_apps, ai_file, ai_programs)
     (out / f'{language}.html').write_text(page)
-    (out / 'design.css').write_text(styles)
+    (out / 'design.css').write_text(sezioni_tauri.applica_token_design(styles))
     (out / 'catalog.js').write_text(sezioni_tauri.patch_catalog_js(native_catalog_script(scripts[0])))
 (out / 'index.html').write_text((out / 'it.html').read_text())
 (root / 'apps/shiftanything-tauri-proof/media-provenance.json').write_text(json.dumps(dict(

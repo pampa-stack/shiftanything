@@ -58,6 +58,7 @@ const stateOf = `(() => { const tabs = [...document.querySelectorAll('.sections 
   return {count: current.length, text: current.map(tab => tab.firstChild.textContent),
     section: document.querySelector('.app').dataset.section,
     panel: !document.querySelector('[data-explain-panel]').hidden,
+    creator: !document.querySelector('[data-creator-panel]').hidden,
     pc: !document.querySelector('[data-prompticraft-panel]').hidden,
     body: !document.querySelector('.app > .body').hidden, bar: !document.querySelector('.app > .bar').hidden,
     status: document.querySelector('[data-section-status]').textContent}; })()`;
@@ -131,7 +132,14 @@ for (const language of ['it', 'en']) {
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text], [1, ['App']], 'tornati alle App');
-      await page.run(click('[data-section-soon="creator"]'));
+      const creatorAnnounced = language === 'it' ? 'Sezione Creator' : 'Creator section';
+      await page.run(click('[data-section-tab="creator"]'));
+      await sleep(400);
+      state = await page.run(stateOf);
+      assert.deepEqual([state.count, state.text, state.section], [1, ['Creator'], 'creator'], 'aperta Creator');
+      assert.deepEqual([state.panel, state.creator, state.pc, state.body, state.bar], [false, true, false, false, false], 'il pannello Creator si vede, il catalogo no');
+      assert.ok(state.status.includes(creatorAnnounced), `annuncio: ${state.status}`);
+      await page.run(click('[data-section-tab="app"]'));
       await sleep(400);
       state = await page.run(stateOf);
       assert.deepEqual([state.count, state.text], [1, ['App']]);

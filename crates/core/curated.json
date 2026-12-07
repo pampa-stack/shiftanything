@@ -100,24 +100,24 @@
       "date": "2026-11-26"
     },
     "release": {
-      "version": "v0.24.2",
-      "date": "2026-12-06",
-      "source": "https://github.com/storytold/photocraft/releases/tag/v0.24.2",
+      "version": "v0.24.3",
+      "date": "2026-12-07",
+      "source": "https://github.com/storytold/photocraft/releases/tag/v0.24.3",
       "packages": [
         {
           "platform": "linux",
-          "size_min": 128012792,
-          "size_max": 204131244
+          "size_min": 128301816,
+          "size_max": 204702034
         },
         {
           "platform": "macos",
-          "size_min": 138933028,
-          "size_max": 397339285
+          "size_min": 398472545,
+          "size_max": 398472545
         },
         {
           "platform": "windows",
-          "size_min": 153796608,
-          "size_max": 164433920
+          "size_min": 154189824,
+          "size_max": 164851712
         }
       ]
     }
@@ -1722,7 +1722,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 67780830,
+          "size_min": 169662773,
           "size_max": 285121799
         },
         {
@@ -3422,12 +3422,12 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 49236408,
+          "size_min": 104508776,
           "size_max": 164427498
         },
         {
           "platform": "macos",
-          "size_min": 103536584,
+          "size_min": 207670216,
           "size_max": 207670216
         },
         {
@@ -4442,7 +4442,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 28459618,
+          "size_min": 136121181,
           "size_max": 136121181
         },
         {
@@ -29198,7 +29198,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 33666078,
+          "size_min": 59335488,
           "size_max": 67076272
         }
       ]
@@ -38624,17 +38624,17 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 25827174,
+          "size_min": 58812936,
           "size_max": 213727736
         },
         {
           "platform": "windows",
-          "size_min": 27948102,
+          "size_min": 62912512,
           "size_max": 233339954
         },
         {
           "platform": "macos",
-          "size_min": 25499217,
+          "size_min": 58441633,
           "size_max": 211445638
         }
       ]
@@ -61576,7 +61576,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 1517002,
+          "size_min": 13802392,
           "size_max": 95083000
         },
         {
@@ -61586,7 +61586,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 1528449,
+          "size_min": 15052800,
           "size_max": 15564800
         }
       ]

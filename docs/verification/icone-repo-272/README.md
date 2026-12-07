@@ -1,63 +1,120 @@
 # Icone delle 460 schede AI — #272
 
-**BOZZA: suite Python non verde.** Il blocco è descritto sotto; questa PR non è dichiarata pronta.
-
 Le schede repo, MCP e skill usano il campo `logo` e il rendering locale delle
-app: griglia, tabella e dettaglio. Il riquadro continua a mostrare le spiegazioni
-(#275), senza trasformare il logo in una finta anteprima.
+app: griglia, tabella e dettaglio. Il riquadro conserva le spiegazioni (#275).
+La PR è destinata alla release successiva alla 0.25.
 
 ## Immagini e provenienza
 
-- 30 loghi del progetto da file della repo a commit fisso su raw.githubusercontent.com.
-- 430 avatar del proprietario da github.com/<owner>.png; nessun ripiego generato necessario.
-- 460 PNG ottimizzate da 64×64: **2.405.273 byte**, oppure **4.810.546 byte**
-  comprendendo le copie identiche nel frontend.
+- 30 loghi da file della repo a commit fisso su raw.githubusercontent.com.
+- 430 avatar da github.com/<owner>.png; nessun ripiego generato necessario.
+- 460 PNG ottimizzate 64×64: **2.405.273 byte**; **4.810.546 byte** includendo
+  le copie identiche del frontend.
 - [Manifest completo](../../../assets/ai-icons/SOURCES.json): URL, commit/data,
   hash originale e finale, autore, licenza dichiarata o assenza esplicita,
-  trasformazione e tentativi falliti. La licenza del codice è registrata a parte
-  e non viene attribuita al logo o all’avatar.
-- Acquisizione: 460 letture delle pagine per i metadati e 466 tentativi di
-  immagine (6 loghi non utilizzabili, seguiti dall’avatar), una volta per fonte
-  con pausa di 0,5 secondi. Nessuna API per le fonti, nessun retry o polling,
-  nessun sorgente delle repo letto, nessun servizio a pagamento.
+  trasformazione e tentativi falliti. La licenza del codice è separata e non
+  viene attribuita al logo o all’avatar.
+- Acquisizione: 460 letture di pagine per i metadati e 466 tentativi di immagine
+  (6 loghi non utilizzabili, seguiti dall’avatar), una volta per fonte con pausa
+  di 0,5 secondi. Nessuna API per le fonti, retry, polling, sorgente dei progetti
+  o servizio a pagamento.
+
+## Misura del timeout
+
+[benchmark.json](benchmark.json) conserva risultati, versione del browser,
+commit, hash HTML, byte, CPU, uscita e chiusura delle pipe. Tutte le prove usano
+lo **stesso headless-shell 149.0.7827.55 sulla stessa VPS2**, in serie, con i flag
+originali di `test_schede_dai_dati.py`. Nessun limite dei test è stato aumentato.
+
+Ogni variante mantiene tutte le 460 voci e gli script originali della fixture;
+solo le immagini oltre la quantità indicata vengono sostituite dalle iniziali.
+La variante AI attiva la sezione con un click; quella App mantiene la vista
+iniziale del test. Anche template, tabella e dettaglio seguono la stessa scelta.
+
+| Icone uniche | AI lazy (s) | App lazy (s) | AI eager, controllo (s) |
+| ---: | ---: | ---: | ---: |
+| 0 | 18,867 | 10,647 | 10,878 |
+| 50 | 18,311 | 11,476 | 13,925 |
+| 200 | 19,613 | 11,210 | 16,792 |
+| 460 | 14,914 | 10,752 | 14,708 |
+
+Il controllo fresco della pagina di `origin/main` 5430731d senza icone termina
+in **14,260 s**. Il precedente valore di 46,2 s comprendeva anche il parser
+Python e apparteneva a una sessione diversa: non è una misura simultanea.
+La pagina IT con le icone torna quindi entro quel riferimento senza cambiare
+il timeout di **120 s**.
+
+Le icone sono **file PNG separati**, non data URI nell’HTML. I 1.840 riferimenti
+HTML riguardano 460 URL unici; il totale decodificato RGBA unico è 7.536.640 byte.
+Tutte le immagini AI sono lazy, comprese quelle nelle viste nascoste. Il test
+Node verifica zero richieste di icone AI nella vista App iniziale. Una prova
+separata sul medesimo headless-shell forza `decode()` su tutte le 460 immagini:
+**3,967 s, zero errori, tutte 64×64**. Questo tempo non è sommato al dump-dom.
+
+**Il peso o il caricamento delle immagini non riproduce il timeout storico.**
+Nemmeno la variante eager supera 17 s. Nelle prove tracciate il parser Python
+richiede 2–3 s; non rimangono browser o pipe aperte. Lo scope ha quota di 2 CPU,
+MemoryHigh 3 GiB, MemoryMax 4 GiB e SwapMax 1 GiB; durante la suite profilata
+è stato osservato un picco complessivo di 3,62 GiB. I precedenti tentativi
+eseguivano più verifiche pesanti contemporaneamente. La contesa di risorse è
+un’ipotesi compatibile, **non una causa storica dimostrata**. Non attribuiamo il
+verde alla sola modifica lazy: le misure in serie e la suite completa sono la
+prova disponibile. Non sono stati indeboliti timeout, test o asserzioni.
+
+Riproduzione, dalla radice del worktree (directory di output interne):
+
+```sh
+TMPDIR="$PWD/.cache-272/tmp" python3 tools/bench_ai_icone.py \
+  --out .cache-272/bench-ai --view ai
+TMPDIR="$PWD/.cache-272/tmp" python3 tools/bench_ai_icone.py \
+  --out .cache-272/bench-app --view app
+TMPDIR="$PWD/.cache-272/tmp" python3 tools/bench_ai_icone.py \
+  --out .cache-272/bench-eager --view ai --loading-policy eager
+TMPDIR="$PWD/.cache-272/tmp" python3 tools/bench_ai_icone.py \
+  --out .cache-272/bench-main --source-ref origin/main --counts 0 --view app
+```
+
+Il programma salva HTML/DOM/stderr nel worktree, senza acquisire fonti o usare
+API; termina con errore se Chromium fallisce o supera 120 s. Le misure usano
+pipe drenate su file, distinguendo uscita Chromium e EOF. Il test originale,
+con `subprocess.run(capture_output=True)`, è stato poi rieseguito nella suite
+completa senza strumentazione: **732 test in 471,317 s, OK, 8 skip preesistenti**.
+Per Python `TMPDIR` deve essere assoluto: alcune prove cambiano directory e un
+percorso relativo rende irraggiungibile la directory temporanea.
 
 ## Prova Linux
 
 Le PNG `ai-icons-linux-1440.png` e `ai-icons-linux-900.png` mostrano solo l’area
 applicativa a 1440×1000 e 900×1000, su Linux VPS2 con Xvfb e Chrome 156 con
-finestra, senza desktop o pixel provenienti da Mac. Gli alberi accessibili
-completi sono i file `*-accessibility.json.gz`. Il file
-`media-provenance.json` registra data, metodo e SHA-256 delle catture.
-
-Comando di prova, dalla radice del worktree, con un display Xvfb disponibile:
+finestra. Gli alberi completi sono `*-accessibility.json.gz`;
+`media-provenance.json` registra data, metodo e SHA-256. Le immagini e gli
+alberi sono letti prima del commit. A 1440 px sono visibili tre colonne, a 900
+due; tutte le immagini si decodificano. Il difetto preesistente dell’header a
+900 px è segnalato separatamente in #296.
 
 ```sh
-DISPLAY=:276 TMPDIR=.cache-272/tmp \
+DISPLAY=:278 TMPDIR=.cache-272/tmp \
   XDG_CONFIG_HOME="$PWD/.cache-272/config" \
   XDG_CACHE_HOME="$PWD/.cache-272/cache" \
   AI_ICONS_PIPE=1 AI_ICONS_XVFB=1 REQUIRE_CHROME=1 \
   AI_ICON_CAPTURE_DIR="$PWD/docs/verification/icone-repo-272" \
-  node --test --test-name-pattern='tutte le icone AI' tools/tests/test_sezioni_ai.mjs
+  node --test tools/tests/test_sezioni_ai.mjs
 ```
 
-Il banco usa CDP pipe perché il sandbox impedisce a Chrome di aprire il
-listener TCP DevTools. I contenuti arrivano dallo stesso server locale di prova,
-tramite `Fetch.fulfillRequest`; i permessi del sandbox restano invariati.
-`--no-first-run` e la pausa iniziale consentono alla prima finestra di avviarsi
-prima del primo comando CDP. Il browser non viene eseguito in modalità headless.
+CDP pipe serve perché il sandbox impedisce il listener TCP DevTools. Le risposte
+arrivano dallo stesso server locale tramite `Fetch.fulfillRequest`, senza
+cambiare permessi o codice applicativo. La cattura usa Chrome con finestra.
+Il percorso TMPDIR relativo è limitato a questa invocazione Node, che mantiene
+la directory corrente, per rispettare il limite delle Unix socket di Chrome.
 
-## Controlli
+## Controlli e rigenerazione
 
-`tools/ai_icone.py verify` controlla tutte le voci, le dimensioni PNG, gli hash,
-le fonti, i commit fissi, gli eventuali ripieghi e le copie del frontend. Il test
-Node decodifica anche le immagini fuori schermo in entrambe le lingue e alle due
-larghezze: una PNG mancante non può passare inosservata grazie alle iniziali HTML.
+`ai_icone.py verify` verifica copertura, dimensioni, hash, fonti, commit fissi,
+ripieghi dichiarati e copie frontend. I test Python coprono repo, MCP e skill
+con logo e spiegazione. La regressione #275 è stata verificata rossa senza fix
+e verde con fix. Il cleanup CDP su target già chiuso è corretto per #297.
 
-Il test del generatore verifica repo, MCP e skill con logo e spiegazione nella
-stessa scheda; è stato eseguito senza la correzione #275 (rosso) e con la
-correzione (verde). Non sono stati eliminati, ignorati o indeboliti test.
-
-Rigenerazione dopo aver unito `origin/main` a `8d087c7e`:
+Dopo il merge di main 5430731d sono stati rigenerati catalogo e pagine:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 tools/export_tauri_proof.py \
@@ -67,63 +124,10 @@ python3 tools/catalogo_remoto.py check
 python3 tools/funzioni_catalogo.py verifica
 ```
 
-La copia Doop corrisponde agli hash già registrati nel progetto. Le 618 schede
-app sono conservate. Le catture finali sono state rilette dopo il merge: tre colonne a 1440 px,
-due a 900 px, icone allineate e nessuna immagine mancante. Gli alberi hanno
-30.320 e 30.024 nodi; i nomi delle repo sono presenti, il pulsante AI mantiene il
-focus e le regioni di stato espongono `live: polite`. Il sommario riproducibile
-è `accessibility-summary.json`. Il classificatore delle catture accetta entrambe
-le PNG come finestre Linux.
+Peso delle due PNG finali: **331.942 byte**; totale PNG aggiunte comprese
+le due copie delle icone: **5.142.488 byte (4,90 MiB)**. Gli alberi accessibili
+completi gzip aggiungono **1.205.736 byte**.
 
-Peso delle due catture: **331.949 byte**. Totale PNG aggiunte, comprese le due
-copie di ogni icona e le catture: **5.142.495 byte (4,90 MiB)**. Gli alberi
-accessibili completi compressi aggiungono 1.205.232 byte.
-
-I controlli Rust core sono verdi: fmt workspace, clippy core all-targets con
-`-D warnings`, 416 test unitari e 2 di integrazione; un test è `ignored` già sul
-ramo base. Nessun file Rust è cambiato e non è stata eseguita una build wasm.
-
-Sulla prima integrazione di main (`86a3cdc9`) sono verdi tutti i **19 test Node della sezione AI** (0 errori,
-0 skip), comprese decodifica delle 460 immagini in IT/EN a entrambe le
-larghezze, tastiera, contrasto, filtri, ricerca, preferiti e catalogo guasto.
-Sono verdi anche **23 test Node** su numeri, ricerca e attese. Le altre suite
-browser Node non sono state eseguite nel controllo finale.
-
-
-## Blocco Python da risolvere prima di pronta
-
-La suite globale ha eseguito 723 test in 1.239,8 secondi, con 8 skip già
-previsti (pacchetto MCP assente, prova Creator live e verifica solo-container).
-Ha avuto un errore di setup in `test_schede_dai_dati.PageTests`: headless-shell
-supera il limite **invariato di 120 secondi** durante `--dump-dom` di una pagina.
-
-Sono stati provati cache/config nel worktree e caricamento differito per tutte
-le icone AI, comprese le righe nascoste. Il timeout resta. La stessa baseline
-senza le icone, letta da `origin/main` 8d087c7e, passa sul medesimo headless-shell
-in 46,2 s (IT) e 16,0 s (EN). Il caricamento differito evita richieste superflue,
-ma **non viene presentato come soluzione del timeout**.
-
-Con Google Chrome 156 e il selettore `SHIFT_CHROME` già previsto dal banco,
-setup e diversi casi passano, ma `test_a_card_that_cannot_be_drawn_leaves_the_others_and_is_named`
-scade anch’esso a 120 secondi: 25 test eseguiti, un errore. Con headless-shell
-predefinito il rilancio termina con 17 test eseguiti e un errore nel setup.
-I 14 test mirati icone/schede sono verdi. Nessun test, timeout o asserzione è
-stato eliminato, ignorato o indebolito per ottenere un verde.
-
-Come richiede AGENTS.md §36 dopo tentativi distinti non risolutivi, la PR resta
-in bozza: la causa del timeout richiede ulteriore diagnosi da parte del MAIN e
-della revisione prevista. Le immagini e le prove UI restano disponibili e
-verificabili. La quota API condivisa ha impedito l’aggiornamento del corpo PR e
-l’apertura delle ulteriori segnalazioni: il rapporto privato contiene i testi pronti.
-
-
-Sull’ultima base `8d087c7e` e con tutte le immagini AI lazy, il controllo mirato
-finale Node è **2/2 verde, 0 skip, 104,1 s**, compreso lo spegnimento del browser:
-nessuna richiesta di icone AI nella sezione App iniziale, poi decodifica di tutte
-le 460 PNG in IT/EN a 1440 e 900 px. Le catture e i rispettivi alberi sono stati
-riletti prima del commit. Una coda CDP su target già chiuso è gestita nel helper;
-non vengono nascoste le richieste fallite di pagine ancora vive.
-
-`cargo clean` ha rimosso 2.203 file / 1.000,6 MiB dal target dichiarato nel
-worktree. Nessuna VM è stata accesa; gli Xvfb delle prove finali sono spenti.
-Il blocco Python resta aperto e impedisce di dichiarare pronta la PR.
+Restano 618 schede app e 460 voci AI. I risultati finali Node e Rust e il peso
+delle prove sono registrati nel corpo della PR e nel rapporto al MAIN.
+Nessun file Rust è cambiato; wasm non è stato compilato per questa modifica.

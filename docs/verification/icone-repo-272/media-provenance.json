@@ -2,20 +2,20 @@
   "catture": [
     {
       "file": "ai-icons-linux-1440.png",
-      "sha256": "6b722942c03eb048b1ae05584da6f83628a7d4f34b00dd5b5545bbc7ffb62337",
+      "sha256": "1288694f84ceb72c43776a147902b0c202761b9e1d916936560ed395cf7c0f3b",
       "macchina": "linux",
       "cattura": "finestra",
       "come": "Linux VPS2, Xvfb, headed Chrome, CDP Page.captureScreenshot of the app viewport only; no desktop or Mac pixels.",
-      "date": "2026-12-07T19:19:50.663Z",
+      "date": "2026-12-07T20:27:21.435Z",
       "license": "MIT OR Apache-2.0; project identification images per assets/ai-icons/SOURCES.json"
     },
     {
       "file": "ai-icons-linux-900.png",
-      "sha256": "8a755cf2f329e79e10bd56e39eb4bd758317d8367c288d8eac95b0e13abc2f3c",
+      "sha256": "5945541c3d046c2094b77e3e1e93f9c4102f63d427e4c1121a86f606384468c8",
       "macchina": "linux",
       "cattura": "finestra",
       "come": "Linux VPS2, Xvfb, headed Chrome, CDP Page.captureScreenshot of the app viewport only; no desktop or Mac pixels.",
-      "date": "2026-12-07T19:20:09.090Z",
+      "date": "2026-12-07T20:27:38.103Z",
       "license": "MIT OR Apache-2.0; project identification images per assets/ai-icons/SOURCES.json"
     }
   ]

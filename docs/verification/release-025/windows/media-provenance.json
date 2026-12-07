@@ -6,6 +6,48 @@
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "Windows PrintWindow del processo installato dalla release 0.24.0"
+    },
+    {
+      "file": "02-updater-installer.png",
+      "sha256": "b8aea126eabb6d3b227ef446ab985f7930aab7708a2665b66765320a1bd8f937",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio della finestra del setup avviato dall’updater"
+    },
+    {
+      "file": "03-installed-apps-025.png",
+      "sha256": "aeabc9a4491b9b45f8a3bbafc3e0a04cbaebb295bbcfdebef7ae2e1cac8ac4ea",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio della finestra Impostazioni di Windows"
+    },
+    {
+      "file": "04-edge-download-warning.png",
+      "sha256": "7aa3f162fb48d38f08ec79ed07d0a8d23f337d1b3b281826bbb91b2067242360",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio della finestra Edge"
+    },
+    {
+      "file": "05-edge-setup-welcome.png",
+      "sha256": "7a38cd9544a6ffc49bf0a1b7e16fc09a1580ca158963c3ccb5df9bc5c2a6a2d0",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio della finestra del setup avviato da Edge"
+    },
+    {
+      "file": "06-edge-setup-complete.png",
+      "sha256": "3ac434d88d0576e82c7a73634acee867888876178b1861cc0a6e0bf160c4953e",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio della finestra del setup avviato da Edge"
+    },
+    {
+      "file": "07-edge-launch.png",
+      "sha256": "f10161e178c9bf942e05ee902b9fdc76d30d0b06b9185e8d6cec1f31db0eb21c",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "Windows PrintWindow del processo installato dal setup scaricato con Edge"
     }
   ]
 }

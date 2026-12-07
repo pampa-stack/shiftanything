@@ -1,0 +1,223 @@
+{
+ "checked": {
+  "commit": "7c39e83783361c436292570aeda54da75a2d9c8c",
+  "content_sha256": "860d34d5c90d5d440876198bf83893aefed31746bcf91c9929ef2fdc7784bddc"
+ },
+ "commit": "7c39e83783361c436292570aeda54da75a2d9c8c",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is a portable photo editor with layers, effects and batch processing.",
+    "it": "È un editor fotografico portatile con livelli, effetti e lavorazioni in serie."
+   },
+   "cites": [
+    {
+     "quote": "PhotoDemon is a portable photo editor.",
+     "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+     "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+    },
+    {
+     "quote": "Advanced multi-layer support",
+     "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+     "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+    },
+    {
+     "quote": "A built-in batch processor lets you apply macros to entire folders of images.",
+     "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+     "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You can run the app from removable storage; it uses a configurable temporary folder. An Internet connection is not required to use it.",
+    "it": "Puoi eseguire l’app da una memoria rimovibile; usa una cartella temporanea configurabile. Non serve una connessione Internet per usarla."
+   },
+   "cites": [
+    {
+     "quote": "You can run it from a USB stick, SD card, or portable drive.",
+     "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+     "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+    },
+    {
+     "quote": "Aside from a temporary folder – which you can specify",
+     "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+     "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+    },
+    {
+     "quote": "PhotoDemon does not require installation, administrator rights, or Internet access.",
+     "sha256": "da666808211f9c849500c4f7e9260a3819cfb5cde58a81c5c60de30e80a20e31",
+     "url": "https://photodemon.org/"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The supported system is Windows, from XP to Windows 11. Installation and an administrator account are not required.",
+    "it": "Il sistema supportato è Windows, da XP a Windows 11. Non è necessaria un’installazione né un account amministratore."
+   },
+   "cites": [
+    {
+     "quote": "It runs on any Windows PC (XP through Win 11)",
+     "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+     "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+    },
+    {
+     "quote": "PhotoDemon does not require installation, administrator rights, or Internet access.",
+     "sha256": "da666808211f9c849500c4f7e9260a3819cfb5cde58a81c5c60de30e80a20e31",
+     "url": "https://photodemon.org/"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-12-07",
+ "id": "photodemon",
+ "mode": "docs",
+ "model": "gpt-6",
+ "release": "v2025.12",
+ "repo": "https://github.com/tannerhelland/PhotoDemon",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "PhotoDemon is only available as a 32-bit application.",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      },
+      {
+       "quote": "it cannot load or save images larger than ~2 GB in size.",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      }
+     ],
+     "text": {
+      "en": "The distribution is 32 bit; images reaching about 2 GB exceed the stated loading and saving limit.",
+      "it": "La distribuzione è a 32 bit; le immagini che raggiungono circa 2 GB superano il limite dichiarato di lettura e scrittura."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "You can run it from a USB stick, SD card, or portable drive.",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app is portable: you can also launch it from removable storage.",
+      "it": "L’app è portatile: puoi avviarla anche da una memoria rimovibile."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "both color and monochrome icon sets",
+       "sha256": "da666808211f9c849500c4f7e9260a3819cfb5cde58a81c5c60de30e80a20e31",
+       "url": "https://photodemon.org/"
+      },
+      {
+       "quote": "All tools support real-time previews, saved presets, keyboard navigation",
+       "sha256": "da666808211f9c849500c4f7e9260a3819cfb5cde58a81c5c60de30e80a20e31",
+       "url": "https://photodemon.org/"
+      }
+     ],
+     "text": {
+      "en": "Color and monochrome icons are available; tools support keyboard navigation, previews and saved presets.",
+      "it": "Sono disponibili icone a colori o monocromatiche; gli strumenti supportano tastiera, anteprima e preset salvati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "built-in dark and light themes, customizable UI accent colors",
+       "sha256": "da666808211f9c849500c4f7e9260a3819cfb5cde58a81c5c60de30e80a20e31",
+       "url": "https://photodemon.org/"
+      }
+     ],
+     "text": {
+      "en": "Choose a light or dark theme and change the interface accent color.",
+      "it": "Puoi scegliere un tema chiaro o scuro e cambiare il colore di accento dell’interfaccia."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Complex editing actions can be recorded as macros",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      },
+      {
+       "quote": "A built-in batch processor lets you apply macros to entire folders of images.",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      }
+     ],
+     "text": {
+      "en": "The recorder produces macros that the batch processor can reuse.",
+      "it": "Il registratore produce macro riutilizzabili dal processore batch."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Advanced multi-layer support",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      },
+      {
+       "quote": "No installer is provided or required.",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      }
+     ],
+     "text": {
+      "en": "Edit photographs with layers, selections and effects without installing the app.",
+      "it": "Modifichi fotografie con livelli, selezioni ed effetti senza dover installare l’app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "A built-in batch processor lets you apply macros to entire folders of images.",
+       "sha256": "41952751c88b6a5e17aaf719624428c1f986d1874ffcd7b610bb6030fd94100f",
+       "url": "https://raw.githubusercontent.com/tannerhelland/PhotoDemon/7c39e83783361c436292570aeda54da75a2d9c8c/README.md"
+      }
+     ],
+     "text": {
+      "en": "Record a sequence of edits and apply it to folders of images.",
+      "it": "Puoi registrare una sequenza di modifiche e applicarla a cartelle di immagini."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2025.12"
+}

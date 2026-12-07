@@ -21,6 +21,8 @@ import sys
 from html import escape
 from pathlib import Path
 
+from catalogo_vista import stable_provider_options
+
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
 CURATED = ROOT / "crates" / "core" / "curated.json"
@@ -858,7 +860,7 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
         lambda m: f'<option value="{m[1]}" data-sections="{sezioni_di(escape_inverso(m[1]), autori_app, autori_ai)}"{m[2]}' if m[1] else m[0],
         blocco[0],
     )
-    pagina = pagina.replace(blocco[0], nuovo, 1)
+    pagina = pagina.replace(blocco[0], stable_provider_options(nuovo), 1)
 
     blocco = re.search(r'<select data-filter="category">.*?</select>', pagina, flags=re.S)
     assert blocco, "il filtro categoria non c'è"

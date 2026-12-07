@@ -8,11 +8,11 @@ Il controllo non è completo e non autorizza la pubblicazione. Ambiente: guest U
 | Filtri e ricerca | Da ripetere. |
 | Installabili qui | Da ripetere. |
 | Installa, aggiorna e disinstalla AppImage | Da ripetere e distinguere il mirror di prova da download reali. |
-| Installa, aggiorna e disinstalla Flatpak | Non completato: guest bloccato durante l'installazione. |
-| Installa, aggiorna e disinstalla archivio | Da verificare. |
-| AI: installa ed elimina | Da verificare. |
-| Preferiti | Da verificare. |
-| Impostazioni | Da verificare. |
-| Updater del launcher | Da verificare. |
+| Installa e disinstalla Flatpak | OK: GNOME Calculator 51.1 installata e rimossa dopo approvazione; catture da ripetere a dimensione finestra accettata. Aggiornamento non provato. |
+| Installa, aggiorna e disinstalla archivio | Task Explorer rimosso (cattura da ripetere); installazione e aggiornamento ancora da ripetere su main aggiornato. |
+| AI: installa ed elimina | Bloccato da [#262](https://github.com/pampa-stack/shiftanything/issues/262): il primo clic mostra un errore prima della scelta della cartella; cattura da ripetere. |
+| Preferiti | OK per aggiunta AI: superpowers compare in [Preferiti](ai-preferiti.png); persistenza e rimozione ancora da verificare. |
+| Impostazioni | OK per cambio lingua italiano → inglese: [prima](impostazioni.png), cattura dopo da ripetere. Altre impostazioni non ancora verificate. |
+| Updater del launcher | OK controllo senza novità: [cattura](updater-nessuna-novita.png). Build debug 0.24.0 con `SHIFT_UPDATE_CHECK_PROOF=1`, endpoint ufficiale e chiave pubblica di test; nessuna firma o installazione di aggiornamento verificata. |
 
 Conteggio iniziale: 311 app Linux x64 con ciclo verificato (`python3 packaging/release-notes.py origin/main`); nessun nuovo ciclo accreditato.

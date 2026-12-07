@@ -9,19 +9,19 @@ Lavoro in corso: 14 candidati del mandato Linux B, su Ubuntu 24.04 x64 in un gue
 | Linux Command Library | Ciclo completato: vedi sotto. |
 | Nimbalyst | Esclusa su indicazione del MAIN: una prova precedente non aveva ottenuto una finestra; il [referto](../cicli-linux-archivi/non-verificate/nimbalyst/riprova.txt) registra un modulo nativo mancante nella v0.84.5. Non si presume che il difetto riguardi altre versioni. |
 | Sioyek | Esclusa: la prova parallela ha rilevato che il Flatpak usa `org.freedesktop.Platform 24.08`, a fine vita ([risposta del remoto](sioyek/runtime.txt)). |
-| Meetily | La [v0.5.0](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0) offre AppImage e deb amd64. Ciclo non ancora eseguito. |
+| Meetily | La [v0.5.0](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0) offre AppImage e deb amd64; la [v0.4.1](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.4.1) precedente non offre pacchetti Linux. Esclusa dal ciclo di aggiornamento per mancanza di una versione stabile precedente con pacchetto Linux. |
 | Subtitle Edit | La [v5.4.0](https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.4.0) offre archivio e Flatpak Linux x64. Ciclo archivio completato: vedi sotto. |
-| Open Brush | La [2.32.0](https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0) offre uno ZIP Linux; architettura e ciclo ancora da verificare. |
-| OpenUtau | AppImage x64 e Flatpak disponibili; il remoto Flathub non mostra una revisione precedente, quindi il ciclo di aggiornamento non è ancora dimostrato. |
-| Restic Browser | Le release [0.3.2](https://github.com/emuell/restic-browser/releases/tag/v0.3.2) e [0.3.3](https://github.com/emuell/restic-browser/releases/tag/v0.3.3) offrono ZIP Linux con AppImage; ciclo non ancora eseguito. |
-| Sunshine | La [release](https://github.com/SunshineStream/Sunshine/releases/tag/v2026.914.233613) offre deb amd64 per Ubuntu 24.04; ciclo non ancora eseguito. |
+| Open Brush | La [2.32.0](https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0) offre uno ZIP contenente un eseguibile ELF Linux x86_64. Nell’anteprima su Xvfb/Mesa software non è comparsa una finestra in 30 secondi; il launcher non installa ZIP Linux. Non verificata: il guest non dispone di visore VR e il tentativo non distingue tale limite da un difetto dell’app. |
+| OpenUtau | AppImage x64 e Flatpak disponibili; il remoto Flathub non mostra una revisione precedente, quindi il ciclo di aggiornamento non è dimostrabile con quel canale; non accreditata. |
+| Restic Browser | Le release [0.3.2](https://github.com/emuell/restic-browser/releases/tag/v0.3.2) e [0.3.3](https://github.com/emuell/restic-browser/releases/tag/v0.3.3) offrono ZIP Linux con AppImage; il launcher non installa ZIP Linux, quindi il ciclo non è ancora eseguito. |
+| Sunshine | La [release](https://github.com/SunshineStream/Sunshine/releases/tag/v2026.914.233613) offre deb amd64 per Ubuntu 24.04; Flathub offre due revisioni con runtime KDE 6.11. La [pagina Flathub](https://flathub.org/en/apps/dev.lizardbyte.app.Sunshine) richiede un passaggio aggiuntivo; il guest non ha hardware di cattura. Non verificata. |
 | v2rayA | DEB x64 provato 2.5.16 → 2.5.17, non accreditato: il launcher non apre la pagina e non comunica la modalità lite. [Referto](non-verificate/v2raya/README.md) · [issue #288](https://github.com/pampa-stack/shiftanything/issues/288). |
-| Meshroom | La [release 2025.1.0](https://github.com/alicevision/Meshroom/releases/tag/v2025.1.0) collega un archivio Linux su Zenodo; ciclo non ancora eseguito. |
-| Timeshift | La [release](https://github.com/linuxmint/timeshift/releases) offre un archivio di pacchetti; compatibilità e ciclo ancora da verificare. |
-| Zoraxy | La [v3.3.5](https://github.com/tobychui/zoraxy/releases/tag/v3.3.5) offre un eseguibile Linux amd64 singolo; ricerca di un pacchetto ancora in corso. |
-| Magpie | La [v0.1.4915](https://github.com/yetone/magpie/releases/tag/v0.1.4915) offre un eseguibile Linux amd64; non è ancora stabilito se sia disponibile un pacchetto nel formato richiesto. |
+| Meshroom | La [release 2025.1.0](https://github.com/alicevision/Meshroom/releases/tag/v2025.1.0) collega un archivio Linux da 14,3 GB su [Zenodo](https://zenodo.org/records/16887472); la release richiede CUDA per le funzioni indicate e il guest non ha GPU NVIDIA. Non verificata. |
+| Timeshift | La [release](https://github.com/linuxmint/timeshift/releases) offre un archivio di pacchetti; Ubuntu 24.04 propone già il proprio DEB `timeshift` 24.01.1. Provenienza e aggiornamento del pacchetto nel launcher sono ancora da verificare. |
+| Zoraxy | La [v3.3.5](https://github.com/tobychui/zoraxy/releases/tag/v3.3.5) offre un eseguibile Linux amd64 singolo, senza AppImage, Flatpak, deb o archivio nella release; esclusa dal lotto per mancanza di un pacchetto nel formato richiesto. |
+| Magpie | La [v0.1.5910](https://github.com/yetone/magpie/releases/tag/v0.1.5910) offre un eseguibile Linux amd64 singolo, senza AppImage, Flatpak, deb o archivio nella release; esclusa dal lotto per mancanza di un pacchetto nel formato richiesto. |
 
-Gli altri candidati sono ancora da esaminare. Linux Command Library è stata aggiunta al conteggio dopo il ciclo descritto sotto.
+Gli altri candidati sono ancora da esaminare. Linux Command Library e Subtitle Edit sono state aggiunte al conteggio dopo i cicli descritti sotto.
 
 ## Linux Command Library — 4.9.1 → 4.9.2
 

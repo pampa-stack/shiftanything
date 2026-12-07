@@ -9088,11 +9088,11 @@
               }
             },
             "mechanism-motion": {
-              "state": "unverified",
-              "source": "https://flathub.org/apps/org.freecad.FreeCAD",
+              "state": "supported",
+              "source": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
               "note": {
-                "it": "14 pagine ufficiali lette il 2026-11-29: nessuna dice chiaramente se l'app ha questa funzione.",
-                "en": "14 official pages read on 2026-11-29: none clearly says whether the app has this feature."
+                "it": "La release 26.3 documenta simulazioni di assiemi con esportazione video e nuove opzioni per i giunti.",
+                "en": "Release 26.3 documents assembly simulations with video export and additional joint options."
               }
             },
             "mesh": {
@@ -15980,10 +15980,10 @@
             },
             "search": {
               "state": "supported",
-              "source": "https://alt-tab.app/mac-window-switchers",
+              "source": "https://github.com/lwouis/alt-tab-macos/releases/tag/v11.11.0",
               "note": {
-                "it": "La pagina dice che AltTab gestisce tutte le finestre con miniature, ricerca e stili di aspetto.",
-                "en": "The page says AltTab handles every window with thumbnails, search, and appearance styles."
+                "it": "La ricerca può limitare le finestre di una specifica app in base alle parole presenti nel titolo.",
+                "en": "Search can limit a chosen app’s windows by words in their titles."
               }
             },
             "window-keys": {
@@ -16088,11 +16088,11 @@
           "app_id": "orca",
           "evidence": {
             "checkpoint": {
-              "state": "unverified",
-              "source": "https://orca.dev",
+              "state": "supported",
+              "source": "https://github.com/stablyai/orca/releases/tag/v1.4.295",
               "note": {
-                "it": "15 pagine ufficiali lette il 2026-11-29: nessuna dice chiaramente se l'app ha questa funzione.",
-                "en": "15 official pages read on 2026-11-29: none clearly says whether the app has this feature."
+                "it": "Le release 1.4.294 e 1.4.295 documentano il ritorno a un turno precedente insieme ai file del workspace.",
+                "en": "Releases 1.4.294 and 1.4.295 document rewinding a conversation together with its workspace files."
               }
             },
             "diff-viewer": {

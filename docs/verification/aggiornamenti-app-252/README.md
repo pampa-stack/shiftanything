@@ -2,7 +2,7 @@
 
 revisione da fare dal MAIN. Lavoro ripreso il 7 dicembre 2026 dopo il rinnovo della quota GitHub. Le release GitHub sono state lette dalle pagine pubbliche, senza usare le API delle release. Nessun testo di terzi, immagine o sorgente di altri prodotti è incluso in questo referto.
 
-Le 117 release e le 48 pagine corrispondono a 140 app distinte. Per 16 app è stata riletta anche la release più recente, successiva a quella del ticket. Versione, data e dimensioni dei pacchetti sono passate dalle funzioni del generatore `aggiorna_release.py`; le dimensioni provengono dagli header dei download, senza scaricare i pacchetti. Per Flathub si usa il connettore esistente. Le risposte e il trasporto temporaneo sono tenuti solo nella cartella ignorata durante la verifica e rimossi alla pulizia finale.
+Le 117 release e le 48 pagine corrispondono a 140 app distinte. Per 16 app è stata riletta anche la release più recente, successiva a quella del ticket. Versione, data e dimensioni dei pacchetti sono passate dalle funzioni del generatore `aggiorna_release.py`. Il generatore ordinario legge `asset["size"]` dalla risposta API GitHub: non esegue HEAD. In questo lavoro il trasporto temporaneo, tenuto nella cartella ignorata, ha ricavato i nomi dalle pagine pubbliche e popolato quel campo con `Content-Length` delle richieste HEAD, senza scaricare i pacchetti. Il primo replay riusava la stessa classificazione incompleta e non verificava le piattaforme perse: la revisione qui sotto aggiunge il confronto indipendente e il test di regressione. Per Flathub si usa il connettore esistente. Le risposte e il trasporto temporaneo sono tenuti solo nella cartella ignorata durante la verifica e rimossi alla pulizia finale.
 
 SHIFTER aggiunge le evidenze sulle simulazioni di FreeCAD e sul ripristino di chat e file in Orca. AltTab aggiorna la ricerca e i testi collegati in Kit e Trova app. Nessuna nuova funzione viene aggiunta ai profili dei prodotti. Le altre fonti non richiedono una diversa copertura delle funzioni che mostriamo.
 
@@ -81,7 +81,7 @@ Quando la fonte fornisce solo metadati (alcune release Flathub) non si deducono 
 | [liferea](https://flathub.org/apps/net.sourceforge.liferea) | 1.16.16 | solo versione/hash e metadati di download generati |
 | [lightcraft](https://github.com/storytold/lightcraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
 | [localai](https://github.com/mudler/LocalAI/releases/tag/v5.2.0) | v5.2.0 | Scheda: Esegui modelli locali per chat, immagini e voce; collega agenti in flussi avviati da file, eventi o pianificazioni. |
-| [locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.5) | Scheda: funzioni locali, cloud opzionale e autenticazione API con token. | Scheda: funzioni locali, cloud opzionale e token API. |
+| [locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.5) | v3.1.5 | Scheda: funzioni locali, cloud opzionale e token API. |
 | [magpie](https://github.com/yetone/magpie/releases/tag/v0.1.5908) | v0.1.5908 | solo versione/hash e metadati di download generati |
 | [mailcraft](https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md) | — | solo hash; data della fonte riletta |
 | [malcolm](https://github.com/cisagov/Malcolm/releases/tag/v26.12.0) | v26.12.0 | solo versione/hash e metadati di download generati |
@@ -312,7 +312,7 @@ Il secondo controllo `cambi_sentinella`, sulle stesse risposte fattuali e con la
 | [ai-zjunlp--easyedit](https://github.com/zjunlp/EasyEdit) | 2950 | Solo baseline scoperta; selezione conservata |
 | [ai-zjunlp--knowledgeeditingpapers](https://github.com/zjunlp/KnowledgeEditingPapers) | 1258 | Solo baseline scoperta; selezione conservata |
 
-## Verifica
+## Verifica prima della revisione
 
 Controlli dopo l’unione di `origin/main` (`dffcff8aac54eb16bda907fc25526b3eb3a04bb2`); un nuovo fetch conferma che non ci sono altri commit da unire.
 
@@ -330,6 +330,16 @@ GitHub non riportava controlli sulla PR in bozza al momento della verifica; i ri
 
 Nessun test indebolito o ignorato dalla modifica. Nessuna cattura o nuova immagine. I controlli browser esistenti coprono tastiera, etichette, contrasto e layout; non si dichiara una prova con screen reader nativo.
 
-## Pulizia
+## Pulizia prima della revisione
 
 Nessun guest e nessuna immagine creati. `cargo clean` completato sul target interno al worktree: rimossi 14.902 file, 5,2 GiB. Rimossi anche target residuo, cache Python locale, schemi Tauri generati in `apps/shiftanything-tauri-proof/gen` e cartella ignorata `plan`, usando soltanto l’elenco di percorsi assoluti scritto prima della pulizia. Resta il worktree con il branch per la revisione del MAIN. Il file `/tmp/issue252.json` della prima fase resta fuori dal worktree e non viene rimosso, in rispetto del vincolo di non cancellare fuori dalla propria cartella.
+
+## Correzioni della revisione PR #259
+
+Il test nuovo attraversa `refresh()` con una release successiva: confronta le piattaforme prima/dopo per dieci forme di asset ancora pubblicati e verifica la nuova dimensione. Toglie poi l’asset dalla release successiva e verifica che non venga riciclata la vecchia dimensione. Prima della correzione: dieci sottocasi falliti. Dopo: tutti i 19 test del generatore superati. I dati sintetici del test sono scritti da noi, senza copiare sorgenti o fixture di altri prodotti.
+
+Rilette le pagine pubbliche degli asset delle 21 app segnalate e misurate con HEAD 231 risorse riconosciute. Il confronto con le piattaforme delle schede di `origin/main` non perde alcuna piattaforma. Rigenerazione tramite `refresh()` e secondo passaggio sulla nuova raccolta: zero differenze. Il riconoscimento comprende eseguibili Windows, archivi con indicazione del sistema, binari con indicazione del sistema e architettura e i nomi Mac specifici di AltTab e GitHub Desktop. Restano esclusi sorgenti, simboli, sidecar e i formati esclusi dai selettori specifici di Godot, OpenRefine e OpenCode. Non si conservano indiscriminatamente dimensioni di versioni precedenti.
+
+OpenCode v2.4.5 include di nuovo Windows: 263.776.760–277.201.944 byte. AltTab v11.11.0 include macOS: 4.959.517 byte. Ripristinati nelle otto descrizioni IT/EN i fatti ancora validi segnalati dalla revisione, conservando gli aggiornamenti. Corretta la versione v3.1.5 di locally-uncensored nella tabella. La data SHIFTER è aggiornata al 7 dicembre nel file sorgente `funzioni.json` e passa ai file generati.
+
+Verifiche della revisione: in corso.

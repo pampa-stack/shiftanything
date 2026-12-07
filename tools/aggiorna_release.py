@@ -37,9 +37,6 @@ RELEASE_REPOSITORIES = {
 }
 PREVIEW = re.compile(r"\b(?:alpha|beta|nightly|preview|pre[- ]?release|rc)\d*\b", re.I)
 PREVIEW_TAG = re.compile(r"^((?:v|release-)?\d+(?:\.\d+)*)-(?:alpha|beta|nightly|preview|pre-release|prerelease|rc)\d*(?:[.-]\d+)*$", re.I)
-WINDOWS_INSTALLER = re.compile(
-    r"(?:^|[-_])(?:setup|installer)(?:[-_]v?\d+(?:\.\d+)*)?(?:[-_](?:x64|x86|arm64|amd64|aarch64))?\.exe$"
-)
 FEATURE = re.compile(
     r"^(?:feat(?:\([^)]*\))?!?:|add(?:s|ed)?\b|introduc(?:e|es|ed)\b|"
     r"supports?\b|new\b|remove(?:s|d)?\b|deprecat(?:e|es|ed)\b)", re.I
@@ -94,16 +91,31 @@ def github_api(endpoint):
     return json.loads(result.stdout)
 
 
-def package_platform(name):
+def package_platform(name, repo=""):
     lower = name.lower()
+    # Update sidecars, sources and debugging material are not application downloads.
+    if re.search(r"(?:portable|symbols|dsym)", lower) or re.search(r"(?:^|[-_.])(?:src|sources?)(?:[-_.]|$)", lower):
+        return None
     if lower.endswith((".dmg", ".pkg")):
         return "macos"
-    if lower.endswith((".msi", "installer.exe")) or WINDOWS_INSTALLER.search(lower):
+    if lower.endswith((".exe", ".msi", ".msix", ".appx")):
         return "windows"
     if lower.endswith((".appimage", ".deb", ".rpm", ".flatpak", ".pkg.tar.zst")) or re.search(
         r"-artifact-appimage-(?:x86_64|aarch64)\.zip$", lower
     ):
         return "linux"
+    # These two publishers omit the OS from their Mac archive names.
+    if (repo.lower() == "lwouis/alt-tab-macos" and re.fullmatch(r"alttab-\d+(?:\.\d+)+\.zip", lower)
+            or repo.lower() == "desktop/desktop" and re.fullmatch(r"github\.desktop-(?:arm64|x64)\.zip", lower)):
+        return "macos"
+    archive = lower.endswith((".zip", ".tgz", ".tar.gz", ".tar.xz", ".tar.zst"))
+    binary = re.search(r"(?:[-_])(?:arm64|amd64|aarch64|x86_64|x64|x86|armv7|riscv64|loongarch64)"
+                       r"(?:[-_](?:nocuda|oldpc|\d+(?:\.\d+)*))?$", lower)
+    if archive or binary:
+        marker = re.search(r"(?:^|[-_.])(macos|darwin|mac|linux|windows|win32|win64|win)(?:[-_.]|$)", lower)
+        if marker:
+            return {"macos": "macos", "darwin": "macos", "mac": "macos", "linux": "linux",
+                    "windows": "windows", "win32": "windows", "win64": "windows", "win": "windows"}[marker[1]]
     return None
 
 
@@ -146,11 +158,11 @@ def github_release(repo, data):
     packages = defaultdict(list)
     for asset in data["assets"]:
         name, size = asset["name"], asset["size"]
-        platform = package_platform(name)
-        if repo == GODOT_BUILDS and name == f"Godot_v{version}_macos.universal.zip":
-            platform = "macos"
-        if repo.lower() == OPENREFINE_REPO and name == f"openrefine-linux-{version}.tar.gz":
-            platform = "linux"
+        platform = package_platform(name, repo)
+        if repo == GODOT_BUILDS and platform == "macos" and name.lower().endswith(".zip"):
+            platform = "macos" if name == f"Godot_v{version}_macos.universal.zip" else None
+        if repo.lower() == OPENREFINE_REPO and name.lower().endswith(".tar.gz"):
+            platform = "linux" if name == f"openrefine-linux-{version}.tar.gz" else None
         if repo == OPENCODE_REPO:
             if not OPENCODE_PACKAGE.fullmatch(name):
                 continue

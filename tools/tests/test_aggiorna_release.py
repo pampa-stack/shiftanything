@@ -309,6 +309,10 @@ class ReleaseWatchTests(unittest.TestCase):
     def test_new_release_keeps_platforms_whose_downloads_are_still_published(self):
         # Synthetic release metadata, written here: no upstream code or fixture copied.
         cases = [
+            ("example/editor", "PortableEditor-2.0.dmg", "macos"),
+            ("example/editor", "PortableEditor-2.0.AppImage", "linux"),
+            ("example/editor", "PortableEditor-2.0.msi", "windows"),
+            ("example/editor", "PortableEditor-Setup-2.0.exe", "windows"),
             ("example/editor", "Editor-2.0.exe", "windows"),
             ("example/editor", "EditorSetup.exe", "windows"),
             ("example/editor", "editor-linux-x64.tar.gz", "linux"),

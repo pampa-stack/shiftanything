@@ -37,6 +37,9 @@ RELEASE_REPOSITORIES = {
 }
 PREVIEW = re.compile(r"\b(?:alpha|beta|nightly|preview|pre[- ]?release|rc)\d*\b", re.I)
 PREVIEW_TAG = re.compile(r"^((?:v|release-)?\d+(?:\.\d+)*)-(?:alpha|beta|nightly|preview|pre-release|prerelease|rc)\d*(?:[.-]\d+)*$", re.I)
+WINDOWS_INSTALLER = re.compile(
+    r"(?:^|[-_])(?:setup|installer)(?:[-_]v?\d+(?:\.\d+)*)?(?:[-_](?:x64|x86|arm64|amd64|aarch64))?\.exe$"
+)
 FEATURE = re.compile(
     r"^(?:feat(?:\([^)]*\))?!?:|add(?:s|ed)?\b|introduc(?:e|es|ed)\b|"
     r"supports?\b|new\b|remove(?:s|d)?\b|deprecat(?:e|es|ed)\b)", re.I
@@ -93,17 +96,20 @@ def github_api(endpoint):
 
 def package_platform(name, repo=""):
     lower = name.lower()
-    # Update sidecars, sources and debugging material are not application downloads.
-    if re.search(r"(?:portable|symbols|dsym)", lower) or re.search(r"(?:^|[-_.])(?:src|sources?)(?:[-_.]|$)", lower):
-        return None
+    # Preserve the native formats recognized before archive/binary inference.
     if lower.endswith((".dmg", ".pkg")):
         return "macos"
-    if lower.endswith((".exe", ".msi", ".msix", ".appx")):
+    if lower.endswith((".msi", "installer.exe")) or WINDOWS_INSTALLER.search(lower):
         return "windows"
     if lower.endswith((".appimage", ".deb", ".rpm", ".flatpak", ".pkg.tar.zst")) or re.search(
         r"-artifact-appimage-(?:x86_64|aarch64)\.zip$", lower
     ):
         return "linux"
+    # Apply auxiliary-file exclusions only to the newly inferred formats.
+    if re.search(r"(?:portable|symbols|dsym)", lower) or re.search(r"(?:^|[-_.])(?:src|sources?)(?:[-_.]|$)", lower):
+        return None
+    if lower.endswith((".exe", ".msix", ".appx")):
+        return "windows"
     # These two publishers omit the OS from their Mac archive names.
     if (repo.lower() == "lwouis/alt-tab-macos" and re.fullmatch(r"alttab-\d+(?:\.\d+)+\.zip", lower)
             or repo.lower() == "desktop/desktop" and re.fullmatch(r"github\.desktop-(?:arm64|x64)\.zip", lower)):

@@ -9,6 +9,8 @@ fn dispatch(app_id: &str, target: &str, opener: impl FnOnce(&std::ffi::OsStr) ->
         artcraft_launcher_core::kits::data().is_ok_and(|data| data.rankings.iter().any(|ranking| ranking.id == id && ranking.source == target))
     } else if let Some(entry) = artcraft_launcher_core::ai_catalog::entry(app_id) {
         entry.allows_link(target)
+    } else if let Some(entry) = artcraft_launcher_core::creator::entry(app_id) {
+        entry.allows_link(target)
     } else {
         apps().iter().find(|app| app.id == app_id).is_some_and(|app| allowed(app, target))
     };
@@ -90,6 +92,16 @@ mod tests {
         }
         assert!(dispatch(&entry.id, "https://github.com/cjpais/Handy", |_| unreachable!()).is_err());
         assert!(dispatch("handy", &entry.repo, |_| unreachable!()).is_err());
+        // A Creator card (#212) opens only its official channel links and their follower-count sources.
+        let creators = artcraft_launcher_core::creator::catalog().unwrap();
+        let first_creator = &creators.entries[0];
+        let second_creator = &creators.entries[1];
+        for url in [first_creator.channels[0].url.as_str(), first_creator.channels[0].followers_source.as_str()] {
+            assert_eq!(dispatch(&first_creator.id, url, |_| Ok(())), Ok(()), "{url}");
+        }
+        assert!(dispatch(&first_creator.id, &second_creator.channels[0].url, |_| unreachable!()).is_err());
+        assert!(dispatch(&first_creator.id, "https://github.com/cjpais/Handy", |_| unreachable!()).is_err());
+        assert!(dispatch("handy", &first_creator.channels[0].url, |_| unreachable!()).is_err());
         for (id, url) in [
             ("handy", "https://github.com/storytold/photocraft"),
             ("missing", "https://github.com/cjpais/Handy"),

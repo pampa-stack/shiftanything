@@ -178,7 +178,7 @@
   let installOnly = false;
   const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
-  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 0eb66149b8
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 0f3bd2562f
   const sectionRoot = document.querySelector('.app');
   sectionRoot.dataset.section = 'app';
   const starsMin = select('stars_min');
@@ -193,6 +193,7 @@
   const bodyEl = document.querySelector('.app > .body');
   const toolbarEl = document.querySelector('.app > .bar');
   const explainPanel = document.querySelector('[data-explain-panel]');
+  const creatorPanel = document.querySelector('[data-creator-panel]');
   const pcPanel = document.querySelector('[data-prompticraft-panel]');
   let section = 'app';
   let kind = 'all';
@@ -217,8 +218,9 @@
       labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     },
   };
-  // Explain and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #214).
+  // Explain, Creator and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #212, #214).
   sectionText.explain = sectionText.app;
+  sectionText.creator = sectionText.app;
   sectionText.prompticraft = sectionText.app;
   function announce(text) {
     if (announcer && text) announcer.textContent = text;
@@ -266,21 +268,24 @@
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;
-    // A single `aria-current` follows the open section (#226, #214): Explain and Prompticraft
-    // each show their own panel and hide the catalog body.
+    // A single `aria-current` follows the open section (#226, #212, #214): Explain, Creator and
+    // Prompticraft each show their own panel and hide the catalog body.
     const showingExplain = section === 'explain';
+    const showingCreator = section === 'creator';
     const showingPrompticraft = section === 'prompticraft';
-    const showingPanel = showingExplain || showingPrompticraft;
+    const showingPanel = showingExplain || showingCreator || showingPrompticraft;
     if (explainPanel) explainPanel.hidden = !showingExplain;
+    if (creatorPanel) creatorPanel.hidden = !showingCreator;
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
     if (bodyEl) bodyEl.hidden = showingPanel;
     if (toolbarEl) toolbarEl.hidden = showingPanel;
-    // footer.status sits after catalog.js in the document, so query it when switching sections (#214).
+    // footer.status sits after catalog.js in the document, so query it when switching sections (#214, #212).
     const statusLead = document.querySelector('footer.status > span:not([class])');
+    const activePanel = showingCreator ? creatorPanel : showingPrompticraft ? pcPanel : null;
     if (statusLead) {
-      if (showingPrompticraft && pcPanel) {
+      if (activePanel && activePanel.dataset.status) {
         if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
-        statusLead.textContent = pcPanel.dataset.status;
+        statusLead.textContent = activePanel.dataset.status;
       } else if (statusLead.dataset.catalogStatus) {
         statusLead.textContent = statusLead.dataset.catalogStatus;
         delete statusLead.dataset.catalogStatus;
@@ -309,7 +314,7 @@
     }
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
     announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
     render({ reorder: true });

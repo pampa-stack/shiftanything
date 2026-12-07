@@ -26,18 +26,21 @@ FRONTEND = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
 CURATED = ROOT / "crates" / "core" / "curated.json"
 AI = ROOT / "crates" / "core" / "ai.json"
 PROGRAMMI = ROOT / "crates" / "core" / "ai-programmi.json"
+CREATOR = ROOT / "crates" / "core" / "creator.json"
 
 # (id, nome per lingua, attiva): l'ordine è quello di DESIGN. Le sezioni non attive hanno la voce spenta e «In arrivo».
 # AI è accesa (0.24): l'installazione a un clic delle voci verificate ha le 5 prove (#229, #230, #237).
 # Installati, Starter kit e Classifica restano spente. Explain è accesa: il pannello della #213 è pronto e la
 # voce apre la sezione, così `aria-current` segue la sezione aperta (#226).
+# Creator è accesa (#212): dati pubblici verificati in crates/core/creator.json (inclusi gli 11 italiani AI),
+# filtri, ricerca, Preferiti e link solo ai canali ufficiali e alle loro fonti.
 # Prompticraft è accesa per aprirsi (#214) ma resta in ANTEPRIMA: l'etichetta «In arrivo» non si toglie
 # finché l'installazione non è vera (#215). Lo decide il MAIN.
 SEZIONI = (
     ("app", {"it": "App", "en": "App"}, True),
     ("ai", {"it": "AI", "en": "AI"}, True),
     ("explain", {"it": "Explain", "en": "Explain"}, True),
-    ("creator", {"it": "Creator", "en": "Creator"}, False),
+    ("creator", {"it": "Creator", "en": "Creator"}, True),
     ("prompticraft", {"it": "Prompticraft", "en": "Prompticraft"}, True),
 )
 ANTEPRIMA = frozenset({"prompticraft"})
@@ -82,6 +85,7 @@ TESTI = {
     "annuncio_app": {"it": "Sezione App", "en": "Apps section"},
     "annuncio_ai": {"it": "Sezione AI", "en": "AI section"},
     "annuncio_explain": {"it": "Sezione Explain", "en": "Explain section"},
+    "annuncio_creator": {"it": "Sezione Creator", "en": "Creator section"},
     "annuncio_prompticraft": {"it": "Sezione Prompticraft", "en": "Prompticraft section"},
     "prompticraft_barra": {
         "it": "La sezione si apre. L'installazione resta spenta finché non c'è una release firmata.",
@@ -431,6 +435,279 @@ def pannello_prompticraft(lingua):
     return pezzo("pcpanel", html)
 
 
+def carica_creator():
+    return json.loads(CREATOR.read_text(encoding="utf-8"))
+
+
+CREATOR_SOGLIE = (10000, 50000, 100000, 500000, 1000000)
+CREATOR_TIPI_ORDINE = ("youtube", "x", "newsletter", "podcast", "corso", "sito")
+CREATOR_ARGOMENTI_ORDINE = (
+    "programmazione-ai",
+    "agenti",
+    "ricerca",
+    "strumenti-notizie",
+    "business",
+    "formazione-ml",
+    "immagini-video",
+)
+CREATOR_LIVELLI_ORDINE = ("principiante", "intermedio", "esperto")
+
+CREATOR_PAESI = {
+    "AU": {"it": "Australia", "en": "Australia"},
+    "BR": {"it": "Brasile", "en": "Brazil"},
+    "CA": {"it": "Canada", "en": "Canada"},
+    "DE": {"it": "Germania", "en": "Germany"},
+    "ES": {"it": "Spagna", "en": "Spain"},
+    "FR": {"it": "Francia", "en": "France"},
+    "GB": {"it": "Regno Unito", "en": "United Kingdom"},
+    "HU": {"it": "Ungheria", "en": "Hungary"},
+    "IN": {"it": "India", "en": "India"},
+    "IT": {"it": "Italia", "en": "Italy"},
+    "NL": {"it": "Paesi Bassi", "en": "Netherlands"},
+    "NZ": {"it": "Nuova Zelanda", "en": "New Zealand"},
+    "SE": {"it": "Svezia", "en": "Sweden"},
+    "US": {"it": "Stati Uniti", "en": "United States"},
+    "__none__": {"it": "Non dichiarato", "en": "Not declared"},
+}
+CREATOR_LINGUE = {
+    "it": {"it": "Italiano", "en": "Italian"},
+    "en": {"it": "Inglese", "en": "English"},
+    "es": {"it": "Spagnolo", "en": "Spanish"},
+    "fr": {"it": "Francese", "en": "French"},
+    "pt": {"it": "Portoghese", "en": "Portuguese"},
+    "de": {"it": "Tedesco", "en": "German"},
+}
+CREATOR_TIPI = {
+    "youtube": {"it": "YouTube", "en": "YouTube"},
+    "x": {"it": "X", "en": "X"},
+    "newsletter": {"it": "Newsletter", "en": "Newsletter"},
+    "podcast": {"it": "Podcast", "en": "Podcast"},
+    "corso": {"it": "Corso", "en": "Course"},
+    "sito": {"it": "Sito", "en": "Website"},
+}
+CREATOR_ARGOMENTI = {
+    "programmazione-ai": {"it": "Programmazione AI", "en": "AI coding"},
+    "immagini-video": {"it": "Immagini e video", "en": "Images & video"},
+    "business": {"it": "Business", "en": "Business"},
+    "ricerca": {"it": "Ricerca", "en": "Research"},
+    "agenti": {"it": "Agenti", "en": "Agents"},
+    "strumenti-notizie": {"it": "Strumenti e notizie", "en": "Tools & news"},
+    "formazione-ml": {"it": "Formazione ML", "en": "ML education"},
+}
+CREATOR_LIVELLI = {
+    "principiante": {"it": "Principiante", "en": "Beginner"},
+    "intermedio": {"it": "Intermedio", "en": "Intermediate"},
+    "esperto": {"it": "Esperto", "en": "Expert"},
+}
+CREATOR_TESTI = {
+    "schede": {"it": "Vista sezione Creator", "en": "Creator section views"},
+    "catalogo": {"it": "Catalogo", "en": "Catalog"},
+    "preferiti": {"it": "Preferiti", "en": "Favorites"},
+    "tutti": {"it": "Tutti i creator", "en": "All creators"},
+    "cerca": {"it": "Cerca creator, argomento o canale…", "en": "Search creators, topics or channels…"},
+    "argomenti": {"it": "Argomenti", "en": "Topics"},
+    "tutti_argomenti": {"it": "Tutti gli argomenti", "en": "All topics"},
+    "criteri": {"it": "Criteri verificati", "en": "Verified criteria"},
+    "paese": {"it": "Paese", "en": "Country"},
+    "paese_tutti": {"it": "Tutti", "en": "All"},
+    "lingua": {"it": "Lingua", "en": "Language"},
+    "lingua_tutte": {"it": "Tutte", "en": "All"},
+    "tipo": {"it": "Tipo di contenuto", "en": "Content type"},
+    "tipo_tutti": {"it": "Tutti", "en": "All"},
+    "argomento": {"it": "Argomento", "en": "Topic"},
+    "argomento_tutti": {"it": "Tutti", "en": "All"},
+    "livello": {"it": "Livello", "en": "Level"},
+    "livello_tutti": {"it": "Tutti", "en": "All"},
+    "seguaci": {"it": "Seguaci", "en": "Followers"},
+    "seguaci_qualsiasi": {"it": "Qualsiasi", "en": "Any"},
+    "seguaci_oltre": {"it": "Oltre {n}", "en": "Over {n}"},
+    "ordina": {"it": "Ordina per", "en": "Sort by"},
+    "ordina_seguaci": {"it": "Più seguaci", "en": "Most followers"},
+    "ordina_recenti": {"it": "Più recenti", "en": "Most recent"},
+    "ordina_nome": {"it": "Nome", "en": "Name"},
+    "azzera": {"it": "Azzera filtri", "en": "Reset filters"},
+    "nessuno": {"it": "Nessun creator corrisponde ai filtri.", "en": "No creators match your filters."},
+    "nessun_preferito": {
+        "it": "Salva un creator con il cuore per ritrovarlo qui.",
+        "en": "Save a creator with the heart to find them here.",
+    },
+    "unita_sing": {"it": "creator", "en": "creator"},
+    "unita_plur": {"it": "creator", "en": "creators"},
+    "stato_barra": {"it": "Creator · {n} creator", "en": "Creator · {n} creators"},
+    "canali": {"it": "Canali ufficiali", "en": "Official channels"},
+    "seguaci_unita": {"it": "seguaci", "en": "followers"},
+    "fonte": {"it": "Fonte", "en": "Source"},
+    "ultimo_contenuto": {"it": "Ultimo contenuto", "en": "Latest content"},
+    "salva_preferito": {"it": "Salva nei preferiti", "en": "Save to favorites"},
+    "rimuovi_preferito": {"it": "Rimuovi dai preferiti", "en": "Remove from favorites"},
+}
+
+
+def ct(chiave, lingua):
+    return CREATOR_TESTI[chiave][lingua]
+
+
+def payload_creator(lingua, creator):
+    voci = []
+    for voce in creator["entries"]:
+        paese = voce["country"]
+        assert paese is None or paese in CREATOR_PAESI, f"paese creator senza traduzione: {paese}"
+        for codice in voce["languages"]:
+            assert codice in CREATOR_LINGUE, f"lingua creator senza traduzione: {codice}"
+        for tipo in voce["content_types"]:
+            assert tipo in CREATOR_TIPI, f"tipo contenuto creator senza traduzione: {tipo}"
+        for argomento in voce["topics"]:
+            assert argomento in CREATOR_ARGOMENTI, f"argomento creator senza traduzione: {argomento}"
+        assert voce["level"] in CREATOR_LIVELLI, f"livello creator senza traduzione: {voce['level']}"
+        canali = []
+        for canale in voce["channels"]:
+            assert canale["type"] in CREATOR_TIPI, f"tipo canale creator senza traduzione: {canale['type']}"
+            canali.append(
+                {
+                    "type": canale["type"],
+                    "url": canale["url"],
+                    "followers": canale["followers"],
+                    "followers_source": canale["followers_source"],
+                    "followers_checked_on": canale["followers_checked_on"],
+                    "last_content_on": canale["last_content_on"],
+                }
+            )
+        voci.append(
+            {
+                "id": voce["id"],
+                "name": voce["name"],
+                "country": paese,
+                "languages": voce["languages"],
+                "content_types": voce["content_types"],
+                "topics": voce["topics"],
+                "level": voce["level"],
+                "description": voce["description"][lingua],
+                "channels": canali,
+            }
+        )
+    etichette = {
+        "country": {k: v[lingua] for k, v in CREATOR_PAESI.items()},
+        "language": {k: v[lingua] for k, v in CREATOR_LINGUE.items()},
+        "content_type": {k: v[lingua] for k, v in CREATOR_TIPI.items()},
+        "topic": {k: v[lingua] for k, v in CREATOR_ARGOMENTI.items()},
+        "level": {k: v[lingua] for k, v in CREATOR_LIVELLI.items()},
+        "ui": {
+            k: ct(k, lingua)
+            for k in (
+                "tutti",
+                "preferiti",
+                "nessuno",
+                "nessun_preferito",
+                "unita_sing",
+                "unita_plur",
+                "canali",
+                "seguaci_unita",
+                "fonte",
+                "ultimo_contenuto",
+                "salva_preferito",
+                "rimuovi_preferito",
+            )
+        },
+    }
+    return {"checked_on": creator["checked_on"], "labels": etichette, "entries": voci}
+
+
+def pannello_creator(lingua, creator):
+    """La sezione Creator (#212): dati pubblici da crates/core/creator.json, 6 filtri, ricerca, Preferiti."""
+    voci = creator["entries"]
+    totale = len(voci)
+    paesi_presenti = sorted(
+        {v["country"] for v in voci if v["country"] is not None},
+        key=lambda code: CREATOR_PAESI[code][lingua].lower(),
+    )
+    ha_paese_mancante = any(v["country"] is None for v in voci)
+    opzioni_paesi = "".join(
+        f'<option value="{escape(code)}">{escape(CREATOR_PAESI[code][lingua])}</option>' for code in paesi_presenti
+    )
+    if ha_paese_mancante:
+        opzioni_paesi += f'<option value="__none__">{escape(CREATOR_PAESI["__none__"][lingua])}</option>'
+
+    lingue_presenti = sorted(
+        {code for v in voci for code in v["languages"]},
+        key=lambda code: CREATOR_LINGUE[code][lingua].lower(),
+    )
+    opzioni_lingue = "".join(
+        f'<option value="{escape(code)}">{escape(CREATOR_LINGUE[code][lingua])}</option>' for code in lingue_presenti
+    )
+
+    tipi_presenti = [k for k in CREATOR_TIPI_ORDINE if any(k in v["content_types"] for v in voci)]
+    opzioni_tipi = "".join(
+        f'<option value="{escape(k)}">{escape(CREATOR_TIPI[k][lingua])}</option>' for k in tipi_presenti
+    )
+
+    opzioni_argomenti = "".join(
+        f'<option value="{escape(k)}">{escape(CREATOR_ARGOMENTI[k][lingua])}</option>' for k in CREATOR_ARGOMENTI_ORDINE
+    )
+    opzioni_livelli = "".join(
+        f'<option value="{escape(k)}">{escape(CREATOR_LIVELLI[k][lingua])}</option>' for k in CREATOR_LIVELLI_ORDINE
+    )
+    opzioni_seguaci = "".join(
+        f'<option value="{soglia}">{escape(ct("seguaci_oltre", lingua).format(n=numero(soglia, lingua)))}</option>'
+        for soglia in CREATOR_SOGLIE
+    )
+
+    conteggi_argomenti = {k: sum(1 for v in voci if k in v["topics"]) for k in CREATOR_ARGOMENTI_ORDINE}
+    pulsanti_argomenti = "".join(
+        f'<button type="button" class="cat" data-creator-topic="{escape(k)}" aria-pressed="false">'
+        f'<span>{escape(CREATOR_ARGOMENTI[k][lingua])}</span>'
+        f'<span class="n" data-creator-topic-count>{conteggi_argomenti[k]}</span></button>'
+        for k in CREATOR_ARGOMENTI_ORDINE
+    )
+
+    nota_criteri = creator["criteria"]["note"][lingua]
+    stato_barra = ct("stato_barra", lingua).format(n=numero(totale, lingua))
+    unita_totale = ct("unita_sing" if totale == 1 else "unita_plur", lingua)
+    payload = json.dumps(payload_creator(lingua, creator), ensure_ascii=False).replace("</", "<\\/")
+
+    html = (
+        f'<section class="creator-panel" data-creator-panel hidden aria-labelledby="creator-panel-title" data-status="{escape(stato_barra)}">'
+        f'<div class="creator-bar">'
+        f'<div class="creator-tabs" role="tablist" aria-label="{escape(ct("schede", lingua))}">'
+        f'<button type="button" role="tab" id="creator-tab-catalog" class="on" data-creator-tab="catalog" aria-selected="true" tabindex="0">{escape(ct("catalogo", lingua))}</button>'
+        f'<button type="button" role="tab" id="creator-tab-favorites" data-creator-tab="favorites" aria-selected="false" tabindex="-1">{escape(ct("preferiti", lingua))}</button>'
+        f'</div><div class="spacer"></div>'
+        f'<input class="inp" type="search" data-creator-search placeholder="{escape(ct("cerca", lingua))}" aria-label="{escape(ct("cerca", lingua))}">'
+        f'</div>'
+        f'<div class="creator-body">'
+        f'<aside class="rail creator-rail" aria-label="{escape(ct("argomenti", lingua))}">'
+        f'<div class="rail-h mono">{escape(ct("argomenti", lingua))}</div>'
+        f'<button type="button" class="cat on" data-creator-topic="" aria-pressed="true">'
+        f'<span>{escape(ct("tutti_argomenti", lingua))}</span><span class="n" data-creator-topic-count>{totale}</span></button>'
+        f'{pulsanti_argomenti}'
+        f'<div class="rail-foot"><p class="creator-criteria-head mono">{escape(ct("criteri", lingua))} · {escape(creator["checked_on"])}</p>'
+        f'<p>{escape(nota_criteri)}</p></div>'
+        f'</aside>'
+        f'<main class="main creator-main" data-creator-main>'
+        f'<div class="mhead"><h1 id="creator-panel-title" data-creator-title>{escape(ct("tutti", lingua))}</h1>'
+        f'<span class="cnt" aria-live="polite" data-creator-count>{escape(numero(totale, lingua))} {escape(unita_totale)}</span></div>'
+        f'<div class="catalog-filters creator-filters">'
+        f'<label>{escape(ct("paese", lingua))}<select data-creator-filter="country"><option value="">{escape(ct("paese_tutti", lingua))}</option>{opzioni_paesi}</select></label>'
+        f'<label>{escape(ct("lingua", lingua))}<select data-creator-filter="language"><option value="">{escape(ct("lingua_tutte", lingua))}</option>{opzioni_lingue}</select></label>'
+        f'<label>{escape(ct("tipo", lingua))}<select data-creator-filter="content_type"><option value="">{escape(ct("tipo_tutti", lingua))}</option>{opzioni_tipi}</select></label>'
+        f'<label>{escape(ct("argomento", lingua))}<select data-creator-filter="topic"><option value="">{escape(ct("argomento_tutti", lingua))}</option>{opzioni_argomenti}</select></label>'
+        f'<label>{escape(ct("livello", lingua))}<select data-creator-filter="level"><option value="">{escape(ct("livello_tutti", lingua))}</option>{opzioni_livelli}</select></label>'
+        f'<label>{escape(ct("seguaci", lingua))}<select data-creator-filter="followers_min"><option value="">{escape(ct("seguaci_qualsiasi", lingua))}</option>{opzioni_seguaci}</select></label>'
+        f'<label>{escape(ct("ordina", lingua))}<select data-creator-filter="sort">'
+        f'<option value="followers">{escape(ct("ordina_seguaci", lingua))}</option>'
+        f'<option value="recent">{escape(ct("ordina_recenti", lingua))}</option>'
+        f'<option value="name">{escape(ct("ordina_nome", lingua))}</option>'
+        f'</select></label>'
+        f'<button type="button" class="btn" data-creator-reset>{escape(ct("azzera", lingua))}</button>'
+        f'</div>'
+        f'<div class="creator-grid" data-creator-grid></div>'
+        f'<div class="creator-empty" data-creator-empty hidden><p data-creator-empty-text></p>'
+        f'<button type="button" class="btn" data-creator-empty-reset>{escape(ct("azzera", lingua))}</button></div>'
+        f'</main></div>'
+        f'<script type="application/json" data-creator-data>{payload}</script></section>'
+    )
+    return pezzo("creatorpanel", html)
+
+
 def pezzo(nome, html):
     return f"<!--s:{nome}-->{html}<!--/s:{nome}-->"
 
@@ -532,9 +809,11 @@ def pulisci(pagina):
     return pagina
 
 
-def apply(pagina, lingua, app, ai, programmi):
-    """La pagina con le sezioni. `app` = schede di curated.json, `ai` = file ai.json, `programmi` = ai-programmi.json."""
+def apply(pagina, lingua, app, ai, programmi, creator=None):
+    """La pagina con le sezioni. `app` = schede di curated.json, `ai` = file ai.json, `programmi` = ai-programmi.json, `creator` = creator.json."""
     pagina = pulisci(pagina)
+    if creator is None:
+        creator = carica_creator()
     autori_app = {voce["author"] for voce in app}
     autori_ai = {voce["author"] for voce in ai["entries"]}
     categorie_app = {voce["category"] for voce in app}
@@ -637,7 +916,7 @@ def apply(pagina, lingua, app, ai, programmi):
     # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
     annunci = " ".join(
         f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
-        for chiave in ("app", "ai", "explain", "prompticraft", "principiante", "esperto")
+        for chiave in ("app", "ai", "explain", "creator", "prompticraft", "principiante", "esperto")
     )
     pagina = pagina.replace(
         '<div class="body">',
@@ -656,14 +935,19 @@ def apply(pagina, lingua, app, ai, programmi):
     script_native = '<script defer src="native.js"></script>'
     assert pagina.count(script_native) == 1, "i moduli nativi di Doop sono cambiati"
     pagina = pagina.replace(script_native, script_native + pezzo("aiinstall", '<script defer src="ai-install.js"></script>'), 1)
-    # 6. la sezione Explain (#213): pannello con i dati ee/spiegazioni, spenta finché la barra la segna «In arrivo»
+    # 6. i pannelli di Explain (#213), Creator (#212) e Prompticraft (#214)
     marcatore = '<main class="catalog-detail"'
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
-    pagina = pagina.replace(marcatore, pannello_explain(lingua, app) + pannello_prompticraft(lingua) + marcatore, 1)
+    pagina = pagina.replace(
+        marcatore,
+        pannello_explain(lingua, app) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + marcatore,
+        1,
+    )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"
     pagina = pagina.replace(
         "</body>",
         pezzo("explainscript", '<script src="explain.js"></script>')
+        + pezzo("creatorscript", '<script src="creator.js"></script>')
         + pezzo("pcscript", '<script src="prompticraft.js"></script>')
         + "</body>",
         1,
@@ -781,6 +1065,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
   const bodyEl = document.querySelector('.app > .body');
   const toolbarEl = document.querySelector('.app > .bar');
   const explainPanel = document.querySelector('[data-explain-panel]');
+  const creatorPanel = document.querySelector('[data-creator-panel]');
   const pcPanel = document.querySelector('[data-prompticraft-panel]');
   let section = 'app';
   let kind = 'all';
@@ -805,8 +1090,9 @@ SEZIONE_JS = f"""  {MARCA_JS}
       labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
     }},
   }};
-  // Explain and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #214).
+  // Explain, Creator and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #212, #214).
   sectionText.explain = sectionText.app;
+  sectionText.creator = sectionText.app;
   sectionText.prompticraft = sectionText.app;
   function announce(text) {{
     if (announcer && text) announcer.textContent = text;
@@ -854,21 +1140,24 @@ SEZIONE_JS = f"""  {MARCA_JS}
     section = next;
     const words = sectionText[section];
     sectionRoot.dataset.section = section;
-    // A single `aria-current` follows the open section (#226, #214): Explain and Prompticraft
-    // each show their own panel and hide the catalog body.
+    // A single `aria-current` follows the open section (#226, #212, #214): Explain, Creator and
+    // Prompticraft each show their own panel and hide the catalog body.
     const showingExplain = section === 'explain';
+    const showingCreator = section === 'creator';
     const showingPrompticraft = section === 'prompticraft';
-    const showingPanel = showingExplain || showingPrompticraft;
+    const showingPanel = showingExplain || showingCreator || showingPrompticraft;
     if (explainPanel) explainPanel.hidden = !showingExplain;
+    if (creatorPanel) creatorPanel.hidden = !showingCreator;
     if (pcPanel) pcPanel.hidden = !showingPrompticraft;
     if (bodyEl) bodyEl.hidden = showingPanel;
     if (toolbarEl) toolbarEl.hidden = showingPanel;
-    // footer.status sits after catalog.js in the document, so query it when switching sections (#214).
+    // footer.status sits after catalog.js in the document, so query it when switching sections (#214, #212).
     const statusLead = document.querySelector('footer.status > span:not([class])');
+    const activePanel = showingCreator ? creatorPanel : showingPrompticraft ? pcPanel : null;
     if (statusLead) {{
-      if (showingPrompticraft && pcPanel) {{
+      if (activePanel && activePanel.dataset.status) {{
         if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
-        statusLead.textContent = pcPanel.dataset.status;
+        statusLead.textContent = activePanel.dataset.status;
       }} else if (statusLead.dataset.catalogStatus) {{
         statusLead.textContent = statusLead.dataset.catalogStatus;
         delete statusLead.dataset.catalogStatus;
@@ -897,7 +1186,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
     }}
     installFilter.hidden = section === 'ai';
     for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
-    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'creator' ? 'textCreator' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
     announce(announcer?.dataset[announceKey]);
     catalog.scrollTop = 0;
     render({{ reorder: true }});

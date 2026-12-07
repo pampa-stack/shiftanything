@@ -166,20 +166,21 @@ for (const language of ['it', 'en']) {
       assert.equal(bar.label, language === 'it' ? 'Sezioni' : 'Sections');
       assert.deepEqual(bar.items.map(item => item.text), ['App', 'AI', 'Explain', 'Creator', 'Prompticraft']);
       assert.deepEqual(bar.items.map(item => item.current), ['page', null, null, null, null]);
-      // AI è accesa (0.24). Explain è accesa e apre il pannello comune (#226).
+      // AI è accesa (0.24). Explain è accesa (#226). Creator è accesa (#212).
       // Prompticraft si apre e tiene «In arrivo» (#214): non è aria-disabled.
-      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, 'true', null]);
-      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, w.soon, w.soon]);
+      assert.deepEqual(bar.items.map(item => item.disabled), [null, null, null, null, null]);
+      assert.deepEqual(bar.items.map(item => item.soon), [null, null, null, null, w.soon]);
       assert.ok(bar.items.filter(item => item.disabled || item.soon).every(item => item.described), 'il motivo letto dallo screen reader c\'è');
       assert.equal(bar.separatorBefore, true);
+      await page.run(click('[data-section-tab="creator"]'));
+      await settle();
+      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').firstChild.textContent"), 'Creator');
+      assert.equal(await page.run("document.querySelector('[data-creator-panel]').hidden"), false);
       await page.run(click('[data-section-tab="prompticraft"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').firstChild.textContent"), 'Prompticraft');
       assert.equal(await page.run("document.querySelector('[data-prompticraft-panel]').hidden"), false);
       await page.run(click('[data-section-tab="app"]'));
-      await settle();
-      assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
-      await page.run(click('[data-section-soon="creator"]'));
       await settle();
       assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
       assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=explain]'); b.focus(); return document.activeElement === b; })()"), true);
@@ -439,7 +440,7 @@ for (const language of ['it', 'en']) {
       // testo da 4,5:1 e bordi dei campi da 3:1 (regola 21). Con AI «In arrivo» restano i controlli generici
       // della sezione App, incluso il soon-tag nuovo sulla voce AI; le prove AI-specifiche si riprendono all'accensione.
       const ratioOf = (selector, property) => page.run(`window.__contrast(${JSON.stringify(selector)}, ${JSON.stringify(property)})`);
-      const text = ['.sections .section-tab[aria-current=page]', '.sections [data-section-soon=creator]', '.sections [data-section-soon=creator] .soon-tag', '.catalog-filters label'];
+      const text = ['.sections .section-tab[aria-current=page]', '.sections [data-section-tab=creator]', '.sections [data-section-tab=prompticraft] .soon-tag', '.catalog-filters label'];
       if (soon) text.push('.sections [data-section-soon=ai] .soon-tag');
       else text.push('[data-ai-soon=starter] .soon-tag', '.ai-explain p', '.explain-label', '.catalog-filters label.is-set', '[data-explain=beginner]');
       for (const selector of text) {

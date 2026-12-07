@@ -94,18 +94,19 @@ class Pagine(unittest.TestCase):
                 else:
                     self.assertNotRegex(testo, "In arrivo|Coming soon")
             # AI è accesa (0.24, #229 #230 #237). Explain è accesa (#226).
-            # Prompticraft si apre e tiene «In arrivo» (#214). Creator resta spenta.
-            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 4, nome)
-            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 1, nome)
+            # Creator è accesa (#212). Prompticraft si apre e tiene «In arrivo» (#214).
+            self.assertEqual(len(re.findall(r"data-section-tab=", pagina)), 5, nome)
+            self.assertEqual(len(re.findall(r"data-section-soon=", pagina)), 0, nome)
             self.assertIn('data-section-tab="ai"', pagina)
             self.assertNotIn('data-section-soon="ai"', pagina)
             self.assertIn('data-section-tab="explain"', pagina)
             self.assertNotIn('data-section-soon="explain"', pagina)
-            self.assertIn('data-section-soon="creator"', pagina)
+            self.assertIn('data-section-tab="creator"', pagina)
+            self.assertNotIn('data-section-soon="creator"', pagina)
             self.assertIn('data-section-tab="prompticraft"', pagina)
             self.assertNotIn('data-section-soon="prompticraft"', pagina)
         self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI], ["app", "ai", "explain", "creator", "prompticraft"])
-        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai", "explain", "prompticraft"])
+        self.assertEqual([s[0] for s in sezioni_tauri.SEZIONI if s[2]], ["app", "ai", "explain", "creator", "prompticraft"])
 
     def test_il_modulo_della_finestra_dove_installare_carica_dopo_native(self):
         for nome, pagina in PAGES.items():

@@ -71,6 +71,12 @@ impl Entry {
     }
 }
 
+impl Catalog {
+    pub fn entry(&self, id: &str) -> Option<&Entry> {
+        self.entries.iter().find(|entry| entry.id == id)
+    }
+}
+
 pub fn catalog() -> Result<&'static Catalog, &'static str> {
     static DATA: OnceLock<Result<Catalog, String>> = OnceLock::new();
     DATA.get_or_init(|| {
@@ -80,6 +86,10 @@ pub fn catalog() -> Result<&'static Catalog, &'static str> {
     })
     .as_ref()
     .map_err(String::as_str)
+}
+
+pub fn entry(id: &str) -> Option<&'static Entry> {
+    catalog().ok().and_then(|catalog| catalog.entry(id))
 }
 
 fn civil(date: &str) -> Option<jiff::civil::Date> {

@@ -1,0 +1,39 @@
+{
+ "catture": [
+  {
+   "file": "en-1-creator-1440.png",
+   "sha256": "ec76c60fb6a6cc2e0cbec56fa6a0e075161ad5f815dba3fc6eaaa1f7baca6057",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, Chromium in modalità kiosk della sola finestra sulla pagina en.html, sezione Creator"
+  },
+  {
+   "file": "en-2-creator-900.png",
+   "sha256": "c966954e13b52791dc6e79b156675d9fece20030219b1517ada30ba2990776ba",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 900×700 senza gestore di finestre, Chromium in modalità kiosk della sola finestra sulla pagina en.html, sezione Creator stretta"
+  },
+  {
+   "file": "it-1-creator-1440.png",
+   "sha256": "d7be6e9eb69fde09f14c25e565d4f2d374701501b6b77ce74f2df258a5808bbb",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, Chromium in modalità kiosk della sola finestra sulla pagina it.html, sezione Creator"
+  },
+  {
+   "file": "it-2-creator-italiani-1440.png",
+   "sha256": "7ad109718607d5c931c73f52ff11c1cbbaccca9aaee8ed772b276e7d470c2c38",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 1440×900 senza gestore di finestre, Chromium in modalità kiosk della sola finestra sulla pagina it.html, filtro Lingua=Italiano (11 creator) e un preferito attivo"
+  },
+  {
+   "file": "it-3-creator-900.png",
+   "sha256": "5188ddff3b47d0858cc9e9d155fc7fbb18ca48de1ba77d2fca7668ea72e556df",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb 900×700 senza gestore di finestre, Chromium in modalità kiosk della sola finestra sulla pagina it.html, sezione Creator stretta"
+  }
+ ]
+}

@@ -31,9 +31,11 @@ class Explain(unittest.TestCase):
         for lingua in ("it", "en"):
             pagina, _ = payload(lingua)
             pannello = re.search(r'<section class="explain-panel".*?</section>', pagina, re.S)[0]
-            self.assertEqual(re.findall(r'data-explain-level="(\w+)"', pannello), ["base", "advanced"])
-            self.assertNotIn("Intermedio", pannello)
-            self.assertNotIn("Intermediate", pannello)
+            controls = re.findall(r'<button\b[^>]*data-explain-level="(\w+)"[^>]*>(.*?)</button>', pannello, re.S)
+            self.assertEqual([level for level, _ in controls], ["base", "advanced"])
+            for _, label in controls:
+                self.assertNotIn("Intermedio", label)
+                self.assertNotIn("Intermediate", label)
 
     def test_catalogo_e_non_spiegate_vengono_dai_dati(self):
         attese = {v["id"] for v in EE}

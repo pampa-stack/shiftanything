@@ -2099,10 +2099,10 @@ pub const SOLOMD: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "SoloMD project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("app.solomd"),
     site: Some("https://solomd.app"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("6NQM3XP5RF"),
 };
 
 pub const OPENDECK: crate::CraftApp = crate::CraftApp {

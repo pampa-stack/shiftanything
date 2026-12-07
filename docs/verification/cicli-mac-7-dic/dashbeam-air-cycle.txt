@@ -1,0 +1,40 @@
+AIR assigned by MAIN; no personal-input idle wait
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+PASS the person's Keychain settings unchanged
+26.6.2
+assessments enabled
+PASS OFFICIAL v0.7.2 Dmg https://github.com/tonyantony300/dashbeam/releases/download/v0.7.2/DashBeam_0.7.2_aarch64.dmg 16134568 49408eb03b539f6f776f8e984692f3bde533b5db409e870fa8567abeacf2e900
+PASS OFFICIAL v0.7.3 Dmg https://github.com/tonyantony300/dashbeam/releases/download/v0.7.3/DashBeam_0.7.3_aarch64.dmg 16889010 3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f
+NATIVE ORIGIN dashbeam GitHub
+PASS OFFICIAL v0.7.2 Dmg https://github.com/tonyantony300/dashbeam/releases/download/v0.7.2/DashBeam_0.7.2_aarch64.dmg 16134568 49408eb03b539f6f776f8e984692f3bde533b5db409e870fa8567abeacf2e900
+BUNDLE <profile>/Applications/DashBeam.app
+PASS NATIVE dashbeam install: DashBeam installed: 0.7.2; package_bytes=16134568; elapsed=32.241s
+APPLICATIONS DashBeam.app 
+ARCHS arm64
+Identifier=com.dashbeam.desktop
+TeamIdentifier=9H7RVQAP36
+<profile>/Applications/DashBeam.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Tony Antony (9H7RVQAP36)
+BUNDLE VERSION 0.7.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN dashbeam GitHub
+OFFERED v0.7.3 newer_without_package=None
+PASS OFFICIAL v0.7.3 Dmg https://github.com/tonyantony300/dashbeam/releases/download/v0.7.3/DashBeam_0.7.3_aarch64.dmg 16889010 3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f
+BUNDLE <profile>/Applications/DashBeam.app
+PASS NATIVE dashbeam update: DashBeam updated to 0.7.3; package_bytes=16889010; elapsed=12.275s
+APPLICATIONS DashBeam.app 
+ARCHS arm64
+Identifier=com.dashbeam.desktop
+TeamIdentifier=9H7RVQAP36
+<profile>/Applications/DashBeam.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Tony Antony (9H7RVQAP36)
+BUNDLE VERSION 0.7.3
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE dashbeam open: Launch request accepted; bundle=<profile>/Applications/DashBeam.app
+PROCESSES 50822 <profile>/Applications/DashBeam.app/Contents/MacOS/DashBeam;
+FAIL system permission window from UserNotificationCenter: not answered, the app is closed
+PASS NO NEW NAME OUTSIDE THE PROFILE

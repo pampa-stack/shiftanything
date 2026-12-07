@@ -5470,15 +5470,16 @@ mod recipe_tests {
             super::OPENHANDS_CANVAS,
             super::BOLT_DIY,
             super::RIZZO_PII,
+            super::LINUX_COMMAND_LIBRARY,
             // LOT-VERIFIED-END
         ] {
             assert!(super::verified_linux_appimage(&app, linux));
             assert!(!super::verified_linux_appimage(&app, arm));
             assert!(!super::verified_linux_appimage(&CraftApp { repo: "unrelated/repository", ..app }, linux));
         }
-        // The 70 before the AX42 lot, plus the AppImage recipes of `linux_lot`.
+        // The 71 outside the AX42 lot, plus the AppImage recipes of `linux_lot`.
         let lot = crate::linux_lot::RECIPES.iter().filter(|recipe| recipe.kind == crate::PackageKind::AppImage).count();
-        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 70 + lot);
+        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 71 + lot);
     }
 
     #[test]

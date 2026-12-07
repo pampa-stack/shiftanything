@@ -249,6 +249,7 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .creator-criteria-head { color:var(--dim2); margin:0; }
 .creator-rail .rail-foot p { margin:0; font-size:11px; color:var(--dim); line-height:1.45; }
 .creator-main { display:flex; flex-direction:column; min-width:0; min-height:0; overflow-y:auto; }
+.creator-tabpanel { display:flex; flex-direction:column; min-width:0; }
 .creator-main .mhead { flex:none; }
 .creator-filters { display:flex; flex-wrap:wrap; align-items:end; gap:8px 10px; padding:0 18px 12px; min-width:0; flex:none; }
 .creator-filters label { display:flex; flex-direction:column; gap:4px; color:var(--dim); font:600 9.5px/1 var(--mono); letter-spacing:.09em; text-transform:uppercase; min-width:0; }

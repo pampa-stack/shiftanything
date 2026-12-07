@@ -731,7 +731,8 @@ def pannello_creator(lingua, creator):
         f'<div class="rail-foot" data-creator-criteria><p class="creator-criteria-head mono">{escape(ct("criteri", lingua))} · <time datetime="{escape(creator["checked_on"])}">{escape(data_verifica)}</time></p>'
         f'<p>{escape(nota_criteri)}</p></div>'
         f'</aside>'
-        f'<main id="creator-tabpanel" class="main creator-main" role="tabpanel" aria-labelledby="creator-tab-catalog" data-creator-main>'
+        f'<main class="main creator-main" data-creator-main>'
+        f'<div id="creator-tabpanel" class="creator-tabpanel" role="tabpanel" aria-labelledby="creator-tab-catalog" data-creator-tabpanel>'
         f'<div class="mhead"><h1 id="creator-panel-title" data-creator-title>{escape(ct("tutti", lingua))}</h1>'
         f'<span class="cnt" aria-live="polite" data-creator-count>{escape(numero(totale, lingua))} {escape(unita_totale)}</span></div>'
         f'<details class="creator-criteria-narrow" data-creator-criteria-narrow>'
@@ -754,7 +755,7 @@ def pannello_creator(lingua, creator):
         f'<div class="creator-grid" data-creator-grid></div>'
         f'<div class="creator-empty" data-creator-empty hidden><p data-creator-empty-text></p>'
         f'<button type="button" class="btn" data-creator-empty-reset>{escape(ct("azzera", lingua))}</button></div>'
-        f'</main></div>'
+        f'</div></main></div>'
         f'<script type="application/json" data-creator-data>{payload}</script></section>'
     )
     return pezzo("creatorpanel", html)

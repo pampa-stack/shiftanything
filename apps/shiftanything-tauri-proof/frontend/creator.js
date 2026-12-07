@@ -13,6 +13,7 @@
 
   const grid = panel.querySelector('[data-creator-grid]');
   const mainEl = panel.querySelector('[data-creator-main]');
+  const tabpanelEl = panel.querySelector('[data-creator-tabpanel]');
   const titleEl = panel.querySelector('[data-creator-title]');
   const countEl = panel.querySelector('[data-creator-count]');
   const emptyEl = panel.querySelector('[data-creator-empty]');
@@ -125,7 +126,7 @@
         countryLink.dataset.catalogLink = entry.id;
         countryLink.dataset.creatorCountryLink = '';
         countryLink.textContent = countryName;
-        countryLink.setAttribute('aria-label', `${ui.paese_dichiarato}: ${countryName} · ${entry.name}`);
+        countryLink.setAttribute('aria-label', `${countryName} · ${ui.paese_dichiarato} · ${entry.name}`);
         metaLine.append(countryLink);
       } else {
         metaLine.append(countryName);
@@ -200,13 +201,15 @@
       sourceLink.rel = 'noopener noreferrer';
       sourceLink.dataset.catalogLink = entry.id;
       sourceLink.dataset.creatorSourceLink = '';
-      sourceLink.textContent = hostOf(channel.followers_source);
-      sourceLink.setAttribute('aria-label', `${ui.fonte} · ${entry.name} (${hostOf(channel.followers_source)})`);
+      const sourceHost = hostOf(channel.followers_source);
+      sourceLink.textContent = sourceHost;
+      sourceLink.setAttribute('aria-label', `${sourceHost} · ${ui.fonte} · ${entry.name}`);
 
       const checkedTime = document.createElement('time');
       checkedTime.dateTime = channel.followers_checked_on;
       checkedTime.textContent = formatDate(channel.followers_checked_on);
 
+      const latestLabel = formatDate(channel.last_content_on);
       const latestLink = document.createElement('a');
       latestLink.className = 'creator-source-link';
       latestLink.href = channel.url;
@@ -214,11 +217,11 @@
       latestLink.rel = 'noopener noreferrer';
       latestLink.dataset.catalogLink = entry.id;
       latestLink.dataset.creatorLatestLink = '';
-      latestLink.setAttribute('aria-label', `${ui.ultimo_contenuto} · ${typeLabel} · ${entry.name}`);
+      latestLink.setAttribute('aria-label', `${latestLabel} · ${ui.ultimo_contenuto} · ${typeLabel} · ${entry.name}`);
 
       const lastTime = document.createElement('time');
       lastTime.dateTime = channel.last_content_on;
-      lastTime.textContent = formatDate(channel.last_content_on);
+      lastTime.textContent = latestLabel;
       latestLink.append(lastTime);
 
       meta.append(`${ui.fonte}: `, sourceLink, ' · ', checkedTime, ` · ${ui.ultimo_contenuto}: `, latestLink);
@@ -332,16 +335,20 @@
     else if (wantedTopic) titleEl.textContent = labels.topic[wantedTopic] || wantedTopic;
     else titleEl.textContent = ui.tutti;
 
-    if (mainEl) {
-      mainEl.setAttribute('aria-labelledby', favoritesOnly ? 'creator-tab-favorites' : 'creator-tab-catalog');
+    if (tabpanelEl) {
+      tabpanelEl.setAttribute('aria-labelledby', favoritesOnly ? 'creator-tab-favorites' : 'creator-tab-catalog');
     }
 
+    const hadEmptyResetFocus = document.activeElement === emptyResetBtn;
     const hasCreatorFavorite = [...favorites].some(id => entryIds.has(id));
     emptyEl.hidden = shown > 0;
     if (shown === 0) {
       const emptyBecauseNoFavorites = favoritesOnly && !hasCreatorFavorite && !hasActiveFilters();
       emptyTextEl.textContent = emptyBecauseNoFavorites ? ui.nessun_preferito : ui.nessuno;
       emptyResetBtn.hidden = emptyBecauseNoFavorites;
+    }
+    if (hadEmptyResetFocus && (emptyEl.hidden || emptyResetBtn.hidden)) {
+      searchInput.focus({ preventScroll: true });
     }
 
     for (const tab of tabs) {
@@ -380,7 +387,7 @@
     sortSelect.value = 'followers';
     if (mainEl) mainEl.scrollTop = 0;
     render({ reorder: true });
-    if (restoreFocus) resetBtn.focus({ preventScroll: true });
+    if (restoreFocus && document.activeElement !== searchInput) searchInput.focus({ preventScroll: true });
   }
 
   for (const tab of tabs) {

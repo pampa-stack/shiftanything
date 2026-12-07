@@ -11,6 +11,7 @@ import {extname, join} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {waitFor} from './wait_for.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -154,12 +155,21 @@ async function withPage(language, width, height, fn) {
     };
     const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
     await send('Page.enable');
+    await send('Network.enable');
+    await send('Network.setCacheDisabled', {cacheDisabled: true});
     await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
     await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
     await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
     const totalExpected = creators.entries.length;
-    for (let i = 0; i < 160 && !(await run(`!!document.querySelector('[data-catalog-info]') && document.querySelectorAll('[data-creator-id]').length === ${totalExpected}`)); i++) await sleep(200);
-    await sleep(400);
+    await waitFor(async () => {
+      const ready = await run(`document.readyState === 'complete'
+        && !!document.querySelector('[data-catalog-info]')
+        && !!document.querySelector('.sections [data-section-tab="app"]')
+        && !!document.querySelector('.sections [data-section-tab="creator"]')
+        && document.querySelector('.app')?.dataset.section === 'app'
+        && document.querySelectorAll('[data-creator-id]').length === ${totalExpected}`);
+      assert.equal(ready, true);
+    }, {timeout: 180000});
     await fn({run, send});
   } finally {
     ws?.close();
@@ -181,15 +191,23 @@ for (const language of ['it', 'en']) {
     openedLinks.length = 0;
     const total = creators.entries.length;
     await withPage(language, 1440, 860, async ({run, send}) => {
-      const initialStatus = await run("document.querySelector('footer.status > span:not([class])').textContent");
-      await run("document.querySelector('[data-section-tab=\"creator\"]').click()");
-      await sleep(300);
+      const expectedReady = language === 'it' ? 'Pronto' : 'Ready';
+      await waitFor(async () => {
+        assert.equal(await run("document.querySelector('footer.status > span:not([class])')?.textContent"), expectedReady);
+      });
+      const initialStatus = expectedReady;
+      await run("document.querySelector('.sections [data-section-tab=\"creator\"]').click()");
+      await waitFor(async () => {
+        assert.equal(await run("document.querySelector('.app')?.dataset.section"), 'creator');
+        assert.equal(await run("document.querySelector('[data-creator-panel]')?.hidden"), false);
+      });
 
       // 1. Apertura sezione, barra, stato, annuncio, tabpanel, schede nominate e link solo ufficiali
       const opened = await run(`(() => {
         const panel = document.querySelector('[data-creator-panel]');
         const tab = document.querySelector('[data-section-tab="creator"]');
         const main = panel.querySelector('[data-creator-main]');
+        const tabpanel = panel.querySelector('[data-creator-tabpanel]');
         const tabButtons = [...panel.querySelectorAll('[data-creator-tab]')];
         const cards = [...panel.querySelectorAll('[data-creator-id]')];
         const links = cards.map(card => {
@@ -197,7 +215,12 @@ for (const language of ['it', 'en']) {
           return {
             id: card.dataset.creatorId,
             accessibleName: labelledBy ? document.getElementById(labelledBy)?.textContent : '',
-            hrefs: [...card.querySelectorAll('a')].map(a => ({href: a.getAttribute('href'), linkId: a.dataset.catalogLink})),
+            hrefs: [...card.querySelectorAll('a')].map(a => ({
+              href: a.getAttribute('href'),
+              linkId: a.dataset.catalogLink,
+              visibleText: a.textContent.replace(/\s*↗$/, '').trim(),
+              ariaLabel: a.getAttribute('aria-label') || '',
+            })),
             times: card.querySelectorAll('time').length,
             latestLinks: card.querySelectorAll('[data-creator-latest-link]').length,
             countryLinks: card.querySelectorAll('[data-creator-country-link]').length,
@@ -219,8 +242,9 @@ for (const language of ['it', 'en']) {
           announcement: document.querySelector('[data-section-status]').textContent,
           statusText: document.querySelector('footer.status > span:not([class])').textContent,
           countText: panel.querySelector('[data-creator-count]').textContent,
-          tabpanelRole: main.getAttribute('role'),
-          tabpanelLabelledBy: main.getAttribute('aria-labelledby'),
+          mainHasNoRoleOverride: !main.hasAttribute('role'),
+          tabpanelRole: tabpanel.getAttribute('role'),
+          tabpanelLabelledBy: tabpanel.getAttribute('aria-labelledby'),
           tabControls: tabButtons.map(b => b.getAttribute('aria-controls')),
           cardCount: cards.length,
           links,
@@ -239,6 +263,7 @@ for (const language of ['it', 'en']) {
       assert.equal(opened.announcement, language === 'it' ? 'Sezione Creator' : 'Creator section');
       assert.ok(opened.statusText.includes(String(total)), `stato iniziale include il totale: ${opened.statusText}`);
       assert.ok(opened.countText.includes(String(total)), `contatore include il totale: ${opened.countText}`);
+      assert.equal(opened.mainHasNoRoleOverride, true, 'il landmark <main> resta tale');
       assert.equal(opened.tabpanelRole, 'tabpanel');
       assert.equal(opened.tabpanelLabelledBy, 'creator-tab-catalog');
       assert.deepEqual(opened.tabControls, ['creator-tabpanel', 'creator-tabpanel']);
@@ -267,6 +292,7 @@ for (const language of ['it', 'en']) {
         for (const item of card.hrefs) {
           assert.ok(allowed.has(item.href), `${card.id}: link non ufficiale ${item.href}`);
           assert.equal(item.linkId, card.id, `${card.id}: data-catalog-link corrisponde alla scheda`);
+          assert.ok(item.ariaLabel.startsWith(item.visibleText), `${card.id}: aria-label (${item.ariaLabel}) comincia con l'etichetta visibile (${item.visibleText})`);
         }
         assert.ok(card.times >= entry.channels.length * 2, `${card.id}: date di lettura e ultimo contenuto presenti`);
         for (const raw of rawKeys) {
@@ -351,19 +377,19 @@ for (const language of ['it', 'en']) {
         language === 'it' ? 'Nessun creator corrisponde ai filtri.' : 'No creators match your filters.',
       );
 
-      // Clic su «Azzera filtri» dello stato vuoto: torna tutto visibile e il focus va sul pulsante Azzera filtri visibile
+      // Clic su «Azzera filtri» dello stato vuoto: torna tutto visibile e il focus va sul campo di ricerca
       const afterEmptyReset = await run(`(() => {
         const btn = document.querySelector('[data-creator-empty-reset]');
         btn.focus();
         btn.click();
         return {
           activeTag: document.activeElement?.tagName,
-          focusedReset: document.activeElement === document.querySelector('[data-creator-reset]'),
+          focusedSearch: document.activeElement === document.querySelector('[data-creator-search]'),
           emptyHidden: document.querySelector('[data-creator-empty]').hidden,
           status: document.querySelector('footer.status > span:not([class])').textContent,
         };
       })()`);
-      assert.equal(afterEmptyReset.focusedReset, true, 'il focus dopo Azzera filtri dallo stato vuoto non cade su <body>');
+      assert.equal(afterEmptyReset.focusedSearch, true, 'il focus dopo Azzera filtri dallo stato vuoto va al campo di ricerca');
       assert.equal(afterEmptyReset.emptyHidden, true);
       assert.equal(afterEmptyReset.status, opened.statusText);
       assert.equal((await run(visibleIds)).length, total);
@@ -404,7 +430,7 @@ for (const language of ['it', 'en']) {
       const favRail = await run(`(() => {
         const allBtn = document.querySelector('[data-creator-topic=""]');
         return {
-          tabpanelLabelledBy: document.querySelector('[data-creator-main]').getAttribute('aria-labelledby'),
+          tabpanelLabelledBy: document.querySelector('[data-creator-tabpanel]').getAttribute('aria-labelledby'),
           allPressed: allBtn.getAttribute('aria-pressed'),
           allCount: Number(allBtn.querySelector('[data-creator-topic-count]').textContent),
         };
@@ -427,18 +453,24 @@ for (const language of ['it', 'en']) {
       await sleep(100);
 
       // Passa ad App: nessun preferito Creator nei Preferiti delle App
-      await run("document.querySelector('[data-section-tab=\"app\"]').click()");
-      await sleep(300);
+      await run("document.querySelector('.sections [data-section-tab=\"app\"]').click()");
+      await waitFor(async () => {
+        assert.equal(await run("document.querySelector('.app')?.dataset.section"), 'app');
+      });
       await run("document.querySelector('[data-favorites-only]').click()");
       await sleep(200);
       assert.deepEqual(await run("[...document.querySelectorAll('.catalog-grid .cell')].filter(c => !c.hidden).map(c => c.dataset.app)"), []);
       await run(`document.querySelector('.cell[data-app="${apps[0].id}"] .favorite-btn').click()`);
-      await sleep(250);
+      await waitFor(async () => {
+        assert.equal(favorites.has(apps[0].id), true);
+      });
 
       // Torna a Creator -> Preferiti: solo il creator salvato, poi toglilo -> stato vuoto Preferiti
-      await run("document.querySelector('[data-section-tab=\"creator\"]').click()");
-      await sleep(300);
-      assert.deepEqual(await run(visibleIds), [sample.id]);
+      await run("document.querySelector('.sections [data-section-tab=\"creator\"]').click()");
+      await waitFor(async () => {
+        assert.equal(await run("document.querySelector('.app')?.dataset.section"), 'creator');
+        assert.deepEqual(await run(visibleIds), [sample.id]);
+      });
       await run(`document.querySelector('[data-creator-id="${sample.id}"] .favorite-btn').click()`);
       await sleep(250);
       assert.deepEqual(await run(visibleIds), []);
@@ -521,9 +553,17 @@ for (const language of ['it', 'en']) {
       assert.ok(withBanner.statusHeight >= 20);
 
       // Tornando ad App si ripristina la barra di stato originale
-      await run("document.querySelector('[data-section-tab=\"app\"]').click()");
-      await sleep(250);
-      assert.equal(await run("document.querySelector('footer.status > span:not([class])').textContent"), initialStatus);
+      await run("document.querySelector('.sections [data-section-tab=\"app\"]').click()");
+      await waitFor(async () => {
+        const restored = await run(`(() => ({
+          section: document.querySelector('.app')?.dataset.section,
+          creatorHidden: document.querySelector('[data-creator-panel]')?.hidden,
+          status: document.querySelector('footer.status > span:not([class])')?.textContent,
+        }))()`);
+        assert.equal(restored.section, 'app');
+        assert.equal(restored.creatorHidden, true);
+        assert.equal(restored.status, initialStatus);
+      });
     });
   });
 }

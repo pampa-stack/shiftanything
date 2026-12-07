@@ -1,0 +1,65 @@
+0 AXWindow | Sh*ftAnything · Tauri proof
+1  AXGroup
+2   AXGroup
+3    AXScrollArea
+4     AXWebArea
+5  AXButton
+6  AXButton
+7   AXGroup
+8    AXGroup
+9  AXButton
+10  AXStaticText | Sh*ftAnything · Tauri proof
+11 AXGroup | Gestisci · MCP reference servers | Gestisci · MCP reference servers
+12  AXGroup
+13   AXHeading | Gestisci · MCP reference servers | 2
+14    AXStaticText | Gestisci · MCP reference servers
+15   AXGroup | Dove installarlo
+16    AXStaticText | Dove installarlo
+17    AXGroup
+18     AXRadioButton | In un progetto | 1
+19     AXStaticText | In un progetto
+20    AXTextField | Percorso della cartella | Percorso della cartella
+21    AXButton | SCEGLI CARTELLA
+22    AXGroup
+23     AXRadioButton | Globale, in tutti i progetti | 0
+24     AXStaticText | Globale, in tutti i progetti
+25   AXGroup | In quali programmi
+26    AXStaticText | In quali programmi
+27    AXGroup
+28     AXCheckBox | Claude Code Installato | 1
+29     AXStaticText | Claude Code
+30     AXGroup
+31      AXStaticText | Installato
+32    AXGroup
+33     AXCheckBox | Codex Installato | 1
+34     AXStaticText | Codex
+35     AXGroup
+36      AXStaticText | Installato
+37    AXGroup
+38     AXCheckBox | Cursor Installato | 1
+39     AXStaticText | Cursor
+40     AXGroup
+41      AXStaticText | Installato
+42    AXGroup
+43     AXCheckBox | VS Code Non trovato | 0
+44     AXStaticText | VS Code
+45     AXGroup
+46      AXStaticText | Non trovato
+47   AXGroup
+48    AXStaticText | Cosa succede
+49   AXGroup
+50    AXStaticText | Claude Code: scrive .claude.json. Codex: scrive .codex/config.toml. Cursor: scrive .cursor/mcp.json. Copia di riserva prima di ogni scrittura; puoi annullare. Azione nel profilo temporaneo.
+51   AXGroup
+52    AXStaticText | Gestisci
+53   AXStaticText | Claude Code · Globale, in tutti i progetti · <profilo>/home/.claude.json · Installato
+54   AXButton | RIMUOVI
+55   AXButton | ANNULLA ULTIMA SCRITTURA
+56   AXStaticText | Codex · Globale, in tutti i progetti · <profilo>/home/.codex/config.toml · Installato
+57   AXButton | RIMUOVI
+58   AXButton | ANNULLA ULTIMA SCRITTURA
+59   AXStaticText | Cursor · Globale, in tutti i progetti · <profilo>/home/.cursor/mcp.json · Installato
+60   AXButton | RIMUOVI
+61   AXButton | ANNULLA ULTIMA SCRITTURA
+62   AXButton | ANNULLA
+63   AXButton | INSTALLA IN …
+64  AXStaticText | Scegli una cartella

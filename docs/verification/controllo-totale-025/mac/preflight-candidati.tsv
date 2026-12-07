@@ -1,0 +1,39 @@
+app	tag	versione_bundle	architetture	firma_valida	team	gatekeeper	permessi	esito
+beekeeper-studio	v6.3.5	6.3.5	arm64	sì	7KK583U8H2	accetta	PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription	esclusa; mai aperta
+blinko	1.8.9	1.8.9	arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+caesium	v2.8.5	2.8.5	x86_64	no	-	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+capptivo	v1.0.4	1.0.4	arm64	sì	not set	rifiuta o non letto	PERMISSION NSCameraUsageDescription NSMicrophoneUsageDescription com.apple.security.device.audio-input com.apple.security.device.camera	esclusa; mai aperta
+clypra	v1.9.1	1.9.1	arm64	sì	H7CDJ2LYJX	accetta	PERMISSION NSCameraUsageDescription NSMicrophoneUsageDescription NSScreenCaptureUsageDescription com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone	esclusa; mai aperta
+cutter	v2.4.1	2.4.1-HEAD-a5f88d1	arm64	sì	7C89959B9X	accetta	PERMISSION none	blocco versione bundle; mai aperta
+cutter	v2.5.0	2.5.0-HEAD-a6f6ad7	arm64	sì	7C89959B9X	accetta	PERMISSION none	blocco versione bundle; mai aperta
+dashbeam	v0.7.2	0.7.2	arm64	sì	9H7RVQAP36	accetta	PERMISSION none	preflight pulito; ciclo NON eseguito
+dashbeam	v0.7.3	0.7.3	arm64	sì	9H7RVQAP36	accetta	PERMISSION none	preflight pulito; ciclo NON eseguito
+dust3d	1.1.6	None	arm64	sì	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+frpc-desktop	v2.0.3	2.0.3	x86_64 arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+game-save-manager	v1.8.0	1.8.0	arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+hula	v3.0.9	3.0.9	arm64	no	not set	rifiuta o non letto	PERMISSION NSAccessibilityUsageDescription NSCameraUsageDescription NSLocalNetworkUsageDescription NSMicrophoneUsageDescription NSScreenCaptureUsageDescription	esclusa; mai aperta
+kensaku	v1.0.20	-	-	no	-	rifiuta o non letto	-	esclusa; mai aperta
+koharu	0.116.3	0.116.3	arm64	sì	N5PLXFL6MK	accetta	PERMISSION none	preflight pulito; ciclo NON eseguito
+koharu	0.117.0	0.117.0	arm64	sì	N5PLXFL6MK	accetta	PERMISSION none	preflight pulito; ciclo NON eseguito
+lap	v0.4.1	0.4.1	arm64	sì	ZCWB5VR2KR	accetta	PERMISSION NSAppleEventsUsageDescription com.apple.security.automation.apple-events	esclusa; mai aperta
+leocad	v26.09	None	x86_64 arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+lrcget	2.2.2	2.2.2	arm64	sì	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+mailcraft	v0.16.0	0.16.0	x86_64 arm64	sì	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+markeron	v2.42.0	2.42.0	arm64	sì	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+mattermost	v6.4.1	6.4.1	arm64	sì	UQ8HT4Q2XM	accetta	PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSFocusStatusUsageDescription NSMicrophoneUsageDescription com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone	esclusa; mai aperta
+mimi	v1.7.16	1.7.16	arm64	sì	not set	rifiuta o non letto	PERMISSION NSAudioCaptureUsageDescription NSMicrophoneUsageDescription NSScreenCaptureUsageDescription com.apple.security.device.audio-input	esclusa; mai aperta
+money-manager-ex	v1.9.4	-	-	no	-	rifiuta o non letto	-	esclusa; mai aperta
+notepadnext	v0.15		arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+open-dronelog	3.4.0	3.4.0	arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+opendeck	v2.14.3	2.14.3	arm64	sì	not set	rifiuta o non letto	PERMISSION NSAppleEventsUsageDescription	esclusa; mai aperta
+peazip	11.5.0	11.5.0	arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+qview	7.1	7.1	x86_64 arm64	sì	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+readany	v1.3.7	1.3.7	arm64	no	not set	rifiuta o non letto	PERMISSION none	esclusa; mai aperta
+rocketchat	4.19.5	4.19.5	x86_64 arm64	sì	S6UPZG7ZR3	accetta	PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription com.apple.security.automation.apple-events com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone	esclusa; mai aperta
+solomd	v5.5.1	5.5.1	x86_64 arm64	sì	6NQM3XP5RF	accetta	PERMISSION none	preflight pulito; ciclo NON eseguito
+solomd	v5.5.2	5.5.2	x86_64 arm64	sì	6NQM3XP5RF	accetta	PERMISSION none	preflight pulito; ciclo NON eseguito
+sonic-visualiser	sv_v5.2.1	5.2.1	x86_64 arm64	sì	73F996B92S	accetta	PERMISSION NSMicrophoneUsageDescription com.apple.security.app-sandbox com.apple.security.device.audio-input	esclusa; mai aperta
+ueli	v9.29.2	9.29.2	arm64	sì	not set	rifiuta o non letto	PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription	esclusa; mai aperta
+wasabi-wallet	v2.8.4	2.8	arm64	sì	L233B2JQ68	accetta	PERMISSION none	blocco versione bundle; mai aperta
+wasabi-wallet	v2.8.5	2.8	arm64	sì	L233B2JQ68	accetta	PERMISSION none	blocco versione bundle; mai aperta
+wxmaxima	Version-26.12.0	-	-	no	-	rifiuta o non letto	-	esclusa; mai aperta

@@ -31,6 +31,7 @@ impl LotRecipe {
     pub fn suffix(&self) -> &'static str {
         match self.kind {
             PackageKind::AppImage => ".AppImage",
+            PackageKind::LinuxExecutable => "",
             _ => ".deb",
         }
     }
@@ -77,6 +78,7 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "ganttproject", repo: "bardsoftware/ganttproject", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "esearch", repo: "xushengfeng/eSearch", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "doop", repo: "doop-design/doop", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "koboldcpp", repo: "LostRuins/koboldcpp", kind: PackageKind::LinuxExecutable, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -158,6 +160,8 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("esearch", "15.8.0", "eSearch-15.8.0-linux-x64.AppImage", 381_275_079, "6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f"),
     ("doop", "desktop-v0.15.1", "doop_0.15.1_amd64.AppImage", 84_290_040, "c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14"),
     ("doop", "desktop-v0.15.2", "doop_0.15.2_amd64.AppImage", 84_302_328, "cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db"),
+    ("koboldcpp", "v1.125.1", "koboldcpp-linux-x64-nocuda", 110_715_296, "bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397"),
+    ("koboldcpp", "v1.126.2", "koboldcpp-linux-x64-nocuda", 109_352_008, "cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269"),
     // LOT-RECEIPTS-END
 ];
 

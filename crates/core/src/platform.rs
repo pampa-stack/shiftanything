@@ -79,6 +79,8 @@ pub enum PackageKind {
     /// Linux gzip-compressed tarball holding one self-contained app folder, with a reviewed layout
     /// and a receipt per version: see [`crate::archivi_linux`]. Not the `bin/<app>` tarball (`TarGz`).
     TarGzFolder,
+    /// A single Linux executable whose exact file is covered by a reviewed receipt.
+    LinuxExecutable,
 }
 
 impl PackageKind {
@@ -99,6 +101,7 @@ impl PackageKind {
             Self::TarGz => "Tarball (.tar.gz)",
             Self::TarXz => "Tarball (.tar.xz)",
             Self::TarGzFolder => "App folder (.tar.gz)",
+            Self::LinuxExecutable => "Linux executable",
         }
     }
 
@@ -117,6 +120,7 @@ impl PackageKind {
             Self::MacTarGz | Self::TarGz | Self::TarGzFolder => ".tar.gz",
             Self::TarXz => ".tar.xz",
             Self::MacTarXz => ".txz",
+            Self::LinuxExecutable => "",
         }
     }
 }
@@ -904,8 +908,13 @@ pub fn has_package_for_update(app: &crate::CraftApp, release: &Release, platform
 
 fn has_package_for_inner(app: &crate::CraftApp, release: &Release, platform: Platform, for_update: bool) -> bool {
     let stems: Vec<&str> = app.stems().collect();
-    let mut kinds: Vec<PackageKind> =
-        platform.download_kinds().iter().chain(&[PackageKind::TarXz, PackageKind::TarGzFolder]).copied().filter(|kind| app.installs(*kind)).collect();
+    let mut kinds: Vec<PackageKind> = platform
+        .download_kinds()
+        .iter()
+        .chain(&[PackageKind::TarXz, PackageKind::TarGzFolder, PackageKind::LinuxExecutable])
+        .copied()
+        .filter(|kind| app.installs(*kind))
+        .collect();
     if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
         kinds.retain(|kind| *kind == PackageKind::AppImage);
     }
@@ -1017,6 +1026,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         return platform == linux_x64;
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
+        return platform == linux_x64;
+    }
+    if stems.contains(&crate::curated::KOBOLDCPP.id) {
         return platform == linux_x64;
     }
     if [crate::curated::GANTTPROJECT.id, crate::curated::ESEARCH.id, crate::curated::DOOP.id].iter().any(|id| stems.contains(id)) {

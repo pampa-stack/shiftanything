@@ -321,7 +321,7 @@ pub fn keeps_old_copy(kind: PackageKind, existing: Option<&Installed>, previous:
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz => {
             source == Some(InstallSource::MacApp)
         }
-        PackageKind::AppImage => source == Some(InstallSource::Launcher) && previous.is_some_and(|r| r.kind == PackageKind::AppImage),
+        PackageKind::AppImage | PackageKind::LinuxExecutable => source == Some(InstallSource::Launcher) && previous.is_some_and(|r| r.kind == kind),
         PackageKind::Flatpak => existing.is_some_and(|inst| inst.source == InstallSource::Flatpak && !inst.externally_managed),
         _ => false,
     }
@@ -423,6 +423,14 @@ fn install_at_with_profile(
         #[cfg(target_os = "linux")]
         if let Some(layout) = artcraft_launcher_core::pending::archive_layout(app.id) {
             archive_tree::check_system(app, layout, job.paths)?;
+        }
+    }
+    if kind == PackageKind::LinuxExecutable {
+        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| recipe.kind == kind && artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset))
+        {
+            return Err("This executable has not been verified for this system.".into());
         }
     }
     if kind == PackageKind::TarGzFolder {
@@ -748,6 +756,13 @@ fn install_at_with_profile(
                 Some(record(&version, kind, path, files, false))
             })
         }
+        #[cfg(target_os = "linux")]
+        PackageKind::LinuxExecutable => {
+            linux::install_receipted_binary(&file, &asset.name, destination.as_deref(), previous, job.replace, kind).map(|(path, replaced)| {
+                let files = linux::integrate(app, &path, &replaced, previous);
+                Some(record(&version, kind, path, files, false))
+            })
+        }
         #[cfg(target_os = "freebsd")]
         PackageKind::TarGz => freebsd::install_tree(app, &file, job.paths).map(|(bin, files, root)| Some(record(&version, kind, bin, files, root))),
         #[cfg(target_os = "linux")]
@@ -1027,7 +1042,7 @@ pub fn occupied(
             folder.and_then(|f| app.mac_bundle_names().map(|n| f.join(format!("{n}.app"))).find(|t| std::fs::symlink_metadata(t).is_ok()))
         }
         #[cfg(target_os = "linux")]
-        PackageKind::AppImage => folder.or_else(crate::detect::linux::appimage_dir).map(|f| f.join(&asset.name)),
+        PackageKind::AppImage | PackageKind::LinuxExecutable => folder.or_else(crate::detect::linux::appimage_dir).map(|f| f.join(&asset.name)),
         _ => None,
     };
     Ok(target.filter(|t| std::fs::symlink_metadata(t).is_ok()))
@@ -1072,7 +1087,9 @@ fn destination(
     if let Some(inst) = existing {
         let exe = Path::new(&inst.location);
         return Ok(match kind {
-            PackageKind::AppImage => previous.filter(|r| r.kind == kind).and_then(|r| r.path.parent()).map(Path::to_path_buf),
+            PackageKind::AppImage | PackageKind::LinuxExecutable => {
+                previous.filter(|r| r.kind == kind).and_then(|r| r.path.parent()).map(Path::to_path_buf)
+            }
             PackageKind::Msi if app.uses_tdf_releases() && exe.is_absolute() => exe
                 .parent()
                 .filter(|dir| dir.file_name().is_some_and(|name| name.eq_ignore_ascii_case("program")))
@@ -1600,6 +1617,8 @@ pub fn uninstall(
             }
         }
         #[cfg(target_os = "linux")]
+        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::LinuxExecutable) => remove_receipted_binary(app, &path, record),
+        #[cfg(target_os = "linux")]
         InstallSource::Launcher => remove_appimage(app, &path, record),
         other => Err(format!("{} can't be removed from here", other.label())),
     }
@@ -1618,6 +1637,20 @@ fn remove_appimage(app: &CraftApp, path: &Path, record: Option<&Record>) -> Resu
         path.parent().is_some_and(|dir| crate::detect::linux::appimage_dir().is_some_and(|own| own == dir)) || record.is_some_and(|r| r.path == path);
     if !ours {
         return Err(format!("{} wasn't installed by the launcher. Remove it the way it was added.", path.display()));
+    }
+    std::fs::remove_file(path).map_err(|e| format!("couldn't remove {} ({e})", path.display()))?;
+    linux::unintegrate(app, path, record);
+    Ok(())
+}
+
+/// Remove only the recorded, reviewed executable, never another file or a symbolic link.
+#[cfg(target_os = "linux")]
+fn remove_receipted_binary(app: &CraftApp, path: &Path, record: Option<&Record>) -> Result<(), String> {
+    let reviewed = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo).is_some_and(|recipe| recipe.kind == PackageKind::LinuxExecutable)
+        && artcraft_launcher_core::linux_lot::receipts_of(app.id).any(|receipt| path.file_name().is_some_and(|name| name == receipt.name.as_str()));
+    let owned = record.is_some_and(|r| r.kind == PackageKind::LinuxExecutable && r.path == path);
+    if !reviewed || !owned || !path.is_absolute() || !std::fs::symlink_metadata(path).is_ok_and(|metadata| metadata.file_type().is_file()) {
+        return Err("the recorded executable is missing or is not the reviewed file".into());
     }
     std::fs::remove_file(path).map_err(|e| format!("couldn't remove {} ({e})", path.display()))?;
     linux::unintegrate(app, path, record);
@@ -2050,6 +2083,7 @@ pub(crate) mod linux {
         // A reviewed app folder (`archive_tree`) runs on the host with the host's libraries, so it
         // is never offered inside the sandbox. Release selection picks it for no other app.
         if !is_flatpak {
+            kinds.push(PackageKind::LinuxExecutable);
             kinds.push(PackageKind::TarXz);
             kinds.push(PackageKind::TarGzFolder);
         }
@@ -2310,6 +2344,17 @@ pub(crate) mod linux {
         previous: Option<&Record>,
         replace: bool,
     ) -> Result<(PathBuf, Vec<PathBuf>), String> {
+        install_receipted_binary(file, name, destination, previous, replace, PackageKind::AppImage)
+    }
+
+    pub fn install_receipted_binary(
+        file: &Path,
+        name: &str,
+        destination: Option<&Path>,
+        previous: Option<&Record>,
+        replace: bool,
+        kind: PackageKind,
+    ) -> Result<(PathBuf, Vec<PathBuf>), String> {
         let dir = match destination {
             Some(dir) => dir.to_path_buf(),
             None => {
@@ -2319,19 +2364,22 @@ pub(crate) mod linux {
             }
         };
         let dest = dir.join(name);
-        let ours = previous.is_some_and(|r| r.kind == PackageKind::AppImage && r.path == dest);
+        if kind == PackageKind::LinuxExecutable && previous.is_some_and(|r| r.kind == kind && r.path != dest) {
+            return Err("the recorded executable does not match the reviewed destination".into());
+        }
+        let ours = previous.is_some_and(|r| r.kind == kind && r.path == dest);
         if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.is_dir() || !(replace || ours && m.is_file())) {
             return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
         }
         let staging = super::staging_dir(&dir)?;
         let partial = staging.path().join(name);
-        std::fs::copy(file, &partial).map_err(|e| format!("couldn't copy the AppImage ({e})"))?;
+        std::fs::copy(file, &partial).map_err(|e| format!("couldn't copy the executable ({e})"))?;
         // The AppImage is the program the user just installed and must be executable; 0o755 is
         // not group/world-writable.
         std::fs::set_permissions(&partial, std::fs::Permissions::from_mode(0o755)).map_err(|e| e.to_string())?; // NOSONAR
-        std::fs::rename(&partial, &dest).map_err(|e| format!("couldn't put the AppImage in place ({e})"))?;
+        std::fs::rename(&partial, &dest).map_err(|e| format!("couldn't put the executable in place ({e})"))?;
         let mut removed = Vec::new();
-        if let Some(old) = previous.filter(|r| r.kind == PackageKind::AppImage && r.path != dest)
+        if let Some(old) = previous.filter(|r| r.kind == kind && r.path != dest)
             && std::fs::remove_file(&old.path).is_ok()
         {
             removed.push(old.path.clone());
@@ -4794,6 +4842,45 @@ mod tests {
         let link_rec = record("0.6.0", PackageKind::AppImage, link, vec![], false);
         assert!(linux::install_appimage(&download, "linked.AppImage", Some(&folder), Some(&link_rec), false).is_err());
         assert_eq!(std::fs::read(&unrelated).unwrap(), b"user copy");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_receipted_executable_updates_its_own_file_and_refuses_an_unowned_one() {
+        let root = tempfile::tempdir().unwrap();
+        let folder = root.path().join("apps");
+        std::fs::create_dir(&folder).unwrap();
+        let download = root.path().join("download");
+        std::fs::write(&download, b"old").unwrap();
+        let name = "koboldcpp-linux-x64-nocuda";
+        let unowned = folder.join("unowned");
+        std::fs::write(&unowned, b"user file").unwrap();
+        assert!(linux::install_receipted_binary(&download, "unowned", Some(&folder), None, false, PackageKind::LinuxExecutable).is_err());
+        assert_eq!(std::fs::read(&unowned).unwrap(), b"user file");
+        let wrong_record = record("1.0.0", PackageKind::LinuxExecutable, unowned.clone(), vec![], false);
+        assert!(linux::install_receipted_binary(&download, name, Some(&folder), Some(&wrong_record), false, PackageKind::LinuxExecutable).is_err());
+        assert_eq!(std::fs::read(&unowned).unwrap(), b"user file");
+        let (installed, _) = linux::install_receipted_binary(&download, name, Some(&folder), None, false, PackageKind::LinuxExecutable).unwrap();
+        let previous = record("1.0.0", PackageKind::LinuxExecutable, installed.clone(), vec![], false);
+        std::fs::write(&download, b"new").unwrap();
+        linux::install_receipted_binary(&download, name, Some(&folder), Some(&previous), false, PackageKind::LinuxExecutable).unwrap();
+        assert_eq!(std::fs::read(installed).unwrap(), b"new");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_receipted_executable_refuses_other_files_and_links() {
+        let root = tempfile::tempdir().unwrap();
+        let app = artcraft_launcher_core::curated::KOBOLDCPP;
+        let foreign = root.path().join("my-document");
+        std::fs::write(&foreign, b"user file").unwrap();
+        let wrong = record("1.125.1", PackageKind::LinuxExecutable, foreign.clone(), vec![], false);
+        assert!(remove_receipted_binary(&app, &foreign, Some(&wrong)).is_err());
+        let link = root.path().join("koboldcpp-linux-x64-nocuda");
+        std::os::unix::fs::symlink(&foreign, &link).unwrap();
+        let linked = record("1.125.1", PackageKind::LinuxExecutable, link.clone(), vec![], false);
+        assert!(remove_receipted_binary(&app, &link, Some(&linked)).is_err());
+        assert_eq!(std::fs::read(&foreign).unwrap(), b"user file");
     }
 
     #[cfg(target_os = "linux")]

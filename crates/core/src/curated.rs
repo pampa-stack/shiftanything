@@ -1874,6 +1874,27 @@ pub const PDF4QT: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const KOBOLDCPP: crate::CraftApp = crate::CraftApp {
+    id: "koboldcpp",
+    name: "KoboldCpp",
+    tagline: "Run local language models",
+    repo: "LostRuins/koboldcpp",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 100, 160],
+    ink_light: [20, 70, 120],
+    ink_dark: [160, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "KoboldCpp contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/LostRuins/koboldcpp"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const DOOP: crate::CraftApp = crate::CraftApp {
     id: "doop",
     name: "Doop",
@@ -4897,6 +4918,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     GANTTPROJECT,
     ESEARCH,
     DOOP,
+    KOBOLDCPP,
     MUMBLE,
     LOGSEQ,
     MATTERMOST,

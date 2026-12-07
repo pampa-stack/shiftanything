@@ -182,3 +182,5 @@ Linux verification screenshots in `docs/verification/controllo-totale-025/linux/
 The eSearch screenshots in `docs/verification/cicli-linux-a-7dic/esearch/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. The interface and marks belong to their authors; see the linked verification report for provenance.
 
 The Doop Linux screenshots in `docs/verification/cicli-linux-a-7dic/doop/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. Doop's interface and marks belong to its authors; see the linked verification report for provenance.
+
+The KoboldCpp Linux screenshots in `docs/verification/cicli-linux-a-7dic/koboldcpp/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. KoboldCpp's interface and marks belong to its authors; see the linked verification report for provenance.

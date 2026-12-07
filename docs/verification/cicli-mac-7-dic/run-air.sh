@@ -102,7 +102,7 @@ repo = dict(line.split('\t') for line in Path(repos).read_text().splitlines())[a
 releases = []
 for line in Path(tsv).read_text().splitlines():
     tag, name, size, digest, url = line.split('\t')
-    releases.append(dict(tag=tag, version=(tag.removeprefix('v') + ('.0' if tag.count('.') == 1 else '')), name=tag, published_at=None,
+    releases.append(dict(tag=tag, version=(tag.removeprefix('desktop-').removeprefix('v') + ('.0' if tag.count('.') == 1 else '')), name=tag, published_at=None,
                          html_url=f'https://github.com/{repo}/releases/tag/{tag}', notes='',
                          prerelease=False, assets=[dict(name=name, size=int(size), sha256=digest, url=url)]))
 Path(cache).write_text(json.dumps({'entries': {}, 'versions': {repo: [int(time.time()), releases[::-1]]}}) + '\n')
@@ -132,25 +132,7 @@ check_bundle() {
     # Never opened when it carries a permission macOS could ask about, even one used only later.
     permission_keys "$bundle" || { echo "FAIL permission keys: the app is not opened"; return 1; }
 }
-run_phase install 2>&1 | sed "s|$profile|<profile>|g"
-check_bundle install
-run_phase update 2>&1 | sed "s|$profile|<profile>|g"
-check_bundle update
-[[ -f "$root/.air-authorized" ]] || exit 77
-opened=$(date '+%Y-%m-%d %H:%M:%S')
-run_phase open 2>&1 | sed "s|$profile|<profile>|g"
-# Text only (no screen captures of the Mac): processes started from the managed bundle, and the
-# window text read through the accessibility tree by the native AX helper, with no screenshot.
-pids=""
-for _ in $(seq 1 60); do
-    pids=$(pgrep -f "^$profile/Applications/" || true)
-    [[ -n "$pids" ]] && break
-    sleep 1
-done
-[[ -n "$pids" ]] || { echo "FAIL no process"; exit 1; }
-sleep "${SHIFT89_SETTLE:-8}"
-printf 'PROCESSES %s\n' "$(pgrep -fl "^$profile/Applications/" | sed "s|$profile|<profile>|g" | cut -c1-200 | tr '\n' ';')"
-# A system permission window left open by the app is read as text and never answered.
+check_system_windows() {
 for agent in UserNotificationCenter SecurityAgent universalAccessAuthWarn; do
     agent_pid=$(pgrep -x "$agent" || true)
     [[ -z "$agent_pid" ]] && continue
@@ -165,6 +147,28 @@ for agent in UserNotificationCenter SecurityAgent universalAccessAuthWarn; do
         exit 1
     fi
 done
+}
+run_phase install 2>&1 | sed "s|$profile|<profile>|g"
+check_bundle install
+run_phase update 2>&1 | sed "s|$profile|<profile>|g"
+check_bundle update
+[[ -f "$root/.air-authorized" ]] || exit 77
+check_system_windows
+opened=$(date '+%Y-%m-%d %H:%M:%S')
+run_phase open 2>&1 | sed "s|$profile|<profile>|g"
+# Text only (no screen captures of the Mac): processes started from the managed bundle, and the
+# window text read through the accessibility tree by the native AX helper, with no screenshot.
+pids=""
+for _ in $(seq 1 60); do
+    pids=$(pgrep -f "^$profile/Applications/" || true)
+    [[ -n "$pids" ]] && break
+    sleep 1
+done
+[[ -n "$pids" ]] || { echo "FAIL no process"; exit 1; }
+sleep "${SHIFT89_SETTLE:-8}"
+printf 'PROCESSES %s\n' "$(pgrep -fl "^$profile/Applications/" | sed "s|$profile|<profile>|g" | cut -c1-200 | tr '\n' ';')"
+# A system permission window left open by the app is read as text and never answered.
+check_system_windows
 main=$(pgrep -o -f "^$profile/Applications/[^/]*\.app/Contents/MacOS/") || { echo "FAIL the app exited after opening"; exit 1; }
 # Air is dedicated to this task; activating only this profile's process is authorized.
 /usr/bin/osascript - "$main" <<'ACTIVATE'

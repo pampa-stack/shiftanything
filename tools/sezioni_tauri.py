@@ -21,6 +21,8 @@ import sys
 from html import escape
 from pathlib import Path
 
+from catalogo_vista import stable_provider_options
+
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
 CURATED = ROOT / "crates" / "core" / "curated.json"
@@ -59,6 +61,7 @@ TESTI = {
     "livello": {"it": "Livello", "en": "Level"},
     "livello_tutti": {"it": "Tutti", "en": "All"},
     "livello_base": {"it": "Principiante", "en": "Beginner"},
+    "livello_intermedio": {"it": "Intermedio", "en": "Intermediate"},
     "livello_avanz": {"it": "Esperto", "en": "Expert"},
     "programma": {"it": "Programma supportato", "en": "Supported app"},
     "programma_tutti": {"it": "Tutti i programmi", "en": "All programs"},
@@ -69,6 +72,7 @@ TESTI = {
     "tipo_skill": {"it": "Skill", "en": "Skills"},
     "spiegazioni": {"it": "Spiegazioni", "en": "Explanations"},
     "spiegazioni_principiante": {"it": "Principiante", "en": "Beginner"},
+    "spiegazioni_intermedio": {"it": "Intermedio", "en": "Intermediate"},
     "spiegazioni_esperto": {"it": "Esperto", "en": "Expert"},
     "cerca_ai": {"it": "Cerca repo, MCP o skill…", "en": "Search repos, MCP servers or skills…"},
     "titolo_ai": {"it": "Tutte le voci", "en": "All entries"},
@@ -88,6 +92,7 @@ TESTI = {
         "en": "The section opens. Install stays off until there is a signed release.",
     },
     "annuncio_principiante": {"it": "Spiegazioni per principianti", "en": "Beginner explanations"},
+    "annuncio_intermedio": {"it": "Spiegazioni intermedie", "en": "Intermediate explanations"},
     "annuncio_esperto": {"it": "Spiegazioni da esperti", "en": "Expert explanations"},
 }
 SOGLIE = (1000, 5000, 10000, 50000)
@@ -479,6 +484,7 @@ def selettore_spiegazioni(lingua):
         f'<div class="explain" data-only-section="ai" hidden><span id="explain-label" class="explain-label">{escape(t("spiegazioni", lingua))}</span>'
         f'<div class="seg" role="group" aria-labelledby="explain-label">'
         f'<button type="button" class="on" data-explain="beginner" aria-pressed="true">{escape(t("spiegazioni_principiante", lingua))}</button>'
+        f'<button type="button" data-explain="intermediate" aria-pressed="false">{escape(t("spiegazioni_intermedio", lingua))}</button>'
         f'<button type="button" data-explain="expert" aria-pressed="false">{escape(t("spiegazioni_esperto", lingua))}</button></div></div>',
     )
 
@@ -494,12 +500,13 @@ def segmento_tipo(lingua):
     )
 
 
-def filtri_nuovi(lingua, programmi):
+def filtri_nuovi(lingua, programmi, ai):
     stelle = "".join(
         f'<option value="{soglia}">{escape(t("stelle_oltre", lingua).format(n=numero(soglia, lingua)))}</option>' for soglia in SOGLIE
     )
     livelli = "".join(
-        f'<option value="{valore}">{escape(t("livello_" + valore, lingua))}</option>' for valore in ("base", "avanz")
+        f'<option value="{valore}">{escape(t("livello_" + valore, lingua))}</option>' for valore in ("base", "intermedio", "avanz")
+        if valore != "intermedio" or any(voce["level"] == valore for voce in ai["entries"])
     )
     opzioni_programmi = "".join(
         f'<option value="{escape(p["id"])}">{escape(p["name"])}</option>' for p in programmi["programs"]
@@ -574,7 +581,7 @@ def apply(pagina, lingua, app, ai, programmi):
         lambda m: f'<option value="{m[1]}" data-sections="{sezioni_di(escape_inverso(m[1]), autori_app, autori_ai)}"{m[2]}' if m[1] else m[0],
         blocco[0],
     )
-    pagina = pagina.replace(blocco[0], nuovo, 1)
+    pagina = pagina.replace(blocco[0], stable_provider_options(nuovo), 1)
 
     blocco = re.search(r'<select data-filter="category">.*?</select>', pagina, flags=re.S)
     assert blocco, "il filtro categoria non c'è"
@@ -607,7 +614,7 @@ def apply(pagina, lingua, app, ai, programmi):
         {"stars": t("ordina_stelle", lingua), "latest": t("ordina_recenti", lingua), "name": t("ordina_nome", lingua)}, ensure_ascii=False
     )
     ordina_ai = ordina[0].replace('<select data-filter="sort">', f'<select data-filter="sort" data-ai-sort="{escape(parole_ordine)}">', 1)
-    pagina = pagina.replace(ordina[0], filtri_nuovi(lingua, programmi) + ordina_ai, 1)
+    pagina = pagina.replace(ordina[0], filtri_nuovi(lingua, programmi, ai) + ordina_ai, 1)
     pagina = pagina.replace(
         "data-catalog-search placeholder=",
         f'data-catalog-search data-ai-text="{escape(t("cerca_ai", lingua))}" placeholder=', 1,
@@ -637,7 +644,7 @@ def apply(pagina, lingua, app, ai, programmi):
     # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
     annunci = " ".join(
         f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
-        for chiave in ("app", "ai", "explain", "prompticraft", "principiante", "esperto")
+        for chiave in ("app", "ai", "explain", "prompticraft", "principiante", "intermedio", "esperto")
     )
     pagina = pagina.replace(
         '<div class="body">',
@@ -731,6 +738,14 @@ MODIFICHE_JS = (
         "  for (const tab of [...sectionTabs, ...soonTabs]) tab.addEventListener('keydown', event => moveInSections(event, tab));\n"
         "  for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });\n"
         "  for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));\n"
+        "  for (const button of explainButtons) button.addEventListener('keydown', event => {\n"
+        "    const at = explainButtons.indexOf(button);\n"
+        "    const next = {ArrowRight: explainButtons[(at + 1) % explainButtons.length], ArrowLeft: explainButtons[(at + explainButtons.length - 1) % explainButtons.length], Home: explainButtons[0], End: explainButtons.at(-1)}[event.key];\n"
+        "    if (!next) return;\n"
+        "    event.preventDefault();\n"
+        "    next.focus();\n"
+        "    setExplain(next.dataset.explain);\n"
+        "  });\n"
         "  // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.\n"
         "  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed'); if (tab.classList.contains('on')) tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});\n"
         "  filterOptions();\n"
@@ -835,7 +850,7 @@ SEZIONE_JS = f"""  {MARCA_JS}
       button.setAttribute('aria-pressed', active);
     }}
     for (const box of document.querySelectorAll('[data-ai-explain]')) box.firstElementChild.textContent = box.dataset[explain];
-    announce(announcer?.dataset[explain === 'expert' ? 'textEsperto' : 'textPrincipiante']);
+    announce(announcer?.dataset[{{beginner: 'textPrincipiante', intermediate: 'textIntermedio', expert: 'textEsperto'}}[explain]]);
   }}
   function moveInSections(event, tab) {{
     // Arrows, Home and End move the focus along the section bar (the soon items too: they are focusable and say why they are off).

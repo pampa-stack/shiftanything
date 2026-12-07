@@ -1,0 +1,6 @@
+PASS OFFICIAL v0.6.0 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.0/texturecraft-0.6.0-macos-universal.dmg 64983981 0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f
+PASS OFFICIAL v0.6.1 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.1/texturecraft-0.6.1-macos-universal.dmg 65066767 581b51964b812b517f82fadc1876cbfa2aeb9a399137366fa7401b92bd6bdd2d
+NATIVE ORIGIN texturecraft GitHub
+PASS OFFICIAL v0.6.0 Dmg https://github.com/storytold/texturecraft/releases/download/v0.6.0/texturecraft-0.6.0-macos-universal.dmg 64983981 0d44b797ad30064c41afd6e832d62f9e975ba8a76de0034aedca26fa18e3560f
+BUNDLE <worktree>/.proof025/ui-main/home/Applications/TextureCraft.app
+PASS NATIVE texturecraft install: TextureCraft installed: 0.6.0; package_bytes=64983981; elapsed=20.239s

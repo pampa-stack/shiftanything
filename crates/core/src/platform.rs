@@ -1029,6 +1029,13 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
     }
+    // Signed DMG pairs exercised in the isolated Air profile with a GUI Keychain broker (#280).
+    if stems.contains(&crate::curated::DOOP.id) {
+        return platform == mac_arm64;
+    }
+    if platform == mac_arm64 && stems.contains(&crate::curated::KOHARU.id) {
+        return true;
+    }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
     // the route they had before, Flathub on Linux and none on macOS.
     if [
@@ -1316,7 +1323,7 @@ mod tests {
     }
 
     #[test]
-    fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
+    fn apps_added_for_their_windows_msi_keep_their_reviewed_platforms() {
         for id in [
             "ksnip",
             "frescobaldi",
@@ -1350,7 +1357,9 @@ mod tests {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
-                    assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
+                    let windows = os == Os::Windows && arch == Arch::X64;
+                    let mac = id == "koharu" && os == Os::MacOs && arch == Arch::Arm64;
+                    assert_eq!(recipe_platform_verified(&[id], platform), windows || mac, "{id} on {platform:?}");
                 }
             }
         }

@@ -1,0 +1,4 @@
+PASS no process from the proof root remains
+PASS both cycle profiles absent after the traps
+PASS no proof disk image mounted
+PASS removed exact preplanned Air proof root, including prototype profiles

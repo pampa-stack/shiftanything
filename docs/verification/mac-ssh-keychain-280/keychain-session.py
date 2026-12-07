@@ -45,7 +45,7 @@ def configure(home, env):
         diagnostic = (result.stdout + result.stderr).replace(password, "<redacted>")
         result.stdout = result.stderr = ""
         if result.returncode or "SecKeychain" in diagnostic or "unknown command" in diagnostic or "Usage:" in diagnostic:
-            raise RuntimeError(f"private Keychain step {index + 1} failed: " + diagnostic)
+            raise RuntimeError(f"private Keychain step {index + 1} failed (interactive output <redacted>)")
     commands.clear()
     if not chain.is_file():
         raise RuntimeError("private Keychain file was not created")
@@ -86,9 +86,10 @@ def gui_unlock(home, env, password):
             connection.settimeout(15)
             connection.sendall(password.encode("ascii"))
             password = None
-            response = connection.recv(256)
+            with connection.makefile("rb") as response_stream:
+                response = response_stream.readline(256)
             if response != b"PASS GUI private Keychain unlocked\n":
-                raise RuntimeError("GUI private-Keychain broker did not confirm unlock: " + response.decode("ascii", errors="replace").strip())
+                raise RuntimeError("GUI private-Keychain broker did not confirm unlock")
             print(response.decode().strip(), flush=True)
             yield
 

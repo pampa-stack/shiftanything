@@ -1,0 +1,132 @@
+$ cargo test -p artcraft-launcher-core --no-fail-fast
+test feed::tests::reads_what_storyteller_web_serves ... ignored, needs a sample written by storyteller-web
+test release::tests::doop_cli_tags_cannot_replace_the_desktop_release ... ok
+test result: ok. 417 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Exit0 (comando eseguito)
+
+$ cargo clippy -p artcraft-launcher-core --all-targets -- -D warnings
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.1
+    Checking serde_core v1.0.229
+    Checking base64ct v1.8.3
+    Checking zeroize v1.9.1
+    Checking const-oid v0.9.6
+    Checking pem-rfc7468 v0.7.0
+    Checking libc v0.2.190
+    Checking generic-array v0.14.7
+    Checking der v0.7.10
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking cfg-if v1.0.5
+    Checking digest v0.10.7
+    Checking cpufeatures v0.2.17
+    Checking subtle v2.6.1
+    Checking winnow v1.0.4
+    Checking spki v0.7.3
+    Checking signature v2.2.0
+    Checking curve25519-dalek v4.1.3
+    Checking pkcs8 v0.10.2
+    Checking toml_parser v1.1.5+spec-1.1.0
+    Checking ed25519 v2.2.3
+    Checking toml_datetime v1.1.2+spec-1.1.0
+    Checking serde_spanned v1.1.2
+    Checking sha2 v0.10.9
+   Compiling artcraft-launcher-core v0.24.0 (<worktree>/crates/core)
+    Checking zmij v1.0.23
+    Checking memchr v2.8.3
+    Checking itoa v1.0.18
+    Checking tinyvec v1.13.3
+    Checking jiff-core v0.1.1
+    Checking serde_json v1.0.154
+    Checking unicode-normalization v0.1.26
+    Checking ed25519-dalek v2.2.0
+    Checking toml v1.1.8+spec-1.1.0
+    Checking jiff v0.2.38
+    Checking serde v1.0.229
+    Checking semver v1.0.28
+    Checking sha1 v0.10.7
+    Checking base64 v0.22.1
+    Finished `dev` profile [optimized + debuginfo] target(s) in 6.34s
+
+Exit0 (comando eseguito)
+
+$ cargo fmt --all --check
+
+Exit0 (comando eseguito)
+
+$ Python catalogo remoto (37)
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 0.103s
+
+OK
+
+Exit0 (comando eseguito)
+
+$ Python funzioni catalogo (10)
+.....migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+....non coincidono col catalogo: trova-app.json - esegui: python3 tools/funzioni_catalogo.py genera
+.
+----------------------------------------------------------------------
+Ran 10 tests in 0.068s
+
+OK
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+evidenze portate nelle schede: 2
+  paint/beta
+  paint/delta
+evidenze portate nelle schede: 0
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+i tre file coincidono col catalogo
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+scritti shifter.json, kit-di-lavoro.json, trova-app.json
+i tre file coincidono col catalogo
+
+Exit0 (comando eseguito)
+
+$ Python release-notes (1)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.230s
+
+OK
+
+Exit0 (comando eseguito)
+
+$ Python keychain session (6)
+PASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+
+Exit0 (comando eseguito)
+
+$ catalogo_remoto check --release
+
+Exit0 (comando eseguito)
+
+$ funzioni_catalogo verifica
+i tre file coincidono col catalogo
+
+Exit0 (comando eseguito)
+
+$ bash -n run-air.sh run-air-inner.sh launch-probe.sh
+Exit0 (comando eseguito)

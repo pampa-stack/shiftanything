@@ -10,13 +10,13 @@ non dimostra che lo sia anche nella sessione grafica.
 | Crea portachiavi di prova | PASS: percorso nel profilo marcato, rifiuta riuso e symlink |
 | Password | Casuale 256bit, soltanto memoria, stdin di security-i e socket Unix600; mai argv/env/file/log |
 | Preferenze isolate | PASS: Library/Preferences presente, default/lista user esattamente il portachiavi privato |
-| Portachiavi personale | Default e lista reali letti prima/dopo e invariati; nessuna scrittura o lettura di elementi personali |
+| Portachiavi personale | Default e lista reali letti prima/dopo e invariati; i nostri helper non leggono elementi, non scrivono né sbloccano portachiavi personali |
 | Verifica CLI indipendente | PASS: Security.framework vede default privato sbloccato e lista effettiva privata+System.keychain di sistema |
 | Avvio grafico senza broker | FAIL atteso: l'app propria via LaunchServices vede il portachiavi privato bloccato; nessun dialogo, interazione Security.framework disabilitata |
 | Broker nella sessione grafica | PASS: app nostra senza chiavi permesso, sblocca solo il percorso privato; password ricevuta in memoria e buffer azzerato |
 | Seconda app via LaunchServices | PASS: processo separato conferma default privato, lista privata+System, sblocco |
 | Chiusura broker | PASS: EOF sul socket termina il processo; nessun broker rimasto |
-| Koharu / Doop | Da verificare, non contate; il successo dell'helper non chiude #280 |
+| Koharu / Doop | PASS: due cicli completi con broker, ricevute sotto; nessun dialogo di sistema |
 
 `keychain-session.py <profilo-assoluto> -- <comando> [argomenti]` richiede il
 marker `.shift280-profile`. Prima del comando esegue entrambe le verifiche
@@ -30,5 +30,51 @@ I sorgenti sono nostri: AX e ciclo derivano dai nostri strumenti
 Le API SecKeychain sono deprecate da Apple: il compilatore lo segnala e non
 nascondiamo le segnalazioni. Non è un cambiamento del prodotto distribuito.
 
-Verifica iniziale: 4 test Python PASS; ampliamento delle guardie in corso.
+Verifica iniziale: 6 test Python PASS, comprese password oscurata negli errori e
+blocco dell’avvio se il processo Security.framework indipendente fallisce.
 Cicli app, generatori e conteggi saranno dichiarati solo dopo l'esecuzione.
+
+## Due cicli reali con il metodo corretto
+
+| Funzione | Koharu | Doop desktop |
+| --- | --- | --- |
+| Versioni ufficiali | 0.116.3 / 0.117.0 dalla cache sintetica | desktop-v0.15.1 / desktop-v0.15.2 dalla cache sintetica |
+| Installa precedente | PASS: DMG208934305 byte | PASS: DMG272215933 byte |
+| Controllo normale | PASS: offre0.117.0, senza selezione manuale | PASS: offre desktop-v0.15.2, senza selezione manuale |
+| Aggiorna | PASS: DMG208938776 byte, manifest0.117.0 | PASS: DMG272268008 byte, manifest0.15.2 |
+| Digest | La ricevuta riporta il digest atteso, non il digest ricalcolato del file scaricato | La ricevuta riporta il digest atteso, non il digest ricalcolato del file scaricato |
+| Firma / Gatekeeper | PASS entrambe: N5PLXFL6MK, notarizzata, arm64 | PASS entrambe: N29YR8ZK97, notarizzata, universal con arm64 |
+| Info.plist ed entitlements | PASS: nessuna chiave bloccante in tutti i bundle, prima di Apri | PASS: nessuna chiave bloccante in tutti i bundle, prima di Apri |
+| Apri | PASS: processo12255 e AXWindow Koharu | PASS: processo17799 e AXWindow doop, dopo un'attesa AX |
+| Richieste di sistema | Nessuna finestra; 4 preflight TCC, prompted=none | Nessuna finestra; 6 preflight TCC, prompted=none |
+| Chiudi | PASS: processi del bundle fermati prima di Rimuovi | PASS: processi del bundle fermati prima di Rimuovi |
+| Rimuovi | PASS: manifest vuoto, Cestino privato, sentinella invariata | PASS: manifest vuoto, Cestino privato, sentinella invariata |
+| Default e lista personali | PASS: invariati all'uscita | PASS: invariati all'uscita |
+| Pulizia profilo | PASS: profilo tolto dal trap | PASS: profilo tolto dal trap |
+
+[Ricevuta Koharu](koharu-air-cycle.txt), [ricevuta Doop](doop-air-cycle.txt),
+[pacchetti Koharu](koharu.tsv), [pacchetti Doop](doop.tsv), [repos](repos.tsv).
+I byte sono quelli trasferiti dal motore; PASS OFFICIAL verifica i metadati
+attesi. Il motore termina installazione e aggiornamento, ma il log non stampa
+il digest ricalcolato: questa ricevuta specifica manca. Nessuna API GitHub
+interrogata per elencare le versioni: cache di due release ufficiali già lette.
+
+L'AX contiene titolo e cornice della finestra: non prova la resa visiva né le
+funzioni interne delle due app. Il profilo HOME non è una sandbox del sistema:
+il confronto esterno vede soltanto nuovi nomi al primo livello, non modifiche
+in cartelle già esistenti o stato di LaunchServices/TCC. Non abbiamo tracciato
+tutte le chiamate Keychain delle app; i processi indipendenti provano default,
+lista e stato del portachiavi nella stessa sessione grafica. Doop è AGPL3:
+nessun suo sorgente letto, soltanto metadati e comportamento osservato.
+
+La base main8d087c7e ha173 Mac; queste due qualifiche portano il ramo a175.
+SoloMD è nella PR278 separata: dopo entrambi i merge il totale previsto è176.
+DashBeam resta esclusa (#276). Riferimenti: #277, #279, #280.
+
+Verifiche: [ricevute comandi](verifiche.txt), core417+2 PASS/1 ignorato feed
+preesistente, Python48+6 PASS, fmt/clippy/generatori/Bash PASS. Nessuna pagina
+toccata, nessun export frontend necessario. Workspace completo e wasm non
+eseguiti sul Mac per la disposizione MAIN sui carichi: nessun esito attribuito.
+[Pulizia Air](cleanup-air.txt): nessun processo, profili ciclo assenti, nessun
+DMG montato; rimosso l’intero scratch Air da percorso scritto prima. Lo scratch
+Pro con il target è conservato per i successivi265/266; cargo clean a fine lavoro.

@@ -84,4 +84,4 @@ outside > "$out/outside-before.txt"
 printf 'synthetic user data\n' > "$profile/synthetic-user-data.txt"
 mkdir -p "$profile/"{tmp,Applications,.Trash,Library/Caches/ShiftAnything,Library/Keychains}
 touch "$profile/.shift280-profile"
-python3 "$root/keychain-session.py" "$profile" -- /bin/bash "$root/run-air-inner.sh" "$id" "$profile" "$out"
+python3 "$root/keychain-session.py" "$profile" --timeout "${SHIFT_CYCLE_SECONDS:-300}" -- /bin/bash "$root/run-air-inner.sh" "$id" "$profile" "$out"

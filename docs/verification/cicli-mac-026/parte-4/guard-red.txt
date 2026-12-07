@@ -5,7 +5,7 @@ PASS personal default/search preferences unchanged at exit
 ERROR: test_outside_domain_changes_include_existing_and_byhost_without_reading_contents (test_keychain_session.KeychainSessionTests.test_outside_domain_changes_include_existing_and_byhost_without_reading_contents)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/lorenzotalamucci/lavori/shift-025/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 23, in test_outside_domain_changes_include_existing_and_byhost_without_reading_contents
+  File "<clone-air>/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 23, in test_outside_domain_changes_include_existing_and_byhost_without_reading_contents
     guard = module.PreferenceGuard(root)
             ^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Did you mean: 'preference_paths'?
@@ -14,7 +14,7 @@ AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Di
 ERROR: test_outside_write_stops_the_running_proof_and_preserves_the_residue (test_keychain_session.KeychainSessionTests.test_outside_write_stops_the_running_proof_and_preserves_the_residue)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/lorenzotalamucci/lavori/shift-025/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 44, in test_outside_write_stops_the_running_proof_and_preserves_the_residue
+  File "<clone-air>/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 44, in test_outside_write_stops_the_running_proof_and_preserves_the_residue
     guard = module.PreferenceGuard(prefs)
             ^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Did you mean: 'preference_paths'?
@@ -23,7 +23,7 @@ AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Di
 ERROR: test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure (test_keychain_session.KeychainSessionTests.test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/lorenzotalamucci/lavori/shift-025/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 60, in test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure
+  File "<clone-air>/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 60, in test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure
     outcome = module.PreferenceGuard(prefs).run([sys.executable, '-c', code, str(private)], dict(os.environ), 5, home)
               ^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Did you mean: 'preference_paths'?
@@ -32,7 +32,7 @@ AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Di
 ERROR: test_unreadable_or_symlinked_preferences_stop_before_starting_a_child (test_keychain_session.KeychainSessionTests.test_unreadable_or_symlinked_preferences_stop_before_starting_a_child)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/lorenzotalamucci/lavori/shift-025/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 70, in test_unreadable_or_symlinked_preferences_stop_before_starting_a_child
+  File "<clone-air>/docs/verification/mac-ssh-keychain-280/test_keychain_session.py", line 70, in test_unreadable_or_symlinked_preferences_stop_before_starting_a_child
     module.PreferenceGuard(root)
     ^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'keychain_session' has no attribute 'PreferenceGuard'. Did you mean: 'preference_paths'?

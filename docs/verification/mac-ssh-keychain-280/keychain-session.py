@@ -206,11 +206,24 @@ def gui_unlock(home, env, password):
             yield
 
 
+def command_options(argv):
+    timeout = 300
+    if argv[1:2] == ["--timeout"]:
+        try:
+            timeout = int(argv[2])
+        except (ValueError, IndexError):
+            raise ValueError("command timeout must be an integer from 1 to 1800 seconds") from None
+        argv = [argv[0], *argv[3:]]
+    if not 1 <= timeout <= 1800:
+        raise ValueError("command timeout must be from 1 to 1800 seconds")
+    if len(argv) < 3 or argv[1] != "--":
+        raise ValueError("usage: keychain-session.py <profile> [--timeout seconds] -- <command> [args]")
+    return Path(argv[0]), argv[2:], timeout
+
+
 def main(argv):
     os.umask(0o077)
-    if len(argv) < 3 or argv[1] != "--":
-        raise ValueError("usage: keychain-session.py <profile> -- <command> [args]")
-    home = Path(argv[0])
+    home, command, timeout = command_options(argv)
     env = private_environment(home)
     (home / "tmp").mkdir(exist_ok=True)
     real_env = dict(os.environ)
@@ -234,7 +247,7 @@ def main(argv):
             password = None
             guard.run(["/bin/bash", str(home.parent / "launch-probe.sh")],
                       env, 30, home).check_returncode()
-            outcome = guard.run(argv[2:], env, 300, home)
+            outcome = guard.run(command, env, timeout, home)
             return outcome.returncode
     finally:
         try:

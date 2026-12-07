@@ -1,0 +1,59 @@
+### ct025-mailcraft-a
+### detect
+BEFORE none
+EXIT=0
+### install v0.14.0
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\mailcraft-v0.14.0.json
+OFFICIAL https://github.com/UCSLabs/mailcraft/releases/download/v0.14.0/mailcraft-0.14.0-windows-x64.msi bytes=29052928 sha256=a1724dc15b0f009e265c71c4b0a15b350f40064d0ac6b908142a957d0a730f47
+PINNED v0.14.0 from GitHub
+AFTER version=0.14.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={E8B4127C-5951-4176-A4DE-6FCAC7789109}
+VERIFIED mailcraft-0.14.0-windows-x64.msi v0.14.0 bytes=29052928 sha256=a1724dc15b0f009e265c71c4b0a15b350f40064d0ac6b908142a957d0a730f47
+PASS install 3.9s: MailCraft installed: 0.14.0
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-mailcraft.txt
+### launch
+BEFORE version=0.14.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={E8B4127C-5951-4176-A4DE-6FCAC7789109}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle             FileVersion Path                                    
+----        -- ---------------             ----------- ----                                    
+mailcraft 9140 Inbox - Mailbox - MailCraft 0.14.0      C:\Program Files\MailCraft\mailcraft.exe
+
+
+
+### window
+WINDOW 33 26 1315 858 Inbox - Mailbox - MailCraft
+
+### ct025-mailcraft-b
+
+ERROR: STEP_FAILED update v0.15.0 EXIT=1
+BEFORE version=0.14.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={E8B4127C-5951-4176-A4DE-6FCAC7789109}
+RELEASE_JSON C:\sq\ct025\releases\mailcraft-v0.15.0.json
+OFFICIAL https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64.msi bytes=29908992 sha256=3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c
+Error: "update failed after 0.1s: MailCraft 0.16.0 has no download for Windows x64"
+At line:32 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED upd...or Windows x64":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED update v0.15.0 EXIT=1
+    BEFORE version=0.14.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={E8B4127C-5951-4176-A4D    E-6FCAC7789109}
+RELEASE_JSON C:\sq\ct025\releases\mailcraft-v0.15.0.json
+    OFFICIAL https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64.msi bytes=299    08992 sha256=3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c
+Error: "update failed after 0.1s: MailCraft 0.16.0 has no download for Windows x64"
+
+### ct025-mailcraft-clean-a
+### close
+
+CLOSED 0
+### uninstall
+BEFORE version=0.14.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={E8B4127C-5951-4176-A4DE-6FCAC7789109}
+AFTER none
+PASS uninstall 1.2s: MailCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-mailcraft.txt
+EXE_PRESENT C:\Program Files\MailCraft\mailcraft.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-mailcraft.txt

@@ -1,0 +1,12 @@
+{
+  "tag_name": "v0.5.9",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "NormCap-0.5.9-x86_64-Windows.msi",
+      "size": 127182113,
+      "digest": "sha256:7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e",
+      "browser_download_url": "https://github.com/dynobo/normcap/releases/download/v0.5.9/NormCap-0.5.9-x86_64-Windows.msi"
+    }
+  ]
+}

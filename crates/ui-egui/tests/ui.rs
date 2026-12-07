@@ -47,6 +47,35 @@ fn discover_management(h: &mut Harness<'_, Option<LauncherUi>>, id: &str) {
     h.run_steps(3);
 }
 
+/// Choose a navigable real card that can exercise the generic Windows package rules.
+fn generic_windows_catalog_app() -> &'static artcraft_launcher_core::CraftApp {
+    use artcraft_launcher_core::{PackageKind, curated, platform};
+    let machine = Platform { os: Os::Windows, arch: Arch::X64 };
+    curated::apps()
+        .iter()
+        .filter_map(|card| {
+            let app = artcraft_launcher_core::CraftApp::by_id(&card.id)?;
+            if card.remote
+                || card.name != app.name
+                || card.repo.trim_end_matches('/') != format!("https://github.com/{}", app.repo)
+                || card.explicitly_unsupported_on(Os::Windows)
+            {
+                return None;
+            }
+            // Remove this app's reviewed Windows policy only for this test thread.
+            let _generic = artcraft_launcher_core::test_windows::generic_app(app.id);
+            let x86 = release_with(app.id, "0.6.0", &[("windows-x86.msi", 1)]);
+            let x64 = release_with(app.id, "0.5.0", &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)]);
+            let stems: Vec<_> = app.stems().collect();
+            (platform::pick_asset(&x86, &stems, machine, &[PackageKind::Msi]).is_some()
+                && platform::pick_asset(&x64, &stems, machine, &[PackageKind::Msi]).is_some()
+                && platform::pick_asset(&x64, &stems, machine, &[PackageKind::PortableZip]).is_some())
+            .then_some(app)
+        })
+        .next()
+        .expect("no navigable catalog card can exercise the generic Windows MSI and ZIP fixtures")
+}
+
 const NOW: i64 = 1_791_500_000;
 
 /// How the fake backend answers a request for an app's details pictures, whenever it is polled.
@@ -903,6 +932,8 @@ fn photocraft_not_installed() -> Event {
 fn a_version_row_sizes_the_package_this_install_would_use() {
     use artcraft_launcher_core::PackageKind::{Msi, PortableZip};
     let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+    let app = generic_windows_catalog_app();
+    let _generic = artcraft_launcher_core::test_windows::generic_app(app.id);
     let cases = [
         (Some(InstallSource::Launcher), vec![Msi], "90 MB", "the launcher's portable copy updates from the ZIP"),
         (Some(InstallSource::Msi), vec![PortableZip], "120 MB", "an MSI install updates from the MSI"),
@@ -910,11 +941,15 @@ fn a_version_row_sizes_the_package_this_install_would_use() {
         (None, vec![], "120 MB", "a fresh install takes the MSI by default"),
     ];
     for (source, preferred, size, why) in cases {
-        let more = vec![
-            source.map_or_else(|| Event::Detected { app: "mailcraft".into(), installed: None }, |source| version_app_installed("mailcraft", source)),
-        ];
+        let more =
+            vec![source.map_or_else(|| Event::Detected { app: app.id.into(), installed: None }, |source| version_app_installed(app.id, source))];
         let machine = Machine { platform: windows, preferred, more, ..Machine::default() };
-        let (h, _, _) = version_menu_for("mailcraft", machine, windows_mailcraft("0.5.0"), vec![windows_mailcraft("0.5.0")]);
+        let (h, _, _) = version_menu_for(
+            app.id,
+            machine,
+            release_with(app.id, "0.5.0", &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)]),
+            vec![release_with(app.id, "0.5.0", &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])],
+        );
         let facts = row_facts(&h, "v0.5.0 (latest release)").unwrap_or_default();
         assert!(facts.ends_with(&format!(" · {size}")), "{why}: {facts:?}");
         assert_eq!(painted_facts(&h, "v0.5.0 (latest release)").map(|(text, _)| text), Some(facts), "{why}");
@@ -1049,12 +1084,6 @@ fn the_version_dialog_wont_install_a_version_the_install_would_refuse() {
     h.get_all_by_label("Install version v0.4.0").find(|n| (n.rect().center().y - row).abs() < 4.0).unwrap().click();
     h.run_steps(4);
     assert!(!sent.borrow().iter().any(|c| matches!(c, Command::Install { .. })), "{:?}", sent.borrow());
-}
-
-/// The same synthetic Windows packages for MailCraft, the suite app in the discovery catalog
-/// without reviewed Windows MSIs: a fresh install is reached through discovery.
-fn windows_mailcraft(v: &str) -> Release {
-    release_with("mailcraft", v, &[("windows-x64.msi", 120), ("windows-x64-portable.zip", 90)])
 }
 
 /// On Windows an app with reviewed x64 MSIs (VectorCraft, GridCraft) installs only those: its
@@ -1539,6 +1568,7 @@ fn windows_package_harness(
     preferred: Vec<artcraft_launcher_core::PackageKind>,
 ) -> (Harness<'static, Option<LauncherUi>>, BrowsedFrom) {
     artcraft_launcher_ui_egui::i18n::set_test_lang(artcraft_launcher_ui_egui::i18n::Lang::EN);
+    let example = apps.iter().any(|(id, _)| *id == artcraft_launcher_core::catalog::EXAMPLE_APP_ID);
     let mut events = Vec::new();
     for (id, assets) in apps {
         let mut latest = release(id, "0.6.0", NOW);
@@ -1562,7 +1592,11 @@ fn windows_package_harness(
         move |ui, state: &mut Option<LauncherUi>| {
             if let Some(backend) = backend.take() {
                 let settings = Settings { notify: false, preferred_kinds: preferred.clone(), ..Default::default() };
-                *state = Some(manager(ui.ctx(), backend, settings));
+                let mut launcher = manager(ui.ctx(), backend, settings);
+                if example {
+                    launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, usize::MAX);
+                }
+                *state = Some(launcher);
             }
             if let Some(launcher) = state {
                 launcher.logic(ui.ctx(), &mut host);
@@ -1579,10 +1613,12 @@ fn windows_package_harness(
 /// Program Files and not the launcher's `apps` folder.
 #[test]
 fn the_install_folder_default_follows_the_package_the_backend_falls_back_to() {
-    let (mut h, initial) =
-        windows_package_harness(&[("mailcraft", &["mailcraft-0.6.0-windows-x86.msi"])], vec![artcraft_launcher_core::PackageKind::PortableZip]);
+    let app = generic_windows_catalog_app();
+    let _generic = artcraft_launcher_core::test_windows::generic_app(app.id);
+    let msi = format!("{}-0.6.0-windows-x86.msi", app.id);
+    let (mut h, initial) = windows_package_harness(&[(app.id, &[&msi])], vec![artcraft_launcher_core::PackageKind::PortableZip]);
     h.run_steps(8);
-    discover_management(&mut h, "mailcraft");
+    discover_management(&mut h, app.id);
     h.get_by_label("Install").scroll_to_me();
     h.run_steps(3);
     h.get_by_label("Install").click();
@@ -1608,9 +1644,9 @@ fn settings_shows_a_default_folder_only_when_every_app_shares_it() {
         initial.take()
     };
     let x64 = ["materialcraft-0.6.0-windows-x64.msi", "materialcraft-0.6.0-windows-x86.msi"];
-    let shared = open_settings_browse(&[("materialcraft", &x64), ("mailcraft", &["mailcraft-0.6.0-windows-x64.msi"])]);
+    let shared = open_settings_browse(&[("materialcraft", &x64), ("examplecraft", &["examplecraft-0.6.0-windows-x64.msi"])]);
     assert_eq!(shared, Some(Some("Msi X64".into())));
-    let mixed = open_settings_browse(&[("materialcraft", &x64), ("mailcraft", &["mailcraft-0.6.0-windows-x86.msi"])]);
+    let mixed = open_settings_browse(&[("materialcraft", &x64), ("examplecraft", &["examplecraft-0.6.0-windows-x86.msi"])]);
     assert_eq!(mixed, Some(None));
 }
 

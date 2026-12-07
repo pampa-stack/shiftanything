@@ -55,3 +55,30 @@ pub mod classifica;
 mod funzioni;
 
 pub mod explain;
+
+/// Scoped overrides for integration tests; never present in ordinary product builds.
+#[cfg(feature = "test-support")]
+#[doc(hidden)]
+pub mod test_windows {
+    use std::cell::Cell;
+
+    thread_local! { static GENERIC_APP: Cell<Option<&'static str>> = const { Cell::new(None) }; }
+
+    /// Restore the previous test-only Windows policy when the scenario ends.
+    pub struct GenericAppGuard(Option<&'static str>, std::marker::PhantomData<std::rc::Rc<()>>);
+
+    impl Drop for GenericAppGuard {
+        fn drop(&mut self) {
+            GENERIC_APP.with(|current| current.set(self.0));
+        }
+    }
+
+    /// Treat only `id` as a generic Windows app on this test thread.
+    pub fn generic_app(id: &'static str) -> GenericAppGuard {
+        GenericAppGuard(GENERIC_APP.with(|current| current.replace(Some(id))), std::marker::PhantomData)
+    }
+
+    pub(crate) fn matches(id: &str) -> bool {
+        GENERIC_APP.with(|current| current.get() == Some(id))
+    }
+}

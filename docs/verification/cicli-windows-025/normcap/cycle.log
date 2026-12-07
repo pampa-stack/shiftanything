@@ -1,0 +1,78 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.5.9
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\normcap-v0.5.9.json
+OFFICIAL https://github.com/dynobo/normcap/releases/download/v0.5.9/NormCap-0.5.9-x86_64-Windows.msi bytes=127182113 sha256=7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e
+PINNED v0.5.9 from GitHub
+AFTER version=0.5.9 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={3763E489-7A10-4722-AF6A-8A1397FCA484}
+VERIFIED NormCap-0.5.9-x86_64-Windows.msi v0.5.9 bytes=127182113 sha256=7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e
+PASS install 12.5s: NormCap installed: 0.5.9
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-normcap.txt
+### launch
+BEFORE version=0.5.9 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={3763E489-7A10-4722-AF6A-8A1397FCA484}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle         FileVersion Path                                
+----      -- ---------------         ----------- ----                                
+NormCap 3968 Introduction to NormCap 0.5.9       C:\Program Files\NormCap\NormCap.exe
+
+
+
+### window
+WINDOW 117 11 1143 693 Introduction to NormCap
+### close
+
+Name      Id MainWindowTitle         FileVersion Path                                
+----      -- ---------------         ----------- ----                                
+NormCap 3968 Introduction to NormCap 0.5.9       C:\Program Files\NormCap\NormCap.exe
+
+
+
+CLOSED 1
+### update v0.6.0
+BEFORE version=0.5.9 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={3763E489-7A10-4722-AF6A-8A1397FCA484}
+RELEASE_JSON C:\sq\ct025\releases\normcap-v0.6.0.json
+OFFICIAL https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-x86_64-Windows.msi bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
+AFTER version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+VERIFIED NormCap-0.6.0-x86_64-Windows.msi v0.6.0 bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
+PASS update 21.6s: NormCap updated to 0.6.0
+EXIT=0
+### launch
+BEFORE version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle         FileVersion Path                                
+----      -- ---------------         ----------- ----                                
+NormCap 7544 Introduction to NormCap 0.6.0       C:\Program Files\NormCap\NormCap.exe
+
+
+
+### window
+WINDOW 117 11 1143 693 Introduction to NormCap
+### close
+
+Name      Id MainWindowTitle         FileVersion Path                                
+----      -- ---------------         ----------- ----                                
+NormCap 7544 Introduction to NormCap 0.6.0       C:\Program Files\NormCap\NormCap.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+AFTER none
+PASS uninstall 9.1s: NormCap was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-normcap.txt
+EXE_PRESENT C:\Program Files\NormCap\NormCap.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-normcap.txt
+FOLDER_PRESENT False
+PROCESSES_LEFT 0
+MARKER_CONTENT True

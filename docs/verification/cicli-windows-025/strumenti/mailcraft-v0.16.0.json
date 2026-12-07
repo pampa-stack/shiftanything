@@ -1,0 +1,12 @@
+{
+  "tag_name": "v0.16.0",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "mailcraft-0.16.0-windows-x64.msi",
+      "size": 32894976,
+      "digest": "sha256:ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927",
+      "browser_download_url": "https://github.com/UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-0.16.0-windows-x64.msi"
+    }
+  ]
+}

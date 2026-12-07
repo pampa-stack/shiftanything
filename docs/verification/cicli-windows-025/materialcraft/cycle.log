@@ -1,0 +1,85 @@
+### ct025-materialcraft-a
+### detect
+BEFORE none
+EXIT=0
+### install v0.4.1
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\materialcraft-v0.4.1.json
+OFFICIAL https://github.com/storytold/materialcraft/releases/download/v0.4.1/materialcraft-0.4.1-windows-x64.msi bytes=16596992 sha256=542a7334778e258c0c5428dfad2f97dc898212019bb8cdebf6bc4596c6705688
+PINNED v0.4.1 from GitHub
+AFTER version=0.4.1 source=Msi location=C:\Program Files\MaterialCraft\materialcraft.exe package={AEAB06E9-1544-4ABA-B6A8-53F11343DF61}
+VERIFIED materialcraft-0.4.1-windows-x64.msi v0.4.1 bytes=16596992 sha256=542a7334778e258c0c5428dfad2f97dc898212019bb8cdebf6bc4596c6705688
+PASS install 14.1s: MaterialCraft installed: 0.4.1
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-materialcraft.txt
+### launch
+BEFORE version=0.4.1 source=Msi location=C:\Program Files\MaterialCraft\materialcraft.exe package={AEAB06E9-1544-4ABA-B6A8-53F11343DF61}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name            Id MainWindowTitle FileVersion Path                                            
+----            -- --------------- ----------- ----                                            
+materialcraft 7932 MaterialCraft   0.4.1       C:\Program Files\MaterialCraft\materialcraft.exe
+
+
+
+### window
+WINDOW 59 52 1341 884 MaterialCraft
+
+### ct025-materialcraft-b
+### close
+
+Name            Id MainWindowTitle FileVersion Path                                            
+----            -- --------------- ----------- ----                                            
+materialcraft 7932 MaterialCraft   0.4.1       C:\Program Files\MaterialCraft\materialcraft.exe
+
+
+
+CLOSED 1
+### update v0.5.0
+BEFORE version=0.4.1 source=Msi location=C:\Program Files\MaterialCraft\materialcraft.exe package={AEAB06E9-1544-4ABA-B6A8-53F11343DF61}
+RELEASE_JSON C:\sq\ct025\releases\materialcraft-v0.5.0.json
+OFFICIAL https://github.com/storytold/materialcraft/releases/download/v0.5.0/materialcraft-0.5.0-windows-x64.msi bytes=77135872 sha256=7b4ff188cc343af94f34480408f6625b8a6b1de621ca495b776d1b26d92078b0
+AFTER version=0.5.0 source=Msi location=C:\Program Files\MaterialCraft\materialcraft.exe package={F9881872-10CB-4821-9A9B-AEAD89A1FE5B}
+VERIFIED materialcraft-0.5.0-windows-x64.msi v0.5.0 bytes=77135872 sha256=7b4ff188cc343af94f34480408f6625b8a6b1de621ca495b776d1b26d92078b0
+PASS update 4.1s: MaterialCraft updated to 0.5.0
+EXIT=0
+### launch
+BEFORE version=0.5.0 source=Msi location=C:\Program Files\MaterialCraft\materialcraft.exe package={F9881872-10CB-4821-9A9B-AEAD89A1FE5B}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name            Id MainWindowTitle FileVersion Path                                            
+----            -- --------------- ----------- ----                                            
+materialcraft 4944 MaterialCraft   0.5.0       C:\Program Files\MaterialCraft\materialcraft.exe
+
+
+
+### window
+WINDOW 0 0 1280 800 MaterialCraft
+
+### ct025-materialcraft-c
+### close
+
+Name            Id MainWindowTitle FileVersion Path                                            
+----            -- --------------- ----------- ----                                            
+materialcraft 4944 MaterialCraft   0.5.0       C:\Program Files\MaterialCraft\materialcraft.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=0.5.0 source=Msi location=C:\Program Files\MaterialCraft\materialcraft.exe package={F9881872-10CB-4821-9A9B-AEAD89A1FE5B}
+AFTER none
+PASS uninstall 1.5s: MaterialCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-materialcraft.txt
+EXE_PRESENT C:\Program Files\MaterialCraft\materialcraft.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-materialcraft.txt
+
+### ct025-materialcraft-final
+FOLDER_PRESENT False
+PROCESSES_LEFT 0
+MARKER_CONTENT True

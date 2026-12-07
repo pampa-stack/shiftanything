@@ -1,0 +1,50 @@
+CURL_EXIT=0
+FILE NormCap-0.5.9-x86_64-Windows.msi bytes=127182113 sha256=7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e
+PROP UpgradeCode={63EE06C1-0030-59D7-A5AE-31B45FC8261A}
+PROP Manufacturer=dynobo
+PROP ProductCode={3763E489-7A10-4722-AF6A-8A1397FCA484}
+PROP ProductName=NormCap
+PROP ProductVersion=0.5.9
+MSIEXEC_INSTALL_EXIT=0
+REG {3763E489-7A10-4722-AF6A-8A1397FCA484} | DisplayName=NormCap | Publisher=dynobo | DisplayVersion=0.5.9 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\NormCap
+EXE NormCap.exe FileVersion=0.5.9 Signed=NotSigned
+EXE python.exe FileVersion=3.10.11 Signed=Valid
+EXE pythonw.exe FileVersion=3.10.11 Signed=Valid
+EXE app\normcap\resources\openssl\openssl.exe FileVersion= Signed=NotSigned
+EXE app\normcap\resources\tesseract\tesseract.exe FileVersion= Signed=UnknownError
+EXE app_packages\PySide6\lrelease.exe FileVersion=6.7.1.0 Signed=Valid
+EXE app_packages\PySide6\lupdate.exe FileVersion=6.7.1.0 Signed=Valid
+EXE app_packages\PySide6\qmlcachegen.exe FileVersion=6.7.1.0 Signed=Valid
+EXE app_packages\PySide6\qmlformat.exe FileVersion=6.7.1.0 Signed=Valid
+EXE app_packages\PySide6\qmlimportscanner.exe FileVersion=6.7.1.0 Signed=Valid
+EXE app_packages\PySide6\qmllint.exe FileVersion=6.7.1.0 Signed=Valid
+EXE app_packages\PySide6\qmlls.exe FileVersion=6.7.1.0 Signed=Valid
+LNK NormCap.lnk -> C:\Program Files\NormCap\NormCap.exe
+MSIEXEC_REMOVE {3763E489-7A10-4722-AF6A-8A1397FCA484} EXIT=0
+LEFT 0 uninstall records
+CURL_EXIT=0
+FILE NormCap-0.6.0-x86_64-Windows.msi bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
+PROP UpgradeCode={63EE06C1-0030-59D7-A5AE-31B45FC8261A}
+PROP Manufacturer=dynobo
+PROP ProductCode={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+PROP ProductName=NormCap
+PROP ProductVersion=0.6.0
+MSIEXEC_INSTALL_EXIT=0
+REG {30FCDD4D-8A38-4F91-85D7-EE59833E0A55} | DisplayName=NormCap | Publisher=dynobo | DisplayVersion=0.6.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\NormCap
+EXE NormCap.exe FileVersion=0.6.0 Signed=NotSigned
+EXE app\normcap\resources\openssl\openssl.exe FileVersion= Signed=NotSigned
+EXE app\normcap\resources\tesseract\tesseract.exe FileVersion= Signed=UnknownError
+EXE app_packages\PySide6\lrelease.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\lupdate.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\qmlcachegen.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\qmlformat.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\qmlimportscanner.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\qmllint.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\qmlls.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\qmltyperegistrar.exe FileVersion=6.9.2.0 Signed=Valid
+EXE app_packages\PySide6\rcc.exe FileVersion=6.9.2.0 Signed=Valid
+LNK NormCap.lnk -> C:\Program Files\NormCap\NormCap.exe
+MSIEXEC_REMOVE {30FCDD4D-8A38-4F91-85D7-EE59833E0A55} EXIT=0
+LEFT 0 uninstall records

@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "c58533c2b7e89ad0a76c99ec7e670a0c574206d9e4717ee7ba03fffaed507259",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows 11, finestra introduttiva ritagliata ai suoi bordi"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "eabe0dab245271470e5b61470a407c6eeae095024a9f64d6bd2c27e5f866f434",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows 11, finestra introduttiva ritagliata ai suoi bordi"
+    }
+  ]
+}

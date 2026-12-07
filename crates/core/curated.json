@@ -41310,8 +41310,8 @@
     "level": "avanz",
     "category": "agenti",
     "description": {
-      "it": "Carica modelli GGUF e scrive o conversa in un’interfaccia Web locale inclusa nel pacchetto.",
-      "en": "Load GGUF models and write or chat in the bundled local web interface."
+      "it": "Carica modelli GGUF e conversa nell’interfaccia Web locale. Il pacchetto Linux installato non include CUDA; serve un modello GGUF separato.",
+      "en": "Load GGUF models and chat in the local web interface. The installed Linux package does not include CUDA; a separate GGUF model is needed."
     },
     "alternatives": [
       "NovelAI"

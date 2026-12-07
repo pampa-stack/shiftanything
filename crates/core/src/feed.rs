@@ -165,7 +165,12 @@ impl FeedRelease {
     /// The release with only the downloads that belong to `repo` (or sit under `mirror`). `None`
     /// when it doesn't hold up (no tag, a tag with odd characters, or not a version).
     fn to_release(&self, repo: &str, mirror: Option<&str>) -> Option<Release> {
-        let version = version::parse(&self.tag).filter(|_| release::valid_tag(&self.tag))?;
+        let version = if [crate::curated::GANTTPROJECT.repo, crate::curated::DOOP.repo].contains(&repo) {
+            release::release_tag_version(repo, &self.tag)
+        } else {
+            version::parse(&self.tag)
+        }
+        .filter(|_| release::valid_tag(&self.tag))?;
         let allowed = |name: &str, url: &str| {
             (release::download_url_under(url, &release::download_prefix(repo))
                 && url == format!("{}{}/{}", release::download_prefix(repo), self.tag, name))
@@ -581,6 +586,26 @@ mod tests {
             assert!(!r.assets.is_empty() && r.assets.iter().all(|a| a.sha256.is_some()), "{}", app.id);
             assert!(r.assets.iter().all(|a| a.url.starts_with(&format!("https://github.com/{}/releases/download/", app.repo))));
         }
+    }
+
+    #[test]
+    fn doop_feed_accepts_desktop_tags_only_for_doop() {
+        let entry = FeedRelease { tag: "desktop-v0.15.2".into(), ..FeedRelease::default() };
+        let release = entry.to_release("doop-design/doop", None).unwrap();
+        assert_eq!(release.version, version::parse("0.15.2"));
+        assert!(entry.to_release("other/doop", None).is_none());
+        let other_channel = FeedRelease { tag: "v0.17.0".into(), ..entry };
+        assert!(other_channel.to_release("doop-design/doop", None).is_none());
+    }
+
+    #[test]
+    fn ganttproject_feed_accepts_its_own_release_tags_only() {
+        let entry = FeedRelease { tag: "ganttproject-3.4.3400".into(), ..FeedRelease::default() };
+        let release = entry.to_release("bardsoftware/ganttproject", None).unwrap();
+        assert_eq!(release.version, version::parse("3.4.3400"));
+        assert!(entry.to_release("other/ganttproject", None).is_none());
+        let malformed = FeedRelease { tag: "ganttproject-3.4.3400/other".into(), ..entry };
+        assert!(malformed.to_release("bardsoftware/ganttproject", None).is_none());
     }
 
     #[test]

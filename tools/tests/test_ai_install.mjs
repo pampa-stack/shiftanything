@@ -398,9 +398,13 @@ for (const language of ['it', 'en']) {
       });
       // finestra stretta: la finestra di dialogo entra, niente scorre di lato
       await page.send('Emulation.setDeviceMetricsOverride', {width: 900, height: 1000, deviceScaleFactor: 1, mobile: false});
+      await waitFor(async () => {
+        assert.equal(await page.run('innerWidth'), 900, 'la finestra ha la larghezza richiesta');
+      });
       await page.run(click(cardButton(mcpEntry.id)));
       await waitFor(async () => {
         assert.equal((await page.run(dialogState)).open, true);
+        assert.equal(await page.run('innerWidth'), 900);
         const layout = await page.run(`(() => { const r = document.querySelector('.ai-install-dialog').getBoundingClientRect(); return {
           inside: r.left >= 0 && r.right <= innerWidth, scroll: document.documentElement.scrollWidth <= innerWidth}; })()`);
         assert.equal(layout.inside, true);

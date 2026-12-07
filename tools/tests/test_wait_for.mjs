@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {waitFor} from './wait_for.mjs';
+import {observeFor, waitFor} from './wait_for.mjs';
 
 test('waitFor rilegge lo stato asincrono invece di conservare il primo risultato', async () => {
   let state = 'MCP';
@@ -39,4 +39,27 @@ test('waitFor propaga gli errori che non sono condizioni ancora false', async ()
     throw failure;
   }), error => error === failure);
   assert.equal(reads, 1);
+});
+
+test('observeFor non conclude dopo la prima osservazione invariata', async () => {
+  let reads = 0;
+  await observeFor(async () => {
+    await new Promise(resolve => setImmediate(resolve));
+    reads++;
+  }, {duration: 1000, interval: 10});
+  assert.ok(reads > 1);
+});
+
+test('observeFor fallisce se lo stato cambia durante la finestra', async () => {
+  let reads = 0;
+  await assert.rejects(observeFor(async () => {
+    reads++;
+    assert.equal(reads === 1 ? 'App' : 'AI', 'App', 'la sezione spenta non cambia pagina');
+  }, {duration: 1000, interval: 10}), error => {
+    assert.equal(error.code, 'ERR_ASSERTION');
+    assert.equal(error.actual, 'AI');
+    assert.equal(error.expected, 'App');
+    return true;
+  });
+  assert.ok(reads > 1);
 });

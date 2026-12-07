@@ -11,7 +11,7 @@ import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
-import {waitFor} from './wait_for.mjs';
+import {observeFor, waitFor} from './wait_for.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -184,7 +184,7 @@ for (const language of ['it', 'en']) {
         assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
       });
       await page.run(click('[data-section-soon="creator"]'));
-      await waitFor(async () => {
+      await observeFor(async () => {
         assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App');
       });
       assert.equal(await page.run("(() => { const b = document.querySelector('[data-section-tab=explain]'); b.focus(); return document.activeElement === b; })()"), true);
@@ -290,7 +290,7 @@ for (const language of ['it', 'en']) {
         assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false);
       });
       await page.run(click('[data-ai-soon="starter"]'));
-      await waitFor(async () => {
+      await observeFor(async () => {
         assert.equal(await page.run("document.querySelector('.catalog-detail').hidden"), false, 'una scheda spenta non chiude il dettaglio');
         assert.equal(await page.run("document.querySelector('[data-ai-soon=starter]').hasAttribute('aria-pressed')"), false, 'una scheda spenta non diventa un tasto a due stati');
       });
@@ -409,9 +409,12 @@ for (const language of ['it', 'en']) {
       });
       // ricerca per nome; ordinamenti: più stelle, più recenti, nome
       const wanted = ai.entries[11];
+      const beforeSearch = await page.run(visible);
       await page.run(`(()=>{const s=document.querySelector('[data-catalog-search]');s.value=${JSON.stringify(wanted.name)};s.dispatchEvent(new Event('input',{bubbles:true}))})()`);
       await waitFor(async () => {
-        assert.ok((await page.run(visible)).includes(wanted.id), 'la ricerca per nome trova la voce');
+        const matches = await page.run(visible);
+        assert.ok(matches.length < beforeSearch.length, 'la ricerca ha filtrato l’elenco');
+        assert.ok(matches.includes(wanted.id), 'la ricerca per nome trova la voce');
       });
       await page.run(click('[data-reset-filters]'));
       assert.deepEqual(await page.run("[...document.querySelector('[data-filter=sort]').options].map(o => o.value)"), ['stars', 'latest', 'name']);
@@ -525,6 +528,10 @@ for (const language of ['it', 'en']) {
       for (const width of [900, 830, 819]) {
         await page.send('Emulation.setDeviceMetricsOverride', {width, height: 1000, deviceScaleFactor: 1, mobile: false});
         await waitFor(async () => {
+          assert.equal(await page.run('innerWidth'), width, 'la finestra ha la larghezza richiesta');
+        });
+        await waitFor(async () => {
+          assert.equal(await page.run('innerWidth'), width);
           const layout = await page.run(`(() => { const items = [...document.querySelectorAll('.sections .section-tab')]; return {
             inside: items.every(e => { const r = e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.height > 0; }),
             scroll: document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth,
@@ -566,7 +573,7 @@ test('un ai.json rotto non lascia una sezione vuota: il motivo si vede solo dove
         assert.match(await page.run("document.querySelector('[data-section-soon=\"ai\"]').textContent"), /Coming soon/);
         assert.equal(await page.run("document.querySelector('[data-section-soon=\"ai\"]').getAttribute('aria-describedby')"), 'section-soon-note');
         await page.run(click('[data-section-soon="ai"]'));
-        await waitFor(async () => {
+        await observeFor(async () => {
           assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
         });
         await sleep(2500);
@@ -575,7 +582,7 @@ test('un ai.json rotto non lascia una sezione vuota: il motivo si vede solo dove
         assert.equal(await page.run("document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-disabled')"), 'true');
         assert.match(await page.run("document.getElementById(document.querySelector('[data-section-tab=\"ai\"]').getAttribute('aria-describedby')).textContent"), /AI section unavailable: E_STELLE/);
         await page.run(click('[data-section-tab="ai"]'));
-        await waitFor(async () => {
+        await observeFor(async () => {
           assert.equal(await page.run("document.querySelector('.sections [aria-current=page]').textContent"), 'App', 'la voce spenta non cambia sezione');
         });
         // il motivo resta nella barra di stato dopo gli aggiornamenti di 1 secondo

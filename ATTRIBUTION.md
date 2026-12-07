@@ -193,5 +193,15 @@ Normalized with our `tools/ai_icone.py` (Pillow; SVG conversion, when necessary,
 uses the separately installed ImageMagick executable). Generated fallback PNGs,
 if needed, use our own letter forms in that script and are original work by
 ShiftAnything contributors, MIT OR Apache-2.0, without third-party fonts or art.
-The small HTML/JSON examples in `tools/tests/test_ai_icone.py` are original test
+The small HTML/JSON examples and generated raster in `tools/tests/test_ai_icone.py` are original test
 inputs authored in this change, under the same repository licence.
+
+`docs/verification/icone-repo-272/ai-icons-linux-1440.png` and
+`ai-icons-linux-900.png` are original screenshots of our AI catalog window,
+made on Linux VPS2 under Xvfb with headed Chrome 156 on 2026-12-07. They show
+only the application viewport (1440×1000 and 900×1000), without desktop or Mac
+pixels, and were read together with their complete accessibility trees before
+commit. Capture commands, machine, dates and SHA-256 are recorded in the same
+directory's `README.md` and `media-provenance.json`. Screenshots and accessibility
+records are MIT OR Apache-2.0, subject to the rights in the project identity
+images recorded in `assets/ai-icons/SOURCES.json` and the existing UI marks.

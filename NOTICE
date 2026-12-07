@@ -1386,3 +1386,6 @@ by this repository's software licence unless their individual record says so.
 Their owners, source URLs, pinned versions or retrieval dates and declared
 licences (including an explicit undeclared state) are recorded in
 assets/ai-icons/SOURCES.json and referenced in ATTRIBUTION.md.
+The Linux AI verification screenshots and accessibility records in
+docs/verification/icone-repo-272/ are original ShiftAnything contributor work,
+MIT OR Apache-2.0, subject to the rights in the identification images they show.

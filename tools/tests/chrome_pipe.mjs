@@ -59,6 +59,9 @@ export function chromePipe(browser) {
             responseHeaders: [{name: 'Content-Type', value: response.headers.get('Content-Type') || 'application/octet-stream'}],
             body: Buffer.from(await response.arrayBuffer()).toString('base64')});
         } catch {
+          // A closed target can still have an in-flight fixture response.
+          // Its session was removed by close(); do not send another command during shutdown.
+          if (!listeners.has(sessionId)) return;
           await session('Fetch.failRequest', {requestId, errorReason: 'BlockedByClient'});
         }
       });

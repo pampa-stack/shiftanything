@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path
 import sys
 import unittest
@@ -56,6 +57,18 @@ class IconeAI(unittest.TestCase):
         page = '<script type="application/json">' + json.dumps(metadata, separators=(',', ':')) + '</script>'
         self.assertEqual(ai_icone.page_metadata(page, 'https://github.com/ours/project')[1],
                          f'https://raw.githubusercontent.com/ours/project/{commit}/a%20logo.png')
+
+    def test_normalizzazione_non_deforma_il_logo(self):
+        from PIL import Image
+        # Original raster input generated here, no third-party fixture or font.
+        source = BytesIO()
+        Image.new('RGBA', (100, 40), '#3279cb').save(source, 'PNG')
+        with Image.open(BytesIO(ai_icone.normalize(source.getvalue()))) as result:
+            bounds = result.getchannel('A').getbbox()
+            self.assertGreater(bounds[2] - bounds[0], bounds[3] - bounds[1])
+            self.assertGreater(bounds[1], 0)
+            self.assertLess(bounds[3], result.height)
+            self.assertLessEqual(result.width, ai_icone.SIZE)
 
     def test_ripiego_rigenerabile_senza_font_o_servizi(self):
         first = ai_icone.initials('Example')

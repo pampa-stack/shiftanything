@@ -86,7 +86,7 @@ async function openPage(language, width = 1440, aiActive = false, intermediateFi
     send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
     close = async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); };
   }
-  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{},intermediateFixture:" + JSON.stringify(intermediateFixture) + "})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
+  const shim = "performance.setResourceTimingBufferSize(20000);window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{},intermediateFixture:" + JSON.stringify(intermediateFixture) + "})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setCacheDisabled', {cacheDisabled: true});
@@ -405,6 +405,8 @@ for (const language of ['it', 'en']) {
     for (const width of [1440, 900]) {
       const page = await openPage(language, width);
       try {
+        const premature = await page.run("performance.getEntriesByType('resource').filter(entry => entry.name.includes('/media/ai-icons/')).map(entry => entry.name)");
+        assert.deepEqual(premature, [], 'la sezione App non carica in anticipo le immagini AI nascoste');
         await page.run(click('[data-section-tab="ai"]'));
         await waitFor(async () => {
           same(await page.run(visible), ai.entries.map(entry => entry.id), 'catalogo AI visibile');

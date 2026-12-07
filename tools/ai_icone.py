@@ -13,6 +13,7 @@ from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -121,15 +122,16 @@ def request_once(url, pause):
         return None, type(error).__name__
 
 
-def normalize(data):
+def normalize(data, cache=None):
     from PIL import Image
     if b'<svg' in data[:4096]:
         # No external resources, scripts or entities in SVG conversion.
         text = data.decode('utf-8')
         if re.search(r'<!ENTITY|<!DOCTYPE|<script|(?:href|url)\s*[=(]\s*["\']?(?!#)', text, re.I):
             raise ValueError('SVG with external resources or declarations')
+        environment = dict(os.environ, TMPDIR=str((cache or ASSETS).resolve()))
         result = subprocess.run(['convert', '-background', 'none', 'svg:-', '-resize', '64x64', 'png:-'],
-                                input=data, capture_output=True, timeout=15, check=True)
+                                input=data, capture_output=True, timeout=15, check=True, env=environment)
         data = result.stdout
     with Image.open(BytesIO(data)) as original:
         if original.width * original.height > 16_000_000:
@@ -234,7 +236,7 @@ def acquire(cache, pause):
                 raw, error = request_once(url, pause)
                 if raw:
                     try:
-                        data = normalize(raw)
+                        data = normalize(raw, cache)
                     except (ValueError, OSError, subprocess.SubprocessError) as problem:
                         error = type(problem).__name__
                 record['attempts'].append({'url': url, 'purpose': kind, 'error': error})

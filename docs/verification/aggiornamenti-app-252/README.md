@@ -159,7 +159,7 @@ La scoperta esistente ha risolto 5.881 repository dai sette elenchi e trovato 41
 
 Fra le segnalazioni nuove, due descrivono esplicitamente l’aggiramento di protezioni anti-bot: sono state aggiunte alle esclusioni editoriali già previste dal catalogo (`browser-act/skills` e `eatmoreduck/boss-zhipin-scraper`). Hindsight è un rinomino, non una nuova app.
 
-Le altre 146 righe sono **scoperte di repository senza una scheda selezionata**, non release o documentazione di app già mostrate. Sono elencate qui per conservare anche le righe che il ticket ometteva. Non vengono inserite automaticamente fra le app: questo lavoro mantiene la selezione e le quote del catalogo AI e aggiorna metadati e baseline di scoperta attraverso i generatori esistenti. La nuova selezione editoriale di queste proposte resta al MAIN; nessuna è presentata come funzione verificata o installazione provata. Questa scelta prudente mantiene reversibile la selezione e rispetta il mandato di aggiornare le schede esistenti senza ampliare il catalogo.
+Le altre 146 righe sono **scoperte di repository senza una scheda selezionata**, non release o documentazione di app già mostrate. Sono elencate qui per conservare la coda corrente, compresi candidati non visibili nel ticket troncato. Lo snapshot storico non è conservato dalla sentinella: questa nuova scoperta non pretende di riprodurlo alla lettera. Non vengono inserite automaticamente fra le app: questo lavoro mantiene la selezione e le quote del catalogo AI e aggiorna metadati e baseline di scoperta attraverso i generatori esistenti. La nuova selezione editoriale di queste proposte resta al MAIN; nessuna è presentata come funzione verificata o installazione provata. Questa scelta prudente mantiene reversibile la selezione e rispetta il mandato di aggiornare le schede esistenti senza ampliare il catalogo.
 
 Il secondo controllo `cambi_sentinella`, sulle stesse risposte fattuali e con la nuova baseline, restituisce zero differenze. Il rinomino modifica anche l’ID generato della voce Hindsight: le preferenze locali associate al vecchio ID potrebbero richiedere di riselezionare la voce. La scoperta periodica successiva continua a seguire l’intervallo di sette giorni previsto dal codice.
 
@@ -314,8 +314,22 @@ Il secondo controllo `cambi_sentinella`, sulle stesse risposte fattuali e con la
 
 ## Verifica
 
-In corso: controlli finali dopo l’unione di `origin/main`. I risultati definitivi e la coda AI completa saranno aggiunti prima della PR.
+Controlli dopo l’unione di `origin/main` (`dffcff8aac54eb16bda907fc25526b3eb3a04bb2`); un nuovo fetch conferma che non ci sono altri commit da unire.
+
+- Secondo passaggio dei metadati raccolti: 117 release, zero differenze, nessuna saltata. Seconda lettura live delle 48 pagine: zero differenze, nessuna saltata. Secondo confronto AI sulla scoperta raccolta: zero differenze dalla nuova baseline.
+- `python3 tools/catalogo_remoto.py check`, `python3 tools/funzioni_catalogo.py verifica`, `python3 tools/ai_catalogo.py check`: superati. Pagine rigenerate con `python3 tools/export_tauri_proof.py /mnt/dati/lavori/doop-design-09dbec27 --catalog-only`.
+- `cargo fmt --all --check`, clippy core finale e clippy Tauri (`--all-targets -- -D warnings`): superati, uscita 0.
+- `cargo test -p artcraft-launcher-core --no-fail-fast`: 413 unit test e 2 test d’integrazione superati; un test già ignorato richiede il campione prodotto da storyteller-web. `cargo test -p shiftanything-tauri-proof --no-fail-fast`: 76 unit test e 1 test d’integrazione superati, nessuno saltato; uscita 0.
+- `cargo xtask wasm`: superato per core e applicazione web, comprendendo ui-egui.
+- Node con Chromium Linux e `REQUIRE_CHROME=1`, esecuzione seriale: 63 test superati, nessuno saltato. Un precedente giro parallelo aveva fallito il controllo del focus EN; ripetizione isolata e suite seriale completa superate senza cambiare test o CSS.
+- Python completo con dipendenze ferme: 713 test eseguiti, 706 superati, 2 saltati dall’ambiente e 5 errori. Quattro errori erano avvii del server MCP: il client stdio filtra `PYTHONPATH`; ripetuti con un venv locale che trova le stesse wheel verificate, tutti e quattro sono superati. Il quinto era un timeout Chromium: la ripetizione dell’intera classe `test_schede_dai_dati.PageTests` con Chromium Linux 1148 headless ha superato tutti gli 8 test, nessuno saltato. Il precedente eseguibile headless 1228 nel frattempo non era più presente nella cache condivisa. I due salti già previsti riguardano il controllo del contenitore PR (`CONTROLLI_STEP`) e i link vivi opzionali (`CREATOR_LINK_LIVE=1`). I 23 test mirati etichette/generatori e i 2 test MCP precedenti sono superati. Le wheel, compresa `jsonschema` 4.26.0, sono state scaricate da PyPI, verificate contro lo SHA256 della relativa versione ed estratte nella cartella ignorata usata via `PYTHONPATH`. I precedenti giri Python non valgono come verifica finale: il primo aveva letto dati durante la rigenerazione e avuto un timeout Chromium, il secondo è stato invalidato da una mia modifica delle dipendenze durante l’esecuzione.
+
+`jsonschema-4.26.0-py3-none-any.whl`: SHA256 `d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce`, verificato prima dell’estrazione.
+
+GitHub non riportava controlli sulla PR in bozza al momento della verifica; i risultati qui sopra sono locali.
+
+Nessun test indebolito o ignorato dalla modifica. Nessuna cattura o nuova immagine. I controlli browser esistenti coprono tastiera, etichette, contrasto e layout; non si dichiara una prova con screen reader nativo.
 
 ## Pulizia
 
-Nessun guest e nessuna immagine creati. A fine verifica si esegue `cargo clean` sul target interno al worktree e si rimuovono solo i percorsi temporanei elencati prima della pulizia. Il file `/tmp/issue252.json` della prima fase resta fuori dal worktree e non viene rimosso, in rispetto del vincolo di non cancellare fuori dalla propria cartella.
+Nessun guest e nessuna immagine creati. `cargo clean` completato sul target interno al worktree: rimossi 14.902 file, 5,2 GiB. Rimossi anche target residuo, cache Python locale, schemi Tauri generati in `apps/shiftanything-tauri-proof/gen` e cartella ignorata `plan`, usando soltanto l’elenco di percorsi assoluti scritto prima della pulizia. Resta il worktree con il branch per la revisione del MAIN. Il file `/tmp/issue252.json` della prima fase resta fuori dal worktree e non viene rimosso, in rispetto del vincolo di non cancellare fuori dalla propria cartella.

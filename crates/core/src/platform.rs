@@ -1014,7 +1014,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     if crate::archivi_linux::recipe(stems).is_some() {
-        return platform == linux_x64;
+        return platform == linux_x64 || (stems.contains(&crate::curated::SUBTITLE_EDIT.id) && platform == mac_arm64);
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return platform == linux_x64;
@@ -1313,6 +1313,14 @@ mod tests {
             dmg.sha256 = Some("a".repeat(64));
             assert!(!select(&release, mac));
         }
+    }
+
+    #[test]
+    fn subtitle_edit_keeps_mac_and_adds_linux_x64() {
+        let id = ["subtitle-edit"];
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&id, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::Arm64 }));
     }
 
     #[test]

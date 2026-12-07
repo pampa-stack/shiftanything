@@ -1,0 +1,8 @@
+2026-12-07T23:04:46+01:00
+ARTIFACT 03e722dd4b7d9241d5d203bc1d15854ac3d122dbddee1835f0cdc65c537d53a9 30289216 https://github.com/cnr-isti-vclab/meshlab/releases/download/MeshLab-2023.12/MeshLab2023.12-macos.dmg
+BUNDLE MeshLab2023.12.app
+CFBundleIdentifier=com.vcg.meshlab
+CFBundleShortVersionString=2023.12
+CFBundleVersion=2023.12
+CFBundleExecutable=meshlab
+x86_64

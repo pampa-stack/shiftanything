@@ -1,0 +1,3 @@
+2026-12-07T23:24:16+01:00
+ARTIFACT ec60986dc9532abf396a05b736179a0a94ca9ac85a38b672b5304b579c869c3a 40251716 https://github.com/OpenOrienteering/mapper/releases/download/v0.9.6/OpenOrienteering-Mapper-0.9.6-macOS.dmg
+STOP image has a software licence agreement

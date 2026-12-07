@@ -269,8 +269,12 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
             return Err("the archive is larger than the reviewed limit".into());
         }
         let kind = entry.header().entry_type();
-        let name = entry.path().map_err(|e| e.to_string())?.into_owned();
-        if !plain_relative(&name) {
+        let path = entry.path().map_err(|e| e.to_string())?.into_owned();
+        let name = path.strip_prefix(".").unwrap_or(&path);
+        if name.as_os_str().is_empty() && kind == tar::EntryType::Directory {
+            continue;
+        }
+        if name.as_os_str().is_empty() || !plain_relative(name) {
             return Err("the archive contains a path outside its folder".into());
         }
         match kind {
@@ -282,7 +286,7 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
             tar::EntryType::Symlink => {
                 // A relative link that stays inside the app folder: it can never point out of it.
                 let target = entry.link_name().map_err(|e| e.to_string())?.ok_or("the archive contains a link without a target")?;
-                if !link_stays_inside(&name, &target, options.flat) {
+                if !link_stays_inside(name, &target, options.flat) {
                     return Err("the archive contains a link that leaves its folder".into());
                 }
             }
@@ -549,6 +553,16 @@ mod tests {
         child.stdin.take().unwrap().write_all(tar_bytes).unwrap();
         assert!(child.wait().unwrap().success());
         out
+    }
+
+    #[test]
+    fn accepts_dot_prefixed_entries_without_accepting_escape() {
+        let root = tempfile::tempdir().unwrap();
+        let safe = tar_bytes(&[Item::Dir("./", 0o755), Item::File("./run.sh", b"ok", 0o755)]);
+        unpack_entries(&mut safe.as_slice(), root.path(), Options::DEFAULT).unwrap();
+        assert_eq!(std::fs::read(root.path().join("run.sh")).unwrap(), b"ok");
+        let escape = tar_bytes(&[Item::File("./../escape", b"bad", 0o644)]);
+        assert!(unpack_entries(&mut escape.as_slice(), root.path(), Options::DEFAULT).is_err());
     }
 
     fn demo(version: &str, settings: &str) -> Vec<Item<'static>> {

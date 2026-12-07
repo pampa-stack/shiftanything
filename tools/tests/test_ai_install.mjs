@@ -54,6 +54,8 @@ function invoke(cmd, args) {
   if (cmd === 'discovery_data') return {intents: [], work: {kits: [], rankings: [], confirmed: {checked_on: ai.checked_on, rows: []}}};
   if (cmd === 'ai_install_states') return Object.fromEntries([...installSpecs.keys()].map(id => [id, records.some(record => record.entry === id && record.live === 'installed')]));
   if (cmd === 'ai_install_overview') {
+    // Match the native boundary: an unchosen folder is null, never a relative empty path.
+    if (args.project === '') return {__error: 'the project folder must be an absolute path'};
     const entry = entryById(args.entryId);
     const spec = installSpecs.get(args.entryId);
     return {entry: entry.id, name: entry.name, kind: entry.kind, repo: entry.repo, installable: Boolean(spec),

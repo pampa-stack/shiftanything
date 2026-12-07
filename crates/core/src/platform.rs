@@ -1019,7 +1019,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if stems.contains(&crate::curated::UMI_OCR.id) {
         return platform == linux_x64;
     }
-    if [crate::curated::GANTTPROJECT.id, crate::curated::ESEARCH.id].iter().any(|id| stems.contains(id)) {
+    if [crate::curated::GANTTPROJECT.id, crate::curated::ESEARCH.id, crate::curated::DOOP.id].iter().any(|id| stems.contains(id)) {
         return platform == linux_x64;
     }
     // A package with a receipt is verified on Linux x86_64; every other system keeps the rules below.

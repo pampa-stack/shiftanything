@@ -888,7 +888,9 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::GANTTPROJECT.repo {
+    if repo == crate::curated::DOOP.repo {
+        version::parse(tag.strip_prefix("desktop-")?)
+    } else if repo == crate::curated::GANTTPROJECT.repo {
         version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)

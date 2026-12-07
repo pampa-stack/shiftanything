@@ -471,6 +471,31 @@ class ReleaseWatchTests(unittest.TestCase):
             {"platform": "windows", "size_min": 30000000, "size_max": 30000000},
         ])
 
+    def test_an_app_that_is_itself_a_server_keeps_its_own_packages(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied.
+        # The repository name already says what the app is: its archives are the download, while a
+        # command-line client published beside them stays out of the interval.
+        repo = "example/dns-server"
+        base = f"https://github.com/{repo}/releases"
+        version = "v1.0"
+        release = {
+            "tag_name": version,
+            "html_url": f"{base}/tag/{version}",
+            "published_at": "2026-12-07T00:00:00Z",
+            "assets": [
+                {"name": name, "size": size, "browser_download_url": f"{base}/download/{version}/{name}"}
+                for name, size in {
+                    "dns-server-1.0-linux-x86_64.tar.gz": 40000000,
+                    "dns-server-1.0-linux-arm64.tar.gz": 39000000,
+                    "dns-server-cli-1.0-linux-x86_64.tar.gz": 5000000,
+                }.items()
+            ],
+        }
+        result, _ = updater.github_release(repo, release)
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 39000000, "size_max": 40000000},
+        ])
+
     def test_openrefine_recognizes_only_the_official_linux_archive(self):
         repo = "OpenRefine/OpenRefine"
         tag = "3.10.1"

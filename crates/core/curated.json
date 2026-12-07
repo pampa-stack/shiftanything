@@ -35314,8 +35314,8 @@
     "level": "avanz",
     "category": "agenti",
     "description": {
-      "it": "Chat per modelli locali e cloud, agenti e MCP. La migrazione di 1.1.5 salva chat e chiavi del database senza cifratura locale.",
-      "en": "Chat for local and cloud models, agents and MCP. The 1.1.5 migration stores chats and database keys without local encryption."
+      "it": "Chat per modelli locali e cloud, agenti e MCP. La migrazione di 1.1.5 salva chat e chiavi API dei servizi senza cifratura locale.",
+      "en": "Chat for local and cloud models, agents and MCP. The 1.1.5 migration leaves chat history and provider API keys unencrypted on disk."
     },
     "alternatives": [
       "ChatGPT",

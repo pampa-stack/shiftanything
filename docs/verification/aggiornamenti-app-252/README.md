@@ -37,7 +37,7 @@ Quando la fonte fornisce solo metadati (alcune release Flathub) non si deducono 
 | [craft-anything](https://github.com/storytold/craft-anything#readme) | — | solo hash; data della fonte riletta |
 | [dashbeam](https://github.com/tonyantony300/dashbeam/releases/tag/v0.7.3) | v0.7.3 | Scheda: Invia file, cartelle e messaggi di testo tra dispositivi, in rete locale o a distanza, senza un account. |
 | [deckcraft](https://github.com/storytold/deckcraft/blob/main/README.md) | — | solo hash; data della fonte riletta |
-| [deepchat](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.1.5) | v1.1.5 | Scheda: Chat per modelli locali e cloud, agenti e MCP. La migrazione di 1.1.5 salva chat e chiavi del database senza cifratura locale. |
+| [deepchat](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.1.5) | v1.1.5 | Scheda: Chat per modelli locali e cloud, agenti e MCP. La migrazione di 1.1.5 salva chat e chiavi API dei servizi senza cifratura locale. |
 | [deeptutor](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.5) | v1.7.5 | Scheda: Tutor AI per materiali di studio ed esercizi, con pacchetti desktop Linux x64 e passaggio automatico a un modello di riserva. |
 | [designcraft](https://github.com/storytold/designcraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
 | [digikam](https://flathub.org/apps/org.kde.digikam) | 9.2.0 | solo versione/hash e metadati di download generati |

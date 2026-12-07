@@ -2309,10 +2309,10 @@ pub const WASABI_WALLET: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "zkSNACKs",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("zksnacks.wasabiwallet"),
     site: Some("https://wasabiwallet.io"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("L233B2JQ68"),
 };
 
 pub const DASHBEAM: crate::CraftApp = crate::CraftApp {

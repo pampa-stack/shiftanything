@@ -308,6 +308,11 @@ pub mod macos {
                 let build = dict.get("CFBundleVersion")?.as_string()?;
                 version::parse_karing(&format!("{core}.{build}"))
             })
+        } else if (app.id, app.repo, app.bundle) == {
+            let wasabi = artcraft_launcher_core::curated::WASABI_WALLET;
+            (wasabi.id, wasabi.repo, wasabi.bundle)
+        } {
+            text.and_then(|text| wasabi_bundle_version(path, text))
         } else {
             text.and_then(|text| bundle_version(app, text))
         };
@@ -326,6 +331,39 @@ pub mod macos {
             origin: None,
             installation: None,
         })
+    }
+
+    // Wasabi's signed 2.8.x bundles put only "2.8" in Info.plist. The generated
+    // .NET project metadata carries the full desktop version in that same bundle.
+    fn wasabi_bundle_version(bundle: &Path, short: &str) -> Option<version::Version> {
+        use std::io::Read;
+
+        let family = version::parse(short)?;
+        if short != format!("{}.{}", family.major, family.minor) {
+            return Some(family);
+        }
+        let path = bundle.join("Contents/MacOS/WalletWasabi.Fluent.Desktop.deps.json");
+        let metadata = std::fs::symlink_metadata(&path).ok()?;
+        if !metadata.file_type().is_file() || !path.canonicalize().ok()?.starts_with(bundle.canonicalize().ok()?) {
+            return None;
+        }
+        let mut bytes = Vec::new();
+        std::fs::File::open(path).ok()?.take(1024 * 1024 + 1).read_to_end(&mut bytes).ok()?;
+        if bytes.len() > 1024 * 1024 {
+            return None;
+        }
+        let document: serde_json::Value = serde_json::from_slice(&bytes).ok()?;
+        let mut projects = document
+            .get("libraries")?
+            .as_object()?
+            .iter()
+            .filter_map(|(name, metadata)| name.strip_prefix("WalletWasabi.Fluent.Desktop/").map(|label| (label, metadata)));
+        let (label, metadata) = projects.next()?;
+        if projects.next().is_some() || metadata.get("type")?.as_str()? != "project" {
+            return None;
+        }
+        let full = version::Version::parse(label).ok()?;
+        (full.major == family.major && full.minor == family.minor && full.pre.is_empty() && full.build.is_empty()).then_some(full)
     }
 
     fn bundle_version(app: &CraftApp, text: &str) -> Option<version::Version> {
@@ -407,6 +445,55 @@ pub mod macos {
             return None;
         }
         artcraft_launcher_core::release::libreoffice_stable_version(stable)
+    }
+
+    #[test]
+    fn wasabi_project_metadata_distinguishes_patches_with_the_same_short_bundle_version() {
+        use artcraft_launcher_core::curated::WASABI_WALLET;
+        let root = tempfile::tempdir().unwrap();
+        let contents = root.path().join("Wasabi Wallet.app/Contents");
+        let macos = contents.join("MacOS");
+        std::fs::create_dir_all(&macos).unwrap();
+        let plist = plist::Dictionary::from_iter([
+            ("CFBundleIdentifier", plist::Value::String(WASABI_WALLET.bundle_id())),
+            ("CFBundleShortVersionString", plist::Value::String("2.8".into())),
+            ("CFBundleVersion", plist::Value::String("2.8".into())),
+        ]);
+        plist::Value::Dictionary(plist).to_file_xml(contents.join("Info.plist")).unwrap();
+        let bundle = contents.parent().unwrap();
+        for patch in [4, 5] {
+            let full = format!("2.8.{patch}");
+            let metadata = serde_json::json!({"libraries": {format!("WalletWasabi.Fluent.Desktop/{full}"): {"type": "project"}}});
+            std::fs::write(macos.join("WalletWasabi.Fluent.Desktop.deps.json"), metadata.to_string()).unwrap();
+            assert_eq!(read_bundle(&WASABI_WALLET, bundle).unwrap().version, version::parse(&full));
+            let foreign = CraftApp { repo: "example/foreign", ..WASABI_WALLET };
+            assert_eq!(read_bundle(&foreign, bundle).unwrap().version, version::parse("2.8"));
+        }
+        let file = macos.join("WalletWasabi.Fluent.Desktop.deps.json");
+        for metadata in [
+            serde_json::json!({"libraries": {"WalletWasabi.Fluent.Desktop/2.9.4": {"type": "project"}}}),
+            serde_json::json!({"libraries": {"WalletWasabi.Fluent.Desktop/2.8.4-rc.1": {"type": "project"}}}),
+            serde_json::json!({"libraries": {"WalletWasabi.Fluent.Desktop/2.8.4+local": {"type": "project"}}}),
+            serde_json::json!({"libraries": {"WalletWasabi.Fluent.Desktop/2.8.4": {"type": "package"}}}),
+            serde_json::json!({"libraries": {"WalletWasabi.Daemon/2.8.4": {"type": "project"}}}),
+            serde_json::json!({"libraries": {"WalletWasabi.Fluent.Desktop/2.8.4": {"type": "project"}, "WalletWasabi.Fluent.Desktop/2.8.5": {"type": "project"}}}),
+        ] {
+            std::fs::write(&file, metadata.to_string()).unwrap();
+            assert_eq!(read_bundle(&WASABI_WALLET, bundle).unwrap().version, None, "{metadata}");
+        }
+        std::fs::write(&file, vec![b' '; 2 * 1024 * 1024]).unwrap();
+        assert_eq!(read_bundle(&WASABI_WALLET, bundle).unwrap().version, None);
+        std::fs::remove_file(&file).unwrap();
+        assert_eq!(read_bundle(&WASABI_WALLET, bundle).unwrap().version, None);
+        let external = root.path().join("outside-bundle");
+        std::fs::write(&external, serde_json::json!({"libraries": {"WalletWasabi.Fluent.Desktop/2.8.4": {"type": "project"}}}).to_string()).unwrap();
+        std::os::unix::fs::symlink(&external, &file).unwrap();
+        assert_eq!(read_bundle(&WASABI_WALLET, bundle).unwrap().version, None);
+        std::fs::remove_file(&file).unwrap();
+        std::fs::rename(&external, &file).unwrap();
+        std::fs::rename(&macos, root.path().join("outside-macos")).unwrap();
+        std::os::unix::fs::symlink(root.path().join("outside-macos"), &macos).unwrap();
+        assert_eq!(read_bundle(&WASABI_WALLET, bundle).unwrap().version, None);
     }
 
     #[test]

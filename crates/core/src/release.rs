@@ -1472,6 +1472,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::SOLOMD,
         crate::curated::CUTTER,
         crate::curated::DASHBEAM,
+        crate::curated::WASABI_WALLET,
     ];
     RECIPES
         .iter()
@@ -3431,12 +3432,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("AIEraDev/Clypra", "v1.7.4") => {
             &[("Clypra_1.7.4_x64_en-US.msi", 95_567_872, "0beec67e236d42dd92a961c8381df7a6b5c2ad1083553ba4d5db80756a9633c7")]
         }
-        ("WalletWasabi/WalletWasabi", "v2.8.4") => {
-            &[("Wasabi-2.8.4.msi", 99_340_288, "fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f")]
-        }
-        ("WalletWasabi/WalletWasabi", "v2.8.5") => {
-            &[("Wasabi-2.8.5.msi", 98_742_272, "6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9")]
-        }
+        ("WalletWasabi/WalletWasabi", "v2.8.4") => &[
+            ("Wasabi-2.8.4.msi", 99_340_288, "fca2249f81eebdcdbe1e80587c22a679c43fcb80a729514531c30d1b1526290f"),
+            ("Wasabi-2.8.4-arm64.dmg", 86_220_139, "46f24ff28bb85eea0494d54894db9e77a2e6ab8c3d30ff936fbe737de1952fbe"),
+        ],
+        ("WalletWasabi/WalletWasabi", "v2.8.5") => &[
+            ("Wasabi-2.8.5.msi", 98_742_272, "6070d58601a27411026afa488f67e4912f54eb97c73e935afe2a28722d6a89e9"),
+            ("Wasabi-2.8.5-arm64.dmg", 86_198_915, "cae8d3022ada9fb0c28f91f55d82734d48ee3545c92b953564017dc63d1704de"),
+        ],
         ("tonyantony300/dashbeam", "v0.7.1") => {
             &[("DashBeam_0.7.1_x64_en-US.msi", 15_818_752, "624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4")]
         }

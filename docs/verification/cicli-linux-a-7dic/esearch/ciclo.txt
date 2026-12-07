@@ -1,0 +1,21 @@
+DIGESTS launcher=sha256sum=github 553e5ddb746bdf57a199e7fdee79acb4bdda1d6c832eb3be87538e678c7e59fb
+OFFICIAL 15.7.1 AppImage https://github.com/xushengfeng/eSearch/releases/download/15.7.1/eSearch-15.7.1-linux-x64.AppImage bytes=380012185 sha256=553e5ddb746bdf57a199e7fdee79acb4bdda1d6c832eb3be87538e678c7e59fb
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 15, minor: 7, patch: 1 }) Launcher "/home/ubuntu/lavoro/profili/esearch-cycle/home/Applications/eSearch-15.7.1-linux-x64.AppImage"
+FILE /home/ubuntu/lavoro/profili/esearch-cycle/home/Applications/eSearch-15.7.1-linux-x64.AppImage version=15.7.1 bytes=380012185 sha256=553e5ddb746bdf57a199e7fdee79acb4bdda1d6c832eb3be87538e678c7e59fb
+PASS esearch install 8309 ms "eSearch installed: 15.7.1"
+f6a8f05aa43d6fee269b4551eb18c2371052b8ca37a58e37f433a8bb40e02afc  /home/ubuntu/lavoro/profili/esearch-cycle/home/Documents/prova.txt
+DIGESTS launcher=sha256sum=github 6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f
+OFFICIAL 15.8.0 AppImage https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-linux-x64.AppImage bytes=381275079 sha256=6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f
+DIGESTS launcher=sha256sum=github 553e5ddb746bdf57a199e7fdee79acb4bdda1d6c832eb3be87538e678c7e59fb
+OFFICIAL 15.7.1 AppImage https://github.com/xushengfeng/eSearch/releases/download/15.7.1/eSearch-15.7.1-linux-x64.AppImage bytes=380012185 sha256=553e5ddb746bdf57a199e7fdee79acb4bdda1d6c832eb3be87538e678c7e59fb
+DETECTED before update: Some("15.7.1") Some((Launcher, "/home/ubuntu/lavoro/profili/esearch-cycle/home/Applications/eSearch-15.7.1-linux-x64.AppImage"))
+DETECTED after update: Some(Version { major: 15, minor: 8, patch: 0 }) Launcher "/home/ubuntu/lavoro/profili/esearch-cycle/home/Applications/eSearch-15.8.0-linux-x64.AppImage"
+FILE /home/ubuntu/lavoro/profili/esearch-cycle/home/Applications/eSearch-15.8.0-linux-x64.AppImage version=15.8.0 bytes=381275079 sha256=6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f
+PASS esearch update 6774 ms "eSearch updated to 15.8.0"
+f6a8f05aa43d6fee269b4551eb18c2371052b8ca37a58e37f433a8bb40e02afc  /home/ubuntu/lavoro/profili/esearch-cycle/home/Documents/prova.txt
+DIGESTS launcher=sha256sum=github 6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f
+OFFICIAL 15.8.0 AppImage https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-linux-x64.AppImage bytes=381275079 sha256=6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f
+DETECTED before remove: Some("15.8.0") Some((Launcher, "/home/ubuntu/lavoro/profili/esearch-cycle/home/Applications/eSearch-15.8.0-linux-x64.AppImage"))
+PASS esearch remove 362 ms "eSearch was removed"
+f6a8f05aa43d6fee269b4551eb18c2371052b8ca37a58e37f433a8bb40e02afc  /home/ubuntu/lavoro/profili/esearch-cycle/home/Documents/prova.txt

@@ -1,0 +1,21 @@
+DIGESTS launcher=sha256sum=github bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397
+OFFICIAL v1.125.1 LinuxExecutable https://github.com/LostRuins/koboldcpp/releases/download/v1.125.1/koboldcpp-linux-x64-nocuda bytes=110715296 sha256=bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 125, patch: 1 }) Launcher "/home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Applications/koboldcpp-linux-x64-nocuda"
+FILE /home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Applications/koboldcpp-linux-x64-nocuda version=1.125.1 bytes=110715296 sha256=bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397
+PASS koboldcpp install 4299 ms "KoboldCpp installed: 1.125.1"
+5d422238f222d0747d04d21edef551cdc7e5bdb0ce080e6874b72fbc6242918d  /home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Documents/prova.txt
+DIGESTS launcher=sha256sum=github cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269
+OFFICIAL v1.126.2 LinuxExecutable https://github.com/LostRuins/koboldcpp/releases/download/v1.126.2/koboldcpp-linux-x64-nocuda bytes=109352008 sha256=cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269
+DIGESTS launcher=sha256sum=github bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397
+OFFICIAL v1.125.1 LinuxExecutable https://github.com/LostRuins/koboldcpp/releases/download/v1.125.1/koboldcpp-linux-x64-nocuda bytes=110715296 sha256=bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397
+DETECTED before update: Some("1.125.1") Some((Launcher, "/home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Applications/koboldcpp-linux-x64-nocuda"))
+DETECTED after update: Some(Version { major: 1, minor: 126, patch: 2 }) Launcher "/home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Applications/koboldcpp-linux-x64-nocuda"
+FILE /home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Applications/koboldcpp-linux-x64-nocuda version=1.126.2 bytes=109352008 sha256=cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269
+PASS koboldcpp update 4359 ms "KoboldCpp updated to 1.126.2"
+5d422238f222d0747d04d21edef551cdc7e5bdb0ce080e6874b72fbc6242918d  /home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Documents/prova.txt
+DIGESTS launcher=sha256sum=github cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269
+OFFICIAL v1.126.2 LinuxExecutable https://github.com/LostRuins/koboldcpp/releases/download/v1.126.2/koboldcpp-linux-x64-nocuda bytes=109352008 sha256=cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269
+DETECTED before remove: Some("1.126.2") Some((Launcher, "/home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Applications/koboldcpp-linux-x64-nocuda"))
+PASS koboldcpp remove 801 ms "KoboldCpp was removed"
+5d422238f222d0747d04d21edef551cdc7e5bdb0ce080e6874b72fbc6242918d  /home/ubuntu/lavoro/profili/koboldcpp-cycle/home/Documents/prova.txt

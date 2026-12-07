@@ -1177,6 +1177,27 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const NORMCAP: crate::CraftApp = crate::CraftApp {
+    id: "normcap",
+    name: "NormCap",
+    tagline: "Capture text from the screen",
+    repo: "dynobo/normcap",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [72, 125, 165],
+    ink_light: [27, 63, 91],
+    ink_dark: [152, 197, 230],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "dynobo",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://dynobo.github.io/normcap/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const NEXTCLOUD_DESKTOP: crate::CraftApp = crate::CraftApp {
     id: "nextcloud-desktop",
     name: "Nextcloud Desktop",
@@ -4796,6 +4817,7 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
 };
 
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    NORMCAP,
     crate::archivi_linux::FILEE,
     crate::archivi_linux::TASKEXPLORER,
     crate::archivi_linux::OPENREFINE,

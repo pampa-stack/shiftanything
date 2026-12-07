@@ -1837,6 +1837,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "normcap" => WindowsMsiRecipe {
+            display_names: &["NormCap"],
+            folders: &["NormCap"],
+            exes: &["NormCap.exe"],
+            ..publisher("dynobo/normcap", &["dynobo"])
+        },
         "mailcraft" => publisher("UCSLabs/mailcraft", &["MailCraft contributors"]),
         "nextcloud-desktop" => WindowsMsiRecipe {
             display_names: &["Nextcloud"],
@@ -2091,6 +2097,12 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 // Official package receipts apply only to the original repository, tag and exact asset.
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("dynobo/normcap", "v0.5.9") => {
+            &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
+        }
+        ("dynobo/normcap", "v0.6.0") => {
+            &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")]
+        }
         ("UCSLabs/mailcraft", "v0.15.0") => {
             &[("mailcraft-0.15.0-windows-x64.msi", 29_908_992, "3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c")]
         }

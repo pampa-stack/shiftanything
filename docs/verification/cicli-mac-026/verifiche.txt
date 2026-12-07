@@ -74,3 +74,13 @@ Generatori catalogo check --release e funzioni verifica exit0.
 release-notes.py HEAD03a00efd: Mac178 Linux315 Windows91 schede618.
 gh pr checks306 --watch --interval60: nessun check riportato per il ramo; non è un esito CI positivo.
 Native clone_repo_refuses_scp_like_and_other_hosts avvia SSH in cfg(test): problema preesistente segnalato separatamente, nessun fix fuori scope in questa PR.
+
+Riallineamento richiesto dal MAIN il7dic23:21: origin/main3f104f76 (Linux317).
+platform.rs unisce DashBeam Mac e linux-command-library Linux; edizione19 rigenerata.
+Prove isolate sull’Air, sorgenti combinati in .prova/pr306, target locale4job:
+cargo test -j4 -p artcraft-launcher-core --no-fail-fast: exit0,421PASS1ignored+2integrazionePASS.
+cargo fmt --all --check: exit0.
+Python tools.tests.test_catalogo_remoto/test_funzioni_catalogo/test_release_notes:48PASS senza skip.
+Una prima discovery puntava alla directory sbagliata e ha eseguito0test: non conteggiata, ripetuta coi moduli corretti.
+catalogo_remoto check --release e funzioni_catalogo verifica: exit0.
+Conteggio dati uniti: Mac178 Linux317 Windows91/618. Nessuna modifica parte2/Wasabi in questo merge.

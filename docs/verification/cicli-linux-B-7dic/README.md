@@ -15,7 +15,7 @@ Lavoro in corso: 14 candidati del mandato Linux B, su Ubuntu 24.04 x64 in un gue
 | OpenUtau | AppImage x64 e Flatpak disponibili; il remoto Flathub non mostra una revisione precedente, quindi il ciclo di aggiornamento non è ancora dimostrato. |
 | Restic Browser | Le release [0.3.2](https://github.com/emuell/restic-browser/releases/tag/v0.3.2) e [0.3.3](https://github.com/emuell/restic-browser/releases/tag/v0.3.3) offrono ZIP Linux con AppImage; ciclo non ancora eseguito. |
 | Sunshine | La [release](https://github.com/SunshineStream/Sunshine/releases/tag/v2026.914.233613) offre deb amd64 per Ubuntu 24.04; ciclo non ancora eseguito. |
-| v2rayA | La [v2.5.17](https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17) offre deb x64; ciclo non ancora eseguito. |
+| v2rayA | DEB x64 provato 2.5.16 → 2.5.17, non accreditato: il launcher non apre la pagina e non comunica la modalità lite. [Referto](non-verificate/v2raya/README.md) · [issue #288](https://github.com/pampa-stack/shiftanything/issues/288). |
 | Meshroom | La [release 2025.1.0](https://github.com/alicevision/Meshroom/releases/tag/v2025.1.0) collega un archivio Linux su Zenodo; ciclo non ancora eseguito. |
 | Timeshift | La [release](https://github.com/linuxmint/timeshift/releases) offre un archivio di pacchetti; compatibilità e ciclo ancora da verificare. |
 | Zoraxy | La [v3.3.5](https://github.com/tobychui/zoraxy/releases/tag/v3.3.5) offre un eseguibile Linux amd64 singolo; ricerca di un pacchetto ancora in corso. |

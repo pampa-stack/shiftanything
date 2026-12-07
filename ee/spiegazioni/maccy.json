@@ -1,0 +1,485 @@
+{
+ "checked": {
+  "commit": "7c1644bfbed1dd0d703ecdbaf4a1b9a3a1d0b295",
+  "content_sha256": "1612bc9fb889af350f13160a7b4ebca181459b0a711afb28ac0171ea48ceb1a3"
+ },
+ "commit": "7c1644bfbed1dd0d703ecdbaf4a1b9a3a1d0b295",
+ "faq": [
+  {
+   "answer": {
+    "en": "It keeps a list of what you copy, so you can find and reuse it.",
+    "it": "Serve a tenere in una lista gli appunti che copi, così puoi ritrovarli e riusarli."
+   },
+   "cites": [
+    {
+     "blob": "670029874bb768630b7b9c5e2d96c489395c6af2",
+     "lines": "11",
+     "path": "README.md",
+     "quote": "Maccy is a lightweight clipboard manager for macOS."
+    }
+   ],
+   "question": {
+    "en": "What is Maccy for?",
+    "it": "A cosa serve Maccy?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On your Mac, in a database inside the macOS application support folder.",
+    "it": "Sul tuo Mac, in un database dentro la cartella di supporto delle applicazioni di macOS."
+   },
+   "cites": [
+    {
+     "blob": "c8585736b8398760e8854c929d73990b7270a1ac",
+     "lines": "19",
+     "path": "Maccy/Storage.swift",
+     "quote": "private let url = URL.applicationSupportDirectory.appending(path: \"Maccy/Storage.sqlite\")"
+    },
+    {
+     "blob": "c8585736b8398760e8854c929d73990b7270a1ac",
+     "lines": "31",
+     "path": "Maccy/Storage.swift",
+     "quote": "container = try ModelContainer(for: HistoryItem.self, configurations: config)"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac with macOS Sonoma 14 or later; then the shortcut opens the list.",
+    "it": "Un Mac con macOS Sonoma 14 o successivo; poi la scorciatoia apre l'elenco."
+   },
+   "cites": [
+    {
+     "blob": "670029874bb768630b7b9c5e2d96c489395c6af2",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "Maccy works on macOS Sonoma 14 or higher."
+    },
+    {
+     "blob": "670029874bb768630b7b9c5e2d96c489395c6af2",
+     "lines": "55",
+     "path": "README.md",
+     "quote": "to popup Maccy or click on its icon in the menu bar."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "maccy",
+ "model": "claude-haiku-5-5",
+ "release": "2.8.0",
+ "repo": "https://github.com/p0deje/Maccy",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "6",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "static let shared = Clipboard()"
+      },
+      {
+       "blob": "c8585736b8398760e8854c929d73990b7270a1ac",
+       "lines": "7",
+       "path": "Maccy/Storage.swift",
+       "quote": "static let shared = Storage()"
+      }
+     ],
+     "text": {
+      "en": "`Clipboard` and `Storage` each expose one shared instance through `shared`.",
+      "it": "`Clipboard` e `Storage` espongono un'istanza unica tramite `shared`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "27",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "private let ignoredTypes: Set<NSPasteboard.PasteboardType> = ["
+      },
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "186",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "if shouldIgnore(Set(pasteboard.types ?? [])) {"
+      }
+     ],
+     "text": {
+      "en": "checkForChangesInPasteboard skips copies whose types are in `ignoredTypes` or that come from an excluded app.",
+      "it": "checkForChangesInPasteboard salta le copie i cui tipi sono in `ignoredTypes` o che arrivano da un'app da escludere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b91d4c4a5e3dfc51a70cd22cad4295628cb1e7e",
+       "lines": "6",
+       "path": "Maccy/Extensions/Defaults.Keys+Names.swift",
+       "quote": "static let images = StorageType(types: [.png, .tiff, .jpeg, .heic])"
+      },
+      {
+       "blob": "25ee28b3dab79dcccab151dd64ce63b0bd7c943f",
+       "lines": "24",
+       "path": "Maccy/Settings/StorageSettingsPane.swift",
+       "quote": "Defaults[.enabledPasteboardTypes].formUnion(StorageType.images.types)"
+      }
+     ],
+     "text": {
+      "en": "`StorageType` groups pasteboard types into files, `images` and text, and the settings toggle them as groups.",
+      "it": "`StorageType` raggruppa i tipi di appunti in files, `images` e text, e le impostazioni li attivano a blocchi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d2aa34a6482e23054a1d13214f60aaa96622d5ab",
+       "lines": "39",
+       "path": "Maccy/Search.swift",
+       "quote": "func search(string: String, within: [Searchable]) -> [SearchResult] {"
+      },
+      {
+       "blob": "d2aa34a6482e23054a1d13214f60aaa96622d5ab",
+       "lines": "50",
+       "path": "Maccy/Search.swift",
+       "quote": "return fuzzySearch(string: string, within: within)"
+      }
+     ],
+     "text": {
+      "en": "`search` hands off to `fuzzySearch` when the mode is fuzzy.",
+      "it": "`search` passa a `fuzzySearch` quando la modalità è fuzzy."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "815013aefb3d723d3e3d53b4e6016e5362a48e02",
+       "lines": "4",
+       "path": "Maccy/AppDelegate.swift",
+       "quote": "import SwiftUI"
+      }
+     ],
+     "text": {
+      "en": "The screens are built with SwiftUI, Apple's library for drawing interfaces.",
+      "it": "Le schermate sono costruite con SwiftUI, la libreria di Apple per disegnare le interfacce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "815013aefb3d723d3e3d53b4e6016e5362a48e02",
+       "lines": "165",
+       "path": "Maccy/AppDelegate.swift",
+       "quote": "_ = try? Storage.shared.cleanupOrphanedContents()"
+      }
+     ],
+     "text": {
+      "en": "At launch, Maccy cleans the database of leftover content that no longer belongs to any item.",
+      "it": "All'avvio, Maccy ripulisce il database da contenuti che non appartengono più a nessuna voce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "12e999391a67ef02ce764f1c09447df7b890c5ee",
+       "lines": "8",
+       "path": "Maccy/Models/HistoryItem.swift",
+       "quote": "class HistoryItem {"
+      },
+      {
+       "blob": "1db356cd653ab3e97a8a5c73d8010d8e59e406c6",
+       "lines": "340",
+       "path": "Maccy/Observables/History.swift",
+       "quote": "item.contents.forEach(Storage.shared.context.delete)"
+      }
+     ],
+     "text": {
+      "en": "Each item is an object that can hold several contents, such as text or images, and deleting it removes them too.",
+      "it": "Ogni voce è un oggetto che può avere più contenuti, come testo o immagini, e cancellandola si cancellano anche quelli."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "3d97410a882a5fc047e990c986b94147ff010e63",
+       "lines": "28",
+       "path": "Maccy/Observables/Popup.swift",
+       "quote": "static let cornerRadius: CGFloat = if #available(macOS 26.0, *) {"
+      }
+     ],
+     "text": {
+      "en": "`Popup` sets `cornerRadius` to 7 when macOS 26 is available, otherwise to 4.",
+      "it": "`Popup` imposta `cornerRadius` a 7 se è disponibile macOS 26, altrimenti a 4."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb6e02522310e436fe8a37c8ad2920b8f05c5ede",
+       "lines": "42",
+       "path": "Maccy/Views/PinsView.swift",
+       "quote": ".background(.regularMaterial)"
+      }
+     ],
+     "text": {
+      "en": "`PinsView` applies `regularMaterial` as a background.",
+      "it": "`PinsView` applica `regularMaterial` come sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7d28fc1859e5692e317c083d702841a340f39ef7",
+       "lines": "171",
+       "path": "Maccy/Views/ItemEditorView.swift",
+       "quote": ".fill(Color(nsColor: .textBackgroundColor))"
+      },
+      {
+       "blob": "7d28fc1859e5692e317c083d702841a340f39ef7",
+       "lines": "177",
+       "path": "Maccy/Views/ItemEditorView.swift",
+       "quote": ".clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))"
+      }
+     ],
+     "text": {
+      "en": "`ItemEditorView` draws the field with the `textBackgroundColor` and separatorColor colors, with corners rounded at 6.",
+      "it": "`ItemEditorView` disegna il campo con i colori `textBackgroundColor` e separatorColor, con angoli arrotondati a 6."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "7d28fc1859e5692e317c083d702841a340f39ef7",
+       "lines": "171",
+       "path": "Maccy/Views/ItemEditorView.swift",
+       "quote": ".fill(Color(nsColor: .textBackgroundColor))"
+      },
+      {
+       "blob": "7d28fc1859e5692e317c083d702841a340f39ef7",
+       "lines": "175",
+       "path": "Maccy/Views/ItemEditorView.swift",
+       "quote": ".stroke(Color(nsColor: .separatorColor), lineWidth: 1)"
+      }
+     ],
+     "text": {
+      "en": "Maccy uses macOS system colors rather than fixed colors, so it stays consistent with the rest of the Mac.",
+      "it": "Maccy usa i colori di sistema di macOS, non colori fissi, quindi resta coerente con il resto del Mac."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "eb6e02522310e436fe8a37c8ad2920b8f05c5ede",
+       "lines": "42",
+       "path": "Maccy/Views/PinsView.swift",
+       "quote": ".background(.regularMaterial)"
+      }
+     ],
+     "text": {
+      "en": "Some parts of the window use a blurred background typical of macOS.",
+      "it": "Alcune parti della finestra usano uno sfondo sfocato tipico di macOS."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b91d4c4a5e3dfc51a70cd22cad4295628cb1e7e",
+       "lines": "74",
+       "path": "Maccy/Extensions/Defaults.Keys+Names.swift",
+       "quote": "static let windowSize = Key<NSSize>(\"windowSize\", default: NSSize(width: 450, height: 800)"
+      }
+     ],
+     "text": {
+      "en": "By default the window is 450 points wide and 800 tall.",
+      "it": "Di default la finestra è larga 450 punti e alta 800."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "815013aefb3d723d3e3d53b4e6016e5362a48e02",
+       "lines": "54",
+       "path": "Maccy/AppDelegate.swift",
+       "quote": "Clipboard.shared.onNewCopy { History.shared.add($0) }"
+      },
+      {
+       "blob": "815013aefb3d723d3e3d53b4e6016e5362a48e02",
+       "lines": "55",
+       "path": "Maccy/AppDelegate.swift",
+       "quote": "Clipboard.shared.start()"
+      }
+     ],
+     "text": {
+      "en": "`AppDelegate` wires `Clipboard` to `History` at launch: each new copy goes to `add`, then `start` is called.",
+      "it": "`AppDelegate` collega `Clipboard` a `History` all'avvio: ogni nuova copia passa a `add` e poi viene chiamato `start`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "15",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "private var timer: Timer?"
+      },
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "56",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "timeInterval: Defaults[.clipboardCheckInterval],"
+      }
+     ],
+     "text": {
+      "en": "`Clipboard` uses a `Timer` whose `timeInterval` comes from `clipboardCheckInterval`.",
+      "it": "`Clipboard` usa un `Timer` il cui `timeInterval` deriva da `clipboardCheckInterval`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "161",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "func checkForChangesInPasteboard() {"
+      },
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "162",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "guard pasteboard.changeCount != changeCount else {"
+      }
+     ],
+     "text": {
+      "en": "`checkForChangesInPasteboard` returns early when `changeCount` is unchanged, so it only handles new copies.",
+      "it": "`checkForChangesInPasteboard` esce subito se `changeCount` non è cambiato, quindi lavora solo sulle copie nuove."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1db356cd653ab3e97a8a5c73d8010d8e59e406c6",
+       "lines": "152",
+       "path": "Maccy/Observables/History.swift",
+       "quote": "func insertIntoStorage(_ item: HistoryItem) throws {"
+      },
+      {
+       "blob": "1db356cd653ab3e97a8a5c73d8010d8e59e406c6",
+       "lines": "154",
+       "path": "Maccy/Observables/History.swift",
+       "quote": "Storage.shared.context.insert(item)"
+      },
+      {
+       "blob": "c8585736b8398760e8854c929d73990b7270a1ac",
+       "lines": "10",
+       "path": "Maccy/Storage.swift",
+       "quote": "var context: ModelContext { container.mainContext }"
+      }
+     ],
+     "text": {
+      "en": "`History` persists through `insertIntoStorage` using `Storage.shared.context`, a `ModelContext` from SwiftData.",
+      "it": "`History` salva con `insertIntoStorage` tramite `Storage.shared.context`, un `ModelContext` di SwiftData."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "670029874bb768630b7b9c5e2d96c489395c6af2",
+       "lines": "11",
+       "path": "README.md",
+       "quote": "Maccy is a lightweight clipboard manager for macOS."
+      }
+     ],
+     "text": {
+      "en": "Maccy is an app for macOS that keeps a list of what you copied, so you can get it back when you need it.",
+      "it": "Maccy è un gestore di appunti per macOS: ricorda ciò che hai copiato, così puoi riprenderlo quando vuoi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "161",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "func checkForChangesInPasteboard() {"
+      },
+      {
+       "blob": "815013aefb3d723d3e3d53b4e6016e5362a48e02",
+       "lines": "54",
+       "path": "Maccy/AppDelegate.swift",
+       "quote": "Clipboard.shared.onNewCopy { History.shared.add($0) }"
+      }
+     ],
+     "text": {
+      "en": "Each time you copy text or an image, Maccy adds it to the list.",
+      "it": "Ogni volta che copi un testo o un'immagine, Maccy lo aggiunge all'elenco."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6b91d4c4a5e3dfc51a70cd22cad4295628cb1e7e",
+       "lines": "29",
+       "path": "Maccy/Extensions/Defaults.Keys+Names.swift",
+       "quote": "static let clipboardCheckInterval = Key<Double>(\"clipboardCheckInterval\", default: 0.5, suite: preferencesSuite)"
+      },
+      {
+       "blob": "abb9c6af5399cee274acbf179f8fc0aaf125716a",
+       "lines": "56",
+       "path": "Maccy/Clipboard.swift",
+       "quote": "timeInterval: Defaults[.clipboardCheckInterval],"
+      }
+     ],
+     "text": {
+      "en": "Maccy checks the clipboard about twice a second, so it notices new copies almost at once.",
+      "it": "Maccy controlla gli appunti circa due volte al secondo, quindi si accorge delle copie quasi subito."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "670029874bb768630b7b9c5e2d96c489395c6af2",
+       "lines": "57",
+       "path": "README.md",
+       "quote": "To select the history item you wish to copy, press"
+      },
+      {
+       "blob": "670029874bb768630b7b9c5e2d96c489395c6af2",
+       "lines": "58",
+       "path": "README.md",
+       "quote": "To choose the history item and paste, press"
+      }
+     ],
+     "text": {
+      "en": "Press Enter to copy the chosen item again, or Option plus Enter to paste it right away.",
+      "it": "Premi Invio per copiare di nuovo la voce scelta, oppure Option più Invio per incollarla subito."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "2.8.0"
+}

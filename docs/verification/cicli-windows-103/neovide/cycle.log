@@ -1,0 +1,86 @@
+NVIM C:\sq\w103\nvim\nvim-win64\bin\nvim.exe
+### detect
+BEFORE none
+EXIT=0
+### install 0.17.4
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\neovide-0.17.4.json
+OFFICIAL https://github.com/neovide/neovide/releases/download/0.17.4/neovide.msi bytes=13053952 sha256=ed0f84226a911e3bd4d73613a549554b8576672f31a6e20cd83ed2545ad7735d
+PINNED 0.17.4 from GitHub
+AFTER version=0.17.4 source=Msi location=C:\Program Files\Neovide\neovide.exe package={E713B2F1-AD99-4682-B347-7400D5108BED}
+VERIFIED neovide.msi 0.17.4 bytes=13053952 sha256=ed0f84226a911e3bd4d73613a549554b8576672f31a6e20cd83ed2545ad7735d
+PASS install 11.1s: Neovide installed: 0.17.4
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\neovide.txt
+### launch
+BEFORE version=0.17.4 source=Msi location=C:\Program Files\Neovide\neovide.exe package={E713B2F1-AD99-4682-B347-7400D5108BED}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open old
+
+Name       Id MainWindowTitle FileVersion Path                                
+----       -- --------------- ----------- ----                                
+neovide 12196 [No Name]       0.17.4      C:\Program Files\Neovide\neovide.exe
+
+### window
+WINDOW 59 52 561 584 [No Name]
+NVIM C:\sq\w103\nvim\nvim-win64\bin\nvim.exe
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                
+----       -- --------------- ----------- ----                                
+neovide 12196 [No Name]       0.17.4      C:\Program Files\Neovide\neovide.exe
+
+CLOSED 1
+### update 0.17.5
+BEFORE version=0.17.4 source=Msi location=C:\Program Files\Neovide\neovide.exe package={E713B2F1-AD99-4682-B347-7400D5108BED}
+RELEASE_JSON C:\sq\w103\releases\neovide-0.17.5.json
+OFFICIAL https://github.com/neovide/neovide/releases/download/0.17.5/neovide.msi bytes=13066240 sha256=5a96379380603a3a72c9115189f84498e10356056f280b9aa5ec7eb527296533
+AFTER version=0.17.5 source=Msi location=C:\Program Files\Neovide\neovide.exe package={3C55D0C5-6E40-45A0-8C43-B560F6A8AE66}
+VERIFIED neovide.msi 0.17.5 bytes=13066240 sha256=5a96379380603a3a72c9115189f84498e10356056f280b9aa5ec7eb527296533
+PASS update 3.6s: Neovide updated to 0.17.5
+EXIT=0
+### signature
+
+Path   : C:\Program Files\Neovide\neovide.exe
+Status : NotSigned
+Signer : 
+
+### launch
+BEFORE version=0.17.5 source=Msi location=C:\Program Files\Neovide\neovide.exe package={3C55D0C5-6E40-45A0-8C43-B560F6A8AE66}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                
+----       -- --------------- ----------- ----                                
+neovide 13412 [No Name]       0.17.5      C:\Program Files\Neovide\neovide.exe
+
+### window
+WINDOW 85 78 587 610 [No Name]
+NVIM C:\sq\w103\nvim\nvim-win64\bin\nvim.exe
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                
+----       -- --------------- ----------- ----                                
+neovide 13412 [No Name]       0.17.5      C:\Program Files\Neovide\neovide.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=0.17.5 source=Msi location=C:\Program Files\Neovide\neovide.exe package={3C55D0C5-6E40-45A0-8C43-B560F6A8AE66}
+AFTER none
+PASS uninstall 1.5s: Neovide was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\neovide.txt
+EXE_PRESENT C:\Program Files\Neovide\neovide.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+NVIM_ON_PATH=False
+
+### capture open-old.png 2026-11-29T16:08:04Z
+{'return': {}}
+SCREEN 1280x800 CROP 59 52 561 584 PNG 502x532 /var/tmp/shift-103-hashes.ph88Al/run/evidence/neovide/open-old.png
+### capture open-new.png 2026-11-29T16:08:44Z
+{'return': {}}
+SCREEN 1280x800 CROP 85 78 587 610 PNG 502x532 /var/tmp/shift-103-hashes.ph88Al/run/evidence/neovide/open-new.png

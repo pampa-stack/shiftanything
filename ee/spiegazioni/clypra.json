@@ -1,0 +1,555 @@
+{
+ "checked": {
+  "commit": "0a63f3080335066410efc2d292e1ac2e9df3276b",
+  "content_sha256": "fae772778395bc81506c3907170487e700aec4cee9d6a8c64922081034757daf"
+ },
+ "commit": "0a63f3080335066410efc2d292e1ac2e9df3276b",
+ "faq": [
+  {
+   "answer": {
+    "en": "Clypra is a free, open-source desktop video editor. It is used to arrange clips on several tracks, trim them precisely and undo edits.",
+    "it": "Clypra è un editor video desktop gratuito e open source. Serve a montare clip su più tracce, tagliarle con precisione e annullare le modifiche."
+   },
+   "cites": [
+    {
+     "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+     "lines": "7",
+     "path": "README.md",
+     "quote": "free and open source forever"
+    },
+    {
+     "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+     "lines": "32",
+     "path": "README.md",
+     "quote": "Frame-accurate trimming, multi-layer track arrangement"
+    },
+    {
+     "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+     "lines": "32",
+     "path": "README.md",
+     "quote": "and complete undo/redo history"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are saved by the app under the clypra-settings entry. The code shows at least two outbound connections: a remote endpoint for updates, and anonymous performance and error reports that, on a new install, are sent after the notice is shown.",
+    "it": "Le impostazioni sono salvate dall'app con la voce clypra-settings, con schema versione 2. Il codice mostra almeno due uscite verso servizi esterni: un endpoint remoto per gli aggiornamenti e l'invio anonimo di report di prestazioni ed errori, che per una nuova installazione parte dopo l'avviso."
+   },
+   "cites": [
+    {
+     "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+     "lines": "65",
+     "path": "docs/theme-composition.md",
+     "quote": "`clypra-settings` schema is version `2`; old settings migrate their previous"
+    },
+    {
+     "blob": "771d0305b373e24ccfe00277ad989c4150ee6c0b",
+     "lines": "74",
+     "path": "src-tauri/tauri.conf.json",
+     "quote": "\"endpoints\": ["
+    },
+    {
+     "blob": "f3aea0a3c5be1d32ff0ab9b2f9062295bbc61029",
+     "lines": "3",
+     "path": "docs/telemetry.md",
+     "quote": "Clypra uploads anonymous performance and error reports to help improve the app."
+    },
+    {
+     "blob": "f3aea0a3c5be1d32ff0ab9b2f9062295bbc61029",
+     "lines": "10",
+     "path": "docs/telemetry.md",
+     "quote": "For a new install with no saved choice, upload is enabled after the disclosure"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running macOS (Apple Silicon or Intel), Windows 10 or 11, or Linux. Ready-made builds are downloaded from the releases page, and the package bundles helper media programs. Building from source requires FFmpeg with development headers.",
+    "it": "Serve un computer con macOS (Apple Silicon o Intel), Windows 10 o 11, oppure Linux. Il programma si scarica già pronto dalle release e il pacchetto include programmi video di supporto. Per compilarla dal codice servono FFmpeg con gli header di sviluppo."
+   },
+   "cites": [
+    {
+     "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+     "lines": "91",
+     "path": "README.md",
+     "quote": "Download pre-built binaries from"
+    },
+    {
+     "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+     "lines": "25",
+     "path": "README.md",
+     "quote": "**Desktop**: macOS (Apple Silicon & Intel), Windows 10/11, Linux"
+    },
+    {
+     "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+     "lines": "105",
+     "path": "README.md",
+     "quote": "FFmpeg 6.0+ with development headers"
+    },
+    {
+     "blob": "771d0305b373e24ccfe00277ad989c4150ee6c0b",
+     "lines": "56",
+     "path": "src-tauri/tauri.conf.json",
+     "quote": "\"externalBin\": ["
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "clypra",
+ "model": "claude-haiku-5-5",
+ "release": "v1.7.4",
+ "repo": "https://github.com/AIEraDev/Clypra",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "255",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn exit_app(app: tauri::AppHandle"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "266",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "exit_app is only permitted when running in benchmark mode"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "264",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "CLYPRA_PERF_DRIVER_TOKEN"
+      }
+     ],
+     "text": {
+      "en": "`exit_app` refuses to exit outside benchmark mode unless a test variable is set.",
+      "it": "`exit_app` rifiuta l'uscita fuori dalla modalità benchmark, salvo che sia impostata una variabile di test."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "190",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn write_bench_report(file_path: String"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "201",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "std::fs::write(&tmp_path, &json_content)"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "203",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "std::fs::rename(&tmp_path, path)"
+      }
+     ],
+     "text": {
+      "en": "`write_bench_report` writes a temporary file first and then renames it to the final location.",
+      "it": "`write_bench_report` scrive prima un file temporaneo e poi lo rinomina sul percorso finale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c50df5c068214c8f5b39d2ebc423f2292a95a33d",
+       "lines": "13",
+       "path": "src/components/ui/modals/TelemetryConsentDialog.tsx",
+       "quote": "export const TelemetryConsentDialog"
+      },
+      {
+       "blob": "c50df5c068214c8f5b39d2ebc423f2292a95a33d",
+       "lines": "9",
+       "path": "src/components/ui/modals/TelemetryConsentDialog.tsx",
+       "quote": "onKeepSharing: ()"
+      },
+      {
+       "blob": "c50df5c068214c8f5b39d2ebc423f2292a95a33d",
+       "lines": "10",
+       "path": "src/components/ui/modals/TelemetryConsentDialog.tsx",
+       "quote": "onTurnOff: ()"
+      }
+     ],
+     "text": {
+      "en": "The `TelemetryConsentDialog` component receives two callbacks, `onKeepSharing` and `onTurnOff`.",
+      "it": "Il componente `TelemetryConsentDialog` riceve due callback: `onKeepSharing` e `onTurnOff`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c50df5c068214c8f5b39d2ebc423f2292a95a33d",
+       "lines": "5",
+       "path": "src/components/ui/modals/TelemetryConsentDialog.tsx",
+       "quote": "const NOTICE_KEY"
+      },
+      {
+       "blob": "c50df5c068214c8f5b39d2ebc423f2292a95a33d",
+       "lines": "27",
+       "path": "src/components/ui/modals/TelemetryConsentDialog.tsx",
+       "quote": "localStorage.setItem(NOTICE_KEY"
+      }
+     ],
+     "text": {
+      "en": "When the dialog opens, it writes the `NOTICE_KEY` flag to localStorage.",
+      "it": "Quando il dialogo si apre, salva in localStorage la chiave `NOTICE_KEY`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "built with a native Rust/Tauri v2 core for hardware video operations"
+      },
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "56",
+       "path": "README.md",
+       "quote": "coupled with a React 19 frontend"
+      }
+     ],
+     "text": {
+      "en": "The program has two parts: the interface you see and a native engine that processes video.",
+      "it": "Il programma ha due parti: l'interfaccia che vedi e un motore nativo che elabora i video."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "65",
+       "path": "docs/theme-composition.md",
+       "quote": "`clypra-settings` schema is version `2`; old settings migrate their previous"
+      }
+     ],
+     "text": {
+      "en": "Settings are saved under the clypra-settings entry, using schema version 2.",
+      "it": "Le impostazioni sono salvate con la voce clypra-settings, a schema versione 2."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "87",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "Call once at the end of frontend initialisation"
+      }
+     ],
+     "text": {
+      "en": "A function should be called once when startup ends, to record timings in the session report.",
+      "it": "Una funzione va chiamata una volta alla fine dell'avvio per registrare i tempi nel rapporto di sessione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "9",
+       "path": "docs/theme-composition.md",
+       "quote": "`applyTheme(uiTheme, clipPalette)` composes the two layers on `:root`."
+      },
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "56",
+       "path": "docs/theme-composition.md",
+       "quote": "canonical `--clypra-clip-*` variables."
+      }
+     ],
+     "text": {
+      "en": "`applyTheme` combines the interface theme and clip palette and writes the variables on `:root`.",
+      "it": "`applyTheme` unisce il tema dell'interfaccia e la palette dei clip e scrive le variabili su `:root`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "16",
+       "path": "docs/theme-composition.md",
+       "quote": "`CLIP_PALETTES` is typed with `ClipPaletteTokens`, and"
+      },
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "17",
+       "path": "docs/theme-composition.md",
+       "quote": "every palette must provide exactly the roles listed by"
+      },
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "18",
+       "path": "docs/theme-composition.md",
+       "quote": "`CLIP_PALETTE_TOKEN_KEYS`."
+      }
+     ],
+     "text": {
+      "en": "`CLIP_PALETTES` is typed with `ClipPaletteTokens`, and palettes must supply the roles listed in `CLIP_PALETTE_TOKEN_KEYS`.",
+      "it": "`CLIP_PALETTES` è tipizzato con `ClipPaletteTokens`, e le palette devono fornire i ruoli elencati in `CLIP_PALETTE_TOKEN_KEYS`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "351f9a969045447138b4c2ddb35db44489d584b4",
+       "lines": "7",
+       "path": "src/components/ui/primitives/Button.tsx",
+       "quote": "const buttonVariants = cva("
+      },
+      {
+       "blob": "351f9a969045447138b4c2ddb35db44489d584b4",
+       "lines": "10",
+       "path": "src/components/ui/primitives/Button.tsx",
+       "quote": "bg-primary text-primary-foreground hover:bg-primary/80"
+      },
+      {
+       "blob": "351f9a969045447138b4c2ddb35db44489d584b4",
+       "lines": "15",
+       "path": "src/components/ui/primitives/Button.tsx",
+       "quote": "text-primary underline-offset-4 hover:underline"
+      }
+     ],
+     "text": {
+      "en": "The button variants (default, outline, secondary, ghost, destructive, link) are defined in `buttonVariants`.",
+      "it": "Le varianti del pulsante (default, outline, secondary, ghost, destructive, link) sono in `buttonVariants`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "5",
+       "path": "docs/theme-composition.md",
+       "quote": "`uiTheme` owns application chrome, surfaces, borders, text"
+      },
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "7",
+       "path": "docs/theme-composition.md",
+       "quote": "`clipPalette` owns every color rendered inside or directly on a clip."
+      }
+     ],
+     "text": {
+      "en": "The app has one theme for the interface and a separate one for clip colors.",
+      "it": "L'app ha un tema per l'interfaccia e un tema separato per i colori dei clip."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "64",
+       "path": "docs/theme-composition.md",
+       "quote": "The Appearance settings expose both pickers independently"
+      }
+     ],
+     "text": {
+      "en": "You can pick the interface theme and the clip palette with two independent selectors.",
+      "it": "Puoi scegliere il tema dell'interfaccia e la palette dei clip con due selettori indipendenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f84287724343798ba7270b53c4dcee92d405c7d4",
+       "lines": "15",
+       "path": "docs/theme-composition.md",
+       "quote": "is the only place where theme and clip color"
+      }
+     ],
+     "text": {
+      "en": "Theme and clip color values are defined in one single place in the code.",
+      "it": "I valori di tema e di colore dei clip sono definiti in un unico punto del codice."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "14",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub mod commands;"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "15",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub mod diagnostics;"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "17",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub mod engine;"
+      }
+     ],
+     "text": {
+      "en": "The Rust backend declares its modules in `lib.rs`, including `commands`, `diagnostics` and `engine`.",
+      "it": "Il backend Rust dichiara i suoi moduli in `lib.rs`, tra cui `commands`, `diagnostics` e `engine`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "55",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn get_process_memory_mb"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "47",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "Returns the current process resident set size (RSS) in megabytes."
+      }
+     ],
+     "text": {
+      "en": "The `get_process_memory_mb` function returns the process resident memory in megabytes.",
+      "it": "La funzione `get_process_memory_mb` restituisce la memoria residente del processo in megabyte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "34",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub use filmstrip_engine as thumbnail_engine;"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "31",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "Backward-compat alias so any crate-internal code still using the old path"
+      }
+     ],
+     "text": {
+      "en": "The `filmstrip_engine` module is also exported as `thumbnail_engine` to keep older code working.",
+      "it": "Il modulo `filmstrip_engine` è esportato anche come `thumbnail_engine`, per compatibilità con il codice più vecchio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "37",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "use diagnostics::crash_handler::{"
+      },
+      {
+       "blob": "13fca4fd38c0e47c8b80e61bb2fbb21a9b97ff19",
+       "lines": "43",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "upload_pending_perf_logs, upload_perf_log_session,"
+      }
+     ],
+     "text": {
+      "en": "The file imports crash and performance-log upload functions from the `diagnostics` module.",
+      "it": "Il file importa dal modulo `diagnostics` le funzioni per i crash e per il caricamento dei log di prestazioni."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "7",
+       "path": "README.md",
+       "quote": "free and open source forever"
+      },
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "9",
+       "path": "README.md",
+       "quote": "A hardware-accelerated video editor built on Rust"
+      },
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "25",
+       "path": "README.md",
+       "quote": "**Desktop**: macOS (Apple Silicon & Intel), Windows 10/11, Linux"
+      }
+     ],
+     "text": {
+      "en": "Clypra is a free, open-source video editor meant for desktop computers.",
+      "it": "Clypra è un editor video gratuito e open source, pensato per il computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "32",
+       "path": "README.md",
+       "quote": "Frame-accurate trimming, multi-layer track arrangement"
+      },
+      {
+       "blob": "b84e685554d0cf34cc08b1f7a1c29063bd6259b6",
+       "lines": "32",
+       "path": "README.md",
+       "quote": "and complete undo/redo history"
+      }
+     ],
+     "text": {
+      "en": "You can arrange clips on several tracks, trim them precisely and undo edits.",
+      "it": "Puoi disporre le clip su più tracce, tagliarle con precisione e annullare le modifiche."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f3aea0a3c5be1d32ff0ab9b2f9062295bbc61029",
+       "lines": "3",
+       "path": "docs/telemetry.md",
+       "quote": "Clypra uploads anonymous performance and error reports to help improve the app."
+      },
+      {
+       "blob": "f3aea0a3c5be1d32ff0ab9b2f9062295bbc61029",
+       "lines": "10",
+       "path": "docs/telemetry.md",
+       "quote": "For a new install with no saved choice, upload is enabled after the disclosure"
+      }
+     ],
+     "text": {
+      "en": "The app collects anonymous performance and error measurements, which a new install sends after a notice.",
+      "it": "L'app raccoglie misure anonime di prestazioni ed errori, che per una nuova installazione vengono inviate dopo un avviso."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.7.4"
+}

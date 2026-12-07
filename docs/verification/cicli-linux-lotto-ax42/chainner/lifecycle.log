@@ -1,0 +1,72 @@
+2026-11-29T21:02:14+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=56160768000
+DIGESTS launcher=sha256sum=github 8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+OFFICIAL v0.26.0 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer_0.26.0-x64-linux-debian.deb bytes=105398956 sha256=8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED chainner refuse-install 1946 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+OFFICIAL v0.26.0 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer_0.26.0-x64-linux-debian.deb bytes=105398956 sha256=8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+DETECTED before install: None None
+Use 'apt autoremove' to remove them.
+Suggested packages:
+0 upgraded, 1 newly installed, 0 to remove and 74 not upgraded.
+No services need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #415: chainner[41738,41741]
+ qa @ session #417: chainner[42347,42352,43666,43674], python3.11[42460,43705]
+ qa @ user manager service: python3.11[41768]
+DETECTED after install: Some(Version { major: 0, minor: 26, patch: 0 }) Deb "/usr/bin/chainner"
+DPKG chainner 0.26.0 chaiNNer_0.26.0-x64-linux-debian.deb bytes=105398956 sha256=8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+PASS chainner install 7946 ms "chaiNNer installed: 0.26.0"
+DIGESTS launcher=sha256sum=github 8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+OFFICIAL v0.26.0 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer_0.26.0-x64-linux-debian.deb bytes=105398956 sha256=8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+DETECTED before open-old: Some("0.26.0") Some((Deb, "/usr/bin/chainner"))
+fusermount3: failed to access mountpoint /run/user/1000/doc: Permission denied
+error: fuse init failed: Can't mount path /run/user/1000/doc
+PASS chainner open-old 5036 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=921600 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=chaiNNer - Untitled
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+OFFICIAL v0.26.1 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer_0.26.1-x64-linux-debian.deb bytes=105493614 sha256=1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+DIGESTS launcher=sha256sum=github 8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+OFFICIAL v0.26.0 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer_0.26.0-x64-linux-debian.deb bytes=105398956 sha256=8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+DETECTED before refuse-update: Some("0.26.0") Some((Deb, "/usr/bin/chainner"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED chainner refuse-update 4357 ms still Some("0.26.0"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+OFFICIAL v0.26.1 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer_0.26.1-x64-linux-debian.deb bytes=105493614 sha256=1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+DIGESTS launcher=sha256sum=github 8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+OFFICIAL v0.26.0 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.0/chaiNNer_0.26.0-x64-linux-debian.deb bytes=105398956 sha256=8815617cba23c7a89c34e2a9faa2d5906d12c6ceffb36afbe6f8aeeeb67b4d44
+DETECTED before update: Some("0.26.0") Some((Deb, "/usr/bin/chainner"))
+Use 'apt autoremove' to remove them.
+Suggested packages:
+1 upgraded, 0 newly installed, 0 to remove and 74 not upgraded.
+No services need to be restarted.
+User sessions running outdated binaries:
+ qa @ session #415: chainner[41738,41741]
+ qa @ session #417: chainner[42347,42352,43666,43674], python3.11[42460,43705]
+ qa @ session #582: chainner[53985,53989]
+ qa @ user manager service: python3.11[41768]
+DETECTED after update: Some(Version { major: 0, minor: 26, patch: 1 }) Deb "/usr/bin/chainner"
+DPKG chainner 0.26.1 chaiNNer_0.26.1-x64-linux-debian.deb bytes=105493614 sha256=1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+PASS chainner update 280895 ms "chaiNNer updated to 0.26.1"
+DIGESTS launcher=sha256sum=github 1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+OFFICIAL v0.26.1 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer_0.26.1-x64-linux-debian.deb bytes=105493614 sha256=1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+DETECTED before open-new: Some("0.26.1") Some((Deb, "/usr/bin/chainner"))
+fusermount3: failed to access mountpoint /run/user/1000/doc: Permission denied
+error: fuse init failed: Can't mount path /run/user/1000/doc
+PASS chainner open-new 5067 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=921600 non_blank=1 identical_in_a_row=1
+GUI open-new window=4194307 title=chaiNNer - Untitled
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=1
+DIGESTS launcher=sha256sum=github 1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+OFFICIAL v0.26.1 Deb https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer_0.26.1-x64-linux-debian.deb bytes=105493614 sha256=1acfa45ca27a38be85c1c3599a5e947693a190264e279c861f5eeeff0486a315
+DETECTED before remove: Some("0.26.1") Some((Deb, "/usr/bin/chainner"))
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 1 to remove and 74 not upgraded.
+Removing chainner (0.26.1) ...
+PASS chainner remove 492794 ms "chaiNNer was removed"
+find: ‘/home/qa/.dbus’: Permission denied

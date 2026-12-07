@@ -1,0 +1,101 @@
+### detect
+BEFORE none
+EXIT=0
+### install 0.10.14
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\logseq-0.10.14.json
+OFFICIAL https://github.com/logseq/logseq/releases/download/0.10.14/Logseq-win-x64-0.10.14.msi bytes=217825683 sha256=ed92dba70fd2590dba3d8e105b9d94a274486c4dd09a76ed65f009de5bca943b
+PINNED 0.10.14 from GitHub
+AFTER version=0.10.14 source=Msi location=C:\Program Files (x86)\Logseq\Logseq.exe package={86CA54CC-D977-4A42-B856-22C44EE9141A}
+VERIFIED Logseq-win-x64-0.10.14.msi 0.10.14 bytes=217825683 sha256=ed92dba70fd2590dba3d8e105b9d94a274486c4dd09a76ed65f009de5bca943b
+PASS install 74.9s: Logseq installed: 0.10.14
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\logseq.txt
+### launch
+BEFORE version=0.10.14 source=Msi location=C:\Program Files (x86)\Logseq\Logseq.exe package={86CA54CC-D977-4A42-B856-22C44EE9141A}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open old
+
+Name      Id MainWindowTitle FileVersion Path                                                
+----      -- --------------- ----------- ----                                                
+Logseq  6588 Logseq          89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+Logseq 13164                 89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+Logseq 14144                 89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+Logseq 14268                 89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+
+
+
+### window
+WINDOW 150 26 1130 726 Logseq
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                                
+----      -- --------------- ----------- ----                                                
+Logseq  6588 Logseq          89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+Logseq 13164                 89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+Logseq 14144                 89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+Logseq 14268                 89          C:\Program Files (x86)\Logseq\app-0.10.14\Logseq.exe
+
+
+
+CLOSED 4
+### update 0.10.15
+BEFORE version=0.10.14 source=Msi location=C:\Program Files (x86)\Logseq\Logseq.exe package={86CA54CC-D977-4A42-B856-22C44EE9141A}
+RELEASE_JSON C:\sq\wax\releases\logseq-0.10.15.json
+OFFICIAL https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-win-x64-0.10.15.msi bytes=237090540 sha256=a71aace5050eaba8df351b1108e0199701795a7776d6a5ca14f6a2b5c94c343a
+AFTER version=0.10.15 source=Msi location=C:\Program Files (x86)\Logseq\Logseq.exe package={48458713-9E17-48D7-8AC6-C1EE46687EA1}
+VERIFIED Logseq-win-x64-0.10.15.msi 0.10.15 bytes=237090540 sha256=a71aace5050eaba8df351b1108e0199701795a7776d6a5ca14f6a2b5c94c343a
+PASS update 158.0s: Logseq updated to 0.10.15
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files (x86)\Logseq\Logseq.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=0.10.15 source=Msi location=C:\Program Files (x86)\Logseq\Logseq.exe package={48458713-9E17-48D7-8AC6-C1EE46687EA1}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### open new
+
+Name      Id MainWindowTitle FileVersion Path                                                
+----      -- --------------- ----------- ----                                                
+Logseq  3636                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 10068                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 11552                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 15240                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 15352 Logseq          90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+
+
+
+### window
+WINDOW 150 26 1130 726 Logseq
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                                
+----      -- --------------- ----------- ----                                                
+Logseq  3636                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 10068                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 11552                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 15240                 90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+Logseq 15352 Logseq          90          C:\Program Files (x86)\Logseq\app-0.10.15\Logseq.exe
+
+
+
+CLOSED 5
+### uninstall
+BEFORE version=0.10.15 source=Msi location=C:\Program Files (x86)\Logseq\Logseq.exe package={48458713-9E17-48D7-8AC6-C1EE46687EA1}
+AFTER none
+PASS uninstall 92.9s: Logseq was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\logseq.txt
+EXE_PRESENT C:\Program Files (x86)\Logseq\Logseq.exe = False
+UNINSTALL_ENTRIES_LEFT=0

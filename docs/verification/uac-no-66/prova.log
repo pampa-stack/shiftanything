@@ -1,0 +1,37 @@
+# Prova dal vivo della #66, guest Windows 11 dell'AX42, 29 nov 2026 (ora del guest, UTC-8)
+BUILD_1 setup ShiftAnything-0.21.0-windows-x64-setup.exe da b3cf24d4 (release-nsis.ps1, Authenticode off) sha256 b1291b93684e4427af85ee56eaeaccfc685b8d291777bbdffca43f9ef307c407
+BUILD_2 setup ShiftAnything-0.21.0-windows-x64-setup.exe da ee2a903d (release-nsis.ps1, Authenticode off) sha256 4c2265e3e85d077c8bb328ac2f1fb07b5817c17e298fe4d4591657f579a27a4b
+NOTE tra ee2a903d e la testa della PR cambia solo il modo di leggere il log UTF-16 (as_chunks, clippy di Rust 1.99); il comportamento è lo stesso.
+USER ShiftQa50, utente standard (Administrators = solo DESKTOP-36VK9R3\Administrator, account disattivato)
+
+## Installazione, No (BUILD_1 08:25, rifatta con BUILD_2 08:56)
+CLICK NAPS2 Install -> Approve -> UAC "To continue, enter an admin username and password." con il solo pulsante No -> No
+MSI_LOG naps2-8.6.1-win-x64.log: ALLUSERS=1 ... Installation success or error status: 1602.
+SNAPSHOT automation/snapshot.json: "app:naps2": "cancelled: permission declined", "ui-1:naps2": "cancelled: permission declined"
+CARD sotto il pulsante Install: "Cancelled: Windows didn't get permission. Nothing changed." (3-install-dopo-no.png)
+
+## Installazione, Sì (BUILD_1, 08:28)
+ADMINS_BEFORE: DESKTOP-36VK9R3\Administrator
+ADMINS_DURING (08:26:47): DESKTOP-36VK9R3\Administrator, DESKTOP-36VK9R3\ShiftQa50   <- solo per il consenso Sì/No, nessuna credenziale nuova
+CLICK Install -> Approve -> UAC con Yes/No (consenso da amministratore) -> Yes
+SNAPSHOT "ui-1:naps2": "completed: NAPS2 installed: 8.6.1"
+CARD pulsante Open, nessun messaggio (5-install-dopo-si.png)
+
+## Rimozione, No (prima della correzione, BUILD_1, 08:31)
+MSI_LOG %TEMP%\MSI55139.LOG: Error 1730. You must be an Administrator to remove this application.
+SNAPSHOT "app:naps2": "failed: the Windows Installer stopped with error 1603"
+CARD pulsante Open, nessun messaggio (0-prima-rimozione-1603-muta.png) -> correzione 7fa3e3a1 e issue #82 per gli altri errori
+MSI_LOG_VERBOSE msiexec /x ... /l*v: "Note: 1: 1730", "Removal success or error status: 1603"
+
+## Rimozione, No e Sì (BUILD_2, 08:52-08:54)
+CLICK View app -> Remove -> Approve -> UAC Yes/No -> No
+SNAPSHOT "ui-1:naps2": "cancelled: permission declined"; %TEMP%\naps2-removal.log cancellato dopo la lettura (Test-Path False)
+CARD "Cancelled: Windows didn't get permission. Nothing changed." (7-rimozione-dopo-no.png)
+CLICK Remove -> Approve -> UAC -> Yes
+SNAPSHOT "ui-2:naps2": "completed: NAPS2 was removed"; NAPS2 in HKLM Uninstall: 0
+CARD pulsante Install, nessun messaggio (8-rimozione-dopo-si.png)
+
+## Fine prova
+ADMINS_AFTER (08:54:48): DESKTOP-36VK9R3\Administrator   <- ShiftQa50 di nuovo utente standard
+ShiftQa50: reinstallato il suo launcher di prima (setup f734e24, sha256 8886a297...6b9689), uscito dalla sessione
+Cancellati: C:\sq\u66, C:\Users\Public\u66, file u66 del relay sull'AX42

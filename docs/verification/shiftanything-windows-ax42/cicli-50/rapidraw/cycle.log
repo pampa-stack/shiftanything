@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.6.9
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\rapidraw-v1.6.9.json
+OFFICIAL https://github.com/CyberTimon/RapidRAW/releases/download/v1.6.9/01_RapidRAW_v1.6.9_windows_x64.msi bytes=43773952 sha256=1dae2d0e16a370f9ec04095329f56569fd6e10df36588a3653dc25144dbe6220
+AFTER version=1.6.9 source=Msi location=C:\Program Files\RapidRAW\rapidraw.exe package={23E4A60C-1997-44E4-B6B4-C290E0BDA7E1}
+VERIFIED 01_RapidRAW_v1.6.9_windows_x64.msi v1.6.9 bytes=43773952 sha256=1dae2d0e16a370f9ec04095329f56569fd6e10df36588a3653dc25144dbe6220
+PASS install 3.4s: RapidRAW installed: 1.6.9
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\rapidraw.txt
+### launch old
+BEFORE version=1.6.9 source=Msi location=C:\Program Files\RapidRAW\rapidraw.exe package={23E4A60C-1997-44E4-B6B4-C290E0BDA7E1}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+RapidRAW 8740 RapidRAW        1.6.9      
+
+
+
+KILLED 1
+### update v1.7.0
+BEFORE version=1.6.9 source=Msi location=C:\Program Files\RapidRAW\rapidraw.exe package={23E4A60C-1997-44E4-B6B4-C290E0BDA7E1}
+RELEASE_JSON C:/sq/w50/releases\rapidraw-v1.7.0.json
+OFFICIAL https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.0/01_RapidRAW_v1.7.0_windows_x64.msi bytes=45015040 sha256=bd83ebaca48fd0d7f7814bf049d6614cad7003b96b03d56181db975079f4ea97
+AFTER version=1.7.0 source=Msi location=C:\Program Files\RapidRAW\rapidraw.exe package={D4ADCD88-4AC1-462C-8C27-00904E74AC33}
+VERIFIED 01_RapidRAW_v1.7.0_windows_x64.msi v1.7.0 bytes=45015040 sha256=bd83ebaca48fd0d7f7814bf049d6614cad7003b96b03d56181db975079f4ea97
+PASS update 7.8s: RapidRAW updated to 1.7.0
+EXIT=0
+### launch new
+BEFORE version=1.7.0 source=Msi location=C:\Program Files\RapidRAW\rapidraw.exe package={D4ADCD88-4AC1-462C-8C27-00904E74AC33}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name       Id MainWindowTitle FileVersion
+----       -- --------------- -----------
+RapidRAW 1828 RapidRAW        1.7.0      
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=1.7.0 source=Msi location=C:\Program Files\RapidRAW\rapidraw.exe package={D4ADCD88-4AC1-462C-8C27-00904E74AC33}
+AFTER none
+PASS uninstall 2.2s: RapidRAW was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\rapidraw.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

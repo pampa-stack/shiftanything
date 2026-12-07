@@ -1,0 +1,64 @@
+[package]
+name = "shiftanything-tauri-proof"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+windows-lifecycle = []
+# Test builds only (a debug build; a release build refuses it): download the verified-apps list from a loopback server.
+catalog-test-endpoint = []
+
+[dependencies]
+artcraft-launcher-core.workspace = true
+artcraft-launcher-native.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sys-locale = "0.3"
+tauri = { version = "=2.12.5", default-features = false, features = ["wry", "custom-protocol"] }
+# Local API (#14): keys in the system keyring, a loopback-only HTTP/1 server, constant-time checks.
+getrandom = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+keyring = "4.2"
+# «Scegli cartella» of the AI install window (#211): the same picker and features as the egui shell.
+rfd = { version = "=0.17.2", default-features = false, features = ["xdg-portal", "wayland"] }
+subtle = "2.6"
+tokio = { version = "1", features = ["rt", "net", "sync", "macros", "time"] }
+
+# Every Windows build compiles these; the updater code runs only with windows-lifecycle (build.rs sets cfg(signed_updates)).
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dependencies]
+base64 = "0.22"
+minisign-verify = "0.2"
+# The updater plugin's own version and features: the app only names its `ClientBuilder` to set timeouts.
+reqwest = { version = "0.13", default-features = false }
+tauri-plugin-updater = { version = "=2.12.0", default-features = false, features = ["rustls-tls"] }
+tempfile = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rustix = { version = "=1.1.6", features = ["fs"] }
+
+[build-dependencies]
+serde_json.workspace = true
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(any(target_os = "macos", target_os = "linux", windows))'.dev-dependencies]
+# The plugin's own version and provider: a test client needs one installed.
+rustls = { version = "0.23", default-features = false, features = ["ring"] }

@@ -1,0 +1,55 @@
+2026-11-29T20:08:34+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=57914884096
+DIGESTS launcher=sha256sum=github 37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+OFFICIAL v3.3.5 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.5/vibe_3.3.5_amd64.deb bytes=35838562 sha256=37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+DETECTED before refuse-install: None None
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED vibe-transcribe refuse-install 1288 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+OFFICIAL v3.3.5 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.5/vibe_3.3.5_amd64.deb bytes=35838562 sha256=37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+DETECTED before install: None None
+0 upgraded, 1 newly installed, 0 to remove and 74 not upgraded.
+No services need to be restarted.
+DETECTED after install: Some(Version { major: 3, minor: 3, patch: 5 }) Deb "/usr/bin/vibe"
+DPKG vibe 3.3.5 vibe_3.3.5_amd64.deb bytes=35838562 sha256=37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+PASS vibe-transcribe install 7460 ms "Vibe installed: 3.3.5"
+DIGESTS launcher=sha256sum=github 37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+OFFICIAL v3.3.5 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.5/vibe_3.3.5_amd64.deb bytes=35838562 sha256=37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+DETECTED before open-old: Some("3.3.5") Some((Deb, "/usr/bin/vibe"))
+PASS vibe-transcribe open-old 5059 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=560000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Vibe
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+OFFICIAL v3.3.8 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.8/vibe_3.3.8_amd64.deb bytes=35774670 sha256=1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+DIGESTS launcher=sha256sum=github 37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+OFFICIAL v3.3.5 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.5/vibe_3.3.5_amd64.deb bytes=35838562 sha256=37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+DETECTED before refuse-update: Some("3.3.5") Some((Deb, "/usr/bin/vibe"))
+Error executing command as another user: Not authorized
+This incident has been reported.
+REFUSED vibe-transcribe refuse-update 1918 ms still Some("3.3.5"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+OFFICIAL v3.3.8 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.8/vibe_3.3.8_amd64.deb bytes=35774670 sha256=1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+DIGESTS launcher=sha256sum=github 37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+OFFICIAL v3.3.5 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.5/vibe_3.3.5_amd64.deb bytes=35838562 sha256=37a39256b0bb17b0dcbb13370e43f7f5f03242e32e4b7a2ab516535842c87c79
+DETECTED before update: Some("3.3.5") Some((Deb, "/usr/bin/vibe"))
+1 upgraded, 0 newly installed, 0 to remove and 74 not upgraded.
+No services need to be restarted.
+DETECTED after update: Some(Version { major: 3, minor: 3, patch: 8 }) Deb "/usr/bin/vibe"
+DPKG vibe 3.3.8 vibe_3.3.8_amd64.deb bytes=35774670 sha256=1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+PASS vibe-transcribe update 8491 ms "Vibe updated to 3.3.8"
+DIGESTS launcher=sha256sum=github 1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+OFFICIAL v3.3.8 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.8/vibe_3.3.8_amd64.deb bytes=35774670 sha256=1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+DETECTED before open-new: Some("3.3.8") Some((Deb, "/usr/bin/vibe"))
+PASS vibe-transcribe open-new 5044 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=560000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=Vibe
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+OFFICIAL v3.3.8 Deb https://github.com/thewh1teagle/vibe/releases/download/v3.3.8/vibe_3.3.8_amd64.deb bytes=35774670 sha256=1c0b4042874241cf98de2918d3e131d4df7ea44e4619ef6a7945a2a7a9dea0be
+DETECTED before remove: Some("3.3.8") Some((Deb, "/usr/bin/vibe"))
+Use 'apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 1 to remove and 74 not upgraded.
+Removing vibe (3.3.8) ...
+PASS vibe-transcribe remove 7201 ms "Vibe was removed"
+find: ‘/home/qa/.dbus’: Permission denied

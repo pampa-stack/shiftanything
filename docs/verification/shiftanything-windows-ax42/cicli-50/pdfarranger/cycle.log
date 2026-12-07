@@ -1,0 +1,56 @@
+### detect
+BEFORE none
+EXIT=0
+### install 1.13.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\pdfarranger-1.13.0.json
+OFFICIAL https://github.com/pdfarranger/pdfarranger/releases/download/1.13.0/pdfarranger-1.13.0-windows-installer.msi bytes=62694912 sha256=743ad5fc43b9eddaa4bd1c98678c06cf1d3576905751d1570d1a38ef9a9fcc0e
+AFTER version=1.13.0 source=Msi location=C:\Program Files\PDF Arranger\pdfarranger.exe package={1D9B4431-A2F0-4223-B3D5-B7C174F48E10}
+VERIFIED pdfarranger-1.13.0-windows-installer.msi 1.13.0 bytes=62694912 sha256=743ad5fc43b9eddaa4bd1c98678c06cf1d3576905751d1570d1a38ef9a9fcc0e
+PASS install 7.6s: PDF Arranger installed: 1.13.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\pdfarranger.txt
+### launch old
+BEFORE version=1.13.0 source=Msi location=C:\Program Files\PDF Arranger\pdfarranger.exe package={1D9B4431-A2F0-4223-B3D5-B7C174F48E10}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name          Id MainWindowTitle FileVersion
+----          -- --------------- -----------
+pdfarranger 2236 PDF Arranger    1.13.0.0   
+
+
+
+KILLED 1
+### update 1.14.0
+BEFORE version=1.13.0 source=Msi location=C:\Program Files\PDF Arranger\pdfarranger.exe package={1D9B4431-A2F0-4223-B3D5-B7C174F48E10}
+RELEASE_JSON C:/sq/w50/releases\pdfarranger-1.14.0.json
+OFFICIAL https://github.com/pdfarranger/pdfarranger/releases/download/1.14.0/pdfarranger-1.14.0-windows-installer.msi bytes=63311360 sha256=33ba1c3028cc81eb364b8eed288389fc8a4869c015ce817b9408a3d31e0e90b0
+AFTER version=1.14.0 source=Msi location=C:\Program Files\PDF Arranger\pdfarranger.exe package={C5940086-16DC-49FA-8202-8C1D2C898506}
+VERIFIED pdfarranger-1.14.0-windows-installer.msi 1.14.0 bytes=63311360 sha256=33ba1c3028cc81eb364b8eed288389fc8a4869c015ce817b9408a3d31e0e90b0
+PASS update 15.5s: PDF Arranger updated to 1.14.0
+EXIT=0
+### launch new
+BEFORE version=1.14.0 source=Msi location=C:\Program Files\PDF Arranger\pdfarranger.exe package={C5940086-16DC-49FA-8202-8C1D2C898506}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name           Id MainWindowTitle FileVersion
+----           -- --------------- -----------
+pdfarranger 10952 PDF Arranger    1.14.0.0   
+
+
+
+KILLED 1
+### uninstall
+BEFORE version=1.14.0 source=Msi location=C:\Program Files\PDF Arranger\pdfarranger.exe package={C5940086-16DC-49FA-8202-8C1D2C898506}
+AFTER none
+PASS uninstall 7.8s: PDF Arranger was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\pdfarranger.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

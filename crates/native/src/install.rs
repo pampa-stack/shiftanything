@@ -24,7 +24,7 @@
 use std::path::{Path, PathBuf};
 
 use artcraft_launcher_core::Arch;
-use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase};
+use artcraft_launcher_core::protocol::{CANCELLED, INSTALL_CANCELLED, InstallLocations, JobPhase, PERMISSION_DECLINED};
 use artcraft_launcher_core::release::{self, Asset, Release};
 use artcraft_launcher_core::{CraftApp, InstallSource, Installed, PackageKind, version};
 
@@ -32,6 +32,190 @@ use crate::http::{Http, Stop, Transfer};
 use crate::manifest::Record;
 use crate::paths::Paths;
 use crate::process;
+
+#[cfg(target_os = "macos")]
+fn recipe_macos_minimum(app: &CraftApp) -> Option<(u16, u16)> {
+    use artcraft_launcher_core::curated as recipe;
+
+    if app.id == recipe::SIGIL.id {
+        return Some((13, 0));
+    }
+    if matches!(app.id, "photocraft" | "craft-anything") && cfg!(target_arch = "aarch64") {
+        return Some((11, 0));
+    }
+    const MINIMUMS: &[(&[&str], (u16, u16))] = &[
+        (
+            &[
+                recipe::ANYTHING_LLM.id,
+                recipe::AIONUI.id,
+                recipe::RUFFLE.id,
+                recipe::SCUMMVM.id,
+                recipe::CLASH_VERGE_REV.id,
+                recipe::CRYPTOMATOR.id,
+                recipe::DB_BROWSER_SQLITE.id,
+                recipe::DESKREEN.id,
+                recipe::FLOORP.id,
+                recipe::GNUCASH.id,
+                recipe::HANDBRAKE.id,
+                recipe::INVOKE_COMMUNITY.id,
+                recipe::KAP.id,
+                recipe::KEYCASTR.id,
+                recipe::LAPCE.id,
+                recipe::LIBREOFFICE.id,
+                recipe::MEETILY.id,
+                recipe::MONITORCONTROL.id,
+                recipe::MUSESCORE.id,
+                recipe::OPENTTD.id,
+                recipe::RIZZO_PII.id,
+                recipe::SIMPLEX_CHAT.id,
+                recipe::SOLVESPACE.id,
+                recipe::VIBE.id,
+                recipe::WHISPERING.id,
+                recipe::ZEN.id,
+                recipe::ZOTERO.id,
+                recipe::GIMP.id,
+                recipe::FIREFOX.id,
+            ],
+            (11, 0),
+        ),
+        (
+            &[
+                recipe::ACTIVITYWATCH.id,
+                recipe::ACTUAL_BUDGET.id,
+                recipe::APPFLOWY.id,
+                recipe::BLOCKBENCH.id,
+                recipe::BRUNO.id,
+                recipe::DOSBOX_STAGING.id,
+                recipe::ENTE_AUTH.id,
+                recipe::FREECAD.id,
+                recipe::HEADLAMP.id,
+                recipe::IINA.id,
+                recipe::JOPLIN.id,
+                recipe::KANDO.id,
+                recipe::KEEPASSXC.id,
+                recipe::KOPIA.id,
+                recipe::LOSSLESSCUT.id,
+                recipe::MAGPIE.id,
+                recipe::MIST.id,
+                recipe::NAPS2.id,
+                recipe::NEOVIDE.id,
+                recipe::OPENMAUSBOT.id,
+                recipe::OPENWORK_DESKTOP.id,
+                recipe::RECORDLY.id,
+                recipe::SHOTCUT.id,
+                recipe::STATS.id,
+                recipe::STELLARIUM.id,
+                recipe::TERMIX.id,
+                recipe::SWIFTBAR.id,
+                recipe::ALT_TAB.id,
+                recipe::AMETHYST.id,
+                recipe::TRANSMISSION.id,
+                recipe::UPSCAYL.id,
+                recipe::VSCODIUM.id,
+                recipe::ZED.id,
+            ],
+            (12, 0),
+        ),
+        (&[recipe::SLOTH.id], (11, 5)),
+        (&[recipe::WWDC.id, recipe::LOGSEQ_DB.id], (12, 0)),
+        (&[recipe::RUSTDESK.id, recipe::MACSHOT.id], (12, 3)),
+        (
+            &[
+                recipe::ANKI.id,
+                recipe::AUDACITY.id,
+                recipe::BLENDER.id,
+                recipe::ELEMENT.id,
+                recipe::CODEEDIT.id,
+                recipe::DEEPTUTOR.id,
+                recipe::DOCKDOOR.id,
+                recipe::DRAWIO.id,
+                recipe::GHOST_DOWNLOADER.id,
+                recipe::GITHUB_DESKTOP.id,
+                recipe::HIDDEN_BAR.id,
+                recipe::ITERM2.id,
+                recipe::JELLYFIN_DESKTOP.id,
+                recipe::LOCALAI.id,
+                recipe::LOOP.id,
+                recipe::MOONLIGHT.id,
+                recipe::OBS_STUDIO.id,
+                recipe::OPENCHAMBER.id,
+                recipe::OPENCODE.id,
+                recipe::OPEN_PENCIL.id,
+                recipe::OPEN_WHISPR.id,
+                recipe::OPENSCREEN.id,
+                recipe::PASEO.id,
+                recipe::PICARD.id,
+                recipe::RASPBERRY_PI_IMAGER.id,
+                recipe::SIYUAN.id,
+                recipe::SIGNAL_DESKTOP.id,
+                recipe::SUPER_PRODUCTIVITY.id,
+                recipe::T3_CODE.id,
+                recipe::TRILIUM.id,
+                recipe::VOICE_STUDIO.id,
+                recipe::ZETTLR.id,
+                recipe::ZULIP.id,
+                recipe::AIDER_DESK.id,
+            ],
+            (13, 0),
+        ),
+        (&[recipe::ORCA.id], (13, 4)),
+        (&[recipe::JAN.id], (13, 6)),
+        (&[recipe::CALIBRE.id, recipe::MACCY.id, recipe::OLLAMA.id, recipe::RECTANGLE.id, recipe::VIRTUALBUDDY.id, recipe::PIKA_COLOR.id], (14, 0)),
+        (&[recipe::SUNSHINE.id], (14, 2)),
+        (&[recipe::VORTA.id], (14, 4)),
+        (&[recipe::OSAURUS.id], (15, 5)),
+        (&[recipe::NETNEWSWIRE.id, recipe::MULLVAD_BROWSER.id, recipe::CAPSO.id], (15, 0)),
+        (
+            &[recipe::ITSYCAL.id, recipe::KRITA.id, recipe::SYNCTHING_MACOS.id, recipe::VLC.id, recipe::MATERIAL_MAKER.id, recipe::ONIONSHARE.id],
+            (11, 0),
+        ),
+        (&[recipe::MEETINGBAR.id, recipe::KARING.id, recipe::PLAYCOVER.id, recipe::OPENBOARD.id], (12, 0)),
+        (&[recipe::COTEDITOR.id, recipe::MARKEDIT.id], (26, 0)),
+        (&[recipe::VORSSAINT.id], (14, 0)),
+        (&[recipe::OPENCLAW.id], (26, 2)),
+    ];
+    MINIMUMS.iter().find_map(|(ids, minimum)| ids.contains(&app.id).then_some(*minimum))
+}
+
+#[cfg(target_os = "macos")]
+fn macos_major_minor(version: &str) -> Option<(u16, u16)> {
+    let mut parts = version.trim().split('.');
+    Some((parts.next()?.parse().ok()?, parts.next().unwrap_or("0").parse().ok()?))
+}
+
+pub(crate) fn current_macos_major_minor() -> Option<(u16, u16)> {
+    #[cfg(target_os = "macos")]
+    {
+        static MACOS_VERSION: std::sync::OnceLock<Option<(u16, u16)>> = std::sync::OnceLock::new();
+        *MACOS_VERSION.get_or_init(|| {
+            std::process::Command::new("/usr/bin/sw_vers")
+                .arg("-productVersion")
+                .env_remove("SYSTEM_VERSION_COMPAT")
+                .output()
+                .ok()
+                .filter(|output| output.status.success())
+                .and_then(|output| String::from_utf8(output.stdout).ok())
+                .and_then(|version| macos_major_minor(&version))
+        })
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        None
+    }
+}
+
+/// Some reviewed Apple Silicon packages require a minimum macOS version.
+pub fn recipe_system_supported(app: &CraftApp) -> bool {
+    #[cfg(target_os = "macos")]
+    {
+        recipe_macos_minimum(app).is_none_or(|minimum| current_macos_major_minor().is_some_and(|version| version >= minimum))
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = app;
+        true
+    }
+}
 
 /// What an install needs from the backend.
 pub struct Job<'a> {
@@ -111,6 +295,19 @@ struct Failure {
     put_back: Option<PutBack>,
 }
 
+/// Whether `app`, installed with `entry` as its program, is running. For an app folder from a `.tar.gz`
+/// a process that runs from the folder counts (see `archivi_gz::folder_in_use`), not only one with the
+/// entry in its command line: the app's script often ends in a `java` or `python`.
+fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
+    #[cfg(target_os = "linux")]
+    if let Some(folder) = archivi_gz::app_folder(app, entry) {
+        return archivi_gz::folder_in_use(&folder);
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = app;
+    process::is_running(entry)
+}
+
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
 /// way an update does. A macOS bundle is moved aside and moved back if the swap fails. An
 /// AppImage the launcher installed (`previous` records it) is renamed in whole, and the old file
@@ -121,7 +318,9 @@ struct Failure {
 pub fn keeps_old_copy(kind: PackageKind, existing: Option<&Installed>, previous: Option<&Record>) -> bool {
     let source = existing.map(|inst| inst.source);
     match kind {
-        PackageKind::Dmg => source == Some(InstallSource::MacApp),
+        PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz => {
+            source == Some(InstallSource::MacApp)
+        }
         PackageKind::AppImage => source == Some(InstallSource::Launcher) && previous.is_some_and(|r| r.kind == PackageKind::AppImage),
         PackageKind::Flatpak => existing.is_some_and(|inst| inst.source == InstallSource::Flatpak && !inst.externally_managed),
         _ => false,
@@ -211,6 +410,53 @@ fn install_at_with_profile(
     #[allow(unused_variables)] lease: Option<&crate::nightly_transaction::Lease>,
 ) -> Result<Option<Record>, String> {
     let InstallRequest { app, release, asset, kind, existing, previous, signature } = request;
+    if kind == PackageKind::TarXz {
+        // Only the reviewed Umi-OCR archive gets through (see `artcraft_launcher_core::pending`).
+        let umi = artcraft_launcher_core::curated::UMI_OCR;
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || (app.id, app.repo) != (umi.id, umi.repo)
+            || !artcraft_launcher_core::pending::umi_ocr_asset(release, asset)
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth 277 MB.
+        #[cfg(target_os = "linux")]
+        if let Some(layout) = artcraft_launcher_core::pending::archive_layout(app.id) {
+            archive_tree::check_system(app, layout, job.paths)?;
+        }
+    }
+    if kind == PackageKind::TarGzFolder {
+        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset))
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
+        #[cfg(target_os = "linux")]
+        if let Some(recipe) = recipe {
+            archivi_gz::check_system(app, recipe, job.paths)?;
+        }
+    }
+    if kind == PackageKind::MacTarGz {
+        let ruffle = artcraft_launcher_core::curated::RUFFLE;
+        if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
+            || (app.id, app.repo, app.bundle, app.mac_team) != (ruffle.id, ruffle.repo, ruffle.bundle, ruffle.mac_team)
+            || !release::ruffle_mac_asset(release, asset)
+        {
+            return Err("This macOS app archive has not been verified for this system.".into());
+        }
+    }
+    if kind == PackageKind::MacTarXz {
+        let sigil = artcraft_launcher_core::curated::SIGIL;
+        if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
+            || (app.id, app.repo, app.bundle, app.mac_team) != (sigil.id, sigil.repo, sigil.bundle, sigil.mac_team)
+            || !release::sigil_mac_asset(release, asset)
+        {
+            return Err("This macOS app archive has not been verified for this system.".into());
+        }
+    }
     if let Some(profile) = profile {
         // A typed caller cannot accidentally inherit stable destinations, package batches or
         // unrecorded-file replacement permission. Refuse before download or filesystem writes.
@@ -235,13 +481,17 @@ fn install_at_with_profile(
     // Every early way out below gives the job's place in its batch back (see [`BatchPlace`]).
     #[cfg_attr(not(any(target_os = "linux", windows)), allow(unused_mut, unused_variables))]
     let mut batch = BatchPlace(job.batch.take());
+    #[cfg(target_os = "macos")]
+    if kind == PackageKind::MacPkg && (job.replace || existing.is_some_and(|copy| !owns_naps2_copy(previous, Path::new(&copy.location)))) {
+        return Err("NAPS2 was installed outside the launcher. Manage that copy the way it was installed.".into());
+    }
     #[allow(unused_variables)]
     let destination = destination(app, kind, existing, previous, job.install_locations)?;
     #[cfg(windows)]
     let destination = msi_update_folder(app, kind, existing, destination);
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
-        && process::is_running(Path::new(&inst.location))
+        && is_app_running(app, Path::new(&inst.location))
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -254,7 +504,18 @@ fn install_at_with_profile(
         Some(profile) => {
             profile.admit_new()?.bind_release(release, asset)?;
         }
-        None => bind_artifact_version(app, release, asset)?,
+        None => {
+            bind_artifact_version(app, release, asset)?;
+            #[cfg(windows)]
+            if release::reviewed_windows_msi_repo(app.id).is_some() {
+                if kind != PackageKind::Msi {
+                    return Err(format!("Only the verified {} Windows x64 MSI is supported.", app.name));
+                }
+                if let Some(Downgrade::Reinstall { previous, asset }) = job.downgrade {
+                    bind_artifact_version(app, previous, asset)?;
+                }
+            }
+        }
     }
     // A feed can't send an app back to an older build; only a version the person chose by name
     // (a downgrade with a way back if it fails) gets past this.
@@ -349,11 +610,35 @@ fn install_at_with_profile(
     let result = match kind {
         // No team to check the signature against: refuse rather than install it unchecked.
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg if app.mac_team.is_none() => {
+        PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg if !app.installs(kind) => {
             Err("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
         PackageKind::Dmg => macos::install_dmg(
+            app,
+            &file,
+            existing,
+            destination.as_deref(),
+            job.replace.then_some(job.approved_path).flatten(),
+            &macos::Expect::release(app, release),
+        )
+        .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        #[cfg(target_os = "macos")]
+        PackageKind::MacZip => macos::install_zip(
+            app,
+            &file,
+            existing,
+            destination.as_deref(),
+            job.replace.then_some(job.approved_path).flatten(),
+            job.paths,
+            &macos::Expect::release(app, release),
+        )
+        .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        #[cfg(target_os = "macos")]
+        PackageKind::MacPkg => macos::install_pkg(app, &file, existing, destination.as_deref(), job.paths, &macos::Expect::release(app, release))
+            .map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        #[cfg(target_os = "macos")]
+        PackageKind::MacTarGz | PackageKind::MacTarXz => macos::install_tar(
             app,
             &file,
             existing,
@@ -429,21 +714,33 @@ fn install_at_with_profile(
             .map(Some)
         }
         #[cfg(target_os = "linux")]
-        PackageKind::Deb | PackageKind::Rpm | PackageKind::ArchPkg | PackageKind::Flatpak => linux::install_package(
-            kind,
-            &file,
-            existing.and_then(|installed| installed.installation.as_deref()),
-            batch.take(),
-            job.stop,
-            &mut *job.phase,
-        )
-        .map(|_| {
-            if kind == PackageKind::Flatpak {
-                linux::configure_bundle_lookaside(app, existing.and_then(|installed| installed.installation.as_deref()));
-                linux::retire_former_flatpak(app, existing);
+        PackageKind::Deb | PackageKind::Rpm | PackageKind::ArchPkg | PackageKind::Flatpak => {
+            // Whatever detection said (it may have failed), apt-get never replaces a package the
+            // launcher leaves alone (#161): the file's own package name is asked about first.
+            let owned = crate::manifest::Manifest::load(&job.paths.manifest()).system_packages.remove(app.id);
+            if let Some(refusal) = linux::foreign_deb_refusal(app, kind, &file, owned.as_ref()) {
+                // This member never reaches the shared prompt: its place in the batch goes back at once.
+                if let Some(gather) = batch.take() {
+                    gather.leave();
+                }
+                return Err(refusal);
             }
-            None
-        }),
+            linux::install_package(
+                kind,
+                &file,
+                existing.and_then(|installed| installed.installation.as_deref()),
+                batch.take(),
+                job.stop,
+                &mut *job.phase,
+            )
+            .map(|_| {
+                if kind == PackageKind::Flatpak {
+                    linux::configure_bundle_lookaside(app, existing.and_then(|installed| installed.installation.as_deref()));
+                    linux::retire_former_flatpak(app, existing);
+                }
+                None
+            })
+        }
         #[cfg(target_os = "linux")]
         PackageKind::AppImage => {
             linux::install_appimage(&file, &asset.name, destination.as_deref(), previous, job.replace).map(|(path, replaced)| {
@@ -455,11 +752,28 @@ fn install_at_with_profile(
         PackageKind::TarGz => freebsd::install_tree(app, &file, job.paths).map(|(bin, files, root)| Some(record(&version, kind, bin, files, root))),
         #[cfg(target_os = "linux")]
         PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        #[cfg(target_os = "linux")]
+        PackageKind::TarGzFolder => match artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+            Some(recipe) => archivi_gz::install(app, &file, recipe, job.paths).map(|path| {
+                let files = linux::integrate(app, &path, &[], previous);
+                Some(record(&version, kind, path, files, false))
+            }),
+            None => Err("This archive has not been verified for this system.".into()),
+        },
+        #[cfg(target_os = "linux")]
+        PackageKind::TarXz => match artcraft_launcher_core::pending::archive_layout(app.id) {
+            Some(layout) => archive_tree::install(app, &file, layout, job.paths).map(|path| {
+                let files = linux::integrate(app, &path, &[], previous);
+                Some(record(&version, kind, path, files, false))
+            }),
+            None => Err("This archive has not been verified for this system.".into()),
+        },
         other => Err(format!("{} isn't supported on this system", other.label())),
     };
     match &result {
         Ok(_) => log::info!("{}: successfully installed/updated to {}", app.name, release.version_label()),
         Err(e) if e == CANCELLED => log::info!("{}: installation cancelled", app.name),
+        Err(e) if e == PERMISSION_DECLINED => log::info!("{}: Windows didn't get permission; nothing was installed", app.name),
         Err(e) => log::error!("{}: installation failed: {e}", app.name),
     }
     // A failed install keeps the download: the next try checks it against its published checksum
@@ -484,6 +798,178 @@ fn install_at_with_profile(
 /// the download URL to agree with the release version before any bytes are fetched.
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
+    #[cfg(windows)]
+    if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
+        return (cfg!(target_arch = "x86_64") && app.repo == repo && release::reviewed_windows_msi_asset(repo, release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
+    if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
+        return Err(mismatch());
+    }
+    if app.uses_tdf_releases() {
+        return artcraft_launcher_core::release::libreoffice_arm64_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    if app.release_repository() == artcraft_launcher_core::curated::GODOT_RELEASES_REPO {
+        return artcraft_launcher_core::release::godot_mac_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    // Termix's Linux AppImage is bound below, with the other reviewed Linux AppImages.
+    if app.release_repository() == artcraft_launcher_core::curated::TERMIX.repo && !asset.name.ends_with(".AppImage") {
+        return artcraft_launcher_core::release::termix_mac_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::KEYCASTR.id {
+        return (app.repo == artcraft_launcher_core::curated::KEYCASTR.repo && release::keycastr_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::MACCY.id {
+        return (app.repo == artcraft_launcher_core::curated::MACCY.repo && release::maccy_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::ICE.id {
+        return (app.repo == artcraft_launcher_core::curated::ICE.repo && release::ice_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::ALT_TAB.id {
+        return (app.repo == artcraft_launcher_core::curated::ALT_TAB.repo && release::alt_tab_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::AMETHYST.id {
+        return (app.repo == artcraft_launcher_core::curated::AMETHYST.repo && release::amethyst_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    let hidden_bar = artcraft_launcher_core::curated::HIDDEN_BAR;
+    if app.id == hidden_bar.id {
+        return (app.repo == hidden_bar.repo && release::hidden_bar_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    let sloth = artcraft_launcher_core::curated::SLOTH;
+    if app.id == sloth.id {
+        return (app.repo == sloth.repo && release::sloth_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    let swiftbar = artcraft_launcher_core::curated::SWIFTBAR;
+    if app.id == swiftbar.id {
+        return (app.repo == swiftbar.repo && release::swiftbar_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    let github_desktop = artcraft_launcher_core::curated::GITHUB_DESKTOP;
+    if app.id == github_desktop.id {
+        return (app.repo == github_desktop.repo && release::github_desktop_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    let iterm2 = artcraft_launcher_core::curated::ITERM2;
+    if app.id == iterm2.id {
+        return (app.uses_iterm2_releases() && release::iterm2_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::ITSYCAL.id {
+        return (app.uses_itsycal_releases() && release::itsycal_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::LOOP.id {
+        return (app.repo == artcraft_launcher_core::curated::LOOP.repo && release::loop_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::NETNEWSWIRE.id {
+        return (app.repo == artcraft_launcher_core::curated::NETNEWSWIRE.repo && release::netnewswire_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    let stellarium = artcraft_launcher_core::curated::STELLARIUM;
+    if app.id == stellarium.id {
+        return (app.repo == stellarium.repo && release::stellarium_mac_asset(release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::SUPER_PRODUCTIVITY.id {
+        return (app.repo == artcraft_launcher_core::curated::SUPER_PRODUCTIVITY.repo && release::super_productivity_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::DB_BROWSER_SQLITE.id {
+        return (app.repo == artcraft_launcher_core::curated::DB_BROWSER_SQLITE.repo && release::db_browser_sqlite_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    // On Linux an app of the AX42 lot installs only the file with its receipt: any other file is refused.
+    if cfg!(target_os = "linux")
+        && let Some(recipe) = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo)
+    {
+        return artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    if release::qualified_linux_appimage_recipe(&[app.id]).is_some() && asset.name.ends_with(".AppImage") {
+        return release::qualified_linux_appimage_asset(app, release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    if let Some(recipe) = mac_dmg_gate(app, asset) {
+        return (app.repo == recipe.repo && release::qualified_mac_dmg_asset(recipe, release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::NAPS2.id {
+        let matches = (cfg!(all(target_os = "macos", target_arch = "aarch64")) && release::naps2_mac_asset(release, asset))
+            || (cfg!(all(target_os = "linux", target_arch = "x86_64")) && release::naps2_linux_asset(release, asset));
+        return (app.repo == artcraft_launcher_core::curated::NAPS2.repo && matches).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::BLOCKBENCH.id {
+        return (app.repo == artcraft_launcher_core::curated::BLOCKBENCH.repo && release::blockbench_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::APPFLOWY.id {
+        return (app.repo == artcraft_launcher_core::curated::APPFLOWY.repo && release::appflowy_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::ACTUAL_BUDGET.id {
+        return (app.repo == artcraft_launcher_core::curated::ACTUAL_BUDGET.repo && release::actual_budget_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::OPENSCREEN.id {
+        return (app.repo == artcraft_launcher_core::curated::OPENSCREEN.repo && release::openscreen_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::VIBE.id {
+        return (app.repo == artcraft_launcher_core::curated::VIBE.repo && release::vibe_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::DOSBOX_STAGING.id {
+        return (app.repo == artcraft_launcher_core::curated::DOSBOX_STAGING.repo && release::dosbox_staging_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::SOLVESPACE.id {
+        return (app.repo == artcraft_launcher_core::curated::SOLVESPACE.repo && release::solvespace_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::VORTA.id {
+        return (app.repo == artcraft_launcher_core::curated::VORTA.repo && release::vorta_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::LAPCE.id {
+        return (app.repo == artcraft_launcher_core::curated::LAPCE.repo && release::lapce_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::GHOST_DOWNLOADER.id {
+        return (app.repo == artcraft_launcher_core::curated::GHOST_DOWNLOADER.repo && release::ghost_downloader_linux_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::HANDY.id && asset.name.ends_with(".AppImage") {
+        return (app.repo == artcraft_launcher_core::curated::HANDY.repo && release::handy_linux_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::PICARD.id {
+        return (app.repo == artcraft_launcher_core::curated::PICARD.repo && release::picard_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::NEOVIDE.id {
+        return (app.repo == artcraft_launcher_core::curated::NEOVIDE.repo && release::neovide_mac_asset(release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
     let release_version = release.version.as_ref();
 
     // The version in the asset filename (`<stem>-<version>-<os>-<arch>.<ext>`), when it carries one.
@@ -513,6 +999,12 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     Ok(())
 }
 
+/// The reviewed macOS DMG recipe that binds `asset`. It judges only DMGs: the same app's Linux and
+/// Windows packages are bound by their own platform checks, and a DMG gate would refuse them all.
+fn mac_dmg_gate(app: &CraftApp, asset: &Asset) -> Option<&'static CraftApp> {
+    asset.name.ends_with(".dmg").then(|| release::qualified_mac_dmg_recipe(&[app.id])).flatten()
+}
+
 /// What a new install would write over: something already at its destination that the launcher
 /// didn't put there.
 pub fn occupied(
@@ -531,7 +1023,7 @@ pub fn occupied(
     let target = match kind {
         PackageKind::Msi => folder,
         PackageKind::PortableZip => Some(folder.unwrap_or_else(|| paths.apps()).join(app.id)),
-        PackageKind::Dmg => {
+        PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz => {
             folder.and_then(|f| app.mac_bundle_names().map(|n| f.join(format!("{n}.app"))).find(|t| std::fs::symlink_metadata(t).is_ok()))
         }
         #[cfg(target_os = "linux")]
@@ -572,16 +1064,44 @@ fn destination(
     if kind == PackageKind::PortableZip && previous.is_some_and(|record| record.kind == PackageKind::PortableZip) {
         return Ok(None);
     }
+    // An app folder always goes to the launcher's own apps folder: the folder the person chose is for
+    // AppImages and the like, and must not make an app that has no AppImage uninstallable.
+    if kind == PackageKind::TarGzFolder {
+        return Ok(None);
+    }
     if let Some(inst) = existing {
         let exe = Path::new(&inst.location);
         return Ok(match kind {
             PackageKind::AppImage => previous.filter(|r| r.kind == kind).and_then(|r| r.path.parent()).map(Path::to_path_buf),
+            PackageKind::Msi if app.uses_tdf_releases() && exe.is_absolute() => exe
+                .parent()
+                .filter(|dir| dir.file_name().is_some_and(|name| name.eq_ignore_ascii_case("program")))
+                .and_then(Path::parent)
+                .map(Path::to_path_buf),
+            // A package whose folder property or executable path the launcher doesn't own keeps
+            // the folder Windows Installer recorded for it.
+            PackageKind::Msi
+                if artcraft_launcher_core::release::windows_msi_recipe(app.id).is_some_and(|r| !r.exes.is_empty() || !r.folders.is_empty()) =>
+            {
+                None
+            }
             PackageKind::Msi => exe.parent().filter(|_| exe.is_absolute()).map(Path::to_path_buf),
             _ => None,
         });
     }
     let Some(folder) = locations.folder(app.id) else { return Ok(None) };
-    if !matches!(kind, PackageKind::Dmg | PackageKind::AppImage | PackageKind::Msi | PackageKind::PortableZip) || process::in_sandbox() {
+    if !matches!(
+        kind,
+        PackageKind::Dmg
+            | PackageKind::MacZip
+            | PackageKind::MacPkg
+            | PackageKind::MacTarGz
+            | PackageKind::MacTarXz
+            | PackageKind::AppImage
+            | PackageKind::Msi
+            | PackageKind::PortableZip
+    ) || process::in_sandbox()
+    {
         return Err("custom install folders aren't supported on this system".into());
     }
     let parent = selected_folder(folder, kind != PackageKind::Msi)?;
@@ -615,7 +1135,9 @@ pub fn default_folder(kind: PackageKind, arch: Option<Arch>, paths: &Paths) -> O
     #[cfg(target_os = "macos")]
     {
         let _ = (arch, paths);
-        (kind == PackageKind::Dmg).then(macos::default_applications_dir).flatten()
+        matches!(kind, PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz)
+            .then(macos::default_applications_dir)
+            .flatten()
     }
     #[cfg(not(any(windows, target_os = "macos")))]
     {
@@ -673,12 +1195,13 @@ fn mac_applications_dir(system: &Path, home: Option<&Path>) -> Option<PathBuf> {
 }
 
 #[cfg(any(windows, test))]
-fn msi_folder_argument(path: &Path) -> Result<String, String> {
+fn msi_folder_argument(app_id: &str, path: &Path) -> Result<String, String> {
     let value = path.to_str().ok_or("unusual characters in a path")?;
     if value.chars().any(|c| c == '"' || c.is_control()) {
         return Err(format!("couldn't use install folder {value}: the path contains invalid characters"));
     }
-    Ok(format!("INSTALLFOLDER=\"{value}\""))
+    let property = if app_id == artcraft_launcher_core::curated::LIBREOFFICE.id { "INSTALLLOCATION" } else { "INSTALLFOLDER" };
+    Ok(format!("{property}=\"{value}\""))
 }
 
 /// The Windows Installer context an update must keep. A per-machine install elevates and writes
@@ -771,8 +1294,10 @@ pub(crate) fn choose_kinds_with(
     if let Some(inst) = existing {
         let kind = match inst.source {
             InstallSource::Launcher => record.map(|r| r.kind),
-            InstallSource::MacApp => Some(PackageKind::Dmg),
+            InstallSource::MacApp => Some(app.mac_package_kind()),
             InstallSource::Msi => Some(PackageKind::Msi),
+            // A package the launcher leaves alone gets no update, whatever the release has (#161).
+            InstallSource::Deb | InstallSource::Rpm if inst.left_alone.is_some() => return Vec::new(),
             InstallSource::Deb => Some(PackageKind::Deb),
             InstallSource::Rpm => Some(PackageKind::Rpm),
             // The release's own Arch package is updated like a .deb. AUR builds and repository
@@ -819,7 +1344,7 @@ pub fn is_release_arch_package(app: &CraftApp, installed: &Installed) -> bool {
 /// Package formats this machine can install, best first.
 pub fn available_kinds() -> Vec<PackageKind> {
     #[cfg(target_os = "macos")]
-    return vec![PackageKind::Dmg];
+    return vec![PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacPkg, PackageKind::MacTarGz, PackageKind::MacTarXz];
     #[cfg(windows)]
     return vec![PackageKind::Msi, PackageKind::PortableZip];
     #[cfg(target_os = "linux")]
@@ -862,7 +1387,7 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
 }
 
 /// Fetches `asset` into the download folder, checked against its published SHA-256: the feed's
-/// or GitHub's per-file digest, else the release's `SHA256SUMS.txt`. A release with neither is
+/// or GitHub's per-file digest, else the release's checksum manifest. A release with neither is
 /// refused before anything is fetched: a file nothing vouches for is never installed (#90).
 /// Returns the file and the checksum it was checked against.
 pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> Result<(PathBuf, String), String> {
@@ -889,7 +1414,7 @@ pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> R
     Ok((dest, sha))
 }
 
-/// The file's line in the release's `SHA256SUMS.txt`. `Ok(None)` only when the release really
+/// The file's line in the release's checksum manifest. `Ok(None)` only when the release really
 /// publishes no checksum for it; a list that exists but can't be fetched is an error, so a
 /// network hiccup never downgrades the check.
 fn published_checksum(release: &Release, asset: &Asset, http: &Http) -> Result<Option<String>, String> {
@@ -916,7 +1441,46 @@ pub fn is_managed_elsewhere(app: &CraftApp, installed: &Installed) -> bool {
     managed_elsewhere_with(app, installed, false, |_| None).is_some()
 }
 
+/// What the launcher says when it leaves an installed system package alone (#161), for an install,
+/// an update and a removal alike: it didn't put the package there, or can't say who did.
+pub fn left_alone_message(app: &str, why: &artcraft_launcher_core::LeftAlone) -> String {
+    use artcraft_launcher_core::{LeftAlone, UnknownOrigin};
+    match why {
+        LeftAlone::FromSources { origin } => {
+            format!(
+                "{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there."
+            )
+        }
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoIndex) => format!(
+            "{app} is installed as a system package, but apt has no package lists here (apt update hasn't run), so ArtCraft Launcher can't tell where it came from and leaves it alone. Run apt update, then check again."
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::OtherVersion) => format!(
+            "{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt."
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::SameNumber) => format!(
+            "{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt."
+        ),
+        LeftAlone::UnknownOrigin(UnknownOrigin::NoAnswer) => format!(
+            "{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt."
+        ),
+    }
+}
+
 fn managed_elsewhere_with(app: &CraftApp, installed: &Installed, uninstall: bool, repo_fn: impl Fn(&str) -> Option<String>) -> Option<String> {
+    if matches!(installed.source, InstallSource::Deb | InstallSource::Rpm)
+        && let Some(why) = &installed.left_alone
+    {
+        return Some(left_alone_message(app.name, why));
+    }
+    #[cfg(target_os = "linux")]
+    if app.id == artcraft_launcher_core::curated::NAPS2.id
+        && (installed.source != InstallSource::Flatpak
+            || installed.installation.as_deref() != Some("user")
+            || installed.externally_managed
+            || installed.package.as_deref() != Some(artcraft_launcher_core::curated::NAPS2_LINUX_FLATPAK_ID))
+    {
+        return Some("NAPS2 was installed outside the launcher. Manage that copy the way it was installed.".into());
+    }
     match installed.source {
         InstallSource::Pacman if !uninstall && !is_release_arch_package(app, installed) => {
             let pkg = installed.package.clone().unwrap_or_else(|| app.id.to_string());
@@ -974,6 +1538,11 @@ fn parse_pacman_repo(si: &str) -> Option<String> {
     })
 }
 
+#[cfg(target_os = "macos")]
+fn owns_naps2_copy(record: Option<&Record>, path: &Path) -> bool {
+    record.is_some_and(|record| record.kind == PackageKind::MacPkg && record.path == path)
+}
+
 /// Removes an installed copy. `phase` hears when the removal has to wait for another install;
 /// `stop` cancels it while it waits.
 pub fn uninstall(
@@ -986,11 +1555,15 @@ pub fn uninstall(
 ) -> Result<(), String> {
     let _ = (record, stop, &phase, paths);
     let path = PathBuf::from(&installed.location);
+    #[cfg(target_os = "macos")]
+    if app.mac_package_kind() == PackageKind::MacPkg && !owns_naps2_copy(record, &path) {
+        return Err("NAPS2 was installed outside the launcher. Manage that copy the way it was installed.".into());
+    }
     if let Some(msg) = managed_elsewhere(app, installed, true) {
         return Err(msg);
     }
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
-        && process::is_running(&path)
+        && is_app_running(app, &path)
     {
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
@@ -1018,6 +1591,14 @@ pub fn uninstall(
         // app's settings (`home/`) alone, so a reinstall finds its projects where they were.
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths),
+        // A folder unpacked from a reviewed .tar.xz: everything goes except the settings files.
+        #[cfg(target_os = "linux")]
+        InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
+            match artcraft_launcher_core::pending::archive_layout(app.id) {
+                Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
+                None => Err("the launcher has no recipe for this archive".into()),
+            }
+        }
         #[cfg(target_os = "linux")]
         InstallSource::Launcher => remove_appimage(app, &path, record),
         other => Err(format!("{} can't be removed from here", other.label())),
@@ -1043,10 +1624,12 @@ fn remove_appimage(app: &CraftApp, path: &Path, record: Option<&Record>) -> Resu
     Ok(())
 }
 
-/// Starts an installed app with `args` (the user's launch flags) on its command line.
+/// Starts an installed app with `args` (the user's launch flags) on its command line. On Linux
+/// this waits through the app's first seconds and fails if it closes with an error in them (see
+/// [`process::start_desktop_app`]), so call it off the UI thread.
 pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[String]) -> Result<(), String> {
-    let _ = paths;
     let path = Path::new(&installed.location);
+    let log = paths.launch_log(app.id);
     // Every app is told where the shared version-choice file is (see `craft_update::pins`), so
     // it finds it even when its own data folder points elsewhere: a redirected home, a sandbox,
     // or a launcher whose data folder moved.
@@ -1061,10 +1644,10 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             cmd.arg(installed.package.clone().unwrap_or_else(|| app.bundle_id()));
             // After the app's id: flags before it would go to `flatpak run` itself.
             cmd.args(args);
-            process::spawn_detached(cmd)
+            process::start_desktop_app(cmd, &log)
         }
-        // `open` starts the app through Launch Services, which gives it the user's real home, so
-        // it finds the file at its default path; not every macOS `open` takes an environment.
+        // Normal Launch Services uses the user's home. An explicitly isolated CF profile is
+        // forwarded by open_app and fails closed if this host cannot accept --env.
         InstallSource::MacApp => process::open_app(path, args),
         // A tarball the launcher unpacked into its own folder: run it here, against its own
         // home, rather than on the host through `flatpak-spawn` (which is what `launch_binary`
@@ -1072,20 +1655,25 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
         // launcher's or the host's home folder.
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if path.starts_with(paths.apps()) => {
-            let home = paths.app_home(app.id);
-            prepare_home(&home);
             let mut cmd = process::command(path);
             cmd.args(args);
-            for (name, value) in home_env(&home) {
-                cmd.env(name, value);
+            // An app folder from a reviewed archive keeps its settings inside itself and runs with
+            // the user's home, as its menu entry does: a home inside the folder would be replaced
+            // by the next update, with whatever the app saved there.
+            if artcraft_launcher_core::pending::archive_layout(app.id).is_none() {
+                let home = paths.app_home(app.id);
+                prepare_home(&home);
+                for (name, value) in home_env(&home) {
+                    cmd.env(name, value);
+                }
             }
-            // Its data folder now points inside its own home, so this is the only way it finds
-            // the real version-choice file.
+            // Its data folder may point inside its own home, so this is how it finds the real
+            // version-choice file.
             cmd.envs(env.iter().copied());
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
             }
-            process::spawn_detached(cmd)
+            process::start_desktop_app(cmd, &log)
         }
         _ if cfg!(target_os = "macos") && path.extension().is_some_and(|e| e == "app") => process::open_app(path, args),
         _ => {
@@ -1098,7 +1686,14 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 }
                 return Err(format!("{} isn't where it was installed ({})", app.name, path.display()));
             }
-            process::launch_binary_with_env(path, args, &env)
+            if let Some(flag) = crate::desktop_entry::appimage_runtime_flag(app, path)
+                && args.first().is_none_or(|arg| arg != flag)
+            {
+                let args: Vec<String> = std::iter::once(flag.to_owned()).chain(args.iter().cloned()).collect();
+                process::start_desktop_app(process::binary_command(path, &args, &env), &log)
+            } else {
+                process::start_desktop_app(process::binary_command(path, args, &env), &log)
+            }
         }
     }
     .map_err(|e| format!("Couldn't open {}: {e}", app.name))
@@ -1399,6 +1994,7 @@ pub(crate) mod linux {
     ///   Debian family, `.rpm` on the Fedora, Red Hat and SUSE families, `.pkg.tar.zst` on Arch,
     ///   read from `os-release` rather than from whichever tools are on `PATH`), then Flatpak if
     ///   available, then AppImage.
+    /// - Outside the sandbox, last: a reviewed `.tar.xz` app folder, which only Umi-OCR uses.
     pub fn available_kinds() -> Vec<PackageKind> {
         let flatpak = process::is_flatpak_available();
         let is_flatpak = process::in_sandbox();
@@ -1451,7 +2047,48 @@ pub(crate) mod linux {
         if !kinds.contains(&PackageKind::AppImage) {
             kinds.push(PackageKind::AppImage);
         }
+        // A reviewed app folder (`archive_tree`) runs on the host with the host's libraries, so it
+        // is never offered inside the sandbox. Release selection picks it for no other app.
+        if !is_flatpak {
+            kinds.push(PackageKind::TarXz);
+            kinds.push(PackageKind::TarGzFolder);
+        }
         kinds
+    }
+
+    /// Why the Debian package in `file` must not be installed over the package of the same name that is
+    /// there now (#161), or `None`. The name comes from the file itself (`dpkg-deb -f`), not from the
+    /// app's id, and the same decision as detection's is made with a fresh answer from apt.
+    pub fn foreign_deb_refusal(app: &CraftApp, kind: PackageKind, file: &Path, owned: Option<&crate::manifest::OwnedPackage>) -> Option<String> {
+        if kind != PackageKind::Deb {
+            return None;
+        }
+        let t = std::time::Duration::from_secs(10);
+        // A file whose package name can't be read is not installed: apt-get would take the file over whatever is there.
+        let name =
+            file.to_str().and_then(|file| crate::process::capture("dpkg-deb", &["-f", file, "Package"], t)).map(|text| text.trim().to_string());
+        let Some(name) = name.filter(|name| !name.is_empty()) else {
+            return Some(format!(
+                "{} wasn't installed: the package file's name couldn't be read, so it can't be checked against what is installed.",
+                app.name
+            ));
+        };
+        let version = crate::detect::linux::installed_deb_version(&name)?;
+        let asked = vec![name.clone()];
+        let view = crate::packages::AptView::from_output(&asked, crate::detect::linux::ask_madison(&asked).as_deref());
+        foreign_deb_refusal_with(app.name, &name, &version, &view, owned)
+    }
+
+    /// [`foreign_deb_refusal`] once the system has been asked.
+    pub(crate) fn foreign_deb_refusal_with(
+        app: &str,
+        name: &str,
+        installed_version: &str,
+        view: &crate::packages::AptView,
+        owned: Option<&crate::manifest::OwnedPackage>,
+    ) -> Option<String> {
+        let owned = owned.map(|copy| crate::packages::OwnedCopy { package: &copy.package, version: &copy.version });
+        crate::packages::decide_origin(name, installed_version, view, owned).map(|why| super::left_alone_message(app, &why))
     }
 
     /// Installs (or upgrades) a downloaded package with the system's own tools.
@@ -1551,6 +2188,9 @@ pub(crate) mod linux {
                 let user = process::flatpak_command().args(["uninstall", "--user", "-y", "--noninteractive", &id]).status();
                 if user.is_ok_and(|s| s.success()) {
                     return Ok(());
+                }
+                if app.id == artcraft_launcher_core::curated::NAPS2.id {
+                    return Err(format!("couldn't uninstall the user Flatpak {id}"));
                 }
                 if process::in_sandbox() {
                     let system = process::flatpak_command().args(["uninstall", "--system", "-y", "--noninteractive", &id]).status();
@@ -1804,11 +2444,11 @@ pub(crate) mod linux {
     }
 
     fn desktop_path(data: &Path, app: &CraftApp) -> PathBuf {
-        data.join("applications").join(format!("{}.desktop", app.bundle_id()))
+        data.join("applications").join(format!("{}.desktop", app.linux_desktop_id()))
     }
 
     fn icon_path(data: &Path, app: &CraftApp) -> PathBuf {
-        data.join("icons/hicolor/128x128/apps").join(format!("{}.png", app.bundle_id()))
+        data.join("icons/hicolor/128x128/apps").join(format!("{}.png", app.linux_desktop_id()))
     }
 
     /// Adds `appimage` to the desktop's menu. Best effort: a failure here never fails the
@@ -1892,6 +2532,11 @@ pub(crate) mod linux {
     }
 }
 
+#[cfg(target_os = "linux")]
+mod archive_tree;
+#[cfg(target_os = "linux")]
+mod archivi_gz;
+
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;
 
@@ -1899,6 +2544,7 @@ pub(crate) mod macos_verify;
 pub mod macos {
     use std::time::Duration;
 
+    use artcraft_launcher_core::PackageKind;
     use artcraft_launcher_core::version::Version;
 
     use super::{CraftApp, InstallSource, Installed, Path, PathBuf, Paths, Release, process, swap_into_place};
@@ -1940,7 +2586,55 @@ pub mod macos {
     impl<'a> Expect<'a> {
         /// What `release` of `app` must prove: the app's own team's signature, and the version.
         pub fn release(app: &'a CraftApp, release: &'a Release) -> Self {
-            Self { team: app.mac_team, version: release.version.as_ref() }
+            let macshot = artcraft_launcher_core::curated::MACSHOT;
+            // The Offline edition changed developer teams in 4.4.0. The old team
+            // applies only to the reviewed 4.3.0 DMG and this exact bundle identity.
+            let team = if (app.id, app.repo, app.bundle, app.mac_team) == (macshot.id, macshot.repo, macshot.bundle, macshot.mac_team)
+                && release.tag == "v4.3.0"
+                && release.assets.iter().any(|asset| artcraft_launcher_core::release::qualified_mac_dmg_asset(&macshot, release, asset))
+            {
+                Some("BR52ZWX528")
+            } else {
+                app.mac_team
+            };
+            Self { team, version: release.version.as_ref() }
+        }
+    }
+
+    #[test]
+    fn macshot_uses_its_previous_team_only_for_the_reviewed_offline_release() {
+        use artcraft_launcher_core::{curated::MACSHOT, release::release_from_sums};
+
+        let mut previous = release_from_sums(MACSHOT.repo, "v4.3.0", &[]);
+        let current = release_from_sums(MACSHOT.repo, "v4.4.0", &[]);
+        assert_eq!(Expect::release(&MACSHOT, &previous).team, Some("BR52ZWX528"));
+        assert_eq!(Expect::release(&MACSHOT, &current).team, MACSHOT.mac_team);
+        let online_edition = CraftApp { bundle: Some("com.sw33tlie.macshot.macshot"), ..MACSHOT };
+        assert_eq!(Expect::release(&online_edition, &previous).team, MACSHOT.mac_team);
+
+        previous.assets[0].sha256 = Some("a".repeat(64));
+        assert_eq!(Expect::release(&MACSHOT, &previous).team, MACSHOT.mac_team);
+    }
+
+    #[test]
+    fn magpie_without_a_receipt_still_needs_its_pinned_developer_team() {
+        use artcraft_launcher_core::{curated::MAGPIE, release::release_from_sums};
+
+        // Magpie's macOS gate admits builds without a receipt, so the signature is the guarantee.
+        let release = release_from_sums(MAGPIE.repo, "v0.1.5063", &[]);
+        let team = required_team(Expect::release(&MAGPIE, &release).team, false).unwrap().unwrap();
+        for (signer, accepted) in [(team, true), ("AAAAAAAAAA", false)] {
+            let result = super::macos_verify::verify_with(&MAGPIE, Path::new("/private/owned/magpie.app"), team, |program, args, _| {
+                let identity = program == CODESIGN && args.contains(&"-R");
+                if identity && !args.iter().any(|arg| arg.contains(&format!("leaf[subject.OU]=\"{signer}\""))) {
+                    return Ok(crate::process::RunOutput::exit(3, "", "code failed to satisfy specified code requirement(s)"));
+                }
+                if args == ["--status"] {
+                    return Ok(crate::process::RunOutput::exit(1, "assessments disabled", ""));
+                }
+                Ok(crate::process::RunOutput::success(""))
+            });
+            assert_eq!(result.is_ok(), accepted, "{signer}: {result:?}");
         }
     }
 
@@ -1961,16 +2655,16 @@ pub mod macos {
         existing: Option<&Installed>,
         destination: Option<&Path>,
         approved_replace: Option<&Path>,
-        paths: &Paths,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
-        // A new, empty mount point for every install. A fixed one can still hold an image from an
-        // attach that was interrupted or timed out, and hdiutil won't mount another over it.
-        let attempt = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or_default();
-        let mount = paths.cache.join(format!("mount-{}-{}-{attempt}", app.id, std::process::id()));
-        std::fs::create_dir_all(&mount).map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
+        // DiskImages can read a DMG from an external cache, but may reject a mount point on
+        // that volume. Create a private, empty directory on the system volume for each attempt.
+        let mount_dir = tempfile::Builder::new()
+            .prefix("shiftanything-dmg-")
+            .tempdir_in("/private/tmp")
+            .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
+        let mount = mount_dir.path();
         let (Some(dmg_s), Some(mount_s)) = (dmg.to_str(), mount.to_str()) else {
-            let _ = std::fs::remove_dir(&mount);
             return Err("unusual characters in the cache folder's path".into());
         };
         // diskimages-helper refuses an attach while it is busy with another image ("Resource
@@ -1992,23 +2686,715 @@ pub mod macos {
                 if attached.is_ok() {
                     break;
                 }
-                let _ = detach(&mount);
+                let _ = detach(mount);
                 std::thread::sleep(Duration::from_secs(wait));
                 attached = attach();
             }
             attached
         };
         if let Err(reason) = attached {
-            let _ = std::fs::remove_dir(&mount);
             return Err(format!("couldn't open the disk image: {reason}"));
         }
-        let result = copy_app(app, &mount, existing, destination, approved_replace, expect);
-        let _ = detach(&mount);
-        let _ = std::fs::remove_dir(&mount);
+        let result = copy_app(app, mount, existing, destination, approved_replace, expect);
+        let _ = detach(mount);
         result
     }
 
-    /// Copies the `.app` bundle from `mount` into staging, verifies it, and swaps it into Applications.
+    pub fn install_zip(
+        app: &CraftApp,
+        archive: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        approved_replace: Option<&Path>,
+        paths: &Paths,
+        expect: &Expect<'_>,
+    ) -> Result<PathBuf, String> {
+        let unpacked = tempfile::tempdir_in(&paths.cache).map_err(|e| format!("couldn't create a folder to unpack the app ({e})"))?;
+        use artcraft_launcher_core::curated::{
+            ALT_TAB, AMETHYST, DYAD, GITHUB_DESKTOP, HAMMERSPOON, HIDDEN_BAR, ICE, KEYCASTR, MACCY, NETNEWSWIRE, SLOTH, STELLARIUM, SWIFTBAR,
+        };
+
+        let framework_links = [ALT_TAB.id, AMETHYST.id, DYAD.id, HAMMERSPOON.id, ICE.id, KEYCASTR.id, MACCY.id, NETNEWSWIRE.id].contains(&app.id)
+            || (app.id, app.repo) == (HIDDEN_BAR.id, HIDDEN_BAR.repo)
+            || (app.id, app.repo) == (SWIFTBAR.id, SWIFTBAR.repo)
+            || app.uses_iterm2_releases()
+            || app.uses_itsycal_releases()
+            || (app.id, app.repo) == (GITHUB_DESKTOP.id, GITHUB_DESKTOP.repo)
+            || (app.id, app.repo) == (STELLARIUM.id, STELLARIUM.repo)
+            || (app.id, app.repo) == (SLOTH.id, SLOTH.repo);
+        extract_app_zip(archive, unpacked.path(), &format!("{}.app", app.mac_bundle_name()), framework_links)?;
+        copy_app(app, unpacked.path(), existing, destination, approved_replace, expect)
+    }
+
+    pub(super) fn install_tar(
+        app: &CraftApp,
+        archive: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        approved_replace: Option<&Path>,
+        paths: &Paths,
+        expect: &Expect<'_>,
+    ) -> Result<PathBuf, String> {
+        let unpacked = tempfile::tempdir_in(&paths.cache).map_err(|e| format!("couldn't create a folder to unpack the app ({e})"))?;
+        if app.mac_package_kind() == PackageKind::MacTarXz {
+            extract_sigil_archive(archive, unpacked.path())?;
+        } else {
+            extract_ruffle_tar(archive, unpacked.path())?;
+        }
+        copy_app(app, unpacked.path(), existing, destination, approved_replace, expect)
+    }
+
+    // The caller admits only hash-pinned Sigil releases. BSD tar preserves the Apple code
+    // signature attributes and framework links. Its write permissions are scoped to staging.
+    fn extract_sigil_archive(archive: &Path, staging: &Path) -> Result<(), String> {
+        const SANDBOX: &str = "/usr/bin/sandbox-exec";
+        const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
+            (allow file-write* (subpath (param "APP_STAGE")) (literal (param "APP_STAGE")))"#;
+        let staging = staging.canonicalize().map_err(|error| error.to_string())?;
+        let archive = archive.canonicalize().map_err(|error| error.to_string())?;
+        let stage_path = staging.to_str().ok_or("unusual characters in the staging path")?;
+        let mut command = process::command(SANDBOX);
+        command
+            .args(["-D", &format!("APP_STAGE={stage_path}"), "-p", PROFILE, "/usr/bin/tar", "--no-same-owner", "-x", "-f"])
+            .arg(archive)
+            .arg("-C")
+            .arg(&staging)
+            .env("TMPDIR", &staging);
+        process::run_command(command, SANDBOX, Duration::from_secs(90))?;
+        if !exact_directory(&staging, &["Sigil.app"]) || !std::fs::symlink_metadata(staging.join("Sigil.app")).is_ok_and(|meta| meta.is_dir()) {
+            return Err("The macOS archive does not have the reviewed Sigil bundle layout.".into());
+        }
+        Ok(())
+    }
+
+    fn extract_ruffle_tar(archive: &Path, staging: &Path) -> Result<(), String> {
+        use std::os::unix::fs::PermissionsExt;
+
+        const MAX_ENTRIES: usize = 2_000;
+        const MAX_BYTES: u64 = 256 * 1024 * 1024;
+        let file = std::fs::File::open(archive).map_err(|e| e.to_string())?;
+        let mut tar = tar::Archive::new(flate2::read::GzDecoder::new(file));
+        let bundle = Path::new("Ruffle.app");
+        let mut paths = std::collections::BTreeSet::new();
+        let mut bytes = 0u64;
+        // The reviewed archives use ordinary headers. Raw iteration keeps extended headers
+        // from allocating data before the size and entry-type checks.
+        for entry in tar.entries().map_err(|e| e.to_string())?.raw(true) {
+            let mut entry = entry.map_err(|e| e.to_string())?;
+            let kind = entry.header().entry_type();
+            let path = entry.path().map_err(|e| e.to_string())?;
+            let name = path.to_str().ok_or("The app archive contains an invalid path.")?;
+            let name = if kind.is_dir() { name.trim_end_matches('/') } else { name };
+            let relative = Path::new(name);
+            if !matches!(kind, tar::EntryType::Regular | tar::EntryType::Directory)
+                || name.split('/').any(|part| matches!(part, "" | "." | ".."))
+                || name.contains([':', '\\'])
+                || name.chars().any(char::is_control)
+                || !paths.insert(name.to_lowercase())
+                || (relative == bundle && !kind.is_dir())
+            {
+                return Err("The app archive contains an unsafe or duplicate entry.".into());
+            }
+            bytes = bytes.checked_add(entry.size()).filter(|total| *total <= MAX_BYTES).ok_or("The unpacked app archive is too large.")?;
+            if paths.len() > MAX_ENTRIES || (kind.is_dir() && entry.size() != 0) {
+                return Err("The app archive has an invalid directory or too many entries.".into());
+            }
+            if kind.is_file() && matches!(name, "README.md" | "LICENSE.md") {
+                continue;
+            }
+            if !relative.starts_with(bundle) {
+                return Err("The app archive contains an entry outside the expected bundle.".into());
+            }
+            let output = staging.join(relative);
+            if kind.is_dir() {
+                std::fs::create_dir_all(output).map_err(|e| e.to_string())?;
+                continue;
+            }
+            let parent = output.parent().ok_or("The app archive has no bundle folder.")?;
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            let mode = entry.header().mode().map_err(|e| e.to_string())?;
+            let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(output).map_err(|e| e.to_string())?;
+            if std::io::copy(&mut entry, &mut file).map_err(|e| e.to_string())? != entry.size() {
+                return Err("The app archive contains an incomplete file.".into());
+            }
+            file.set_permissions(std::fs::Permissions::from_mode(if mode & 0o111 == 0 { 0o644 } else { 0o755 })).map_err(|e| e.to_string())?;
+        }
+        Ok(())
+    }
+
+    /// Extract the signed NAPS2 payload without executing an installer or touching its receipt DB.
+    pub(super) fn install_pkg(
+        app: &CraftApp,
+        package: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        paths: &Paths,
+        expect: &Expect<'_>,
+    ) -> Result<PathBuf, String> {
+        use artcraft_launcher_core::curated::NAPS2;
+
+        const PKGUTIL: &str = "/usr/sbin/pkgutil";
+        const SPCTL: &str = "/usr/sbin/spctl";
+        const SANDBOX: &str = "/usr/bin/sandbox-exec";
+        const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
+            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
+        let team = NAPS2.mac_team.ok_or("NAPS2 has no configured macOS signing team")?;
+        if (app.id, app.repo, expect.team) != (NAPS2.id, NAPS2.repo, Some(team)) {
+            return Err("This macOS installer has not been reviewed.".into());
+        }
+        let package = package.to_str().ok_or("unusual characters in the macOS package path")?;
+        let deadline = Duration::from_secs(60);
+        let mut signature = process::command(PKGUTIL);
+        signature.args(["--check-signature", package]).env("LC_ALL", "C");
+        let signature = process::run_command(signature, PKGUTIL, deadline)?;
+        let team_suffix = format!(" ({team})");
+        if !signature.lines().map(str::trim).any(|line| line.starts_with("1. Developer ID Installer: ") && line.ends_with(&team_suffix))
+            || !signature.lines().map(str::trim).any(|line| line == "Notarization: trusted by the Apple notary service")
+        {
+            return Err("The macOS package did not pass installer identity and notarization checks.".into());
+        }
+        let assessment = process::run(SPCTL, &["--assess", "--type", "install", "--ignore-cache", "--no-cache", "--raw", package], deadline)?;
+        if !super::macos_verify::assessment_accepted(&assessment) {
+            return Err("macOS did not accept the signed installer package.".into());
+        }
+
+        let stage = tempfile::tempdir_in(&paths.cache).map_err(|error| format!("couldn't stage the macOS package ({error})"))?;
+        let stage_path = stage.path().canonicalize().map_err(|error| error.to_string())?;
+        let expanded = stage_path.join("expanded");
+        let area = stage_path.to_str().ok_or("unusual characters in the staging path")?;
+        let expanded_path = expanded.to_str().ok_or("unusual characters in the expanded staging path")?;
+        let mut unpack = process::command(SANDBOX);
+        unpack
+            .args(["-D", &format!("PACKAGE_STAGE={area}"), "-p", PROFILE, PKGUTIL, "--expand-full", package, expanded_path])
+            .env("TMPDIR", &stage_path);
+        process::run_command(unpack, SANDBOX, deadline)?;
+
+        let component = expanded.join("com.naps2.desktop.pkg");
+        let payload = component.join("Payload");
+        if !exact_directory(&expanded, &["Distribution", "com.naps2.desktop.pkg"])
+            || !exact_directory(&component, &["Bom", "PackageInfo", "Payload"])
+            || !exact_directory(&payload, &["NAPS2.app"])
+        {
+            return Err("The macOS package does not have the reviewed NAPS2 payload layout.".into());
+        }
+        copy_app(app, &payload, existing, destination, None, expect)
+    }
+
+    fn exact_directory(path: &Path, expected: &[&str]) -> bool {
+        if !std::fs::symlink_metadata(path).is_ok_and(|meta| meta.is_dir()) {
+            return false;
+        }
+        let Ok(entries) = std::fs::read_dir(path) else { return false };
+        let mut found = 0;
+        for entry in entries {
+            let Ok(entry) = entry else { return false };
+            if !entry.file_name().to_str().is_some_and(|name| expected.contains(&name))
+                || !entry.file_type().is_ok_and(|kind| kind.is_file() || kind.is_dir())
+            {
+                return false;
+            }
+            found += 1;
+        }
+        found == expected.len()
+    }
+
+    const DEFAULT_ZIP_BYTES: u64 = 768 * 1024 * 1024;
+
+    fn zip_extraction_limits(bundle: &str, framework_links: bool) -> (usize, u64) {
+        // These exact signed archives exceed the generic limits. Their recipes pin the bytes.
+        match (framework_links, bundle) {
+            (true, "GitHub Desktop.app") => (4096, 1_211_690_181),
+            (true, "iTerm.app") => (4500, DEFAULT_ZIP_BYTES),
+            (true, "Itsycal.app") => (166, 3_033_757),
+            (true, "Stellarium.app") => (4473, 877_976_263),
+            _ => (4096, DEFAULT_ZIP_BYTES),
+        }
+    }
+
+    fn extract_app_zip(archive: &Path, unpacked: &Path, bundle: &str, framework_links: bool) -> Result<(), String> {
+        use std::io::Read;
+        use std::os::unix::fs::PermissionsExt;
+        use std::path::Component;
+
+        let (max_files, max_extracted_bytes) = zip_extraction_limits(bundle, framework_links);
+        let file = std::fs::File::open(archive).map_err(|e| e.to_string())?;
+        if file.metadata().map_err(|e| e.to_string())?.len() > DEFAULT_ZIP_BYTES {
+            return Err("The app ZIP is too large.".into());
+        }
+        let mut zip = zip::ZipArchive::new(file).map_err(|e| format!("couldn't read the app ZIP ({e})"))?;
+        if zip.len() > max_files {
+            return Err("The app ZIP has too many files.".into());
+        }
+        let mut total = 0u64;
+        let mut entries = std::collections::BTreeSet::new();
+        let mut links = Vec::new();
+        for index in 0..zip.len() {
+            let mut entry = zip.by_index(index).map_err(|e| e.to_string())?;
+            let name = entry.name().map_err(|e| e.to_string())?;
+            let relative = Path::new(if entry.is_dir() { name.trim_end_matches('/') } else { &name });
+            let mut components = relative.components();
+            let mode = entry.unix_mode().unwrap_or(0);
+            let file_type = mode & 0o170000;
+            // The older ZIP has this one Finder sidecar outside its bundle. The current ZIP
+            // includes AppleDouble records directly beside app files. They are metadata, not files
+            // in the signed bundle: materializing them breaks macOS resource sealing.
+            let legacy_keycastr_sidecar =
+                framework_links && bundle == "KeyCastr.app" && name == "__MACOSX/KeyCastr.app/Contents/Resources/._KeyCastrStatusItemInactive.png";
+            let netnewswire_sidecar = framework_links && bundle == "NetNewsWire.app" && name == "__MACOSX/._NetNewsWire.app";
+            // The two reviewed Loop archives use only these external AppleDouble records.
+            let loop_sidecar = bundle == "Loop.app"
+                && matches!(
+                    name.as_ref(),
+                    "__MACOSX/._Loop.app"
+                        | "__MACOSX/Loop.app/Contents/Resources/._Defaults_Defaults.bundle"
+                        | "__MACOSX/Loop.app/Contents/Resources/._ZIPFoundation_ZIPFoundation.bundle"
+                );
+            let appledouble =
+                loop_sidecar || (framework_links && relative.file_name().and_then(|name| name.to_str()).is_some_and(|name| name.starts_with("._")));
+            // The reviewed Hidden Bar ZIPs mirror their bundle's AppleDouble metadata under __MACOSX.
+            let hidden_bar_metadata = framework_links
+                && bundle == "Hidden Bar.app"
+                && (relative == Path::new("__MACOSX") || relative.starts_with("__MACOSX/Hidden Bar.app"))
+                && (entry.is_dir() || appledouble);
+            const SWIFTBAR_SIDECAR: &str = "__MACOSX/SwiftBar.app/Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/._Info.plist";
+            let swiftbar_metadata = framework_links
+                && bundle == "SwiftBar.app"
+                && (name == SWIFTBAR_SIDECAR || (entry.is_dir() && SWIFTBAR_SIDECAR.starts_with(name.as_ref())));
+            let itsycal_metadata = framework_links && bundle == "Itsycal.app" && itsycal_localization_metadata(name.as_ref(), entry.is_dir());
+            let mirrored_metadata = hidden_bar_metadata || swiftbar_metadata || itsycal_metadata;
+            let dyad_git_root = dyad_git_link_root(bundle, relative);
+            let is_dyad_git_link = dyad_git_root.is_some();
+            let stellarium_target = stellarium_library_link(bundle, relative);
+            let link_root = if framework_links && file_type == 0o120000 && !entry.is_dir() {
+                framework_root(bundle, relative)
+                    .or(dyad_git_root)
+                    .or_else(|| stellarium_target.map(|_| Path::new(bundle).join("Contents/Frameworks")))
+            } else {
+                None
+            };
+            if name.contains(['\\', ':'])
+                || name.chars().any(char::is_control)
+                || name.split('/').any(|part| part == "." || part == "..")
+                || (components.next() != Some(Component::Normal(bundle.as_ref()))
+                    && !legacy_keycastr_sidecar
+                    && !netnewswire_sidecar
+                    && !loop_sidecar
+                    && !mirrored_metadata)
+                || (appledouble && (file_type != 0o100000 || entry.is_dir()))
+                || (!matches!(file_type, 0 | 0o100000 | 0o040000) && link_root.is_none())
+                || (file_type == 0o040000 && !entry.is_dir())
+                || (relative == Path::new(bundle) && !entry.is_dir())
+                || !entries.insert(relative.to_string_lossy().to_lowercase())
+            {
+                return Err("The app ZIP has a path, link or entry outside the expected bundle layout.".into());
+            }
+            let output = unpacked.join(relative);
+            if entry.is_dir() {
+                if !mirrored_metadata {
+                    std::fs::create_dir_all(output).map_err(|e| e.to_string())?;
+                }
+                continue;
+            }
+            let size = entry.size();
+            total = total.checked_add(size).filter(|n| *n <= max_extracted_bytes).ok_or("The unpacked app ZIP is too large.")?;
+            if appledouble {
+                let mut header = [0u8; 8];
+                const APPLEDOUBLE_V2: [u8; 8] = [0, 5, 0x16, 7, 0, 2, 0, 0];
+                if size < 26 || entry.read_exact(&mut header).is_err() || header != APPLEDOUBLE_V2 {
+                    return Err("The app ZIP contains an invalid AppleDouble sidecar.".into());
+                }
+                continue;
+            }
+            let parent = output.parent().ok_or("The app ZIP has no bundle folder.")?;
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+            if let Some(link_root) = link_root {
+                // Write the ordinary files and prepare every parent directory before making any links.
+                // Nothing from this or a later archive entry can be written through a link.
+                let mut target = String::new();
+                if size == 0
+                    || size > 1024
+                    || (&mut entry).take(size + 1).read_to_string(&mut target).map_err(|e| e.to_string())? as u64 != size
+                    || target.contains(['\\', ':'])
+                    || target.chars().any(char::is_control)
+                    || target.split('/').any(|part| part.is_empty() || part == "." || part == "..")
+                    || !Path::new(&target).components().all(|part| matches!(part, Component::Normal(_)))
+                    || (is_dyad_git_link && !matches!(target.as_str(), "git" | "git-remote-http"))
+                    || stellarium_target.is_some_and(|expected| target != expected)
+                {
+                    return Err("The app ZIP contains an invalid link target.".into());
+                }
+                links.push((output, target, unpacked.join(link_root)));
+                continue;
+            }
+            let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(output).map_err(|e| e.to_string())?;
+            if std::io::copy(&mut (&mut entry).take(size.saturating_add(1)), &mut file).map_err(|e| e.to_string())? != size {
+                return Err("The app ZIP has an unexpected unpacked size.".into());
+            }
+            file.set_permissions(std::fs::Permissions::from_mode(if mode & 0o111 != 0 { 0o755 } else { 0o644 })).map_err(|e| e.to_string())?;
+        }
+        for (link, target, _) in &links {
+            std::os::unix::fs::symlink(target, link).map_err(|e| e.to_string())?;
+        }
+        for (link, _, link_root) in links {
+            let resolved = std::fs::canonicalize(link).map_err(|e| format!("The app ZIP contains an unresolved link ({e})."))?;
+            let link_root = std::fs::canonicalize(link_root).map_err(|e| e.to_string())?;
+            if !resolved.starts_with(link_root) {
+                return Err("The app ZIP contains a link outside its permitted directory.".into());
+            }
+        }
+        Ok(())
+    }
+
+    fn framework_root(bundle: &str, relative: &Path) -> Option<PathBuf> {
+        use std::path::Component;
+
+        let roots = Path::new(bundle).join("Contents").join("Frameworks");
+        let mut parts = relative.strip_prefix(&roots).ok()?.components();
+        let Component::Normal(framework) = parts.next()? else { return None };
+        if Path::new(framework).extension()? != "framework" || parts.next().is_none() {
+            return None;
+        }
+        Some(roots.join(framework))
+    }
+
+    fn itsycal_localization_metadata(name: &str, directory: bool) -> bool {
+        // The reviewed archives contain Finder metadata only for these localized menu files.
+        const RESOURCES: &str = "__MACOSX/Itsycal.app/Contents/Resources/";
+        const LANGUAGES: [&str; 6] = ["cs", "de", "fr", "it", "ko", "zh-Hans"];
+        (directory && RESOURCES.starts_with(name))
+            || LANGUAGES.iter().any(|lang| {
+                let folder = format!("{RESOURCES}{lang}.lproj/");
+                if directory { name == folder } else { name.strip_prefix(&folder) == Some("._MainMenu.strings") }
+            })
+    }
+
+    fn stellarium_library_link(bundle: &str, relative: &Path) -> Option<&'static str> {
+        if bundle != "Stellarium.app" || relative.parent()? != Path::new("Stellarium.app/Contents/Frameworks") {
+            return None;
+        }
+        // The reviewed archives ship these two names for one signed library.
+        match relative.file_name()?.to_str()? {
+            "libShowMySky-Qt6.dylib" => Some("libShowMySky-Qt6.15.dylib"),
+            "libShowMySky-Qt6.15.dylib" => Some("libShowMySky-Qt6.15.0.0.dylib"),
+            _ => None,
+        }
+    }
+
+    fn dyad_git_link_root(bundle: &str, relative: &Path) -> Option<PathBuf> {
+        let root = Path::new("dyad.app/Contents/Resources/git/libexec/git-core");
+        let name = relative.file_name()?.to_str()?;
+        (bundle == "dyad.app" && relative.parent() == Some(root) && name.starts_with("git-") && name != "git-remote-http").then(|| root.to_path_buf())
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn ruffle_tar_accepts_regular_bundle_files_but_rejects_aliases() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("ruffle.tar.gz");
+        let executable = "Ruffle.app/Contents/MacOS/ruffle";
+        for (index, (name, kind, accepted)) in [
+            (executable, tar::EntryType::Regular, true),
+            (executable, tar::EntryType::Symlink, false),
+            ("Other.app/Contents/MacOS/ruffle", tar::EntryType::Regular, false),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let output = root.path().join(index.to_string());
+            std::fs::create_dir(&output).unwrap();
+            let file = std::fs::File::create(&archive).unwrap();
+            let mut builder = tar::Builder::new(flate2::write::GzEncoder::new(file, flate2::Compression::fast()));
+            let mut header = tar::Header::new_ustar();
+            header.set_entry_type(kind);
+            header.set_mode(0o755);
+            if kind.is_symlink() {
+                header.set_size(0);
+                builder.append_link(&mut header, name, "other").unwrap();
+            } else {
+                header.set_size(1);
+                builder.append_data(&mut header, name, &b"x"[..]).unwrap();
+            }
+            builder.into_inner().unwrap().finish().unwrap();
+            assert_eq!(extract_ruffle_tar(&archive, &output).is_ok(), accepted);
+            if accepted {
+                let copied = output.join(executable);
+                assert_eq!(std::fs::read(&copied).unwrap(), b"x");
+                assert_ne!(copied.metadata().unwrap().permissions().mode() & 0o111, 0);
+            } else {
+                assert_eq!(std::fs::read_dir(&output).unwrap().count(), 0);
+            }
+        }
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn dyad_zip_confines_bundled_git_links() {
+        use zip::write::SimpleFileOptions;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("app.zip");
+        let git = "dyad.app/Contents/Resources/git/libexec/git-core";
+        for (index, (link, target, accepted)) in [
+            (format!("{git}/git-fetch"), "git", true),
+            (format!("{git}/git-fetch"), "../git", false),
+            (format!("{git}/git-fetch"), "other", false),
+            (format!("{git}/subdir/git-fetch"), "git", false),
+            (format!("{git}/git-remote-http"), "git", false),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let output = root.path().join(index.to_string());
+            std::fs::create_dir(&output).unwrap();
+            let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            for name in ["git", "other"] {
+                writer.start_file(format!("{git}/{name}"), SimpleFileOptions::default()).unwrap();
+            }
+            writer.add_symlink(&link, target, SimpleFileOptions::default()).unwrap();
+            writer.finish().unwrap();
+            assert_eq!(extract_app_zip(&archive, &output, "dyad.app", true).is_ok(), accepted, "{link} -> {target}");
+        }
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn stellarium_zip_preserves_only_the_reviewed_library_aliases() {
+        use zip::write::SimpleFileOptions;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("stellarium.zip");
+        let lib = "Stellarium.app/Contents/Frameworks";
+        for (index, (alias, target, framework_links, accepted)) in [
+            ("libShowMySky-Qt6.dylib", "libShowMySky-Qt6.15.dylib", true, true),
+            ("libShowMySky-Qt6.dylib", "other.dylib", true, false),
+            ("unreviewed.dylib", "libShowMySky-Qt6.15.dylib", true, false),
+            ("libShowMySky-Qt6.dylib", "libShowMySky-Qt6.15.dylib", false, false),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let output = root.path().join(index.to_string());
+            std::fs::create_dir(&output).unwrap();
+            let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            for name in ["libShowMySky-Qt6.15.0.0.dylib", "other.dylib"] {
+                writer.start_file(format!("{lib}/{name}"), SimpleFileOptions::default()).unwrap();
+            }
+            writer.add_symlink(format!("{lib}/libShowMySky-Qt6.15.dylib"), "libShowMySky-Qt6.15.0.0.dylib", SimpleFileOptions::default()).unwrap();
+            writer.add_symlink(format!("{lib}/{alias}"), target, SimpleFileOptions::default()).unwrap();
+            writer.finish().unwrap();
+            assert_eq!(extract_app_zip(&archive, &output, "Stellarium.app", framework_links).is_ok(), accepted, "{alias} -> {target}");
+            if accepted {
+                assert_eq!(
+                    output.join(lib).join(alias).canonicalize().unwrap(),
+                    output.join(lib).join("libShowMySky-Qt6.15.0.0.dylib").canonicalize().unwrap()
+                );
+            }
+        }
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn special_zip_limits_require_the_reviewed_framework_layout() {
+        assert_eq!(zip_extraction_limits("GitHub Desktop.app", true), (4096, 1_211_690_181));
+        assert_eq!(zip_extraction_limits("Stellarium.app", true), (4473, 877_976_263));
+        for bundle in ["GitHub Desktop.app", "Stellarium.app"] {
+            assert_eq!(zip_extraction_limits(bundle, false), (4096, DEFAULT_ZIP_BYTES));
+        }
+        assert_eq!(zip_extraction_limits("Other.app", true), (4096, DEFAULT_ZIP_BYTES));
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn mac_app_zip_rejects_outside_paths_and_symlinks() {
+        use zip::write::SimpleFileOptions;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("app.zip");
+        let output = root.path().join("unpacked");
+        std::fs::create_dir(&output).unwrap();
+        for name in ["Godot.app/../../outside", "/Godot.app/Contents/Info.plist", "Other.app/Contents/file", "Godot.app"] {
+            let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            writer.start_file(name, SimpleFileOptions::default()).unwrap();
+            writer.finish().unwrap();
+            assert!(extract_app_zip(&archive, &output, "Godot.app", false).is_err(), "{name}");
+        }
+        let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+        writer.add_symlink("Godot.app/Contents/link", "../../outside", SimpleFileOptions::default()).unwrap();
+        writer.finish().unwrap();
+        assert!(extract_app_zip(&archive, &output, "Godot.app", false).is_err());
+        assert!(!root.path().join("outside").exists());
+        assert_eq!(std::fs::read_dir(output).unwrap().count(), 0);
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn keycastr_zip_confines_framework_links_and_ignores_the_known_finder_metadata() {
+        use std::io::Write;
+        use zip::write::SimpleFileOptions;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("app.zip");
+        const FRAMEWORK: &str = "KeyCastr.app/Contents/Frameworks/X.framework";
+        let options = SimpleFileOptions::default().unix_permissions(0o644);
+        let sidecar_header = [0, 5, 0x16, 7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        let cases = [
+            ("Versions/Current/Binary", false, true),
+            ("../Elsewhere", false, false),
+            ("/etc/passwd", false, false),
+            ("Versions/Current/Missing", false, false),
+            ("Versions/Current/Binary", true, false),
+        ];
+        for (index, (target, child_through_link, expected)) in cases.into_iter().enumerate() {
+            let output = root.path().join(index.to_string());
+            std::fs::create_dir(&output).unwrap();
+            let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            writer.add_symlink(format!("{FRAMEWORK}/Binary"), target, options).unwrap();
+            writer.add_symlink(format!("{FRAMEWORK}/Versions/Current"), "A", options).unwrap();
+            writer.start_file(format!("{FRAMEWORK}/Versions/A/Binary"), options).unwrap();
+            writer.write_all(b"fixture").unwrap();
+            writer.start_file("__MACOSX/KeyCastr.app/Contents/Resources/._KeyCastrStatusItemInactive.png", options).unwrap();
+            writer.write_all(&sidecar_header).unwrap();
+            writer.start_file(format!("{FRAMEWORK}/Versions/A/._Binary"), options).unwrap();
+            writer.write_all(&sidecar_header).unwrap();
+            if child_through_link {
+                writer.start_file(format!("{FRAMEWORK}/Versions/Current/external-data"), options).unwrap();
+            }
+            writer.finish().unwrap();
+            assert_eq!(extract_app_zip(&archive, &output, "KeyCastr.app", true).is_ok(), expected, "{target}");
+            assert!(!output.join("__MACOSX").exists());
+            assert!(!output.join(FRAMEWORK).join("Versions/A/._Binary").exists());
+            if expected {
+                assert_eq!(std::fs::read(output.join(FRAMEWORK).join("Binary")).unwrap(), b"fixture");
+            }
+        }
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn loop_zip_ignores_only_well_formed_reviewed_sidecars() {
+        use std::io::Write;
+        use zip::write::SimpleFileOptions;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("loop.zip");
+        let sidecar_header = [0, 5, 0x16, 7, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        for (index, (name, content, expected)) in [
+            ("__MACOSX/._Loop.app", sidecar_header.as_slice(), true),
+            ("__MACOSX/Loop.app/Contents/Resources/._Defaults_Defaults.bundle", sidecar_header.as_slice(), true),
+            ("__MACOSX/._Loop.app", b"invalid", false),
+            ("__MACOSX/._Other.app", sidecar_header.as_slice(), false),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let output = root.path().join(index.to_string());
+            std::fs::create_dir(&output).unwrap();
+            let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            let options = SimpleFileOptions::default().unix_permissions(0o644);
+            writer.start_file("Loop.app/Contents/Info.plist", options).unwrap();
+            writer.write_all(b"fixture").unwrap();
+            writer.start_file(name, options).unwrap();
+            writer.write_all(content).unwrap();
+            writer.finish().unwrap();
+            assert_eq!(extract_app_zip(&archive, &output, "Loop.app", false).is_ok(), expected, "{name}");
+            assert!(!output.join("__MACOSX").exists());
+        }
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn menu_bar_zip_ignores_only_reviewed_mirrored_appledouble() {
+        use std::io::Write;
+        use zip::write::SimpleFileOptions;
+
+        let root = tempfile::tempdir().unwrap();
+        let archive = root.path().join("menu-bar.zip");
+        let options = SimpleFileOptions::default().unix_permissions(0o644);
+        let mut sidecar = [0; 26];
+        sidecar[..8].copy_from_slice(&[0, 5, 0x16, 7, 0, 2, 0, 0]);
+        let cases = [
+            ("Hidden Bar.app", "Contents/._Info.plist", sidecar.as_slice(), true),
+            ("Hidden Bar.app", "Contents/._Info.plist", b"invalid", false),
+            ("Hidden Bar.app", "Contents/Info.plist", sidecar.as_slice(), false),
+            ("Hidden Bar.app", "../Other.app/Contents/._Info.plist", sidecar.as_slice(), false),
+            ("SwiftBar.app", "Contents/Library/LoginItems/LaunchAtLoginHelper.app/Contents/._Info.plist", sidecar.as_slice(), true),
+            ("SwiftBar.app", "Contents/._Info.plist", sidecar.as_slice(), false),
+        ];
+        for (index, (bundle, suffix, content, accepted)) in cases.into_iter().enumerate() {
+            let output = root.path().join(index.to_string());
+            std::fs::create_dir(&output).unwrap();
+            let mut writer = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+            writer.start_file(format!("{bundle}/Contents/Info.plist"), options).unwrap();
+            writer.write_all(b"fixture").unwrap();
+            writer.add_directory("__MACOSX/", options).unwrap();
+            writer.add_directory(format!("__MACOSX/{bundle}/"), options).unwrap();
+            let name = format!("__MACOSX/{bundle}/{suffix}");
+            writer.start_file(&name, options).unwrap();
+            writer.write_all(content).unwrap();
+            writer.finish().unwrap();
+            assert_eq!(extract_app_zip(&archive, &output, bundle, true).is_ok(), accepted, "{name}");
+            assert!(!output.join("__MACOSX").exists());
+        }
+    }
+
+    /// LocalAI 5.1.0 renamed `local-ai-launcher.app` to `LocalAI.app`: both DMGs must yield their app.
+    #[cfg(test)]
+    #[test]
+    fn localai_disk_images_yield_the_app_under_its_old_and_new_name() {
+        use artcraft_launcher_core::curated::LOCALAI;
+
+        for (name, label) in [("LocalAI", "5.1.0"), ("local-ai-launcher", "5.0.1")] {
+            let root = tempfile::tempdir().unwrap();
+            let mount = root.path().join("mount");
+            let destination = root.path().join("Applications");
+            let contents = mount.join(format!("{name}.app/Contents"));
+            std::fs::create_dir_all(&contents).unwrap();
+            std::fs::create_dir_all(&destination).unwrap();
+            let plist = plist::Dictionary::from_iter([
+                ("CFBundleIdentifier", plist::Value::String("io.localai.launcher".into())),
+                ("CFBundleShortVersionString", plist::Value::String(label.into())),
+            ]);
+            plist::Value::Dictionary(plist).to_file_xml(contents.join("Info.plist")).unwrap();
+            let result = copy_app(&LOCALAI, &mount, None, Some(&destination), None, &Expect { team: None, version: None });
+            assert_eq!(result, Ok(destination.join(format!("{name}.app"))), "{name}");
+        }
+    }
+
+    /// Copies the `.app` from a mounted or extracted package, verifies it and swaps it into Applications.
+    #[cfg(test)]
+    #[test]
+    fn logseq_db_cannot_replace_a_file_edition_bundle() {
+        let root = tempfile::tempdir().unwrap();
+        let mount = root.path().join("mount");
+        let destination = root.path().join("Applications");
+        let make_bundle = |parent: &Path, version: &str| {
+            let path = parent.join("Logseq.app");
+            let contents = path.join("Contents");
+            std::fs::create_dir_all(&contents).unwrap();
+            let plist = plist::Dictionary::from_iter([
+                ("CFBundleIdentifier", plist::Value::String("com.logseq.logseq".into())),
+                ("CFBundleShortVersionString", plist::Value::String(version.into())),
+            ]);
+            plist::Value::Dictionary(plist).to_file_xml(contents.join("Info.plist")).unwrap();
+            path
+        };
+        let legacy = make_bundle(&destination, "0.10.15");
+        make_bundle(&mount, "2.0.2");
+        let old_plist = std::fs::read(legacy.join("Contents/Info.plist")).unwrap();
+        let rejected = copy_app(
+            &artcraft_launcher_core::curated::LOGSEQ_DB,
+            &mount,
+            None,
+            Some(&destination),
+            Some(&legacy),
+            &Expect { team: None, version: None },
+        );
+        assert!(rejected.unwrap_err().contains("already exists"));
+        assert_eq!(std::fs::read(legacy.join("Contents/Info.plist")).unwrap(), old_plist);
+    }
+
     fn copy_app(
         app: &CraftApp,
         mount: &Path,
@@ -2017,6 +3403,16 @@ pub mod macos {
         approved_replace: Option<&Path>,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
+        let prusa = artcraft_launcher_core::curated::PRUSA_SLICER;
+        let mount = if (app.id, app.repo) == (prusa.id, prusa.repo) {
+            let nested = mount.join("Original Prusa Drivers");
+            if !std::fs::symlink_metadata(&nested).is_ok_and(|metadata| metadata.is_dir()) {
+                return Err("the disk image does not contain the expected PrusaSlicer directory".into());
+            }
+            nested
+        } else {
+            mount.to_path_buf()
+        };
         let (src, bundle) = app
             .mac_bundle_names()
             .map(|n| {
@@ -2033,7 +3429,11 @@ pub mod macos {
         {
             return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
         }
-        if approved_replace.is_none_or(|approved| approved != dest)
+        let logseq_db = artcraft_launcher_core::curated::LOGSEQ_DB;
+        // The file edition shares the bundle name and ID. A generic overwrite confirmation is
+        // not permission to replace it with the database edition.
+        let protect_logseq_edition = (app.id, app.repo) == (logseq_db.id, logseq_db.repo);
+        if (protect_logseq_edition || approved_replace.is_none_or(|approved| approved != dest))
             && std::fs::symlink_metadata(&dest).is_ok()
             && (std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) || crate::detect::macos::read_bundle(app, &dest).is_none())
         {
@@ -2042,18 +3442,95 @@ pub mod macos {
         let staging = super::staging_dir(&dir)?;
         let staged = staging.path().join(&bundle);
         let (Some(src_s), Some(staged_s)) = (src.to_str(), staged.to_str()) else { return Err("unusual characters in a path".into()) };
-        // ditto keeps the code signature and symlinks intact. The disk image's volume adds Finder
-        // metadata (com.apple.FinderInfo) to the files; leave it and the extended attributes
-        // behind, or `codesign --verify --strict` rejects the bundle as carrying "detritus". A
-        // bundle's signature lives in its files, not in extended attributes.
-        process::run(DITTO, &["--norsrc", "--noextattr", "--noacl", src_s, staged_s], Duration::from_secs(600))
-            .map_err(|reason| format!("couldn't copy the app: {reason}"))?;
+        // Pinta's .NET libraries and SQLite Browser 3.12.2's Qt translations store
+        // detached signatures in extended attributes. The staged copy still goes
+        // through the same signature and notarization checks.
+        let sqlite = artcraft_launcher_core::curated::DB_BROWSER_SQLITE;
+        let sqlite_legacy =
+            (app.id, app.repo) == (sqlite.id, sqlite.repo) && expect.version == Some(&artcraft_launcher_core::version::Version::new(3, 12, 2));
+        // Calibre's frozen Python library carries a detached Developer ID signature.
+        let calibre = artcraft_launcher_core::curated::CALIBRE;
+        let calibre_detached_signature = (app.id, app.repo, app.bundle, expect.team) == (calibre.id, calibre.repo, calibre.bundle, calibre.mac_team);
+        // Sigil's Python bundle also uses detached code signatures in extended attributes.
+        // MacTarXz has already authenticated the archive's exact bytes before extraction.
+        let sigil = artcraft_launcher_core::curated::SIGIL;
+        let sigil_detached_signature = (app.id, app.repo, app.bundle, expect.team) == (sigil.id, sigil.repo, sigil.bundle, sigil.mac_team);
+        let args = if app.id == artcraft_launcher_core::curated::PINTA.id
+            || sigil_detached_signature
+            || sqlite_legacy
+            || calibre_detached_signature
+            || freecad_detached_signature(app, expect)
+            || reviewed_dmg_detached_signature(app, expect)
+        {
+            ["--rsrc", "--extattr", "--noacl", src_s, staged_s]
+        } else {
+            ["--norsrc", "--noextattr", "--noacl", src_s, staged_s]
+        };
+        process::run(DITTO, &args, Duration::from_secs(600)).map_err(|reason| format!("couldn't copy the app: {reason}"))?;
         if !std::fs::symlink_metadata(&staged).is_ok_and(|m| m.is_dir()) {
             return Err("the copied app is not an app directory".into());
         }
         let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
         check_and_swap(app, &staged, &dest, &found, expect, process::run_with_output)?;
         Ok(dest)
+    }
+
+    // The reviewed FreeCAD builds sign Contents/packages.txt through extended attributes.
+    fn freecad_detached_signature(app: &CraftApp, expect: &Expect<'_>) -> bool {
+        let freecad = artcraft_launcher_core::curated::FREECAD;
+        (app.id, app.repo, app.bundle, expect.team) == (freecad.id, freecad.repo, freecad.bundle, freecad.mac_team)
+            && expect.version.is_some_and(|version| [Version::new(1, 1, 3), Version::new(1, 1, 4)].contains(version))
+    }
+
+    #[test]
+    fn freecad_only_preserves_detached_signatures_for_reviewed_builds() {
+        use artcraft_launcher_core::curated::FREECAD;
+
+        for version in [Version::new(1, 1, 3), Version::new(1, 1, 4)] {
+            let expect = Expect { team: FREECAD.mac_team, version: Some(&version) };
+            assert!(freecad_detached_signature(&FREECAD, &expect));
+            assert!(!freecad_detached_signature(&CraftApp { repo: "example/freecad", ..FREECAD }, &expect));
+            assert!(!freecad_detached_signature(&CraftApp { bundle: Some("org.example.freecad"), ..FREECAD }, &expect));
+            assert!(!freecad_detached_signature(&FREECAD, &Expect { team: Some("0000000000"), version: Some(&version) }));
+        }
+        assert!(!freecad_detached_signature(&FREECAD, &Expect { team: FREECAD.mac_team, version: Some(&Version::new(1, 1, 5)) }));
+        assert!(!freecad_detached_signature(&FREECAD, &Expect { team: FREECAD.mac_team, version: None }));
+    }
+
+    // VideoLAN signs plugins.dat and Material Maker signs its bundled node files
+    // through extended attributes. The staged bundles still undergo strict verification.
+    fn reviewed_dmg_detached_signature(app: &CraftApp, expect: &Expect<'_>) -> bool {
+        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC};
+
+        cfg!(target_arch = "aarch64")
+            && [(VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)]), (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)])]
+                .into_iter()
+                .any(|(recipe, versions)| {
+                    (app.id, app.repo, app.bundle, app.mac_bundle_name(), expect.team)
+                        == (recipe.id, recipe.repo, recipe.bundle, recipe.mac_bundle_name(), recipe.mac_team)
+                        && expect.version.is_some_and(|version| versions.contains(version))
+                })
+    }
+
+    #[test]
+    fn dmg_copy_only_preserves_detached_signatures_for_reviewed_builds() {
+        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC};
+
+        for (app, versions, unreviewed) in [
+            (VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)], Version::new(3, 0, 25)),
+            (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)], Version::new(1, 9, 0)),
+        ] {
+            for version in versions {
+                let expect = Expect { team: app.mac_team, version: Some(&version) };
+                assert_eq!(reviewed_dmg_detached_signature(&app, &expect), cfg!(target_arch = "aarch64"));
+                assert!(!reviewed_dmg_detached_signature(&CraftApp { mac_bundle_name: Some("Renamed"), ..app }, &expect));
+                assert!(!reviewed_dmg_detached_signature(&CraftApp { repo: "example/foreign", ..app }, &expect));
+                assert!(!reviewed_dmg_detached_signature(&CraftApp { bundle: Some("org.example.foreign"), ..app }, &expect));
+                assert!(!reviewed_dmg_detached_signature(&app, &Expect { team: None, version: Some(&version) }));
+            }
+            assert!(!reviewed_dmg_detached_signature(&app, &Expect { team: app.mac_team, version: Some(&unreviewed) }));
+            assert!(!reviewed_dmg_detached_signature(&app, &Expect { team: app.mac_team, version: None }));
+        }
     }
 
     /// Unsigned fixtures are allowed only in test builds, never in production installs.
@@ -2076,10 +3553,14 @@ pub mod macos {
         if let Some(team) = required_team(expect.team, cfg!(test))? {
             super::macos_verify::verify_with(app, bundle, team, run)?;
         }
-        if let Some(want) = expect.version
-            && !found.version.as_ref().is_some_and(|v| same_release(v, want))
-        {
-            return Err(format!("the app inside isn't version {want}, so it wasn't installed"));
+        if let Some(want) = expect.version {
+            let exact_version = [artcraft_launcher_core::curated::DBEAVER_CE, artcraft_launcher_core::curated::KARING]
+                .iter()
+                .any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo));
+            let matches = found.version.as_ref().is_some_and(|version| if exact_version { version == want } else { same_release(version, want) });
+            if !matches {
+                return Err(format!("the app inside isn't version {}, so it wasn't installed", super::version::label(want)));
+            }
         }
         swap_into_place(bundle, destination)
     }
@@ -2114,6 +3595,11 @@ pub mod macos {
     /// Moves an app to the user's Trash (so it can be put back).
     pub fn move_to_trash(path: &Path) -> Result<(), String> {
         let trash = dirs::home_dir().ok_or("no home folder")?.join(".Trash");
+        move_to_trash_in(path, &trash)
+    }
+
+    /// Move into an explicitly selected trash directory (also used by isolated verification).
+    pub fn move_to_trash_in(path: &Path, trash: &Path) -> Result<(), String> {
         let name = path.file_name().ok_or("not an app")?;
         let mut dest = trash.join(name);
         if dest.exists() {
@@ -2364,6 +3850,49 @@ mod freebsd {
     }
 }
 
+/// What a Windows Installer exit code means for a `msiexec` the launcher started without
+/// elevation, which asks Windows for permission itself when `asks_permission` (a per-machine
+/// package): there, a cancel (1602) is above all a declined permission prompt. It changed
+/// nothing, and the person is told so ([`PERMISSION_DECLINED`]) instead of seeing the app go back
+/// to Install in silence (#66). The `/passive` progress window's own Cancel button ends with 1602
+/// too; its person knows. A policy that forbids the package (1625) is no answer to a prompt, so
+/// it stays an error that says what to do ([`explain`]).
+#[cfg(any(windows, test))]
+fn explain_asked(code: Option<i32>, asks_permission: bool) -> Result<(), String> {
+    match code {
+        Some(1602) if asks_permission => Err(PERMISSION_DECLINED.into()),
+        other => explain(other),
+    }
+}
+
+/// Whether a verbose Windows Installer log (UTF-16 with its byte-order mark, or UTF-8) records
+/// error 1730, "you must be an Administrator to remove this application": what a per-machine
+/// removal ends with when its permission prompt is declined. The engine's own note line
+/// (`Note: 1: 1730`) is matched, not the message, which Windows translates.
+#[cfg(any(windows, test))]
+fn administrator_was_needed(log: &[u8]) -> bool {
+    let text = match log {
+        [0xFF, 0xFE, rest @ ..] => {
+            let units: Vec<u16> = rest.as_chunks::<2>().0.iter().map(|pair| u16::from_le_bytes(*pair)).collect();
+            String::from_utf16_lossy(&units)
+        }
+        _ => String::from_utf8_lossy(log).into_owned(),
+    };
+    text.lines().any(|line| line.split_once("]: Note: 1: ").is_some_and(|(_, note)| note.split_whitespace().next() == Some("1730")))
+}
+
+/// What a removal that stopped says: a refused permission after another registration was already
+/// removed did change something, so it is not reported as a cancellation that changed nothing.
+#[cfg(any(windows, test))]
+fn partly_removed(app: &str, removal: msi_downgrade::Removal) -> String {
+    match removal {
+        msi_downgrade::Removal { error, partly: true } if error == PERMISSION_DECLINED => {
+            format!("{app} was only partly removed: Windows didn't get permission to remove the rest")
+        }
+        msi_downgrade::Removal { error, .. } => error,
+    }
+}
+
 /// What a Windows Installer exit code means for the job that ran it.
 #[cfg(any(windows, test))]
 fn explain(code: Option<i32>) -> Result<(), String> {
@@ -2372,6 +3901,7 @@ fn explain(code: Option<i32>) -> Result<(), String> {
         Some(1602) => Err("cancelled".into()),
         Some(1618) => Err("another installation is in progress. Wait for it to finish, then try again.".into()),
         Some(1925 | 1303) => Err("Windows didn't allow the install (administrator permission is needed)".into()),
+        Some(1625) => Err("a Windows policy on this computer doesn't allow this package (error 1625). Ask the computer's administrator".into()),
         Some(c) => Err(format!("the Windows Installer stopped with error {c}")),
         None => Err("the Windows Installer was interrupted".into()),
     }
@@ -2424,11 +3954,11 @@ pub(crate) fn msi_path(msi: &Path) -> Result<PathBuf, String> {
 
 #[cfg(windows)]
 pub mod windows {
-    use artcraft_launcher_core::protocol::CANCELLED;
+    use artcraft_launcher_core::protocol::{CANCELLED, PERMISSION_DECLINED};
 
     use super::{
-        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, cancelled, explain, msi_batch, msi_command, msi_downgrade, msi_folder_argument,
-        msi_log, msi_scope_arguments, msi_session, process, turn,
+        CraftApp, INSTALLER, JobPhase, MsiScope, Path, PathBuf, Stop, administrator_was_needed, cancelled, explain_asked, msi_batch, msi_command,
+        msi_downgrade, msi_folder_argument, msi_log, msi_scope_arguments, msi_session, partly_removed, process, turn,
     };
 
     pub(super) fn msiexec() -> PathBuf {
@@ -2457,7 +3987,7 @@ pub mod windows {
             // once, so the per-machine members don't wait for it.
             gather.leave();
         }
-        in_turn(stop, phase, JobPhase::Installing, || run_direct(package.file, destination, scope))
+        in_turn(stop, phase, JobPhase::Installing, || run_direct(app, package.file, destination, scope))
     }
 
     /// One app's install, as the batch session runs it.
@@ -2480,7 +4010,7 @@ pub mod windows {
             Err(e) => {
                 log::warn!("{}: {e}; installing it by itself", app.name);
                 gather.leave();
-                return in_turn(stop, phase, JobPhase::Installing, || run_direct(package.file, destination, scope));
+                return in_turn(stop, phase, JobPhase::Installing, || run_direct(app, package.file, destination, scope));
             }
         };
         let outcome = INSTALLER.batched_when(
@@ -2493,25 +4023,27 @@ pub mod windows {
         );
         if outcome.as_ref().err().is_some_and(|e| e == msi_session::NO_SESSION) {
             log::warn!("{}: the batch session could not start; installing it by itself", app.name);
-            return in_turn(stop, phase, JobPhase::Installing, || run_direct(package.file, destination, scope));
+            return in_turn(stop, phase, JobPhase::Installing, || run_direct(app, package.file, destination, scope));
         }
         outcome
     }
 
     /// Runs one MSI by itself: `msiexec` asks for permission itself, and the prompt names the package's
     /// publisher.
-    fn run_direct(msi: &Path, destination: Option<&Path>, scope: Option<MsiScope>) -> Result<(), String> {
+    fn run_direct(app: &CraftApp, msi: &Path, destination: Option<&Path>, scope: Option<MsiScope>) -> Result<(), String> {
         use std::os::windows::process::CommandExt;
         let mut command = msi_command(&msiexec(), msi)?;
         if let Some(dir) = destination {
-            command.raw_arg(msi_folder_argument(dir)?);
+            command.raw_arg(msi_folder_argument(app.id, dir)?);
         }
         for argument in msi_scope_arguments(scope) {
             command.raw_arg(argument);
         }
         let status = command.status().map_err(|e| format!("couldn't start the Windows Installer ({e})"))?;
-        explain(status.code()).map_err(|e| match status.code() {
+        // Only a per-user install is sure to ask Windows for nothing.
+        explain_asked(status.code(), scope != Some(MsiScope::PerUser)).map_err(|e| match status.code() {
             Some(1602) | None => e,
+            _ if e == PERMISSION_DECLINED => e,
             _ => format!("{e}. Its log is at {}", msi_log(msi).display()),
         })
     }
@@ -2520,7 +4052,7 @@ pub mod windows {
     /// restart as [`run_msi`], and waits for it.
     pub fn reinstall(msi: &Path) -> Result<(), String> {
         let status = msi_command(&msiexec(), msi)?.status().map_err(|e| format!("couldn't start the Windows Installer ({e})"))?;
-        explain(status.code())
+        explain_asked(status.code(), true)
     }
 
     /// Runs `work` once no other Windows Installer job of ours is running (a second one would
@@ -2584,8 +4116,8 @@ pub mod windows {
                 chosen: chosen.version,
                 previous: previous.version,
                 remove: &mut || remove_listed(app, &installs),
-                install_chosen: &mut || run_direct(chosen.file, destination, scope),
-                reinstall_previous: &mut || run_direct(previous.file, destination, scope),
+                install_chosen: &mut || run_direct(app, chosen.file, destination, scope),
+                reinstall_previous: &mut || run_direct(app, previous.file, destination, scope),
             })
             .map_err(|stopped| {
                 let message = stopped.error.clone();
@@ -2634,8 +4166,8 @@ pub mod windows {
         let script = msi_downgrade::script(
             msi_batch::text(&msiexec())?,
             &removals,
-            &msi_batch::line(chosen.file, destination, scope)?,
-            &msi_batch::line(previous.file, destination, scope)?,
+            &msi_batch::line(app.id, chosen.file, destination, scope)?,
+            &msi_batch::line(app.id, previous.file, destination, scope)?,
         );
         let root =
             std::env::var_os("SystemRoot").map(PathBuf::from).filter(|root| root.is_absolute()).ok_or("SystemRoot is not set to an absolute path")?;
@@ -2656,7 +4188,7 @@ pub mod windows {
     }
 
     pub fn uninstall_msi(app: &CraftApp, stop: &Stop, phase: &mut dyn FnMut(JobPhase)) -> Result<(), String> {
-        in_turn(stop, phase, JobPhase::Removing, || remove_registrations(app).map_err(|removal| removal.error))
+        in_turn(stop, phase, JobPhase::Removing, || remove_registrations(app).map_err(|removal| partly_removed(app.name, removal)))
     }
 
     /// Removes every Windows Installer registration of `app` in turn, within the caller's queue
@@ -2675,11 +4207,28 @@ pub mod windows {
             return Err(msi_downgrade::Removal { error: format!("{} isn't registered with the Windows Installer", app.name), partly: false });
         }
         for (removed, m) in installs.iter().enumerate() {
+            let asks_permission = m.scope == MsiScope::PerMachine;
+            // A per-machine removal whose permission prompt is declined ends with 1603 and
+            // error 1730 ("you must be an Administrator"), which only the log tells apart.
+            let log = std::env::temp_dir().join(format!("{}-removal-{}.log", app.id, std::process::id()));
             let status = process::command(msiexec())
-                .args(["/x", &m.product_code, "/passive", "/norestart"])
+                .args(["/x", &m.product_code, "/passive", "/norestart", "/l*v"])
+                .arg(&log)
                 .status()
                 .map_err(|e| format!("couldn't start the Windows Installer ({e})"))
-                .and_then(|status| explain(status.code()));
+                .and_then(|status| {
+                    let refused =
+                        asks_permission && status.code() == Some(1603) && std::fs::read(&log).is_ok_and(|text| administrator_was_needed(&text));
+                    if refused { Err(PERMISSION_DECLINED.into()) } else { explain_asked(status.code(), asks_permission) }
+                });
+            // A real failure keeps its log and says where it is; anything else leaves nothing behind.
+            let status = match status {
+                Err(e) if e != PERMISSION_DECLINED && e != CANCELLED && log.is_file() => Err(format!("{e}. Its log is at {}", log.display())),
+                other => {
+                    let _ = std::fs::remove_file(&log);
+                    other
+                }
+            };
             if let Err(error) = status {
                 return Err(msi_downgrade::Removal { error, partly: removed > 0 });
             }
@@ -2704,6 +4253,173 @@ fn complete_nightly_install(
 mod tests {
     use super::*;
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn naps2_only_manages_the_official_user_bundle() {
+        use artcraft_launcher_core::curated::{NAPS2, NAPS2_LINUX_FLATPAK_ID};
+
+        let user_bundle = Installed {
+            left_alone: None,
+            version: None,
+            source: InstallSource::Flatpak,
+            location: NAPS2_LINUX_FLATPAK_ID.into(),
+            package: Some(NAPS2_LINUX_FLATPAK_ID.into()),
+            externally_managed: false,
+            origin: Some("naps2-origin".into()),
+            installation: Some("user".into()),
+        };
+        assert!(!is_managed_elsewhere(&NAPS2, &user_bundle));
+        assert!(managed_elsewhere(&NAPS2, &user_bundle, true).is_none());
+        for copy in [
+            Installed { source: InstallSource::Deb, ..user_bundle.clone() },
+            Installed { source: InstallSource::Rpm, ..user_bundle.clone() },
+            Installed { installation: Some("system".into()), ..user_bundle.clone() },
+            Installed { externally_managed: true, ..user_bundle.clone() },
+            Installed { package: Some("com.naps2.desktop".into()), ..user_bundle },
+        ] {
+            assert!(is_managed_elsewhere(&NAPS2, &copy));
+            assert!(managed_elsewhere(&NAPS2, &copy, true).is_some());
+        }
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn reviewed_daily_apps_require_their_verified_macos_versions() {
+        use artcraft_launcher_core::curated;
+
+        for (app, minimum) in [
+            (curated::AUDACITY, (13, 0)),
+            (curated::KEEPASSXC, (12, 0)),
+            (curated::JOPLIN, (12, 0)),
+            (curated::SHOTCUT, (12, 0)),
+            (curated::ZED, (12, 0)),
+            (curated::DRAWIO, (13, 0)),
+            (curated::STATS, (12, 0)),
+            (curated::WHISPERING, (11, 0)),
+            (curated::ENTE_AUTH, (12, 0)),
+            (curated::CRYPTOMATOR, (11, 0)),
+            (curated::DESKREEN, (11, 0)),
+            (curated::NEOVIDE, (12, 0)),
+            (curated::MIST, (12, 0)),
+            (curated::COTEDITOR, (26, 0)),
+            (curated::INVOKE_COMMUNITY, (11, 0)),
+            (curated::KEYCASTR, (11, 0)),
+            (curated::PICARD, (13, 0)),
+            (curated::RASPBERRY_PI_IMAGER, (13, 0)),
+            (curated::WWDC, (12, 0)),
+            (curated::PIKA_COLOR, (14, 0)),
+            (curated::LAPCE, (11, 0)),
+            (curated::MUSESCORE, (11, 0)),
+            (curated::SOLVESPACE, (11, 0)),
+            (curated::VIBE, (11, 0)),
+            (curated::ACTUAL_BUDGET, (12, 0)),
+            (curated::APPFLOWY, (12, 0)),
+            (curated::BLOCKBENCH, (12, 0)),
+            (curated::DOSBOX_STAGING, (12, 0)),
+            (curated::OPENSCREEN, (13, 0)),
+            (curated::LOGSEQ_DB, (12, 0)),
+            (curated::VORTA, (14, 4)),
+        ] {
+            assert_eq!(recipe_macos_minimum(&app), Some(minimum), "{}", app.name);
+        }
+        let vorta = recipe_macos_minimum(&curated::VORTA).unwrap();
+        for (version, supported) in [("14.3.9", false), ("14.4", true), ("14.4.1", true), ("15.0", true), ("14", false), ("14.err", false)] {
+            assert_eq!(macos_major_minor(version).is_some_and(|current| current >= vorta), supported);
+        }
+    }
+
+    #[test]
+    fn neovide_install_rechecks_the_unversioned_dmg_before_downloading() {
+        let app = artcraft_launcher_core::curated::NEOVIDE;
+        let release = release::release_from_sums(app.repo, "0.17.4", &[]);
+        let official = &release.assets[0];
+        assert!(bind_artifact_version(&app, &release, official).is_ok());
+        let old_package = Asset { url: official.url.replace("/0.17.4/", "/0.17.3/"), ..official.clone() };
+        assert!(bind_artifact_version(&app, &release, &old_package).is_err());
+        let mirror = Asset { url: official.url.replace(app.repo, "mirror/neovide"), ..official.clone() };
+        assert!(bind_artifact_version(&app, &release, &mirror).is_err());
+        let unchecked = Asset { sha256: None, ..official.clone() };
+        assert!(bind_artifact_version(&app, &release, &unchecked).is_err());
+        let bad_digest = Asset { sha256: Some("0".repeat(64)), ..official.clone() };
+        assert!(bind_artifact_version(&app, &release, &bad_digest).is_err());
+        let bad_size = Asset { size: official.size + 1, ..official.clone() };
+        assert!(bind_artifact_version(&app, &release, &bad_size).is_err());
+    }
+
+    #[test]
+    fn zettlr_binds_both_reviewed_platform_packages() {
+        let app = artcraft_launcher_core::curated::ZETTLR;
+        for tag in ["v4.10.0", "v4.11.0"] {
+            let release = release::release_from_sums(app.repo, tag, &[]);
+            let linux = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).unwrap();
+            assert!(bind_artifact_version(&app, &release, linux).is_ok());
+            let wrong_name = Asset { name: linux.name.replace("x86_64", "arm64"), ..linux.clone() };
+            assert!(bind_artifact_version(&app, &release, &wrong_name).is_err());
+
+            if tag == "v4.11.0" {
+                let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
+                assert!(bind_artifact_version(&app, &release, mac).is_ok());
+                let no_checksum = Asset { sha256: None, ..mac.clone() };
+                assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
+            }
+        }
+    }
+
+    #[test]
+    fn the_mac_dmg_gate_judges_only_dmgs_across_the_catalog() {
+        let apps = artcraft_launcher_core::hosted_catalog::apps();
+        let gated = apps.iter().filter(|app| release::qualified_mac_dmg_recipe(&[app.id]).is_some()).count();
+        assert!(gated > 1);
+        for app in apps {
+            let package = |name: &str| Asset { name: format!("{}-1.2.3{name}", app.id), ..Asset::default() };
+            for other in ["-x86_64.AppImage", "-x64.msi", "-portable.zip", "_amd64.deb", "-mac.zip", ".pkg", ".tar.xz"] {
+                assert!(mac_dmg_gate(app, &package(other)).is_none(), "{} {other}", app.id);
+            }
+            assert_eq!(mac_dmg_gate(app, &package(".dmg")).is_some(), release::qualified_mac_dmg_recipe(&[app.id]).is_some(), "{}", app.id);
+        }
+    }
+
+    #[test]
+    fn apps_with_a_mac_dmg_recipe_also_bind_their_reviewed_linux_appimages() {
+        use artcraft_launcher_core::curated::{MUSESCORE, ORCA_SLICER, RUSTDESK};
+
+        for (app, tags) in [(ORCA_SLICER, ["v2.5.2", "v2.5.3"]), (MUSESCORE, ["v4.7.6", "v4.7.7"]), (RUSTDESK, ["1.5.1", "1.5.3"])] {
+            // On Windows an app with reviewed x64 MSIs (MuseScore, RustDesk) installs only those.
+            let msi_only = cfg!(windows) && release::reviewed_windows_msi_repo(app.id).is_some();
+            for tag in tags {
+                let release = release::release_from_sums(app.repo, tag, &[]);
+                let linux = release.assets.iter().find(|asset| asset.name.ends_with(".AppImage")).unwrap();
+                assert_eq!(bind_artifact_version(&app, &release, linux).is_ok(), !msi_only, "{} {tag}", app.id);
+                let mac = release.assets.iter().find(|asset| asset.name.ends_with(".dmg")).unwrap();
+                assert_eq!(bind_artifact_version(&app, &release, mac).is_ok(), !msi_only, "{} {tag}", app.id);
+                let other_release = Asset { url: linux.url.replace(tag, "v1.0.0"), ..linux.clone() };
+                assert!(bind_artifact_version(&app, &release, &other_release).is_err());
+                let no_checksum = Asset { sha256: None, ..mac.clone() };
+                assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
+            }
+        }
+    }
+
+    #[test]
+    fn onlyoffice_binds_both_reviewed_platform_packages() {
+        let app = artcraft_launcher_core::curated::ONLYOFFICE;
+        for tag in ["v9.4.0", "v10.0.0"] {
+            let release = release::release_from_sums(app.repo, tag, &[]);
+            let linux = release.assets.iter().find(|asset| asset.name == "DesktopEditors-x86_64.AppImage").unwrap();
+            let mac = release.assets.iter().find(|asset| asset.name == "ONLYOFFICE-arm.dmg").unwrap();
+            // Windows accepts only the reviewed x64 MSI, never another platform's package.
+            assert_eq!(bind_artifact_version(&app, &release, linux).is_ok(), !cfg!(windows));
+            assert_eq!(bind_artifact_version(&app, &release, mac).is_ok(), !cfg!(windows));
+            let changed = Asset { sha256: None, ..mac.clone() };
+            assert!(bind_artifact_version(&app, &release, &changed).is_err());
+            if let Some(msi) = release.assets.iter().find(|asset| asset.name == "DesktopEditors_x64.msi") {
+                assert_eq!(bind_artifact_version(&app, &release, msi).is_ok(), cfg!(all(windows, target_arch = "x86_64")));
+                let changed = Asset { sha256: None, ..msi.clone() };
+                assert!(bind_artifact_version(&app, &release, &changed).is_err());
+            }
+        }
+    }
+
     /// A bare app name is never a launchable location, even when the working folder holds a
     /// folder of that name (an app folder beside the launcher in a custom install folder).
     #[test]
@@ -2724,6 +4440,24 @@ mod tests {
         assert_eq!(keep_if_in_scope(folder.clone(), true), folder);
         assert_eq!(keep_if_in_scope(folder, false), None);
         assert_eq!(keep_if_in_scope(None, true), None);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn libreoffice_update_preserves_the_install_root_above_the_executable() {
+        let app = artcraft_launcher_core::curated::LIBREOFFICE;
+        let installed = Installed {
+            version: version::parse("26.8.2"),
+            source: InstallSource::Msi,
+            location: r"D:\Tools\LibreOffice\program\soffice.exe".into(),
+            package: None,
+            externally_managed: false,
+            left_alone: None,
+            origin: None,
+            installation: None,
+        };
+        let target = destination(&app, PackageKind::Msi, Some(&installed), None, &InstallLocations::default()).unwrap();
+        assert_eq!(target, Some(PathBuf::from(r"D:\Tools\LibreOffice")));
     }
 
     /// The default folder shown in the UI is the one a fresh install really uses.
@@ -2862,6 +4596,7 @@ mod tests {
         let unavailable = InstallLocations { root: Some(dir.path().join("missing").display().to_string()), ..Default::default() };
         assert_eq!(destination(app, PackageKind::PortableZip, None, Some(&old), &unavailable).unwrap(), None);
         let msi = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Msi,
             location: dir.path().join("MSI/PhotoCraft/photocraft.exe").display().to_string(),
@@ -2875,12 +4610,58 @@ mod tests {
     }
 
     #[test]
+    fn an_app_folder_ignores_the_install_folder_chosen_for_appimages() {
+        // The folder the person chose is for AppImages and the like; an app that only comes as a folder from a
+        // `.tar.gz` goes to the launcher's own apps folder and must not be refused because of it.
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let locations = InstallLocations { root: Some(dir.path().display().to_string()), ..Default::default() };
+        assert_eq!(destination(app, PackageKind::TarGzFolder, None, None, &locations).unwrap(), None);
+        // The `bin/<app>` tarball keeps refusing a custom folder.
+        assert!(destination(app, PackageKind::TarGz, None, None, &locations).unwrap_err().contains("aren't supported"));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_app_folder_counts_as_running_when_a_process_runs_from_it_whatever_its_command_line_says() {
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("filee");
+        std::fs::create_dir(&folder).unwrap();
+        let entry = folder.join("Filee");
+        std::fs::write(&entry, b"").unwrap();
+        assert!(!is_app_running(app, &entry));
+        // What the app's script ends in (a `java` or a `python`) has neither the entry nor the folder in its command line.
+        let mut child = std::process::Command::new("sleep").arg("30").current_dir(&folder).spawn().unwrap();
+        assert!(is_app_running(app, &entry), "a process whose working folder is the app folder is the app");
+        child.kill().unwrap();
+        child.wait().unwrap();
+        assert!(!is_app_running(app, &entry));
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_appimage_of_the_same_app_does_not_make_its_shared_folder_count_as_running() {
+        // A copy installed as an AppImage sits in a folder shared with other apps: a process running from that folder is
+        // not this app, and must not stop its update or removal.
+        let app = CraftApp::by_id("filee").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let entry = dir.path().join("Filee-x86_64.AppImage");
+        std::fs::write(&entry, b"").unwrap();
+        let mut other = std::process::Command::new("sleep").arg("30").current_dir(dir.path()).spawn().unwrap();
+        assert!(!is_app_running(app, &entry));
+        other.kill().unwrap();
+        other.wait().unwrap();
+    }
+
+    #[test]
     fn updates_stay_beside_the_launchers_copy_and_new_installs_use_the_chosen_folder() {
         let dir = tempfile::tempdir().unwrap();
         let app = CraftApp::by_id("photocraft").unwrap();
         let path = dir.path().join("old.AppImage");
         let rec = record("0.5.0", PackageKind::AppImage, path.clone(), vec![], false);
         let launcher = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Launcher,
             location: path.display().to_string(),
@@ -2890,6 +4671,7 @@ mod tests {
             installation: None,
         };
         let users = Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::AppImage,
             location: "/home/me/AppImages/p.AppImage".into(),
@@ -2918,10 +4700,10 @@ mod tests {
             (r"\\server\apps\绘画", r#"INSTALLFOLDER="\\server\apps\绘画""#),
             (r"D:\Craft Apps\", r#"INSTALLFOLDER="D:\Craft Apps\""#),
         ] {
-            assert_eq!(msi_folder_argument(Path::new(value)).unwrap(), argument);
+            assert_eq!(msi_folder_argument("photocraft", Path::new(value)).unwrap(), argument);
         }
-        assert!(msi_folder_argument(Path::new("D:\\bad\" TRANSFORMS=evil")).is_err());
-        assert!(msi_folder_argument(Path::new("D:\\bad\nfolder")).is_err());
+        assert!(msi_folder_argument("photocraft", Path::new("D:\\bad\" TRANSFORMS=evil")).is_err());
+        assert!(msi_folder_argument("photocraft", Path::new("D:\\bad\nfolder")).is_err());
     }
 
     #[test]
@@ -2935,6 +4717,50 @@ mod tests {
         // ...and a per-machine update asks for what per-machine-only packages already set
         // themselves, so it changes nothing for the current releases.
         assert_eq!(msi_scope_arguments(Some(MsiScope::PerMachine)), vec!["ALLUSERS=1"]);
+    }
+
+    #[test]
+    fn a_declined_windows_permission_is_told_apart_from_a_plain_cancel() {
+        // msiexec asked for permission itself: No (1602) is reported as such, never as a silent
+        // cancel or a success (#66).
+        assert_eq!(explain_asked(Some(1602), true), Err(PERMISSION_DECLINED.into()));
+        // Nothing was asked (a per-user install): 1602 is the progress window's own Cancel.
+        assert_eq!(explain_asked(Some(1602), false), Err(CANCELLED.into()));
+        // A policy that forbids the package is an error that names it, not a declined prompt.
+        for asked in [true, false] {
+            let policy = explain_asked(Some(1625), asked).unwrap_err();
+            assert!(policy.contains("1625") && policy.contains("administrator"), "{policy}");
+        }
+        // Every other outcome reads as before.
+        assert_eq!(explain_asked(Some(0), true), Ok(()));
+        assert_eq!(explain_asked(Some(1603), true), explain(Some(1603)));
+    }
+
+    #[test]
+    fn a_refusal_after_part_of_the_app_was_removed_is_not_reported_as_nothing_changed() {
+        let refused = |partly| msi_downgrade::Removal { error: PERMISSION_DECLINED.into(), partly };
+        assert_eq!(partly_removed("NAPS2", refused(false)), PERMISSION_DECLINED);
+        let partial = partly_removed("NAPS2", refused(true));
+        assert!(partial != PERMISSION_DECLINED && partial.contains("partly removed"), "{partial}");
+    }
+
+    #[test]
+    fn a_removal_refused_for_lack_of_permission_is_found_in_its_log() {
+        let utf16 = |text: &str| [0xFF, 0xFE].into_iter().chain(text.encode_utf16().flat_map(u16::to_le_bytes)).collect::<Vec<u8>>();
+        // Lines as a declined per-machine removal writes them (Windows 11, 29 Nov 2026), the
+        // message translated as on an Italian system: only the engine's note is matched.
+        let refused = "MSI (s) (10:9C) [08:33:19:571]: Note: 1: 1730 \r\nErrore 1730. Per rimuovere l'applicazione...\r\n";
+        assert!(administrator_was_needed(&utf16(refused)));
+        assert!(administrator_was_needed(refused.as_bytes()));
+        // Another error, a time of day or a product code with the same digits are not it.
+        for other in [
+            "MSI (s) (10:9C) [08:33:00:498]: Note: 1: 1717 2: NAPS2 \r\n",
+            "MSI (s) (10:9C) [17:30:00:000]: Note: 1: 2205 2:  3: Error \r\n",
+            "MSI (s) (10:9C) [08:33:00:498]: Note: 1: 1402 2: {30145F95-1730-4839} 3: 2 \r\n",
+            "Error 1730. You must be an Administrator to remove this application.\r\n",
+        ] {
+            assert!(!administrator_was_needed(&utf16(other)), "{other}");
+        }
     }
 
     #[cfg(target_os = "linux")]
@@ -3119,24 +4945,21 @@ mod tests {
     #[test]
     fn a_downgrade_refuses_anything_but_an_msi_over_an_msi_install() {
         let app = CraftApp::by_id("photocraft").unwrap();
-        let tagged = |v: &str| Release { tag: format!("v{v}"), version: version::parse(v), ..Release::default() };
-        let msi = |v: &str| Asset {
-            name: format!("photocraft-{v}-windows-x64.msi"),
-            size: 3,
-            url: format!("https://example.invalid/photocraft-{v}-windows-x64.msi"),
-            sha256: None,
-        };
-        let (older, newer, older_msi, newer_msi) = (tagged("0.4.0"), tagged("0.5.0"), msi("0.4.0"), msi("0.5.0"));
+        let older = release::release_from_sums(app.repo, "v0.23.0", &[]);
+        let newer = release::release_from_sums(app.repo, "v0.23.1", &[]);
+        let older_msi = older.assets.iter().find(|asset| asset.name.ends_with(".msi")).unwrap();
+        let newer_msi = newer.assets.iter().find(|asset| asset.name.ends_with(".msi")).unwrap();
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::under(dir.path());
         let http = Http::new().unwrap();
         let locations = InstallLocations::default();
         let portable = Installed {
-            version: version::parse("0.5.0"),
+            version: version::parse("0.23.1"),
             source: InstallSource::Launcher,
             location: dir.path().join("photocraft.exe").display().to_string(),
             package: None,
             externally_managed: false,
+            left_alone: None,
             origin: None,
             installation: None,
         };
@@ -3151,12 +4974,12 @@ mod tests {
                 install_locations: &locations,
                 replace: false,
                 approved_path: None,
-                downgrade: Some(Downgrade::Reinstall { previous: &newer, asset: &newer_msi }),
+                downgrade: Some(Downgrade::Reinstall { previous: &newer, asset: newer_msi }),
                 batch: None,
                 place: None,
                 put_back: None,
             };
-            install(app, &older, &older_msi, PackageKind::Msi, Some(&portable), None, &mut job).unwrap_err()
+            install(app, &older, older_msi, PackageKind::Msi, Some(&portable), None, &mut job).unwrap_err()
         };
         assert!(error.contains("isn't available for this kind of install"), "{error}");
         assert!(phases.is_empty(), "nothing started");
@@ -3166,6 +4989,7 @@ mod tests {
     #[test]
     fn each_way_back_is_allowed_only_for_the_install_it_can_undo() {
         let installed = |source| Installed {
+            left_alone: None,
             version: version::parse("0.5.0"),
             source,
             location: String::new(),
@@ -3218,9 +5042,9 @@ mod tests {
     #[test]
     fn a_downgrade_that_keeps_the_old_copy_goes_ahead_without_a_package_to_put_back() {
         use crate::http::tests::{Reply, body, serve};
-        let app = CraftApp::by_id("wordcraft").unwrap();
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
         let dir = tempfile::tempdir().unwrap();
-        let old_appimage = dir.path().join("wordcraft-0.4.0-linux-x86_64.AppImage");
+        let old_appimage = dir.path().join("examplecraft-0.4.0-linux-x86_64.AppImage");
         let record = Record {
             version: "0.4.0".into(),
             kind: PackageKind::AppImage,
@@ -3232,15 +5056,15 @@ mod tests {
         let cases = [
             (
                 PackageKind::Dmg,
-                "wordcraft-0.3.0-macos-universal.dmg",
+                "examplecraft-0.3.0-macos-universal.dmg",
                 InstallSource::MacApp,
-                dir.path().join("WordCraft.app"),
+                dir.path().join("ExampleCraft.app"),
                 None,
                 cfg!(target_os = "macos"),
             ),
             (
                 PackageKind::AppImage,
-                "wordcraft-0.3.0-linux-x86_64.AppImage",
+                "examplecraft-0.3.0-linux-x86_64.AppImage",
                 InstallSource::Launcher,
                 old_appimage,
                 Some(&record),
@@ -3258,6 +5082,7 @@ mod tests {
             let paths = Paths::under(&dir.path().join(name));
             let http = Http::new().unwrap();
             let installed = Installed {
+                left_alone: None,
                 version: version::parse("0.4.0"),
                 source,
                 location: location.display().to_string(),
@@ -3297,10 +5122,10 @@ mod tests {
     #[test]
     fn a_failed_install_keeps_the_download_for_the_next_try() {
         use crate::http::tests::{Reply, body, serve};
-        let app = CraftApp::by_id("wordcraft").unwrap();
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
         let (body, sha) = body();
         let (url, requests) = serve(body.clone(), vec![Reply::Full, Reply::Full]);
-        let asset = Asset { name: "wordcraft-0.3.0-test.pkg".into(), size: body.len() as u64, url, sha256: Some(sha) };
+        let asset = Asset { name: "examplecraft-0.3.0-test.pkg".into(), size: body.len() as u64, url, sha256: Some(sha) };
         let release = Release { assets: vec![asset.clone()], ..Release::default() };
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::under(dir.path());
@@ -3369,11 +5194,11 @@ mod tests {
     #[test]
     fn a_release_without_a_checksum_is_refused_before_anything_is_fetched() {
         use crate::http::tests::{Reply, body, serve};
-        let app = CraftApp::by_id("wordcraft").unwrap();
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
         let (body, _) = body();
         let (url, requests) = serve(body.clone(), vec![Reply::Full]);
         // Neither a per-file digest nor a SHA256SUMS.txt in the release.
-        let asset = Asset { name: "wordcraft-0.3.1-test.pkg".into(), size: body.len() as u64, url, sha256: None };
+        let asset = Asset { name: "examplecraft-0.3.1-test.pkg".into(), size: body.len() as u64, url, sha256: None };
         let release = Release { assets: vec![asset.clone()], ..Release::default() };
         let dir = tempfile::tempdir().unwrap();
         let paths = Paths::under(dir.path());
@@ -3848,6 +5673,7 @@ mod tests {
     #[test]
     fn updates_keep_the_installed_format() {
         let inst = |source| Installed {
+            left_alone: None,
             version: None,
             source,
             location: String::new(),
@@ -3873,6 +5699,7 @@ mod tests {
     #[test]
     fn only_the_release_arch_package_is_updated_by_the_launcher() {
         let pacman = |name: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Pacman,
             location: String::new(),
@@ -3909,6 +5736,7 @@ mod tests {
     #[test]
     fn aur_packages_are_not_updated_as_arch_pkg() {
         let pacman = |name: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Pacman,
             location: String::new(),
@@ -3939,6 +5767,7 @@ mod tests {
     fn only_an_apps_own_older_flatpak_id_is_retired() {
         use super::linux::former_flatpak;
         let flatpak = |id: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Flatpak,
             location: id.into(),
@@ -3960,6 +5789,7 @@ mod tests {
     #[test]
     fn release_arch_packages_are_updated_as_arch_pkg() {
         let pacman = |name: &str| Installed {
+            left_alone: None,
             version: None,
             source: InstallSource::Pacman,
             location: String::new(),
@@ -3979,6 +5809,7 @@ mod tests {
     fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
         let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
         let flatpark_installed = Installed {
+            left_alone: None,
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.photocraft".into(),
@@ -3999,6 +5830,7 @@ mod tests {
 
         // When installed under a former bundle ID, the hint targets that detected ID
         let former_installed = Installed {
+            left_alone: None,
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.photocraft-old".into(),
@@ -4014,6 +5846,7 @@ mod tests {
         );
 
         let bundle_installed = Installed {
+            left_alone: None,
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
             location: "ai.storyteller.photocraft".into(),
@@ -4095,13 +5928,14 @@ mod tests {
         let http = Http::new().unwrap();
         let phase = &mut |_| ();
         let locations = InstallLocations::default();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
         let release = Release { version: version::parse("0.4.0"), tag: "v0.4.0".into(), ..Release::default() };
-        let asset = Asset { name: "photocraft-0.4.0-linux-x86_64.AppImage".into(), ..Asset::default() };
+        let asset = Asset { name: "examplecraft-0.4.0-linux-x86_64.AppImage".into(), ..Asset::default() };
         let installed = Installed {
+            left_alone: None,
             version: version::parse("0.5.0"),
             source: InstallSource::Launcher,
-            location: dir.path().join("PhotoCraft.AppImage").display().to_string(),
+            location: dir.path().join("ExampleCraft.AppImage").display().to_string(),
             package: None,
             externally_managed: false,
             origin: None,
@@ -4135,11 +5969,11 @@ mod tests {
         let http = Http::new().unwrap();
         let phase = &mut |_| ();
         let locations = InstallLocations::default();
-        let app = CraftApp::by_id("photocraft").unwrap();
+        let app = &artcraft_launcher_core::catalog::EXAMPLE_APP;
         let release = Release { version: version::parse("99.0.0"), tag: "v99.0.0".into(), ..Release::default() };
         let asset = Asset {
-            name: "photocraft-0.4.0-linux-x86_64.AppImage".into(),
-            url: "https://github.com/storytold/photocraft/releases/download/v0.4.0/photocraft-0.4.0-linux-x86_64.AppImage".into(),
+            name: "examplecraft-0.4.0-linux-x86_64.AppImage".into(),
+            url: "https://github.com/storytold/examplecraft/releases/download/v0.4.0/examplecraft-0.4.0-linux-x86_64.AppImage".into(),
             ..Asset::default()
         };
         let stop = Stop::default();
@@ -4162,27 +5996,56 @@ mod tests {
 
         // A matching artifact passes the guard (it fails later for unrelated reasons, not the bind).
         let good = Asset {
-            name: "photocraft-99.0.0-linux-x86_64.AppImage".into(),
-            url: "https://github.com/storytold/photocraft/releases/download/v99.0.0/photocraft-99.0.0-linux-x86_64.AppImage".into(),
+            name: "examplecraft-99.0.0-linux-x86_64.AppImage".into(),
+            url: "https://github.com/storytold/examplecraft/releases/download/v99.0.0/examplecraft-99.0.0-linux-x86_64.AppImage".into(),
             ..Asset::default()
         };
         assert!(bind_artifact_version(app, &release, &good).is_ok());
 
         // URL filename mismatch is rejected (CWE-494).
         let bad_url_name = Asset {
-            name: "photocraft-99.0.0-linux-x86_64.AppImage".into(),
-            url: "https://github.com/storytold/photocraft/releases/download/v99.0.0/other.AppImage".into(),
+            name: "examplecraft-99.0.0-linux-x86_64.AppImage".into(),
+            url: "https://github.com/storytold/examplecraft/releases/download/v99.0.0/other.AppImage".into(),
             ..Asset::default()
         };
         assert!(bind_artifact_version(app, &release, &bad_url_name).is_err());
 
         // URL tag mismatch is rejected.
         let bad_tag = Asset {
-            name: "photocraft-99.0.0-linux-x86_64.AppImage".into(),
-            url: "https://github.com/storytold/photocraft/releases/download/unparsed_tag/photocraft-99.0.0-linux-x86_64.AppImage".into(),
+            name: "examplecraft-99.0.0-linux-x86_64.AppImage".into(),
+            url: "https://github.com/storytold/examplecraft/releases/download/unparsed_tag/examplecraft-99.0.0-linux-x86_64.AppImage".into(),
             ..Asset::default()
         };
         assert!(bind_artifact_version(app, &release, &bad_tag).is_err());
+    }
+
+    #[test]
+    fn termix_binds_its_linux_appimage_only_to_the_same_file_of_a_stable_release() {
+        let app = &artcraft_launcher_core::curated::TERMIX;
+        let name = "termix_linux_x64_appimage.AppImage";
+        let make = |tag: &str, asset_name: &str, url_tag: &str| {
+            let asset = Asset {
+                name: asset_name.into(),
+                size: 270_000_000,
+                url: format!("{}{url_tag}/{asset_name}", release::download_prefix(app.repo)),
+                sha256: Some("c".repeat(64)),
+            };
+            let release =
+                Release { tag: tag.into(), version: release::release_tag_version(app.repo, tag), assets: vec![asset.clone()], ..Release::default() };
+            (release, asset)
+        };
+        for tag in ["v26.11.2", "v26.11.3", "v26.11.4"] {
+            let (release, asset) = make(tag, name, tag);
+            // On Windows Termix installs only its reviewed x64 MSI, so its AppImage never binds there.
+            assert_eq!(bind_artifact_version(app, &release, &asset).is_ok(), !cfg!(windows), "{tag}");
+        }
+        for (label, (release, asset)) in [
+            ("another file", make("v26.11.4", "termix_linux_arm64_appimage.AppImage", "v26.11.4")),
+            ("a file of another release", make("v26.11.4", name, "v26.11.3")),
+            ("a pre-release", make("v26.11.4-rc1", name, "v26.11.4-rc1")),
+        ] {
+            assert!(bind_artifact_version(app, &release, &asset).is_err(), "{label}");
+        }
     }
 
     #[cfg(target_os = "linux")]
@@ -4227,6 +6090,14 @@ mod tests {
         assert_eq!(kinds, [PackageKind::TarGz, PackageKind::AppImage]);
         for (appimage, flatpak) in [(true, true), (false, false), (false, true)] {
             assert!(!order_available_kinds(false, appimage, flatpak, true, true, false).contains(&PackageKind::TarGz));
+        }
+
+        // The reviewed app folder runs on the host: offered outside the sandbox, after the others.
+        for (appimage, flatpak, deb) in [(true, true, true), (false, false, false), (false, true, false)] {
+            assert_eq!(order_available_kinds(false, appimage, flatpak, deb, false, false).last(), Some(&PackageKind::TarGzFolder));
+        }
+        for flatpak in [true, false] {
+            assert!(!order_available_kinds(true, false, flatpak, false, false, false).contains(&PackageKind::TarXz));
         }
     }
 
@@ -4290,15 +6161,53 @@ mod tests {
             panic!("hdiutil create failed after 5 tries: {said}");
         }
 
+        include!("mcp_fixture_tests.rs");
+
+        #[test]
+        fn temporary_profile_install_launch_update_remove_cycle() {
+            use std::os::unix::fs::PermissionsExt;
+            let dir = tempfile::tempdir().unwrap();
+            let apps = dir.path().join("Applications");
+            let trash = dir.path().join("Trash");
+            std::fs::create_dir(&apps).unwrap();
+            std::fs::create_dir(&trash).unwrap();
+            let expect = Expect { team: None, version: None };
+            let image = dmg(dir.path(), "0.6.0");
+            let placed = install_dmg(photocraft(), &image, None, Some(&apps), None, &expect).unwrap();
+            let executable = placed.join("Contents/MacOS/PhotoCraft");
+            // Publish the launch marker once its contents are complete.
+            std::fs::write(&executable, "#!/bin/sh\nprintf launched > \"$1.tmp\" && mv \"$1.tmp\" \"$1\"\n").unwrap();
+            std::fs::set_permissions(&executable, std::fs::Permissions::from_mode(0o755)).unwrap();
+            let marker = dir.path().join("launched");
+            crate::process::launch_binary(&executable, &[marker.display().to_string()]).unwrap();
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+            while !marker.exists() && std::time::Instant::now() < deadline {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+            assert_eq!(std::fs::read_to_string(&marker).unwrap(), "launched");
+            let mut manifest = crate::manifest::Manifest::default();
+            manifest.apps.insert("photocraft".into(), record("0.6.0", PackageKind::Dmg, placed.clone(), vec![], false));
+            let installed = crate::detect::detect(photocraft(), &manifest, &crate::detect::Snapshot::default()).unwrap();
+            let user_data = dir.path().join("user-document");
+            std::fs::write(&user_data, "keep me").unwrap();
+            let update = dmg(dir.path(), "0.7.0");
+            assert_eq!(install_dmg(photocraft(), &update, Some(&installed), Some(&apps), None, &expect).unwrap(), placed);
+            let updated = crate::detect::detect(photocraft(), &manifest, &crate::detect::Snapshot::default()).unwrap();
+            assert!(updated.version > installed.version);
+            super::macos::move_to_trash_in(&placed, &trash).unwrap();
+            assert!(!placed.exists());
+            assert!(trash.join("PhotoCraft.app").exists());
+            assert_eq!(std::fs::read_to_string(user_data).unwrap(), "keep me");
+        }
+
         #[test]
         fn custom_bundles_are_detected_and_updates_stay_in_their_actual_location() {
             let dir = tempfile::tempdir().unwrap();
             let apps = dir.path().join("Craft Apps");
             std::fs::create_dir(&apps).unwrap();
-            let paths = Paths::under(dir.path());
             let image = dmg(dir.path(), "0.6.0");
             let expect = Expect { team: None, version: None };
-            let placed = install_dmg(photocraft(), &image, None, Some(&apps), None, &paths, &expect).unwrap();
+            let placed = install_dmg(photocraft(), &image, None, Some(&apps), None, &expect).unwrap();
             assert_eq!(placed, apps.join("PhotoCraft.app"));
             let mut manifest = crate::manifest::Manifest::default();
             manifest.apps.insert("photocraft".into(), record("0.6.0", PackageKind::Dmg, placed.clone(), vec![], false));
@@ -4310,7 +6219,7 @@ mod tests {
             let new_default = dir.path().join("Other Apps");
             std::fs::create_dir(&new_default).unwrap();
             let update = dmg(dir.path(), "0.7.0");
-            assert_eq!(install_dmg(photocraft(), &update, Some(&existing), Some(&new_default), None, &paths, &expect).unwrap(), placed);
+            assert_eq!(install_dmg(photocraft(), &update, Some(&existing), Some(&new_default), None, &expect).unwrap(), placed);
             assert!(!new_default.join("PhotoCraft.app").exists());
             let detected = crate::detect::detect(photocraft(), &manifest, &crate::detect::Snapshot::default()).unwrap();
             assert_eq!(detected.version.unwrap().to_string(), "0.7.0");
@@ -4329,23 +6238,14 @@ mod tests {
             let unrelated = std::fs::read_to_string(&plist).unwrap().replace("ai.storyteller.photocraft", "com.example.other");
             std::fs::write(&plist, &unrelated).unwrap();
             let image = dmg(dir.path(), "0.6.0");
-            let result =
-                install_dmg(photocraft(), &image, None, Some(dir.path()), None, &Paths::under(dir.path()), &Expect { team: None, version: None });
+            let result = install_dmg(photocraft(), &image, None, Some(dir.path()), None, &Expect { team: None, version: None });
             assert!(result.unwrap_err().contains("already exists"));
             assert_eq!(std::fs::read_to_string(&plist).unwrap(), unrelated);
             assert_eq!(std::fs::read(placed.join("Contents/MacOS/PhotoCraft")).unwrap(), b"0.5.0");
 
             // Approval for a different path does not authorize overwriting `placed`.
             let other = dir.path().join("Other.app");
-            let refused = install_dmg(
-                photocraft(),
-                &image,
-                None,
-                Some(dir.path()),
-                Some(&other),
-                &Paths::under(dir.path()),
-                &Expect { team: None, version: None },
-            );
+            let refused = install_dmg(photocraft(), &image, None, Some(dir.path()), Some(&other), &Expect { team: None, version: None });
             assert!(refused.unwrap_err().contains("already exists"));
             assert_eq!(std::fs::read_to_string(&plist).unwrap(), unrelated);
         }
@@ -4377,17 +6277,17 @@ mod tests {
                 location: current.display().to_string(),
                 package: None,
                 externally_managed: false,
+                left_alone: None,
                 origin: None,
                 installation: None,
             };
-            let paths = Paths::under(dir.path());
             let image = dmg(dir.path(), "0.6.0");
 
             for (release, ok) in [("0.6.0", true), ("0.7.0", false), ("0.6.0-rc.1", true), ("0.5.0", false)] {
                 std::fs::write(current.join("Contents/MacOS/PhotoCraft"), "0.5.0").unwrap();
                 let want = version::parse(release).unwrap();
                 let expect = Expect { team: None, version: Some(&want) };
-                let result = install_dmg(photocraft(), &image, Some(&existing), None, None, &paths, &expect);
+                let result = install_dmg(photocraft(), &image, Some(&existing), None, None, &expect);
                 assert_eq!(result.is_ok(), ok, "release {release}: {result:?}");
                 let now = std::fs::read_to_string(current.join("Contents/MacOS/PhotoCraft")).unwrap();
                 assert_eq!(now, if ok { "0.6.0" } else { "0.5.0" }, "release {release}");
@@ -4404,7 +6304,7 @@ mod tests {
             let rc = dmg(dir.path(), "0.8.0-rc.2");
             let want = version::parse("0.8.0-rc.1").unwrap();
             let expect = Expect { team: None, version: Some(&want) };
-            assert!(install_dmg(photocraft(), &rc, Some(&existing), None, None, &paths, &expect).is_err());
+            assert!(install_dmg(photocraft(), &rc, Some(&existing), None, None, &expect).is_err());
         }
 
         #[test]
@@ -4418,14 +6318,14 @@ mod tests {
                 location: current.display().to_string(),
                 package: None,
                 externally_managed: false,
+                left_alone: None,
                 origin: None,
                 installation: None,
             };
             let image = dmg(dir.path(), "0.6.0");
             let release = Release { tag: "v0.6.0".into(), version: version::parse("0.6.0"), ..Release::default() };
 
-            let result =
-                install_dmg(photocraft(), &image, Some(&existing), None, None, &Paths::under(dir.path()), &Expect::release(photocraft(), &release));
+            let result = install_dmg(photocraft(), &image, Some(&existing), None, None, &Expect::release(photocraft(), &release));
             assert!(result.unwrap_err().contains("macOS verification did not succeed (signature integrity"));
             assert_eq!(std::fs::read_to_string(current.join("Contents/MacOS/PhotoCraft")).unwrap(), "0.5.0");
             assert_eq!(
@@ -4484,5 +6384,48 @@ mod shared_selection_cleanup_tests {
         std::fs::write(&download, b"keep failed download").unwrap();
         assert!(complete_nightly_install(&download, Some(&snapshot), |_| Err("cancelled or failed".into())).is_err());
         assert_eq!(std::fs::read(&download).unwrap(), b"keep failed download");
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod foreign_package_guard_tests {
+    use super::linux::foreign_deb_refusal_with;
+    use crate::manifest::OwnedPackage;
+    use crate::packages::AptView;
+
+    const MADISON: &str = "dpkg | 1.22.6ubuntu6 | http://archive.ubuntu.com/ubuntu noble/main amd64 Packages\n\
+        flameshot | 12.1.0-2build2 | http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages\n";
+
+    fn view(output: Option<&str>) -> AptView {
+        AptView::from_output(&["flameshot".to_string()], output)
+    }
+
+    /// #161: apt-get never installs a file over the package of the same name that Ubuntu installed, whatever
+    /// detection said before (it may have found nothing at all), and it says why.
+    #[test]
+    fn a_file_is_not_installed_over_the_systems_package_of_its_name() {
+        let refusal = foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some(MADISON)), None);
+        assert!(refusal.is_some_and(|why| why.contains("Flameshot") && why.contains("noble/universe · archive.ubuntu.com")));
+        // No lists, no answer: it can't be told to be the launcher's, so apt-get isn't run either.
+        assert!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some("")), None).is_some());
+        assert!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(None), None).is_some());
+    }
+
+    /// A file whose package name can't be read is never handed to apt-get.
+    #[test]
+    fn a_file_whose_package_name_cant_be_read_is_not_installed() {
+        let app = artcraft_launcher_core::CraftApp::by_id("photocraft").unwrap();
+        let missing = std::path::Path::new("/nonexistent/photocraft-0.5.0-linux-x86_64.deb");
+        let refusal = super::linux::foreign_deb_refusal(app, artcraft_launcher_core::PackageKind::Deb, missing, None);
+        assert!(refusal.is_some_and(|why| why.contains("PhotoCraft") && why.contains("couldn't be read")));
+        // Another kind of package is not this guard's.
+        assert_eq!(super::linux::foreign_deb_refusal(app, artcraft_launcher_core::PackageKind::AppImage, missing, None), None);
+    }
+
+    #[test]
+    fn the_launchers_own_package_is_updated_and_a_package_no_source_knows_is_too() {
+        let own = OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() };
+        assert_eq!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some(MADISON)), Some(&own)), None);
+        assert_eq!(foreign_deb_refusal_with("Clash Verge", "clash-verge", "2.0.3", &view(Some(MADISON)), None), None);
     }
 }

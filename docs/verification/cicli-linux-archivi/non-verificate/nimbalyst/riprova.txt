@@ -1,0 +1,11 @@
+# Nimbalyst v0.84.5 (AppImage, extract-and-run, --no-sandbox), guest Ubuntu 24.04 stock, rete spenta, 6 minuti
+# finestre visibili dopo 30..360 s: solo xfwm4. L'app si ferma 40 s dopo l'avvio con un errore del processo principale:
+[1m[47m[31mA JavaScript error occurred in the main process
+[30mUncaught Exception:
+Error: Failed to load native module: pty.node, checked: build/Release, build/Debug, prebuilds/linux-x64: Error: Cannot find module './prebuilds/linux-x64//pty.node'
+Require stack:
+- /tmp/appimage_extracted/resources/node-pty/lib/utils.js
+- /tmp/appimage_extracted/resources/node-pty/lib/index.js
+- /tmp/appimage_extracted/resources/app.asar/out/main/index.js
+    at Object.loadNativeModule (/tmp/appimage_extracted/resources/node-pty/lib/utils.js:36:11)
+    at Object.<anonymous> (/tmp/appimage_extracted/resources/node-pty/lib/unixTerminal.js:27:22)

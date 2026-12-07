@@ -1,0 +1,52 @@
+2026-11-29T18:24:33+00:00	HOST Linux x86_64 disk-avail-bytes=50028044288
+DIGESTS launcher=sha256sum=github 75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+OFFICIAL v7.9.0 https://github.com/EpicenterHQ/epicenter/releases/download/v7.9.0/Whispering_7.9.0_amd64.AppImage bytes=104409592 sha256=75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/epicenter-whispering/profile/Applications/Whispering_7.9.0_amd64.AppImage version=7.9.0 bytes=104409592 sha256=75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+PASS epicenter-whispering install 27050 ms Whispering installed: 7.9.0
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/epicenter-whispering/profile/Applications:
+total 101972
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 18:25 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 18:24 ..
+-rwxr-xr-x 1 ubuntu ubuntu 104409592 Nov 29 18:25 Whispering_7.9.0_amd64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/epicenter-whispering/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 18:25 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 18:25 ..
+-rw------- 1 ubuntu ubuntu  341 Nov 29 18:25 com.bradenwong.whispering.desktop
+[Desktop Entry]
+Type=Application
+Name=Whispering
+Comment=Local voice transcription
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/epicenter-whispering/profile/Applications/Whispering_7.9.0_amd64.AppImage" %F
+Terminal=false
+Categories=AudioVideo;Utility;
+StartupWMClass=Whispering
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+OFFICIAL v7.9.0 https://github.com/EpicenterHQ/epicenter/releases/download/v7.9.0/Whispering_7.9.0_amd64.AppImage bytes=104409592 sha256=75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+PASS epicenter-whispering open-old 5022 ms Launch request accepted
+CAPTURE open-old attempts=1 area=864000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Whispering
+2026-11-29T18:26:15+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github 035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+OFFICIAL v7.10.0 https://github.com/EpicenterHQ/epicenter/releases/download/v7.10.0/Whispering_7.10.0_amd64.AppImage bytes=107215352 sha256=035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+DIGESTS launcher=sha256sum=github 75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+OFFICIAL v7.9.0 https://github.com/EpicenterHQ/epicenter/releases/download/v7.9.0/Whispering_7.9.0_amd64.AppImage bytes=104409592 sha256=75b529a56ac3ecac5a6bfe773658654dbe260dda6463a6c0414e506396aca1ef
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/epicenter-whispering/profile/Applications/Whispering_7.10.0_amd64.AppImage version=7.10.0 bytes=107215352 sha256=035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+PASS epicenter-whispering update 49095 ms Whispering updated to 7.10.0
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+OFFICIAL v7.10.0 https://github.com/EpicenterHQ/epicenter/releases/download/v7.10.0/Whispering_7.10.0_amd64.AppImage bytes=107215352 sha256=035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+PASS epicenter-whispering open-new 5033 ms Launch request accepted
+CAPTURE open-new attempts=4 area=864000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=Whispering
+2026-11-29T18:29:28+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github 035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+OFFICIAL v7.10.0 https://github.com/EpicenterHQ/epicenter/releases/download/v7.10.0/Whispering_7.10.0_amd64.AppImage bytes=107215352 sha256=035c80919006a9575e25574951ca9830d665677ca2a3a39a38043e2040c46038
+PASS epicenter-whispering remove 401 ms Whispering was removed
+2026-11-29T18:29:29+00:00	PASS NATIVE APPIMAGE CYCLE epicenter-whispering; DATA KEPT
+2026-11-29T18:29:29+00:00	profile removed

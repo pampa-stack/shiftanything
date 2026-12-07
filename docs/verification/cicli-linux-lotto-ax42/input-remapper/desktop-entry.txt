@@ -1,0 +1,32 @@
+== /etc/xdg/autostart/input-remapper-autoload.desktop
+[Desktop Entry]
+Type=Application
+Exec=bash -c "input-remapper-control --command stop-all && input-remapper-control --command autoload"
+Name=input-remapper-autoload
+Icon=input-remapper
+Comment=Starts injecting all presets that are set to automatically load for the user
+== /usr/share/applications/input-remapper-gtk.desktop
+[Desktop Entry]
+Type=Application
+Name=Input Remapper
+Icon=input-remapper
+Exec=input-remapper-gtk
+Terminal=false
+Categories=Settings
+Comment=GUI for device specific key mappings
+== /usr/share/input-remapper/input-remapper-autoload.desktop
+[Desktop Entry]
+Type=Application
+Exec=bash -c "input-remapper-control --command stop-all && input-remapper-control --command autoload"
+Name=input-remapper-autoload
+Icon=input-remapper
+Comment=Starts injecting all presets that are set to automatically load for the user
+== /usr/share/input-remapper/input-remapper-gtk.desktop
+[Desktop Entry]
+Type=Application
+Name=Input Remapper
+Icon=input-remapper
+Exec=input-remapper-gtk
+Terminal=false
+Categories=Settings
+Comment=GUI for device specific key mappings

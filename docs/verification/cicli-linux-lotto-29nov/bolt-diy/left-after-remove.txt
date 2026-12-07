@@ -1,0 +1,12 @@
+.
+./.lotto-appimage-proof
+./Applications
+./data
+./data/applications
+./data/shiftanything
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/bolt-diy.end.log
+./data/shiftanything/logs/apps/bolt-diy.log
+./synthetic.txt

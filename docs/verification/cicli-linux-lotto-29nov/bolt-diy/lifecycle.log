@@ -1,0 +1,53 @@
+2026-11-29T18:37:02+00:00	HOST Linux x86_64 disk-avail-bytes=55159566336
+DIGESTS launcher=sha256sum=github 087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+OFFICIAL v1.0.2 https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.2/bolt-1.0.0-linux-x86_64.AppImage bytes=263971761 sha256=087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/Applications/bolt-1.0.0-linux-x86_64.AppImage version=1.0.2 bytes=263971761 sha256=087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+PASS bolt-diy install 27933 ms bolt.diy installed: 1.0.2
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/Applications:
+total 257796
+drwx------ 2 ubuntu ubuntu      4096 Nov 29 18:37 .
+drwx------ 8 ubuntu ubuntu      4096 Nov 29 18:37 ..
+-rwxr-xr-x 1 ubuntu ubuntu 263971761 Nov 29 18:37 bolt-1.0.0-linux-x86_64.AppImage
+
+/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/data/applications:
+total 12
+drwx------ 2 ubuntu ubuntu 4096 Nov 29 18:37 .
+drwx------ 4 ubuntu ubuntu 4096 Nov 29 18:37 ..
+-rw------- 1 ubuntu ubuntu  340 Nov 29 18:37 bolt-diy.desktop
+[Desktop Entry]
+Type=Application
+Name=bolt.diy
+Comment=Build web apps with prompts and a live preview
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/Applications/bolt-1.0.0-linux-x86_64.AppImage" %F
+Terminal=false
+Categories=Development;
+StartupWMClass=bolt-diy
+X-ArtCraft-Launcher=true
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+OFFICIAL v1.0.2 https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.2/bolt-1.0.0-linux-x86_64.AppImage bytes=263971761 sha256=087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+PASS bolt-diy open-old 5054 ms Launch request accepted
+dbus-run-session: ignoring unknown child process 25
+CAPTURE open-old attempts=31 area=960000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Bolt
+2026-11-29T18:43:29+00:00	CONTAINER open-old exit=0
+DIGESTS launcher=sha256sum=github 0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+OFFICIAL v1.0.3 https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.3/bolt-1.0.3-linux-x86_64.AppImage bytes=263971763 sha256=0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+DIGESTS launcher=sha256sum=github 087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+OFFICIAL v1.0.2 https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.2/bolt-1.0.0-linux-x86_64.AppImage bytes=263971761 sha256=087ac6ac94accc635e49dadae9251d501153c2b45decfccd4bee45af3987f99c
+FILE /mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/bolt-diy/profile/Applications/bolt-1.0.3-linux-x86_64.AppImage version=1.0.3 bytes=263971763 sha256=0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+PASS bolt-diy update 26101 ms bolt.diy updated to 1.0.3
+dbus-daemon[7]: [session uid=1000 pid=7] Activating service name='org.xfce.Xfconf' requested by ':1.1' (uid=1000 pid=16 comm="xfwm4 --compositor=off" label="docker-default (enforce)")
+dbus-daemon[7]: [session uid=1000 pid=7] Successfully activated service 'org.xfce.Xfconf'
+DIGESTS launcher=sha256sum=github 0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+OFFICIAL v1.0.3 https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.3/bolt-1.0.3-linux-x86_64.AppImage bytes=263971763 sha256=0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+PASS bolt-diy open-new 5019 ms Launch request accepted
+CAPTURE open-new attempts=1 area=960000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=Bolt
+2026-11-29T18:45:23+00:00	CONTAINER open-new exit=0
+DIGESTS launcher=sha256sum=github 0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+OFFICIAL v1.0.3 https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.3/bolt-1.0.3-linux-x86_64.AppImage bytes=263971763 sha256=0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb
+PASS bolt-diy remove 6074 ms bolt.diy was removed
+2026-11-29T18:45:49+00:00	PASS NATIVE APPIMAGE CYCLE bolt-diy; DATA KEPT
+2026-11-29T18:45:49+00:00	profile removed

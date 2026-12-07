@@ -1,0 +1,3 @@
+PASS ueli install 18642 ms "ueli installed: 9.29.0"
+PASS ueli open-old 5015 ms "Launch request accepted"
+FAIL no window open-old

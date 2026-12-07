@@ -1,0 +1,58 @@
+### detect
+BEFORE none
+EXIT=0
+### install v5.11.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\qalculate-v5.11.0.json
+OFFICIAL https://github.com/Qalculate/qalculate-gtk/releases/download/v5.11.0/qalculate-5.11.0-x64.msi bytes=70387712 sha256=419f9c0e75cad0fd08ac0314294345aadf2358287a08879c5710ce6393de593e
+AFTER version=5.11.0 source=Msi location=C:\Program Files\Qalculate\qalculate.exe package={12409C6F-E599-473E-8C63-62DFEC19D628}
+VERIFIED qalculate-5.11.0-x64.msi v5.11.0 bytes=70387712 sha256=419f9c0e75cad0fd08ac0314294345aadf2358287a08879c5710ce6393de593e
+PASS install 13.0s: Qalculate! (GTK) installed: 5.11.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\qalculate.txt
+### launch old
+BEFORE version=5.11.0 source=Msi location=C:\Program Files\Qalculate\qalculate.exe package={12409C6F-E599-473E-8C63-62DFEC19D628}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill old
+
+Name         Id MainWindowTitle FileVersion
+----         -- --------------- -----------
+gdbus     10232                            
+qalculate 10692 Qalculate!                 
+
+
+
+KILLED 2
+### update v5.12.0
+BEFORE version=5.11.0 source=Msi location=C:\Program Files\Qalculate\qalculate.exe package={12409C6F-E599-473E-8C63-62DFEC19D628}
+RELEASE_JSON C:/sq/w50/releases\qalculate-v5.12.0.json
+OFFICIAL https://github.com/Qalculate/qalculate-gtk/releases/download/v5.12.0/qalculate-5.12.0-x64.msi bytes=70448128 sha256=f677d8c3c63c7757e6efc7bee7d4ccded725437194dce94485fc3fb713692e25
+AFTER version=5.12.0 source=Msi location=C:\Program Files\Qalculate\qalculate.exe package={068DC45C-D1F4-41CA-A4B9-6977584471EF}
+VERIFIED qalculate-5.12.0-x64.msi v5.12.0 bytes=70448128 sha256=f677d8c3c63c7757e6efc7bee7d4ccded725437194dce94485fc3fb713692e25
+PASS update 28.3s: Qalculate! (GTK) updated to 5.12.0
+EXIT=0
+### launch new
+BEFORE version=5.12.0 source=Msi location=C:\Program Files\Qalculate\qalculate.exe package={068DC45C-D1F4-41CA-A4B9-6977584471EF}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill new
+
+Name        Id MainWindowTitle FileVersion
+----        -- --------------- -----------
+gdbus     4332                            
+qalculate 7964 Qalculate!                 
+
+
+
+KILLED 2
+### uninstall
+BEFORE version=5.12.0 source=Msi location=C:\Program Files\Qalculate\qalculate.exe package={068DC45C-D1F4-41CA-A4B9-6977584471EF}
+AFTER none
+PASS uninstall 13.7s: Qalculate! (GTK) was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\qalculate.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

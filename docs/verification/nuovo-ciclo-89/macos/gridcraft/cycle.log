@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v0.19.1 Dmg https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-macos-universal.dmg 86664178 d50165e78b8e35abbe68aa7c6f36c290023dec650d8aa797ac2347a930f6c197
+PASS OFFICIAL v0.20.0 Dmg https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-macos-universal.dmg 104461070 219bb77ca8dcd1a32d05db241c3ffef5dcfa263740c53dbdd44a235e4c59a098
+NATIVE ORIGIN gridcraft GitHub
+PASS OFFICIAL v0.19.1 Dmg https://github.com/storytold/gridcraft/releases/download/v0.19.1/gridcraft-0.19.1-macos-universal.dmg 86664178 d50165e78b8e35abbe68aa7c6f36c290023dec650d8aa797ac2347a930f6c197
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-gridcraft.M7j5pJBv/Applications/GridCraft.app
+PASS NATIVE gridcraft install: GridCraft installed: 0.19.1; package_bytes=86664178; elapsed=17.416s
+Identifier=ai.storyteller.gridcraft
+TeamIdentifier=DJ6XS33FX8
+/private/tmp/shift89-mac.jFoBrxRV/profile-gridcraft.M7j5pJBv/Applications/GridCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.19.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN gridcraft ArtCraftApi
+PASS OFFICIAL v0.20.0 Dmg https://github.com/storytold/gridcraft/releases/download/v0.20.0/gridcraft-0.20.0-macos-universal.dmg 104461070 219bb77ca8dcd1a32d05db241c3ffef5dcfa263740c53dbdd44a235e4c59a098
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-gridcraft.M7j5pJBv/Applications/GridCraft.app
+PASS NATIVE gridcraft update: GridCraft updated to 0.20.0; package_bytes=104461070; elapsed=24.784s
+Identifier=ai.storyteller.gridcraft
+TeamIdentifier=DJ6XS33FX8
+/private/tmp/shift89-mac.jFoBrxRV/profile-gridcraft.M7j5pJBv/Applications/GridCraft.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Learning Machines LLC (DJ6XS33FX8)
+BUNDLE VERSION 0.20.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE gridcraft open: Launch request accepted; bundle=/private/tmp/shift89-mac.jFoBrxRV/profile-gridcraft.M7j5pJBv/Applications/GridCraft.app
+PROCESSES 32590 /private/tmp/shift89-mac.jFoBrxRV/profile-gridcraft.M7j5pJBv/Applications/GridCraft.app/Contents/MacOS/GridCraft;
+CAPTURE -l9755 PNG image data, 2880 x 1684, 8-bit/color RGBA, non-interlaced
+PASS NATIVE gridcraft remove: GridCraft was removed; package_bytes=0; elapsed=0.115s
+PASS NATIVE CYCLE gridcraft, private Trash and synthetic data preserved

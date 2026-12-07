@@ -1,0 +1,17 @@
+# First update attempt on the Air, 29 Nov 2026 ~13:36, before the bundle-name fix in curated.rs
+PASS NATIVE localai install: LocalAI Desktop installed: 5.0.1; package_bytes=120740780; elapsed=29.039s
+PASS OFFICIAL v5.1.0 Dmg https://github.com/mudler/LocalAI/releases/download/v5.1.0/LocalAI.dmg 120789395 5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0
+Error: "the disk image does not contain an app directory"
+# Contents of the two DMGs (hdiutil attach, read-only; codesign and spctl on the bundle):
+== v5.0.1 local-ai-launcher.app
+CFBundleIdentifier=io.localai.launcher
+CFBundleExecutable=local-ai-launcher
+CFBundleShortVersionString=5.0.1
+TeamIdentifier=34F3GGU9A6
+source=Notarized Developer ID
+== v5.1.0 LocalAI.app
+CFBundleIdentifier=io.localai.launcher
+CFBundleExecutable=LocalAI
+CFBundleShortVersionString=5.1.0
+TeamIdentifier=34F3GGU9A6
+source=Notarized Developer ID

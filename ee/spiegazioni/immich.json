@@ -1,0 +1,304 @@
+{
+ "checked": {
+  "commit": "b6b4b80df113656bfa4872cab31c7319e89438a9",
+  "content_sha256": "add98c892193c7a35400a465a7f7e06831fac3c9c533ca57627669ea1f4e9cf6"
+ },
+ "commit": "b6b4b80df113656bfa4872cab31c7319e89438a9",
+ "design_none": {
+  "en": "The documentation describes features and menus, but it does not declare a design system with colors, components or themes, so there is nothing of that kind to describe.",
+  "it": "La documentazione descrive funzioni e menu dell'app, ma non dichiara un design system con colori, componenti o temi, quindi non c'è nulla di tale da descrivere."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It lets you upload your photos and videos, view them from a phone or browser, and search them by content or faces.",
+    "it": "Serve a caricare le proprie foto e i video, a guardarli da telefono o browser e a cercarli per contenuto o per volto."
+   },
+   "cites": [
+    {
+     "quote": "Upload and view videos and photos",
+     "sha256": "0419f2e681f434846692e8978f1a54b0132df5b1466c5e16ecc68b152148d1f2",
+     "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/README.md"
+    },
+    {
+     "quote": "Search by metadata, objects, faces, and CLIP",
+     "sha256": "0419f2e681f434846692e8978f1a54b0132df5b1466c5e16ecc68b152148d1f2",
+     "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Immich actually for?",
+    "it": "A cosa serve Immich in pratica?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Photos stay in the uploads folder configured on the server, while information goes into a database; original files are not changed.",
+    "it": "Le foto restano nella cartella dei caricamenti configurata sul server, mentre le informazioni vanno in un database; i file originali non vengono modificati."
+   },
+   "cites": [
+    {
+     "quote": "**Files** (originals, thumbs, profile, etc.), stored in the `UPLOAD_LOCATION` folder",
+     "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+     "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+    },
+    {
+     "quote": "No, Immich does not modify the original files.",
+     "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+     "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+    }
+   ],
+   "question": {
+    "en": "Where does my data end up?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need your own server, usually running Docker, plus the phone app or the website; the app and the server must share the same major and minor version.",
+    "it": "Serve un server proprio, di solito con Docker, e poi l'app per telefono o il sito web; app e server devono avere la stessa versione principale e secondaria."
+   },
+   "cites": [
+    {
+     "quote": "Immich components are typically deployed using docker",
+     "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+     "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+    },
+    {
+     "quote": "Verify that the mobile app and server are both running the same version",
+     "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+     "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "immich",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v3.4.2",
+ "repo": "https://github.com/immich-app/immich",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "comment out the `immich-machine-learning` section of the docker-compose.yml",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "The machine learning service is the `immich-machine-learning` section of `docker-compose.yml`, which can be commented out so that it does not start.",
+      "it": "Il servizio di machine learning è la sezione `immich-machine-learning` del file `docker-compose.yml`, che si può commentare per non avviarlo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "edit the value of UPLOAD_LOCATION in the .env file",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "The uploads folder is set through the `UPLOAD_LOCATION` variable in the `.env` file.",
+      "it": "La cartella dei file caricati si imposta con la variabile `UPLOAD_LOCATION` nel file `.env`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "stored in the `DB_DATA_LOCATION` folder",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "The database metadata is kept in the folder set by `DB_DATA_LOCATION`.",
+      "it": "I metadati del database sono nella cartella indicata da `DB_DATA_LOCATION`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Database checksums are enabled by default for new installations since v1.104.0",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Database checksums are on by default in new installs since `v1.104.0`.",
+      "it": "I checksum del database sono attivi di default nelle installazioni nuove dalla versione `v1.104.0`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Immich components are typically deployed using docker",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Immich components are usually installed with Docker.",
+      "it": "I componenti di Immich di solito si installano tramite Docker."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "**Metadata** stored in a Postgres database",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      },
+      {
+       "quote": "**Files** (originals, thumbs, profile, etc.), stored in the `UPLOAD_LOCATION` folder",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Data is split in two: the information goes into a Postgres database and the files go into a dedicated folder.",
+      "it": "I dati si dividono in due parti: le informazioni stanno in un database Postgres e i file in una cartella dedicata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Immich optionally uses transcoding and machine learning for several features",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Some features use machine learning and heavy video processing, but they are optional.",
+      "it": "Alcune funzioni usano il machine learning e l'elaborazione pesante dei video, ma sono facoltative."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Immich uses CLIP models.",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Smart search uses `CLIP` models: photos and text are turned into comparable numeric vectors called embeddings.",
+      "it": "La ricerca intelligente usa modelli `CLIP`: foto e testo diventano vettori numerici confrontabili tra loro, detti embedding."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "the invocation of background tasks is delegated to the device's operating system scheduler",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "The `background backup` is triggered by the operating system scheduler, which decides when it runs and for how long.",
+      "it": "Il `background backup` viene richiamato dallo scheduler del sistema operativo, che decide quando e per quanto tempo può girare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To retroactively apply the template to previously uploaded assets, run the Storage Migration Job",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "The `Storage Migration Job` re-applies the Storage Template to assets that were already uploaded.",
+      "it": "Il job `Storage Migration Job` riapplica lo Storage Template agli asset già caricati."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Immich's machine learning feature operates on the generated thumbnail.",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Face recognition works on the video's generated thumbnail, not on the entire video.",
+      "it": "Il riconoscimento dei volti lavora sulla miniatura del video, non su tutto il filmato."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "High performance self-hosted photo and video management solution",
+       "sha256": "0419f2e681f434846692e8978f1a54b0132df5b1466c5e16ecc68b152148d1f2",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/README.md"
+      }
+     ],
+     "text": {
+      "en": "Immich is a program for managing photos and videos that you install on your own server.",
+      "it": "Immich è un programma per gestire foto e video, che si installa su un proprio server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Upload and view videos and photos",
+       "sha256": "0419f2e681f434846692e8978f1a54b0132df5b1466c5e16ecc68b152148d1f2",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can upload photos and videos and view them both from the phone app and from the website.",
+      "it": "Puoi caricare foto e video e guardarli sia dall'app per telefono sia dal sito web."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Multi-user support",
+       "sha256": "0419f2e681f434846692e8978f1a54b0132df5b1466c5e16ecc68b152148d1f2",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/README.md"
+      }
+     ],
+     "text": {
+      "en": "Several people can have their own account on the same installation.",
+      "it": "Più persone possono avere un proprio account nella stessa installazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "No, Immich does not modify the original files.",
+       "sha256": "ee26a2c636a9e40301699b7d2e1b7b11a62a0e7055da089090bfb45e03871199",
+       "url": "https://raw.githubusercontent.com/immich-app/immich/b6b4b80df113656bfa4872cab31c7319e89438a9/docs/docs/FAQ.mdx"
+      }
+     ],
+     "text": {
+      "en": "Immich never changes the original files you uploaded.",
+      "it": "Immich non cambia mai i file originali che hai caricato."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.4.2"
+}

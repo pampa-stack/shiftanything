@@ -1,0 +1,593 @@
+{
+ "checked": {
+  "commit": "2993bad451322d6bddd091137cfdebb8d7ff4d8b",
+  "content_sha256": "ac11c3e0dedd33c0bb685a69c79da96b6a4b516177f72259f3ee2b3a68c4f04f"
+ },
+ "commit": "2993bad451322d6bddd091137cfdebb8d7ff4d8b",
+ "faq": [
+  {
+   "answer": {
+    "en": "HuLa is an instant messaging program: it is used to write and exchange messages with other people.",
+    "it": "HuLa è un programma di messaggistica istantanea: serve a scrivere e scambiare messaggi con altre persone."
+   },
+   "cites": [
+    {
+     "blob": "6b2ea55565bded6bff2eeca5f4f143f7da771400",
+     "lines": "114",
+     "path": "README.en.md",
+     "quote": "HuLa is an instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "In normal builds the database is kept in the data folder the system assigns to the app, and the settings are kept in the configuration folder. The app connects to a remote server whose address is in the configuration, and it checks for updates on a list of external addresses.",
+    "it": "Nelle versioni normali il database sta nella cartella dati che il sistema assegna all'app, e le impostazioni stanno nella cartella configuration. L'app si collega a un server remoto il cui indirizzo è nella configurazione e controlla gli aggiornamenti su un elenco di indirizzi esterni."
+   },
+   "cites": [
+    {
+     "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+     "lines": "107",
+     "path": "src-tauri/src/configuration.rs",
+     "quote": "match app_handle.path().app_data_dir() {"
+    },
+    {
+     "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+     "lines": "321",
+     "path": "src-tauri/src/configuration.rs",
+     "quote": "base_path.join(\"configuration\")"
+    },
+    {
+     "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+     "lines": "29",
+     "path": "src-tauri/src/configuration.rs",
+     "quote": "pub base_url: String,"
+    },
+    {
+     "blob": "2bfd88a8531eb55514152b2b9f397e0ffff3303d",
+     "lines": "71",
+     "path": "src-tauri/tauri.conf.json",
+     "quote": "\"endpoints\": ["
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a supported device, for example Windows 10 or 11, or Android 12 or later. The web version is not supported. You also need a connection to the app's server, whose address is in the configuration.",
+    "it": "Serve un dispositivo supportato, per esempio Windows 10 o 11, oppure Android 12 o successivo. La versione web non è supportata. Serve anche la connessione al server dell'app, il cui indirizzo sta nella configurazione."
+   },
+   "cites": [
+    {
+     "blob": "6b2ea55565bded6bff2eeca5f4f143f7da771400",
+     "lines": "105",
+     "path": "README.en.md",
+     "quote": "| Windows | Windows 10, Windows 11 |"
+    },
+    {
+     "blob": "6b2ea55565bded6bff2eeca5f4f143f7da771400",
+     "lines": "109",
+     "path": "README.en.md",
+     "quote": "| Android | Android 12+ (SDK30+) |"
+    },
+    {
+     "blob": "6b2ea55565bded6bff2eeca5f4f143f7da771400",
+     "lines": "110",
+     "path": "README.en.md",
+     "quote": "Not currently supported (custom removal required)"
+    },
+    {
+     "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+     "lines": "29",
+     "path": "src-tauri/src/configuration.rs",
+     "quote": "pub base_url: String,"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "hula",
+ "model": "claude-haiku-5-5",
+ "release": "v3.0.9",
+ "repo": "https://github.com/HuLaSpark/HuLa",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "386",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn get_invoke_handlers()"
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "407",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "tauri::generate_handler!["
+      }
+     ],
+     "text": {
+      "en": "`get_invoke_handlers` builds the list of registered commands with `generate_handler`, which makes them available to the frontend.",
+      "it": "`get_invoke_handlers` costruisce la lista dei comandi registrati con `generate_handler`, che li rende disponibili al frontend."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "222",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "pub async fn handle_logout_windows(app_handle: &tauri::AppHandle) {"
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "235",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "\"login\" | \"tray\" => {"
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "246",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "windows_to_close.push((label, window));"
+      }
+     ],
+     "text": {
+      "en": "`handle_logout_windows` skips the login and tray windows and puts the other windows into a list to close.",
+      "it": "`handle_logout_windows` salta le finestre login e tray e mette in una lista le altre finestre da chiudere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec0cf90bf3b0a96942586ea1d08b71c66fc39ca9",
+       "lines": "316",
+       "path": "src-tauri/src/im_request_client.rs",
+       "quote": "pub enum ImUrl {"
+      },
+      {
+       "blob": "ec0cf90bf3b0a96942586ea1d08b71c66fc39ca9",
+       "lines": "547",
+       "path": "src-tauri/src/im_request_client.rs",
+       "quote": "pub fn get_url(&self)"
+      },
+      {
+       "blob": "ec0cf90bf3b0a96942586ea1d08b71c66fc39ca9",
+       "lines": "550",
+       "path": "src-tauri/src/im_request_client.rs",
+       "quote": "ImUrl::Login => (http::Method::POST, \"oauth/anyTenant/login\"),"
+      }
+     ],
+     "text": {
+      "en": "`ImUrl` is an enum that lists the server calls, and the `get_url` method returns the HTTP method and path, for example for login.",
+      "it": "`ImUrl` è un enum che elenca le chiamate al server, e il metodo `get_url` restituisce il metodo HTTP e il percorso, per esempio per il login."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d323661c988b864b4141665c0ae8355eff0f2ea8",
+       "lines": "3",
+       "path": "src-tauri/src/websocket/mod.rs",
+       "quote": "pub mod client;"
+      },
+      {
+       "blob": "d323661c988b864b4141665c0ae8355eff0f2ea8",
+       "lines": "4",
+       "path": "src-tauri/src/websocket/mod.rs",
+       "quote": "pub mod commands;"
+      },
+      {
+       "blob": "d323661c988b864b4141665c0ae8355eff0f2ea8",
+       "lines": "5",
+       "path": "src-tauri/src/websocket/mod.rs",
+       "quote": "pub mod message;"
+      }
+     ],
+     "text": {
+      "en": "The WebSocket module is split into submodules for the client, commands and messages.",
+      "it": "Il modulo WebSocket è diviso in sottomoduli per client, comandi e messaggi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d4d6acc5d9b4aa3aacd253188aefb25bb56f292b",
+       "lines": "132",
+       "path": "package.json",
+       "quote": "\"vue\": \"^3.5.26\","
+      },
+      {
+       "blob": "04694dd4f35c3ccf6af96d2ef49aef1944db0a47",
+       "lines": "8",
+       "path": "src-tauri/Cargo.toml",
+       "quote": "edition = \"2024\""
+      }
+     ],
+     "text": {
+      "en": "The program has two parts: a visual part that shows the screens and an internal part that handles data and connections.",
+      "it": "Il programma è fatto di due parti: una parte grafica che mostra le schermate e una parte interna che gestisce dati e collegamenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "144",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "async fn initialize_app_data("
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "354",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "match tauri::async_runtime::block_on(initialize_app_data(app_handle.clone())) {"
+      }
+     ],
+     "text": {
+      "en": "At startup, the internal part prepares the configuration, the database and the connection to the server.",
+      "it": "All'avvio, la parte interna prepara la configurazione, il database e il collegamento con il server."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8a7e081d463d4908f4de589608b45ab0d648338a",
+       "lines": "16",
+       "path": "src/utils/TokenManager.ts",
+       "quote": "static async updateToken(token: string"
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "407",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "tauri::generate_handler!["
+      }
+     ],
+     "text": {
+      "en": "The visual part asks the internal part to run operations through commands, for example to update the token.",
+      "it": "La parte grafica chiede alla parte interna di fare operazioni tramite comandi, per esempio aggiornare il token."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "bd7565c9d0811dd175d67525538facf98937ecf5",
+       "lines": "5",
+       "path": "src/styles/scss/theme/default.scss",
+       "quote": "--left-bg-color: #64a29c;"
+      },
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "29",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "--app-bg-color: #FAFAFA;"
+      }
+     ],
+     "text": {
+      "en": "`--left-bg-color` is defined in the default theme, while `--app-bg-color` is defined in `variable.scss`.",
+      "it": "`--left-bg-color` è definita nel tema default, mentre `--app-bg-color` è definita in `variable.scss`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bd7565c9d0811dd175d67525538facf98937ecf5",
+       "lines": "42",
+       "path": "src/styles/scss/theme/default.scss",
+       "quote": "html[data-theme='dark'] {"
+      },
+      {
+       "blob": "bd7565c9d0811dd175d67525538facf98937ecf5",
+       "lines": "45",
+       "path": "src/styles/scss/theme/default.scss",
+       "quote": "--left-bg-color: rgba(62, 101, 100, 0.8);"
+      }
+     ],
+     "text": {
+      "en": "In the dark theme, `--left-bg-color` gets an rgba value, inside the block tied to `data-theme`.",
+      "it": "Nel tema scuro `--left-bg-color` prende un valore rgba, dentro il blocco legato a `data-theme`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "319",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "@mixin menu-item-style($position: fixed) {"
+      },
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "321",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "background: var(--bg-menu);"
+      }
+     ],
+     "text": {
+      "en": "The common menu item style, in the `menu-item-style` mixin, uses `--bg-menu` as its background.",
+      "it": "Lo stile comune delle voci di menu, nel mixin `menu-item-style`, usa `--bg-menu` come sfondo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "29",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "--app-bg-color: #FAFAFA;"
+      },
+      {
+       "blob": "bd7565c9d0811dd175d67525538facf98937ecf5",
+       "lines": "5",
+       "path": "src/styles/scss/theme/default.scss",
+       "quote": "--left-bg-color: #64a29c;"
+      }
+     ],
+     "text": {
+      "en": "The app colors are stored as CSS variables with a name, for example the background color.",
+      "it": "I colori dell'app sono salvati come variabili CSS con un nome, per esempio il colore di sfondo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "bd7565c9d0811dd175d67525538facf98937ecf5",
+       "lines": "42",
+       "path": "src/styles/scss/theme/default.scss",
+       "quote": "html[data-theme='dark'] {"
+      },
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "137",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "html[data-theme='dark'] {"
+      }
+     ],
+     "text": {
+      "en": "There are light and dark colors: the dark ones are defined for a theme attribute on the page.",
+      "it": "Esistono colori chiari e colori scuri: quelli scuri sono definiti per un attributo del tema sulla pagina."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "4",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "caret-color: #13987f !important;"
+      },
+      {
+       "blob": "c7ae00e78503187d0d66b191cb51008d8a3ef608",
+       "lines": "46",
+       "path": "src/styles/scss/global/variable.scss",
+       "quote": "--bg-active-msg: #13987f;"
+      }
+     ],
+     "text": {
+      "en": "The teal #13987f appears in several places, for example in the text cursor and in active messages.",
+      "it": "Il verde acqua #13987f compare in più punti, per esempio nel cursore di scrittura e nei messaggi attivi."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "100",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "if let Err(e) = setup_desktop() {"
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "107",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "setup_mobile();"
+      },
+      {
+       "blob": "91b3230e4c5f31c9b0559c419aa8f3ee51cf5894",
+       "lines": "310",
+       "path": "src-tauri/src/lib.rs",
+       "quote": "fn setup_mobile() {"
+      }
+     ],
+     "text": {
+      "en": "The Rust code picks the startup procedure: on desktop it calls `setup_desktop`, on mobile it calls `setup_mobile`.",
+      "it": "Il codice Rust sceglie la procedura di avvio: su desktop chiama `setup_desktop`, su mobile chiama `setup_mobile`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1fa003f4ac72fdb72e1e4b26968eed4183c7feb7",
+       "lines": "167",
+       "path": "src-tauri/src/command/token_helper.rs",
+       "quote": "pub async fn persist_token_if_refreshed_direct("
+      },
+      {
+       "blob": "1fa003f4ac72fdb72e1e4b26968eed4183c7feb7",
+       "lines": "178",
+       "path": "src-tauri/src/command/token_helper.rs",
+       "quote": "old_tokens.token != client.token || old_tokens.refresh_token != client.refresh_token;"
+      },
+      {
+       "blob": "1fa003f4ac72fdb72e1e4b26968eed4183c7feb7",
+       "lines": "184",
+       "path": "src-tauri/src/command/token_helper.rs",
+       "quote": "match im_user_repository::save_user_tokens(db_conn, uid, &token, &refresh_token).await {"
+      }
+     ],
+     "text": {
+      "en": "`persist_token_if_refreshed_direct` compares the tokens with those from before the request and, if they changed, saves them with `save_user_tokens`.",
+      "it": "`persist_token_if_refreshed_direct` confronta i token con quelli di prima della richiesta e, se sono cambiati, li salva con `save_user_tokens`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "233",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "pub fn get_configuration(app_handle: &AppHandle)"
+      },
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "347",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "let active_config = base_config.get_string(\"active_config\")?;"
+      },
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "242",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "config::File::from(config_path_buf.1)"
+      }
+     ],
+     "text": {
+      "en": "`get_configuration` reads the base file and the environment file chosen in `active_config`, then merges them into the Settings structure.",
+      "it": "`get_configuration` legge il file di base e quello dell'ambiente scelto in `active_config`, poi li unisce nella struttura Settings."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1fa003f4ac72fdb72e1e4b26968eed4183c7feb7",
+       "lines": "16",
+       "path": "src-tauri/src/command/token_helper.rs",
+       "quote": "pub struct TokenRefreshGuard {"
+      },
+      {
+       "blob": "1fa003f4ac72fdb72e1e4b26968eed4183c7feb7",
+       "lines": "23",
+       "path": "src-tauri/src/command/token_helper.rs",
+       "quote": "let old_tokens = capture_token_snapshot(client).await;"
+      },
+      {
+       "blob": "1fa003f4ac72fdb72e1e4b26968eed4183c7feb7",
+       "lines": "40",
+       "path": "src-tauri/src/command/token_helper.rs",
+       "quote": "let changed = self.old_tokens.token != c.token"
+      }
+     ],
+     "text": {
+      "en": "`TokenRefreshGuard` records the tokens before a request and then compares the values to see whether they changed.",
+      "it": "`TokenRefreshGuard` registra i token prima di una richiesta e poi confronta i valori per capire se sono cambiati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6b2ea55565bded6bff2eeca5f4f143f7da771400",
+       "lines": "114",
+       "path": "README.en.md",
+       "quote": "HuLa is an instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript"
+      },
+      {
+       "blob": "6b2ea55565bded6bff2eeca5f4f143f7da771400",
+       "lines": "109",
+       "path": "README.en.md",
+       "quote": "| Android | Android 12+ (SDK30+) |"
+      }
+     ],
+     "text": {
+      "en": "HuLa is an instant messaging program, so it is used to exchange messages, and it also runs on Android.",
+      "it": "HuLa è un programma di messaggistica istantanea, cioè serve a scambiare messaggi, e funziona anche su Android."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ec0cf90bf3b0a96942586ea1d08b71c66fc39ca9",
+       "lines": "130",
+       "path": "src-tauri/src/im_request_client.rs",
+       "quote": "Some(406) => {"
+      },
+      {
+       "blob": "ec0cf90bf3b0a96942586ea1d08b71c66fc39ca9",
+       "lines": "137",
+       "path": "src-tauri/src/im_request_client.rs",
+       "quote": "self.start_refresh_token().await?;"
+      },
+      {
+       "blob": "ec0cf90bf3b0a96942586ea1d08b71c66fc39ca9",
+       "lines": "110",
+       "path": "src-tauri/src/im_request_client.rs",
+       "quote": "const MAX_RETRY_COUNT: u8 = 2;"
+      }
+     ],
+     "text": {
+      "en": "When the server answers with code 406, the program asks for a new token and repeats the request, at most two times.",
+      "it": "Quando il server risponde con il codice 406, il programma chiede un nuovo token e ripete la richiesta, al massimo due volte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "141",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "let db_url = format!(\"sqlite:{}?mode=rwc\", db_path.display());"
+      },
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "107",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "match app_handle.path().app_data_dir() {"
+      }
+     ],
+     "text": {
+      "en": "In normal builds of the app, the local database is a file in the data folder that the system assigns to the application.",
+      "it": "Nelle versioni normali dell'app il database locale è un file nella cartella dati assegnata dal sistema all'applicazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "29",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "pub base_url: String,"
+      },
+      {
+       "blob": "4388f4f7aa456161dea53b97b0efc70895d5a4c4",
+       "lines": "321",
+       "path": "src-tauri/src/configuration.rs",
+       "quote": "base_path.join(\"configuration\")"
+      }
+     ],
+     "text": {
+      "en": "The app talks to a remote server whose address is written in the configuration files.",
+      "it": "L'app dialoga con un server remoto il cui indirizzo è scritto nei file di configurazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.0.9"
+}

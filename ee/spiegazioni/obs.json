@@ -1,0 +1,314 @@
+{
+ "checked": {
+  "commit": "f2aa9ce69caa7239ef26660b5889de4f53d9880e",
+  "content_sha256": "8b0b5eab73876e5c38dd4e56f37be3845e86037d35c49b2a37dc72a43f0cc5f2"
+ },
+ "commit": "f2aa9ce69caa7239ef26660b5889de4f53d9880e",
+ "design_none": {
+  "en": "The documentation describes some interface features but does not declare a design system, colors or themes, so I make no design claims.",
+  "it": "La documentazione descrive alcune funzioni dell'interfaccia, ma non dichiara un design system, colori o temi: per questo non scrivo affermazioni sul design."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to record and live stream video, combining several sources such as windows, webcams and images.",
+    "it": "Serve a registrare e trasmettere video in diretta, componendo più sorgenti come finestre, webcam e immagini."
+   },
+   "cites": [
+    {
+     "quote": "OBS Studio is software designed for capturing, compositing, encoding,",
+     "sha256": "6e2ef935d034c5177a4349f12b4669efcecb8e8c6543e75702a69ddd2cf53fd5",
+     "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/README.rst"
+    }
+   ],
+   "question": {
+    "en": "What is OBS Studio for?",
+    "it": "A cosa serve OBS Studio?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It works on Windows, with Windows 10 or 11, and on macOS 13.0 or later; for Linux the page gives no version.",
+    "it": "Funziona su Windows, con Windows 10 o 11, e su macOS, con macOS 13.0 o successivo; per Linux la pagina non indica una versione."
+   },
+   "cites": [
+    {
+     "quote": "Windows Supports Windows 10 and Windows 11",
+     "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+     "url": "https://obsproject.com"
+    },
+    {
+     "quote": "macOS Supports macOS 13.0 or newer",
+     "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+     "url": "https://obsproject.com"
+    }
+   ],
+   "question": {
+    "en": "Which systems do I need to use it?",
+    "it": "Quali sistemi servono per usarlo?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It is a free and open source program for recording and live streaming video.",
+    "it": "È un programma gratuito e open source per registrare e trasmettere video in diretta."
+   },
+   "cites": [
+    {
+     "quote": "Free and open source software for video recording and live streaming.",
+     "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+     "url": "https://obsproject.com"
+    }
+   ],
+   "question": {
+    "en": "Do I have to pay to use it?",
+    "it": "Devo pagare per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "obs",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "33.0.3",
+ "repo": "https://github.com/obsproject/obs-studio",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "sources are hierarchical.",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "Sources are hierarchical: a scene can hold sub-sources, which can hold further sub-sources.",
+      "it": "Le sorgenti sono gerarchiche: una scena può contenere sotto-sorgenti, che a loro volta ne contengono altre."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Once all sources are drawn, the final",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      },
+      {
+       "quote": "texture is converted to whatever format that libobs is set to (typically",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "Sources are drawn onto a final texture, which is converted to the internal format and queued.",
+      "it": "Le sorgenti vengono disegnate su una texture finale, poi convertita nel formato interno e accodata."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "queue to ensure encoded packets are sent in monotonic timestamp order",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "If an output takes both encoded video and audio, packets pass through an interleave queue that orders them by timestamp.",
+      "it": "Se un output riceve sia video sia audio codificati, i pacchetti passano da una coda di interleaving che li ordina per timestamp."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "or inserted in to the circular buffer",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      },
+      {
+       "quote": "On each audio leaf (audio source), it takes the closest",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "Source audio enters a circular buffer `obs_source::audio_input_buf`, from which the audio thread takes the closest sample.",
+      "it": "L'audio di una sorgente entra in un buffer circolare `obs_source::audio_input_buf`, da cui il thread audio prende il campione più vicino."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Libobs is designed to be modular, where adding modules will add custom",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "The core of the program is a modular library: adding modules adds functions.",
+      "it": "Il cuore del programma è una libreria modulare: aggiungendo moduli si aggiungono funzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "There are four libobs objects that you can make plugins",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "There are four kinds of objects for building plugins: sources, outputs, encoders and services.",
+      "it": "Ci sono quattro tipi di oggetti per creare plugin: sorgenti, uscite, codificatori e servizi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "There are three primary threads spawned by libobs on initialization:",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "The program works with three main threads running in parallel: graphics, video and audio.",
+      "it": "Il programma lavora con tre flussi principali che girano in parallelo: grafica, video e audio."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "provides the main pipeline, the video/audio subsystems, and the general",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "`libobs` provides the main pipeline, the video and audio subsystems and the plugin framework.",
+      "it": "`libobs` fornisce la pipeline principale, i sottosistemi video e audio e il framework per i plugin."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The video graphics pipeline is run from two threads: a dedicated",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "The video pipeline runs on two threads: `obs_graphics_thread` renders and builds the final mix, `video_thread` encodes and sends the output.",
+      "it": "La pipeline video gira su due thread: `obs_graphics_thread` disegna e prepara il mix finale, `video_thread` codifica e invia l'output."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The audio pipeline is run from a dedicated audio thread in the audio",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      },
+      {
+       "quote": "once every 1024 audio samples (around",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "The `audio_thread` processes audio in blocks of 1024 samples, roughly every 21 milliseconds at 48 kHz.",
+      "it": "Il thread `audio_thread` elabora l'audio a blocchi da 1024 campioni, circa ogni 21 millisecondi a 48 kHz."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "If the sample rate or channel count does not match what the back-end is",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      },
+      {
+       "quote": "automatically remixed/resampled via swresample",
+       "sha256": "34cb5f1395958d2526033824c41269d927065026ff52aa4a4bfe0cbb0bcf9521",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/docs/sphinx/backend-design.rst"
+      }
+     ],
+     "text": {
+      "en": "If sample rate or channels do not match, audio is remixed and resampled with `swresample`.",
+      "it": "Se frequenza o canali non coincidono, l'audio viene rimixato e ricampionato con `swresample`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "OBS Studio is software designed for capturing, compositing, encoding,",
+       "sha256": "6e2ef935d034c5177a4349f12b4669efcecb8e8c6543e75702a69ddd2cf53fd5",
+       "url": "https://raw.githubusercontent.com/obsproject/obs-studio/f2aa9ce69caa7239ef26660b5889de4f53d9880e/README.rst"
+      }
+     ],
+     "text": {
+      "en": "OBS Studio is used to capture, compose, encode, record and stream video efficiently.",
+      "it": "OBS Studio serve a catturare, comporre, codificare, registrare e trasmettere video in modo efficiente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Create scenes made up of multiple sources including window captures",
+       "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+       "url": "https://obsproject.com"
+      }
+     ],
+     "text": {
+      "en": "You can build scenes out of several sources, such as windows, images, text, webcams and capture cards.",
+      "it": "Puoi creare scene fatte di più sorgenti, come finestre, immagini, testo, webcam e schede di acquisizione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Set up an unlimited number of scenes you can switch between seamlessly via custom transitions.",
+       "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+       "url": "https://obsproject.com"
+      }
+     ],
+     "text": {
+      "en": "You can move from one scene to another with custom transitions, without interruptions.",
+      "it": "Puoi passare da una scena all'altra con transizioni personalizzate, senza interruzioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Set hotkeys for nearly every sort of action, such as switching between scenes",
+       "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+       "url": "https://obsproject.com"
+      },
+      {
+       "quote": "starting/stopping streams or recordings, muting audio sources, push to talk",
+       "sha256": "f1d0edf111e8419e6f10a748e13cf62029d1e54418505385a064209030e8a697",
+       "url": "https://obsproject.com"
+      }
+     ],
+     "text": {
+      "en": "Hotkeys let you change scenes, start or stop streaming and recording, and mute audio sources.",
+      "it": "Tasti rapidi ti permettono di cambiare scena, avviare o fermare lo streaming e la registrazione, e silenziare le sorgenti audio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "33.0.3"
+}

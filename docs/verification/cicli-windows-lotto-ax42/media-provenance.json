@@ -1,0 +1,32 @@
+{
+ "catture": [
+  {
+   "file": "blinko/open-new.png",
+   "sha256": "0cc222864cd60c84788439b34a6545d31b89b3c3f1283bafd69a1e7fbabee5a5",
+   "macchina": "vm-windows",
+   "cattura": "finestra",
+   "come": "Finestra dell'app (a tutto schermo o con la sua barra del titolo) nella VM Windows 11 x64, senza desktop né altre finestre; README della cartella (prove del 29 novembre 2026). Letta: nessun dato personale, nessuna cattura di un Mac."
+  },
+  {
+   "file": "blinko/open-old.png",
+   "sha256": "61951d580c850f651858da1b06ae422b15b1e13cb1e4985ad7dee44d5989c0ba",
+   "macchina": "vm-windows",
+   "cattura": "finestra",
+   "come": "Finestra dell'app (a tutto schermo o con la sua barra del titolo) nella VM Windows 11 x64, senza desktop né altre finestre; README della cartella (prove del 29 novembre 2026). Letta: nessun dato personale, nessuna cattura di un Mac."
+  },
+  {
+   "file": "mattermost/open-new.png",
+   "sha256": "f0093f2ff3d070c1dcc2993e7d552d9ff2603540731b482cb803e0d16de44454",
+   "macchina": "vm-windows",
+   "cattura": "finestra",
+   "come": "Finestra dell'app (a tutto schermo o con la sua barra del titolo) nella VM Windows 11 x64, senza desktop né altre finestre; README della cartella (prove del 29 novembre 2026). Letta: nessun dato personale, nessuna cattura di un Mac."
+  },
+  {
+   "file": "mattermost/open-old.png",
+   "sha256": "f0093f2ff3d070c1dcc2993e7d552d9ff2603540731b482cb803e0d16de44454",
+   "macchina": "vm-windows",
+   "cattura": "finestra",
+   "come": "Finestra dell'app (a tutto schermo o con la sua barra del titolo) nella VM Windows 11 x64, senza desktop né altre finestre; README della cartella (prove del 29 novembre 2026). Letta: nessun dato personale, nessuna cattura di un Mac."
+  }
+ ]
+}

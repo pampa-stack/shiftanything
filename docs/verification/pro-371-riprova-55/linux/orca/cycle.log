@@ -1,0 +1,19 @@
+2026-11-29T01:18:41+00:00	DISK AVAILABLE 22923120640
+OFFICIAL v1.4.280 https://github.com/stablyai/orca/releases/download/v1.4.280/orca-linux.AppImage bytes=285631432 sha256=7fa4d975bdd151787bb12537908464f87695ecc3f1c26cf553220ee86d3c06c2
+FILE /home/qa/shift55/profile-orca/Applications/orca-linux.AppImage version=1.4.280 bytes=285631432 sha256=7fa4d975bdd151787bb12537908464f87695ecc3f1c26cf553220ee86d3c06c2
+PASS orca install 3647 ms Orca installed: 1.4.280
+OFFICIAL v1.4.280 https://github.com/stablyai/orca/releases/download/v1.4.280/orca-linux.AppImage bytes=285631432 sha256=7fa4d975bdd151787bb12537908464f87695ecc3f1c26cf553220ee86d3c06c2
+PASS orca open-old 0 ms Launch request accepted
+discover_other_daemon: 1GNOME_KEYRING_CONTROL=/run/user/1000/keyring
+Ignoring invalid max threads value 4294967295 > max (100000).
+2026-11-29T01:19:09+00:00	GUI open-old window=4194307 Orca
+OFFICIAL v1.4.281 https://github.com/stablyai/orca/releases/download/v1.4.281/orca-linux.AppImage bytes=287697368 sha256=4cf748cb5b360a1f532845ad88fcf54a99045274ae994fc4d914b73a98b9d893
+OFFICIAL v1.4.280 https://github.com/stablyai/orca/releases/download/v1.4.280/orca-linux.AppImage bytes=285631432 sha256=7fa4d975bdd151787bb12537908464f87695ecc3f1c26cf553220ee86d3c06c2
+FILE /home/qa/shift55/profile-orca/Applications/orca-linux.AppImage version=1.4.281 bytes=287697368 sha256=4cf748cb5b360a1f532845ad88fcf54a99045274ae994fc4d914b73a98b9d893
+PASS orca update 3647 ms Orca updated to 1.4.281
+OFFICIAL v1.4.281 https://github.com/stablyai/orca/releases/download/v1.4.281/orca-linux.AppImage bytes=287697368 sha256=4cf748cb5b360a1f532845ad88fcf54a99045274ae994fc4d914b73a98b9d893
+PASS orca open-new 0 ms Launch request accepted
+2026-11-29T01:19:41+00:00	GUI open-new window=4194307 Orca
+OFFICIAL v1.4.281 https://github.com/stablyai/orca/releases/download/v1.4.281/orca-linux.AppImage bytes=287697368 sha256=4cf748cb5b360a1f532845ad88fcf54a99045274ae994fc4d914b73a98b9d893
+PASS orca remove 80 ms Orca was removed
+2026-11-29T01:19:43+00:00	PASS NATIVE APPIMAGE CYCLE orca; DATA PRESERVED

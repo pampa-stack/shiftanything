@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ArtCraft Creator catalog (#212, data phase)",
+  "type": "object",
+  "required": ["format", "checked_on", "criteria", "sources", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": 1},
+    "checked_on": {"type": "string", "format": "date"},
+    "criteria": {
+      "type": "object",
+      "required": ["min_followers_exclusive", "max_inactivity_months", "public_only", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "min_followers_exclusive": {"const": 10000},
+        "max_inactivity_months": {"const": 3},
+        "public_only": {"const": true},
+        "note": {
+          "type": "object", "required": ["it", "en"], "additionalProperties": false,
+          "properties": {"it": {"type": "string", "minLength": 1, "maxLength": 600}, "en": {"type": "string", "minLength": 1, "maxLength": 600}}
+        }
+      }
+    },
+    "sources": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "entries": {
+      "type": "array",
+      "minItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "channels", "country", "country_source", "languages", "content_types", "topics", "level", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^creator-[a-z0-9]+(-[a-z0-9]+)*$"},
+          "name": {"type": "string", "minLength": 1},
+          "channels": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type", "url", "followers", "followers_source", "followers_checked_on", "last_content_on"],
+              "additionalProperties": false,
+              "properties": {
+                "type": {"enum": ["youtube", "x", "newsletter", "podcast", "corso", "sito"]},
+                "url": {"type": "string", "pattern": "^https://"},
+                "followers": {"type": "integer", "minimum": 0},
+                "followers_source": {"type": "string", "pattern": "^https://"},
+                "followers_checked_on": {"type": "string", "format": "date"},
+                "last_content_on": {"type": "string", "format": "date"}
+              }
+            }
+          },
+          "country": {"type": ["string", "null"], "pattern": "^[A-Z]{2}$"},
+          "country_source": {"type": ["string", "null"], "pattern": "^https://"},
+          "languages": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z]{2}$"}},
+          "content_types": {"type": "array", "minItems": 1, "items": {"enum": ["youtube", "x", "newsletter", "podcast", "corso", "sito"]}},
+          "topics": {"type": "array", "minItems": 1, "items": {"enum": ["programmazione-ai", "immagini-video", "business", "ricerca", "agenti", "strumenti-notizie", "formazione-ml"]}},
+          "level": {"enum": ["principiante", "intermedio", "esperto"]},
+          "description": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object", "required": ["it", "en"], "additionalProperties": false,
+      "properties": {"it": {"type": "string", "minLength": 1, "maxLength": 220}, "en": {"type": "string", "minLength": 1, "maxLength": 220}}
+    }
+  }
+}

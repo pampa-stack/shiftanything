@@ -1,0 +1,625 @@
+{
+  "lot": 4,
+  "apps": {
+    "cherrytree": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/giuspen/cherrytree/blob/master/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/lucaszarzur/cherrytree-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/lucaszarzur/cherrytree-mcp",
+        "stars": 0,
+        "license": "NOASSERTION"
+      }
+    ],
+    "pdf4qt": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/JakubMelka/PDF4QT/tree/master/PdfTool",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "sumatrapdf": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.sumatrapdfreader.org/docs/Command-line-for-scripts-and-AI-agents",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "pdfsam-basic": [
+      {
+        "kind": "none",
+        "source": "https://github.com/torakiki/pdfsam/wiki/Properties-and-arguments",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "openboard": [
+      {
+        "kind": "none",
+        "source": "https://github.com/OpenBoard-org/OpenBoard",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "anki": [
+      {
+        "kind": "api",
+        "official": false,
+        "source": "https://github.com/FooSoft/anki-connect",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/ankimcp/anki-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/ankimcp/anki-mcp-server",
+        "stars": 582,
+        "license": "MIT"
+      }
+    ],
+    "sigil": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/SanNw/Sigil-ebook-editor-MCP",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/SanNw/Sigil-ebook-editor-MCP",
+        "stars": 0,
+        "license": "MIT"
+      }
+    ],
+    "rapidraw": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.getrapidraw.com/docs/workflows/cli",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "upscayl": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/upscayl/upscayl-ncnn/blob/master/src/main.cpp",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "nomacs": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://nomacs.org/blog/command-line-options/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "qview": [
+      {
+        "kind": "none",
+        "source": "https://github.com/jurplel/qView",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "screentogif": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/NickeManarin/ScreenToGif/wiki/Startup-parameters",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "hydrogen": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://manpages.debian.org/unstable/hydrogen/hydrogen.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://manpages.debian.org/unstable/hydrogen/h2cli.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "furnace": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://tildearrow.org/furnace/doc/latest/8-advanced/command-line.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "tenacity": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://tenacityaudio.org/docs/_content/Scripting.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "leocad": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://www.leocad.org/docs/cli.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "peazip": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://peazip.github.io/peazip-command-line.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "kando": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://kando.menu/cli-interface/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://kando.menu/ipc-interface/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "alpaca": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://jeffser.com/alpaca/launch-options.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "aionui": [
+      {
+        "kind": "none",
+        "source": "https://github.com/iOfficeAI/AionUi/wiki/WebUI-Configuration-Guide",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "nimbalyst": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://nimbalyst.com/docs/task-management/nim-cli/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://nimbalyst.com/docs/wiki/agents-and-the-wiki/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "cloudcli": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://developer.cloudcli.ai",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://cloudcli.ai/docs/mcp-servers/connect-cloudcli-to-ai-clients",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      }
+    ],
+    "neovide": [
+      {
+        "kind": "none",
+        "source": "https://neovide.dev/command-line-reference.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "dbeaver-ce": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/dbeaver/dbvr",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/srthkdev/omnisql-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/srthkdev/omnisql-mcp",
+        "stars": 94,
+        "license": "MIT"
+      }
+    ],
+    "sioyek": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://sioyek-documentation.readthedocs.io/en/latest/scripting.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "gpt4all": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.gpt4all.io/gpt4all_api_server/home.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "docmost": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/wisflux/docmost-local-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/wisflux/docmost-local-mcp",
+        "stars": 16,
+        "license": "MIT"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/MrMartiniMo/docmost-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/MrMartiniMo/docmost-mcp",
+        "stars": 35,
+        "license": "MIT"
+      }
+    ],
+    "leantime": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.leantime.io/api/usage",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://support.leantime.io/en/article/leantime-mcp-server-dkomm9/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "vorta": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://vorta.borgbase.com/usage/",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "timeshift": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/linuxmint/timeshift/blob/master/src/AppConsole.vala",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "invoiceplane": [
+      {
+        "kind": "none",
+        "source": "https://community.invoiceplane.com/t/topic/3360",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "money-manager-ex": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/PatricioRios/mmex_mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/PatricioRios/mmex_mcp",
+        "stars": 1,
+        "license": "MIT"
+      }
+    ],
+    "krayin": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://devdocs.krayincrm.com/2.2/api/getting-started-with-the-api.html",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ],
+    "bagisto": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://api-docs.bagisto.com/",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/HeyGeeks/bagisto-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/HeyGeeks/bagisto-mcp",
+        "stars": 3,
+        "license": "MIT"
+      }
+    ],
+    "ganttproject": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://help.ganttproject.biz/t/from-emai-command-line/1915",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "silverbullet": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/silverbulletmd/silverbullet/main/docs/Integrations/HTTP%20API.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/silverbulletmd/silverbullet/main/docs/Integrations/CLI.md",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/silverbulletmd/silverbullet/main/docs/Integrations/MCP.md",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/Ahmad-A0/silverbullet-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "key",
+        "repo": "https://github.com/Ahmad-A0/silverbullet-mcp",
+        "stars": 40,
+        "license": "MIT"
+      }
+    ],
+    "sweethome3d": [
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/grimashevich/sweethome3d-mcp-server",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/grimashevich/sweethome3d-mcp-server",
+        "stars": 101,
+        "license": "GPL-2.0"
+      }
+    ],
+    "openorienteering-mapper": [
+      {
+        "kind": "none",
+        "source": "https://manpages.debian.org/trixie/openorienteering-mapper/Mapper.1.en.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "nvda": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/nvaccess/nvda/tree/master/extras/controllerClient",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/bramd/nvda-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/bramd/nvda-mcp",
+        "stars": 1,
+        "license": "GPL-2.0"
+      }
+    ],
+    "keycastr": [
+      {
+        "kind": "none",
+        "source": "https://github.com/keycastr/keycastr",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "speech-note": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/mkiol/dsnote/main/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/mkiol/dsnote/main/dbus/org.mkiol.Speech.xml",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "celestia": [
+      {
+        "kind": "api",
+        "official": false,
+        "source": "https://en.wikibooks.org/wiki/Celestia/Celx_Scripting",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "gcompris": [
+      {
+        "kind": "none",
+        "source": "https://gcompris.net/docbook/stable6/en/console-switches.html",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "labplot": [
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.labplot.org/en/command_line.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.labplot.org/en/sdk/python.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "jamovi": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.jamovi.org/jmv/jmv_overview.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "mcp",
+        "official": false,
+        "source": "https://github.com/yjm110517/jamovi-mcp",
+        "verified_at": "2026-11-28",
+        "auth": "none",
+        "repo": "https://github.com/yjm110517/jamovi-mcp",
+        "stars": 1,
+        "license": "MIT"
+      }
+    ],
+    "tux-paint": [
+      {
+        "kind": "cli",
+        "official": false,
+        "source": "https://manpages.debian.org/trixie/tuxpaint/tuxpaint-import.1.en.html",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "voice-studio": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://github.com/debpalash/VoiceStudio/blob/main/docs/mcp.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/debpalash/VoiceStudio/blob/main/docs/speech-platform.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://github.com/debpalash/VoiceStudio/blob/main/docs/install/script.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "recordly": [
+      {
+        "kind": "none",
+        "source": "https://raw.githubusercontent.com/webadderallorg/Recordly/main/README.md",
+        "verified_at": "2026-11-28"
+      }
+    ],
+    "vibe-transcribe": [
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://github.com/thewh1teagle/vibe/tree/main/server",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://raw.githubusercontent.com/thewh1teagle/vibe/main/README.md",
+        "verified_at": "2026-11-28",
+        "auth": "none"
+      }
+    ],
+    "openwhispr": [
+      {
+        "kind": "mcp",
+        "official": true,
+        "source": "https://docs.openwhispr.com/integrations/mcp",
+        "verified_at": "2026-11-28",
+        "auth": "oauth"
+      },
+      {
+        "kind": "api",
+        "official": true,
+        "source": "https://docs.openwhispr.com/api/overview",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      },
+      {
+        "kind": "cli",
+        "official": true,
+        "source": "https://docs.openwhispr.com/cli/commands",
+        "verified_at": "2026-11-28",
+        "auth": "key"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Task Explorer
+Comment=Inspect system processes and how programs reach files and the network
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-archivi/target/archivi/ciclo/taskexplorer/profile/data/shiftanything/apps/taskexplorer/TaskExplorer" %F
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=ai.storyteller.taskexplorer
+X-ArtCraft-Launcher=true

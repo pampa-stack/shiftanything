@@ -1,0 +1,111 @@
+### detect
+BEFORE none
+EXIT=0
+### install 0.102.1
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\koharu-0.102.1.json
+OFFICIAL https://github.com/koharu-rs/koharu/releases/download/0.102.1/koharu_0.102.1_x64_en-US.msi bytes=240660480 sha256=aa377a7383e5b184189a9a37a4d74f2f6705e1b74c7f6a2a82add26625eae7b5
+PINNED 0.102.1 from GitHub
+AFTER version=0.102.1 source=Msi location=C:\Program Files\koharu\koharu.exe package={9DB52B54-0406-4EBE-81B7-7F891634CFEF}
+VERIFIED koharu_0.102.1_x64_en-US.msi 0.102.1 bytes=240660480 sha256=aa377a7383e5b184189a9a37a4d74f2f6705e1b74c7f6a2a82add26625eae7b5
+PASS install 31.4s: Koharu installed: 0.102.1
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\koharu.txt
+### launch
+BEFORE version=0.102.1 source=Msi location=C:\Program Files\koharu\koharu.exe package={9DB52B54-0406-4EBE-81B7-7F891634CFEF}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+koharu  3880                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu  4636                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu  4884                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu  7288                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu 10500                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu 11988                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu 13904 Koharu          0.102.1     C:\Program Files\koharu\koharu.exe
+
+
+
+### window
+WINDOW 128 0 1152 768 Koharu
+### close
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+koharu  3880                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu  4636                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu  4884                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu  7288                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu 10500                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu 11988                 0.102.1     C:\Program Files\koharu\koharu.exe
+koharu 13904 Koharu          0.102.1     C:\Program Files\koharu\koharu.exe
+
+
+
+CLOSED 7
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update 0.102.2
+BEFORE version=0.102.1 source=Msi location=C:\Program Files\koharu\koharu.exe package={9DB52B54-0406-4EBE-81B7-7F891634CFEF}
+RELEASE_JSON C:\sq\wax\releases\koharu-0.102.2.json
+OFFICIAL https://github.com/koharu-rs/koharu/releases/download/0.102.2/koharu_0.102.2_x64_en-US.msi bytes=240676864 sha256=b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780
+AFTER version=0.102.2 source=Msi location=C:\Program Files\koharu\koharu.exe package={023C6F56-A521-497B-8E07-4EEBDEF4A8D3}
+VERIFIED koharu_0.102.2_x64_en-US.msi 0.102.2 bytes=240676864 sha256=b8eb2c6abdc0859e48b1891eccde33c19f1d6575f1fd554d3d79860149c06780
+PASS update 21.0s: Koharu updated to 0.102.2
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\koharu\koharu.exe status=NotSigned signer=nessuno
+### launch
+BEFORE version=0.102.2 source=Msi location=C:\Program Files\koharu\koharu.exe package={023C6F56-A521-497B-8E07-4EEBDEF4A8D3}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+koharu  2720                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu  9416 Koharu          0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 10464                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 10624                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 11872                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 13620                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 14820                 0.102.2     C:\Program Files\koharu\koharu.exe
+
+
+
+### window
+WINDOW 128 0 1152 768 Koharu
+### close
+
+Name      Id MainWindowTitle FileVersion Path                              
+----      -- --------------- ----------- ----                              
+koharu  2720                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu  9416 Koharu          0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 10464                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 10624                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 11872                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 13620                 0.102.2     C:\Program Files\koharu\koharu.exe
+koharu 14820                 0.102.2     C:\Program Files\koharu\koharu.exe
+
+
+
+CLOSED 7
+CLOSED_HELPERS 1
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=0.102.2 source=Msi location=C:\Program Files\koharu\koharu.exe package={023C6F56-A521-497B-8E07-4EEBDEF4A8D3}
+AFTER none
+PASS uninstall 1.7s: Koharu was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\koharu.txt
+EXE_PRESENT C:\Program Files\koharu\koharu.exe = False
+FOLDER_LEFT C:\Program Files\koharu = True
+LEFT_FILE C:\Program Files\koharu\store\huggingface\datasets\mayocream--fonts\snapshots\304901a868bebd5f31f95664a462e5839873d939\.index.json.lock 0 bytes
+LEFT_FILE C:\Program Files\koharu\store\huggingface\datasets\mayocream--fonts\snapshots\304901a868bebd5f31f95664a462e5839873d939\index.json 6502901 bytes
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

@@ -8,11 +8,15 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 pub mod agents;
+pub mod ai_automation;
+pub mod ai_install;
 pub mod backend;
 pub mod desktop_entry;
 pub mod detect;
 pub mod downloads;
+pub mod explain;
 pub mod feed_throttle;
+pub mod flatpak;
 mod github_budget;
 pub mod hosted_catalog;
 pub mod http;
@@ -45,6 +49,7 @@ pub mod proxy;
 pub mod queue;
 pub mod screenshots;
 pub mod self_update;
+pub mod shift_catalog;
 pub mod single_instance;
 pub mod source;
 
@@ -54,3 +59,5 @@ pub use backend::NativeBackend;
 pub fn now() -> i64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(i64::MAX))
 }
+
+pub mod automation;

@@ -1,0 +1,489 @@
+(() => {
+  const catalog = document.querySelector('[data-catalog]');
+  let favorites = new Set();
+  const detail = document.querySelector('.catalog-detail');
+  const detailContent = detail?.querySelector('[data-app-content]');
+  function updateHearts() {
+    for (const heart of document.querySelectorAll('[data-favorite-app]')) {
+      const active=favorites.has(heart.dataset.favoriteApp);
+      heart.setAttribute('aria-pressed',active);
+      const name=heart.getAttribute('aria-label').split(' · ').slice(1).join(' · ');
+      const label=document.documentElement.lang==='it' ? (active?'Rimuovi dai preferiti':'Salva nei preferiti') : (active?'Remove from favorites':'Save to favorites');
+      heart.setAttribute('aria-label',label+' · '+name);
+      heart.title=label+' · '+name;
+    }
+  }
+  document.addEventListener('error', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.dataset.mediaOrigin) {
+      const origin = img.dataset.mediaOrigin;
+      delete img.dataset.mediaOrigin;
+      img.src = origin;
+      return;
+    }
+    const preview = img.closest('[data-preview-error]');
+    if (preview) preview.classList.add('preview-error');
+    else if (img.matches('.thumbs img')) img.classList.add('media-failed');
+    else if (img.matches('.product-icon')) {
+      const name = img.closest('.cell,.catalog-row,.detail-head')?.querySelector('.c-name,strong,h1')?.textContent;
+      if (!name) return;
+      const fallback = document.createElement('span');
+      fallback.className = img.className + ' logo-fallback';
+      fallback.setAttribute('aria-hidden', 'true');
+      fallback.textContent = [...name.trim()].slice(0, 2).join('').toUpperCase();
+      img.replaceWith(fallback);
+    }
+  }, true);
+  updateHearts();
+  if (detail) {
+    const app = detail.closest('.app');
+    const toolbar = app.querySelector('.bar');
+    const back = toolbar.querySelector('[data-close-detail]');
+    const language = document.documentElement.lang === 'it' ? 'it' : 'en';
+    const appDetails = import('./app-details.js').then(module => module.default, () => null);
+    let origin;
+
+    function renderCapabilities(id) {
+      const description = detailContent.querySelector('.detail-description');
+      const sidebar = detailContent.querySelector('.deets');
+      if (!description || !sidebar) return;
+
+      const section = document.createElement('section');
+      section.className = 'card detail-capabilities';
+      section.setAttribute('aria-labelledby', 'detail-capabilities-heading');
+      const heading = document.createElement('h2');
+      heading.id = 'detail-capabilities-heading';
+      heading.className = 'h';
+      heading.textContent = language === 'it' ? 'Cosa puoi fare' : 'What you can do';
+      section.append(heading, description);
+      sidebar.prepend(section);
+
+      appDetails.then(entries => {
+        if (!section.isConnected || !entries || !Object.hasOwn(entries, id)) return;
+        const list = document.createElement('ul');
+        for (const feature of entries[id][language]) {
+          const item = document.createElement('li');
+          item.textContent = feature;
+          list.append(item);
+        }
+        section.append(list);
+      });
+    }
+
+    function closeDetail(restoreFocus) {
+      if (detail.hidden) return;
+      detail.hidden = back.hidden = true;
+      app.removeAttribute('data-detail-active');
+      detailContent.replaceChildren();
+
+      const {button, surface, scrollTop} = origin;
+      origin = undefined;
+      if (surface) surface.scrollTop = scrollTop;
+      if (restoreFocus) {
+        const replacement = !button.isConnected
+          ? surface?.querySelector(`[data-app-detail="${CSS.escape(button.dataset.appDetail)}"]`) : button;
+        const target = replacement?.getClientRects().length && !replacement.disabled
+          ? replacement : toolbar.querySelector('.seg [aria-pressed="true"]');
+        target?.focus({preventScroll:true});
+      }
+    }
+
+    back.addEventListener('click', () => closeDetail(true));
+    toolbar.addEventListener('click', event => {
+      if (event.target.closest('.seg > button, [data-view="manage"]') && !event.target.closest('[aria-disabled="true"]')) closeDetail(false);
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented || detail.hidden
+        || document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      closeDetail(true);
+    });
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-app-detail]');
+      if (!button) return;
+      const template = document.getElementById(`app-detail-${button.dataset.appDetail}`);
+      if (!template) return;
+      const surface = button.closest('main');
+      origin = {button, surface, scrollTop:surface?.scrollTop ?? 0};
+      detailContent.replaceChildren(template.content.cloneNode(true));
+      renderCapabilities(button.dataset.appDetail);
+      updateHearts();
+      detail.hidden = back.hidden = false;
+      app.setAttribute('data-detail-active', '');
+      detail.scrollTop = 0;
+      const title = detailContent.querySelector('h1');
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      document.dispatchEvent(new Event('app-detail-open'));
+    });
+    detail.addEventListener('click', event => {
+      const shot = event.target.closest('[data-shot]');
+      if (!shot) return;
+      const preview = detailContent.querySelector('.detail-shot');
+      const img = preview.querySelector('img');
+      preview.classList.remove('preview-error');
+      if (shot.dataset.shot !== shot.dataset.shotOrigin) img.dataset.mediaOrigin = shot.dataset.shotOrigin;
+      else delete img.dataset.mediaOrigin;
+      img.src = shot.dataset.shot;
+      for (const item of detailContent.querySelectorAll('[data-shot]')) item.setAttribute('aria-pressed', item === shot);
+    });
+  }
+  document.addEventListener('click', event => {
+    const heart = event.target.closest('[data-favorite-app]');
+    if (!heart) return;
+    const id = heart.dataset.favoriteApp;
+    window.dispatchEvent(new CustomEvent('native-favorite-request',{detail:{id,favorite:!favorites.has(id)}}));
+  });
+  window.addEventListener('native-favorites',event=>{
+    favorites=new Set(event.detail);
+    updateHearts();
+    if (catalog) catalog.dispatchEvent(new Event('favorites-changed'));
+  });
+  if (!catalog) return;
+
+  const search = document.querySelector('[data-catalog-search]');
+  const select = key => catalog.querySelector(`[data-filter="${key}"]`);
+  const provider = select('provider');
+  const category = select('category');
+  const sort = select('sort');
+  const initialLevel = catalog.dataset.level;
+  let level = initialLevel;
+  const levelButtons = [...catalog.querySelectorAll('[data-catalog-level]')];
+  const categoryButtons = [...document.querySelectorAll('[data-catalog-category]')];
+  const grid = catalog.querySelector('[data-catalog-grid]');
+  const table = catalog.querySelector('[data-catalog-table]');
+  const count = catalog.querySelector('[data-result-count]');
+  const empty = catalog.querySelector('[data-empty]');
+  let emptyFilters = empty.textContent;
+  const resetFilters = catalog.querySelector('[data-reset-filters]');
+  const title = catalog.querySelector('[data-catalog-title]');
+  let catalogTitle = title.textContent;
+  const favoritesButton = document.querySelector('[data-favorites-only]');
+  const catalogButton = document.querySelector('[data-catalog-home]');
+  const initialCategory = category.value;
+  let favoritesOnly = catalog.dataset.startFavorites === 'true';
+  const groups = [grid, table.querySelector('[data-catalog-rows]')].map(container => ({
+    container, elements: [...container.children],
+  }));
+  const language = document.documentElement.lang;
+  const installFilter = document.createElement('button');
+  installFilter.type = 'button';
+  installFilter.className = 'btn install-filter';
+  installFilter.textContent = language === 'it' ? 'Installabili qui' : 'Installable here';
+  installFilter.setAttribute('aria-pressed', 'false');
+  installFilter.disabled = true;
+  resetFilters.before(installFilter);
+  let installable = new Set();
+  let installOnly = false;
+  const compareText = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
+  const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  // sezioni App · AI · Explain · Creator · Prompticraft (#115) 0eb66149b8
+  const sectionRoot = document.querySelector('.app');
+  sectionRoot.dataset.section = 'app';
+  const starsMin = select('stars_min');
+  const levelAi = select('level_ai');
+  const program = select('program');
+  const filterSelects = [provider, category, starsMin, levelAi, program];
+  const sectionTabs = [...document.querySelectorAll('[data-section-tab]')];
+  const soonTabs = [...document.querySelectorAll('[data-section-soon]')];
+  const kindButtons = [...document.querySelectorAll('[data-catalog-kind]')];
+  const explainButtons = [...document.querySelectorAll('[data-explain]')];
+  const announcer = document.querySelector('[data-section-status]');
+  const bodyEl = document.querySelector('.app > .body');
+  const toolbarEl = document.querySelector('.app > .bar');
+  const explainPanel = document.querySelector('[data-explain-panel]');
+  const pcPanel = document.querySelector('[data-prompticraft-panel]');
+  let section = 'app';
+  let kind = 'all';
+  let explain = 'beginner';
+  const allProviders = [...provider.options];
+  const allCategories = [...category.options];
+  const allSorts = [...sort.options];
+  const sectionsOf = option => (option.dataset.sections || '').split(' ');
+  const headerLabels = [...table.querySelectorAll('.table-labels span')];
+  const counter = count.parentElement;
+  const allButton = categoryButtons.find(button => !button.dataset.catalogCategory);
+  const aiSort = JSON.parse(sort.dataset.aiSort || '{}');
+  const sectionText = {
+    app: {
+      title: title.textContent, placeholder: search.placeholder, empty: empty.textContent,
+      emptyFavorites: empty.dataset.emptyFavorites, unit: count.nextSibling.textContent,
+      labels: headerLabels.map(label => label.textContent), all: allButton?.firstChild?.textContent,
+    },
+    ai: {
+      title: title.dataset.aiText, placeholder: search.dataset.aiText, empty: empty.dataset.aiEmpty,
+      emptyFavorites: empty.dataset.aiEmptyFavorites, unit: ' ' + counter.dataset.aiUnit,
+      labels: headerLabels.map(label => label.dataset.aiLabel ?? label.textContent), all: allButton?.dataset.aiAll,
+    },
+  };
+  // Explain and Prompticraft reuse the App catalog words: their view hides the catalog (#226, #214).
+  sectionText.explain = sectionText.app;
+  sectionText.prompticraft = sectionText.app;
+  function announce(text) {
+    if (announcer && text) announcer.textContent = text;
+  }
+  function filterOptions() {
+    // Authors, categories and sort orders of the active section only. The browser picks an option by itself when a select is refilled: say «all».
+    provider.replaceChildren(...allProviders.filter(option => !option.value || sectionsOf(option).includes(section)));
+    category.replaceChildren(...allCategories.filter(option => !option.value || sectionsOf(option).includes(section)));
+    provider.selectedIndex = 0;
+    category.selectedIndex = 0;
+    if (section === 'ai') {
+      const options = ['stars', 'latest', 'name'].map(value => {
+        const option = allSorts.find(candidate => candidate.value === value).cloneNode(true);
+        option.textContent = aiSort[value] || option.textContent;
+        return option;
+      });
+      sort.replaceChildren(...options);
+    } else sort.replaceChildren(...allSorts);
+    sort.value = section === 'ai' ? 'stars' : 'featured';
+  }
+  function setExplain(next) {
+    explain = next;
+    for (const button of explainButtons) {
+      const active = button.dataset.explain === explain;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }
+    for (const box of document.querySelectorAll('[data-ai-explain]')) box.firstElementChild.textContent = box.dataset[explain];
+    announce(announcer?.dataset[explain === 'expert' ? 'textEsperto' : 'textPrincipiante']);
+  }
+  function moveInSections(event, tab) {
+    // Arrows, Home and End move the focus along the section bar (the soon items too: they are focusable and say why they are off).
+    const items = [...document.querySelectorAll('.sections .section-tab')];
+    const at = items.indexOf(tab);
+    const target = {ArrowRight: items[(at + 1) % items.length], ArrowLeft: items[(at + items.length - 1) % items.length], Home: items[0], End: items.at(-1)}[event.key];
+    if (!target) return;
+    event.preventDefault();
+    target.focus();
+  }
+  function setSection(next) {
+    if (next === section || !sectionText[next]) return;
+    if (!detail?.hidden) document.querySelector('[data-close-detail]')?.click();
+    // From the view of a panel (My apps, SH*FTER, Find apps, Kits) go back to the catalog first: the panel belongs to the App section.
+    if (document.querySelector('.body').hidden || catalog.hidden) catalogButton.click();
+    section = next;
+    const words = sectionText[section];
+    sectionRoot.dataset.section = section;
+    // A single `aria-current` follows the open section (#226, #214): Explain and Prompticraft
+    // each show their own panel and hide the catalog body.
+    const showingExplain = section === 'explain';
+    const showingPrompticraft = section === 'prompticraft';
+    const showingPanel = showingExplain || showingPrompticraft;
+    if (explainPanel) explainPanel.hidden = !showingExplain;
+    if (pcPanel) pcPanel.hidden = !showingPrompticraft;
+    if (bodyEl) bodyEl.hidden = showingPanel;
+    if (toolbarEl) toolbarEl.hidden = showingPanel;
+    // footer.status sits after catalog.js in the document, so query it when switching sections (#214).
+    const statusLead = document.querySelector('footer.status > span:not([class])');
+    if (statusLead) {
+      if (showingPrompticraft && pcPanel) {
+        if (!statusLead.dataset.catalogStatus) statusLead.dataset.catalogStatus = statusLead.textContent;
+        statusLead.textContent = pcPanel.dataset.status;
+      } else if (statusLead.dataset.catalogStatus) {
+        statusLead.textContent = statusLead.dataset.catalogStatus;
+        delete statusLead.dataset.catalogStatus;
+      }
+    }
+    favoritesOnly = false;
+    installOnly = false;
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
+    level = initialLevel;
+    kind = 'all';
+    filterOptions();
+    for (const tab of [...sectionTabs, ...soonTabs]) {
+      if (tab.dataset.sectionTab === section) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    for (const element of document.querySelectorAll('[data-only-section]')) element.hidden = element.dataset.onlySection !== section;
+    if (!showingPanel) {
+      catalogTitle = words.title;
+      search.placeholder = words.placeholder;
+      search.setAttribute('aria-label', words.placeholder);
+      emptyFilters = words.empty;
+      empty.dataset.emptyFavorites = words.emptyFavorites;
+      count.nextSibling.textContent = words.unit;
+      headerLabels.forEach((label, position) => { label.textContent = words.labels[position]; });
+      if (allButton?.firstChild && words.all) allButton.firstChild.textContent = words.all;
+    }
+    installFilter.hidden = section === 'ai';
+    for (const group of document.querySelectorAll('.category-group')) group.open = section === 'ai';
+    const announceKey = section === 'ai' ? 'textAi' : section === 'explain' ? 'textExplain' : section === 'prompticraft' ? 'textPrompticraft' : 'textApp';
+    announce(announcer?.dataset[announceKey]);
+    catalog.scrollTop = 0;
+    render({ reorder: true });
+  }
+  const categories = new Map([...category.options].map(option => [option.value, option.textContent]));
+  const index = new Map(groups[0].elements.map((item, position) => [item.dataset.app, position]));
+  const searchById = new Map(groups[0].elements.map(({dataset}) => [
+    dataset.app, normalize(`${dataset.search} ${categories.get(dataset.category)}`),
+  ]));
+  let searchTimer;
+  const sortBy = {
+    featured: (a, b) => index.get(a.app) - index.get(b.app),
+    name: (a, b) => compareText.compare(a.name, b.name),
+    stars: (a, b) => Number(b.stars) - Number(a.stars),
+    latest: (a, b) => b.release.localeCompare(a.release),
+  };
+  function loadVisibleMedia() {
+    const tableActive = !table.hidden;
+    const container = groups[Number(tableActive)].container;
+    const visible = [...container.children].filter(item => !item.hidden).slice(0, tableActive ? 12 : 6);
+    for (const item of visible) {
+      for (const img of item.querySelectorAll('img[loading=lazy]')) img.loading = 'eager';
+    }
+  }
+
+  function render({ reorder = false } = {}) {
+    const q = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    const matchesScope = item => {
+      const data = item.dataset;
+      return (section === 'ai' ? (!levelAi.value || data.level === levelAi.value) && (kind === 'all' || data.kind === kind) : (level === 'all_apps' || data.level === level))
+        && (!favoritesOnly || favorites.has(data.app))
+        && (!installOnly || installable.has(data.app))
+        && (data.section || 'app') === section
+        && (!provider.value || data.provider === provider.value)
+        && (!starsMin.value || Number(data.stars) > Number(starsMin.value))
+        && (!program.value || (data.programs || '').split(' ').includes(program.value))
+        && q.every(word => searchById.get(data.app).includes(word));
+    };
+    const counts = new Map();
+    const matched = new Set();
+    let totalInScope = 0;
+    for (const item of groups[0].elements) {
+      if (!matchesScope(item)) continue;
+      const { app, category: itemCategory } = item.dataset;
+      totalInScope++;
+      counts.set(itemCategory, (counts.get(itemCategory) || 0) + 1);
+      if (!category.value || category.value === itemCategory) matched.add(app);
+    }
+    for (const { container, elements } of groups) {
+      for (const element of elements) {
+        const hide = !matched.has(element.dataset.app);
+        if (element.hidden !== hide) element.hidden = hide;
+      }
+      if (reorder) {
+        const order = sortBy[sort.value];
+        const sorted = [...elements].sort((a, b) => order(a.dataset, b.dataset) || sortBy.name(a.dataset, b.dataset));
+        container.append(...sorted);
+      }
+    }
+    count.textContent = matched.size;
+    empty.hidden = matched.size !== 0;
+    empty.textContent = favoritesOnly && !groups[0].elements.some(item => favorites.has(item.dataset.app) && (item.dataset.section || 'app') === section)
+      ? empty.dataset.emptyFavorites : emptyFilters;
+    title.textContent = favoritesOnly ? title.dataset.favoritesTitle : catalogTitle;
+    favoritesButton.setAttribute('aria-pressed', favoritesOnly);
+    favoritesButton.classList.toggle('on', favoritesOnly);
+    catalogButton.setAttribute('aria-pressed', !favoritesOnly);
+    catalogButton.classList.toggle('on', !favoritesOnly);
+    for (const button of levelButtons) {
+      const active = button.dataset.catalogLevel === level;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }
+    for (const button of kindButtons) {
+      const active = button.dataset.catalogKind === kind;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+    }
+    for (const select of filterSelects) select.closest('label')?.classList.toggle('is-set', Boolean(select.value));
+    for (const button of categoryButtons) {
+      const key = button.dataset.catalogCategory;
+      button.hidden = Boolean(key) && !(button.dataset.sections || '').split(' ').includes(section);
+      const active = !favoritesOnly && key === category.value;
+      button.classList.toggle('on', active);
+      button.setAttribute('aria-pressed', active);
+      button.querySelector('[data-category-count]').textContent = key ? (counts.get(key) || 0) : totalInScope;
+    }
+    for (const group of document.querySelectorAll('.category-group')) group.hidden = ![...group.querySelectorAll('.cat')].some(button => !button.hidden);
+    loadVisibleMedia();
+  }
+
+  function setInstallOnly(active) {
+    installOnly = active;
+    installFilter.setAttribute('aria-pressed', String(active));
+  }
+
+  window.addEventListener('native-installable', ({detail}) => {
+    installFilter.disabled = !detail.available;
+    const next = new Set(detail.ids);
+    const changed = next.size !== installable.size || [...next].some(id => !installable.has(id));
+    installable = next;
+    if (installOnly && changed) render();
+  });
+  installFilter.addEventListener('click', () => {
+    setInstallOnly(!installOnly);
+    render();
+  });
+
+  function switchView(showFavorites) {
+    if (favoritesOnly === showFavorites) return;
+    favoritesOnly = showFavorites;
+    setInstallOnly(false);
+    search.value = provider.value = starsMin.value = levelAi.value = program.value = '';
+    kind = 'all';
+    category.value = favoritesOnly ? '' : initialCategory;
+    level = favoritesOnly ? 'all_apps' : initialLevel;
+    catalog.scrollTop = 0;
+    render();
+  }
+  for (const tab of sectionTabs) tab.addEventListener('click', () => { if (tab.getAttribute('aria-disabled') !== 'true') { setSection(tab.dataset.sectionTab); tab.focus({preventScroll: true}); } });
+  for (const tab of [...sectionTabs, ...soonTabs]) tab.addEventListener('keydown', event => moveInSections(event, tab));
+  for (const button of kindButtons) button.addEventListener('click', () => { kind = button.dataset.catalogKind; render(); });
+  for (const button of explainButtons) button.addEventListener('click', () => setExplain(button.dataset.explain));
+  // The scripts of the App tabs set aria-pressed and `on` on every `.bar .seg > *`: an item that is off must not become a toggle.
+  for (const tab of document.querySelectorAll('[data-ai-soon]')) new MutationObserver(() => { if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed'); if (tab.classList.contains('on')) tab.classList.remove('on'); }).observe(tab, {attributes: true, attributeFilter: ['aria-pressed', 'class']});
+  filterOptions();
+  for (const select of [starsMin, levelAi, program]) select.addEventListener('change', () => render());
+  catalog.addEventListener('favorites-changed', () => render());
+  favoritesButton.addEventListener('click', () => switchView(true));
+  catalogButton.addEventListener('click', () => switchView(false));
+  search.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 120);
+  });
+  provider.addEventListener('change', () => render());
+  category.addEventListener('change', () => {
+    const selected = categoryButtons.find(button => button.dataset.catalogCategory === category.value);
+    const group = selected?.closest('.category-group');
+    if (group) group.open = true;
+    render();
+  });
+  sort.addEventListener('change', () => render({ reorder: true }));
+  catalog.addEventListener('releases-changed', () => {
+    if (sort.value === 'latest') render({ reorder: true });
+  });
+
+  for (const button of levelButtons) button.addEventListener('click', () => {
+    level = button.dataset.catalogLevel;
+    render();
+  });
+  for (const button of categoryButtons) button.addEventListener('click', () => {
+    if (favoritesOnly) level = initialLevel;
+    favoritesOnly = false;
+    category.value = button.dataset.catalogCategory;
+    render();
+  });
+  resetFilters.addEventListener('click', () => {
+    search.value = provider.value = category.value = starsMin.value = levelAi.value = program.value = '';
+    kind = 'all';
+    sort.value = section === 'ai' ? 'stars' : 'featured';
+    level = favoritesOnly ? 'all_apps' : initialLevel;
+    setInstallOnly(false);
+    render({ reorder: true });
+  });
+
+  const layouts = [...document.querySelectorAll('[data-layout]')];
+  for (const button of layouts) button.addEventListener('click', () => {
+    const tableActive = button.dataset.layout === 'table';
+    grid.hidden = tableActive;
+    table.hidden = !tableActive;
+    for (const item of layouts) item.setAttribute('aria-pressed', item === button);
+    catalog.scrollTop = 0;
+    loadVisibleMedia();
+  });
+
+  render();
+})();

@@ -1,0 +1,9 @@
+# The guest for OpenRefine: the minimal image plus the program the recipe declares (`programs`: java and curl or wget, packages
+# `default-jre` and `curl`) and, as a test tool, a browser (OpenRefine is a local web server: its "window" is the page it opens).
+FROM shift-archivi-min
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends default-jre curl && rm -rf /var/lib/apt/lists/*
+# xdg-utils is in a stock desktop (OpenRefine opens its page with xdg-open); the browser is a test tool, not part of what the recipe needs:
+RUN apt-get update && apt-get install -y --no-install-recommends xdg-utils epiphany-browser && rm -rf /var/lib/apt/lists/*
+USER qa

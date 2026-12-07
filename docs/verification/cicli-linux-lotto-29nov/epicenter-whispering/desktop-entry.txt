@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Whispering
+Comment=Local voice transcription
+Exec="/mnt/dati/orca/workspaces/shiftanything/cicli-linux-lotto-29nov/target/lotto/epicenter-whispering/profile/Applications/Whispering_7.9.0_amd64.AppImage" %F
+Terminal=false
+Categories=AudioVideo;Utility;
+StartupWMClass=Whispering
+X-ArtCraft-Launcher=true

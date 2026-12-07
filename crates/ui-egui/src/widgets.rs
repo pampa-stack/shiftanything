@@ -475,18 +475,33 @@ pub enum Kind {
 }
 
 /// A button's label, laid out: [`button`] paints it, [`button_width`] measures it.
-fn button_label(ui: &Ui, text: &str) -> Arc<Galley> {
-    caps(ui, text, theme::HUD_SIZE, theme::mono_bold(), theme::BUTTON_SPACING, Tokens::get(ui.ctx()).ink)
+/// `max_text_width` cuts it with "…" so the button can stay inside a slot.
+fn button_label(ui: &Ui, text: &str, max_text_width: Option<f32>) -> Arc<Galley> {
+    let format = egui::TextFormat {
+        font_id: egui::FontId::new(theme::HUD_SIZE, theme::mono_bold()),
+        color: Tokens::get(ui.ctx()).ink,
+        extra_letter_spacing: theme::BUTTON_SPACING,
+        ..Default::default()
+    };
+    let mut job = egui::text::LayoutJob::single_section(upper(text), format);
+    if let Some(max) = max_text_width {
+        job.wrap = egui::text::TextWrapping::truncate_at_width(max.max(0.0));
+    }
+    ui.painter().layout_job(job)
 }
 
-/// A button's width around its label: 16 px of padding each side, at least `minimum`.
+/// Horizontal room a button keeps around its label: 16 px each side. Measuring adds it;
+/// a slot cuts the label to `width - BUTTON_LABEL_PAD` so the same pad fits inside.
+const BUTTON_LABEL_PAD: f32 = 32.0;
+
+/// A button's width around its label: [`BUTTON_LABEL_PAD`] around the text, at least `minimum`.
 fn button_width_of(label: &Galley, minimum: f32) -> f32 {
-    (label.size().x + 32.0).max(minimum)
+    (label.size().x + BUTTON_LABEL_PAD).max(minimum)
 }
 
 /// The natural width of a button, including its horizontal padding: what [`button`] takes.
 pub fn button_width(ui: &Ui, text: &str, minimum: f32) -> f32 {
-    button_width_of(&button_label(ui, text), minimum)
+    button_width_of(&button_label(ui, text, None), minimum)
 }
 
 /// A square button with a mono upper-case label, at least `width` wide.
@@ -494,11 +509,39 @@ pub fn button(ui: &mut Ui, text: &str, kind: Kind, width: f32) -> Response {
     labelled_button(ui, text, text, kind, width)
 }
 
+/// [`button`] that fills `width` and never grows past it. A label that does not fit is cut
+/// with "…"; assistive technology still reads it in full. The action row passes the room
+/// beside the `⋯` menu, so a wider face cannot push that menu out of the window (#956).
+pub fn button_in_slot(ui: &mut Ui, text: &str, kind: Kind, width: f32) -> Response {
+    labelled_button_in_slot(ui, text, text, kind, width)
+}
+
+/// [`labelled_button`] that fills `width` and never grows past it. See [`button_in_slot`].
+pub fn labelled_button_in_slot(ui: &mut Ui, text: &str, label: &str, kind: Kind, width: f32) -> Response {
+    let galley = button_label(ui, text, Some((width - BUTTON_LABEL_PAD).max(0.0)));
+    let elided = galley.elided;
+    let w = button_width_of(&galley, width).min(width);
+    let resp = paint_labelled_button(ui, galley, label, kind, w);
+    if !elided {
+        resp
+    } else if ui.is_enabled() {
+        resp.on_hover_text(label)
+    } else {
+        // A disabled button does not show `on_hover_text` (Unavailable, a refused install).
+        resp.on_disabled_hover_text(label)
+    }
+}
+
 /// [`button`], read out by assistive technology as `label` rather than its (shortened) `text`.
 pub fn labelled_button(ui: &mut Ui, text: &str, label: &str, kind: Kind, width: f32) -> Response {
+    let galley = button_label(ui, text, None);
+    let width = button_width_of(&galley, width);
+    paint_labelled_button(ui, galley, label, kind, width)
+}
+
+fn paint_labelled_button(ui: &mut Ui, galley: Arc<Galley>, label: &str, kind: Kind, width: f32) -> Response {
     let t = Tokens::get(ui.ctx());
-    let galley = button_label(ui, text);
-    let size = vec2(button_width_of(&galley, width), theme::CONTROL_H);
+    let size = vec2(width, theme::CONTROL_H);
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let enabled = ui.is_enabled();
     let hovered = resp.hovered() && enabled;
@@ -595,8 +638,10 @@ pub fn split_button(ui: &mut Ui, left: Half<'_>, right: Half<'_>, split: Split<'
     ui.scope(|ui| match split {
         Split::Side(fit) => {
             ui.spacing_mut().item_spacing.x = SPLIT_SEAM;
-            let l = ui.add_enabled_ui(left.enabled, |ui| labelled_button(ui, fit.left, left.label, left.kind, fit.left_w)).inner;
-            let r = ui.add_enabled_ui(right.enabled, |ui| labelled_button(ui, fit.right, right.label, right.kind, fit.right_w)).inner;
+            // `in_slot`: the fitted width is a ceiling. A face wider than the measure (Mtavruli
+            // on macOS) must not grow the half and push the `⋯` menu along (#239).
+            let l = ui.add_enabled_ui(left.enabled, |ui| labelled_button_in_slot(ui, fit.left, left.label, left.kind, fit.left_w)).inner;
+            let r = ui.add_enabled_ui(right.enabled, |ui| labelled_button_in_slot(ui, fit.right, right.label, right.kind, fit.right_w)).inner;
             (l, r)
         }
         // Its exact size, so the row centres the pair on its line like any other control (a plain
@@ -604,8 +649,8 @@ pub fn split_button(ui: &mut Ui, left: Half<'_>, right: Half<'_>, split: Split<'
         Split::Stacked { top, bottom, width } => {
             ui.allocate_ui_with_layout(vec2(width, STACKED_H), egui::Layout::top_down(egui::Align::Min), |ui| {
                 ui.spacing_mut().item_spacing.y = SPLIT_SEAM;
-                let l = ui.add_enabled_ui(left.enabled, |ui| labelled_button(ui, top, left.label, left.kind, width)).inner;
-                let r = ui.add_enabled_ui(right.enabled, |ui| labelled_button(ui, bottom, right.label, right.kind, width)).inner;
+                let l = ui.add_enabled_ui(left.enabled, |ui| labelled_button_in_slot(ui, top, left.label, left.kind, width)).inner;
+                let r = ui.add_enabled_ui(right.enabled, |ui| labelled_button_in_slot(ui, bottom, right.label, right.kind, width)).inner;
                 (l, r)
             })
             .inner
@@ -620,6 +665,8 @@ pub struct Cell<'a> {
     pub tip: &'a str,
     /// A count after the label, and the colour it takes when it isn't zero.
     pub count: Option<(usize, Option<Color32>)>,
+    /// Preserve a product's explicitly specified spelling in an otherwise uppercase strip.
+    pub literal_case: bool,
 }
 
 /// Mutually exclusive options in a row of hairline cells (the site's share bar); the chosen one
@@ -667,7 +714,17 @@ pub fn cells_apart<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(
 fn paint_cell<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, opt: &T, cell: &Cell<'_>, t: &Tokens) -> (Rect, bool) {
     let mut changed = false;
     let on = *value == *opt;
-    let label = hud_galley(ui, cell.label, t.ink);
+    let label = if cell.literal_case {
+        let format = egui::TextFormat {
+            font_id: egui::FontId::new(theme::HUD_SIZE, theme::mono()),
+            color: t.ink,
+            extra_letter_spacing: theme::HUD_SPACING,
+            ..Default::default()
+        };
+        ui.painter().layout_job(egui::text::LayoutJob::single_section(cell.label.to_owned(), format))
+    } else {
+        hud_galley(ui, cell.label, t.ink)
+    };
     let count = cell.count.map(|(n, highlight)| {
         let c = if on { t.invert_fg.gamma_multiply(0.6) } else { highlight.filter(|_| n > 0).unwrap_or(t.faint) };
         (hud_galley(ui, &n.to_string(), c), c)
@@ -922,17 +979,39 @@ pub fn inline_glyph_button(ui: &mut Ui, glyph: Glyph, tip: &str) -> Response {
     resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
-/// The "…" button that opens an app's menu: an outlined square like [`glyph_button`]. The visible
-/// dots are not a name a screen reader can use, so the button is named after the app.
-pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut Ui) -> R) {
+/// The "…" button that opens an app's menu: an outlined square like [`glyph_button`], exactly
+/// [`theme::CONTROL_H`] on each side. An egui button only treats that as a minimum, and with the
+/// theme's padding the dots make it wider, which shoves the row past the window (#956, #239).
+/// Keyboard focus draws a thicker accent ring over that square (a hover fill stays a fill).
+/// The visible dots are not a name a screen reader can use, so the button is named after the app.
+pub fn more_menu<R>(ui: &mut Ui, app_name: &str, add_contents: impl FnOnce(&mut Ui) -> R) -> Response {
     let t = Tokens::get(ui.ctx());
-    let btn =
-        egui::Button::new(RichText::new("…").size(15.0).color(t.muted)).fill(Color32::TRANSPARENT).min_size(vec2(theme::CONTROL_H, theme::CONTROL_H));
-    let (response, _) = egui::containers::menu::MenuButton::from_button(btn).ui(ui, |ui| {
+    let (rect, response) = ui.allocate_exact_size(vec2(theme::CONTROL_H, theme::CONTROL_H), Sense::click());
+    let hovered = response.hovered();
+    let focused = response.has_focus();
+    let color = if hovered { t.invert_fg } else { t.muted };
+    let p = ui.painter();
+    if hovered {
+        p.rect_filled(rect, CornerRadius::ZERO, t.invert_bg);
+    } else {
+        p.rect_stroke(rect, CornerRadius::ZERO, t.hairline(), egui::StrokeKind::Inside);
+    }
+    // Thicker than the hairline, so focus is not colour alone. It sits on the hover fill too.
+    if focused {
+        p.rect_stroke(rect, CornerRadius::ZERO, Stroke::new(2.0, t.accent), egui::StrokeKind::Inside);
+    }
+    let galley = p.layout("…".to_owned(), egui::FontId::new(15.0, egui::FontFamily::Proportional), color, theme::CONTROL_H);
+    p.galley(rect.center() - galley.size() / 2.0, galley, color);
+    let name = crate::i18n::fmt(tl!("More actions for {name}"), &[("name", app_name)]);
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &name));
+    let response = response.accessible_name(name).on_hover_cursor(egui::CursorIcon::PointingHand);
+    // Not in a menu bar: open the same way [`egui::containers::menu::MenuButton`] does.
+    let config = egui::containers::menu::MenuConfig::find(ui);
+    let _ = egui::Popup::menu(&response).close_behavior(config.close_behavior).style(config.style).show(|ui| {
         ui.set_min_width(200.0);
         add_contents(ui)
     });
-    response.accessible_name(crate::i18n::fmt(tl!("More actions for {name}"), &[("name", app_name)]));
+    response
 }
 
 /// ArtCraft's social accounts as a row of small monochrome icons (faint, brighter on hover).
@@ -942,6 +1021,25 @@ pub fn social_icons(ui: &mut Ui, size: f32) {
         .iter()
         .map(|(name, url)| IconLink { name, label: (*name).to_string(), tip: crate::i18n::fmt(tl!("ArtCraft on {name}"), &[("name", name)]), url })
         .collect();
+    icon_links(ui, size, &links);
+}
+
+/// Promptica accounts, using the existing accessible link controls and bundled icons.
+pub fn promptica_social_icons(ui: &mut Ui, size: f32) {
+    let links = [
+        IconLink {
+            name: "LinkedIn",
+            label: "Promptica LinkedIn".into(),
+            tip: "Promptica · LinkedIn".into(),
+            url: "https://www.linkedin.com/company/promptica/",
+        },
+        IconLink {
+            name: "Instagram",
+            label: "Promptica Instagram".into(),
+            tip: "Promptica · Instagram".into(),
+            url: "https://www.instagram.com/promptica_ai",
+        },
+    ];
     icon_links(ui, size, &links);
 }
 
@@ -1296,6 +1394,115 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// A label wider than its slot is cut to the slot. A short label still fills it, so the
+    /// `⋯` menu beside an action button stays where the row measured it (#956).
+    #[test]
+    fn a_slot_button_stays_inside_its_width_when_the_label_is_wider() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        ctx.run_ui(egui::RawInput::default(), |_| {}).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let slot = 160.0;
+            let long = "Retry update to 0.5.0 and then some more words that cannot fit this slot";
+            assert!(button_width(ui, long, 0.0) > slot, "the label has to be wider than the slot, or this checks nothing");
+            let wide = button_in_slot(ui, long, Kind::Primary, slot);
+            assert!(wide.rect.width() <= slot, "the button left its slot: {:?}", wide.rect);
+            let short = button_in_slot(ui, "OK", Kind::Primary, slot);
+            assert!(short.rect.width() >= slot, "a short label still fills the slot: {:?}", short.rect);
+        })
+        .drop_without_applying_deltas();
+    }
+
+    /// Keyboard focus lands on the `⋯` square, and Enter opens its menu. The square is drawn by
+    /// hand, so neither comes from `egui::Button` (#239).
+    #[test]
+    fn the_more_menu_shows_focus_and_enter_opens_it() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        ctx.run_ui(egui::RawInput::default(), |_| {}).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            more_menu(ui, "ExampleCraft", |_| {}).request_focus();
+        })
+        .drop_without_applying_deltas();
+
+        let mut opened = false;
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let menu = more_menu(ui, "ExampleCraft", |_| opened = true);
+            assert!(menu.has_focus(), "request_focus must land on the menu square");
+        })
+        .drop_without_applying_deltas();
+        assert!(!opened, "focus alone must not open the menu");
+
+        let mut opened = false;
+        let input = egui::RawInput {
+            events: vec![egui::Event::Key {
+                key: egui::Key::Enter,
+                physical_key: None,
+                pressed: true,
+                repeat: false,
+                modifiers: egui::Modifiers::NONE,
+            }],
+            ..Default::default()
+        };
+        ctx.run_ui(input, |ui| {
+            more_menu(ui, "ExampleCraft", |_| opened = true);
+        })
+        .drop_without_applying_deltas();
+        assert!(opened, "Enter on the focused square opens the menu");
+    }
+
+    /// The `⋯` menu is a [`theme::CONTROL_H`] square even when button padding would grow an egui
+    /// button. That growth is what left the Georgian grid menu outside a 720 px window (#239).
+    #[test]
+    fn the_more_menu_stays_a_control_square_when_button_padding_is_wide() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        ctx.all_styles_mut(|style| style.spacing.button_padding = egui::vec2(12.0, 6.0));
+        ctx.run_ui(egui::RawInput::default(), |_| {}).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let menu = more_menu(ui, "ExampleCraft", |_| {});
+            let side = crate::theme::CONTROL_H;
+            assert!((menu.rect.width() - side).abs() < 0.5, "menu width left the control square: {:?}", menu.rect);
+            assert!((menu.rect.height() - side).abs() < 0.5, "menu height left the control square: {:?}", menu.rect);
+        })
+        .drop_without_applying_deltas();
+    }
+
+    /// A split half whose label is wider than the fitted width stays inside that width. The
+    /// unfitted button used to grow and push the menu (#239).
+    #[test]
+    fn a_split_half_stays_inside_its_fitted_width_when_the_label_is_wider() {
+        let ctx = egui::Context::default();
+        crate::theme::install_fonts(&ctx, None);
+        ctx.run_ui(egui::RawInput::default(), |_| {}).drop_without_applying_deltas();
+        ctx.run_ui(egui::RawInput::default(), |ui| {
+            let long = "Retry update to 0.5.0 and then some more words that cannot fit";
+            let half = 80.0;
+            assert!(button_width(ui, long, 0.0) > half, "the label has to be wider than the half, or this checks nothing");
+            ui.horizontal(|ui| {
+                let (left, right) = split_button(
+                    ui,
+                    Half { label: long, kind: Kind::Secondary, enabled: true },
+                    Half { label: "Go", kind: Kind::Primary, enabled: true },
+                    Split::Side(SplitFit { left: long, right: "Go", left_w: half, right_w: half }),
+                );
+                assert!(left.rect.width() <= half + 0.5, "the left half left its fit: {:?}", left.rect);
+                assert!(right.rect.width() <= half + 0.5, "the right half left its fit: {:?}", right.rect);
+            });
+            ui.horizontal(|ui| {
+                let (top, bottom) = split_button(
+                    ui,
+                    Half { label: long, kind: Kind::Secondary, enabled: true },
+                    Half { label: long, kind: Kind::Primary, enabled: true },
+                    Split::Stacked { top: long, bottom: long, width: half },
+                );
+                assert!(top.rect.width() <= half + 0.5, "the stacked top left its width: {:?}", top.rect);
+                assert!(bottom.rect.width() <= half + 0.5, "the stacked bottom left its width: {:?}", bottom.rect);
+            });
+        })
+        .drop_without_applying_deltas();
     }
 
     /// A split button's labels always fit its halves, which fill the width less the seam; the

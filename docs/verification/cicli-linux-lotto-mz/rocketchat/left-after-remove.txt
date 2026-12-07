@@ -1,0 +1,60 @@
+/home/qa/.config
+/home/qa/.config/Rocket.Chat
+/home/qa/.config/Rocket.Chat/Cookies
+/home/qa/.config/Rocket.Chat/Cookies-journal
+/home/qa/.config/Rocket.Chat/Crashpad
+/home/qa/.config/Rocket.Chat/DIPS
+/home/qa/.config/Rocket.Chat/DawnGraphiteCache
+/home/qa/.config/Rocket.Chat/DawnWebGPUCache
+/home/qa/.config/Rocket.Chat/Dictionaries
+/home/qa/.config/Rocket.Chat/Local State
+/home/qa/.config/Rocket.Chat/Network Persistent State
+/home/qa/.config/Rocket.Chat/Preferences
+/home/qa/.config/Rocket.Chat/SharedStorage
+/home/qa/.config/Rocket.Chat/Trust Tokens
+/home/qa/.config/Rocket.Chat/Trust Tokens-journal
+/home/qa/.config/Rocket.Chat/config.json
+/home/qa/.config/Rocket.Chat/logs
+/home/qa/.config/app.solomd
+/home/qa/.config/app.solomd/.window-state.json
+/home/qa/.config/autostart
+/home/qa/.config/autostart/Mouzi.desktop
+/home/qa/.config/com.readany.app
+/home/qa/.config/com.readany.app/.window-state.json
+/home/qa/.config/opendeck
+/home/qa/.config/opendeck/plugins
+/home/qa/.config/opendeck/settings.json
+/home/qa/.config/shift-synthetic
+/home/qa/.config/shift-synthetic/settings.json
+/home/qa/.config/sonic-visualiser
+/home/qa/.config/sonic-visualiser/Sonic Visualiser.conf
+/home/qa/.config/xfce4
+/home/qa/.config/xfce4/xfconf
+/home/qa/.config/xfce4/xfwm4
+/home/qa/.local
+/home/qa/.local/share
+/home/qa/.local/share/ArtCraft
+/home/qa/.local/share/Zeal
+/home/qa/.local/share/app.solomd
+/home/qa/.local/share/applications
+/home/qa/.local/share/cc.mouzi.app
+/home/qa/.local/share/com.readany.app
+/home/qa/.local/share/mouzi
+/home/qa/.local/share/opendeck
+/home/qa/.local/share/pki
+/home/qa/.local/share/sonic-visualiser
+/home/qa/.solomd-device-id
+/home/qa/.solomd-language
+/home/qa/Applications
+/home/qa/lotto
+/home/qa/lotto/out
+/home/qa/lotto/out/mattermost
+/home/qa/lotto/out/mouzi
+/home/qa/lotto/out/opendeck
+/home/qa/lotto/out/readany
+/home/qa/lotto/out/rocketchat
+/home/qa/lotto/out/solomd
+/home/qa/lotto/out/sonic-visualiser
+/home/qa/lotto/out/wasabi-wallet
+/home/qa/lotto/out/zeal
+/home/qa/synthetic.txt

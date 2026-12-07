@@ -1,0 +1,491 @@
+{
+ "checked": {
+  "commit": "ec4f9934b8f611f568a8bb0a96aab831bc98a666",
+  "content_sha256": "c68280d95da7d03c89d9cf080496d1670d82dd3be15b39482e4b3d293f265a92"
+ },
+ "commit": "ec4f9934b8f611f568a8bb0a96aab831bc98a666",
+ "faq": [
+  {
+   "answer": {
+    "en": "Floorp is a free and open source browser built on top of Firefox, with extra features.",
+    "it": "Floorp è un browser gratuito e open source, costruito sopra Firefox, con funzioni in più."
+   },
+   "cites": [
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "54",
+     "path": "README.md",
+     "quote": "Floorp Browser is a free and open-source project."
+    },
+    {
+     "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+     "lines": "9",
+     "path": "docs/development/architecture-overview.mdx",
+     "quote": "Floorp layers Firefox/Gecko configuration, privileged Firefox ESM modules"
+    }
+   ],
+   "question": {
+    "en": "What is Floorp for?",
+    "it": "A cosa serve Floorp?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Browser data is kept in the browser profile, while default settings are in the override.ini file. That file sets telemetry to off by default. The README says Floorp includes an auto-update system and that it can be downloaded from the official website.",
+    "it": "I dati del browser stanno nel profilo del browser, mentre le impostazioni predefinite sono nel file override.ini. Il file imposta la telemetria su disattivata in modo predefinito. Il README dice che Floorp include un sistema di aggiornamento automatico e che si può scaricare dal sito ufficiale."
+   },
+   "cites": [
+    {
+     "blob": "71395a55cb93d3c7bc027b76bb3a1ebd08c098ae",
+     "lines": "53",
+     "path": "static/gecko/pref/override.ini",
+     "quote": "toolkit.telemetry.enabled = false"
+    },
+    {
+     "blob": "abbe308946312c3a325244adff3814135c18eee8",
+     "lines": "234",
+     "path": "libs/pwa/appRegistry.ts",
+     "quote": "One instance per profile in the browser parent process."
+    },
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "119",
+     "path": "README.md",
+     "quote": "Additionally, Floorp now includes an auto-update system."
+    },
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "140",
+     "path": "README.md",
+     "quote": "You can download the latest version of Floorp Browser from the official website"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "On Windows you need Windows 10 or later, on macOS version 10.15 or later, and on Linux a Debian-based or Arch-based distribution on x86_64 or AArch64.",
+    "it": "Su Windows serve Windows 10 o successivo, su macOS la versione 10.15 o successiva, su Linux una distribuzione basata su Debian o Arch con processore x86_64 o AArch64."
+   },
+   "cites": [
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "82",
+     "path": "README.md",
+     "quote": "Windows 10 or later. (Windows 7 and 8 are not supported)"
+    },
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "109",
+     "path": "README.md",
+     "quote": "macOS 10.15 or later."
+    },
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "123",
+     "path": "README.md",
+     "quote": "Debian-based distributions (such as Ubuntu and Linux Mint) and Arch-based distributions (such as Manjaro) are supported."
+    },
+    {
+     "blob": "601e7ab59828ffe28f3f27b0599886fc20ec0416",
+     "lines": "125",
+     "path": "README.md",
+     "quote": "x86_64 & AArch64 CPU architecture."
+    }
+   ],
+   "question": {
+    "en": "What do I need to use Floorp?",
+    "it": "Cosa serve per usare Floorp?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "floorp",
+ "model": "claude-haiku-5-5",
+ "release": "v12.21.3",
+ "repo": "https://github.com/Floorp-Projects/Floorp",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "abbe308946312c3a325244adff3814135c18eee8",
+       "lines": "237",
+       "path": "libs/pwa/appRegistry.ts",
+       "quote": "export class AppRegistryStore {"
+      },
+      {
+       "blob": "abbe308946312c3a325244adff3814135c18eee8",
+       "lines": "248",
+       "path": "libs/pwa/appRegistry.ts",
+       "quote": "private enqueue<T>(operation: () => Promise<T>): Promise<T> {"
+      }
+     ],
+     "text": {
+      "en": "`AppRegistryStore` queues operations through `enqueue`, so they run one after another.",
+      "it": "`AppRegistryStore` accoda le operazioni con `enqueue`, così girano una dopo l'altra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "abbe308946312c3a325244adff3814135c18eee8",
+       "lines": "165",
+       "path": "libs/pwa/appRegistry.ts",
+       "quote": "Validate persisted metadata before it may participate in a native operation."
+      }
+     ],
+     "text": {
+      "en": "parseAppRegistry validates saved metadata before native operations use it.",
+      "it": "parseAppRegistry valida i metadati salvati prima che vengano usati in operazioni native."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e81b5866b1e933d9d4c3edfd25536bd77fb41361",
+       "lines": "10",
+       "path": "browser-features/chrome/common/browser-tab-color/tabcolor-manager.tsx",
+       "quote": "export class TabColorManager {"
+      },
+      {
+       "blob": "e81b5866b1e933d9d4c3edfd25536bd77fb41361",
+       "lines": "20",
+       "path": "browser-features/chrome/common/browser-tab-color/tabcolor-manager.tsx",
+       "quote": "setEnable: this.setEnableTabColor,"
+      }
+     ],
+     "text": {
+      "en": "TabColorManager exposes a setter on globalThis.gFloorp.tabColor to switch the tab color on or off.",
+      "it": "TabColorManager espone a globalThis.gFloorp.tabColor un setter per attivare o disattivare il colore delle schede."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+       "lines": "17",
+       "path": "docs/development/architecture-overview.mdx",
+       "quote": "Startup bridge that selects dev/test HTTP loaders"
+      },
+      {
+       "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+       "lines": "18",
+       "path": "docs/development/architecture-overview.mdx",
+       "quote": "SolidJS browser chrome features discovered by glob."
+      },
+      {
+       "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+       "lines": "19",
+       "path": "docs/development/architecture-overview.mdx",
+       "quote": "React/Tailwind full-page browser UIs."
+      }
+     ],
+     "text": {
+      "en": "The project is split into layers: a startup step, browser functions and full pages.",
+      "it": "Il progetto è diviso in livelli: un avvio, le funzioni del browser e le pagine intere."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "acc85ad14c215f3ab3cb06bbce4565a70acbd5dc",
+       "lines": "4",
+       "path": "browser-features/chrome/common/mod.ts",
+       "quote": "return import.meta.glob(\"./*/index.ts\");"
+      }
+     ],
+     "text": {
+      "en": "Browser functions are found by searching for folders that contain an index file.",
+      "it": "Le funzioni del browser vengono trovate cercando le cartelle che hanno un file index."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "abbe308946312c3a325244adff3814135c18eee8",
+       "lines": "234",
+       "path": "libs/pwa/appRegistry.ts",
+       "quote": "One instance per profile in the browser parent process."
+      }
+     ],
+     "text": {
+      "en": "Installed web apps are recorded in a store tied to the browser profile.",
+      "it": "Le app installate sono registrate in un archivio legato al profilo del browser."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a34bffc11833af94bad618793eae9292eea94c0c",
+       "lines": "35",
+       "path": "libs/ui/provider.tsx",
+       "quote": "export function FloorpUIProvider({ children }: PropsWithChildren) {"
+      },
+      {
+       "blob": "a34bffc11833af94bad618793eae9292eea94c0c",
+       "lines": "27",
+       "path": "libs/ui/provider.tsx",
+       "quote": "brand: { value: \"var(--floorp-brand)\" },"
+      },
+      {
+       "blob": "e444a4effb33f07fd512bd5ceaf6d3fd7b724234",
+       "lines": "7",
+       "path": "libs/ui/tokens.css",
+       "quote": "--floorp-canvas: #f7f5ff;"
+      }
+     ],
+     "text": {
+      "en": "`FloorpUIProvider` wraps pages in a Chakra provider, which reads colors from the CSS variables in `tokens.css`.",
+      "it": "`FloorpUIProvider` avvolge le pagine con un provider Chakra, che legge i colori dalle variabili CSS di `tokens.css`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2e647aa49d028b1c74174cdbaaa0636bddc8f069",
+       "lines": "4",
+       "path": "libs/ui/use-page-theme.ts",
+       "quote": "export function usePageTheme(theme: PageTheme): ResolvedPageTheme {"
+      },
+      {
+       "blob": "2e647aa49d028b1c74174cdbaaa0636bddc8f069",
+       "lines": "24",
+       "path": "libs/ui/use-page-theme.ts",
+       "quote": "root.dataset.theme = resolved;"
+      },
+      {
+       "blob": "2e647aa49d028b1c74174cdbaaa0636bddc8f069",
+       "lines": "16",
+       "path": "libs/ui/use-page-theme.ts",
+       "quote": "media.addEventListener(\"change\", update);"
+      }
+     ],
+     "text": {
+      "en": "`usePageTheme` writes `root.dataset.theme` on the document root and follows system theme changes.",
+      "it": "`usePageTheme` scrive `root.dataset.theme` sulla radice del documento e segue i cambi del tema di sistema."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ca2704d940108070315995a841d4dc7d13d3a155",
+       "lines": "8",
+       "path": "libs/ui/button.tsx",
+       "quote": "export const Button = forwardRef<HTMLButtonElement, ButtonProps>("
+      },
+      {
+       "blob": "ca2704d940108070315995a841d4dc7d13d3a155",
+       "lines": "27",
+       "path": "libs/ui/button.tsx",
+       "quote": "colorPalette={variant === \"danger\" ? \"red\" : \"purple\"}"
+      },
+      {
+       "blob": "25897fa5e9d9fb9e2e4b7d6703d77a0d4308bf67",
+       "lines": "3",
+       "path": "libs/ui/control-theme.ts",
+       "quote": "export const StandardControlsContext = createContext(false);"
+      }
+     ],
+     "text": {
+      "en": "When `StandardControlsContext` is active, `Button` renders a Chakra button with a purple or red `colorPalette`.",
+      "it": "Quando `StandardControlsContext` è attivo, `Button` mostra un pulsante Chakra con `colorPalette` viola o rosso."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "d0c1ba6a40572119c9eb01c7549747f2fdd13918",
+       "lines": "3",
+       "path": "libs/ui/README.md",
+       "quote": "Settings と Welcome の段階移行用 UI 基盤"
+      },
+      {
+       "blob": "2e647aa49d028b1c74174cdbaaa0636bddc8f069",
+       "lines": "24",
+       "path": "libs/ui/use-page-theme.ts",
+       "quote": "root.dataset.theme = resolved;"
+      },
+      {
+       "blob": "e444a4effb33f07fd512bd5ceaf6d3fd7b724234",
+       "lines": "27",
+       "path": "libs/ui/tokens.css",
+       "quote": ":root[data-theme=\"dark\"] {"
+      }
+     ],
+     "text": {
+      "en": "The internal pages, such as settings and welcome, have a light and a dark version.",
+      "it": "Le pagine interne, come impostazioni e benvenuto, hanno una versione chiara e una scura."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ca2704d940108070315995a841d4dc7d13d3a155",
+       "lines": "27",
+       "path": "libs/ui/button.tsx",
+       "quote": "colorPalette={variant === \"danger\" ? \"red\" : \"purple\"}"
+      },
+      {
+       "blob": "e444a4effb33f07fd512bd5ceaf6d3fd7b724234",
+       "lines": "5",
+       "path": "libs/ui/tokens.css",
+       "quote": "--floorp-brand: #5309e8;"
+      }
+     ],
+     "text": {
+      "en": "Normal buttons are purple, and danger buttons are red.",
+      "it": "I pulsanti normali sono viola, quelli di pericolo sono rossi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5d2a212ff05d05290b1d0eff56a6d3946c4cdc93",
+       "lines": "8",
+       "path": "libs/ui/dialog.tsx",
+       "quote": "export function ConfirmModal("
+      },
+      {
+       "blob": "5d2a212ff05d05290b1d0eff56a6d3946c4cdc93",
+       "lines": "16",
+       "path": "libs/ui/dialog.tsx",
+       "quote": "cancelText = \"Cancel\","
+      }
+     ],
+     "text": {
+      "en": "Confirmation windows have a cancel button and a confirm button.",
+      "it": "Le finestre di conferma hanno un pulsante per annullare e uno per confermare."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "71395a55cb93d3c7bc027b76bb3a1ebd08c098ae",
+       "lines": "1",
+       "path": "static/gecko/pref/override.ini",
+       "quote": "This is a list of preferences that will override the default preferences"
+      },
+      {
+       "blob": "71395a55cb93d3c7bc027b76bb3a1ebd08c098ae",
+       "lines": "4",
+       "path": "static/gecko/pref/override.ini",
+       "quote": "To lock a preference (prevent users from changing it), add '@' prefix to the pref name:"
+      }
+     ],
+     "text": {
+      "en": "The override.ini file replaces the app default preferences, and a special prefix locks a preference so the user cannot change it.",
+      "it": "Il file override.ini sostituisce le preferenze predefinite dell'app, e un prefisso speciale blocca una preferenza perché l'utente non la cambi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e121636d6d2301c1cde223ebed503988a66740ec",
+       "lines": "41",
+       "path": "bridge/startup/src/chrome_root.ts",
+       "quote": "function assertHttpLoaderAllowed(): void {"
+      },
+      {
+       "blob": "e121636d6d2301c1cde223ebed503988a66740ec",
+       "lines": "11",
+       "path": "bridge/startup/src/chrome_root.ts",
+       "quote": "const HTTP_LOADER_PREF = \"nora.dev.allow_http_loader\";"
+      }
+     ],
+     "text": {
+      "en": "`assertHttpLoaderAllowed` stops the loader from loading over HTTP when the dedicated preference is not on.",
+      "it": "`assertHttpLoaderAllowed` impedisce di caricare il loader via HTTP se la preferenza dedicata non è attiva."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ea58f1bb018d41d6d5636dbad89cfd50ee4fcf9f",
+       "lines": "11",
+       "path": "libs/pwa/bundleRecovery.ts",
+       "quote": "Inspect disk identity, not the last journal write, after an interrupted swap."
+      },
+      {
+       "blob": "ea58f1bb018d41d6d5636dbad89cfd50ee4fcf9f",
+       "lines": "12",
+       "path": "libs/pwa/bundleRecovery.ts",
+       "quote": "export function classifyBundleRecovery("
+      }
+     ],
+     "text": {
+      "en": "`classifyBundleRecovery` determines the state of an interrupted swap by comparing file identity on disk, rather than the last journal write.",
+      "it": "`classifyBundleRecovery` decide lo stato di uno scambio interrotto confrontando l'identità dei file su disco, non l'ultima scrittura del journal."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+       "lines": "9",
+       "path": "docs/development/architecture-overview.mdx",
+       "quote": "Floorp layers Firefox/Gecko configuration, privileged Firefox ESM modules"
+      }
+     ],
+     "text": {
+      "en": "Floorp is a browser built on top of Firefox, with its own extra features.",
+      "it": "Floorp è un browser costruito sopra Firefox, con funzioni proprie in più."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+       "lines": "69",
+       "path": "docs/development/architecture-overview.mdx",
+       "quote": "- `command-palette`"
+      },
+      {
+       "blob": "a5fdc1daf77b6dcfb9515aff479cb6016c664dc3",
+       "lines": "87",
+       "path": "docs/development/architecture-overview.mdx",
+       "quote": "- `split-view`"
+      }
+     ],
+     "text": {
+      "en": "Among the features there are a command palette for finding actions and a split view for placing pages side by side.",
+      "it": "Tra le funzioni ci sono una tavolozza dei comandi per cercare azioni e la vista divisa per affiancare le pagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "71395a55cb93d3c7bc027b76bb3a1ebd08c098ae",
+       "lines": "87",
+       "path": "static/gecko/pref/override.ini",
+       "quote": "browser.tabs.splitView.enabled = true"
+      }
+     ],
+     "text": {
+      "en": "The default settings turn the split view on.",
+      "it": "Le impostazioni predefinite attivano la vista divisa."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v12.21.3"
+}

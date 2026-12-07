@@ -1,0 +1,14 @@
+CURL_EXIT=0
+FILE SquirrelDisk-Windows.msi bytes=4775936 sha256=0310b3603b99eeca77d8c905dd4f25da978470a2fe4af88ed3f602eba0a792fe
+PROP UpgradeCode={6F1D2C64-9A3B-4F7E-8C55-2B7D9E1A4C10}
+PROP Manufacturer=SquirrelDisk
+PROP ProductCode={6D820096-66D9-414C-A385-BD4BC1BA1FB2}
+PROP ProductName=SquirrelDisk
+PROP ProductVersion=2.6.1
+MSIEXEC_INSTALL_EXIT=0
+REG {6D820096-66D9-414C-A385-BD4BC1BA1FB2} | DisplayName=SquirrelDisk | Publisher=SquirrelDisk | DisplayVersion=2.6.1 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Users\Administrator\AppData\Local\Programs\SquirrelDisk
+EXE squirreldisk.exe FileVersion= Signed=NotSigned
+LNK SquirrelDisk.lnk -> C:\Users\Administrator\AppData\Local\Programs\SquirrelDisk\squirreldisk.exe
+MSIEXEC_REMOVE {6D820096-66D9-414C-A385-BD4BC1BA1FB2} EXIT=0
+LEFT 0 uninstall records

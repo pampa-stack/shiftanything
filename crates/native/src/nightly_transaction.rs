@@ -287,14 +287,11 @@ impl Lease {
             return Err("The empty Nightly journal is not a regular file; it was preserved.".into());
         };
         match self.apps.info(&self.stage_name())? {
-            None => {}
-            Some((stage, true)) => {
-                if !self.apps.prune(&self.stage_name(), &stage)? {
-                    return Err(
-                        "An unsealed Nightly preparation slot with content was preserved. Its ownership cannot be reconstructed safely.".into()
-                    );
-                }
+            Some((stage, true)) if !self.apps.prune(&self.stage_name(), &stage)? => {
+                return Err("An unsealed Nightly preparation slot with content was preserved. Its ownership cannot be reconstructed safely.".into());
             }
+            // No slot, or an empty one that `prune` just removed.
+            None | Some((_, true)) => {}
             Some(_) => return Err("An unsealed Nightly preparation slot was preserved. Its ownership cannot be reconstructed safely.".into()),
         }
         self.apps.sync()?;

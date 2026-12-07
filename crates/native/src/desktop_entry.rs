@@ -18,10 +18,42 @@ pub const MARKER: &str = "X-ArtCraft-Launcher=true";
 
 /// The menu categories and the window class each app's own `.desktop` file declares.
 pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
+    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+        return (recipe.categories, recipe.wm_class);
+    }
     if let Some(meta) = artcraft_launcher_core::hosted_catalog::metadata(app.id) {
         return (meta.desktop_categories.as_str(), Some(meta.startup_wm_class.as_str()));
     }
     match app.id {
+        "opencode" => ("Development;", Some("ai.opencode.desktop")),
+        "orca" => ("Development;IDE;", Some("orca")),
+        "dust3d" => ("Graphics;", Some("Dust3D")),
+        "rawtherapee" => ("Graphics;Photography;", None),
+        "mister-download-manager" => ("Network;FileTransfer;", None),
+        "openpencil" => ("Graphics;", Some("OpenPencil")),
+        "ultimaker-cura" => ("Graphics;3DGraphics;Engineering;", Some("UltiMaker-Cura")),
+        "paseo" => ("Development;", Some("Paseo")),
+        "t3code" => ("Development;", Some("com.t3tools.T3Code")),
+        "voice-studio" => ("Audio;", Some("VoiceStudio")),
+        "pencil2d" => ("Graphics;2DGraphics;VectorGraphics;RasterGraphics;Qt;", Some("Pencil2D")),
+        "openshot-video-editor" => ("GNOME;GTK;AudioVideo;Video;AudioVideoEditing;", Some("openshot")),
+        "musescore" => ("AudioVideo;Audio;Music;Qt;", Some("MuseScore4")),
+        "orca-slicer" => ("Graphics;3DGraphics;", Some("OrcaSlicer")),
+        "losslesscut" => ("AudioVideo;Video;AudioVideoEditing;", Some("losslesscut")),
+        "zettlr" => ("Office;WordProcessor;", Some("zettlr")),
+        "onlyoffice" => ("Office;WordProcessor;Spreadsheet;Presentation;", Some("ONLYOFFICE")),
+        "audacity" => ("AudioVideo;Audio;AudioVideoEditing;", Some("Audacity4")),
+        "drawio" => ("Graphics;", Some("draw-io")),
+        "nextcloud-desktop" => ("Utility;X-SuSE-SyncUtility;", Some("Nextcloud")),
+        "neovide" => ("Development;TextEditor;", Some("neovide")),
+        "openscreen" => ("AudioVideo;Video;Recorder;", Some("openscreen")),
+        "cryptomator" => ("Utility;Security;FileTools;", Some("org.cryptomator.launcher.Cryptomator$MainApp")),
+        "joplin" => ("Office;", Some("appimagekit-joplin")),
+        "logseq-db" => ("Office;", Some("logseq")),
+        "notepadnext" => ("Qt;TextEditor;Utility;", Some("NotepadNext")),
+        "rapidraw" => ("Graphics;Photography;", Some("RapidRAW")),
+        "rustdesk" => ("Utility;Network;", Some("rustdesk")),
+        "activitywatch" => ("Utility;", Some("aw-qt")),
         "artcraft" => ("Graphics;AudioVideo;2DGraphics;", Some("artcraft")),
         "photocraft" => ("Graphics;2DGraphics;RasterGraphics;Photography;", Some("photocraft")),
         "pdfcraft" => ("Office;Viewer;", Some("pdfcraft")),
@@ -40,6 +72,21 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "texturecraft" => ("Graphics;3DGraphics;", Some("texturecraft")),
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
+        "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
+        "rizzo-pii" => ("Office;Utility;", Some("App")),
+        "bolt-diy" => ("Development;", Some("bolt")),
+        "openhands-canvas" => ("Development;", Some("openhands-agent-canvas")),
+        "openclaw" => ("Network;Utility;", Some("Openclaw-desktop")),
+        "openmausbot" => ("Development;", Some("com.openmausbot.app")),
+        "atomic-chat" => ("Network;", Some("Atomic-Chat")),
+        "aiderdesk" => ("Development;", Some("aider-desk")),
+        "locally-uncensored" => ("Utility;", Some("Locally-uncensored")),
+        "epicenter-whispering" => ("AudioVideo;Utility;", Some("Whispering")),
+        "karing" => ("Network;", Some("Karing")),
+        "localai" => ("Development;", Some("local-ai-launcher")),
+        "deepchat" => ("Network;Chat;", Some("deepchat")),
+        "codenomad" => ("Development;", Some("codenomad-tauri")),
+        // LOT-DESKTOP-END
         _ => ("Graphics;", None),
     }
 }
@@ -76,6 +123,39 @@ fn value(s: &str) -> String {
     s.replace('\\', "\\\\").replace('\n', "\\n").replace('\r', "\\r").replace('\t', "\\t")
 }
 
+/// These reviewed AppImages support extracting themselves on systems without a usable FUSE mount.
+pub(crate) fn appimage_runtime_flag(app: &CraftApp, path: &Path) -> Option<&'static str> {
+    use artcraft_launcher_core::curated::{
+        ACTIVITYWATCH, AUDACITY, CRYPTOMATOR, DRAWIO, GHOST_DOWNLOADER, HANDY, JOPLIN, LOCALSEND, LOSSLESSCUT, MUSESCORE, NEXTCLOUD_DESKTOP,
+        NOTEPAD_NEXT, ONLYOFFICE, OPENSHOT, ORCA_SLICER, PENCIL2D, RAPIDRAW, RUSTDESK, ZETTLR,
+    };
+    (path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("appimage"))
+        && [
+            LOCALSEND,
+            HANDY,
+            LOSSLESSCUT,
+            MUSESCORE,
+            ONLYOFFICE,
+            OPENSHOT,
+            ORCA_SLICER,
+            PENCIL2D,
+            ZETTLR,
+            AUDACITY,
+            DRAWIO,
+            NEXTCLOUD_DESKTOP,
+            CRYPTOMATOR,
+            JOPLIN,
+            NOTEPAD_NEXT,
+            RAPIDRAW,
+            RUSTDESK,
+            ACTIVITYWATCH,
+            GHOST_DOWNLOADER,
+        ]
+        .iter()
+        .any(|candidate| (app.id, app.repo) == (candidate.id, candidate.repo)))
+    .then_some("--appimage-extract-and-run")
+}
+
 /// The entry for `app` installed as the AppImage `appimage`; `icon` when its icon is installed
 /// under the app's id. `None` when the path can't be put in an `Exec=` line.
 pub fn render(app: &CraftApp, appimage: &Path, icon: bool) -> Option<String> {
@@ -84,13 +164,23 @@ pub fn render(app: &CraftApp, appimage: &Path, icon: bool) -> Option<String> {
     let mut text = String::from("[Desktop Entry]\nType=Application\n");
     text.push_str(&format!("Name={}\n", value(app.name)));
     text.push_str(&format!("Comment={}\n", value(app.tagline)));
-    text.push_str(&format!("Exec={exec} %F\n"));
+    text.push_str(&format!("Exec={exec}"));
+    if let Some(flag) = appimage_runtime_flag(app, appimage) {
+        text.push(' ');
+        text.push_str(flag);
+    }
+    text.push_str(" %F\n");
     if icon {
-        text.push_str(&format!("Icon={}\n", app.bundle_id()));
+        text.push_str(&format!("Icon={}\n", app.linux_desktop_id()));
+    } else if let (Some(file), Some(folder)) =
+        (artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.icon), appimage.parent())
+    {
+        // No icon from the catalog: the app's own, from its folder.
+        text.push_str(&format!("Icon={}\n", value(&folder.join(file).display().to_string())));
     }
     text.push_str("Terminal=false\n");
     text.push_str(&format!("Categories={categories}\n"));
-    text.push_str(&format!("StartupWMClass={}\n", wm_class.map_or_else(|| app.bundle_id(), str::to_string)));
+    text.push_str(&format!("StartupWMClass={}\n", wm_class.map_or_else(|| app.linux_desktop_id(), str::to_string)));
     text.push_str(MARKER);
     text.push('\n');
     Some(text)
@@ -145,6 +235,30 @@ mod tests {
 
     use super::*;
 
+    /// The window class each lot app declared when it was opened for its cycle
+    /// (`docs/verification/cicli-linux-lotto-29nov/<app>/previous-window.txt`): the menu entry names it,
+    /// so the desktop can match the window to the entry.
+    #[test]
+    fn the_lot_menu_entries_name_the_window_class_each_app_declared() {
+        for (id, class) in [
+            ("localai", "local-ai-launcher"),
+            ("karing", "Karing"),
+            ("locally-uncensored", "Locally-uncensored"),
+            ("openclaw", "Openclaw-desktop"),
+            ("rizzo-pii", "App"),
+            ("openhands-canvas", "openhands-agent-canvas"),
+            ("aiderdesk", "aider-desk"),
+            ("atomic-chat", "Atomic-Chat"),
+            ("openmausbot", "com.openmausbot.app"),
+            ("epicenter-whispering", "Whispering"),
+            ("bolt-diy", "bolt"),
+        ] {
+            let app = CraftApp::by_id(id).unwrap();
+            let text = render(app, Path::new("/home/ana/Applications/app.AppImage"), false).unwrap();
+            assert!(text.lines().any(|line| line == format!("StartupWMClass={class}")), "{id}: {text}");
+        }
+    }
+
     fn app(id: &str) -> &'static CraftApp {
         CraftApp::by_id(id).unwrap()
     }
@@ -176,6 +290,26 @@ mod tests {
         // The spec forbids `=` in the executable name or path, even quoted.
         assert_eq!(exec_quote(Path::new("/opt/artcraft=beta/app")), None);
         assert!(render(app("photocraft"), Path::new("/a/line\nbreak.AppImage"), true).is_none());
+    }
+
+    #[test]
+    fn desktop_entries_match_their_x11_windows() {
+        for (id, class) in [("neovide", "neovide"), ("openscreen", "openscreen"), ("logseq-db", "logseq"), ("umi-ocr", "Umi-OCR")] {
+            let app = app(id);
+            let text = render(app, Path::new("/home/ana/Applications/app.AppImage"), true).unwrap();
+            assert!(text.lines().any(|line| line.strip_prefix("StartupWMClass=") == Some(class)));
+            assert!(text.lines().any(|line| line.strip_prefix("Icon=") == Some(app.linux_desktop_id().as_str())));
+        }
+    }
+
+    #[test]
+    fn localsend_desktop_entry_runs_without_fuse_and_keeps_the_owned_path_readable() {
+        let path = Path::new("/home/ana/Applications/LocalSend-1.19.0-linux-x86-64.AppImage");
+        let text = render(app("localsend"), path, false).unwrap();
+        assert!(text.contains(&format!("Exec=\"{}\" --appimage-extract-and-run %F\n", path.display())));
+        assert_eq!(exec_program(&text).map(PathBuf::from).as_deref(), Some(path));
+        assert!(appimage_runtime_flag(app("localsend"), Path::new("/usr/bin/localsend")).is_none());
+        assert!(appimage_runtime_flag(app("photocraft"), path).is_none());
     }
 
     #[test]

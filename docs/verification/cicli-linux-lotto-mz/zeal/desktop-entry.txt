@@ -1,0 +1,18 @@
+== /home/qa/.local/share/applications/ai.storyteller.zeal.desktop
+[Desktop Entry]
+Type=Application
+Name=Zeal
+Comment=Browse programming documentation offline
+Exec="/home/qa/Applications/Zeal-0.9.1-x86_64.AppImage" %F
+Terminal=false
+Categories=Graphics;
+StartupWMClass=ai.storyteller.zeal
+X-ArtCraft-Launcher=true
+== /home/qa/.local/share/applications/opendeck-handler.desktop
+[Desktop Entry]
+Type=Application
+Name=opendeck
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/opendeck
+Exec="/usr/bin/opendeck" %u

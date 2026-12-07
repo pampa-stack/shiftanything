@@ -12,7 +12,7 @@ pub struct Paths {
     pub cache: PathBuf,
 }
 
-const DIR: &str = if cfg!(any(target_os = "macos", target_os = "windows")) { "ArtCraft Launcher" } else { "artcraft-launcher" };
+const DIR: &str = if cfg!(any(target_os = "macos", target_os = "windows")) { "ShiftAnything" } else { "shiftanything" };
 
 impl Paths {
     pub fn new() -> Result<Self, String> {
@@ -31,7 +31,7 @@ impl Paths {
     /// still refused. Stable storage keeps [`Self::new`], so its records stay byte-for-byte.
     pub fn new_resolved() -> Result<Self, String> {
         let (base, own) = match portable_root() {
-            Some(root) => (root.parent().ok_or("the portable folder has no parent")?.to_path_buf(), PathBuf::from("ArtCraftLauncherData")),
+            Some(root) => (root.parent().ok_or("the portable folder has no parent")?.to_path_buf(), PathBuf::from("ShiftAnythingData")),
             None => {
                 let data = dirs::data_local_dir().ok_or("no per-user data folder on this system")?;
                 let cache = dirs::cache_dir().ok_or("no per-user cache folder on this system")?;
@@ -93,9 +93,14 @@ impl Paths {
         self.data.join("installed.json")
     }
 
-    /// The launcher's own log files (`artcraft-launcher.log` and the previous runs').
+    /// The launcher's own log files (`shiftanything.log` and the previous runs').
     pub fn logs(&self) -> PathBuf {
         self.data.join("logs")
+    }
+
+    /// What an app printed during its last launch from here: `<logs>/apps/<app>.log`.
+    pub fn launch_log(&self, app: &str) -> PathBuf {
+        self.logs().join("apps").join(format!("{app}.log"))
     }
 
     /// Where tarball installs (FreeBSD, Linux without AppImage) are unpacked: `<data>/apps/<app>`.
@@ -114,12 +119,25 @@ impl Paths {
 }
 
 /// Writes `bytes` to `path` via a temporary file and a rename, so a crash never leaves half a file.
+/// A symlinked `path` (a dotfiles link, say) is followed: the target is written and the link kept.
 pub fn write_atomic(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> {
-    let dir = path.parent().ok_or("no parent folder")?;
+    let target;
+    let effective: &std::path::Path = if std::fs::symlink_metadata(path).map(|m| m.file_type().is_symlink()).unwrap_or(false) {
+        target = path.canonicalize().map_err(|e| format!("couldn't resolve the link {} ({e})", path.display()))?;
+        &target
+    } else {
+        path
+    };
+    let dir = effective.parent().ok_or("no parent folder")?;
     std::fs::create_dir_all(dir).map_err(|e| format!("couldn't create {} ({e})", dir.display()))?;
+    // Keep the replaced file's permissions: the temporary file starts at 0600.
+    let previous = std::fs::metadata(effective).ok().map(|m| m.permissions());
     let mut tmp = tempfile::NamedTempFile::new_in(dir).map_err(|e| format!("couldn't create a temporary file in {} ({e})", dir.display()))?;
     tmp.write_all(bytes).map_err(|e| format!("couldn't write {} ({e})", tmp.path().display()))?;
-    tmp.persist(path).map_err(|e| format!("couldn't replace {} ({e})", path.display()))?;
+    if let Some(permissions) = previous {
+        std::fs::set_permissions(tmp.path(), permissions).map_err(|e| format!("couldn't keep the permissions of {} ({e})", effective.display()))?;
+    }
+    tmp.persist(effective).map_err(|e| format!("couldn't replace {} ({e})", effective.display()))?;
     Ok(())
 }
 
@@ -127,7 +145,7 @@ pub fn write_atomic(path: &std::path::Path, bytes: &[u8]) -> Result<(), String> 
 /// appended as named. Anything unresolvable (a relative path, a dangling alias, an unreadable
 /// folder) is returned unchanged, so the Nightly checks see and refuse it rather than this
 /// guessing.
-fn resolve_existing(path: &std::path::Path) -> PathBuf {
+pub(crate) fn resolve_existing(path: &std::path::Path) -> PathBuf {
     if !path.is_absolute() || path.components().any(|part| matches!(part, std::path::Component::CurDir | std::path::Component::ParentDir)) {
         return path.to_path_buf();
     }
@@ -148,11 +166,11 @@ fn resolve_existing(path: &std::path::Path) -> PathBuf {
 }
 
 /// Portable mode: a `portable.txt` beside the executable keeps everything in
-/// `ArtCraftLauncherData` next to it (the Windows portable zip ships one).
+/// `ShiftAnythingData` next to it (the Windows portable zip ships one).
 pub fn portable_root() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
-    dir.join("portable.txt").is_file().then(|| dir.join("ArtCraftLauncherData"))
+    dir.join("portable.txt").is_file().then(|| dir.join("ShiftAnythingData"))
 }
 
 #[cfg(test)]

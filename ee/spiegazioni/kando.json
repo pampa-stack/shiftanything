@@ -1,0 +1,523 @@
+{
+ "checked": {
+  "commit": "b0e03b8f8aec637c9a8afcd1581ae43ba23d8966",
+  "content_sha256": "f712b2a857b6b39bdcb290beee81b40fea24728396ca0f0432e9298b4509b9e7"
+ },
+ "commit": "b0e03b8f8aec637c9a8afcd1581ae43ba23d8966",
+ "faq": [
+  {
+   "answer": {
+    "en": "It opens apps and files, or sends shortcuts, from a pie menu that appears on a keyboard shortcut.",
+    "it": "Serve ad aprire app e file, o a inviare scorciatoie, da un menu a torta che compare con una scorciatoia da tastiera."
+   },
+   "cites": [
+    {
+     "blob": "1fa18b5f2b463b861fffd33a9cba0e0a72cf5148",
+     "lines": "23",
+     "path": "README.md",
+     "quote": "Kando is a cross-platform pie menu for your desktop."
+    },
+    {
+     "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+     "lines": "183",
+     "path": "src/main/app.ts",
+     "quote": "this.backend.on('shortcutPressed'"
+    }
+   ],
+   "question": {
+    "en": "What is Kando for?",
+    "it": "A cosa serve Kando?"
+   }
+  },
+  {
+   "answer": {
+    "en": "General settings are stored in the config.json file, in the configuration folder that is normally the system user-data folder. When you press the shortcut, Kando may ask GitHub for the list of releases to see whether a newer version exists; the check runs at most once an hour.",
+    "it": "Le impostazioni generali stanno nel file config.json, nella cartella di configurazione che di norma è la cartella dei dati utente del sistema. Quando premi la scorciatoia, Kando può chiedere a GitHub l'elenco delle release per vedere se esiste una versione più recente; il controllo avviene al massimo una volta all'ora."
+   },
+   "cites": [
+    {
+     "blob": "091998b84393c581e21793fb26974d30d3233f8b",
+     "lines": "67",
+     "path": "src/main/settings/index.ts",
+     "quote": "configDirectory = app.getPath('userData');"
+    },
+    {
+     "blob": "a65de2e44bcce01b25d55b367c3f6ba808c14c35",
+     "lines": "36",
+     "path": "src/main/settings/general-settings.ts",
+     "quote": "file: 'config.json',"
+    },
+    {
+     "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+     "lines": "188",
+     "path": "src/main/app.ts",
+     "quote": "this.updateChecker.checkForUpdates();"
+    },
+    {
+     "blob": "504493a6e7d08a17095331b78b878e4c02cde995",
+     "lines": "49",
+     "path": "src/main/utils/update-checker.ts",
+     "quote": "if (now - this.lastCheck"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a computer running Windows, macOS or Linux. On Linux most desktop environments are supported, but some need extra setup; if the combination is not recognized, startup fails with an error.",
+    "it": "Serve un computer con Windows, macOS o Linux. Su Linux la maggior parte degli ambienti desktop è supportata, ma alcuni richiedono una configurazione in più; se la combinazione non viene riconosciuta, l'avvio genera un errore."
+   },
+   "cites": [
+    {
+     "blob": "1fa18b5f2b463b861fffd33a9cba0e0a72cf5148",
+     "lines": "37",
+     "path": "README.md",
+     "quote": "Kando runs on Windows, macOS, and Linux."
+    },
+    {
+     "blob": "1fa18b5f2b463b861fffd33a9cba0e0a72cf5148",
+     "lines": "38",
+     "path": "README.md",
+     "quote": "On Linux, most desktop environments are supported, however some require additional configuration."
+    },
+    {
+     "blob": "f52581cea2fb9a43fb9ceee69e0b546ed4b7b804",
+     "lines": "140",
+     "path": "src/main/index.ts",
+     "quote": "throw new Error('No suitable backend was found.');"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use Kando?",
+    "it": "Cosa serve per usare Kando?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "kando",
+ "model": "claude-haiku-5-5",
+ "release": "v3.0.1",
+ "repo": "https://github.com/kando-menu/kando",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f52581cea2fb9a43fb9ceee69e0b546ed4b7b804",
+       "lines": "52",
+       "path": "src/main/index.ts",
+       "quote": "const gotTheLock = app.requestSingleInstanceLock(options);"
+      },
+      {
+       "blob": "f52581cea2fb9a43fb9ceee69e0b546ed4b7b804",
+       "lines": "53",
+       "path": "src/main/index.ts",
+       "quote": "if (!gotTheLock) {"
+      }
+     ],
+     "text": {
+      "en": "`index.ts` requests the lock with `requestSingleInstanceLock` and quits the new instance if it does not get it.",
+      "it": "`index.ts` ottiene il lock con `requestSingleInstanceLock` e, se non lo ottiene, chiude la nuova istanza."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "36",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "const ACTION_EXECUTORS = new Map"
+      },
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "50",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "['open-uri', openURI],"
+      }
+     ],
+     "text": {
+      "en": "`ACTION_EXECUTORS` maps action types such as `open-uri` to their respective execute functions.",
+      "it": "`ACTION_EXECUTORS` associa tipi di azione come `open-uri` alle rispettive funzioni execute."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2171097dde8ada41cddfeb8a34173d20bc0441b9",
+       "lines": "135",
+       "path": "src/menu-renderer/menu-theme.ts",
+       "quote": "public loadDescription(description: MenuThemeDescription) {"
+      },
+      {
+       "blob": "2171097dde8ada41cddfeb8a34173d20bc0441b9",
+       "lines": "139",
+       "path": "src/menu-renderer/menu-theme.ts",
+       "quote": "const oldTheme = document.getElementById('kando-menu-theme');"
+      },
+      {
+       "blob": "2171097dde8ada41cddfeb8a34173d20bc0441b9",
+       "lines": "150",
+       "path": "src/menu-renderer/menu-theme.ts",
+       "quote": "link.id = 'kando-menu-theme';"
+      }
+     ],
+     "text": {
+      "en": "`loadDescription` removes the previous theme stylesheet and appends a new one with id `kando-menu-theme`.",
+      "it": "`loadDescription` rimuove il foglio del tema precedente e ne aggiunge uno con id `kando-menu-theme`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "f52581cea2fb9a43fb9ceee69e0b546ed4b7b804",
+       "lines": "17",
+       "path": "src/main/index.ts",
+       "quote": "This file is the main entry point for Kando's host process."
+      },
+      {
+       "blob": "f52581cea2fb9a43fb9ceee69e0b546ed4b7b804",
+       "lines": "30",
+       "path": "src/main/index.ts",
+       "quote": "const options = program"
+      }
+     ],
+     "text": {
+      "en": "The index.ts file is the entry point of the main process and reads the command line options.",
+      "it": "Il file index.ts è il punto d'ingresso del processo principale e legge le opzioni della riga di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f52581cea2fb9a43fb9ceee69e0b546ed4b7b804",
+       "lines": "18",
+       "path": "src/main/index.ts",
+       "quote": "The drawing of the menu and the settings is done in"
+      }
+     ],
+     "text": {
+      "en": "The drawing of the menu and of the settings happens in a separate rendering process.",
+      "it": "La grafica del menu e delle impostazioni viene disegnata in un altro processo, quello di rendering."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a65de2e44bcce01b25d55b367c3f6ba808c14c35",
+       "lines": "36",
+       "path": "src/main/settings/general-settings.ts",
+       "quote": "file: 'config.json',"
+      },
+      {
+       "blob": "091998b84393c581e21793fb26974d30d3233f8b",
+       "lines": "67",
+       "path": "src/main/settings/index.ts",
+       "quote": "configDirectory = app.getPath('userData');"
+      }
+     ],
+     "text": {
+      "en": "General settings are stored in the config.json file, inside the Kando configuration folder.",
+      "it": "Le impostazioni generali stanno nel file config.json, dentro la cartella di configurazione di Kando."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "024060c5cadaed9c129198f127f521e7f96f71e5",
+       "lines": "40",
+       "path": "assets/menu-themes/default/theme.json5",
+       "quote": "'hover-color': 'rgb(255, 200, 200)',"
+      },
+      {
+       "blob": "efe14d175f6b558c682c1b9fd9d5144dcffb77a5",
+       "lines": "106",
+       "path": "assets/menu-themes/default/theme.css",
+       "quote": "If the center node is hovered, we want to highlight it."
+      }
+     ],
+     "text": {
+      "en": "The default theme declares `hover-color`, and its CSS has a case for the center item being highlighted.",
+      "it": "Il tema default dichiara `hover-color` e il suo CSS prevede un caso in cui il centro del menu è evidenziato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "28f1cf1c4ef078eeea42bff5c8a6f1ad5c04dc7a",
+       "lines": "30",
+       "path": "src/settings-renderer/variables.scss",
+       "quote": "$window-background: light-dark($base-light, $base-dark);"
+      },
+      {
+       "blob": "28f1cf1c4ef078eeea42bff5c8a6f1ad5c04dc7a",
+       "lines": "13",
+       "path": "src/settings-renderer/variables.scss",
+       "quote": "$base-dark: #222226;"
+      }
+     ],
+     "text": {
+      "en": "`$window-background` picks between `$base-light` and `$base-dark` using the `light-dark` function.",
+      "it": "`$window-background` in variables.scss sceglie tra `$base-light` e `$base-dark` con la funzione `light-dark`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2171097dde8ada41cddfeb8a34173d20bc0441b9",
+       "lines": "135",
+       "path": "src/menu-renderer/menu-theme.ts",
+       "quote": "public loadDescription(description: MenuThemeDescription) {"
+      },
+      {
+       "blob": "2171097dde8ada41cddfeb8a34173d20bc0441b9",
+       "lines": "153",
+       "path": "src/menu-renderer/menu-theme.ts",
+       "quote": "// Register the colors as CSS properties."
+      }
+     ],
+     "text": {
+      "en": "`loadDescription` registers the theme colors as CSS properties.",
+      "it": "`loadDescription` registra i colori del tema come proprietà CSS."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "2171097dde8ada41cddfeb8a34173d20bc0441b9",
+       "lines": "18",
+       "path": "src/menu-renderer/menu-theme.ts",
+       "quote": "a JSON file, a CSS file, and potentially some assets like fonts or images."
+      }
+     ],
+     "text": {
+      "en": "A menu theme is made of a description, a style sheet and, if needed, images or fonts.",
+      "it": "Un tema del menu è composto da una descrizione, un foglio di stile e, se serve, immagini o font."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "024060c5cadaed9c129198f127f521e7f96f71e5",
+       "lines": "37",
+       "path": "assets/menu-themes/default/theme.json5",
+       "quote": "'background-color': 'rgb(255, 255, 255)',"
+      },
+      {
+       "blob": "024060c5cadaed9c129198f127f521e7f96f71e5",
+       "lines": "38",
+       "path": "assets/menu-themes/default/theme.json5",
+       "quote": "'text-color': 'rgb(60, 60, 60)',"
+      }
+     ],
+     "text": {
+      "en": "The default theme uses white for the menu background and dark grey for the text.",
+      "it": "Il tema default usa il bianco per lo sfondo del menu e un grigio scuro per il testo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "28f1cf1c4ef078eeea42bff5c8a6f1ad5c04dc7a",
+       "lines": "14",
+       "path": "src/settings-renderer/variables.scss",
+       "quote": "$base-light: #fafafb;"
+      },
+      {
+       "blob": "28f1cf1c4ef078eeea42bff5c8a6f1ad5c04dc7a",
+       "lines": "30",
+       "path": "src/settings-renderer/variables.scss",
+       "quote": "$window-background: light-dark($base-light, $base-dark);"
+      }
+     ],
+     "text": {
+      "en": "The settings windows use a palette of light and dark shades that switches between the two modes.",
+      "it": "Le finestre delle impostazioni hanno una tavolozza di tonalità chiare e scure che passa da un modo all'altro."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+       "lines": "132",
+       "path": "src/main/app.ts",
+       "quote": "private backend: Backend,"
+      },
+      {
+       "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+       "lines": "133",
+       "path": "src/main/app.ts",
+       "quote": "private generalSettings:"
+      },
+      {
+       "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+       "lines": "134",
+       "path": "src/main/app.ts",
+       "quote": "private menuSettings"
+      }
+     ],
+     "text": {
+      "en": "The constructor of KandoApp receives the backend and the general and menu settings.",
+      "it": "Il costruttore di KandoApp riceve il backend e le impostazioni generali e dei menu."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "85437ce17aa5a5bbc1c21578cf6cf98f5a0afd25",
+       "lines": "30",
+       "path": "src/main/backends/index.ts",
+       "quote": "export function getBackend(): Backend | null {"
+      },
+      {
+       "blob": "85437ce17aa5a5bbc1c21578cf6cf98f5a0afd25",
+       "lines": "32",
+       "path": "src/main/backends/index.ts",
+       "quote": "let desktop = process.env.XDG_CURRENT_DESKTOP || '';"
+      },
+      {
+       "blob": "85437ce17aa5a5bbc1c21578cf6cf98f5a0afd25",
+       "lines": "33",
+       "path": "src/main/backends/index.ts",
+       "quote": "let session = process.env.XDG_SESSION_TYPE || '';"
+      }
+     ],
+     "text": {
+      "en": "`getBackend` picks the backend based on the system; on Linux it reads `XDG_CURRENT_DESKTOP` and `XDG_SESSION_TYPE`.",
+      "it": "`getBackend` sceglie il backend in base al sistema; su Linux legge `XDG_CURRENT_DESKTOP` e `XDG_SESSION_TYPE`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "88",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "public async executeWorkflow(workflow"
+      },
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "97",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "const finalizeCall = await this.executeAction(action, app);"
+      },
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "109",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "for (const finalizeCall of finalizeCalls) {"
+      }
+     ],
+     "text": {
+      "en": "`executeWorkflow` runs the actions in order and finally calls the collected finalize functions.",
+      "it": "`executeWorkflow` esegue le azioni in sequenza e alla fine chiama le funzioni di chiusura raccolte."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "504493a6e7d08a17095331b78b878e4c02cde995",
+       "lines": "24",
+       "path": "src/main/utils/update-checker.ts",
+       "quote": "export class UpdateChecker extends EventEmitter {"
+      },
+      {
+       "blob": "504493a6e7d08a17095331b78b878e4c02cde995",
+       "lines": "77",
+       "path": "src/main/utils/update-checker.ts",
+       "quote": "api.github.com/repos/kando-menu/kando/releases"
+      },
+      {
+       "blob": "504493a6e7d08a17095331b78b878e4c02cde995",
+       "lines": "132",
+       "path": "src/main/utils/update-checker.ts",
+       "quote": "// Compare version numbers."
+      }
+     ],
+     "text": {
+      "en": "`UpdateChecker` asks the GitHub releases API for the latest release and compares its version with the installed one.",
+      "it": "`UpdateChecker` chiede all'API delle release di GitHub la versione più recente e la confronta con quella installata."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1fa18b5f2b463b861fffd33a9cba0e0a72cf5148",
+       "lines": "23",
+       "path": "README.md",
+       "quote": "Kando is a cross-platform pie menu for your desktop."
+      },
+      {
+       "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+       "lines": "183",
+       "path": "src/main/app.ts",
+       "quote": "this.backend.on('shortcutPressed'"
+      }
+     ],
+     "text": {
+      "en": "Kando shows a pie-shaped menu when the system reports that a shortcut was pressed.",
+      "it": "Kando mostra un menu a forma di torta quando il sistema segnala che è stata premuta una scorciatoia."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "47",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "['open-file', openFile],"
+      },
+      {
+       "blob": "8f67d7de22ce5c81ccb4c9164a8fcb0659609b14",
+       "lines": "50",
+       "path": "src/main/workflow-executor.ts",
+       "quote": "['open-uri', openURI],"
+      }
+     ],
+     "text": {
+      "en": "Menu items can trigger actions, for example opening a file or a link.",
+      "it": "Le voci del menu possono avviare azioni, per esempio aprire un file o un link."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "15587cc51ac17c26cfd1557056d3e52975744d67",
+       "lines": "188",
+       "path": "src/main/app.ts",
+       "quote": "this.updateChecker.checkForUpdates();"
+      },
+      {
+       "blob": "504493a6e7d08a17095331b78b878e4c02cde995",
+       "lines": "49",
+       "path": "src/main/utils/update-checker.ts",
+       "quote": "if (now - this.lastCheck"
+      }
+     ],
+     "text": {
+      "en": "The check for a new version runs when you press the shortcut, at most once an hour.",
+      "it": "Il controllo di una nuova versione avviene quando premi la scorciatoia, al massimo una volta all'ora."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.0.1"
+}

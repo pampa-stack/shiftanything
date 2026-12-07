@@ -1,0 +1,15 @@
+.
+./.archivi-ciclo-proof
+./data
+./data/Xanasoft
+./data/Xanasoft/TaskExplorer
+./data/Xanasoft/TaskExplorer/TaskExplorer.ini
+./data/applications
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/taskexplorer.end.log
+./data/shiftanything/logs/apps/taskexplorer.log
+./synthetic.txt

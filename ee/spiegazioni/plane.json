@@ -1,0 +1,337 @@
+{
+ "checked": {
+  "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86",
+  "content_sha256": "53d6fafa73c626347484130b310c18d921cb4fde7cd41065dcf9942ba21bf7da"
+ },
+ "commit": "cefbcbce836f3b7519d09dd147baa125647d9a86",
+ "design_none": {
+  "en": "The documentation does not describe colors, graphic components or design system themes: it covers features and how to use the app, so there is nothing to report on this point.",
+  "it": "La documentazione non descrive colori, componenti grafici né temi del design system: parla di funzioni e di come usare l'app, quindi su questo punto non c'è nulla da riportare."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It helps a group organize its work: tasks, cycles, modules, filtered views and pages to collect ideas.",
+    "it": "Serve a organizzare il lavoro di un gruppo: attività, cicli, moduli, viste filtrate e pagine per raccogliere idee."
+   },
+   "cites": [
+    {
+     "quote": "Modern project management for all teams",
+     "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+     "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+    },
+    {
+     "quote": "Capture and organize ideas using Plane Pages, complete with AI capabilities and a rich text editor.",
+     "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+     "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Plane for?",
+    "it": "A cosa serve Plane?"
+   }
+  },
+  {
+   "answer": {
+    "en": "It depends on how you use it: in the cloud service Plane manages them, while on your own servers they stay under your control.",
+    "it": "Dipende da come scegli di usarlo: nel servizio cloud li gestisce Plane, mentre sui tuoi server restano sotto il tuo controllo."
+   },
+   "cites": [
+    {
+     "quote": "Prefer full control over your data and infrastructure? Install and run Plane on your own servers.",
+     "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+     "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+    },
+    {
+     "quote": "the fastest way to get up and running without worrying about infrastructure",
+     "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+     "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+    }
+   ],
+   "question": {
+    "en": "Where does my data live?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "An account: you can sign up for free in the cloud, or install Plane on your own servers following the installation guides.",
+    "it": "Un account: puoi registrarti gratis nel cloud oppure installare Plane sui tuoi server seguendo le guide di installazione."
+   },
+   "cites": [
+    {
+     "quote": "Sign up for a free account on",
+     "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+     "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarlo?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "plane",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v1.5.1",
+ "repo": "https://github.com/makeplane/plane",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "`apps/web`, `apps/admin`, `apps/space`, `apps/live`",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      },
+      {
+       "quote": "The config applies to all TypeScript and JavaScript files across",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      }
+     ],
+     "text": {
+      "en": "The monorepo contains `apps/web`, `apps/admin`, `apps/space` and `apps/live`, plus packages in `packages/`; linting covers all TypeScript and JavaScript files in these folders.",
+      "it": "Il monorepo contiene `apps/web`, `apps/admin`, `apps/space` e `apps/live`, più i pacchetti in `packages/`; il lint copre tutti i file TypeScript e JavaScript di queste cartelle."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "One `.oxlintrc.json` at the repo root handles all packages and apps",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      },
+      {
+       "quote": "pnpm check:lint",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      }
+     ],
+     "text": {
+      "en": "Linting uses OxLint with a single `.oxlintrc.json` at the root; `pnpm check:lint` checks and `pnpm fix:lint` fixes errors automatically.",
+      "it": "Il lint usa OxLint con un unico `.oxlintrc.json` nella radice; `pnpm check:lint` controlla e `pnpm fix:lint` corregge gli errori automaticamente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Run `uv run ruff check .` from `apps/api`",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      }
+     ],
+     "text": {
+      "en": "The Python backend in `apps/api` is checked with Ruff using `apps/api/ruff.toml`, and `uv run ruff check .` runs the check.",
+      "it": "Il backend Python in `apps/api` è controllato con Ruff secondo `apps/api/ruff.toml`, e `uv run ruff check .` lancia il controllo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Send the key in the X-API-Key header of every request.",
+       "sha256": "73a1387ad6e3aee4d34b6cf4366edf8ef3ce15b3c8e805f96e4950282a5f3d34",
+       "url": "https://developers.plane.so/api-reference/introduction"
+      },
+      {
+       "quote": "cursor (optional): Cursor string for the page to fetch.",
+       "sha256": "73a1387ad6e3aee4d34b6cf4366edf8ef3ce15b3c8e805f96e4950282a5f3d34",
+       "url": "https://developers.plane.so/api-reference/introduction"
+      }
+     ],
+     "text": {
+      "en": "Requests send the `X-API-Key` header with the key; cursor pagination uses the `cursor` and `per_page` parameters, which set position and page size.",
+      "it": "Le richieste inviano l'intestazione `X-API-Key` con la chiave; la paginazione a cursore usa i parametri `cursor` e `per_page`, che indicano posizione e dimensione della pagina."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "`apps/web`, `apps/admin`, `apps/space`, `apps/live`",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      }
+     ],
+     "text": {
+      "en": "The project is split into several applications, for example the web app, the admin app, the spaces app and the live app, plus a set of shared packages.",
+      "it": "Il progetto è diviso in più applicazioni, per esempio quella web, quella di amministrazione, quella degli spazi e quella live, più una raccolta di componenti comuni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Lint-staged runs automatically on commit via Husky",
+       "sha256": "ce350b1b4a0dbb70f9f6074220959141026b831064b71404fb14a54996f723b4",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/docs/linting.md"
+      }
+     ],
+     "text": {
+      "en": "When a developer saves a version of their work, an automatic check tidies the formatting and flags the most obvious errors.",
+      "it": "Quando uno sviluppatore salva una versione del lavoro, un controllo automatico sistema il formato del testo e segnala gli errori più evidenti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "The API authenticates requests with an API key.",
+       "sha256": "73a1387ad6e3aee4d34b6cf4366edf8ef3ce15b3c8e805f96e4950282a5f3d34",
+       "url": "https://developers.plane.so/api-reference/introduction"
+      },
+      {
+       "quote": "Send the key in the X-API-Key header of every request.",
+       "sha256": "73a1387ad6e3aee4d34b6cf4366edf8ef3ce15b3c8e805f96e4950282a5f3d34",
+       "url": "https://developers.plane.so/api-reference/introduction"
+      }
+     ],
+     "text": {
+      "en": "Plane lets outside programs read and change data using a personal key that is sent with every request.",
+      "it": "Plane permette ai programmi esterni di leggere e modificare i dati tramite una chiave personale, che accompagna ogni richiesta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Use Plane from the AI tool you already work in",
+       "sha256": "583fb6a04b9b4aa99040685208d05cec155e96b4a4e2e35842dc745c83845e9a",
+       "url": "https://developers.plane.so/dev-tools/mcp-server"
+      }
+     ],
+     "text": {
+      "en": "Artificial intelligence assistants you already use can connect to Plane and, on request, create tasks, plan cycles or search projects.",
+      "it": "Gli assistenti di intelligenza artificiale che usi già possono collegarsi a Plane e, su richiesta, creare attività, pianificare cicli o cercare progetti."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "Enhance organization and tracking by adding sub-properties and referencing related issues.",
+       "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+      }
+     ],
+     "text": {
+      "en": "Work items are the basic unit: they support extra properties, sub-items and references to other work items.",
+      "it": "Gli work item sono l'unità di base: supportano proprietà aggiuntive, sotto-elementi e riferimenti ad altri work item."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Version 0.3.3 exposes 30 tools, one per resource, covering 207 actions",
+       "sha256": "583fb6a04b9b4aa99040685208d05cec155e96b4a4e2e35842dc745c83845e9a",
+       "url": "https://developers.plane.so/dev-tools/mcp-server"
+      },
+      {
+       "quote": "Pass action to select an operation",
+       "sha256": "583fb6a04b9b4aa99040685208d05cec155e96b4a4e2e35842dc745c83845e9a",
+       "url": "https://developers.plane.so/dev-tools/mcp-server"
+      }
+     ],
+     "text": {
+      "en": "The MCP server exposes 30 tools; the `workitem` tool and the `action` parameter select the operation to run.",
+      "it": "Il server MCP, cioè il ponte per gli assistenti AI, espone 30 strumenti: lo strumento `workitem` e il parametro `action` scelgono l'operazione da eseguire."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "cycle list_workitems , and module list_workitems accept pql",
+       "sha256": "583fb6a04b9b4aa99040685208d05cec155e96b4a4e2e35842dc745c83845e9a",
+       "url": "https://developers.plane.so/dev-tools/mcp-server"
+      }
+     ],
+     "text": {
+      "en": "Searches use the PQL query language passed in the `pql` parameter, usable with `workitem list` and `cycle list_workitems`.",
+      "it": "Le ricerche si fanno con il linguaggio PQL passato nel parametro `pql`, usabile con `workitem list` e `cycle list_workitems`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Plane enforces workspace and project roles, so a Guest cannot do more through MCP.",
+       "sha256": "583fb6a04b9b4aa99040685208d05cec155e96b4a4e2e35842dc745c83845e9a",
+       "url": "https://developers.plane.so/dev-tools/mcp-server"
+      }
+     ],
+     "text": {
+      "en": "The server acts as the authenticated user, and Plane applies workspace and project roles, so a Guest cannot exceed their permissions.",
+      "it": "Il server agisce con l'identità dell'utente autenticato e Plane applica i ruoli di workspace e di progetto: un Guest non può andare oltre i propri permessi."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "an open-source project management tool to track issues",
+       "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+      }
+     ],
+     "text": {
+      "en": "Plane is an open source program for managing projects: it helps keep track of tasks, work cycles and product plans.",
+      "it": "Plane è un programma open source per gestire progetti: aiuta a tenere sotto controllo le attività, i cicli di lavoro e i piani di prodotto."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Efficiently create and manage tasks with a robust rich text editor that supports file uploads.",
+       "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+      }
+     ],
+     "text": {
+      "en": "Each task can be created and followed with a rich text editor, where files can be added and links to related tasks can be placed.",
+      "it": "Ogni attività può essere creata e seguita con un editor di testo ricco, a cui si possono aggiungere file e collegamenti ad altre attività."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Track progress effortlessly using burn-down charts and other insightful tools.",
+       "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+      }
+     ],
+     "text": {
+      "en": "Cycles are work periods that help a team keep its pace and see progress through simple charts, such as one showing the work still to do.",
+      "it": "I cicli sono periodi di lavoro che aiutano il team a mantenere il ritmo e a vedere l'avanzamento con grafici semplici, per esempio il grafico del lavoro ancora da fare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Sign up for a free account on",
+       "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+      },
+      {
+       "quote": "Prefer full control over your data and infrastructure? Install and run Plane on your own servers.",
+       "sha256": "8e655eb30d3df4b2a968c184a7554e5d5562177f210babc455bc833b93842a70",
+       "url": "https://raw.githubusercontent.com/makeplane/plane/cefbcbce836f3b7519d09dd147baa125647d9a86/README.md"
+      }
+     ],
+     "text": {
+      "en": "You can use Plane in the cloud with a free account, or install it on your own servers and keep control of your data.",
+      "it": "Puoi usare Plane nel cloud con un account gratuito oppure installarlo sui tuoi server, mantenendo così il controllo dei dati."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.5.1"
+}

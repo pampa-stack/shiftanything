@@ -1,0 +1,45 @@
+.
+./.lotto-appimage-proof
+./Applications
+./data
+./data/Locally Uncensored
+./data/Locally Uncensored/models
+./data/applications
+./data/applications/locally-uncensored-handler.desktop
+./data/com.purpledoubled.locally-uncensored
+./data/com.purpledoubled.locally-uncensored/CacheStorage
+./data/com.purpledoubled.locally-uncensored/CacheStorage/salt
+./data/com.purpledoubled.locally-uncensored/WebKitCache
+./data/com.purpledoubled.locally-uncensored/WebKitCache/Version 17
+./data/com.purpledoubled.locally-uncensored/WebKitCache/Version 17/Blobs
+./data/com.purpledoubled.locally-uncensored/WebKitCache/Version 17/salt
+./data/com.purpledoubled.locally-uncensored/databases
+./data/com.purpledoubled.locally-uncensored/databases/indexeddb
+./data/com.purpledoubled.locally-uncensored/databases/indexeddb/v1
+./data/com.purpledoubled.locally-uncensored/databases/indexeddb/v1/tauri_localhost_0
+./data/com.purpledoubled.locally-uncensored/databases/indexeddb/v1/tauri_localhost_0/337F0D5456E98449810924A65C6427DE76CDFBB1488DD5B81232DB2361065832
+./data/com.purpledoubled.locally-uncensored/databases/indexeddb/v1/tauri_localhost_0/337F0D5456E98449810924A65C6427DE76CDFBB1488DD5B81232DB2361065832/IndexedDB.sqlite3
+./data/com.purpledoubled.locally-uncensored/databases/indexeddb/v1/tauri_localhost_0/337F0D5456E98449810924A65C6427DE76CDFBB1488DD5B81232DB2361065832/IndexedDB.sqlite3-journal
+./data/com.purpledoubled.locally-uncensored/hsts-storage.sqlite
+./data/com.purpledoubled.locally-uncensored/localstorage
+./data/com.purpledoubled.locally-uncensored/localstorage/tauri_localhost_0.localstorage
+./data/com.purpledoubled.locally-uncensored/localstorage/tauri_localhost_0.localstorage-shm
+./data/com.purpledoubled.locally-uncensored/localstorage/tauri_localhost_0.localstorage-wal
+./data/com.purpledoubled.locally-uncensored/mediakeys
+./data/com.purpledoubled.locally-uncensored/mediakeys/v1
+./data/com.purpledoubled.locally-uncensored/mediakeys/v1/salt
+./data/com.purpledoubled.locally-uncensored/storage
+./data/com.purpledoubled.locally-uncensored/storage/salt
+./data/com.purpledoubled.locally-uncensored/storage/vAZqmz4IXiewgsZuZMovjzec2sEhbPtpeR135d4h_tE
+./data/com.purpledoubled.locally-uncensored/storage/vAZqmz4IXiewgsZuZMovjzec2sEhbPtpeR135d4h_tE/vAZqmz4IXiewgsZuZMovjzec2sEhbPtpeR135d4h_tE
+./data/com.purpledoubled.locally-uncensored/storage/vAZqmz4IXiewgsZuZMovjzec2sEhbPtpeR135d4h_tE/vAZqmz4IXiewgsZuZMovjzec2sEhbPtpeR135d4h_tE/origin
+./data/lu-labs
+./data/lu-labs/logs
+./data/lu-labs/logs/lu.2026-11-29.log
+./data/shiftanything
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/locally-uncensored.end.log
+./data/shiftanything/logs/apps/locally-uncensored.log
+./synthetic.txt

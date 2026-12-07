@@ -1,0 +1,371 @@
+{
+ "checked": {
+  "commit": "db1cd5929a7885a3074547791f5ecc4d2f891739",
+  "content_sha256": "4d0689affc18f66528b5247fbfb0dd3ec5343bb6a923f08833038034a74d6e59"
+ },
+ "commit": "db1cd5929a7885a3074547791f5ecc4d2f891739",
+ "generated_at": "2026-11-29",
+ "id": "ragflow",
+ "model": "claude-haiku-5-5",
+ "release": "v1.0.0",
+ "repo": "https://github.com/infiniflow/ragflow",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "364",
+       "path": "cmd/ragflow_server.go",
+       "quote": "func main() {"
+      },
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "368",
+       "path": "cmd/ragflow_server.go",
+       "quote": "arguments, err := parseArgs()"
+      },
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "404",
+       "path": "cmd/ragflow_server.go",
+       "quote": "err = common.InitLogger(logLevel, common.FileOutput{}"
+      },
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "409",
+       "path": "cmd/ragflow_server.go",
+       "quote": "// Initialize configuration"
+      }
+     ],
+     "text": {
+      "en": "`main` in `cmd/ragflow_server.go` calls `parseArgs`, then `InitLogger`, then loads the configuration.",
+      "it": "`main` in `cmd/ragflow_server.go` chiama `parseArgs`, poi `InitLogger`, poi carica la configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3b0e3aeec196c123ca3ba2e6bb2d6e2c61eb32e6",
+       "lines": "74",
+       "path": "internal/syncer/scheduler.go",
+       "quote": "func (s *Scheduler) Run(ctx context.Context) error {"
+      }
+     ],
+     "text": {
+      "en": "The synchronization scheduler exposes `Run`, which receives a `context.Context`.",
+      "it": "Lo scheduler della sincronizzazione espone `Run`, che riceve un `context.Context`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "9ba5d63f08b8958438a63bb774a03091fb244694",
+       "lines": "205",
+       "path": "internal/ingestion/pipeline/pipeline.go",
+       "quote": "func (p *Pipeline) Run(ctx context.Context, inputs map[string]any"
+      }
+     ],
+     "text": {
+      "en": "The ingestion pipeline has a `Run` method that receives inputs and override parameters.",
+      "it": "La pipeline di ingestione ha un metodo `Run` che riceve input e parametri di override."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "d8be1e00cd92e34ab9f6d6c123c2b15862270548",
+       "lines": "66",
+       "path": "internal/server/admin/server.go",
+       "quote": "r := adminapi.NewRouter(adminHandler)"
+      },
+      {
+       "blob": "d8be1e00cd92e34ab9f6d6c123c2b15862270548",
+       "lines": "112",
+       "path": "internal/server/admin/server.go",
+       "quote": "srv.ListenAndServe()"
+      }
+     ],
+     "text": {
+      "en": "The admin mode creates the router with `NewRouter` and listens with `ListenAndServe`.",
+      "it": "La modalità admin crea il router con `NewRouter` e si mette in ascolto con `ListenAndServe`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "368",
+       "path": "cmd/ragflow_server.go",
+       "quote": "arguments, err := parseArgs()"
+      },
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "404",
+       "path": "cmd/ragflow_server.go",
+       "quote": "err = common.InitLogger(logLevel, common.FileOutput{}"
+      }
+     ],
+     "text": {
+      "en": "The server first reads the startup options, then prepares the event log.",
+      "it": "Il server legge prima le opzioni di avvio, poi prepara il registro degli eventi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "305",
+       "path": "cmd/ragflow_server.go",
+       "quote": "case *args.Mode == \"api\":"
+      },
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "316",
+       "path": "cmd/ragflow_server.go",
+       "quote": "case *args.Mode == \"admin\":"
+      }
+     ],
+     "text": {
+      "en": "The server starts differently depending on the chosen mode.",
+      "it": "Il server parte in modo diverso a seconda della modalità scelta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3b0e3aeec196c123ca3ba2e6bb2d6e2c61eb32e6",
+       "lines": "74",
+       "path": "internal/syncer/scheduler.go",
+       "quote": "func (s *Scheduler) Run(ctx context.Context) error {"
+      }
+     ],
+     "text": {
+      "en": "Background parts, such as synchronization, have their own start cycle.",
+      "it": "Le parti che lavorano in background, come la sincronizzazione, hanno un proprio ciclo di avvio."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5893ba70755b6a2905060bb2cb45f19d646d23b4",
+       "lines": "189",
+       "path": "web/package.json",
+       "quote": "\"tailwindcss\": \"^3\","
+      },
+      {
+       "blob": "5893ba70755b6a2905060bb2cb45f19d646d23b4",
+       "lines": "42",
+       "path": "web/package.json",
+       "quote": "\"@radix-ui/react-accordion\": \"^1.2.3\","
+      }
+     ],
+     "text": {
+      "en": "The project uses Tailwind 3 (`tailwindcss`) and Radix components such as `@radix-ui/react-accordion`.",
+      "it": "Il progetto usa Tailwind 3 (`tailwindcss`) e componenti Radix come `@radix-ui/react-accordion`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "113",
+       "path": "web/tailwind.config.js",
+       "quote": "DEFAULT: 'hsl(var(--primary))',"
+      }
+     ],
+     "text": {
+      "en": "The `primary` group reads the `--primary` variable through the `hsl` function.",
+      "it": "Il gruppo `primary` legge la variabile `--primary` con la funzione `hsl`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "35",
+       "path": "web/tailwind.config.js",
+       "quote": "border: 'var(--border-default)',"
+      },
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "38",
+       "path": "web/tailwind.config.js",
+       "quote": "background: 'var(--background)',"
+      },
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "39",
+       "path": "web/tailwind.config.js",
+       "quote": "foreground: 'var(--colors-text-neutral-strong)',"
+      }
+     ],
+     "text": {
+      "en": "The `border`, `background` and `foreground` colors point to CSS variables.",
+      "it": "I colori `border`, `background` e `foreground` puntano a variabili CSS."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5893ba70755b6a2905060bb2cb45f19d646d23b4",
+       "lines": "110",
+       "path": "web/package.json",
+       "quote": "\"react\": \"^18.2.0\","
+      }
+     ],
+     "text": {
+      "en": "The web interface is built with React 18.",
+      "it": "L'interfaccia web è costruita con React 18."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "113",
+       "path": "web/tailwind.config.js",
+       "quote": "DEFAULT: 'hsl(var(--primary))',"
+      },
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "114",
+       "path": "web/tailwind.config.js",
+       "quote": "foreground: 'hsl(var(--primary-foreground))',"
+      }
+     ],
+     "text": {
+      "en": "The main interface color is a group called primary, with a text color on top of it.",
+      "it": "Il colore principale dell'interfaccia è un gruppo chiamato primary, con un colore per il testo sopra di lui."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "35",
+       "path": "web/tailwind.config.js",
+       "quote": "border: 'var(--border-default)',"
+      },
+      {
+       "blob": "2ed9bb016cdef2f3c049962f995166314adfb5ef",
+       "lines": "38",
+       "path": "web/tailwind.config.js",
+       "quote": "background: 'var(--background)',"
+      }
+     ],
+     "text": {
+      "en": "Background and border colors also come from variables, so they can be changed in one place.",
+      "it": "Anche i colori di sfondo e di bordo vengono da variabili, quindi si cambiano in un solo punto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "146",
+       "path": "cmd/ragflow_server.go",
+       "quote": "[]string{\"admin\", \"api\", \"ingestor\", \"syncer\", \"deepdoc\", \"migrate\"}"
+      }
+     ],
+     "text": {
+      "en": "The mode is chosen with command-line options: `admin`, `api`, `ingestor`, `syncer`, `deepdoc` and `migrate`.",
+      "it": "La modalità si sceglie con le opzioni a riga di comando: `admin`, `api`, `ingestor`, `syncer`, `deepdoc` e `migrate`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "279",
+       "path": "cmd/ragflow_server.go",
+       "quote": "Mode selection (default: --api):"
+      }
+     ],
+     "text": {
+      "en": "Without a mode option the default is `api`.",
+      "it": "Senza un'opzione di modalità il default è `api`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c993848bded2e20e4aaf47efb67adcba435b3fb9",
+       "lines": "314",
+       "path": "internal/server/api/server.go",
+       "quote": "r := router.NewRouter(authHandler,"
+      }
+     ],
+     "text": {
+      "en": "The `api` branch builds the router with `NewRouter` and passes it the handlers.",
+      "it": "Il ramo `api` costruisce il router con `NewRouter` e gli passa gli handler."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "a5695b6811cb98b36d028666c92da5c4d83b08d4",
+       "lines": "90",
+       "path": "README.md",
+       "quote": "Introduced Agentic RAG with Low, Medium, High, and Ultra thinking modes."
+      }
+     ],
+     "text": {
+      "en": "RAGFlow has a multi-level reasoning mode, chosen among Low, Medium, High and Ultra.",
+      "it": "RAGFlow ha un modo di ragionamento a più livelli, scelto tra Low, Medium, High e Ultra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a5695b6811cb98b36d028666c92da5c4d83b08d4",
+       "lines": "89",
+       "path": "README.md",
+       "quote": "Introduced Knowledge Compilation to generate Wikis, Graphs, Trees"
+      }
+     ],
+     "text": {
+      "en": "Knowledge structures such as wikis, graphs and mind maps are derived from documents.",
+      "it": "Dai documenti si ricavano strutture di conoscenza come wiki, grafi e mappe mentali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "146",
+       "path": "cmd/ragflow_server.go",
+       "quote": "[]string{\"admin\", \"api\", \"ingestor\", \"syncer\", \"deepdoc\", \"migrate\"}"
+      },
+      {
+       "blob": "8e1c0ef829bbf61d787d09a3b97b46952e250a12",
+       "lines": "279",
+       "path": "cmd/ragflow_server.go",
+       "quote": "Mode selection (default: --api):"
+      }
+     ],
+     "text": {
+      "en": "The server can start in different roles, chosen with a startup option.",
+      "it": "Il server può partire in ruoli diversi, scelti con un'opzione all'avvio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v1.0.0"
+}

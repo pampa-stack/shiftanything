@@ -4,7 +4,7 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use artcraft_launcher_core::protocol::{Backend, Capabilities, Command, Event, JobPhase, LatestRelease, Origin, Source};
-use artcraft_launcher_core::release::{Asset, Release};
+use artcraft_launcher_core::release::{Asset, Release, release_from_sums};
 use artcraft_launcher_core::status::InstallSource;
 use artcraft_launcher_core::{Arch, Installed, Os, Platform, SUITE, version};
 use artcraft_launcher_ui_egui::settings::ViewMode;
@@ -13,6 +13,11 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
 const NOW: i64 = 1_791_500_000;
+
+/// 2026-08-30 12:00 UTC. The launcher shows a date in the computer's time zone, so a release
+/// published late on the 29th in UTC reads "30 de ago." in Rome and "29 de ago." on a server. At
+/// midday UTC every zone from UTC-11 to UTC+11 reads the 30th, wherever the test runs.
+const RELEASED_NOON_UTC: i64 = 1_788_091_200;
 
 struct Fake {
     events: Vec<Event>,
@@ -48,6 +53,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         html_url: format!("https://github.com/storytold/{id}/releases/tag/v{v}"),
         notes: String::new(),
         prerelease: false,
+        newer_without_package: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,
@@ -60,10 +66,19 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
     for (i, app) in SUITE.iter().enumerate() {
-        let latest = LatestRelease::Found(release(app.id, "0.5.0", NOW - 40 * 86_400 - i as i64 * 600));
+        let published_at = RELEASED_NOON_UTC - i as i64 * 600;
+        let release = if app.id == "photocraft" {
+            let mut reviewed = release_from_sums(app.repo, "v0.23.1", &[]);
+            reviewed.published_at = Some(published_at);
+            reviewed
+        } else {
+            release(app.id, "0.5.0", published_at)
+        };
+        let latest = LatestRelease::Found(release);
         ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::ArtCraftApi });
         let installed = matches!(app.id, "photocraft" | "lightcraft").then(|| Installed {
-            version: version::parse(if app.id == "photocraft" { "0.4.1" } else { "0.5.0" }),
+            left_alone: None,
+            version: version::parse(if app.id == "photocraft" { "0.23.0" } else { "0.5.0" }),
             source: InstallSource::Msi,
             location: format!("C:\\Program Files\\{}\\{}.exe", app.name, app.id),
             package: None,
@@ -89,7 +104,10 @@ fn harness(view: ViewMode) -> Harness<'static, Option<LauncherUi>> {
             if state.is_none()
                 && let Some(b) = backend.take()
             {
-                *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), settings.clone()));
+                let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), settings.clone());
+                // These scenarios exercise management; discovery has separate catalog coverage.
+                launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
+                *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
                 l.logic(&ui.ctx().clone(), &mut NoHost);
@@ -105,9 +123,9 @@ fn portuguese_ui_translates_labels_dates_and_messages() {
     let mut h = harness(ViewMode::Grid);
     h.run_steps(8);
     assert!(h.query_by_label("Launcher").is_none());
-    h.get_by_label("Craft App Suite");
+    h.get_by_label("Meus aplicativos");
     h.get_by_label("Edição de imagens");
-    h.get_by_label("Atualizar para 0.5.0");
+    h.get_by_label("Atualizar para 0.23.1");
     h.get_by_label_contains("Conferindo a soma de verificação…");
     h.get_by_label_contains("Verificado há 3 min · via ArtCraft API");
     h.get_by_label("LightCraft atualizado para 0.5.0");
@@ -124,7 +142,7 @@ fn portuguese_ui_translates_labels_dates_and_messages() {
 fn the_table_shows_the_longest_dates_whole() {
     let mut h = harness(ViewMode::Table);
     h.run_steps(4);
-    let text = "29 de ago. de 2026";
+    let text = "30 de ago. de 2026";
     let font = egui::TextStyle::Body.resolve(&h.ctx.global_style());
     let whole = h.ctx.fonts_mut(|f| f.layout_no_wrap(text.into(), font, egui::Color32::WHITE).size().x);
     let date = h.get_all_by_label_contains(text).next().expect("a release date in the table");

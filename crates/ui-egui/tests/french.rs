@@ -37,6 +37,12 @@ impl Backend for Fake {
     }
 }
 
+/// Where the example app's card goes (#172): right after LightCraft's, as the app these scenarios
+/// used to update sat among the others, so cards are above and below it.
+fn example_place() -> usize {
+    SUITE.iter().position(|app| app.id == "lightcraft").expect("LightCraft is in the suite") + 1
+}
+
 struct NoHost;
 impl Host for NoHost {}
 
@@ -50,6 +56,7 @@ fn release(id: &str, v: &str, at: i64) -> Release {
         html_url: format!("https://github.com/storytold/{id}/releases/tag/v{v}"),
         notes: String::new(),
         prerelease: false,
+        newer_without_package: None,
         assets: vec![Asset {
             name: name.clone(),
             size: 150 << 20,
@@ -61,11 +68,14 @@ fn release(id: &str, v: &str, at: i64) -> Release {
 
 fn events() -> Vec<Event> {
     let mut ev = Vec::new();
-    for (i, app) in SUITE.iter().enumerate() {
+    for (i, app) in SUITE.iter().chain(std::iter::once(&artcraft_launcher_core::catalog::EXAMPLE_APP)).enumerate() {
         let latest = LatestRelease::Found(release(app.id, "0.5.0", NOW - 40 * 86_400 - i as i64 * 600));
         ev.push(Event::Latest { app: app.id.into(), latest, from: Origin::ArtCraftApi });
-        let installed = matches!(app.id, "photocraft" | "lightcraft").then(|| Installed {
-            version: version::parse(if app.id == "photocraft" { "0.4.1" } else { "0.5.0" }),
+        // The example app has the update: on macOS PhotoCraft installs only a disk image with a
+        // receipt (#123), and a made-up release is taken for the example app on every system.
+        let installed = matches!(app.id, "examplecraft" | "lightcraft").then(|| Installed {
+            left_alone: None,
+            version: version::parse(if app.id == "examplecraft" { "0.4.1" } else { "0.5.0" }),
             source: InstallSource::MacApp,
             location: format!("/Applications/{}.app", app.name),
             package: None,
@@ -92,7 +102,13 @@ fn harness(view: ViewMode) -> Harness<'static, Option<LauncherUi>> {
             if state.is_none()
                 && let Some(b) = backend.take()
             {
-                *state = Some(LauncherUi::new(ui.ctx(), Box::new(b), settings.clone()));
+                let mut launcher = LauncherUi::new(ui.ctx(), Box::new(b), settings.clone());
+                // These scenarios exercise management; discovery has separate catalog coverage.
+                launcher.set_page(artcraft_launcher_ui_egui::Page::Apps);
+                // The tests' example app (#172) has no card in the catalog: it takes the place of the app
+                // these scenarios used to update, below LightCraft with cards above and below it.
+                launcher.add_entry_for_test(&artcraft_launcher_core::catalog::EXAMPLE_APP, example_place());
+                *state = Some(launcher);
             }
             if let Some(l) = state.as_mut() {
                 l.logic(&ui.ctx().clone(), &mut NoHost);
@@ -117,8 +133,8 @@ fn french_ui_translates_labels_dates_and_messages() {
     snapshot(&mut h, "grid-fr-dark");
     // Product names stay in English.
     assert!(h.query_by_label("Launcher").is_none());
-    h.get_by_label("Craft App Suite");
-    h.get_by_label("Retouche d'images");
+    h.get_by_label("Mes applications");
+    h.get_by_label("Photothèque et développement RAW");
     h.get_by_label("Mettre à jour vers 0.5.0");
     h.get_by_label_contains("Vérification de la somme de contrôle…");
     h.get_by_label_contains("Vérifié il y a 3 min · via ArtCraft API");

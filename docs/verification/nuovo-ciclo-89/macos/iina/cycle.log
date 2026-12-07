@@ -1,0 +1,31 @@
+26.6.2
+assessments enabled
+PASS OFFICIAL v1.5.1 Dmg https://github.com/iina/iina/releases/download/v1.5.1/IINA.v1.5.1.dmg 113092405 f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd
+PASS OFFICIAL v1.5.2 Dmg https://github.com/iina/iina/releases/download/v1.5.2/IINA.v1.5.2.dmg 112444318 59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17
+NATIVE ORIGIN iina GitHub
+PASS OFFICIAL v1.5.1 Dmg https://github.com/iina/iina/releases/download/v1.5.1/IINA.v1.5.1.dmg 113092405 f414507ec60bcfeda3a9f539f74470253e31b619d031e7a9e9a71519da1598cd
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-iina.5iGfatwA/Applications/IINA.app
+PASS NATIVE iina install: IINA installed: 1.5.1; package_bytes=113092405; elapsed=27.281s
+Identifier=com.colliderli.iina
+TeamIdentifier=67CQ77V27R
+/private/tmp/shift89-mac.jFoBrxRV/profile-iina.5iGfatwA/Applications/IINA.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Hechen Li (67CQ77V27R)
+BUNDLE VERSION 1.5.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN iina GitHub
+PASS OFFICIAL v1.5.2 Dmg https://github.com/iina/iina/releases/download/v1.5.2/IINA.v1.5.2.dmg 112444318 59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17
+BUNDLE /private/tmp/shift89-mac.jFoBrxRV/profile-iina.5iGfatwA/Applications/IINA.app
+PASS NATIVE iina update: IINA updated to 1.5.2; package_bytes=112444318; elapsed=20.136s
+Identifier=com.colliderli.iina
+TeamIdentifier=67CQ77V27R
+/private/tmp/shift89-mac.jFoBrxRV/profile-iina.5iGfatwA/Applications/IINA.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Hechen Li (67CQ77V27R)
+BUNDLE VERSION 1.5.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE iina open: Launch request accepted; bundle=/private/tmp/shift89-mac.jFoBrxRV/profile-iina.5iGfatwA/Applications/IINA.app
+PROCESSES 16062 /private/tmp/shift89-mac.jFoBrxRV/profile-iina.5iGfatwA/Applications/IINA.app/Contents/MacOS/IINA;
+CAPTURE -l9730 PNG image data, 1480 x 1240, 8-bit/color RGBA, non-interlaced
+PASS NATIVE iina remove: IINA was removed; package_bytes=0; elapsed=0.116s
+PASS NATIVE CYCLE iina, private Trash and synthetic data preserved

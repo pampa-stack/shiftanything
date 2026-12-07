@@ -1,0 +1,1221 @@
+//! A self-contained app folder shipped as a reviewed `.tar.xz` or `.tar.gz` (Linux).
+//!
+//! A `.tar.xz` is decompressed by the system `xz`, a `.tar.gz` by `flate2`; both are read by the
+//! `tar` crate, so no new dependency is needed. The format is read from the file's first bytes, not
+//! from its name. Only reviewed archives reach it: Umi-OCR
+//! ([`PackageKind::TarXz`](artcraft_launcher_core::PackageKind), `artcraft_launcher_core::pending`)
+//! and the apps of `artcraft_launcher_core::archivi_linux` (`PackageKind::TarGzFolder`).
+use std::ffi::OsStr;
+use std::io::Read;
+use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+use std::path::{Component, Path, PathBuf};
+use std::process::Stdio;
+
+use artcraft_launcher_core::pending::{ArchiveLayout, SystemLibrary};
+
+use super::{CraftApp, Paths, SYSTEM_BIN_DIRS, find_in, single_top_folder, swap_into_place};
+
+/// Bounds against decompression bombs (CWE-409); the reviewed Umi-OCR archive has 6,007 entries
+/// and 1.1 GB.
+const MAX_ENTRIES: usize = 50_000;
+const MAX_UNPACKED_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+/// What may follow the end of the tar stream before the launcher stops reading. `tar` stops at the
+/// first all-zero block, so only padding is left: 1,049 bytes in the reviewed Umi-OCR 2.1.5 archive,
+/// at most 10 KiB for GNU tar's default blocking. Without a limit a hostile archive could ask for
+/// zeros until the disk or the time ran out.
+const MAX_TRAILING_BYTES: u64 = 1024 * 1024;
+/// How deep a folder the user added is followed when it is carried into an update.
+const MAX_CARRY_DEPTH: usize = 128;
+
+/// What an archive may unpack to, and whether it has a folder around its files.
+#[derive(Clone, Copy, Debug)]
+pub struct Options {
+    /// Most entries the archive may hold.
+    pub entries: usize,
+    /// Most bytes of file content it may unpack to.
+    pub bytes: u64,
+    /// The files sit at the top of the archive, with no folder around them.
+    pub flat: bool,
+    /// Asked with the installed folder right before it is replaced: whether the app is running by then (a download
+    /// of 1 GB takes minutes, long enough for the person to start it). `None` for an app nobody can start meanwhile.
+    pub busy: Option<fn(&Path) -> bool>,
+}
+
+impl Options {
+    /// What the reviewed Umi-OCR archive needs.
+    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None };
+}
+
+/// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
+/// (`lib64`) and Arch (`lib`). Some of them hold 32-bit libraries on some systems, so a file
+/// counts only when it is a 64-bit x86 library ([`x86_64_library`]).
+const LIBRARY_DIRS: [&str; 7] = ["/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu", "/usr/lib64", "/lib64", "/usr/lib", "/lib", "/usr/local/lib"];
+
+/// Refuses, before anything is downloaded, an install whose app couldn't start here: a library it
+/// loads from the system is missing, or its folder's path is one its entry can't start from.
+pub fn check_system(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Result<(), String> {
+    let folder = paths.apps().join(app.id);
+    if layout.plain_path_only && !plain_text_path(&folder) {
+        return Err(format!(
+            "{} can't start from {}: its start script needs a folder path without spaces. Set XDG_DATA_HOME to a folder without spaces, then try again.",
+            app.name,
+            folder.display()
+        ));
+    }
+    let dirs: Vec<&Path> = LIBRARY_DIRS.iter().map(Path::new).collect();
+    let missing = missing_libraries(layout, &dirs);
+    if missing.is_empty() {
+        return Ok(());
+    }
+    let files: Vec<&str> = missing.iter().map(|library| library.file).collect();
+    let packages: Vec<&str> = missing.iter().map(|library| library.debian_package).collect();
+    Err(format!(
+        "{} needs system libraries that aren't installed: {}. On Ubuntu or Debian install them with: sudo apt install {}",
+        app.name,
+        files.join(", "),
+        packages.join(" ")
+    ))
+}
+
+/// The libraries of `layout` that none of `dirs` holds as a 64-bit x86 library.
+fn missing_libraries<'a>(layout: &'a ArchiveLayout, dirs: &[&Path]) -> Vec<&'a SystemLibrary> {
+    layout.libraries.iter().filter(|library| !dirs.iter().any(|dir| x86_64_library(&dir.join(library.file)))).collect()
+}
+
+/// Whether `path` (or what it links to) is an ELF file for 64-bit little-endian x86: the only
+/// kind the app's own 64-bit libraries can load.
+fn x86_64_library(path: &Path) -> bool {
+    let mut header = [0u8; 20];
+    std::fs::File::open(path).and_then(|mut file| file.read_exact(&mut header)).is_ok()
+        && header[..4] == *b"\x7fELF"
+        && header[4] == 2
+        && header[5] == 1
+        && u16::from_le_bytes([header[18], header[19]]) == 0x3e
+}
+
+/// Whether an unquoted shell expansion keeps `path` one word: no whitespace and no glob character.
+fn plain_text_path(path: &Path) -> bool {
+    path.to_str().is_some_and(|text| !text.chars().any(|c| c.is_whitespace() || matches!(c, '*' | '?' | '[')))
+}
+
+/// Whether the symbolic link `name`, pointing at `target`, resolves (by its text alone, without
+/// touching the disk) to a place inside the app folder: the archive's single top folder, or the
+/// whole archive when it is `flat`. Absolute targets, and any `..` that climbs above that folder, are refused.
+fn link_stays_inside(name: &Path, target: &Path, flat: bool) -> bool {
+    let mut here: Vec<&OsStr> = Vec::new();
+    for part in name.parent().into_iter().flat_map(Path::components) {
+        match part {
+            Component::Normal(part) => here.push(part),
+            _ => return false,
+        }
+    }
+    // The folder every link of the archive has to stay in: the first component of its own name.
+    let root = if flat { 0 } else { 1 };
+    if !flat && name.components().count() < 2 {
+        return false;
+    }
+    for part in target.components() {
+        match part {
+            Component::Normal(part) => here.push(part),
+            Component::CurDir => {}
+            Component::ParentDir => {
+                if here.len() <= root {
+                    return false;
+                }
+                here.pop();
+            }
+            Component::RootDir | Component::Prefix(_) => return false,
+        }
+    }
+    here.len() >= root
+}
+
+fn plain_relative(path: &Path) -> bool {
+    path.components().all(|part| matches!(part, Component::Normal(_)))
+}
+
+/// Unpacks `file` into `<apps>/<app>` and returns the entry the app starts from. An update
+/// replaces the folder in one step and carries the user's data (the layout's settings files and
+/// the entries the user added to its folders) into the new copy; a failure at any point leaves the
+/// installed copy as it was.
+pub fn install(app: &CraftApp, file: &Path, layout: &ArchiveLayout, paths: &Paths) -> Result<PathBuf, String> {
+    install_with(app, file, layout, paths, Options::DEFAULT)
+}
+
+/// [`install`] with the limits and the shape of one reviewed archive.
+pub fn install_with(app: &CraftApp, file: &Path, layout: &ArchiveLayout, paths: &Paths, options: Options) -> Result<PathBuf, String> {
+    check_layout(layout)?;
+    let apps = paths.apps();
+    std::fs::create_dir_all(&apps).map_err(|e| format!("couldn't create {} ({e})", apps.display()))?;
+    // Beside the destination, so the final rename never crosses a filesystem.
+    let staged = apps.join(format!(".{}.new", app.id));
+    let result = stage(file, &staged, layout, options).and_then(|top| {
+        let dest = apps.join(app.id);
+        if options.busy.is_some_and(|busy| busy(&dest)) {
+            return Err(format!("{} is running. Quit it, then try again.", app.name));
+        }
+        carry_user_data(&dest, &top, layout)?;
+        swap_into_place(&top, &dest)?;
+        Ok(dest.join(layout.entry))
+    });
+    let _ = std::fs::remove_dir_all(&staged);
+    result
+}
+
+fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -> Result<PathBuf, String> {
+    let _ = std::fs::remove_dir_all(staged);
+    // Whatever an earlier try left there would be merged into the new copy (an archive with no folder around it unpacks into it).
+    if staged.exists() {
+        return Err(format!("couldn't clear {}, left by an earlier try", staged.display()));
+    }
+    std::fs::create_dir_all(staged).map_err(|e| format!("couldn't create {} ({e})", staged.display()))?;
+    unpack(file, staged, options)?;
+    let top = if options.flat {
+        staged.to_path_buf()
+    } else {
+        let top = single_top_folder(staged)?;
+        if top == staged {
+            return Err("the download isn't a single app folder".into());
+        }
+        top
+    };
+    let entry = top.join(layout.entry);
+    if !std::fs::symlink_metadata(&entry).is_ok_and(|meta| meta.file_type().is_file()) {
+        return Err("the download doesn't contain the app".into());
+    }
+    // A regular file inside our own staging folder, so the chmod cannot reach anything else.
+    std::fs::set_permissions(&entry, std::fs::Permissions::from_mode(0o755)).map_err(|e| format!("couldn't make the app runnable ({e})"))?; // NOSONAR
+    Ok(top)
+}
+
+/// Reads `file`, a `.tar.gz` or a `.tar.xz`, into `staged`. The format comes from the first bytes:
+/// gzip starts with `1f 8b`, and anything else goes to `xz`, which refuses what it can't read.
+fn unpack(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let mut magic = [0u8; 2];
+    let gzip = std::fs::File::open(file).and_then(|mut f| f.read_exact(&mut magic)).is_ok() && magic == [0x1f, 0x8b];
+    if gzip { unpack_gz(file, staged, options) } else { unpack_xz(file, staged, options) }
+}
+
+fn unpack_gz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+    let mut reader = std::io::BufReader::new(source);
+    {
+        let mut decoder = flate2::bufread::GzDecoder::new(&mut reader);
+        unpack_entries(&mut decoder, staged, options)?;
+        // Read to the end of the stream: a truncated or corrupt one fails its checksum even if tar saw a clean end.
+        drain_after_end(&mut decoder, MAX_TRAILING_BYTES)?;
+    }
+    // A second gzip member, or anything else after the first, is not the reviewed archive.
+    let mut rest = [0u8; 1];
+    match reader.read(&mut rest) {
+        Ok(0) => Ok(()),
+        Ok(_) => Err("the archive has data after its end".into()),
+        Err(e) => Err(format!("couldn't read the archive ({e})")),
+    }
+}
+
+fn unpack_xz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let xz = find_in(&SYSTEM_BIN_DIRS, OsStr::new("xz")).ok_or("xz isn't installed (Ubuntu and Debian package: xz-utils)")?;
+    let mut child = crate::process::command(xz)
+        .args(["-dc", "--"])
+        .arg(file)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|e| format!("couldn't start xz ({e})"))?;
+    let Some(mut stdout) = child.stdout.take() else {
+        let _ = child.kill();
+        let _ = child.wait();
+        return Err("couldn't read from xz".into());
+    };
+    let mut result = unpack_entries(&mut stdout, staged, options);
+    if result.is_ok() {
+        // Read to the end: a truncated or corrupt stream makes xz fail, even if tar saw a clean end.
+        result = drain_after_end(&mut stdout, MAX_TRAILING_BYTES);
+    }
+    if result.is_err() {
+        let _ = child.kill();
+    }
+    drop(stdout);
+    let status = child.wait().map_err(|e| e.to_string())?;
+    result?;
+    if status.success() { Ok(()) } else { Err("the archive is damaged".into()) }
+}
+
+/// Reads what is left after the tar stream's end, up to `limit` bytes, so xz can report a damaged
+/// stream. More than that is refused: the archive is not what was reviewed.
+fn drain_after_end(stream: &mut impl Read, limit: u64) -> Result<(), String> {
+    let read =
+        std::io::copy(&mut stream.take(limit.saturating_add(1)), &mut std::io::sink()).map_err(|e| format!("couldn't read the archive ({e})"))?;
+    if read > limit { Err("the archive has data after its end".into()) } else { Ok(()) }
+}
+
+fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Result<(), String> {
+    let mut archive = tar::Archive::new(stream);
+    // Keeps the execute bits and strips setuid, setgid and sticky.
+    archive.set_preserve_permissions(false);
+    let mut entries = 0usize;
+    let mut bytes = 0u64;
+    let mut directories = Vec::new();
+    for entry in archive.entries().map_err(|e| format!("couldn't read archive entries ({e})"))? {
+        let mut entry = entry.map_err(|e| format!("invalid tar entry ({e})"))?;
+        entries += 1;
+        bytes = bytes.saturating_add(entry.size());
+        if entries > options.entries {
+            return Err("the archive has too many entries".into());
+        }
+        if bytes > options.bytes {
+            return Err("the archive is larger than the reviewed limit".into());
+        }
+        let kind = entry.header().entry_type();
+        let name = entry.path().map_err(|e| e.to_string())?.into_owned();
+        if !plain_relative(&name) {
+            return Err("the archive contains a path outside its folder".into());
+        }
+        match kind {
+            tar::EntryType::Regular => {}
+            tar::EntryType::Directory => {
+                directories.push(entry);
+                continue;
+            }
+            tar::EntryType::Symlink => {
+                // A relative link that stays inside the app folder: it can never point out of it.
+                let target = entry.link_name().map_err(|e| e.to_string())?.ok_or("the archive contains a link without a target")?;
+                if !link_stays_inside(&name, &target, options.flat) {
+                    return Err("the archive contains a link that leaves its folder".into());
+                }
+            }
+            _ => return Err("the archive contains an entry type the launcher doesn't accept".into()),
+        }
+        if !entry.unpack_in(staged).map_err(|e| format!("couldn't unpack an archive entry ({e})"))? {
+            return Err("the archive contains a path outside its folder".into());
+        }
+    }
+    // Folders last, so a read-only mode doesn't stop their children from being written.
+    directories.sort_by(|a, b| b.path_bytes().cmp(&a.path_bytes()));
+    for mut dir in directories {
+        let name = dir.path().map_err(|e| e.to_string())?.into_owned();
+        dir.unpack_in(staged).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+        make_owner_writable(&staged.join(name))?;
+    }
+    Ok(())
+}
+
+/// Gives the owner full access to a folder the archive unpacked. Without it a folder the archive
+/// marks read-only (0o555) cannot be emptied, so an update, a removal and the cleanup of the
+/// staging copy would all fail on it.
+fn make_owner_writable(dir: &Path) -> Result<(), String> {
+    let meta = std::fs::symlink_metadata(dir).map_err(|e| format!("couldn't read an archive folder ({e})"))?;
+    if !meta.is_dir() {
+        return Ok(());
+    }
+    let mode = meta.permissions().mode() | 0o700;
+    // The last component is not a link (checked above), and every link in the archive points at a
+    // plain sibling name (`plain_relative`), so the chmod stays inside our own staging folder.
+    std::fs::set_permissions(dir, std::fs::Permissions::from_mode(mode)).map_err(|e| format!("couldn't prepare an archive folder ({e})")) // NOSONAR
+}
+
+/// A recipe that names a path outside the app folder is refused before anything is touched.
+fn check_layout(layout: &ArchiveLayout) -> Result<(), String> {
+    let one_name = |name: &str| plain_relative(Path::new(name)) && Path::new(name).components().count() == 1;
+    let inside = layout.keep.iter().all(|path| plain_relative(Path::new(path)) && !path.is_empty())
+        && layout
+            .user_folders
+            .iter()
+            .all(|folder| plain_relative(Path::new(folder.path)) && !folder.path.is_empty() && folder.shipped.iter().all(|name| one_name(name)));
+    if inside { Ok(()) } else { Err("the recipe names a path outside the app folder".into()) }
+}
+
+/// Carries the user's data from the installed copy into the staged one: the layout's settings
+/// files, and every entry of its user folders that the new copy doesn't ship. Files are linked or
+/// copied, never moved, so a failed swap leaves the installed copy whole.
+fn carry_user_data(dest: &Path, top: &Path, layout: &ArchiveLayout) -> Result<(), String> {
+    for relative in layout.keep {
+        let relative = Path::new(relative);
+        let old = dest.join(relative);
+        // A file, or a link to one the user keeps elsewhere: both are carried as they are.
+        if !std::fs::symlink_metadata(&old).is_ok_and(|meta| meta.file_type().is_file() || meta.file_type().is_symlink()) {
+            continue;
+        }
+        let new = top.join(relative);
+        make_parents(top, relative)?;
+        match std::fs::symlink_metadata(&new) {
+            Ok(meta) if meta.file_type().is_symlink() => return Err("the download's settings file is a link".into()),
+            Ok(meta) if meta.is_dir() => return Err("the download's folders don't match the recipe".into()),
+            Ok(_) => std::fs::remove_file(&new).map_err(|e| format!("couldn't keep the settings ({e})"))?,
+            Err(_) => {}
+        }
+        carry_tree(&old, &new, 0).map_err(|e| format!("couldn't keep the settings ({e})"))?;
+    }
+    for folder in layout.user_folders {
+        let relative = Path::new(folder.path);
+        let old_folder = dest.join(relative);
+        let Ok(old_meta) = std::fs::symlink_metadata(&old_folder) else {
+            continue;
+        };
+        if old_meta.file_type().is_symlink() {
+            // The user keeps the whole folder elsewhere (another disk, say): the link replaces the
+            // folder of the new copy, and what it points to is never read or changed.
+            make_parents(top, relative)?;
+            let new = top.join(relative);
+            match std::fs::symlink_metadata(&new) {
+                Ok(meta) if meta.is_dir() => std::fs::remove_dir_all(&new),
+                Ok(_) => std::fs::remove_file(&new),
+                Err(_) => Ok(()),
+            }
+            .and_then(|()| carry_tree(&old_folder, &new, 0))
+            .map_err(|e| format!("couldn't keep {} ({e})", relative.display()))?;
+            continue;
+        }
+        if !old_meta.is_dir() {
+            continue;
+        }
+        let mut mine = Vec::new();
+        for entry in std::fs::read_dir(&old_folder).map_err(|e| format!("couldn't read {} ({e})", old_folder.display()))? {
+            let name = entry.map_err(|e| format!("couldn't read {} ({e})", old_folder.display()))?.file_name();
+            if !folder.shipped.iter().any(|shipped| OsStr::new(shipped) == name) {
+                mine.push(name);
+            }
+        }
+        for name in mine {
+            make_parents(top, &relative.join(&name))?;
+            let new = top.join(relative).join(&name);
+            // The new copy ships this name: its own file wins over one the user happens to have.
+            if std::fs::symlink_metadata(&new).is_ok() {
+                continue;
+            }
+            carry_tree(&old_folder.join(&name), &new, 0).map_err(|e| format!("couldn't keep {} ({e})", relative.join(&name).display()))?;
+        }
+    }
+    Ok(())
+}
+
+/// Creates the folders above `relative` inside `top`; refuses a link or a file where the recipe
+/// expects a folder.
+fn make_parents(top: &Path, relative: &Path) -> Result<(), String> {
+    let mut here = top.to_path_buf();
+    for part in relative.parent().into_iter().flat_map(Path::components) {
+        here.push(part);
+        match std::fs::symlink_metadata(&here) {
+            Ok(meta) if meta.file_type().is_symlink() || !meta.is_dir() => return Err("the download's folders don't match the recipe".into()),
+            Ok(_) => {}
+            Err(_) => std::fs::create_dir(&here).map_err(|e| format!("couldn't keep the user's data ({e})"))?,
+        }
+    }
+    Ok(())
+}
+
+/// Copies one file, folder or link of the installed copy to `new`, which doesn't exist yet. Links
+/// are recreated as they were and never followed; folders come out writable by their owner.
+fn carry_tree(old: &Path, new: &Path, depth: usize) -> std::io::Result<()> {
+    // A hard link costs no space and cannot follow a link; the copy is for a filesystem without them.
+    carry_tree_via(old, new, depth, &|from, to| std::fs::hard_link(from, to))
+}
+
+fn carry_tree_via(old: &Path, new: &Path, depth: usize, link: &dyn Fn(&Path, &Path) -> std::io::Result<()>) -> std::io::Result<()> {
+    let meta = std::fs::symlink_metadata(old)?;
+    let kind = meta.file_type();
+    let named = |error: std::io::Error| std::io::Error::new(error.kind(), format!("{}: {error}", old.display()));
+    if kind.is_symlink() {
+        std::os::unix::fs::symlink(std::fs::read_link(old)?, new).map_err(named)
+    } else if kind.is_file() {
+        link(old, new).or_else(|_| copy_file_without_links(old, new)).map_err(named)
+    } else if kind.is_dir() && depth < MAX_CARRY_DEPTH {
+        let mode = meta.permissions().mode();
+        // The installed copy is deleted after the swap: a folder the user made read-only would stop
+        // that and leave the whole old copy behind.
+        std::fs::set_permissions(old, std::fs::Permissions::from_mode(mode | 0o700)).map_err(named)?;
+        std::fs::create_dir(new).map_err(named)?;
+        for entry in std::fs::read_dir(old)? {
+            let name = entry?.file_name();
+            carry_tree_via(&old.join(&name), &new.join(&name), depth + 1, link)?;
+        }
+        std::fs::set_permissions(new, std::fs::Permissions::from_mode(mode | 0o700)).map_err(named)
+    } else if kind.is_dir() {
+        Err(named(std::io::Error::other(format!("folders nested deeper than {MAX_CARRY_DEPTH} levels can't be kept"))))
+    } else {
+        Err(named(std::io::Error::other("not a file, folder or link, so it can't be kept")))
+    }
+}
+
+/// Copies a regular file; a link in its place, put there after the check, is refused by the open.
+fn copy_file_without_links(old: &Path, new: &Path) -> std::io::Result<()> {
+    use rustix::fs::{Mode, OFlags};
+    // NONBLOCK: a pipe put in the file's place after the check must fail the open, not wait for a writer.
+    let mut source =
+        std::fs::File::from(rustix::fs::open(old, OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC, Mode::empty())?);
+    let meta = source.metadata()?;
+    if !meta.is_file() {
+        return Err(std::io::Error::other("not a regular file"));
+    }
+    let mut target = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(new)?;
+    // After the create, so the umask doesn't narrow the mode the user gave the file.
+    target.set_permissions(std::fs::Permissions::from_mode(meta.permissions().mode() & 0o777))?;
+    std::io::copy(&mut source, &mut target).map(|_| ())
+}
+
+/// Removes everything the launcher unpacked and leaves the user's data (the layout's settings
+/// files and the entries the user added to its folders), with the folders that hold them: a
+/// reinstall finds them where they were.
+pub fn remove(app: &CraftApp, layout: &ArchiveLayout, paths: &Paths) -> Result<(), String> {
+    check_layout(layout)?;
+    let root = paths.apps().join(app.id);
+    if !root.starts_with(paths.apps()) || !std::fs::symlink_metadata(&root).is_ok_and(|meta| meta.is_dir()) {
+        return Err(format!("{} isn't installed in this folder", app.name));
+    }
+    if prune(&root, &root, layout).map_err(|e| format!("couldn't remove {} ({e})", root.display()))? && root.exists() {
+        std::fs::remove_dir(&root).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+/// Deletes what isn't the user's under `dir`, without entering the user's own entries or following
+/// a link; true when nothing is left in it.
+fn prune(dir: &Path, root: &Path, layout: &ArchiveLayout) -> std::io::Result<bool> {
+    let mut empty = true;
+    for entry in std::fs::read_dir(dir)? {
+        let path = entry?.path();
+        let relative = path.strip_prefix(root).unwrap_or(&path);
+        let linked_user_folder =
+            layout.user_folders.iter().any(|folder| Path::new(folder.path) == relative) && std::fs::symlink_metadata(&path)?.file_type().is_symlink();
+        if layout.is_user_path(relative) || linked_user_folder {
+            empty = false;
+            continue;
+        }
+        if std::fs::symlink_metadata(&path)?.is_dir() {
+            if prune(&path, root, layout)? {
+                std::fs::remove_dir(&path)?;
+            } else {
+                empty = false;
+            }
+        } else {
+            std::fs::remove_file(&path)?;
+        }
+    }
+    Ok(empty)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use artcraft_launcher_core::pending::{UMI_OCR_LAYOUT, UserFolder};
+    use std::io::Write;
+    use std::process::Command;
+
+    const LAYOUT: ArchiveLayout =
+        ArchiveLayout { entry: "run.sh", keep: &["data/.settings"], user_folders: &[], libraries: &[], plain_path_only: false };
+
+    enum Item<'a> {
+        File(&'a str, &'a [u8], u32),
+        Dir(&'a str, u32),
+        Symlink(&'a str, &'a str),
+        Hardlink(&'a str, &'a str),
+    }
+
+    /// An xz-compressed tarball written with the system `xz`, with header names set verbatim so
+    /// hostile paths can be built.
+    fn archive(dir: &Path, name: &str, items: &[Item]) -> PathBuf {
+        compress(dir, name, &tar_bytes(items))
+    }
+
+    fn tar_bytes(items: &[Item]) -> Vec<u8> {
+        let mut builder = tar::Builder::new(Vec::new());
+        for item in items {
+            let mut header = tar::Header::new_gnu();
+            let (path, link, kind, mode, data): (&str, Option<&str>, tar::EntryType, u32, &[u8]) = match item {
+                Item::File(path, data, mode) => (path, None, tar::EntryType::Regular, *mode, data),
+                Item::Dir(path, mode) => (path, None, tar::EntryType::Directory, *mode, &[]),
+                Item::Symlink(path, target) => (path, Some(*target), tar::EntryType::Symlink, 0o777, &[]),
+                Item::Hardlink(path, target) => (path, Some(*target), tar::EntryType::Link, 0o644, &[]),
+            };
+            header.set_entry_type(kind);
+            header.set_mode(mode);
+            header.set_size(data.len() as u64);
+            header.as_old_mut().name[..path.len()].copy_from_slice(path.as_bytes());
+            if let Some(target) = link {
+                header.as_old_mut().linkname[..target.len()].copy_from_slice(target.as_bytes());
+            }
+            header.set_cksum();
+            builder.append(&header, data).unwrap();
+        }
+        builder.into_inner().unwrap()
+    }
+
+    fn compress(dir: &Path, name: &str, tar_bytes: &[u8]) -> PathBuf {
+        let out = dir.join(name);
+        let mut child =
+            std::process::Command::new("xz").args(["-zc"]).stdin(Stdio::piped()).stdout(std::fs::File::create(&out).unwrap()).spawn().unwrap();
+        child.stdin.take().unwrap().write_all(tar_bytes).unwrap();
+        assert!(child.wait().unwrap().success());
+        out
+    }
+
+    fn demo(version: &str, settings: &str) -> Vec<Item<'static>> {
+        let script: &'static [u8] = Box::leak(format!("#!/bin/sh\necho {version}\n").into_bytes().into_boxed_slice());
+        let settings: &'static [u8] = Box::leak(settings.as_bytes().to_vec().into_boxed_slice());
+        vec![
+            Item::Dir("demo/", 0o755),
+            Item::File("demo/run.sh", script, 0o644),
+            Item::Dir("demo/data/", 0o755),
+            Item::File("demo/data/.settings", settings, 0o600),
+            Item::File("demo/lib/libx.so.1", b"lib", 0o644),
+            Item::Symlink("demo/lib/libx.so", "libx.so.1"),
+        ]
+    }
+
+    fn setup() -> (tempfile::TempDir, Paths) {
+        let root = tempfile::tempdir().unwrap();
+        let paths = Paths::under(root.path());
+        (root, paths)
+    }
+
+    fn app() -> CraftApp {
+        artcraft_launcher_core::curated::UMI_OCR
+    }
+
+    #[test]
+    fn installs_the_folder_with_a_runnable_entry_and_sibling_links() {
+        let (root, paths) = setup();
+        let file = archive(root.path(), "demo-1.tar.xz", &demo("1", "default"));
+        let entry = install(&app(), &file, &LAYOUT, &paths).unwrap();
+        assert_eq!(entry, paths.apps().join("umi-ocr/run.sh"));
+        assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0, "the entry must be executable");
+        let link = paths.apps().join("umi-ocr/lib/libx.so");
+        assert_eq!(std::fs::read_link(&link).unwrap(), Path::new("libx.so.1"));
+        assert_eq!(std::fs::read(&link).unwrap(), b"lib");
+        assert!(!paths.apps().join(".umi-ocr.new").exists(), "staging is cleaned up");
+    }
+
+    #[test]
+    fn an_update_replaces_the_program_and_keeps_the_user_settings() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "v1.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let settings = paths.apps().join("umi-ocr/data/.settings");
+        std::fs::write(&settings, "synthetic user choice").unwrap();
+        let entry = install(&app(), &archive(root.path(), "v2.tar.xz", &demo("2", "default")), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(entry).unwrap().contains("echo 2"));
+        assert_eq!(std::fs::read_to_string(settings).unwrap(), "synthetic user choice");
+    }
+
+    #[test]
+    fn a_removal_leaves_only_the_settings() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "v1.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        remove(&app(), &LAYOUT, &paths).unwrap();
+        let left: Vec<_> = tree_files(&paths.apps().join("umi-ocr"));
+        assert_eq!(left, [PathBuf::from("data/.settings")]);
+        // A reinstall finds the settings where they were.
+        install(&app(), &archive(root.path(), "v1b.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        assert!(paths.apps().join("umi-ocr/run.sh").is_file());
+    }
+
+    #[test]
+    fn a_removal_without_settings_deletes_the_folder_and_a_second_one_says_so() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "v1.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        std::fs::remove_file(paths.apps().join("umi-ocr/data/.settings")).unwrap();
+        remove(&app(), &LAYOUT, &paths).unwrap();
+        assert!(!paths.apps().join("umi-ocr").exists());
+        assert!(remove(&app(), &LAYOUT, &paths).unwrap_err().contains("isn't installed"));
+    }
+
+    fn with_read_only_folders(version: &str) -> Vec<Item<'static>> {
+        let mut items = demo(version, "default");
+        items.push(Item::Dir("demo/lib/", 0o555));
+        items.push(Item::Dir("demo/lib/deep/", 0o500));
+        items.push(Item::File("demo/lib/deep/data.bin", b"deep", 0o444));
+        items
+    }
+
+    #[test]
+    fn folders_that_are_read_only_in_the_archive_still_update_and_remove() {
+        let (root, paths) = setup();
+        let folder = paths.apps().join("umi-ocr");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &with_read_only_folders("1")), &LAYOUT, &paths).unwrap();
+        for relative in ["lib", "lib/deep"] {
+            let mode = std::fs::metadata(folder.join(relative)).unwrap().permissions().mode();
+            assert_eq!(mode & 0o700, 0o700, "{relative} must stay writable by its owner");
+        }
+        let entry = install(&app(), &archive(root.path(), "v2.tar.xz", &with_read_only_folders("2")), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(entry).unwrap().contains("echo 2"));
+        assert!(!paths.apps().join(".umi-ocr.new").exists(), "staging is cleaned up");
+        remove(&app(), &LAYOUT, &paths).unwrap();
+        assert_eq!(tree_files(&folder), [PathBuf::from("data/.settings")]);
+    }
+
+    fn tree_files(root: &Path) -> Vec<PathBuf> {
+        let mut out = Vec::new();
+        let mut stack = vec![root.to_path_buf()];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if std::fs::symlink_metadata(&path).unwrap().is_dir() {
+                    stack.push(path);
+                } else {
+                    out.push(path.strip_prefix(root).unwrap().to_path_buf());
+                }
+            }
+        }
+        out.sort();
+        out
+    }
+
+    /// Every path under `root`, links not followed, so a write anywhere in it shows as a difference.
+    fn everything_under(root: &Path) -> Vec<PathBuf> {
+        let mut out = Vec::new();
+        let mut stack = vec![root.to_path_buf()];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if std::fs::symlink_metadata(&path).unwrap().is_dir() {
+                    stack.push(path.clone());
+                }
+                out.push(path);
+            }
+        }
+        out.sort();
+        out
+    }
+
+    #[test]
+    fn hostile_archives_are_refused_for_their_own_reason_and_never_disturb_the_installed_copy() {
+        const OUTSIDE: &str = "outside its folder";
+        const LEAVES: &str = "leaves its folder";
+        const TYPE: &str = "entry type the launcher doesn't accept";
+        const NO_APP: &str = "doesn't contain the app";
+        const NOT_ONE: &str = "isn't a single app folder";
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let hostile: Vec<(&str, Vec<Item>, &str)> = vec![
+            ("parent path", vec![Item::Dir("demo/", 0o755), Item::File("demo/../escape", b"x", 0o644)], OUTSIDE),
+            ("absolute path", vec![Item::File("/tmp/escape", b"x", 0o644)], OUTSIDE),
+            ("absolute link", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Symlink("demo/etc", "/etc")], LEAVES),
+            (
+                "link out of the folder",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Symlink("demo/up", "../..")],
+                LEAVES,
+            ),
+            ("hard link", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::Hardlink("demo/h", "demo/run.sh")], TYPE),
+            ("no entry script", vec![Item::Dir("demo/", 0o755), Item::File("demo/other.sh", b"x", 0o755)], NO_APP),
+            ("entry is a link", vec![Item::Dir("demo/", 0o755), Item::File("demo/real", b"x", 0o755), Item::Symlink("demo/run.sh", "real")], NO_APP),
+            ("two top folders", vec![Item::File("a/run.sh", b"x", 0o755), Item::File("b/run.sh", b"x", 0o755)], NOT_ONE),
+            ("no folder at all", vec![Item::File("run.sh", b"x", 0o755)], NOT_ONE),
+        ];
+        let before = everything_under(root.path());
+        for (label, items, reason) in hostile {
+            let file = archive(root.path(), "bad.tar.xz", &items);
+            let error = install(&app(), &file, &LAYOUT, &paths).expect_err(label);
+            assert!(error.contains(reason), "{label} was refused for another reason: {error}");
+            assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "{label} disturbed the installed copy");
+            assert!(!Path::new("/tmp/escape").exists(), "{label} wrote outside the folder");
+            let mut now = everything_under(root.path());
+            now.retain(|path| path != &file);
+            assert_eq!(now, before.iter().filter(|path| *path != &file).cloned().collect::<Vec<_>>(), "{label} left something behind");
+        }
+    }
+
+    #[test]
+    fn a_truncated_download_fails_without_touching_the_installed_copy() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let whole = archive(root.path(), "v2.tar.xz", &demo("2", "default"));
+        let bytes = std::fs::read(&whole).unwrap();
+        std::fs::write(&whole, &bytes[..bytes.len() - 24]).unwrap();
+        assert!(install(&app(), &whole, &LAYOUT, &paths).is_err());
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"));
+        assert!(install(&app(), &root.path().join("missing.tar.xz"), &LAYOUT, &paths).is_err());
+    }
+
+    #[test]
+    fn the_reviewed_umi_ocr_layout_installs_its_entry_and_leaves_its_settings_on_removal() {
+        let (root, paths) = setup();
+        let items = [
+            Item::Dir("Umi-OCR/", 0o755),
+            Item::File("Umi-OCR/umi-ocr.sh", b"#!/bin/sh\n", 0o755),
+            Item::File("Umi-OCR/UmiOCR-data/.settings", b"default", 0o644),
+        ];
+        let entry = install(&app(), &archive(root.path(), "umi.tar.xz", &items), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(entry, paths.apps().join("umi-ocr/umi-ocr.sh"));
+        std::fs::write(paths.apps().join("umi-ocr/UmiOCR-data/.settings"), "mine").unwrap();
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(paths.apps().join("umi-ocr/UmiOCR-data/.settings")).unwrap(), "mine");
+    }
+
+    fn umi_items(engine: &'static str) -> Vec<Item<'static>> {
+        vec![
+            Item::Dir("Umi-OCR/", 0o755),
+            Item::File("Umi-OCR/umi-ocr.sh", b"#!/bin/sh\n", 0o755),
+            Item::Dir("Umi-OCR/UmiOCR-data/", 0o755),
+            Item::File("Umi-OCR/UmiOCR-data/themes.json", b"{\"shipped\":1}", 0o644),
+            Item::Dir("Umi-OCR/UmiOCR-data/plugins/", 0o755),
+            Item::Dir("Umi-OCR/UmiOCR-data/plugins/linux_x64_PaddleOCR-json_v141/", 0o755),
+            Item::File("Umi-OCR/UmiOCR-data/plugins/linux_x64_PaddleOCR-json_v141/run.sh", engine.as_bytes(), 0o755),
+        ]
+    }
+
+    fn write(path: &Path, text: &str) {
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    }
+
+    #[test]
+    fn an_update_and_a_removal_keep_every_file_umi_ocr_documents_as_the_users() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        let outside = root.path().join("outside");
+        write(&outside.join("keep.txt"), "not ours");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        write(&data.join(".settings"), "settings");
+        write(&data.join(".pre_settings"), "language and port");
+        write(&data.join("themes.json"), "{\"mine\":1}");
+        write(&data.join("logs/log.txt"), "diagnostics");
+        write(&data.join("plugins/my_engine/models/m.bin"), "model");
+        std::os::unix::fs::symlink("m.bin", data.join("plugins/my_engine/models/m.link")).unwrap();
+        std::os::unix::fs::symlink(&outside, data.join("plugins/my_engine/outside")).unwrap();
+        let before = std::fs::metadata(data.join("plugins/my_engine/models/m.bin")).unwrap().permissions().mode();
+
+        let entry = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 2"));
+        assert!(entry.is_file());
+        for (file, text) in [(".settings", "settings"), (".pre_settings", "language and port"), ("themes.json", "{\"mine\":1}")] {
+            assert_eq!(std::fs::read_to_string(data.join(file)).unwrap(), text, "{file}");
+        }
+        assert_eq!(std::fs::read_to_string(data.join("plugins/my_engine/models/m.bin")).unwrap(), "model");
+        assert_eq!(std::fs::metadata(data.join("plugins/my_engine/models/m.bin")).unwrap().permissions().mode(), before);
+        assert_eq!(std::fs::read_link(data.join("plugins/my_engine/models/m.link")).unwrap(), Path::new("m.bin"));
+        assert_eq!(std::fs::read_link(data.join("plugins/my_engine/outside")).unwrap(), outside, "a link is carried as a link, never followed");
+        assert!(!data.join("logs").exists(), "diagnostics belong to the old copy");
+
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        let mut expected: Vec<PathBuf> = [
+            ".pre_settings",
+            ".settings",
+            "plugins/my_engine/models/m.bin",
+            "plugins/my_engine/models/m.link",
+            "plugins/my_engine/outside",
+            "themes.json",
+        ]
+        .iter()
+        .map(|file| Path::new("UmiOCR-data").join(file))
+        .collect();
+        expected.sort();
+        assert_eq!(tree_files(&paths.apps().join("umi-ocr")), expected);
+        assert_eq!(std::fs::read_to_string(outside.join("keep.txt")).unwrap(), "not ours", "a removal never follows a link out of the folder");
+    }
+
+    #[test]
+    fn the_new_release_wins_over_a_user_entry_with_the_same_name() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        write(&data.join("plugins/extra/mine.txt"), "mine");
+        write(&data.join("plugins/other/mine.txt"), "mine");
+        let mut items = umi_items("engine 2");
+        items.push(Item::Dir("Umi-OCR/UmiOCR-data/plugins/extra/", 0o755));
+        items.push(Item::File("Umi-OCR/UmiOCR-data/plugins/extra/shipped.txt", b"shipped", 0o644));
+        install(&app(), &archive(root.path(), "v2.tar.xz", &items), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert!(data.join("plugins/extra/shipped.txt").is_file() && !data.join("plugins/extra/mine.txt").exists());
+        assert!(data.join("plugins/other/mine.txt").is_file(), "the other entry is carried");
+    }
+
+    #[test]
+    fn a_user_folder_too_deep_to_carry_stops_the_update_and_keeps_the_installed_copy() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        let mut deep = data.join("plugins/deep");
+        for _ in 0..(MAX_CARRY_DEPTH + 2) {
+            deep.push("d");
+        }
+        std::fs::create_dir_all(&deep).unwrap();
+        let error = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("couldn't keep") && error.contains("nested deeper"), "{error}");
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 1"));
+        assert!(deep.is_dir() && !paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    #[test]
+    fn a_settings_file_the_user_keeps_elsewhere_stays_a_link_through_an_update_and_a_removal() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        let elsewhere = root.path().join("synced");
+        write(&elsewhere.join("settings"), "mine");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        std::os::unix::fs::symlink(elsewhere.join("settings"), data.join(".settings")).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join(".settings")).unwrap(), elsewhere.join("settings"));
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join(".settings")).unwrap(), elsewhere.join("settings"));
+        assert_eq!(std::fs::read_to_string(elsewhere.join("settings")).unwrap(), "mine");
+    }
+
+    #[test]
+    fn a_read_only_folder_of_the_user_does_not_leave_the_whole_old_copy_behind() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        write(&data.join("plugins/mine/locked/data.bin"), "data");
+        std::fs::set_permissions(data.join("plugins/mine/locked"), std::fs::Permissions::from_mode(0o555)).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(data.join("plugins/mine/locked/data.bin")).unwrap(), "data");
+        let mode = std::fs::metadata(data.join("plugins/mine/locked")).unwrap().permissions().mode();
+        assert_eq!(mode & 0o700, 0o700, "the carried folder is writable by its owner, so it can be updated and removed later");
+        let names: Vec<_> = std::fs::read_dir(paths.apps()).unwrap().map(|entry| entry.unwrap().file_name()).collect();
+        assert_eq!(names, [OsStr::new("umi-ocr")], "the replaced copy must be gone, not parked in a backup folder");
+    }
+
+    #[test]
+    fn a_plugins_folder_kept_on_another_disk_stays_a_link_and_its_content_is_never_touched() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        let disk = root.path().join("other-disk-plugins");
+        write(&disk.join("my_engine/model.bin"), "model");
+        write(&disk.join("linux_x64_PaddleOCR-json_v141/run.sh"), "old engine");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        std::fs::remove_dir_all(data.join("plugins")).unwrap();
+        std::os::unix::fs::symlink(&disk, data.join("plugins")).unwrap();
+        install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join("plugins")).unwrap(), disk, "the folder is still where the user put it");
+        assert_eq!(std::fs::read_to_string(disk.join("my_engine/model.bin")).unwrap(), "model");
+        assert_eq!(std::fs::read_to_string(disk.join("linux_x64_PaddleOCR-json_v141/run.sh")).unwrap(), "old engine");
+        remove(&app(), &UMI_OCR_LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(data.join("plugins")).unwrap(), disk, "a removal leaves the link");
+        assert_eq!(std::fs::read_to_string(disk.join("my_engine/model.bin")).unwrap(), "model");
+        assert!(data.join("themes.json").exists());
+        assert!(!data.join("py_src").exists() && !paths.apps().join("umi-ocr/umi-ocr.sh").exists(), "the program is gone");
+    }
+
+    #[test]
+    fn a_fifo_among_the_users_files_stops_the_update_and_is_named() {
+        let (root, paths) = setup();
+        let data = paths.apps().join("umi-ocr/UmiOCR-data");
+        install(&app(), &archive(root.path(), "v1.tar.xz", &umi_items("engine 1")), &UMI_OCR_LAYOUT, &paths).unwrap();
+        std::fs::create_dir_all(data.join("plugins/mine")).unwrap();
+        assert!(Command::new("mkfifo").arg(data.join("plugins/mine/pipe")).status().unwrap().success());
+        let error = install(&app(), &archive(root.path(), "v2.tar.xz", &umi_items("engine 2")), &UMI_OCR_LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("plugins/mine/pipe") && error.contains("can't be kept"), "{error}");
+        assert!(std::fs::read_to_string(data.join("plugins/linux_x64_PaddleOCR-json_v141/run.sh")).unwrap().contains("engine 1"));
+    }
+
+    #[test]
+    fn user_files_are_linked_without_taking_space_and_copied_whole_where_links_are_not_possible() {
+        use std::os::unix::fs::MetadataExt;
+        let dir = tempfile::tempdir().unwrap();
+        let old = dir.path().join("old");
+        write(&old.join("models/m.bin"), "model");
+        std::fs::set_permissions(old.join("models/m.bin"), std::fs::Permissions::from_mode(0o640)).unwrap();
+        carry_tree(&old, &dir.path().join("linked"), 0).unwrap();
+        let linked = std::fs::metadata(dir.path().join("linked/models/m.bin")).unwrap();
+        assert_eq!(linked.ino(), std::fs::metadata(old.join("models/m.bin")).unwrap().ino(), "a link, not a second copy of the bytes");
+        let refuse = |_: &Path, _: &Path| Err(std::io::Error::other("no links on this filesystem"));
+        carry_tree_via(&old, &dir.path().join("copied"), 0, &refuse).unwrap();
+        let copied = std::fs::metadata(dir.path().join("copied/models/m.bin")).unwrap();
+        assert_ne!(copied.ino(), linked.ino());
+        assert_eq!(std::fs::read_to_string(dir.path().join("copied/models/m.bin")).unwrap(), "model");
+        assert_eq!(copied.permissions().mode() & 0o777, 0o640);
+    }
+
+    #[test]
+    fn a_recipe_that_names_a_path_outside_the_folder_is_refused_before_anything_is_touched() {
+        let (root, paths) = setup();
+        let good = archive(root.path(), "v1.tar.xz", &demo("1", "default"));
+        let hostile: [ArchiveLayout; 4] = [
+            ArchiveLayout { entry: "run.sh", keep: &["../data/.settings"], user_folders: &[], libraries: &[], plain_path_only: false },
+            ArchiveLayout { entry: "run.sh", keep: &["/etc/passwd"], user_folders: &[], libraries: &[], plain_path_only: false },
+            ArchiveLayout {
+                entry: "run.sh",
+                keep: &[],
+                user_folders: &[UserFolder { path: "plugins/../..", shipped: &[] }],
+                libraries: &[],
+                plain_path_only: false,
+            },
+            ArchiveLayout {
+                entry: "run.sh",
+                keep: &[],
+                user_folders: &[UserFolder { path: "plugins", shipped: &["a/b"] }],
+                libraries: &[],
+                plain_path_only: false,
+            },
+        ];
+        for layout in &hostile {
+            assert!(install(&app(), &good, layout, &paths).unwrap_err().contains("outside the app folder"));
+        }
+        install(&app(), &good, &LAYOUT, &paths).unwrap();
+        for layout in &hostile {
+            assert!(remove(&app(), layout, &paths).unwrap_err().contains("outside the app folder"));
+        }
+        assert!(paths.apps().join("umi-ocr/run.sh").is_file(), "a refused removal deletes nothing");
+    }
+
+    #[test]
+    fn a_file_swapped_for_a_link_after_the_check_is_not_copied() {
+        let dir = tempfile::tempdir().unwrap();
+        let secret = dir.path().join("secret");
+        std::fs::write(&secret, "secret").unwrap();
+        let link = dir.path().join("link");
+        std::os::unix::fs::symlink(&secret, &link).unwrap();
+        assert!(copy_file_without_links(&link, &dir.path().join("copy")).is_err());
+        assert!(!dir.path().join("copy").exists());
+        std::fs::set_permissions(&secret, std::fs::Permissions::from_mode(0o640)).unwrap();
+        copy_file_without_links(&secret, &dir.path().join("copy")).unwrap();
+        assert_eq!(std::fs::read_to_string(dir.path().join("copy")).unwrap(), "secret");
+        assert_eq!(std::fs::metadata(dir.path().join("copy")).unwrap().permissions().mode() & 0o777, 0o640);
+    }
+
+    #[test]
+    fn data_after_the_end_of_the_archive_is_read_only_up_to_the_limit() {
+        struct Counting<R>(R, u64);
+        impl<R: Read> Read for Counting<R> {
+            fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+                if self.1 > 64 * 1024 * 1024 {
+                    return Err(std::io::Error::other("read without limit"));
+                }
+                let read = self.0.read(buf)?;
+                self.1 += read as u64;
+                Ok(read)
+            }
+        }
+        // A stream that never ends is refused after one byte more than the limit.
+        let mut endless = Counting(std::io::repeat(0), 0);
+        assert!(drain_after_end(&mut endless, 1000).unwrap_err().contains("after its end"));
+        assert_eq!(endless.1, 1001);
+        assert!(drain_after_end(&mut std::io::Cursor::new(vec![0u8; 1000]), 1000).is_ok());
+    }
+
+    #[test]
+    fn an_archive_with_a_long_tail_after_its_end_is_refused_and_the_normal_padding_is_not() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let with_tail = |name: &str, tail: u64| {
+            let mut bytes = tar_bytes(&demo("2", "default"));
+            bytes.resize(bytes.len() + usize::try_from(tail).unwrap(), 0);
+            compress(root.path(), name, &bytes)
+        };
+        let error = install(&app(), &with_tail("long.tar.xz", MAX_TRAILING_BYTES + 1), &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("after its end"), "{error}");
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1"), "the installed copy is untouched");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        // GNU tar pads to 10 KiB.
+        install(&app(), &with_tail("padded.tar.xz", 10 * 1024), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+    }
+
+    fn many_files(count: usize) -> Vec<u8> {
+        let names: Vec<String> = (0..count.saturating_sub(2)).map(|n| format!("demo/f{n}")).collect();
+        let mut items = vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"#!/bin/sh\necho 2\n", 0o755)];
+        items.extend(names.iter().map(|name| Item::File(name, b"", 0o644)));
+        tar_bytes(&items)
+    }
+
+    #[test]
+    fn an_install_that_could_not_start_is_refused_before_the_download() {
+        let root = tempfile::tempdir().unwrap();
+        let libs = root.path().join("lib");
+        std::fs::create_dir(&libs).unwrap();
+        let dirs = [libs.as_path()];
+        let layout = &UMI_OCR_LAYOUT;
+        assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len());
+        // The start of an ELF header: 64-bit, little-endian, x86-64 (or 32-bit x86 with `class` 1).
+        let elf = |class: u8, data: u8, machine: u16| {
+            let mut header = vec![0x7f, b'E', b'L', b'F', class, data];
+            header.resize(18, 0);
+            header.extend(machine.to_le_bytes());
+            header
+        };
+        // Each field alone: 32-bit, big-endian, another machine (aarch64), and too short to read.
+        for (wrong, header) in
+            [("32-bit", elf(1, 1, 0x3e)), ("big-endian", elf(2, 2, 0x3e)), ("aarch64", elf(2, 1, 0xb7)), ("short", elf(2, 1, 0x3e)[..19].to_vec())]
+        {
+            for library in layout.libraries {
+                std::fs::write(libs.join(library.file), &header).unwrap();
+            }
+            assert_eq!(missing_libraries(layout, &dirs).len(), layout.libraries.len(), "a {wrong} file can't be loaded");
+        }
+        for library in layout.libraries {
+            std::fs::write(libs.join(library.file), elf(2, 1, 0x3e)).unwrap();
+        }
+        assert!(missing_libraries(layout, &dirs).is_empty());
+        std::fs::remove_file(libs.join(layout.libraries[0].file)).unwrap();
+        let missing: Vec<&str> = missing_libraries(layout, &dirs).iter().map(|library| library.file).collect();
+        assert_eq!(missing, [layout.libraries[0].file]);
+
+        // A data folder with a space is refused for an entry that can't quote its own path.
+        let spaced = tempfile::tempdir().unwrap();
+        let paths = Paths::under(&spaced.path().join("My Apps"));
+        assert!(check_system(&app(), layout, &paths).unwrap_err().contains("without spaces"));
+        let tolerant = ArchiveLayout { plain_path_only: false, libraries: &[], ..LAYOUT };
+        assert!(check_system(&app(), &tolerant, &paths).is_ok());
+        assert!(!plain_text_path(Path::new("/data/a*b/apps")));
+    }
+
+    #[test]
+    fn the_entry_limit_stops_the_archive_one_entry_past_it_and_not_before() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let error = install(&app(), &compress(root.path(), "more.tar.xz", &many_files(MAX_ENTRIES + 1)), &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("too many entries"), "{error}");
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 1") && !paths.apps().join(".umi-ocr.new").exists());
+        install(&app(), &compress(root.path(), "exact.tar.xz", &many_files(MAX_ENTRIES)), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+    }
+
+    #[test]
+    fn the_size_limit_is_read_from_the_header_before_any_data_is_unpacked() {
+        let (root, paths) = setup();
+        install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
+        let header_of = |size: u64| {
+            let mut header = tar::Header::new_gnu();
+            header.set_path("demo/big.bin").unwrap();
+            header.set_entry_type(tar::EntryType::Regular);
+            header.set_size(size);
+            header.set_mode(0o644);
+            header.set_cksum();
+            header.as_bytes().to_vec()
+        };
+        // A header alone, with no data behind it: only the limit can be the reason for this error.
+        let over = compress(root.path(), "over.tar.xz", &header_of(MAX_UNPACKED_BYTES + 1));
+        let error = install(&app(), &over, &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("larger than the reviewed limit"), "{error}");
+        // Exactly at the limit the header passes, and the missing data is what fails: unpacking starts.
+        let at = compress(root.path(), "at.tar.xz", &header_of(MAX_UNPACKED_BYTES));
+        let error = install(&app(), &at, &LAYOUT, &paths).unwrap_err();
+        assert!(error.starts_with("couldn't unpack an archive entry"), "the header passed the limit and the missing data stopped it: {error}");
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"));
+    }
+
+    fn gzip(dir: &Path, name: &str, tar_bytes: &[u8]) -> PathBuf {
+        let out = dir.join(name);
+        let mut encoder = flate2::write::GzEncoder::new(std::fs::File::create(&out).unwrap(), flate2::Compression::fast());
+        encoder.write_all(tar_bytes).unwrap();
+        encoder.finish().unwrap();
+        out
+    }
+
+    #[test]
+    fn a_tar_gz_installs_like_a_tar_xz_and_the_format_comes_from_the_first_bytes_not_the_name() {
+        let (root, paths) = setup();
+        let bytes = tar_bytes(&demo("1", "default"));
+        let entry = install(&app(), &gzip(root.path(), "demo-1.tar.gz", &bytes), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0, "the entry must be executable");
+        assert_eq!(std::fs::read(paths.apps().join("umi-ocr/lib/libx.so")).unwrap(), b"lib");
+        assert!(!paths.apps().join(".umi-ocr.new").exists(), "staging is cleaned up");
+        // A gzip file called .tar.xz and an xz file called .tar.gz are read by what they are.
+        install(&app(), &gzip(root.path(), "really-gzip.tar.xz", &tar_bytes(&demo("2", "default"))), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 2"));
+        install(&app(), &compress(root.path(), "really-xz.tar.gz", &tar_bytes(&demo("3", "default"))), &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 3"));
+    }
+
+    #[test]
+    fn a_damaged_or_extended_gzip_is_refused_and_the_installed_copy_stays() {
+        let (root, paths) = setup();
+        install(&app(), &gzip(root.path(), "v1.tar.gz", &tar_bytes(&demo("1", "default"))), &LAYOUT, &paths).unwrap();
+        let good = std::fs::read(gzip(root.path(), "v2.tar.gz", &tar_bytes(&demo("2", "default")))).unwrap();
+        let mut cases: Vec<(&str, Vec<u8>)> = Vec::new();
+        cases.push(("truncated", good[..good.len() - 12].to_vec()));
+        let mut flipped = good.clone();
+        let middle = flipped.len() / 2;
+        flipped[middle] ^= 0xff;
+        cases.push(("corrupt", flipped));
+        let mut trailing = good.clone();
+        trailing.extend_from_slice(b"extra bytes after the end");
+        cases.push(("trailing bytes", trailing));
+        let mut second = good.clone();
+        second.extend_from_slice(&good);
+        cases.push(("a second gzip member", second));
+        for (what, bytes) in cases {
+            let file = root.path().join("bad.tar.gz");
+            std::fs::write(&file, bytes).unwrap();
+            assert!(install(&app(), &file, &LAYOUT, &paths).is_err(), "{what} must be refused");
+            assert!(
+                std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"),
+                "{what} left the installed copy changed"
+            );
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what} left the staging folder");
+        }
+    }
+
+    #[test]
+    fn a_link_may_climb_inside_the_folder_and_never_out_of_it() {
+        let (root, paths) = setup();
+        let inside = |link: &'static str, target: &'static str| {
+            vec![
+                Item::Dir("demo/", 0o755),
+                Item::File("demo/run.sh", b"x", 0o755),
+                Item::Dir("demo/a/", 0o755),
+                Item::Dir("demo/b/", 0o755),
+                Item::Symlink(link, target),
+            ]
+        };
+        // Python-style trees link across their own folders with `..`.
+        install(&app(), &gzip(root.path(), "ok.tar.gz", &tar_bytes(&inside("demo/a/link", "../b/file"))), &LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_link(paths.apps().join("umi-ocr/a/link")).unwrap(), Path::new("../b/file"));
+        install(&app(), &gzip(root.path(), "ok2.tar.gz", &tar_bytes(&inside("demo/a/link", "./sibling"))), &LAYOUT, &paths).unwrap();
+        for (name, link, target) in [
+            ("one level too many", "demo/a/link", "../../outside"),
+            ("to a sibling of the folder", "demo/link", "../other/file"),
+            ("absolute", "demo/a/link", "/etc/passwd"),
+            ("climbs and comes back", "demo/a/link", "../../demo/b/file"),
+        ] {
+            let error = install(&app(), &gzip(root.path(), "bad.tar.gz", &tar_bytes(&inside(link, target))), &LAYOUT, &paths).unwrap_err();
+            assert!(error.contains("leaves its folder"), "{name}: {error}");
+        }
+        // The same names in an archive that has no folder around its files: the whole archive is the folder.
+        let flat = Options { flat: true, ..Options::DEFAULT };
+        let items = |target: &'static str| vec![Item::File("run.sh", b"x", 0o755), Item::Dir("a/", 0o755), Item::Symlink("a/link", target)];
+        install_with(&app(), &gzip(root.path(), "flat.tar.gz", &tar_bytes(&items("../run.sh"))), &LAYOUT, &paths, flat).unwrap();
+        let error = install_with(&app(), &gzip(root.path(), "flat-bad.tar.gz", &tar_bytes(&items("../../out"))), &LAYOUT, &paths, flat).unwrap_err();
+        assert!(error.contains("leaves its folder"), "{error}");
+    }
+
+    #[test]
+    fn an_archive_with_no_folder_around_its_files_installs_only_when_the_recipe_says_so() {
+        let (root, paths) = setup();
+        let items =
+            vec![Item::File("run.sh", b"#!/bin/sh\necho flat\n", 0o644), Item::Dir("data/", 0o755), Item::File("data/.settings", b"s", 0o600)];
+        let file = gzip(root.path(), "flat.tar.gz", &tar_bytes(&items));
+        let error = install(&app(), &file, &LAYOUT, &paths).unwrap_err();
+        assert!(error.contains("single app folder") || error.contains("doesn't contain the app"), "{error}");
+        let entry = install_with(&app(), &file, &LAYOUT, &paths, Options { flat: true, ..Options::DEFAULT }).unwrap();
+        assert_eq!(entry, paths.apps().join("umi-ocr/run.sh"));
+        assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0);
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+    }
+
+    fn always_busy(_: &Path) -> bool {
+        true
+    }
+
+    #[test]
+    fn an_update_is_refused_when_the_app_is_running_by_the_time_it_would_replace_the_folder() {
+        let (root, paths) = setup();
+        install(&app(), &gzip(root.path(), "one.tar.gz", &tar_bytes(&demo("1", "default"))), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let before = std::fs::read(&entry).unwrap();
+        let two = gzip(root.path(), "two.tar.gz", &tar_bytes(&demo("2", "default")));
+        let error = install_with(&app(), &two, &LAYOUT, &paths, Options { busy: Some(always_busy), ..Options::DEFAULT }).unwrap_err();
+        assert!(error.contains("is running"), "{error}");
+        assert_eq!(std::fs::read(&entry).unwrap(), before, "the installed copy is as it was");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        // Nobody running it: the same update goes through.
+        install(&app(), &two, &LAYOUT, &paths).unwrap();
+        assert_ne!(std::fs::read(&entry).unwrap(), before);
+    }
+
+    #[test]
+    fn the_limits_of_a_recipe_bound_the_unpacking() {
+        let (root, paths) = setup();
+        let file = gzip(root.path(), "demo.tar.gz", &tar_bytes(&demo("1", "default")));
+        // 6 entries and 3 + 4 + 1 + 20 bytes of content in `demo`.
+        let tight_entries = Options { entries: 5, ..Options::DEFAULT };
+        assert!(install_with(&app(), &file, &LAYOUT, &paths, tight_entries).unwrap_err().contains("too many entries"));
+        let tight_bytes = Options { bytes: 3, ..Options::DEFAULT };
+        assert!(install_with(&app(), &file, &LAYOUT, &paths, tight_bytes).unwrap_err().contains("larger than the reviewed limit"));
+        install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 6, bytes: 100, ..Options::DEFAULT }).unwrap();
+    }
+}

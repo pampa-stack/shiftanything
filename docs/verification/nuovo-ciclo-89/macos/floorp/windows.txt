@@ -1,0 +1,7 @@
+14370 9724 layer=0 onscreen=false alpha=1 500x500 name=
+14370 9723 layer=0 onscreen=false alpha=1 1470x33 name=
+14370 9722 layer=0 onscreen=false alpha=1 1470x33 name=
+14370 9721 layer=0 onscreen=false alpha=1 1470x33 name=
+14370 9720 layer=0 onscreen=false alpha=1 1470x33 name=
+14370 9717 layer=0 onscreen=1 alpha=1 1280x757 name=Welcome to Floorp
+14370 9716 layer=0 onscreen=false alpha=1 0x0 name=

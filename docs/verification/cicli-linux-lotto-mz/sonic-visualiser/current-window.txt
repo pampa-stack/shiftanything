@@ -1,0 +1,6 @@
+title=Welcome to Sonic Visualiser
+WM_CLASS(STRING) = "sonic-visualiser", "Sonic Visualiser"
+WM_NAME(STRING) = "Welcome to Sonic Visualiser"
+_NET_WM_PID(CARDINAL) = 9718
+  Width: 562
+  Height: 417

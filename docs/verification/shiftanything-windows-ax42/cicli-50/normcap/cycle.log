@@ -1,0 +1,36 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.6.0
+BEFORE none
+RELEASE_JSON C:/sq/w50/releases\normcap-v0.6.0.json
+OFFICIAL https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-x86_64-Windows.msi bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
+AFTER version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+VERIFIED NormCap-0.6.0-x86_64-Windows.msi v0.6.0 bytes=118881634 sha256=3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e
+PASS install 8.3s: NormCap installed: 0.6.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa50\normcap.txt
+### launch only
+BEFORE version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+### kill only
+
+Name      Id MainWindowTitle         FileVersion
+----      -- ---------------         -----------
+NormCap 1504 Introduction to NormCap 0.6.0      
+
+
+
+KILLED 1
+NO_UPDATE only one release with a Windows x64 MSI (v0.6.0)
+### uninstall
+BEFORE version=0.6.0 source=Msi location=C:\Program Files\NormCap\NormCap.exe package={30FCDD4D-8A38-4F91-85D7-EE59833E0A55}
+AFTER none
+PASS uninstall 7.7s: NormCap was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa50\normcap.txt
+EXE_PRESENT=False
+UNINSTALL_ENTRIES_AT_PATH=0

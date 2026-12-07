@@ -1,0 +1,16 @@
+CURL_EXIT=0
+FILE HuLa_3.0.9_x64_zh-CN.msi bytes=35225600 sha256=4d6d962a88b3de30991fdf21f235a479155d8df2a763f64bf446d136817c2ff5
+PROP UpgradeCode={B3F67017-3BE2-5E94-ADD9-86A186F83104}
+PROP ALLUSERS=1
+PROP Manufacturer=hula
+PROP ProductCode={D4979FA4-08CC-49D9-B7C0-D2EED45556A1}
+PROP ProductName=HuLa
+PROP ProductVersion=3.0.9
+MSIEXEC_INSTALL_EXIT=0
+REG {D4979FA4-08CC-49D9-B7C0-D2EED45556A1} | DisplayName=HuLa | Publisher=hula | DisplayVersion=3.0.9 | InstallLocation=C:\Program Files\HuLa\ | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\HuLa
+EXE hula.exe FileVersion=3.0.9 Signed=NotSigned
+LNK HuLa.lnk -> C:\Program Files\HuLa\hula.exe
+LNK HuLa.lnk -> C:\Program Files\HuLa\hula.exe
+MSIEXEC_REMOVE {D4979FA4-08CC-49D9-B7C0-D2EED45556A1} EXIT=0
+LEFT 0 uninstall records

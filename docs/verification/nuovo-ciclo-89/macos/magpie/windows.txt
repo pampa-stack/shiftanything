@@ -1,0 +1,6 @@
+70637 9840 layer=0 onscreen=false alpha=1 500x500 name=
+70637 9838 layer=0 onscreen=false alpha=1 1470x33 name=
+70637 9837 layer=0 onscreen=false alpha=1 1470x33 name=
+70637 9836 layer=0 onscreen=false alpha=1 1470x33 name=
+70637 9835 layer=0 onscreen=false alpha=1 1470x33 name=
+70637 9834 layer=0 onscreen=1 alpha=1 659x599 name=magpie

@@ -1,0 +1,367 @@
+{
+ "checked": {
+  "commit": "4f39acfc6f88260d105920a64deff8431d5e1544",
+  "content_sha256": "0cd37d8e762e2a51b7a5c7bc5243b6887e1c31558acd358d3b8cfb1457947cef"
+ },
+ "commit": "4f39acfc6f88260d105920a64deff8431d5e1544",
+ "design_none": {
+  "en": "The documentation does not describe a design system: it says nothing about interface colors, components or themes, only about installation and use.",
+  "it": "La documentazione non descrive un design system: non parla di colori, componenti o temi dell'interfaccia, ma solo di installazione e uso."
+ },
+ "faq": [
+  {
+   "answer": {
+    "en": "It makes low-resolution images larger and more detailed without losing much quality. It does not fix completely blurred photos.",
+    "it": "Serve a rendere più grandi e più dettagliate immagini a bassa risoluzione, senza perdere troppa qualità. Non risolve le foto completamente sfocate."
+   },
+   "cites": [
+    {
+     "quote": "Enlarge images without losing quality.",
+     "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+    },
+    {
+     "quote": "it cannot de-blur or do focus adjustment on your image",
+     "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+    }
+   ],
+   "question": {
+    "en": "What is Upscayl for?",
+    "it": "A cosa serve Upscayl?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The program documentation does not say in detail where files are stored. The program is open source; the cloud service, however, is a separate feature that lets you reach your files from anywhere.",
+    "it": "La documentazione del programma non dice nel dettaglio dove vengono salvati i file. Il programma è open source; il servizio cloud è invece una funzione separata per accedere ai file da ovunque."
+   },
+   "cites": [
+    {
+     "quote": "Free and Open Source AI Image Upscaler",
+     "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+    },
+    {
+     "quote": "Upscayl Cloud is out!",
+     "sha256": "eada4ed21ed08c9dc2f34da1321b0ef095ddf32ffaea2385a62aada68251c64e",
+     "url": "https://upscayl.org"
+    },
+    {
+     "quote": "Access your files from anywhere, anytime.",
+     "sha256": "eada4ed21ed08c9dc2f34da1321b0ef095ddf32ffaea2385a62aada68251c64e",
+     "url": "https://upscayl.org"
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A computer with a compatible graphics card and a recent system: Windows 10 or later, macOS 12 or later, or Ubuntu 20.04 or later. Many built-in graphics chips do not work, but you can try.",
+    "it": "Un computer con una scheda grafica compatibile e un sistema recente: Windows 10 o successivo, macOS 12 o successivo, oppure Ubuntu 20.04 o successivo. Molte schede integrate non funzionano, ma si può provare."
+   },
+   "cites": [
+    {
+     "quote": "(Windows 10 and later)",
+     "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+    },
+    {
+     "quote": "(MacOS 12 and later)",
+     "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+    },
+    {
+     "quote": "Ubuntu 20.04+",
+     "sha256": "65304148057f752c385f30d441a1d646dea5e5f763ad2d97c0079a1cb6233d61",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Compatibility-List.md"
+    },
+    {
+     "quote": "Many iGPUs (integrated graphics) do not work but, no harm in trying",
+     "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+     "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "upscayl",
+ "mode": "docs",
+ "model": "claude-haiku-5-5",
+ "release": "v2.15.0",
+ "repo": "https://github.com/upscayl/upscayl",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "According to the Real-ESRGAN documentation, you can use this option even for multi-GPUs.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      },
+      {
+       "quote": "The GPU ID is used to manually specify a Vulkan enabled GPU to be used for upscaling images.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      }
+     ],
+     "text": {
+      "en": "The `GPU ID` field accepts one video card index or several indexes separated by commas.",
+      "it": "Il campo `GPU ID` accetta un indice di scheda video oppure più indici separati da virgola."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "To copy a log, you can press the COPY button and paste it in the GitHub issue template for bug reports.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      },
+      {
+       "quote": "The logs appear in the Settings tab.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      }
+     ],
+     "text": {
+      "en": "The `COPY` button in the `Settings` tab copies the logs, to be pasted into bug reports on GitHub.",
+      "it": "Il pulsante `COPY` nella scheda `Settings` copia i log, da incollare nelle segnalazioni di bug su GitHub."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Open the .param file and change the first",
+       "sha256": "8cc7aaf91f6250cdc1c9be809c3ecb66980258b4b7e80ff751dd58a734f0aa3a",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Model-Conversion-Guide.md"
+      },
+      {
+       "quote": "Load the .chn file you downloaded in the Prerequisites section",
+       "sha256": "8cc7aaf91f6250cdc1c9be809c3ecb66980258b4b7e80ff751dd58a734f0aa3a",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Model-Conversion-Guide.md"
+      }
+     ],
+     "text": {
+      "en": "To convert a model, `chaiNNer` produces a `.bin` and a `.param` file; in the `.param` file some `input` values must be replaced with `data`.",
+      "it": "Per convertire un modello, in `chaiNNer` si ottengono un file `.bin` e un file `.param`; nel `.param` alcuni valori `input` vanno sostituiti con `data`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Not all models support x1, x2 and x3; all the default models only support x4.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      }
+     ],
+     "text": {
+      "en": "Not all models support scales other than x4; for x2 and x3 you need models such as `realesr-animevideov3-x2` and `realesr-animevideov3-x3`, taken from the custom models repository.",
+      "it": "Non tutti i modelli supportano scale diverse da x4: per x2 e x3 servono modelli come `realesr-animevideov3-x2` e `realesr-animevideov3-x3`, presi dal repository dei modelli personalizzati."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Go to the Settings tab and scroll down until you see the",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      },
+      {
+       "quote": "The logs appear in the Settings tab.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      },
+      {
+       "quote": "Go to the Upscayl tab and select the Upscayling type",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      }
+     ],
+     "text": {
+      "en": "The app has several tabs: one to process images and one for settings, where the logs can also be found.",
+      "it": "L'app ha più schede: una per elaborare le immagini e una per le impostazioni, dove si trovano anche i log."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Upscayl will finish upscayling all the images first before post-processing them.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "If the chosen model does not support some operations, the app first processes every image and only afterwards applies the finishing steps.",
+      "it": "Se il modello scelto non supporta alcune operazioni, l'app elabora prima tutte le immagini e solo dopo le rifinisce."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "This guide explains how you can convert PyTorch models to NCNN models for Upscayl.",
+       "sha256": "8cc7aaf91f6250cdc1c9be809c3ecb66980258b4b7e80ff751dd58a734f0aa3a",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Model-Conversion-Guide.md"
+      }
+     ],
+     "text": {
+      "en": "An official guide explains how to convert AI models into the format used by Upscayl, using an external program.",
+      "it": "Una guida ufficiale spiega come convertire modelli di intelligenza artificiale nel formato usato da Upscayl, con un programma esterno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Since v2.8, Upscayl emulates the scale option by Downscayling the x4 image for unsupported models.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      }
+     ],
+     "text": {
+      "en": "For scales a model does not support natively, since version 2.8 the app enlarges four times and then scales the result down.",
+      "it": "Per le scale che il modello non supporta, dalla versione 2.8 l'app ingrandisce quattro volte e poi riduce il risultato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [],
+   "base": []
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "quote": "The CLI tool is called",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "The processing engine is a separate project called `upscayl-ncnn`, described as a command-line tool.",
+      "it": "Il motore di calcolo è un progetto separato chiamato `upscayl-ncnn`, descritto come strumento a riga di comando."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "is fully open-source under the AGPLv3 license.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "The `upscayl-ncnn` backend is distributed under the AGPLv3 license.",
+      "it": "Il backend `upscayl-ncnn` è distribuito con licenza AGPLv3."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "It uses Real-ESRGAN and Vulkan architecture to achieve this.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "The reconstruction model is `Real-ESRGAN`, run through the Vulkan architecture.",
+      "it": "Il modello di ricostruzione è `Real-ESRGAN`, eseguito tramite l'architettura Vulkan."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Since Upscayl v2.5, you can load your own NCNN models into Upscayl.",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      },
+      {
+       "quote": "Put your NCNN models (in .bin + .param format) into the",
+       "sha256": "80c1276d5898daa761e2bbe8155e5b76ec7b8dd340f885e03b8334f714062ee9",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/docs/Guide.md"
+      }
+     ],
+     "text": {
+      "en": "Since version 2.5 you can load NCNN models in `.bin` and `.param` format from the `models` folder.",
+      "it": "Dalla versione 2.5 si possono caricare modelli NCNN in formato `.bin` e `.param` dalla cartella `models`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "quote": "Upscayl lets you enlarge and enhance low-resolution images using advanced AI algorithms.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "Upscayl enlarges small images using artificial intelligence, trying to make them sharper and richer in detail.",
+      "it": "Upscayl ingrandisce immagini piccole usando l'intelligenza artificiale, cercando di renderle più nitide e ricche di dettagli."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Upscayl uses AI models to enhance your images by guessing what the details could be.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      },
+      {
+       "quote": "it cannot de-blur or do focus adjustment on your image",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "The app guesses the missing details, so it is not meant for very blurry photos: it cannot bring an image back into focus.",
+      "it": "L'app indovina i dettagli che mancano, quindi non è pensata per foto troppo sfocate: non mette a fuoco un'immagine."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Many iGPUs (integrated graphics) do not work but, no harm in trying",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "You need a computer with a compatible graphics card: many built-in graphics chips do not work, but it is worth trying.",
+      "it": "Serve un computer con una scheda grafica compatibile: molte schede integrate non funzionano, ma si può comunque provare."
+     }
+    },
+    {
+     "cites": [
+      {
+       "quote": "Double click exe file to launch.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      },
+      {
+       "quote": "Double click dmg, drag Upscayl icon into Applications folder.",
+       "sha256": "ea40afdf89e42e2362ce83ae2292e92ecc9aaea5f2b47b9dd737a6a848f32e24",
+       "url": "https://raw.githubusercontent.com/upscayl/upscayl/4f39acfc6f88260d105920a64deff8431d5e1544/README.md"
+      }
+     ],
+     "text": {
+      "en": "On Windows and macOS you download the file, open it with a double click and follow the installation steps.",
+      "it": "Su Windows e macOS basta scaricare il file, aprirlo con un doppio clic e seguire i passaggi di installazione."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.15.0"
+}

@@ -1,0 +1,14 @@
+repo	tag	name	size	github_digest
+Floorp-Projects/Floorp	v12.21.3	floorp-macOS-universal.dmg	263902666	sha256:455a419cb4d560335fa07ade6ddc6af7a34fa17bd887a73d8916aa54436a565a
+iina/iina	v1.5.2	IINA.v1.5.2.dmg	112444318	sha256:59f72c0ce3d70f929ced4e4343124705db55fb2aa1acf46d7c8dd1e5b7134b17
+mudler/LocalAI	v5.1.0	LocalAI.dmg	120789395	sha256:5d80bf4a9920702de714bf127c32059b4191d67e1f5060d2e044bdaf0214f6d0
+yetone/magpie	v0.1.5076	magpie-darwin-arm64.dmg	47767880	sha256:54bc967bba5b701a701564de046e4fc8def9ab50ee479f8b999f8698af8cacd7
+openclaw/openclaw	v2026.11.11	OpenClaw-2026.11.11-arm64.dmg	249192004	sha256:7760af3411440d4003a57a155a8596e8fdc2e4e9d0a1aa836b031972ee5c5574
+storytold/gridcraft	v0.20.0	gridcraft-0.20.0-windows-x64.msi	50204672	sha256:1c257edf62fad88e4bf0a737e22a635230b9181cb4452725c0aeb69c4e7e388d
+storytold/gridcraft	v0.20.0	gridcraft-0.20.0-macos-universal.dmg	104461070	sha256:219bb77ca8dcd1a32d05db241c3ffef5dcfa263740c53dbdd44a235e4c59a098
+storytold/gridcraft	v0.20.0	gridcraft-0.20.0-linux-x86_64.AppImage	60115448	sha256:1dbbf8f11a7a3af6dff2b7d094107a26e2ff2a5014d5fb9a9553707c0f1d2235
+storytold/gridcraft	v0.20.0	SHA256SUMS.txt	5076	sha256:017833650115185c1327b174651a4d1e706a2b73287b3259fe9c366d993423c0
+storytold/gridcraft	v0.19.1	gridcraft-0.19.1-macos-universal.dmg	86664178	sha256:d50165e78b8e35abbe68aa7c6f36c290023dec650d8aa797ac2347a930f6c197
+storytold/gridcraft	v0.19.1	gridcraft-0.19.1-linux-x86_64.AppImage	50297336	sha256:5b1ce10ad6c7a2d389249dfd259010014a85fce1aa42c627fc4cda571671e221
+storytold/gridcraft	v0.19.1	SHA256SUMS.txt	5076	sha256:c932e2d2df29a2b182e90b373ef25dd70436ffe22d0b39ebb432fc3fbb565ff6
+storytold/gridcraft	v0.19.1	gridcraft-0.19.1-windows-x64.msi	41926656	sha256:a6d8532feefeb012167b5adeda39db6ade454a732e2c5b2daf4fe30ce074609c

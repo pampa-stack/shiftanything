@@ -1,0 +1,575 @@
+{
+ "checked": {
+  "commit": "1106e793707f1e0fb86e73bdf60f5669cdbbc039",
+  "content_sha256": "8b297af9c9f438d57db51126fafa413179064af703a45601e7fb2730576c0a51"
+ },
+ "commit": "1106e793707f1e0fb86e73bdf60f5669cdbbc039",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is used to record your computer screen and edit the video right afterwards.",
+    "it": "Serve a registrare il video dello schermo del computer e a modificarlo subito dopo."
+   },
+   "cites": [
+    {
+     "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+     "lines": "141",
+     "path": "main/aperture.ts",
+     "quote": "const filePath = await aperture.startRecording(apertureOptions);"
+    },
+    {
+     "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+     "lines": "219",
+     "path": "main/aperture.ts",
+     "quote": "await recording.openEditorWindow();"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "The videos stay as files on your computer, in the folder set in the settings; by default it is Kaptures inside Movies.",
+    "it": "I video restano come file sul tuo computer, nella cartella che le impostazioni indicano; di default è Kaptures dentro Movies."
+   },
+   "cites": [
+    {
+     "blob": "c6577520b1676eb82c2ea680c9bb2b8eb45b9ef4",
+     "lines": "45",
+     "path": "main/common/settings.ts",
+     "quote": "kapturesDir: {"
+    },
+    {
+     "blob": "fec31e929181794b4ce77a3cc3bbfa2720485b3f",
+     "lines": "125",
+     "path": "main/recording-history.ts",
+     "quote": "fs.unlinkSync(recording.filePath);"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac: the site offers downloads for Apple silicon chips and for Intel.",
+    "it": "Serve un computer Mac: il sito offre il download per chip Apple silicon e per Intel."
+   },
+   "cites": [
+    {
+     "blob": "638c039b64267c6acde10322addedbbe5fd19440",
+     "lines": "12",
+     "path": "README.md",
+     "quote": "Download the latest release:"
+    },
+    {
+     "blob": "638c039b64267c6acde10322addedbbe5fd19440",
+     "lines": "14",
+     "path": "README.md",
+     "quote": "- [Apple silicon]"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "kap",
+ "model": "claude-haiku-5-5",
+ "release": "v3.6.0",
+ "repo": "https://github.com/wulkano/Kap",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "f32f5298a1b06dff2ff069105be5d9efeac633fe",
+       "lines": "27",
+       "path": "main/export.ts",
+       "quote": "export default class Export extends"
+      },
+      {
+       "blob": "f32f5298a1b06dff2ff069105be5d9efeac633fe",
+       "lines": "254",
+       "path": "main/export.ts",
+       "quote": "ipc.answerRenderer('create-export', async ({"
+      }
+     ],
+     "text": {
+      "en": "The class `Export` manages each export; the request to create it arrives from the screen through `answerRenderer`.",
+      "it": "La classe `Export` gestisce ogni esportazione; la richiesta di crearla arriva dalla schermata tramite `answerRenderer`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "40a32f40dd3bd7ad0904736332a82fc04124d697",
+       "lines": "12",
+       "path": "main/converters/h264.ts",
+       "quote": "const convertToGif = PCancelable.fn("
+      },
+      {
+       "blob": "40a32f40dd3bd7ad0904736332a82fc04124d697",
+       "lines": "283",
+       "path": "main/converters/h264.ts",
+       "quote": "[Format.gif, convertToGif],"
+      }
+     ],
+     "text": {
+      "en": "`convertToGif` is one of the functions that `h264.ts` maps to a format, and it uses ffmpeg to transform the video.",
+      "it": "`convertToGif` è una delle funzioni che `h264.ts` associa a un formato, e usa ffmpeg per trasformare il video."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c6577520b1676eb82c2ea680c9bb2b8eb45b9ef4",
+       "lines": "43",
+       "path": "main/common/settings.ts",
+       "quote": "export const settings = new Store"
+      },
+      {
+       "blob": "c6577520b1676eb82c2ea680c9bb2b8eb45b9ef4",
+       "lines": "73",
+       "path": "main/common/settings.ts",
+       "quote": "recordAudio: {"
+      }
+     ],
+     "text": {
+      "en": "`settings` is built with `Store` from electron-store, with a schema that defines types and defaults such as `recordAudio`.",
+      "it": "`settings` è costruito con `Store` di electron-store, con uno schema che definisce tipi e valori predefiniti come `recordAudio`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1a7eded009b422952751f7a3fdb86302d8abaa0",
+       "lines": "72",
+       "path": "main/plugins/plugin.ts",
+       "quote": "export class InstalledPlugin extends BasePlugin"
+      },
+      {
+       "blob": "a1a7eded009b422952751f7a3fdb86302d8abaa0",
+       "lines": "99",
+       "path": "main/plugins/plugin.ts",
+       "quote": "this.content = require(this.pluginPath);"
+      }
+     ],
+     "text": {
+      "en": "`InstalledPlugin` loads the plugin code with `require` and creates its PluginConfig.",
+      "it": "`InstalledPlugin` carica il codice del plugin con `require` e crea la sua PluginConfig."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "1",
+       "path": "main/aperture.ts",
+       "quote": "import {windowManager} from './windows/manager';"
+      },
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "3",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "import {remote} from 'electron';"
+      }
+     ],
+     "text": {
+      "en": "The code is split into two main folders: main handles recording and files, renderer draws the screens.",
+      "it": "Il codice è diviso in due cartelle principali: main gestisce registrazione e file, renderer disegna le schermate."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c6577520b1676eb82c2ea680c9bb2b8eb45b9ef4",
+       "lines": "43",
+       "path": "main/common/settings.ts",
+       "quote": "export const settings = new Store"
+      }
+     ],
+     "text": {
+      "en": "The app settings are stored in one place, with a list of default values.",
+      "it": "Le impostazioni dell'app sono salvate in un unico posto, con un elenco di valori predefiniti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fec31e929181794b4ce77a3cc3bbfa2720485b3f",
+       "lines": "122",
+       "path": "main/recording-history.ts",
+       "quote": "export const cleanPastRecordings = ()"
+      },
+      {
+       "blob": "fec31e929181794b4ce77a3cc3bbfa2720485b3f",
+       "lines": "125",
+       "path": "main/recording-history.ts",
+       "quote": "fs.unlinkSync(recording.filePath);"
+      }
+     ],
+     "text": {
+      "en": "When Kap clears past recordings, it also deletes the video files from the computer.",
+      "it": "Quando Kap pulisce le registrazioni passate, cancella anche i file video dal computer."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "a1a7eded009b422952751f7a3fdb86302d8abaa0",
+       "lines": "72",
+       "path": "main/plugins/plugin.ts",
+       "quote": "export class InstalledPlugin extends BasePlugin"
+      },
+      {
+       "blob": "a1a7eded009b422952751f7a3fdb86302d8abaa0",
+       "lines": "99",
+       "path": "main/plugins/plugin.ts",
+       "quote": "this.content = require(this.pluginPath);"
+      }
+     ],
+     "text": {
+      "en": "Plugins are external modules: Kap loads them and reads their configuration.",
+      "it": "I plugin sono moduli esterni: Kap li carica e legge la loro configurazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "61",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "--window-background-color: var(--white);"
+      },
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "92",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "--window-background-color: rgba(0, 0, 0, 0.3);"
+      }
+     ],
+     "text": {
+      "en": "GlobalStyles defines the CSS tokens in :root and overrides some of them in the .dark class.",
+      "it": "GlobalStyles definisce i token CSS in :root e ne ribalta alcuni nella classe .dark."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "212fadb755623d6c06cea40439326d7fd436ad1a",
+       "lines": "3",
+       "path": "renderer/hooks/dark-mode.tsx",
+       "quote": "const useDarkMode = () ="
+      },
+      {
+       "blob": "212fadb755623d6c06cea40439326d7fd436ad1a",
+       "lines": "4",
+       "path": "renderer/hooks/dark-mode.tsx",
+       "quote": "const {darkMode} = require('electron-util');"
+      }
+     ],
+     "text": {
+      "en": "`useDarkMode` reads `darkMode` from electron-util and updates through onChange.",
+      "it": "`useDarkMode` legge `darkMode` da electron-util e si aggiorna con onChange."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db1998e59848f32f759136e6f330b1ca4f066bfb",
+       "lines": "33",
+       "path": "renderer/components/preferences/item/color-picker.js",
+       "quote": "border: 1px solid var(--input-border-color);"
+      },
+      {
+       "blob": "db1998e59848f32f759136e6f330b1ca4f066bfb",
+       "lines": "55",
+       "path": "renderer/components/preferences/item/color-picker.js",
+       "quote": "border-color: var(--kap);"
+      }
+     ],
+     "text": {
+      "en": "ColorPicker uses `--input-border-color` and `--kap` for borders, including the focus state.",
+      "it": "ColorPicker usa `--input-border-color` e `--kap` per i bordi, anche nello stato di focus."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "6",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "const [accentColor, setAccentColor] = useState(remote.systemPreferences.getAccentColor());"
+      },
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "51",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "--accent: #${accentColor};"
+      }
+     ],
+     "text": {
+      "en": "GlobalStyles reads the accent with `getAccentColor` and puts it into the `--accent` variable.",
+      "it": "GlobalStyles legge l'accento con `getAccentColor` e lo mette nella variabile `--accent`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "212fadb755623d6c06cea40439326d7fd436ad1a",
+       "lines": "8",
+       "path": "renderer/hooks/dark-mode.tsx",
+       "quote": "return darkMode.onChange(() ="
+      },
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "92",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "--window-background-color: rgba(0, 0, 0, 0.3);"
+      }
+     ],
+     "text": {
+      "en": "Kap has a light and a dark theme: when the system dark mode changes, the look of the app changes too.",
+      "it": "Kap ha un tema chiaro e uno scuro: quando cambia la modalità scura del sistema, cambia anche l'aspetto dell'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "66",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "--title-color: var(--black);"
+      },
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "72",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "--input-border-color: var(--cloud);"
+      }
+     ],
+     "text": {
+      "en": "Text, border and field colors are defined once as variables and reused across the app.",
+      "it": "I colori di testo, bordi e campi sono definiti una volta sola, come variabili, e riusati in tutta l'app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "326c016520f2bb4f338a374628f732eecdecab57",
+       "lines": "6",
+       "path": "renderer/utils/global-styles.tsx",
+       "quote": "const [accentColor, setAccentColor] = useState(remote.systemPreferences.getAccentColor());"
+      }
+     ],
+     "text": {
+      "en": "The accent color is taken from the operating system preferences.",
+      "it": "Il colore di accento viene preso dalle preferenze del sistema operativo."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "db1998e59848f32f759136e6f330b1ca4f066bfb",
+       "lines": "5",
+       "path": "renderer/components/preferences/item/color-picker.js",
+       "quote": "const ColorPicker = ({hasErrors, value, onChange})"
+      },
+      {
+       "blob": "db1998e59848f32f759136e6f330b1ca4f066bfb",
+       "lines": "62",
+       "path": "renderer/components/preferences/item/color-picker.js",
+       "quote": "background-color: ${value};"
+      }
+     ],
+     "text": {
+      "en": "For colors there is a picker with a text field and a colored preview next to it.",
+      "it": "Per i colori c'è un selettore con un campo di testo e un'anteprima colorata accanto."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "141",
+       "path": "main/aperture.ts",
+       "quote": "const filePath = await aperture.startRecording(apertureOptions);"
+      },
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "145",
+       "path": "main/aperture.ts",
+       "quote": "setCurrentRecording({"
+      }
+     ],
+     "text": {
+      "en": "`startRecording` calls the recording library with the computed options, then saves the active recording with `setCurrentRecording`.",
+      "it": "`startRecording` chiama la libreria di registrazione con le opzioni calcolate, poi salva la registrazione attiva con `setCurrentRecording`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "254",
+       "path": "main/aperture.ts",
+       "quote": "// Ensure we only pause if there's a recording in progress and if it's currently not paused"
+      },
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "261",
+       "path": "main/aperture.ts",
+       "quote": "await aperture.pause();"
+      }
+     ],
+     "text": {
+      "en": "pauseRecording checks with isPaused that the recording is not already paused, then calls `pause`.",
+      "it": "pauseRecording controlla con isPaused che la registrazione non sia già in pausa, poi chiama `pause`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "56",
+       "path": "main/aperture.ts",
+       "quote": "Something went wrong while using the plugin"
+      },
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "183",
+       "path": "main/aperture.ts",
+       "quote": "await callPlugins('didStartRecording');"
+      }
+     ],
+     "text": {
+      "en": "If a plugin fails during recording, `callPlugins` shows the message with `showError` and the recording goes on.",
+      "it": "Se un plugin dà errore durante la registrazione, `callPlugins` mostra il messaggio con `showError` e la registrazione prosegue."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "fec31e929181794b4ce77a3cc3bbfa2720485b3f",
+       "lines": "146",
+       "path": "main/recording-history.ts",
+       "quote": "export const handleIncompleteRecording = async (recording: ActiveRecording)"
+      },
+      {
+       "blob": "fec31e929181794b4ce77a3cc3bbfa2720485b3f",
+       "lines": "159",
+       "path": "main/recording-history.ts",
+       "quote": "return handleCorruptRecording(recording, (error as any).stderr);"
+      },
+      {
+       "blob": "fec31e929181794b4ce77a3cc3bbfa2720485b3f",
+       "lines": "250",
+       "path": "main/recording-history.ts",
+       "quote": "options.message = 'We can attempt to repair the recording.';"
+      }
+     ],
+     "text": {
+      "en": "`handleIncompleteRecording` checks the file with ffmpeg; if it is damaged, `handleCorruptRecording` offers a repair.",
+      "it": "`handleIncompleteRecording` controlla il file con ffmpeg; se è danneggiato, `handleCorruptRecording` propone la riparazione."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "83",
+       "path": "main/aperture.ts",
+       "quote": "const {cropperBounds, screenBounds, displayId} = options;"
+      }
+     ],
+     "text": {
+      "en": "Before recording you can choose which part of the screen to capture, by cropping an area.",
+      "it": "Prima di registrare puoi scegliere quale parte dello schermo catturare, ritagliando una zona."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "261",
+       "path": "main/aperture.ts",
+       "quote": "await aperture.pause();"
+      },
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "282",
+       "path": "main/aperture.ts",
+       "quote": "await aperture.resume();"
+      }
+     ],
+     "text": {
+      "en": "You can pause the recording and resume it whenever you like.",
+      "it": "Puoi mettere in pausa la registrazione e riprenderla quando vuoi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "187",
+       "path": "main/aperture.ts",
+       "quote": "export const stopRecording = async ()"
+      },
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "219",
+       "path": "main/aperture.ts",
+       "quote": "await recording.openEditorWindow();"
+      }
+     ],
+     "text": {
+      "en": "When you stop the recording, the video opens right away in the editor so you can edit it.",
+      "it": "Quando fermi la registrazione, il video si apre subito nell'editor per essere modificato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c6577520b1676eb82c2ea680c9bb2b8eb45b9ef4",
+       "lines": "73",
+       "path": "main/common/settings.ts",
+       "quote": "recordAudio: {"
+      },
+      {
+       "blob": "5fca024c41785a43bc0a5525c199acf32e6633b4",
+       "lines": "102",
+       "path": "main/aperture.ts",
+       "quote": "if (recordAudio) {"
+      }
+     ],
+     "text": {
+      "en": "In the settings you can choose whether to record audio too, and by default it is off.",
+      "it": "Nelle impostazioni puoi scegliere se registrare anche l'audio, e di default è spento."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.6.0"
+}

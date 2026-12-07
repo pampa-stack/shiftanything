@@ -137,13 +137,19 @@ fn update_split<'a>(ui: &Ui, place: Place, main_w: f32, open: &'a str, update: &
 
 /// Why a newer release noted beside an installed copy isn't offered as an update: `newer` from
 /// [`LauncherUi::out_of_reach`].
-fn out_of_reach_tip(newer: Option<String>) -> Option<String> {
-    Some(fmt(tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy."), &[("latest", &newer?)]))
+fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
+    let why = if no_package {
+        // An older release stands in for it (#105).
+        tl!("{latest} has no verified package for this system yet.")
+    } else {
+        tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy.")
+    };
+    Some(fmt(why, &[("latest", &newer?)]))
 }
 
 /// The width of the main button: what's left of `width` beside the square `⋯` menu.
 fn main_width(ui: &Ui, width: f32) -> f32 {
-    (width - theme::CONTROL_H - ui.spacing().item_spacing.x).max(120.0)
+    (width - theme::CONTROL_H - ui.spacing().item_spacing.x).max(0.0)
 }
 
 /// The width of a table row's actions, after a pinned row's grip.
@@ -173,15 +179,6 @@ impl LauncherUi {
         let t = Tokens::get(ui.ctx());
         let h = HEADER_H;
         let channel_width = self.channel_navigation_width(ui);
-        let logo = vec2(14.0 * crate::icons::ARTCRAFT_LOGO_ASPECT, 14.0);
-        // The Settings gear and the announcements bell are each one h-wide cell.
-        let reserved = h
-            + h
-            + channel_width.unwrap_or(0.0)
-            + theme::PAD
-            + if bar == TitleBar::Custom { widgets::window_buttons_width() } else { 0.0 }
-            + if bar == TitleBar::MacOs { TRAFFIC_LIGHTS_W } else { 0.0 };
-        let compact_brand = channel_width.is_some() && logo.x + 40.0 + reserved > ui.available_width();
         if bar != TitleBar::Native {
             widgets::title_bar_drag(ui);
         }
@@ -190,17 +187,21 @@ impl LauncherUi {
             if bar == TitleBar::MacOs {
                 ui.add_space(TRAFFIC_LIGHTS_W);
             }
-            // The ArtCraft wordmark exactly as supplied, in its own cell.
-            let (cell, _) = ui.allocate_exact_size(vec2(if compact_brand { h } else { logo.x + 40.0 }, h), Sense::hover());
-            if compact_brand {
-                egui::Image::new(crate::icons::artcraft_mark())
-                    .alt_text(tl!("ArtCraft"))
-                    .paint_at(ui, Rect::from_center_size(cell.center(), vec2(28.0, 28.0)));
-            } else {
-                egui::Image::new(crate::icons::artcraft_logo(t.dark))
-                    .alt_text(tl!("ArtCraft"))
-                    .paint_at(ui, Rect::from_center_size(cell.center(), logo));
-            }
+            ui.add(
+                egui::Image::new(egui::include_image!("../../../assets/shiftanything/icon.png"))
+                    .alt_text("Sh*ftAnything")
+                    .fit_to_exact_size(vec2(32.0, 32.0)),
+            );
+            let brand_width =
+                (ui.available_width() - if bar == TitleBar::Custom { widgets::window_buttons_width() } else { 0.0 } - 2.0 * h).clamp(100.0, 240.0);
+            let (cell, response) = ui.allocate_exact_size(vec2(brand_width, h), Sense::hover());
+            ui.put(
+                cell,
+                egui::Label::new(
+                    RichText::new("Sh*ftAnything").font(egui::FontId::new(18.0, crate::theme::display())).strong().italics().color(t.ink_strong),
+                ),
+            );
+            response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, "Sh*ftAnything"));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if bar == TitleBar::Custom {
                     widgets::window_buttons(ui, h);
@@ -214,14 +215,9 @@ impl LauncherUi {
                     ui.allocate_ui_with_layout(vec2(width, h), egui::Layout::left_to_right(egui::Align::Center), |ui| self.channel_navigation(ui));
                     ui.add_space(theme::PAD / 2.0);
                 }
-                // The controls reserve their actual widths before the secondary text gets space.
-                ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                    if ui.available_width() >= 17.0 + widgets::hud_galley(ui, tl!("Craft App Suite"), t.muted).size().x {
-                        widgets::rule(ui, h);
-                        ui.add_space(16.0);
-                        widgets::hud(ui, tl!("Craft App Suite"), t.muted);
-                    }
-                });
+                if ui.button(tl!("Connect agent")).clicked() {
+                    self.dialog = Some(Dialog::ConnectAgent);
+                }
             });
         });
     }
@@ -321,6 +317,10 @@ impl LauncherUi {
         let mut compact = false;
         ui.horizontal(|ui| {
             self.page_toggle(ui);
+            if matches!(self.page, Page::Catalog | Page::Favorites) {
+                self.curated_toolbar(ui);
+                return;
+            }
             // The rest of the row works on the apps; the Fonts page has its own search.
             if self.page != Page::Apps {
                 return;
@@ -465,32 +465,18 @@ impl LauncherUi {
             let short = fmt(tl!("Next check at {time}"), &[("time", &time)]);
             (format!("· {full}"), format!("· {short}"))
         });
-        use artcraft_launcher_core::catalog::{GITHUB_URL, SOCIAL, WEBSITE_URL};
-        // Every link is an icon, reading Website, GitHub, Discord, then the social accounts.
-        let named =
-            |name: &'static str, label: &str, url: &'static str| widgets::IconLink { name, label: label.to_string(), tip: label.to_string(), url };
-        let mut links = vec![
-            named("Website", tl!("Website"), WEBSITE_URL),
-            named("GitHub", tl!("GitHub"), GITHUB_URL),
-            widgets::IconLink {
-                name: "Discord",
-                label: tl!("Discord").to_string(),
-                tip: tl!("Join the ArtCraft community on Discord").to_string(),
-                url: self.discord_url,
-            },
-        ];
-        links.extend(SOCIAL.iter().map(|(name, url)| widgets::IconLink {
-            name,
-            label: (*name).to_string(),
-            tip: fmt(tl!("ArtCraft on {name}"), &[("name", name)]),
-            url,
-        }));
-        let icon = 13.0;
+        let icon = 18.0;
         let spacing = ui.spacing().item_spacing.x;
         // The icons on the right keep their size; the status on the left gets what is left and
         // is cut short with "…", never drawn under them.
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            widgets::icon_links(ui, icon, &links);
+            ui.add(
+                egui::Image::new(egui::include_image!("../../../assets/shiftanything/promptica.png"))
+                    .fit_to_exact_size(vec2(icon, icon))
+                    .alt_text("Promptica"),
+            );
+            ui.hyperlink_to("Powered by Promptica", "https://promptica.it/");
+            widgets::promptica_social_icons(ui, icon);
             ui.add_space(8.0);
             ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                 // While GitHub is rate limited, saying so matters more than when we last checked.
@@ -619,7 +605,7 @@ impl LauncherUi {
                 let spans: Vec<(&str, egui::Color32)> =
                     version.iter().map(|(text, lit)| (text.as_str(), if *lit { highlight } else { t.muted })).collect();
                 let r = widgets::hud_elided_spans(&mut strip_ui, &spans, room);
-                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry)) {
+                if let Some(tip) = out_of_reach_tip(self.out_of_reach(&entry), entry.newer_without_package().is_some()) {
                     r.on_hover_text(tip);
                 }
             }
@@ -673,6 +659,14 @@ impl LauncherUi {
                     r.on_hover_text(fmt(tl!("Couldn't check for updates: {f}"), &[("f", f)]));
                 }
             });
+            ui.add_space(8.0);
+        }
+        // A system package the launcher leaves alone says so, and why on hover (#161).
+        if let Some((short, full)) = crate::card_parts::left_alone_note(&entry) {
+            // The whole reason is the accessible name (a hover text can't be reached by keyboard), and its start is the visible line.
+            let note = ui.add(egui::Label::new(RichText::new(&short).size(12.5).color(t.muted)).selectable(false));
+            note.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, format!("{short}. {full}")));
+            note.on_hover_text(full);
             ui.add_space(8.0);
         }
         // Until a version is known, the sentence that says why (no release yet, installed…) stays.
@@ -966,7 +960,7 @@ impl LauncherUi {
                 response
             })
             .inner;
-        if let Some(tip) = out_of_reach_tip(self.out_of_reach(entry)) {
+        if let Some(tip) = out_of_reach_tip(self.out_of_reach(entry), entry.newer_without_package().is_some()) {
             r.on_hover_text(tip);
         }
     }
@@ -1068,30 +1062,51 @@ impl LauncherUi {
     /// Non-hidden apps get a pin toggle; when `place.allows_reorder()` is set, a pinned app's actions
     /// start with the reorder grip (grid/table only — the details drawer has no siblings to drop onto).
     /// The table widens its column by [`Self::grip_w`] for that leading grip.
-    pub(crate) fn actions_in(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, mut width: f32, place: Place) {
+    /// Compact catalog action; management remains available from the app details.
+    pub(crate) fn catalog_action(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, width: f32) {
+        if entry.job.is_some() {
+            self.job_actions(ui, entry, entry.app.id, width, width);
+        } else if !self.paused_actions(ui, entry, status, ui.next_widget_position().x + width, false, false) {
+            self.primary_button(ui, entry, entry.app.id, status, width, Place::Row);
+        }
+    }
+
+    pub(crate) fn actions_in(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, width: f32, place: Place) {
         let id = entry.app.id.to_string();
         let gap = ui.spacing().item_spacing.x;
         let show_pin = !self.settings.hidden.contains(entry.app.id);
         let show_grip = place.allows_reorder() && self.settings.is_pinned(entry.app.id);
+        // The row ends at `width` from where this call starts (a table row may already have
+        // left the grip's gap). Cards and the details drawer also stop at the window: a wider
+        // label must not push the `⋯` past it (#239). The table scrolls sideways, and its check
+        // allows the menu past the window, so that edge stays put.
+        let mut row_right = ui.next_widget_position().x + width;
+        if place != Place::Row {
+            row_right = row_right.min(ui.clip_rect().right().min(ui.ctx().content_rect().right()));
+        }
         // Leading grip (list only), then primary, pin toggle, menu — matches main's table layout.
         if show_grip {
             self.pin_grip(ui, entry);
-            width -= theme::CONTROL_H + gap;
         }
+        let row_w = (row_right - ui.next_widget_position().x).max(0.0);
+        // Each trailing square (menu, and the pin when it shows) plus the gap before it.
+        // One gap more than that made the row wider than `width`.
         let squares = 1.0 + if show_pin { 1.0 } else { 0.0 };
-        let main_w = (width - squares * (theme::CONTROL_H + gap) + gap).max(120.0);
+        // No floor: the menu is anchored at `row_right`, so a minimum would paint the button
+        // across it on a row narrower than the squares plus that minimum (#239).
+        let main_w = (row_w - squares * (theme::CONTROL_H + gap)).max(0.0);
         if entry.job.is_some() {
-            self.job_actions(ui, entry, &id, main_w, width);
+            self.job_actions(ui, entry, &id, main_w, row_w);
             return;
         }
-        if self.paused_actions(ui, entry, status, width, place.links_in_menu(), place.allows_reorder()) {
+        if self.paused_actions(ui, entry, status, row_right, place.links_in_menu(), place.allows_reorder()) {
             return;
         }
         self.primary_button(ui, entry, &id, status, main_w, place);
         if show_pin {
             self.pin_toggle_button(ui, entry);
         }
-        self.menu(ui, entry, status, place.links_in_menu(), place.allows_reorder());
+        self.menu(ui, entry, status, place.links_in_menu(), place.allows_reorder(), row_right);
     }
 
     /// The room a pin grip takes: one square and a gap while the list shows a pinned app (they come
@@ -1242,7 +1257,15 @@ impl LauncherUi {
     /// A paused download's row (where the launcher manages installs here): resume, then discard
     /// and the `⋯` menu — two squares and a main button. Returns `false` otherwise, so the main
     /// button shows instead.
-    fn paused_actions(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, width: f32, links_in_menu: bool, allow_reorder: bool) -> bool {
+    fn paused_actions(
+        &mut self,
+        ui: &mut Ui,
+        entry: &AppEntry,
+        status: &AppStatus,
+        row_right: f32,
+        links_in_menu: bool,
+        allow_reorder: bool,
+    ) -> bool {
         let gap = ui.spacing().item_spacing.x;
         let Some(p) = entry.paused else { return false };
         if !self.caps.manage_apps {
@@ -1251,17 +1274,19 @@ impl LauncherUi {
         let id = entry.app.id;
         let pct = if p.total > 0 { format!(" · {:.0}%", p.done as f32 / p.total as f32 * 100.0) } else { String::new() };
         // Resume, discard, pin toggle (unless hidden), and the menu. The reorder grip — if any —
-        // was already drawn and subtracted by `actions_in`; do not reserve or draw it again.
+        // was already drawn by `actions_in`; `row_right` is still the row's right edge.
         let show_pin = !self.settings.hidden.contains(entry.app.id);
         let squares = 2.0 + if show_pin { 1.0 } else { 0.0 };
-        let resume_w = (width - squares * (theme::CONTROL_H + gap) + gap).max(90.0);
+        let row_w = (row_right - ui.next_widget_position().x).max(0.0);
+        // Same as `actions_in`: the menu is anchored, so Resume yields instead of covering it.
+        let resume_w = (row_w - squares * (theme::CONTROL_H + gap)).max(0.0);
         // Narrow (the table): just tl!("Resume"); the tooltip says how far it got.
         let label = match resume_w {
             w if w < 150.0 => tl!("Resume").to_string(),
             w if w < 220.0 => format!("{}{pct}", tl!("Resume")),
             _ => format!("{}{pct}", tl!("Resume download")),
         };
-        let resp = widgets::button(ui, &label, Kind::Primary, resume_w);
+        let resp = widgets::button_in_slot(ui, &label, Kind::Primary, resume_w);
         let tip = if p.total > 0 {
             fmt(tl!("{done} of {total} downloaded"), &[("done", &widgets::human_bytes(p.done)), ("total", &widgets::human_bytes(p.total))])
         } else {
@@ -1277,7 +1302,7 @@ impl LauncherUi {
         if show_pin {
             self.pin_toggle_button(ui, entry);
         }
-        self.menu(ui, entry, status, links_in_menu, allow_reorder);
+        self.menu(ui, entry, status, links_in_menu, allow_reorder, row_right);
         true
     }
 
@@ -1285,7 +1310,7 @@ impl LauncherUi {
     fn primary_button(&mut self, ui: &mut Ui, entry: &AppEntry, id: &str, status: &AppStatus, main_w: f32, place: Place) {
         match self.primary_action(entry, status) {
             Primary::Install => {
-                if self.size_hint(widgets::button(ui, tl!("Install"), Kind::Primary, main_w), entry).clicked() {
+                if self.size_hint(widgets::button_in_slot(ui, tl!("Install"), Kind::Primary, main_w), entry).clicked() {
                     self.install_app(id);
                 }
             }
@@ -1297,7 +1322,7 @@ impl LauncherUi {
             Primary::SelectedVersion { tag, checked } if entry.installed.is_some() => self.chosen_beside_open(ui, entry, &tag, checked, main_w),
             Primary::SelectedVersion { tag, checked } => {
                 let label = fmt(tl!("Install version {version}"), &[("version", &tag)]);
-                let resp = ui.add_enabled_ui(checked, |ui| widgets::button(ui, &label, Kind::Primary, main_w)).inner;
+                let resp = ui.add_enabled_ui(checked, |ui| widgets::button_in_slot(ui, &label, Kind::Primary, main_w)).inner;
                 let resp = match self.version_refusal(entry, &tag) {
                     Some(why) => resp.on_disabled_hover_text(why),
                     None => resp,
@@ -1308,7 +1333,7 @@ impl LauncherUi {
                 }
             }
             Primary::Open => {
-                if widgets::button(ui, tl!("Open"), Kind::Secondary, main_w).clicked() {
+                if widgets::button_in_slot(ui, tl!("Open"), Kind::Secondary, main_w).clicked() {
                     self.launch_app(id);
                 }
             }
@@ -1317,12 +1342,12 @@ impl LauncherUi {
                     Some(p) => fmt(tl!("Download for {os}"), &[("os", p.os.label())]),
                     None => tl!("Download").into(),
                 };
-                if self.size_hint(widgets::button(ui, &label, Kind::Primary, main_w), entry).clicked() {
+                if self.size_hint(widgets::button_in_slot(ui, &label, Kind::Primary, main_w), entry).clicked() {
                     widgets::open_external_link(ui.ctx(), &url);
                 }
             }
             Primary::Unavailable(label) => {
-                ui.add_enabled_ui(false, |ui| widgets::button(ui, label, Kind::Secondary, main_w));
+                ui.add_enabled_ui(false, |ui| widgets::button_in_slot(ui, label, Kind::Secondary, main_w));
             }
         }
     }
@@ -1356,11 +1381,11 @@ impl LauncherUi {
                 self.install_app(id);
             }
         } else if checked {
-            let resp = widgets::labelled_button(ui, fitted(ui, &install, &[tl!("Install")], main_w), &install, Kind::Primary, main_w);
+            let resp = widgets::labelled_button_in_slot(ui, fitted(ui, &install, &[tl!("Install")], main_w), &install, Kind::Primary, main_w);
             if self.size_hint(resp, entry).clicked() {
                 self.install_app(id);
             }
-        } else if widgets::labelled_button(ui, fitted(ui, &open, &[tl!("Open")], main_w), &open, Kind::Secondary, main_w).clicked() {
+        } else if widgets::labelled_button_in_slot(ui, fitted(ui, &open, &[tl!("Open")], main_w), &open, Kind::Secondary, main_w).clicked() {
             self.launch_app(id);
         }
     }
@@ -1393,7 +1418,7 @@ impl LauncherUi {
             return;
         }
         // Shortened to fit, it is still read out in full.
-        let resp = widgets::labelled_button(ui, fitted(ui, &update.label, &update.shorter, main_w), &update.label, Kind::Primary, main_w);
+        let resp = widgets::labelled_button_in_slot(ui, fitted(ui, &update.label, &update.shorter, main_w), &update.label, Kind::Primary, main_w);
         let resp = match update.tip {
             Some(tip) => resp.on_hover_text(tip),
             None => resp,
@@ -1408,48 +1433,55 @@ impl LauncherUi {
     /// only for a kept download in a ready available/update state and cancels before installing;
     /// `links` adds the website/repository/releases rows, which the details drawer omits because it
     /// shows them as buttons.
-    fn menu(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, links: bool, allow_reorder: bool) {
+    fn menu(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, links: bool, allow_reorder: bool, row_right: f32) {
         let id = entry.app.id.to_string();
         let manage = self.caps.manage_apps;
         let reveal = self.caps.reveal_label;
-        widgets::more_menu(ui, entry.app.name, |ui| {
-            if ui.button(tl!("Choose version")).clicked() {
-                self.open_versions(&id);
-                ui.close();
-            }
-            if entry.release().is_some() && ui.button(tl!("Release notes")).clicked() {
-                self.dialog = Some(Dialog::Notes(id.clone()));
-                ui.close();
-            }
-            // Only where Install would download: an up-to-date app would be reinstalled.
-            let can_download_again =
-                manage && entry.ready && entry.paused.is_none() && matches!(status, AppStatus::Available | AppStatus::UpdateAvailable);
-            if can_download_again && ui.button(tl!("Download again")).clicked() {
-                self.act_command(Command::Cancel { app: id.clone() });
-                self.install_app(&id);
-                ui.close();
-            }
-            if manage && status.is_installed() {
-                self.menu_installed(ui, entry, status, reveal);
-            }
-            if !manage {
-                self.menu_downloads(ui, entry);
-            }
-            // The drawer shows the links as buttons, so its menu leaves them out (but keeps Hide).
-            if links {
-                ui.separator();
-                let link = |ui: &mut Ui, label: &str, url: String| {
-                    if ui.button(label).clicked() {
-                        widgets::open_external_link(ui.ctx(), &url);
-                        ui.close();
-                    }
-                };
-                link(ui, tl!("Website"), entry.app.website());
-                link(ui, tl!("GitHub repository"), entry.app.repo_url());
-                link(ui, tl!("All releases"), entry.app.releases_url());
-            }
-            self.menu_pin(ui, entry, &id, allow_reorder);
-            self.menu_hide(ui, entry, &id);
+        // Park the square on the row's right edge, on the buttons' centre (a stacked Open/Update
+        // pair included). Flowing it after the label would let a wider face push it out.
+        let size = theme::CONTROL_H;
+        let center_y = if ui.min_rect().height() > 1.0 { ui.min_rect().center().y } else { ui.max_rect().center().y };
+        let menu_rect = egui::Rect::from_center_size(egui::pos2(row_right - size * 0.5, center_y), egui::vec2(size, size));
+        ui.scope_builder(egui::UiBuilder::new().max_rect(menu_rect).layout(egui::Layout::left_to_right(egui::Align::Min)), |ui| {
+            widgets::more_menu(ui, entry.app.name, |ui| {
+                if ui.button(tl!("Choose version")).clicked() {
+                    self.open_versions(&id);
+                    ui.close();
+                }
+                if entry.release().is_some() && ui.button(tl!("Release notes")).clicked() {
+                    self.dialog = Some(Dialog::Notes(id.clone()));
+                    ui.close();
+                }
+                // Only where Install would download: an up-to-date app would be reinstalled.
+                let can_download_again =
+                    manage && entry.ready && entry.paused.is_none() && matches!(status, AppStatus::Available | AppStatus::UpdateAvailable);
+                if can_download_again && ui.button(tl!("Download again")).clicked() {
+                    self.act_command(Command::Cancel { app: id.clone() });
+                    self.install_app(&id);
+                    ui.close();
+                }
+                if manage && status.is_installed() {
+                    self.menu_installed(ui, entry, status, reveal);
+                }
+                if !manage {
+                    self.menu_downloads(ui, entry);
+                }
+                // The drawer shows the links as buttons, so its menu leaves them out (but keeps Hide).
+                if links {
+                    ui.separator();
+                    let link = |ui: &mut Ui, label: &str, url: String| {
+                        if ui.button(label).clicked() {
+                            widgets::open_external_link(ui.ctx(), &url);
+                            ui.close();
+                        }
+                    };
+                    link(ui, tl!("Website"), entry.app.website());
+                    link(ui, tl!("GitHub repository"), entry.app.repo_url());
+                    link(ui, tl!("All releases"), entry.app.releases_url());
+                }
+                self.menu_pin(ui, entry, &id, allow_reorder);
+                self.menu_hide(ui, entry, &id);
+            });
         });
     }
 
@@ -1514,7 +1546,17 @@ impl LauncherUi {
             ui.close();
         }
         ui.separator();
-        if ui.button(RichText::new(tl!("Uninstall…")).color(Tokens::get(ui.ctx()).bad)).clicked() {
+        // A package the launcher leaves alone isn't removed by it: the item stays, off, and says why (#161).
+        let leave = crate::card_parts::left_alone_note(entry);
+        let remove = ui.add_enabled(leave.is_none(), egui::Button::new(RichText::new(tl!("Uninstall…")).color(Tokens::get(ui.ctx()).bad)));
+        let remove = match &leave {
+            Some((_, why)) => {
+                remove.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, false, format!("{} {why}", tl!("Uninstall…"))));
+                remove.on_disabled_hover_text(why)
+            }
+            None => remove,
+        };
+        if remove.clicked() {
             self.dialog = Some(Dialog::ConfirmUninstall(id.to_string()));
             ui.close();
         }
@@ -1576,9 +1618,14 @@ enum PinDropAxis {
 
 /// The pages the toolbar's toggle offers, in order: the Craft App Suite, then Fonts (desktop only).
 fn pages() -> Vec<(Page, widgets::Cell<'static>)> {
-    let mut pages = vec![(Page::Apps, widgets::Cell { label: tl!("Apps"), tip: tl!("Craft App Suite"), count: None })];
+    let mut pages = vec![
+        (Page::Catalog, widgets::Cell { label: tl!("Catalog"), tip: tl!("Catalog"), count: None, literal_case: false }),
+        (Page::Favorites, widgets::Cell { label: tl!("Favorites"), tip: tl!("Favorites"), count: None, literal_case: false }),
+        (Page::Apps, widgets::Cell { label: tl!("My apps"), tip: tl!("My apps"), count: None, literal_case: false }),
+    ];
     if cfg!(not(target_arch = "wasm32")) {
-        pages.push((Page::Fonts, widgets::Cell { label: tl!("Fonts"), tip: tl!("Fonts for every Craft app"), count: None }));
+        pages.push((Page::Shifter, widgets::Cell { label: "SH*FTER", tip: "SH*FTER", count: None, literal_case: true }));
+        pages.push((Page::Kits, widgets::Cell { label: tl!("Workflow Kits"), tip: tl!("Workflow Kits"), count: None, literal_case: false }));
     }
     pages
 }
@@ -1610,7 +1657,7 @@ fn grid_sort_label((key, descending): (SortKey, bool)) -> &'static str {
 /// "0.4.1 installed → 0.5.0 released · Oct 8, 2026" and friends.
 pub(crate) fn version_line(e: &AppEntry, status: &AppStatus) -> String {
     let released = e.release().and_then(|r| r.published_at).map(|at| format!(" · {}", date_text(at))).unwrap_or_default();
-    let inst_ver = e.installed.as_ref().and_then(|i| i.version.as_ref().map(ToString::to_string));
+    let inst_ver = e.installed.as_ref().and_then(|i| i.version.as_ref().map(artcraft_launcher_core::version::label));
     let latest = e.latest_label();
     match (status, inst_ver.as_deref(), latest.as_deref()) {
         (AppStatus::UpdateAvailable, Some(i), Some(l)) => {
@@ -1682,6 +1729,7 @@ mod tests {
             html_url: "https://github.com/storytold/craft-launcher/releases/tag/v0.4.1".into(),
             notes: String::new(),
             prerelease: false,
+            newer_without_package: None,
             assets: vec![
                 asset(&format!("{LAUNCHER_ID}-0.4.1-linux-x86_64.flatpak")),
                 asset(&format!("{LAUNCHER_ID}-0.4.1-linux-x86_64.AppImage")),

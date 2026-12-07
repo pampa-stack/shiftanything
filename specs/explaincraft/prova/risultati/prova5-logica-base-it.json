@@ -1,0 +1,7 @@
+{
+ "status": 200,
+ "first_chunk_s": 71.7,
+ "total_s": 83.3,
+ "chars": 782,
+ "answer": "1. **Mostra file**: Hexyl visualizza file in terminale, come se fosse un lettore di immagini. Può mostrare qualsiasi file, anche grandi, in modo che tu possa guardare i dati.  \n2. **Seleziona parti di un file**: Può mostrare solo un frammento di un file, ad esempio le prime 256 byte di un file speciale. Usa opzioni come --length o --panels per scegliere dove guardare.  \n3. **Usa colori**: Ha opzioni per scegliere i colori con cui mostrare i dati. Ad esempio, puoi mettere il rosso per i byte che vanno bene, o verde per i dati che ti interessano.  \n4. **Mostra in un pannello**: Ha un modo per mostrare il file in un pannello, come un \"letto di testo\", usando strumenti come less o altri programmi. Puoi anche mostrare il file in modo che ti mostri i primi 100 byte, ad esempio."
+}

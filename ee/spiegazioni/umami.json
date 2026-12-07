@@ -1,0 +1,385 @@
+{
+ "checked": {
+  "commit": "d3c62a805beda8643cb468924dda38617fb4c286",
+  "content_sha256": "6d392ad40319419d797975789ace2ea64ea4f3b77436f31c5191f56adbf61312"
+ },
+ "commit": "d3c62a805beda8643cb468924dda38617fb4c286",
+ "generated_at": "2026-11-29",
+ "id": "umami",
+ "model": "claude-haiku-5-5",
+ "release": "v3.5.0",
+ "repo": "https://github.com/umami-software/umami",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "474c8aa8e892b82f1bebc467308e825d350aaf7a",
+       "lines": "26-40",
+       "path": "src/lib/db.ts",
+       "quote": "if (process.env.CLICKHOUSE_URL) {"
+      }
+     ],
+     "text": {
+      "en": "`runQuery` uses `CLICKHOUSE` when `CLICKHOUSE_URL` is set, otherwise `PRISMA` for Postgres.",
+      "it": "`runQuery` usa `CLICKHOUSE` se `CLICKHOUSE_URL` è impostato, altrimenti `PRISMA` per Postgres."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54cd381fe54fdc908360e7b69a5f56e224e1a5e2",
+       "lines": "75-79",
+       "path": "src/lib/auth.ts",
+       "quote": "if (isApiKeyEnabled() && isApiKey(token)) {"
+      }
+     ],
+     "text": {
+      "en": "`checkAuth` hands the token to `checkApiKeyAuth` when `isApiKeyEnabled` is on and the token is an API key.",
+      "it": "`checkAuth` passa il token a `checkApiKeyAuth` quando `isApiKeyEnabled` è attivo e il token è una chiave API."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c26444c1d7dad4110ba387cc1a66a82932135246",
+       "lines": "37-44",
+       "path": "src/lib/clickhouse.ts",
+       "quote": "throw new Error('CLICKHOUSE_URL is not set.');"
+      }
+     ],
+     "text": {
+      "en": "`getClient` throws an error when `CLICKHOUSE_URL` is not set.",
+      "it": "`getClient` lancia un errore se `CLICKHOUSE_URL` non è impostato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "57b2139720c47613b80dc85aaa29f097dcbdf5ce",
+       "lines": "7-48",
+       "path": "Dockerfile",
+       "quote": "FROM node:${NODE_IMAGE_VERSION} AS deps"
+      }
+     ],
+     "text": {
+      "en": "The Dockerfile has three stages: `deps` installs dependencies, `builder` compiles the app and `runner` is the final image.",
+      "it": "Il Dockerfile ha tre fasi: `deps` installa le dipendenze, `builder` compila l'app e `runner` è l'immagine finale."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "57914540d015d0c19442644e37f4e462b81c5f8a",
+       "lines": "4-4",
+       "path": "docker-compose.yml",
+       "quote": "image: ghcr.io/umami-software/umami:latest"
+      },
+      {
+       "blob": "57914540d015d0c19442644e37f4e462b81c5f8a",
+       "lines": "24-24",
+       "path": "docker-compose.yml",
+       "quote": "image: postgres:15-alpine"
+      }
+     ],
+     "text": {
+      "en": "The project can be started with Docker: one container for the app and one for the Postgres database.",
+      "it": "Il progetto si può avviare con Docker: un contenitore per l'app e uno per il database Postgres."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "474c8aa8e892b82f1bebc467308e825d350aaf7a",
+       "lines": "26-38",
+       "path": "src/lib/db.ts",
+       "quote": "if (process.env.CLICKHOUSE_URL) {"
+      }
+     ],
+     "text": {
+      "en": "Data requests go to the dedicated analytics database if one is configured; otherwise they go to Postgres.",
+      "it": "Le richieste di dati passano dal database dedicato alle analisi, se configurato; altrimenti passano da Postgres."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54cd381fe54fdc908360e7b69a5f56e224e1a5e2",
+       "lines": "190-194",
+       "path": "src/lib/auth.ts",
+       "quote": "return redis.enabled ? saveAuth(session) : createSecureToken(session, secret());"
+      }
+     ],
+     "text": {
+      "en": "When a fast store is enabled, the login is saved there; otherwise it stays in a signed code.",
+      "it": "Quando è attivo un archivio veloce, il login viene salvato lì; altrimenti resta in un codice firmato."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "5bb8ee509a69c933cb3409e7bcb4a12e5a74e7cc",
+       "lines": "242-255",
+       "path": "src/lib/constants.ts",
+       "quote": "fill: '#191919',"
+      }
+     ],
+     "text": {
+      "en": "`THEME_COLORS` defines `primary`, `text`, `line` and `fill` values for the `light` and `dark` themes.",
+      "it": "`THEME_COLORS` definisce per i temi `light` e `dark` i valori `primary`, `text`, `line` e `fill`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7e883d7f998957e8096da95f5194d7c712c60186",
+       "lines": "5-12",
+       "path": "src/app/global.css",
+       "quote": "--zen-primary: oklch(62.3% 0.214 259.815);"
+      }
+     ],
+     "text": {
+      "en": "`global.css` sets `--zen-primary` to a blue for `:root` and for the light and dark themes.",
+      "it": "`global.css` fissa `--zen-primary` su un blu per `:root` e per i temi chiaro e scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b90910672fdd9b822236d991a0c01c96cde13c18",
+       "lines": "1-27",
+       "path": "src/components/input/ThemeModeSelector.tsx",
+       "quote": "variant={value === id ? 'primary' : undefined}"
+      }
+     ],
+     "text": {
+      "en": "`ThemeModeSelector` shows the active option with `Button` from `@umami/react-zen` in the `primary` variant.",
+      "it": "`ThemeModeSelector` mostra l'opzione attiva con `Button` di `@umami/react-zen` in variante `primary`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be92f672f98f48ccb39dd3c79691b38af6ccd87b",
+       "lines": "14-17",
+       "path": "src/app/layout.tsx",
+       "quote": "variable: '--font-inter',"
+      },
+      {
+       "blob": "7e883d7f998957e8096da95f5194d7c712c60186",
+       "lines": "1-2",
+       "path": "src/app/global.css",
+       "quote": "--zen-font-family: var(--font-inter), sans-serif;"
+      }
+     ],
+     "text": {
+      "en": "`layout.tsx` creates the `--font-inter` variable with the `Inter` font, and `global.css` uses it in `--zen-font-family`.",
+      "it": "`layout.tsx` crea la variabile `--font-inter` con il font `Inter`, e `global.css` la usa in `--zen-font-family`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "5bb8ee509a69c933cb3409e7bcb4a12e5a74e7cc",
+       "lines": "242-245",
+       "path": "src/lib/constants.ts",
+       "quote": "primary: '#2680eb',"
+      },
+      {
+       "blob": "e85745d571850ed7aa25ebe06689a1bb12b63a41",
+       "lines": "60-62",
+       "path": "src/lib/colors.ts",
+       "quote": "const primaryColor = colord(THEME_COLORS[theme].primary);"
+      }
+     ],
+     "text": {
+      "en": "The app's main color is a blue, and it is also the base for chart colors.",
+      "it": "Il colore principale dell'app è un blu, e serve anche come base per i colori dei grafici."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "b9938fa923bdefe38af39b9784be70d06388ddf9",
+       "lines": "4-8",
+       "path": "src/app/(main)/settings/preferences/ThemeSetting.tsx",
+       "quote": "const { theme, setTheme } = useTheme();"
+      }
+     ],
+     "text": {
+      "en": "In the preferences you choose the theme, light or dark.",
+      "it": "Nelle preferenze si sceglie il tema, chiaro o scuro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "be92f672f98f48ccb39dd3c79691b38af6ccd87b",
+       "lines": "14-18",
+       "path": "src/app/layout.tsx",
+       "quote": "const inter = Inter({"
+      }
+     ],
+     "text": {
+      "en": "The app's text uses the Inter font.",
+      "it": "Il testo dell'app usa il carattere Inter."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5bb8ee509a69c933cb3409e7bcb4a12e5a74e7cc",
+       "lines": "257-270",
+       "path": "src/lib/constants.ts",
+       "quote": "export const CHART_COLORS = ["
+      }
+     ],
+     "text": {
+      "en": "For charts there is a fixed list of twelve colors.",
+      "it": "Per i grafici c'è una lista fissa di dodici colori."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "00658581eef4aaadb9d33d9b4f2f16d9a49813b9",
+       "lines": "86-111",
+       "path": "src/lib/collection-session.ts",
+       "quote": "const sessionId = uuid(sourceId, ip, userAgent, sessionSalt, distinctId ?? '');"
+      }
+     ],
+     "text": {
+      "en": "`resolveCollectionSession` computes `sessionId` with `uuid` from the source, IP, user agent, salt and distinctId.",
+      "it": "`resolveCollectionSession` calcola `sessionId` con `uuid` a partire da sorgente, IP, user agent, salt e distinctId."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00658581eef4aaadb9d33d9b4f2f16d9a49813b9",
+       "lines": "112-117",
+       "path": "src/lib/collection-session.ts",
+       "quote": "if (sessionDrift || (!historical && now - iat > 1800)) {"
+      }
+     ],
+     "text": {
+      "en": "When `sessionDrift` is true or `iat` is older than 1800 seconds, a new `visitId` is generated.",
+      "it": "Quando `sessionDrift` è vero o `iat` è più vecchio di 1800 secondi, viene generato un nuovo `visitId`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00658581eef4aaadb9d33d9b4f2f16d9a49813b9",
+       "lines": "30-69",
+       "path": "src/lib/collection-session.ts",
+       "quote": "await claimSession({"
+      }
+     ],
+     "text": {
+      "en": "`resolveIdentifiedSession` uses `claimSession` to exclusively claim the anonymous session for an identity.",
+      "it": "`resolveIdentifiedSession` usa `claimSession` per reclamare in modo esclusivo la sessione anonima di un'identità."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54cd381fe54fdc908360e7b69a5f56e224e1a5e2",
+       "lines": "75-90",
+       "path": "src/lib/auth.ts",
+       "quote": "if (payload?.type === PARTIAL_AUTH_TOKEN_TYPE) {"
+      },
+      {
+       "blob": "54cd381fe54fdc908360e7b69a5f56e224e1a5e2",
+       "lines": "84-85",
+       "path": "src/lib/auth.ts",
+       "quote": "The partial token issued after the password step of a 2FA login only proves"
+      }
+     ],
+     "text": {
+      "en": "`checkAuth` returns null for `PARTIAL_AUTH_TOKEN_TYPE` tokens, which only prove knowledge of the password during two-factor login.",
+      "it": "`checkAuth` restituisce null per i token di tipo `PARTIAL_AUTH_TOKEN_TYPE`, che provano solo la conoscenza della password nel login a due fattori."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "89ca12151b277d555d0c4da8887144b7a368130e",
+       "lines": "4-4",
+       "path": "package.json",
+       "quote": "An open-source web and product analytics platform."
+      }
+     ],
+     "text": {
+      "en": "Umami is a platform for analyzing traffic on websites and apps.",
+      "it": "Umami è una piattaforma per analizzare il traffico di siti web e app."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00658581eef4aaadb9d33d9b4f2f16d9a49813b9",
+       "lines": "111-111",
+       "path": "src/lib/collection-session.ts",
+       "quote": "const sessionId = uuid(sourceId, ip, userAgent, sessionSalt, distinctId ?? '');"
+      }
+     ],
+     "text": {
+      "en": "Each visitor is recognized by combining the network they connect from, their browser type and an internal key.",
+      "it": "Ogni visitatore viene riconosciuto combinando la rete da cui arriva, il tipo di browser e una chiave interna."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "00658581eef4aaadb9d33d9b4f2f16d9a49813b9",
+       "lines": "115-117",
+       "path": "src/lib/collection-session.ts",
+       "quote": "if (sessionDrift || (!historical && now - iat > 1800)) {"
+      }
+     ],
+     "text": {
+      "en": "Thirty minutes after a visit starts, the system opens a new one.",
+      "it": "Dopo trenta minuti dall'inizio di una visita, il sistema ne apre una nuova."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "54cd381fe54fdc908360e7b69a5f56e224e1a5e2",
+       "lines": "218-224",
+       "path": "src/lib/auth.ts",
+       "quote": "if (!share || share.shareType !== token.shareType || share.entityId !== entityId) {"
+      },
+      {
+       "blob": "54cd381fe54fdc908360e7b69a5f56e224e1a5e2",
+       "lines": "212-213",
+       "path": "src/lib/auth.ts",
+       "quote": "Deleting a share revokes its tokens."
+      }
+     ],
+     "text": {
+      "en": "If a share is deleted, the links already created stop working.",
+      "it": "Se una condivisione viene eliminata, i link già creati smettono di funzionare."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v3.5.0"
+}

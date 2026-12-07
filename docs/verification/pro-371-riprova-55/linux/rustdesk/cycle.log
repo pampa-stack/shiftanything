@@ -1,0 +1,18 @@
+2026-11-29T01:13:19+00:00	DISK AVAILABLE 23144923136
+OFFICIAL 1.5.1 https://github.com/rustdesk/rustdesk/releases/download/1.5.1/rustdesk-1.5.1-x86_64.AppImage bytes=88472056 sha256=bb8b7ccb3f50a201dccdc89b46385cff90f33e60b4730faeda9fa5504ac4dce6
+FILE /home/qa/shift55/profile-rustdesk/Applications/rustdesk-1.5.1-x86_64.AppImage version=1.5.1 bytes=88472056 sha256=bb8b7ccb3f50a201dccdc89b46385cff90f33e60b4730faeda9fa5504ac4dce6
+PASS rustdesk install 3127 ms RustDesk installed: 1.5.1
+OFFICIAL 1.5.1 https://github.com/rustdesk/rustdesk/releases/download/1.5.1/rustdesk-1.5.1-x86_64.AppImage bytes=88472056 sha256=bb8b7ccb3f50a201dccdc89b46385cff90f33e60b4730faeda9fa5504ac4dce6
+PASS rustdesk open-old 0 ms Launch request accepted
+Ignoring invalid max threads value 4294967295 > max (100000).
+2026-11-29T01:13:45+00:00	GUI open-old window=4194307 RustDesk
+OFFICIAL 1.5.3 https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.AppImage bytes=88492536 sha256=ff7fff208fed218fc9f895457a36cc2dd31fefbfae0461a27b54f3d391204506
+OFFICIAL 1.5.1 https://github.com/rustdesk/rustdesk/releases/download/1.5.1/rustdesk-1.5.1-x86_64.AppImage bytes=88472056 sha256=bb8b7ccb3f50a201dccdc89b46385cff90f33e60b4730faeda9fa5504ac4dce6
+FILE /home/qa/shift55/profile-rustdesk/Applications/rustdesk-1.5.3-x86_64.AppImage version=1.5.3 bytes=88492536 sha256=ff7fff208fed218fc9f895457a36cc2dd31fefbfae0461a27b54f3d391204506
+PASS rustdesk update 3849 ms RustDesk updated to 1.5.3
+OFFICIAL 1.5.3 https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.AppImage bytes=88492536 sha256=ff7fff208fed218fc9f895457a36cc2dd31fefbfae0461a27b54f3d391204506
+PASS rustdesk open-new 0 ms Launch request accepted
+2026-11-29T01:14:14+00:00	GUI open-new window=4194307 RustDesk
+OFFICIAL 1.5.3 https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.AppImage bytes=88492536 sha256=ff7fff208fed218fc9f895457a36cc2dd31fefbfae0461a27b54f3d391204506
+PASS rustdesk remove 40 ms RustDesk was removed
+2026-11-29T01:14:16+00:00	PASS NATIVE APPIMAGE CYCLE rustdesk; DATA PRESERVED

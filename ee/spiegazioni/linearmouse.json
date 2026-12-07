@@ -1,0 +1,583 @@
+{
+ "checked": {
+  "commit": "342f4a85f4c3598639a3aa98c6e5328e5b30b383",
+  "content_sha256": "b54241fda2e0ee53881965cc3b51567ccb3f0a9fc25e158520fefa6a6d00be50"
+ },
+ "commit": "342f4a85f4c3598639a3aa98c6e5328e5b30b383",
+ "faq": [
+  {
+   "answer": {
+    "en": "It changes how the Mac handles the mouse and trackpad, for example by reversing the scroll direction.",
+    "it": "A cambiare il modo in cui il Mac tratta il mouse e il trackpad, per esempio invertendo il verso dello scorrimento."
+   },
+   "cites": [
+    {
+     "blob": "4112793bc0d1c0ad032a5121608c2ddda0d2de34",
+     "lines": "16",
+     "path": "README.md",
+     "quote": "The mouse and trackpad utility for Mac."
+    },
+    {
+     "blob": "4445f3c520e887a4e7634ac41df8a7184c0b0c2e",
+     "lines": "38",
+     "path": "Documentation/Configuration.md",
+     "quote": "This configuration reverses the vertical scrolling direction for any mouse connected to your device."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are in the linearmouse.json file, inside the Application Support folder or the .config folder in your home folder. At startup the app checks for updates through Sparkle, which reads the feed listed in Info.plist, so it connects to an online service.",
+    "it": "Le impostazioni stanno nel file linearmouse.json, dentro la cartella Application Support oppure nella cartella .config della tua home. All'avvio l'app controlla gli aggiornamenti tramite Sparkle, che legge il feed indicato in Info.plist: quindi c'è un collegamento verso un servizio online."
+   },
+   "cites": [
+    {
+     "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+     "lines": "37",
+     "path": "LinearMouse/State/ConfigurationState.swift",
+     "quote": "fileURLWithPath: \"linearmouse/linearmouse.json\","
+    },
+    {
+     "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+     "lines": "45",
+     "path": "LinearMouse/State/ConfigurationState.swift",
+     "quote": "fileURLWithPath: \".config/linearmouse/linearmouse.json\","
+    },
+    {
+     "blob": "e189914a9c94f4ae7cdaca6e7b11ce64a6a73cf5",
+     "lines": "20",
+     "path": "LinearMouse/AutoUpdateManager.swift",
+     "quote": "startingUpdater: true,"
+    },
+    {
+     "blob": "8dbe1fb0dc73dfd30db6c42b6dae9549d7fcc223",
+     "lines": "35",
+     "path": "LinearMouse/Info.plist",
+     "quote": "<key>SUFeedURL</key>"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A Mac running macOS: the project sets macOS 10.15 as the minimum, or 12.0 with the macosx27 SDK. The Accessibility permission is also needed; without it, the app shows a guide window and does not finish starting.",
+    "it": "Un Mac con macOS: il progetto imposta come minimo macOS 10.15, e 12.0 con l'SDK macosx27. Serve anche il permesso di Accessibilità: senza, l'app mostra una finestra di guida e non completa l'avvio."
+   },
+   "cites": [
+    {
+     "blob": "dca7e20971468efaec31f8821bd072bf883f6dc6",
+     "lines": "9",
+     "path": "Config.xcconfig",
+     "quote": "LM_DEPLOYMENT_TARGET = 10.15"
+    },
+    {
+     "blob": "dca7e20971468efaec31f8821bd072bf883f6dc6",
+     "lines": "10",
+     "path": "Config.xcconfig",
+     "quote": "LM_DEPLOYMENT_TARGET[sdk=macosx27.*] = 12.0"
+    },
+    {
+     "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+     "lines": "72",
+     "path": "LinearMouse/AppDelegate.swift",
+     "quote": "guard AccessibilityPermission.enabled else {"
+    },
+    {
+     "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+     "lines": "73",
+     "path": "LinearMouse/AppDelegate.swift",
+     "quote": "AccessibilityPermissionWindow.shared.show()"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "linearmouse",
+ "model": "claude-haiku-5-5",
+ "release": "v0.13.0",
+ "repo": "https://github.com/linearmouse/linearmouse",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "59",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "@Published var configuration = Configuration() {"
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "197",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "func save() {"
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "203",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "try configuration.dump(to: configurationPath)"
+      }
+     ],
+     "text": {
+      "en": "`ConfigurationState` keeps `configuration` as a `@Published` property, and the `save` method calls `dump`.",
+      "it": "`ConfigurationState` tiene `configuration` come proprietà `@Published` e il metodo `save` chiama `dump`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "163",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "ConfigurationState.shared"
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "166",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": ".sink { [weak self] configuration in"
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "188",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "if EventThread.shared.performAndWait(update) == nil {"
+      }
+     ],
+     "text": {
+      "en": "`EventTransformerManager` subscribes to `ConfigurationState.shared` with `sink` and updates its state with `performAndWait` on the event thread.",
+      "it": "`EventTransformerManager` si abbona a `ConfigurationState.shared` con `sink` e aggiorna lo stato con `performAndWait` sul thread degli eventi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "903250aa0794144d46e7596a332f98f02aa3d53b",
+       "lines": "77",
+       "path": "LinearMouse/DefaultsKeys.swift",
+       "quote": "extension Defaults.Keys {"
+      },
+      {
+       "blob": "903250aa0794144d46e7596a332f98f02aa3d53b",
+       "lines": "94",
+       "path": "LinearMouse/DefaultsKeys.swift",
+       "quote": "static let betaChannelOn = Key(\"betaChannelOn\", default: false)"
+      }
+     ],
+     "text": {
+      "en": "Preferences are declared as `Defaults.Keys` in the `DefaultsKeys` file, each with a name and a default value.",
+      "it": "Le preferenze sono dichiarate come `Defaults.Keys` nel file `DefaultsKeys`, ciascuna con nome e valore predefinito."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "0c3fc80a9704aebdbef73d6807d32352c3db62cb",
+       "lines": "64",
+       "path": "LinearMouse/EventTap/GlobalEventTap.swift",
+       "quote": "let eventTransformerResolution = manager.resolve("
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "825",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "private func getRoute("
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "129",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "configurationFileWatcher = FileWatcher("
+      }
+     ],
+     "text": {
+      "en": "The program is split into parts: one receives movements and clicks, one picks the rules, and one manages the settings file.",
+      "it": "Il programma è diviso in parti: una riceve movimenti e clic, una sceglie le regole e una gestisce il file delle impostazioni."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "168",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "configuration = try Configuration.load(from: configurationPath)"
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "203",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "try configuration.dump(to: configurationPath)"
+      }
+     ],
+     "text": {
+      "en": "Settings are read from the file at startup and written back when you save them.",
+      "it": "Le impostazioni vengono lette dal file all'avvio e scritte di nuovo quando le salvi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "264",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "private func resolveOnCurrentThread("
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "271",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "let device = DeviceManager.shared.deviceFromCGEvent(cgEvent)"
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "272",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "let pid = mouseLocationPid ?? targetPid"
+      }
+     ],
+     "text": {
+      "en": "When an event arrives, the program uses the device, the app involved and the screen to choose the rules.",
+      "it": "Quando arriva un evento, il programma usa il dispositivo, l'app coinvolta e lo schermo per scegliere le regole."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "6411d308da1bf7c47aadbe0daedd6736c724f407",
+       "lines": "5",
+       "path": "LinearMouse/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"color-space\" : \"srgb\","
+      },
+      {
+       "blob": "6411d308da1bf7c47aadbe0daedd6736c724f407",
+       "lines": "10",
+       "path": "LinearMouse/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"red\" : \"0x3A\""
+      }
+     ],
+     "text": {
+      "en": "The `AccentColor.colorset` asset declares an sRGB color with hex components in the `Contents.json` file.",
+      "it": "L'asset `AccentColor.colorset` dichiara un colore sRGB con componenti esadecimali nel file `Contents.json`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8a22f89397573c57407ca98d413c62947c4481d",
+       "lines": "6",
+       "path": "LinearMouse/UI/VisualEffectView.swift",
+       "quote": "struct VisualEffectView: NSViewRepresentable {"
+      },
+      {
+       "blob": "f8a22f89397573c57407ca98d413c62947c4481d",
+       "lines": "7",
+       "path": "LinearMouse/UI/VisualEffectView.swift",
+       "quote": "let material: NSVisualEffectView.Material"
+      },
+      {
+       "blob": "f8a22f89397573c57407ca98d413c62947c4481d",
+       "lines": "8",
+       "path": "LinearMouse/UI/VisualEffectView.swift",
+       "quote": "let blendingMode: NSVisualEffectView.BlendingMode"
+      },
+      {
+       "blob": "f8a22f89397573c57407ca98d413c62947c4481d",
+       "lines": "14",
+       "path": "LinearMouse/UI/VisualEffectView.swift",
+       "quote": "visualEffectView.state = NSVisualEffectView.State.active"
+      }
+     ],
+     "text": {
+      "en": "`VisualEffectView` is a struct that implements `NSViewRepresentable` and sets `material`, `blendingMode` and `state`.",
+      "it": "`VisualEffectView` è uno struct che implementa `NSViewRepresentable` e imposta `material`, `blendingMode` e `state`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b08861fcfdf8b050d89dc04c7312d45371695d7",
+       "lines": "12",
+       "path": "LinearMouse/UI/StatusItem.swift",
+       "quote": "private lazy var statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)"
+      },
+      {
+       "blob": "7b08861fcfdf8b050d89dc04c7312d45371695d7",
+       "lines": "16",
+       "path": "LinearMouse/UI/StatusItem.swift",
+       "quote": "private lazy var menu: NSMenu = {"
+      },
+      {
+       "blob": "7b08861fcfdf8b050d89dc04c7312d45371695d7",
+       "lines": "65",
+       "path": "LinearMouse/UI/StatusItem.swift",
+       "quote": "private lazy var quitItem: NSMenuItem = {"
+      }
+     ],
+     "text": {
+      "en": "`StatusItem` creates `statusItem` with `NSStatusBar` and builds an `NSMenu` with entries such as `quitItem`.",
+      "it": "`StatusItem` crea `statusItem` con `NSStatusBar` e costruisce un `NSMenu` con voci come `quitItem`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "6411d308da1bf7c47aadbe0daedd6736c724f407",
+       "lines": "8",
+       "path": "LinearMouse/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"blue\" : \"0xF6\","
+      },
+      {
+       "blob": "6411d308da1bf7c47aadbe0daedd6736c724f407",
+       "lines": "10",
+       "path": "LinearMouse/Assets.xcassets/AccentColor.colorset/Contents.json",
+       "quote": "\"red\" : \"0x3A\""
+      }
+     ],
+     "text": {
+      "en": "The app's accent color is a medium blue, defined in an asset file.",
+      "it": "Il colore di accento dell'app è un blu medio, definito in un file di asset."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f8a22f89397573c57407ca98d413c62947c4481d",
+       "lines": "7",
+       "path": "LinearMouse/UI/VisualEffectView.swift",
+       "quote": "let material: NSVisualEffectView.Material"
+      },
+      {
+       "blob": "f8a22f89397573c57407ca98d413c62947c4481d",
+       "lines": "14",
+       "path": "LinearMouse/UI/VisualEffectView.swift",
+       "quote": "visualEffectView.state = NSVisualEffectView.State.active"
+      }
+     ],
+     "text": {
+      "en": "One component shows a macOS system visual effect, with a chosen material and blending mode.",
+      "it": "C'è un componente che mostra un effetto visivo di sistema di macOS, con materiale e modalità di fusione scelti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "7b08861fcfdf8b050d89dc04c7312d45371695d7",
+       "lines": "12",
+       "path": "LinearMouse/UI/StatusItem.swift",
+       "quote": "private lazy var statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)"
+      },
+      {
+       "blob": "7b08861fcfdf8b050d89dc04c7312d45371695d7",
+       "lines": "65",
+       "path": "LinearMouse/UI/StatusItem.swift",
+       "quote": "private lazy var quitItem: NSMenuItem = {"
+      }
+     ],
+     "text": {
+      "en": "The small icon in the menu bar opens a menu with settings, configuration and quit options.",
+      "it": "La piccola icona nella barra dei menu apre un menu con impostazioni, configurazione e uscita."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "129",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "configurationFileWatcher = FileWatcher("
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "148",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "private func scheduleReloadFromExternalChange() {"
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "151",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "self?.reloadFromDisk()"
+      },
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "154",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "DispatchQueue.main.asyncAfter(deadline: .now() + 0.25, execute: work)"
+      }
+     ],
+     "text": {
+      "en": "`ConfigurationState` watches the file with `FileWatcher`; an external change goes through `scheduleReloadFromExternalChange`, which calls `reloadFromDisk` after 0.25 seconds.",
+      "it": "`ConfigurationState` osserva il file con `FileWatcher`; un cambio esterno passa da `scheduleReloadFromExternalChange`, che dopo 0,25 secondi richiama `reloadFromDisk`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0c3fc80a9704aebdbef73d6807d32352c3db62cb",
+       "lines": "38",
+       "path": "LinearMouse/EventTap/GlobalEventTap.swift",
+       "quote": "private let eventThread = EventThread.shared"
+      },
+      {
+       "blob": "0c3fc80a9704aebdbef73d6807d32352c3db62cb",
+       "lines": "141",
+       "path": "LinearMouse/EventTap/GlobalEventTap.swift",
+       "quote": "let token = try EventTap.observe(eventTypes, onInvalidated: onInvalidated) { [weak self] in"
+      },
+      {
+       "blob": "0c3fc80a9704aebdbef73d6807d32352c3db62cb",
+       "lines": "64",
+       "path": "LinearMouse/EventTap/GlobalEventTap.swift",
+       "quote": "let eventTransformerResolution = manager.resolve("
+      }
+     ],
+     "text": {
+      "en": "`GlobalEventTap` installs a tap with `observe` on an `EventThread` and passes events to `resolve`.",
+      "it": "`GlobalEventTap` installa un tap con `observe` su un `EventThread` e passa gli eventi a `resolve`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "825",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "private func getRoute("
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "54",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "private var eventTransformerCache = LRUCache<CacheKey, TransformerRoute>(countLimit: 16)"
+      },
+      {
+       "blob": "f458d142a531d47266a28d7138ef647196e99151",
+       "lines": "1085",
+       "path": "LinearMouse/EventTransformer/EventTransformerManager.swift",
+       "quote": "eventTransformerCache.setValue(route, forKey: cacheKey)"
+      }
+     ],
+     "text": {
+      "en": "`EventTransformerManager` builds the transformer chain in `getRoute` and caches it with `LRUCache`.",
+      "it": "`EventTransformerManager` costruisce la catena di trasformatori in `getRoute` e la mette in cache con `LRUCache`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4112793bc0d1c0ad032a5121608c2ddda0d2de34",
+       "lines": "16",
+       "path": "README.md",
+       "quote": "The mouse and trackpad utility for Mac."
+      },
+      {
+       "blob": "4445f3c520e887a4e7634ac41df8a7184c0b0c2e",
+       "lines": "38",
+       "path": "Documentation/Configuration.md",
+       "quote": "This configuration reverses the vertical scrolling direction for any mouse connected to your device."
+      }
+     ],
+     "text": {
+      "en": "LinearMouse is a Mac utility that changes how the Mac handles the mouse and trackpad, for example the scroll direction.",
+      "it": "LinearMouse è un'utilità per Mac che cambia il modo in cui il Mac tratta mouse e trackpad, per esempio il verso dello scorrimento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "111dc227c5d2c17635e548895d0b432bb913598c",
+       "lines": "135",
+       "path": "LinearMouse/State/ConfigurationState.swift",
+       "quote": "self?.scheduleReloadFromExternalChange()"
+      },
+      {
+       "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+       "lines": "142",
+       "path": "LinearMouse/AppDelegate.swift",
+       "quote": "ConfigurationState.shared.startHotReload()"
+      }
+     ],
+     "text": {
+      "en": "The settings file is reloaded automatically when you change it while the app is open.",
+      "it": "Il file delle impostazioni viene riletto automaticamente quando lo cambi mentre l'app è aperta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+       "lines": "72",
+       "path": "LinearMouse/AppDelegate.swift",
+       "quote": "guard AccessibilityPermission.enabled else {"
+      },
+      {
+       "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+       "lines": "73",
+       "path": "LinearMouse/AppDelegate.swift",
+       "quote": "AccessibilityPermissionWindow.shared.show()"
+      }
+     ],
+     "text": {
+      "en": "If the Accessibility permission is missing, the app shows a guide window and does not finish starting.",
+      "it": "Se manca il permesso di Accessibilità, l'app mostra una finestra di guida e non completa l'avvio."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+       "lines": "181",
+       "path": "LinearMouse/AppDelegate.swift",
+       "quote": "self?.lifecycleAdmission.sleeping = true"
+      },
+      {
+       "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+       "lines": "212",
+       "path": "LinearMouse/AppDelegate.swift",
+       "quote": "case .suspended:"
+      },
+      {
+       "blob": "0e36650c53e61ea7a1f1ec492d912429fcef917b",
+       "lines": "191",
+       "path": "LinearMouse/AppDelegate.swift",
+       "quote": "self?.lifecycleAdmission.sleeping = false"
+      }
+     ],
+     "text": {
+      "en": "When the Mac goes to sleep the app stops intercepting mouse and trackpad input, and it resumes on wake.",
+      "it": "Quando il Mac va in sospensione l'app ferma l'intercettazione di mouse e trackpad e riprende al risveglio."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.13.0"
+}

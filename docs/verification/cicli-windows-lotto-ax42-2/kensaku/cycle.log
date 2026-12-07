@@ -1,0 +1,85 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.0.19
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\kensaku-v1.0.19.json
+OFFICIAL https://github.com/yjid/kensaku/releases/download/v1.0.19/kensaku_1.0.19_x64_en-US.msi bytes=21995520 sha256=edcbc2566d8f0a471ed13b957f7c9d814296a190e4dad2b0c9be14d28b43fdcc
+PINNED v1.0.19 from GitHub
+AFTER version=1.0.19 source=Msi location=C:\Program Files\kensaku\kensaku.exe package={F5A4090D-3C15-46CC-B9A4-9F52E40BFD1D}
+VERIFIED kensaku_1.0.19_x64_en-US.msi v1.0.19 bytes=21995520 sha256=edcbc2566d8f0a471ed13b957f7c9d814296a190e4dad2b0c9be14d28b43fdcc
+PASS install 13.1s: kensaku installed: 1.0.19
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\kensaku.txt
+### launch
+BEFORE version=1.0.19 source=Msi location=C:\Program Files\kensaku\kensaku.exe package={F5A4090D-3C15-46CC-B9A4-9F52E40BFD1D}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name      Id MainWindowTitle FileVersion Path                                
+----      -- --------------- ----------- ----                                
+kensaku 5352 Kensaku         1.0.19      C:\Program Files\kensaku\kensaku.exe
+
+
+
+### window
+WINDOW 179 40 1101 712 Kensaku
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                
+----      -- --------------- ----------- ----                                
+kensaku 5352 Kensaku         1.0.19      C:\Program Files\kensaku\kensaku.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### update v1.0.20
+BEFORE version=1.0.19 source=Msi location=C:\Program Files\kensaku\kensaku.exe package={F5A4090D-3C15-46CC-B9A4-9F52E40BFD1D}
+RELEASE_JSON C:\sq\wax\releases\kensaku-v1.0.20.json
+OFFICIAL https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_x64_en-US.msi bytes=22020096 sha256=e2ee37753fd06a58505174fb2fe14d2fa94934f84813b1841ad485eb238364de
+AFTER version=1.0.20 source=Msi location=C:\Program Files\kensaku\kensaku.exe package={80F21E67-624F-4A1A-8C29-37A34E0774DD}
+VERIFIED kensaku_1.0.20_x64_en-US.msi v1.0.20 bytes=22020096 sha256=e2ee37753fd06a58505174fb2fe14d2fa94934f84813b1841ad485eb238364de
+PASS update 5.4s: kensaku updated to 1.0.20
+EXIT=0
+### signature
+SIGNATURE C:\Program Files\kensaku\kensaku.exe status=UnknownError signer=(persona fisica, omesso)
+### launch
+BEFORE version=1.0.20 source=Msi location=C:\Program Files\kensaku\kensaku.exe package={80F21E67-624F-4A1A-8C29-37A34E0774DD}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name       Id MainWindowTitle FileVersion Path                                
+----       -- --------------- ----------- ----                                
+kensaku 10168 Kensaku         1.0.20      C:\Program Files\kensaku\kensaku.exe
+
+
+
+### window
+WINDOW 179 40 1101 712 Kensaku
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                
+----       -- --------------- ----------- ----                                
+kensaku 10168 Kensaku         1.0.20      C:\Program Files\kensaku\kensaku.exe
+
+
+
+CLOSED 1
+CLOSED_HELPERS 0
+CLOSED_FIREWALL_PROMPT 0
+### uninstall
+BEFORE version=1.0.20 source=Msi location=C:\Program Files\kensaku\kensaku.exe package={80F21E67-624F-4A1A-8C29-37A34E0774DD}
+AFTER none
+PASS uninstall 1.5s: kensaku was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\kensaku.txt
+EXE_PRESENT C:\Program Files\kensaku\kensaku.exe = False
+FOLDER_LEFT C:\Program Files\kensaku = False
+PROCESSES_LEFT=0
+UNINSTALL_ENTRIES_LEFT=0

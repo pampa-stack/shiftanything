@@ -36,12 +36,28 @@ pub struct InstalledRelease {
     pub package: String,
 }
 
+/// The Debian package the launcher itself installed for an app (#161): its name and the version dpkg
+/// reported after the install, exactly (epoch and revision included). Detection reads it before
+/// asking apt, so a copy the launcher put there is never taken for a source's package, even when an
+/// archive offers the same version.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OwnedPackage {
+    pub package: String,
+    pub version: String,
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Manifest {
     pub apps: BTreeMap<String, Record>,
     /// For copies the system's installer keeps the record of (`apps` has none for them).
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub releases: BTreeMap<String, InstalledRelease>,
+    /// System packages the launcher installed itself, by app id.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub system_packages: BTreeMap<String, OwnedPackage>,
+    /// Exact user deployments the launcher installed from the signed Flathub remote.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub(crate) flathub: BTreeMap<String, crate::flatpak::Owned>,
 }
 
 impl Manifest {
@@ -73,6 +89,7 @@ mod tests {
             "photocraft".into(),
             InstalledRelease { tag: "v0.6.0-rc.1".into(), version: "0.6.0-rc.1".into(), package: "{00000000-0000-0000-0000-000000000001}".into() },
         );
+        m.system_packages.insert("photocraft".into(), OwnedPackage { package: "photocraft".into(), version: "1:0.5.0-1ubuntu2".into() });
         m.save(&path).unwrap();
         assert_eq!(Manifest::load(&path), m);
         // A record written before `releases` existed still reads.

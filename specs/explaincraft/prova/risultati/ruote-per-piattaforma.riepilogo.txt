@@ -1,0 +1,1 @@
+# pacchetti con codice nativo: 23; con almeno un buco: 2

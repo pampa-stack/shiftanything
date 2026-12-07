@@ -1,0 +1,4 @@
+2026-11-29T16:11:08.077974Z v3.1.2  INFO locally_uncensored_lib: LU starting version="3.1.2"
+2026-11-29T16:11:08.106934Z v3.1.2  WARN tauri_utils: `APPDIR` or `APPIMAGE` environment variable found but this application was not detected as an AppImage; this might be a security issue.
+2026-11-29T16:11:08.225125Z v3.1.2 ERROR tauri_plugin_deep_link::error: Failed to run OS command `update-desktop-database`: not found (os error 2)
+2026-11-29T16:11:08.225201Z v3.1.2  WARN locally_uncensored_lib::hf_link: could not register the link scheme of this app error=not found (os error 2)

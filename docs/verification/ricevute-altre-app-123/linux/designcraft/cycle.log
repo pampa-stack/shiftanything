@@ -1,0 +1,17 @@
+2026-11-29T19:32:15+00:00	DISK AVAILABLE 21201317888
+OFFICIAL v0.21.1 https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-x86_64.AppImage bytes=130423288 sha256=bb08f639ca036da0d271aca1f1f4c9bd711415c4f7e085bc1bf42d7b1f6e0c03
+FILE /home/qa/shift123/profile-designcraft/Applications/designcraft-0.21.1-linux-x86_64.AppImage version=0.21.1 bytes=130423288 sha256=bb08f639ca036da0d271aca1f1f4c9bd711415c4f7e085bc1bf42d7b1f6e0c03
+PASS designcraft install 6499 ms DesignCraft installed: 0.21.1
+OFFICIAL v0.21.1 https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-x86_64.AppImage bytes=130423288 sha256=bb08f639ca036da0d271aca1f1f4c9bd711415c4f7e085bc1bf42d7b1f6e0c03
+PASS designcraft open-old 5036 ms Launch request accepted
+2026-11-29T19:32:49+00:00	GUI open-old window=4194306 DesignCraft
+OFFICIAL v0.22.0 https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.AppImage bytes=130800120 sha256=f848d467e462c408dcab166d70f4c1b4a847cc0d2975e593441f03d752a7efa4
+OFFICIAL v0.21.1 https://github.com/storytold/designcraft/releases/download/v0.21.1/designcraft-0.21.1-linux-x86_64.AppImage bytes=130423288 sha256=bb08f639ca036da0d271aca1f1f4c9bd711415c4f7e085bc1bf42d7b1f6e0c03
+FILE /home/qa/shift123/profile-designcraft/Applications/designcraft-0.22.0-linux-x86_64.AppImage version=0.22.0 bytes=130800120 sha256=f848d467e462c408dcab166d70f4c1b4a847cc0d2975e593441f03d752a7efa4
+PASS designcraft update 6340 ms DesignCraft updated to 0.22.0
+OFFICIAL v0.22.0 https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.AppImage bytes=130800120 sha256=f848d467e462c408dcab166d70f4c1b4a847cc0d2975e593441f03d752a7efa4
+PASS designcraft open-new 5090 ms Launch request accepted
+2026-11-29T19:33:25+00:00	GUI open-new window=4194306 DesignCraft
+OFFICIAL v0.22.0 https://github.com/storytold/designcraft/releases/download/v0.22.0/designcraft-0.22.0-linux-x86_64.AppImage bytes=130800120 sha256=f848d467e462c408dcab166d70f4c1b4a847cc0d2975e593441f03d752a7efa4
+PASS designcraft remove 139 ms DesignCraft was removed
+2026-11-29T19:33:27+00:00	PASS NATIVE APPIMAGE CYCLE designcraft; DATA PRESERVED

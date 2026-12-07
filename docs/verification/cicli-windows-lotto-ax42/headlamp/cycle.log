@@ -1,0 +1,99 @@
+### detect
+BEFORE none
+EXIT=0
+### install v0.45.0
+BEFORE none
+RELEASE_JSON C:\sq\wax\releases\headlamp-v0.45.0.json
+OFFICIAL https://github.com/kubernetes-sigs/headlamp/releases/download/v0.45.0/Headlamp-0.45.0-win-x64.msi bytes=171182085 sha256=33dc5c69d74104dbfc0a58629750674c25a599d7f25ac354f9f2d2403b193886
+PINNED v0.45.0 from GitHub
+AFTER version=0.45.0 source=Msi location=C:\Program Files\Headlamp\headlamp.exe package={D473415D-2483-43E7-92A7-08B8358698A7}
+VERIFIED Headlamp-0.45.0-win-x64.msi v0.45.0 bytes=171182085 sha256=33dc5c69d74104dbfc0a58629750674c25a599d7f25ac354f9f2d2403b193886
+PASS install 16.8s: Headlamp installed: 0.45.0
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\headlamp.txt
+### launch
+BEFORE version=0.45.0 source=Msi location=C:\Program Files\Headlamp\headlamp.exe package={D473415D-2483-43E7-92A7-08B8358698A7}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+### open old
+
+Name        Id MainWindowTitle  FileVersion Path                                             
+----        -- ---------------  ----------- ----                                             
+Headlamp  8344 Choose a cluster 0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+Headlamp 12632                  0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+Headlamp 12912                  0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+Headlamp 15084                  0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+
+
+
+### window
+WINDOW 7 0 1273 745 Choose a cluster
+### close
+
+Name        Id MainWindowTitle  FileVersion Path                                             
+----        -- ---------------  ----------- ----                                             
+Headlamp  8344 Choose a cluster 0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+Headlamp 12632                  0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+Headlamp 12912                  0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+Headlamp 15084                  0.45.0      C:\Program Files\Headlamp\app-0.45.0\headlamp.exe
+
+
+
+CLOSED 4
+### update v0.46.0
+BEFORE version=0.45.0 source=Msi location=C:\Program Files\Headlamp\headlamp.exe package={D473415D-2483-43E7-92A7-08B8358698A7}
+RELEASE_JSON C:\sq\wax\releases\headlamp-v0.46.0.json
+OFFICIAL https://github.com/kubernetes-sigs/headlamp/releases/download/v0.46.0/Headlamp-0.46.0-win-x64.msi bytes=171320777 sha256=595e97a2046bd29faba0c2ffdab6679e030d6b44e1bba79f1d24120a989d8667
+AFTER version=0.46.0 source=Msi location=C:\Program Files\Headlamp\headlamp.exe package={E24D28A4-D933-471A-B56E-C58582B138C9}
+VERIFIED Headlamp-0.46.0-win-x64.msi v0.46.0 bytes=171320777 sha256=595e97a2046bd29faba0c2ffdab6679e030d6b44e1bba79f1d24120a989d8667
+PASS update 27.6s: Headlamp updated to 0.46.0
+EXIT=0
+### signature
+
+
+Path   : C:\Program Files\Headlamp\headlamp.exe
+Status : NotSigned
+Signer : 
+
+
+
+
+### launch
+BEFORE version=0.46.0 source=Msi location=C:\Program Files\Headlamp\headlamp.exe package={E24D28A4-D933-471A-B56E-C58582B138C9}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name        Id MainWindowTitle             FileVersion Path                                             
+----        -- ---------------             ----------- ----                                             
+Headlamp  1492 Choose a cluster - Headlamp 0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+Headlamp  7012                             0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+Headlamp 12948                             0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+Headlamp 13460                             0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+
+
+
+### window
+WINDOW 7 0 1273 745 Choose a cluster - Headlamp
+### close
+
+Name        Id MainWindowTitle             FileVersion Path                                             
+----        -- ---------------             ----------- ----                                             
+Headlamp  1492 Choose a cluster - Headlamp 0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+Headlamp  7012                             0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+Headlamp 12948                             0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+Headlamp 13460                             0.46.0      C:\Program Files\Headlamp\app-0.46.0\headlamp.exe
+
+
+
+CLOSED 4
+### uninstall
+BEFORE version=0.46.0 source=Msi location=C:\Program Files\Headlamp\headlamp.exe package={E24D28A4-D933-471A-B56E-C58582B138C9}
+AFTER none
+PASS uninstall 16.8s: Headlamp was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQaAx42\headlamp.txt
+EXE_PRESENT C:\Program Files\Headlamp\headlamp.exe = False
+UNINSTALL_ENTRIES_LEFT=0

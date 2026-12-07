@@ -1,0 +1,50 @@
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+26.4
+assessments enabled
+PASS OFFICIAL 2.0.0 Dmg https://github.com/geany/geany/releases/download/2.0.0/geany-2.0_osx_arm64.dmg 28263619 1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7
+PASS OFFICIAL 2.1.0 Dmg https://github.com/geany/geany/releases/download/2.1.0/geany-2.1_osx_arm64.dmg 29839998 13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80
+NATIVE ORIGIN geany GitHub
+PASS OFFICIAL 2.0.0 Dmg https://github.com/geany/geany/releases/download/2.0.0/geany-2.0_osx_arm64.dmg 28263619 1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7
+BUNDLE <profile>/Applications/Geany.app
+PASS NATIVE geany install: Geany installed: 2.0.0; package_bytes=28263619; elapsed=34.341s
+Identifier=org.geany.geany
+TeamIdentifier=SJQ2ZZ5SLU
+<profile>/Applications/Geany.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Jiri Techet (SJQ2ZZ5SLU)
+BUNDLE VERSION 2.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+NATIVE ORIGIN geany GitHub
+OFFERED 2.1.0 newer_without_package=None
+PASS OFFICIAL 2.1.0 Dmg https://github.com/geany/geany/releases/download/2.1.0/geany-2.1_osx_arm64.dmg 29839998 13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80
+BUNDLE <profile>/Applications/Geany.app
+PASS NATIVE geany update: Geany updated to 2.1.0; package_bytes=29839998; elapsed=28.994s
+Identifier=org.geany.geany
+TeamIdentifier=SJQ2ZZ5SLU
+<profile>/Applications/Geany.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Jiri Techet (SJQ2ZZ5SLU)
+BUNDLE VERSION 2.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS NATIVE geany open: Launch request accepted; bundle=<profile>/Applications/Geany.app
+PROCESSES 90294 <profile>/Applications/Geany.app/Contents/MacOS/geany;
+WINDOWS [0] id:8523 "senza_nome - Geany" (900x628 @ 0,33) screen:0 
+A11Y Geany (pid 90294, org.geany.geany)
+A11Y   Window: id:8523 "senza_nome - Geany" (900x628 @ 0,33)
+A11Y   Visible elements: 5  Focused: #0  Coordinates: window
+A11Y   Truncated: no
+A11Y   Screenshot skipped (--no-screenshot)
+A11Y 
+A11Y App=org.geany.geany (pid 90294)
+A11Y Window: "senza_nome - Geany", App: Geany.
+A11Y 
+A11Y 0 standard window senza_nome - Geany
+A11Y 	1 close button
+A11Y 	2 full screen button, Secondary Actions: zoom the window
+A11Y 	3 minimize button
+A11Y 	4 text senza_nome - Geany
+A11Y 
+A11Y The focused UI element is 0 standard window senza_nome - Geany.
+VERSION WHILE OPEN 2.1
+PASS NATIVE geany remove: Geany was removed; package_bytes=0; elapsed=0.119s
+PASS NATIVE CYCLE geany, private Trash and synthetic data preserved

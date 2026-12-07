@@ -1,0 +1,2 @@
+/etc/rescuezilla/no_source_overwrite
+/etc/rescuezilla/share

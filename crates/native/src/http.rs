@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
-const USER_AGENT: &str = concat!("ArtCraftLauncher/", env!("CARGO_PKG_VERSION"));
+pub(crate) const USER_AGENT: &str = concat!("ShiftAnything/", env!("CARGO_PKG_VERSION"));
 /// Largest JSON or text answer we read.
 const MAX_SMALL: u64 = 4 << 20;
 /// Largest GitHub API answer we read: 100 releases of an app with 49 assets are about 10 MB.
@@ -436,7 +436,7 @@ impl Http {
                     let target = header("location").ok_or_else(|| failed("Nightly redirect has no Location".into()))?;
                     let next = nightly_redirect(&current, target).map_err(failed)?;
                     // Production assets stay on TLS; a test fixture may redirect only to loopback HTTP.
-                    if !next.starts_with("https://") && !(is_loopback(&current) && is_loopback(&next)) {
+                    if !(next.starts_with("https://") || (is_loopback(&current) && is_loopback(&next))) {
                         return Err(failed("Nightly redirect must retain HTTPS".into()));
                     }
                     current = next;
@@ -453,6 +453,65 @@ impl Http {
             return Err("catalog resources must use the pinned HTTPS website".into());
         }
         Self::get_bytes_with(&self.no_redirect, url, max)
+    }
+
+    /// The stable index and its Metalink files are served directly by The Document Foundation.
+    pub(crate) fn get_tdf_bytes(&self, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
+        if !url.starts_with(artcraft_launcher_core::release::LIBREOFFICE_STABLE_URL) {
+            return Err("LibreOffice metadata must use the official stable directory".into());
+        }
+        Self::get_bytes_with(&self.no_redirect, url, max)
+    }
+
+    pub(crate) fn get_blender_index(&self, series: Option<(u64, u64)>) -> Result<Option<Vec<u8>>, String> {
+        let base = artcraft_launcher_core::release::BLENDER_DMG_URL;
+        let url = series.map_or_else(|| base.to_string(), |(major, minor)| format!("{base}Blender{major}.{minor}/"));
+        Self::get_bytes_with(&self.no_redirect, &url, 256 * 1024)
+    }
+
+    pub(crate) fn get_gimp_index(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::GIMP_INDEX_URL, 256 * 1024)
+    }
+
+    pub(crate) fn get_krita_downloads(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::KRITA_DOWNLOADS_URL, 128 * 1024)
+    }
+
+    pub(crate) fn get_vlc_stable_index(&self) -> Result<Option<Vec<u8>>, String> {
+        let url = format!("{}last/macosx/", artcraft_launcher_core::release::VLC_DMG_URL);
+        Self::get_bytes_with(&self.no_redirect, &url, 128 * 1024)
+    }
+
+    pub(crate) fn get_iterm2_appcast(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::ITERM2_APPCAST_URL, 32 * 1024)
+    }
+
+    pub(crate) fn get_itsycal_appcast(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::ITSYCAL_APPCAST_URL, 32 * 1024)
+    }
+
+    pub(crate) fn get_signal_mac_feed(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::SIGNAL_MAC_FEED, 32 * 1024)
+    }
+
+    pub(crate) fn get_element_index(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::ELEMENT_RELEASES_URL, 256 * 1024)
+    }
+
+    pub(crate) fn get_firefox_versions(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::FIREFOX_VERSIONS_URL, 32 * 1024)
+    }
+
+    pub(crate) fn get_firefox_sums(&self, tag: &str) -> Result<Option<Vec<u8>>, String> {
+        if !artcraft_launcher_core::release::valid_tag(tag) {
+            return Err("Invalid Firefox version".into());
+        }
+        let url = format!("{}{tag}/SHA256SUMS", artcraft_launcher_core::release::FIREFOX_ARCHIVE_URL);
+        Self::get_bytes_with(&self.no_redirect, &url, 1024 * 1024)
+    }
+
+    pub(crate) fn get_kdenlive_releases(&self) -> Result<Option<Vec<u8>>, String> {
+        Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::KDENLIVE_RELEASES_URL, 256 * 1024)
     }
 
     fn get_bytes_with(agent: &ureq::Agent, url: &str, max: usize) -> Result<Option<Vec<u8>>, String> {
@@ -473,6 +532,62 @@ impl Http {
         }
     }
 
+    /// One small file of the project's own release, within `budget` for everything (both requests).
+    /// `url` must be `prefix` plus a plain file name. A redirect is followed once, and only to
+    /// GitHub's release CDN (a loopback fixture may redirect to loopback). Nothing here follows a
+    /// link a server chooses freely, and nothing sends credentials.
+    pub fn get_release_asset(&self, url: &str, prefix: &str, max: usize, budget: Duration) -> Result<Option<Vec<u8>>, String> {
+        let name = url.strip_prefix(prefix).unwrap_or_default();
+        if name.is_empty() || !name.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_')) || name.starts_with('.') {
+            return Err("release asset URL is outside the fixed release".into());
+        }
+        let started = std::time::Instant::now();
+        let loopback = is_loopback(url);
+        let agent = |left: Duration| {
+            let tls = ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build();
+            ureq::Agent::config_builder()
+                .tls_config(tls)
+                .proxy(if loopback { None } else { crate::proxy::pick() })
+                .timeout_global(Some(left.max(Duration::from_millis(100))))
+                .http_status_as_error(false)
+                .max_redirects(0)
+                .max_redirects_will_error(false)
+                .user_agent(USER_AGENT)
+                .build()
+                .new_agent()
+        };
+        let mut resp = agent(budget).get(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
+        let status = resp.status().as_u16();
+        if (300..400).contains(&status) {
+            let target =
+                resp.headers().get("location").and_then(|v| v.to_str().ok()).map(str::to_string).ok_or("release redirect has no Location")?;
+            if !(github_release_cdn(&target) || (loopback && is_loopback(&target))) {
+                return Err("release asset redirected outside GitHub's release CDN".into());
+            }
+            let left = budget.saturating_sub(started.elapsed());
+            resp = agent(left).get(&target).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(&target)))?;
+        }
+        match resp.status().as_u16() {
+            200 => {
+                let too_big = || format!("{} sent more than {max} bytes", host(url));
+                if resp
+                    .headers()
+                    .get("content-length")
+                    .and_then(|v| v.to_str().ok())
+                    .and_then(|v| v.parse::<u64>().ok())
+                    .is_some_and(|n| n > max as u64)
+                {
+                    return Err(too_big());
+                }
+                read_bytes_capped(&mut resp, max)
+                    .map(Some)
+                    .map_err(|e| if e.contains("larger than") { too_big() } else { format!("unreadable answer ({e})") })
+            }
+            404 => Ok(None),
+            s => Err(format!("{} answered HTTP {s}", host(url))),
+        }
+    }
+
     /// Where `url` redirects to, without following it.
     pub fn redirect_target(&self, url: &str) -> Result<Option<String>, String> {
         let resp = self.no_redirect.head(url).call().map_err(|e| format!("{UNREACHABLE} {} ({e})", host(url)))?;
@@ -481,6 +596,23 @@ impl Http {
             404 => Ok(None),
             s => Err(format!("{} answered HTTP {s}", host(url))),
         }
+    }
+
+    /// Finds the length of a pinned GitHub release download without downloading the package.
+    /// Follow exactly one redirect to GitHub's release CDN.
+    pub(crate) fn github_asset_size(&self, url: &str) -> Result<u64, String> {
+        let target = self.redirect_target(url)?.filter(|target| github_release_cdn(target)).ok_or("Missing GitHub release asset redirect")?;
+        let url = target.as_str();
+        let resp = self.no_redirect.head(url).header("Accept-Encoding", "identity").call().map_err(|_| "Couldn't reach GitHub's release CDN")?;
+        if resp.status().as_u16() != 200 {
+            return Err(format!("GitHub's release CDN answered HTTP {}", resp.status().as_u16()));
+        }
+        resp.headers()
+            .get("content-length")
+            .and_then(|value| value.to_str().ok())
+            .and_then(|value| value.parse::<u64>().ok())
+            .filter(|size| (1..=MAX_DOWNLOAD).contains(size))
+            .ok_or_else(|| "Missing or invalid GitHub release asset size".into())
     }
 
     /// Downloads `url` to `dest`, checking it against `sha256` when a checksum is published (and
@@ -581,6 +713,36 @@ impl Http {
         let agent = if is_loopback(url) { &self.direct_download } else { &self.download };
         let (physical, agent) = self.request(url, agent).map_err(AttemptError::Fatal)?;
         let mut req = agent.get(physical.as_ref()).header("Accept-Encoding", "identity");
+        if [
+            artcraft_launcher_core::release::CALIBRE_DMG_URL,
+            artcraft_launcher_core::release::OPENTTD_DMG_URL,
+            artcraft_launcher_core::release::ZOTERO_DMG_URL,
+            artcraft_launcher_core::release::BLENDER_DMG_URL,
+            artcraft_launcher_core::release::VLC_DMG_URL,
+            artcraft_launcher_core::release::INKSCAPE_DMG_URL,
+            artcraft_launcher_core::release::KDENLIVE_DMG_URL,
+            artcraft_launcher_core::release::ITERM2_ZIP_URL,
+            artcraft_launcher_core::release::ITSYCAL_ZIP_URL,
+            artcraft_launcher_core::release::SIGNAL_DMG_URL,
+            artcraft_launcher_core::release::FIREFOX_ARCHIVE_URL,
+            artcraft_launcher_core::release::ELEMENT_DMG_URL,
+            artcraft_launcher_core::release::AIONUI_DMG_URL,
+            artcraft_launcher_core::release::SCUMMVM_DMG_URL,
+        ]
+        .iter()
+        .any(|prefix| url.starts_with(prefix))
+        {
+            req = req.config().https_only(true).max_redirects(0).build();
+        } else if [
+            artcraft_launcher_core::release::LIBREOFFICE_STABLE_URL,
+            artcraft_launcher_core::release::GIMP_DMG_URL,
+            artcraft_launcher_core::release::KRITA_DMG_URL,
+        ]
+        .iter()
+        .any(|prefix| url.starts_with(prefix))
+        {
+            req = req.config().https_only(true).build();
+        }
         if have > 0 {
             req = req.header("Range", &format!("bytes={have}-"));
         }
@@ -838,6 +1000,12 @@ fn nightly_safe_url(url: &str) -> Result<(), String> {
     Ok(())
 }
 
+fn github_release_cdn(url: &str) -> bool {
+    url.parse::<ureq::http::Uri>().is_ok_and(|uri| {
+        uri.scheme_str() == Some("https") && uri.authority().is_some_and(|authority| authority.as_str() == "release-assets.githubusercontent.com")
+    })
+}
+
 /// GitHub uses absolute asset redirects. Also support ordinary relative fixture Locations;
 /// every resulting URL is validated before a request and never inherits an Authorization header.
 fn nightly_redirect(current: &str, target: &str) -> Result<String, String> {
@@ -1014,6 +1182,20 @@ pub(crate) mod tests {
         }
         for base in ["https://github.com/", "http://127.0.0.1.evil:9021/", "http://user@localhost:9021/", "http://localhost:9021/#fragment"] {
             assert!(NightlyMirror::new(base).is_err(), "{base}");
+        }
+    }
+
+    #[test]
+    fn release_asset_probe_only_follows_the_https_github_cdn() {
+        assert!(github_release_cdn("https://release-assets.githubusercontent.com/github-production-release-asset-2e65be/123?sp=r"));
+        for target in [
+            "http://release-assets.githubusercontent.com/123",
+            "https://release-assets.githubusercontent.com.example.com/123",
+            "https://release-assets.githubusercontent.com@example.com/123",
+            "https://github.com/owner/repository/releases/latest",
+            "https://127.0.0.1/123",
+        ] {
+            assert!(!github_release_cdn(target), "{target}");
         }
     }
 

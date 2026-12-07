@@ -1,0 +1,6 @@
+title=PDFsam Basic - Home
+WM_CLASS(STRING) = "org.pdfsam.gui.PdfsamApp", "org.pdfsam.gui.PdfsamApp"
+WM_NAME(STRING) = "PDFsam Basic - Home"
+_NET_WM_PID(CARDINAL) = 38439
+  Width: 1142
+  Height: 830

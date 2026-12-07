@@ -1,0 +1,6 @@
+title=New tab - Zeal
+WM_CLASS(STRING) = "AppRun.wrapped", "Zeal"
+WM_NAME(STRING) = "New tab - Zeal"
+_NET_WM_PID(CARDINAL) = 15171
+  Width: 900
+  Height: 600

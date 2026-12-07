@@ -1,0 +1,477 @@
+{
+ "checked": {
+  "commit": "1469832361b4c3687ec7d589c1b4efe4d3b742ee",
+  "content_sha256": "bc79d06be50f5d7204fc3b304ff0ea6d75d59aabda731df2dffe229ecc957271"
+ },
+ "commit": "1469832361b4c3687ec7d589c1b4efe4d3b742ee",
+ "faq": [
+  {
+   "answer": {
+    "en": "It automates the Mac through scripts, which can control various parts of the system.",
+    "it": "Serve ad automatizzare il Mac tramite script, che possono controllare varie parti del sistema."
+   },
+   "cites": [
+    {
+     "blob": "587d14529190214b1e6b22b8ce61b9962231fbc5",
+     "lines": "13",
+     "path": "README.md",
+     "quote": "This is a tool for powerful automation of OS X."
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Your instructions live in the configuration file, inside its folder; deleting the preferences does not remove those files.",
+    "it": "Le tue istruzioni stanno nel file di configurazione, dentro la sua cartella; cancellare le preferenze non rimuove quei file."
+   },
+   "cites": [
+    {
+     "blob": "587d14529190214b1e6b22b8ce61b9962231fbc5",
+     "lines": "30",
+     "path": "README.md",
+     "quote": "you will need to create `~/.hammerspoon/init.lua`"
+    },
+    {
+     "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+     "lines": "162",
+     "path": "Hammerspoon/MJAppDelegate.m",
+     "quote": "This does not remove anything in ~/.hammerspoon/"
+    }
+   ],
+   "question": {
+    "en": "Where is my data kept?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac, installed with Homebrew or by downloading the app, and accessibility permission for the functions that read keystrokes.",
+    "it": "Serve un Mac, installata con Homebrew o scaricando l'app, e il permesso di accessibilità per le funzioni che leggono i tasti."
+   },
+   "cites": [
+    {
+     "blob": "587d14529190214b1e6b22b8ce61b9962231fbc5",
+     "lines": "26",
+     "path": "README.md",
+     "quote": "`brew install hammerspoon --cask`"
+    },
+    {
+     "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+     "lines": "285",
+     "path": "Hammerspoon/MJLua.m",
+     "quote": "will fail until Accessibility is enabled and the Hammerspoon application is relaunched"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "id": "hammerspoon",
+ "model": "claude-haiku-5-5",
+ "release": "1.1.1",
+ "repo": "https://github.com/Hammerspoon/hammerspoon",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c00c6ba6869b31ba8b6e8637d8763a59322492aa",
+       "lines": "4",
+       "path": "Hammerspoon/MJConfigUtils.m",
+       "quote": "NSString* MJConfigDir(void) {"
+      },
+      {
+       "blob": "c00c6ba6869b31ba8b6e8637d8763a59322492aa",
+       "lines": "5",
+       "path": "Hammerspoon/MJConfigUtils.m",
+       "quote": "return [MJConfigFileFullPath() stringByDeletingLastPathComponent];"
+      }
+     ],
+     "text": {
+      "en": "`MJConfigDir` returns the folder that contains the path given by `MJConfigFileFullPath`.",
+      "it": "`MJConfigDir` restituisce la cartella che contiene il percorso di `MJConfigFileFullPath`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "813",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "static luaL_Reg corelib[] = {"
+      }
+     ],
+     "text": {
+      "en": "`corelib` is the table that lists the functions exposed to Lua, for example reload.",
+      "it": "`corelib` è la tabella che elenca le funzioni esposte a Lua, per esempio reload."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "318",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender {"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "319",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "MJLuaDestroy();"
+      }
+     ],
+     "text": {
+      "en": "On shutdown, `applicationShouldTerminate` calls `MJLuaDestroy`.",
+      "it": "Alla chiusura, `applicationShouldTerminate` chiama `MJLuaDestroy`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "121",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "if ([flatSupportedExtensions containsObject:fileExtension]) {"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "131",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "fileDroppedToDockIcon(fileAndPath);"
+      }
+     ],
+     "text": {
+      "en": "The code checks whether the extension is supported; if it is not, it calls `fileDroppedToDockIcon`.",
+      "it": "Il codice controlla se l'estensione è tra quelle supportate; se non lo è, chiama `fileDroppedToDockIcon`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "242",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "MJEnsureDirectoryExists(MJConfigDir());"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "291",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "MJLuaCreate();"
+      }
+     ],
+     "text": {
+      "en": "On startup, the app prepares the configuration folder and then starts the Lua engine.",
+      "it": "All'avvio, l'app prepara la cartella di configurazione e poi avvia il motore Lua."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "813",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "static luaL_Reg corelib[] = {"
+      }
+     ],
+     "text": {
+      "en": "The functions that Lua code can use are listed in a table inside the MJLua file.",
+      "it": "Le funzioni che il codice Lua può usare sono elencate in una tabella dentro il file MJLua."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c00c6ba6869b31ba8b6e8637d8763a59322492aa",
+       "lines": "4",
+       "path": "Hammerspoon/MJConfigUtils.m",
+       "quote": "NSString* MJConfigDir(void) {"
+      },
+      {
+       "blob": "c00c6ba6869b31ba8b6e8637d8763a59322492aa",
+       "lines": "5",
+       "path": "Hammerspoon/MJConfigUtils.m",
+       "quote": "return [MJConfigFileFullPath() stringByDeletingLastPathComponent];"
+      }
+     ],
+     "text": {
+      "en": "The configuration folder is the one that contains the configuration file.",
+      "it": "La cartella di configurazione è quella che contiene il file di configurazione."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "323",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "- (void) registerDefaultDefaults {"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "332",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "HSPreferencesDarkModeKey: @NO,"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "333",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "HSConsoleDarkModeKey: @NO,"
+      }
+     ],
+     "text": {
+      "en": "`registerDefaultDefaults` registers `HSPreferencesDarkModeKey` and `HSConsoleDarkModeKey` as defaults, both set to NO.",
+      "it": "`registerDefaultDefaults` registra come default `HSPreferencesDarkModeKey` e `HSConsoleDarkModeKey`, entrambe a NO."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "661",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "static int preferencesDarkMode(lua_State* L) {"
+      },
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "667",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "[[MJPreferencesWindowController singleton] reflectDefaults] ;"
+      }
+     ],
+     "text": {
+      "en": "`preferencesDarkMode` reads the dark mode setting and, when given a value, calls `reflectDefaults`.",
+      "it": "`preferencesDarkMode` legge la modalità scura e, quando riceve un valore, chiama `reflectDefaults`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "862",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "void MJLuaReplace(void) {"
+      },
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "865",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "initializeConsoleColorsAndFont] ;"
+      }
+     ],
+     "text": {
+      "en": "`MJLuaReplace` calls `initializeConsoleColorsAndFont` before recreating the Lua environment.",
+      "it": "`MJLuaReplace` chiama `initializeConsoleColorsAndFont` prima di ricreare l'ambiente Lua."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "332",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "HSPreferencesDarkModeKey: @NO,"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "333",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "HSConsoleDarkModeKey: @NO,"
+      }
+     ],
+     "text": {
+      "en": "Hammerspoon has two dark mode settings, one for the Preferences window and one for the console, both turned off by default.",
+      "it": "Hammerspoon ha due impostazioni di modalità scura, una per le Preferenze e una per la console, entrambe spente di default."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "654",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "Set or display whether or not the Preferences panel should display in dark mode."
+      },
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "661",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "static int preferencesDarkMode(lua_State* L) {"
+      }
+     ],
+     "text": {
+      "en": "From scripts you can read or change the dark mode of the Preferences window.",
+      "it": "Dagli script puoi leggere o cambiare la modalità scura della finestra delle Preferenze."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "862",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "void MJLuaReplace(void) {"
+      },
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "865",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "initializeConsoleColorsAndFont] ;"
+      }
+     ],
+     "text": {
+      "en": "When you reload the configuration, the console reapplies its colors and font.",
+      "it": "Quando ricarichi la configurazione, la console riprende i suoi colori e il suo font."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "73cce528d30126ccd4be63b331ab302bea1c57d7",
+       "lines": "8",
+       "path": "Hammerspoon/MJAccessibilityUtils.m",
+       "quote": "BOOL MJAccessibilityIsEnabled(void) {"
+      },
+      {
+       "blob": "73cce528d30126ccd4be63b331ab302bea1c57d7",
+       "lines": "11",
+       "path": "Hammerspoon/MJAccessibilityUtils.m",
+       "quote": "isEnabled = AXIsProcessTrustedWithOptions(NULL);"
+      }
+     ],
+     "text": {
+      "en": "The function `MJAccessibilityIsEnabled` asks the system whether the app is authorized, through `AXIsProcessTrustedWithOptions`.",
+      "it": "La funzione `MJAccessibilityIsEnabled` chiede al sistema se l'app è autorizzata, tramite `AXIsProcessTrustedWithOptions`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "150",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "- (void)applicationDidFinishLaunching:(NSNotification *)aNotification {"
+      },
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "291",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "MJLuaCreate();"
+      }
+     ],
+     "text": {
+      "en": "In `applicationDidFinishLaunching` the code creates the Lua environment by calling `MJLuaCreate`.",
+      "it": "In `applicationDidFinishLaunching` il codice crea l'ambiente Lua chiamando `MJLuaCreate`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "900",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "void MJLuaInit(void) {"
+      },
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "910",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "int loadresult = luaL_loadfile(L,"
+      }
+     ],
+     "text": {
+      "en": "`MJLuaInit` loads the setup.lua file with `luaL_loadfile`.",
+      "it": "`MJLuaInit` carica il file setup.lua con `luaL_loadfile`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "221",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "static int core_reload(lua_State* L) {"
+      },
+      {
+       "blob": "4c3e3ed31bee4192d0eb49d04162cdcb7a42eff0",
+       "lines": "223",
+       "path": "Hammerspoon/MJLua.m",
+       "quote": "MJLuaReplace();"
+      }
+     ],
+     "text": {
+      "en": "`core_reload` calls `MJLuaReplace` to recreate the Lua environment.",
+      "it": "`core_reload` richiama `MJLuaReplace` per ricreare l'ambiente Lua."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "587d14529190214b1e6b22b8ce61b9962231fbc5",
+       "lines": "30",
+       "path": "README.md",
+       "quote": "Out of the box, Hammerspoon does nothing"
+      }
+     ],
+     "text": {
+      "en": "Right after installation, Hammerspoon does nothing: you write the instructions yourself in a configuration file.",
+      "it": "Appena installata, Hammerspoon non fa niente: sei tu a scrivere le istruzioni in un file di configurazione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "587d14529190214b1e6b22b8ce61b9962231fbc5",
+       "lines": "13",
+       "path": "README.md",
+       "quote": "This is a tool for powerful automation of OS X."
+      }
+     ],
+     "text": {
+      "en": "It is a tool for automating the Mac with small scripts written in the Lua language.",
+      "it": "È uno strumento per automatizzare il Mac con piccoli script scritti in linguaggio Lua."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1f0d2fb0d8fd650aa5348667e143c2a4455f4edc",
+       "lines": "162",
+       "path": "Hammerspoon/MJAppDelegate.m",
+       "quote": "This does not remove anything in ~/.hammerspoon/"
+      }
+     ],
+     "text": {
+      "en": "If you delete the app preferences, your configuration files stay where they are.",
+      "it": "Se cancelli le preferenze dell'app, i tuoi file di configurazione restano dove sono."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "1.1.1"
+}

@@ -1,0 +1,593 @@
+{
+ "checked": {
+  "commit": "9351fcc5803aba73b4e47313cf2516f6bff95650",
+  "content_sha256": "2b4c50638fc38cd1432126a32c1f43a0945bc9ed0fa95d6505d688762c8e4fe9"
+ },
+ "commit": "9351fcc5803aba73b4e47313cf2516f6bff95650",
+ "faq": [
+  {
+   "answer": {
+    "en": "It opens the selected folder or file from Finder directly in a terminal or an editor. You can use it from the right-click menu, the Finder toolbar, the menu bar, or with keyboard shortcuts.",
+    "it": "Serve ad aprire la cartella o il file selezionato nel Finder direttamente in un terminale o in un editor. Si usa dal menu del tasto destro, dalla barra strumenti del Finder, dalla barra dei menu o con scorciatoie da tastiera."
+   },
+   "cites": [
+    {
+     "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+     "lines": "50",
+     "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+     "quote": "case .contextualMenuForContainer,"
+    },
+    {
+     "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+     "lines": "67",
+     "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+     "quote": "case .toolbarItemMenu:"
+    },
+    {
+     "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+     "lines": "18",
+     "path": "OpenInTerminal/AppDelegate.swift",
+     "quote": "let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)"
+    },
+    {
+     "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+     "lines": "275",
+     "path": "OpenInTerminal/AppDelegate.swift",
+     "quote": "func bindShortcuts() {"
+    }
+   ],
+   "question": {
+    "en": "What is this app for?",
+    "it": "A cosa serve questa app?"
+   }
+  },
+  {
+   "answer": {
+    "en": "Settings are stored with UserDefaults: the Lite versions use the standard preferences, the others the app's group suite. The log goes to the Logs folder of the user's library and also records the paths that are opened.",
+    "it": "Le impostazioni sono salvate con UserDefaults: le versioni Lite usano le preferenze standard, le altre la suite di gruppo dell'app. Il log va nella cartella Logs della libreria dell'utente e registra anche i percorsi aperti."
+   },
+   "cites": [
+    {
+     "blob": "cf1c973226bca9b13d3b802cf763bb9a5a6e2d98",
+     "lines": "18",
+     "path": "OpenInTerminalCore/Defaults.swift",
+     "quote": "return UserDefaults.standard"
+    },
+    {
+     "blob": "cf1c973226bca9b13d3b802cf763bb9a5a6e2d98",
+     "lines": "20",
+     "path": "OpenInTerminalCore/Defaults.swift",
+     "quote": "return GroupDefaults ?? UserDefaults.standard"
+    },
+    {
+     "blob": "3ce9de9a787a8ef20d36900c46ab71a18de60569",
+     "lines": "140",
+     "path": "OpenInTerminalCore/Log.swift",
+     "quote": "path = \"\\(url.path)/Logs\""
+    },
+    {
+     "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+     "lines": "55",
+     "path": "OpenInTerminalCore/App.swift",
+     "quote": "logw(\"open \" + arguments.joined(separator: \" \"))"
+    }
+   ],
+   "question": {
+    "en": "Where is my data stored?",
+    "it": "Dove stanno i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "You need a Mac with macOS and permission to access Finder and Terminal. The builds are not signed, so they must be trusted before use. On macOS 15 and later, the README steps are needed for the menu items to appear.",
+    "it": "Serve un Mac con macOS e il permesso di accesso al Finder e al Terminale. Le build non sono firmate, quindi vanno considerate attendibili prima dell'uso. Su macOS 15 o successivi bisogna seguire le istruzioni del README per far comparire le voci nel menu."
+   },
+   "cites": [
+    {
+     "blob": "65bb897b797c2dab8423f669f1667a64f0a9db30",
+     "lines": "35",
+     "path": "README.md",
+     "quote": "Before using these apps, please either trust the unsigned binaries or sign them yourself."
+    },
+    {
+     "blob": "65bb897b797c2dab8423f669f1667a64f0a9db30",
+     "lines": "47",
+     "path": "README.md",
+     "quote": "Note: If you're on macOS 15 and above then you must follow the instructions in this document to make the context menu items appear."
+    },
+    {
+     "blob": "579dda341e9df02c9821734af32d13a73a8fb1c1",
+     "lines": "28",
+     "path": "OpenInTerminal/Info.plist",
+     "quote": "Please give permissions to access your Finder &amp; Terminal"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-30",
+ "id": "openinterminal",
+ "model": "claude-haiku-5-5",
+ "release": "v2.3.9",
+ "repo": "https://github.com/Ji4n1ng/OpenInTerminal",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "29",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "func applicationDidFinishLaunching(_ notification: Notification) {"
+      },
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "30",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "DefaultsManager.shared.firstSetup()"
+      }
+     ],
+     "text": {
+      "en": "`applicationDidFinishLaunching` calls `firstSetup` at launch, before connecting the other parts.",
+      "it": "`applicationDidFinishLaunching` chiama `firstSetup` all'avvio dell'app, prima di collegare le altre parti."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "192",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "@objc func openDefaultTerminal() {"
+      },
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "194",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "if let terminal = DefaultsManager.shared.defaultTerminal {"
+      },
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "198",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "guard let selectedTerminal = AppManager.shared.pickTerminalAlert() else {"
+      }
+     ],
+     "text": {
+      "en": "`openDefaultTerminal` uses the terminal saved in the settings, otherwise it calls `pickTerminalAlert` to ask the user.",
+      "it": "`openDefaultTerminal` usa il terminale salvato nelle impostazioni, altrimenti chiama `pickTerminalAlert` per chiederlo all'utente."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba087b1cacba4f224a22032d4fd3066d17e1e3b8",
+       "lines": "10",
+       "path": "OpenInTerminalCore/FinderManager.swift",
+       "quote": "import ScriptingBridge"
+      },
+      {
+       "blob": "ba087b1cacba4f224a22032d4fd3066d17e1e3b8",
+       "lines": "28",
+       "path": "OpenInTerminalCore/FinderManager.swift",
+       "quote": "if let firstItem = (selectionItems as! Array<AnyObject>).first {"
+      }
+     ],
+     "text": {
+      "en": "`FinderManager` reads the Finder selection through `ScriptingBridge` and takes the first item.",
+      "it": "`FinderManager` legge la selezione del Finder tramite `ScriptingBridge` e prende il primo elemento."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "14",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "class AppDelegate: NSObject, NSApplicationDelegate {"
+      },
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "18",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "14",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "class FinderSync: FIFinderSync {"
+      },
+      {
+       "blob": "4540be82fa8cc0e849ffe465a4c87350ddab8cd5",
+       "lines": "11",
+       "path": "OpenInTerminalCore/AppManager.swift",
+       "quote": "public class AppManager {"
+      }
+     ],
+     "text": {
+      "en": "The app is split into three parts: the app that lives in the menu bar, the extension that works inside Finder, and a shared library used by the other two.",
+      "it": "L'app è divisa in tre parti: l'app che sta nella barra dei menu, l'estensione che lavora dentro il Finder e una libreria comune usata dalle altre due."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "359",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "public func firstSetup() {"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "369",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "defaultTerminal = SupportedApps.terminal.app"
+      },
+      {
+       "blob": "1769739e8fa022c268507bbcb1c69f1106d48305",
+       "lines": "30",
+       "path": "OpenInTerminal/AppDelegate.swift",
+       "quote": "DefaultsManager.shared.firstSetup()"
+      }
+     ],
+     "text": {
+      "en": "On first launch the app sets the initial values of the preferences.",
+      "it": "Alla prima apertura l'app imposta i valori iniziali delle preferenze."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "3ce9de9a787a8ef20d36900c46ab71a18de60569",
+       "lines": "140",
+       "path": "OpenInTerminalCore/Log.swift",
+       "quote": "path = \"\\(url.path)/Logs\""
+      },
+      {
+       "blob": "3ce9de9a787a8ef20d36900c46ab71a18de60569",
+       "lines": "155",
+       "path": "OpenInTerminalCore/Log.swift",
+       "quote": "public func logw(_ text: String) {"
+      },
+      {
+       "blob": "3ce9de9a787a8ef20d36900c46ab71a18de60569",
+       "lines": "156",
+       "path": "OpenInTerminalCore/Log.swift",
+       "quote": "Log.logger.write(text)"
+      }
+     ],
+     "text": {
+      "en": "When the app writes a log message, it appends it to a text file in the Logs folder of the user's library.",
+      "it": "Quando l'app scrive un messaggio nel log, lo aggiunge a un file di testo nella cartella Logs della libreria dell'utente."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "249",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "public func getAppIcon(_ app: App) -> NSImage? {"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "250",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "switch customMenuIconOption {"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "265",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "return NSImage(named: \"context_menu_icon_color_terminal\")"
+      }
+     ],
+     "text": {
+      "en": "`getAppIcon` in `DefaultsManager` picks the icon based on `customMenuIconOption`.",
+      "it": "`getAppIcon` in `DefaultsManager` sceglie l'icona in base a `customMenuIconOption`."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "93",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "var copyPathItem: NSMenuItem {"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "100",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "let copyPathIcon = NSImage(named: \"context_menu_icon_path\")"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "103",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "let copyPathIcon = NSImage(named: \"context_menu_icon_color_path\")"
+      }
+     ],
+     "text": {
+      "en": "`copyPathItem` uses the simple path icon or the colored one, depending on the chosen option.",
+      "it": "`copyPathItem` usa l'icona semplice del percorso oppure quella a colori, secondo l'opzione scelta."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0579c8174bc7ebdb040c52d70bfd132ed035d9d3",
+       "lines": "9",
+       "path": "OpenInTerminal/Icons.xcassets/context_menu_icon_color_terminal.imageset/Contents.json",
+       "quote": "\"filename\" : \"context_menu_icon_color_terminal@2x.png\","
+      },
+      {
+       "blob": "0579c8174bc7ebdb040c52d70bfd132ed035d9d3",
+       "lines": "14",
+       "path": "OpenInTerminal/Icons.xcassets/context_menu_icon_color_terminal.imageset/Contents.json",
+       "quote": "\"filename\" : \"context_menu_icon_color_terminal@3x.png\","
+      }
+     ],
+     "text": {
+      "en": "The Contents.json file of the colored terminal icon lists the 2x and 3x versions of the image.",
+      "it": "Il file Contents.json dell'icona a colori del terminale elenca le versioni 2x e 3x dell'immagine."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "229",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "let optionValue = Defaults[.customMenuIconOption] ?? \"no\""
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "375",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "customMenuIconOption = .no"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "259",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "case .original:"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "265",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "return NSImage(named: \"context_menu_icon_color_terminal\")"
+      }
+     ],
+     "text": {
+      "en": "Menu icons are off by default. With the original option, the app uses its own icon when it finds one, otherwise the colored terminal icon.",
+      "it": "Di default le icone del menu sono spente. Con l'opzione originale, l'app usa l'icona propria quando la trova, altrimenti l'icona a colori del terminale."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "6651773dd62593394fd6b33e5ac726feda2e2e5e",
+       "lines": "66",
+       "path": "OpenInTerminalCore/Constants.swift",
+       "quote": "public enum CustomMenuIconOption: String {"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "229",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "let optionValue = Defaults[.customMenuIconOption] ?? \"no\""
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "253",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "case .simple:"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "259",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "case .original:"
+      }
+     ],
+     "text": {
+      "en": "Menu entries can show no icon, simple icons, or original icons.",
+      "it": "Le voci del menu possono mostrare nessuna icona, icone semplici oppure icone originali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "0579c8174bc7ebdb040c52d70bfd132ed035d9d3",
+       "lines": "9",
+       "path": "OpenInTerminal/Icons.xcassets/context_menu_icon_color_terminal.imageset/Contents.json",
+       "quote": "\"filename\" : \"context_menu_icon_color_terminal@2x.png\","
+      },
+      {
+       "blob": "0579c8174bc7ebdb040c52d70bfd132ed035d9d3",
+       "lines": "16",
+       "path": "OpenInTerminal/Icons.xcassets/context_menu_icon_color_terminal.imageset/Contents.json",
+       "quote": "\"scale\" : \"3x\""
+      }
+     ],
+     "text": {
+      "en": "The colored terminal icon comes in three resolution versions, for normal and high density screens.",
+      "it": "L'icona a colori del terminale esiste in tre versioni di risoluzione, per schermi normali e ad alta densità."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "61",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "if isCustomMenuApplyToContext {"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "62",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "menu = createCustomMenu(useSubmenu: useSubmenu)"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "64",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "menu = createDefaultMenu(useSubmenu: useSubmenu)"
+      }
+     ],
+     "text": {
+      "en": "`FinderSync` chooses between `createCustomMenu` and `createDefaultMenu` based on the Finder context menu option.",
+      "it": "`FinderSync` sceglie tra `createCustomMenu` e `createDefaultMenu` in base all'opzione del menu contestuale del Finder."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+       "lines": "44",
+       "path": "OpenInTerminalCore/App.swift",
+       "quote": "public func openOutsideSandbox() throws {"
+      },
+      {
+       "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+       "lines": "46",
+       "path": "OpenInTerminalCore/App.swift",
+       "quote": "Launch the `open` command directly, passing each path as a discrete"
+      },
+      {
+       "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+       "lines": "53",
+       "path": "OpenInTerminalCore/App.swift",
+       "quote": "process.executableURL = URL(fileURLWithPath: \"/usr/bin/open\")"
+      }
+     ],
+     "text": {
+      "en": "`openOutsideSandbox` passes paths as separate arguments to the system open command instead of building a shell string.",
+      "it": "`openOutsideSandbox` passa i percorsi come argomenti separati al comando open del sistema, invece di costruire una stringa di shell."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "329",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "public func getOpenArguments(_ app: App) -> [String] {"
+      },
+      {
+       "blob": "e023c08cedba49b2a4cfc13246bcb7f6991d76f9",
+       "lines": "346",
+       "path": "OpenInTerminalCore/DefaultsManager.swift",
+       "quote": "return [\"-a\", app.name]"
+      }
+     ],
+     "text": {
+      "en": "For generic apps, `getOpenArguments` returns a list of arguments in which the app name is a single item.",
+      "it": "Per le app generiche `getOpenArguments` restituisce un elenco di argomenti in cui il nome dell'app è un elemento singolo."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "67",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "case .toolbarItemMenu:"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "129",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "let openInTerminalItem = NSMenuItem(title: terminalTitle,"
+      },
+      {
+       "blob": "44480a449a971acaea0d48e1e9a3f2dd25ba2650",
+       "lines": "138",
+       "path": "OpenInTerminalFinderExtension/FinderSync.swift",
+       "quote": "let openInEditorItem = NSMenuItem(title: editorTitle,"
+      }
+     ],
+     "text": {
+      "en": "The app adds some entries to the menu that appears on right click in Finder and to the toolbar: pick a terminal or an editor and the selected folder or file opens there.",
+      "it": "L'app aggiunge alcune voci al menu che compare col tasto destro sul Finder e alla barra degli strumenti: scegli un terminale o un editor e si apre la cartella o il file selezionato."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ba087b1cacba4f224a22032d4fd3066d17e1e3b8",
+       "lines": "28",
+       "path": "OpenInTerminalCore/FinderManager.swift",
+       "quote": "if let firstItem = (selectionItems as! Array<AnyObject>).first {"
+      },
+      {
+       "blob": "ba087b1cacba4f224a22032d4fd3066d17e1e3b8",
+       "lines": "38",
+       "path": "OpenInTerminalCore/FinderManager.swift",
+       "quote": "target = (firstWindow as! FinderFinderWindow).target?.get() as! FinderItem"
+      },
+      {
+       "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+       "lines": "66",
+       "path": "OpenInTerminalCore/App.swift",
+       "quote": "var path = try FinderManager.shared.getPathToFrontFinderWindowOrSelectedFile()"
+      },
+      {
+       "blob": "183a81eee687ce7e8909fc935651658439121f7c",
+       "lines": "70",
+       "path": "OpenInTerminalCore/App.swift",
+       "quote": "path = desktopPath"
+      }
+     ],
+     "text": {
+      "en": "If a file or folder is selected, the app uses it; otherwise it uses the first open Finder window; if there is none either, it uses the Desktop.",
+      "it": "Se è selezionato un file o una cartella, l'app usa quello; altrimenti usa la prima finestra del Finder aperta; se non c'è nemmeno quella, usa il Desktop."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "cf1c973226bca9b13d3b802cf763bb9a5a6e2d98",
+       "lines": "12",
+       "path": "OpenInTerminalCore/Defaults.swift",
+       "quote": "let GroupDefaults = UserDefaults(suiteName: Constants.Id.Group)"
+      },
+      {
+       "blob": "cf1c973226bca9b13d3b802cf763bb9a5a6e2d98",
+       "lines": "45",
+       "path": "OpenInTerminalCore/Defaults.swift",
+       "quote": "static let defaultTerminal = DefaultsKey<String>(\"DefaultTerminal\")"
+      }
+     ],
+     "text": {
+      "en": "Settings such as the default terminal are saved in the app's preferences on the Mac.",
+      "it": "Le impostazioni, come il terminale predefinito, sono salvate nelle preferenze dell'app sul Mac."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v2.3.9"
+}

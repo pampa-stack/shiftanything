@@ -1,0 +1,536 @@
+{
+ "checked": {
+  "commit": "ac140f809d554981a5276d748e6193fcf4d4bdfa",
+  "content_sha256": "0a141acb84cf47f7b42e3f13cda882f2bf1fd0195ccc23aa98fc6f78e5e1cc43"
+ },
+ "commit": "ac140f809d554981a5276d748e6193fcf4d4bdfa",
+ "faq": [
+  {
+   "answer": {
+    "en": "It is for reading and editing PDF files: you can merge several files into one, split a document every n pages, and open password-protected documents.",
+    "it": "Serve a leggere e modificare file PDF: si possono unire più file in uno, dividere un documento ogni n pagine e aprire documenti protetti con password."
+   },
+   "cites": [
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "199",
+     "path": "README.md",
+     "quote": "merges any number of PDFs into one"
+    },
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "201",
+     "path": "README.md",
+     "quote": "divides a document every"
+    },
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "223",
+     "path": "README.md",
+     "quote": "user and owner passwords, including Unicode passwords normalised with SASLprep"
+    }
+   ],
+   "question": {
+    "en": "What is PdfCraft for?",
+    "it": "A cosa serve PdfCraft?"
+   }
+  },
+  {
+   "answer": {
+    "en": "They stay on your computer: no account is needed, and the app sends no telemetry and uploads nothing to a cloud service.",
+    "it": "Restano sul tuo computer: non serve un account e il programma non invia telemetria né carica nulla su un servizio cloud."
+   },
+   "cites": [
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "288",
+     "path": "README.md",
+     "quote": "Documents never leave your machine."
+    },
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "103",
+     "path": "README.md",
+     "quote": "No account, no telemetry, no cloud."
+    }
+   ],
+   "question": {
+    "en": "Where does my data go?",
+    "it": "Dove finiscono i miei dati?"
+   }
+  },
+  {
+   "answer": {
+    "en": "A ready-made build for macOS, Windows, Linux or FreeBSD is enough, or the browser version. Building from source needs Rust 1.95 or later.",
+    "it": "Basta una versione già pronta per macOS, Windows, Linux o FreeBSD, oppure il browser. Compilarla dal codice richiede Rust 1.95 o successivo."
+   },
+   "cites": [
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "424",
+     "path": "README.md",
+     "quote": "has ready-made builds for macOS"
+    },
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "397",
+     "path": "README.md",
+     "quote": "Building needs Rust 1.95 or later."
+    },
+    {
+     "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+     "lines": "287",
+     "path": "README.md",
+     "quote": "through WebAssembly, from the same Rust codebase"
+    }
+   ],
+   "question": {
+    "en": "What do I need to use it?",
+    "it": "Cosa mi serve per usarla?"
+   }
+  }
+ ],
+ "generated_at": "2026-11-29",
+ "hand_edited": [
+  "logic.advanced[1]"
+ ],
+ "id": "pdfcraft",
+ "model": "claude-haiku-5-5",
+ "release": "v0.22.0",
+ "repo": "https://github.com/storytold/pdfcraft",
+ "sections": {
+  "code": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "a40e022e2966943cceaa544d682e4e87b3989798",
+       "lines": "12",
+       "path": "crates/cos/README.md",
+       "quote": "The object graph is the document model."
+      },
+      {
+       "blob": "a40e022e2966943cceaa544d682e4e87b3989798",
+       "lines": "82",
+       "path": "crates/cos/README.md",
+       "quote": "ordinarily appends only the edited objects, a cross-reference section"
+      }
+     ],
+     "text": {
+      "en": "Document in pdfcraft-cos is the PDF object graph. Edits land in a copy-on-write overlay, and `write_incremental` writes them as a new revision.",
+      "it": "Document in pdfcraft-cos è il grafo di oggetti del PDF. Le modifiche finiscono in un overlay copy-on-write e `write_incremental` le scrive come nuova revisione."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c49b25b23d59f9062349c9aa37d146d6afd0032",
+       "lines": "47",
+       "path": "crates/automation/src/lib.rs",
+       "quote": "use pdfcraft_render::{PageRenderer"
+      },
+      {
+       "blob": "5c49b25b23d59f9062349c9aa37d146d6afd0032",
+       "lines": "51",
+       "path": "crates/automation/src/lib.rs",
+       "quote": "pub use tools::{ToolDef, tools};"
+      }
+     ],
+     "text": {
+      "en": "pdfcraft-automation uses `PageRenderer` from `pdfcraft_render` for pages and `tools` for the command table.",
+      "it": "pdfcraft-automation usa `PageRenderer` da `pdfcraft_render` per le pagine e `tools` per la tabella dei comandi."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "f587a202d01394708c2e22339f545c7c70bd050f",
+       "lines": "3",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      },
+      {
+       "blob": "f587a202d01394708c2e22339f545c7c70bd050f",
+       "lines": "137",
+       "path": "Cargo.toml",
+       "quote": "unsafe_code = \"forbid\""
+      }
+     ],
+     "text": {
+      "en": "The root Cargo.toml declares the workspace: `members` covers `crates/*`, `apps/*` and `xtask`, and `unsafe_code` is set to forbid.",
+      "it": "Il Cargo.toml radice dichiara il workspace: `members` copre `crates/*`, `apps/*` e `xtask`, e `unsafe_code` è impostato a forbid."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad4db521d5cac06c9c6e49f22be2a8de8525b802",
+       "lines": "10",
+       "path": "apps/pdfcraft-cli/Cargo.toml",
+       "quote": "path = \"src/main.rs\""
+      },
+      {
+       "blob": "ad4db521d5cac06c9c6e49f22be2a8de8525b802",
+       "lines": "22",
+       "path": "apps/pdfcraft-cli/Cargo.toml",
+       "quote": "pdfcraft-automation = { workspace = true }"
+      }
+     ],
+     "text": {
+      "en": "The `pdfcraft-cli` binary starts at `src/main.rs` and depends on `pdfcraft-automation`.",
+      "it": "Il binario `pdfcraft-cli` parte da `src/main.rs` e dipende da `pdfcraft-automation`."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "364",
+       "path": "README.md",
+       "quote": "layered so the core never depends on the UI"
+      },
+      {
+       "blob": "f587a202d01394708c2e22339f545c7c70bd050f",
+       "lines": "3",
+       "path": "Cargo.toml",
+       "quote": "members = [\"crates/*\", \"apps/*\", \"xtask\"]"
+      }
+     ],
+     "text": {
+      "en": "The project is split into separate parts. The core that reads and edits PDFs does not depend on the on-screen interface, which sits on top.",
+      "it": "Il progetto è diviso in tante parti separate. Il cuore che legge e modifica i PDF non dipende dall'interfaccia grafica, che sta sopra."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8acd2e0f97911e2616fd1e1dc915db20912f316a",
+       "lines": "3",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "Frontends never touch the"
+      },
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "328",
+       "path": "README.md",
+       "quote": "Edits stay in memory, undoable, until"
+      }
+     ],
+     "text": {
+      "en": "The windowed app, the command line tool and AI agents all go through one engine, which keeps edits in memory until you save.",
+      "it": "La finestra, la riga di comando e gli agenti non toccano il file direttamente: passano da un unico motore, che tiene le modifiche in memoria."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "8acd2e0f97911e2616fd1e1dc915db20912f316a",
+       "lines": "10",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "the view is refreshed from it, so what you see is exactly what Save"
+      }
+     ],
+     "text": {
+      "en": "After each change the program produces the working file and refreshes the view from it, so what you see is what saving will write.",
+      "it": "Dopo ogni modifica il programma produce il file di lavoro e aggiorna la vista da quello, così vedi esattamente ciò che il salvataggio scriverà."
+     }
+    }
+   ]
+  },
+  "design": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "43",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub struct Tokens {"
+      },
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "68",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub radius: u8,"
+      }
+     ],
+     "text": {
+      "en": "Tokens groups colours such as chrome, panel and accent in one struct, plus the corner radius field radius.",
+      "it": "Tokens raccoglie in una struct i colori, come chrome, panel e accent, più il raggio degli angoli radius."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "72",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn for_kind(kind: ThemeKind) -> Self {"
+      },
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "90",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: Color32::from_rgb(0x1B, 0x63, 0xE0),"
+      },
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "114",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "accent: Color32::from_rgb(0x4B, 0x8B, 0xF5),"
+      }
+     ],
+     "text": {
+      "en": "for_kind builds the values for a ThemeKind: the light theme has accent #1B63E0 and the dark one #4B8BF5.",
+      "it": "for_kind costruisce i valori per ThemeKind: il tema chiaro ha accento #1B63E0, quello scuro #4B8BF5."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "2",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Every custom widget reads"
+      },
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "125",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "falling back to the light palette before the first apply"
+      }
+     ],
+     "text": {
+      "en": "`Tokens::get` reads the cached values from the egui context and falls back to the light palette.",
+      "it": "`Tokens::get` legge i valori salvati nel contesto egui e, se mancano, usa la tavolozza chiara."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "19",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub enum ThemePreference {"
+      },
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "29",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "pub fn resolve(self, system: Option<bool>, fallback: ThemeKind) -> ThemeKind {"
+      }
+     ],
+     "text": {
+      "en": "ThemePreference offers System, Light and Dark; resolve picks the theme to draw.",
+      "it": "ThemePreference offre le scelte System, Light e Dark; resolve decide quale tema disegnare."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "17",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "install follows the system (#1248)"
+      },
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "28",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "PdfCraft uses Light for an unknown desktop"
+      },
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "124",
+       "path": "README.md",
+       "quote": "both designed to be easy on the eyes for long sessions"
+      }
+     ],
+     "text": {
+      "en": "The app has a light and a dark theme. If you do not choose, it follows the computer setting, and uses light when the computer says nothing.",
+      "it": "Il programma ha un tema chiaro e uno scuro. Se non scegli tu, segue quello del computer; se il computer non dice nulla, usa il chiaro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "c3ce3e0e59618974bd3bdec31b2ce8952b5b0393",
+       "lines": "2",
+       "path": "crates/ui-egui/src/theme.rs",
+       "quote": "Every custom widget reads"
+      }
+     ],
+     "text": {
+      "en": "All interface colours come from one set of values, so buttons and panels stay consistent with each other.",
+      "it": "I colori dell'interfaccia vengono da un unico insieme di valori, così pulsanti e pannelli restano coerenti tra loro."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "393",
+       "path": "README.md",
+       "quote": "Every icon, font and image is openly licensed"
+      }
+     ],
+     "text": {
+      "en": "Icons, fonts and images are openly licensed and listed in an attribution file.",
+      "it": "Icone, caratteri e immagini sono open source con licenza libera e sono elencati in un file di attribuzione."
+     }
+    }
+   ]
+  },
+  "logic": {
+   "advanced": [
+    {
+     "cites": [
+      {
+       "blob": "8acd2e0f97911e2616fd1e1dc915db20912f316a",
+       "lines": "3",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "Holds open documents, their edit history and the tool catalogue."
+      },
+      {
+       "blob": "8acd2e0f97911e2616fd1e1dc915db20912f316a",
+       "lines": "7",
+       "path": "crates/engine/src/lib.rs",
+       "quote": "An edit runs on a clone, and on success the previous state is"
+      }
+     ],
+     "text": {
+      "en": "The pdfcraft-engine crate holds the open documents and their history of changes. A change is first tried on a copy, and only if it works is the earlier version put on the undo stack.",
+      "it": "Il motore pdfcraft-engine tiene i documenti aperti e la cronologia delle modifiche. Ogni modifica si prova prima su una copia e, se riesce, la versione precedente va nella pila dell'annullamento."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "5c49b25b23d59f9062349c9aa37d146d6afd0032",
+       "lines": "3",
+       "path": "crates/automation/src/lib.rs",
+       "quote": "depends on the engine, never on a UI toolkit"
+      },
+      {
+       "blob": "5c49b25b23d59f9062349c9aa37d146d6afd0032",
+       "lines": "4",
+       "path": "crates/automation/src/lib.rs",
+       "quote": "is a tool set over an engine"
+      }
+     ],
+     "text": {
+      "en": "`Automation` gathers a group of operations resting on the engine's `Session` object, with no graphical part involved.",
+      "it": "`Automation` raccoglie una serie di operazioni che poggiano sull'oggetto `Session` del motore, senza alcuna parte grafica."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "ad4db521d5cac06c9c6e49f22be2a8de8525b802",
+       "lines": "40",
+       "path": "apps/pdfcraft-cli/Cargo.toml",
+       "quote": "default = [\"mcp\"]"
+      },
+      {
+       "blob": "ad4db521d5cac06c9c6e49f22be2a8de8525b802",
+       "lines": "41",
+       "path": "apps/pdfcraft-cli/Cargo.toml",
+       "quote": "The opt-in MCP server"
+      }
+     ],
+     "text": {
+      "en": "The MCP server is compiled in by default but does not start on its own: an agent must launch it explicitly.",
+      "it": "Il server MCP è compilato di default ma non parte da solo: lo avvia un agente che lo lancia esplicitamente."
+     }
+    }
+   ],
+   "base": [
+    {
+     "cites": [
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "103",
+       "path": "README.md",
+       "quote": "The engine, CLI and app are all open source"
+      },
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "287",
+       "path": "README.md",
+       "quote": "through WebAssembly, from the same Rust codebase"
+      }
+     ],
+     "text": {
+      "en": "PdfCraft is an open-source program for reading and editing PDF files. It runs as an app on your computer and also in the browser.",
+      "it": "PdfCraft è un programma open source per leggere e modificare file PDF. Funziona come app sul computer e anche nel browser."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "199",
+       "path": "README.md",
+       "quote": "merges any number of PDFs into one"
+      },
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "199",
+       "path": "README.md",
+       "quote": "with its own bookmarks nested underneath"
+      }
+     ],
+     "text": {
+      "en": "You can merge several files into one PDF. Each file gets its own bookmark, and its original bookmarks sit underneath it.",
+      "it": "Unire più file in un solo PDF è possibile. Ogni file entra con un proprio segnalibro, sotto il quale restano i segnalibri originali."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "103",
+       "path": "README.md",
+       "quote": "No account, no telemetry, no cloud."
+      },
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "288",
+       "path": "README.md",
+       "quote": "Documents never leave your machine."
+      }
+     ],
+     "text": {
+      "en": "No account is needed, and your documents never leave your computer.",
+      "it": "Non serve un account e il programma non invia i tuoi documenti a nessuno."
+     }
+    },
+    {
+     "cites": [
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "328",
+       "path": "README.md",
+       "quote": "Edits stay in memory, undoable, until"
+      },
+      {
+       "blob": "4b534f6e17a290a0d54b4c72f484e05de4ba2285",
+       "lines": "328",
+       "path": "README.md",
+       "quote": "Saving to the same file appends an incremental update, so the original bytes are preserved"
+      }
+     ],
+     "text": {
+      "en": "Edits stay in memory and can be undone until you save. Saving to the same file keeps the original bytes intact.",
+      "it": "Le modifiche restano in memoria e si possono annullare finché non salvi. Salvando sullo stesso file, i byte originali restano intatti."
+     }
+    }
+   ]
+  }
+ },
+ "tag": "v0.22.0"
+}

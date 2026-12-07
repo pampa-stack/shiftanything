@@ -1,0 +1,84 @@
+### detect
+BEFORE none
+EXIT=0
+### install v3.12.2
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\db-browser-for-sqlite-v3.12.2.json
+OFFICIAL https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.12.2/DB.Browser.for.SQLite-3.12.2-win64.msi bytes=18038784 sha256=723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae
+PINNED v3.12.2 from GitHub
+AFTER version=3.12.2 source=Msi location=C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe package={5211034D-495B-4A5E-9B8D-8961BBB2B9E2}
+VERIFIED DB.Browser.for.SQLite-3.12.2-win64.msi v3.12.2 bytes=18038784 sha256=723d601f125b0d2402d9ea191e4b310345ec52f76b61e117bf49004a2ff9b8ae
+PASS install 8.5s: DB Browser for SQLite installed: 3.12.2
+EXIT=0
+### marker
+MARKER_WRITTEN C:\Users\Administrator\AppData\Roaming\ShiftQa103\db-browser-for-sqlite.txt
+### launch
+BEFORE version=3.12.2 source=Msi location=C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe package={5211034D-495B-4A5E-9B8D-8961BBB2B9E2}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open old
+
+Name                     Id MainWindowTitle        FileVersion     Path                                                            
+----                     -- ---------------        -----------     ----                                                            
+DB Browser for SQLite 12876 New version available. 3.12.2.20210502 C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe
+
+### window
+WINDOW 428 293 842 425 New version available.
+### close
+
+Name                     Id MainWindowTitle        FileVersion     Path                                                            
+----                     -- ---------------        -----------     ----                                                            
+DB Browser for SQLite 12876 New version available. 3.12.2.20210502 C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe
+
+CLOSED 1
+### update v3.13.1
+BEFORE version=3.12.2 source=Msi location=C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe package={5211034D-495B-4A5E-9B8D-8961BBB2B9E2}
+RELEASE_JSON C:\sq\w103\releases\db-browser-for-sqlite-v3.13.1.json
+OFFICIAL https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.13.1/DB.Browser.for.SQLite-v3.13.1-win64.msi bytes=19857408 sha256=d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688
+AFTER version=3.13.1 source=Msi location=C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe package={541AE182-7C1D-426C-8155-4867303B75A4}
+VERIFIED DB.Browser.for.SQLite-v3.13.1-win64.msi v3.13.1 bytes=19857408 sha256=d023d54b3a5db10c7e896089bb3dbe6e7f4bc4eaa9bbecb34ca414be5970f688
+PASS update 7.4s: DB Browser for SQLite updated to 3.13.1
+EXIT=0
+### entries after update
+ENTRY {541AE182-7C1D-426C-8155-4867303B75A4} 3.13.1
+### signature
+
+Path   : C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe
+Status : Valid
+Signer : CN=SignPath Foundation, O=SignPath Foundation, L=Lewes, S=Delaware, C=US
+
+### launch
+BEFORE version=3.13.1 source=Msi location=C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe package={541AE182-7C1D-426C-8155-4867303B75A4}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+### open new
+
+Name                     Id MainWindowTitle       FileVersion Path                                                            
+----                     -- ---------------       ----------- ----                                                            
+DB Browser for SQLite 11732 DB Browser for SQLite 3.13.1.     C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe
+
+### window
+WINDOW 120 30 1159 692 DB Browser for SQLite
+### close
+
+Name                     Id MainWindowTitle       FileVersion Path                                                            
+----                     -- ---------------       ----------- ----                                                            
+DB Browser for SQLite 11732 DB Browser for SQLite 3.13.1.     C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe
+
+CLOSED 1
+### uninstall
+BEFORE version=3.13.1 source=Msi location=C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe package={541AE182-7C1D-426C-8155-4867303B75A4}
+AFTER none
+PASS uninstall 2.3s: DB Browser for SQLite was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\db-browser-for-sqlite.txt
+EXE_PRESENT C:\Program Files\DB Browser for SQLite\DB Browser for SQLite.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+
+### capture open-old.png 2026-11-29T16:41:20Z
+{'return': {}}
+SCREEN 1280x800 CROP 428 293 842 425 PNG 414x132 /var/tmp/shift-103-hashes.ph88Al/run/evidence/db-browser-for-sqlite/open-old.png
+### capture open-new.png 2026-11-29T16:42:03Z
+{'return': {}}
+SCREEN 1280x800 CROP 120 30 1159 692 PNG 1039x662 /var/tmp/shift-103-hashes.ph88Al/run/evidence/db-browser-for-sqlite/open-new.png

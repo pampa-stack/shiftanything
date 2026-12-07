@@ -1,0 +1,80 @@
+2026-11-29T19:46:10+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58192605184
+DIGESTS launcher=sha256sum=github cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+OFFICIAL v1.1.0 AppImage https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.1.0/CodeNomad-Tauri-linux-x64-1.1.0.AppImage bytes=186120696 sha256=cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 1, patch: 0 }) Launcher "/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.1.0.AppImage"
+FILE /home/qa/Applications/CodeNomad-Tauri-linux-x64-1.1.0.AppImage version=1.1.0 bytes=186120696 sha256=cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+PASS codenomad install 2887 ms "CodeNomad installed: 1.1.0"
+total 181768
+drwxr-xr-x  2 qa qa      4096 Nov 29 19:46 .
+drwxr-x--- 13 qa qa      4096 Nov 29 19:46 ..
+-rwxr-xr-x  1 qa qa 186120696 Nov 29 19:46 CodeNomad-Tauri-linux-x64-1.1.0.AppImage
+DIGESTS launcher=sha256sum=github cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+OFFICIAL v1.1.0 AppImage https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.1.0/CodeNomad-Tauri-linux-x64-1.1.0.AppImage bytes=186120696 sha256=cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+DETECTED before open-old: Some("1.1.0") Some((Launcher, "/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.1.0.AppImage"))
+PASS codenomad open-old 5013 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=1260000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=CodeNomad
+DIGESTS launcher=sha256sum=github 385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+OFFICIAL v1.2.0 AppImage https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.2.0/CodeNomad-Tauri-linux-x64-1.2.0.AppImage bytes=229386744 sha256=385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+DIGESTS launcher=sha256sum=github cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+OFFICIAL v1.1.0 AppImage https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.1.0/CodeNomad-Tauri-linux-x64-1.1.0.AppImage bytes=186120696 sha256=cc5d82dbd45b4987857db043e276bd986ae040d78d85750f618f8b4b58943ca3
+DETECTED before update: Some("1.1.0") Some((Launcher, "/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.1.0.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 2, patch: 0 }) Launcher "/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.2.0.AppImage"
+FILE /home/qa/Applications/CodeNomad-Tauri-linux-x64-1.2.0.AppImage version=1.2.0 bytes=229386744 sha256=385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+PASS codenomad update 4736 ms "CodeNomad updated to 1.2.0"
+total 224020
+drwxr-xr-x  2 qa qa      4096 Nov 29 19:47 .
+drwxr-x--- 13 qa qa      4096 Nov 29 19:46 ..
+-rwxr-xr-x  1 qa qa 229386744 Nov 29 19:47 CodeNomad-Tauri-linux-x64-1.2.0.AppImage
+DIGESTS launcher=sha256sum=github 385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+OFFICIAL v1.2.0 AppImage https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.2.0/CodeNomad-Tauri-linux-x64-1.2.0.AppImage bytes=229386744 sha256=385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+DETECTED before open-new: Some("1.2.0") Some((Launcher, "/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.2.0.AppImage"))
+PASS codenomad open-new 5033 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=1260000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=CodeNomad
+DIGESTS launcher=sha256sum=github 385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+OFFICIAL v1.2.0 AppImage https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.2.0/CodeNomad-Tauri-linux-x64-1.2.0.AppImage bytes=229386744 sha256=385a06be4035eceffc37a5584c3ec118a88702d11f63a8a27de9663f21572d08
+DETECTED before remove: Some("1.2.0") Some((Launcher, "/home/qa/Applications/CodeNomad-Tauri-linux-x64-1.2.0.AppImage"))
+PASS codenomad remove 204 ms "CodeNomad was removed"
+find: ‘/home/qa/.dbus’: Permission denied
+find: ‘/home/qa/.cache/dconf’: Permission denied
+find: ‘/home/qa/.cache/doc’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/f6’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/d7’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/90’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/c8’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/0a’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/97’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/e9’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/4a’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/55’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/ca’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/e4’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/1f’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/54’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/4c’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/8f’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/7b’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/fa’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/e5’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/a5’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/8e’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/fd’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/00’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/cf’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/80’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/be’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/b1’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/a6’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/b9’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/ae’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/2e’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/bb’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/65’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/b5’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/31’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/76’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/83’: Permission denied
+find: ‘/home/qa/.cache/mesa_shader_cache/f8’: Permission denied
+find: ‘/home/qa/.cache/at-spi’: Permission denied

@@ -65,9 +65,20 @@ impl AppEntry {
     /// isn't one its repository updates (whose own latest the release feed doesn't know).
     pub fn newer_out_of_reach(&self, platform: Option<Platform>) -> Option<String> {
         let installed = self.installed.as_ref().filter(|i| !i.externally_managed)?;
+        if let Some(newer) = self.newer_without_package() {
+            let behind = artcraft_launcher_core::version::parse(newer)
+                .zip(installed.version.as_ref())
+                .is_some_and(|(newer, installed)| artcraft_launcher_core::version::is_update(&newer, installed));
+            return behind.then(|| newer.to_string());
+        }
         let newer =
             self.release()?.version.as_ref().zip(installed.version.as_ref()).is_some_and(|(l, i)| artcraft_launcher_core::version::is_update(l, i));
         (newer && !self.installs_here(platform)).then(|| self.latest_label()).flatten()
+    }
+
+    /// The newer release the offered one stands in for: that one has no package here (#105).
+    pub fn newer_without_package(&self) -> Option<&str> {
+        self.release()?.newer_without_package.as_deref()
     }
 
     pub fn status(&self, platform: Option<Platform>, manage_apps: bool) -> AppStatus {
@@ -84,7 +95,7 @@ impl AppEntry {
     }
 
     pub fn installed_label(&self) -> Option<String> {
-        self.installed.as_ref().map(|i| i.version.as_ref().map(ToString::to_string).unwrap_or_else(|| t("Installed").to_string()))
+        self.installed.as_ref().map(|i| i.version.as_ref().map(artcraft_launcher_core::version::label).unwrap_or_else(|| t("Installed").to_string()))
     }
 
     pub fn latest_label(&self) -> Option<String> {

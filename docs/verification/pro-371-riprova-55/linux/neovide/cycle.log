@@ -1,0 +1,19 @@
+NVIM v0.12.6
+2026-11-29T01:02:49+00:00	DISK AVAILABLE 23269183488
+OFFICIAL 0.17.4 https://github.com/neovide/neovide/releases/download/0.17.4/neovide.AppImage bytes=13511160 sha256=70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6
+FILE /home/qa/shift55/profile-neovide/Applications/neovide.AppImage version=0.17.4 bytes=13511160 sha256=70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6
+PASS neovide install 361 ms Neovide installed: 0.17.4
+OFFICIAL 0.17.4 https://github.com/neovide/neovide/releases/download/0.17.4/neovide.AppImage bytes=13511160 sha256=70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6
+PASS neovide open-old 0 ms Launch request accepted
+Ignoring invalid max threads value 4294967295 > max (100000).
+2026-11-29T01:03:12+00:00	GUI open-old window=4194307 [No Name]
+OFFICIAL 0.17.5 https://github.com/neovide/neovide/releases/download/0.17.5/neovide.AppImage bytes=13511160 sha256=972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b
+OFFICIAL 0.17.4 https://github.com/neovide/neovide/releases/download/0.17.4/neovide.AppImage bytes=13511160 sha256=70e84a4cd20f8ff989e90d5ffd44f260ce305d53591eaa8fa66d1cf150da54f6
+FILE /home/qa/shift55/profile-neovide/Applications/neovide.AppImage version=0.17.5 bytes=13511160 sha256=972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b
+PASS neovide update 561 ms Neovide updated to 0.17.5
+OFFICIAL 0.17.5 https://github.com/neovide/neovide/releases/download/0.17.5/neovide.AppImage bytes=13511160 sha256=972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b
+PASS neovide open-new 0 ms Launch request accepted
+2026-11-29T01:03:36+00:00	GUI open-new window=4194307 [No Name]
+OFFICIAL 0.17.5 https://github.com/neovide/neovide/releases/download/0.17.5/neovide.AppImage bytes=13511160 sha256=972d14cebf7560c3473eae94c1f6ec6d01a5d7dfc4b0e5b2aa15bd70ce14eb6b
+PASS neovide remove 40 ms Neovide was removed
+2026-11-29T01:03:38+00:00	PASS NATIVE APPIMAGE CYCLE neovide; DATA PRESERVED

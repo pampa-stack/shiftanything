@@ -1,0 +1,15 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL v2.8.4 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4-arm64.dmg 86220139 46f24ff28bb85eea0494d54894db9e77a2e6ab8c3d30ff936fbe737de1952fbe
+PASS OFFICIAL v2.8.5 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5-arm64.dmg 86198915 cae8d3022ada9fb0c28f91f55d82734d48ee3545c92b953564017dc63d1704de
+NATIVE ORIGIN wasabi-wallet GitHub
+PASS OFFICIAL v2.8.4 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4-arm64.dmg 86220139 46f24ff28bb85eea0494d54894db9e77a2e6ab8c3d30ff936fbe737de1952fbe
+Error: "macOS verification did not succeed (signature integrity: <profile>/Applications/.artcraft-launcher-9ed8AX/Wasabi Wallet.app: code object is not signed at all\nIn subcomponent: <profile>/Applications/.artcraft-launcher-9ed8AX/Wasabi Wallet.app/Contents/MacOS/System.Net.Security.dll), so the app wasn't installed"
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS PROFILE REMOVED

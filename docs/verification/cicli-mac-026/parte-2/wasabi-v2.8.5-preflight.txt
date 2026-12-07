@@ -1,0 +1,15 @@
+2026-12-07T23:06:03+01:00
+ARTIFACT cae8d3022ada9fb0c28f91f55d82734d48ee3545c92b953564017dc63d1704de 86198915 https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5-arm64.dmg
+BUNDLE Wasabi Wallet.app
+CFBundleIdentifier=zksnacks.wasabiwallet
+CFBundleShortVersionString=2.8
+CFBundleVersion=2.8
+CFBundleExecutable=wassabee
+arm64
+Identifier=zksnacks.wasabiwallet
+TeamIdentifier=L233B2JQ68
+<air-worktree>/.prova/proof/preflight/wasabi-wallet/v2.8.5/mount/Wasabi Wallet.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: zkSNACKs Ltd. (L233B2JQ68)
+PERMISSION none
+PASS STATIC PREFLIGHT wasabi-wallet v2.8.5; app never opened

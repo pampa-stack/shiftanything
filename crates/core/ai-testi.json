@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-30",
+  "checked_on": "2026-12-07",
   "note": "Testi scritti da noi dalla sola descrizione e dagli argomenti dell'API di GitHub e dalla struttura dei file (mai dal README); per le voci copyleft e senza licenza dichiarata una frase sola.",
   "esclusi": {
     "calcom/cal.diy": "Prodotto o libreria con un server MCP come funzione in più: non nasce come strumento per l'AI.",
@@ -74,7 +74,9 @@
     "NopeCHALLC/nopecha-extension": "Scopo principale: risolvere automaticamente i CAPTCHA aggirando le protezioni anti-bot (esclusione editoriale #209).",
     "JCodesMore/ai-website-cloner-template": "Scopo principale: clonare struttura e stile di siti altrui con un comando (esclusione editoriale #209).",
     "Manavarya09/design-extract": "Scopo principale: estrarre il design system completo di siti altrui (esclusione editoriale #209).",
-    "hypit-ai/hypit": "Scopo principale: clonare video virali altrui con varianti automatiche (esclusione editoriale #209)."
+    "hypit-ai/hypit": "Scopo principale: clonare video virali altrui con varianti automatiche (esclusione editoriale #209).",
+    "browser-act/skills": "La descrizione presenta il superamento di protezioni anti-bot come scopo del prodotto; escluso dalla regola editoriale del catalogo.",
+    "eatmoreduck/boss-zhipin-scraper": "Raccolta automatica di annunci con aggiramento delle protezioni del sito; escluso dalla regola editoriale del catalogo."
   },
   "entries": {
     "obra/superpowers": {
@@ -366,25 +368,6 @@
         }
       },
       "name": "Context7"
-    },
-    "vectorize-io/hindsight": {
-      "kind": "mcp",
-      "category": "ai-memoria",
-      "level": "avanz",
-      "text": {
-        "beginner": {
-          "it": "Una memoria per agenti: ricorda ciò che è successo e riusa i ricordi.",
-          "en": "A memory for agents: it remembers what happened and improves with use."
-        },
-        "intermediate": {
-          "it": "Va deciso dove salvare i ricordi e quali dati lasciare fuori: una memoria persistente conserva anche ciò che non volevi conservare.",
-          "en": "Decide where memories are stored and which data stays out: persistent memory also keeps what you did not mean to keep."
-        },
-        "expert": {
-          "it": "Sistema di memoria per agenti che impara dall'esperienza, con interfaccia MCP. La qualità della memoria dipende da quante sessioni ha già visto.",
-          "en": "An agent-memory system that learns from experience, with an MCP interface. Memory quality follows how many sessions it has already seen."
-        }
-      }
     },
     "crewAIInc/crewAI": {
       "kind": "repo",
@@ -8957,6 +8940,25 @@
         "intermediate": {
           "en": "Generate agents with unified tools, skills and memory: constraints, feedback loops and control planes included.",
           "it": "Genera agenti con strumenti, skill e memoria unificati: vincoli, feedback e piani di controllo inclusi."
+        }
+      }
+    },
+    "hindsightai/hindsight": {
+      "kind": "mcp",
+      "category": "ai-memoria",
+      "level": "avanz",
+      "text": {
+        "beginner": {
+          "it": "Una memoria per agenti: ricorda ciò che è successo e riusa i ricordi.",
+          "en": "A memory for agents: it remembers what happened and improves with use."
+        },
+        "intermediate": {
+          "it": "Va deciso dove salvare i ricordi e quali dati lasciare fuori: una memoria persistente conserva anche ciò che non volevi conservare.",
+          "en": "Decide where memories are stored and which data stays out: persistent memory also keeps what you did not mean to keep."
+        },
+        "expert": {
+          "it": "Sistema di memoria per agenti che impara dall'esperienza, con interfaccia MCP. La qualità della memoria dipende da quante sessioni ha già visto.",
+          "en": "An agent-memory system that learns from experience, with an MCP interface. Memory quality follows how many sessions it has already seen."
         }
       }
     }

@@ -1,8 +1,12 @@
 {
-  "last_discovery": "2026-11-29",
+  "last_discovery": "2026-12-07",
   "link_per_lista": {
-    "punkpeye/awesome-mcp-servers": 5059,
-    "hesreallyhim/awesome-claude-code": 240,
-    "e2b-dev/awesome-ai-agents": 116
+    "punkpeye/awesome-mcp-servers": 5066,
+    "hesreallyhim/awesome-claude-code": 245,
+    "e2b-dev/awesome-ai-agents": 116,
+    "VoltAgent/awesome-agent-skills": 414,
+    "ComposioHQ/awesome-claude-skills": 37,
+    "Shubhamsaboo/awesome-llm-apps": 3,
+    "Hannibal046/Awesome-LLM": 150
   }
 }

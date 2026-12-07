@@ -3,7 +3,4 @@ START_REQUEST_PID=7572
 
 Name            Id Path                                                                 MainWindowTitle ProductVersion
 ----            -- ----                                                                 --------------- --------------
-ShiftAnything 7572 C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe Sh*ftAnything   0.24.0        
-
-
-
+ShiftAnything 7572 C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe Sh*ftAnything   0.24.0

@@ -1,11 +1,11 @@
 {
-  "sequence": 11,
-  "date": "2026-11-30",
-  "content_sha256": "855aee2c21874f45bb14d5eac2de96e9dcba152ce091245ca391c0477aa4e2fc",
-  "file_sha256": "1c2749412ce5d6c4e7be951adc86fb0510185abe369ca907b0e8b765087a0eb8",
+  "sequence": 12,
+  "date": "2026-12-07",
+  "content_sha256": "ff62b29bdcfbce416a421695ce0f35fc5a04a593f0b31216a182dcdb7e9ba944",
+  "file_sha256": "e82753b4e8a90b240c1792e91ad50d90effec0afee93e0fd33acf0d1bfaad47c",
   "v2": {
-    "sequence": 2026120102,
-    "date": "2026-12-01",
-    "content_sha256": "12feb2aa09d59fb523608522b724e137aee02f7b674a18e20394a7116bc17588"
+    "sequence": 2026120701,
+    "date": "2026-12-07",
+    "content_sha256": "bab3b7aeb7f8ec242553cd2e3408c8742b1083b2b1d3c28ac39203dff9299c4e"
   }
 }

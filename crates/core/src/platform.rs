@@ -1029,6 +1029,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
     }
+    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
+    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
+        return true;
+    }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
     // the route they had before, Flathub on Linux and none on macOS.
     if [
@@ -1085,10 +1089,6 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     // bolt.diy and OpenHands got their identity with the 29 November lot, for Linux x64 only.
     if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].iter().any(|id| stems.contains(id)) {
         return platform == linux_x64;
-    }
-    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
-    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
-        return true;
     }
     if crate::release::qualified_linux_appimage_recipe(stems).is_some() && !crate::release::linux_lot_appimage(stems) {
         return platform == linux_x64
@@ -1316,6 +1316,15 @@ mod tests {
     }
 
     #[test]
+    fn linux_command_library_keeps_windows_and_adds_linux_x64() {
+        let id = ["linux-command-library"];
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Windows, arch: Arch::X64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+    }
+
+    #[test]
     fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
         for id in [
             "ksnip",
@@ -1334,7 +1343,6 @@ mod tests {
             "dashbeam",
             "capptivo",
             "game-save-manager",
-            "linux-command-library",
             "mouzi",
             "hula",
             "markeron",

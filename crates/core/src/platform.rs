@@ -555,6 +555,18 @@ fn reviewed_windows_zip<'a>(
             release.assets.iter().find(|asset| crate::release::freac_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
         );
     }
+    if stems.contains(&crate::curated::MOONLIGHT.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release
+                .assets
+                .iter()
+                .find(|asset| crate::release::moonlight_windows_asset(release, asset))
+                .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     None
 }
 
@@ -1062,7 +1074,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
-    if stems.contains(&crate::curated::FREAC.id) && platform.os == Os::Windows {
+    if [crate::curated::FREAC.id, crate::curated::MOONLIGHT.id].iter().any(|id| stems.contains(id)) && platform.os == Os::Windows {
         return platform.arch == Arch::X64;
     }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
@@ -1266,6 +1278,21 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn moonlight_windows_zip_requires_the_exact_proven_release_bytes() {
+        let app = crate::curated::MOONLIGHT;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v6.1.0", "v6.2.0"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Windows ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert!(asset.name.starts_with("MoonlightPortable-x64-"));
+            let asset = release.assets.iter_mut().find(|asset| asset.name.starts_with("MoonlightPortable-x64-")).expect("ZIP");
+            asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
 
     #[test]
     fn freac_windows_zip_requires_the_exact_proven_release_bytes() {

@@ -684,7 +684,7 @@ fn install_at_with_profile(
         #[cfg(windows)]
         PackageKind::PortableZip => {
             let mut accept = |record: &Record| {
-                let executable_version = crate::detect::windows::executable_version(&record.path);
+                let executable_version = crate::detect::windows::executable_version_for(app.id, &record.path);
                 if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) {
                     return Err("The portable executable does not match the selected version. The installation was rolled back.".into());
                 }

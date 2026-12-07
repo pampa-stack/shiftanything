@@ -2135,6 +2135,19 @@ pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Moonlight's Windows ZIP is admitted only at the bytes of the proven releases.
+pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::MOONLIGHT.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("MoonlightPortable-x64-{version}.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
         ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
@@ -2881,12 +2894,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("SubtitleEdit/subtitleedit", "v5.4.0") => {
             &[("SubtitleEdit-macOS-ARM64.dmg", 138_297_144, "23ff6eb5afd79c4448cced84979b3c428bbab6f2de0de9c01a5f3370f91042e6")]
         }
-        ("moonlight-stream/moonlight-qt", "v6.1.0") => {
-            &[("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2")]
-        }
-        ("moonlight-stream/moonlight-qt", "v6.2.0") => {
-            &[("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc")]
-        }
+        ("moonlight-stream/moonlight-qt", "v6.1.0") => &[
+            ("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2"),
+            ("MoonlightPortable-x64-6.1.0.zip", 29_502_440, "95f4d0853a31c7fced4b6d233ddf55ee41720963f2e2620a9cb49a21d112aed1"),
+        ],
+        ("moonlight-stream/moonlight-qt", "v6.2.0") => &[
+            ("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc"),
+            ("MoonlightPortable-x64-6.2.0.zip", 37_242_232, "6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf"),
+        ],
         ("open-pencil/open-pencil", "v0.16.0") => &[
             ("OpenPencil_0.16.0_amd64.AppImage", 96_438_776, "a7d893ac35367c8ea000b00890136ce5861a13bf2574b44760f77849cfdf77a2"),
             ("OpenPencil_0.16.0_aarch64.dmg", 16_213_804, "000976fa54233d324f38842203d87976331733f5de68480c66d7fbcf0a877d09"),

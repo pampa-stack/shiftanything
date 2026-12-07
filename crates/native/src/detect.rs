@@ -573,11 +573,16 @@ pub mod windows {
     /// Reads the ProductVersion string from a program's VERSIONINFO, in the first language that
     /// has one, without running the program or any other process.
     pub fn executable_version(path: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
+        executable_version_for("", path)
+    }
+
+    /// Applies a product-specific VERSIONINFO spelling only for the identified application.
+    pub fn executable_version_for(app: &str, path: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
         let path = dunce::canonicalize(path).ok()?;
         let info = winsafe::HVERSIONINFO::GetFileVersionInfo(path.to_str()?).ok()?;
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
-        version::parse(product.trim())
+        if app == "moonlight" { version::parse_moonlight_windows(&product) } else { version::parse(product.trim()) }
     }
 
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,

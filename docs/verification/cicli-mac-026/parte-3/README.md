@@ -50,11 +50,39 @@ Frescobaldi resta esclusa: rimosse le modifiche provvisorie a ricetta, piattafor
 e installer. Nessuna qualifica Mac aggiunta. Il budget del helper permette
 correttamente il controllo finale e ne conserva l'esito negativo.
 
-## Wireshark (in preparazione)
+## Wireshark — esclusa
 
 [5.0.0](wireshark-5.0.0-preflight.txt) e [4.6.10](wireshark-4.6.10-preflight.txt)
 dall'[archivio ufficiale](https://www.wireshark.org/download/osx/all-versions/):
 universal arm64, firma Developer ID team `7Z6EMTD2C6`, notarizzazione valida,
-nessuna chiave permesso rilevata. Mai aperte durante il preflight. I pacchetti
-aggiuntivi per cattura e privilegi non vengono eseguiti. La fonte nativa del
-publisher e il ciclo completo restano da realizzare; nessuna qualifica aggiunta.
+nessuna chiave permesso rilevata. Mai aperte durante il preflight. Byte e digest
+misurati coincidono con le righe DMG dei manifest ufficiali
+[5.0.0](https://www.wireshark.org/download/src/all-versions/SIGNATURES-5.0.0.txt) e
+[4.6.10](https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.6.10.txt).
+Questo confronto non dichiara verificata la firma PGP dei manifest.
+
+Prima di costruire una nuova fonte publisher è stata fatta una sola
+[apertura preliminare](wireshark-preliminary-open.txt) della 5.0.0, **non un ciclo
+nativo**, con il medesimo wrapper esterno, broker Keychain privato e controlli
+firma/Gatekeeper/permessi, finestre di sistema, AX, TCC e nuovi nomi esterni.
+La sola app è copiata dal DMG in Applications privato con gli stessi argomenti
+della copia nativa ordinaria (`ditto --norsrc --noextattr --noacl`), poi lanciata
+con `open -n -g --env HOME=<profile> --env CFFIXED_USER_HOME=<profile>`.
+Il primo piano riguarda soltanto il processo privato; nessun controllo dell'app
+viene premuto. Al termine stop dei processi, spostamento della copia nel Cestino
+privato e rimozione dell'intero profilo dal wrapper. Nessun pacchetto aggiuntivo
+ChmodBPF/path helper eseguito, nessuna richiesta di cattura o privilegi.
+
+AX154nodi: finestra iniziale con avviso inline di mancanza dei permessi di
+cattura locale e proposta di ChmodBPF. Nessuna finestra di sistema, quattro
+preflight TCC silenziosi, nessun prompt. Il processo ausiliario dumpcap nasce
+automaticamente dall'app: non è stata avviata una cattura. Entrambi i processi
+sono stati chiusi. Portachiavi personale invariato e profilo tolto.
+
+Il controllo esterno FALLISCE: nuovo nome
+`~/Library/Preferences/org.wireshark.Wireshark.plist` nella home reale, segnalato
+al MAIN senza leggerne il contenuto o cancellarlo. Le aperture vengono fermate.
+Il MAIN riferisce di aver verificato data/ora e rimosso soltanto quel percorso
+(255byte, nessun processo residuo, assenza ricontrollata dopo5s).
+Stesso problema di isolamento segnalato in #323; causa precisa non provata.
+Wireshark resta esclusa: nessuna fonte nativa nuova, ricetta o qualifica aggiunta.

@@ -1,0 +1,49 @@
+AIR assigned by MAIN; no personal-input idle wait
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+PASS the person's Keychain settings unchanged
+26.6.2
+assessments enabled
+PASS OFFICIAL v5.5.1 Dmg https://github.com/zhitongblog/solomd/releases/download/v5.5.1/SoloMD_5.5.1_universal.dmg 32759373 53c5ca39d0a2f825ad96bf38516d9fed63434e56abcde6d64149e30115607560
+PASS OFFICIAL v5.5.2 Dmg https://github.com/zhitongblog/solomd/releases/download/v5.5.2/SoloMD_5.5.2_universal.dmg 33247652 dd4d09921e7ed122dccd54dd02278efb00b07d32cecd283ceb3f1cea0b2eba21
+NATIVE ORIGIN solomd GitHub
+PASS OFFICIAL v5.5.1 Dmg https://github.com/zhitongblog/solomd/releases/download/v5.5.1/SoloMD_5.5.1_universal.dmg 32759373 53c5ca39d0a2f825ad96bf38516d9fed63434e56abcde6d64149e30115607560
+BUNDLE <profile>/Applications/SoloMD.app
+PASS NATIVE solomd install: SoloMD installed: 5.5.1; package_bytes=32759373; elapsed=37.385s
+APPLICATIONS SoloMD.app 
+ARCHS x86_64 arm64
+Identifier=app.solomd
+TeamIdentifier=6NQM3XP5RF
+<profile>/Applications/SoloMD.app: accepted
+source=Notarized Developer ID
+origin=Notarized Developer ID (6NQM3XP5RF)
+BUNDLE VERSION 5.5.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN solomd GitHub
+OFFERED v5.5.2 newer_without_package=None
+PASS OFFICIAL v5.5.2 Dmg https://github.com/zhitongblog/solomd/releases/download/v5.5.2/SoloMD_5.5.2_universal.dmg 33247652 dd4d09921e7ed122dccd54dd02278efb00b07d32cecd283ceb3f1cea0b2eba21
+BUNDLE <profile>/Applications/SoloMD.app
+PASS NATIVE solomd update: SoloMD updated to 5.5.2; package_bytes=33247652; elapsed=12.043s
+APPLICATIONS SoloMD.app 
+ARCHS x86_64 arm64
+Identifier=app.solomd
+TeamIdentifier=6NQM3XP5RF
+<profile>/Applications/SoloMD.app: accepted
+source=Notarized Developer ID
+origin=Notarized Developer ID (6NQM3XP5RF)
+BUNDLE VERSION 5.5.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE solomd open: Launch request accepted; bundle=<profile>/Applications/SoloMD.app
+PROCESSES 43598 <profile>/Applications/SoloMD.app/Contents/MacOS/SoloMD;
+A11Y 0 AXWindow | SoloMD
+A11Y 1  AXGroup
+A11Y 2  AXButton
+A11Y 3  AXButton
+A11Y 4   AXGroup
+A11Y 5  AXButton
+TCC requests=['Accessibility:preflight', 'Camera:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'Microphone:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 5.5.2
+PASS NATIVE solomd remove: SoloMD was removed; package_bytes=0; elapsed=0.128s
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS NATIVE CYCLE solomd, private Trash and synthetic data preserved

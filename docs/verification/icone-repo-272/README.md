@@ -2,7 +2,7 @@
 
 Repo, MCP e skill usano il campo `logo` e il rendering locale delle app, nella
 griglia, tabella e dettaglio. Le spiegazioni restano disponibili (#275).
-La PR è destinata alla release successiva alla 0.25; integra main `c6341d74`.
+La PR è destinata alla release successiva alla 0.25; integra main `0c6b1c3f` (0.25.0).
 
 ## Immagini e provenienza
 
@@ -23,6 +23,27 @@ La PR è destinata alla release successiva alla 0.25; integra main `c6341d74`.
   o servizio a pagamento.
 
 ## Misura del timeout
+
+Ultimo allineamento a main `0c6b1c3f`, commit di integrazione `d166cd82`:
+
+| Icone AI | Dump della vista AI (s) |
+| ---: | ---: |
+| 0 | 12,061 |
+| 50 | 11,675 |
+| 200 | 12,819 |
+| 460 | 19,942 |
+
+Il controllo main nella stessa vista AI, senza icone, richiede **13,932 s**;
+nella vista App iniziale richiede **11,003 s**. La vista AI
+include anche il costo di apertura e filtraggio della sezione; il confronto
+0/460 della tabella usa invece la stessa vista. Tutte le varianti sono sotto
+il riferimento di 46 s e il limite del test resta 120 s. La decodifica delle 460
+PNG attuali sullo stesso headless-shell 149 richiede **1,491 s**, zero errori.
+
+Sulla nuova base sono verdi fmt, clippy core e **419 unitari + 2 integrazioni**
+(un ignored già esistente); Python standard **739 test, 8 skip, 553,038 s**.
+I controlli di sensibilità seguenti appartengono alla base precedente c6341d74;
+AIjson, CSS/JS e immagini AI non cambiano nell’ultimo aggiornamento di main.
 
 [benchmark-final.json](benchmark-final.json) contiene le misure sull’ultima
 base; [benchmark.json](benchmark.json) conserva quelle precedenti. Stesso
@@ -109,7 +130,7 @@ osservato sulla base precedente è segnalato in #296; con Creator attivo dal mai
 integrato non compare nelle nuove catture IT.
 
 ```sh
-DISPLAY=:282 TMPDIR=target/ai272/tmp \
+DISPLAY=:284 TMPDIR=target/ai272/tmp \
   XDG_CONFIG_HOME="$PWD/target/ai272/config" \
   XDG_CACHE_HOME="$PWD/target/ai272/cache" \
   AI_ICONS_PIPE=1 AI_ICONS_XVFB=1 REQUIRE_CHROME=1 \
@@ -122,8 +143,8 @@ arrivano dallo stesso server locale tramite `Fetch.fulfillRequest`, senza cambia
 permessi o codice applicativo. TMPDIR relativo è limitato a Node, che mantiene la
 directory corrente, per rispettare il limite delle Unix socket di Chrome.
 
-Peso delle due PNG: **329.073 byte**. Totale PNG aggiunte, comprese le due copie
-delle icone: **5.142.819 byte (4,90 MiB)**. Gli alberi gzip aggiungono **1.213.489 byte**.
+Peso delle due PNG: **329.082 byte**. Totale PNG aggiunte, comprese le due copie
+delle icone: **5.142.828 byte (4,90 MiB)**. Gli alberi gzip aggiungono **1.213.844 byte**.
 
 ## Generatori e controlli
 
@@ -143,8 +164,13 @@ con logo e spiegazione; la regressione #275 è rossa senza fix e verde col fix.
 Il cleanup CDP su target chiuso è corretto per #297.
 
 Rust: fmt workspace, clippy core all-targets con `-D warnings`, cargo test core
-`--no-fail-fast`: **417 unitari + 2 integrazioni verdi**, un ignored già su main.
+`--no-fail-fast`: **419 unitari + 2 integrazioni verdi**, un ignored già su main.
 Nessun file Rust proprio modificato; wasm non compilato per questa modifica.
 Node finale: **9 casi IT + 10 EN/catalogo guasto**, zero skip, eseguiti in due
 processi consecutivi sotto Xvfb; **23 unitari** su numeri, ricerca e attese.
 Le altre suite browser Node non sono state eseguite per questa modifica.
+
+L’ultima integrazione mantiene verdi i 19 casi Node (9 IT + 10 EN/catalogo guasto),
+zero skip, e i 23 unitari. Le nuove catture e gli AX sono stati riletti dopo
+quest’ultimo merge. Il target Rust è pulito; gli HTML/DOM grezzi dei benchmark
+restano compressi con hash nello scratch ignorato sotto target/, senza file temporanei aggiunti alla PR.

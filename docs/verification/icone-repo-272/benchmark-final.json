@@ -1,7 +1,7 @@
 {
-  "description": "Final serial matrix after merging main c6341d74; same Linux VPS2 and headless-shell149. All 460 entries retained. Unchanged 120-second budget.",
-  "source_commit": "5002aaf728a6df78b1e0c5dc16bb0f7f2b4f6b91",
-  "main_control_commit": "c6341d74c86854060140c153c6ab0f8c3867cf8d",
+  "description": "Measurements on Linux VPS2 across main integrations c6341d74 and 0c6b1c3f. Each matrix records its source commit; ready-main and ready-ai are the last integration. Same headless-shell149, unchanged120-second budget.",
+  "source_commit": "d166cd8278748c7aae4cbede7278482e1b189c69",
+  "main_control_commit": "0c6b1c3ffc593d565c8ad6399e394f3e1a813d71",
   "catalog_entries": 460,
   "png_bytes_unique": 2406873,
   "rgba_bytes_unique": 7536640,
@@ -586,9 +586,237 @@
         }
       ],
       "case_set": "sample-ai-final"
+    },
+    {
+      "date": "2026-12-07T22:16:05.798126+00:00",
+      "source_commit": "d166cd8278748c7aae4cbede7278482e1b189c69",
+      "source_ref": "0c6b1c3f",
+      "page_commit": "0c6b1c3ffc593d565c8ad6399e394f3e1a813d71",
+      "page_sha256": "da06f8d6ba9cfd6fb105a6c1ce248817261ba5d207b0ae9ecf6c3ef1bb681772",
+      "catalog_entries": 460,
+      "browser": "chrome-headless-shell",
+      "version": "Google Chrome for Testing 149.0.7827.55",
+      "view": "app",
+      "mode": "pipe",
+      "remote_cards": "empty",
+      "loading_policy": "current",
+      "timeout_seconds": 120,
+      "runs": [
+        {
+          "icons": 0,
+          "png_bytes": 0,
+          "unique_rgba_bytes": 0,
+          "html_bytes": 11338479,
+          "load_before": [
+            11.93505859375,
+            10.783203125,
+            12.3779296875
+          ],
+          "wall_seconds": 11.003,
+          "browser_exit_seconds": 11.003,
+          "returncode_before_cleanup": 0,
+          "timeout": false,
+          "reader_open_after_cleanup": false,
+          "stdout_bytes": 11335769,
+          "stderr_bytes": 110,
+          "cpu_seconds": 3.02,
+          "report_present": true,
+          "selected_section": "app",
+          "command": [
+            "chrome-headless-shell",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--allow-file-access-from-files",
+            "--dump-dom",
+            "<worktree>/case/page.html"
+          ]
+        }
+      ],
+      "case_set": "ready-main"
+    },
+    {
+      "date": "2026-12-07T22:16:17.355336+00:00",
+      "source_commit": "d166cd8278748c7aae4cbede7278482e1b189c69",
+      "source_ref": null,
+      "page_commit": "d166cd8278748c7aae4cbede7278482e1b189c69",
+      "page_sha256": "b744139689d734feeb5acda94dd56cf790586a6b2ce749ab97acf2cdda2d5066",
+      "catalog_entries": 460,
+      "browser": "chrome-headless-shell",
+      "version": "Google Chrome for Testing 149.0.7827.55",
+      "view": "ai",
+      "mode": "pipe",
+      "remote_cards": "empty",
+      "loading_policy": "current",
+      "timeout_seconds": 120,
+      "runs": [
+        {
+          "icons": 0,
+          "png_bytes": 0,
+          "unique_rgba_bytes": 0,
+          "html_bytes": 11363853,
+          "load_before": [
+            13.07080078125,
+            11.0888671875,
+            12.45263671875
+          ],
+          "wall_seconds": 12.061,
+          "browser_exit_seconds": 12.061,
+          "returncode_before_cleanup": 0,
+          "timeout": false,
+          "reader_open_after_cleanup": false,
+          "stdout_bytes": 11346924,
+          "stderr_bytes": 110,
+          "cpu_seconds": 3.033,
+          "report_present": true,
+          "selected_section": "ai",
+          "command": [
+            "chrome-headless-shell",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--allow-file-access-from-files",
+            "--dump-dom",
+            "<worktree>/case/page.html"
+          ]
+        },
+        {
+          "icons": 50,
+          "png_bytes": 290323,
+          "unique_rgba_bytes": 819200,
+          "html_bytes": 11370322,
+          "load_before": [
+            13.43505859375,
+            11.23388671875,
+            12.48583984375
+          ],
+          "wall_seconds": 11.675,
+          "browser_exit_seconds": 11.675,
+          "returncode_before_cleanup": 0,
+          "timeout": false,
+          "reader_open_after_cleanup": false,
+          "stdout_bytes": 11353399,
+          "stderr_bytes": 110,
+          "cpu_seconds": 2.923,
+          "report_present": true,
+          "selected_section": "ai",
+          "command": [
+            "chrome-headless-shell",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--allow-file-access-from-files",
+            "--dump-dom",
+            "<worktree>/case/page.html"
+          ]
+        },
+        {
+          "icons": 200,
+          "png_bytes": 1017139,
+          "unique_rgba_bytes": 3276800,
+          "html_bytes": 11390467,
+          "load_before": [
+            14.0888671875,
+            11.4423828125,
+            12.5400390625
+          ],
+          "wall_seconds": 12.819,
+          "browser_exit_seconds": 12.819,
+          "returncode_before_cleanup": 0,
+          "timeout": false,
+          "reader_open_after_cleanup": false,
+          "stdout_bytes": 11373544,
+          "stderr_bytes": 110,
+          "cpu_seconds": 3.215,
+          "report_present": true,
+          "selected_section": "ai",
+          "command": [
+            "chrome-headless-shell",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--allow-file-access-from-files",
+            "--dump-dom",
+            "<worktree>/case/page.html"
+          ]
+        },
+        {
+          "icons": 460,
+          "png_bytes": 2406873,
+          "unique_rgba_bytes": 7536640,
+          "html_bytes": 11425176,
+          "load_before": [
+            14.33935546875,
+            11.63232421875,
+            12.5849609375
+          ],
+          "wall_seconds": 19.942,
+          "browser_exit_seconds": 19.941,
+          "returncode_before_cleanup": 0,
+          "timeout": false,
+          "reader_open_after_cleanup": false,
+          "stdout_bytes": 11408253,
+          "stderr_bytes": 110,
+          "cpu_seconds": 3.927,
+          "report_present": true,
+          "selected_section": "ai",
+          "command": [
+            "chrome-headless-shell",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--allow-file-access-from-files",
+            "--dump-dom",
+            "<worktree>/case/page.html"
+          ]
+        }
+      ],
+      "case_set": "ready-ai"
+    },
+    {
+      "date": "2026-12-07T22:38:18.998043+00:00",
+      "source_commit": "d166cd8278748c7aae4cbede7278482e1b189c69",
+      "source_ref": "0c6b1c3f",
+      "page_commit": "0c6b1c3ffc593d565c8ad6399e394f3e1a813d71",
+      "page_sha256": "da06f8d6ba9cfd6fb105a6c1ce248817261ba5d207b0ae9ecf6c3ef1bb681772",
+      "catalog_entries": 460,
+      "browser": "chrome-headless-shell",
+      "version": "Google Chrome for Testing 149.0.7827.55",
+      "view": "ai",
+      "mode": "pipe",
+      "remote_cards": "empty",
+      "loading_policy": "current",
+      "timeout_seconds": 120,
+      "runs": [
+        {
+          "icons": 0,
+          "png_bytes": 0,
+          "unique_rgba_bytes": 0,
+          "html_bytes": 11338553,
+          "load_before": [
+            16.6533203125,
+            16.078125,
+            15.17724609375
+          ],
+          "wall_seconds": 13.932,
+          "browser_exit_seconds": 13.932,
+          "returncode_before_cleanup": 0,
+          "timeout": false,
+          "reader_open_after_cleanup": false,
+          "stdout_bytes": 11321624,
+          "stderr_bytes": 110,
+          "cpu_seconds": 2.856,
+          "report_present": true,
+          "selected_section": "ai",
+          "command": [
+            "chrome-headless-shell",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--allow-file-access-from-files",
+            "--dump-dom",
+            "<worktree>/case/page.html"
+          ]
+        }
+      ],
+      "case_set": "ready-main-ai"
     }
   ],
-  "diagnosis": "No reproducible dependence on AI image count or eager loading. Historical timeout recurred once in the full suite, not in controlled matrices or isolated PageTests. Global I/O pressure and scanning generated scratch were observed. Generated caches were moved under target and physical absolute TMPDIR used; final standard and profiled suites pass. Exact historical root cause remains unproven and tracked in #305; lazy is not claimed as its proven cure.",
+  "diagnosis": "All current AI matrices complete within25seconds; latest0/50/200/460=12.061/11.675/12.819/19.942seconds. The latest main initial-App control is11.003seconds; AI selection also costs layout/filtering. Eager and sample-card controls on the prior base are recorded separately. Historical exact timeout cause remains unproven (#305). Final standard Python suite on0c6b1c3f passes without changed timeouts; generated scratch is under target and TMPDIR physical/absolute.",
   "io_pressure_observation": {
     "source": "Linux /proc/pressure/io",
     "date": "2026-12-07",
@@ -603,7 +831,7 @@
     "browser": "HeadlessChrome/149.0.7827.55",
     "section": "ai",
     "icons": 460,
-    "decode_ms": 2833.0999994277954,
+    "decode_ms": 1490.6999998092651,
     "initial_resource_requests": 0,
     "initial_unique_png": 0,
     "errors": [],
@@ -613,7 +841,7 @@
   },
   "python_standard": {
     "tests": 739,
-    "seconds": 562.154,
+    "seconds": 553.038,
     "skipped": 8,
     "result": "OK",
     "instrumented": false,
@@ -657,7 +885,7 @@
   "rust": {
     "fmt": "passed",
     "clippy_core_all_targets_D_warnings": "passed",
-    "core_unit_passed": 417,
+    "core_unit_passed": 419,
     "integration_passed": 2,
     "preexisting_ignored": 1,
     "jobs": 2
@@ -665,11 +893,62 @@
   "image_bytes": {
     "unique_png": 2406873,
     "with_frontend_copies": 4813746,
-    "screenshots": 329073,
-    "all_new_png": 5142819,
-    "accessibility_gzip": 1213489
+    "screenshots": 329082,
+    "all_new_png": 5142828,
+    "accessibility_gzip": 1213844
   },
   "node": {
+    "ai_it": {
+      "passed": 9,
+      "skipped": 0,
+      "seconds": 287.255064593
+    },
+    "ai_en_and_broken_catalog": {
+      "passed": 10,
+      "skipped": 0,
+      "seconds": 222.482055687
+    },
+    "units": {
+      "passed": 23,
+      "skipped": 0,
+      "seconds": 3.194738372
+    },
+    "headed_chrome": "156.0.8078.73",
+    "xvfb": true,
+    "sequential_invocations": true
+  },
+  "last_integration": "0c6b1c3f / version0.25.0",
+  "decode_probe_before_last_main": {
+    "browser": "HeadlessChrome/149.0.7827.55",
+    "section": "ai",
+    "icons": 460,
+    "decode_ms": 2833.0999994277954,
+    "initial_resource_requests": 0,
+    "initial_unique_png": 0,
+    "errors": [],
+    "sizes": [
+      "64x64"
+    ]
+  },
+  "python_standard_before_last_main": {
+    "tests": 739,
+    "seconds": 562.154,
+    "skipped": 8,
+    "result": "OK",
+    "instrumented": false,
+    "tmpdir": "Physical absolute directory inside target/icone-repo-272-cache/tmp",
+    "chromium_timeout_seconds": 120
+  },
+  "rust_before_last_main": {
+    "fmt": "passed",
+    "clippy_core_all_targets_D_warnings": "passed",
+    "core_unit_passed": 417,
+    "integration_passed": 2,
+    "preexisting_ignored": 1,
+    "jobs": 2
+  },
+  "main_same_ai_view_seconds": 13.932,
+  "node_before_last_main": {
     "ai_it": {
       "passed": 9,
       "skipped": 0,

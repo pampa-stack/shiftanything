@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "024b6f398c67bec4968a29a2c5744e49e2bab9b8",
-  "content_sha256": "8724c6cb3f42b7037f42020045ddd89b42f4a349c032e50c50e388887149161b"
+  "content_sha256": "6ff57cdc1168d17c271471f110a12d7f70b0753f39c55c13fe4bfd8d4a0ef4b6"
  },
  "commit": "024b6f398c67bec4968a29a2c5744e49e2bab9b8",
  "faq": [
@@ -24,7 +24,7 @@
   },
   {
    "answer": {
-    "en": "Partial results remain in a cache; processing can also be sent to a render farm. The optional geolocation plugin downloads external maps, elevation data and geographic models.",
+    "en": "Intermediate results are cached; processing can also be sent to a render farm. The optional geolocation plugin downloads external maps, elevation data and geographic models.",
     "it": "I risultati intermedi sono conservati in cache; il lavoro può anche essere inviato a una farm. Il plugin geografico opzionale scarica mappe, rilievi e modelli geografici esterni."
    },
    "cites": [
@@ -73,9 +73,12 @@
   }
  ],
  "generated_at": "2026-12-07",
+ "hand_edited": [
+  "faq[2]"
+ ],
  "id": "meshroom",
  "mode": "docs",
- "model": "codex",
+ "model": "gpt-6",
  "release": "v2025.1.0",
  "repo": "https://github.com/alicevision/Meshroom",
  "sections": {

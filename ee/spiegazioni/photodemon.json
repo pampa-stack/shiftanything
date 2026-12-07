@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "7c39e83783361c436292570aeda54da75a2d9c8c",
-  "content_sha256": "3b2d49120d916c0a767f29fcf1b7de7579b55f211bc88e83ac5a3f361bf0cb76"
+  "content_sha256": "860d34d5c90d5d440876198bf83893aefed31746bcf91c9929ef2fdc7784bddc"
  },
  "commit": "7c39e83783361c436292570aeda54da75a2d9c8c",
  "faq": [
@@ -85,7 +85,7 @@
  "generated_at": "2026-12-07",
  "id": "photodemon",
  "mode": "docs",
- "model": "codex",
+ "model": "gpt-6",
  "release": "v2025.12",
  "repo": "https://github.com/tannerhelland/PhotoDemon",
  "sections": {

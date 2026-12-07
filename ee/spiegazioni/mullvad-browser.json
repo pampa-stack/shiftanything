@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "d049dd26e9836b8ae025b2addc44ad52672c84ac",
-  "content_sha256": "07b1f28a840a0b5e6d590565e363989305822ee2aa5f2954dabddb20df425315"
+  "content_sha256": "e1dce9c835502cee283b9075befb17a916359f93ba9eedb0ce1595f88e258d9e"
  },
  "commit": "d049dd26e9836b8ae025b2addc44ad52672c84ac",
  "faq": [
@@ -85,7 +85,7 @@
  "generated_at": "2026-12-07",
  "id": "mullvad-browser",
  "mode": "docs",
- "model": "codex",
+ "model": "gpt-6",
  "release": "16.0.3",
  "repo": "https://github.com/mullvad/mullvad-browser",
  "sections": {

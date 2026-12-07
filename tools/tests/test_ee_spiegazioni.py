@@ -198,6 +198,30 @@ class CitazioniTests(Fixture):
         with self.assertRaises(cr.Refused):
             ee.check_entry(self.entry(sections), self.clone, readme=README)
 
+    def test_root_app_license_is_separate_from_bundled_library_notices(self):
+        # Synthetic notices, not third-party source or copied application wording.
+        for app_license, boundary in [
+            ("Application: MPL2 license.\n", "## Third parties licenses\n"),
+            ("Main code: Apache License, Version 2.0.\n", "Third-party components license summary\n"),
+            ("Main code: Apache License, Version 2.0.\r\n", "Third-party components license summary\r\n"),
+            ("Application: BSD-2-Clause.\n", "The full text of licenses for bundled third-party libraries follows.\n"),
+        ]:
+            with self.subTest(app_license=app_license):
+                files = [("app", "LICENSE.md"), ("vendor", "vendor/qt/LICENSE")]
+                texts = {"app": app_license + boundary + GPL_TEXT, "vendor": GPL_TEXT}
+                with mock.patch.object(ee, "list_tree", return_value=files), mock.patch.object(ee, "read_blob", side_effect=lambda _, sha: texts[sha].encode()):
+                    excluded = ee.excluded_dirs(self.clone, self.first)
+                self.assertNotIn("", excluded)
+                self.assertIn("vendor/qt", excluded)
+
+    def test_root_copyleft_license_is_not_hidden_by_third_party_notices(self):
+        for text in [
+            GPL_TEXT + "\n## Third parties licenses\nBundled component: MIT.\n",
+            "Unclassified license notice.\n## Third parties licenses\n" + GPL_TEXT,
+        ]:
+            with self.subTest(text=text), mock.patch.object(ee, "list_tree", return_value=[("app", "LICENSE")]), mock.patch.object(ee, "read_blob", return_value=text.encode()):
+                self.assertIn("", ee.excluded_dirs(self.clone, self.first))
+
     def test_il_checkout_non_contiene_la_cartella_gpl(self):
         ee.remove_excluded(self.clone, ee.excluded_dirs(self.clone, self.first))
         self.assertFalse((self.clone / "vendor" / "cosa").exists())
@@ -775,6 +799,13 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         fisso = ee.tag_note({"release": "1.23.0", "tag": "client_macos/v1.23.0-rc.1", "tag_rule": "fisso"}, card)
         self.assertIn("client_macos/v1.23.0-rc.1", fisso)
         self.assertIn("rc", fisso)
+
+    def test_fixed_stable_tag_is_not_described_as_a_release_candidate(self):
+        card = self.card(self.CODICE, "161.0", self.CODICE + "/releases/tag/FIREFOX_161_0_RELEASE")
+        note = ee.tag_note({"release": "161.0", "tag": "FIREFOX_161_0_RELEASE", "tag_rule": "fisso"}, card)
+        self.assertIn("FIREFOX_161_0_RELEASE", note)
+        self.assertNotIn("candidata", note)
+        self.assertNotIn("store", note)
 
     def test_un_repo_non_github_nella_scheda_e_da_rifare_non_un_errore(self):
         card = {"id": "beta", "repo": "https://gitlab.com/a/b", "release": {"version": "v1", "source": "x"}}

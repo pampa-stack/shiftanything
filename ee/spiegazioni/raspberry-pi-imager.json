@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "84b03d96cd4c390ebe475a4b5db5735e5535e9a6",
-  "content_sha256": "eeda85450c6820d437d5878641e7db8941cc59b98cb7bad94aa79f1d4707741a"
+  "content_sha256": "f4e5a328de25cda4e8d0d5a6472c75b11367a265bb4f7248d78cdf7c8fa9bcc9"
  },
  "commit": "84b03d96cd4c390ebe475a4b5db5735e5535e9a6",
  "faq": [
@@ -85,7 +85,7 @@
  "generated_at": "2026-12-07",
  "id": "raspberry-pi-imager",
  "mode": "docs",
- "model": "codex",
+ "model": "gpt-6",
  "release": "v2.0.12",
  "repo": "https://github.com/raspberrypi/rpi-imager",
  "sections": {

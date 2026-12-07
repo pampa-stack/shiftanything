@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
-  "content_sha256": "01618c9fe635166b4d44eef5f599d7e89e9da4ee2775fe491d3bcb394006985e"
+  "content_sha256": "c0233fb23d245c4f847f12294d384fd6f4eafe9a9e1574a934e054150c31377e"
  },
  "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
  "faq": [
@@ -29,17 +29,12 @@
   },
   {
    "answer": {
-    "en": "Persistent data is kept in the profile, with caches possibly separate. Defaults are AppData Mozilla Firefox Profiles on Windows, .mozilla/firefox on Linux and Library Application Support Firefox Profiles on macOS. Telemetry sends performance and usage measurements in pings.",
-    "it": "I dati persistenti stanno nel profilo, con cache eventualmente separate. I percorsi predefiniti sono AppData Mozilla Firefox Profiles su Windows, .mozilla/firefox su Linux e Library Application Support Firefox Profiles su macOS. La telemetria invia misure di prestazioni e uso tramite ping."
+    "en": "Persistent data is kept in the profile, with caches possibly separate. Default paths: %APPDATA%\\Mozilla\\Firefox\\Profiles on Windows, ~/.mozilla/firefox on Linux and ~/Library/Application Support/Firefox/Profiles on macOS. Telemetry sends performance and usage measurements in pings.",
+    "it": "I dati persistenti stanno nel profilo, con cache eventualmente separate. Percorsi predefiniti: %APPDATA%\\Mozilla\\Firefox\\Profiles su Windows, ~/.mozilla/firefox su Linux e ~/Library/Application Support/Firefox/Profiles su macOS. La telemetria invia misure di prestazioni e uso tramite ping."
    },
    "cites": [
     {
-     "quote": "The default locations for profile root directories are:",
-     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
-    },
-    {
-     "quote": "Linux: ~/.mozilla/firefox",
+     "quote": "Windows: %APPDATA%\\Mozilla\\Firefox\\Profiles Linux: ~/.mozilla/firefox macOS: ~/Library/Application Support/Firefox/Profiles",
      "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
      "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
     },
@@ -61,24 +56,24 @@
   },
   {
    "answer": {
-    "en": "To open multiple instances at once, assign different profiles: a profile already in use is locked. This rule applies on desktop and Android.",
-    "it": "Per aprire più istanze contemporanee devi assegnare profili diversi: un profilo già in uso viene bloccato. Questa regola riguarda desktop e Android."
+    "en": "For desktop use, choose a package compatible with your system and processor: supported platforms include Linux x86-64 or ARM64, macOS 10.15 or later on x86-64 or ARM64, and Windows x86, x86-64 or ARM64.",
+    "it": "Per il desktop scegli un pacchetto compatibile con sistema e processore: le piattaforme supportate comprendono Linux x86-64 o ARM64, macOS 10.15 o successivo su x86-64 o ARM64, e Windows x86, x86-64 o ARM64."
    },
    "cites": [
     {
-     "quote": "This is true on both Android and Desktop.",
-     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+     "quote": "Linux x86-64 (gcc and clang), Linux/AArch64 (clang)",
+     "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
+     "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html"
     },
     {
-     "quote": "Many instances of the same Gecko application can run at the same time as long as they use different profiles.",
-     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+     "quote": "macOS 10.15 and later on x86-64 and AArch64 (clang)",
+     "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
+     "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html"
     },
     {
-     "quote": "Profiles are locked using OS file locking mechanisms",
-     "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+     "quote": "Windows/x86, x86-64 and AArch64 (clang-cl)",
+     "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
+     "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html"
     }
    ],
    "question": {
@@ -88,9 +83,13 @@
   }
  ],
  "generated_at": "2026-12-07",
+ "hand_edited": [
+  "faq[2]",
+  "faq[3]"
+ ],
  "id": "firefox",
  "mode": "docs",
- "model": "codex",
+ "model": "gpt-6",
  "release": "161.0",
  "repo": "https://github.com/mozilla-firefox/firefox",
  "sections": {

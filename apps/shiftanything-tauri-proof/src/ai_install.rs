@@ -183,16 +183,15 @@ fn tool_found(roots: &AiRoots, tool: AiTool) -> bool {
     std::env::split_paths(&paths).any(|dir| {
         let candidate = dir.join(name);
         let Ok(metadata) = std::fs::metadata(&candidate) else { return false };
-        if !metadata.is_file() {
-            return false;
-        }
         #[cfg(unix)]
         {
             use std::os::unix::fs::PermissionsExt;
-            metadata.permissions().mode() & 0o111 != 0
+            metadata.is_file() && metadata.permissions().mode() & 0o111 != 0
         }
         #[cfg(not(unix))]
-        true
+        {
+            metadata.is_file()
+        }
     })
 }
 

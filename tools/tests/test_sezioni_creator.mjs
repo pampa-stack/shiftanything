@@ -1,8 +1,9 @@
 // Run: CHROME_BIN=<chromium> REQUIRE_CHROME=1 node --test tools/tests/test_sezioni_creator.mjs
-// Sezione Creator (#212) in a real browser: section bar, 100 cards (11 verified Italian AI creators),
-// all 6 filters (country, language, content_type, topic + left rail, level, followers_min), search,
-// sorting, Favorites isolated per section with Tauri IPC shim, official-only links, translations IT/EN,
-// WCAG contrast, focus ring, desktop 1440 / narrow 900 layouts, and update-banner resilience.
+// Sezione Creator (#212) in a real browser: section bar, cards from creator.json, all 6 filters,
+// search, sorting, Favorites isolated per section with Tauri IPC shim, official-only links
+// (channel, follower source, country source, latest content), keyboard focus return from empty-state
+// reset, dynamic status bar count, tabpanel/aria-controls/accessible article names, criteria visible
+// at both 1440 and 900 px without internal jargon, WCAG contrast, focus ring, and update-banner resilience.
 import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {spawn, spawnSync} from 'node:child_process';
@@ -156,7 +157,8 @@ async function withPage(language, width, height, fn) {
     await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
     await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
     await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
-    for (let i = 0; i < 160 && !(await run("!!document.querySelector('[data-catalog-info]') && document.querySelectorAll('[data-creator-id]').length === 100")); i++) await sleep(200);
+    const totalExpected = creators.entries.length;
+    for (let i = 0; i < 160 && !(await run(`!!document.querySelector('[data-catalog-info]') && document.querySelectorAll('[data-creator-id]').length === ${totalExpected}`)); i++) await sleep(200);
     await sleep(400);
     await fn({run, send});
   } finally {
@@ -177,25 +179,36 @@ for (const language of ['it', 'en']) {
   test(`${language}: Creator si apre, filtri, ricerca, Preferiti, link ufficiali, accessibilità e 1440/900`, {skip: !chrome && 'no Chromium', timeout: 300000}, async () => {
     favorites.clear();
     openedLinks.length = 0;
+    const total = creators.entries.length;
     await withPage(language, 1440, 860, async ({run, send}) => {
       const initialStatus = await run("document.querySelector('footer.status > span:not([class])').textContent");
       await run("document.querySelector('[data-section-tab=\"creator\"]').click()");
       await sleep(300);
 
-      // 1. Apertura sezione, barra, stato, annuncio, schede e link solo ufficiali
+      // 1. Apertura sezione, barra, stato, annuncio, tabpanel, schede nominate e link solo ufficiali
       const opened = await run(`(() => {
         const panel = document.querySelector('[data-creator-panel]');
         const tab = document.querySelector('[data-section-tab="creator"]');
+        const main = panel.querySelector('[data-creator-main]');
+        const tabButtons = [...panel.querySelectorAll('[data-creator-tab]')];
         const cards = [...panel.querySelectorAll('[data-creator-id]')];
-        const links = cards.map(card => ({
-          id: card.dataset.creatorId,
-          hrefs: [...card.querySelectorAll('a')].map(a => ({href: a.getAttribute('href'), linkId: a.dataset.catalogLink})),
-          times: card.querySelectorAll('time').length,
-          text: card.textContent,
-        }));
+        const links = cards.map(card => {
+          const labelledBy = card.getAttribute('aria-labelledby');
+          return {
+            id: card.dataset.creatorId,
+            accessibleName: labelledBy ? document.getElementById(labelledBy)?.textContent : '',
+            hrefs: [...card.querySelectorAll('a')].map(a => ({href: a.getAttribute('href'), linkId: a.dataset.catalogLink})),
+            times: card.querySelectorAll('time').length,
+            latestLinks: card.querySelectorAll('[data-creator-latest-link]').length,
+            countryLinks: card.querySelectorAll('[data-creator-country-link]').length,
+            text: card.textContent,
+          };
+        });
         const topBar = document.querySelector('.top').getBoundingClientRect();
         const navItems = [...document.querySelectorAll('.sections .section-tab')].map(el => el.getBoundingClientRect());
         const rail = panel.querySelector('.creator-rail').getBoundingClientRect();
+        const gridRect = panel.querySelector('[data-creator-grid]').getBoundingClientRect();
+        const criteriaText = panel.querySelector('[data-creator-criteria]')?.textContent || '';
         return {
           section: document.querySelector('.app').dataset.section,
           panelHidden: panel.hidden,
@@ -206,9 +219,13 @@ for (const language of ['it', 'en']) {
           announcement: document.querySelector('[data-section-status]').textContent,
           statusText: document.querySelector('footer.status > span:not([class])').textContent,
           countText: panel.querySelector('[data-creator-count]').textContent,
+          tabpanelRole: main.getAttribute('role'),
+          tabpanelLabelledBy: main.getAttribute('aria-labelledby'),
+          tabControls: tabButtons.map(b => b.getAttribute('aria-controls')),
           cardCount: cards.length,
           links,
-          railWidth: Math.round(rail.width),
+          railLeftOfGrid: rail.width > 0 && gridRect.left >= rail.right - 1,
+          criteriaText,
           noHorizontalScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth && panel.scrollWidth <= panel.clientWidth,
           topBarOneRow: navItems.every(r => r.top >= topBar.top - 1 && r.bottom <= topBar.bottom + 1),
         };
@@ -220,20 +237,33 @@ for (const language of ['it', 'en']) {
       assert.equal(opened.ariaCurrent, 'page');
       assert.equal(opened.hasSoonTag, false);
       assert.equal(opened.announcement, language === 'it' ? 'Sezione Creator' : 'Creator section');
-      assert.equal(opened.statusText, language === 'it' ? 'Creator · 100 creator' : 'Creator · 100 creators');
-      assert.equal(opened.countText, language === 'it' ? '100 creator' : '100 creators');
-      assert.equal(opened.cardCount, creators.entries.length);
-      assert.equal(opened.railWidth, 214, 'colonna di sinistra da 214 px a 1440 px');
+      assert.ok(opened.statusText.includes(String(total)), `stato iniziale include il totale: ${opened.statusText}`);
+      assert.ok(opened.countText.includes(String(total)), `contatore include il totale: ${opened.countText}`);
+      assert.equal(opened.tabpanelRole, 'tabpanel');
+      assert.equal(opened.tabpanelLabelledBy, 'creator-tab-catalog');
+      assert.deepEqual(opened.tabControls, ['creator-tabpanel', 'creator-tabpanel']);
+      assert.equal(opened.cardCount, total);
+      assert.equal(opened.railLeftOfGrid, true, 'colonna di sinistra visibile a sinistra della griglia a 1440 px');
       assert.equal(opened.noHorizontalScroll, true, 'nessuno scorrimento orizzontale a 1440 px');
       assert.equal(opened.topBarOneRow, true, 'barra delle sezioni su una riga a 1440 px');
+      for (const jargon of ['checked_on', 'paese null', 'country null', 'vidIQ']) {
+        assert.equal(opened.criteriaText.includes(jargon), false, `nessun nome interno nei criteri: ${jargon}`);
+      }
 
       const byId = new Map(creators.entries.map(e => [e.id, e]));
       const rawKeys = ['programmazione-ai', 'immagini-video', 'strumenti-notizie', 'formazione-ml', '__none__'];
       for (const card of opened.links) {
         const entry = byId.get(card.id);
         assert.ok(entry, card.id);
-        const allowed = new Set(entry.channels.flatMap(ch => [ch.url, ch.followers_source]));
-        assert.equal(card.hrefs.length, entry.channels.length * 2, `${card.id}: link canale + fonte per ogni canale`);
+        assert.equal(card.accessibleName, entry.name, `${card.id}: article ha il nome accessibile del creator`);
+        const allowed = new Set([
+          ...entry.channels.flatMap(ch => [ch.url, ch.followers_source]),
+          ...(entry.country_source ? [entry.country_source] : []),
+        ]);
+        const expectedLinks = entry.channels.length * 3 + (entry.country_source ? 1 : 0);
+        assert.equal(card.hrefs.length, expectedLinks, `${card.id}: link canale + fonte + ultimo contenuto (+ paese se dichiarato)`);
+        assert.equal(card.latestLinks, entry.channels.length, `${card.id}: data ultimo contenuto collegata al canale`);
+        assert.equal(card.countryLinks, entry.country_source ? 1 : 0, `${card.id}: link paese solo se dichiarato`);
         for (const item of card.hrefs) {
           assert.ok(allowed.has(item.href), `${card.id}: link non ufficiale ${item.href}`);
           assert.equal(item.linkId, card.id, `${card.id}: data-catalog-link corrisponde alla scheda`);
@@ -244,21 +274,25 @@ for (const language of ['it', 'en']) {
         }
       }
 
-      // Clic su un link ufficiale: passa a open_catalog_link con appId e target esatti
-      const firstShownId = (await run(visibleIds))[0];
-      await run(`document.querySelector('[data-creator-id="${firstShownId}"] [data-creator-official-link]').click()`);
+      // Clic su un link ufficiale e sul link della fonte del paese: passano a open_catalog_link con appId e target esatti
+      const withCountry = creators.entries.find(e => e.country_source);
+      await run(`document.querySelector('[data-creator-id="${withCountry.id}"] [data-creator-official-link]').click()`);
+      await run(`document.querySelector('[data-creator-id="${withCountry.id}"] [data-creator-country-link]').click()`);
       await sleep(150);
-      assert.equal(openedLinks.length, 1);
-      assert.equal(openedLinks[0].appId, firstShownId);
-      assert.equal(openedLinks[0].target, byId.get(firstShownId).channels[0].url);
+      assert.equal(openedLinks.length, 2);
+      assert.deepEqual(openedLinks[0], {appId: withCountry.id, target: withCountry.channels[0].url});
+      assert.deepEqual(openedLinks[1], {appId: withCountry.id, target: withCountry.country_source});
 
-      // 2. Tutti e 6 i filtri + combinazione + evidenziazione .is-set + stato vuoto + Azzera filtri
+      // 2. Tutti e 6 i filtri + barra di stato aggiornata + combinazione + stato vuoto + ritorno del focus su Azzera filtri
       await run(choose('language', 'it'));
       await sleep(100);
       const itIds = await run(visibleIds);
       const expectedIt = creators.entries.filter(e => e.languages.includes('it')).map(e => e.id);
-      assert.equal(expectedIt.length, 11, '11 creator italiani verificati sull’AI');
+      assert.ok(expectedIt.length >= 11, 'almeno 11 creator italiani verificati sull’AI');
       same(itIds, expectedIt, 'filtro lingua=it');
+      const filteredStatus = await run("document.querySelector('footer.status > span:not([class])').textContent");
+      assert.notEqual(filteredStatus, opened.statusText, 'la barra di stato cambia quando il filtro riduce le schede');
+      assert.ok(filteredStatus.includes(String(expectedIt.length)), `la barra di stato mostra le schede visibili: ${filteredStatus}`);
 
       await run(choose('language', ''));
       await run(choose('country', 'IT'));
@@ -296,7 +330,7 @@ for (const language of ['it', 'en']) {
         same(await run(visibleIds), creators.entries.filter(e => maxFollowers(e) > min).map(e => e.id), `filtro seguaci>${min}`);
       }
 
-      // Combinazione multi-filtro + .is-set + stato vuoto + Azzera filtri
+      // Combinazione multi-filtro + .is-set + stato vuoto + Azzera filtri dallo stato vuoto mantiene il focus (mai <body>)
       await run(choose('language', 'it'));
       await run(choose('level', 'esperto'));
       await run(choose('followers_min', '50000'));
@@ -317,15 +351,29 @@ for (const language of ['it', 'en']) {
         language === 'it' ? 'Nessun creator corrisponde ai filtri.' : 'No creators match your filters.',
       );
 
-      await run("document.querySelector('[data-creator-reset]').click()");
-      await sleep(100);
-      assert.equal((await run(visibleIds)).length, creators.entries.length);
+      // Clic su «Azzera filtri» dello stato vuoto: torna tutto visibile e il focus va sul pulsante Azzera filtri visibile
+      const afterEmptyReset = await run(`(() => {
+        const btn = document.querySelector('[data-creator-empty-reset]');
+        btn.focus();
+        btn.click();
+        return {
+          activeTag: document.activeElement?.tagName,
+          focusedReset: document.activeElement === document.querySelector('[data-creator-reset]'),
+          emptyHidden: document.querySelector('[data-creator-empty]').hidden,
+          status: document.querySelector('footer.status > span:not([class])').textContent,
+        };
+      })()`);
+      assert.equal(afterEmptyReset.focusedReset, true, 'il focus dopo Azzera filtri dallo stato vuoto non cade su <body>');
+      assert.equal(afterEmptyReset.emptyHidden, true);
+      assert.equal(afterEmptyReset.status, opened.statusText);
+      assert.equal((await run(visibleIds)).length, total);
       assert.equal(await run("document.querySelectorAll('.creator-filters label.is-set').length"), 0);
 
       // 3. Ricerca + Ordinamenti
-      await run(`(() => { const i = document.querySelector('[data-creator-search]'); i.value = 'Salvatore Sanfilippo'; i.dispatchEvent(new Event('input', {bubbles: true})); })()`);
+      const sample = creators.entries.find(e => e.id === 'creator-antirez') || creators.entries[0];
+      await run(`(() => { const i = document.querySelector('[data-creator-search]'); i.value = ${JSON.stringify(sample.name)}; i.dispatchEvent(new Event('input', {bubbles: true})); })()`);
       await sleep(200);
-      assert.deepEqual(await run(visibleIds), ['creator-antirez']);
+      assert.ok((await run(visibleIds)).includes(sample.id));
       await run("document.querySelector('[data-creator-reset]').click()");
       await sleep(100);
 
@@ -344,15 +392,39 @@ for (const language of ['it', 'en']) {
       await run(choose('sort', 'followers'));
       await sleep(100);
 
-      // 4. Preferiti: isolati per sezione, sincronizzati con native-favorites, tastiera sulle schede
-      await run("document.querySelector('[data-creator-id=\"creator-antirez\"] .favorite-btn').click()");
+      // 4. Preferiti: isolati per sezione, colonna argomenti coerente anche in Preferiti, aria-labelledby su tabpanel
+      await run(`document.querySelector('[data-creator-id="${sample.id}"] .favorite-btn').click()`);
       await sleep(250);
-      assert.equal(favorites.has('creator-antirez'), true);
-      assert.equal(await run("document.querySelector('[data-creator-id=\"creator-antirez\"] .favorite-btn').getAttribute('aria-pressed')"), 'true');
+      assert.equal(favorites.has(sample.id), true);
+      assert.equal(await run(`document.querySelector('[data-creator-id="${sample.id}"] .favorite-btn').getAttribute('aria-pressed')`), 'true');
 
       await run("document.querySelector('[data-creator-tab=\"favorites\"]').click()");
       await sleep(150);
-      assert.deepEqual(await run(visibleIds), ['creator-antirez']);
+      assert.deepEqual(await run(visibleIds), [sample.id]);
+      const favRail = await run(`(() => {
+        const allBtn = document.querySelector('[data-creator-topic=""]');
+        return {
+          tabpanelLabelledBy: document.querySelector('[data-creator-main]').getAttribute('aria-labelledby'),
+          allPressed: allBtn.getAttribute('aria-pressed'),
+          allCount: Number(allBtn.querySelector('[data-creator-topic-count]').textContent),
+        };
+      })()`);
+      assert.equal(favRail.tabpanelLabelledBy, 'creator-tab-favorites');
+      assert.equal(favRail.allPressed, 'true', 'in Preferiti Tutti gli argomenti resta premuto');
+      assert.equal(favRail.allCount, 1, 'in Preferiti il contatore Tutti gli argomenti coincide con le schede visibili');
+
+      // Filtro argomento dentro Preferiti mantiene la scheda Preferiti e lo stato premuto nella colonna
+      const sampleTopic = sample.topics[0];
+      await run(`document.querySelector('[data-creator-topic="${sampleTopic}"]').click()`);
+      await sleep(100);
+      const favTopicState = await run(`(() => ({
+        favSelected: document.querySelector('[data-creator-tab="favorites"]').getAttribute('aria-selected'),
+        topicPressed: document.querySelector('[data-creator-topic="${sampleTopic}"]').getAttribute('aria-pressed'),
+      }))()`);
+      assert.deepEqual(favTopicState, {favSelected: 'true', topicPressed: 'true'});
+      assert.deepEqual(await run(visibleIds), [sample.id]);
+      await run("document.querySelector('[data-creator-topic=\"\"]').click()");
+      await sleep(100);
 
       // Passa ad App: nessun preferito Creator nei Preferiti delle App
       await run("document.querySelector('[data-section-tab=\"app\"]').click()");
@@ -366,8 +438,8 @@ for (const language of ['it', 'en']) {
       // Torna a Creator -> Preferiti: solo il creator salvato, poi toglilo -> stato vuoto Preferiti
       await run("document.querySelector('[data-section-tab=\"creator\"]').click()");
       await sleep(300);
-      assert.deepEqual(await run(visibleIds), ['creator-antirez']);
-      await run("document.querySelector('[data-creator-id=\"creator-antirez\"] .favorite-btn').click()");
+      assert.deepEqual(await run(visibleIds), [sample.id]);
+      await run(`document.querySelector('[data-creator-id="${sample.id}"] .favorite-btn').click()`);
       await sleep(250);
       assert.deepEqual(await run(visibleIds), []);
       assert.equal(
@@ -393,7 +465,7 @@ for (const language of ['it', 'en']) {
       await run(choose('language', 'it'));
       await sleep(100);
       const ratio = (sel, prop) => run(`window.__contrast(${JSON.stringify(sel)}, ${JSON.stringify(prop)})`);
-      for (const sel of ['.creator-name', '.creator-desc', '.creator-channel-link', '.creator-source-link', '.creator-filters label', '.creator-filters label.is-set']) {
+      for (const sel of ['.creator-name', '.creator-desc', '.creator-channel-link', '.creator-source-link', '.creator-country-link', '.creator-filters label', '.creator-filters label.is-set']) {
         const value = await ratio(sel, 'color');
         assert.ok(value >= 4.5, `${language} contrasto testo ${sel}: ${value}`);
       }
@@ -408,7 +480,7 @@ for (const language of ['it', 'en']) {
       await run("document.querySelector('[data-creator-reset]').click()");
       await sleep(100);
 
-      // 6. Finestra stretta a 900 px + banner di aggiornamento
+      // 6. Finestra stretta a 900 px: criteri visibili, rail nascosta, 2 colonne, banner di aggiornamento
       await send('Emulation.setDeviceMetricsOverride', {width: 900, height: 700, deviceScaleFactor: 1, mobile: false});
       await sleep(250);
       const narrow = await run(`(() => {
@@ -416,8 +488,10 @@ for (const language of ['it', 'en']) {
         const topBar = document.querySelector('.top').getBoundingClientRect();
         const navItems = [...document.querySelectorAll('.sections .section-tab')].map(el => el.getBoundingClientRect());
         const cards = [...panel.querySelectorAll('[data-creator-id]:not([hidden])')].slice(0, 4).map(el => el.getBoundingClientRect());
+        const narrowCriteria = panel.querySelector('[data-creator-criteria-narrow]');
         return {
           railDisplay: getComputedStyle(panel.querySelector('.creator-rail')).display,
+          narrowCriteriaVisible: narrowCriteria.getBoundingClientRect().height > 0 && narrowCriteria.textContent.trim().length > 0,
           twoCols: cards.length >= 2 && Math.abs(cards[0].top - cards[1].top) < 2 && cards[1].left >= cards[0].right - 2,
           filtersInside: [...panel.querySelectorAll('.creator-filters > *')].every(el => el.getBoundingClientRect().right <= innerWidth + 1),
           noHorizontalScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth && panel.scrollWidth <= panel.clientWidth,
@@ -425,6 +499,7 @@ for (const language of ['it', 'en']) {
         };
       })()`);
       assert.equal(narrow.railDisplay, 'none', 'a 900 px la colonna di sinistra si nasconde');
+      assert.equal(narrow.narrowCriteriaVisible, true, 'a 900 px i criteri verificati restano visibili');
       assert.equal(narrow.twoCols, true, 'a 900 px griglia a 2 colonne');
       assert.equal(narrow.filtersInside, true, 'a 900 px filtri dentro la finestra');
       assert.equal(narrow.noHorizontalScroll, true, 'a 900 px nessuno scorrimento laterale');

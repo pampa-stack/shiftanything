@@ -48,10 +48,9 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 
 ## Barra delle sezioni (01)
 
-- Voci in ordine: **App · AI · Explain · Creator | Prompticraft**. Prima le sezioni che funzionano;
-  Creator, ancora vuota, viene dopo perché una voce spenta non deve aprire la barra; Prompticraft
-  sta dopo una riga verticale perché sono le app di Promptica e non un catalogo di terzi.
-- Creator ha l'etichetta «In arrivo» accanto al nome.
+- Voci in ordine: **App · AI · Explain · Creator | Prompticraft**. Le prime quattro sezioni sono attive;
+  Prompticraft sta dopo una riga verticale perché sono le app di Promptica e non un catalogo di terzi,
+  e tiene «In arrivo» finché ExplainCraft non ha una release firmata (#214, #215).
 - La voce attiva ha tre segnali, non solo il colore: testo pieno, grassetto e linea d'accento da
   2 px sotto. Nel codice ha anche `aria-current="page"`.
 - A destra restano «Collega agente · MCP» e Impostazioni, come oggi.
@@ -174,11 +173,15 @@ Link a un frame: `http://localhost:4300/c/inr0FIufEi?page=M2aEbCIJbh&frame=<id>`
 - **Community:** Discord e Reddit sono tasti spenti, tratteggiati, con scritto «In arrivo» e senza
   indirizzo.
 
-## Creator (09)
+## Creator (09 → #212)
 
-Segnaposto: lo scheletro della sezione (colonna, tre schede vuote) sbiadito sotto un riquadro con
-«In arrivo», una frase su cosa sarà, «Avvisami quando apre» (l'avviso arriva negli annunci dell'app,
-nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda finta.
+Tavola 09 era il segnaposto iniziale. Con #212 la sezione è attiva nella barra (senza «In arrivo»),
+popolata dai profili pubblici verificati in `crates/core/creator.json` (inclusi gli 11 creator italiani
+verificati sull'AI, decisione di Pampa): stessa struttura delle altre sezioni (barra 46 px con Catalogo,
+Preferiti e ricerca; colonna di sinistra da 214 px con Argomenti e Criteri verificati, nascosta a 900 px
+dove i criteri restano accessibili sopra i filtri; 6 filtri Paese, Lingua, Tipo di contenuto, Argomento,
+Livello, Seguaci + Ordina per e Azzera filtri; schede con nome, canali ufficiali con link, numeri con
+fonte linkata e data, ultimo contenuto linkato al canale, paese dichiarato con fonte, Preferiti).
 
 ## Decisioni di Pampa del 30 novembre 2026
 
@@ -202,7 +205,7 @@ nessuna mail) e «Intanto: Audio, video e animazione · 76 app». Nessuna scheda
 | Starter kit | Errore a metà | Riquadro rosso con `role="alert"` (06) |
 | Explain | Repo fuori dal catalogo, ExplainCraft non installato | Rimando a ExplainCraft (07) |
 | Explain | Spiegazione non ancora pronta per la release nuova | Si mostra quella della release prima, con la data, e l'etichetta «In aggiornamento» |
-| Creator | Sezione non aperta | Segnaposto (09) |
+| Creator | Nessun risultato / Preferiti vuoti | «Nessun creator corrisponde ai filtri» con Azzera filtri / «Salva un creator con il cuore per ritrovarlo qui» |
 
 ## Finestra stretta (900 px)
 
@@ -297,7 +300,7 @@ nel catalogo.
 
 ## Cosa resta segnaposto
 
-- **Creator:** sezione vuota (09).
+- **Creator:** aperta con #212 (i dati pubblici di `crates/core/creator.json` sostituiscono il segnaposto della tavola 09).
 - **Discord e Reddit nella community di Prompticraft:** tasti spenti, senza indirizzo, finché Pampa
   non dà l'ok. I link Discord e Reddit nella barra di stato di `it.html` sono un'altra cosa: sono i
   canali generali di Promptica, già pubblici, e restano dove sono (decisione del 29 nov 2026).

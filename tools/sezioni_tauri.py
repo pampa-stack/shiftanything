@@ -504,6 +504,41 @@ CREATOR_LIVELLI = {
     "intermedio": {"it": "Intermedio", "en": "Intermediate"},
     "esperto": {"it": "Esperto", "en": "Expert"},
 }
+DESIGN_TOKENS = (
+    ("--color-chrome", "#0A0B0D"),
+    ("--color-control-line", "#5F6672"),
+    ("--color-on-light", "#08090A"),
+    ("--color-acc-soft", "#78BAFF"),
+    ("--color-acc-line", "#1E598C"),
+    ("--color-acc-tint", "#102335"),
+    ("--color-link", "#8EC7FF"),
+    ("--color-brand-star", "#E9FF74"),
+    ("--color-fav", "#FC86AB"),
+    ("--color-icon-bg", "#1C2027"),
+    ("--color-scrim", "rgba(4,5,6,.86)"),
+)
+
+
+def applica_token_design(css):
+    """Mantiene i token di tema di DESIGN.md in design.css anche dopo un export completo da Doop (#212, #214)."""
+    blocco = ":root{--acc:#0089ff;--dim2:#9297a0;" + ";".join(f"{k}:{v}" for k, v in DESIGN_TOKENS) + "}"
+    nuovo, trovati = re.subn(r":root\{--acc:#0089ff;--dim2:#9297a0[^}]*\}", blocco, css, count=1)
+    assert trovati == 1, "il blocco :root di design.css è cambiato"
+    return nuovo
+
+
+MESI_BREVI = {
+    "it": ("gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"),
+    "en": ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+}
+
+
+def data_breve(iso, lingua):
+    anno, mese, giorno = (int(p) for p in iso.split("-"))
+    nome_mese = MESI_BREVI[lingua][mese - 1]
+    return f"{giorno} {nome_mese} {anno}" if lingua == "it" else f"{nome_mese} {giorno}, {anno}"
+
+
 CREATOR_TESTI = {
     "schede": {"it": "Vista sezione Creator", "en": "Creator section views"},
     "catalogo": {"it": "Catalogo", "en": "Catalog"},
@@ -513,8 +548,13 @@ CREATOR_TESTI = {
     "argomenti": {"it": "Argomenti", "en": "Topics"},
     "tutti_argomenti": {"it": "Tutti gli argomenti", "en": "All topics"},
     "criteri": {"it": "Criteri verificati", "en": "Verified criteria"},
+    "criteri_testo": {
+        "it": "Solo profili pubblici con oltre 10.000 seguaci su almeno un canale ufficiale e contenuti pubblicati negli ultimi 3 mesi. Il paese compare solo quando il creator lo dichiara; ogni numero ha la sua fonte e la data di verifica.",
+        "en": "Public profiles only, with over 10,000 followers on at least one official channel and content published in the last 3 months. Country is shown only when declared by the creator; every count carries its source and verification date.",
+    },
     "paese": {"it": "Paese", "en": "Country"},
     "paese_tutti": {"it": "Tutti", "en": "All"},
+    "paese_dichiarato": {"it": "Paese dichiarato", "en": "Declared country"},
     "lingua": {"it": "Lingua", "en": "Language"},
     "lingua_tutte": {"it": "Tutte", "en": "All"},
     "tipo": {"it": "Tipo di contenuto", "en": "Content type"},
@@ -538,13 +578,13 @@ CREATOR_TESTI = {
     },
     "unita_sing": {"it": "creator", "en": "creator"},
     "unita_plur": {"it": "creator", "en": "creators"},
-    "stato_barra": {"it": "Creator · {n} creator", "en": "Creator · {n} creators"},
+    "stato_barra": {"it": "Creator · {n} {u}", "en": "Creator · {n} {u}"},
+    "stato_barra_filtrati": {"it": "Creator · {n} di {tot} {u}", "en": "Creator · {n} of {tot} {u}"},
     "canali": {"it": "Canali ufficiali", "en": "Official channels"},
     "seguaci_unita": {"it": "seguaci", "en": "followers"},
     "fonte": {"it": "Fonte", "en": "Source"},
     "ultimo_contenuto": {"it": "Ultimo contenuto", "en": "Latest content"},
     "salva_preferito": {"it": "Salva nei preferiti", "en": "Save to favorites"},
-    "rimuovi_preferito": {"it": "Rimuovi dai preferiti", "en": "Remove from favorites"},
 }
 
 
@@ -582,6 +622,7 @@ def payload_creator(lingua, creator):
                 "id": voce["id"],
                 "name": voce["name"],
                 "country": paese,
+                "country_source": voce["country_source"],
                 "languages": voce["languages"],
                 "content_types": voce["content_types"],
                 "topics": voce["topics"],
@@ -605,16 +646,18 @@ def payload_creator(lingua, creator):
                 "nessun_preferito",
                 "unita_sing",
                 "unita_plur",
+                "stato_barra",
+                "stato_barra_filtrati",
+                "paese_dichiarato",
                 "canali",
                 "seguaci_unita",
                 "fonte",
                 "ultimo_contenuto",
                 "salva_preferito",
-                "rimuovi_preferito",
             )
         },
     }
-    return {"checked_on": creator["checked_on"], "labels": etichette, "entries": voci}
+    return {"labels": etichette, "entries": voci}
 
 
 def pannello_creator(lingua, creator):
@@ -664,17 +707,18 @@ def pannello_creator(lingua, creator):
         for k in CREATOR_ARGOMENTI_ORDINE
     )
 
-    nota_criteri = creator["criteria"]["note"][lingua]
-    stato_barra = ct("stato_barra", lingua).format(n=numero(totale, lingua))
+    nota_criteri = ct("criteri_testo", lingua)
+    data_verifica = data_breve(creator["checked_on"], lingua)
     unita_totale = ct("unita_sing" if totale == 1 else "unita_plur", lingua)
+    stato_barra = ct("stato_barra", lingua).format(n=numero(totale, lingua), u=unita_totale)
     payload = json.dumps(payload_creator(lingua, creator), ensure_ascii=False).replace("</", "<\\/")
 
     html = (
         f'<section class="creator-panel" data-creator-panel hidden aria-labelledby="creator-panel-title" data-status="{escape(stato_barra)}">'
         f'<div class="creator-bar">'
         f'<div class="creator-tabs" role="tablist" aria-label="{escape(ct("schede", lingua))}">'
-        f'<button type="button" role="tab" id="creator-tab-catalog" class="on" data-creator-tab="catalog" aria-selected="true" tabindex="0">{escape(ct("catalogo", lingua))}</button>'
-        f'<button type="button" role="tab" id="creator-tab-favorites" data-creator-tab="favorites" aria-selected="false" tabindex="-1">{escape(ct("preferiti", lingua))}</button>'
+        f'<button type="button" role="tab" id="creator-tab-catalog" class="on" data-creator-tab="catalog" aria-selected="true" aria-controls="creator-tabpanel" tabindex="0">{escape(ct("catalogo", lingua))}</button>'
+        f'<button type="button" role="tab" id="creator-tab-favorites" data-creator-tab="favorites" aria-selected="false" aria-controls="creator-tabpanel" tabindex="-1">{escape(ct("preferiti", lingua))}</button>'
         f'</div><div class="spacer"></div>'
         f'<input class="inp" type="search" data-creator-search placeholder="{escape(ct("cerca", lingua))}" aria-label="{escape(ct("cerca", lingua))}">'
         f'</div>'
@@ -684,12 +728,15 @@ def pannello_creator(lingua, creator):
         f'<button type="button" class="cat on" data-creator-topic="" aria-pressed="true">'
         f'<span>{escape(ct("tutti_argomenti", lingua))}</span><span class="n" data-creator-topic-count>{totale}</span></button>'
         f'{pulsanti_argomenti}'
-        f'<div class="rail-foot"><p class="creator-criteria-head mono">{escape(ct("criteri", lingua))} · {escape(creator["checked_on"])}</p>'
+        f'<div class="rail-foot" data-creator-criteria><p class="creator-criteria-head mono">{escape(ct("criteri", lingua))} · <time datetime="{escape(creator["checked_on"])}">{escape(data_verifica)}</time></p>'
         f'<p>{escape(nota_criteri)}</p></div>'
         f'</aside>'
-        f'<main class="main creator-main" data-creator-main>'
+        f'<main id="creator-tabpanel" class="main creator-main" role="tabpanel" aria-labelledby="creator-tab-catalog" data-creator-main>'
         f'<div class="mhead"><h1 id="creator-panel-title" data-creator-title>{escape(ct("tutti", lingua))}</h1>'
         f'<span class="cnt" aria-live="polite" data-creator-count>{escape(numero(totale, lingua))} {escape(unita_totale)}</span></div>'
+        f'<details class="creator-criteria-narrow" data-creator-criteria-narrow>'
+        f'<summary class="mono">{escape(ct("criteri", lingua))} · <time datetime="{escape(creator["checked_on"])}">{escape(data_verifica)}</time></summary>'
+        f'<p>{escape(nota_criteri)}</p></details>'
         f'<div class="catalog-filters creator-filters">'
         f'<label>{escape(ct("paese", lingua))}<select data-creator-filter="country"><option value="">{escape(ct("paese_tutti", lingua))}</option>{opzioni_paesi}</select></label>'
         f'<label>{escape(ct("lingua", lingua))}<select data-creator-filter="language"><option value="">{escape(ct("lingua_tutte", lingua))}</option>{opzioni_lingue}</select></label>'
@@ -1220,6 +1267,13 @@ def main(argv):
             vecchi.append(percorso.name)
             if "--check" not in argv:
                 percorso.write_text(nuova, encoding="utf-8")
+    percorso = FRONTEND / "design.css"
+    css = percorso.read_text(encoding="utf-8")
+    css_nuovo = applica_token_design(css)
+    if css_nuovo != css:
+        vecchi.append(percorso.name)
+        if "--check" not in argv:
+            percorso.write_text(css_nuovo, encoding="utf-8")
     percorso = FRONTEND / "catalog.js"
     script = percorso.read_text(encoding="utf-8")
     nuovo = patch_catalog_js(script)

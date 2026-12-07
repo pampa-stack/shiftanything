@@ -1,6 +1,6 @@
 // Sezione Creator (#212): elenco, schede dai dati pubblici di crates/core/creator.json,
 // 6 filtri (paese, lingua, tipo di contenuto, argomento, livello, seguaci), ricerca, ordinamento
-// e Preferiti integrati con lo store nativo. Nessun link fuori dai canali ufficiali e dalle loro fonti.
+// e Preferiti integrati con lo store nativo. Link solo ai canali ufficiali e alle fonti verificate.
 (() => {
   const panel = document.querySelector('[data-creator-panel]');
   if (!panel) return;
@@ -104,15 +104,33 @@
     headMain.className = 'creator-head-main';
 
     const name = document.createElement('h2');
+    name.id = `creator-name-${entry.id}`;
     name.className = 'creator-name';
     name.textContent = entry.name;
     name.title = entry.name;
+    card.setAttribute('aria-labelledby', name.id);
 
-    const metaParts = [entry.languages.map(code => labels.language[code] || code).join(' · ')];
-    if (entry.country) metaParts.push(labels.country[entry.country] || entry.country);
     const metaLine = document.createElement('p');
     metaLine.className = 'creator-meta-line';
-    metaLine.textContent = metaParts.join(' · ');
+    metaLine.append(entry.languages.map(code => labels.language[code] || code).join(' · '));
+    if (entry.country) {
+      const countryName = labels.country[entry.country] || entry.country;
+      metaLine.append(' · ');
+      if (entry.country_source) {
+        const countryLink = document.createElement('a');
+        countryLink.className = 'creator-country-link';
+        countryLink.href = entry.country_source;
+        countryLink.target = '_blank';
+        countryLink.rel = 'noopener noreferrer';
+        countryLink.dataset.catalogLink = entry.id;
+        countryLink.dataset.creatorCountryLink = '';
+        countryLink.textContent = countryName;
+        countryLink.setAttribute('aria-label', `${ui.paese_dichiarato}: ${countryName} · ${entry.name}`);
+        metaLine.append(countryLink);
+      } else {
+        metaLine.append(countryName);
+      }
+    }
     headMain.append(name, metaLine);
 
     const heart = document.createElement('button');
@@ -189,11 +207,21 @@
       checkedTime.dateTime = channel.followers_checked_on;
       checkedTime.textContent = formatDate(channel.followers_checked_on);
 
+      const latestLink = document.createElement('a');
+      latestLink.className = 'creator-source-link';
+      latestLink.href = channel.url;
+      latestLink.target = '_blank';
+      latestLink.rel = 'noopener noreferrer';
+      latestLink.dataset.catalogLink = entry.id;
+      latestLink.dataset.creatorLatestLink = '';
+      latestLink.setAttribute('aria-label', `${ui.ultimo_contenuto} · ${typeLabel} · ${entry.name}`);
+
       const lastTime = document.createElement('time');
       lastTime.dateTime = channel.last_content_on;
       lastTime.textContent = formatDate(channel.last_content_on);
+      latestLink.append(lastTime);
 
-      meta.append(`${ui.fonte}: `, sourceLink, ' · ', checkedTime, ` · ${ui.ultimo_contenuto}: `, lastTime);
+      meta.append(`${ui.fonte}: `, sourceLink, ' · ', checkedTime, ` · ${ui.ultimo_contenuto}: `, latestLink);
       item.append(top, meta);
       channelsList.append(item);
     }
@@ -233,6 +261,19 @@
       || levelSelect.value
       || followersSelect.value
     );
+  }
+
+  function formatStatus(shown) {
+    const unit = shown === 1 ? ui.unita_sing : ui.unita_plur;
+    if (shown === items.length && !favoritesOnly && !hasActiveFilters()) {
+      return ui.stato_barra
+        .replace('{n}', numberFormatter.format(shown))
+        .replace('{u}', unit);
+    }
+    return ui.stato_barra_filtrati
+      .replace('{n}', numberFormatter.format(shown))
+      .replace('{tot}', numberFormatter.format(items.length))
+      .replace('{u}', ui.unita_plur);
   }
 
   function render({ reorder = false } = {}) {
@@ -278,9 +319,22 @@
     const unit = shown === 1 ? ui.unita_sing : ui.unita_plur;
     countEl.textContent = `${numberFormatter.format(shown)} ${unit}`;
 
+    const statusText = formatStatus(shown);
+    panel.dataset.status = statusText;
+    if (!panel.hidden) {
+      const statusLead = document.querySelector('footer.status > span:not([class])');
+      if (statusLead && statusLead.dataset.catalogStatus !== undefined) {
+        statusLead.textContent = statusText;
+      }
+    }
+
     if (favoritesOnly) titleEl.textContent = ui.preferiti;
     else if (wantedTopic) titleEl.textContent = labels.topic[wantedTopic] || wantedTopic;
     else titleEl.textContent = ui.tutti;
+
+    if (mainEl) {
+      mainEl.setAttribute('aria-labelledby', favoritesOnly ? 'creator-tab-favorites' : 'creator-tab-catalog');
+    }
 
     const hasCreatorFavorite = [...favorites].some(id => entryIds.has(id));
     emptyEl.hidden = shown > 0;
@@ -303,7 +357,7 @@
 
     for (const button of topicButtons) {
       const topic = button.dataset.creatorTopic;
-      const active = !favoritesOnly && topic === wantedTopic;
+      const active = topic === wantedTopic;
       button.classList.toggle('on', active);
       button.setAttribute('aria-pressed', String(active));
       const counter = button.querySelector('[data-creator-topic-count]');
@@ -315,16 +369,18 @@
     const nextFavorites = name === 'favorites';
     if (nextFavorites === favoritesOnly) return;
     favoritesOnly = nextFavorites;
+    topicSelect.value = '';
     if (mainEl) mainEl.scrollTop = 0;
     render();
   }
 
-  function resetAll() {
+  function resetAll({ restoreFocus = false } = {}) {
     searchInput.value = '';
     for (const el of filterSelects) el.value = '';
     sortSelect.value = 'followers';
     if (mainEl) mainEl.scrollTop = 0;
     render({ reorder: true });
+    if (restoreFocus) resetBtn.focus({ preventScroll: true });
   }
 
   for (const tab of tabs) {
@@ -345,7 +401,6 @@
 
   for (const button of topicButtons) {
     button.addEventListener('click', () => {
-      favoritesOnly = false;
       topicSelect.value = button.dataset.creatorTopic;
       if (mainEl) mainEl.scrollTop = 0;
       render();
@@ -358,8 +413,8 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => render(), 80);
   });
-  resetBtn.addEventListener('click', resetAll);
-  emptyResetBtn.addEventListener('click', resetAll);
+  resetBtn.addEventListener('click', () => resetAll());
+  emptyResetBtn.addEventListener('click', () => resetAll({ restoreFocus: true }));
 
   window.addEventListener('native-favorites', event => {
     favorites = new Set(Array.isArray(event.detail) ? event.detail : []);

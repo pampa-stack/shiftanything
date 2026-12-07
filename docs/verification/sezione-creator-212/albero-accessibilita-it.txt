@@ -6,7 +6,7 @@ button "Impostazioni"
 tablist "Vista sezione Creator"
 searchbox "Cerca creator, argomento o canale…"
 complementary "Argomenti"
-main ""
+tabpanel "CATALOGO"
 status "" [live="polite"]
 status "" [live="polite"]
 status "" [live="polite"]
@@ -35,106 +35,106 @@ button "Formazione ML 21" [pressed="false"]
 button "Immagini e video 9" [pressed="false"]
 heading "Tutti i creator" [level=1]
 button "AZZERA FILTRI"
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
-article ""
+article "ColdFusion"
+article "Lex Fridman"
+article "Fireship"
+article "Two Minute Papers"
+article "StatQuest"
+article "codebasics"
+article "Krish Naik"
+article "Dwarkesh Patel"
+article "Sentdex"
+article "Tina Huang"
+article "Nate Herk"
+article "Karen X Cheng"
+article "Matt Wolfe"
+article "Underscore_"
+article "Welch Labs"
+article "Marco Montemagno"
+article "Vaibhav Sisinty"
+article "Liam Ottley"
+article "The AI Search"
+article "Fahd Mirza"
+article "Greg Isenberg"
+article "Nick Saraev"
+article "Lenny's Podcast"
+article "Matthew Berman"
+article "Universo Programado"
+article "Latent Space"
+article "Paul J. Lipsky"
+article "Sonny Sangha"
+article "Rational Animations"
+article "The AI Advantage"
+article "Sabrina Ramonov"
+article "AI Explained"
+article "Derek Cheung"
+article "Julian Goldie"
+article "The AI Grid"
+article "Xavier Mitjana"
+article "Andy Stapleton"
+article "AI Foundations"
+article "Sundas Khalid"
+article "Skill Leap AI"
+article "Francesco Ciulla"
+article "Wes Roth"
+article "Nate B. Jones"
+article "Riley Brown"
+article "Dave Ebbelaar"
+article "MattVidPro"
+article "Ben AI"
+article "Curious Refuge"
+article "Web Dev Cody"
+article "Keith Galli"
+article "World of AI"
+article "Daniel Bourke"
+article "Olivio Sarikas"
+article "Techprincess"
+article "Adam Enfroy"
+article "bycloud"
+article "AI Jason"
+article "Cole Medin"
+article "AI and Games"
+article "All About AI"
+article "Data Professor"
+article "Machine Learning Street Talk"
+article "AI Andy"
+article "ritvikmath"
+article "Raffaele Gaito"
+article "Theoretically Media"
+article "Serrano Academy"
+article "Corbin Brown"
+article "David Shapiro"
+article "Sebastian Kamph"
+article "Edoardo Midali"
+article "Robert Miles"
+article "AItrepreneur"
+article "Brock Mesarich"
+article "Code Emporium"
+article "Jono Catliff"
+article "IndyDevDan"
+article "Sam Witteveen"
+article "AI Code King"
+article "Ben Tossell"
+article "Simon Scrapes"
+article "Sebastian Raschka"
+article "Salvatore Sanfilippo"
+article "Bijan Bowen"
+article "Mervin Praison"
+article "James Briggs"
+article "GabrySolution"
+article "Egor Howell"
+article "AI Coffee Break"
+article "Nathan Labenz"
+article "The PyCoach"
+article "Machine Learning TV"
+article "To Learn AI AutoMation"
+article "Zero2Launch"
+article "Giulia Gasperini"
+article "Igor Papo"
+article "Robert Scoble"
+article "Piero Savastano"
+article "AI Coding Daily"
+article "Matteo AI"
 combobox "PAESE"
 combobox "LINGUA"
 combobox "TIPO DI CONTENUTO"
@@ -143,60 +143,82 @@ combobox "LIVELLO"
 combobox "SEGUACI"
 combobox "ORDINA PER"
 heading "ColdFusion" [level=2]
+link "Paese dichiarato: Australia · ColdFusion"
 button "Salva nei preferiti · ColdFusion" desc="Salva nei preferiti · ColdFusion" [pressed="false"]
 heading "Lex Fridman" [level=2]
+link "Paese dichiarato: Stati Uniti · Lex Fridman"
 button "Salva nei preferiti · Lex Fridman" desc="Salva nei preferiti · Lex Fridman" [pressed="false"]
 heading "Fireship" [level=2]
+link "Paese dichiarato: Stati Uniti · Fireship"
 button "Salva nei preferiti · Fireship" desc="Salva nei preferiti · Fireship" [pressed="false"]
 heading "Two Minute Papers" [level=2]
+link "Paese dichiarato: Ungheria · Two Minute Papers"
 button "Salva nei preferiti · Two Minute Papers" desc="Salva nei preferiti · Two Minute Papers" [pressed="false"]
 heading "StatQuest" [level=2]
+link "Paese dichiarato: Stati Uniti · StatQuest"
 button "Salva nei preferiti · StatQuest" desc="Salva nei preferiti · StatQuest" [pressed="false"]
 heading "codebasics" [level=2]
+link "Paese dichiarato: Stati Uniti · codebasics"
 button "Salva nei preferiti · codebasics" desc="Salva nei preferiti · codebasics" [pressed="false"]
 heading "Krish Naik" [level=2]
+link "Paese dichiarato: India · Krish Naik"
 button "Salva nei preferiti · Krish Naik" desc="Salva nei preferiti · Krish Naik" [pressed="false"]
 heading "Dwarkesh Patel" [level=2]
+link "Paese dichiarato: Stati Uniti · Dwarkesh Patel"
 button "Salva nei preferiti · Dwarkesh Patel" desc="Salva nei preferiti · Dwarkesh Patel" [pressed="false"]
 heading "Sentdex" [level=2]
+link "Paese dichiarato: Stati Uniti · Sentdex"
 button "Salva nei preferiti · Sentdex" desc="Salva nei preferiti · Sentdex" [pressed="false"]
 heading "Tina Huang" [level=2]
+link "Paese dichiarato: Stati Uniti · Tina Huang"
 button "Salva nei preferiti · Tina Huang" desc="Salva nei preferiti · Tina Huang" [pressed="false"]
 heading "Nate Herk" [level=2]
 button "Salva nei preferiti · Nate Herk" desc="Salva nei preferiti · Nate Herk" [pressed="false"]
 heading "Karen X Cheng" [level=2]
 button "Salva nei preferiti · Karen X Cheng" desc="Salva nei preferiti · Karen X Cheng" [pressed="false"]
 heading "Matt Wolfe" [level=2]
+link "Paese dichiarato: Stati Uniti · Matt Wolfe"
 button "Salva nei preferiti · Matt Wolfe" desc="Salva nei preferiti · Matt Wolfe" [pressed="false"]
 heading "Underscore_" [level=2]
+link "Paese dichiarato: Francia · Underscore_"
 button "Salva nei preferiti · Underscore_" desc="Salva nei preferiti · Underscore_" [pressed="false"]
 heading "Welch Labs" [level=2]
 button "Salva nei preferiti · Welch Labs" desc="Salva nei preferiti · Welch Labs" [pressed="false"]
 heading "Marco Montemagno" [level=2]
+link "Paese dichiarato: Regno Unito · Marco Montemagno"
 button "Salva nei preferiti · Marco Montemagno" desc="Salva nei preferiti · Marco Montemagno" [pressed="false"]
 heading "Vaibhav Sisinty" [level=2]
+link "Paese dichiarato: India · Vaibhav Sisinty"
 button "Salva nei preferiti · Vaibhav Sisinty" desc="Salva nei preferiti · Vaibhav Sisinty" [pressed="false"]
 heading "Liam Ottley" [level=2]
+link "Paese dichiarato: Nuova Zelanda · Liam Ottley"
 button "Salva nei preferiti · Liam Ottley" desc="Salva nei preferiti · Liam Ottley" [pressed="false"]
 heading "The AI Search" [level=2]
 button "Salva nei preferiti · The AI Search" desc="Salva nei preferiti · The AI Search" [pressed="false"]
 heading "Fahd Mirza" [level=2]
+link "Paese dichiarato: Australia · Fahd Mirza"
 button "Salva nei preferiti · Fahd Mirza" desc="Salva nei preferiti · Fahd Mirza" [pressed="false"]
 heading "Greg Isenberg" [level=2]
+link "Paese dichiarato: Stati Uniti · Greg Isenberg"
 button "Salva nei preferiti · Greg Isenberg" desc="Salva nei preferiti · Greg Isenberg" [pressed="false"]
 heading "Nick Saraev" [level=2]
+link "Paese dichiarato: Canada · Nick Saraev"
 button "Salva nei preferiti · Nick Saraev" desc="Salva nei preferiti · Nick Saraev" [pressed="false"]
 heading "Lenny's Podcast" [level=2]
+link "Paese dichiarato: Stati Uniti · Lenny's Podcast"
 button "Salva nei preferiti · Lenny's Podcast" desc="Salva nei preferiti · Lenny's Podcast" [pressed="false"]
 heading "Matthew Berman" [level=2]
 button "Salva nei preferiti · Matthew Berman" desc="Salva nei preferiti · Matthew Berman" [pressed="false"]
 heading "Universo Programado" [level=2]
+link "Paese dichiarato: Brasile · Universo Programado"
 button "Salva nei preferiti · Universo Programado" desc="Salva nei preferiti · Universo Programado" [pressed="false"]
 heading "Latent Space" [level=2]
 button "Salva nei preferiti · Latent Space" desc="Salva nei preferiti · Latent Space" [pressed="false"]
 heading "Paul J. Lipsky" [level=2]
+link "Paese dichiarato: Stati Uniti · Paul J. Lipsky"
 button "Salva nei preferiti · Paul J. Lipsky" desc="Salva nei preferiti · Paul J. Lipsky" [pressed="false"]
 heading "Sonny Sangha" [level=2]
+link "Paese dichiarato: Regno Unito · Sonny Sangha"
 button "Salva nei preferiti · Sonny Sangha" desc="Salva nei preferiti · Sonny Sangha" [pressed="false"]
 heading "Rational Animations" [level=2]
 button "Salva nei preferiti · Rational Animations" desc="Salva nei preferiti · Rational Animations" [pressed="false"]
@@ -205,64 +227,81 @@ button "Salva nei preferiti · The AI Advantage" desc="Salva nei preferiti · Th
 heading "Sabrina Ramonov" [level=2]
 button "Salva nei preferiti · Sabrina Ramonov" desc="Salva nei preferiti · Sabrina Ramonov" [pressed="false"]
 heading "AI Explained" [level=2]
+link "Paese dichiarato: Regno Unito · AI Explained"
 button "Salva nei preferiti · AI Explained" desc="Salva nei preferiti · AI Explained" [pressed="false"]
 heading "Derek Cheung" [level=2]
+link "Paese dichiarato: Canada · Derek Cheung"
 button "Salva nei preferiti · Derek Cheung" desc="Salva nei preferiti · Derek Cheung" [pressed="false"]
 heading "Julian Goldie" [level=2]
+link "Paese dichiarato: Regno Unito · Julian Goldie"
 button "Salva nei preferiti · Julian Goldie" desc="Salva nei preferiti · Julian Goldie" [pressed="false"]
 heading "The AI Grid" [level=2]
 button "Salva nei preferiti · The AI Grid" desc="Salva nei preferiti · The AI Grid" [pressed="false"]
 heading "Xavier Mitjana" [level=2]
+link "Paese dichiarato: Spagna · Xavier Mitjana"
 button "Salva nei preferiti · Xavier Mitjana" desc="Salva nei preferiti · Xavier Mitjana" [pressed="false"]
 heading "Andy Stapleton" [level=2]
 button "Salva nei preferiti · Andy Stapleton" desc="Salva nei preferiti · Andy Stapleton" [pressed="false"]
 heading "AI Foundations" [level=2]
 button "Salva nei preferiti · AI Foundations" desc="Salva nei preferiti · AI Foundations" [pressed="false"]
 heading "Sundas Khalid" [level=2]
+link "Paese dichiarato: Stati Uniti · Sundas Khalid"
 button "Salva nei preferiti · Sundas Khalid" desc="Salva nei preferiti · Sundas Khalid" [pressed="false"]
 heading "Skill Leap AI" [level=2]
 button "Salva nei preferiti · Skill Leap AI" desc="Salva nei preferiti · Skill Leap AI" [pressed="false"]
 heading "Francesco Ciulla" [level=2]
+link "Paese dichiarato: Italia · Francesco Ciulla"
 button "Salva nei preferiti · Francesco Ciulla" desc="Salva nei preferiti · Francesco Ciulla" [pressed="false"]
 heading "Wes Roth" [level=2]
+link "Paese dichiarato: Stati Uniti · Wes Roth"
 button "Salva nei preferiti · Wes Roth" desc="Salva nei preferiti · Wes Roth" [pressed="false"]
 heading "Nate B. Jones" [level=2]
 button "Salva nei preferiti · Nate B. Jones" desc="Salva nei preferiti · Nate B. Jones" [pressed="false"]
 heading "Riley Brown" [level=2]
 button "Salva nei preferiti · Riley Brown" desc="Salva nei preferiti · Riley Brown" [pressed="false"]
 heading "Dave Ebbelaar" [level=2]
+link "Paese dichiarato: Paesi Bassi · Dave Ebbelaar"
 button "Salva nei preferiti · Dave Ebbelaar" desc="Salva nei preferiti · Dave Ebbelaar" [pressed="false"]
 heading "MattVidPro" [level=2]
+link "Paese dichiarato: Stati Uniti · MattVidPro"
 button "Salva nei preferiti · MattVidPro" desc="Salva nei preferiti · MattVidPro" [pressed="false"]
 heading "Ben AI" [level=2]
 button "Salva nei preferiti · Ben AI" desc="Salva nei preferiti · Ben AI" [pressed="false"]
 heading "Curious Refuge" [level=2]
 button "Salva nei preferiti · Curious Refuge" desc="Salva nei preferiti · Curious Refuge" [pressed="false"]
 heading "Web Dev Cody" [level=2]
+link "Paese dichiarato: Stati Uniti · Web Dev Cody"
 button "Salva nei preferiti · Web Dev Cody" desc="Salva nei preferiti · Web Dev Cody" [pressed="false"]
 heading "Keith Galli" [level=2]
+link "Paese dichiarato: Stati Uniti · Keith Galli"
 button "Salva nei preferiti · Keith Galli" desc="Salva nei preferiti · Keith Galli" [pressed="false"]
 heading "World of AI" [level=2]
 button "Salva nei preferiti · World of AI" desc="Salva nei preferiti · World of AI" [pressed="false"]
 heading "Daniel Bourke" [level=2]
+link "Paese dichiarato: Australia · Daniel Bourke"
 button "Salva nei preferiti · Daniel Bourke" desc="Salva nei preferiti · Daniel Bourke" [pressed="false"]
 heading "Olivio Sarikas" [level=2]
+link "Paese dichiarato: Germania · Olivio Sarikas"
 button "Salva nei preferiti · Olivio Sarikas" desc="Salva nei preferiti · Olivio Sarikas" [pressed="false"]
 heading "Techprincess" [level=2]
+link "Paese dichiarato: Italia · Techprincess"
 button "Salva nei preferiti · Techprincess" desc="Salva nei preferiti · Techprincess" [pressed="false"]
 heading "Adam Enfroy" [level=2]
+link "Paese dichiarato: Stati Uniti · Adam Enfroy"
 button "Salva nei preferiti · Adam Enfroy" desc="Salva nei preferiti · Adam Enfroy" [pressed="false"]
 heading "bycloud" [level=2]
 button "Salva nei preferiti · bycloud" desc="Salva nei preferiti · bycloud" [pressed="false"]
 heading "AI Jason" [level=2]
 button "Salva nei preferiti · AI Jason" desc="Salva nei preferiti · AI Jason" [pressed="false"]
 heading "Cole Medin" [level=2]
+link "Paese dichiarato: Stati Uniti · Cole Medin"
 button "Salva nei preferiti · Cole Medin" desc="Salva nei preferiti · Cole Medin" [pressed="false"]
 heading "AI and Games" [level=2]
 button "Salva nei preferiti · AI and Games" desc="Salva nei preferiti · AI and Games" [pressed="false"]
 heading "All About AI" [level=2]
 button "Salva nei preferiti · All About AI" desc="Salva nei preferiti · All About AI" [pressed="false"]
 heading "Data Professor" [level=2]
+link "Paese dichiarato: Stati Uniti · Data Professor"
 button "Salva nei preferiti · Data Professor" desc="Salva nei preferiti · Data Professor" [pressed="false"]
 heading "Machine Learning Street Talk" [level=2]
 button "Salva nei preferiti · Machine Learning Street Talk" desc="Salva nei preferiti · Machine Learning Street Talk" [pressed="false"]
@@ -275,26 +314,34 @@ button "Salva nei preferiti · Raffaele Gaito" desc="Salva nei preferiti · Raff
 heading "Theoretically Media" [level=2]
 button "Salva nei preferiti · Theoretically Media" desc="Salva nei preferiti · Theoretically Media" [pressed="false"]
 heading "Serrano Academy" [level=2]
+link "Paese dichiarato: Stati Uniti · Serrano Academy"
 button "Salva nei preferiti · Serrano Academy" desc="Salva nei preferiti · Serrano Academy" [pressed="false"]
 heading "Corbin Brown" [level=2]
+link "Paese dichiarato: Stati Uniti · Corbin Brown"
 button "Salva nei preferiti · Corbin Brown" desc="Salva nei preferiti · Corbin Brown" [pressed="false"]
 heading "David Shapiro" [level=2]
+link "Paese dichiarato: Stati Uniti · David Shapiro"
 button "Salva nei preferiti · David Shapiro" desc="Salva nei preferiti · David Shapiro" [pressed="false"]
 heading "Sebastian Kamph" [level=2]
+link "Paese dichiarato: Svezia · Sebastian Kamph"
 button "Salva nei preferiti · Sebastian Kamph" desc="Salva nei preferiti · Sebastian Kamph" [pressed="false"]
 heading "Edoardo Midali" [level=2]
+link "Paese dichiarato: Italia · Edoardo Midali"
 button "Salva nei preferiti · Edoardo Midali" desc="Salva nei preferiti · Edoardo Midali" [pressed="false"]
 heading "Robert Miles" [level=2]
 button "Salva nei preferiti · Robert Miles" desc="Salva nei preferiti · Robert Miles" [pressed="false"]
 heading "AItrepreneur" [level=2]
 button "Salva nei preferiti · AItrepreneur" desc="Salva nei preferiti · AItrepreneur" [pressed="false"]
 heading "Brock Mesarich" [level=2]
+link "Paese dichiarato: Stati Uniti · Brock Mesarich"
 button "Salva nei preferiti · Brock Mesarich" desc="Salva nei preferiti · Brock Mesarich" [pressed="false"]
 heading "Code Emporium" [level=2]
 button "Salva nei preferiti · Code Emporium" desc="Salva nei preferiti · Code Emporium" [pressed="false"]
 heading "Jono Catliff" [level=2]
+link "Paese dichiarato: Canada · Jono Catliff"
 button "Salva nei preferiti · Jono Catliff" desc="Salva nei preferiti · Jono Catliff" [pressed="false"]
 heading "IndyDevDan" [level=2]
+link "Paese dichiarato: Stati Uniti · IndyDevDan"
 button "Salva nei preferiti · IndyDevDan" desc="Salva nei preferiti · IndyDevDan" [pressed="false"]
 heading "Sam Witteveen" [level=2]
 button "Salva nei preferiti · Sam Witteveen" desc="Salva nei preferiti · Sam Witteveen" [pressed="false"]
@@ -303,26 +350,36 @@ button "Salva nei preferiti · AI Code King" desc="Salva nei preferiti · AI Cod
 heading "Ben Tossell" [level=2]
 button "Salva nei preferiti · Ben Tossell" desc="Salva nei preferiti · Ben Tossell" [pressed="false"]
 heading "Simon Scrapes" [level=2]
+link "Paese dichiarato: Regno Unito · Simon Scrapes"
 button "Salva nei preferiti · Simon Scrapes" desc="Salva nei preferiti · Simon Scrapes" [pressed="false"]
 heading "Sebastian Raschka" [level=2]
+link "Paese dichiarato: Stati Uniti · Sebastian Raschka"
 button "Salva nei preferiti · Sebastian Raschka" desc="Salva nei preferiti · Sebastian Raschka" [pressed="false"]
 heading "Salvatore Sanfilippo" [level=2]
+link "Paese dichiarato: Italia · Salvatore Sanfilippo"
 button "Salva nei preferiti · Salvatore Sanfilippo" desc="Salva nei preferiti · Salvatore Sanfilippo" [pressed="false"]
 heading "Bijan Bowen" [level=2]
 button "Salva nei preferiti · Bijan Bowen" desc="Salva nei preferiti · Bijan Bowen" [pressed="false"]
 heading "Mervin Praison" [level=2]
+link "Paese dichiarato: Regno Unito · Mervin Praison"
 button "Salva nei preferiti · Mervin Praison" desc="Salva nei preferiti · Mervin Praison" [pressed="false"]
 heading "James Briggs" [level=2]
+link "Paese dichiarato: Regno Unito · James Briggs"
 button "Salva nei preferiti · James Briggs" desc="Salva nei preferiti · James Briggs" [pressed="false"]
 heading "GabrySolution" [level=2]
+link "Paese dichiarato: Italia · GabrySolution"
 button "Salva nei preferiti · GabrySolution" desc="Salva nei preferiti · GabrySolution" [pressed="false"]
 heading "Egor Howell" [level=2]
+link "Paese dichiarato: Regno Unito · Egor Howell"
 button "Salva nei preferiti · Egor Howell" desc="Salva nei preferiti · Egor Howell" [pressed="false"]
 heading "AI Coffee Break" [level=2]
+link "Paese dichiarato: Germania · AI Coffee Break"
 button "Salva nei preferiti · AI Coffee Break" desc="Salva nei preferiti · AI Coffee Break" [pressed="false"]
 heading "Nathan Labenz" [level=2]
+link "Paese dichiarato: Stati Uniti · Nathan Labenz"
 button "Salva nei preferiti · Nathan Labenz" desc="Salva nei preferiti · Nathan Labenz" [pressed="false"]
 heading "The PyCoach" [level=2]
+link "Paese dichiarato: Stati Uniti · The PyCoach"
 button "Salva nei preferiti · The PyCoach" desc="Salva nei preferiti · The PyCoach" [pressed="false"]
 heading "Machine Learning TV" [level=2]
 button "Salva nei preferiti · Machine Learning TV" desc="Salva nei preferiti · Machine Learning TV" [pressed="false"]
@@ -333,10 +390,13 @@ button "Salva nei preferiti · Zero2Launch" desc="Salva nei preferiti · Zero2La
 heading "Giulia Gasperini" [level=2]
 button "Salva nei preferiti · Giulia Gasperini" desc="Salva nei preferiti · Giulia Gasperini" [pressed="false"]
 heading "Igor Papo" [level=2]
+link "Paese dichiarato: Italia · Igor Papo"
 button "Salva nei preferiti · Igor Papo" desc="Salva nei preferiti · Igor Papo" [pressed="false"]
 heading "Robert Scoble" [level=2]
+link "Paese dichiarato: Stati Uniti · Robert Scoble"
 button "Salva nei preferiti · Robert Scoble" desc="Salva nei preferiti · Robert Scoble" [pressed="false"]
 heading "Piero Savastano" [level=2]
+link "Paese dichiarato: Italia · Piero Savastano"
 button "Salva nei preferiti · Piero Savastano" desc="Salva nei preferiti · Piero Savastano" [pressed="false"]
 heading "AI Coding Daily" [level=2]
 button "Salva nei preferiti · AI Coding Daily" desc="Salva nei preferiti · AI Coding Daily" [pressed="false"]
@@ -443,102 +503,202 @@ link "YouTube · Piero Savastano"
 link "YouTube · AI Coding Daily"
 link "YouTube · Matteo AI"
 link "Fonte · ColdFusion (vidiq.com)"
+link "Ultimo contenuto · YouTube · ColdFusion"
 link "Fonte · Lex Fridman (vidiq.com)"
+link "Ultimo contenuto · YouTube · Lex Fridman"
 link "Fonte · Fireship (vidiq.com)"
+link "Ultimo contenuto · YouTube · Fireship"
 link "Fonte · Two Minute Papers (vidiq.com)"
+link "Ultimo contenuto · YouTube · Two Minute Papers"
 link "Fonte · StatQuest (vidiq.com)"
+link "Ultimo contenuto · YouTube · StatQuest"
 link "Fonte · codebasics (vidiq.com)"
+link "Ultimo contenuto · YouTube · codebasics"
 link "Fonte · Krish Naik (vidiq.com)"
+link "Ultimo contenuto · YouTube · Krish Naik"
 link "Fonte · Dwarkesh Patel (vidiq.com)"
+link "Ultimo contenuto · YouTube · Dwarkesh Patel"
 link "Fonte · Sentdex (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sentdex"
 link "Fonte · Tina Huang (vidiq.com)"
+link "Ultimo contenuto · YouTube · Tina Huang"
 link "Fonte · Nate Herk (vidiq.com)"
+link "Ultimo contenuto · YouTube · Nate Herk"
 link "Fonte · Karen X Cheng (vidiq.com)"
+link "Ultimo contenuto · YouTube · Karen X Cheng"
 link "Fonte · Matt Wolfe (vidiq.com)"
+link "Ultimo contenuto · YouTube · Matt Wolfe"
 link "Fonte · Underscore_ (vidiq.com)"
+link "Ultimo contenuto · YouTube · Underscore_"
 link "Fonte · Welch Labs (vidiq.com)"
+link "Ultimo contenuto · YouTube · Welch Labs"
 link "Fonte · Marco Montemagno (vidiq.com)"
+link "Ultimo contenuto · YouTube · Marco Montemagno"
 link "Fonte · Vaibhav Sisinty (vidiq.com)"
+link "Ultimo contenuto · YouTube · Vaibhav Sisinty"
 link "Fonte · Liam Ottley (vidiq.com)"
+link "Ultimo contenuto · YouTube · Liam Ottley"
 link "Fonte · The AI Search (vidiq.com)"
+link "Ultimo contenuto · YouTube · The AI Search"
 link "Fonte · Fahd Mirza (vidiq.com)"
+link "Ultimo contenuto · YouTube · Fahd Mirza"
 link "Fonte · Greg Isenberg (vidiq.com)"
+link "Ultimo contenuto · YouTube · Greg Isenberg"
 link "Fonte · Nick Saraev (vidiq.com)"
+link "Ultimo contenuto · YouTube · Nick Saraev"
 link "Fonte · Lenny's Podcast (vidiq.com)"
+link "Ultimo contenuto · YouTube · Lenny's Podcast"
 link "Fonte · Matthew Berman (vidiq.com)"
+link "Ultimo contenuto · YouTube · Matthew Berman"
 link "Fonte · Universo Programado (vidiq.com)"
+link "Ultimo contenuto · YouTube · Universo Programado"
 link "Fonte · Latent Space (vidiq.com)"
+link "Ultimo contenuto · YouTube · Latent Space"
 link "Fonte · Paul J. Lipsky (vidiq.com)"
+link "Ultimo contenuto · YouTube · Paul J. Lipsky"
 link "Fonte · Sonny Sangha (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sonny Sangha"
 link "Fonte · Rational Animations (vidiq.com)"
+link "Ultimo contenuto · YouTube · Rational Animations"
 link "Fonte · The AI Advantage (vidiq.com)"
+link "Ultimo contenuto · YouTube · The AI Advantage"
 link "Fonte · Sabrina Ramonov (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sabrina Ramonov"
 link "Fonte · AI Explained (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Explained"
 link "Fonte · Derek Cheung (vidiq.com)"
+link "Ultimo contenuto · YouTube · Derek Cheung"
 link "Fonte · Julian Goldie (vidiq.com)"
+link "Ultimo contenuto · YouTube · Julian Goldie"
 link "Fonte · The AI Grid (vidiq.com)"
+link "Ultimo contenuto · YouTube · The AI Grid"
 link "Fonte · Xavier Mitjana (vidiq.com)"
+link "Ultimo contenuto · YouTube · Xavier Mitjana"
 link "Fonte · Andy Stapleton (vidiq.com)"
+link "Ultimo contenuto · YouTube · Andy Stapleton"
 link "Fonte · AI Foundations (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Foundations"
 link "Fonte · Sundas Khalid (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sundas Khalid"
 link "Fonte · Skill Leap AI (vidiq.com)"
+link "Ultimo contenuto · YouTube · Skill Leap AI"
 link "Fonte · Francesco Ciulla (vidiq.com)"
+link "Ultimo contenuto · YouTube · Francesco Ciulla"
 link "Fonte · Wes Roth (vidiq.com)"
+link "Ultimo contenuto · YouTube · Wes Roth"
 link "Fonte · Nate B. Jones (vidiq.com)"
+link "Ultimo contenuto · YouTube · Nate B. Jones"
 link "Fonte · Riley Brown (vidiq.com)"
+link "Ultimo contenuto · YouTube · Riley Brown"
 link "Fonte · Dave Ebbelaar (vidiq.com)"
+link "Ultimo contenuto · YouTube · Dave Ebbelaar"
 link "Fonte · MattVidPro (vidiq.com)"
+link "Ultimo contenuto · YouTube · MattVidPro"
 link "Fonte · Ben AI (vidiq.com)"
+link "Ultimo contenuto · YouTube · Ben AI"
 link "Fonte · Curious Refuge (vidiq.com)"
+link "Ultimo contenuto · YouTube · Curious Refuge"
 link "Fonte · Web Dev Cody (vidiq.com)"
+link "Ultimo contenuto · YouTube · Web Dev Cody"
 link "Fonte · Keith Galli (vidiq.com)"
+link "Ultimo contenuto · YouTube · Keith Galli"
 link "Fonte · World of AI (vidiq.com)"
+link "Ultimo contenuto · YouTube · World of AI"
 link "Fonte · Daniel Bourke (vidiq.com)"
+link "Ultimo contenuto · YouTube · Daniel Bourke"
 link "Fonte · Olivio Sarikas (vidiq.com)"
+link "Ultimo contenuto · YouTube · Olivio Sarikas"
 link "Fonte · Techprincess (vidiq.com)"
+link "Ultimo contenuto · YouTube · Techprincess"
 link "Fonte · Adam Enfroy (vidiq.com)"
+link "Ultimo contenuto · YouTube · Adam Enfroy"
 link "Fonte · bycloud (vidiq.com)"
+link "Ultimo contenuto · YouTube · bycloud"
 link "Fonte · AI Jason (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Jason"
 link "Fonte · Cole Medin (vidiq.com)"
+link "Ultimo contenuto · YouTube · Cole Medin"
 link "Fonte · AI and Games (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI and Games"
 link "Fonte · All About AI (vidiq.com)"
+link "Ultimo contenuto · YouTube · All About AI"
 link "Fonte · Data Professor (vidiq.com)"
+link "Ultimo contenuto · YouTube · Data Professor"
 link "Fonte · Machine Learning Street Talk (vidiq.com)"
+link "Ultimo contenuto · YouTube · Machine Learning Street Talk"
 link "Fonte · AI Andy (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Andy"
 link "Fonte · ritvikmath (vidiq.com)"
+link "Ultimo contenuto · YouTube · ritvikmath"
 link "Fonte · Raffaele Gaito (vidiq.com)"
+link "Ultimo contenuto · YouTube · Raffaele Gaito"
 link "Fonte · Theoretically Media (vidiq.com)"
+link "Ultimo contenuto · YouTube · Theoretically Media"
 link "Fonte · Serrano Academy (vidiq.com)"
+link "Ultimo contenuto · YouTube · Serrano Academy"
 link "Fonte · Corbin Brown (vidiq.com)"
+link "Ultimo contenuto · YouTube · Corbin Brown"
 link "Fonte · David Shapiro (vidiq.com)"
+link "Ultimo contenuto · YouTube · David Shapiro"
 link "Fonte · Sebastian Kamph (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sebastian Kamph"
 link "Fonte · Edoardo Midali (vidiq.com)"
+link "Ultimo contenuto · YouTube · Edoardo Midali"
 link "Fonte · Robert Miles (vidiq.com)"
+link "Ultimo contenuto · YouTube · Robert Miles"
 link "Fonte · AItrepreneur (vidiq.com)"
+link "Ultimo contenuto · YouTube · AItrepreneur"
 link "Fonte · Brock Mesarich (vidiq.com)"
+link "Ultimo contenuto · YouTube · Brock Mesarich"
 link "Fonte · Code Emporium (vidiq.com)"
+link "Ultimo contenuto · YouTube · Code Emporium"
 link "Fonte · Jono Catliff (vidiq.com)"
+link "Ultimo contenuto · YouTube · Jono Catliff"
 link "Fonte · IndyDevDan (vidiq.com)"
+link "Ultimo contenuto · YouTube · IndyDevDan"
 link "Fonte · Sam Witteveen (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sam Witteveen"
 link "Fonte · AI Code King (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Code King"
 link "Fonte · Ben Tossell (bensbites.com)"
+link "Ultimo contenuto · Newsletter · Ben Tossell"
 link "Fonte · Simon Scrapes (vidiq.com)"
+link "Ultimo contenuto · YouTube · Simon Scrapes"
 link "Fonte · Sebastian Raschka (vidiq.com)"
+link "Ultimo contenuto · YouTube · Sebastian Raschka"
 link "Fonte · Salvatore Sanfilippo (vidiq.com)"
+link "Ultimo contenuto · YouTube · Salvatore Sanfilippo"
 link "Fonte · Bijan Bowen (vidiq.com)"
+link "Ultimo contenuto · YouTube · Bijan Bowen"
 link "Fonte · Mervin Praison (vidiq.com)"
+link "Ultimo contenuto · YouTube · Mervin Praison"
 link "Fonte · James Briggs (vidiq.com)"
+link "Ultimo contenuto · YouTube · James Briggs"
 link "Fonte · GabrySolution (vidiq.com)"
+link "Ultimo contenuto · YouTube · GabrySolution"
 link "Fonte · Egor Howell (vidiq.com)"
+link "Ultimo contenuto · YouTube · Egor Howell"
 link "Fonte · AI Coffee Break (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Coffee Break"
 link "Fonte · Nathan Labenz (vidiq.com)"
+link "Ultimo contenuto · YouTube · Nathan Labenz"
 link "Fonte · The PyCoach (vidiq.com)"
+link "Ultimo contenuto · YouTube · The PyCoach"
 link "Fonte · Machine Learning TV (vidiq.com)"
+link "Ultimo contenuto · YouTube · Machine Learning TV"
 link "Fonte · To Learn AI AutoMation (vidiq.com)"
+link "Ultimo contenuto · YouTube · To Learn AI AutoMation"
 link "Fonte · Zero2Launch (vidiq.com)"
+link "Ultimo contenuto · YouTube · Zero2Launch"
 link "Fonte · Giulia Gasperini (vidiq.com)"
+link "Ultimo contenuto · YouTube · Giulia Gasperini"
 link "Fonte · Igor Papo (vidiq.com)"
+link "Ultimo contenuto · YouTube · Igor Papo"
 link "Fonte · Robert Scoble (vidiq.com)"
+link "Ultimo contenuto · YouTube · Robert Scoble"
 link "Fonte · Piero Savastano (vidiq.com)"
+link "Ultimo contenuto · YouTube · Piero Savastano"
 link "Fonte · AI Coding Daily (vidiq.com)"
+link "Ultimo contenuto · YouTube · AI Coding Daily"
 link "Fonte · Matteo AI (vidiq.com)"
+link "Ultimo contenuto · YouTube · Matteo AI"

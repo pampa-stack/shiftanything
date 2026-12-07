@@ -1,5 +1,5 @@
 """Sezione Creator (#212): dati pubblici da crates/core/creator.json, 6 filtri, ricerca, Preferiti,
-link solo ai canali ufficiali e alle loro fonti, traduzioni IT/EN complete e token di tema."""
+link solo ai canali ufficiali e alle fonti verificate, traduzioni IT/EN complete, criteri leggibili e token di tema."""
 
 import json
 import re
@@ -16,6 +16,7 @@ import sezioni_tauri
 ROOT = Path(__file__).resolve().parents[2]
 FRONT = ROOT / "apps" / "shiftanything-tauri-proof" / "frontend"
 CREATOR_DATA = json.loads((ROOT / "crates/core/creator.json").read_text(encoding="utf-8"))
+EXPORT_SCRIPT = (ROOT / "tools" / "export_tauri_proof.py").read_text(encoding="utf-8")
 
 
 def pannello(lingua):
@@ -33,6 +34,7 @@ def payload_di(blocco):
 
 class Creator(unittest.TestCase):
     def test_barra_e_pannello_creator_generati_in_it_ed_en(self):
+        totale = len(CREATOR_DATA["entries"])
         attesi = {
             "it": (
                 "Catalogo",
@@ -48,8 +50,9 @@ class Creator(unittest.TestCase):
                 "Seguaci",
                 "Ordina per",
                 "Azzera filtri",
-                "Creator · 100 creator",
+                f"Creator · {sezioni_tauri.numero(totale, 'it')} creator",
                 "Cerca creator, argomento o canale…",
+                sezioni_tauri.data_breve(CREATOR_DATA["checked_on"], "it"),
             ),
             "en": (
                 "Catalog",
@@ -65,8 +68,9 @@ class Creator(unittest.TestCase):
                 "Followers",
                 "Sort by",
                 "Reset filters",
-                "Creator · 100 creators",
+                f"Creator · {sezioni_tauri.numero(totale, 'en')} creators",
                 "Search creators, topics or channels…",
+                sezioni_tauri.data_breve(CREATOR_DATA["checked_on"], "en"),
             ),
         }
         for lingua, testi in attesi.items():
@@ -74,8 +78,11 @@ class Creator(unittest.TestCase):
             self.assertIn('data-section-tab="creator"', pagina, lingua)
             self.assertNotIn('data-section-soon="creator"', pagina, lingua)
             self.assertRegex(pagina, r'data-section-tab="creator"[^>]*>Creator</button>', lingua)
-            self.assertIn("<!--s:creatorscript--><script src=\"creator.js\"></script><!--/s:creatorscript-->", pagina, lingua)
+            self.assertIn('<!--s:creatorscript--><script src="creator.js"></script><!--/s:creatorscript-->', pagina, lingua)
             self.assertIn("data-creator-panel hidden", blocco, lingua)
+            self.assertIn('role="tabpanel"', blocco, lingua)
+            self.assertIn('aria-controls="creator-tabpanel"', blocco, lingua)
+            self.assertIn("data-creator-criteria-narrow", blocco, lingua)
             for testo in testi:
                 self.assertIn(testo, blocco, f"{lingua}: manca {testo!r}")
             for filtro in ("country", "language", "content_type", "topic", "level", "followers_min", "sort"):
@@ -84,24 +91,35 @@ class Creator(unittest.TestCase):
             ids = re.findall(r'\bid="([^"]+)"', blocco)
             self.assertEqual(len(ids), len(set(ids)), f"{lingua}: id duplicati: {ids}")
 
+    def test_criteri_in_parole_semplici_senza_nomi_interni(self):
+        for lingua in ("it", "en"):
+            _, blocco = pannello(lingua)
+            senza_json = re.sub(r'<script type="application/json" data-creator-data>.*?</script>', "", blocco, flags=re.S)
+            for termine in ("checked_on", "paese null", "country null", "vidIQ"):
+                self.assertNotIn(termine, senza_json, f"{lingua}: termine interno visibile: {termine!r}")
+            # La data visibile nei criteri è localizzata, mai ISO grezza nel testo.
+            self.assertNotRegex(senza_json, rf">\s*{re.escape(CREATOR_DATA['checked_on'])}\s*<", lingua)
+
     def test_dati_pubblici_solo_dal_file_e_link_solo_ufficiali(self):
         attesi_per_id = {v["id"]: v for v in CREATOR_DATA["entries"]}
+        italiani_attesi = sum("it" in v["languages"] for v in CREATOR_DATA["entries"])
         for lingua in ("it", "en"):
             _, blocco = pannello(lingua)
             payload = payload_di(blocco)
-            self.assertEqual(payload["checked_on"], CREATOR_DATA["checked_on"])
+            self.assertEqual(set(payload.keys()), {"labels", "entries"}, lingua)
             self.assertEqual(len(payload["entries"]), len(CREATOR_DATA["entries"]))
-            italiani = [v for v in payload["entries"] if "it" in v["languages"]]
-            self.assertEqual(len(italiani), 11, f"{lingua}: 11 creator italiani verificati sull'AI")
+            self.assertEqual(sum("it" in v["languages"] for v in payload["entries"]), italiani_attesi, lingua)
+            self.assertNotIn("rimuovi_preferito", payload["labels"]["ui"], lingua)
             for voce in payload["entries"]:
                 originale = attesi_per_id[voce["id"]]
                 self.assertEqual(
                     set(voce.keys()),
-                    {"id", "name", "country", "languages", "content_types", "topics", "level", "description", "channels"},
+                    {"id", "name", "country", "country_source", "languages", "content_types", "topics", "level", "description", "channels"},
                     voce["id"],
                 )
                 self.assertEqual(voce["name"], originale["name"])
                 self.assertEqual(voce["country"], originale["country"])
+                self.assertEqual(voce["country_source"], originale["country_source"])
                 self.assertEqual(voce["description"], originale["description"][lingua])
                 canali_attesi = {(c["url"], c["followers_source"]) for c in originale["channels"]}
                 canali_presenti = {(c["url"], c["followers_source"]) for c in voce["channels"]}
@@ -129,7 +147,6 @@ class Creator(unittest.TestCase):
                 for argomento in voce["topics"]:
                     self.assertIn(argomento, etichette["topic"], f"{lingua}: argomento {argomento}")
                 self.assertIn(voce["level"], etichette["level"], f"{lingua}: livello {voce['level']}")
-            # Nessuna stringa italiana chiave nel pannello inglese e viceversa.
             _, blocco_it = pannello("it")
             _, blocco_en = pannello("en")
             for solo_it in ("Tutti i creator", "Tipo di contenuto", "Azzera filtri", "Non dichiarato"):
@@ -139,7 +156,7 @@ class Creator(unittest.TestCase):
                 self.assertIn(solo_en, blocco_en)
                 self.assertNotIn(solo_en, blocco_it)
 
-    def test_colori_da_token_senza_esadecimali_e_fuoco_visibile(self):
+    def test_colori_da_token_e_preservati_nell_export(self):
         proof_css = (FRONT / "proof.css").read_text(encoding="utf-8")
         inizio = proof_css.index("/* Creator (#212)")
         fine = proof_css.index("/* Prompticraft (#214", inizio)
@@ -147,8 +164,12 @@ class Creator(unittest.TestCase):
         self.assertIn(":focus-visible", blocco_css)
         self.assertIn("--color-brand-star", blocco_css)
         self.assertNotRegex(blocco_css, r"#[0-9a-fA-F]{3,6}\b")
+        # Verifica che export_tauri_proof.py applichi i token anche su un design.css fresco di Doop.
+        self.assertIn("sezioni_tauri.applica_token_design", EXPORT_SCRIPT)
+        fresco = sezioni_tauri.applica_token_design("body{}\n:root{--acc:#0089ff;--dim2:#9297a0}\na{}")
         design_css = (FRONT / "design.css").read_text(encoding="utf-8")
-        for token in ("--color-fav", "--color-icon-bg", "--color-control-line", "--color-brand-star", "--color-link"):
+        for token, _ in sezioni_tauri.DESIGN_TOKENS:
+            self.assertIn(f"{token}:", fresco)
             self.assertIn(f"{token}:", design_css)
 
     @richiede_node

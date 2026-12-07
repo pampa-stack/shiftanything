@@ -1,0 +1,86 @@
+7 dicembre 2026, MacBook Air arm64, base deb9691a più correzione Cutter.
+Target .prova/target, CARGO_BUILD_JOBS=4. Nessuna prova app sul Pro.
+
+cargo fmt --all --check: exit 0
+cargo clippy -j4 -p artcraft-launcher-core -p artcraft-launcher-native --all-targets -- -D warnings: exit 0
+cargo test -j4 -p artcraft-launcher-core -p artcraft-launcher-native --no-fail-fast: exit 0
+test result: ok. 417 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.42s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 679 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 75.82s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test feed::tests::reads_what_storyteller_web_serves ... ignored, needs a sample written by storyteller-web
+test hosted_catalog::tests::live_catalog_is_verified_cached_and_activated ... ignored, requires the live signed catalog at getartcraft.com
+test http::tests::downloads_a_real_release_asset ... ignored, needs network access
+test install::macos_verify::tests::mac_install_real_release_keeps_its_own_checks_when_assessments_are_disabled ... ignored, needs a staged signed/notarized release; simulates disabled status without changing host settings
+test install::macos_verify::tests::mac_install_real_release_passes_the_production_verifier ... ignored, needs the independently staged real release; no app execution or swap
+test install::tests::macos_checks::a_real_craft_app_carries_the_teams_signature ... ignored, needs a Craft App from a real release
+test process::inherited_pipe_tests::pipe_holder ... ignored, self-spawned subprocess fixture
+test process::inherited_pipe_tests::pipe_parent ... ignored, self-spawned subprocess fixture
+
+/opt/homebrew/bin/python3 -m unittest tools.tests.test_catalogo_remoto tools.tests.test_funzioni_catalogo tools.tests.test_release_notes
+Ran 48 tests in 0.375s
+OK
+
+/opt/homebrew/bin/python3 docs/verification/mac-ssh-keychain-280/test_keychain_session.py
+Ran 9 tests in 0.007s
+OK
+
+node --test tools/tests/test_numeri.mjs
+# tests 11
+# pass 11
+# fail 0
+# skipped 0
+
+python3 tools/catalogo_remoto.py build --out .prova/catalogo: exit 0, edizione16
+python3 tools/catalogo_remoto.py check --release: exit 0
+python3 tools/funzioni_catalogo.py verifica: exit 0, i tre file coincidono col catalogo
+python3 packaging/release-notes.py HEAD (420a2fae): Mac177 Linux311 Windows91 schede618
+bash -n preflight.sh run-air.sh run-air-inner.sh: exit 0
+
+Ignorati preesistenti, nessun test saltato o indebolito in questa modifica.
+Il primo interprete Python saltava19 test per cryptography assente: ripetuti tutti48 con Homebrew, senza skip.
+Workspace GUI completo e wasm non eseguiti: perimetro core/native e carico Mac limitato dal MAIN.
+Nessuna pagina modificata, export_tauri_proof non necessario. Bash significa bash-n, non shellcheck.
+
+Seconda qualifica DashBeam: fmt/clippy/core+native ripetuti il7dic, exit0.
+test result: ok. 417 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.44s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 679 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 75.09s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.61s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Catalogo rigenerato: edizione17, check --release e funzioni verifica exit0.
+Riallineamento origin/main rimandato al commit della ricetta: merge rifiutato con working tree modificato, nessun file sovrascritto.
+
+Riallineamento completato: origin/main0c6b1c3f unito nel commit03a00efd; unico conflitto catalog-edition risolto rigenerando edizione18 dai dati uniti.
+Sorgenti e dati del commit03a00efd trasferiti con git archive al clone Air; target .prova/target riusato.
+fmt/clippy core+native tutti i target exit0. Test core+native --no-fail-fast exit0:
+test result: ok. 419 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 679 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 75.12s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Python catalogo/funzioni/release-notes48PASS senza skip, Node numeri11PASS.
+Generatori catalogo check --release e funzioni verifica exit0.
+release-notes.py HEAD03a00efd: Mac178 Linux315 Windows91 schede618.
+gh pr checks306 --watch --interval60: nessun check riportato per il ramo; non è un esito CI positivo.
+Native clone_repo_refuses_scp_like_and_other_hosts avvia SSH in cfg(test): problema preesistente segnalato separatamente, nessun fix fuori scope in questa PR.
+
+Riallineamento richiesto dal MAIN il7dic23:21: origin/main3f104f76 (Linux317).
+platform.rs unisce DashBeam Mac e linux-command-library Linux; edizione19 rigenerata.
+Prove isolate sull’Air, sorgenti combinati in .prova/pr306, target locale4job:
+cargo test -j4 -p artcraft-launcher-core --no-fail-fast: exit0,421PASS1ignored+2integrazionePASS.
+cargo fmt --all --check: exit0.
+Python tools.tests.test_catalogo_remoto/test_funzioni_catalogo/test_release_notes:48PASS senza skip.
+Una prima discovery puntava alla directory sbagliata e ha eseguito0test: non conteggiata, ripetuta coi moduli corretti.
+catalogo_remoto check --release e funzioni_catalogo verifica: exit0.
+Conteggio dati uniti: Mac178 Linux317 Windows91/618. Nessuna modifica parte2/Wasabi in questo merge.

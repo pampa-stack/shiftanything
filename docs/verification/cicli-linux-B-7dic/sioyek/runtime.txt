@@ -1,0 +1,27 @@
+        ID: com.github.ahrm.sioyek
+       Ref: app/com.github.ahrm.sioyek/x86_64/stable
+      Arch: x86_64
+    Branch: stable
+Collection: org.flathub.Stable
+  Download: 56.0 MB
+ Installed: 114.8 MB
+   Runtime: org.freedesktop.Platform/x86_64/24.08
+       Sdk: org.freedesktop.Sdk/x86_64/24.08
+
+    Commit: 5a23fc0b35f521a791e4fffd50e5559b23741e228d5b938ea711ec58fdb1380d
+    Parent: c4cccd0d3e5b15bff643edda3d5cffff0b3b0cad2bbfacea3b863ab48be9e43a
+   Subject: New maintenance release fl1 (760f7f5e)
+      Date: 2024-11-16 19:53:00 +0000
+         ID: org.freedesktop.Platform
+        Ref: runtime/org.freedesktop.Platform/x86_64/24.08
+       Arch: x86_64
+     Branch: 24.08
+ Collection: org.flathub.Stable
+   Download: 269.3 MB
+  Installed: 691.3 MB
+
+     Commit: 0ad7bef7a8e69b26b7e0d666a11b60dca10461c23cc0d2ee5391991c559c28c7
+     Parent: 4ba2d4a7248a77f6510ffab405a729232105958d8347854ab8be74ec67229192
+End-of-life: org.freedesktop.Platform 24.08 is no longer receiving fixes and se…
+    Subject: 4c5699b7ced6a6d3282888c9ba751a34f3025f0b
+       Date: 2026-10-03 12:52:38 +0000

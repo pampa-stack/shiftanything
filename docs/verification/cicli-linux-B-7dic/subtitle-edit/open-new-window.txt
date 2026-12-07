@@ -1,0 +1,2 @@
+WM_CLASS(STRING) = "SubtitleEdit", "SubtitleEdit"
+WM_NAME(STRING) = "Untitled - Subtitle Edit v5.4.0"

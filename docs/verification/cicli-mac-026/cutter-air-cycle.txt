@@ -1,0 +1,67 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL v2.4.1 Dmg https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-macOS-arm64.dmg 132421093 172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9
+PASS OFFICIAL v2.5.0 Dmg https://github.com/rizinorg/cutter/releases/download/v2.5.0/Cutter-v2.5.0-macOS-arm64.dmg 120445928 ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452
+NATIVE ORIGIN cutter GitHub
+PASS OFFICIAL v2.4.1 Dmg https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-macOS-arm64.dmg 132421093 172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9
+BUNDLE <profile>/Applications/Cutter.app
+PASS NATIVE cutter install: Cutter installed: 2.4.1; package_bytes=132421093; elapsed=51.397s
+APPLICATIONS Cutter.app 
+ARCHS arm64
+Identifier=re.rizin.cutter
+TeamIdentifier=7C89959B9X
+<profile>/Applications/Cutter.app: accepted
+source=Notarized Developer ID
+BUNDLE VERSION 2.4.1-HEAD-a5f88d1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN cutter GitHub
+OFFERED v2.5.0 newer_without_package=None
+PASS OFFICIAL v2.5.0 Dmg https://github.com/rizinorg/cutter/releases/download/v2.5.0/Cutter-v2.5.0-macOS-arm64.dmg 120445928 ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452
+BUNDLE <profile>/Applications/Cutter.app
+PASS NATIVE cutter update: Cutter updated to 2.5.0; package_bytes=120445928; elapsed=42.418s
+APPLICATIONS Cutter.app 
+ARCHS arm64
+Identifier=re.rizin.cutter
+TeamIdentifier=7C89959B9X
+<profile>/Applications/Cutter.app: accepted
+source=Notarized Developer ID
+BUNDLE VERSION 2.5.0-HEAD-a6f6ad7
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE cutter open: Launch request accepted; bundle=<profile>/Applications/Cutter.app
+PROCESSES 83042 <profile>/Applications/Cutter.app/Contents/MacOS/cutter;
+A11Y 0 AXWindow | Welcome to Cutter
+A11Y 1  AXStaticText | Cutter
+A11Y 2  AXStaticText | Version 2.5.0-HEAD-a6f6ad7
+A11Y 3  AXButton | About
+A11Y 4  AXMenuButton | Native Theme
+A11Y 5  AXMenuButton | English
+A11Y 6  AXCheckBox | Check for updates on start | 0
+A11Y 7  AXStaticText | Community
+A11Y 8  AXStaticText | Join thousands of reverse engineers in our community:
+A11Y Twitter:	@cutter_re
+A11Y Telegram:	@cutter_re 
+A11Y IRC:	#cutter on https://web.libera.chat/
+A11Y 9  AXStaticText | Want to help us make Cutter even better?
+A11Y Visit our Github page and report bugs or contribute code.
+A11Y 10  AXStaticText | Contributing
+A11Y 11  AXButton | Continue
+A11Y 12  AXButton
+A11Y 13  AXButton
+A11Y 14   AXGroup
+A11Y 15  AXButton
+A11Y 16  AXStaticText | Welcome to Cutter
+TCC requests=['Accessibility:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 2.5.0-HEAD-a6f6ad7
+PASS APP PROCESSES ABSENT BEFORE REMOVE
+PASS NATIVE cutter remove: Cutter was removed; package_bytes=0; elapsed=0.113s
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS PROFILE REMOVED
+PASS NATIVE CYCLE cutter, private Trash and synthetic data preserved

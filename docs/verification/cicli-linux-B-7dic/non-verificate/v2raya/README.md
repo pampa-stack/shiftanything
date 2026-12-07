@@ -1,0 +1,7 @@
+# v2rayA: prova non accreditata
+
+Nel guest Ubuntu 24.04 x64 una ricetta sperimentale ha installato il DEB ufficiale 2.5.16, aggiornato al 2.5.17 e rimosso il pacchetto; un file sintetico è rimasto nel profilo. Il servizio di sistema è stato mascherato e non avviato. Gli hash e il rilevamento sono nel [log](lifecycle.log). I metadati release erano ricostruiti dalle pagine e dai byte, non una risposta live dell'API GitHub.
+
+Il backend ha avviato l'eseguibile in Bubblewrap senza rete esterna; la pagina è comparsa solo dopo apertura manuale del browser sul loopback. La voce desktop del pacchetto apre invece il browser. Le finestre [prima](previous.png) e [dopo](current.png) mostrano la richiesta di creare un account e un errore in secondo piano; nessun account è stato creato, nessun proxy è stato configurato. La versione è dimostrata dal rilevamento del pacchetto e dagli hash, non dalla pagina. L'eseguibile avviato senza privilegi dichiara modalità lite. Il pacchetto contiene i dati geografici necessari; un'anteprima con estrazione parziale senza tali dati aveva invece tentato di scaricarli e si era fermata senza rete.
+
+Non si accredita il ciclo: Apri non porta l'utente alla pagina e i limiti della modalità lite non sono comunicati. [Issue #288](https://github.com/pampa-stack/shiftanything/issues/288). La ricetta sperimentale è stata ripristinata e il DEB rimosso dal guest; restano da progettare l'apertura e la comunicazione del limite prima di proporre il supporto.

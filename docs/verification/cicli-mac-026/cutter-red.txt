@@ -1,0 +1,33 @@
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling artcraft-launcher-core v0.25.0 (<worktree-air>/crates/core)
+   Compiling artcraft-launcher-ui-egui v0.25.0 (<worktree-air>/crates/ui-egui)
+   Compiling artcraft-launcher-native v0.25.0 (<worktree-air>/crates/native)
+    Finished `test` profile [optimized + debuginfo] target(s) in 39.48s
+     Running unittests src/lib.rs (.prova/target/debug/deps/artcraft_launcher_native-e641e6e54bae17d9)
+
+running 1 test
+test detect::macos::cutter_source_revision_is_not_a_prerelease_of_its_stable_bundle ... FAILED
+
+failures:
+
+---- detect::macos::cutter_source_revision_is_not_a_prerelease_of_its_stable_bundle stdout ----
+
+thread 'detect::macos::cutter_source_revision_is_not_a_prerelease_of_its_stable_bundle' (1068490) panicked at crates/native/src/detect.rs:405:13:
+assertion `left == right` failed
+  left: Some(Version { major: 2, minor: 4, patch: 1, pre: Prerelease("HEAD-a5f88d1") })
+ right: Some(Version { major: 2, minor: 4, patch: 1 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    detect::macos::cutter_source_revision_is_not_a_prerelease_of_its_stable_bundle
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 685 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p artcraft-launcher-native --lib`

@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-07T18:03:24.727928+01:00",
+  "installed": [
+    {
+      "id": "anicraft",
+      "installed_version": "0.3.0",
+      "latest_version": "0.3.0",
+      "update_available": false
+    },
+    {
+      "id": "texturecraft",
+      "installed_version": "0.6.1",
+      "latest_version": "0.6.1",
+      "update_available": false
+    },
+    {
+      "id": "sloth",
+      "installed_version": "3.6.0",
+      "latest_version": "3.6.0",
+      "update_available": false
+    }
+  ],
+  "results": {
+    "app:anicraft": "completed: AniCraft updated to 0.3.0",
+    "app:sloth": "completed: Sloth updated to 3.6.0",
+    "app:texturecraft": "completed: TextureCraft updated to 0.6.1",
+    "ui-1": "approved; native operation requested (not completed)",
+    "ui-1:anicraft": "completed: AniCraft updated to 0.3.0",
+    "ui-1:sloth": "completed: Sloth updated to 3.6.0",
+    "ui-1:texturecraft": "completed: TextureCraft updated to 0.6.1",
+    "ui-2": "awaiting approval"
+  }
+}

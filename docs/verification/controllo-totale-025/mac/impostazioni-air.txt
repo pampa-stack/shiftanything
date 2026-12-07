@@ -1,0 +1,80 @@
+0 AXWindow | Sh*ftAnything · Tauri proof
+1  AXGroup
+2   AXGroup
+3    AXScrollArea
+4     AXWebArea
+5  AXButton
+6  AXButton
+7   AXGroup
+8    AXGroup
+9  AXButton
+10  AXStaticText | Sh*ftAnything · Tauri proof
+11 AXGroup | Impostazioni | Impostazioni
+12  AXGroup
+13   AXHeading | Impostazioni | 2
+14    AXStaticText | Impostazioni
+15  AXHeading | Lingua | 3
+16   AXStaticText | Lingua
+17  AXCheckBox | ITALIANO | 1
+18  AXCheckBox | ENGLISH | 0
+19  AXHeading | Sistema | 3
+20   AXStaticText | Sistema
+21  AXGroup
+22   AXStaticText | macOS · Arm64
+23  AXHeading | Aggiornamenti | 3
+24   AXStaticText | Aggiornamenti
+25  AXButton | CERCA AGGIORNAMENTI DELLE APP
+26  AXHeading | Promptica | 3
+27   AXStaticText | Promptica
+28  AXLink | Powered by Promptica | Powered by Promptica
+29   AXStaticText | Powered by Promptica
+30  AXLink | LinkedIn · Promptica | LinkedIn · Promptica
+31   AXStaticText | LinkedIn
+32  AXLink | Instagram · Promptica | Instagram · Promptica
+33   AXStaticText | Instagram
+34  AXLink | Reddit · Promptica | Reddit · Promptica
+35   AXStaticText | Reddit
+36  AXLink | X · Promptica | X · Promptica
+37   AXStaticText | X
+38  AXLink | Discord · Promptica | Discord · Promptica
+39   AXStaticText | Discord
+40  AXHeading | API locale | 3
+41   AXStaticText | API locale
+42  AXGroup
+43   AXStaticText | Gli agenti e gli script su questo computer comandano Sh*ftAnything con una chiave, solo da 127.0.0.1. Installare, aggiornare e togliere chiede sempre la tua approvazione qui.
+44  AXCheckBox | ACCENDI | 0
+45  AXGroup
+46   AXStaticText | Spenta.
+47  AXGroup | Nuova chiave
+48   AXStaticText | Nuova chiave
+49   AXGroup
+50    AXStaticText | Nome
+51    AXTextField | Nome
+52   AXGroup | Permessi | Permessi
+53    AXGroup
+54     AXCheckBox | Leggere catalogo e stato | 1
+55     AXStaticText |  Leggere catalogo e stato
+56    AXGroup
+57     AXCheckBox | Installare | 0
+58     AXStaticText |  Installare
+59    AXGroup
+60     AXCheckBox | Aggiornare | 0
+61     AXStaticText |  Aggiornare
+62    AXGroup
+63     AXCheckBox | Togliere | 0
+64     AXStaticText |  Togliere
+65   AXButton | CREA CHIAVE
+66  AXHeading | Chiavi | 4
+67   AXStaticText | Chiavi
+68  AXGroup
+69   AXGroup
+70    AXStaticText | Nessuna chiave.
+71  AXHeading | Ultime azioni | 4
+72   AXStaticText | Ultime azioni
+73  AXGroup
+74   AXGroup
+75    AXStaticText | Nessuna azione.
+76  AXGroup
+77   AXGroup
+78   AXGroup
+79    AXButton | CHIUDI

@@ -1,0 +1,87 @@
+0 AXWindow | Sh*ftAnything
+1  AXGroup
+2   AXGroup
+3    AXScrollArea
+4     AXWebArea
+5      AXGroup
+6       AXImage | Sh*ftAnything
+7       AXStaticText | Sh
+8       AXStaticText | *
+9       AXStaticText | ftAnything
+10       AXGroup | Sezioni | Sezioni
+11        AXButton | App
+12        AXButton | AI
+13        AXButton | Explain
+14        AXButton | Creator IN ARRIVO
+15        AXSplitter
+16        AXButton | Prompticraft IN ARRIVO
+17        AXStaticText | Questa sezione non è ancora disponibile.
+18       AXGroup | Statistiche Sh*ftAnything su GitHub | Statistiche Sh*ftAnything su GitHub
+19        AXButton | Stelle GitHub · 5 | Stelle GitHub · 5
+20        AXButton | Download GitHub, aggiornamenti inclusi · 155 | Download GitHub, aggiornamenti inclusi · 155
+21       AXButton | COLLEGA AGENTE · MCP
+22       AXButton | Impostazioni | Impostazioni
+23      AXCheckBox | CATALOGO | 1
+24      AXCheckBox | PREFERITI | 0
+25      AXCheckBox | LE MIE APP | 0
+26      AXCheckBox | SH*FTER | 0
+27      AXCheckBox | TROVA APP | 0
+28      AXCheckBox | KIT DI LAVORO | 0
+29      AXGroup
+30      AXTextField | Cerca app, categoria o alternativa… | Cerca app, categoria o alternativa…
+31       AXGroup
+32        AXStaticText | Cerca app, categoria o alternativa…
+33       AXGroup
+34      AXCheckBox | Vista schede | Vista schede | 1
+35      AXCheckBox | Vista tabella | Vista tabella | 0
+36      AXButton | AGGIORNAMENTI
+37      AXGroup
+38      AXStaticText | Arriva in una prossima versione.
+39      AXGroup | Categorie | Categorie
+40       AXCheckBox | Tutte le app 618 | 1
+41       AXGroup
+42        AXDisclosureTriangle | Lavoro e documenti | 0
+43         AXStaticText | Lavoro e documenti
+44       AXGroup
+45        AXDisclosureTriangle | Creatività | 0
+46         AXStaticText | Creatività
+47       AXGroup
+48        AXDisclosureTriangle | AI e sviluppo | 0
+49         AXStaticText | AI e sviluppo
+50       AXGroup
+51        AXDisclosureTriangle | Sistema e infrastruttura | 0
+52         AXStaticText | Sistema e infrastruttura
+53       AXGroup
+54        AXDisclosureTriangle | Impresa | 0
+55         AXStaticText | Impresa
+56       AXGroup
+57        AXDisclosureTriangle | Tecnica e apprendimento | 0
+58         AXStaticText | Tecnica e apprendimento
+59      AXGroup
+60       AXHeading | Tutte le app618 app | 1
+61        AXStaticText | Tutte le app
+62        AXGroup
+63         AXStaticText | 618
+64         AXStaticText |  app
+65       AXCheckBox | TUTTE | 1
+66       AXCheckBox | BASE | 0
+67      AXGroup
+68       AXGroup
+69        AXStaticText | PRONTO
+70       AXGroup | Elenco verificato del 1 dic 2026 · 173 app per macOS · scaricato ora · 34 schede aggiornate · 1 scheda scartata
+71        AXStaticText | ELENCO VERIFICATO DEL 1 DIC 2026 · 173 APP PER MACOS · SCARICATO ORA · 34 SCHEDE AGGIORNATE · 1 SCHEDA SCARTATA
+72       AXGroup | Ultimo controllo: 7 dic 2026, 18:44
+73        AXStaticText | AGGIORNAMENTI CONTROLLATI · NESSUNA NOVITÀ
+74       AXLink | Powered by Promptica | Powered by Promptica
+75        AXImage | Promptica
+76        AXStaticText | POWERED BY PROMPTICA
+77       AXLink | LinkedIn · Promptica | LinkedIn · Promptica
+78       AXLink | Instagram · Promptica | Instagram · Promptica
+79       AXLink | Reddit · Promptica | Reddit · Promptica
+80       AXLink | X · Promptica | X · Promptica
+81       AXLink | Discord · Promptica | Discord · Promptica
+82  AXButton
+83  AXButton
+84   AXGroup
+85  AXButton
+86  AXStaticText | Sh*ftAnything

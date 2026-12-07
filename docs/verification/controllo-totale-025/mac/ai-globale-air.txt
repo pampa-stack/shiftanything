@@ -1,0 +1,51 @@
+0 AXWindow | Sh*ftAnything · Tauri proof
+1  AXGroup
+2   AXGroup
+3    AXScrollArea
+4     AXWebArea
+5  AXButton
+6  AXButton
+7   AXGroup
+8    AXGroup
+9  AXButton
+10  AXStaticText | Sh*ftAnything · Tauri proof
+11 AXGroup | Dove installare · MCP reference servers | Dove installare · MCP reference servers
+12  AXGroup
+13   AXHeading | Dove installare · MCP reference servers | 2
+14    AXStaticText | Dove installare · MCP reference servers
+15   AXGroup | Dove installarlo
+16    AXStaticText | Dove installarlo
+17    AXGroup
+18     AXRadioButton | In un progetto | 0
+19     AXStaticText | In un progetto
+20    AXGroup
+21     AXRadioButton | Globale, in tutti i progetti | 1
+22     AXStaticText | Globale, in tutti i progetti
+23   AXGroup | In quali programmi
+24    AXStaticText | In quali programmi
+25    AXGroup
+26     AXCheckBox | Claude Code Trovato | 1
+27     AXStaticText | Claude Code
+28     AXGroup
+29      AXStaticText | Trovato
+30    AXGroup
+31     AXCheckBox | Codex Trovato | 1
+32     AXStaticText | Codex
+33     AXGroup
+34      AXStaticText | Trovato
+35    AXGroup
+36     AXCheckBox | Cursor Trovato | 1
+37     AXStaticText | Cursor
+38     AXGroup
+39      AXStaticText | Trovato
+40    AXGroup
+41     AXCheckBox | VS Code Non trovato | 0
+42     AXStaticText | VS Code
+43     AXGroup
+44      AXStaticText | Non trovato
+45   AXGroup
+46    AXStaticText | Cosa succede
+47   AXGroup
+48    AXStaticText | Claude Code: scrive .claude.json. Codex: scrive .codex/config.toml. Cursor: scrive .cursor/mcp.json. Copia di riserva prima di ogni scrittura; puoi annullare. Azione nel profilo temporaneo.
+49   AXButton | ANNULLA
+50   AXButton | INSTALLA GLOBALE

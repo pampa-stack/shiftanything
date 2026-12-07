@@ -111,7 +111,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 397339285,
+          "size_min": 138933028,
           "size_max": 397339285
         },
         {
@@ -1585,7 +1585,7 @@
         {
           "platform": "windows",
           "size_min": 128643264,
-          "size_max": 152137728
+          "size_max": 183983474
         }
       ]
     }
@@ -1722,13 +1722,13 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 169662773,
+          "size_min": 67780830,
           "size_max": 285121799
         },
         {
           "platform": "macos",
           "size_min": 266355774,
-          "size_max": 274288838
+          "size_max": 277874016
         },
         {
           "platform": "windows",
@@ -2553,17 +2553,17 @@
         {
           "platform": "linux",
           "size_min": 97931120,
-          "size_max": 161225208
+          "size_max": 176693623
         },
         {
           "platform": "macos",
-          "size_min": 254092451,
+          "size_min": 240405245,
           "size_max": 254092451
         },
         {
           "platform": "windows",
-          "size_min": 119541760,
-          "size_max": 133730304
+          "size_min": 9085,
+          "size_max": 500647424
         }
       ]
     }
@@ -2995,7 +2995,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 493534741,
+          "size_min": 177859228,
           "size_max": 493534741
         },
         {
@@ -3165,7 +3165,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 133997691,
+          "size_min": 103238382,
           "size_max": 133997691
         },
         {
@@ -3422,12 +3422,12 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 104508776,
+          "size_min": 49236408,
           "size_max": 164427498
         },
         {
           "platform": "macos",
-          "size_min": 207670216,
+          "size_min": 103536584,
           "size_max": 207670216
         },
         {
@@ -3879,12 +3879,12 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 81917272,
+          "size_min": 5345921,
           "size_max": 128617270
         },
         {
           "platform": "macos",
-          "size_min": 253097970,
+          "size_min": 106934503,
           "size_max": 253097970
         },
         {
@@ -3997,7 +3997,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 346013201,
+          "size_min": 119264190,
           "size_max": 346013201
         },
         {
@@ -4442,7 +4442,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 136121181,
+          "size_min": 28459618,
           "size_max": 136121181
         },
         {
@@ -13804,7 +13804,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 121112966,
+          "size_min": 103418520,
           "size_max": 121112966
         },
         {
@@ -14085,7 +14085,7 @@
         {
           "platform": "windows",
           "size_min": 64953120,
-          "size_max": 64953120
+          "size_max": 75599108
         }
       ]
     }
@@ -16909,7 +16909,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 134897664,
+          "size_min": 120264376,
           "size_max": 134897664
         }
       ]
@@ -23986,7 +23986,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 262305432,
+          "size_min": 262066776,
           "size_max": 262305432
         }
       ]
@@ -24215,7 +24215,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 97635048,
+          "size_min": 62084176,
           "size_max": 97635048
         }
       ]
@@ -28563,7 +28563,23 @@
       "version": "v0.1.48.1796459290",
       "date": "2026-12-05",
       "source": "https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290",
-      "packages": []
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 3645520,
+          "size_max": 51140402
+        },
+        {
+          "platform": "macos",
+          "size_min": 3531563,
+          "size_max": 49361558
+        },
+        {
+          "platform": "windows",
+          "size_min": 3381195,
+          "size_max": 50880523
+        }
+      ]
     },
     "edition": "Community"
   },
@@ -28659,7 +28675,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 11225592,
+          "size_min": 10985464,
           "size_max": 11225592
         },
         {
@@ -28669,7 +28685,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 10567680,
+          "size_min": 10066234,
           "size_max": 10567680
         }
       ]
@@ -31875,7 +31891,17 @@
         {
           "platform": "linux",
           "size_min": 184831352,
-          "size_max": 214866440
+          "size_max": 262914892
+        },
+        {
+          "platform": "macos",
+          "size_min": 246174151,
+          "size_max": 252632373
+        },
+        {
+          "platform": "windows",
+          "size_min": 227356935,
+          "size_max": 301856072
         }
       ]
     }
@@ -35865,7 +35891,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 77793800,
+          "size_min": 57604780,
           "size_max": 81336824
         },
         {
@@ -35875,8 +35901,8 @@
         },
         {
           "platform": "windows",
-          "size_min": 35084144,
-          "size_max": 38393064
+          "size_min": 34240832,
+          "size_max": 39714838
         }
       ]
     }
@@ -37340,7 +37366,7 @@
         },
         {
           "platform": "macos",
-          "size_min": 339829940,
+          "size_min": 326663835,
           "size_max": 359713453
         },
         {
@@ -37686,13 +37712,13 @@
         },
         {
           "platform": "macos",
-          "size_min": 463697223,
+          "size_min": 463676229,
           "size_max": 463697223
         },
         {
           "platform": "windows",
           "size_min": 196291808,
-          "size_max": 319897600
+          "size_max": 539735712
         }
       ]
     }
@@ -41701,17 +41727,17 @@
         {
           "platform": "linux",
           "size_min": 118744142,
-          "size_max": 137622992
+          "size_max": 219676834
         },
         {
           "platform": "macos",
-          "size_min": 120888694,
-          "size_max": 120888694
+          "size_min": 116785798,
+          "size_max": 212251923
         },
         {
           "platform": "windows",
           "size_min": 121980556,
-          "size_max": 121980556
+          "size_max": 224007680
         }
       ]
     }
@@ -41842,7 +41868,7 @@
         {
           "platform": "windows",
           "size_min": 246426611,
-          "size_max": 246426611
+          "size_max": 281455817
         }
       ]
     },
@@ -44146,7 +44172,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 24965120,
+          "size_min": 13764120,
           "size_max": 26836992
         }
       ]
@@ -48324,18 +48350,18 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 11333420,
+          "size_min": 11302962,
           "size_max": 16616719
         },
         {
           "platform": "macos",
-          "size_min": 23660343,
+          "size_min": 10216266,
           "size_max": 49442502
         },
         {
           "platform": "windows",
-          "size_min": 21843968,
-          "size_max": 24272896
+          "size_min": 10578243,
+          "size_max": 26234978
         }
       ]
     }
@@ -48657,7 +48683,23 @@
       "version": "v1.0.1",
       "date": "2026-12-02",
       "source": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1",
-      "packages": []
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 11398377,
+          "size_max": 12945581
+        },
+        {
+          "platform": "macos",
+          "size_min": 12097887,
+          "size_max": 13022913
+        },
+        {
+          "platform": "windows",
+          "size_min": 10853109,
+          "size_max": 12074122
+        }
+      ]
     }
   },
   {
@@ -53107,7 +53149,23 @@
       "version": "v4.34.0",
       "date": "2026-12-04",
       "source": "https://github.com/casdoor/casdoor/releases/tag/v4.34.0",
-      "packages": []
+      "packages": [
+        {
+          "platform": "linux",
+          "size_min": 38953519,
+          "size_max": 42911048
+        },
+        {
+          "platform": "macos",
+          "size_min": 41005383,
+          "size_max": 43954004
+        },
+        {
+          "platform": "windows",
+          "size_min": 39313028,
+          "size_max": 44130244
+        }
+      ]
     },
     "platform_support": {
       "linux": "https://github.com/casdoor/casdoor/releases/tag/v4.31.0",
@@ -55128,13 +55186,13 @@
         },
         {
           "platform": "macos",
-          "size_min": 264373860,
+          "size_min": 260259831,
           "size_max": 574991850
         },
         {
           "platform": "windows",
           "size_min": 228188160,
-          "size_max": 238166016
+          "size_max": 266633304
         }
       ]
     },
@@ -61092,13 +61150,13 @@
         },
         {
           "platform": "macos",
-          "size_min": 127900706,
+          "size_min": 123243320,
           "size_max": 231779470
         },
         {
           "platform": "windows",
           "size_min": 127262720,
-          "size_max": 132722688
+          "size_max": 159403747
         }
       ]
     }
@@ -61160,13 +61218,13 @@
         },
         {
           "platform": "macos",
-          "size_min": 242661881,
+          "size_min": 234026172,
           "size_max": 244881156
         },
         {
           "platform": "windows",
-          "size_min": 115634176,
-          "size_max": 130555904
+          "size_min": 105839744,
+          "size_max": 343081224
         }
       ]
     }
@@ -61518,7 +61576,7 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 13802392,
+          "size_min": 1517002,
           "size_max": 95083000
         },
         {
@@ -61528,7 +61586,7 @@
         },
         {
           "platform": "windows",
-          "size_min": 15052800,
+          "size_min": 1528449,
           "size_max": 15564800
         }
       ]
@@ -61650,7 +61708,7 @@
         {
           "platform": "macos",
           "size_min": 378077005,
-          "size_max": 384206104
+          "size_max": 384762738
         },
         {
           "platform": "windows",
@@ -62506,13 +62564,13 @@
         },
         {
           "platform": "macos",
-          "size_min": 211548915,
+          "size_min": 204832006,
           "size_max": 219610386
         },
         {
           "platform": "windows",
           "size_min": 194874017,
-          "size_max": 199712768
+          "size_max": 258859632
         }
       ]
     }

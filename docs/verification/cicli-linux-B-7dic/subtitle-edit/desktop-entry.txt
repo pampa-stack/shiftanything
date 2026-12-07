@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Subtitle Edit
+Comment=Create, synchronize and edit subtitles
+Exec="/home/ubuntu/linb/subtitle/cycle/profile/data/shiftanything/apps/subtitle-edit/SubtitleEdit" %F
+Terminal=false
+Categories=AudioVideo;Video;
+StartupWMClass=dk.nikse.subtitleedit
+X-ArtCraft-Launcher=true

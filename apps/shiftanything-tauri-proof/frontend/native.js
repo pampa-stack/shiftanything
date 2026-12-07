@@ -781,7 +781,8 @@
         const profile = snapshot.lifecycle_enabled ? (it?'Profilo temporaneo':'Temporary profile') : note;
         setText(status, `${profile} · Rust ${catalog.length} · ${snapshot.platform.os}/${snapshot.platform.arch} · ${Object.keys(snapshot.detected).length} ${it?'stati rilevati':'detected states'}${progress ? ' · ' + progress : ''}${aiNotice ? ' · ' + aiNotice : ''}`);
       } else {
-        setText(status, [progress, notice, aiNotice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || (it?'Pronto':'Ready'));
+        const sectionStatus = document.querySelector('[data-creator-panel]:not([hidden]), [data-prompticraft-panel]:not([hidden])')?.dataset.status;
+        setText(status, [progress, notice, aiNotice].filter(Boolean).join(' · ') || (actionError && (it?'Azione non riuscita':'Action failed')) || sectionStatus || (it?'Pronto':'Ready'));
       }
       status.title = actionError;
       paintCatalogInfo(snapshot);

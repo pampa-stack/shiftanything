@@ -1,0 +1,21 @@
+DIGESTS launcher=sha256sum=github 313050ed8224c9b9d04433d35872cb2ebf867de16d0e732ba863578a642f8872
+OFFICIAL ganttproject-3.3.3330 AppImage https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.3.3330/ganttproject-3.3.3330.AppImage bytes=184543736 sha256=313050ed8224c9b9d04433d35872cb2ebf867de16d0e732ba863578a642f8872
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 3, minor: 3, patch: 3330 }) Launcher "/home/ubuntu/lavoro/profili/gantt-cycle/home/Applications/ganttproject-3.3.3330.AppImage"
+FILE /home/ubuntu/lavoro/profili/gantt-cycle/home/Applications/ganttproject-3.3.3330.AppImage version=3.3.3330 bytes=184543736 sha256=313050ed8224c9b9d04433d35872cb2ebf867de16d0e732ba863578a642f8872
+PASS ganttproject install 5233 ms "GanttProject installed: 3.3.3330"
+5b067d7ca45e12585a2e9c0cd4b0ae789aa78fd83e420d052837fc6dceadedd9  /home/ubuntu/lavoro/profili/gantt-cycle/home/Documents/progetto-prova.txt
+DIGESTS launcher=sha256sum=github 2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd
+OFFICIAL ganttproject-3.4.3400 AppImage https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.4.3400/ganttproject-3.4.3400.AppImage bytes=170699256 sha256=2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd
+DIGESTS launcher=sha256sum=github 313050ed8224c9b9d04433d35872cb2ebf867de16d0e732ba863578a642f8872
+OFFICIAL ganttproject-3.3.3330 AppImage https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.3.3330/ganttproject-3.3.3330.AppImage bytes=184543736 sha256=313050ed8224c9b9d04433d35872cb2ebf867de16d0e732ba863578a642f8872
+DETECTED before update: Some("3.3.3330") Some((Launcher, "/home/ubuntu/lavoro/profili/gantt-cycle/home/Applications/ganttproject-3.3.3330.AppImage"))
+DETECTED after update: Some(Version { major: 3, minor: 4, patch: 3400 }) Launcher "/home/ubuntu/lavoro/profili/gantt-cycle/home/Applications/ganttproject-3.4.3400.AppImage"
+FILE /home/ubuntu/lavoro/profili/gantt-cycle/home/Applications/ganttproject-3.4.3400.AppImage version=3.4.3400 bytes=170699256 sha256=2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd
+PASS ganttproject update 4059 ms "GanttProject updated to 3.4.3400"
+5b067d7ca45e12585a2e9c0cd4b0ae789aa78fd83e420d052837fc6dceadedd9  /home/ubuntu/lavoro/profili/gantt-cycle/home/Documents/progetto-prova.txt
+DIGESTS launcher=sha256sum=github 2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd
+OFFICIAL ganttproject-3.4.3400 AppImage https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.4.3400/ganttproject-3.4.3400.AppImage bytes=170699256 sha256=2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd
+DETECTED before remove: Some("3.4.3400") Some((Launcher, "/home/ubuntu/lavoro/profili/gantt-cycle/home/Applications/ganttproject-3.4.3400.AppImage"))
+PASS ganttproject remove 536 ms "GanttProject was removed"
+5b067d7ca45e12585a2e9c0cd4b0ae789aa78fd83e420d052837fc6dceadedd9  /home/ubuntu/lavoro/profili/gantt-cycle/home/Documents/progetto-prova.txt

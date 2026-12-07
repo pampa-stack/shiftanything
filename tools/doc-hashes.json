@@ -9,8 +9,8 @@
       "source": "https://docs.activitywatch.net/en/latest/api.html"
     },
     "actual": {
-      "hash": "5e3cc5afe919dd19b9a2de5f9aa052872a56d5e977ab8283a740e34d923da4f2",
-      "source": "https://actualbudget.org/docs/api/"
+      "source": "https://actualbudget.org/docs/api/",
+      "hash": "96a113c8055b875cb5ba81001ad9712e490f757bb5051be3629dda48a6334f3c"
     },
     "addyio": {
       "hash": "d428e21650a7f161392a42827a688b3421ba2cec108a5c4eb90deaaf0bb32369",
@@ -21,8 +21,8 @@
       "source": "https://github.com/AdguardTeam/AdGuardHome/blob/master/openapi/openapi.yaml"
     },
     "anicraft": {
-      "hash": "256febe9508f237ccbaddd304175e42f878b0fb6",
-      "source": "https://github.com/storytold/anicraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/anicraft/blob/main/docs/mcp.md",
+      "hash": "37bdb1f9e37503e03c99e107b98032fabf972863"
     },
     "anythingllm": {
       "hash": "9cfc59ea5ba578393059fe06b047da7c4673c5cb43fcf350248329191517f0be",
@@ -57,16 +57,16 @@
       "source": "https://docs.usebruno.com/bru-cli/overview"
     },
     "bunkerweb": {
-      "hash": "2b285067fcbb9914b99b77c5a4755bb1a42e510d0e8a88a1da3b74ba255e788a",
-      "source": "https://docs.bunkerweb.io/latest/api/"
+      "source": "https://docs.bunkerweb.io/latest/api/",
+      "hash": "7e491f32cb8603fba7d57fb0a2d57fb4546c89d760a1ef9a7717b25806693794"
     },
     "cadcraft": {
-      "hash": "bf344c7c33b732150f8421b8948201e9d6b594e4",
-      "source": "https://github.com/storytold/cadcraft/blob/main/docs/control-protocol.md"
+      "source": "https://github.com/storytold/cadcraft/blob/main/docs/control-protocol.md",
+      "hash": "807a3f06f677e624aa33856c536c742b615f0c69"
     },
     "calibre": {
-      "hash": "7fa127eff0c93a4ddd731cc05199a83656cc0c2298e45cc5c2a2bb8b1b6c6396",
-      "source": "https://manual.calibre-ebook.com/generated/en/cli-index.html"
+      "source": "https://manual.calibre-ebook.com/generated/en/cli-index.html",
+      "hash": "2e9df589e6a117d8d9257d3099d85f1679de6db5ac0d6ded63e3011bb6407e6b"
     },
     "casdoor": {
       "hash": "3d63f3a4c500a4dbfc61fd628250c4a706a2f8858bf329df293b33989daf32ef",
@@ -81,28 +81,28 @@
       "source": "https://www.cloudcompare.org/doc/wiki/index.php/Command_line_mode"
     },
     "comfyui": {
-      "hash": "e6fb50c7593506e57fb83e7a9641c351c15e1fd6",
-      "source": "https://github.com/Comfy-Org/comfy-mcp"
+      "source": "https://github.com/Comfy-Org/comfy-mcp",
+      "hash": "1b6a0111c416bb14746a61b4dc947a8fcea81050"
     },
     "copyq": {
       "hash": "6cb9c662807bca6df7c6b70b773e5d1ece808329779214a9a245f8cdd57f4ad8",
       "source": "https://copyq.readthedocs.io/en/latest/command-line.html"
     },
     "craft-anything": {
-      "hash": "d23ee190f9b87fab6d510eb90736e4b949d50d1d",
-      "source": "https://github.com/storytold/craft-anything#readme"
+      "source": "https://github.com/storytold/craft-anything#readme",
+      "hash": "00df076fea7456a6f1436f66e5c4979768968f47"
     },
     "deckcraft": {
-      "hash": "ea82d3c4c311e0824033b367ccf96557b89c7375",
-      "source": "https://github.com/storytold/deckcraft/blob/main/README.md"
+      "source": "https://github.com/storytold/deckcraft/blob/main/README.md",
+      "hash": "126d56c157bcbf005d98b4b25c7334ddd3640fda"
     },
     "deepchat": {
       "hash": "f208989f2ce1968cdc2e8e1d33d49801ed6631b0",
       "source": "https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.4/docs/guides/cli.md"
     },
     "designcraft": {
-      "hash": "c6b0ab163653886cb94c8440b46518327c21e63e",
-      "source": "https://github.com/storytold/designcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/designcraft/blob/main/docs/mcp.md",
+      "hash": "ff1049882a672d768c333b96b2fe088d79f52da7"
     },
     "dittofeed": {
       "hash": "8c58c4d19504d711070cfd0da81f35637cee24128a97eaff5e2f699b4a189448",
@@ -117,20 +117,20 @@
       "source": "https://wiki.dolibarr.org/index.php/Module_Web_Services_REST"
     },
     "doop": {
-      "hash": "8ddd3cdbc2460b1b8428f51a06847de9299348dc",
-      "source": "https://github.com/doop-design/doop/blob/main/README.md#mcp-tools"
+      "source": "https://github.com/doop-design/doop/blob/main/README.md#mcp-tools",
+      "hash": "d99cac4d5fe2dd9c64962392f650513998889207"
     },
     "easyappointments": {
       "hash": "c39742d9afa91f6680c536ffd664791f8e81b7721ae74518425e92e1a72fb3c6",
       "source": "https://easyappointments.org/documentation/rest-api/"
     },
     "ebook2audiobook": {
-      "hash": "c3342cd170e9291f8299b382770d0817fb1cdf9f",
-      "source": "https://github.com/DrewThomasson/ebook2audiobook#readme"
+      "source": "https://github.com/DrewThomasson/ebook2audiobook#readme",
+      "hash": "6ad58028b9b18366098ff9a0acd6d25728933fa7"
     },
     "effectcraft": {
-      "hash": "e7f90846dd730a6799764db51e7dc55c7ac66301",
-      "source": "https://github.com/storytold/effectcraft/blob/main/docs/control-protocol.md"
+      "source": "https://github.com/storytold/effectcraft/blob/main/docs/control-protocol.md",
+      "hash": "f6bde2bc7f0f8f39e546cdcdc12dac2fc865a157"
     },
     "erpnext": {
       "hash": "103bccfaf63d50235c660af318e952640c6dd1e65e8ac005a672b4769acab262",
@@ -141,12 +141,12 @@
       "source": "https://docs.espocrm.com/development/api/"
     },
     "figcraft": {
-      "hash": "392fdf474af241f3d2d30ce00b6c7b1ac9b4f3ff",
-      "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/figcraft/blob/main/docs/mcp.md",
+      "hash": "652f32f2b0340d6d31b17e873dd3df5705a22cf5"
     },
     "filmcraft": {
-      "hash": "26443586ec5721c6c4b91c5b5af046b3cf843b15",
-      "source": "https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md"
+      "source": "https://github.com/storytold/filmcraft/blob/main/docs/control-protocol.md",
+      "hash": "4eb8bcaaaeb0474925adc781ecb8cb5d84bf0f91"
     },
     "firefly-iii": {
       "hash": "70dd77d608ab341410ec7e510d8125eff302aa0a",
@@ -161,8 +161,8 @@
       "source": "https://flameshot.org/docs/advanced/commandline-options/"
     },
     "fleetdm": {
-      "hash": "e26fec5ef09ea4bdea5007c7f56d7aa632ee6cf7e973b2716668d3ac28b62008",
-      "source": "https://fleetdm.com/docs/api/rest-api"
+      "source": "https://fleetdm.com/docs/api/rest-api",
+      "hash": "cfbc686f9f5deb9e6d718369782bb3106689c203c6ccf0fed69a7f7cf5830c3c"
     },
     "floorp": {
       "hash": "ecbd6e62a64f0847e524e941ce7249a7a5a8eba3",
@@ -177,8 +177,8 @@
       "source": "https://docs.frappe.io/framework/user/en/guides/integration/rest_api"
     },
     "frappe-helpdesk": {
-      "hash": "41762f522442ad0a81894c6f545fb8c9eeba9fb460c4035861ab477aae5d2419",
-      "source": "https://docs.frappe.io/helpdesk/ai-agents"
+      "source": "https://docs.frappe.io/helpdesk/ai-agents",
+      "hash": "deb6ebb9c1d5a286179797fdb6efbf3f30860224eefbe9eeebc151f11eb2fc89"
     },
     "free": {
       "hash": "7ea7f005fb01f361e74acb9740c61826cdd3d6543202ea103a2d1015f821b296",
@@ -197,8 +197,8 @@
       "source": "https://www.gimp.org/man/gimp.html"
     },
     "glances": {
-      "hash": "d78d2ec95fa44a276bdd51242ba99944cd896eab7fc5272fdbaf432bf341246c",
-      "source": "https://glances.readthedocs.io/en/latest/api/mcp.html"
+      "source": "https://glances.readthedocs.io/en/latest/api/mcp.html",
+      "hash": "b3f847efac964bac823f34871f7eaa27b5505740561d360091512704495560de"
     },
     "glaxnimate": {
       "hash": "bb76b33fa4b76cfcad4dcc8d7b4524a83b0348569caf971ab96fd05474b10cc4",
@@ -221,16 +221,16 @@
       "source": "https://grass.osgeo.org/grass-stable/manuals/grass.html"
     },
     "gridcraft": {
-      "hash": "c3ee026b781fad15c468cf1bc950af9a91157b9b",
-      "source": "https://github.com/storytold/gridcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/gridcraft/blob/main/docs/mcp.md",
+      "hash": "477ed02f9b8057ef61c15425095d93caf3dfc018"
     },
     "handbrake": {
       "hash": "56a6eb93e81ae9c8d37070dd0844f278ee420247bb4a665d4331a3fb56d634cf",
       "source": "https://handbrake.fr/docs/en/latest/cli/cli-options.html"
     },
     "handy": {
-      "hash": "cba40454e10284ac60bc511f23ea1f44189f0293",
-      "source": "https://github.com/cjpais/Handy/blob/main/README.md#cli-parameters"
+      "source": "https://github.com/cjpais/Handy/blob/main/README.md#cli-parameters",
+      "hash": "a6194327714ffc86beef8572929e0a1a2834a046"
     },
     "harbor": {
       "hash": "b381171ea246c3d67295cd6e932be2116032cd5e856baa3f52887d113e643de5",
@@ -261,8 +261,8 @@
       "source": "https://infisical.com/docs/api-reference/overview/introduction"
     },
     "inks": {
-      "hash": "7fc928894457191fab64032a953587838f739d3678e56e53431b2b5160cc3da7",
-      "source": "https://inkscape.org/doc/inkscape-man.html"
+      "source": "https://inkscape.org/doc/inkscape-man.html",
+      "hash": "f66c310a07f25b79f0c42ac52c3a3b678eb01b9abcf39dc11d9d09fd16db2a87"
     },
     "input-remapper": {
       "hash": "9018b92057379a37909c70e4acf5f0aa3a10a1e7",
@@ -321,8 +321,8 @@
       "source": "https://www.librechat.ai/docs/features/agents_api"
     },
     "librenms": {
-      "hash": "015397fef6b6d6539fd6d51121886e96198da6f03efabc01706eeddf33610f7c",
-      "source": "https://docs.librenms.org/API/"
+      "source": "https://docs.librenms.org/API/",
+      "hash": "8f1b735e5f2a590ab27cd2b49cf14098db7989576e7c942fb1faf50ac2dbde38"
     },
     "libreoffice": {
       "hash": "0428ac78833d7cecf9b159bcc9121adfbe275c424d7e5742dddc34233a7a8bb9",
@@ -337,8 +337,8 @@
       "source": "https://docs.libretranslate.com/"
     },
     "lightcraft": {
-      "hash": "6801f2d6dd8f55f828d9010ce75755d9edce3f61",
-      "source": "https://github.com/storytold/lightcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/lightcraft/blob/main/docs/mcp.md",
+      "hash": "713154410307ef86fd19e5ad6c5b65e4930f7344"
     },
     "listmonk": {
       "hash": "d5f8bf9df1c1f607083b486d08567e3e1ae0e941d966c81c055b037c6f06d34e",
@@ -353,8 +353,8 @@
       "source": "https://localai.io/docs/api/"
     },
     "locally-uncensored": {
-      "hash": "c1100ea28bcafc587c4db33cd7e9b46a8035323d",
-      "source": "https://github.com/PurpleDoubleD/locally-uncensored#faq"
+      "source": "https://github.com/PurpleDoubleD/locally-uncensored#faq",
+      "hash": "28fd2bd1ff9d2831077a9e706eb0fd0a32563404"
     },
     "logseq-db": {
       "hash": "0e80df1cafe2e10542ce60729996b937fe8569d70b9bc68a38d2760c3e02ccf5",
@@ -365,12 +365,12 @@
       "source": "https://github.com/mifi/lossless-cut/blob/v3.70.2/docs/cli.md"
     },
     "magpie": {
-      "hash": "61688ada0a21afee9ef1f51ba7a2421a1e473ff678aa554da3e610da039cbf13",
-      "source": "https://usemagpie.ai/docs/start"
+      "source": "https://usemagpie.ai/docs/start",
+      "hash": "47411505b7d8b76c4b92fb512902ce9eb19a7ab94576419da7a5928b9c54d4da"
     },
     "mailcraft": {
-      "hash": "0b5d5ccc2d5fff30745159920bfefe2214c15dd8",
-      "source": "https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md",
+      "hash": "b6811bea9de428f4830daecfd6791ec2f212e1be"
     },
     "matomo": {
       "hash": "ca593159c21f5e2b8af3172fa8f1c88749f94f2f33417ccd082334f192609c5f",
@@ -441,32 +441,32 @@
       "source": "https://github.com/nexu-io/opengame/blob/f17151f3cc7838ddbe13d9b94392e0f983fc341b/docs/opengame-setup.md#connect-your-local-agent"
     },
     "openmausbot": {
-      "hash": "72849101c220d74ad255a1c46c63d420b058cac9",
-      "source": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md#orchestrate-openmausbot-over-mcp"
+      "source": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md#orchestrate-openmausbot-over-mcp",
+      "hash": "00d9ff436138e4103da717a14600968d1db7673d"
     },
     "openpencil": {
-      "hash": "b6d6f793ae460ccf53833d254358e4baf63fff336658900ab504698797f7ff9e",
-      "source": "https://openpencil.dev/programmable/mcp-server"
+      "source": "https://openpencil.dev/programmable/mcp-server",
+      "hash": "cae47778bc8bc59f22a43fe9817c2bc5bef18c303a1655ef657c19f05b85f7cb"
     },
     "openproject": {
-      "hash": "36f5caff843e42a4f0b21259c1ba5bafd19df5ea2f813763ac6d83d6d50fb79c",
-      "source": "https://www.openproject.org/docs/api/"
+      "source": "https://www.openproject.org/docs/api/",
+      "hash": "4ac2f9b32a802d701ef518084a0a94820fdf77eec75b37c6759998fced1bcfa8"
     },
     "openscad": {
       "hash": "6bd9596a341a9b07cf3d13dbd77f2c4733b419c629af4fc5d89763494625e9dd",
       "source": "https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Using_OpenSCAD_in_a_command_line_environment"
     },
     "openscreen": {
-      "hash": "cd194d92261b760529d5a59ba3b8b21446c2be89",
-      "source": "https://github.com/getopenscreen/openscreen#readme"
+      "source": "https://github.com/getopenscreen/openscreen#readme",
+      "hash": "ebee5c7c50d0ee7fff2a2bdac797dfa57d82697d"
     },
     "openutau": {
       "hash": "229ece826388cf06cedb860e08fccaea985d7ff0806d3a05916a7a1a521dee91",
       "source": "https://github.com/openutau/OpenUtau/tree/master/OpenUtau.Core/Editing"
     },
     "orca": {
-      "hash": "dd04a072cac9cbf1fc9174a3892c1219c6d0509867c7fd2431467b1dff12c3c9",
-      "source": "https://orca.dev/docs/cli/overview"
+      "source": "https://orca.dev/docs/cli/overview",
+      "hash": "7a748aa0127a573b622fd4ee48a715538e99a47e7d6a8046b24394bece4a8dff"
     },
     "orca-slicer": {
       "hash": "b404b227d222981ef33f3e4cf2b35c197a02a97567d76975ac3689b8a8b025cb",
@@ -477,24 +477,24 @@
       "source": "https://docs.osaurus.ai/"
     },
     "paseo": {
-      "hash": "0acf85c3a3483660a8d656f1a55117a3257470d4",
-      "source": "https://github.com/getpaseo/paseo/blob/main/README.md#cli"
+      "source": "https://github.com/getpaseo/paseo/blob/main/README.md#cli",
+      "hash": "b1207abb6e332c4bbe2b8e38dee8631766edbb12"
     },
     "pdfcraft": {
-      "hash": "3763d32ecc6b501123f97658533fd632d54ae4e2",
-      "source": "https://github.com/storytold/pdfcraft/blob/main/README.md"
+      "source": "https://github.com/storytold/pdfcraft/blob/main/README.md",
+      "hash": "f7089804106117ab13770838a9bec8cfcaf1f8ef"
     },
     "penpot": {
-      "hash": "6d7048c96611a47b3752542cad48eb680aaa0c270ba60c8e8b190368b4d05ac4",
-      "source": "https://penpot.app/ai/mcp-server"
+      "source": "https://penpot.app/ai/mcp-server",
+      "hash": "c4cd771356b4f215fe46b0fcca5910ac1d34e6bfdc610f9dfd13fa99e8b8317b"
     },
     "pensieve": {
       "hash": "6e30511b8c1d8f9560bb36b5f775ea96521da2e431a0b8558d10d1ebda352936",
       "source": "https://github.com/arkohut/pensieve/tree/master/skills/pensieve-search"
     },
     "photocraft": {
-      "hash": "a3a766a18227c61fa996a7b1993fdee1a6ea27cd",
-      "source": "https://github.com/storytold/photocraft/blob/main/docs/control-protocol.md"
+      "source": "https://github.com/storytold/photocraft/blob/main/docs/control-protocol.md",
+      "hash": "7072e3592a903568bff1cc8097fd28ba12b0f8b5"
     },
     "pi-hole": {
       "hash": "4d63c9f75c4fe1fab3fd5f6962a569739dd6ddf7959753e3601692a3675d99d5",
@@ -509,8 +509,8 @@
       "source": "https://devdocs.prestashop-project.org/9/webservice/reference/"
     },
     "qownnotes": {
-      "hash": "50cb4fe86847b09350709d1af158ec26a3a7d4b07587fbd85996c181a8999d1e",
-      "source": "https://www.qownnotes.org/getting-started/cli-parameters.html"
+      "source": "https://www.qownnotes.org/getting-started/cli-parameters.html",
+      "hash": "8d365e0cc48092d866575abf0ceef92d3405dc9fc2fb4c44e3eb719d2beaf0d5"
     },
     "rizzo-flow": {
       "hash": "bcbee9f97bb84a225ac23a44a194cb130ddc4da2",
@@ -525,8 +525,8 @@
       "source": "https://docs.saleor.io/api-reference"
     },
     "scummvm": {
-      "hash": "5816415231b88690c91952761a875f4a78568e274b86265962caa7771e8f7217",
-      "source": "https://docs.scummvm.org/en/latest/advanced_topics/command_line.html"
+      "source": "https://docs.scummvm.org/en/latest/advanced_topics/command_line.html",
+      "hash": "dd63aa7a2a7497b1d1e6616f840599cc16f3bf3e5eabe615e57e7952cc006235"
     },
     "sendportal": {
       "hash": "54589d5e63f485514c64983ddbb94981b220aa4f1ae731d7b6320a345cf6b865",
@@ -549,16 +549,16 @@
       "source": "https://github.com/simple-login/app/blob/v4.83.7/docs/api.md"
     },
     "solidcraft": {
-      "hash": "e8feaa4cdf1a9d7f25faf183f6260faccbc55321",
-      "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md",
+      "hash": "d28a06ec0b2c36b17e9b17a44e00a0b77d441cc3"
     },
     "soundcraft": {
-      "hash": "26d367fd5325c68799c781d190b51fba5d7b2fe8",
-      "source": "https://github.com/storytold/soundcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/soundcraft/blob/main/docs/mcp.md",
+      "hash": "ccc6b95f5916e840554e1098ba39ade29c37c6fb"
     },
     "subtitle-edit": {
-      "hash": "f6e26d4ef27192f928a03a74f371c26bcc277601",
-      "source": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md"
+      "source": "https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md",
+      "hash": "45f0ec5823bf40d6ec1afad927b213bdb80dde23"
     },
     "suitecrm": {
       "hash": "d1a6ee88d293e7c571dd8b7a6075c2085678fe7f4ed221e83cb00027d8c05f4b",
@@ -573,12 +573,12 @@
       "source": "https://github.com/TechnitiumSoftware/DnsServer/blob/master/APIDOCS.md"
     },
     "text-grab": {
-      "hash": "d5dbd5b93a37ab148b1bb5159326bcedecbecbea",
-      "source": "https://github.com/TheJoeFin/Text-Grab#command-line-interface"
+      "source": "https://github.com/TheJoeFin/Text-Grab#command-line-interface",
+      "hash": "10157f5b907c4132d23db4c391e8af07af68bd2f"
     },
     "texturecraft": {
-      "hash": "9049d6e612e3f345e77c3726c42d27412d89c852",
-      "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md"
+      "source": "https://github.com/storytold/texturecraft/blob/main/docs/control-protocol.md",
+      "hash": "91ce8b5f5ce7734c59de51a3172c22a7f84016ea"
     },
     "trilium": {
       "hash": "b1787b4460485aa461c747dd39da9ac6eebbdbbb43b2a3e9fa30748d487f3afe",
@@ -589,8 +589,8 @@
       "source": "https://docs.umami.is/docs/mcp"
     },
     "vectorcraft": {
-      "hash": "c3f1c89a91f62764e68a0fee58fb95f546a6b861",
-      "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/vectorcraft/blob/main/docs/mcp.md",
+      "hash": "85e069fa0b1fabadc96f1fbda62ee32cf7761d96"
     },
     "vibe-kanban": {
       "hash": "e49495de4b72daef49bf67467d6307c7079dcd90a5b4802acb616452fcaf244a",
@@ -601,8 +601,8 @@
       "source": "https://github.com/Huanshere/VideoLingo/blob/main/docs/api.md"
     },
     "videox-fun": {
-      "hash": "5ff5d75167694c36177ce705262eaef235673302",
-      "source": "https://github.com/aigc-apps/VideoX-Fun#2-inference-generation"
+      "source": "https://github.com/aigc-apps/VideoX-Fun#2-inference-generation",
+      "hash": "167bf408589d70373b187d20721fde868664e161"
     },
     "vikunja": {
       "hash": "482ebeebd329f669db9058b03da6bd7b83e7d53e71583053b847dd017c6ce885",
@@ -617,8 +617,8 @@
       "source": "https://docs.webodm.org/api/reference/"
     },
     "wekan": {
-      "hash": "7a882062b0cc875f7fd69461a6a5d048de96ce31",
-      "source": "https://github.com/wekan/wekan/blob/main/docs/API/REST-API.md"
+      "source": "https://github.com/wekan/wekan/blob/main/docs/API/REST-API.md",
+      "hash": "0914b2fb7a7962fd46204bfa93fc3d00174a208d"
     },
     "wg-portal": {
       "hash": "c7eda8dd41343bdad13f6a8d073feb34a61fc029",
@@ -629,24 +629,24 @@
       "source": "https://docs.js.wiki/dev/api"
     },
     "wireshark": {
-      "hash": "fd6abf6abe589c52afccb8cdd76e1239060e3c096ac51cf9a49ecbb8dd4453d6",
-      "source": "https://www.wireshark.org/docs/man-pages/"
+      "source": "https://www.wireshark.org/docs/man-pages/",
+      "hash": "32b7fe2db7d873bbeea5baae652cf062f16f384782966019626de96a3e2eca30"
     },
     "woocommerce": {
       "hash": "a82f266a01a905edf093fc2c184da98235c23864a6a6ef80e0608ea5878da306",
       "source": "https://developer.woocommerce.com/docs/apis/rest-api/"
     },
     "wordcraft": {
-      "hash": "a2b1dcb44d8f1cf2719d9840fbf70552aae7fd9c",
-      "source": "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md"
+      "source": "https://github.com/storytold/wordcraft/blob/main/docs/mcp.md",
+      "hash": "c64dae2e8480b5c1bea16fa7a6663670d51614b3"
     },
     "yourls": {
-      "hash": "4340017b3eaf19d5fc77300152172d0629ac21e8722a3ec8fdaf664886e35a2b",
-      "source": "https://yourls.org/docs/guide/advanced/api"
+      "source": "https://yourls.org/docs/guide/advanced/api",
+      "hash": "6bdb6465167c2f4f992b2a90b313d7f2528bb5ab4e8f28a462646d3eeb7cff52"
     },
     "zammad": {
-      "hash": "c999e9c3d3cb90653d8648d87182c777163a772dcdffbfd3f0be8f5953efa6c2",
-      "source": "https://docs.zammad.org/en/latest/api/mcp.html"
+      "source": "https://docs.zammad.org/en/latest/api/mcp.html",
+      "hash": "10a645f61d2dfc7cffdf776a64049a3fbb76fe1ce4984b86e3e8b8ff3ef3f81b"
     },
     "zitadel": {
       "hash": "46bddb54988aaafbba88ecac6126bf1206943c08826dd2c0a52645e7d8306c48",

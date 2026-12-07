@@ -1,0 +1,10 @@
+
+ERROR: STEP_FAILED detect EXIT=1
+Error: "unknown app normcap"
+At line:32 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED det...wn app normcap":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED detect EXIT=1
+Error: "unknown app normcap"
+ 

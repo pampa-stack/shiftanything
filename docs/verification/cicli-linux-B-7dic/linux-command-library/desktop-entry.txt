@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Linux Command Library
+Comment=Look up Linux commands and their manual pages
+Exec="/home/ubuntu/linb/cycle/profile/Applications/LinuxCommandLibrary-4.9.1-linux.AppImage" %F
+Terminal=false
+Categories=Utility;
+StartupWMClass=ai.storyteller.linux-command-library
+X-ArtCraft-Launcher=true

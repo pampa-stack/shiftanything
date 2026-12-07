@@ -73,6 +73,7 @@ pub fn meta(app: &CraftApp) -> (&'static str, Option<&'static str>) {
         "materialcraft" => ("Graphics;3DGraphics;", Some("materialcraft")),
         "craft-anything" => ("Development;Debugger;", None),
         "umi-ocr" => ("Graphics;Scanning;OCR;", Some("Umi-OCR")),
+        "linux-command-library" => ("Utility;", Some("com-linuxcommandlibrary-MainKt")),
         "rizzo-pii" => ("Office;Utility;", Some("App")),
         "bolt-diy" => ("Development;", Some("bolt")),
         "openhands-canvas" => ("Development;", Some("openhands-agent-canvas")),

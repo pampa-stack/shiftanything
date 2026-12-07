@@ -92,7 +92,7 @@ class Explain(unittest.TestCase):
     def test_colori_da_token_senza_esadecimali_nel_blocco_explain(self):
         proof_css = (FRONT / "proof.css").read_text(encoding="utf-8")
         inizio = proof_css.index("/* Explain section (#213, #271")
-        fine = proof_css.index("/* Prompticraft (#214", inizio)
+        fine = proof_css.index("/* Creator (#212", inizio)
         blocco = re.sub(r"/\*.*?\*/", "", proof_css[inizio:fine], flags=re.S)
         self.assertNotRegex(blocco, r"#[0-9a-fA-F]{3,6}\b")
         self.assertIn("var(--color-brand-star)", blocco)

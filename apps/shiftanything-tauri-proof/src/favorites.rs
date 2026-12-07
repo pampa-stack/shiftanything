@@ -61,9 +61,11 @@ impl Favorites {
     }
 }
 
-/// An app of the catalog or an entry of the AI section (#115): both can be saved as favorites.
+/// An app of the catalog, an entry of the AI section (#115) or a creator (#212): all can be saved as favorites.
 fn known(id: &str) -> bool {
-    artcraft_launcher_core::curated::apps().iter().any(|app| app.id == id) || artcraft_launcher_core::ai_catalog::entry(id).is_some()
+    artcraft_launcher_core::curated::apps().iter().any(|app| app.id == id)
+        || artcraft_launcher_core::ai_catalog::entry(id).is_some()
+        || artcraft_launcher_core::creator::entry(id).is_some()
 }
 
 #[cfg(test)]
@@ -89,6 +91,13 @@ mod tests {
         store.set(ai.clone(), true)?;
         assert!(super::Favorites::load(first.path())?.ids().contains(&ai));
         assert!(store.set("ai-nobody--nothing".into(), true).is_err());
+        // A Creator entry (#212) is saved and survives a restart; an unknown creator id is refused.
+        let creator = artcraft_launcher_core::creator::catalog()?.entries[0].id.clone();
+        store.set(creator.clone(), true)?;
+        assert!(super::Favorites::load(first.path())?.ids().contains(&creator));
+        assert!(store.set("creator-nessuno-qui".into(), true).is_err());
+        store.set(creator.clone(), false)?;
+        assert!(!super::Favorites::load(first.path())?.ids().contains(&creator));
         Ok(())
     }
 }

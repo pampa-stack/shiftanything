@@ -67,7 +67,14 @@ impl Entry {
         self.channels.iter().map(|channel| channel.followers).max().unwrap_or(0)
     }
     pub fn allows_link(&self, target: &str) -> bool {
-        self.channels.iter().any(|channel| channel.url == target || channel.followers_source == target)
+        self.country_source.as_deref() == Some(target)
+            || self.channels.iter().any(|channel| channel.url == target || channel.followers_source == target)
+    }
+}
+
+impl Catalog {
+    pub fn entry(&self, id: &str) -> Option<&Entry> {
+        self.entries.iter().find(|entry| entry.id == id)
     }
 }
 
@@ -80,6 +87,10 @@ pub fn catalog() -> Result<&'static Catalog, &'static str> {
     })
     .as_ref()
     .map_err(String::as_str)
+}
+
+pub fn entry(id: &str) -> Option<&'static Entry> {
+    catalog().ok().and_then(|catalog| catalog.entry(id))
 }
 
 fn civil(date: &str) -> Option<jiff::civil::Date> {
@@ -364,9 +375,12 @@ mod tests {
 
     #[test]
     fn a_card_opens_only_its_own_links() {
-        let entry = entry(0);
+        let mut entry = entry(0);
+        entry.country = Some("IT".into());
+        entry.country_source = Some("https://www.youtube.com/@prova/about".into());
         assert!(entry.allows_link(&entry.channels[0].url));
         assert!(entry.allows_link(&entry.channels[0].followers_source));
+        assert!(entry.allows_link("https://www.youtube.com/@prova/about"));
         assert!(!entry.allows_link("https://example.org/"));
     }
 }

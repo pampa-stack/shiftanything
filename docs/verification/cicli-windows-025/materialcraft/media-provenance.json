@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "6e36d75eb90fa3176d8e95b1f0f6c20f7241ecb282c15507b547cc994f6c1ab9",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows 11, finestra massimizzata ritagliata senza barra delle applicazioni"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "68a30e8ba13bb02574d45b0001af24e28750a429c3966cc90b6b22676890b00b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows 11, finestra massimizzata ritagliata senza barra delle applicazioni"
+    }
+  ]
+}

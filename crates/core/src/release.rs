@@ -888,7 +888,11 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::DBEAVER_CE.repo {
+    if repo == crate::curated::DOOP.repo {
+        version::parse(tag.strip_prefix("desktop-v")?)
+    } else if repo == crate::curated::GANTTPROJECT.repo {
+        version::parse(tag.strip_prefix("ganttproject-")?)
+    } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)
     } else if repo == crate::curated::KARING.repo {
         version::parse_karing(tag.strip_prefix("v")?)
@@ -1086,6 +1090,7 @@ const LINUX_LOT_APPIMAGES: &[crate::CraftApp] = &[
     crate::curated::OPENHANDS_CANVAS,
     crate::curated::BOLT_DIY,
     crate::curated::RIZZO_PII,
+    crate::curated::LINUX_COMMAND_LIBRARY,
     // LOT-APPS-END
 ];
 
@@ -1463,6 +1468,9 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::DOCKDOOR,
         crate::curated::MACVIM,
         crate::curated::ONLYOFFICE,
+        crate::curated::KOHARU,
+        crate::curated::DOOP,
+        crate::curated::SOLOMD,
     ];
     RECIPES
         .iter()
@@ -1498,6 +1506,8 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 kdenlive_mac_version(&release.tag).as_ref() == Some(version)
             } else if (app.id, app.repo) == (crate::curated::PRUSA_SLICER.id, crate::curated::PRUSA_SLICER.repo) {
                 release.tag == format!("version_{version}")
+            } else if (app.id, app.repo) == (crate::curated::DOOP.id, crate::curated::DOOP.repo) {
+                release.tag == format!("desktop-v{version}")
             } else if (app.id, app.repo) == (crate::curated::FREEPLANE.id, crate::curated::FREEPLANE.repo) {
                 release.tag == format!("release-{version}")
             } else if [crate::curated::MACVIM, crate::curated::MEETINGBAR].iter().any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo)) {
@@ -1508,6 +1518,7 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
             } else if [
                 crate::curated::PIKA_COLOR,
+                crate::curated::KOHARU,
                 crate::curated::GEANY,
                 crate::curated::LOGSEQ_DB,
                 crate::curated::PLAYCOVER,
@@ -1837,6 +1848,20 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "normcap" => WindowsMsiRecipe {
+            display_names: &["NormCap"],
+            folders: &["NormCap"],
+            exes: &["NormCap.exe"],
+            ..publisher("dynobo/normcap", &["dynobo"])
+        },
+        "mailcraft" => publisher("UCSLabs/mailcraft", &["MailCraft contributors"]),
+        "nextcloud-desktop" => WindowsMsiRecipe {
+            display_names: &["Nextcloud"],
+            folders: &["Nextcloud"],
+            exes: &["nextcloud.exe"],
+            four_part_version: true,
+            ..publisher(c::NEXTCLOUD_DESKTOP_RELEASES_REPO, &["Nextcloud GmbH"])
+        },
         "keepassxc" => recipe(c::KEEPASSXC.repo),
         "drawio" => recipe(c::DRAWIO.repo),
         "libreoffice" => recipe(c::LIBREOFFICE.repo),
@@ -2011,6 +2036,10 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
 
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
+    #[cfg(feature = "test-support")]
+    if crate::test_windows::matches(id) {
+        return None;
+    }
     windows_msi_recipe(id).map(|recipe| recipe.repo)
 }
 
@@ -2083,6 +2112,18 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 // Official package receipts apply only to the original repository, tag and exact asset.
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("dynobo/normcap", "v0.5.9") => {
+            &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
+        }
+        ("dynobo/normcap", "v0.6.0") => {
+            &[("NormCap-0.6.0-x86_64-Windows.msi", 118_881_634, "3dc7eed6ab1834259dba2af1ba986e10064197a51da4fa0d84c21efa09ecc34e")]
+        }
+        ("UCSLabs/mailcraft", "v0.15.0") => {
+            &[("mailcraft-0.15.0-windows-x64.msi", 29_908_992, "3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c")]
+        }
+        ("UCSLabs/mailcraft", "v0.16.0") => {
+            &[("mailcraft-0.16.0-windows-x64.msi", 32_894_976, "ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927")]
+        }
         ("magiksoft/aider-desk", "v0.92.0") => &[
             ("aider-desk-0.92.0-macos-arm64.dmg", 339_492_455, "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6"),
             ("aider-desk-0.92.0-x86_64.AppImage", 355_730_213, "fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587"),
@@ -2550,6 +2591,24 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("koharu-rs/koharu", "0.116.3") => {
+            &[("Koharu_0.116.3_aarch64.dmg", 208_934_305, "d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff")]
+        }
+        ("koharu-rs/koharu", "0.117.0") => {
+            &[("Koharu_0.117.0_aarch64.dmg", 208_938_776, "edcf3c8b98431a6db03835ec9ee9455a5e9cb328e9f86fd5c9a3c5a5683370c1")]
+        }
+        ("doop-design/doop", "desktop-v0.15.1") => {
+            &[("doop_0.15.1_universal.dmg", 272_215_933, "b4d0402f95b7c15dd6d133b501b487ff3697759c7872c81210f08f6967c8db80")]
+        }
+        ("doop-design/doop", "desktop-v0.15.2") => {
+            &[("doop_0.15.2_universal.dmg", 272_268_008, "1c27bb4c85392880c73b392a682b9cc7512ddfa0c25f32b64f3dd15bfe2b122e")]
+        }
+        ("zhitongblog/solomd", "v5.5.1") => {
+            &[("SoloMD_5.5.1_universal.dmg", 32_759_373, "53c5ca39d0a2f825ad96bf38516d9fed63434e56abcde6d64149e30115607560")]
+        }
+        ("zhitongblog/solomd", "v5.5.2") => {
+            &[("SoloMD_5.5.2_universal.dmg", 33_247_652, "dd4d09921e7ed122dccd54dd02278efb00b07d32cecd283ceb3f1cea0b2eba21")]
+        }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
         ("enzo1982/freac", "v1.1.6") => {
@@ -3043,8 +3102,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("nextcloud-releases/desktop", "v35.0.2") => {
             &[("Nextcloud-35.0.2-x86_64.AppImage", 63_248_888, "cd62e276ecc8172b3075043abeec789024355bba3d0cd9ad8b3c850e9ad0d7d8")]
         }
-        ("nextcloud-releases/desktop", "v35.0.3") => {
-            &[("Nextcloud-35.0.3-x86_64.AppImage", 63_248_888, "334e83b145c991ae80ec9db9483334066d2562335e2191362824ccd10aa16e54")]
+        ("nextcloud-releases/desktop", "v35.0.3") => &[
+            ("Nextcloud-35.0.3-x86_64.AppImage", 63_248_888, "334e83b145c991ae80ec9db9483334066d2562335e2191362824ccd10aa16e54"),
+            ("Nextcloud-35.0.3-x64.msi", 62_775_296, "09dbaecd4585078f33cbcd62482fc244d2146a92aeef2f3324a68478b12685d2"),
+        ],
+        ("nextcloud-releases/desktop", "v35.0.5") => {
+            &[("Nextcloud-35.0.5-x64.msi", 62_865_408, "e9e5d62e902ac5f713d919c4f7d2615de6e38b9c763603427e11e5a524242879")]
         }
         ("dail8859/NotepadNext", "v0.14") => {
             &[("NotepadNext-v0.14-x86_64.AppImage", 34_466_296, "a5a60f66cda70852998fd929d8ab6cb99dc77638c7903f82aac9e0e468816bd7")]
@@ -3382,12 +3445,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("mcthesw/game-save-manager", "v1.8.0") => {
             &[("RGSM_1.8.0_x64_en-US.msi", 12_746_752, "55a016a0c2ae6ce7106ea2140cb9d1097abeacd2b9f1c81c4615fc6aa4207449")]
         }
-        ("SimonSchubert/LinuxCommandLibrary", "v4.9.1") => {
-            &[("LinuxCommandLibrary-4.9.1-windows.msi", 65_485_381, "4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3")]
-        }
-        ("SimonSchubert/LinuxCommandLibrary", "v4.9.2") => {
-            &[("LinuxCommandLibrary-4.9.2-windows.msi", 66_424_512, "c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf")]
-        }
+        ("SimonSchubert/LinuxCommandLibrary", "v4.9.1") => &[
+            ("LinuxCommandLibrary-4.9.1-windows.msi", 65_485_381, "4d1f4c2ab1c0ec9bcf8b4ef2666848e6dba659e3a2e9c162533749caa704b8f3"),
+            ("LinuxCommandLibrary-4.9.1-linux.AppImage", 66_611_704, "189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc"),
+        ],
+        ("SimonSchubert/LinuxCommandLibrary", "v4.9.2") => &[
+            ("LinuxCommandLibrary-4.9.2-windows.msi", 66_424_512, "c597eeab3fb8f5fbefcd030de226113f7a692520c8b49a868bdb02ad1285adaf"),
+            ("LinuxCommandLibrary-4.9.2-linux.AppImage", 67_516_920, "ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7"),
+        ],
         ("hsr88/mouzi", "v0.2.0") => &[("Mouzi_0.2.0_x64_en-US.msi", 6_836_224, "47d7a7a43b1cfdc0a97f8338a1433c22096afa9dd26f0ea809b7c3dd47ff4283")],
         ("hsr88/mouzi", "v0.2.1") => &[("Mouzi_0.2.1_x64_en-US.msi", 6_848_512, "9234d12b468481fa2f8556732ca7996a8d03b0a8c1363d8be6854b9068e3ee88")],
         ("HuLaSpark/HuLa", "v3.0.8") => {
@@ -3585,6 +3650,14 @@ mod tests {
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
     }
 
+    #[test]
+    fn doop_cli_tags_cannot_replace_the_desktop_release() {
+        let repo = crate::curated::DOOP.repo;
+        assert_eq!(release_tag_version(repo, "desktop-v0.15.2"), Some(Version::new(0, 15, 2)));
+        assert_eq!(release_tag_version(repo, "v0.17.0"), None);
+        assert_eq!(release_tag_version("other/doop", "desktop-v0.15.2"), None);
+    }
+
     /// #105: the stand-in for a release without a package here is the newest older stable release
     /// that has one, never a newer one or a beta, and it names the release it stands in for.
     #[test]
@@ -3605,6 +3678,9 @@ mod tests {
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags, next) in [
+            (curated::KOHARU, ["0.116.3", "0.117.0"], "0.118.0"),
+            (curated::DOOP, ["desktop-v0.15.1", "desktop-v0.15.2"], "desktop-v0.15.3"),
+            (curated::SOLOMD, ["v5.5.1", "v5.5.2"], "v5.5.3"),
             (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
             (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
             (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),
@@ -4001,6 +4077,7 @@ mod tests {
             curated::ATOMIC_CHAT,
             curated::BOLT_DIY,
             curated::KARING,
+            curated::LINUX_COMMAND_LIBRARY,
             curated::LOCALAI,
             curated::LOCALLY_UNCENSORED,
             curated::OPENCLAW,
@@ -4026,6 +4103,7 @@ mod tests {
             (OPENHANDS_CANVAS, &["v1.45.0", "v1.46.0"][..], "v1.47.0"),
             (BOLT_DIY, &["v1.0.2", "v1.0.3"][..], "v1.0.4"),
             (RIZZO_PII, &["v2.1.0", "v2.2.0"][..], "v2.3.0"),
+            (LINUX_COMMAND_LIBRARY, &["v4.9.1", "v4.9.2"][..], "v4.9.3"),
             // LOT-TABLE-END
         ] {
             assert!(linux_lot_appimage(&[app.id]) && recipe_platform_verified(&[app.id], linux));

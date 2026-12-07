@@ -79,6 +79,8 @@ pub enum PackageKind {
     /// Linux gzip-compressed tarball holding one self-contained app folder, with a reviewed layout
     /// and a receipt per version: see [`crate::archivi_linux`]. Not the `bin/<app>` tarball (`TarGz`).
     TarGzFolder,
+    /// A single Linux executable whose exact file is covered by a reviewed receipt.
+    LinuxExecutable,
 }
 
 impl PackageKind {
@@ -99,6 +101,7 @@ impl PackageKind {
             Self::TarGz => "Tarball (.tar.gz)",
             Self::TarXz => "Tarball (.tar.xz)",
             Self::TarGzFolder => "App folder (.tar.gz)",
+            Self::LinuxExecutable => "Linux executable",
         }
     }
 
@@ -117,6 +120,7 @@ impl PackageKind {
             Self::MacTarGz | Self::TarGz | Self::TarGzFolder => ".tar.gz",
             Self::TarXz => ".tar.xz",
             Self::MacTarXz => ".txz",
+            Self::LinuxExecutable => "",
         }
     }
 }
@@ -904,8 +908,13 @@ pub fn has_package_for_update(app: &crate::CraftApp, release: &Release, platform
 
 fn has_package_for_inner(app: &crate::CraftApp, release: &Release, platform: Platform, for_update: bool) -> bool {
     let stems: Vec<&str> = app.stems().collect();
-    let mut kinds: Vec<PackageKind> =
-        platform.download_kinds().iter().chain(&[PackageKind::TarXz, PackageKind::TarGzFolder]).copied().filter(|kind| app.installs(*kind)).collect();
+    let mut kinds: Vec<PackageKind> = platform
+        .download_kinds()
+        .iter()
+        .chain(&[PackageKind::TarXz, PackageKind::TarGzFolder, PackageKind::LinuxExecutable])
+        .copied()
+        .filter(|kind| app.installs(*kind))
+        .collect();
     if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
         kinds.retain(|kind| *kind == PackageKind::AppImage);
     }
@@ -952,7 +961,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 44] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -965,6 +974,8 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
     ("screentogif", &[VERIFIED_ON_WINDOWS]),
     ("locally-uncensored", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("mailcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("nextcloud-desktop", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -978,7 +989,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
     ("sonic-visualiser", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("rocketchat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("zeal", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
-    ("solomd", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("solomd", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX, VERIFIED_ON_MAC]),
     ("opendeck", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     // The 15 official Craft apps (#204): offered only where the verified list proves them
     // (Windows x64, Mac arm64, Linux x64), not on Mac Intel, Linux arm64 or FreeBSD.
@@ -1005,6 +1016,10 @@ fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
 
 /// Recipe validation is separate from the publisher's list of supported platforms.
 pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
+    #[cfg(feature = "test-support")]
+    if platform.os == Os::Windows && stems.iter().any(|id| crate::test_windows::matches(id)) {
+        return platform.arch == Arch::X64;
+    }
     use crate::curated::{
         ACTIVITYWATCH, AUDACITY, CRYPTOMATOR, DRAWIO, ENTE_AUTH, GODOT, HANDBRAKE, HANDY, IINA, JOPLIN, KEEPASSXC, KOPIA, LIBREOFFICE, LOCALSEND,
         MEETILY, NEOVIDE, OBS_STUDIO, PINTA, RIZZO_PII, SHOTCUT, STATS, TERMIX, TRANSMISSION, WHISPERING, ZED,
@@ -1014,9 +1029,15 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     if crate::archivi_linux::recipe(stems).is_some() {
-        return platform == linux_x64;
+        return platform == linux_x64 || (stems.contains(&crate::curated::SUBTITLE_EDIT.id) && platform == mac_arm64);
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
+        return platform == linux_x64;
+    }
+    if stems.contains(&crate::curated::KOBOLDCPP.id) {
+        return platform == linux_x64;
+    }
+    if [crate::curated::GANTTPROJECT.id, crate::curated::ESEARCH.id].iter().any(|id| stems.contains(id)) {
         return platform == linux_x64;
     }
     // A package with a receipt is verified on Linux x86_64; every other system keeps the rules below.
@@ -1029,9 +1050,25 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
     }
+    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
+    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
+        return true;
+    }
+    // Signed DMG pairs exercised in the isolated Air profile with a GUI Keychain broker (#280).
+    if stems.contains(&crate::curated::DOOP.id) {
+        return platform == mac_arm64;
+    }
+    if platform == mac_arm64 && stems.contains(&crate::curated::KOHARU.id) {
+        return true;
+    }
+    // Signed disk-image pair proved by the text-only Mac cycle of 7 December.
+    if platform == mac_arm64 && stems.contains(&crate::curated::SOLOMD.id) {
+        return true;
+    }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
     // the route they had before, Flathub on Linux and none on macOS.
     if [
+        crate::curated::NORMCAP.id,
         crate::curated::KSNIP.id,
         crate::curated::FRESCOBALDI.id,
         crate::curated::PDF4QT.id,
@@ -1085,10 +1122,6 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     // bolt.diy and OpenHands got their identity with the 29 November lot, for Linux x64 only.
     if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].iter().any(|id| stems.contains(id)) {
         return platform == linux_x64;
-    }
-    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
-    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
-        return true;
     }
     if crate::release::qualified_linux_appimage_recipe(stems).is_some() && !crate::release::linux_lot_appimage(stems) {
         return platform == linux_x64
@@ -1316,7 +1349,24 @@ mod tests {
     }
 
     #[test]
-    fn apps_added_for_their_windows_msi_install_from_github_only_on_windows_x64() {
+    fn subtitle_edit_keeps_mac_and_adds_linux_x64() {
+        let id = ["subtitle-edit"];
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&id, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+    }
+
+    #[test]
+    fn linux_command_library_keeps_windows_and_adds_linux_x64() {
+        let id = ["linux-command-library"];
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Windows, arch: Arch::X64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+    }
+
+    #[test]
+    fn apps_added_for_their_windows_msi_keep_their_reviewed_platforms() {
         for id in [
             "ksnip",
             "frescobaldi",
@@ -1350,7 +1400,10 @@ mod tests {
             for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
-                    assert_eq!(recipe_platform_verified(&[id], platform), os == Os::Windows && arch == Arch::X64, "{id} on {platform:?}");
+                    let windows = os == Os::Windows && arch == Arch::X64;
+                    let mac = id == "koharu" && os == Os::MacOs && arch == Arch::Arm64;
+                    let linux = id == "linux-command-library" && os == Os::Linux && arch == Arch::X64;
+                    assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
             }
         }
@@ -1399,13 +1452,9 @@ mod tests {
         Platform { os: Os::FreeBsd, arch: Arch::Arm64 },
     ];
 
-    /// The 15 official Craft apps left this list in #204: they are offered only where the verified list
-    /// proves them (see `VERIFIED_SYSTEMS`). MaterialCraft and MailCraft stay here for now: the example app
-    /// (#172, PR #199) freed the tests that only needed any app, but the tests that go through the catalog's
-    /// own list (discovery, `Command::Configure`, the version window) still name them on Windows, where
-    /// neither is on the verified list. Moving those tests is what takes them out of this list.
-    /// The list only shrinks: a name that no longer offers an unproven system fails `the_written_exceptions_are_still_needed`.
-    const SUITE_OFFERED_WITHOUT_LIST: [&str; 2] = ["materialcraft", "mailcraft"];
+    /// MaterialCraft still has a catalog path that offers Windows without a verified package.
+    /// MailCraft left the exceptions after its Windows MSI cycle, and is gated by VERIFIED_SYSTEMS.
+    const SUITE_OFFERED_WITHOUT_LIST: [&str; 1] = ["materialcraft"];
 
     #[test]
     fn no_card_offers_a_system_without_a_recipe_and_a_proof() {
@@ -1622,6 +1671,9 @@ mod tests {
             ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
             ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
             ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
+            ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
+            ("normcap", &[("v0.5.9", "NormCap-0.5.9-x86_64-Windows.msi"), ("v0.6.0", "NormCap-0.6.0-x86_64-Windows.msi")]),
+            ("nextcloud-desktop", &[("v35.0.3", "Nextcloud-35.0.3-x64.msi"), ("v35.0.5", "Nextcloud-35.0.5-x64.msi")]),
             ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
             ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
             ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),

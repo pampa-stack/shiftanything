@@ -1,0 +1,13 @@
+2026-12-07T22:27:27+01:00
+ARTIFACT cae76090672729f0cdcfeb353bad1ec1cc78e755ed42defed7f87bba9857ee9e 597257291 https://github.com/nimbalyst/nimbalyst/releases/download/v0.85.2/Nimbalyst-macOS-arm64.dmg
+BUNDLE Nimbalyst.app
+CFBundleIdentifier=com.nimbalyst.electron
+CFBundleShortVersionString=0.85.2
+CFBundleVersion=0.36.5
+CFBundleExecutable=Nimbalyst
+arm64
+Identifier=com.nimbalyst.electron
+TeamIdentifier=3GYP4YJ3DH
+<proof-air>/preflight/nimbalyst/v0.85.2/mount/Nimbalyst.app: accepted
+source=Notarized Developer ID
+PERMISSION NSAppleEventsUsageDescription NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSLocalNetworkUsageDescription NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription com.apple.security.device.audio-input 

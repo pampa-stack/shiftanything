@@ -38,7 +38,11 @@ worktree as well. The screenshot run uses headed Chrome on Xvfb.
 
 The initial #272 set contains 460 images: 30 pinned repository logos and 430
 GitHub owner avatars, with no generated fallback required. The PNG payload is
-2,405,273 bytes (2.29 MiB); including the identical frontend copies it is
-4,810,546 bytes (4.59 MiB). The provenance JSON and verification screenshots are
+2,406,873 bytes (2.30 MiB); including the identical frontend copies it is
+4,813,746 bytes (4.59 MiB). The provenance JSON and verification screenshots are
 additional documentation. Each source's retrieval and conversion result is in
 the manifest; unavailable or unusable logos fall through to the owner avatar.
+
+After merging main c6341d74, Hindsight uses its new hindsightai owner. Only
+that entry was acquired again; the previous owner avatar and both local copies
+were replaced, with the new source and retrieval time in the same manifest.

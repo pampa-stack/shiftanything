@@ -1,7 +1,7 @@
 {
   "1440": {
-    "nodes": 30320,
-    "nonignored": 23883,
+    "nodes": 30608,
+    "nonignored": 23880,
     "roles": {
       "RootWebArea": 1,
       "banner": 1,
@@ -11,16 +11,16 @@
       "main": 1,
       "contentinfo": 1,
       "image": 5,
-      "StaticText": 7458,
+      "StaticText": 7457,
       "group": 4,
       "button": 1420,
       "searchbox": 1,
       "heading": 1,
       "LabelText": 6,
       "link": 1386,
-      "InlineTextBox": 8213,
+      "InlineTextBox": 8212,
       "separator": 1,
-      "emphasis": 5,
+      "emphasis": 4,
       "DisclosureTriangle": 1,
       "combobox": 6,
       "MenuListPopup": 6,
@@ -28,12 +28,12 @@
       "time": 460,
       "option": 457
     },
-    "png_bytes": 205275,
-    "sha256": "1288694f84ceb72c43776a147902b0c202761b9e1d916936560ed395cf7c0f3b"
+    "png_bytes": 203544,
+    "sha256": "898f61edac17feb0bc9737dc9ac6bd6fd56868fc2cbfe201234331ab451f033b"
   },
   "900": {
-    "nodes": 30024,
-    "nonignored": 23548,
+    "nodes": 30312,
+    "nonignored": 23545,
     "roles": {
       "RootWebArea": 1,
       "banner": 1,
@@ -42,7 +42,7 @@
       "main": 1,
       "contentinfo": 1,
       "image": 5,
-      "StaticText": 7425,
+      "StaticText": 7424,
       "navigation": 1,
       "group": 3,
       "button": 1404,
@@ -50,16 +50,16 @@
       "heading": 1,
       "LabelText": 6,
       "link": 1386,
-      "InlineTextBox": 7969,
+      "InlineTextBox": 7968,
       "separator": 1,
-      "emphasis": 5,
+      "emphasis": 4,
       "combobox": 6,
       "MenuListPopup": 6,
       "paragraph": 460,
       "time": 460,
       "option": 457
     },
-    "png_bytes": 126667,
-    "sha256": "5945541c3d046c2094b77e3e1e93f9c4102f63d427e4c1121a86f606384468c8"
+    "png_bytes": 125529,
+    "sha256": "5f371d9cfe3bb5527af6efcd5565cd09351fd7b803abd363e10888c9dbbcdaaf"
   }
 }

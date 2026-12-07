@@ -536,5 +536,6 @@
     "memory_max_bytes": 4294967296,
     "swap_max_bytes": 1073741824,
     "full_profile_scope_peak_bytes": 3885588480
-  }
+  },
+  "status": "Historical matrix before latest main merge and Hindsight owner refresh. Final results are in benchmark-final.json."
 }

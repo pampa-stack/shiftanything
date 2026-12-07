@@ -27,10 +27,11 @@ FRONT = ROOT / 'apps/shiftanything-tauri-proof/frontend'
 TIMEOUT = 120
 
 
-def fixture(page, view):
+def fixture(page, view, cards=None):
     start, end = page.index('<script src="numbers.js">'), page.index('</body>')
     scripts = ''.join(f'<script src="{name}.js"></script>' for name in ('numbers', 'find-match', 'activity', 'cards', 'catalog'))
-    shim = '<script>window.__TAURI__={core:{invoke:()=>Promise.resolve(null)}};window.__shiftCards={"new":[],"patches":[]};</script>'
+    cards = cards if cards is not None else {"new": [], "patches": []}
+    shim = '<script>window.__TAURI__={core:{invoke:()=>Promise.resolve(null)}};window.__shiftCards=' + json.dumps(cards).replace('</', r'<\/') + ';</script>'
     report = '<script>document.body.setAttribute("data-report",JSON.stringify({drawn:[...(window.__shiftCardsDrawn||{drawn:[]}).drawn],failed:(window.__shiftCardsDrawn||{failed:[]}).failed}))</script>'
     activate = '<script>document.querySelector(\'[data-section-tab="ai"]\').click()</script>' if view == 'ai' else ''
     text = page[:start] + shim + scripts + report + activate + page[end:]
@@ -111,6 +112,7 @@ def main():
     parser.add_argument('--counts', type=int, nargs='+', default=[0, 50, 200, 460])
     parser.add_argument('--view', choices=['app', 'ai'], default='ai')
     parser.add_argument('--mode', choices=['pipe', 'file'], default='pipe')
+    parser.add_argument('--cards', choices=['empty', 'sample'], default='empty', help='sample adds the exact two remote test cards and Handy patch')
     parser.add_argument('--source-ref', help='read the IT page from this git revision, for a main control')
     parser.add_argument('--loading-policy', choices=['current', 'eager'], default='current')
     args = parser.parse_args()
@@ -126,7 +128,16 @@ def main():
     chrome = Path(executable).resolve()
     entries = json.loads((ROOT / 'crates/core/ai.json').read_text())['entries']
     page = subprocess.check_output(['git', 'show', f'{args.source_ref}:apps/shiftanything-tauri-proof/frontend/it.html'], text=True) if args.source_ref else (FRONT / 'it.html').read_text()
-    source = fixture(page, args.view)
+    cards = None
+    if args.cards == 'sample':
+        new, hostile = module.sample_cards()
+        # Same app-specific patch as PageTests.setUpClass; sources are our own fixtures.
+        handy = {"id": "handy", "search": "Handy CJ Pais Wispr Flow Testo nuovo italiano Fresh English text",
+                 "description": {"it": "Testo nuovo italiano", "en": "Fresh English text"},
+                 "stars": {"count": 123456, "date": "2026-11-29", "source": "x"},
+                 "release": {"version": "v9.9.9", "date": "2026-11-28", "source": "x"}}
+        cards = {"new": [new, hostile], "patches": [handy]}
+    source = fixture(page, args.view, cards)
     if args.loading_policy == 'eager':
         source = re.sub(r'(<img\b[^>]*src="media/ai-icons/[^>]*loading=")lazy(")', r'\1eager\2', source)
     icons = {row['id']: row for row in json.loads((ROOT / 'assets/ai-icons/SOURCES.json').read_text())['icons']}
@@ -136,7 +147,7 @@ def main():
                'page_commit': subprocess.check_output(['git', 'rev-parse', args.source_ref or 'HEAD'], text=True).strip(),
                'page_sha256': hashlib.sha256(page.encode()).hexdigest(),
                'catalog_entries': len(entries), 'browser': str(chrome), 'version': subprocess.check_output([str(chrome), '--version'], text=True).strip(),
-               'view': args.view, 'mode': args.mode, 'loading_policy': args.loading_policy, 'timeout_seconds': TIMEOUT, 'runs': []}
+               'view': args.view, 'mode': args.mode, 'remote_cards': args.cards, 'loading_policy': args.loading_policy, 'timeout_seconds': TIMEOUT, 'runs': []}
     for count in args.counts:
         if not 0 <= count <= len(entries):
             parser.error('count outside catalog')

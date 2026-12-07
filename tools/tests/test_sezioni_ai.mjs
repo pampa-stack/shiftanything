@@ -406,7 +406,9 @@ for (const language of ['it', 'en']) {
     for (const width of [1440, 900]) {
       const page = await openPage(language, width);
       try {
-        const premature = await page.run("performance.getEntriesByType('resource').filter(entry => entry.name.includes('/media/ai-icons/')).map(entry => entry.name)");
+        const requested = await page.run("performance.getEntriesByType('resource').map(entry => entry.name)");
+        assert.ok(requested.length > 0, 'il banco osserva le risorse caricate prima di misurare le immagini AI');
+        const premature = requested.filter(name => name.includes('/media/ai-icons/'));
         assert.deepEqual(premature, [], 'la sezione App non carica in anticipo le immagini AI nascoste');
         await page.run(click('[data-section-tab="ai"]'));
         await waitFor(async () => {

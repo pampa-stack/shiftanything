@@ -120,10 +120,10 @@ exit $rc"""
 # passa solo con una provenienza nell'albero. La storia dei commit non c'è qui (niente `.git`): la guarda `vps/catture-storia`
 # (tools/controlli_catture_pr.py). Mai confrontato col ramo base: un'immagine vietata è rossa anche se c'era già.
 CATTURE_SCRIPT = """if [ ! -f tools/controllo_catture.py ]; then echo 'SENZA-CONFRONTO: catture: tools/controllo_catture.py non c e'; exit 1; fi
-python3 -I tools/controllo_catture.py albero > /tmp/catture.log 2>&1; code=$?
-cat /tmp/catture.log
+output=$(python3 -I tools/controllo_catture.py albero 2>&1); code=$?
+printf '%s\\n' "$output"
 if [ $code -ne 0 ]; then
-  first=$(grep -m1 -E '^  .*: \\[(schermo|macos|nome|sconosciuta)\\] ' /tmp/catture.log | sed 's/^ *//')
+  first=$(printf '%s\\n' "$output" | grep -m1 -E '^  .*: \\[(schermo|macos|nome|sconosciuta)\\] ' | sed 's/^ *//')
   echo "SENZA-CONFRONTO: catture: ${first:-uscita $code}"
 fi
 exit $code"""

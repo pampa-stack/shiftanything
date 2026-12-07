@@ -1,0 +1,12 @@
+DIGESTS launcher=sha256sum (GitHub publishes none) 189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+OFFICIAL v4.9.1 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.1/LinuxCommandLibrary-4.9.1-linux.AppImage bytes=66611704 sha256=189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+FILE /home/ubuntu/linb/cycle/profile/Applications/LinuxCommandLibrary-4.9.1-linux.AppImage version=4.9.1 bytes=66611704 sha256=189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+PASS linux-command-library install 1323 ms Linux Command Library installed: 4.9.1
+DIGESTS launcher=sha256sum (GitHub publishes none) 189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+OFFICIAL v4.9.1 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.1/LinuxCommandLibrary-4.9.1-linux.AppImage bytes=66611704 sha256=189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+PASS linux-command-library open-old 5030 ms Launch request accepted
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/usr/lib/python3/dist-packages/PIL/Image.py", line 3303, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file '/home/ubuntu/linb/cycle/proof/open-old.xwd'

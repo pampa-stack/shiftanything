@@ -1,0 +1,3 @@
+wasabi-copy-proof/Wasabi Wallet.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: zkSNACKs Ltd. (L233B2JQ68)

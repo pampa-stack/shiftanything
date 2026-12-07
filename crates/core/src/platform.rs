@@ -79,6 +79,8 @@ pub enum PackageKind {
     /// Linux gzip-compressed tarball holding one self-contained app folder, with a reviewed layout
     /// and a receipt per version: see [`crate::archivi_linux`]. Not the `bin/<app>` tarball (`TarGz`).
     TarGzFolder,
+    /// A single Linux executable whose exact file is covered by a reviewed receipt.
+    LinuxExecutable,
 }
 
 impl PackageKind {
@@ -99,6 +101,7 @@ impl PackageKind {
             Self::TarGz => "Tarball (.tar.gz)",
             Self::TarXz => "Tarball (.tar.xz)",
             Self::TarGzFolder => "App folder (.tar.gz)",
+            Self::LinuxExecutable => "Linux executable",
         }
     }
 
@@ -117,6 +120,7 @@ impl PackageKind {
             Self::MacTarGz | Self::TarGz | Self::TarGzFolder => ".tar.gz",
             Self::TarXz => ".tar.xz",
             Self::MacTarXz => ".txz",
+            Self::LinuxExecutable => "",
         }
     }
 }
@@ -968,8 +972,13 @@ pub fn has_package_for_update(app: &crate::CraftApp, release: &Release, platform
 
 fn has_package_for_inner(app: &crate::CraftApp, release: &Release, platform: Platform, for_update: bool) -> bool {
     let stems: Vec<&str> = app.stems().collect();
-    let mut kinds: Vec<PackageKind> =
-        platform.download_kinds().iter().chain(&[PackageKind::TarXz, PackageKind::TarGzFolder]).copied().filter(|kind| app.installs(*kind)).collect();
+    let mut kinds: Vec<PackageKind> = platform
+        .download_kinds()
+        .iter()
+        .chain(&[PackageKind::TarXz, PackageKind::TarGzFolder, PackageKind::LinuxExecutable])
+        .copied()
+        .filter(|kind| app.installs(*kind))
+        .collect();
     if platform.os == Os::Linux && platform.arch == Arch::X64 && stems.iter().any(|id| crate::release::linux_receipt_repo(id).is_some()) {
         kinds.retain(|kind| *kind == PackageKind::AppImage);
     }
@@ -1090,9 +1099,15 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     if crate::archivi_linux::recipe(stems).is_some() {
-        return platform == linux_x64;
+        return platform == linux_x64 || (stems.contains(&crate::curated::SUBTITLE_EDIT.id) && platform == mac_arm64);
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {
+        return platform == linux_x64;
+    }
+    if stems.contains(&crate::curated::KOBOLDCPP.id) {
+        return platform == linux_x64;
+    }
+    if [crate::curated::GANTTPROJECT.id, crate::curated::ESEARCH.id].iter().any(|id| stems.contains(id)) {
         return platform == linux_x64;
     }
     // A package with a receipt is verified on Linux x86_64; every other system keeps the rules below.
@@ -1105,11 +1120,17 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()) {
         return platform.arch == Arch::X64;
     }
+    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
+    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
+        return true;
+    }
     // Signed DMG pairs exercised in the isolated Air profile with a GUI Keychain broker (#280).
     if stems.contains(&crate::curated::DOOP.id) {
         return platform == mac_arm64;
     }
-    if platform == mac_arm64 && stems.contains(&crate::curated::KOHARU.id) {
+    if platform == mac_arm64
+        && [crate::curated::KOHARU.id, crate::curated::DASHBEAM.id, crate::curated::WASABI_WALLET.id].iter().any(|id| stems.contains(id))
+    {
         return true;
     }
     // Signed disk-image pair proved by the text-only Mac cycle of 7 December.
@@ -1174,10 +1195,6 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     // bolt.diy and OpenHands got their identity with the 29 November lot, for Linux x64 only.
     if [crate::curated::BOLT_DIY.id, crate::curated::OPENHANDS_CANVAS.id].iter().any(|id| stems.contains(id)) {
         return platform == linux_x64;
-    }
-    // The lot's AppImages are x86_64: Linux x64 is verified, every other system keeps the rule it had.
-    if crate::release::linux_lot_appimage(stems) && platform == linux_x64 {
-        return true;
     }
     if crate::release::qualified_linux_appimage_recipe(stems).is_some() && !crate::release::linux_lot_appimage(stems) {
         return platform == linux_x64
@@ -1452,6 +1469,23 @@ mod tests {
     }
 
     #[test]
+    fn subtitle_edit_keeps_mac_and_adds_linux_x64() {
+        let id = ["subtitle-edit"];
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&id, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+    }
+
+    #[test]
+    fn linux_command_library_keeps_windows_and_adds_linux_x64() {
+        let id = ["linux-command-library"];
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::X64 }));
+        assert!(recipe_platform_verified(&id, Platform { os: Os::Windows, arch: Arch::X64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::Linux, arch: Arch::Arm64 }));
+        assert!(!recipe_platform_verified(&id, Platform { os: Os::MacOs, arch: Arch::Arm64 }));
+    }
+
+    #[test]
     fn apps_added_for_their_windows_msi_keep_their_reviewed_platforms() {
         for id in [
             "ksnip",
@@ -1487,8 +1521,9 @@ mod tests {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
-                    let mac = id == "koharu" && os == Os::MacOs && arch == Arch::Arm64;
-                    assert_eq!(recipe_platform_verified(&[id], platform), windows || mac, "{id} on {platform:?}");
+                    let mac = ["koharu", "dashbeam", "wasabi-wallet"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
+                    let linux = id == "linux-command-library" && os == Os::Linux && arch == Arch::X64;
+                    assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
             }
         }
@@ -2118,6 +2153,9 @@ mod tests {
             (crate::curated::VOICE_STUDIO, &["v0.5.7", "v0.5.8"]),
             (crate::curated::CLASH_VERGE_REV, &["v2.5.9", "v2.5.10"]),
             (crate::curated::ORCA, &["v1.4.279", "v1.4.280", "v1.4.281"]),
+            (crate::curated::CUTTER, &["v2.4.1", "v2.5.0"]),
+            (crate::curated::DASHBEAM, &["v0.7.2", "v0.7.3"]),
+            (crate::curated::WASABI_WALLET, &["v2.8.4", "v2.8.5"]),
         ] {
             let selects = |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::Dmg]).is_some();
             for tag in tags {

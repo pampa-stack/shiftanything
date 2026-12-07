@@ -1,0 +1,3 @@
+DIGESTS sha256sum=receipt=launcher (GitHub publishes none) 93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+OFFICIAL v5.3.0 https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.3.0/SubtitleEdit-Linux-x64.tar.gz bytes=61521435 sha256=93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889
+Error: "the archive contains a path outside its folder"

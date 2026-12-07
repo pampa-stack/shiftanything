@@ -16,8 +16,8 @@ BEFORE version=2.4.1+duplicati-revision.1 source=Msi location=C:\Program Files\D
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name                     Id MainWindowTitle FileVersion Path                                                   
-----                     -- --------------- ----------- ----                                                   
+Name                     Id MainWindowTitle FileVersion Path
+----                     -- --------------- ----------- ----
 Duplicati.GUI.TrayIcon 9668                 2.4.1.1     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
 
 
@@ -26,8 +26,8 @@ Duplicati.GUI.TrayIcon 9668                 2.4.1.1     C:\Program Files\Duplica
 NO_WINDOW
 ### close
 
-Name                     Id MainWindowTitle FileVersion Path                                                   
-----                     -- --------------- ----------- ----                                                   
+Name                     Id MainWindowTitle FileVersion Path
+----                     -- --------------- ----------- ----
 Duplicati.GUI.TrayIcon 9668                 2.4.1.1     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
 
 
@@ -46,8 +46,8 @@ BEFORE version=2.4.1+duplicati-revision.2 source=Msi location=C:\Program Files\D
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name                     Id MainWindowTitle FileVersion Path                                                   
-----                     -- --------------- ----------- ----                                                   
+Name                     Id MainWindowTitle FileVersion Path
+----                     -- --------------- ----------- ----
 Duplicati.GUI.TrayIcon 7744                 2.4.1.2     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
 
 
@@ -56,8 +56,8 @@ Duplicati.GUI.TrayIcon 7744                 2.4.1.2     C:\Program Files\Duplica
 NO_WINDOW
 ### close
 
-Name                     Id MainWindowTitle FileVersion Path                                                   
-----                     -- --------------- ----------- ----                                                   
+Name                     Id MainWindowTitle FileVersion Path
+----                     -- --------------- ----------- ----
 Duplicati.GUI.TrayIcon 7744                 2.4.1.2     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
 
 

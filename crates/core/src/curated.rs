@@ -1937,6 +1937,69 @@ pub const PDF4QT: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const KOBOLDCPP: crate::CraftApp = crate::CraftApp {
+    id: "koboldcpp",
+    name: "KoboldCpp",
+    tagline: "Run local language models",
+    repo: "LostRuins/koboldcpp",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 100, 160],
+    ink_light: [20, 70, 120],
+    ink_dark: [160, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "KoboldCpp contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/LostRuins/koboldcpp"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const ESEARCH: crate::CraftApp = crate::CraftApp {
+    id: "esearch",
+    name: "eSearch",
+    tagline: "Capture and search the screen",
+    repo: "xushengfeng/eSearch",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 100, 160],
+    ink_light: [20, 70, 120],
+    ink_dark: [160, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "eSearch contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://esearch-app.netlify.app/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const GANTTPROJECT: crate::CraftApp = crate::CraftApp {
+    id: "ganttproject",
+    name: "GanttProject",
+    tagline: "Plan projects with Gantt charts",
+    repo: "bardsoftware/ganttproject",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 100, 160],
+    ink_light: [20, 70, 120],
+    ink_dark: [160, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "BarD Software and contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.ganttproject.biz/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const SONIC_VISUALISER: crate::CraftApp = crate::CraftApp {
     id: "sonic-visualiser",
     name: "Sonic Visualiser",
@@ -2147,6 +2210,27 @@ pub const LRCGET: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const CUTTER: crate::CraftApp = crate::CraftApp {
+    id: "cutter",
+    name: "Cutter",
+    tagline: "Inspect and analyse executable files",
+    repo: "rizinorg/cutter",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 90],
+    ink_light: [35, 65, 45],
+    ink_dark: [181, 205, 189],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Cutter contributors",
+    msi_publisher: None,
+    bundle: Some("re.rizin.cutter"),
+    site: Some("https://cutter.re/"),
+    mac_bundle_name: None,
+    mac_team: Some("7C89959B9X"),
+};
+
 pub const DOOP: crate::CraftApp = crate::CraftApp {
     id: "doop",
     name: "Doop",
@@ -2267,10 +2351,10 @@ pub const WASABI_WALLET: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "zkSNACKs",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("zksnacks.wasabiwallet"),
     site: Some("https://wasabiwallet.io"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("L233B2JQ68"),
 };
 
 pub const DASHBEAM: crate::CraftApp = crate::CraftApp {
@@ -2288,10 +2372,10 @@ pub const DASHBEAM: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "DashBeam project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("com.dashbeam.desktop"),
     site: Some("https://dashbeam.net"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("9H7RVQAP36"),
 };
 
 pub const CAPPTIVO: crate::CraftApp = crate::CraftApp {
@@ -4918,6 +5002,9 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     FRESCOBALDI,
     PDF4QT,
     SONIC_VISUALISER,
+    GANTTPROJECT,
+    ESEARCH,
+    KOBOLDCPP,
     MUMBLE,
     LOGSEQ,
     MATTERMOST,
@@ -4928,6 +5015,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     LAP,
     LRCGET,
     SOLOMD,
+    CUTTER,
     DOOP,
     OPENDECK,
     BEEKEEPER_STUDIO,
@@ -5448,15 +5536,16 @@ mod recipe_tests {
             super::OPENHANDS_CANVAS,
             super::BOLT_DIY,
             super::RIZZO_PII,
+            super::LINUX_COMMAND_LIBRARY,
             // LOT-VERIFIED-END
         ] {
             assert!(super::verified_linux_appimage(&app, linux));
             assert!(!super::verified_linux_appimage(&app, arm));
             assert!(!super::verified_linux_appimage(&CraftApp { repo: "unrelated/repository", ..app }, linux));
         }
-        // The 70 before the AX42 lot, plus the AppImage recipes of `linux_lot`.
+        // The 71 outside the AX42 lot, plus the AppImage recipes of `linux_lot`.
         let lot = crate::linux_lot::RECIPES.iter().filter(|recipe| recipe.kind == crate::PackageKind::AppImage).count();
-        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 70 + lot);
+        assert_eq!(super::NATIVE_APPS.iter().filter(|app| super::verified_linux_appimage(app, linux)).count(), 71 + lot);
     }
 
     #[test]

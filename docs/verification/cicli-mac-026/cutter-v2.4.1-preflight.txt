@@ -1,0 +1,14 @@
+2026-12-07T22:29:43+01:00
+ARTIFACT 172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9 132421093 https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-macOS-arm64.dmg
+BUNDLE Cutter.app
+CFBundleIdentifier=re.rizin.cutter
+CFBundleShortVersionString=2.4.1-HEAD-a5f88d1
+CFBundleVersion=2.4.1-HEAD-a5f88d1
+CFBundleExecutable=cutter
+arm64
+Identifier=re.rizin.cutter
+TeamIdentifier=7C89959B9X
+<proof-air>/preflight/cutter/v2.4.1/mount/Cutter.app: accepted
+source=Notarized Developer ID
+PERMISSION none
+PASS STATIC PREFLIGHT cutter v2.4.1; app never opened

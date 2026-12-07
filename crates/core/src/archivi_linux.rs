@@ -383,6 +383,37 @@ pub static RECIPES: &[ArchiveRecipe] = &[
             },
         ],
     },
+    ArchiveRecipe {
+        id: "subtitle-edit",
+        repo: "SubtitleEdit/subtitleedit",
+        layout: ArchiveLayout {
+            entry: "SubtitleEdit",
+            keep: &[],
+            user_folders: &[],
+            libraries: &[SystemLibrary { file: "libmpv.so.2", debian_package: "libmpv2" }],
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "AudioVideo;Video;",
+        wm_class: Some("SubtitleEdit"),
+        programs: &[SystemProgram { name: "ffmpeg", debian_package: "ffmpeg" }],
+        limits: Limits { entries: 16, bytes: 180_000_000 },
+        flat: true,
+        receipts: &[
+            Receipt {
+                tag: "v5.3.0",
+                name: "SubtitleEdit-Linux-x64.tar.gz",
+                size: 61_521_435,
+                sha256: "93b487e115560da33c4557c780d387e311d93a6ab6abe000093576ccb9d44889",
+            },
+            Receipt {
+                tag: "v5.4.0",
+                name: "SubtitleEdit-Linux-x64.tar.gz",
+                size: 64_318_489,
+                sha256: "e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548",
+            },
+        ],
+    },
     // ARCHIVE-RECIPES-END
 ];
 

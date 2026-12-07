@@ -7,6 +7,8 @@
 import {readFileSync, mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {existsSync} from 'node:fs';
 import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
 import test from 'node:test';
@@ -164,11 +166,12 @@ for lingua in ('it', 'en'):
   if (generate.status !== 0) throw new Error('fixture AI attiva: ' + generate.stderr);
   debugPort = 9400 + Math.floor(Math.random() * 400);
   const debugging = process.env.AI_ICONS_PIPE ? ['--remote-debugging-pipe'] : [`--remote-debugging-port=${debugPort}`];
-  browser = spawn(chrome, [...(process.env.AI_ICONS_XVFB ? [] : ['--headless=new']), '--no-sandbox', '--disable-gpu',
+  browser = spawn(chrome, [...(process.env.AI_ICONS_XVFB ? [] : ['--headless=new']), '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-background-networking',
     ...debugging, `--user-data-dir=${profile}`, 'about:blank'],
     {detached: true, stdio: process.env.AI_ICONS_PIPE ? ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] : 'ignore'});
   if (process.env.AI_ICONS_PIPE) {
     pipe = chromePipe(browser);
+    await sleep(2000); // Headed Chrome initializes its first window before accepting pipe messages.
     const version = await pipe.send('Browser.getVersion');
     assert.ok(version.result.product.startsWith('Chrome/'));
   } else {
@@ -380,7 +383,16 @@ for (const language of ['it', 'en']) {
           mkdirSync(process.env.AI_CAPTURE_DIR, {recursive:true});
           const stem = join(process.env.AI_CAPTURE_DIR, `ai-intermediate-${language}-${width}`);
           const shot = await page.send('Page.captureScreenshot', {format:'png'});
-          writeFileSync(`${stem}.png`, Buffer.from(shot.result.data, 'base64'));
+          const png = Buffer.from(shot.result.data, 'base64');
+          const manifestPath = join(process.env.AI_ICON_CAPTURE_DIR, 'media-provenance.json');
+          const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {catture: []};
+          const file = `ai-icons-linux-${width}.png`;
+          manifest.catture = manifest.catture.filter(record => record.file !== file);
+          manifest.catture.push({file, sha256: createHash('sha256').update(png).digest('hex'), macchina: 'linux', cattura: 'finestra',
+            come: 'Linux VPS2, Xvfb, headed Chrome, CDP Page.captureScreenshot of the app viewport only; no desktop or Mac pixels.',
+            date: new Date().toISOString(), license: 'MIT OR Apache-2.0; project identification images per assets/ai-icons/SOURCES.json'});
+          writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+          writeFileSync(`${stem}.png`, png);
         }
         const levels = await page.run(options('level_ai'));
         assert.equal(levels.includes('intermedio'), ai.entries.some(entry => entry.level === 'intermedio'), 'opzione Intermedio assente senza voci, pur mantenendo tre spiegazioni');
@@ -421,7 +433,16 @@ for (const language of ['it', 'en']) {
           const stem = join(process.env.AI_ICON_CAPTURE_DIR, `ai-icons-linux-${width}`);
           writeFileSync(`${stem}-accessibility.json.gz`, gzipSync(JSON.stringify(tree)));
           const shot = await page.send('Page.captureScreenshot', {format: 'png'});
-          writeFileSync(`${stem}.png`, Buffer.from(shot.result.data, 'base64'));
+          const png = Buffer.from(shot.result.data, 'base64');
+          const manifestPath = join(process.env.AI_ICON_CAPTURE_DIR, 'media-provenance.json');
+          const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {catture: []};
+          const file = `ai-icons-linux-${width}.png`;
+          manifest.catture = manifest.catture.filter(record => record.file !== file);
+          manifest.catture.push({file, sha256: createHash('sha256').update(png).digest('hex'), macchina: 'linux', cattura: 'finestra',
+            come: 'Linux VPS2, Xvfb, headed Chrome, CDP Page.captureScreenshot of the app viewport only; no desktop or Mac pixels.',
+            date: new Date().toISOString(), license: 'MIT OR Apache-2.0; project identification images per assets/ai-icons/SOURCES.json'});
+          writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+          writeFileSync(`${stem}.png`, png);
         }
       } finally { await page.close(); }
     }

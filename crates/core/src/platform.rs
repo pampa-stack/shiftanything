@@ -1039,7 +1039,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if stems.contains(&crate::curated::DOOP.id) {
         return platform == mac_arm64;
     }
-    if platform == mac_arm64 && stems.contains(&crate::curated::KOHARU.id) {
+    if platform == mac_arm64 && [crate::curated::KOHARU.id, crate::curated::DASHBEAM.id].iter().any(|id| stems.contains(id)) {
         return true;
     }
     // Signed disk-image pair proved by the text-only Mac cycle of 7 December.
@@ -1369,7 +1369,7 @@ mod tests {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
-                    let mac = id == "koharu" && os == Os::MacOs && arch == Arch::Arm64;
+                    let mac = ["koharu", "dashbeam"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
                     assert_eq!(recipe_platform_verified(&[id], platform), windows || mac, "{id} on {platform:?}");
                 }
             }
@@ -1994,6 +1994,7 @@ mod tests {
             (crate::curated::CLASH_VERGE_REV, &["v2.5.9", "v2.5.10"]),
             (crate::curated::ORCA, &["v1.4.279", "v1.4.280", "v1.4.281"]),
             (crate::curated::CUTTER, &["v2.4.1", "v2.5.0"]),
+            (crate::curated::DASHBEAM, &["v0.7.2", "v0.7.3"]),
         ] {
             let selects = |release: &Release, platform| pick_asset(release, &[app.id], platform, &[PackageKind::Dmg]).is_some();
             for tag in tags {

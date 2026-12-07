@@ -1,0 +1,15 @@
+2026-12-07T22:52:02+01:00
+ARTIFACT 3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f 16889010 https://github.com/tonyantony300/dashbeam/releases/download/v0.7.3/DashBeam_0.7.3_aarch64.dmg
+BUNDLE DashBeam.app
+CFBundleIdentifier=com.dashbeam.desktop
+CFBundleShortVersionString=0.7.3
+CFBundleVersion=0.7.3
+CFBundleExecutable=DashBeam
+arm64
+Identifier=com.dashbeam.desktop
+TeamIdentifier=9H7RVQAP36
+<worktree-air>/.prova/proof/preflight/dashbeam/v0.7.3/mount/DashBeam.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Tony Antony (9H7RVQAP36)
+PERMISSION none
+PASS STATIC PREFLIGHT dashbeam v0.7.3; app never opened

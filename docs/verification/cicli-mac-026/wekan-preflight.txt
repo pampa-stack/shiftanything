@@ -1,0 +1,11 @@
+2026-12-07T22:45:05+01:00
+ARTIFACT 0e2e8de8f5816928937ca4a1bf5b351e692319118096bfcbe8b7894acf8a109e 252632373 https://github.com/wekan/wekan/releases/download/v13.47/WeKan-13.47-mac-arm64.app.zip
+BUNDLE WeKan-13.47-mac-arm64.app
+CFBundleIdentifier=org.wekan.wekan
+CFBundleShortVersionString=13.47
+CFBundleVersion=13.47
+CFBundleExecutable=WeKan
+arm64
+Identifier=org.wekan.wekan
+TeamIdentifier=not set
+<worktree-air>/.prova/proof/preflight/wekan/v13.47/extracted/WeKan-13.47-mac-arm64.app: rejected

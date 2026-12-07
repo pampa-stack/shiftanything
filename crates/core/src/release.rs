@@ -1469,6 +1469,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::DOOP,
         crate::curated::SOLOMD,
         crate::curated::CUTTER,
+        crate::curated::DASHBEAM,
     ];
     RECIPES
         .iter()
@@ -2589,6 +2590,9 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("tonyantony300/dashbeam", "v0.7.3") => {
+            &[("DashBeam_0.7.3_aarch64.dmg", 16_889_010, "3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f")]
+        }
         ("rizinorg/cutter", "v2.4.1") => {
             &[("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9")]
         }
@@ -3434,9 +3438,10 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("tonyantony300/dashbeam", "v0.7.1") => {
             &[("DashBeam_0.7.1_x64_en-US.msi", 15_818_752, "624477c2f237dbddfb5b1e04fd7e5e0bc6004e660543cf9e6377f44b9dc3f4b4")]
         }
-        ("tonyantony300/dashbeam", "v0.7.2") => {
-            &[("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac")]
-        }
+        ("tonyantony300/dashbeam", "v0.7.2") => &[
+            ("DashBeam_0.7.2_x64_en-US.msi", 15_388_672, "a6d28e153590117665745a92be03539476e41062da0d5b3ab9e89e10c05a31ac"),
+            ("DashBeam_0.7.2_aarch64.dmg", 16_134_568, "49408eb03b539f6f776f8e984692f3bde533b5db409e870fa8567abeacf2e900"),
+        ],
         ("SECHAK-AG/capptivo", "v1.0.3") => {
             &[("Capptivo_1.0.3_x64_en-US.msi", 120_619_008, "fb2345131452d441981fb693c96bf40e55af97bba128e09647d8681206149363")]
         }

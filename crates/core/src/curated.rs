@@ -2267,10 +2267,10 @@ pub const DASHBEAM: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "DashBeam project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("com.dashbeam.desktop"),
     site: Some("https://dashbeam.net"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("9H7RVQAP36"),
 };
 
 pub const CAPPTIVO: crate::CraftApp = crate::CraftApp {

@@ -78,3 +78,33 @@ eseguiti sul Mac per la disposizione MAIN sui carichi: nessun esito attribuito.
 [Pulizia Air](cleanup-air.txt): nessun processo, profili ciclo assenti, nessun
 DMG montato; rimosso l’intero scratch Air da percorso scritto prima. Lo scratch
 Pro con il target è conservato per i successivi265/266; cargo clean a fine lavoro.
+
+## Revisione e riallineamento dopo SoloMD (#278)
+
+Origin/main eaff9cd1 unito: 176 Mac arm64 (173 iniziali più SoloMD, Koharu e Doop),
+311 Linux, 88 Windows, sempre618schede. I conflitti conservano tutte e tre le ricette;
+catalog-edition rigenerato dai dati uniti.
+
+La guardia legge default e lista personali prima di qualunque scrittura, rifiuta
+una baseline non ripristinabile, rilegge subito ogni preferenza privata scritta.
+In caso di variazione personale, ripristina entrambi i valori letti prima e li
+verifica, poi interrompe la prova anche se il ripristino riesce. Non legge né
+sblocca elementi personali. Il processo imposta umask077 prima di creare file o
+socket. 9 test Python, inclusi ripristino, errore di ripristino e baseline vuota;
+queste nuove condizioni di errore sono simulate, non provocate sul Mac personale.
+
+Limiti delle ricevute rilevati in revisione: helper-gui.txt e cleanup-air.txt sono
+riassunti manuali; manca l’output originale che provi il primo FAIL senza broker
+e la seconda lettura processi a chiusura. Le affermazioni iniziali corrispondenti
+sono osservazioni annotate, non ricevute grezze. Manca anche una riga di output
+mkdir Library/Preferences. I quattro SHA sono quelli attesi della cache sintetica:
+manca un digest misurato conservato per quei DMG, come già dichiarato nella tabella.
+I test di altre ricevute non coprono questa lacuna.
+
+Il test password usa mock: non è una scansione dei log/profili reali. None in Python
+non azzera la stringa password; solo il buffer Swift viene azzerato. Non è stato
+eseguito un test del modo del socket o del ciclo gui_unlock/pulizia. Bash PASS
+significa esclusivamente bash-n, non shellcheck. Il broker Swift controlla il
+percorso sotto HOME ma non il marker, controllato dal chiamante Python. La guardia
+Doop tratta gli altri sistemi diversamente da Koharu, senza cambiare qualifiche
+attuali. Nessuno di questi limiti è presentato come nuova verifica riuscita.

@@ -1,0 +1,38 @@
+Verifiche Mac 7 dicembre 2026 dopo merge origin/main 8d087c7e
+cargo test --locked -p artcraft-launcher-core --no-fail-fast
+test feed::tests::reads_what_storyteller_web_serves ... ignored, needs a sample written by storyteller-web
+test platform::tests::no_card_offers_a_system_without_a_recipe_and_a_proof ... ok
+test release::tests::the_text_lot_apps_use_only_their_reviewed_apple_silicon_disk_images ... ok
+test result: ok. 416 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.84s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+cargo clippy --locked -p artcraft-launcher-core --all-targets -- -D warnings
+    Finished `dev` profile [optimized + debuginfo] target(s) in 13.28s
+python3 -m unittest tools.tests.test_catalogo_remoto tools.tests.test_funzioni_catalogo tools.tests.test_release_notes
+Ran 48 tests in 1.283s
+OK
+python3 packaging/release-notes.py HEAD (868a802c)
+## Sh*ftAnything 0.24.0 beta
+
+### Catalogo · 618 schede
+
+- **Mac con chip Apple** — 174 app con ciclo di pacchetto verificato.
+- **Linux x64** — 311 app con ciclo di pacchetto verificato.
+- **Windows x64** — 88 app con ciclo di pacchetto verificato.
+
+Usa **Installabili qui** per vedere quali app puoi scaricare sul tuo computer.
+
+Codice usato per la build: `868a802c2a96d3ce2258756836737df8f99cf46a`.
+
+Controlli ripetuti per la revisione del referto su f/cicli-mac-025:
+$ ~/.agents/bin/agent-pool test -- ~/.cargo/bin/cargo fmt --all --check
+Exit0
+$ python3 tools/catalogo_remoto.py check --release
+Exit0
+$ python3 tools/funzioni_catalogo.py verifica
+i tre file coincidono col catalogo
+Exit0
+$ bash -n docs/verification/cicli-mac-7-dic/run-air.sh docs/verification/cicli-mac-7-dic/permission-keys.sh
+Exit0
+$ swiftc docs/verification/cicli-mac-7-dic/ax.swift -o .proof280/ax278-readonly
+Exit0

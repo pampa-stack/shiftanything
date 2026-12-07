@@ -28,6 +28,22 @@ def preferences(env):
                  for command in commands)
 
 
+def preference_paths(snapshot):
+    default, search = (shlex.split(value.decode()) for value in snapshot)
+    if len(default) != 1 or not search or any(not Path(path).is_absolute() for path in default + search):
+        raise RuntimeError("STOP: personal preferences cannot be safely restored")
+    return default, search
+
+
+def restore_preferences(env, snapshot):
+    default, search = preference_paths(snapshot)
+    for operation, paths in zip(("default-keychain", "list-keychains"), (default, search)):
+        subprocess.run(["/usr/bin/security", operation, "-d", "user", "-s", *paths],
+                       env=env, capture_output=True, check=True, timeout=15)
+    if preferences(env) != snapshot:
+        raise RuntimeError("STOP: restoring personal Keychain preferences did not verify")
+
+
 def configure(home, env):
     chain = home / "Library/Keychains/shift-test.keychain-db"
     chain.parent.mkdir(parents=True, exist_ok=True)
@@ -49,9 +65,11 @@ def configure(home, env):
     commands.clear()
     if not chain.is_file():
         raise RuntimeError("private Keychain file was not created")
-    for operation in ("default-keychain", "list-keychains"):
+    for index, operation in enumerate(("default-keychain", "list-keychains")):
         subprocess.run(["/usr/bin/security", operation, "-d", "user", "-s", str(chain)],
                        env=env, capture_output=True, check=True, timeout=15)
+        if shlex.split(preferences(env)[index].decode()) != [str(chain)]:
+            raise RuntimeError("private default/search write did not persist in the profile")
     defaults, search = preferences(env)
     if shlex.split(defaults.decode()) != [str(chain)] or shlex.split(search.decode()) != [str(chain)]:
         raise RuntimeError("private default/search list is not exactly the proof Keychain")
@@ -95,6 +113,7 @@ def gui_unlock(home, env, password):
 
 
 def main(argv):
+    os.umask(0o077)
     if len(argv) < 3 or argv[1] != "--":
         raise ValueError("usage: keychain-session.py <profile> -- <command> [args]")
     home = Path(argv[0])
@@ -102,6 +121,7 @@ def main(argv):
     (home / "tmp").mkdir(exist_ok=True)
     real_env = dict(os.environ)
     before = preferences(real_env)
+    preference_paths(before)  # Refuse writes unless both personal values can be restored.
     try:
         chain, password = configure(home, env)
         if preferences(real_env) != before:
@@ -122,7 +142,8 @@ def main(argv):
             return outcome.returncode
     finally:
         if preferences(real_env) != before:
-            raise RuntimeError("STOP: personal preferences changed; no automatic personal-Keychain write")
+            restore_preferences(real_env, before)
+            raise RuntimeError("STOP: personal preferences changed and were restored; proof aborted")
         print("PASS personal default/search preferences unchanged at exit", flush=True)
 
 

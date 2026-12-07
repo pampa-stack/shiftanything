@@ -978,7 +978,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
     ("sonic-visualiser", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("rocketchat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("zeal", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
-    ("solomd", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("solomd", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX, VERIFIED_ON_MAC]),
     ("opendeck", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     // The 15 official Craft apps (#204): offered only where the verified list proves them
     // (Windows x64, Mac arm64, Linux x64), not on Mac Intel, Linux arm64 or FreeBSD.
@@ -1034,6 +1034,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         return platform == mac_arm64;
     }
     if platform == mac_arm64 && stems.contains(&crate::curated::KOHARU.id) {
+        return true;
+    }
+    // Signed disk-image pair proved by the text-only Mac cycle of 7 December.
+    if platform == mac_arm64 && stems.contains(&crate::curated::SOLOMD.id) {
         return true;
     }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep

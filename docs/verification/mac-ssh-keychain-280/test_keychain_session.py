@@ -77,13 +77,43 @@ class KeychainSessionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder).resolve()
             (home / '.shift280-profile').touch()
-            prefs = (b'personal-default', b'personal-search')
+            prefs = (b'"/personal/login"', b'"/personal/login"')
             failed = SimpleNamespace(returncode=1, stdout="FAIL locked")
             with patch.object(module, 'preferences', return_value=prefs), patch.object(module, 'configure', return_value=(home / 'private-chain', 'synthetic-password')), patch.object(module.subprocess, 'run', return_value=failed) as run, patch.object(module, 'gui_unlock') as broker:
                 with self.assertRaisesRegex(RuntimeError, 'Security.framework'):
                     module.main([str(home), '--', '/child-must-not-run'])
                 self.assertEqual(run.call_count, 1)
                 broker.assert_not_called()
+
+    def test_personal_change_restores_both_values_before_stopping(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder).resolve()
+            (home / '.shift280-profile').touch()
+            before = (b'"/personal/default"', b'"/personal/login" "/Library/Keychains/System.keychain"')
+            changed = (b'"/proof/private"', b'"/proof/private"')
+            with patch.object(module, 'preferences', side_effect=[before, changed, changed, before]), patch.object(module, 'configure', return_value=(home / 'private-chain', 'synthetic-password')), patch.object(module.subprocess, 'run') as run, patch.object(module, 'gui_unlock') as broker:
+                with self.assertRaisesRegex(RuntimeError, 'were restored'):
+                    module.main([str(home), '--', '/child-must-not-run'])
+                self.assertEqual([call.args[0] for call in run.call_args_list], [
+                    ['/usr/bin/security', 'default-keychain', '-d', 'user', '-s', '/personal/default'],
+                    ['/usr/bin/security', 'list-keychains', '-d', 'user', '-s', '/personal/login', '/Library/Keychains/System.keychain']])
+                broker.assert_not_called()
+
+    def test_unrestorable_baseline_prevents_any_keychain_write(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder).resolve()
+            (home / '.shift280-profile').touch()
+            with patch.object(module, 'preferences', return_value=(b'', b'')), patch.object(module, 'configure') as configure:
+                with self.assertRaisesRegex(RuntimeError, 'safely restored'):
+                    module.main([str(home), '--', '/child-must-not-run'])
+                configure.assert_not_called()
+
+    def test_restoration_is_checked_and_failure_stays_a_failure(self):
+        before = (b'"/personal/login"', b'"/personal/login"')
+        with patch.object(module.subprocess, 'run') as run, patch.object(module, 'preferences', return_value=(b'"/proof/private"', b'"/proof/private"')):
+            with self.assertRaisesRegex(RuntimeError, 'restoring personal'):
+                module.restore_preferences({}, before)
+            self.assertEqual(run.call_count, 2)
 
 
 if __name__ == '__main__':

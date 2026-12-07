@@ -1,0 +1,38 @@
+## install
+DIGESTS launcher=sha256sum=github c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+OFFICIAL desktop-v0.15.1 AppImage https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_amd64.AppImage bytes=84290040 sha256=c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 0, minor: 15, patch: 1 }) Launcher "/home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.1_amd64.AppImage"
+FILE /home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.1_amd64.AppImage version=0.15.1 bytes=84290040 sha256=c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+PASS doop install 8300 ms "Doop installed: 0.15.1"
+aa82e7ad43e5308bda8c43540ed4fe081c69718c8aafc5c34318ee5c4d804b53  /home/ubuntu/lavoro/profili/doop-cycle/home/Documents/prova.txt
+
+## open-old
+DIGESTS launcher=sha256sum=github c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+OFFICIAL desktop-v0.15.1 AppImage https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_amd64.AppImage bytes=84290040 sha256=c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+DETECTED before open-old: Some("0.15.1") Some((Launcher, "/home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.1_amd64.AppImage"))
+PASS doop open-old 5040 ms "Launch request accepted"
+
+## update
+DIGESTS launcher=sha256sum=github cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+OFFICIAL desktop-v0.15.2 AppImage https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_amd64.AppImage bytes=84302328 sha256=cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+DIGESTS launcher=sha256sum=github c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+OFFICIAL desktop-v0.15.1 AppImage https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_amd64.AppImage bytes=84290040 sha256=c64e6d8537eb83263e139337536002988fb803a93ab0eb60b2a0d9062c1bad14
+DETECTED before update: Some("0.15.1") Some((Launcher, "/home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.1_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 0, minor: 15, patch: 2 }) Launcher "/home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.2_amd64.AppImage"
+FILE /home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.2_amd64.AppImage version=0.15.2 bytes=84302328 sha256=cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+PASS doop update 9699 ms "Doop updated to 0.15.2"
+aa82e7ad43e5308bda8c43540ed4fe081c69718c8aafc5c34318ee5c4d804b53  /home/ubuntu/lavoro/profili/doop-cycle/home/Documents/prova.txt
+
+## open-new
+DIGESTS launcher=sha256sum=github cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+OFFICIAL desktop-v0.15.2 AppImage https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_amd64.AppImage bytes=84302328 sha256=cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+DETECTED before open-new: Some("0.15.2") Some((Launcher, "/home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.2_amd64.AppImage"))
+PASS doop open-new 5100 ms "Launch request accepted"
+
+## remove
+DIGESTS launcher=sha256sum=github cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+OFFICIAL desktop-v0.15.2 AppImage https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_amd64.AppImage bytes=84302328 sha256=cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db
+DETECTED before remove: Some("0.15.2") Some((Launcher, "/home/ubuntu/lavoro/profili/doop-cycle/home/Applications/doop_0.15.2_amd64.AppImage"))
+PASS doop remove 2299 ms "Doop was removed"
+aa82e7ad43e5308bda8c43540ed4fe081c69718c8aafc5c34318ee5c4d804b53  /home/ubuntu/lavoro/profili/doop-cycle/home/Documents/prova.txt

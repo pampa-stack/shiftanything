@@ -21,3 +21,5 @@ Le dimensioni e i digest delle pagine pubbliche GitHub coincidono con `sha256sum
 Il [log del ciclo](ciclo.txt) documenta i comandi del backend e le verifiche di file e hash; le aperture sono documentate dalle catture. La prova usa il backend del launcher, non la GUI Tauri né la consultazione live del feed. Si ferma alla schermata di configurazione: non verifica l'inferenza, un modello GGUF o l'accelerazione. Il file scelto è la variante ufficiale **senza CUDA**; la scheda lo indica. La issue [#300](https://github.com/pampa-stack/shiftanything/issues/300) registra il formato prima non installabile.
 
 Dopo aver ristretto la rimozione ai soli file registrati con nome della ricevuta, un [secondo ciclo installa → aggiorna → rimuovi](ciclo-ripetuto.txt) ha confermato il comportamento e il file sintetico invariato.
+
+Le immagini della finestra non mostrano un numero di versione nel contenuto catturato; il numero rilevato e l'hash del file sono nel log del ciclo.

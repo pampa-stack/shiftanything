@@ -19,3 +19,5 @@ Le dimensioni e i digest delle pagine pubbliche GitHub coincidono con `sha256sum
 | Dati | Documento sintetico in `Documents` conservato in un ciclo separato installa → aggiorna → rimuovi; SHA-256 `f6a8f05aa43d6fee269b4551eb18c2371052b8ca37a58e37f433a8bb40e02afc` dopo ogni passo. Non è una prova di ogni impostazione. |
 
 Il [log del ciclo ripetuto](ciclo.txt) documenta installazione, aggiornamento, rimozione e hash del documento. Le aperture sono documentate dalle catture. La prova usa il backend del launcher, non la GUI Tauri né la consultazione live del feed; non verifica OCR o altri servizi esterni.
+
+Le due catture hanno lo stesso SHA-256: la finestra principale mostra la stessa interfaccia e non rende visibile il numero di versione. Il passaggio di versione è documentato dal [log del ciclo](ciclo.txt), non deducibile dalle sole immagini.

@@ -8,7 +8,7 @@ Lavoro in corso: 14 candidati del mandato Linux B, su Ubuntu 24.04 x64 in un gue
 |---|---|
 | Linux Command Library | Ciclo completato: vedi sotto. |
 | Nimbalyst | Esclusa su indicazione del MAIN: una prova precedente non aveva ottenuto una finestra; il [referto](../cicli-linux-archivi/non-verificate/nimbalyst/riprova.txt) registra un modulo nativo mancante nella v0.84.5. Non si presume che il difetto riguardi altre versioni. |
-| Sioyek | Esclusa: la prova parallela ha rilevato che il Flatpak usa `org.freedesktop.Platform 24.08`, a fine vita ([risposta del remoto](sioyek/runtime.txt)). |
+| Sioyek | Flatpak escluso: usa `org.freedesktop.Platform 24.08`, a fine vita ([risposta del remoto](sioyek/runtime.txt)). La [release ufficiale 2.0.0](https://github.com/ahrm/sioyek/releases/tag/v2.0.0) offre anche ZIP Linux, che il launcher non installa; architettura e ciclo dello ZIP non verificati. |
 | Meetily | La [v0.5.0](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0) offre AppImage e deb amd64; la [v0.4.1](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.4.1) precedente non offre pacchetti Linux. Esclusa dal ciclo di aggiornamento per mancanza di una versione stabile precedente con pacchetto Linux. |
 | Subtitle Edit | La [v5.4.0](https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.4.0) offre archivio e Flatpak Linux x64. Ciclo archivio completato: vedi sotto. |
 | Open Brush | La [2.32.0](https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0) offre uno ZIP contenente un eseguibile ELF Linux x86_64. Nell’anteprima su Xvfb/Mesa software nessuna finestra è risultata visibile dopo 90 secondi con 6 GiB; il launcher non installa ZIP Linux. Il guest non dispone di visore VR e il tentativo non distingue tale limite da un difetto dell’app. [Referto](non-verificate/open-brush/README.md). |
@@ -21,7 +21,7 @@ Lavoro in corso: 14 candidati del mandato Linux B, su Ubuntu 24.04 x64 in un gue
 | Zoraxy | La [v3.3.5](https://github.com/tobychui/zoraxy/releases/tag/v3.3.5) offre un eseguibile Linux amd64 singolo, senza AppImage, Flatpak, deb o archivio nella release; esclusa dal lotto per mancanza di un pacchetto nel formato richiesto. |
 | Magpie | La [v0.1.5910](https://github.com/yetone/magpie/releases/tag/v0.1.5910) offre un eseguibile Linux amd64 singolo, senza AppImage, Flatpak, deb o archivio nella release; esclusa dal lotto per mancanza di un pacchetto nel formato richiesto. |
 
-Gli altri candidati sono ancora da esaminare. Linux Command Library e Subtitle Edit sono state aggiunte al conteggio dopo i cicli descritti sotto.
+Linux Command Library e Subtitle Edit sono le sole app aggiunte al conteggio dopo i cicli descritti sotto; le altre restano escluse o non verificate per i motivi indicati.
 
 ## Linux Command Library — 4.9.1 → 4.9.2
 

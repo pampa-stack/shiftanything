@@ -1,0 +1,25 @@
+PROOF_ROOT=<profilo>
+DESKTOP_PID=8049
+Local-only window created; native lifecycle enabled: true
+Native catalog requested
+Error: "Desktop proof failed"
+PROOF_ROOT=<profilo>
+DESKTOP_PID=8136
+Local-only window created; native lifecycle enabled: true
+Native catalog requested
+APPROVED ui-1 InstallExpected { apps: ["texturecraft"], installed: false }
+NATIVE texturecraft: completed: TextureCraft installed: 0.6.1
+APPROVED ui-2 InstallExpected { apps: ["sloth"], installed: false }
+NATIVE sloth: completed: Sloth installed: 3.6.0
+APPROVED ui-3 Launch { app: "texturecraft", args: [] }
+NATIVE texturecraft: completed: Launch request accepted
+APPROVED ui-4 Uninstall { app: "texturecraft" }
+NATIVE texturecraft: completed: TextureCraft was removed
+APPROVED ui-5 Uninstall { app: "sloth" }
+NATIVE sloth: completed: Sloth was removed
+Error: "Desktop proof failed"
+PROOF_ROOT=<profilo>
+DESKTOP_PID=30575
+Local-only window created; native lifecycle enabled: true
+Native catalog requested
+Local API listening on 127.0.0.1:47615

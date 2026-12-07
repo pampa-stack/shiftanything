@@ -1,0 +1,16 @@
+PROOF_ROOT=<profilo>
+DESKTOP_PID=54262
+Local-only window created; native lifecycle enabled: true
+Native catalog requested
+APPROVED ui-1 InstallExpected { apps: ["anicraft"], installed: false }
+NATIVE anicraft: completed: AniCraft installed: 0.3.0
+Native catalog requested
+Native catalog requested
+Error: "Desktop proof failed"
+PROOF_ROOT=<profilo>
+DESKTOP_PID=65923
+Local-only window created; native lifecycle enabled: true
+Native catalog requested
+APPROVED ui-1 Uninstall { app: "anicraft" }
+NATIVE anicraft: completed: AniCraft was removed
+Error: "Desktop proof failed"

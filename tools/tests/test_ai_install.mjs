@@ -46,6 +46,9 @@ const toolViews = entry => programs.filter(program => ['claude-code', 'codex', '
   }));
 function invoke(cmd, args) {
   calls.push({cmd, args});
+  // Match the native boundary: an unchosen folder is null, never a relative empty path.
+  if (['ai_install_overview', 'ai_install', 'ai_remove', 'ai_undo'].includes(cmd) && args.project === '')
+    return {__error: 'the project folder must be an absolute path'};
   if (cmd === 'catalog_snapshot') return apps;
   if (cmd === 'ai_snapshot') return {checked_on: ai.checked_on, entries: ai.entries, programs, categories};
   if (cmd === 'native_snapshot') return {lifecycle_enabled: lifecycle, platform: {os: 'Linux'}, inventory: {apps: [], results: {}, updated_at: 0},
@@ -142,12 +145,12 @@ async function openPage(language, width = 1440) {
 }
 const click = selector => `document.querySelector(${JSON.stringify(selector)}).click()`;
 const cardButton = id => `.cell[data-section="ai"][data-app="${id}"] [data-ai-install]`;
-const dialogState = `(() => { const d = document.querySelector('.ai-install-dialog'); return {
+const dialogState = `(() => { const d = document.querySelector('.ai-install-dialog'); const visible = e => e.getClientRects().length > 0; return {
   open: d.open, title: d.querySelector('#ai-install-title').textContent,
   error: d.querySelector('.ai-install-error').hidden ? null : d.querySelector('.ai-install-error').textContent,
   scope: d.querySelector('input[name="ai-scope"]:checked')?.value ?? null,
-  scopeVisible: !d.querySelector('.ai-install-scope').hidden && [...d.querySelectorAll('.ai-install-scope label')].some(l => !l.hidden),
-  folderVisible: !d.querySelector('.ai-install-folder').hidden,
+  scopeVisible: visible(d.querySelector('.ai-install-scope')) && [...d.querySelectorAll('.ai-install-scope label')].some(visible),
+  folderVisible: visible(d.querySelector('.ai-install-folder')),
   path: d.querySelector('.ai-install-path').value,
   tools: [...d.querySelectorAll('input[data-ai-tool]')].map(i => ({id: i.dataset.aiTool, checked: i.checked, disabled: i.disabled})),
   noPrograms: d.querySelector('.ai-install-noprograms').hidden ? null : d.querySelector('.ai-install-noprograms').textContent,

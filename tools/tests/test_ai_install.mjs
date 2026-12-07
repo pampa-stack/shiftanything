@@ -139,12 +139,12 @@ async function openPage(language, width = 1440) {
 const click = selector => `document.querySelector(${JSON.stringify(selector)}).click()`;
 const settle = () => sleep(400);
 const cardButton = id => `.cell[data-section="ai"][data-app="${id}"] [data-ai-install]`;
-const dialogState = `(() => { const d = document.querySelector('.ai-install-dialog'); return {
+const dialogState = `(() => { const d = document.querySelector('.ai-install-dialog'); const visible = e => e.getClientRects().length > 0; return {
   open: d.open, title: d.querySelector('#ai-install-title').textContent,
   error: d.querySelector('.ai-install-error').hidden ? null : d.querySelector('.ai-install-error').textContent,
   scope: d.querySelector('input[name="ai-scope"]:checked')?.value ?? null,
-  scopeVisible: !d.querySelector('.ai-install-scope').hidden && [...d.querySelectorAll('.ai-install-scope label')].some(l => !l.hidden),
-  folderVisible: !d.querySelector('.ai-install-folder').hidden,
+  scopeVisible: visible(d.querySelector('.ai-install-scope')) && [...d.querySelectorAll('.ai-install-scope label')].some(visible),
+  folderVisible: visible(d.querySelector('.ai-install-folder')),
   path: d.querySelector('.ai-install-path').value,
   tools: [...d.querySelectorAll('input[data-ai-tool]')].map(i => ({id: i.dataset.aiTool, checked: i.checked, disabled: i.disabled})),
   noPrograms: d.querySelector('.ai-install-noprograms').hidden ? null : d.querySelector('.ai-install-noprograms').textContent,

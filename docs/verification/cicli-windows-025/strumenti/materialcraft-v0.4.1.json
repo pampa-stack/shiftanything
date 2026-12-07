@@ -1,0 +1,12 @@
+{
+  "tag_name": "v0.4.1",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "materialcraft-0.4.1-windows-x64.msi",
+      "size": 16596992,
+      "digest": "sha256:542a7334778e258c0c5428dfad2f97dc898212019bb8cdebf6bc4596c6705688",
+      "browser_download_url": "https://github.com/storytold/materialcraft/releases/download/v0.4.1/materialcraft-0.4.1-windows-x64.msi"
+    }
+  ]
+}

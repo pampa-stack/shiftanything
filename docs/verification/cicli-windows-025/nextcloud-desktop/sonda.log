@@ -1,0 +1,18 @@
+### ct025-probe-nextcloud
+CURL_EXIT=0
+FILE Nextcloud-35.0.5-x64.msi bytes=62865408 sha256=e9e5d62e902ac5f713d919c4f7d2615de6e38b9c763603427e11e5a524242879
+PROP UpgradeCode={FD2FCCA9-BB8F-4485-8F70-A0621B84A7F4}
+PROP ALLUSERS=1
+PROP Manufacturer=Nextcloud GmbH
+PROP ProductCode={3185ABA3-DFE0-483E-853C-CD8525BFE7A0}
+PROP ProductName=Nextcloud
+PROP ProductVersion=35.0.5.20261130
+MSIEXEC_INSTALL_EXIT=0
+REG {3185ABA3-DFE0-483E-853C-CD8525BFE7A0} | DisplayName=Nextcloud | Publisher=Nextcloud GmbH | DisplayVersion=35.0.5.20261130 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\Nextcloud
+EXE nextcloud.exe FileVersion=35.0.5.20261130 Signed=Valid
+EXE nextcloudcmd.exe FileVersion= Signed=Valid
+LNK Nextcloud.lnk -> C:\Program Files\Nextcloud\nextcloud.exe
+LNK Nextcloud.lnk -> C:\Program Files\Nextcloud\nextcloud.exe
+MSIEXEC_REMOVE {3185ABA3-DFE0-483E-853C-CD8525BFE7A0} EXIT=0
+LEFT 0 uninstall records

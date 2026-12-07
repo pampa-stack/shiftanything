@@ -1,0 +1,18 @@
+### ct025-nextcloud-a
+
+ERROR: STEP_FAILED install v35.0.3 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\nextcloud-desktop-v35.0.3.json
+OFFICIAL https://github.com/nextcloud-releases/desktop/releases/download/v35.0.3/Nextcloud-35.0.3-x64.msi bytes=62775296 sha256=09dbaecd4585078f33cbcd62482fc244d2146a92aeef2f3324a68478b12685d2
+PINNED v35.0.3 from GitHub
+Error: "install failed after 5.7s: Nextcloud Desktop's download does not match the advertised version 35.0.3."
+At line:32 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED ins...ersion 35.0.3.":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED install v35.0.3 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\nextcloud-desktop-v35.0.3.json
+    OFFICIAL https://github.com/nextcloud-releases/desktop/releases/download/v35.0.3/Nextcloud-35.0.3-x64.msi bytes=62    775296 sha256=09dbaecd4585078f33cbcd62482fc244d2146a92aeef2f3324a68478b12685d2
+PINNED v35.0.3 from GitHub
+Error: "install failed after 5.7s: Nextcloud Desktop's download does not match the advertised version 35.0.3."

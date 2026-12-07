@@ -1,0 +1,85 @@
+### ct025-nextcloud-a2
+### detect
+BEFORE none
+EXIT=0
+### install v35.0.3
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\nextcloud-desktop-v35.0.3.json
+OFFICIAL https://github.com/nextcloud-releases/desktop/releases/download/v35.0.3/Nextcloud-35.0.3-x64.msi bytes=62775296 sha256=09dbaecd4585078f33cbcd62482fc244d2146a92aeef2f3324a68478b12685d2
+PINNED v35.0.3 from GitHub
+AFTER version=35.0.3 source=Msi location=C:\Program Files\Nextcloud\nextcloud.exe package={25082C92-61C9-471A-A9A7-F22A7108629C}
+VERIFIED Nextcloud-35.0.3-x64.msi v35.0.3 bytes=62775296 sha256=09dbaecd4585078f33cbcd62482fc244d2146a92aeef2f3324a68478b12685d2
+PASS install 24.8s: Nextcloud Desktop installed: 35.0.3
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-nextcloud-desktop.txt
+### launch
+BEFORE version=35.0.3 source=Msi location=C:\Program Files\Nextcloud\nextcloud.exe package={25082C92-61C9-471A-A9A7-F22A7108629C}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle FileVersion     Path                                    
+----        -- --------------- -----------     ----                                    
+nextcloud 9488 Nextcloud       35.0.3.20261104 C:\Program Files\Nextcloud\nextcloud.exe
+
+
+
+### window
+WINDOW 279 135 1001 587 Nextcloud
+
+### ct025-nextcloud-b
+### close
+
+Name        Id MainWindowTitle FileVersion     Path                                    
+----        -- --------------- -----------     ----                                    
+nextcloud 9488 Nextcloud       35.0.3.20261104 C:\Program Files\Nextcloud\nextcloud.exe
+
+
+
+CLOSED 1
+### update v35.0.5
+BEFORE version=35.0.3 source=Msi location=C:\Program Files\Nextcloud\nextcloud.exe package={25082C92-61C9-471A-A9A7-F22A7108629C}
+RELEASE_JSON C:\sq\ct025\releases\nextcloud-desktop-v35.0.5.json
+OFFICIAL https://github.com/nextcloud-releases/desktop/releases/download/v35.0.5/Nextcloud-35.0.5-x64.msi bytes=62865408 sha256=e9e5d62e902ac5f713d919c4f7d2615de6e38b9c763603427e11e5a524242879
+AFTER version=35.0.5 source=Msi location=C:\Program Files\Nextcloud\nextcloud.exe package={3185ABA3-DFE0-483E-853C-CD8525BFE7A0}
+VERIFIED Nextcloud-35.0.5-x64.msi v35.0.5 bytes=62865408 sha256=e9e5d62e902ac5f713d919c4f7d2615de6e38b9c763603427e11e5a524242879
+PASS update 36.2s: Nextcloud Desktop updated to 35.0.5
+EXIT=0
+### launch
+BEFORE version=35.0.5 source=Msi location=C:\Program Files\Nextcloud\nextcloud.exe package={3185ABA3-DFE0-483E-853C-CD8525BFE7A0}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle FileVersion     Path                                    
+----        -- --------------- -----------     ----                                    
+nextcloud 6236 Nextcloud       35.0.5.20261130 C:\Program Files\Nextcloud\nextcloud.exe
+
+
+
+### window
+WINDOW 279 135 1001 587 Nextcloud
+
+### ct025-nextcloud-c
+### close
+
+Name        Id MainWindowTitle FileVersion     Path                                    
+----        -- --------------- -----------     ----                                    
+nextcloud 6236 Nextcloud       35.0.5.20261130 C:\Program Files\Nextcloud\nextcloud.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=35.0.5 source=Msi location=C:\Program Files\Nextcloud\nextcloud.exe package={3185ABA3-DFE0-483E-853C-CD8525BFE7A0}
+AFTER none
+PASS uninstall 16.8s: Nextcloud Desktop was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-nextcloud-desktop.txt
+EXE_PRESENT C:\Program Files\Nextcloud\nextcloud.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-nextcloud-desktop.txt
+
+### ct025-nextcloud-final
+FOLDER_PRESENT False
+PROCESSES_LEFT 0
+MARKER_CONTENT True

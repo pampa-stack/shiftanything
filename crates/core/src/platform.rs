@@ -1007,6 +1007,10 @@ fn verified_systems(stems: &[&str]) -> Option<&'static [Platform]> {
 
 /// Recipe validation is separate from the publisher's list of supported platforms.
 pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
+    #[cfg(feature = "test-support")]
+    if platform.os == Os::Windows && stems.iter().any(|id| crate::test_windows::matches(id)) {
+        return platform.arch == Arch::X64;
+    }
     use crate::curated::{
         ACTIVITYWATCH, AUDACITY, CRYPTOMATOR, DRAWIO, ENTE_AUTH, GODOT, HANDBRAKE, HANDY, IINA, JOPLIN, KEEPASSXC, KOPIA, LIBREOFFICE, LOCALSEND,
         MEETILY, NEOVIDE, OBS_STUDIO, PINTA, RIZZO_PII, SHOTCUT, STATS, TERMIX, TRANSMISSION, WHISPERING, ZED,

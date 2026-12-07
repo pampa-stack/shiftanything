@@ -2025,6 +2025,10 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
 
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
+    #[cfg(feature = "test-support")]
+    if crate::test_windows::matches(id) {
+        return None;
+    }
     windows_msi_recipe(id).map(|recipe| recipe.repo)
 }
 

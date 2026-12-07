@@ -1,0 +1,11 @@
+{
+  "catture": [
+    {
+      "file": "01-024-update-available.png",
+      "sha256": "0e0748953fe38d1e109bca96a1614b9f8922bd7a717b42d7feb6c61cac98e6e8",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "Windows PrintWindow del processo installato dalla release 0.24.0"
+    }
+  ]
+}

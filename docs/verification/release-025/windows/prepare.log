@@ -1,0 +1,14 @@
+SETUP024 bytes=47826123 sha256=53ed856aa4b191f8dd66d83e3d7bffe273b8e3b8a150c512876e6357af94ea41
+LATEST_VERSION=0.25.0
+WINDOWS_URL=https://github.com/pampa-stack/shiftanything/releases/download/v0.25.0/ShiftAnything-0.25.0-windows-x64-setup.exe
+
+
+DisplayName     : ShiftAnything
+DisplayVersion  : 0.24.0
+InstallLocation : "C:\Users\Administrator\AppData\Local\ShiftAnything"
+UninstallString : "C:\Users\Administrator\AppData\Local\ShiftAnything\uninstall.exe"
+
+
+
+
+

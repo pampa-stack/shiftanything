@@ -18,3 +18,10 @@ catalogo_remoto check --release e funzioni_catalogo verifica:exit0
 Ignorati preesistenti invariati (core1/native7), nessun test indebolito.
 Native clone_repo_refuses_scp_like_and_other_hosts attende ancora la rete75sec: issue312 già aperta, fuori perimetro.
 Suite GUI/wasm non eseguite, nessuna pagina modificata contro main: export_tauri_proof non necessario.
+
+Ripetuti DOPO merge origin/mainab9dc0cd (commit8f43296e, tree identico a5212):
+fmt/clippyalltargets core-native exit0; cargo test --no-fail-fast exit0:
+core421PASS1ignored, native680PASS7ignored, integrazione18, esempio3, altri target0/1PASS.
+Python48PASSnoskip, Node11PASSnoskip, catalogo check--release e funzioni verifica exit0.
+release-notes.py HEAD8f43296e:179Mac317Linux91Windows618schede.
+Nessun nuovo codice Rust dopo questa ripetizione.

@@ -78,3 +78,12 @@ espongono pacchetti Mac; una distribuzione esterna richiede una ricetta e prove
 proprie e non viene contata. La ricerca riguarda i candidati del catalogo,
 le due riserve documentate nella parte 1 e queste sei ricerche aggiuntive;
 non pretende di dimostrare l'assenza di ogni altra distribuzione compatibile.
+
+## Verifica finale
+
+Origin/main `ab9dc0cd` unito nel ramo parte 2, catalogo rigenerato edizione20.
+`release-notes.py HEAD`8f43296e conta **179 Mac,317 Linux,91 Windows**,618 schede.
+Fmt, clippy core/native tutti i target, suite core/native --no-fail-fast,
+Python48, Node11 e controlli catalogo/funzioni ripetuti dopo l'unione: verdi.
+Helper Keychain9 verdi nella prova precedente. Ignorati preesistenti invariati;
+nessuna prova della suite GUI/wasm dichiarata. [Dettaglio](verifiche.txt).

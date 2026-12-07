@@ -205,3 +205,5 @@ commit. Capture commands, machine, dates and SHA-256 are recorded in the same
 directory's `README.md` and `media-provenance.json`. Screenshots and accessibility
 records are MIT OR Apache-2.0, subject to the rights in the project identity
 images recorded in `assets/ai-icons/SOURCES.json` and the existing UI marks.
+
+Linux verification screenshots in `docs/verification/controllo-totale-025/linux/` were captured on 2026-12-07 from individual Sh*ftAnything windows in an isolated Ubuntu 24.04 x64 guest using Xvfb and `xwd -id`. They show the launcher and its existing catalog content; no personal profiles or documents are used.

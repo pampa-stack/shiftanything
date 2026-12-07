@@ -1,0 +1,49 @@
+AIR assigned by MAIN; no personal-input idle wait
+KEYCHAIN     "<profile>/Library/Keychains/login.keychain-db"
+PASS the person's Keychain settings unchanged
+26.6.2
+assessments enabled
+PASS OFFICIAL desktop-v0.15.1 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_universal.dmg 272215933 b4d0402f95b7c15dd6d133b501b487ff3697759c7872c81210f08f6967c8db80
+PASS OFFICIAL desktop-v0.15.2 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_universal.dmg 272268008 1c27bb4c85392880c73b392a682b9cc7512ddfa0c25f32b64f3dd15bfe2b122e
+NATIVE ORIGIN doop GitHub
+PASS OFFICIAL desktop-v0.15.1 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_universal.dmg 272215933 b4d0402f95b7c15dd6d133b501b487ff3697759c7872c81210f08f6967c8db80
+BUNDLE <profile>/Applications/doop.app
+PASS NATIVE doop install: Doop installed: 0.15.1; package_bytes=272215933; elapsed=40.875s
+APPLICATIONS doop.app 
+ARCHS x86_64 arm64
+Identifier=design.doop.desktop
+TeamIdentifier=N29YR8ZK97
+<profile>/Applications/doop.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Kevin Goedecke (N29YR8ZK97)
+BUNDLE VERSION 0.15.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN doop GitHub
+OFFERED desktop-v0.15.2 newer_without_package=None
+PASS OFFICIAL desktop-v0.15.2 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_universal.dmg 272268008 1c27bb4c85392880c73b392a682b9cc7512ddfa0c25f32b64f3dd15bfe2b122e
+BUNDLE <profile>/Applications/doop.app
+PASS NATIVE doop update: Doop updated to 0.15.2; package_bytes=272268008; elapsed=43.379s
+APPLICATIONS doop.app 
+ARCHS x86_64 arm64
+Identifier=design.doop.desktop
+TeamIdentifier=N29YR8ZK97
+<profile>/Applications/doop.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Kevin Goedecke (N29YR8ZK97)
+BUNDLE VERSION 0.15.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE doop open: Launch request accepted; bundle=<profile>/Applications/doop.app
+PROCESSES 73265 <profile>/Applications/doop.app/Contents/MacOS/doop-desktop;73347 <profile>/Applications/doop.app/Contents/Frameworks/doop-desktop Helper.app/Contents/MacOS/doop-desktop Helper --type=gpu-process --gpu-recent-crash-count=0 --start-stack-profiler --user-data-di;73348 <profile>/Applications/doop.app/Contents/Frameworks/doop-desktop Helper.app/Contents/MacOS/doop-desktop Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --servi;73354 <profile>/Applications/doop.app/Contents/Frameworks/doop-desktop Helper.app/Contents/MacOS/doop-desktop Helper --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --servi;73355 <profile>/Applications/doop.app/Contents/Frameworks/doop-desktop Helper (Alerts).app/Contents/MacOS/doop-desktop Helper (Alerts) --type=utility --utility-sub-type=mac_notifications.mojom.MacNoti;
+SYSTEM A11Y 0 AXWindow
+SYSTEM A11Y 1  AXImage | sicurezza
+SYSTEM A11Y 2  AXButton | Aiuto
+SYSTEM A11Y 3  AXButton | OK
+SYSTEM A11Y 4  AXStaticText | doop vuole utilizzare il portachiavi “login”.
+SYSTEM A11Y 5  AXStaticText | Inserisci la password del portachiavi.
+SYSTEM A11Y 6  AXStaticText | Password:
+SYSTEM A11Y 7  AXTextField
+SYSTEM A11Y 8  AXButton | Annulla
+FAIL system permission window from SecurityAgent: not answered, the app is closed
+PASS NO NEW NAME OUTSIDE THE PROFILE

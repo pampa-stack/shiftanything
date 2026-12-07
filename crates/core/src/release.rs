@@ -888,7 +888,9 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::DBEAVER_CE.repo {
+    if repo == crate::curated::DOOP.repo {
+        version::parse(tag.strip_prefix("desktop-v")?)
+    } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)
     } else if repo == crate::curated::KARING.repo {
         version::parse_karing(tag.strip_prefix("v")?)
@@ -1463,6 +1465,9 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::DOCKDOOR,
         crate::curated::MACVIM,
         crate::curated::ONLYOFFICE,
+        crate::curated::KOHARU,
+        crate::curated::DOOP,
+        crate::curated::SOLOMD,
     ];
     RECIPES
         .iter()
@@ -1498,6 +1503,8 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 kdenlive_mac_version(&release.tag).as_ref() == Some(version)
             } else if (app.id, app.repo) == (crate::curated::PRUSA_SLICER.id, crate::curated::PRUSA_SLICER.repo) {
                 release.tag == format!("version_{version}")
+            } else if (app.id, app.repo) == (crate::curated::DOOP.id, crate::curated::DOOP.repo) {
+                release.tag == format!("desktop-v{version}")
             } else if (app.id, app.repo) == (crate::curated::FREEPLANE.id, crate::curated::FREEPLANE.repo) {
                 release.tag == format!("release-{version}")
             } else if [crate::curated::MACVIM, crate::curated::MEETINGBAR].iter().any(|recipe| (app.id, app.repo) == (recipe.id, recipe.repo)) {
@@ -1508,6 +1515,7 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
             } else if [
                 crate::curated::PIKA_COLOR,
+                crate::curated::KOHARU,
                 crate::curated::GEANY,
                 crate::curated::LOGSEQ_DB,
                 crate::curated::PLAYCOVER,
@@ -2550,6 +2558,24 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("koharu-rs/koharu", "0.116.3") => {
+            &[("Koharu_0.116.3_aarch64.dmg", 208_934_305, "d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff")]
+        }
+        ("koharu-rs/koharu", "0.117.0") => {
+            &[("Koharu_0.117.0_aarch64.dmg", 208_938_776, "edcf3c8b98431a6db03835ec9ee9455a5e9cb328e9f86fd5c9a3c5a5683370c1")]
+        }
+        ("doop-design/doop", "desktop-v0.15.1") => {
+            &[("doop_0.15.1_universal.dmg", 272_215_933, "b4d0402f95b7c15dd6d133b501b487ff3697759c7872c81210f08f6967c8db80")]
+        }
+        ("doop-design/doop", "desktop-v0.15.2") => {
+            &[("doop_0.15.2_universal.dmg", 272_268_008, "1c27bb4c85392880c73b392a682b9cc7512ddfa0c25f32b64f3dd15bfe2b122e")]
+        }
+        ("zhitongblog/solomd", "v5.5.1") => {
+            &[("SoloMD_5.5.1_universal.dmg", 32_759_373, "53c5ca39d0a2f825ad96bf38516d9fed63434e56abcde6d64149e30115607560")]
+        }
+        ("zhitongblog/solomd", "v5.5.2") => {
+            &[("SoloMD_5.5.2_universal.dmg", 33_247_652, "dd4d09921e7ed122dccd54dd02278efb00b07d32cecd283ceb3f1cea0b2eba21")]
+        }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
         ("enzo1982/freac", "v1.1.6") => {
@@ -3585,6 +3611,14 @@ mod tests {
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
     }
 
+    #[test]
+    fn doop_cli_tags_cannot_replace_the_desktop_release() {
+        let repo = crate::curated::DOOP.repo;
+        assert_eq!(release_tag_version(repo, "desktop-v0.15.2"), Some(Version::new(0, 15, 2)));
+        assert_eq!(release_tag_version(repo, "v0.17.0"), None);
+        assert_eq!(release_tag_version("other/doop", "desktop-v0.15.2"), None);
+    }
+
     /// #105: the stand-in for a release without a package here is the newest older stable release
     /// that has one, never a newer one or a beta, and it names the release it stands in for.
     #[test]
@@ -3605,6 +3639,9 @@ mod tests {
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags, next) in [
+            (curated::KOHARU, ["0.116.3", "0.117.0"], "0.118.0"),
+            (curated::DOOP, ["desktop-v0.15.1", "desktop-v0.15.2"], "desktop-v0.15.3"),
+            (curated::SOLOMD, ["v5.5.1", "v5.5.2"], "v5.5.3"),
             (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
             (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
             (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),

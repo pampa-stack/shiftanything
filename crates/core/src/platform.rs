@@ -539,6 +539,23 @@ fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds
         .map(|asset| (asset, PackageKind::PortableZip))
 }
 
+fn kando_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) || release.prerelease {
+        return None;
+    }
+    let version = release.version.as_ref().filter(|v| v.pre.is_empty() && v.build.is_empty())?;
+    if release.tag != format!("v{version}") {
+        return None;
+    }
+    let name = format!("Kando-win32-x64-{version}.zip");
+    let url = format!("{}{}/{}", crate::release::download_prefix(crate::curated::KANDO.repo), release.tag, name);
+    release
+        .assets
+        .iter()
+        .find(|asset| asset.name == name && asset.url == url && asset.size > 0 && asset.sha256.as_deref().is_some_and(crate::release::is_hex64))
+        .map(|asset| (asset, PackageKind::PortableZip))
+}
+
 fn reviewed_windows_zip<'a>(
     release: &'a Release,
     stems: &[&str],
@@ -550,6 +567,9 @@ fn reviewed_windows_zip<'a>(
     }
     if stems.contains(&crate::curated::LOCALSEND.id) {
         return Some(localsend_windows_package(release, platform, kinds));
+    }
+    if stems.contains(&crate::curated::KANDO.id) {
+        return Some(kando_windows_package(release, platform, kinds));
     }
     if stems.contains(&crate::curated::FREAC.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
@@ -1094,7 +1114,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if stems.contains(&crate::curated::CAESIUM.id) {
         return platform == Platform { os: Os::Windows, arch: Arch::X64 };
     }
-    if [crate::curated::FREAC.id, crate::curated::MOONLIGHT.id].iter().any(|id| stems.contains(id)) && platform.os == Os::Windows {
+    if [crate::curated::FREAC.id, crate::curated::MOONLIGHT.id, crate::curated::KANDO.id].iter().any(|id| stems.contains(id))
+        && platform.os == Os::Windows
+    {
         return platform.arch == Arch::X64;
     }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.

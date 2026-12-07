@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "2eb61588d5c460f0aaea164710d140377e67a8edcb3fbc7c8a316121228e6912",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Kando"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "acf2a2cce95ef0397d3b38dc5baf79e462ee5546ca89cc9bb97956a0fa239463",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Kando"
+    }
+  ]
+}

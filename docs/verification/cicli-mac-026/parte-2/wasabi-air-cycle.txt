@@ -1,0 +1,356 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL v2.8.4 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4-arm64.dmg 86220139 46f24ff28bb85eea0494d54894db9e77a2e6ab8c3d30ff936fbe737de1952fbe
+PASS OFFICIAL v2.8.5 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5-arm64.dmg 86198915 cae8d3022ada9fb0c28f91f55d82734d48ee3545c92b953564017dc63d1704de
+NATIVE ORIGIN wasabi-wallet GitHub
+PASS OFFICIAL v2.8.4 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4-arm64.dmg 86220139 46f24ff28bb85eea0494d54894db9e77a2e6ab8c3d30ff936fbe737de1952fbe
+BUNDLE <profile>/Applications/Wasabi Wallet.app
+PASS NATIVE wasabi-wallet install: Wasabi Wallet installed: 2.8.4; package_bytes=86220139; elapsed=126.757s
+APPLICATIONS Wasabi Wallet.app 
+ARCHS arm64
+Identifier=zksnacks.wasabiwallet
+TeamIdentifier=L233B2JQ68
+<profile>/Applications/Wasabi Wallet.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: zkSNACKs Ltd. (L233B2JQ68)
+BUNDLE VERSION 2.8
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN wasabi-wallet GitHub
+OFFERED v2.8.5 newer_without_package=None
+PASS OFFICIAL v2.8.5 Dmg https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5-arm64.dmg 86198915 cae8d3022ada9fb0c28f91f55d82734d48ee3545c92b953564017dc63d1704de
+BUNDLE <profile>/Applications/Wasabi Wallet.app
+PASS NATIVE wasabi-wallet update: Wasabi Wallet updated to 2.8.5; package_bytes=86198915; elapsed=80.200s
+APPLICATIONS Wasabi Wallet.app 
+ARCHS arm64
+Identifier=zksnacks.wasabiwallet
+TeamIdentifier=L233B2JQ68
+<profile>/Applications/Wasabi Wallet.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: zkSNACKs Ltd. (L233B2JQ68)
+BUNDLE VERSION 2.8
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE wasabi-wallet open: Launch request accepted; bundle=<profile>/Applications/Wasabi Wallet.app
+PROCESSES 33561 <profile>/Applications/Wasabi Wallet.app/Contents/MacOS/wassabee;33572 <profile>/Applications/Wasabi Wallet.app/Contents/MacOS/BundledApps/Binaries/osx64/Tor/tor --LogTimeGranularity 1 --TruncateLogFile 1 --UseBridges 0 --SOCKSPort 127.0.0.1:37150 ExtendedErrors Ke;
+A11Y 0 AXWindow | Wasabi Wallet
+A11Y 1  AXGroup
+A11Y 2   AXGroup
+A11Y 3   AXGroup
+A11Y 4   AXGroup
+A11Y 5   AXGroup
+A11Y 6    AXGroup
+A11Y 7    AXGroup
+A11Y 8     AXGroup
+A11Y 9      AXUnknown
+A11Y 10       AXGroup
+A11Y 11        AXGroup
+A11Y 12         AXUnknown
+A11Y 13          AXGroup
+A11Y 14           AXGroup
+A11Y 15            AXUnknown
+A11Y 16             AXGroup
+A11Y 17              AXGroup
+A11Y 18               AXGroup
+A11Y 19                AXGroup
+A11Y 20                 AXGroup
+A11Y 21                  AXGroup
+A11Y 22                   AXGroup
+A11Y 23                    AXGroup
+A11Y 24                     AXGroup
+A11Y 25                      AXImage
+A11Y 26                  AXGroup
+A11Y 27                   AXGroup
+A11Y 28                    AXUnknown
+A11Y 29                     AXGroup
+A11Y 30                      AXGroup
+A11Y 31                       AXTextField
+A11Y 32                        AXGroup
+A11Y 33                         AXGroup
+A11Y 34                          AXGroup
+A11Y 35                          AXGroup
+A11Y 36                           AXGroup
+A11Y 37                            AXGroup
+A11Y 38                             AXGroup
+A11Y 39                              AXGroup
+A11Y 40                               AXGroup
+A11Y 41                                AXGroup
+A11Y 42                                 AXGroup
+A11Y 43                            AXGroup
+A11Y 44                             AXGroup
+A11Y 45                              AXGroup
+A11Y 46                               AXGroup
+A11Y 47                                AXGroup
+A11Y 48                                 AXStaticText | Search settings / advanced features
+A11Y 49                                 AXGroup
+A11Y 50                               AXGroup
+A11Y 51                            AXGroup
+A11Y 52                             AXGroup
+A11Y 53                              AXGroup
+A11Y 54                               AXGroup
+A11Y 55                                AXGroup
+A11Y 56                                 AXGroup
+A11Y 57                                  AXGroup
+A11Y 58                       AXUnknown
+A11Y 59                  AXUnknown
+A11Y 60                   AXGroup
+A11Y 61            AXGroup
+A11Y 62             AXUnknown
+A11Y 63              AXGroup
+A11Y 64               AXGroup
+A11Y 65                AXList
+A11Y 66                 AXGroup
+A11Y 67                  AXGroup
+A11Y 68                   AXGroup
+A11Y 69                    AXGroup
+A11Y 70                     AXGroup
+A11Y 71                      AXGroup
+A11Y 72                       AXGroup
+A11Y 73                       AXGroup
+A11Y 74                        AXGroup
+A11Y 75                         AXGroup
+A11Y 76                          AXGroup
+A11Y 77                           AXGroup
+A11Y 78                         AXGroup
+A11Y 79                          AXGroup
+A11Y 80                           AXGroup
+A11Y 81                            AXStaticText | Discreet Mode
+A11Y 82                            AXStaticText | Discreet Mode
+A11Y 83                    AXGroup
+A11Y 84                     AXGroup
+A11Y 85                      AXGroup
+A11Y 86                       AXGroup
+A11Y 87                       AXGroup
+A11Y 88                        AXGroup
+A11Y 89                         AXGroup
+A11Y 90                          AXGroup
+A11Y 91                           AXGroup
+A11Y 92                         AXGroup
+A11Y 93                          AXGroup
+A11Y 94                           AXGroup
+A11Y 95                            AXStaticText | Add Wallet
+A11Y 96                            AXStaticText | Add Wallet
+A11Y 97                    AXGroup
+A11Y 98                     AXGroup
+A11Y 99                      AXGroup
+A11Y 100                       AXGroup
+A11Y 101                       AXGroup
+A11Y 102                        AXGroup
+A11Y 103                         AXGroup
+A11Y 104                          AXGroup
+A11Y 105                           AXGroup
+A11Y 106                         AXGroup
+A11Y 107                          AXGroup
+A11Y 108                           AXGroup
+A11Y 109                            AXStaticText | Settings
+A11Y 110                            AXStaticText | Settings
+A11Y 111                AXGroup
+A11Y 112                 AXGroup
+A11Y 113                AXGroup
+A11Y 114                 AXList
+A11Y 115                  AXGroup
+A11Y 116                   AXGroup
+A11Y 117                    AXGroup
+A11Y 118                     AXGroup
+A11Y 119                      AXGroup
+A11Y 120                       AXGroup
+A11Y 121                     AXGroup
+A11Y 122             AXGroup
+A11Y 123              AXGroup
+A11Y 124               AXGroup
+A11Y 125                AXGroup
+A11Y 126               AXGroup
+A11Y 127                AXUnknown
+A11Y 128                 AXGroup
+A11Y 129                  AXGroup
+A11Y 130                   AXGroup
+A11Y 131                    AXGroup
+A11Y 132                     AXGroup
+A11Y 133                     AXGroup
+A11Y 134                      AXImage
+A11Y 135                      AXGroup
+A11Y 136                       AXGroup
+A11Y 137                        AXGroup
+A11Y 138                         AXGroup
+A11Y 139                          AXGroup
+A11Y 140                           AXGroup
+A11Y 141                         AXProgressIndicator | 0
+A11Y 142                          AXGroup
+A11Y 143                           AXGroup
+A11Y 144                            AXGroup
+A11Y 145                             AXGroup
+A11Y 146                            AXGroup
+A11Y 147                             AXGroup
+A11Y 148                             AXGroup
+A11Y 149                         AXGroup
+A11Y 150                          AXStaticText
+A11Y 151                          AXStaticText
+A11Y 152                        AXGroup
+A11Y 153                         AXGroup
+A11Y 154                        AXButton | Avalonia.Controls.PathIcon
+A11Y 155                         AXGroup
+A11Y 156                          AXGroup
+A11Y 157                           AXGroup
+A11Y 158                            AXGroup
+A11Y 159                             AXGroup
+A11Y 160                              AXGroup
+A11Y 161                        AXButton | Avalonia.Controls.PathIcon
+A11Y 162                         AXGroup
+A11Y 163                          AXGroup
+A11Y 164                           AXGroup
+A11Y 165                            AXGroup
+A11Y 166                             AXGroup
+A11Y 167                              AXGroup
+A11Y 168                        AXButton | Avalonia.Controls.PathIcon
+A11Y 169                         AXGroup
+A11Y 170                          AXGroup
+A11Y 171                           AXGroup
+A11Y 172                            AXGroup
+A11Y 173                             AXGroup
+A11Y 174                              AXGroup
+A11Y 175                        AXButton | Avalonia.Controls.PathIcon
+A11Y 176                         AXGroup
+A11Y 177                          AXGroup
+A11Y 178                           AXGroup
+A11Y 179                            AXGroup
+A11Y 180                             AXGroup
+A11Y 181                              AXGroup
+A11Y 182                       AXGroup
+A11Y 183                        AXButton | Avalonia.Controls.PathIcon
+A11Y 184                         AXGroup
+A11Y 185                          AXGroup
+A11Y 186                           AXGroup
+A11Y 187                            AXGroup
+A11Y 188                             AXGroup
+A11Y 189                              AXGroup
+A11Y 190                        AXGroup
+A11Y 191                         AXGroup
+A11Y 192                        AXGroup
+A11Y 193                         AXStaticText | Coordinator not configured
+A11Y 194                         AXStaticText | Coinjoin not available
+A11Y 195                AXGroup
+A11Y 196                 AXGroup
+A11Y 197               AXUnknown
+A11Y 198                AXGroup
+A11Y 199                 AXGroup
+A11Y 200                  AXGroup
+A11Y 201                   AXGroup
+A11Y 202                    AXGroup
+A11Y 203                     AXGroup
+A11Y 204                      AXGroup
+A11Y 205         AXUnknown
+A11Y 206          AXGroup
+A11Y 207           AXGroup
+A11Y 208            AXGroup
+A11Y 209             AXGroup
+A11Y 210              AXGroup
+A11Y 211               AXUnknown
+A11Y 212                AXGroup
+A11Y 213                 AXGroup
+A11Y 214                  AXGroup
+A11Y 215                   AXGroup
+A11Y 216                  AXGroup
+A11Y 217                   AXGroup
+A11Y 218                  AXGroup
+A11Y 219                   AXGroup
+A11Y 220                    AXGroup
+A11Y 221                     AXGroup
+A11Y 222                      AXGroup
+A11Y 223                       AXGroup
+A11Y 224                       AXGroup
+A11Y 225                  AXGroup
+A11Y 226                   AXGroup
+A11Y 227                    AXGroup
+A11Y 228                     AXGroup
+A11Y 229                      AXGroup
+A11Y 230                       AXGroup
+A11Y 231                       AXGroup
+A11Y 232                       AXGroup
+A11Y 233                  AXGroup
+A11Y 234                   AXGroup
+A11Y 235                    AXGroup
+A11Y 236                     AXGroup
+A11Y 237                      AXGroup
+A11Y 238                       AXGroup
+A11Y 239                       AXGroup
+A11Y 240                       AXGroup
+A11Y 241                  AXGroup
+A11Y 242                   AXGroup
+A11Y 243                    AXGroup
+A11Y 244                     AXGroup
+A11Y 245                      AXGroup
+A11Y 246                       AXGroup
+A11Y 247                       AXGroup
+A11Y 248                       AXGroup
+A11Y 249                  AXGroup
+A11Y 250                   AXGroup
+A11Y 251                    AXGroup
+A11Y 252                     AXGroup
+A11Y 253                      AXGroup
+A11Y 254                       AXGroup
+A11Y 255                       AXGroup
+A11Y 256                       AXGroup
+A11Y 257            AXGroup
+A11Y 258             AXGroup
+A11Y 259              AXGroup
+A11Y 260              AXGroup
+A11Y 261               AXGroup
+A11Y 262                AXGroup
+A11Y 263                 AXGroup
+A11Y 264                  AXGroup
+A11Y 265                   AXGroup
+A11Y 266                    AXUnknown
+A11Y 267                     AXGroup
+A11Y 268                      AXGroup
+A11Y 269                       AXGroup
+A11Y 270                        AXGroup
+A11Y 271                        AXGroup
+A11Y 272                         AXGroup
+A11Y 273                          AXGroup
+A11Y 274                           AXButton | Get Started
+A11Y 275                            AXGroup
+A11Y 276                             AXGroup
+A11Y 277                          AXGroup
+A11Y 278                         AXGroup
+A11Y 279                          AXGroup
+A11Y 280                          AXGroup
+A11Y 281                           AXGroup
+A11Y 282                            AXGroup
+A11Y 283                             AXGroup
+A11Y 284                             AXGroup
+A11Y 285                           AXGroup
+A11Y 286                         AXGroup
+A11Y 287                          AXGroup
+A11Y 288                           AXGroup
+A11Y 289                            AXGroup
+A11Y 290                             AXGroup
+A11Y 291                              AXList
+A11Y 292                               AXGroup
+A11Y 293                                AXGroup
+A11Y 294                                 AXGroup
+A11Y 295                                  AXGroup
+A11Y 296                                   AXGroup
+A11Y 297                                    AXGroup
+A11Y 298                                 AXGroup
+A11Y 299                           AXGroup
+A11Y 300    AXGroup
+A11Y 301     AXGroup
+A11Y 302      AXGroup
+A11Y 303  AXToolbar
+A11Y 304  AXButton
+A11Y 305  AXButton
+A11Y 306   AXGroup
+A11Y 307  AXButton
+TCC requests=['Accessibility:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 2.8
+PASS APP PROCESSES ABSENT BEFORE REMOVE
+PASS NATIVE wasabi-wallet remove: Wasabi Wallet was removed; package_bytes=0; elapsed=0.121s
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS PROFILE REMOVED
+PASS NATIVE CYCLE wasabi-wallet, private Trash and synthetic data preserved

@@ -89,6 +89,62 @@ class Explain(unittest.TestCase):
         for marcatore in ("data-explain-grid", "data-explain-pending", "data-explain-level", "data-explain-search"):
             self.assertIn(marcatore, script)
 
+    def test_colori_da_token_senza_esadecimali_nel_blocco_explain(self):
+        proof_css = (FRONT / "proof.css").read_text(encoding="utf-8")
+        inizio = proof_css.index("/* Explain section (#213, #271")
+        fine = proof_css.index("/* Creator (#212", inizio)
+        blocco = re.sub(r"/\*.*?\*/", "", proof_css[inizio:fine], flags=re.S)
+        self.assertNotRegex(blocco, r"#[0-9a-fA-F]{3,6}\b")
+        self.assertIn("var(--color-brand-star)", blocco)
+        self.assertIn("var(--color-control-line)", blocco)
+        design_css = (FRONT / "design.css").read_text(encoding="utf-8")
+        for token in (
+            "--color-chrome",
+            "--color-icon-bg",
+            "--color-control-line",
+            "--color-on-light",
+            "--color-acc-soft",
+            "--color-acc-line",
+            "--color-acc-tint",
+            "--color-link",
+            "--color-star",
+            "--color-brand-star",
+            "--font-display",
+            "--text-micro",
+            "--text-xs",
+            "--text-sm",
+            "--text-md",
+            "--text-lg",
+            "--text-xl",
+            "--radius-sm",
+            "--radius-md",
+            "--radius-lg",
+            "--spacing-cell",
+        ):
+            self.assertIn(f"{token}:", design_css)
+
+    def test_struttura_design_system_loghi_locali_e_nessun_id_duplicato(self):
+        for lingua in ("it", "en"):
+            pagina, dati = payload(lingua)
+            pannello = re.search(r'<section class="explain-panel".*?</section>', pagina, re.S)[0]
+            self.assertIn('class="explain-bar"', pannello, lingua)
+            self.assertIn('class="explain-tabs" role="group"', pannello, lingua)
+            self.assertIn('data-explain-tab="explain" aria-pressed="true"', pannello, lingua)
+            self.assertIn('class="explain-body"', pannello, lingua)
+            self.assertIn('<nav class="rail"', pannello, lingua)
+            self.assertIn('class="explain-filters"', pannello, lingua)
+            self.assertIn('class="grid explain-grid"', pannello, lingua)
+            self.assertIn('data-explain-go-prompticraft', pannello, lingua)
+            markup = re.sub(r'<script[^>]*>.*?</script>', '', pannello, flags=re.S)
+            self.assertNotIn('role="tablist"', markup, lingua)
+            self.assertNotIn('role="tab"', markup, lingua)
+            self.assertNotRegex(markup, r'<button\b[^>]*\sdisabled\b', f"{lingua}: i tasti spenti usano aria-disabled, non disabled")
+            ids = re.findall(r'\bid="([^"]+)"', markup)
+            self.assertEqual(len(ids), len(set(ids)), f"{lingua}: id duplicati nel pannello: {ids}")
+            for voce in dati["explained"]:
+                if voce["logo"] is not None:
+                    self.assertTrue(voce["logo"].startswith("media/"), f"{voce['id']}: logo non locale: {voce['logo']}")
+
     def test_pagine_aggiornate(self):
         self.assertEqual(sezioni_tauri.main(["--check"]), 0)
 

@@ -1,0 +1,8 @@
+2026-12-07T23:23:36+01:00
+ARTIFACT eaac2b5776ad229a0f4496c407d4cf648dcc36626f2574486f0528916aa7a61c 6834772 https://github.com/bgrabitmap/lazpaint/releases/download/v7.3/lazpaint7.3_macos64.dmg
+BUNDLE LazPaint.app
+CFBundleIdentifier=com.company.lazpaint
+CFBundleShortVersionString=7.3
+CFBundleVersion=7.3
+CFBundleExecutable=lazpaint
+x86_64

@@ -1,0 +1,11 @@
+0 AXWindow | Sh*ftAnything · Tauri proof
+1  AXGroup
+2   AXGroup
+3    AXScrollArea
+4     AXWebArea
+5  AXButton
+6  AXButton
+7   AXGroup
+8    AXGroup
+9  AXButton
+10  AXStaticText | Sh*ftAnything · Tauri proof

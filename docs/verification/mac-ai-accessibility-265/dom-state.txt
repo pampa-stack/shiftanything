@@ -1,0 +1,10 @@
+Diagnostica temporanea via record_visual_metrics, solo campo navigation.
+Le coordinate fittizie di quel canale NON sono misure visive e non vengono conservate.
+pc-info:open=false:modal=false
+native-confirmation:open=false:modal=false
+ai-install-dialog:open=true:modal=true
+shifter-dialog:open=false:modal=false
+launcher-settings:open=false:modal=false
+launcher-settings:open=false:modal=false
+focus=INPUT;inert=false;display=block
+body=null;dhidden=false;label=ai-install-title

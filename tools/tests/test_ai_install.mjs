@@ -129,9 +129,10 @@ async function openPage(language, width = 1440) {
     if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
     return result.result?.result?.value;
   };
+  // Allow the full catalog to load while Cargo competes for resources.
   await waitFor(async () => {
     assert.equal(await run("document.readyState === 'complete' && !!document.querySelector('.ai-install-dialog') && !!document.querySelector('[data-catalog-info]') && !!document.querySelector('[data-section-tab=ai]') && !!document.querySelector('.cell[data-section=ai] [data-ai-install]')"), true);
-  });
+  }, {timeout: 180000});
   await run(`document.querySelector('[data-section-tab="ai"]').click()`);
   await waitFor(async () => {
     assert.equal(await run("document.querySelector('.app').dataset.section"), 'ai');

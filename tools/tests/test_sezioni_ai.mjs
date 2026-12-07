@@ -82,10 +82,11 @@ async function openPage(language, width = 1440, aiActive = false) {
     if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
     return result.result?.result?.value;
   };
+  // Allow the full catalog to load while Cargo competes for resources.
   await waitFor(async () => {
     assert.equal(await run("document.readyState === 'complete' && !!document.querySelector('[data-catalog-info]') && document.querySelector('.app')?.dataset.section === 'app'"), true);
     assert.deepEqual(await run(visible), apps.map(app => app.id));
-  });
+  }, {timeout: 180000});
   return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
 }
 

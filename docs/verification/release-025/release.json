@@ -1,0 +1,10 @@
+{
+  "latest_verified": true,
+  "tag_commit": "deb9691aa0243792918417de5bed2242f24c8f59",
+  "isDraft": false,
+  "isPrerelease": false,
+  "publishedAt": "2026-12-07T21:13:23Z",
+  "targetCommitish": "deb9691aa0243792918417de5bed2242f24c8f59",
+  "url": "https://github.com/pampa-stack/shiftanything/releases/tag/v0.25.0",
+  "tag": "v0.25.0"
+}

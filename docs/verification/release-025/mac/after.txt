@@ -1,0 +1,21 @@
+# Personal signing-certificate name omitted; checks preserved.
+RUNNING_PID=53877
+shiftanything 0.25.0
+0.25.0
+prova-updater/app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+{
+  "at": "2026-12-07T21:17:02.623741+00:00",
+  "snapshot_updated_at": 1796678221,
+  "launcher_update": {
+    "current": "0.25.0",
+    "status": "idle",
+    "last_check": {
+      "outcome": "up_to_date",
+      "at": 1796678209
+    }
+  }
+}
+UserNotificationCenter no windows
+universalAccessAuthWarn no windows
+Mon Dec  7 21:17:02 UTC 2026

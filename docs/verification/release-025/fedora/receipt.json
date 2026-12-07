@@ -1,0 +1,17 @@
+{
+  "os": "Fedora Linux 43 (container)",
+  "image": "registry.fedoraproject.org/fedora:43",
+  "image_digest": "sha256:540a478fc25d266a6c63f13050b6dfd6232e9937c8af9025e7eb3c4e6e7d8a51",
+  "packages": [
+    "webkit2gtk4.1-2.54.2-1.fc43.x86_64",
+    "gtk3-3.24.52-1.fc43.x86_64",
+    "xorg-x11-server-Xvfb-21.1.26-1.fc43.x86_64"
+  ],
+  "application_user": "non-root uid1000",
+  "version": "0.25.0",
+  "archive_sha256": "55a3028ebf784353fe5efa17e696eef6be9640eb8345db92c0a3ce5e462a1d53",
+  "capture": "ImageMagick import -window of the real application window, resized to1190x740",
+  "captured_at": "2026-12-07T21:25:26Z",
+  "png_read": true,
+  "container_removed": true
+}

@@ -1,0 +1,12 @@
+{
+  "updated_at": 1796678764,
+  "launcher_update": {
+    "current": "0.24.0",
+    "status": "available",
+    "available_version": "0.25.0",
+    "last_check": {
+      "outcome": "available",
+      "at": 1796678737
+    }
+  }
+}

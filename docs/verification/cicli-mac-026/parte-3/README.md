@@ -121,3 +121,19 @@ PR306 e320 unite dal MAIN. Restano aperti #323 (isolamento preferenze) e #312
 (test preesistente che tenta SSH). #265/#266 restano al referto della parte1,
 senza correzioni UI dichiarate. La chiusura del lotto è motivata dai filtri e
 dal difetto di isolamento riscontrato, senza abbassare i controlli.
+
+Main `aeebf6ca` unito nel ramo parte3 (`713b9d7c`), catalogo rigenerato edizione20
+invariata. [Verifiche](verifiche.txt): fmt, clippy tutti i target core/native,
+core421/native680 più integrazione18/esempio3, Python48 e helper11, Node11 verdi.
+Dopo l'unione: Rust identico, fmt e Python56/helper11/Node11 ripetuti verdi;
+due prove visive Explain del nuovo main non eseguite perché manca Chromium.
+Nessun test modificato per saltarle e nessuna prova visiva dichiarata.
+
+**Candidate rimaste con PASS statico documentato e senza le esclusioni del
+profilo:0.** Il confronto riguarda le riserve e le prove citate nelle tre parti,
+al netto delle app già qualificate. Frescobaldi e Wireshark falliscono il
+controllo del dominio delle preferenze; Yubico ha App Sandbox; gmpublisher non
+supera la firma. OpenRefine3.10.1 della riserva precedente è solo x86_64.
+Non è un censimento negativo di ogni distribuzione esterna del catalogo:
+FileZilla, KiCad e altri editori non sottoposti a questo preflight non ricevono
+un PASS né vengono dichiarati impossibili.

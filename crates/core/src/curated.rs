@@ -1874,6 +1874,27 @@ pub const PDF4QT: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const GANTTPROJECT: crate::CraftApp = crate::CraftApp {
+    id: "ganttproject",
+    name: "GanttProject",
+    tagline: "Plan projects with Gantt charts",
+    repo: "bardsoftware/ganttproject",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 100, 160],
+    ink_light: [20, 70, 120],
+    ink_dark: [160, 205, 245],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "BarD Software and contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.ganttproject.biz/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const SONIC_VISUALISER: crate::CraftApp = crate::CraftApp {
     id: "sonic-visualiser",
     name: "Sonic Visualiser",
@@ -4831,6 +4852,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     FRESCOBALDI,
     PDF4QT,
     SONIC_VISUALISER,
+    GANTTPROJECT,
     MUMBLE,
     LOGSEQ,
     MATTERMOST,

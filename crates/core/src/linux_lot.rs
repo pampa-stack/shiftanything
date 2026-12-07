@@ -74,6 +74,7 @@ pub const RECIPES: &[LotRecipe] = &[
         package: "sonic-visualiser",
         executable: "sonic-visualiser",
     },
+    LotRecipe { id: "ganttproject", repo: "bardsoftware/ganttproject", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -136,6 +137,20 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
         "sonic-visualiser_5.2.1_amd64.deb",
         4_975_082,
         "32d08e89a5fdb869a602bb942abfbbf8eaacc5bc7060f86dc08bb0dfcb395bdf",
+    ),
+    (
+        "ganttproject",
+        "ganttproject-3.3.3330",
+        "ganttproject-3.3.3330.AppImage",
+        184_543_736,
+        "313050ed8224c9b9d04433d35872cb2ebf867de16d0e732ba863578a642f8872",
+    ),
+    (
+        "ganttproject",
+        "ganttproject-3.4.3400",
+        "ganttproject-3.4.3400.AppImage",
+        170_699_256,
+        "2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd",
     ),
     // LOT-RECEIPTS-END
 ];

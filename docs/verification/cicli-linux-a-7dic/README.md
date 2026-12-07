@@ -1,3 +1,7 @@
 # Cicli Linux A — 7 dicembre 2026
 
-Lavoro in corso: solo gli ID del mandato A, in guest Ubuntu x64 senza privilegi. Nessun nuovo ciclo è ancora accreditato. Un'app entra nell'elenco soltanto dopo installazione, apertura, aggiornamento, riapertura e rimozione verificati; i limiti osservati sono registrati qui.
+Solo gli ID del mandato A, in guest Ubuntu x64 senza privilegi. Un'app entra nell'elenco soltanto dopo installazione, apertura, aggiornamento, riapertura e rimozione verificati; i limiti osservati sono registrati nel referto individuale.
+
+| App | Formato | Ciclo | Prova |
+|---|---|---|---|
+| GanttProject | AppImage | 3.3.3330 → 3.4.3400 | [referto](ganttproject/README.md) |

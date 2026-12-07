@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "024b6f398c67bec4968a29a2c5744e49e2bab9b8",
-  "content_sha256": "3c4e9cb0779657daa14af8309475bcfdea14503936eb020a433fbde9634a0feb"
+  "content_sha256": "8724c6cb3f42b7037f42020045ddd89b42f4a349c032e50c50e388887149161b"
  },
  "commit": "024b6f398c67bec4968a29a2c5744e49e2bab9b8",
  "faq": [
@@ -24,7 +24,7 @@
   },
   {
    "answer": {
-    "en": "Intermediate results are cached; processing can also be sent to a render farm. The optional geolocation plugin downloads external maps, elevation data and geographic models.",
+    "en": "Partial results remain in a cache; processing can also be sent to a render farm. The optional geolocation plugin downloads external maps, elevation data and geographic models.",
     "it": "I risultati intermedi sono conservati in cache; il lavoro può anche essere inviato a una farm. Il plugin geografico opzionale scarica mappe, rilievi e modelli geografici esterni."
    },
    "cites": [

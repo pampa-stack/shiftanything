@@ -178,3 +178,5 @@ The catalog includes the official MarkEdit, Capso and Vorssaint Tools icons and 
 The GanttProject Linux screenshots in `docs/verification/cicli-linux-a-7dic/ganttproject/` were captured from the named application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. GanttProject's interface and marks belong to its authors; see the linked verification report for provenance.
 
 Linux verification screenshots in `docs/verification/controllo-totale-025/linux/` were captured on 2026-12-07 from individual Sh*ftAnything windows in an isolated Ubuntu 24.04 x64 guest using Xvfb and `xwd -id`. They show the launcher and its existing catalog content; no personal profiles or documents are used.
+
+The eSearch screenshots in `docs/verification/cicli-linux-a-7dic/esearch/` were captured from application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. The interface and marks belong to their authors; see the linked verification report for provenance.

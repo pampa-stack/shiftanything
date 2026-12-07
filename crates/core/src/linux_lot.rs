@@ -75,6 +75,7 @@ pub const RECIPES: &[LotRecipe] = &[
         executable: "sonic-visualiser",
     },
     LotRecipe { id: "ganttproject", repo: "bardsoftware/ganttproject", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "esearch", repo: "xushengfeng/eSearch", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -152,6 +153,8 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
         170_699_256,
         "2f63b46ef6bf76772fed19b3e05cff4ef695b2abcbe4dfd6124ec4d084a496fd",
     ),
+    ("esearch", "15.7.1", "eSearch-15.7.1-linux-x64.AppImage", 380_012_185, "553e5ddb746bdf57a199e7fdee79acb4bdda1d6c832eb3be87538e678c7e59fb"),
+    ("esearch", "15.8.0", "eSearch-15.8.0-linux-x64.AppImage", 381_275_079, "6309f5e927aa27e4e45b17f30cb6b5541f4512f4d98eaf24b78a7313fd45855f"),
     // LOT-RECEIPTS-END
 ];
 

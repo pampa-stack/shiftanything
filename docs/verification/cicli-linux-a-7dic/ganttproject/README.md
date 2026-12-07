@@ -19,3 +19,5 @@ Le dimensioni e i digest delle pagine pubbliche GitHub coincidono con `sha256sum
 | Dati | Un documento sintetico in `Documents` mantiene SHA-256 `5b067d7ca45e12585a2e9c0cd4b0ae789aa78fd83e420d052837fc6dceadedd9` in un secondo ciclo installa → aggiorna → rimuovi. Non è una prova di ogni impostazione dell'app. |
 
 La issue [#286](https://github.com/pampa-stack/shiftanything/issues/286) registra il rifiuto dei tag con prefisso; il riconoscimento è limitato al repository ufficiale e coperto dal test del feed. La prova usa il backend del launcher, non la GUI Tauri né la consultazione live del feed.
+
+Il [log del ciclo ripetuto](ciclo.txt) documenta installazione, aggiornamento, rimozione e hash del documento; le aperture sono documentate dalle catture.

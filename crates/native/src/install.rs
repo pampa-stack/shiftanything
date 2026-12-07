@@ -684,7 +684,8 @@ fn install_at_with_profile(
         #[cfg(windows)]
         PackageKind::PortableZip => {
             let mut accept = |record: &Record| {
-                if release.version.is_some() && crate::detect::windows::executable_version(&record.path).as_ref() != release.version.as_ref() {
+                let executable_version = crate::detect::windows::executable_version(&record.path);
+                if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) {
                     return Err("The portable executable does not match the selected version. The installation was rolled back.".into());
                 }
                 if let Some(profile) = profile {
@@ -786,6 +787,22 @@ fn install_at_with_profile(
     }
     // The system's own prompt was dismissed: the download itself wasn't cancelled.
     result.map_err(|e| if e == CANCELLED { INSTALL_CANCELLED.to_string() } else { e })
+}
+
+#[cfg(any(windows, test))]
+fn portable_version_matches(
+    app: &str,
+    mut found: Option<artcraft_launcher_core::version::Version>,
+    expected: Option<&artcraft_launcher_core::version::Version>,
+) -> bool {
+    if app == "localsend"
+        && let Some(version) = found.as_mut()
+        && !version.build.is_empty()
+        && version.build.as_str().bytes().all(|byte| byte.is_ascii_digit())
+    {
+        version.build = Default::default();
+    }
+    found.as_ref() == expected
 }
 
 /// Rejects an artifact whose own identity disagrees with the release that authorized it.
@@ -4255,6 +4272,16 @@ fn complete_nightly_install(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn localsend_numeric_build_metadata_matches_only_its_release_version() {
+        use artcraft_launcher_core::version::parse;
+        let expected = parse("1.18.2");
+        assert!(portable_version_matches("localsend", parse("1.18.2+64"), expected.as_ref()));
+        assert!(!portable_version_matches("localsend", parse("1.18.3+64"), expected.as_ref()));
+        assert!(!portable_version_matches("localsend", parse("1.18.2+unexpected"), expected.as_ref()));
+        assert!(!portable_version_matches("other", parse("1.18.2+64"), expected.as_ref()));
+    }
 
     #[cfg(target_os = "linux")]
     #[test]

@@ -380,7 +380,10 @@ fn install_with_authentication(
 /// Whether a ZIP-relative path sits at the archive root and is one of the app's executables.
 fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
     relative.parent().is_some_and(|parent| parent.as_os_str().is_empty())
-        && relative.file_name().and_then(OsStr::to_str).is_some_and(|name| app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe"))))
+        && relative.file_name().and_then(OsStr::to_str).is_some_and(|name| {
+            app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe")))
+                || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
+        })
 }
 
 /// Flattens a portable ZIP whose files all sit in one top-level folder (the official Windows
@@ -566,6 +569,15 @@ fn single_top_folder(files: &[PathBuf]) -> Option<PathBuf> {
 pub(crate) mod tests {
     use super::*;
     use std::io::Write;
+
+    #[test]
+    fn localsend_zip_executable_is_accepted_only_at_the_root_for_localsend() {
+        let localsend = CraftApp::by_id("localsend").unwrap();
+        let other = CraftApp::by_id("photocraft").unwrap();
+        assert!(is_root_executable(Path::new("localsend_app.exe"), localsend));
+        assert!(!is_root_executable(Path::new("nested/localsend_app.exe"), localsend));
+        assert!(!is_root_executable(Path::new("localsend_app.exe"), other));
+    }
 
     /// A folder on a network share is the same folder after `canonicalize`.
     #[cfg(windows)]

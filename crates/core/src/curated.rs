@@ -5857,12 +5857,34 @@ mod recipe_tests {
                 let host = Platform { os, arch };
                 assert_eq!(
                     platform::recipe_platform_verified(&[app.id], host),
-                    host == linux_x64 || host == (Platform { os: Os::MacOs, arch: Arch::Arm64 }),
+                    host == linux_x64
+                        || host == (Platform { os: Os::MacOs, arch: Arch::Arm64 })
+                        || host == (Platform { os: Os::Windows, arch: Arch::X64 }),
                 );
             }
         }
         let other = release::parse_github_release(&json, "untrusted/localsend").expect("valid response with rejected assets");
         assert!(other.assets.is_empty());
+    }
+
+    #[test]
+    fn localsend_windows_zip_requires_the_official_x64_release_and_digest() {
+        use crate::{Arch, CraftApp, Os, PackageKind, Platform, platform, release};
+        let app = CraftApp::by_id("localsend").expect("LocalSend recipe");
+        let name = "LocalSend-1.19.0-windows-x86-64.zip";
+        let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
+            "size": 26092132, "digest": format!("sha256:{}", "a".repeat(64))
+        }]})
+        .to_string();
+        let mut release = release::parse_github_release(&body, app.repo).expect("release");
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        assert_eq!(
+            platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
+            Some(PackageKind::PortableZip)
+        );
+        release.assets[0].sha256 = None;
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
     }
 
     #[test]

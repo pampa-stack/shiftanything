@@ -518,6 +518,23 @@ fn pick_asset_inner<'a>(
     select_asset(release, stems, platform, kinds).filter(|(asset, kind)| crate::auto_check::passed(auto, stems, platform, release, asset, *kind))
 }
 
+fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) || release.prerelease {
+        return None;
+    }
+    let version = release.version.as_ref().filter(|v| v.pre.is_empty() && v.build.is_empty())?;
+    if release.tag != format!("v{version}") {
+        return None;
+    }
+    let name = format!("LocalSend-{version}-windows-x86-64.zip");
+    let url = format!("{}{}/{}", crate::release::download_prefix(crate::curated::LOCALSEND.repo), release.tag, name);
+    release
+        .assets
+        .iter()
+        .find(|asset| asset.name == name && asset.url == url && asset.size > 0 && asset.sha256.as_deref().is_some_and(crate::release::is_hex64))
+        .map(|asset| (asset, PackageKind::PortableZip))
+}
+
 /// The package the launcher would take for `app` on `platform`, by its recipes alone, without
 /// asking whether the app was proven there. What the automatic check runs (#208): a candidate is
 /// not an installable release until `pick_asset` admits it.
@@ -528,6 +545,10 @@ pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform
     };
 
     use crate::curated::NEXTCLOUD_DESKTOP;
+
+    if stems.contains(&LOCALSEND.id) && platform.os == Os::Windows {
+        return localsend_windows_package(release, platform, kinds);
+    }
 
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
         return picked;
@@ -1207,7 +1228,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if [PENCIL2D, OPENSHOT, MUSESCORE, ORCA_SLICER].iter().any(|app| stems.contains(&app.id)) {
         return platform == linux_x64;
     }
-    if [LOCALSEND.id, HANDY.id, crate::curated::NAPS2.id].iter().any(|id| stems.contains(id)) {
+    if stems.contains(&LOCALSEND.id) {
+        return platform == mac_arm64 || platform == linux_x64 || platform == Platform { os: Os::Windows, arch: Arch::X64 };
+    }
+    if [HANDY.id, crate::curated::NAPS2.id].iter().any(|id| stems.contains(id)) {
         return platform == mac_arm64 || platform == linux_x64;
     }
     true

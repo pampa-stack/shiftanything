@@ -1465,6 +1465,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
         crate::curated::DOCKDOOR,
         crate::curated::MACVIM,
         crate::curated::ONLYOFFICE,
+        crate::curated::SOLOMD,
     ];
     RECIPES
         .iter()
@@ -2552,6 +2553,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
         ],
         ("superhighfives/pika", "2.0.2") => &[("Pika-2.0.2.dmg", 8_509_840, "03d1856ae0ce43659e23b60af74b1ce4c217ea03e24b2c3dbb0c569ed8ba9734")],
+        ("zhitongblog/solomd", "v5.5.1") => {
+            &[("SoloMD_5.5.1_universal.dmg", 32_759_373, "53c5ca39d0a2f825ad96bf38516d9fed63434e56abcde6d64149e30115607560")]
+        }
+        ("zhitongblog/solomd", "v5.5.2") => {
+            &[("SoloMD_5.5.2_universal.dmg", 33_247_652, "dd4d09921e7ed122dccd54dd02278efb00b07d32cecd283ceb3f1cea0b2eba21")]
+        }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
         ("enzo1982/freac", "v1.1.6") => {
@@ -3607,6 +3614,7 @@ mod tests {
 
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags, next) in [
+            (curated::SOLOMD, ["v5.5.1", "v5.5.2"], "v5.5.3"),
             (curated::GEANY, ["2.0.0", "2.1.0"], "2.2.0"),
             (curated::FREAC, ["v1.1.6", "v1.1.7"], "v1.1.8"),
             (curated::JITSI_MEET, ["v2026.8.0", "v2026.10.0"], "v2026.11.0"),

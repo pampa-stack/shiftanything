@@ -176,3 +176,5 @@ The NetNewsWire 7 Mac preview and icon are from Brent Simmons and the NetNewsWir
 The catalog includes the official MarkEdit, Capso and Vorssaint Tools icons and one preview for each app, plus an official Mist preview. Source URLs, hashes and preview resizing are recorded in `apps/shiftanything-tauri-proof/media-provenance.json`. The catalogs link to the remaining previews from the same upstream releases.
 
 The GanttProject Linux screenshots in `docs/verification/cicli-linux-a-7dic/ganttproject/` were captured from the named application windows in an Ubuntu guest on 2026-12-07 and read before commit; they document the package cycle. GanttProject's interface and marks belong to its authors; see the linked verification report for provenance.
+
+Linux verification screenshots in `docs/verification/controllo-totale-025/linux/` were captured on 2026-12-07 from individual Sh*ftAnything windows in an isolated Ubuntu 24.04 x64 guest using Xvfb and `xwd -id`. They show the launcher and its existing catalog content; no personal profiles or documents are used.

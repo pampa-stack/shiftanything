@@ -17,6 +17,9 @@ const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
 const read = path => JSON.parse(readFileSync(join(root, path), 'utf8'));
 const apps = read('crates/core/curated.json');
 const ai = read('crates/core/ai.json');
+// Own test fixture: one entry changes level, without editing the shipped catalog.
+const aiWithIntermediate = structuredClone(ai);
+aiWithIntermediate.entries[0].level = 'intermedio';
 const programs = read('crates/core/ai-programmi.json').programs;
 const categories = read('crates/core/ai-categorie.json').categories;
 const installable = new Set(read('crates/core/ai-install.json').entries.map(entry => entry.id));
@@ -30,9 +33,10 @@ let aiError = null;  // when set, the AI snapshot fails like a broken ai.json wo
 const snapshot = () => ({lifecycle_enabled: false, platform: {os: 'Linux'}, inventory: {apps: [], results: {}, updated_at: 0},
   release_assets: {}, pending: null, offer_open_after_install: false, progress: {}, favorites: [...favorites], verified_installs: [],
   install_checks_pending: [], open_for_update: false, quitting_for_update: false});
-function invoke(cmd, args) {
+function invoke(cmd, args, intermediateFixture = false) {
+  const catalog = intermediateFixture ? aiWithIntermediate : ai;
   if (cmd === 'catalog_snapshot') return apps;
-  if (cmd === 'ai_snapshot') return aiError ? {__error: aiError} : {checked_on: ai.checked_on, entries: ai.entries, programs, categories};
+  if (cmd === 'ai_snapshot') return aiError ? {__error: aiError} : {checked_on: catalog.checked_on, entries: catalog.entries, programs, categories};
   if (cmd === 'native_snapshot') return snapshot();
   if (cmd === 'set_favorite') { args.favorite ? favorites.add(args.appId) : favorites.delete(args.appId); return [...favorites]; }
   if (cmd === 'discovery_data') return {intents: [], work: {kits: [], rankings: [], confirmed: {checked_on: ai.checked_on, rows: []}}};
@@ -45,23 +49,23 @@ const server = createServer((request, response) => {
     let body = '';
     request.on('data', chunk => { body += chunk; });
     request.on('end', () => {
-      const {cmd, args} = JSON.parse(body);
+      const {cmd, args, intermediateFixture} = JSON.parse(body);
       response.setHeader('Content-Type', 'application/json');
-      const out = invoke(cmd, args || {});
+      const out = invoke(cmd, args || {}, intermediateFixture);
       response.end(JSON.stringify(out?.__error ? {error: out.__error} : {ok: out}));
     });
     return;
   }
   const path = request.url.split('?')[0].replace(/^\/+/, '') || 'index.html';
   try {
-    const data = readFileSync(fixture && (path === 'it-ai.html' || path === 'en-ai.html') ? join(fixture, path) : join(front, path));
+    const data = readFileSync(fixture && ['it-ai.html', 'en-ai.html', 'it-ai-intermedio.html', 'en-ai-intermedio.html'].includes(path) ? join(fixture, path) : join(front, path));
     response.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream');
     response.end(data);
   } catch { response.statusCode = 404; response.end(); }
 });
 
 let browser, profile, debugPort;
-async function openPage(language, width = 1440, aiActive = false) {
+async function openPage(language, width = 1440, aiActive = false, intermediateFixture = false) {
   const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(resolve => ws.addEventListener('open', resolve));
@@ -69,13 +73,13 @@ async function openPage(language, width = 1440, aiActive = false) {
   const waiting = new Map();
   ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
   const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
-  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
+  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{},intermediateFixture:" + JSON.stringify(intermediateFixture) + "})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setCacheDisabled', {cacheDisabled: true});
   await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
   await send('Emulation.setDeviceMetricsOverride', {width, height: 1000, deviceScaleFactor: 1, mobile: false});
-  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}${aiActive ? '-ai' : ''}.html`});
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}${aiActive ? (intermediateFixture ? '-ai-intermedio' : '-ai') : ''}.html`});
   const run = async expression => {
     const result = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
     if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
@@ -124,7 +128,7 @@ test.before(async () => {
   // the one line Pampa changes when he turns the section on. Nothing else is patched by hand.
   fixture = mkdtempSync(join(root, 'target', 'sezioni-ai-fixture-'));
   const generate = spawnSync('python3', ['-c', `
-import pathlib, sys
+import copy, pathlib, re, sys
 sys.path.insert(0, 'tools')
 import sezioni_tauri
 sezioni_tauri.SEZIONI = tuple((i, n, True) if i == 'ai' else (i, n, a) for i, n, a in sezioni_tauri.SEZIONI)
@@ -133,6 +137,16 @@ out = pathlib.Path(sys.argv[1])
 for lingua in ('it', 'en'):
     pagina = (sezioni_tauri.FRONTEND / f'{lingua}.html').read_text(encoding='utf-8')
     (out / f'{lingua}-ai.html').write_text(sezioni_tauri.apply(pagina, lingua, app, ai, programmi), encoding='utf-8')
+    # Fixture metadata only: the generated card/row and snapshot use the same changed entry.
+    positivo = copy.deepcopy(ai)
+    voce = positivo['entries'][0]
+    voce['level'] = 'intermedio'
+    identificativo = re.escape(voce['id'])
+    pagina, count = re.subn(r'(<div class="(?:cell|table-row catalog-row)" data-app="' + identificativo + r'"[^>]*data-level=")[^"]*', lambda m: m[1] + 'intermedio', pagina)
+    assert count == 2, 'card and table row of the intermediate fixture'
+    pagina, count = re.subn(r'(<div class="cell" data-app="' + identificativo + r'".*?<span class="bdg" data-ai-level=")[^"]*(">)[^<]*', lambda m: m[1] + 'intermedio' + m[2] + sezioni_tauri.t('livello_intermedio', lingua), pagina, count=1, flags=re.S)
+    assert count == 1, 'badge of the intermediate fixture'
+    (out / f'{lingua}-ai-intermedio.html').write_text(sezioni_tauri.apply(pagina, lingua, app, positivo, programmi), encoding='utf-8')
 `, fixture], {cwd: root, encoding: 'utf8'});
   if (generate.status !== 0) throw new Error('fixture AI attiva: ' + generate.stderr);
   debugPort = 9400 + Math.floor(Math.random() * 400);
@@ -297,7 +311,7 @@ for (const language of ['it', 'en']) {
   });
 
   for (const width of [1440, 900]) {
-    test(`${language}: Intermedio a ${width}px cambia i testi senza cambiare il livello delle voci`, {skip, timeout: 900000}, async () => {
+    test(`${language}: Intermedio a ${width}px cambia i testi senza cambiare il livello delle voci`, {skip: skipAi(language), timeout: 900000}, async () => {
       const page = await openPage(language, width, true);
       try {
         await page.run(click('[data-section-tab="ai"]'));
@@ -329,13 +343,36 @@ for (const language of ['it', 'en']) {
           const shot = await page.send('Page.captureScreenshot', {format:'png'});
           writeFileSync(`${stem}.png`, Buffer.from(shot.result.data, 'base64'));
         }
-        await page.run(choose('level_ai', 'intermedio'));
-        await settle();
-        same(await page.run(visible), ai.entries.filter(e=>e.level==='intermedio').map(e=>e.id), 'il livello della voce è un filtro indipendente');
+        const levels = await page.run(options('level_ai'));
+        assert.equal(levels.includes('intermedio'), ai.entries.some(entry => entry.level === 'intermedio'), 'opzione Intermedio assente senza voci, pur mantenendo tre spiegazioni');
         assert.equal(await page.run("document.querySelector('[data-explain=intermediate]').getAttribute('aria-pressed')"), 'true');
       } finally { await page.close(); }
     });
   }
+
+  test(`${language}: il filtro Intermedio seleziona la voce della fixture e mantiene il testo scelto`, {skip: skipAi(language), timeout: 900000}, async () => {
+    const page = await openPage(language, 1440, true, true);
+    try {
+      await page.run(click('[data-section-tab="ai"]'));
+      await settle();
+      const entry = aiWithIntermediate.entries[0];
+      assert.equal(entry.level, 'intermedio');
+      assert.ok((await page.run(options('level_ai'))).includes('intermedio'), 'l’opzione compare con una voce intermedia');
+      await page.run(choose('level_ai', 'intermedio'));
+      await settle();
+      same(await page.run(visible), [entry.id], 'il filtro trova una voce reale della fixture, non un insieme vuoto');
+      same(await page.run("[...document.querySelectorAll('.catalog-table .catalog-row')].filter(row=>!row.hidden).map(row=>row.dataset.app)"), [entry.id], 'anche la tabella è filtrata');
+      assert.equal(await page.run(`document.querySelector('.cell[data-app="${entry.id}"] [data-ai-level]').textContent`), w.level.intermedio);
+      await page.run(click('[data-explain="intermediate"]'));
+      await settle();
+      assert.equal(await page.run(`document.querySelector('.cell[data-app="${entry.id}"] .ai-explain p').textContent`), entry.text.intermediate[language]);
+      same(await page.run(visible), [entry.id], 'cambiare spiegazione mantiene il filtro');
+      await page.run(choose('level_ai', ''));
+      await settle();
+      same(await page.run(visible), ai.entries.map(entry=>entry.id), 'azzerare il livello mostra di nuovo tutte le voci');
+      assert.equal(await page.run("document.querySelector('[data-explain=intermediate]').getAttribute('aria-pressed')"), 'true');
+    } finally { await page.close(); }
+  });
 
   test(`${language}: la sezione AI: i filtri`, {skip: skipAi(language), timeout: 900000}, async () => {
     favorites.clear();
@@ -364,7 +401,7 @@ for (const language of ['it', 'en']) {
         assert.equal(await page.run(`document.querySelector('[data-catalog-kind="${kind}"]').getAttribute('aria-pressed')`), 'true');
       }
       await page.run(click('[data-catalog-kind="all"]'));
-      for (const level of ['base', 'intermedio', 'avanz']) {
+      for (const level of new Set(ai.entries.map(entry => entry.level))) {
         await page.run(choose('level_ai', level));
         await settle();
         same(await page.run(visible), ai.entries.filter(entry => entry.level === level).map(entry => entry.id), `livello ${level}`);

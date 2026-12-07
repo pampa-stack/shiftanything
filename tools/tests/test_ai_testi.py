@@ -1,8 +1,11 @@
 """#207: every editorial entry has three distinct explanations in Italian and English."""
 import copy
 import json
+import sys
 from pathlib import Path
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dipendenze_prove import richiede_jsonschema
 

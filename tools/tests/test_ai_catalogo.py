@@ -89,6 +89,9 @@ def cattivi():
     def testo_vuoto(ai):
         ai["entries"][0]["text"]["expert"]["en"] = "  "
 
+    def intermedio_copia(ai):
+        ai["entries"][0]["text"]["intermediate"]["it"] = ai["entries"][0]["text"]["beginner"]["it"]
+
     def id_non_del_repo(ai):
         ai["entries"][0]["id"] = "ai-example-org--altro"
 
@@ -155,6 +158,7 @@ def cattivi():
         "E_LICENZA": lambda ai: ai["entries"][0]["license"].update(declared=False),
         "E_COPYLEFT": cambia(1, copyleft=False),
         "E_TESTO": testo_vuoto,
+        "E_INTERMEDIO_COPIA": intermedio_copia,
         "E_PROGRAMMA": lambda ai: ai["entries"][0]["compatible"][0].update(source="https://example.org/mcp"),
         "E_ID_REPO": id_non_del_repo,
         "E_BEGINNER_STAMPO": beginner_stampo,
@@ -613,7 +617,7 @@ class Controlli(unittest.TestCase):
                     with self.assertRaisesRegex(tool.Errore, "E_TESTO" if altro is None else "E_INTERMEDIO_COPIA"):
                         self.controlla(ai)
 
-    def test_il_livello_intermedio_della_voce_e_indipendente_dal_testo(self):
+    def test_una_voce_di_livello_intermedio_supera_la_validazione(self):
         ai = valido()
         ai["entries"][0]["level"] = "intermedio"
         self.controlla(ai)

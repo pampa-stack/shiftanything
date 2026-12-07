@@ -22,7 +22,7 @@ TIPO = {  # etichette del tipo di voce (il «controllo» di Doop mostra questo):
     "repo": ("Progetto", "Project"),
 }
 ETICHETTE = {
-    "Intermediate": ("Intermedio", "Intermediate"),
+    "spiegazioni_intermedio": ("Intermedio", "Intermediate"),
     "ai": ("Strumento AI", "AI tool"),
     "ai_installa": ("Installa", "Install"),
     "ai_in_arrivo": ("Installa · in arrivo", "Install · coming soon"),
@@ -39,7 +39,7 @@ ETICHETTE = {
     "ai_nessuna_licenza": ("Nessuna licenza dichiarata", "No license declared"),
     "ai_copyleft": ("Copyleft", "Copyleft"),
 }
-LIVELLO = {"base": ("Principiante", "Beginner"), "intermedio": ETICHETTE["Intermediate"], "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
+LIVELLO = {"base": ("Principiante", "Beginner"), "intermedio": ETICHETTE["spiegazioni_intermedio"], "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
 
 
 

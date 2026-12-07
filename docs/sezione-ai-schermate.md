@@ -10,10 +10,10 @@ Spec, piano e critica: `specs/sezione-ai-schermate-115/`.
   Frecce, Home e Fine spostano il fuoco fra tutte le voci. Sotto 820 px «Collega agente · MCP» diventa «MCP».
 - **Sezione AI**: stessa pagina della sezione App, con altri dati. Schede Catalogo e Preferiti; Installati, Starter kit e Classifica sono spente
   («in arrivo»: passi 3 e 4 della #114 e misura della Classifica ancora da decidere). Filtri: segmento Tutto · Repo · MCP · Skill, Categoria (anche la colonna a
-  sinistra), Autore, Stelle (oltre 1.000, 5.000, 10.000, 50.000), Livello (Principiante, Esperto), Programma supportato; Ordina per (Più stelle, Più recenti, Nome).
+  sinistra), Autore, Stelle (oltre 1.000, 5.000, 10.000, 50.000), Livello (Principiante, Intermedio, Esperto; Intermedio compare solo se ci sono voci di quel livello), Programma supportato; Ordina per (Più stelle, Più recenti, Nome).
   Un filtro impostato ha bordo e fondo d'accento, oltre al valore scritto. I bordi dei campi della sezione AI sono `#5f6672` (3:1).
-- **Spiegazioni: Principiante | Esperto** (in alto a destra del contenuto): cambia il testo del riquadro che sta al posto dell'anteprima, in tutte le schede
-  insieme. Il dettaglio (Vedi scheda) mostra sempre tutti e due.
+- **Spiegazioni: Principiante | Intermedio | Esperto** (in alto a destra del contenuto): cambia il testo del riquadro che sta al posto dell'anteprima, in tutte le schede
+  insieme. Il dettaglio (Vedi scheda) mantiene la descrizione introduttiva e l’approfondimento esperto.
 - **Tasto Installa** presente e spento, «Installa · in arrivo»: nessun comando nativo (`data-native-app` manca: `native.js` non lo tocca).
 - **Se `ai.json` è rotto o non coincide con la pagina**: la voce AI si spegne (`aria-disabled`) e il motivo resta scritto nella barra di stato.
 
@@ -24,7 +24,7 @@ Le pagine dipendono dall'ordine dei dizionari: `PYTHONHASHSEED=3`.
 
 ```sh
 F=apps/shiftanything-tauri-proof/frontend
-git checkout origin/f/pro-371-next-verification -- $F/it.html $F/en.html $F/index.html $F/catalog.js   # ripartire dal file senza sezioni
+git checkout origin/main -- $F/it.html $F/en.html $F/index.html $F/catalog.js   # ripartire dal file senza sezioni
 PYTHONHASHSEED=3 PYTHONDONTWRITEBYTECODE=1 python3 tools/export_tauri_proof.py <cartella-design> --catalog-only
 python3 tools/sezioni_tauri.py            # barra, schede, filtri, spiegazioni e la patch di catalog.js
 python3 tools/sezioni_tauri.py --check    # fallisce se una pagina o catalog.js non è aggiornato
@@ -48,7 +48,7 @@ filtri, ricerca, i tre ordinamenti, le Spiegazioni, i Preferiti, i tasti Install
 
 ## Differenze da DESIGN.md (decise e scritte)
 
-- Tre spiegazioni per voce (Principiante, Intermedio, Esperto), in entrambe le lingue (#207). Il livello della voce è indipendente: il filtro accetta `base`, `intermedio` e `avanz`; le classificazioni editoriali esistenti restano quelle del catalogo.
+- Tre spiegazioni per voce (Principiante, Intermedio, Esperto), in entrambe le lingue (#207). Il livello della voce è indipendente: il filtro accetta `base`, `intermedio` e `avanz`, mostrando Intermedio solo se almeno una voce ha quel livello; le classificazioni editoriali esistenti restano quelle del catalogo.
 - Categorie: quelle dei dati (12), non le 11 di DESIGN.
 - «Si installa» non c'è: la scheda mostra la licenza finché non c'è l'installazione.
 - Segmenti con `aria-pressed`, come il resto della pagina, non `role="tablist"`/`aria-selected`.

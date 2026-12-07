@@ -940,7 +940,7 @@ mod tests {
     }
 
     #[test]
-    fn intermediate_is_required_in_both_languages_by_the_schema() {
+    fn deserialization_rejects_missing_intermediate_or_language() {
         for language in ["it", "en"] {
             let mut value = valido_value();
             value["entries"][0]["text"]["intermediate"].as_object_mut().unwrap().remove(language);
@@ -964,7 +964,7 @@ mod tests {
     }
 
     #[test]
-    fn the_entry_level_can_be_intermediate_independently_of_its_text() {
+    fn an_entry_with_intermediate_level_passes_catalog_validation() {
         let mut value = valido_value();
         value["entries"][0]["level"] = "intermedio".into();
         assert_eq!(check_value(&value), Ok(3));

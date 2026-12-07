@@ -59,7 +59,7 @@ TESTI = {
     "livello": {"it": "Livello", "en": "Level"},
     "livello_tutti": {"it": "Tutti", "en": "All"},
     "livello_base": {"it": "Principiante", "en": "Beginner"},
-    "Intermediate": {"it": "Intermedio", "en": "Intermediate"},
+    "livello_intermedio": {"it": "Intermedio", "en": "Intermediate"},
     "livello_avanz": {"it": "Esperto", "en": "Expert"},
     "programma": {"it": "Programma supportato", "en": "Supported app"},
     "programma_tutti": {"it": "Tutti i programmi", "en": "All programs"},
@@ -70,6 +70,7 @@ TESTI = {
     "tipo_skill": {"it": "Skill", "en": "Skills"},
     "spiegazioni": {"it": "Spiegazioni", "en": "Explanations"},
     "spiegazioni_principiante": {"it": "Principiante", "en": "Beginner"},
+    "spiegazioni_intermedio": {"it": "Intermedio", "en": "Intermediate"},
     "spiegazioni_esperto": {"it": "Esperto", "en": "Expert"},
     "cerca_ai": {"it": "Cerca repo, MCP o skill…", "en": "Search repos, MCP servers or skills…"},
     "titolo_ai": {"it": "Tutte le voci", "en": "All entries"},
@@ -89,7 +90,7 @@ TESTI = {
         "en": "The section opens. Install stays off until there is a signed release.",
     },
     "annuncio_principiante": {"it": "Spiegazioni per principianti", "en": "Beginner explanations"},
-    "Intermediate explanations": {"it": "Spiegazioni intermedie", "en": "Intermediate explanations"},
+    "annuncio_intermedio": {"it": "Spiegazioni intermedie", "en": "Intermediate explanations"},
     "annuncio_esperto": {"it": "Spiegazioni da esperti", "en": "Expert explanations"},
 }
 SOGLIE = (1000, 5000, 10000, 50000)
@@ -481,7 +482,7 @@ def selettore_spiegazioni(lingua):
         f'<div class="explain" data-only-section="ai" hidden><span id="explain-label" class="explain-label">{escape(t("spiegazioni", lingua))}</span>'
         f'<div class="seg" role="group" aria-labelledby="explain-label">'
         f'<button type="button" class="on" data-explain="beginner" aria-pressed="true">{escape(t("spiegazioni_principiante", lingua))}</button>'
-        f'<button type="button" data-explain="intermediate" aria-pressed="false">{escape(t("Intermediate", lingua))}</button>'
+        f'<button type="button" data-explain="intermediate" aria-pressed="false">{escape(t("spiegazioni_intermedio", lingua))}</button>'
         f'<button type="button" data-explain="expert" aria-pressed="false">{escape(t("spiegazioni_esperto", lingua))}</button></div></div>',
     )
 
@@ -497,12 +498,13 @@ def segmento_tipo(lingua):
     )
 
 
-def filtri_nuovi(lingua, programmi):
+def filtri_nuovi(lingua, programmi, ai):
     stelle = "".join(
         f'<option value="{soglia}">{escape(t("stelle_oltre", lingua).format(n=numero(soglia, lingua)))}</option>' for soglia in SOGLIE
     )
     livelli = "".join(
-        f'<option value="{valore}">{escape(t("Intermediate" if valore == "intermedio" else "livello_" + valore, lingua))}</option>' for valore in ("base", "intermedio", "avanz")
+        f'<option value="{valore}">{escape(t("livello_" + valore, lingua))}</option>' for valore in ("base", "intermedio", "avanz")
+        if valore != "intermedio" or any(voce["level"] == valore for voce in ai["entries"])
     )
     opzioni_programmi = "".join(
         f'<option value="{escape(p["id"])}">{escape(p["name"])}</option>' for p in programmi["programs"]
@@ -610,7 +612,7 @@ def apply(pagina, lingua, app, ai, programmi):
         {"stars": t("ordina_stelle", lingua), "latest": t("ordina_recenti", lingua), "name": t("ordina_nome", lingua)}, ensure_ascii=False
     )
     ordina_ai = ordina[0].replace('<select data-filter="sort">', f'<select data-filter="sort" data-ai-sort="{escape(parole_ordine)}">', 1)
-    pagina = pagina.replace(ordina[0], filtri_nuovi(lingua, programmi) + ordina_ai, 1)
+    pagina = pagina.replace(ordina[0], filtri_nuovi(lingua, programmi, ai) + ordina_ai, 1)
     pagina = pagina.replace(
         "data-catalog-search placeholder=",
         f'data-catalog-search data-ai-text="{escape(t("cerca_ai", lingua))}" placeholder=', 1,
@@ -639,7 +641,7 @@ def apply(pagina, lingua, app, ai, programmi):
     )
     # un annuncio per chi usa uno screen reader: il cambio di sezione e quello delle spiegazioni
     annunci = " ".join(
-        f'data-text-{chiave}="{escape(t("Intermediate explanations" if chiave == "intermedio" else "annuncio_" + chiave, lingua))}"'
+        f'data-text-{chiave}="{escape(t("annuncio_" + chiave, lingua))}"'
         for chiave in ("app", "ai", "explain", "prompticraft", "principiante", "intermedio", "esperto")
     )
     pagina = pagina.replace(

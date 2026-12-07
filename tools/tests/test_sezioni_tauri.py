@@ -1,6 +1,7 @@
 """Le pagine Tauri con le sezioni App · AI · Explain · Creator | Prompticraft (#115): id, tasti Installa, voci spente, pagine e catalog.js aggiornati.
 Il tasto Installa di una voce AI è attivo solo con un'installazione verificata (#211, `ai-install.json`); la sezione AI nella barra è accesa (0.24)."""
 
+import copy
 import json
 import re
 import subprocess
@@ -153,6 +154,15 @@ class Pagine(unittest.TestCase):
             self.assertEqual(re.findall(r'<option value="(\d*)"', stelle), [""] + [str(s) for s in sezioni_tauri.SOGLIE])
             programmi = re.search(r'data-filter="program">(.*?)</select>', pagina, re.S)[1]
             self.assertEqual(re.findall(r'<option value="([^"]*)"', programmi), [""] + [p["id"] for p in PROGRAMMI["programs"]])
+
+    def test_il_filtro_intermedio_compare_solo_con_voci_di_quel_livello(self):
+        ai = {"entries": [{"level": "base"}, {"level": "avanz"}]}
+        for lingua in ("it", "en"):
+            with self.subTest(lingua=lingua):
+                self.assertNotIn('value="intermedio"', sezioni_tauri.filtri_nuovi(lingua, PROGRAMMI, ai))
+                positivo = copy.deepcopy(ai)
+                positivo["entries"][0]["level"] = "intermedio"
+                self.assertIn('value="intermedio"', sezioni_tauri.filtri_nuovi(lingua, PROGRAMMI, positivo))
 
     def test_le_pagine_e_catalog_js_sono_aggiornati(self):
         self.assertEqual(sezioni_tauri.main(["--check"]), 0)

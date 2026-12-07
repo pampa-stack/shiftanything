@@ -1,6 +1,9 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import os
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -11,6 +14,67 @@ spec.loader.exec_module(module)
 
 
 class KeychainSessionTests(unittest.TestCase):
+    def test_outside_domain_changes_include_existing_and_byhost_without_reading_contents(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'ByHost').mkdir()
+            existing = root / 'org.example.existing.plist'
+            existing.write_bytes(b'old')
+            guard = module.PreferenceGuard(root)
+            old_time = existing.stat().st_mtime_ns
+            existing.write_bytes(b'new')
+            os.utime(existing, ns=(old_time, old_time))
+            new = root / 'ByHost/org.example.new.synthetic.plist'
+            new.touch()
+            with patch.object(Path, 'read_bytes', side_effect=AssertionError('must not read preferences')):
+                with self.assertRaises(RuntimeError) as error:
+                    guard.check()
+            self.assertIn(str(existing), str(error.exception))
+            self.assertIn(str(new), str(error.exception))
+
+    def test_outside_write_stops_the_running_proof_and_preserves_the_residue(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'personal-preferences'
+            prefs.mkdir()
+            home = root / 'profile'
+            home.mkdir()
+            residue = prefs / 'org.example.escape.plist'
+            later = home / 'should-not-run'
+            guard = module.PreferenceGuard(prefs)
+            code = 'from pathlib import Path; import sys,time; Path(sys.argv[1]).touch(); time.sleep(60); Path(sys.argv[2]).touch()'
+            with self.assertRaisesRegex(RuntimeError, 'STOP: preference domains outside profile'):
+                guard.run([sys.executable, '-c', code, str(residue), str(later)], dict(os.environ), 5, home)
+            self.assertTrue(residue.is_file())
+            self.assertFalse(later.exists())
+
+    def test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'personal-preferences'
+            prefs.mkdir()
+            home = root / 'profile'
+            home.mkdir()
+            private = home / 'private.plist'
+            code = 'from pathlib import Path; import sys; Path(sys.argv[1]).touch(); sys.exit(7)'
+            outcome = module.PreferenceGuard(prefs).run([sys.executable, '-c', code, str(private)], dict(os.environ), 5, home)
+            self.assertEqual(outcome.returncode, 7)
+            self.assertTrue(private.exists())
+
+    def test_unreadable_or_symlinked_preferences_stop_before_starting_a_child(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            alias = root / 'ByHost'
+            alias.symlink_to(root, target_is_directory=True)
+            with self.assertRaises(RuntimeError):
+                module.PreferenceGuard(root)
+            alias.unlink()
+            guard = module.PreferenceGuard(root)
+            with patch.object(module, 'preference_domain_snapshot', side_effect=PermissionError('synthetic')), patch.object(module.subprocess, 'Popen') as child:
+                with self.assertRaises(RuntimeError):
+                    guard.run(['/child'], {}, 5, root)
+                child.assert_not_called()
+
     def test_refuses_unmarked_or_symlinked_profile(self):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder).resolve()

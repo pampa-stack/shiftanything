@@ -2,6 +2,9 @@
 """Run one proof command with an unlocked, private Keychain; passwords use stdin only."""
 from contextlib import contextmanager
 import os
+import pwd
+import re
+import signal
 import shutil
 import socket
 from pathlib import Path
@@ -9,6 +12,97 @@ import secrets
 import shlex
 import subprocess
 import sys
+import time
+
+
+def preference_domain_snapshot(root):
+    """Names and lstat metadata only; never read a personal preference value."""
+    result = {}
+    if not root.exists() and not root.is_symlink():
+        return result
+    if root.is_symlink() or not root.is_dir():
+        raise RuntimeError(f"STOP: cannot monitor preference directory {root}")
+    with os.scandir(root) as entries:
+        for entry in entries:
+            path = root / entry.name
+            if entry.is_symlink():
+                raise RuntimeError(f"STOP: cannot monitor symlinked preference domain {path}")
+            if entry.is_dir(follow_symlinks=False):
+                if entry.name == 'ByHost':
+                    result.update(preference_domain_snapshot(path))
+                continue
+            value = entry.stat(follow_symlinks=False)
+            result[str(path)] = (value.st_dev, value.st_ino, value.st_mode,
+                                 value.st_size, value.st_mtime_ns, value.st_ctime_ns)
+    return result
+
+
+def stop_profile_apps(home, sig):
+    # LaunchServices apps are outside the proof shell's process group. Match only
+    # executable paths in this unique private Applications directory, never names.
+    result = subprocess.run(['/usr/bin/pgrep', '-f', '^' + re.escape(str(home / 'Applications')) + '/'],
+                            capture_output=True, text=True, timeout=5)
+    if result.returncode not in (0, 1):
+        raise RuntimeError('STOP: cannot enumerate private app processes')
+    for pid in result.stdout.split():
+        try:
+            os.kill(int(pid), sig)
+        except ProcessLookupError:
+            pass
+
+
+def stop_proof(child, home):
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(child.pid, sig)
+        except ProcessLookupError:
+            pass
+        stop_profile_apps(home, sig)
+        if sig == signal.SIGTERM:
+            try:
+                child.wait(timeout=0.5)
+            except subprocess.TimeoutExpired:
+                pass
+    child.wait(timeout=5)
+
+
+class PreferenceGuard:
+    def __init__(self, root):
+        self.root = root
+        self.before = self.snapshot()
+
+    def snapshot(self):
+        try:
+            return preference_domain_snapshot(self.root)
+        except OSError as error:
+            raise RuntimeError(f'STOP: cannot monitor preference domains in {self.root}') from error
+
+    def check(self):
+        after = self.snapshot()
+        changed = sorted(path for path in self.before.keys() | after.keys()
+                         if self.before.get(path) != after.get(path))
+        if changed:
+            raise RuntimeError('STOP: preference domains outside profile:\n' + '\n'.join(changed))
+
+    def run(self, command, env, timeout, home):
+        self.check()
+        with subprocess.Popen(command, env=env, start_new_session=True) as child:
+            deadline = time.monotonic() + timeout
+            try:
+                while True:
+                    self.check()
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(command, timeout)
+                    try:
+                        status = child.wait(timeout=min(0.1, remaining))
+                    except subprocess.TimeoutExpired:
+                        continue
+                    self.check()  # A short child must not escape the last sample.
+                    return subprocess.CompletedProcess(command, status)
+            except BaseException:
+                stop_proof(child, home)
+                raise
 
 
 def private_environment(home):
@@ -122,6 +216,8 @@ def main(argv):
     real_env = dict(os.environ)
     before = preferences(real_env)
     preference_paths(before)  # Refuse writes unless both personal values can be restored.
+    # The login home comes from the account database, not the proof's HOME override.
+    guard = PreferenceGuard(Path(pwd.getpwuid(os.getuid()).pw_dir) / 'Library/Preferences')
     try:
         chain, password = configure(home, env)
         if preferences(real_env) != before:
@@ -136,15 +232,23 @@ def main(argv):
         print(result.stdout.strip(), flush=True)
         with gui_unlock(home, env, password):
             password = None
-            subprocess.run(["/bin/bash", str(home.parent / "launch-probe.sh")],
-                           env=env, check=True, timeout=30)
-            outcome = subprocess.run(argv[2:], env=env, timeout=300)
+            guard.run(["/bin/bash", str(home.parent / "launch-probe.sh")],
+                      env, 30, home).check_returncode()
+            outcome = guard.run(argv[2:], env, 300, home)
             return outcome.returncode
     finally:
-        if preferences(real_env) != before:
-            restore_preferences(real_env, before)
-            raise RuntimeError("STOP: personal preferences changed and were restored; proof aborted")
-        print("PASS personal default/search preferences unchanged at exit", flush=True)
+        try:
+            try:
+                guard.check()
+            except BaseException:
+                stop_profile_apps(home, signal.SIGTERM)
+                stop_profile_apps(home, signal.SIGKILL)
+                raise
+        finally:
+            if preferences(real_env) != before:
+                restore_preferences(real_env, before)
+                raise RuntimeError("STOP: personal preferences changed and were restored; proof aborted")
+            print("PASS personal default/search preferences unchanged at exit", flush=True)
 
 
 if __name__ == "__main__":

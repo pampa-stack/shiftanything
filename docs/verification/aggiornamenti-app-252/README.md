@@ -368,3 +368,9 @@ Il test di regressione è esteso a 14 forme di nome: quattro casi aggiunti prote
 Nessun test indebolito o ignorato per la correzione. Nessun nuovo giro completo dopo l’ordine delle 21:00 CET. Tutti i sei punti della revisione affrontati; revisione da fare dal MAIN.
 
 Pulizia conclusiva eseguita: `cargo clean` ha rimosso 16.203 file (6,1 GiB). Rimossi i generati temporanei Tauri, le cache Python e `plan/` con trasporti, pagine preparate, ambienti, wheel e log, esclusivamente dall’elenco assoluto scritto prima della rimozione. Nessun guest creato. Restano il worktree/branch e `rapporti/` richiesto dal MAIN per la revisione; il manifesto è in `rapporti/cleanup-paths.txt`. Resta fuori dalla cartella autorizzata `/tmp/issue252.json`, da cancellare a cura del MAIN se non serve. Nessun tag, release o merge della PR eseguito.
+
+## Unione richiesta dal MAIN alle 21:15 CET
+
+Unito `origin/main` a `c1a0e98b71f95fc1b5fefd24a420c41934ec8f0c`, con Creator #268 e Windows #261. Risolti i tre HTML ripartendo dalle pagine generate di main e applicando esclusivamente `export_tauri_proof.py /mnt/dati/lavori/doop-design-09dbec27 --catalog-only`: 618 app e 460 AI. Nessun HTML scritto a mano; JavaScript/CSS delle sezioni coincidono con main. `catalogo_remoto.py build` ha riallineato soltanto sequenza/hash dell’edizione v2; nessuna firma o pubblicazione.
+
+Controlli dopo la rigenerazione: `sezioni_tauri.py --check` verde (`stale: []`); `catalogo_remoto.py check --release` verde; Python `test_sezioni*.py` 38/38 superati; Node `test_sezioni_*.mjs` seriale con Chromium Linux e `REQUIRE_CHROME=1` 34/34 superati, nessun salto. Il primo export sui marcatori di conflitto era stato rifiutato; il tentativo Python su quelle pagine aveva quattro fallimenti e Node era stato interrotto: entrambi sostituiti dagli esiti dopo l’export concluso. Nessun test modificato o indebolito. Nessuna nuova compilazione Rust per questa unione, secondo i controlli mirati richiesti dal MAIN.

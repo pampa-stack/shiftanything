@@ -1,0 +1,85 @@
+### ct025-mailcraft-v2-a
+### detect
+BEFORE none
+EXIT=0
+### install v0.15.0
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\mailcraft-v0.15.0.json
+OFFICIAL https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-windows-x64.msi bytes=29908992 sha256=3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c
+PINNED v0.15.0 from GitHub
+AFTER version=0.15.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1}
+VERIFIED mailcraft-0.15.0-windows-x64.msi v0.15.0 bytes=29908992 sha256=3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c
+PASS install 3.6s: MailCraft installed: 0.15.0
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-mailcraft.txt
+### launch
+BEFORE version=0.15.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1}
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle             FileVersion Path                                    
+----        -- ---------------             ----------- ----                                    
+mailcraft 6004 Inbox - Mailbox - MailCraft 0.15.0      C:\Program Files\MailCraft\mailcraft.exe
+
+
+
+### window
+WINDOW 85 78 1367 910 Inbox - Mailbox - MailCraft
+
+### ct025-mailcraft-v2-b
+### close
+
+Name        Id MainWindowTitle             FileVersion Path                                    
+----        -- ---------------             ----------- ----                                    
+mailcraft 6004 Inbox - Mailbox - MailCraft 0.15.0      C:\Program Files\MailCraft\mailcraft.exe
+
+
+
+CLOSED 1
+### update v0.16.0
+BEFORE version=0.15.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1}
+RELEASE_JSON C:\sq\ct025\releases\mailcraft-v0.16.0.json
+OFFICIAL https://github.com/UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-0.16.0-windows-x64.msi bytes=32894976 sha256=ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927
+AFTER version=0.16.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={BB9E5D49-51DB-4E46-9C37-066112F259E0}
+VERIFIED mailcraft-0.16.0-windows-x64.msi v0.16.0 bytes=32894976 sha256=ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927
+PASS update 3.4s: MailCraft updated to 0.16.0
+EXIT=0
+### launch
+BEFORE version=0.16.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={BB9E5D49-51DB-4E46-9C37-066112F259E0}
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle             FileVersion Path                                    
+----        -- ---------------             ----------- ----                                    
+mailcraft 2756 Inbox - Mailbox - MailCraft 0.16.0      C:\Program Files\MailCraft\mailcraft.exe
+
+
+
+### window
+WINDOW 111 104 1393 936 Inbox - Mailbox - MailCraft
+
+### ct025-mailcraft-v2-c
+### close
+
+Name        Id MainWindowTitle             FileVersion Path                                    
+----        -- ---------------             ----------- ----                                    
+mailcraft 2756 Inbox - Mailbox - MailCraft 0.16.0      C:\Program Files\MailCraft\mailcraft.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=0.16.0 source=Msi location=C:\Program Files\MailCraft\mailcraft.exe package={BB9E5D49-51DB-4E46-9C37-066112F259E0}
+AFTER none
+PASS uninstall 1.2s: MailCraft was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-mailcraft.txt
+EXE_PRESENT C:\Program Files\MailCraft\mailcraft.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-mailcraft.txt
+
+### ct025-mailcraft-final
+FOLDER_PRESENT False
+PROCESSES_LEFT 0
+MARKER_CONTENT True

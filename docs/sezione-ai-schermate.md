@@ -5,8 +5,8 @@ Spec, piano e critica: `specs/sezione-ai-schermate-115/`.
 
 ## Cosa c'è
 
-- **Barra delle sezioni** (`nav`, nome «Sezioni»): App · AI · Explain · Creator | Prompticraft. App e AI funzionano; Explain, Creator e Prompticraft sono
-  spente (`aria-disabled`), dicono «In arrivo» e il motivo sta in `aria-describedby`. La voce attiva ha `aria-current="page"`, grassetto e linea da 2 px.
+- **Barra delle sezioni** (`nav`, nome «Sezioni»): App · AI · Explain · Creator | Prompticraft. App, AI, Explain (#226) e Creator (#212) sono
+  attive; Prompticraft si apre e tiene «In arrivo» finché non ha una release firmata (#214, #215). La voce attiva ha `aria-current="page"`, grassetto e linea da 2 px.
   Frecce, Home e Fine spostano il fuoco fra tutte le voci. Sotto 820 px «Collega agente · MCP» diventa «MCP».
 - **Sezione AI**: stessa pagina della sezione App, con altri dati. Schede Catalogo e Preferiti; Installati, Starter kit e Classifica sono spente
   («in arrivo»: passi 3 e 4 della #114 e misura della Classifica ancora da decidere). Filtri: segmento Tutto · Repo · MCP · Skill, Categoria (anche la colonna a
@@ -53,7 +53,7 @@ filtri, ricerca, i tre ordinamenti, le Spiegazioni, i Preferiti, i tasti Install
 - «Si installa» non c'è: la scheda mostra la licenza finché non c'è l'installazione.
 - Segmenti con `aria-pressed`, come il resto della pagina, non `role="tablist"`/`aria-selected`.
 - Il bordo da 3:1 e l'anello di fuoco `#e9ff74` valgono per i controlli nuovi e per la sezione AI; la sezione App resta com'è. I 23 token di colore di DESIGN sono un'altra PR.
-- Explain, Creator e Prompticraft si vedono, spente e «In arrivo». La sezione si chiama «Explain» per decisione di Pampa (29 nov); «Prompticraft» ed «ExplainCraft» sono liberi
+- Explain (#226) e Creator (#212) sono aperte; Prompticraft si apre e tiene «In arrivo» finché #215 non ha una release firmata. La sezione si chiama «Explain» per decisione di Pampa (29 nov); «Prompticraft» ed «ExplainCraft» sono liberi
   (`docs/feature-names.md`).
 
 ## Cosa non c'è ancora

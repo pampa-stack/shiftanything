@@ -1,0 +1,17 @@
+### ct025-probe-materialcraft
+CURL_EXIT=0
+FILE materialcraft-0.5.0-windows-x64.msi bytes=77135872 sha256=7b4ff188cc343af94f34480408f6625b8a6b1de621ca495b776d1b26d92078b0
+PROP ALLUSERS=1
+PROP Manufacturer=Learning Machines LLC
+PROP ProductCode={F9881872-10CB-4821-9A9B-AEAD89A1FE5B}
+PROP ProductName=MaterialCraft
+PROP ProductVersion=0.5.0
+PROP UpgradeCode={89DE105E-B6C8-4261-ADBE-25BCFA3A0C91}
+MSIEXEC_INSTALL_EXIT=0
+REG {F9881872-10CB-4821-9A9B-AEAD89A1FE5B} | DisplayName=MaterialCraft | Publisher=Learning Machines LLC | DisplayVersion=0.5.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\MaterialCraft
+EXE materialcraft-cli.exe FileVersion=0.5.0 Signed=Valid
+EXE materialcraft.exe FileVersion=0.5.0 Signed=Valid
+LNK MaterialCraft.lnk -> C:\WINDOWS\Installer\{F9881872-10CB-4821-9A9B-AEAD89A1FE5B}\MaterialCraftIcon.exe
+MSIEXEC_REMOVE {F9881872-10CB-4821-9A9B-AEAD89A1FE5B} EXIT=0
+LEFT 0 uninstall records

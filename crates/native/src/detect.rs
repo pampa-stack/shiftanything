@@ -1499,10 +1499,11 @@ mod tests {
 
     #[test]
     fn reviewed_third_party_msis_match_their_registered_identity() {
-        use artcraft_launcher_core::curated::{CRYPTOMATOR, DESKREEN, MEETILY, VSCODIUM, ZULIP};
+        use artcraft_launcher_core::curated::{CRYPTOMATOR, DESKREEN, MEETILY, NEXTCLOUD_DESKTOP, VSCODIUM, ZULIP};
 
         assert_eq!(msi_display_version(&ZULIP, "5.14.3.0"), version::parse("5.14.3"));
         assert_eq!(msi_display_version(&CRYPTOMATOR, "1.19.7.6591"), version::parse("1.19.7"));
+        assert_eq!(msi_display_version(&NEXTCLOUD_DESKTOP, "35.0.5.20261130"), version::parse("35.0.5"));
         for unsupported in ["5.14.3.0.1", "5.14.3.x", "5.14.3."] {
             assert_eq!(msi_display_version(&ZULIP, unsupported), None);
         }

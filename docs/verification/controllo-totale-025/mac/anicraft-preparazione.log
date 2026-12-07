@@ -1,0 +1,6 @@
+PASS OFFICIAL v0.2.1 Dmg https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-macos-universal.dmg 35683097 e42c864afb704d1e302092f9a903935c2edada1161b336328255de653405b215
+PASS OFFICIAL v0.3.0 Dmg https://github.com/storytold/anicraft/releases/download/v0.3.0/anicraft-0.3.0-macos-universal.dmg 68429994 4f49f9a2a19d7ef870c6d18f3043fee90801322207e199094deb91d74825824e
+NATIVE ORIGIN anicraft GitHub
+PASS OFFICIAL v0.2.1 Dmg https://github.com/storytold/anicraft/releases/download/v0.2.1/anicraft-0.2.1-macos-universal.dmg 35683097 e42c864afb704d1e302092f9a903935c2edada1161b336328255de653405b215
+BUNDLE <worktree>/.proof025/ui-main/home/Applications/AniCraft.app
+PASS NATIVE anicraft install: AniCraft installed: 0.2.1; package_bytes=35683097; elapsed=9.129s

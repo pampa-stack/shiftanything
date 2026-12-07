@@ -6,11 +6,19 @@ Lavoro in corso: 14 candidati del mandato Linux B, su Ubuntu 24.04 x64 in un gue
 
 | App | Esito preliminare |
 |---|---|
+| Linux Command Library | Ciclo completato: vedi sotto. |
 | Nimbalyst | Esclusa su indicazione del MAIN: una prova precedente non aveva ottenuto una finestra; il [referto](../cicli-linux-archivi/non-verificate/nimbalyst/riprova.txt) registra un modulo nativo mancante nella v0.84.5. Non si presume che il difetto riguardi altre versioni. |
-| Sioyek | Esclusa: la prova parallela ha rilevato che il Flatpak usa `org.freedesktop.Platform 24.08`, a fine vita. |
+| Sioyek | Esclusa: la prova parallela ha rilevato che il Flatpak usa `org.freedesktop.Platform 24.08`, a fine vita ([risposta del remoto](sioyek/runtime.txt)). |
 | Meetily | La [v0.5.0](https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0) offre AppImage e deb amd64. Ciclo non ancora eseguito. |
 | Subtitle Edit | La [v5.4.0](https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.4.0) offre archivio e Flatpak Linux x64. Ciclo non ancora eseguito. |
 | Open Brush | La [2.32.0](https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0) offre uno ZIP Linux; architettura e ciclo ancora da verificare. |
+| OpenUtau | AppImage x64 e Flatpak disponibili; il remoto Flathub non mostra una revisione precedente, quindi il ciclo di aggiornamento non è ancora dimostrato. |
+| Restic Browser | Le release [0.3.2](https://github.com/emuell/restic-browser/releases/tag/v0.3.2) e [0.3.3](https://github.com/emuell/restic-browser/releases/tag/v0.3.3) offrono ZIP Linux con AppImage; ciclo non ancora eseguito. |
+| Sunshine | La [release](https://github.com/SunshineStream/Sunshine/releases/tag/v2026.914.233613) offre deb amd64 per Ubuntu 24.04; ciclo non ancora eseguito. |
+| v2rayA | La [v2.5.17](https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17) offre deb x64; ciclo non ancora eseguito. |
+| Meshroom | La [release 2025.1.0](https://github.com/alicevision/Meshroom/releases/tag/v2025.1.0) collega un archivio Linux su Zenodo; ciclo non ancora eseguito. |
+| Timeshift | La [release](https://github.com/linuxmint/timeshift/releases) offre un archivio di pacchetti; compatibilità e ciclo ancora da verificare. |
+| Zoraxy | La [v3.3.5](https://github.com/tobychui/zoraxy/releases/tag/v3.3.5) offre un eseguibile Linux amd64 singolo; ricerca di un pacchetto ancora in corso. |
 | Magpie | La [v0.1.4915](https://github.com/yetone/magpie/releases/tag/v0.1.4915) offre un eseguibile Linux amd64; non è ancora stabilito se sia disponibile un pacchetto nel formato richiesto. |
 
 Gli altri candidati sono ancora da esaminare. Linux Command Library è stata aggiunta al conteggio dopo il ciclo descritto sotto.

@@ -952,7 +952,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 43] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -965,6 +965,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 42] = [
     ("screentogif", &[VERIFIED_ON_WINDOWS]),
     ("locally-uncensored", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("mailcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1399,13 +1400,9 @@ mod tests {
         Platform { os: Os::FreeBsd, arch: Arch::Arm64 },
     ];
 
-    /// The 15 official Craft apps left this list in #204: they are offered only where the verified list
-    /// proves them (see `VERIFIED_SYSTEMS`). MaterialCraft and MailCraft stay here for now: the example app
-    /// (#172, PR #199) freed the tests that only needed any app, but the tests that go through the catalog's
-    /// own list (discovery, `Command::Configure`, the version window) still name them on Windows, where
-    /// neither is on the verified list. Moving those tests is what takes them out of this list.
-    /// The list only shrinks: a name that no longer offers an unproven system fails `the_written_exceptions_are_still_needed`.
-    const SUITE_OFFERED_WITHOUT_LIST: [&str; 2] = ["materialcraft", "mailcraft"];
+    /// MaterialCraft still has a catalog path that offers Windows without a verified package.
+    /// MailCraft left the exceptions after its Windows MSI cycle, and is gated by VERIFIED_SYSTEMS.
+    const SUITE_OFFERED_WITHOUT_LIST: [&str; 1] = ["materialcraft"];
 
     #[test]
     fn no_card_offers_a_system_without_a_recipe_and_a_proof() {
@@ -1622,6 +1619,7 @@ mod tests {
             ("soundcraft", &[("v0.20.0", "soundcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "soundcraft-0.20.1-windows-x64.msi")]),
             ("texturecraft", &[("v0.6.0", "texturecraft-0.6.0-windows-x64.msi"), ("v0.6.1", "texturecraft-0.6.1-windows-x64.msi")]),
             ("wordcraft", &[("v0.18.0", "wordcraft-0.18.0-windows-x64.msi"), ("v0.19.1", "wordcraft-0.19.1-windows-x64.msi")]),
+            ("mailcraft", &[("v0.15.0", "mailcraft-0.15.0-windows-x64.msi"), ("v0.16.0", "mailcraft-0.16.0-windows-x64.msi")]),
             ("keepassxc", &[("2.7.12", "KeePassXC-2.7.12-Win64.msi"), ("2.8.0", "KeePassXC-2.8.0-x64.msi")]),
             ("drawio", &[("v31.5.2", "draw.io-31.5.2.msi"), ("v32.7.4", "draw.io-32.7.4.msi")]),
             ("cadcraft", &[("v0.20.0", "cadcraft-0.20.0-windows-x64.msi"), ("v0.20.1", "cadcraft-0.20.1-windows-x64.msi")]),

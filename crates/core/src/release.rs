@@ -1837,6 +1837,7 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "mailcraft" => publisher("UCSLabs/mailcraft", &["MailCraft contributors"]),
         "keepassxc" => recipe(c::KEEPASSXC.repo),
         "drawio" => recipe(c::DRAWIO.repo),
         "libreoffice" => recipe(c::LIBREOFFICE.repo),
@@ -2083,6 +2084,12 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 // Official package receipts apply only to the original repository, tag and exact asset.
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("UCSLabs/mailcraft", "v0.15.0") => {
+            &[("mailcraft-0.15.0-windows-x64.msi", 29_908_992, "3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c")]
+        }
+        ("UCSLabs/mailcraft", "v0.16.0") => {
+            &[("mailcraft-0.16.0-windows-x64.msi", 32_894_976, "ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927")]
+        }
         ("magiksoft/aider-desk", "v0.92.0") => &[
             ("aider-desk-0.92.0-macos-arm64.dmg", 339_492_455, "9472c4afd8bbe5bb3b15f730e151090b7c2559d5398c8321d9ddf7c85aae6cc6"),
             ("aider-desk-0.92.0-x86_64.AppImage", 355_730_213, "fb50e2385449c702dae571837ec50cec500e56c92af9112f8f0a8fa6c66da587"),

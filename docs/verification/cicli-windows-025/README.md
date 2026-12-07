@@ -1,0 +1,11 @@
+# Cicli Windows x64 — 7 dicembre 2026
+
+Prova nella VM Windows 11 x64 dell'AX42, con runner Administrator e `verify_windows_msi` Release costruito nel guest da main `dffcff8a` con la ricetta e le ricevute candidate. La macchina era già accesa; non è stato usato un account di posta. Le due catture sono della sola finestra della VM e sono state aperte e lette. Il codice sorgente dell'app non è stato consultato.
+
+| App | Versioni | Risultato | Prove |
+|---|---|---|---|
+| MailCraft | 0.15.0 → 0.16.0 | Installazione, apertura, aggiornamento, riapertura e rimozione riusciti; marker sintetico preservato, nessun eseguibile, cartella, processo o voce di disinstallazione rimasti. | [Prima](mailcraft/open-0.15.0.png) · [dopo](mailcraft/open-0.16.0.png) · [log](mailcraft/cycle.log) |
+
+Gli MSI ufficiali [0.15.0](https://github.com/UCSLabs/mailcraft/releases/tag/v0.15.0) e [0.16.0](https://github.com/UCSLabs/mailcraft/releases/tag/v0.16.0) misurano rispettivamente 29.908.992 e 32.894.976 byte; i loro SHA-256 sono `3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c` e `ca6de3898ef4a8885b59fac87d0c92bd24112804a2784ac387390805a3b4a927`, uguali ai digest nelle pagine degli asset e alle misure del motore durante il ciclo. La [sonda](mailcraft/sonda.log) della 0.15.0 registra `MailCraft contributors` come editore e installazione per macchina; l'eseguibile non è firmato. Le finestre mostrano la richiesta di aggiungere un account e l'avviso della VM priva di accelerazione grafica; non sono state provate funzioni di posta.
+
+I [passi](strumenti/) riusano lo strumento dei [cicli precedenti](../cicli-windows-lotto-ax42-2/README.md), con cartelle isolate in `C:\sq\ct025`. I JSON contengono i metadati degli asset ricostruiti dalle pagine delle release, per evitare richieste API; il motore scarica comunque gli MSI ufficiali e misura il file installato. Il primo [tentativo](mailcraft/primo-tentativo.log) ha installato e aperto 0.14.0 ([finestra](mailcraft/open-old.png)), ma l'aggiornamento alla 0.15.0 è stato rifiutato perché il feed indicava già 0.16.0, non ancora tra le ricevute candidate. La 0.14.0 è stata rimossa e il ciclo è stato ripetuto sulle due release più recenti. Nessun risultato del primo tentativo viene contato come ciclo completo.

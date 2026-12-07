@@ -1,0 +1,32 @@
+2026-12-07T22:45:34+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58474889216
+DIGESTS launcher=sha256sum=github c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+OFFICIAL v0.4.0 AppImage https://github.com/julyx10/lap/releases/download/v0.4.0/Lap_0.4.0_amd64.AppImage bytes=288688632 sha256=c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 0, minor: 4, patch: 0 }) Launcher "/home/ubuntu/Applications/Lap_0.4.0_amd64.AppImage"
+FILE /home/ubuntu/Applications/Lap_0.4.0_amd64.AppImage version=0.4.0 bytes=288688632 sha256=c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+PASS lap install 4710 ms "Lap installed: 0.4.0"
+DIGESTS launcher=sha256sum=github c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+OFFICIAL v0.4.0 AppImage https://github.com/julyx10/lap/releases/download/v0.4.0/Lap_0.4.0_amd64.AppImage bytes=288688632 sha256=c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+DETECTED before open-old: Some("0.4.0") Some((Launcher, "/home/ubuntu/Applications/Lap_0.4.0_amd64.AppImage"))
+PASS lap open-old 5018 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=960000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Lap
+DIGESTS launcher=sha256sum=github 8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+OFFICIAL v0.4.1 AppImage https://github.com/julyx10/lap/releases/download/v0.4.1/Lap_0.4.1_amd64.AppImage bytes=288700920 sha256=8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+DIGESTS launcher=sha256sum=github c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+OFFICIAL v0.4.0 AppImage https://github.com/julyx10/lap/releases/download/v0.4.0/Lap_0.4.0_amd64.AppImage bytes=288688632 sha256=c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5
+DETECTED before update: Some("0.4.0") Some((Launcher, "/home/ubuntu/Applications/Lap_0.4.0_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 0, minor: 4, patch: 1 }) Launcher "/home/ubuntu/Applications/Lap_0.4.1_amd64.AppImage"
+FILE /home/ubuntu/Applications/Lap_0.4.1_amd64.AppImage version=0.4.1 bytes=288700920 sha256=8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+PASS lap update 4777 ms "Lap updated to 0.4.1"
+DIGESTS launcher=sha256sum=github 8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+OFFICIAL v0.4.1 AppImage https://github.com/julyx10/lap/releases/download/v0.4.1/Lap_0.4.1_amd64.AppImage bytes=288700920 sha256=8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+DETECTED before open-new: Some("0.4.1") Some((Launcher, "/home/ubuntu/Applications/Lap_0.4.1_amd64.AppImage"))
+PASS lap open-new 5019 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=960000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Lap
+DIGESTS launcher=sha256sum=github 8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+OFFICIAL v0.4.1 AppImage https://github.com/julyx10/lap/releases/download/v0.4.1/Lap_0.4.1_amd64.AppImage bytes=288700920 sha256=8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c
+DETECTED before remove: Some("0.4.1") Some((Launcher, "/home/ubuntu/Applications/Lap_0.4.1_amd64.AppImage"))
+PASS lap remove 201 ms "Lap was removed"
+2026-12-07T22:47:39+00:00	PASS NATIVE CYCLE lap; DATA KEPT

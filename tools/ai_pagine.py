@@ -22,6 +22,7 @@ TIPO = {  # etichette del tipo di voce (il «controllo» di Doop mostra questo):
     "repo": ("Progetto", "Project"),
 }
 ETICHETTE = {
+    "spiegazioni_intermedio": ("Intermedio", "Intermediate"),
     "ai": ("Strumento AI", "AI tool"),
     "ai_installa": ("Installa", "Install"),
     "ai_in_arrivo": ("Installa · in arrivo", "Install · coming soon"),
@@ -38,7 +39,7 @@ ETICHETTE = {
     "ai_nessuna_licenza": ("Nessuna licenza dichiarata", "No license declared"),
     "ai_copyleft": ("Copyleft", "Copyleft"),
 }
-LIVELLO = {"base": ("Principiante", "Beginner"), "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
+LIVELLO = {"base": ("Principiante", "Beginner"), "intermedio": ETICHETTE["spiegazioni_intermedio"], "avanz": ("Esperto", "Expert")}  # il livello della voce (etichetta e filtro)
 
 
 
@@ -48,11 +49,11 @@ def lingua_indice(lingua):
 
 
 def riquadro_spiegazione(voce, lingua):
-    """Il riquadro che sta al posto dell'anteprima (DESIGN 03): non è un bottone, il testo si legge. Porta tutti e due i testi:
+    """Il riquadro che sta al posto dell'anteprima (DESIGN 03): non è un bottone, il testo si legge. Porta tutti e tre i testi:
     il selettore «Spiegazioni» della pagina sceglie quale si vede, per tutte le schede insieme."""
-    principiante, esperto = (escape(voce["text"][livello][lingua]) for livello in ("beginner", "expert"))
+    principiante, intermedio, esperto = (escape(voce["text"][livello][lingua]) for livello in ("beginner", "intermediate", "expert"))
     return (
-        f'<div class="preview-shot ai-explain" data-ai-explain data-beginner="{principiante}" data-expert="{esperto}">'
+        f'<div class="preview-shot ai-explain" data-ai-explain data-beginner="{principiante}" data-intermediate="{intermedio}" data-expert="{esperto}">'
         f"<p>{principiante}</p></div>"
     )
 

@@ -1,6 +1,7 @@
 """Le pagine Tauri con le sezioni App · AI · Explain · Creator | Prompticraft (#115): id, tasti Installa, voci spente, pagine e catalog.js aggiornati.
 Il tasto Installa di una voce AI è attivo solo con un'installazione verificata (#211, `ai-install.json`); la sezione AI nella barra è accesa (0.24)."""
 
+import copy
 import json
 import re
 import subprocess
@@ -129,16 +130,16 @@ class Pagine(unittest.TestCase):
             for chiave in ("provider", "category", "stars_min", "level_ai", "program", "sort"):
                 self.assertEqual(len(re.findall(rf'<select data-filter="{chiave}"', pagina)), 1, f"{nome} {chiave}")
             self.assertEqual(re.findall(r'data-catalog-kind="(\w+)"', pagina), ["all", "repo", "mcp", "skill"])
-            self.assertEqual(len(re.findall(r'data-explain="(?:beginner|expert)"', pagina)), 2)
+            self.assertEqual(re.findall(r'data-explain="(\w+)"', pagina), ["beginner", "intermediate", "expert"])
 
-    def test_il_riquadro_di_ogni_scheda_ha_i_due_testi_della_voce(self):
+    def test_il_riquadro_di_ogni_scheda_ha_i_tre_testi_della_voce(self):
         for nome in ("it", "en"):
             pagina = PAGES[nome]
-            riquadri = re.findall(r'<div class="preview-shot ai-explain" data-ai-explain data-beginner="([^"]*)" data-expert="([^"]*)"><p>([^<]*)</p></div>', pagina)
+            riquadri = re.findall(r'<div class="preview-shot ai-explain" data-ai-explain data-beginner="([^"]*)" data-intermediate="([^"]*)" data-expert="([^"]*)"><p>([^<]*)</p></div>', pagina)
             self.assertEqual(len(riquadri), len(AI_IDS), nome)
-            attesi = [(escape(v["text"]["beginner"][nome]), escape(v["text"]["expert"][nome])) for v in AI["entries"]]
-            self.assertEqual(sorted((a, b) for a, b, _ in riquadri), sorted(attesi))
-            self.assertTrue(all(a == c for a, _, c in riquadri), "all'inizio si vede il testo da principiante")
+            attesi = [tuple(escape(v["text"][livello][nome]) for livello in ("beginner", "intermediate", "expert")) for v in AI["entries"]]
+            self.assertEqual(sorted((a, b, c) for a, b, c, _ in riquadri), sorted(attesi))
+            self.assertTrue(all(a == d for a, _, _, d in riquadri), "all'inizio si vede il testo da principiante")
 
     def test_il_tasto_della_scheda_di_una_voce_ai_non_dice_app(self):
         self.assertEqual(re.findall(r'<button[^>]*data-app-detail="ai-[^"]*"[^>]*>View app</button>', PAGES["en"]), [])
@@ -153,6 +154,15 @@ class Pagine(unittest.TestCase):
             self.assertEqual(re.findall(r'<option value="(\d*)"', stelle), [""] + [str(s) for s in sezioni_tauri.SOGLIE])
             programmi = re.search(r'data-filter="program">(.*?)</select>', pagina, re.S)[1]
             self.assertEqual(re.findall(r'<option value="([^"]*)"', programmi), [""] + [p["id"] for p in PROGRAMMI["programs"]])
+
+    def test_il_filtro_intermedio_compare_solo_con_voci_di_quel_livello(self):
+        ai = {"entries": [{"level": "base"}, {"level": "avanz"}]}
+        for lingua in ("it", "en"):
+            with self.subTest(lingua=lingua):
+                self.assertNotIn('value="intermedio"', sezioni_tauri.filtri_nuovi(lingua, PROGRAMMI, ai))
+                positivo = copy.deepcopy(ai)
+                positivo["entries"][0]["level"] = "intermedio"
+                self.assertIn('value="intermedio"', sezioni_tauri.filtri_nuovi(lingua, PROGRAMMI, positivo))
 
     def test_le_pagine_e_catalog_js_sono_aggiornati(self):
         self.assertEqual(sezioni_tauri.main(["--check"]), 0)

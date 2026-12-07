@@ -43,7 +43,7 @@ TETTO = 500
 LOTTO = 60
 MAX_ELENCO = 8 * 1024 * 1024
 TIPI = ("repo", "mcp", "skill")
-LIVELLI = ("base", "avanz")
+LIVELLI = ("base", "intermedio", "avanz")
 MAX_PRINCIPIANTE = 90  # la card mostra 2 righe di testo (circa 45 caratteri l'una): oltre si taglia con «…»
 MAX_INTERMEDIO = 200  # #207: il livello intermedio sta tra la card e il testo esperto
 MAX_ESPERTO = 420
@@ -341,6 +341,10 @@ def controlla(ai, programmi, categorie, app_curate):
                 valore = testi.get(livello, {}).get(lingua)
                 if not isinstance(valore, str) or not valore.strip() or len(valore) > massimo:
                     no("E_TESTO", f"{etichetta}: testo {livello}/{lingua} mancante, vuoto o oltre {massimo} caratteri")
+        for lingua in ("it", "en"):
+            intermedio = testi["intermediate"][lingua].strip()
+            if any(intermedio == testi[altro][lingua].strip() for altro in ("beginner", "expert")):
+                no("E_INTERMEDIO_COPIA", f"{etichetta}: intermediate/{lingua} uguale a beginner o expert")
         # Criteri di uscita #209: testi nostri, non stampi.
         nome_basso = voce.get("name", "").lower()
         for lingua in ("it", "en"):

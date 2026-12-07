@@ -1177,6 +1177,27 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const CAESIUM: crate::CraftApp = crate::CraftApp {
+    id: "caesium",
+    name: "Caesium Image Compressor",
+    tagline: "Compress and resize images locally",
+    repo: "Lymphatus/caesium-image-compressor",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [113, 81, 157],
+    ink_light: [75, 43, 119],
+    ink_dark: [197, 171, 224],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "SaeraSoft",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://saerasoft.com/caesium"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const DUPLICATI: crate::CraftApp = crate::CraftApp {
     id: "duplicati",
     name: "Duplicati",
@@ -4859,6 +4880,7 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
 };
 
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    CAESIUM,
     DUPLICATI,
     NORMCAP,
     crate::archivi_linux::FILEE,

@@ -2148,8 +2148,27 @@ pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Caesium's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::CAESIUM.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("caesium-image-compressor-{version}-win-portable.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("Lymphatus/caesium-image-compressor", "v2.8.4") => {
+            &[("caesium-image-compressor-2.8.4-win-portable.zip", 30_031_756, "eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256")]
+        }
+        ("Lymphatus/caesium-image-compressor", "v2.8.5") => {
+            &[("caesium-image-compressor-2.8.5-win-portable.zip", 30_106_368, "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839")]
+        }
         ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
             "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
             110_167_552,

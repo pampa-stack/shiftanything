@@ -383,6 +383,7 @@ fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
         && relative.file_name().and_then(OsStr::to_str).is_some_and(|name| {
             app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe")))
                 || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
+                || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
         })
 }
 
@@ -577,6 +578,15 @@ pub(crate) mod tests {
         assert!(is_root_executable(Path::new("localsend_app.exe"), localsend));
         assert!(!is_root_executable(Path::new("nested/localsend_app.exe"), localsend));
         assert!(!is_root_executable(Path::new("localsend_app.exe"), other));
+    }
+
+    #[test]
+    fn caesium_zip_executable_is_accepted_only_at_the_root_for_caesium() {
+        let caesium = CraftApp::by_id("caesium").unwrap();
+        let other = CraftApp::by_id("photocraft").unwrap();
+        assert!(is_root_executable(Path::new("Caesium Image Compressor.exe"), caesium));
+        assert!(!is_root_executable(Path::new("nested/Caesium Image Compressor.exe"), caesium));
+        assert!(!is_root_executable(Path::new("Caesium Image Compressor.exe"), other));
     }
 
     /// A folder on a network share is the same folder after `canonicalize`.

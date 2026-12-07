@@ -55,7 +55,8 @@ class DatiDellaScheda(unittest.TestCase):
             self.assertEqual(app["release"]["date"], voce["last_commit"])
             self.assertEqual(app["stars"]["count"], voce["stars"]["count"])
             self.assertEqual(app["agent"]["kind"], "ai_" + voce["kind"])
-            self.assertEqual((app["logo"], app["screenshots"]), ("", []))  # nessuna immagine di terzi
+            self.assertEqual(app["logo"], f'media/ai-icons/{voce["id"]}.png')
+            self.assertEqual(app["screenshots"], [])
 
     def test_licenza_non_dichiarata_ha_il_testo_della_lingua(self):
         senza = next(v for v in AI["entries"] if not v["license"]["declared"])
@@ -89,6 +90,23 @@ class ConIlGeneratoreDiRegia(unittest.TestCase):
                 self.assertIn(f'data-favorite-app="{voce["id"]}"', scheda)
                 dettaglio = self.design.detail_content(lingua, app)
                 self.assertIn(f"<h1>{voce['name'].replace('&', '&amp;')}</h1>", dettaglio, voce["id"])
+
+    def test_il_logo_rimane_nella_testata_e_l_anteprima_diventa_spiegazione(self):
+        import ai_pagine
+        originals = {name: getattr(self.design, name) for name in ('action', 'app_attributes', 'card', 'detail_content')}
+        ai_pagine.etichette(self.design)
+        ai_pagine.applica(self.design, AI, 'it', PROGRAMMI)
+        try:
+            for kind in ('repo', 'mcp', 'skill'):
+                entry = next(entry for entry in AI['entries'] if entry['kind'] == kind)
+                app = ai_scheda.come_app(entry, 'it', PROGRAMMI)
+                card = self.design.card('it', app)
+                self.assertIn(app['logo'], card)
+                self.assertIn('data-ai-explain', card)
+                self.assertNotIn('<button class="preview-shot', card)
+        finally:
+            for name, function in originals.items():
+                setattr(self.design, name, function)
 
     def test_la_lista_intera_si_disegna(self):
         for lingua in ("it", "en"):

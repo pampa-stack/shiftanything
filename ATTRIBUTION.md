@@ -174,3 +174,24 @@ The Duplicati and Plakar Community galleries link to images from their official 
 The NetNewsWire 7 Mac preview and icon are from Brent Simmons and the NetNewsWire contributors, who invite reuse of these images in coverage of the app. The bundled preview is a 1668 × 1022 downscale of the published light-mode screenshot. See the [official assets](https://netnewswire.com/screenshots-mac-7.html) and the native media manifest for its source URL and SHA-256. The Karabiner-Elements and Signal Desktop galleries fetch the images published in the official Karabiner documentation and Signal download page. Their source pages and exact URLs are recorded in the catalog.
 
 The catalog includes the official MarkEdit, Capso and Vorssaint Tools icons and one preview for each app, plus an official Mist preview. Source URLs, hashes and preview resizing are recorded in `apps/shiftanything-tauri-proof/media-provenance.json`. The catalogs link to the remaining previews from the same upstream releases.
+
+## AI repository identification images (#272)
+
+`assets/ai-icons/SOURCES.json` records **each** image in `assets/ai-icons/`
+and its identical bundled copy in
+`apps/shiftanything-tauri-proof/frontend/media/ai-icons/`: project/title, owner,
+original URL, repository commit when applicable, retrieval date, original and
+normalized SHA-256, dimensions, byte count, declared image licence (or explicit
+absence), source attempts and transformation. Project code licences are separate
+metadata, never asserted to license an avatar or logo. The operator explicitly
+authorized these marks/avatars in #272 solely to identify the corresponding
+repository, overriding the general exclusion of third-party identity artwork.
+No source code from those projects was read. No general licence to the marks or
+endorsement by their owners is claimed.
+
+Normalized with our `tools/ai_icone.py` (Pillow; SVG conversion, when necessary,
+uses the separately installed ImageMagick executable). Generated fallback PNGs,
+if needed, use our own letter forms in that script and are original work by
+ShiftAnything contributors, MIT OR Apache-2.0, without third-party fonts or art.
+The small HTML/JSON examples in `tools/tests/test_ai_icone.py` are original test
+inputs authored in this change, under the same repository licence.

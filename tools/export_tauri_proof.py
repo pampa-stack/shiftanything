@@ -37,6 +37,7 @@ sys.path.append(str(root / 'tools'))
 import agente_schema
 import ai_pagine
 import ai_scheda
+import ai_icone
 import etichette_tauri
 import sezioni_tauri
 # Doop draws one {kind, source} per card; the real badge (official MCP, community MCP with stars and licence, none found) is set afterwards.
@@ -94,6 +95,8 @@ for app in ([] if catalog_only else design.APPS[:6]):
         (out / name).write_bytes(data)
         mapping[url] = name
         manifest.append(dict(app=app['id'], slot=slot, source=url, file=name, sha256=hashlib.sha256(data).hexdigest()))
+# AI images use the same local mapping as app logos, in cards, rows and details.
+mapping.update({path: path for path in ai_icone.install().values()})
 # Unknown assets are visibly absent in this six-app proof. Never fetch remote images in the webview.
 missing = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/%3E'
 def local_image(url, cls, alt='', *, lazy=False):

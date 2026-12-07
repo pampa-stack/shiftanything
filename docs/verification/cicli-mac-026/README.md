@@ -2,7 +2,7 @@
 
 Prove sul MacBook Air Apple Silicon assegnato dal MAIN, da SSH, il 7 dicembre
 2026 dalle 22:23 CET. Base `deb9691a` (0.25.0): **176 → 178 Mac**, Linux 311 e
-Windows 91 invariati, 618 schede. Due nuove app: Cutter e DashBeam. Nessuna immagine Mac.
+Windows 91 invariati nel solo lotto, 618 schede. Due nuove app: Cutter e DashBeam. Nessuna immagine Mac.
 
 ## Cutter — ciclo completo e #141
 
@@ -106,3 +106,12 @@ riproduzione UI attribuita. I due ticket restano aperti.
 Python48+9 e Node11, generatori. Nessuna pagina toccata. I due cicli nuovi non
 esauriscono l'obiettivo generale di20 nuove app per la0.26: questo lotto ne
 consegna2. Nessuna app esclusa conta come ciclo riuscito.
+
+
+Riallineamento richiesto dal MAIN: `origin/main0c6b1c3f` (PR283 Linux) unito,
+conservando le due qualifiche Mac; unica collisione nel file generato delle
+edizioni, rigenerato a18. Conteggio del commit `03a00efd`: **Mac178, Linux315,
+Windows91, 618 schede**. Fmt, clippy, core/native, Python48 e Node11 ripetuti
+sull'Air dopo il merge e riusciti. Nessun check CI riportato dal ramo su GitHub.
+I profili dei cicli sono già rimossi; target e strumenti Air restano nello
+scratch per i candidati successivi richiesti dal MAIN, da pulire a fine lavoro.

@@ -535,6 +535,29 @@ fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds
         .map(|asset| (asset, PackageKind::PortableZip))
 }
 
+fn reviewed_windows_zip<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if platform.os != Os::Windows {
+        return None;
+    }
+    if stems.contains(&crate::curated::LOCALSEND.id) {
+        return Some(localsend_windows_package(release, platform, kinds));
+    }
+    if stems.contains(&crate::curated::FREAC.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::freac_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    None
+}
+
 /// The package the launcher would take for `app` on `platform`, by its recipes alone, without
 /// asking whether the app was proven there. What the automatic check runs (#208): a candidate is
 /// not an installable release until `pick_asset` admits it.
@@ -546,8 +569,8 @@ pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform
 
     use crate::curated::NEXTCLOUD_DESKTOP;
 
-    if stems.contains(&LOCALSEND.id) && platform.os == Os::Windows {
-        return localsend_windows_package(release, platform, kinds);
+    if let Some(picked) = reviewed_windows_zip(release, stems, platform, kinds) {
+        return picked;
     }
 
     if let Some(picked) = lot_package(release, stems, platform, kinds) {
@@ -1039,6 +1062,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if stems.contains(&crate::curated::FREAC.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     if crate::archivi_linux::recipe(stems).is_some() {
         return platform == linux_x64;
@@ -1240,6 +1266,21 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn freac_windows_zip_requires_the_exact_proven_release_bytes() {
+        let app = crate::curated::FREAC;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v1.1.6", "v1.1.7"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Windows ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert!(asset.name.ends_with("-windows-x64.zip"));
+            let asset = release.assets.iter_mut().find(|asset| asset.name.ends_with("-windows-x64.zip")).expect("ZIP");
+            asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
     /// The tests' example app (#172): a made-up release is taken for it through the generic rule.
     const EXAMPLE: &str = crate::catalog::EXAMPLE_APP_ID;
 

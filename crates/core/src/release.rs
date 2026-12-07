@@ -2122,6 +2122,19 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 }
 
 // Official package receipts apply only to the original repository, tag and exact asset.
+/// A fre:ac Windows ZIP is admitted only at the independently measured bytes of the proven releases.
+pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::FREAC.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("freac-{version}-windows-x64.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
         ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
@@ -2633,12 +2646,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
-        ("enzo1982/freac", "v1.1.6") => {
-            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
-        }
-        ("enzo1982/freac", "v1.1.7") => {
-            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
-        }
+        ("enzo1982/freac", "v1.1.6") => &[
+            ("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918"),
+            ("freac-1.1.6-windows-x64.zip", 21_421_405, "1b9af77be45efbbefa6f97e7d38e76a46f0eab66e98754b6b49de75d28dcfd2f"),
+        ],
+        ("enzo1982/freac", "v1.1.7") => &[
+            ("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12"),
+            ("freac-1.1.7-windows-x64.zip", 22_135_545, "ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110"),
+        ],
         ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
             &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
         }

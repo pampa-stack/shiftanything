@@ -18,4 +18,3 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
      0x200037 (has no name): ()  1x800+1280+0  +1280+0
      0x200038 (has no name): ()  1280x1+0+-1  +0+-1
      0x200039 (has no name): ()  1280x1+0+800  +0+800
-

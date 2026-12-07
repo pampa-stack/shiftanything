@@ -1,7 +1,7 @@
 # Cicli Mac 0.26 — parte 3
 
 Prove sul solo MacBook Air Apple Silicon assegnato dal MAIN, da SSH, il
-7 dicembre 2026. Segue la [parte 2](../parte-2/README.md), PR #320.
+7–8 dicembre 2026. Segue la [parte 2](../parte-2/README.md), PR #320.
 Nessuna immagine Mac e nessun sorgente delle app terze letto.
 
 ## Frescobaldi
@@ -86,3 +86,38 @@ Il MAIN riferisce di aver verificato data/ora e rimosso soltanto quel percorso
 (255byte, nessun processo residuo, assenza ricontrollata dopo5s).
 Stesso problema di isolamento segnalato in #323; causa precisa non provata.
 Wireshark resta esclusa: nessuna fonte nativa nuova, ricetta o qualifica aggiunta.
+
+## Ultimi candidati GitHub, senza apertura
+
+[Yubico Authenticator7.5.0](yubico-7.5.0-preflight.txt): universal arm64,
+Developer ID `LQA3CS5MM7`, notarizzata. Il filtro rileva
+`com.apple.security.app-sandbox` e si ferma prima dell'apertura: il container
+usa la Library personale e non è compatibile con questo profilo reindirizzato.
+La presenza dell'entitlement non è stata chiamata richiesta TCC osservata.
+
+[gmpublisher3.0.0](gmpublisher-3.0.0-preflight.txt): universal arm64, ma nessun
+TeamIdentifier e firma rigorosa fallita (code object is not signed at all).
+Filtro fermato prima di Gatekeeper e permessi; app mai aperta.
+
+Dopo il difetto CFPreferences osservato non si assume più che la sola assenza
+di chiavi permesso provi l'isolamento delle preferenze. Per questi due bundle
+il rifiuto avviene già sui filtri statici precedenti; nessuna apertura aggiuntiva
+per cercare scritture di domini. Non si dichiara deducibile dai soli simboli del
+binario il percorso effettivo usato da CFPreferences. Un ulteriore candidato
+che superi i filtri richiede un controllo del dominio delle preferenze prima
+di autorizzare l'apertura; l'assenza di prove non vale come PASS.
+
+La riserva GitHub letta comprende inoltre Aerialv4.2.0/v4.1.12/v4.1.11 e
+Mouziv0.2.1/v0.2.0/v0.1.6: nessun asset standalone DMG/app.zip arm64 trovato
+nelle pagine release/expanded_assets selezionate. Non si dichiara assente ogni
+altra forma di distribuzione. Altri editori esterni al canale GitHub rimangono
+candidati da valutare, senza qualifica implicita.
+
+## Esito del lotto
+
+Nessuna nuova qualifica in questa parte: **179 Mac**, contro176 all'avvio
+complessivo della sessione. Cutter, DashBeam e Wasabi Wallet sono già nelle
+PR306 e320 unite dal MAIN. Restano aperti #323 (isolamento preferenze) e #312
+(test preesistente che tenta SSH). #265/#266 restano al referto della parte1,
+senza correzioni UI dichiarate. La chiusura del lotto è motivata dai filtri e
+dal difetto di isolamento riscontrato, senza abbassare i controlli.

@@ -2334,10 +2334,10 @@
             {
               "app": "alttab",
               "use": {
-                "it": "Seleziona una finestra dalle anteprime con la tastiera.",
-                "en": "Select a window from previews using the keyboard."
+                "it": "Passa tra le anteprime con la tastiera e filtra le finestre per titolo.",
+                "en": "Switch previews with the keyboard and filter windows by title."
               },
-              "source": "https://github.com/lwouis/alt-tab-macos#readme"
+              "source": "https://github.com/lwouis/alt-tab-macos/releases/tag/v11.11.0"
             },
             {
               "app": "dockdoor",

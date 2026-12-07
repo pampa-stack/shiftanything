@@ -1177,6 +1177,27 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const NORMCAP: crate::CraftApp = crate::CraftApp {
+    id: "normcap",
+    name: "NormCap",
+    tagline: "Capture text from the screen",
+    repo: "dynobo/normcap",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [72, 125, 165],
+    ink_light: [27, 63, 91],
+    ink_dark: [152, 197, 230],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "dynobo",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://dynobo.github.io/normcap/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const NEXTCLOUD_DESKTOP: crate::CraftApp = crate::CraftApp {
     id: "nextcloud-desktop",
     name: "Nextcloud Desktop",
@@ -1895,27 +1916,6 @@ pub const KOBOLDCPP: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
-pub const DOOP: crate::CraftApp = crate::CraftApp {
-    id: "doop",
-    name: "Doop",
-    tagline: "Create and edit designs",
-    repo: "doop-design/doop",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [40, 100, 160],
-    ink_light: [20, 70, 120],
-    ink_dark: [160, 205, 245],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "Doop contributors",
-    msi_publisher: None,
-    bundle: None,
-    site: Some("https://doop.design/"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const ESEARCH: crate::CraftApp = crate::CraftApp {
     id: "esearch",
     name: "eSearch",
@@ -2166,6 +2166,27 @@ pub const LRCGET: crate::CraftApp = crate::CraftApp {
     site: Some("https://github.com/tranxuanthang/lrcget"),
     mac_bundle_name: None,
     mac_team: None,
+};
+
+pub const DOOP: crate::CraftApp = crate::CraftApp {
+    id: "doop",
+    name: "Doop",
+    tagline: "Collaborative design canvas for people and agents",
+    repo: "doop-design/doop",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 90],
+    ink_light: [35, 65, 45],
+    ink_dark: [181, 205, 189],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Doop project",
+    msi_publisher: None,
+    bundle: Some("design.doop.desktop"),
+    site: Some("https://doop.design/docs/get-started"),
+    mac_bundle_name: Some("doop"),
+    mac_team: Some("N29YR8ZK97"),
 };
 
 pub const SOLOMD: crate::CraftApp = crate::CraftApp {
@@ -2498,10 +2519,10 @@ pub const KOHARU: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Koharu project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("Koharu"),
     site: Some("https://koharu.rs"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("N5PLXFL6MK"),
 };
 
 pub const UELI: crate::CraftApp = crate::CraftApp {
@@ -4880,6 +4901,7 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
 };
 
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    NORMCAP,
     crate::archivi_linux::FILEE,
     crate::archivi_linux::TASKEXPLORER,
     crate::archivi_linux::OPENREFINE,
@@ -4917,7 +4939,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     SONIC_VISUALISER,
     GANTTPROJECT,
     ESEARCH,
-    DOOP,
     KOBOLDCPP,
     MUMBLE,
     LOGSEQ,
@@ -4929,6 +4950,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     LAP,
     LRCGET,
     SOLOMD,
+    DOOP,
     OPENDECK,
     BEEKEEPER_STUDIO,
     CLYPRA,

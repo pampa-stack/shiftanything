@@ -1,0 +1,17 @@
+### ct025-probe-mailcraft-v2
+CURL_EXIT=0
+FILE mailcraft-0.15.0-windows-x64.msi bytes=29908992 sha256=3f083ef357c02056b445f1459bd83b6fc2e02327e72d9e670508d2af6759f72c
+PROP ALLUSERS=1
+PROP Manufacturer=MailCraft contributors
+PROP ProductCode={CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1}
+PROP ProductName=MailCraft
+PROP ProductVersion=0.15.0
+PROP UpgradeCode={647FB3CC-7876-4DC8-84D9-CE2DD295D1C7}
+MSIEXEC_INSTALL_EXIT=0
+REG {CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1} | DisplayName=MailCraft | Publisher=MailCraft contributors | DisplayVersion=0.15.0 | InstallLocation= | WindowsInstaller=1 | SystemComponent=
+NEWDIR C:\Program Files\MailCraft
+EXE mailcraft-cli.exe FileVersion= Signed=NotSigned
+EXE mailcraft.exe FileVersion=0.15.0 Signed=NotSigned
+LNK MailCraft.lnk -> C:\WINDOWS\Installer\{CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1}\MailcraftIcon.ico
+MSIEXEC_REMOVE {CBCA4D6C-C7DF-44F2-9CEE-CC30133B26F1} EXIT=0
+LEFT 0 uninstall records

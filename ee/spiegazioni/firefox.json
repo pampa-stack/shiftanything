@@ -1,9 +1,9 @@
 {
  "checked": {
-  "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
-  "content_sha256": "8f84701eb50f7b8bd4f97f56e0c9e969ce25889cff5a1fbde8f8f5dacc7b68e6"
+  "commit": "33d569888c777e03a147c8318550602589eca55d",
+  "content_sha256": "26e0ffc42f8b19dc220e45ab5a028c592f3a7e5fbb746308f4bdb052e14d5d8f"
  },
- "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
+ "commit": "33d569888c777e03a147c8318550602589eca55d",
  "faq": [
   {
    "answer": {
@@ -14,7 +14,7 @@
     {
      "quote": "is a fast, reliable and private web browser",
      "sha256": "aa18ee50d40d12baf0dca7b7303cd6bbf5d50627d2aab5797d3271890c496018",
-     "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/9c70d5d48c866afc2e581d6b7ff6de98a1371d99/README.md"
+     "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/33d569888c777e03a147c8318550602589eca55d/README.md"
     },
     {
      "quote": "Firefox supports several remote protocols, which allow to inspect and control",
@@ -62,23 +62,23 @@
    "cites": [
     {
      "quote": "Windows 10 or later",
-     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
-     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
+     "sha256": "383c7af35d7f36fcec966b5debd8d29f370c4dd1da92bd698431f7876bb8e76a",
+     "url": "https://www.firefox.com/en-US/firefox/161.0.1/system-requirements/"
     },
     {
      "quote": "macOS 10.15 or later",
-     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
-     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
+     "sha256": "383c7af35d7f36fcec966b5debd8d29f370c4dd1da92bd698431f7876bb8e76a",
+     "url": "https://www.firefox.com/en-US/firefox/161.0.1/system-requirements/"
     },
     {
      "quote": "500MB of hard drive space",
-     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
-     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
+     "sha256": "383c7af35d7f36fcec966b5debd8d29f370c4dd1da92bd698431f7876bb8e76a",
+     "url": "https://www.firefox.com/en-US/firefox/161.0.1/system-requirements/"
     },
     {
      "quote": "200 MB hard drive space GNU/Linux Software Requirements",
-     "sha256": "12ed2324f27a7cad8e0691244eb2ae5cab3e3b5ea99e0ab383887e5060f10455",
-     "url": "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
+     "sha256": "383c7af35d7f36fcec966b5debd8d29f370c4dd1da92bd698431f7876bb8e76a",
+     "url": "https://www.firefox.com/en-US/firefox/161.0.1/system-requirements/"
     }
    ],
    "question": {
@@ -95,7 +95,7 @@
  "id": "firefox",
  "mode": "docs",
  "model": "gpt-6",
- "release": "161.0",
+ "release": "161.0.1",
  "repo": "https://github.com/mozilla-firefox/firefox",
  "sections": {
   "code": {
@@ -222,7 +222,7 @@
       {
        "quote": "is a fast, reliable and private web browser",
        "sha256": "aa18ee50d40d12baf0dca7b7303cd6bbf5d50627d2aab5797d3271890c496018",
-       "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/9c70d5d48c866afc2e581d6b7ff6de98a1371d99/README.md"
+       "url": "https://raw.githubusercontent.com/mozilla-firefox/firefox/33d569888c777e03a147c8318550602589eca55d/README.md"
       },
       {
        "quote": "Firefox supports several remote protocols, which allow to inspect and control",
@@ -238,5 +238,5 @@
    ]
   }
  },
- "tag": "FIREFOX_161_0_RELEASE"
+ "tag": "FIREFOX_161_0_1_RELEASE"
 }

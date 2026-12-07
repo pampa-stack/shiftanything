@@ -306,6 +306,44 @@ class ReleaseWatchTests(unittest.TestCase):
         self.assertEqual(self.catalog[0]["release"]["version"], "v0.5.0")
         self.assertEqual(self.catalog[0]["release"]["date"], "2026-11-27")
 
+    def test_new_release_keeps_platforms_whose_downloads_are_still_published(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied.
+        cases = [
+            ("example/editor", "PortableEditor-2.0.dmg", "macos"),
+            ("example/editor", "PortableEditor-2.0.AppImage", "linux"),
+            ("example/editor", "PortableEditor-2.0.msi", "windows"),
+            ("example/editor", "PortableEditor-Setup-2.0.exe", "windows"),
+            ("example/editor", "Editor-2.0.exe", "windows"),
+            ("example/editor", "EditorSetup.exe", "windows"),
+            ("example/editor", "editor-linux-x64.tar.gz", "linux"),
+            ("example/editor", "editor-linux-arm64.tar.zst", "linux"),
+            ("example/editor", "editor-linux-x64", "linux"),
+            ("example/editor", "editor_darwin_arm64_2.0", "macos"),
+            ("example/editor", "Editor-macos.zip", "macos"),
+            ("example/editor", "Editor-windows.zip", "windows"),
+            ("lwouis/alt-tab-macos", "AltTab-2.0.zip", "macos"),
+            ("desktop/desktop", "GitHub.Desktop-arm64.zip", "macos"),
+        ]
+        for repo, filename, platform in cases:
+            with self.subTest(filename=filename):
+                base = f"https://github.com/{repo}/releases"
+                before = {"platform": platform, "size_min": 10, "size_max": 10}
+                card = {"id": "editor", "repo": f"https://github.com/{repo}", "release": {
+                    "version": "v1.0", "date": "2026-11-01", "source": f"{base}/tag/v1.0", "packages": [before]}}
+                data = {"tag_name": "v2.0", "html_url": f"{base}/tag/v2.0", "published_at": "2026-12-07T00:00:00Z",
+                        "assets": [{"name": filename, "size": 20, "browser_download_url": f"{base}/download/v2.0/{filename}"}]}
+                with patch.object(updater, "github", return_value=data):
+                    report, _, _ = updater.refresh([card], {"profiles": []}, {}, set(), "2026-12-07")
+                self.assertEqual(report["skipped"], [])
+                self.assertEqual({row["platform"] for row in card["release"]["packages"]}, {platform})
+                self.assertGreater(card["release"]["packages"][0]["size_min"], before["size_min"])
+                # Once the asset really disappears, never carry an old version's size forward.
+                data["assets"] = []
+                data.update(tag_name="v3.0", html_url=f"{base}/tag/v3.0")
+                with patch.object(updater, "github", return_value=data):
+                    updater.refresh([card], {"profiles": []}, {}, set(), "2026-12-07")
+                self.assertEqual(card["release"]["packages"], [])
+
     def test_same_version_keeps_curated_platform_with_unrecognized_package(self):
         windows = {"platform": "windows", "size_min": 100, "size_max": 100}
         self.catalog[0]["release"] = {

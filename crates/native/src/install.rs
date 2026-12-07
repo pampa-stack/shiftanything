@@ -811,13 +811,16 @@ fn install_at_with_profile(
 /// bypassing the guard and recording a false installed version (finding: version not bound to the
 /// release). We require the version encoded in the asset filename and the release tag embedded in
 /// the download URL to agree with the release version before any bytes are fetched.
+#[cfg(any(windows, test))]
+fn reviewed_windows_msi_bound(app: &CraftApp, repo: &str, release: &Release, asset: &Asset) -> bool {
+    app.release_repository() == repo && release::reviewed_windows_msi_asset(repo, release, asset)
+}
+
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
-        return (cfg!(target_arch = "x86_64") && app.repo == repo && release::reviewed_windows_msi_asset(repo, release, asset))
-            .then_some(())
-            .ok_or_else(mismatch);
+        return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
     }
     // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
@@ -4446,6 +4449,18 @@ mod tests {
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }
         }
+    }
+
+    #[test]
+    fn reviewed_windows_msi_uses_the_apps_official_release_repository() {
+        let app = artcraft_launcher_core::curated::NEXTCLOUD_DESKTOP;
+        let repo = app.release_repository();
+        let release = release::release_from_sums(repo, "v35.0.3", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name == "Nextcloud-35.0.3-x64.msi").unwrap();
+        assert!(super::reviewed_windows_msi_bound(&app, repo, &release, asset));
+        assert!(!super::reviewed_windows_msi_bound(&app, app.repo, &release, asset));
+        let changed = Asset { sha256: None, ..asset.clone() };
+        assert!(!super::reviewed_windows_msi_bound(&app, repo, &release, &changed));
     }
 
     #[test]

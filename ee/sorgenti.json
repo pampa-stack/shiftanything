@@ -13,14 +13,14 @@
     "motivo": "La versione della scheda (1.23.0) è quella del Mac App Store: in OutlineFoundation/outline-apps non esiste un tag con quel nome, e dopo client_macos/v1.19.5 il client pubblica solo tag rc (letti con gh api il 30 nov 2026). Si spiega il codice del tag rc di macOS, client_macos/v1.23.0-rc.1 (l'unico rc macOS di 1.23.0, commit 40b2a230); non è un tag stabile."
   },
   "firefox": {
-    "tag": "FIREFOX_161_0_RELEASE",
-    "versione": "161.0",
-    "motivo": "Il repository Mozilla usa il formato FIREFOX_<versione con underscore>_RELEASE, non v161.0. Tag verificato con git ls-remote; commit 9c70d5d48c866afc2e581d6b7ff6de98a1371d99. La documentazione ufficiale rimanda da firefox-source-docs.mozilla.org a source.firefox.dev: qui le pagine sono dichiarate esplicitamente.",
+    "tag": "FIREFOX_161_0_1_RELEASE",
+    "versione": "161.0.1",
+    "motivo": "Il repository Mozilla usa il formato FIREFOX_<versione con underscore>_RELEASE. Il tag della patch 161.0.1 è verificato tramite i riferimenti Git pubblici; le pagine ufficiali restano dichiarate esplicitamente per la verifica in modo docs, senza leggere codice.",
     "documentazione": [
       "https://source.firefox.dev/docs/remote/index.html",
       "https://source.firefox.dev/docs/toolkit/profile/index.html",
       "https://source.firefox.dev/docs/toolkit/components/telemetry/index.html",
-      "https://www.firefox.com/en-US/firefox/161.0/system-requirements/"
+      "https://www.firefox.com/en-US/firefox/161.0.1/system-requirements/"
     ]
   }
 }

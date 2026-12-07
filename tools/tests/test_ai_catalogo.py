@@ -89,6 +89,9 @@ def cattivi():
     def testo_vuoto(ai):
         ai["entries"][0]["text"]["expert"]["en"] = "  "
 
+    def intermedio_copia(ai):
+        ai["entries"][0]["text"]["intermediate"]["it"] = ai["entries"][0]["text"]["beginner"]["it"]
+
     def id_non_del_repo(ai):
         ai["entries"][0]["id"] = "ai-example-org--altro"
 
@@ -155,6 +158,7 @@ def cattivi():
         "E_LICENZA": lambda ai: ai["entries"][0]["license"].update(declared=False),
         "E_COPYLEFT": cambia(1, copyleft=False),
         "E_TESTO": testo_vuoto,
+        "E_INTERMEDIO_COPIA": intermedio_copia,
         "E_PROGRAMMA": lambda ai: ai["entries"][0]["compatible"][0].update(source="https://example.org/mcp"),
         "E_ID_REPO": id_non_del_repo,
         "E_BEGINNER_STAMPO": beginner_stampo,
@@ -599,6 +603,24 @@ class Controlli(unittest.TestCase):
         ai["entries"] = [voce(f"org/r{i:03d}", "repo", "MIT") for i in range(501)]
         with self.assertRaisesRegex(tool.Errore, "E_TETTO"):
             self.controlla(ai)
+
+    def test_intermedio_mancante_o_copiato_e_rifiutato(self):
+        for lingua in ("it", "en"):
+            for altro in (None, "beginner", "expert"):
+                with self.subTest(lingua=lingua, altro=altro):
+                    ai = valido()
+                    testi = ai["entries"][0]["text"]
+                    if altro is None:
+                        del testi["intermediate"][lingua]
+                    else:
+                        testi["intermediate"][lingua] = " " + testi[altro][lingua] + " "
+                    with self.assertRaisesRegex(tool.Errore, "E_TESTO" if altro is None else "E_INTERMEDIO_COPIA"):
+                        self.controlla(ai)
+
+    def test_una_voce_di_livello_intermedio_supera_la_validazione(self):
+        ai = valido()
+        ai["entries"][0]["level"] = "intermedio"
+        self.controlla(ai)
 
     def test_intermedio_oltre_il_massimo_e_rifiutato(self):
         ai = valido()

@@ -79,6 +79,17 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "esearch", repo: "xushengfeng/eSearch", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "doop", repo: "doop-design/doop", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "koboldcpp", repo: "LostRuins/koboldcpp", kind: PackageKind::LinuxExecutable, package: "", executable: "" },
+    LotRecipe { id: "hula", repo: "HuLaSpark/HuLa", kind: PackageKind::Deb, package: "hu-la", executable: "hula" },
+    LotRecipe {
+        id: "mattermost",
+        repo: "mattermost/desktop",
+        kind: PackageKind::Deb,
+        package: "mattermost-desktop",
+        executable: "/opt/Mattermost/com.Mattermost.Desktop",
+    },
+    LotRecipe { id: "kensaku", repo: "yjid/kensaku", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "dashbeam", repo: "tonyantony300/dashbeam", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "lap", repo: "julyx10/lap", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -162,6 +173,16 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("doop", "desktop-v0.15.2", "doop_0.15.2_amd64.AppImage", 84_302_328, "cd11bafd0ae85df23299cce3d4d33bb4cca3c834523d38d87e4ff659be51e6db"),
     ("koboldcpp", "v1.125.1", "koboldcpp-linux-x64-nocuda", 110_715_296, "bac6758da1a72e04175bf619d32cc09c33b1891b8dd224fd6b8afbc182801397"),
     ("koboldcpp", "v1.126.2", "koboldcpp-linux-x64-nocuda", 109_352_008, "cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269"),
+    ("hula", "v3.0.8", "HuLa_3.0.8_amd64.deb", 38_436_438, "63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2"),
+    ("hula", "v3.0.9", "HuLa_3.0.9_amd64.deb", 38_428_628, "9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235"),
+    ("mattermost", "v6.4.0", "mattermost-desktop_6.4.0-1_amd64.deb", 106_859_748, "8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80"),
+    ("mattermost", "v6.4.1", "mattermost-desktop_6.4.1-1_amd64.deb", 107_154_220, "8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba"),
+    ("kensaku", "v1.0.19", "kensaku_1.0.19_amd64.AppImage", 103_860_728, "c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d"),
+    ("kensaku", "v1.0.20", "kensaku_1.0.20_amd64.AppImage", 103_856_632, "221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5"),
+    ("dashbeam", "v0.7.2", "DashBeam_0.7.2_amd64.AppImage", 96_737_784, "7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea"),
+    ("dashbeam", "v0.7.3", "DashBeam_0.7.3_amd64.AppImage", 97_417_720, "a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9"),
+    ("lap", "v0.4.0", "Lap_0.4.0_amd64.AppImage", 288_688_632, "c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5"),
+    ("lap", "v0.4.1", "Lap_0.4.1_amd64.AppImage", 288_700_920, "8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c"),
     // LOT-RECEIPTS-END
 ];
 

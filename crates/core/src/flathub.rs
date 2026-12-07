@@ -1,7 +1,7 @@
 //! Reviewed Flathub identity and target scope for the launcher.
 use crate::{Arch, Os, Platform, curated::App};
 
-pub const RECIPES: [(&str, &str); 223] = [
+pub const RECIPES: [(&str, &str); 222] = [
     ("kopia", "io.kopia.KopiaUI"),
     ("parabolic", "org.nickvision.tubeconverter"),
     ("siyuan", "org.b3log.siyuan"),
@@ -224,7 +224,6 @@ pub const RECIPES: [(&str, &str); 223] = [
     ("trayscale", "dev.deedles.Trayscale"),
     ("opentabletdriver", "net.opentabletdriver.OpenTabletDriver"),
     ("angryip", "org.angryip.ipscan"),
-    ("openrgb", "org.openrgb.OpenRGB"),
 ];
 
 pub const IDS: [&str; RECIPES.len()] = {
@@ -468,7 +467,6 @@ pub fn approved_catalog_identity(app: &App) -> bool {
         "trayscale" => "https://github.com/DeedleFake/trayscale",
         "opentabletdriver" => "https://github.com/OpenTabletDriver/OpenTabletDriver",
         "angryip" => "https://github.com/angryip/ipscan",
-        "openrgb" => "https://gitlab.com/CalcProgrammer1/OpenRGB",
         _ => return false,
     };
     RECIPES.iter().any(|(id, flatpak_id)| {

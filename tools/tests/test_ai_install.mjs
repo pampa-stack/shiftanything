@@ -45,6 +45,9 @@ const toolViews = entry => programs.filter(program => ['claude-code', 'codex', '
   }));
 function invoke(cmd, args) {
   calls.push({cmd, args});
+  // Match the native boundary: an unchosen folder is null, never a relative empty path.
+  if (['ai_install_overview', 'ai_install', 'ai_remove', 'ai_undo'].includes(cmd) && args.project === '')
+    return {__error: 'the project folder must be an absolute path'};
   if (cmd === 'catalog_snapshot') return apps;
   if (cmd === 'ai_snapshot') return {checked_on: ai.checked_on, entries: ai.entries, programs, categories};
   if (cmd === 'native_snapshot') return {lifecycle_enabled: lifecycle, platform: {os: 'Linux'}, inventory: {apps: [], results: {}, updated_at: 0},
@@ -54,8 +57,6 @@ function invoke(cmd, args) {
   if (cmd === 'discovery_data') return {intents: [], work: {kits: [], rankings: [], confirmed: {checked_on: ai.checked_on, rows: []}}};
   if (cmd === 'ai_install_states') return Object.fromEntries([...installSpecs.keys()].map(id => [id, records.some(record => record.entry === id && record.live === 'installed')]));
   if (cmd === 'ai_install_overview') {
-    // Match the native boundary: an unchosen folder is null, never a relative empty path.
-    if (args.project === '') return {__error: 'the project folder must be an absolute path'};
     const entry = entryById(args.entryId);
     const spec = installSpecs.get(args.entryId);
     return {entry: entry.id, name: entry.name, kind: entry.kind, repo: entry.repo, installable: Boolean(spec),

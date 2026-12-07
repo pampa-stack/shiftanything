@@ -1,0 +1,91 @@
+warning: patch `egui_demo_lib v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_inspection v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+warning: patch `egui_system_font_provider v0.37.0 (https://github.com/storytold/egui.git?rev=6d518fc799681571963842f95b55a6b68431b15a#6d518fc7)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling artcraft-launcher-core v0.24.0 (<worktree>/crates/core)
+   Compiling shiftanything-tauri-proof v0.24.0 (<worktree>/apps/shiftanything-tauri-proof)
+   Compiling artcraft-launcher-native v0.24.0 (<worktree>/crates/native)
+    Finished `test` profile [optimized + debuginfo] target(s) in 1m 00s
+     Running unittests src/main.rs (target/debug/deps/shiftanything_tauri_proof-19130e3822e5639b)
+
+running 68 tests
+test catalog_links::tests::what_the_link_rules_accept_is_what_the_url_parser_reads_as_a_plain_domain ... ok
+test ai_install::tests::isolated_roots_must_stay_inside_the_profile ... ok
+test catalog_list::tests::the_built_in_v2_edition_is_a_day_sequence_and_only_a_newer_file_brings_cards ... ok
+test github_stats::tests::does_not_publish_a_partial_total_from_an_interrupted_fetch ... ok
+test github_stats::tests::counts_only_published_application_packages_across_release_pages ... ok
+test launcher_update::signed::tests::a_complete_configuration_opens_the_channel_on_its_endpoint_and_trims_the_key ... ok
+test ai_install::tests::project_folders_must_be_absolute_real_directories ... ok
+test ai_install::tests::found_clients_are_profile_folders_or_executables ... ok
+test ai_install::tests::records_dedupe_and_survive_a_round_trip ... ok
+test github_stats::tests::stale_counts_remain_available_and_file_cache_is_profile_local ... ok
+test launcher_update::signed::tests::channel_fails_closed_for_partial_and_invalid_configurations ... ok
+test launcher_update::signed::tests::packages_must_come_from_the_manifest_host ... ok
+test launcher_update::signed::tests::the_check_applies_the_idle_limit_to_the_client_and_the_total_limit_to_the_download ... ok
+test launcher_update::signed::tests::the_plugin_reads_the_signed_version_requirement ... ok
+test launcher_update::signed::tests::update_request_urls_are_https_and_credential_free ... ok
+test launcher_update::tests::a_check_that_found_nothing_is_not_told_like_one_that_failed ... ok
+test launcher_update::signed::tests::windows_update_must_be_an_nsis_setup ... ok
+test launcher_update::tests::each_result_of_a_check_leaves_its_own_outcome_and_state ... ok
+test launcher_update::tests::the_agents_get_the_state_the_window_gets ... ok
+test local_api::audit::tests::key_shaped_segments_are_dropped_from_logged_paths ... ok
+test local_api::keys::tests::a_created_key_is_granted_its_keyring_permissions_until_revoked ... ok
+test local_api::keys::tests::a_key_dropped_from_the_listing_is_refused_even_while_cached ... ok
+test local_api::keys::tests::keys_survive_a_restart_only_through_the_keyring ... ok
+test local_api::keys::tests::names_and_permissions_are_required ... ok
+test local_api::keys::tests::revoking_stops_a_key_even_when_the_listing_cannot_be_written ... ok
+test catalog_list::tests::a_card_from_the_file_has_no_recipe_even_with_a_recipe_id_or_a_flathub_identity ... ok
+test catalog_list::tests::the_list_built_into_the_app_is_valid_and_every_listed_app_has_a_recipe ... ok
+test catalog_list::tests::tests_see_the_embedded_list_and_never_the_network ... ok
+test local_api::keys::tests::the_secret_never_reaches_the_disk ... ok
+test local_api::keys::tests::wrong_malformed_or_unlisted_keys_are_refused ... ok
+test discovery::tests::kits_link_every_paid_product_and_rank_every_profile ... ok
+test catalog_links::tests::catalog_link_is_tied_to_the_selected_app ... ok
+test favorites::tests::favorites_survive_restart_and_remain_in_their_profile ... ok
+test local_api::server::tests::an_agent_reading_the_inventory_sees_that_the_launcher_update_check_failed ... ok
+test local_api::server::tests::a_revoked_key_is_refused_and_no_key_reaches_a_file ... ok
+test local_api::server::tests::the_server_only_listens_on_loopback ... ok
+test media::tests::a_finished_fetch_readmits_another_worker ... ok
+test session::tests::a_declined_windows_permission_reaches_agents_as_a_cancellation_with_its_reason ... ok
+test local_api::server::tests::requests_without_a_valid_key_are_refused ... ok
+test local_api::server::tests::without_a_key_the_body_is_never_awaited ... ok
+test session::tests::installation_evidence_is_scoped_to_catalog_app_and_target ... ok
+test local_api::server::tests::browser_requests_are_refused_even_with_a_valid_key ... ok
+test local_api::server::tests::each_action_needs_its_permission_and_goes_through_the_bridge ... ok
+test local_api::server::tests::a_foreign_host_is_refused_even_with_a_valid_key ... ok
+test session::tests::only_a_single_macos_install_from_the_window_can_request_a_first_open ... ok
+test session::tests::repository_entry_replaces_the_asset_row_for_the_same_app ... ok
+test local_api::server::tests::ai_endpoints_enforce_permissions_schema_and_bridge_queue ... ok
+test session::tests::ruffle_install_offer_exposes_only_the_reviewed_apple_silicon_archive ... ok
+test session::tests::an_automatic_check_makes_an_unproven_app_installable_in_the_session ... ok
+test session::tests::an_installed_official_app_keeps_its_update_on_mac_intel ... ok
+test session::tests::naps2_offers_only_the_reviewed_package_for_its_platform ... ok
+test session::tests::linux_install_action_requires_an_appimage_for_the_tested_platform_and_recipe ... ok
+test session::tests::the_window_offers_umi_ocrs_reviewed_archive_on_linux_x64_only ... ok
+test session::tests::the_window_offers_a_lot_debian_package_on_linux_x64_only ... ok
+test shifter::tests::sources_resolve_only_documented_ids ... ok
+test startup::tests::desktop_uses_the_first_supported_system_language ... ok
+test startup::tests::desktop_language_accepts_only_known_preferences ... ok
+test tests::only_exact_embedded_documents_can_navigate ... ok
+test tests::social_opener_accepts_only_closed_ids_and_propagates_failure ... ok
+test shifter::tests::compares_profile_and_reuses_only_qualified_manual_evidence ... ok
+test shifter::tests::discovery_omits_zero_and_unknown_but_manual_shortlist_keeps_them ... ok
+test startup::tests::existing_profile_directories_and_markers_must_not_be_symlinks ... ok
+test session::tests::restart_waits_for_catalog_operations_and_reserves_the_idle_session ... ok
+test local_api::audit::tests::refusals_cannot_rotate_recorded_actions_away ... ok
+test session::tests::native_state_takes_ai_requests_publishes_live_ai_inventory_and_requires_confirmation ... ok
+test launcher_update::signed::tests::a_line_that_goes_silent_is_cut_after_the_idle_time_not_the_total_time ... ok
+test launcher_update::signed::tests::a_failed_check_is_told_by_why_from_the_errors_the_plugin_really_gives ... ok
+test launcher_update::signed::tests::a_slow_line_that_keeps_sending_finishes_where_a_total_limit_would_have_cut_it ... ok
+
+test result: ok. 68 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+
+     Running tests/it/main.rs (target/debug/deps/it-bf5d7db4488a16ee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

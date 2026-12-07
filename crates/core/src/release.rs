@@ -890,6 +890,8 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
     if repo == crate::curated::DOOP.repo {
         version::parse(tag.strip_prefix("desktop-v")?)
+    } else if repo == crate::curated::GANTTPROJECT.repo {
+        version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)
     } else if repo == crate::curated::KARING.repo {

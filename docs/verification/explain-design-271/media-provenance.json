@@ -1,0 +1,95 @@
+{
+ "catture": [
+  {
+   "file": "it-1440-ai.png",
+   "sha256": "2e270d18bdea1b81fef4f54eb435aa539b3de35b78ad31fed5cd4aa8399eaadf",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (IT sezione AI a 1440 px)"
+  },
+  {
+   "file": "it-900-ai.png",
+   "sha256": "ffc364daed2d9deb2986a9ebbf0f8629fb9b46c750dffa5f73a29c181e82df60",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (900x900), sola finestra Chromium sulle pagine generate (IT sezione AI a 900 px)"
+  },
+  {
+   "file": "it-1440-explain-lista.png",
+   "sha256": "f8d51304c39ce630489095d2305f3ff28c72c1213318f906c27baffd46a2e26f",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (IT sezione Explain lista a 1440 px)"
+  },
+  {
+   "file": "it-900-explain-lista.png",
+   "sha256": "cc688f9903ab56acebbf1708f5896c9ea4f8fd0dc29a944ca4471e1b9bf06b9a",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (900x900), sola finestra Chromium sulle pagine generate (IT sezione Explain lista a 900 px)"
+  },
+  {
+   "file": "it-1440-explain-dettaglio-handy.png",
+   "sha256": "4df105bb5a4476c3400535238038d731af9c01356b4065f1e86c11374674c40a",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (IT sezione Explain dettaglio Handy a 1440 px)"
+  },
+  {
+   "file": "it-900-explain-dettaglio-handy.png",
+   "sha256": "b2818f6a2850778355cf30655bed53088726cbc851c1750579c33110d5718a4e",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (900x900), sola finestra Chromium sulle pagine generate (IT sezione Explain dettaglio Handy a 900 px)"
+  },
+  {
+   "file": "it-1440-explain-faq-ackee.png",
+   "sha256": "d2e3c31fbcde2ceffaeddbda0eec47846f989d93adf8400525c7b13d17bc9f56",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (IT sezione Explain dettaglio Ackee (FAQ, fonte, ExplainCraft) a 1440 px)"
+  },
+  {
+   "file": "en-1440-ai.png",
+   "sha256": "61667bf4a42892d7d9d31a45a32637b7fad3d100726d55de743d782e5c3ced67",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (EN sezione AI a 1440 px)"
+  },
+  {
+   "file": "en-900-ai.png",
+   "sha256": "7ba45969aea6a5b980fed3759965ff6b8560969fcaa27c0a53d33f65b8a0d4dc",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (900x900), sola finestra Chromium sulle pagine generate (EN sezione AI a 900 px)"
+  },
+  {
+   "file": "en-1440-explain-lista.png",
+   "sha256": "d34a75cc7f0ce23cf42a4b492669c357ec99e40812141e5ecb786a10f63435a2",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (EN sezione Explain lista a 1440 px)"
+  },
+  {
+   "file": "en-900-explain-lista.png",
+   "sha256": "8f15a57303ed73a443371f061895e06a83fd00ff715b0da4b70a9d8ae966bc45",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (900x900), sola finestra Chromium sulle pagine generate (EN sezione Explain lista a 900 px)"
+  },
+  {
+   "file": "en-1440-explain-dettaglio-handy.png",
+   "sha256": "d9da55ca789023956679167cead1a72713d1b7d78418fd029e3635e8ffa3fb78",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (1440x900), sola finestra Chromium sulle pagine generate (EN sezione Explain dettaglio Handy a 1440 px)"
+  },
+  {
+   "file": "en-900-explain-dettaglio-handy.png",
+   "sha256": "84441d1760718be04498016f3c69170ad6690f7736c090a9d7461a3539ceb23e",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Xvfb Linux (900x900), sola finestra Chromium sulle pagine generate (EN sezione Explain dettaglio Handy a 900 px)"
+  }
+ ]
+}

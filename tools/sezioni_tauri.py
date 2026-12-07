@@ -121,6 +121,21 @@ def carica():
 
 EE_SPIEGAZIONI = ROOT / "ee" / "spiegazioni"
 EXPLAIN_TESTI = {
+    "schede": {"it": "Schede di Explain", "en": "Explain tabs"},
+    "spiega": {"it": "Spiega", "en": "Explain"},
+    "preferiti": {"it": "Preferiti", "en": "Favorites"},
+    "cronologia": {"it": "Cronologia", "en": "History"},
+    "tutte_spiegazioni": {"it": "Tutte le spiegazioni", "en": "All explanations"},
+    "categorie": {"it": "Categorie", "en": "Categories"},
+    "tutte_categorie": {"it": "Tutte le categorie", "en": "All categories"},
+    "ambito": {"it": "Contenuto", "en": "Content"},
+    "ambito_tutte": {"it": "Tutte", "en": "All"},
+    "ambito_faq": {"it": "Con FAQ", "en": "With FAQ"},
+    "ordina": {"it": "Ordina per", "en": "Sort by"},
+    "ordina_nome": {"it": "Nome", "en": "Name"},
+    "ordina_stelle": {"it": "Più stelle", "en": "Most stars"},
+    "ordina_recenti": {"it": "Più recenti", "en": "Most recent"},
+    "azzera": {"it": "Azzera filtri", "en": "Reset filters"},
     "cerca": {"it": "Cerca un'app da spiegare…", "en": "Search an app to explain…"},
     "livello": {"it": "Livello", "en": "Level"},
     "base": {"it": "Base · non tecnico", "en": "Basic · non-technical"},
@@ -152,6 +167,43 @@ def et(chiave, lingua):
     return EXPLAIN_TESTI[chiave][lingua]
 
 
+def estrai_categorie_app(pagina, app):
+    """Legge da Doop (la pagina già generata) gruppi e nomi localizzati delle categorie App, senza duplicarli."""
+    categorie_app = {voce["category"] for voce in app}
+    nomi = {}
+    blocco = re.search(r'<select data-filter="category">(.*?)</select>', pagina, flags=re.S)
+    if blocco:
+        for chiave, nome in re.findall(r'<option value="([^"]+)"[^>]*>([^<]+)</option>', blocco[1]):
+            if chiave in categorie_app:
+                nomi[chiave] = escape_inverso(nome)
+    gruppi = []
+    rail = re.search(r'<nav class="rail"[^>]*>(.*?)</nav>', pagina, flags=re.S)
+    if rail:
+        for titolo, corpo in re.findall(r'<details class="category-group"[^>]*><summary>([^<]+)</summary>(.*?)</details>', rail[1], flags=re.S):
+            voci = []
+            for chiave, nome in re.findall(r'data-catalog-category="([^"]+)"[^>]*>([^<]+)', corpo):
+                if chiave in categorie_app:
+                    etichetta = escape_inverso(nome)
+                    nomi.setdefault(chiave, etichetta)
+                    voci.append((chiave, etichetta))
+            if voci:
+                gruppi.append((escape_inverso(titolo), voci))
+    return gruppi, nomi
+
+
+def loghi_locali():
+    """Solo file locali già presenti in frontend/media/: mai URL remoti nel webview."""
+    cartella = FRONTEND / "media"
+    trovati = {}
+    if not cartella.is_dir():
+        return trovati
+    for est in ("png", "webp", "jpg", "svg"):
+        for percorso in sorted(cartella.glob(f"*-logo.{est}")):
+            chiave = percorso.name[: -len(f"-logo.{est}")]
+            trovati.setdefault(chiave, f"media/{percorso.name}")
+    return trovati
+
+
 def carica_spiegazioni(app):
     per_id = {voce["id"]: voce for voce in app}
     spiegate = []
@@ -167,8 +219,10 @@ def carica_spiegazioni(app):
     return spiegate, non_spiegate
 
 
-def payload_explain(lingua, app):
+def payload_explain(lingua, app, nomi_categorie=None):
     per_id = {voce["id"]: voce for voce in app}
+    nomi_categorie = nomi_categorie or {}
+    loghi = loghi_locali()
     spiegate, non_spiegate = carica_spiegazioni(app)
     dati = []
     for voce in spiegate:
@@ -185,10 +239,20 @@ def payload_explain(lingua, app):
                 ]
                 for livello in ("base", "advanced")
             }
+        stelle = scheda.get("stars") or {}
+        categoria = scheda.get("category") or ""
         dati.append(
             {
                 "id": voce["id"],
                 "name": scheda["name"],
+                "author": scheda.get("author") or "",
+                "category": categoria,
+                "category_label": nomi_categorie.get(categoria, categoria),
+                "description": (scheda.get("description") or {}).get(lingua) or "",
+                "logo": loghi.get(voce["id"]),
+                "stars": stelle.get("count") if isinstance(stelle, dict) else None,
+                "stars_url": stelle.get("source") if isinstance(stelle, dict) else None,
+                "stars_date": stelle.get("date") if isinstance(stelle, dict) else None,
                 "license": scheda.get("license") or "",
                 "repo": voce["repo"],
                 "release": voce["release"],
@@ -200,33 +264,115 @@ def payload_explain(lingua, app):
                 ],
             }
         )
-    return {"explained": dati, "pending": [{"id": v["id"], "name": v["name"]} for v in non_spiegate]}
+    return {
+        "explained": dati,
+        "pending": [
+            {
+                "id": v["id"],
+                "name": v["name"],
+                "category": v.get("category") or "",
+                "category_label": nomi_categorie.get(v.get("category") or "", v.get("category") or ""),
+            }
+            for v in non_spiegate
+        ],
+    }
 
 
-def pannello_explain(lingua, app):
-    payload = json.dumps(payload_explain(lingua, app), ensure_ascii=False).replace("</", "<\\/")
+def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
+    """Pannello Explain (#213, #271, DESIGN 07): stessa barra, colonna categorie, filtri, griglia a schede e dettaglio di App e AI."""
+    gruppi_cat = gruppi_cat or []
+    nomi_categorie = nomi_categorie or {}
+    dati_explain = payload_explain(lingua, app, nomi_categorie)
+    payload = json.dumps(dati_explain, ensure_ascii=False).replace("</", "<\\/")
+    conteggi_cat = {}
+    for voce in dati_explain["explained"]:
+        conteggi_cat[voce["category"]] = conteggi_cat.get(voce["category"], 0) + 1
+    totale_pronte = len(dati_explain["explained"])
+    totale_attesa = len(dati_explain["pending"])
+
+    gruppi_html = []
+    opzioni_cat = []
+    viste = set()
+    for titolo, voci in gruppi_cat:
+        bottoni = []
+        for chiave, etichetta in voci:
+            if chiave not in conteggi_cat:
+                continue
+            viste.add(chiave)
+            bottoni.append(
+                f'<button class="cat" type="button" data-explain-category="{escape(chiave)}" aria-pressed="false">'
+                f'{escape(etichetta)}<span class="n" data-explain-cat-count="{escape(chiave)}">{conteggi_cat[chiave]}</span></button>'
+            )
+            opzioni_cat.append(f'<option value="{escape(chiave)}">{escape(etichetta)}</option>')
+        if bottoni:
+            gruppi_html.append(f'<details class="explain-group"><summary>{escape(titolo)}</summary>{"".join(bottoni)}</details>')
+    for chiave in sorted(conteggi_cat):
+        if chiave in viste:
+            continue
+        etichetta = nomi_categorie.get(chiave, chiave)
+        gruppi_html.append(
+            f'<button class="cat" type="button" data-explain-category="{escape(chiave)}" aria-pressed="false">'
+            f'{escape(etichetta)}<span class="n" data-explain-cat-count="{escape(chiave)}">{conteggi_cat[chiave]}</span></button>'
+        )
+        opzioni_cat.append(f'<option value="{escape(chiave)}">{escape(etichetta)}</option>')
+
     html = (
         '<section class="explain-panel" data-explain-panel hidden aria-labelledby="explain-panel-title">'
-        '<div class="explain-head"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
-        f'<div><h1 id="explain-panel-title">Explain</h1><p class="explain-count" data-explain-count aria-live="polite"></p></div></div>'
-        '<div class="explain-controls">'
-        f'<label class="explain-search">{escape(et("cerca", lingua))}<input type="search" data-explain-search placeholder="{escape(et("cerca", lingua))}"></label>'
+        '<div class="explain-bar">'
+        f'<div class="explain-tabs" role="group" aria-label="{escape(et("schede", lingua))}">'
+        f'<button type="button" class="on" data-explain-tab="explain" aria-pressed="true">{escape(et("spiega", lingua))}</button>'
+        f'<button type="button" class="soon-tab" data-explain-soon="favorites" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
+        f'{escape(et("preferiti", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        f'<button type="button" class="soon-tab" data-explain-soon="history" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
+        f'{escape(et("cronologia", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
+        "</div>"
+        f'<span id="explain-tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>'
+        '<div class="spacer"></div>'
+        f'<input class="inp" type="search" data-explain-search placeholder="{escape(et("cerca", lingua))}" aria-label="{escape(et("cerca", lingua))}">'
+        "</div>"
+        '<div class="explain-body">'
+        f'<nav class="rail" aria-label="{escape(et("categorie", lingua))}">'
+        f'<button class="cat on" type="button" data-explain-category="" aria-pressed="true">'
+        f'{escape(et("tutte_spiegazioni", lingua))}<span class="n" data-explain-cat-count="">{totale_pronte}</span></button>'
+        f'{"".join(gruppi_html)}</nav>'
+        '<div class="main explain-main" data-explain-main>'
+        '<div class="mhead">'
+        f'<h1 id="explain-panel-title"><span data-explain-title>Explain</span>'
+        '<span class="cnt" data-explain-count aria-live="polite"></span></h1>'
         f'<div class="explain"><span id="explain-level-label" class="explain-label">{escape(et("livello", lingua))}</span>'
         '<div class="seg" role="group" aria-labelledby="explain-level-label">'
         f'<button type="button" class="on" data-explain-level="base" aria-pressed="true">{escape(et("base", lingua))}</button>'
         f'<button type="button" data-explain-level="advanced" aria-pressed="false">{escape(et("avanzato", lingua))}</button>'
         "</div></div></div>"
-        f'<div data-explain-list-wrap><h2>{escape(et("pronte", lingua))}</h2><div class="explain-grid" data-explain-grid></div>'
-        f'<p data-explain-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
-        '<article data-explain-detail hidden></article>'
-        f'<div class="explain-pending"><h2>{escape(et("non_spiegate", lingua))}</h2>'
-        f'<p class="explain-when">{escape(et("quando", lingua))}</p><ul data-explain-pending></ul>'
-        f'<p data-explain-pending-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
+        '<div class="explain-filters" data-explain-filters>'
+        f'<div class="seg" role="group" aria-label="{escape(et("ambito", lingua))}">'
+        f'<button type="button" class="on" data-explain-scope="all" aria-pressed="true">{escape(et("ambito_tutte", lingua))}</button>'
+        f'<button type="button" data-explain-scope="faq" aria-pressed="false">{escape(et("ambito_faq", lingua))}</button>'
+        "</div>"
+        f'<label>{escape(et("categorie", lingua))}<select data-explain-filter="category">'
+        f'<option value="">{escape(et("tutte_categorie", lingua))}</option>{"".join(opzioni_cat)}</select></label>'
+        f'<label>{escape(et("ordina", lingua))}<select data-explain-filter="sort">'
+        f'<option value="name">{escape(et("ordina_nome", lingua))}</option>'
+        f'<option value="stars">{escape(et("ordina_stelle", lingua))}</option>'
+        f'<option value="recent">{escape(et("ordina_recenti", lingua))}</option></select></label>'
+        f'<button type="button" class="btn" data-explain-reset>{escape(et("azzera", lingua))}</button>'
+        "</div>"
+        '<div data-explain-list-wrap>'
+        f'<div class="explain-section-bar"><h2>{escape(et("pronte", lingua))}</h2>'
+        f'<span class="bdg ok" data-explain-ready-badge>{totale_pronte}</span></div>'
+        '<div class="grid explain-grid" data-explain-grid></div>'
+        f'<p class="catalog-empty" data-explain-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
+        '<article class="explain-detail" data-explain-detail hidden></article>'
         '<div class="explain-craft"><img class="explain-icon" src="brand/explain-e.svg" alt="" width="38" height="38">'
-        f'<div><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
-        f'<button type="button" class="btn accent" disabled aria-describedby="explain-craft-note">{escape(et("vai", lingua))}'
-        f'<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
-        f'<span id="explain-craft-note" class="sr-only">{escape(t("in_arrivo_nota_sezione", lingua))}</span></div>'
+        f'<div class="explain-craft-copy"><h2>{escape(et("craft_titolo", lingua))}</h2><p>{escape(et("craft_testo", lingua))}</p></div>'
+        f'<button type="button" class="btn accent" data-explain-go-prompticraft>{escape(et("vai", lingua))}</button></div>'
+        '<div class="explain-pending" data-explain-pending-wrap>'
+        f'<div class="explain-section-bar"><h2>{escape(et("non_spiegate", lingua))}</h2>'
+        f'<span class="bdg" data-explain-pending-badge>{totale_attesa}</span></div>'
+        f'<p class="explain-when">{escape(et("quando", lingua))}</p>'
+        '<ul class="explain-pending-list" data-explain-pending></ul>'
+        f'<p class="catalog-empty" data-explain-pending-empty hidden>{escape(et("nessuna", lingua))}</p></div>'
+        "</div></div>"
         f'<script type="application/json" data-explain-data>{payload}</script></section>'
     )
     return pezzo("explainpanel", html)
@@ -512,10 +658,22 @@ DESIGN_TOKENS = (
     ("--color-acc-line", "#1E598C"),
     ("--color-acc-tint", "#102335"),
     ("--color-link", "#8EC7FF"),
+    ("--color-star", "#DFBC73"),
     ("--color-brand-star", "#E9FF74"),
     ("--color-fav", "#FC86AB"),
     ("--color-icon-bg", "#1C2027"),
     ("--color-scrim", "rgba(4,5,6,.86)"),
+    ("--font-display", "Archivo,Inter,sans-serif"),
+    ("--text-micro", "9.5px"),
+    ("--text-xs", "11px"),
+    ("--text-sm", "12.5px"),
+    ("--text-md", "16.5px"),
+    ("--text-lg", "20px"),
+    ("--text-xl", "29px"),
+    ("--radius-sm", "3px"),
+    ("--radius-md", "5px"),
+    ("--radius-lg", "9px"),
+    ("--spacing-cell", "15px"),
 )
 
 
@@ -990,12 +1148,13 @@ def apply(pagina, lingua, app, ai, programmi, creator=None):
     script_native = '<script defer src="native.js"></script>'
     assert pagina.count(script_native) == 1, "i moduli nativi di Doop sono cambiati"
     pagina = pagina.replace(script_native, script_native + pezzo("aiinstall", '<script defer src="ai-install.js"></script>'), 1)
-    # 6. i pannelli di Explain (#213), Creator (#212) e Prompticraft (#214)
+    # 6. i pannelli di Explain (#213, #271), Creator (#212) e Prompticraft (#214)
+    gruppi_cat, nomi_cat = estrai_categorie_app(pagina, app)
     marcatore = '<main class="catalog-detail"'
     assert pagina.count(marcatore) == 1, "il dettaglio del catalogo di Doop è cambiato"
     pagina = pagina.replace(
         marcatore,
-        pannello_explain(lingua, app) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + marcatore,
+        pannello_explain(lingua, app, gruppi_cat, nomi_cat) + pannello_creator(lingua, creator) + pannello_prompticraft(lingua) + marcatore,
         1,
     )
     assert pagina.count("</body>") == 1, "la pagina di Doop è cambiata"

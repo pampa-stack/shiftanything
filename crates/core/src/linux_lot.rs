@@ -82,6 +82,7 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "ueli", repo: "oliverschwendener/ueli", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "open-dronelog", repo: "arpanghosh8453/open-dronelog", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "koharu", repo: "koharu-rs/koharu", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -171,6 +172,8 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("open-dronelog", "4.0.0", "open-dronelog_4.0.0_linux_amd64.AppImage", 113_158_648, "23174c295080a22531547bb3e00ae30bce38631564022cdeef22bf17516cc19a"),
     ("wasabi-wallet", "v2.8.4", "Wasabi-2.8.4.AppImage", 80_587_256, "cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322"),
     ("wasabi-wallet", "v2.8.5", "Wasabi-2.8.5.AppImage", 80_583_160, "a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824"),
+    ("koharu", "0.116.3", "Koharu_0.116.3_amd64.AppImage", 202_131_960, "92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c"),
+    ("koharu", "0.117.0", "Koharu_0.117.0_amd64.AppImage", 202_193_400, "fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80"),
     // LOT-RECEIPTS-END
 ];
 

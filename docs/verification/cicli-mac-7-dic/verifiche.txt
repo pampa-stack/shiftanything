@@ -23,3 +23,16 @@ python3 packaging/release-notes.py HEAD (868a802c)
 Usa **Installabili qui** per vedere quali app puoi scaricare sul tuo computer.
 
 Codice usato per la build: `868a802c2a96d3ce2258756836737df8f99cf46a`.
+
+Controlli ripetuti per la revisione del referto su f/cicli-mac-025:
+$ ~/.agents/bin/agent-pool test -- ~/.cargo/bin/cargo fmt --all --check
+Exit0
+$ python3 tools/catalogo_remoto.py check --release
+Exit0
+$ python3 tools/funzioni_catalogo.py verifica
+i tre file coincidono col catalogo
+Exit0
+$ bash -n docs/verification/cicli-mac-7-dic/run-air.sh docs/verification/cicli-mac-7-dic/permission-keys.sh
+Exit0
+$ swiftc docs/verification/cicli-mac-7-dic/ax.swift -o .proof280/ax278-readonly
+Exit0

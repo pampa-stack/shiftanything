@@ -36,10 +36,7 @@ cleanup() {
     local status=$? left
     stop_app
     if [[ "$(security default-keychain -d user)" != "$real_default" || "$(security list-keychains -d user)" != "$real_list" ]]; then
-        echo "FAIL the person's Keychain settings changed: put back"
-        security default-keychain -d user -s "$(xargs <<<"$real_default")" || true
-        # shellcheck disable=SC2046 # one path per line, quoted by security itself
-        security list-keychains -d user -s $(xargs -n 1 <<<"$real_list") || true
+        echo "FAIL personal Keychain settings changed: stop, no automatic write"
         status=1
     fi
     # Checked on every exit, also after a failure: new top-level names only, never contents.

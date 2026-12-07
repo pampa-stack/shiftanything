@@ -1177,6 +1177,27 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const FURNACE: crate::CraftApp = crate::CraftApp {
+    id: "furnace",
+    name: "Furnace",
+    tagline: "Compose music with emulated sound chips",
+    repo: "tildearrow/furnace",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [106, 95, 140],
+    ink_light: [66, 55, 100],
+    ink_dark: [199, 186, 230],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "tildearrow",
+    msi_publisher: None,
+    bundle: None,
+    site: None,
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const CAESIUM: crate::CraftApp = crate::CraftApp {
     id: "caesium",
     name: "Caesium Image Compressor",
@@ -4964,6 +4985,7 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
 };
 
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    FURNACE,
     CAESIUM,
     DUPLICATI,
     NORMCAP,

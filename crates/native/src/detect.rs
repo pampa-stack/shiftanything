@@ -84,7 +84,8 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
         left_alone: None,
         // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
         version: version::parse(&rec.version)
-            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten()),
+            .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten())
+            .or_else(|| (app.id == "furnace").then(|| version::parse_furnace(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,
@@ -696,7 +697,13 @@ pub mod windows {
         let info = winsafe::HVERSIONINFO::GetFileVersionInfo(path.to_str()?).ok()?;
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
-        if app == "moonlight" { version::parse_moonlight_windows(&product) } else { version::parse(product.trim()) }
+        if app == "moonlight" {
+            version::parse_moonlight_windows(&product)
+        } else if app == "furnace" {
+            version::parse_furnace(product.trim())
+        } else {
+            version::parse(product.trim())
+        }
     }
 
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,

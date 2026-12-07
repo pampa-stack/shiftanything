@@ -903,6 +903,8 @@ pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
         version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)
+    } else if repo == crate::curated::FURNACE.repo {
+        version::parse_furnace(tag.strip_prefix("v")?)
     } else if repo == crate::curated::KARING.repo {
         version::parse_karing(tag.strip_prefix("v")?)
     } else if repo == crate::curated::PRUSA_SLICER.repo {
@@ -2154,6 +2156,13 @@ pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Furnace's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn furnace_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| release.tag == format!("v{}", crate::version::label(version)))
+        && reviewed_assets("tildearrow/furnace", &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Caesium's Windows ZIP is admitted only at the independently measured proven bytes.
 pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
     let repo = crate::curated::CAESIUM.repo;
@@ -2169,6 +2178,12 @@ pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("tildearrow/furnace", "v0.6.8.2") => {
+            &[("furnace-0.6.8.2-win64.zip", 37_142_931, "fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681")]
+        }
+        ("tildearrow/furnace", "v0.6.8.3") => {
+            &[("furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87")]
+        }
         ("Lymphatus/caesium-image-compressor", "v2.8.4") => {
             &[("caesium-image-compressor-2.8.4-win-portable.zip", 30_031_756, "eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256")]
         }

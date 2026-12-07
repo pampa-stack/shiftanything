@@ -591,6 +591,14 @@ fn reviewed_windows_zip<'a>(
                 .map(|asset| (asset, PackageKind::PortableZip)),
         );
     }
+    if stems.contains(&crate::curated::FURNACE.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::furnace_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     if stems.contains(&crate::curated::CAESIUM.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1111,6 +1119,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if stems.contains(&crate::curated::FURNACE.id) {
+        return platform == linux_x64 || platform == Platform { os: Os::Windows, arch: Arch::X64 };
+    }
     if stems.contains(&crate::curated::CAESIUM.id) {
         return platform == Platform { os: Os::Windows, arch: Arch::X64 };
     }
@@ -1328,6 +1339,21 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn furnace_windows_zip_requires_the_proven_release_and_architecture() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for tag in ["v0.6.8.2", "v0.6.8.3"] {
+            let mut release = crate::release::release_from_sums("tildearrow/furnace", tag, &[]);
+            let (asset, kind) = pick_asset(&release, &["furnace"], windows, &[PackageKind::PortableZip]).expect("reviewed Furnace ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("furnace-{}-win64.zip", tag.trim_start_matches('v')));
+            assert!(pick_asset(&release, &["furnace"], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets[0].sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &["furnace"], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
 
     #[test]
     fn caesium_windows_zip_requires_the_exact_proven_release_bytes() {

@@ -1369,6 +1369,7 @@ mod tests {
             "dashbeam",
             "capptivo",
             "game-save-manager",
+            "linux-command-library",
             "mouzi",
             "hula",
             "markeron",
@@ -1386,7 +1387,8 @@ mod tests {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
                     let mac = id == "koharu" && os == Os::MacOs && arch == Arch::Arm64;
-                    assert_eq!(recipe_platform_verified(&[id], platform), windows || mac, "{id} on {platform:?}");
+                    let linux = id == "linux-command-library" && os == Os::Linux && arch == Arch::X64;
+                    assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
             }
         }

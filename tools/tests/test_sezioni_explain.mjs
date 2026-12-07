@@ -26,9 +26,22 @@ const types = {
   '.webp': 'image/webp', '.ttf': 'font/ttf',
 };
 const server = createServer((request, response) => {
-  const path = request.url.split('?')[0].replace(/^\/+/, '') || 'index.html';
+  const [rawPath, query = ''] = request.url.split('?');
+  const path = rawPath.replace(/^\/+/, '') || 'index.html';
   try {
-    const data = readFileSync(join(front, path));
+    let data = readFileSync(join(front, path));
+    if (query === 'missing-meta' && (path === 'it.html' || path === 'en.html')) {
+      const html = data.toString('utf8').replace(
+        /(<script type="application\/json" data-explain-data>)(.*?)(<\/script>)/s,
+        (_, open, jsonText, close) => {
+          const parsed = JSON.parse(jsonText);
+          const handy = parsed.explained.find(e => e.id === 'handy');
+          if (handy) { handy.release = ''; handy.generated_at = ''; handy.license = ''; }
+          return open + JSON.stringify(parsed).replace(/<\//g, '<\\/') + close;
+        },
+      );
+      data = Buffer.from(html, 'utf8');
+    }
     response.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream');
     response.end(data);
   } catch { response.statusCode = 404; response.end(); }
@@ -73,7 +86,7 @@ test.after(async () => {
   await closeChromeProfile(test.browser, test.profile);
 });
 
-async function openPage(language, width = 1440, height = 900) {
+async function openPage(language, width = 1440, height = 900, suffix = '') {
   const target = await (await fetch(`http://127.0.0.1:${test.debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise(resolve => ws.addEventListener('open', resolve));
@@ -95,7 +108,7 @@ async function openPage(language, width = 1440, height = 900) {
   };
   await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: false});
-  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html${suffix}`});
   for (let i = 0; i < 120 && !(await run("document.querySelectorAll('[data-explain-app]').length > 0 && document.querySelector('.app')?.dataset.section === 'app'")); i++) {
     await sleep(200);
   }
@@ -310,6 +323,24 @@ for (const language of ['it', 'en']) {
       assert.deepEqual(craftNav, {section: 'prompticraft', pcVisible: true});
     } finally {
       await page.close();
+    }
+
+    // Metadati mancanti (release / generated_at / license) nel footer di dettaglio: fallback «Non indicata» / «Not stated»
+    const missingPage = await openPage(language, 1440, 900, '?missing-meta');
+    try {
+      await missingPage.run(`document.querySelector('[data-section-tab="explain"]').click()`);
+      await sleep(300);
+      const footerText = await missingPage.run(`(() => {
+        document.querySelector('[data-explain-app="handy"]').click();
+        return document.querySelector('[data-explain-detail] .explain-source')?.textContent || '';
+      })()`);
+      const fallback = language === 'it' ? 'Non indicata' : 'Not stated';
+      const relLabel = language === 'it' ? 'Release: Non indicata' : 'Release: Not stated';
+      assert.ok(footerText.includes(relLabel), `release mancante deve mostrare fallback: ${footerText}`);
+      assert.ok(footerText.includes(`${relLabel} · ${fallback}`), `generated_at mancante deve mostrare fallback: ${footerText}`);
+      assert.ok(!footerText.includes('undefined') && !footerText.includes('null'), `nessun undefined/null nel footer: ${footerText}`);
+    } finally {
+      await missingPage.close();
     }
   });
 }

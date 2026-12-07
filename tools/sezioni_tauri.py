@@ -315,11 +315,11 @@ def pannello_explain(lingua, app, gruppi_cat=None, nomi_categorie=None):
     html = (
         '<section class="explain-panel" data-explain-panel hidden aria-labelledby="explain-panel-title">'
         '<div class="explain-bar">'
-        f'<div class="explain-tabs" role="tablist" aria-label="{escape(et("schede", lingua))}">'
-        f'<button type="button" role="tab" class="on" data-explain-tab="explain" aria-selected="true">{escape(et("spiega", lingua))}</button>'
-        f'<button type="button" role="tab" class="soon-tab" data-explain-soon="favorites" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
+        f'<div class="explain-tabs" role="group" aria-label="{escape(et("schede", lingua))}">'
+        f'<button type="button" class="on" data-explain-tab="explain" aria-pressed="true">{escape(et("spiega", lingua))}</button>'
+        f'<button type="button" class="soon-tab" data-explain-soon="favorites" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
         f'{escape(et("preferiti", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
-        f'<button type="button" role="tab" class="soon-tab" data-explain-soon="history" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
+        f'<button type="button" class="soon-tab" data-explain-soon="history" aria-disabled="true" aria-describedby="explain-tab-soon-note">'
         f'{escape(et("cronologia", lingua))}<em class="soon-tag">{escape(t("in_arrivo", lingua))}</em></button>'
         "</div>"
         f'<span id="explain-tab-soon-note" class="sr-only">{escape(t("in_arrivo_nota_scheda", lingua))}</span>'

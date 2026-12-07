@@ -482,7 +482,7 @@
     footer.append(`${words.source}: `);
     if (link) footer.append(link);
     else footer.append(entry.repo || words.notStated);
-    footer.append(` · ${words.license}: ${entry.license || words.notStated} · ${words.release}: ${entry.release} · ${entry.generated_at} · ${words.signed}`);
+    footer.append(` · ${words.license}: ${entry.license || words.notStated} · ${words.release}: ${entry.release || words.notStated} · ${entry.generated_at || words.notStated} · ${words.signed}`);
     body.append(footer);
 
     detail.append(toolbar, head, facts, body);

@@ -1,0 +1,78 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.4.1.1_stable_2026-11-25
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\duplicati-v2.4.1.1_stable_2026-11-25.json
+OFFICIAL https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi bytes=110167552 sha256=11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a
+PINNED v2.4.1.1_stable_2026-11-25 from GitHub
+AFTER version=2.4.1+duplicati-revision.1 source=Msi location=C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe package={C2273A6A-0CA9-4DCA-84F0-9144FE7C645B}
+VERIFIED duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi v2.4.1.1_stable_2026-11-25 bytes=110167552 sha256=11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a
+PASS install 32.7s: Duplicati installed: 2.4.1.1
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-duplicati.txt
+### launch
+BEFORE version=2.4.1+duplicati-revision.1 source=Msi location=C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe package={C2273A6A-0CA9-4DCA-84F0-9144FE7C645B}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name                     Id MainWindowTitle FileVersion Path                                                   
+----                     -- --------------- ----------- ----                                                   
+Duplicati.GUI.TrayIcon 9668                 2.4.1.1     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
+
+
+
+### window
+NO_WINDOW
+### close
+
+Name                     Id MainWindowTitle FileVersion Path                                                   
+----                     -- --------------- ----------- ----                                                   
+Duplicati.GUI.TrayIcon 9668                 2.4.1.1     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
+
+
+
+CLOSED 1
+### update v2.4.1.2_stable_2026-11-30
+BEFORE version=2.4.1+duplicati-revision.1 source=Msi location=C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe package={C2273A6A-0CA9-4DCA-84F0-9144FE7C645B}
+RELEASE_JSON C:\sq\ct025\releases\duplicati-v2.4.1.2_stable_2026-11-30.json
+OFFICIAL https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi bytes=110197248 sha256=37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3
+AFTER version=2.4.1+duplicati-revision.2 source=Msi location=C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe package={70A6A335-C200-4697-AD36-C5E5C600CA28}
+VERIFIED duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi v2.4.1.2_stable_2026-11-30 bytes=110197248 sha256=37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3
+PASS update 37.5s: Duplicati updated to 2.4.1.2
+EXIT=0
+### launch
+BEFORE version=2.4.1+duplicati-revision.2 source=Msi location=C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe package={70A6A335-C200-4697-AD36-C5E5C600CA28}
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name                     Id MainWindowTitle FileVersion Path                                                   
+----                     -- --------------- ----------- ----                                                   
+Duplicati.GUI.TrayIcon 7744                 2.4.1.2     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
+
+
+
+### window
+NO_WINDOW
+### close
+
+Name                     Id MainWindowTitle FileVersion Path                                                   
+----                     -- --------------- ----------- ----                                                   
+Duplicati.GUI.TrayIcon 7744                 2.4.1.2     C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=2.4.1+duplicati-revision.2 source=Msi location=C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe package={70A6A335-C200-4697-AD36-C5E5C600CA28}
+AFTER none
+PASS uninstall 50.1s: Duplicati was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-duplicati.txt
+EXE_PRESENT C:\Program Files\Duplicati 2\Duplicati.GUI.TrayIcon.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-duplicati.txt
+FOLDER_PRESENT False
+PROCESSES_LEFT 0
+MARKER_CONTENT True

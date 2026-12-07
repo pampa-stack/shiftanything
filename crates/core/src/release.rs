@@ -886,10 +886,19 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
     })
 }
 
+fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
+    if repo == crate::curated::DOOP.repo {
+        return version::parse(tag.strip_prefix("desktop-v")?);
+    }
+    let (number, date) = tag.strip_prefix('v')?.split_once("_stable_")?;
+    let parsed = date.parse::<jiff::civil::Date>().ok()?;
+    (parsed.to_string() == date).then(|| version::parse_duplicati(number)).flatten()
+}
+
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::DOOP.repo {
-        version::parse(tag.strip_prefix("desktop-v")?)
+    if [crate::curated::DUPLICATI.repo, crate::curated::DOOP.repo].contains(&repo) {
+        special_stable_tag_version(repo, tag)
     } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)
     } else if repo == crate::curated::KARING.repo {
@@ -1845,6 +1854,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "duplicati" => WindowsMsiRecipe {
+            display_names: &["Duplicati"],
+            folders: &["Duplicati 2"],
+            exes: &["Duplicati.GUI.TrayIcon.exe"],
+            ..publisher(c::DUPLICATI.repo, &["Duplicati Team"])
+        },
         "normcap" => WindowsMsiRecipe {
             display_names: &["NormCap"],
             folders: &["NormCap"],
@@ -2109,6 +2124,16 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 // Official package receipts apply only to the original repository, tag and exact asset.
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
+            "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
+            110_167_552,
+            "11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a",
+        )],
+        ("duplicati/duplicati", "v2.4.1.2_stable_2026-11-30") => &[(
+            "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+            110_197_248,
+            "37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3",
+        )],
         ("dynobo/normcap", "v0.5.9") => {
             &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
         }
@@ -3633,6 +3658,19 @@ mod tests {
 
     /// The year-and-month reading is for Cardinal's tags only: every other repository reads a tag as it did before
     /// (`v1.2.3`, `2024.10.1`, `0.5`, a pre-release), and a leading zero in the month is still no version there.
+    #[test]
+    fn duplicati_stable_tag_keeps_its_fourth_version_number() {
+        let repo = crate::curated::DUPLICATI.repo;
+        let old = release_tag_version(repo, "v2.4.1.1_stable_2026-11-25").unwrap();
+        let new = release_tag_version(repo, "v2.4.1.2_stable_2026-11-30").unwrap();
+        assert!(crate::version::is_update(&new, &old));
+        assert_eq!(crate::version::label(&new), "2.4.1.2");
+        for bad in ["v2.4.1.2_beta_2026-11-30", "v2.4.1.2_stable_2026-02-30", "v2.4.1_stable_2026-11-30"] {
+            assert!(release_tag_version(repo, bad).is_none(), "{bad}");
+        }
+        assert!(release_tag_version("other/duplicati", "v2.4.1.2_stable_2026-11-30").is_none());
+    }
+
     #[test]
     fn only_cardinals_tags_are_read_as_year_and_month() {
         for repo in ["someone/else", "oobabooga/textgen", "xushengfeng/eSearch"] {

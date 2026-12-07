@@ -6,9 +6,10 @@ pub use semver::Version;
 
 const DBEAVER_HOTFIX: &str = "dbeaver-hotfix.";
 const KARING_REVISION: &str = "karing-revision.";
+const DUPLICATI_REVISION: &str = "duplicati-revision.";
 
 fn publisher_revision(metadata: &str) -> Option<&str> {
-    metadata.strip_prefix(DBEAVER_HOTFIX).or_else(|| metadata.strip_prefix(KARING_REVISION))
+    metadata.strip_prefix(DBEAVER_HOTFIX).or_else(|| metadata.strip_prefix(KARING_REVISION)).or_else(|| metadata.strip_prefix(DUPLICATI_REVISION))
 }
 
 /// Reads a version from a tag or an installed-version string.
@@ -48,6 +49,12 @@ pub fn parse_dbeaver(text: &str) -> Option<Version> {
 /// Karing uses an explicit build number in the stable tag and macOS bundle.
 pub fn parse_karing(text: &str) -> Option<Version> {
     let version = parse_publisher_revision(text, KARING_REVISION)?;
+    (!version.build.is_empty()).then_some(version)
+}
+
+/// Duplicati stable versions retain the fourth, update-significant number.
+pub fn parse_duplicati(text: &str) -> Option<Version> {
+    let version = parse_publisher_revision(text, DUPLICATI_REVISION)?;
     (!version.build.is_empty()).then_some(version)
 }
 
@@ -234,6 +241,20 @@ mod tests {
         assert!(parse("26.2.5.2").is_none());
         assert!(parse("26.2.5+dbeaver-hotfix.2").is_none());
         assert!(parse("26.2+dbeaver-hotfix.2").is_none());
+    }
+
+    #[test]
+    fn duplicati_revision_orders_numerically_and_keeps_its_label() {
+        let old = parse_duplicati("2.4.1.1").unwrap();
+        let new = parse_duplicati("2.4.1.2").unwrap();
+        let later = parse_duplicati("2.4.1.10").unwrap();
+        assert!(is_update(&new, &old));
+        assert!(is_update(&later, &new));
+        assert!(!is_update(&old, &new));
+        assert_eq!(label(&new), "2.4.1.2");
+        for bad in ["2.4.1", "2.4.1.0", "2.4.1.02", "2.4.1.2.1"] {
+            assert!(parse_duplicati(bad).is_none(), "{bad}");
+        }
     }
 
     #[test]

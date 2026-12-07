@@ -1,0 +1,12 @@
+{
+  "tag_name": "v2.4.1.1_stable_2026-11-25",
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
+      "size": 110167552,
+      "digest": "sha256:11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a",
+      "browser_download_url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi"
+    }
+  ]
+}

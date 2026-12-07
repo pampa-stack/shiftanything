@@ -1177,6 +1177,27 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const DUPLICATI: crate::CraftApp = crate::CraftApp {
+    id: "duplicati",
+    name: "Duplicati",
+    tagline: "Backs up files to local and remote storage",
+    repo: "duplicati/duplicati",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [92, 130, 165],
+    ink_light: [33, 65, 93],
+    ink_dark: [167, 199, 224],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Duplicati Team",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://duplicati.com/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const NORMCAP: crate::CraftApp = crate::CraftApp {
     id: "normcap",
     name: "NormCap",
@@ -4838,6 +4859,7 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
 };
 
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    DUPLICATI,
     NORMCAP,
     crate::archivi_linux::FILEE,
     crate::archivi_linux::TASKEXPLORER,

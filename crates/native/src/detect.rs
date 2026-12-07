@@ -518,6 +518,9 @@ fn newest_first(a: Option<&version::Version>, b: Option<&version::Version>) -> s
 
 #[cfg(any(windows, test))]
 fn msi_display_version(app: &CraftApp, text: &str) -> Option<version::Version> {
+    if app.id == artcraft_launcher_core::curated::DUPLICATI.id {
+        return version::parse_duplicati(text.trim());
+    }
     if app.uses_tdf_releases() {
         return libreoffice_msi_version(text);
     }
@@ -1354,6 +1357,16 @@ mod tests {
 
     /// Karing's records keep four version numbers; reading them back is what lets an update to
     /// the next revision be recognised as an update.
+    #[test]
+    fn duplicati_msi_version_preserves_the_update_revision() {
+        let app = artcraft_launcher_core::curated::DUPLICATI;
+        let old = msi_display_version(&app, "2.4.1.1").unwrap();
+        let new = msi_display_version(&app, "2.4.1.2").unwrap();
+        assert!(version::is_update(&new, &old));
+        assert!(!version::is_update(&old, &new));
+        assert!(msi_display_version(&app, "2.4.1.02").is_none());
+    }
+
     #[test]
     fn a_launcher_record_with_karing_four_numbers_reads_back_as_that_version() {
         let dir = std::env::temp_dir().join(format!("karing-record-{}", std::process::id()));

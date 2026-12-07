@@ -11,3 +11,9 @@ Il [tentativo di ciclo](bespoke-synth/tentativo.log) ha verificato l'hash e inst
 ## GitHub Desktop: sonda preliminare
 
 La [sonda](github-desktop/sonda.log) della [release 3.7.2](https://github.com/desktop/desktop/releases/tag/release-3.7.2) ha installato e rimosso l'MSI x64. Il pacchetto registra **GitHub Desktop Deployment Tool** e installa `GitHubDesktopDeploymentTool.exe`, non l'eseguibile dell'app desktop: non costituisce un ciclo dell'app e non viene aggiunto al conteggio. Dopo la rimozione non rimangono voci MSI.
+
+## Duplicati: ciclo completato
+
+Nella VM Windows 11 x64 il motore ha installato [2.4.1.1](https://github.com/duplicati/duplicati/releases/tag/v2.4.1.1_stable_2026-11-25), aperto l'interfaccia locale nel browser, aggiornato a [2.4.1.2](https://github.com/duplicati/duplicati/releases/tag/v2.4.1.2_stable_2026-11-30), riaperto e rimosso l'app. La pagina About conferma 2.4.1.2. Non è stato collegato un account né configurato un backup. Il marker sintetico è stato preservato; non rimangono eseguibile, cartella di installazione, processi o voci MSI. [Prima](duplicati/open-old.png) · [Dopo](duplicati/open-new.png) · [Log](duplicati/cycle.log) · [Sonde](duplicati/sonde.log).
+
+Gli MSI GUI x64 misurano 110.167.552 e 110.197.248 byte; gli SHA-256 `11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a` e `37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3` coincidono con i digest delle pagine ufficiali e con quanto misurato dal motore. Le sonde hanno rilevato lo stesso UpgradeCode. Le versioni MSI hanno quattro componenti significative: il confronto conserva l'ultima cifra, quindi `2.4.1.2` risulta più recente di `2.4.1.1`.

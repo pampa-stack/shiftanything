@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
-  "content_sha256": "c0233fb23d245c4f847f12294d384fd6f4eafe9a9e1574a934e054150c31377e"
+  "content_sha256": "e7018b6ddadb204cc6bb44773d6f0bbcb3f598f46df37a406e32d2139a403181"
  },
  "commit": "9c70d5d48c866afc2e581d6b7ff6de98a1371d99",
  "faq": [
@@ -19,7 +19,7 @@
     {
      "quote": "Firefox supports several remote protocols, which allow to inspect and control",
      "sha256": "3cae38e4caa742fb7477dc9f595634f376b0bb88fe965a4fa0beca43afd93450",
-     "url": "https://firefox-source-docs.mozilla.org/remote/index.html"
+     "url": "https://source.firefox.dev/docs/remote/index.html"
     }
    ],
    "question": {
@@ -36,17 +36,17 @@
     {
      "quote": "Windows: %APPDATA%\\Mozilla\\Firefox\\Profiles Linux: ~/.mozilla/firefox macOS: ~/Library/Application Support/Firefox/Profiles",
      "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+     "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
     },
     {
      "quote": "collect performance metrics and other information about how Firefox performs",
      "sha256": "af90fdfd4ed84f46a7c89e5c6405a088522ebbc0c74aefb56fac3581470f2a67",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html"
+     "url": "https://source.firefox.dev/docs/toolkit/components/telemetry/index.html"
     },
     {
      "quote": "The data is being sent in so-called pings.",
      "sha256": "af90fdfd4ed84f46a7c89e5c6405a088522ebbc0c74aefb56fac3581470f2a67",
-     "url": "https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html"
+     "url": "https://source.firefox.dev/docs/toolkit/components/telemetry/index.html"
     }
    ],
    "question": {
@@ -63,17 +63,17 @@
     {
      "quote": "Linux x86-64 (gcc and clang), Linux/AArch64 (clang)",
      "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
-     "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html"
+     "url": "https://source.firefox.dev/docs/build/buildsystem/supported-configurations.html"
     },
     {
      "quote": "macOS 10.15 and later on x86-64 and AArch64 (clang)",
      "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
-     "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html"
+     "url": "https://source.firefox.dev/docs/build/buildsystem/supported-configurations.html"
     },
     {
      "quote": "Windows/x86, x86-64 and AArch64 (clang-cl)",
      "sha256": "e570597e010131838696afe13725c424a00e63b656dd06156a2967621afc2f40",
-     "url": "https://firefox-source-docs.mozilla.org/build/buildsystem/supported-configurations.html"
+     "url": "https://source.firefox.dev/docs/build/buildsystem/supported-configurations.html"
     }
    ],
    "question": {
@@ -100,17 +100,17 @@
       {
        "quote": "The first layer uses the Toolkit Profile Service",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       },
       {
        "quote": "This is called at startup and it selects the profile directories to use",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       },
       {
        "quote": "The second layer is the Selectable Profile Service . This service is only used on Desktop.",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       }
      ],
      "text": {
@@ -123,7 +123,7 @@
       {
        "quote": "The data is being sent in so-called pings. When pings cannot be sent immediately, caching is implemented as well.",
        "sha256": "af90fdfd4ed84f46a7c89e5c6405a088522ebbc0c74aefb56fac3581470f2a67",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/components/telemetry/index.html"
       }
      ],
      "text": {
@@ -138,12 +138,12 @@
       {
        "quote": "Gecko based applications store almost all of their persistent data inside a profile.",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       },
       {
        "quote": "one directory is used for persistent data while the second is used for caches that can safely be deleted.",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       }
      ],
      "text": {
@@ -160,12 +160,12 @@
       {
        "quote": "the about:profiles page allows users to view and manage the toolkit profiles",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       },
       {
        "quote": "The about:newprofile , about:editprofile , about:deleteprofile , and about:profilemanager pages are used to manage Selectable Profiles.",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       }
      ],
      "text": {
@@ -180,12 +180,12 @@
       {
        "quote": "the about:profiles page allows users to view and manage the toolkit profiles",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       },
       {
        "quote": "Users can create additional Selectable Profiles using the Profiles menu",
        "sha256": "946b487eb6bcfa0a88d55ea22044aab800bee6653d83090c532bf7eb2e9dc6ed",
-       "url": "https://firefox-source-docs.mozilla.org/toolkit/profile/index.html"
+       "url": "https://source.firefox.dev/docs/toolkit/profile/index.html"
       }
      ],
      "text": {
@@ -202,7 +202,7 @@
       {
        "quote": "Firefox supports several remote protocols, which allow to inspect and control",
        "sha256": "3cae38e4caa742fb7477dc9f595634f376b0bb88fe965a4fa0beca43afd93450",
-       "url": "https://firefox-source-docs.mozilla.org/remote/index.html"
+       "url": "https://source.firefox.dev/docs/remote/index.html"
       }
      ],
      "text": {
@@ -222,7 +222,7 @@
       {
        "quote": "Firefox supports several remote protocols, which allow to inspect and control",
        "sha256": "3cae38e4caa742fb7477dc9f595634f376b0bb88fe965a4fa0beca43afd93450",
-       "url": "https://firefox-source-docs.mozilla.org/remote/index.html"
+       "url": "https://source.firefox.dev/docs/remote/index.html"
       }
      ],
      "text": {

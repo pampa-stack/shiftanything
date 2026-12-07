@@ -843,8 +843,12 @@ class SorgenteDelCodiceTests(unittest.TestCase):
         self.assertTrue({"invoke-community", "plausible-ce"} <= set(real))
         for id_, row in real.items():
             self.assertIn(id_, schede)
-            self.assertLessEqual(set(row), {"repo", "tag", "versione", "motivo"})
+            self.assertLessEqual(set(row), {"repo", "tag", "versione", "motivo", "documentazione"})
             self.assertGreater(len(row["motivo"]), 20)
+            if "documentazione" in row:
+                self.assertIsInstance(row["documentazione"], list)
+                for url in row["documentazione"]:
+                    self.assertIsNone(ee.docs_url_error(url, None, row.get("repo") or schede[id_]["repo"]))
             if "repo" in row:
                 ee.repo_parts(row["repo"])
             if "tag" in row and row["tag"] != "ultima-stabile":
@@ -996,6 +1000,20 @@ class GenerazioneDocsTests(Fixture):
 
     def prepare(self):
         return ee.prepara_docs(self.card, self.root / "lav", fetch=self.fetch, tree=self.tree)
+
+    def test_migrated_documentation_host_must_be_declared_explicitly(self):
+        url = "https://docs.alfa.example.org/guide/"
+        self.assertIsNotNone(ee.docs_url_error(url, ee.docs_hosts(self.card), self.card["repo"]))
+        with mock.patch.object(ee, "source_row", return_value={"documentazione": [url]}):
+            hosts = ee.docs_hosts(self.card)
+            self.assertIsNone(ee.docs_url_error(url, hosts, self.card["repo"]))
+            self.assertIn(url, ee.docs_page_urls(self.card, self.first, []))
+            self.assertIsNotNone(ee.docs_url_error("https://unrelated.example.org/", hosts, self.card["repo"]))
+
+    def test_invalid_documentation_override_is_refused(self):
+        for sources in ["https://docs.example.org/", ["http://docs.example.org/"], ["https://user:password@docs.example.org/"], ["https://docs.example.org:bad/"]]:
+            with self.subTest(sources=sources), mock.patch.object(ee, "source_row", return_value={"documentazione": sources}), self.assertRaises(cr.Refused):
+                ee.docs_hosts(self.card)
 
     def test_scarica_solo_documentazione_mai_codice(self):
         meta = self.prepare()

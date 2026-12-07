@@ -530,14 +530,30 @@ def strip_page(raw):
     return squash(strip_page_lines(raw))
 
 
+def docs_sources(card):
+    """Pagine ufficiali dichiarate a mano per Explain, anche dopo una migrazione di dominio."""
+    sources = source_row(card).get("documentazione", [])
+    if not isinstance(sources, list) or any(not isinstance(url, str) or not url.startswith("https://") for url in sources):
+        raise Refused("ee/sorgenti.json: documentazione deve essere un elenco di URL https")
+    for url in sources:
+        try:
+            bad = docs_url_error(url, None, code_repo(card))
+        except ValueError:
+            bad = "URL non valido"
+        if bad:
+            raise Refused(f"ee/sorgenti.json documentazione: {bad}")
+    return sources
+
+
 def docs_hosts(card):
-    """I siti ufficiali del progetto: quelli scritti nella scheda (sito, repo, fonti delle release e dell'agente)."""
+    """I siti ufficiali dichiarati nella scheda o nell'elenco documentazione di ee/sorgenti.json."""
     from urllib.parse import urlsplit
 
     urls = [card.get("website"), card.get("repo"), (card.get("release") or {}).get("source")]
     with contextlib.suppress(Refused):
         urls.append(code_repo(card))
     urls += [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
+    urls += docs_sources(card)
     hosts = {urlsplit(u).hostname for u in urls if isinstance(u, str) and u.startswith("https://")}
     if "github.com" in hosts:
         hosts.add("raw.githubusercontent.com")
@@ -1331,7 +1347,7 @@ def docs_page_urls(card, commit, names):
     owner, name = repo_parts(code_repo(card))
     hosts = docs_hosts(card)
     urls = [f"https://raw.githubusercontent.com/{owner}/{name}/{commit}/{quote(path)}" for path in pick_doc_files(names)]
-    extra = [card.get("website")] + [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
+    extra = docs_sources(card) + [card.get("website")] + [a.get("source") for a in card.get("agent") or [] if isinstance(a, dict)]
     for url in extra:
         if isinstance(url, str) and url not in urls and docs_url_error(url, hosts, code_repo(card)) is None and "/blob/" not in url:
             urls.append(url)

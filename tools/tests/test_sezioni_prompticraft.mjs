@@ -10,6 +10,7 @@ import {extname, join} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {waitFor} from './wait_for.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const front = join(root, 'apps/shiftanything-tauri-proof/frontend');
@@ -250,7 +251,7 @@ for (const language of ['it', 'en']) {
       assert.deepEqual(tabSwitch.afterHome, {activeTab: 'apps', appsHidden: false});
 
       // Dialogo «Vedi scheda» / «Informazioni»: si apre, mostra attribuzione e licenza, e restituisce il fuoco
-      const dialogState = await run(`(async () => {
+      const openedInfo = await run(`(() => {
         const panel = document.querySelector('[data-prompticraft-panel]');
         const openBtn = panel.querySelector('[data-pc-sheet]');
         openBtn.click();
@@ -261,19 +262,23 @@ for (const language of ['it', 'en']) {
           links: [...dialog.querySelectorAll('a')].map(a => a.href),
         };
         dialog.querySelector('[data-pc-info-close]').click();
-        await new Promise(resolve => setTimeout(resolve, 20));
-        return {
-          openedInfo,
-          closed: !dialog.open,
-          focusBackOnOpener: document.activeElement === openBtn,
-        };
+        return openedInfo;
       })()`);
-      assert.equal(dialogState.openedInfo.open, true);
-      assert.equal(dialogState.openedInfo.focusOnClose, true);
-      assert.ok(dialogState.openedInfo.links.includes('https://github.com/AsyncFuncAI/deepwiki-open'));
-      assert.ok(dialogState.openedInfo.links.includes('https://github.com/AsyncFuncAI/deepwiki-open/blob/main/LICENSE'));
-      assert.equal(dialogState.closed, true);
-      assert.equal(dialogState.focusBackOnOpener, true);
+      assert.equal(openedInfo.open, true);
+      assert.equal(openedInfo.focusOnClose, true);
+      assert.ok(openedInfo.links.includes('https://github.com/AsyncFuncAI/deepwiki-open'));
+      assert.ok(openedInfo.links.includes('https://github.com/AsyncFuncAI/deepwiki-open/blob/main/LICENSE'));
+      await waitFor(async () => {
+        const dialogState = await run(`(() => {
+          const panel = document.querySelector('[data-prompticraft-panel]');
+          return {
+            closed: !panel.querySelector('[data-pc-info]').open,
+            focusBackOnOpener: document.activeElement === panel.querySelector('[data-pc-sheet]'),
+          };
+        })()`);
+        assert.equal(dialogState.closed, true);
+        assert.equal(dialogState.focusBackOnOpener, true);
+      });
 
       // Versione stretta a 900 px: scheda a sinistra, attribuzione a destra, community sotto in riga, nessuno scorrimento laterale
       await send('Emulation.setDeviceMetricsOverride', {width: 900, height: 660, deviceScaleFactor: 1, mobile: false});

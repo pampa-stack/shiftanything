@@ -20,10 +20,14 @@ entro il bundle canonico e a 1 MiB. Richiede un unico progetto desktop stabile,
 senza build metadata, della stessa famiglia major/minor. File assente,
 ambiguo, esterno o incoerente non inventa il patch; altre app restano invariate.
 [Test rosso](wasabi-red.txt), [verde](wasabi-green.txt), su fixture nostre.
-Il controllo separato del digest nei record CodeResources non ha stabilito
-una corrispondenza per questo JSON: non viene presentato come firma autonoma
-né usato per autenticare il download. Restano obbligatori SHA del pacchetto
-revisionato e verifica nativa completa del bundle copiato.
+Il primo controllo del digest nei record CodeResources non aveva stabilito
+una corrispondenza per questo JSON. La [controprova successiva](wasabi-metadata-signature.txt)
+sulla copia 2.8.4 con attributi dimostra invece `codesign --verify
+--all-architectures --strict` verde sul JSON stesso, TeamIdentifier
+`L233B2JQ68`, firma negli attributi `com.apple.cs.*`. Non è stata confusa
+l'assenza del digest cercato con una prova di file non firmato. Il parser
+legge la versione; l'autenticazione resta ai digest dei pacchetti revisionati
+e alla verifica nativa completa del bundle copiato.
 
 [#317](https://github.com/pampa-stack/shiftanything/issues/317): il
 [primo tentativo](wasabi-before-copy-fix.txt) non arriva all'apertura.

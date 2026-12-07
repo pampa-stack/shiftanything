@@ -1,0 +1,18 @@
+DIGESTS launcher=sha256sum (GitHub publishes none) f7b05237274ff0ba92c5e687bf4dd094e9ce43417ba715fcd3459883960111d9
+OFFICIAL v2.5.17 Deb https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x64_2.5.17.deb bytes=33117214 sha256=f7b05237274ff0ba92c5e687bf4dd094e9ce43417ba715fcd3459883960111d9
+DIGESTS launcher=sha256sum (GitHub publishes none) b63057c46f60ead0d63f555cceb80b51b5b4aa420e57182548913fa407437b4a
+OFFICIAL v2.5.16 Deb https://github.com/v2rayA/v2rayA/releases/download/v2.5.16/installer_debian_x64_2.5.16.deb bytes=32948782 sha256=b63057c46f60ead0d63f555cceb80b51b5b4aa420e57182548913fa407437b4a
+DETECTED before update: Some("2.5.16") Some((Deb, "/usr/bin/v2raya"))
+DETECTED after update: Some(Version { major: 2, minor: 5, patch: 17 }) Deb "/usr/bin/v2raya"
+DPKG v2raya 2.5.17 installer_debian_x64_2.5.17.deb bytes=33117214 sha256=f7b05237274ff0ba92c5e687bf4dd094e9ce43417ba715fcd3459883960111d9
+PASS v2raya update 5712 ms "v2rayA updated to 2.5.17"
+DIGESTS launcher=sha256sum (GitHub publishes none) f7b05237274ff0ba92c5e687bf4dd094e9ce43417ba715fcd3459883960111d9
+OFFICIAL v2.5.17 Deb https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x64_2.5.17.deb bytes=33117214 sha256=f7b05237274ff0ba92c5e687bf4dd094e9ce43417ba715fcd3459883960111d9
+DETECTED before remove: Some("2.5.17") Some((Deb, "/usr/bin/v2raya"))
+PASS v2raya remove 4373 ms "v2rayA was removed"
+DIGESTS launcher=sha256sum (GitHub publishes none) b63057c46f60ead0d63f555cceb80b51b5b4aa420e57182548913fa407437b4a
+OFFICIAL v2.5.16 Deb https://github.com/v2rayA/v2rayA/releases/download/v2.5.16/installer_debian_x64_2.5.16.deb bytes=32948782 sha256=b63057c46f60ead0d63f555cceb80b51b5b4aa420e57182548913fa407437b4a
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 2, minor: 5, patch: 16 }) Deb "/usr/bin/v2raya"
+DPKG v2raya 2.5.16 installer_debian_x64_2.5.16.deb bytes=32948782 sha256=b63057c46f60ead0d63f555cceb80b51b5b4aa420e57182548913fa407437b4a
+PASS v2raya install 5158 ms "v2rayA installed: 2.5.16"

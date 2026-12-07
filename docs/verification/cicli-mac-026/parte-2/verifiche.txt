@@ -1,0 +1,20 @@
+MacBook Air, 7 dicembre 2026. Target .prova/target nel clone; massimo4job.
+Unione con1a5de513, che include origin/main3f104f76. Edizione20 rigenerata.
+CARGO_TARGET_DIR="$PWD/.prova/target" cargo fmt --all --check: exit0
+cargo clippy -j4 -p artcraft-launcher-core -p artcraft-launcher-native --all-targets -- -D warnings: exit0
+cargo test -j4 -p artcraft-launcher-core -p artcraft-launcher-native --no-fail-fast: exit0
+test result: ok. 421 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 680 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 76.93s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+/opt/homebrew/bin/python3 -m unittest tools.tests.test_catalogo_remoto tools.tests.test_funzioni_catalogo tools.tests.test_release_notes:48PASSnoskip
+/opt/homebrew/bin/python3 docs/verification/mac-ssh-keychain-280/test_keychain_session.py:9PASS
+node --test tools/tests/test_numeri.mjs:11PASSnoskip
+catalogo_remoto check --release e funzioni_catalogo verifica:exit0
+Ignorati preesistenti invariati (core1/native7), nessun test indebolito.
+Native clone_repo_refuses_scp_like_and_other_hosts attende ancora la rete75sec: issue312 già aperta, fuori perimetro.
+Suite GUI/wasm non eseguite, nessuna pagina modificata contro main: export_tauri_proof non necessario.

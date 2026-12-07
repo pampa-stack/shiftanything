@@ -1,0 +1,3 @@
+2026-12-07T23:25:11+01:00
+ARTIFACT e2d3506d83fce59744c338e5e52c177f2e473c6527b6aca38b6a7765b54866a7 25690276 https://github.com/wxMaxima-developers/wxmaxima/releases/download/Version-26.12.0/wxMaxima.dmg
+STOP image has a software licence agreement

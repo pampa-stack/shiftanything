@@ -1,0 +1,18 @@
+Executable=<air-worktree>/.prova/proof/wasabi-copy-proof/Wasabi Wallet.app/Contents/MacOS/WalletWasabi.Fluent.Desktop.deps.json
+Identifier=WalletWasabi.Fluent.Desktop.deps
+Format=generic
+CodeDirectory v=20200 size=192 flags=0x10000(runtime) hashes=1+2 location=embedded
+Signature size=8977
+Timestamp=13 Oct 2026 at 15:48:56
+Info.plist=not bound
+TeamIdentifier=L233B2JQ68
+Sealed Resources=none
+Internal requirements count=1 size=192
+PASS JSON signature independent verification
+com.apple.cs.CodeDirectory
+com.apple.cs.CodeRequirements
+com.apple.cs.CodeSignature
+DLL signing attributes:
+com.apple.cs.CodeDirectory
+com.apple.cs.CodeRequirements
+com.apple.cs.CodeSignature

@@ -1,0 +1,19 @@
+RESUME after successful install; see previous log
+DIGESTS launcher=sha256sum (GitHub publishes none) 189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+OFFICIAL v4.9.1 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.1/LinuxCommandLibrary-4.9.1-linux.AppImage bytes=66611704 sha256=189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+PASS linux-command-library open-old 5035 ms Launch request accepted
+DIGESTS launcher=sha256sum (GitHub publishes none) ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+OFFICIAL v4.9.2 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.2/LinuxCommandLibrary-4.9.2-linux.AppImage bytes=67516920 sha256=ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+DIGESTS launcher=sha256sum (GitHub publishes none) 189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+OFFICIAL v4.9.1 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.1/LinuxCommandLibrary-4.9.1-linux.AppImage bytes=66611704 sha256=189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc
+FILE /home/ubuntu/linb/cycle/profile/Applications/LinuxCommandLibrary-4.9.2-linux.AppImage version=4.9.2 bytes=67516920 sha256=ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+PASS linux-command-library update 1364 ms Linux Command Library updated to 4.9.2
+/home/ubuntu/linb/cycle/profile/synthetic.txt: OK
+DIGESTS launcher=sha256sum (GitHub publishes none) ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+OFFICIAL v4.9.2 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.2/LinuxCommandLibrary-4.9.2-linux.AppImage bytes=67516920 sha256=ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+PASS linux-command-library open-new 5024 ms Launch request accepted
+DIGESTS launcher=sha256sum (GitHub publishes none) ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+OFFICIAL v4.9.2 https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.2/LinuxCommandLibrary-4.9.2-linux.AppImage bytes=67516920 sha256=ca89678b0cd43d946de2829b7d560d2265cbcb166d0f02f5d1d9353d17800ca7
+PASS linux-command-library remove 40 ms Linux Command Library was removed
+/home/ubuntu/linb/cycle/profile/synthetic.txt: OK
+PASS cycle, synthetic data retained

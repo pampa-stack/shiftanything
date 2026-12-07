@@ -3548,28 +3548,33 @@ pub mod macos {
         assert!(!freecad_detached_signature(&FREECAD, &Expect { team: FREECAD.mac_team, version: None }));
     }
 
-    // VideoLAN signs plugins.dat and Material Maker signs its bundled node files
-    // through extended attributes. The staged bundles still undergo strict verification.
+    // VideoLAN, Material Maker and Wasabi store some nested signatures
+    // in extended attributes. The staged bundles still undergo strict verification.
     fn reviewed_dmg_detached_signature(app: &CraftApp, expect: &Expect<'_>) -> bool {
-        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC};
+        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC, WASABI_WALLET};
 
         cfg!(target_arch = "aarch64")
-            && [(VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)]), (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)])]
-                .into_iter()
-                .any(|(recipe, versions)| {
-                    (app.id, app.repo, app.bundle, app.mac_bundle_name(), expect.team)
-                        == (recipe.id, recipe.repo, recipe.bundle, recipe.mac_bundle_name(), recipe.mac_team)
-                        && expect.version.is_some_and(|version| versions.contains(version))
-                })
+            && [
+                (VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)]),
+                (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)]),
+                (WASABI_WALLET, [Version::new(2, 8, 4), Version::new(2, 8, 5)]),
+            ]
+            .into_iter()
+            .any(|(recipe, versions)| {
+                (app.id, app.repo, app.bundle, app.mac_bundle_name(), expect.team)
+                    == (recipe.id, recipe.repo, recipe.bundle, recipe.mac_bundle_name(), recipe.mac_team)
+                    && expect.version.is_some_and(|version| versions.contains(version))
+            })
     }
 
     #[test]
     fn dmg_copy_only_preserves_detached_signatures_for_reviewed_builds() {
-        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC};
+        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC, WASABI_WALLET};
 
         for (app, versions, unreviewed) in [
             (VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)], Version::new(3, 0, 25)),
             (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)], Version::new(1, 9, 0)),
+            (WASABI_WALLET, [Version::new(2, 8, 4), Version::new(2, 8, 5)], Version::new(2, 8, 6)),
         ] {
             for version in versions {
                 let expect = Expect { team: app.mac_team, version: Some(&version) };

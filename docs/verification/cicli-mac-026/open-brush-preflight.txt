@@ -1,0 +1,13 @@
+2026-12-07T22:35:14+01:00
+ARTIFACT f57e973e276b9487b8ab5847869ee2840748ce9c41afadd7124a6e252fca8043 307540297 https://github.com/icosa-foundation/open-brush/releases/download/2.32.0/OpenBrush_Mac_2.32.0.dmg
+BUNDLE OpenBrush.app
+CFBundleIdentifier=foundation.icosa.openbrush
+CFBundleShortVersionString=2.32.0
+CFBundleVersion=0
+CFBundleExecutable=Open Brush
+x86_64 arm64
+Identifier=foundation.icosa.openbrush
+TeamIdentifier=8TT966BAN7
+<proof-air>/preflight/open-brush/2.32.0/mount/OpenBrush.app: accepted
+source=Notarized Developer ID
+PERMISSION NSCameraUsageDescription NSMicrophoneUsageDescription 

@@ -1,0 +1,41 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL v4.0.5 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg 360702708 9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771
+PASS OFFICIAL v4.0.7 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg 367117641 fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb
+NATIVE ORIGIN frescobaldi GitHub
+PASS OFFICIAL v4.0.5 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg 360702708 9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771
+BUNDLE <profile>/Applications/Frescobaldi.app
+PASS NATIVE frescobaldi install: Frescobaldi installed: 4.0.5; package_bytes=360702708; elapsed=155.331s
+APPLICATIONS Frescobaldi.app
+ARCHS x86_64 arm64
+Identifier=org.frescobaldi.frescobaldi
+TeamIdentifier=BHA4S4TC77
+<profile>/Applications/Frescobaldi.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: <publisher> (BHA4S4TC77)
+BUNDLE VERSION 4.0.5
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN frescobaldi GitHub
+OFFERED v4.0.7 newer_without_package=None
+PASS OFFICIAL v4.0.7 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg 367117641 fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb
+BUNDLE <profile>/Applications/Frescobaldi.app
+PASS NATIVE frescobaldi update: Frescobaldi updated to 4.0.7; package_bytes=367117641; elapsed=123.274s
+APPLICATIONS Frescobaldi.app
+ARCHS x86_64 arm64
+Identifier=org.frescobaldi.frescobaldi
+TeamIdentifier=TB8M9U92AJ
+<profile>/Applications/Frescobaldi.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: <publisher> (TB8M9U92AJ)
+BUNDLE VERSION 4.0.7
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PASS personal default/search preferences unchanged at exit
+FAIL Command '['/bin/bash', '<air-worktree>/.prova/proof/run-air-inner.sh', 'frescobaldi', '<air-worktree>/.prova/proof/profile-frescobaldi.FCKaT74T', '<air-worktree>/.prova/proof/out/frescobaldi']' timed out after 300 seconds
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS PROFILE REMOVED

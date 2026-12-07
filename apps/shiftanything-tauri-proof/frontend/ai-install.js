@@ -103,7 +103,7 @@
   const names = new Map(); // entry id -> name, for the card buttons
 
   const scope = () => current?.kind === 'repo' ? 'project' : (dialog.querySelector('input[name="ai-scope"]:checked')?.value || 'project');
-  const project = () => scope() === 'project' ? pathInput.value.trim() : null;
+  const project = () => scope() === 'project' ? (pathInput.value.trim() || null) : null;
   const checkedTools = () => [...toolsBox.querySelectorAll('input[data-ai-tool]:checked')].map(input => input.dataset.aiTool);
 
   function fail(message) {

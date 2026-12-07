@@ -13,31 +13,31 @@ Quando la fonte fornisce solo metadati (alcune release Flathub) non si deducono 
 | App | Release osservata | Cosa cambia |
 | --- | --- | --- |
 | [ackee](https://github.com/electerious/Ackee/releases/tag/v3.7.2) | v3.7.2 | solo versione/hash e metadati di download generati |
-| [actual](https://github.com/actualbudget/actual/releases/tag/v26.12.0) | v26.12.0 | Scheda: chiavi API revocabili per budget; autenticazione aggiornata. |
-| [adguard-home](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1) | v1.0.1 | solo versione/hash e metadati di download generati |
-| [aiderdesk](https://github.com/magiksoft/aider-desk/releases/tag/v0.95.0) | v0.95.0 | Scheda: Workspace per programmare con agenti e modelli locali, con revisione delle modifiche e un editor separabile dalla chat. |
-| [alttab](https://github.com/lwouis/alt-tab-macos/releases/tag/v11.11.0) | v11.11.0 | Scheda, SHIFTER, Kit e Trova app: filtri per titolo delle finestre. |
+| [actual](https://github.com/actualbudget/actual/releases/tag/v26.12.0) | v26.12.0 | Scheda: chiavi API revocabili per budget; autenticazione aggiornata. pacchetti recuperati per Windows; descrizione, fatti conservati: dati in locale. |
+| [adguard-home](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1) | v1.0.1 | solo versione/hash e metadati di download generati. nuovi dati di download per Linux, macOS, Windows. |
+| [aiderdesk](https://github.com/magiksoft/aider-desk/releases/tag/v0.95.0) | v0.95.0 | Scheda: Workspace per programmare con agenti e modelli locali, con revisione delle modifiche e un editor separabile dalla chat. intervalli di download aggiornati per macOS. |
+| [alttab](https://github.com/lwouis/alt-tab-macos/releases/tag/v11.11.0) | v11.11.0 | Scheda, SHIFTER, Kit e Trova app: filtri per titolo delle finestre. pacchetti recuperati per macOS. |
 | [anicraft](https://github.com/storytold/anicraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
-| [anki](https://github.com/ankitects/anki/releases/tag/26.09.5) | 26.09.5 | solo versione/hash e metadati di download generati |
-| [appflowy](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.2) | 0.15.2 | solo versione/hash e metadati di download generati |
+| [anki](https://github.com/ankitects/anki/releases/tag/26.09.5) | 26.09.5 | solo versione/hash e metadati di download generati. pacchetti recuperati per Linux. |
+| [appflowy](https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.2) | 0.15.2 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows; intervalli di download aggiornati per Linux, macOS. |
 | [ardour](https://flathub.org/apps/org.ardour.Ardour) | 9.11.0 | solo versione/hash e metadati di download generati |
-| [atomic-chat](https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.5) | v2.6.5 | solo versione/hash e metadati di download generati |
-| [beekeeper-studio](https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5) | v6.3.5 | solo versione/hash e metadati di download generati |
+| [atomic-chat](https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.5) | v2.6.5 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS, Windows. |
+| [beekeeper-studio](https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5) | v6.3.5 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS. |
 | [bottles](https://flathub.org/apps/com.usebottles.bottles) | 67.11 | Scheda: Organizza app Windows in ambienti Wine separati e avvia più programmi nello stesso ambiente UMU. |
 | [bunkerweb](https://github.com/bunkerity/bunkerweb/releases/tag/v1.6.19) | v1.6.19 | solo versione/hash e metadati di download generati |
 | [cadcraft](https://github.com/storytold/cadcraft/blob/main/docs/control-protocol.md) | — | solo hash; data della fonte riletta |
 | [calibre](https://manual.calibre-ebook.com/generated/en/cli-index.html) | — | solo hash; data della fonte riletta |
 | [capso](https://github.com/lzhgus/Capso/releases/tag/v1.2.12) | v1.2.12 | solo versione/hash e metadati di download generati |
-| [casdoor](https://github.com/casdoor/casdoor/releases/tag/v4.34.0) | v4.34.0 | solo versione/hash e metadati di download generati |
+| [casdoor](https://github.com/casdoor/casdoor/releases/tag/v4.34.0) | v4.34.0 | solo versione/hash e metadati di download generati. nuovi dati di download per Linux, macOS, Windows. |
 | [checkmate](https://github.com/bluewave-labs/Checkmate/releases/tag/v4.2.1) | v4.2.1 | solo versione/hash e metadati di download generati |
-| [cherrytree](https://github.com/giuspen/cherrytree/releases/tag/v1.7.4) | v1.7.4 | solo versione/hash e metadati di download generati |
+| [cherrytree](https://github.com/giuspen/cherrytree/releases/tag/v1.7.4) | v1.7.4 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Windows. |
 | [clypra](https://github.com/AIEraDev/Clypra/releases/tag/v1.9.1) | v1.9.1 | solo versione/hash e metadati di download generati |
-| [codenomad](https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0) | v1.3.0 | Scheda: Workspace per OpenCode con sessioni e worktree Git. La nuova variante Rune e il server Rust affiancano le app esistenti; Rune resta in anteprima. |
+| [codenomad](https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0) | v1.3.0 | Scheda: Workspace per OpenCode con sessioni e worktree Git. La nuova variante Rune e il server Rust affiancano le app esistenti; Rune resta in anteprima. pacchetti recuperati per macOS; intervalli di download aggiornati per Linux, Windows. |
 | [comfyui](https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0) | v0.47.0 | solo versione/hash e metadati di download generati |
 | [craft-anything](https://github.com/storytold/craft-anything#readme) | — | solo hash; data della fonte riletta |
 | [dashbeam](https://github.com/tonyantony300/dashbeam/releases/tag/v0.7.3) | v0.7.3 | Scheda: Invia file, cartelle e messaggi di testo tra dispositivi, in rete locale o a distanza, senza un account. |
 | [deckcraft](https://github.com/storytold/deckcraft/blob/main/README.md) | — | solo hash; data della fonte riletta |
-| [deepchat](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.1.5) | v1.1.5 | Scheda: Chat per modelli locali e cloud, agenti e MCP. La migrazione di 1.1.5 salva chat e chiavi API dei servizi senza cifratura locale. |
+| [deepchat](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.1.5) | v1.1.5 | Scheda: Chat per modelli locali e cloud, agenti e MCP. La migrazione di 1.1.5 salva chat e chiavi API dei servizi senza cifratura locale. pacchetti recuperati per Windows; intervalli di download aggiornati per macOS. |
 | [deeptutor](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.5) | v1.7.5 | Scheda: Tutor AI per materiali di studio ed esercizi, con pacchetti desktop Linux x64 e passaggio automatico a un modello di riserva. |
 | [designcraft](https://github.com/storytold/designcraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
 | [digikam](https://flathub.org/apps/org.kde.digikam) | 9.2.0 | solo versione/hash e metadati di download generati |
@@ -45,23 +45,23 @@ Quando la fonte fornisce solo metadati (alcune release Flathub) non si deducono 
 | [doop](https://github.com/doop-design/doop/blob/main/README.md#mcp-tools) | — | solo hash; data della fonte riletta |
 | [dosbox-x](https://flathub.org/apps/com.dosbox_x.DOSBox-X) | 2026.12.01 | solo versione/hash e metadati di download generati |
 | [dozzle](https://github.com/amir20/dozzle/releases/tag/v11.6.1) | v11.6.1 | solo versione/hash e metadati di download generati |
-| [drawio](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.0) | v32.8.0 | solo versione/hash e metadati di download generati |
+| [drawio](https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.0) | v32.8.0 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Windows. |
 | [easydict](https://github.com/tisfeng/Easydict/releases/tag/2.27.0) | 2.27.0 | solo versione/hash e metadati di download generati |
 | [ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook/releases/tag/v26.12.6) | v26.12.6 | solo versione/hash e metadati di download generati |
 | [effectcraft](https://github.com/storytold/effectcraft/blob/main/docs/control-protocol.md) | — | Autenticazione del canale agenti aggiornata. |
 | [evolution](https://flathub.org/apps/org.gnome.Evolution) | 3.62.2 | solo versione/hash e metadati di download generati |
-| [figcraft](https://github.com/storytold/figcraft/releases/tag/v0.20.0) | v0.20.0 | solo versione/hash e metadati di download generati |
-| [filmcraft](https://github.com/storytold/filmcraft/releases/tag/v0.21.1) | v0.21.1 | solo versione/hash e metadati di download generati |
+| [figcraft](https://github.com/storytold/figcraft/releases/tag/v0.20.0) | v0.20.0 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux, macOS. |
+| [filmcraft](https://github.com/storytold/filmcraft/releases/tag/v0.21.1) | v0.21.1 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS. |
 | [firefly-iii](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.15) | v6.7.15 | solo versione/hash e metadati di download generati |
 | [firefox](https://flathub.org/apps/org.mozilla.firefox) | 161.0.1 | solo versione/hash e metadati di download generati |
 | [fleetdm](https://fleetdm.com/docs/api/rest-api) | — | API: autenticazione tramite token documentata. |
-| [floorp](https://github.com/Floorp-Projects/Floorp/releases/tag/v12.21.4) | v12.21.4 | solo versione/hash e metadati di download generati |
+| [floorp](https://github.com/Floorp-Projects/Floorp/releases/tag/v12.21.4) | v12.21.4 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux. |
 | [frappe-crm](https://github.com/frappe/crm/releases/tag/v16.7.0) | v16.7.0 | solo versione/hash e metadati di download generati |
 | [frappe-helpdesk](https://github.com/frappe/helpdesk/releases/tag/v16.3.0) | v16.3.0 | solo versione/hash e metadati di download generati |
 | [free](https://github.com/FreeCAD/FreeCAD/releases/tag/26.3) | 26.3 | Scheda e SHIFTER: simulazioni di assiemi con esportazione video. |
 | [ghost](https://github.com/TryGhost/Ghost/releases/tag/v6.81.2) | v6.81.2 | solo versione/hash e metadati di download generati |
-| [ghost-downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/tag/v4.6.5) | v4.6.5 | solo versione/hash e metadati di download generati |
-| [github-desktop](https://github.com/desktop/desktop/releases/tag/release-3.7.2) | release-3.7.2 | solo versione/hash e metadati di download generati |
+| [ghost-downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/tag/v4.6.5) | v4.6.5 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux, Windows. |
+| [github-desktop](https://github.com/desktop/desktop/releases/tag/release-3.7.2) | release-3.7.2 | solo versione/hash e metadati di download generati. pacchetti recuperati per macOS; intervalli di download aggiornati per Windows. |
 | [glances](https://github.com/nicolargo/glances/releases/tag/v5.0.0) | v5.0.0 | Scheda: Legge risorse e metriche del computer in terminale, via web o MCP. La versione 5 usa REST /api/5 e sostituisce XML-RPC. |
 | [glpi](https://github.com/glpi-project/glpi/releases/tag/12.0.3) | 12.0.3 | solo versione/hash e metadati di download generati |
 | [gridcraft](https://github.com/storytold/gridcraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
@@ -73,85 +73,85 @@ Quando la fonte fornisce solo metadati (alcune release Flathub) non si deducono 
 | [inks](https://inkscape.org/doc/inkscape-man.html) | — | solo hash; data della fonte riletta |
 | [invoiceshelf](https://github.com/InvoiceShelf/InvoiceShelf/releases/tag/2.4.9) | 2.4.9 | solo versione/hash e metadati di download generati |
 | [karakeep](https://github.com/karakeep-app/karakeep/releases/tag/v0.36.0) | v0.36.0 | solo versione/hash e metadati di download generati |
-| [koboldcpp](https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2) | v1.126.2 | solo versione/hash e metadati di download generati |
+| [koboldcpp](https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2) | v1.126.2 | solo versione/hash e metadati di download generati. pacchetti recuperati per Linux, macOS, Windows. |
 | [koharu](https://github.com/koharu-rs/koharu/releases/tag/0.117.0) | 0.117.0 | solo versione/hash e metadati di download generati |
 | [kstars](https://flathub.org/apps/org.kde.kstars) | 3.8.6 | solo versione/hash e metadati di download generati |
 | [langflow](https://github.com/langflow-ai/langflow/releases/tag/v1.13.5) | v1.13.5 | solo versione/hash e metadati di download generati |
 | [librenms](https://docs.librenms.org/API/) | — | API: autenticazione tramite token documentata. |
 | [liferea](https://flathub.org/apps/net.sourceforge.liferea) | 1.16.16 | solo versione/hash e metadati di download generati |
 | [lightcraft](https://github.com/storytold/lightcraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
-| [localai](https://github.com/mudler/LocalAI/releases/tag/v5.2.0) | v5.2.0 | Scheda: Esegui modelli locali per chat, immagini e voce; collega agenti in flussi avviati da file, eventi o pianificazioni. |
-| [locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.5) | v3.1.5 | Scheda: funzioni locali, cloud opzionale e token API. |
-| [magpie](https://github.com/yetone/magpie/releases/tag/v0.1.5908) | v0.1.5908 | solo versione/hash e metadati di download generati |
+| [localai](https://github.com/mudler/LocalAI/releases/tag/v5.2.0) | v5.2.0 | Scheda: Esegui modelli locali per chat, immagini e voce; collega agenti in flussi avviati da file, eventi o pianificazioni. intervalli di download aggiornati per Linux, macOS, Windows; descrizione, fatti conservati: interfaccia grafica. |
+| [locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored/releases/tag/v3.1.5) | v3.1.5 | Scheda: funzioni locali, cloud opzionale e token API. descrizione, fatti conservati: macOS Apple Silicon. |
+| [magpie](https://github.com/yetone/magpie/releases/tag/v0.1.5908) | v0.1.5908 | solo versione/hash e metadati di download generati. pacchetti recuperati per Linux, Windows; intervalli di download aggiornati per macOS. |
 | [mailcraft](https://github.com/UCSLabs/mailcraft/blob/main/docs/mcp.md) | — | solo hash; data della fonte riletta |
 | [malcolm](https://github.com/cisagov/Malcolm/releases/tag/v26.12.0) | v26.12.0 | solo versione/hash e metadati di download generati |
-| [mandelbulber](https://github.com/buddhi1980/mandelbulber2/releases/tag/2.35) | 2.35 | Scheda: Crea frattali 3D e animazioni con formule, luci e materiali. Un albero organizza frattali, primitive e gruppi senza il vecchio limite di nove. |
-| [markeron](https://github.com/ifer47/markeron/releases/tag/v2.42.0) | v2.42.0 | Scheda: Annota lo schermo durante le spiegazioni, riempi forme e ingrandisci una vista congelata con scorciatoie configurabili. |
-| [mattermost](https://github.com/mattermost/desktop/releases/tag/v6.4.1) | v6.4.1 | solo versione/hash e metadati di download generati |
+| [mandelbulber](https://github.com/buddhi1980/mandelbulber2/releases/tag/2.35) | 2.35 | Scheda: Crea frattali 3D e animazioni con formule, luci e materiali. Un albero organizza frattali, primitive e gruppi senza il vecchio limite di nove. intervalli di download aggiornati per Windows. |
+| [markeron](https://github.com/ifer47/markeron/releases/tag/v2.42.0) | v2.42.0 | Scheda: Annota lo schermo durante le spiegazioni, riempi forme e ingrandisci una vista congelata con scorciatoie configurabili. descrizione, fatti conservati: modalità che lascia passare i clic. |
+| [mattermost](https://github.com/mattermost/desktop/releases/tag/v6.4.1) | v6.4.1 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS, Windows. |
 | [mimi](https://github.com/yuxino/Mimi/releases/tag/v1.7.16) | v1.7.16 | solo versione/hash e metadati di download generati |
-| [musescore](https://github.com/musescore/MuseScore/releases/tag/v4.7.8) | v4.7.8 | solo versione/hash e metadati di download generati |
-| [musicbrainz-picard](https://github.com/metabrainz/picard/releases/tag/release-3.0.6) | release-3.0.6 | solo versione/hash e metadati di download generati |
-| [neovide](https://github.com/neovide/neovide/releases/tag/0.17.7) | 0.17.7 | solo versione/hash e metadati di download generati |
-| [netbird](https://github.com/netbirdio/netbird/releases/tag/v0.84.1) | v0.84.1 | solo versione/hash e metadati di download generati |
-| [nvda](https://github.com/nvaccess/nvda/releases/tag/release-2026.3.2) | release-2026.3.2 | solo versione/hash e metadati di download generati |
-| [ollama](https://github.com/ollama/ollama/releases/tag/v0.40.21) | v0.40.21 | solo versione/hash e metadati di download generati |
-| [openchamber](https://github.com/openchamber/openchamber/releases/tag/v2.9.0) | v2.9.0 | Scheda: Workspace per agenti OpenCode, terminali e flussi programmabili. Il server può continuare a lavorare quando chiudi la finestra. |
+| [musescore](https://github.com/musescore/MuseScore/releases/tag/v4.7.8) | v4.7.8 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Windows. |
+| [musicbrainz-picard](https://github.com/metabrainz/picard/releases/tag/release-3.0.6) | release-3.0.6 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Windows. |
+| [neovide](https://github.com/neovide/neovide/releases/tag/0.17.7) | 0.17.7 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux, Windows. |
+| [netbird](https://github.com/netbirdio/netbird/releases/tag/v0.84.1) | v0.84.1 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux, macOS, Windows. |
+| [nvda](https://github.com/nvaccess/nvda/releases/tag/release-2026.3.2) | release-2026.3.2 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows. |
+| [ollama](https://github.com/ollama/ollama/releases/tag/v0.40.21) | v0.40.21 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows; nuovi dati di download per Linux; intervalli di download aggiornati per macOS. |
+| [openchamber](https://github.com/openchamber/openchamber/releases/tag/v2.9.0) | v2.9.0 | Scheda: Workspace per agenti OpenCode, terminali e flussi programmabili. Il server può continuare a lavorare quando chiudi la finestra. pacchetti recuperati per Windows; intervalli di download aggiornati per macOS. |
 | [openclaw](https://github.com/openclaw/openclaw/releases/tag/v2026.12.4) | v2026.12.4 | solo versione/hash e metadati di download generati |
-| [opencode](https://github.com/anomalyco/opencode/releases/tag/v2.4.5) | v2.4.5 | solo versione/hash e metadati di download generati |
+| [opencode](https://github.com/anomalyco/opencode/releases/tag/v2.4.5) | v2.4.5 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows. |
 | [opencti](https://github.com/OpenCTI-Platform/opencti/releases/tag/7.261207.0) | 7.261207.0 | solo versione/hash e metadati di download generati |
 | [openhands-canvas](https://github.com/OpenHands/OpenHands/releases/tag/v1.50.0) | v1.50.0 | solo versione/hash e metadati di download generati |
 | [openmaic](https://github.com/THU-MAIC/OpenMAIC/releases/tag/v1.6.1) | v1.6.1 | solo versione/hash e metadati di download generati |
 | [openmausbot](https://github.com/milind-soni/OpenMausBot/releases/tag/v0.1.198) | v0.1.198 | Scheda: Lavora con una squadra di assistenti AI e salva attività ripetibili come programmi nelle skill, con richieste di approvazione. |
-| [openpencil](https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0) | v0.18.0 | Scheda: Disegna interfacce e prototipi, modifica presentazioni e animazioni importate e collega agenti via MCP. |
+| [openpencil](https://github.com/open-pencil/open-pencil/releases/tag/v0.18.0) | v0.18.0 | Scheda: Disegna interfacce e prototipi, modifica presentazioni e animazioni importate e collega agenti via MCP. descrizione, fatti conservati: gratuito e apertura documenti Figma. |
 | [openproject](https://github.com/opf/openproject/releases/tag/v18.0.1) | v18.0.1 | solo versione/hash e metadati di download generati |
 | [openscreen](https://github.com/getopenscreen/openscreen#readme) | — | solo hash; data della fonte riletta |
-| [openwork-desktop](https://github.com/different-ai/openwork/releases/tag/v0.18.76) | v0.18.76 | solo versione/hash e metadati di download generati |
-| [orca](https://github.com/stablyai/orca/releases/tag/v1.4.295) | v1.4.295 | Scheda e SHIFTER: ripristino di chat e file del workspace. |
+| [openwork-desktop](https://github.com/different-ai/openwork/releases/tag/v0.18.76) | v0.18.76 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows; intervalli di download aggiornati per Linux, macOS. |
+| [orca](https://github.com/stablyai/orca/releases/tag/v1.4.295) | v1.4.295 | Scheda e SHIFTER: ripristino di chat e file del workspace. intervalli di download aggiornati per Linux, macOS. |
 | [osaurus](https://github.com/osaurus-ai/osaurus/releases/tag/1.0.18) | 1.0.18 | solo versione/hash e metadati di download generati |
 | [paseo](https://github.com/getpaseo/paseo/releases/tag/v0.20.0) | v0.20.0 | solo versione/hash e metadati di download generati |
-| [pdfcraft](https://github.com/storytold/pdfcraft/releases/tag/v0.23.2) | v0.23.2 | solo versione/hash e metadati di download generati |
-| [peazip](https://github.com/peazip/PeaZip/releases/tag/11.5.0) | 11.5.0 | solo versione/hash e metadati di download generati |
+| [pdfcraft](https://github.com/storytold/pdfcraft/releases/tag/v0.23.2) | v0.23.2 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux, macOS. |
+| [peazip](https://github.com/peazip/PeaZip/releases/tag/11.5.0) | 11.5.0 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows; intervalli di download aggiornati per macOS. |
 | [penpot](https://penpot.app/ai/mcp-server) | — | solo hash; data della fonte riletta |
-| [photocraft](https://github.com/storytold/photocraft/releases/tag/v0.24.2) | v0.24.2 | solo versione/hash e metadati di download generati |
+| [photocraft](https://github.com/storytold/photocraft/releases/tag/v0.24.2) | v0.24.2 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS. |
 | [postiz](https://github.com/gitroomhq/postiz-app/releases/tag/v2.26.2) | v2.26.2 | solo versione/hash e metadati di download generati |
-| [qownnotes](https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5) | v26.12.5 | Scheda: Scrivi note Markdown locali, organizza proprietà in viste tabellari e riusa ricerche salvate. Sincronizzazione opzionale. |
-| [rocketchat](https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5) | 4.19.5 | solo versione/hash e metadati di download generati |
-| [rustdesk](https://github.com/rustdesk/rustdesk/releases/tag/1.5.4) | 1.5.4 | solo versione/hash e metadati di download generati |
+| [qownnotes](https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5) | v26.12.5 | Scheda: Scrivi note Markdown locali, organizza proprietà in viste tabellari e riusa ricerche salvate. Sincronizzazione opzionale. descrizione, fatti conservati: gestione attività. |
+| [rocketchat](https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5) | 4.19.5 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS, Windows. |
+| [rustdesk](https://github.com/rustdesk/rustdesk/releases/tag/1.5.4) | 1.5.4 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Windows. |
 | [saleor](https://github.com/saleor/saleor/releases/tag/3.23.53) | 3.23.53 | solo versione/hash e metadati di download generati |
 | [scummvm](https://docs.scummvm.org/en/latest/advanced_topics/command_line.html) | — | solo hash; data della fonte riletta |
-| [seamly](https://github.com/FashionFreedom/Seamly2D/releases/tag/v2026.12.7.131) | v2026.12.7.131 | solo versione/hash e metadati di download generati |
+| [seamly](https://github.com/FashionFreedom/Seamly2D/releases/tag/v2026.12.7.131) | v2026.12.7.131 | solo versione/hash e metadati di download generati. pacchetti recuperati per macOS, Windows. |
 | [signal-desktop](https://github.com/signalapp/Signal-Desktop/releases/tag/v8.37.0) | v8.37.0 | solo versione/hash e metadati di download generati |
 | [simplelogin](https://github.com/simple-login/app/releases/tag/v4.83.9) | v4.83.9 | solo versione/hash e metadati di download generati |
-| [solidcraft](https://github.com/tangency-labs/solidcraft/releases/tag/v0.57.0) | v0.57.0 | solo versione/hash e metadati di download generati |
-| [solomd](https://github.com/zhitongblog/solomd/releases/tag/v5.5.2) | v5.5.2 | Scheda: Editor Markdown locale con sincronizzazione opzionale e confronto affiancato per risolvere i conflitti tra note. |
+| [solidcraft](https://github.com/tangency-labs/solidcraft/releases/tag/v0.57.0) | v0.57.0 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Linux, macOS, Windows. |
+| [solomd](https://github.com/zhitongblog/solomd/releases/tag/v5.5.2) | v5.5.2 | Scheda: Editor Markdown locale con sincronizzazione opzionale e confronto affiancato per risolvere i conflitti tra note. intervalli di download aggiornati per Linux, Windows; descrizione, fatti conservati: link tra note. |
 | [soundcraft](https://github.com/storytold/soundcraft/blob/main/docs/mcp.md) | — | Autenticazione MCP con token documentata. |
 | [stats](https://github.com/exelban/stats/releases/tag/v3.1.3) | v3.1.3 | solo versione/hash e metadati di download generati |
 | [subtitle-edit](https://github.com/SubtitleEdit/subtitleedit/blob/main/docs/reference/command-line.md) | — | solo hash; data della fonte riletta |
-| [super-productivity](https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2) | v20.3.2 | solo versione/hash e metadati di download generati |
-| [t3code](https://github.com/pingdotgg/t3code/releases/tag/v0.1.14) | v0.1.14 | solo versione/hash e metadati di download generati |
+| [super-productivity](https://github.com/super-productivity/super-productivity/releases/tag/v20.3.2) | v20.3.2 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per Windows. |
+| [t3code](https://github.com/pingdotgg/t3code/releases/tag/v0.1.14) | v0.1.14 | solo versione/hash e metadati di download generati. pacchetti recuperati per Windows; intervalli di download aggiornati per Linux, macOS. |
 | [tailscale-linux](https://github.com/tailscale/tailscale/releases/tag/v1.106.4) | v1.106.4 | solo versione/hash e metadati di download generati |
-| [taskexplorer](https://github.com/DavidXanatos/TaskExplorer/releases/tag/v2.1.1) | v2.1.1 | Scheda: Analizza processi, file e rete. Su Linux riconosce anche prefissi, runner e programmi Windows eseguiti tramite Wine. |
-| [termix](https://github.com/Termix-SSH/Termix/releases/tag/v26.12.0) | v26.12.0 | solo versione/hash e metadati di download generati |
-| [text-grab](https://github.com/TheJoeFin/Text-Grab/releases/tag/v4.17.1) | v4.17.1 | Scheda: Estrai testo dallo schermo con OCR, cercalo nella cattura e modificalo con viste native per codice e Markdown. |
-| [texturecraft](https://github.com/storytold/texturecraft/releases/tag/v0.7.1) | v0.7.1 | solo versione/hash e metadati di download generati |
-| [ueli](https://github.com/oliverschwendener/ueli/releases/tag/v9.29.2) | v9.29.2 | Scheda: Lanciatore da tastiera per app, file e azioni. La 9.29.2 è l’ultima release: l’autore ha terminato sviluppo e manutenzione. |
+| [taskexplorer](https://github.com/DavidXanatos/TaskExplorer/releases/tag/v2.1.1) | v2.1.1 | Scheda: Analizza processi, file e rete. Su Linux riconosce anche prefissi, runner e programmi Windows eseguiti tramite Wine. pacchetti recuperati per Linux, Windows. |
+| [termix](https://github.com/Termix-SSH/Termix/releases/tag/v26.12.0) | v26.12.0 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS, Windows. |
+| [text-grab](https://github.com/TheJoeFin/Text-Grab/releases/tag/v4.17.1) | v4.17.1 | Scheda: Estrai testo dallo schermo con OCR, cercalo nella cattura e modificalo con viste native per codice e Markdown. pacchetti recuperati per Windows; descrizione, fatti conservati: Windows, PDF/immagini e OCR locale. |
+| [texturecraft](https://github.com/storytold/texturecraft/releases/tag/v0.7.1) | v0.7.1 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS. |
+| [ueli](https://github.com/oliverschwendener/ueli/releases/tag/v9.29.2) | v9.29.2 | Scheda: Lanciatore da tastiera per app, file e azioni. La 9.29.2 è l’ultima release: l’autore ha terminato sviluppo e manutenzione. intervalli di download aggiornati per macOS, Windows. |
 | [umami](https://github.com/umami-software/umami/releases/tag/v3.5.1) | v3.5.1 | solo versione/hash e metadati di download generati |
 | [uptime](https://github.com/louislam/uptime-kuma/releases/tag/2.5.13) | 2.5.13 | solo versione/hash e metadati di download generati |
-| [v2raya](https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17) | v2.5.17 | solo versione/hash e metadati di download generati |
-| [vectorcraft](https://github.com/storytold/vectorcraft/releases/tag/v0.25.3) | v0.25.3 | solo versione/hash e metadati di download generati |
-| [vibe-kanban](https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290) | v0.1.48.1796459290 | solo versione/hash e metadati di download generati |
+| [v2raya](https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17) | v2.5.17 | solo versione/hash e metadati di download generati. pacchetti recuperati per macOS, Windows; intervalli di download aggiornati per Linux. |
+| [vectorcraft](https://github.com/storytold/vectorcraft/releases/tag/v0.25.3) | v0.25.3 | solo versione/hash e metadati di download generati. intervalli di download aggiornati per macOS. |
+| [vibe-kanban](https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290) | v0.1.48.1796459290 | solo versione/hash e metadati di download generati. nuovi dati di download per Linux, macOS, Windows. |
 | [vibe-transcribe](https://github.com/thewh1teagle/vibe/releases/tag/v3.4.0) | v3.4.0 | solo versione/hash e metadati di download generati |
 | [videox-fun](https://github.com/aigc-apps/VideoX-Fun#2-inference-generation) | — | solo hash; data della fonte riletta |
 | [vorssaint](https://github.com/vorssaint/vorssaint-utils/releases/tag/v3.4.6) | v3.4.6 | solo versione/hash e metadati di download generati |
 | [webodm](https://github.com/WebODM/WebODM/releases/tag/v4.1.1) | v4.1.1 | solo versione/hash e metadati di download generati |
-| [wekan](https://github.com/wekan/wekan/releases/tag/v13.47) | v13.47 | solo versione/hash e metadati di download generati |
+| [wekan](https://github.com/wekan/wekan/releases/tag/v13.47) | v13.47 | solo versione/hash e metadati di download generati. nuovi dati di download per macOS, Windows; intervalli di download aggiornati per Linux. |
 | [wiki-js](https://github.com/requarks/wiki/releases/tag/3.8.1) | 3.8.1 | solo versione/hash e metadati di download generati |
 | [wireshark](https://flathub.org/apps/org.wireshark.Wireshark) | 5.0.0 | solo versione/hash e metadati di download generati |
-| [wordcraft](https://github.com/storytold/wordcraft/releases/tag/v0.20.2) | v0.20.2 | Autenticazione MCP con token documentata. |
+| [wordcraft](https://github.com/storytold/wordcraft/releases/tag/v0.20.2) | v0.20.2 | Autenticazione MCP con token documentata. intervalli di download aggiornati per macOS. |
 | [wxmaxima](https://flathub.org/apps/io.github.wxmaxima_developers.wxMaxima) | 26.12.0 | Scheda: Calcolo simbolico in fogli di lavoro, con esportazione PDF accessibile e Typst e incolla di formule LaTeX o MathML come comandi Maxima. |
 | [yourls](https://yourls.org/docs/guide/advanced/api) | — | API: firma/token documentato. |
 | [zammad](https://docs.zammad.org/en/latest/api/mcp.html) | — | solo hash; data della fonte riletta |
-| [zed](https://github.com/zed-industries/zed/releases/tag/v1.31.0) | v1.31.0 | solo versione/hash e metadati di download generati |
+| [zed](https://github.com/zed-industries/zed/releases/tag/v1.31.0) | v1.31.0 | solo versione/hash e metadati di download generati. pacchetti recuperati per Linux, Windows. |
 
 ## Coda AI e righe omesse nel ticket
 
@@ -344,4 +344,14 @@ OpenCode v2.4.5 include di nuovo Windows: 263.776.760–277.201.944 byte. AltTab
 
 Esteso il controllo alle 107 release GitHub già nel ticket: altre 659 misure HEAD (890 totali), senza usare l’API delle release. Il nuovo riconoscimento aggiorna i metadati di altre 33 schede dello stesso ticket, oltre alle 21 segnalate: photocraft, drawio, orca, solidcraft, vectorcraft, filmcraft, pdfcraft, figcraft, wordcraft, texturecraft, floorp, musicbrainz-picard, musescore, super-productivity, cherrytree, vibe-kanban, neovide, wekan, ghost-downloader-3, aiderdesk, atomic-chat, localai, mandelbulber, rustdesk, netbird, adguard-home, casdoor, termix, mattermost, rocketchat, solomd, beekeeper-studio e ueli. Si tratta di piattaforme o intervalli di download pubblicati che il vecchio classificatore non raccoglieva. Su tutte le 107 schede, nessuna piattaforma precedente scompare e il secondo passaggio della raccolta restituisce zero differenze. Le 10 release Flathub non dipendono dal classificatore GitHub e mantengono i dati già verificati.
 
-Verifiche della revisione: in corso. I giri Python e Node iniziali sono stati interrotti prima di questa seconda rigenerazione; non vengono dichiarati validi sui nuovi dati.
+Verifiche della revisione sui dati definitivi di `a08d94af` e sull’unione di `origin/main` a `a2252f49`:
+
+- `catalogo_remoto.py check`, `funzioni_catalogo.py verifica`, `ai_catalogo.py check`: superati; export IT/EN eseguito con il design approvato, 618 app e 460 voci AI.
+- `cargo fmt --all --check` e `cargo clippy -p artcraft-launcher-core -p shiftanything-tauri-proof --all-targets -- -D warnings`: superati, uscita 0. Rust su host, `CARGO_TARGET_DIR` nel worktree e `CARGO_BUILD_JOBS=3`.
+- Python: suite completa, 711 test eseguiti, 2 salti previsti dall’ambiente e un errore nell’avvio della classe browser. Il mio `TMPDIR` nel percorso lungo del worktree faceva arrestare Chromium con SIGTRAP; con la cartella temporanea standard il modulo `test_schede_dai_dati.py` ha superato tutti gli 11 test, nessuno saltato. Gli altri test della suite, compresi quelli MCP, sono superati. Le 29 wheel PyPI sono state verificate SHA256 prima dell’estrazione nella cartella ignorata; `jsonschema` 4.26.0 usato via `PYTHONPATH`.
+- Node: suite seriale con Chromium Linux e `REQUIRE_CHROME=1`: 69 test, 68 superati, uno fallito, nessuno saltato. Nel primo caso IT della finestra AI la seconda rimozione aveva registrato una chiamata anziché due (`test_ai_install.mjs:242`); lo stesso caso è passato nella ripetizione separata, senza modificare test o pagine. La ripetizione del file ha dato 3/6: passano entrambi i casi d’installazione/rimozione, falliscono i due casi globale/skill/repo e il caso degli stati EN. Lo snapshot locale di `main` a `a2252f49`, sullo stesso file e browser, ha dato 6/6. Non si attribuiscono quindi i fallimenti a `main`; gli ID delle tre voci scelte dal test, le specifiche d’installazione e `ai-install.js` coincidevano, mentre fra quei tre record cambiavano soltanto stelle e data dell’ultimo commit.
+- Primo `cargo test -p artcraft-launcher-core -p shiftanything-tauri-proof --no-fail-fast`: core 415 superati, uno fallito e uno già ignorato; 2 integrazioni superate. Tauri 76 unit e 1 integrazione superati. L’unico errore segnalava `classifica.json` obsoleto: rigenerato con l’esempio Rust `classifica`, cambia soltanto `shifter_checked_on` al 7 dicembre. Il primo avvio si è fermato prima di WASM, che resta da eseguire nel giro finale.
+
+I giri Python e Node iniziali sono stati interrotti prima della seconda rigenerazione; un ulteriore giro Node con il `TMPDIR` errato è stato interrotto dopo aver riprodotto il problema d’avvio del browser. Nessuno di questi tentativi è dichiarato verde. Nessun test è stato indebolito o saltato per ottenere un risultato positivo. Pulizia della revisione ancora da eseguire a controlli conclusi.
+
+Ultima unione prima dei controlli definitivi: `origin/main` a `8d087c7e74d72ffe628ff87ce9912349de909251`. Include aggiornamenti dei test browser con attese basate sulle condizioni della pagina. I conflitti delle tre pagine generate sono risolti esclusivamente dall’export dal design approvato. Classifica rigenerata dal suo esempio Rust; nessuna modifica manuale al file generato. Nuovo giro completo di verifica in corso dopo questa unione.

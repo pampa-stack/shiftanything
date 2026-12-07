@@ -1,0 +1,52 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL desktop-v0.15.1 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_universal.dmg 272215933 b4d0402f95b7c15dd6d133b501b487ff3697759c7872c81210f08f6967c8db80
+PASS OFFICIAL desktop-v0.15.2 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_universal.dmg 272268008 1c27bb4c85392880c73b392a682b9cc7512ddfa0c25f32b64f3dd15bfe2b122e
+NATIVE ORIGIN doop GitHub
+PASS OFFICIAL desktop-v0.15.1 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.1/doop_0.15.1_universal.dmg 272215933 b4d0402f95b7c15dd6d133b501b487ff3697759c7872c81210f08f6967c8db80
+BUNDLE <profile>/Applications/doop.app
+PASS NATIVE doop install: Doop installed: 0.15.1; package_bytes=272215933; elapsed=44.174s
+APPLICATIONS doop.app 
+ARCHS x86_64 arm64
+Identifier=design.doop.desktop
+TeamIdentifier=N29YR8ZK97
+<profile>/Applications/doop.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Kevin Goedecke (N29YR8ZK97)
+BUNDLE VERSION 0.15.1
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN doop GitHub
+OFFERED desktop-v0.15.2 newer_without_package=None
+PASS OFFICIAL desktop-v0.15.2 Dmg https://github.com/doop-design/doop/releases/download/desktop-v0.15.2/doop_0.15.2_universal.dmg 272268008 1c27bb4c85392880c73b392a682b9cc7512ddfa0c25f32b64f3dd15bfe2b122e
+BUNDLE <profile>/Applications/doop.app
+PASS NATIVE doop update: Doop updated to 0.15.2; package_bytes=272268008; elapsed=40.664s
+APPLICATIONS doop.app 
+ARCHS x86_64 arm64
+Identifier=design.doop.desktop
+TeamIdentifier=N29YR8ZK97
+<profile>/Applications/doop.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Kevin Goedecke (N29YR8ZK97)
+BUNDLE VERSION 0.15.2
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE doop open: Launch request accepted; bundle=<profile>/Applications/doop.app
+PROCESSES 17799 <profile>/Applications/doop.app/Contents/MacOS/doop-desktop;
+WAIT WINDOW attempt=1 NO WINDOWS AXStatus=-25204 trusted=true
+A11Y 0 AXWindow | doop
+A11Y 1  AXButton
+A11Y 2  AXButton
+A11Y 3   AXGroup
+A11Y 4  AXButton
+TCC requests=['Accessibility:preflight', 'Camera:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'Microphone:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 0.15.2
+PASS NATIVE doop remove: Doop was removed; package_bytes=0; elapsed=0.145s
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS NATIVE CYCLE doop, private Trash and synthetic data preserved

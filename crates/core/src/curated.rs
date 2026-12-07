@@ -2105,6 +2105,27 @@ pub const LRCGET: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const DOOP: crate::CraftApp = crate::CraftApp {
+    id: "doop",
+    name: "Doop",
+    tagline: "Collaborative design canvas for people and agents",
+    repo: "doop-design/doop",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 90],
+    ink_light: [35, 65, 45],
+    ink_dark: [181, 205, 189],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Doop project",
+    msi_publisher: None,
+    bundle: Some("design.doop.desktop"),
+    site: Some("https://doop.design/docs/get-started"),
+    mac_bundle_name: Some("doop"),
+    mac_team: Some("N29YR8ZK97"),
+};
+
 pub const SOLOMD: crate::CraftApp = crate::CraftApp {
     id: "solomd",
     name: "SoloMD",
@@ -2120,10 +2141,10 @@ pub const SOLOMD: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "SoloMD project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("app.solomd"),
     site: Some("https://solomd.app"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("6NQM3XP5RF"),
 };
 
 pub const OPENDECK: crate::CraftApp = crate::CraftApp {
@@ -2435,10 +2456,10 @@ pub const KOHARU: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Koharu project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("Koharu"),
     site: Some("https://koharu.rs"),
     mac_bundle_name: None,
-    mac_team: None,
+    mac_team: Some("N5PLXFL6MK"),
 };
 
 pub const UELI: crate::CraftApp = crate::CraftApp {
@@ -4863,6 +4884,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     LAP,
     LRCGET,
     SOLOMD,
+    DOOP,
     OPENDECK,
     BEEKEEPER_STUDIO,
     CLYPRA,

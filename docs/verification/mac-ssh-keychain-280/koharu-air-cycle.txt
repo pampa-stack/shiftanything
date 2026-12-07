@@ -1,0 +1,51 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL 0.116.3 Dmg https://github.com/koharu-rs/koharu/releases/download/0.116.3/Koharu_0.116.3_aarch64.dmg 208934305 d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff
+PASS OFFICIAL 0.117.0 Dmg https://github.com/koharu-rs/koharu/releases/download/0.117.0/Koharu_0.117.0_aarch64.dmg 208938776 edcf3c8b98431a6db03835ec9ee9455a5e9cb328e9f86fd5c9a3c5a5683370c1
+NATIVE ORIGIN koharu GitHub
+PASS OFFICIAL 0.116.3 Dmg https://github.com/koharu-rs/koharu/releases/download/0.116.3/Koharu_0.116.3_aarch64.dmg 208934305 d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff
+BUNDLE <profile>/Applications/Koharu.app
+PASS NATIVE koharu install: Koharu installed: 0.116.3; package_bytes=208934305; elapsed=64.118s
+APPLICATIONS Koharu.app 
+ARCHS arm64
+Identifier=Koharu
+TeamIdentifier=N5PLXFL6MK
+<profile>/Applications/Koharu.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Mayo Takanashi (N5PLXFL6MK)
+BUNDLE VERSION 0.116.3
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN koharu GitHub
+OFFERED 0.117.0 newer_without_package=None
+PASS OFFICIAL 0.117.0 Dmg https://github.com/koharu-rs/koharu/releases/download/0.117.0/Koharu_0.117.0_aarch64.dmg 208938776 edcf3c8b98431a6db03835ec9ee9455a5e9cb328e9f86fd5c9a3c5a5683370c1
+BUNDLE <profile>/Applications/Koharu.app
+PASS NATIVE koharu update: Koharu updated to 0.117.0; package_bytes=208938776; elapsed=34.604s
+APPLICATIONS Koharu.app 
+ARCHS arm64
+Identifier=Koharu
+TeamIdentifier=N5PLXFL6MK
+<profile>/Applications/Koharu.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Mayo Takanashi (N5PLXFL6MK)
+BUNDLE VERSION 0.117.0
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE koharu open: Launch request accepted; bundle=<profile>/Applications/Koharu.app
+PROCESSES 12255 <profile>/Applications/Koharu.app/Contents/MacOS/koharu;12285 <profile>/Applications/Koharu.app/Contents/Frameworks/koharu Helper.app/Contents/MacOS/koharu Helper --type=gpu-process --gpu-recent-crash-count=0 --start-stack-profiler --user-data-dir=<profile;12286 <profile>/Applications/Koharu.app/Contents/Frameworks/koharu Helper.app/Contents/MacOS/koharu Helper --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox;12290 <profile>/Applications/Koharu.app/Contents/Frameworks/koharu Helper.app/Contents/MacOS/koharu Helper --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox;12292 <profile>/Applications/Koharu.app/Contents/Frameworks/koharu Helper (Alerts).app/Contents/MacOS/koharu Helper (Alerts) --type=utility --utility-sub-type=mac_notifications.mojom.MacNotificationPr;
+A11Y 0 AXWindow | Koharu
+A11Y 1  AXButton
+A11Y 2  AXButton
+A11Y 3   AXGroup
+A11Y 4  AXButton
+TCC requests=['Accessibility:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 0.117.0
+PASS NATIVE koharu remove: Koharu was removed; package_bytes=0; elapsed=0.144s
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PASS NATIVE CYCLE koharu, private Trash and synthetic data preserved

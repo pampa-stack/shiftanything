@@ -35,6 +35,103 @@ pub struct Limits {
     pub bytes: u64,
 }
 
+/// A program that has no window: it is "open" when it answers on its own port (#358). The launcher starts it with
+/// `args` (every address in them is the loopback one, never `0.0.0.0`) and asks `GET http://127.0.0.1:<port><path>`
+/// until the status is one of `status`. The data it writes stays in a folder of the app (`user_folders`).
+pub struct Service {
+    /// Command-line arguments of the start, used when the user gave none.
+    pub args: &'static [&'static str],
+    /// Environment variables of the start (the program takes its address or data folder from them), always set.
+    pub env: &'static [(&'static str, &'static str)],
+    /// TCP port on `127.0.0.1` that answers.
+    pub port: u16,
+    /// Path (with its query) the check asks for: a health endpoint the program documents, or its start page.
+    pub path: &'static str,
+    /// The HTTP statuses that mean "answers": 200 for a health page, 302 for a start page that redirects.
+    pub status: &'static [u16],
+}
+
+impl Service {
+    /// What is wrong with the way this service is started, if anything: it must be reachable only from this computer,
+    /// on an unprivileged port, and be asked for an absolute path.
+    pub fn problem(&self) -> Option<String> {
+        let words = self.args.iter().copied().chain(self.env.iter().map(|(_, value)| *value));
+        for word in words {
+            if let Some(why) = leaves_loopback(word) {
+                return Some(why);
+            }
+        }
+        if self.port < 1024 {
+            return Some(format!("port {} needs privileges", self.port));
+        }
+        if !self.path.starts_with('/') || self.status.is_empty() {
+            return Some("the check needs an absolute path and a status".into());
+        }
+        None
+    }
+
+    /// The command line of a start: the recipe's arguments first, which always stay, then the user's. The user's
+    /// arguments may not touch the address, the port or the data folder in any form, so when in doubt a word is
+    /// refused: a lone `--`; any option with a single dash; any option whose name (dashes, case and `_` ignored,
+    /// whatever follows `=` ignored) is one the recipe sets or speaks of an address, a host, a port, a socket, a
+    /// listener or a URL; any word that holds a `:`; and any address that is not the loopback one.
+    pub fn command_line(&self, user: &[String]) -> Result<Vec<String>, String> {
+        let flags: Vec<String> = self.args.iter().filter(|arg| arg.starts_with('-')).map(|arg| option_name(arg)).collect();
+        for word in user {
+            if word == "--" {
+                return Err("`--` would turn what the reviewed recipe sets into plain words, so it is refused".into());
+            }
+            if word.starts_with('-') && !word.starts_with("--") {
+                return Err(format!("`{word}` is refused: only long options (`--name`) can be added to a program without a window"));
+            }
+            if word.starts_with("--") {
+                let name = option_name(word);
+                if name.len() < 2 || flags.contains(&name) || ADDRESS_WORDS.iter().any(|part| name.contains(part)) {
+                    return Err(format!("`{word}` is refused: the reviewed recipe sets the address, the port and the data folder"));
+                }
+            }
+            if word.contains(':') {
+                return Err(format!("`{word}` is refused: it could name an address"));
+            }
+            if let Some(why) = leaves_loopback(word) {
+                return Err(why);
+            }
+        }
+        Ok(self.args.iter().map(|arg| (*arg).to_owned()).chain(user.iter().cloned()).collect())
+    }
+}
+
+/// Parts of an option's name that speak of where a program listens. Any option containing one is refused.
+const ADDRESS_WORDS: [&str; 15] =
+    ["addr", "bind", "host", "listen", "port", "http", "socket", "interface", "url", "origin", "domain", "server", "serve", "data", "dir"];
+
+/// An option's name for comparison: no dashes, lower case, `_` as `-`, nothing from the `=` on.
+fn option_name(word: &str) -> String {
+    word.split('=').next().unwrap_or(word).trim_start_matches('-').to_ascii_lowercase().replace('_', "-")
+}
+
+/// Why `word` (an argument, or the value of one) would open a program to the network, if it would: an address that is
+/// not a loopback one, `:port` and `[::]` forms included.
+fn leaves_loopback(word: &str) -> Option<String> {
+    let value = word.rsplit_once('=').map_or(word, |(_, value)| value);
+    let host = if let Some(rest) = value.strip_prefix('[') {
+        rest.split(']').next().unwrap_or(rest)
+    } else if value.matches(':').count() == 1 {
+        value.split(':').next().unwrap_or("")
+    } else {
+        value
+    };
+    let numeric = host.parse::<std::net::IpAddr>().ok();
+    let open = match numeric {
+        Some(ip) => !ip.is_loopback(),
+        None => {
+            // `:8080`, `::`, and a bare unspecified host
+            (value.starts_with(':') && value[1..].bytes().all(|b| b.is_ascii_digit())) || value.contains("::")
+        }
+    };
+    open.then(|| format!("`{word}` opens the service to the network"))
+}
+
 /// One reviewed `.tar.gz` app folder.
 pub struct ArchiveRecipe {
     /// The catalog id.
@@ -55,6 +152,8 @@ pub struct ArchiveRecipe {
     pub limits: Limits,
     /// The archive has no folder around its files: the files go straight into the app folder.
     pub flat: bool,
+    /// Set for a program without a window: how it starts and what counts as "it opens".
+    pub service: Option<Service>,
     /// The files that completed the cycle, one per release.
     pub receipts: &'static [Receipt],
 }
@@ -226,6 +325,28 @@ static TEXTGEN_USER_FOLDERS: [UserFolder; 14] = [
     UserFolder { path: "user_data/users", shipped: &["Default.yaml"] },
 ];
 
+/// The install identity of Memos (a server: it has no window, the recipe's `service` says how it opens).
+pub const MEMOS: crate::CraftApp = crate::CraftApp {
+    id: "memos",
+    name: "Memos",
+    tagline: "Self-hosted dashboard for quick notes, search, tags and attachments",
+    repo: "usememos/memos",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [84, 140, 100],
+    ink_light: [38, 82, 54],
+    ink_dark: [170, 226, 188],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Memos contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://usememos.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
     // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
@@ -247,6 +368,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 720, bytes: 400_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v2.4.1",
@@ -275,6 +397,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 100, bytes: 120_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v2.0.1",
@@ -304,6 +427,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "java", debian_package: "default-jre" }, SystemProgram { name: "curl|wget", debian_package: "curl" }],
         limits: Limits { entries: 1000, bytes: 220_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "3.10.0",
@@ -340,6 +464,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 26_000, bytes: 1_150_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v4.8",
@@ -368,6 +493,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 58_000, bytes: 3_300_000_000 },
         flat: true,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "26.01",
@@ -399,6 +525,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "ffmpeg", debian_package: "ffmpeg" }],
         limits: Limits { entries: 16, bytes: 180_000_000 },
         flat: true,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v5.3.0",
@@ -411,6 +538,47 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "SubtitleEdit-Linux-x64.tar.gz",
                 size: 64_318_489,
                 sha256: "e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548",
+            },
+        ],
+    },
+    // Memos is one program (`memos`, a Go server with its web pages inside) that serves on `--port` and keeps a SQLite
+    // database in `--data`. The recipe binds it to the loopback address and puts the data in `data/` of its folder, which
+    // an update carries and a removal leaves. "Open" is `/healthz` answering 200 (`docs/verification/cicli-linux-linux-e/memos`).
+    ArchiveRecipe {
+        id: "memos",
+        repo: "usememos/memos",
+        layout: ArchiveLayout {
+            entry: "memos",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Utility;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
+            env: &[],
+            port: 5230,
+            path: "/healthz",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "26.11.2",
+                name: "memos_26.11.2_linux_amd64.tar.gz",
+                size: 21_417_059,
+                sha256: "2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab",
+            },
+            Receipt {
+                tag: "26.11.3",
+                name: "memos_26.11.3_linux_amd64.tar.gz",
+                size: 26_098_183,
+                sha256: "971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590",
             },
         ],
     },
@@ -427,6 +595,11 @@ pub fn recipe(stems: &[&str]) -> Option<&'static ArchiveRecipe> {
 /// The recipe of an app, only when its repository is the reviewed one.
 pub fn recipe_of(id: &str, repo: &str) -> Option<&'static ArchiveRecipe> {
     RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo)
+}
+
+/// How the app opens when it is a program without a window; `None` for every other app.
+pub fn service_of(id: &str, repo: &str) -> Option<&'static Service> {
+    recipe_of(id, repo).and_then(|recipe| recipe.service.as_ref())
 }
 
 /// The layout of the app `id`, for the installer's shared archive code.
@@ -540,6 +713,72 @@ mod tests {
                 assert!(!layout.user_folders.iter().any(|folder| folder.path == *kept), "{} keeps the folder {kept}", recipe.id);
             }
         }
+    }
+
+    #[test]
+    fn a_service_is_never_opened_to_the_network_and_keeps_its_data_in_the_folder() {
+        for recipe in RECIPES {
+            if let Some(service) = &recipe.service {
+                assert_eq!(service.problem(), None, "{}", recipe.id);
+                assert!(
+                    !recipe.layout.user_folders.is_empty() || !recipe.layout.keep.is_empty(),
+                    "{} writes data that must survive an update",
+                    recipe.id
+                );
+            }
+        }
+        let open = |args: &'static [&'static str], env: &'static [(&'static str, &'static str)], port| {
+            Service { args, env, port, path: "/", status: &[200] }.problem()
+        };
+        assert_eq!(open(&["--addr", "127.0.0.1"], &[("X_PORT", "127.0.0.1:9898")], 9898), None);
+        assert!(open(&["--addr=0.0.0.0"], &[], 9898).is_some());
+        assert!(open(&["--listen", ":8080"], &[], 8080).is_some());
+        assert!(open(&[], &[("BIND", "[::]:80")], 8080).is_some());
+        assert!(open(&[], &[], 80).is_some());
+    }
+
+    #[test]
+    fn the_recipes_arguments_always_stay_and_come_before_the_users() {
+        let service = Service { args: &["--addr", "127.0.0.1", "--data", "./data"], env: &[], port: 5230, path: "/", status: &[200] };
+        let line = |user: &[&str]| service.command_line(&user.iter().map(|word| (*word).to_owned()).collect::<Vec<_>>());
+        assert_eq!(line(&["--log-level", "debug"]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data", "--log-level", "debug"]);
+        assert_eq!(line(&[]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data"]);
+        // a lone `--` would make the recipe's own flags that follow it plain words
+        assert!(line(&["--"]).is_err());
+        assert!(line(&["--log-level", "debug", "--", "--addr"]).is_err());
+        // the user can't change what the recipe sets, in either spelling
+        assert!(line(&["--addr", "0.0.0.0"]).is_err());
+        assert!(line(&["--data=/etc"]).is_err());
+        assert!(line(&["--data", "/etc"]).is_err());
+        // nor open the service through a flag the recipe doesn't know: every spelling of an address option is refused
+        for refused in [
+            &["--listen", "0.0.0.0:8080"][..],
+            &["--listen=:8080"],
+            &["--listen", "127.0.0.1:9000"],
+            &["--bind", "192.168.1.5"],
+            &["--bind", "[::]:80"],
+            &["--bind-address=HOSTNAME:9898"],
+            &["--bind-address", "HOSTNAME"],
+            &["--bind_address=example.com"],
+            &["--BIND-ADDRESS=example.com"],
+            &["-bind-address=HOSTNAME:9898"],
+            &["-bind-address", "HOSTNAME:9898"],
+            &["-b", "example.com"],
+            &["-p8080"],
+            &["--host=example.com"],
+            &["--hostname", "example.com"],
+            &["--http", "example.com:80"],
+            &["--http-port=80"],
+            &["--port", "80"],
+            &["--socket=/tmp/s"],
+            &["--url=http://example.com"],
+            &["--Addr=example.com"],
+            &["HOSTNAME:9898"],
+            &["--log-level", "debug", "[::1]:9000"],
+        ] {
+            assert!(line(refused).is_err(), "{refused:?} must be refused");
+        }
+        assert!(line(&["--log-level=debug", "--quiet"]).is_ok());
     }
 
     #[test]

@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
+OFFICIAL 26.11.2 https://github.com/usememos/memos/releases/download/26.11.2/memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
+OPENED memos 282 ms Memos is running without a window and answers on 127.0.0.1:5230
+PASS memos open-old 282 ms Memos is running without a window and answers on 127.0.0.1:5230

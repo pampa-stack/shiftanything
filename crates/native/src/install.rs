@@ -308,6 +308,24 @@ fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     process::is_running(entry)
 }
 
+/// Stops every program without a window this launcher started from under `apps` (it is closing).
+#[cfg(target_os = "linux")]
+pub fn stop_services_under(apps: &Path) {
+    if let Err(error) = servizio::stop_under(apps) {
+        log::error!("a program without a window is still running after the launcher closed: {error}");
+    }
+}
+
+/// Stops the program without a window that this launcher started from the app's folder (before an update or a
+/// removal, which refuse a running app). A copy that somebody else started is left alone and still blocks them.
+#[cfg(target_os = "linux")]
+fn stop_own_service(app: &CraftApp, entry: &Path) -> Result<(), String> {
+    if let Some(folder) = archivi_gz::app_folder(app, entry) {
+        servizio::stop_in(&folder).map_err(|error| format!("{} is still running and could not be stopped: {error}", app.name))?;
+    }
+    Ok(())
+}
+
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
 /// way an update does. A macOS bundle is moved aside and moved back if the swap fails. An
 /// AppImage the launcher installed (`previous` records it) is renamed in whole, and the old file
@@ -497,6 +515,10 @@ fn install_at_with_profile(
     let destination = destination(app, kind, existing, previous, job.install_locations)?;
     #[cfg(windows)]
     let destination = msi_update_folder(app, kind, existing, destination);
+    #[cfg(target_os = "linux")]
+    if let Some(inst) = existing {
+        stop_own_service(app, Path::new(&inst.location))?;
+    }
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
         && is_app_running(app, Path::new(&inst.location))
@@ -1679,6 +1701,8 @@ pub fn uninstall(
     if let Some(msg) = managed_elsewhere(app, installed, true) {
         return Err(msg);
     }
+    #[cfg(target_os = "linux")]
+    stop_own_service(app, &path)?;
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
         && is_app_running(app, &path)
     {
@@ -1789,7 +1813,18 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if path.starts_with(paths.apps()) => {
             let mut cmd = process::command(path);
-            cmd.args(args);
+            // A program without a window: the recipe's arguments always stay (after the user's, who can't change the address
+            // or the data folder), it only starts as the user and on a free port, and it is stopped when the check fails.
+            let service = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.service.as_ref());
+            match service {
+                Some(service) => {
+                    cmd.args(service.command_line(args)?);
+                    cmd.envs(service.env.iter().copied());
+                }
+                None => {
+                    cmd.args(args);
+                }
+            }
             // An app folder from a reviewed archive keeps its settings inside itself and runs with
             // the user's home, as its menu entry does: a home inside the folder would be replaced
             // by the next update, with whatever the app saved there.
@@ -1806,7 +1841,10 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
             }
-            process::start_desktop_app(cmd, &log)
+            match (service, path.parent()) {
+                (Some(service), Some(folder)) => servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90)),
+                _ => process::start_desktop_app(cmd, &log),
+            }
         }
         _ if cfg!(target_os = "macos") && path.extension().is_some_and(|e| e == "app") => process::open_app(path, args),
         _ => {
@@ -2631,6 +2669,12 @@ pub(crate) mod linux {
     /// before: its own marked menu entry, an entry pointing at a copy this install replaced, and
     /// an icon listed in `previous`.
     pub(crate) fn integrate_into(data: &Path, app: &CraftApp, appimage: &Path, replaced: &[PathBuf], previous: Option<&Record>) -> Vec<PathBuf> {
+        // A program without a window gets no menu entry: an entry would start it outside the launcher, with no
+        // stop, no refusal of the administrator, no check of the port and a data folder that follows the current folder.
+        if artcraft_launcher_core::archivi_linux::service_of(app.id, app.repo).is_some() {
+            log::info!("{}: runs without a window, so it has no menu entry; the launcher starts it", app.name);
+            return Vec::new();
+        }
         let ours_before = |p: &Path| previous.is_some_and(|r| r.files.iter().any(|f| f == p));
         let mut written = Vec::new();
         let icon = icon_path(data, app);
@@ -2703,6 +2747,8 @@ pub(crate) mod linux {
 mod archive_tree;
 #[cfg(target_os = "linux")]
 mod archivi_gz;
+#[cfg(target_os = "linux")]
+pub(crate) mod servizio;
 
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;
@@ -5991,6 +6037,20 @@ mod tests {
         assert!(result.is_err());
         let err = result.unwrap_err();
         assert!(err.starts_with("Flatpak couldn't install the bundle: "), "unexpected error: {err}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_program_without_a_window_gets_no_menu_entry() {
+        // A menu entry would start it outside the launcher: no registry, no stop, no checks of the port or the user.
+        let app = CraftApp::by_id("memos").unwrap();
+        let root = tempfile::tempdir().unwrap();
+        let data = root.path().join("share");
+        let program = root.path().join("memos/memos");
+        std::fs::create_dir_all(program.parent().unwrap()).unwrap();
+        std::fs::write(&program, b"").unwrap();
+        assert!(linux::integrate_into(&data, app, &program, &[], None).is_empty());
+        assert!(!data.exists(), "nothing was written under the menu folders");
     }
 
     #[cfg(target_os = "linux")]

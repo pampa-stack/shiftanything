@@ -10,27 +10,73 @@ use artcraft_launcher_core::explain::assembla::{Assemblata, Scheda};
 use artcraft_launcher_core::explain::voce::{self, Scope, Voce};
 
 /// One run at a time per data folder: two engines would double the memory and write the same files.
-/// An exclusive lock on a file, held open for the whole run: it is released when the run ends, when
-/// the process dies, and never taken over from a run that is still going (a time limit would).
+/// A lock on a file, held open for the whole run: it is released when the run ends, when the process
+/// dies, and never taken over from a run that is still going (a time limit would).
+///
+/// On Unix the lock is an `fcntl` one, which belongs to the process: a `flock` belongs to the open file
+/// and a child process that is being started (between `fork` and `exec`, for example the engine of
+/// another run in the same process) holds a copy of it, so the lock would outlive `drop` for a few
+/// milliseconds and the next `acquire` would say "another explanation is running" for no reason (#331).
+/// An `fcntl` lock does not guard two threads of one process from each other, so `HELD` does.
 pub struct RunLock {
-    _file: fs::File,
+    file: Option<fs::File>,
+    #[cfg(unix)]
+    key: PathBuf,
+}
+
+#[cfg(unix)]
+static HELD: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new());
+
+#[cfg(unix)]
+fn held() -> std::sync::MutexGuard<'static, Vec<PathBuf>> {
+    HELD.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
 impl RunLock {
     pub fn acquire(data_dir: &Path) -> Result<RunLock, String> {
         fs::create_dir_all(data_dir).map_err(|why| format!("couldn't create {} ({why})", data_dir.display()))?;
         let path = data_dir.join("run.lock");
-        let file = fs::OpenOptions::new()
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(&path)
-            .map_err(|why| format!("couldn't open the run lock ({why})"))?;
-        match file.try_lock() {
-            Ok(()) => Ok(RunLock { _file: file }),
-            Err(fs::TryLockError::WouldBlock) => Err("another explanation is running".into()),
-            Err(fs::TryLockError::Error(why)) => Err(format!("couldn't take the run lock ({why})")),
+        #[cfg(unix)]
+        {
+            let key = fs::canonicalize(data_dir).map_err(|why| format!("couldn't resolve {} ({why})", data_dir.display()))?.join("run.lock");
+            // The folder is registered before the file is opened: closing any descriptor of a file drops
+            // the process's `fcntl` locks on it, so a refused second attempt must never open it.
+            let mut held = held();
+            if held.contains(&key) {
+                return Err("another explanation is running".into());
+            }
+            let file = Self::open(&path)?;
+            match rustix::fs::fcntl_lock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive) {
+                Ok(()) => {
+                    held.push(key.clone());
+                    Ok(RunLock { file: Some(file), key })
+                }
+                Err(why) if why == rustix::io::Errno::AGAIN || why == rustix::io::Errno::ACCESS => Err("another explanation is running".into()),
+                Err(why) => Err(format!("couldn't take the run lock ({why})")),
+            }
         }
+        #[cfg(not(unix))]
+        {
+            let file = Self::open(&path)?;
+            match file.try_lock() {
+                Ok(()) => Ok(RunLock { file: Some(file) }),
+                Err(fs::TryLockError::WouldBlock) => Err("another explanation is running".into()),
+                Err(fs::TryLockError::Error(why)) => Err(format!("couldn't take the run lock ({why})")),
+            }
+        }
+    }
+
+    fn open(path: &Path) -> Result<fs::File, String> {
+        fs::OpenOptions::new().write(true).create(true).truncate(false).open(path).map_err(|why| format!("couldn't open the run lock ({why})"))
+    }
+}
+
+impl Drop for RunLock {
+    fn drop(&mut self) {
+        // The file is closed (the lock is gone) before the folder is free for another thread to take.
+        drop(self.file.take());
+        #[cfg(unix)]
+        held().retain(|key| key != &self.key);
     }
 }
 

@@ -2562,8 +2562,8 @@
         },
         {
           "platform": "windows",
-          "size_min": 9818,
-          "size_max": 404230274
+          "size_min": 122028032,
+          "size_max": 136503296
         }
       ]
     }
@@ -17245,7 +17245,7 @@
     "release": {
       "version": "2026.4.0",
       "date": "2026-10-11",
-      "source": "https://flathub.org/apps/org.scummvm.ScummVM",
+      "source": "https://www.scummvm.org/downloads/",
       "packages": [
         {
           "platform": "macos",
@@ -35735,17 +35735,17 @@
       "packages": [
         {
           "platform": "linux",
-          "size_min": 39684132,
+          "size_min": 62266849,
           "size_max": 137989488
         },
         {
           "platform": "macos",
-          "size_min": 42483844,
+          "size_min": 138297144,
           "size_max": 158331154
         },
         {
           "platform": "windows",
-          "size_min": 41137074,
+          "size_min": 61690303,
           "size_max": 116450758
         }
       ]

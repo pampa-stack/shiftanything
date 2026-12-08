@@ -543,6 +543,7 @@
   },
   "windows": {
     "x64": {
+      "actual": "v26.12.0",
       "anicraft": "v0.2.1",
       "anki": "26.09.4",
       "appflowy": "0.15.2",
@@ -561,6 +562,7 @@
       "dashbeam": "v0.7.2",
       "db-browser-for-sqlite": "v3.13.1",
       "deckcraft": "v0.19.1",
+      "deepchat": "v1.1.5",
       "designcraft": "v0.21.1",
       "deskreen": "3.2.16",
       "drawio": "v32.7.4",
@@ -583,6 +585,7 @@
       "headlamp": "0.46.0",
       "hula": "v3.0.9",
       "jasp": "0.99.0",
+      "jitsi-meet": "v2026.10.0",
       "joplin": "v3.7.24",
       "kando": "sconosciuta",
       "keepassxc": "2.8.0",
@@ -619,9 +622,11 @@
       "onionshare": "v2.7.3",
       "onlyoffice": "sconosciuta",
       "open-dronelog": "3.4.0",
+      "openchamber": "v2.9.0",
       "opendeck": "v2.14.3",
       "openmausbot": "v0.1.198",
       "openpencil": "0.17.0",
+      "openwork-desktop": "v0.18.76",
       "orca": "1.4.297",
       "pdf4qt": "v1.7.1.0",
       "pdfarranger": "1.14.0",
@@ -657,6 +662,7 @@
       "wordcraft": "sconosciuta",
       "yubico-authenticator": "7.5.1",
       "zeal": "v0.9.2",
+      "zettlr": "v4.11.0",
       "zulip": "5.14.3"
     }
   }

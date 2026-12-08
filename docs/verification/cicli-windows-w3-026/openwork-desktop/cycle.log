@@ -1,6 +1,7 @@
-##### step r 2026-12-08T20:18:54Z
-##### step a 2026-12-08T20:20:24Z
-BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+##### step r 2026-12-08T20:31:21Z
+REMOVED C:\sq\w3\data-openwork-desktop
+##### step a 2026-12-08T20:33:00Z
+BUILT-FROM commit=d9a65f9cc1c064a26de28e351c493775ec52c6a1 launcher-binary-sha256=2204f724b94e36b1d86bab38f022904e2f61a46c09a14afeeb74f02f6fdb8c65
 RELEASE_FILES=2
 ### detect
 BEFORE none
@@ -16,11 +17,12 @@ OFFICIAL https://github.com/different-ai/openwork/releases/download/v0.18.75/ope
 PINNED v0.18.75 from GitHub
 AFTER version=0.18.75 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe package=
 VERIFIED openwork-win-x64-0.18.75.exe v0.18.75 bytes=336232688 sha256=297c38b9cd0c325a29ace0e0f3fc0ab610c4c88e134fb750db879f9c28d5d91b
-PASS install 47.8s: OpenWork installed: 0.18.75
+PASS install 53.6s: OpenWork installed: 0.18.75
 EXIT=0
-SNAP after-install 505
-SCOPE_NEW HKCU-UNINSTALL 29165f8a-586b-5470-a1cc-cfff30a85ed3
-SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+SNAP after-install 502
+SCOPE_GONE HKCU-UNINSTALL 103a64e2-d142-5f36-803b-284d778c8afd
+SCOPE_GONE HKCU-UNINSTALL ddca9893-3c4b-5990-b5c2-8319d2bbe53e
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
 INSTALL_FOLDER=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop
 
 Name                       Length
@@ -52,40 +54,42 @@ BEFORE version=0.18.75 source=Launcher location=C:\Users\W3Std\AppData\Local\Shi
 PASS launch 0.3s: Launch request accepted
 EXIT=0
 
-Name       Id MainWindowTitle FileVersion Path                                                                         
-----       -- --------------- ----------- ----                                                                         
-OpenWork  848                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
-OpenWork 2648 OpenWork        0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
-OpenWork 5308                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
-OpenWork 8284                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+Name        Id MainWindowTitle FileVersion Path                                                                         
+----        -- --------------- ----------- ----                                                                         
+OpenWork  8480                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 10556 OpenWork        0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 10568                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 10788                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
 
 
 
 ### window
 WINDOW 49 0 1231 753 OpenWork
-SHOT openwork-desktop-open-old.png 1182 x 752 sha256=d49e6ad05675e1ab03e920e628d6a54a1ecb51fb317e55e895dbc000b34e656e
+SHOT openwork-desktop-open-old.png 1182 x 752 sha256=a8961359f82c3406f46c58667fd90d125ddd1d1e17e268d6f65bbe5f81be550e
 ### close
 
-Name       Id MainWindowTitle FileVersion Path                                                                         
-----       -- --------------- ----------- ----                                                                         
-OpenWork  848                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
-OpenWork 2648 OpenWork        0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
-OpenWork 5308                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
-OpenWork 8284                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+Name        Id MainWindowTitle FileVersion Path                                                                         
+----        -- --------------- ----------- ----                                                                         
+OpenWork  8480                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 10556 OpenWork        0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 10568                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 10788                 0.18.75     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
 
 
 
-CLOSED 4 forced=0
-APP_DATA_FILES_1=85
+CLOSED 4 forced=4
+APP_DATA_FILES_1=86
 C:\Users\W3Std\AppData\Roaming\@openwork\desktop\sentry\queue\queue-v2.json 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\.updaterId 36 51f244e73cb5525d6fbd627d18f4910c1c626703ea2c81820ce46d52885ab115
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\app-recovery.v1.json 132 33788fdd848ef772cf2ac7f168876d834fe4a689b4155bb20448da12527a983e
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\desktop-free-identity.bin 124 a1ae1dda56d82a2ae4f01fed02d59d2d3cbc9b8f6bcb3f82e27ae4636893401d
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DIPS 36864 fdd6eff64aa14a3e920c5fc3fee85f2ff238607a8f267a0d3bf7122a50f07114
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local State 490 c6c9a61956e5e29db9b40f85531f9606cc3bf6ea14d1f8dbc67d64414c31a3f6
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-server-state.json 113 99904822fef09f555341f0de770474a7cb03e927b03d89b75f2013f2f18d6d53
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-server-tokens.json 248 50924e54e4812b48c2841ff656438ad94b6c5b311c8efe6b660409779f7b64e5
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\.updaterId 36 a938068552bf7f075417f932caeb2ecc7fadb0566a6e0098e302685888c77134
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\app-recovery.v1.json 132 e5a5f3ac593149f2cc6b5f61799b4ab72e73abacf1ea25eca58294b5152b03bd
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\desktop-free-identity.bin 124 c839a92cc15c17228ec3c7b756e2fabae0ffbfcab0b0d4fb3acf64a8cab24230
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DIPS 4096 0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DIPS-wal 45352 f3e02bc9005d237cff11804b858af8a54855f9bfda8727478aa65be5af4c77a9
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local State 490 4051d1e43c10902e80faf56f62618be696a8fc8ab1660008c89065f642c20cb8
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-server-state.json 113 cf3076c9eef101051e621db6d989f30d248d93b51fb9ed10ce2f2f50ef9d061c
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-server-tokens.json 248 8ecafe5e4d8a77182158435995d37f02eff2b088989cbdd20f1e75316a48425a
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-stock.ico 57117 67f3a5f0d5f35d5da96f0b4c048e0cbbc33d514f71fe7999489597fc4c552de3
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-ui-control.json 225 13be6103a4c61af8c036996308dfde9705caa486099870f8d8766504adede6ca
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\openwork-workspaces.json 576 a88839ccd82e98782391475eed73508996b082d4f6aa9470745fefd4a30046aa
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\session-pins.v1.json 28 54e152bff998f49ebcb46f929749905aed29e53df41c358541af8271d5b443a0
@@ -97,47 +101,46 @@ C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnGraphiteCache\data_0
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnGraphiteCache\index 262512 d42bdfe6c70f2718b94999c904fbc94b3c766e0f35ff20572e0030c900dcac8b
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnGraphiteCache\index 262512 76853c23ea2b491da3e11a903e232fe66841ef1c4da63fa0425389398163e1a7
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnWebGPUCache\index 262512 0cd105d0f9b389368b80b9d5ddadd20e2820cc649dea917277231baff6fbb712
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\000003.log 4797 ae8d5f37161580b3e490e2cb46e335fd4c04341a46ffc09560c8db20dc523585
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\DawnWebGPUCache\index 262512 209ea3db9628319e99d639147f0aa94c1360a009c04f26860a2c27e29500d803
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\000003.log 1918 ede03d49108af58cff2d8ac633244d2a558be0bde512175058851fb9dae1d5af
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\LOG 279 70c9bbe8891ff7cf34e183c9d0f792e67c3a8befb3d0dc14f0a82b5d7b77e70a
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\LOG 281 da14a5b53e3558ca3952a03abfe4c383e3c3d64e0c130399a1b41bb7c871dfe8
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\logs\desktop-startup.log 3769 ae8a54b525ffb22b8d66b295d16e980a451a5ab6f3e7987d335f02376c303e1d
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\logs\openwork-server.log 41322 f11cbc5f069daeb1faafe7365f41971f1be0b76014300073ff3775891e4db60a
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\logs\desktop-startup.log 3337 fce7965a718c3e66e104226ff50ca9a26ebb9996dffa3bb06c36ce3c1536fca1
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\logs\openwork-server.log 41763 2887053794952cadb8ce6037399bb9d0028969547f0495e0921dee8d4178ba15
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\Cookies 20480 40cfaef080aad157b7f8e0fade5b8a83ca8eb2a84fcea586458803c1e4d32e5b
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\Network Persistent State 352 84d3b760a59d3572d7bc6568725c8617bcc325d04ac5b8fcc40da13729cf37a8
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\Network Persistent State 59 226eec4486509917aa336afebd6ff65777b75b65f1fb06891d2a857a9421a974
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\TransportSecurity 522 ebb43ca6aa22af3e9d9b9a0cf628d0f0964bda16abe049bd6d133c739a84b9af
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\Trust Tokens 36864 8b5a62a399e316009e0c0ee1727ede327893d7f82f38a136e795422b3f9c333c
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\000003.log 199 7b5599f63ba24ea33e7184642070bca44506b5e0c41658aa603abcfe1a5cb291
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\000003.log 123 e185fc38299f09c7ef1568b26619d07058c399fa4b2af0e4d70b369699cd697f
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\LOG 269 65dc7620d7e631b0adeb9d8fd280bbb3f1a98b3c617a3d2a71acc6e6880ff03e
+C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\LOG 269 f6db16148fcf755fa8a9c75c81e15f0d6a72833fda24d262cfdc9dba908cc847
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Shared Dictionary\db 45056 fbb86c665b2fed35c372ce8996eb1c4e31082aedd6ad5fc6086cfac889c3471b
 C:\Users\W3Std\AppData\Roaming\com.differentai.openwork\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenWork.lnk 2283 da92894fc34306f25795e2a6b0f66f2f867074783a06be5719ed41c3a0da6c65
-C:\Users\W3Std\AppData\Roaming\openwork\engine-instances.json 36 7c1051f6e2bc3943b7c1dbe4da229694455681b8875a346c99279e555edb733f
-C:\Users\W3Std\AppData\Roaming\openwork\engine-v2-preview.json 225 55dc462ab3a2cd072bfe39ea3b7f8c6765a2b19ef14095d9494850fecc6a0793
+C:\Users\W3Std\AppData\Roaming\openwork\engine-instances.json 655 b3d28aca28fe94c053cfeea5298f3faf283c54470d0ce918f61b4a46b506ff06
+C:\Users\W3Std\AppData\Roaming\openwork\engine-v2-preview.json 225 df0d1dde10bb71eace64175e50c958c635caea6fef93d765701a9e106df2dde5
 C:\Users\W3Std\AppData\Roaming\openwork\free-auto-analytics 7 fb9cf75606b4070dd6a9705810906bba28d0e2ea74ff301b999a91dbb68c7d98
-C:\Users\W3Std\AppData\Roaming\openwork\free-auto-journey 64 31c9438fbf700b55b89a4613854713d7613a9622e28828deb15d0bff26a6f088
-C:\Users\W3Std\AppData\Roaming\openwork\runtime-opencode-config.json 8062 66c1622db1bcd9c64793694084f8e9ee8a667a9c88f132d5d4970870ba98139e
-C:\Users\W3Std\AppData\Roaming\openwork\runtime.sqlite 61440 c3e40c635f40a10063c11a49998a488ff6ced8f64ab499bb3744256aac212925
-C:\Users\W3Std\AppData\Roaming\openwork\tokens.json 324 f560baa5318d1818c6c46420e39efa237e59f06f8214e209d44243022c873d56
-C:\Users\W3Std\AppData\Roaming\openwork\opencode-v1\state\opencode.db 249856 88512d735b9b7157fed3901d2ad798b8549093cd0b56079feff55f07fec2512a
-C:\Users\W3Std\AppData\Roaming\openwork\opencode-v1\state\opencode.db-shm 32768 277d2525b325a885e01db076ba6600779df0db18db1aae5f051091e4b8ac71a1
-C:\Users\W3Std\AppData\Roaming\openwork\opencode-v1\state\opencode.db-wal 251352 6fbfbc5b2082b7836345b877dc986b159539dd71a0a456cba4cf658e849edead
+C:\Users\W3Std\AppData\Roaming\openwork\free-auto-journey 64 0d3bb8f71eeab7c1d5c649002a99cedabd0cb297b9820c1740b622df040079b6
+C:\Users\W3Std\AppData\Roaming\openwork\runtime-opencode-config.json 8062 31c6042641fc2afc166ede5f0e56d1369d051e5edac3d40c8d63dea3caf015a7
+C:\Users\W3Std\AppData\Roaming\openwork\runtime.sqlite 53248 0ae919a290ebeb42caa0e8c2a53ebf4187b94b72b4ea6772845e6fbe5baee4f0
+C:\Users\W3Std\AppData\Roaming\openwork\tokens.json 324 23d032f3a46ac4b274e737ad1ad221476d829b448334eb9bf49b560cf9ee3838
+C:\Users\W3Std\AppData\Roaming\openwork\opencode-v1\state\opencode.db 249856 8336a3aa930f4c32929e800e610f48cc73ec6befa246200f7557fa0aa224dd1f
+C:\Users\W3Std\AppData\Roaming\openwork\opencode-v1\state\opencode.db-shm 32768 1e4684ceb6a1ffe9094861ac2a64c2cdcdb0244abe2800f400717cb1981a694d
+C:\Users\W3Std\AppData\Roaming\openwork\opencode-v1\state\opencode.db-wal 251352 75d768701858957c450e17dd1654465f8e79c6be1464bb2a9de8545ccbd03cfe
 C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\auto-route-plugin\package.json 17 6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1
 C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\auto-route-plugin\server.js 153 cec4e3a1ac87aedd97830a3d7f1b497a085417db8d35ccb5663aa048f7e78db7
-C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\config\opencode.json 4392 8980024ec055c68e2bbdd8ed4184e32667d0bdde3fee3868bad7e5037218f306
+C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\config\opencode.json 4392 a80f5129ff73996b3f12b8b2d3cc7d353fc1a26f28ebfec28640a8c5116f6b3e
 C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\context-plugin\package.json 17 6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1
 C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\context-plugin\server.js 150 ab8cffb60acd2dbae1081793bbce6d7d2608d48568680d4971a517749f1bd810
 C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\gateway-quota-plugin\package.json 17 6dc1b06d6b093e9cccb20bee06a93836eee0420ae26803ca2ce4065d82f070d1
@@ -162,27 +165,68 @@ C:\Users\W3Std\AppData\Roaming\openwork\opencode-v2\state\visible-reasoning-plug
 C:\Users\W3Std\AppData\Local\@openworkdesktop-updater\installer.exe 336232688 297c38b9cd0c325a29ace0e0f3fc0ab610c4c88e134fb750db879f9c28d5d91b
 C:\Users\W3Std\AppData\Local\@openworkdesktop-updater\pending\openwork-win-x64-0.18.76.exe 350438024 0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb
 C:\Users\W3Std\AppData\Local\@openworkdesktop-updater\pending\update-info.json 174 8aba4a84d94e3badb19b81fa35e5023bf9423a48b26a48252368b475f422a276
-##### step b 2026-12-08T20:20:33Z
-ERROR: STEP_FAILED update v0.18.76 EXIT=1 PASS_LINE=False
-BEFORE version=0.18.75 source=Launcher 
-location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe package=
+##### step b 2026-12-08T20:34:27Z
+BUILT-FROM commit=d9a65f9cc1c064a26de28e351c493775ec52c6a1 launcher-binary-sha256=2204f724b94e36b1d86bab38f022904e2f61a46c09a14afeeb74f02f6fdb8c65
+### update v0.18.76
+BEFORE version=0.18.75 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe package=
 RELEASE_JSON C:\sq\w3\releases\openwork-desktop-v0.18.76.json
-OFFICIAL https://github.com/different-ai/openwork/releases/download/v0.18.76/openwork-win-x64-0.18.76.exe 
-bytes=350438024 sha256=0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb
-Error: "update failed after 6.9s: The NSIS installer stopped with code 2. It runs without administrator rights; if it 
-needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again."
-At line:116 char:39
-+ ...  $passed) { throw ("STEP_FAILED $($a -join ' ') EXIT=$code PASS_LINE= ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : OperationStopped: (STEP_FAILED upd...install again.":String) [], RuntimeException
-    + FullyQualifiedErrorId : STEP_FAILED update v0.18.76 EXIT=1 PASS_LINE=False
-    BEFORE version=0.18.75 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\O 
-   penWork.exe package=
-RELEASE_JSON C:\sq\w3\releases\openwork-desktop-v0.18.76.json
-    OFFICIAL https://github.com/different-ai/openwork/releases/download/v0.18.76/openwork-win-x64-0.18.76.exe bytes=35 
-   0438024 sha256=0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb
-    Error: "update failed after 6.9s: The NSIS installer stopped with code 2. It runs without administrator rights; if 
-    it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.  
-  "
- 
-CYCLE_STOPPED openwork-desktop at b
+OFFICIAL https://github.com/different-ai/openwork/releases/download/v0.18.76/openwork-win-x64-0.18.76.exe bytes=350438024 sha256=0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb
+AFTER version=0.18.76 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe package=
+VERIFIED openwork-win-x64-0.18.76.exe v0.18.76 bytes=350438024 sha256=0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb
+PASS update 43.1s: OpenWork updated to 0.18.76
+EXIT=0
+SNAP after-update 502
+SCOPE_GONE HKCU-UNINSTALL 103a64e2-d142-5f36-803b-284d778c8afd
+SCOPE_GONE HKCU-UNINSTALL ddca9893-3c4b-5990-b5c2-8319d2bbe53e
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=0.18.76 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name       Id MainWindowTitle FileVersion Path                                                                         
+----       -- --------------- ----------- ----                                                                         
+OpenWork 5468 OpenWork        0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 5940                 0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 7872                 0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 8268                 0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+
+
+
+### window
+WINDOW 49 0 1231 753 OpenWork
+SHOT openwork-desktop-open-new.png 1182 x 752 sha256=3eb09f3512ffd335cb72aa242061576efe2ef9d36424def9fcd99e46a50742ef
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                                                         
+----       -- --------------- ----------- ----                                                                         
+OpenWork 5468 OpenWork        0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 5940                 0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 7872                 0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+OpenWork 8268                 0.18.76     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe
+
+
+
+STOPPED_FROM_INSTALL_FOLDER opencode 5476
+CLOSED 4 forced=4
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T20:34:39Z
+BUILT-FROM commit=d9a65f9cc1c064a26de28e351c493775ec52c6a1 launcher-binary-sha256=2204f724b94e36b1d86bab38f022904e2f61a46c09a14afeeb74f02f6fdb8c65
+### uninstall
+BEFORE version=0.18.76 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe package=
+AFTER none
+PASS uninstall 7.7s: OpenWork was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\W3Std\AppData\Local\ShiftAnything\apps\openwork-desktop\OpenWork.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 504
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE openwork-desktop

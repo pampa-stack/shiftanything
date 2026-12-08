@@ -543,6 +543,7 @@
   },
   "windows": {
     "x64": [
+      "actual",
       "anicraft",
       "anki",
       "appflowy",
@@ -561,6 +562,7 @@
       "dashbeam",
       "db-browser-for-sqlite",
       "deckcraft",
+      "deepchat",
       "designcraft",
       "deskreen",
       "drawio",
@@ -583,6 +585,7 @@
       "headlamp",
       "hula",
       "jasp",
+      "jitsi-meet",
       "joplin",
       "kando",
       "keepassxc",
@@ -619,9 +622,11 @@
       "onionshare",
       "onlyoffice",
       "open-dronelog",
+      "openchamber",
       "opendeck",
       "openmausbot",
       "openpencil",
+      "openwork-desktop",
       "orca",
       "pdf4qt",
       "pdfarranger",
@@ -657,6 +662,7 @@
       "wordcraft",
       "yubico-authenticator",
       "zeal",
+      "zettlr",
       "zulip"
     ]
   }

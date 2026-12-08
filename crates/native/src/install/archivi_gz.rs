@@ -53,6 +53,7 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
         flat: recipe.flat,
         busy: Some(folder_in_use),
         entry_from: recipe.entry_from,
+        deb_root: recipe.deb_root,
     };
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
@@ -218,6 +219,7 @@ mod tests {
         service: None,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         receipts: &[Receipt { tag: "v1.0.0", name: "demo.tar.gz", size: 1, sha256: "" }],
     };
 
@@ -383,6 +385,7 @@ mod tests {
         service: Some(Service { args: &["--quiet"], env: &[("DEMO_HOST", "127.0.0.1")], port: 4000, path: "/", status: &[200] }),
         secrets: &[artcraft_launcher_core::archivi_linux::Secret { env: "DEMO_KEY", file: "data/.key", bytes: 32 }],
         entry_from: None,
+        deb_root: None,
         receipts: &[Receipt { tag: "v1.0.0", name: "demo", size: 1, sha256: "" }],
     };
 

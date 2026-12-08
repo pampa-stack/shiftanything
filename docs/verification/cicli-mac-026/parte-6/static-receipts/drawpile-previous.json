@@ -1,0 +1,50 @@
+{
+  "id": "drawpile-previous",
+  "url": "https://github.com/drawpile/Drawpile/releases/download/2.3.0/Drawpile-2.3.0-arm64.dmg",
+  "filename": "Drawpile-2.3.0-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:07:46+0100",
+  "checks": {
+    "bundles": [
+      "Drawpile.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Drawpile.app",
+        "identity": {
+          "CFBundleIdentifier": "net.drawpile.DrawpileClient",
+          "CFBundleShortVersionString": "2.3.0",
+          "CFBundleVersion": "2.3.0",
+          "CFBundleExecutable": "Drawpile"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Drawpile",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/Drawpile.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 30694829,
+  "sha256": "d6ba02a723b57ca83a523ea61b192b349005c8c3f8a10579877477d5b652409c",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 30694829,
+    "sha256": "d6ba02a723b57ca83a523ea61b192b349005c8c3f8a10579877477d5b652409c"
+  },
+  "app_id": "drawpile",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.3.0",
+    "tag": "2.3.0",
+    "name": "Drawpile-2.3.0-arm64.dmg",
+    "url": "https://github.com/drawpile/Drawpile/releases/download/2.3.0/Drawpile-2.3.0-arm64.dmg",
+    "bytes": 30694829,
+    "sha256": "d6ba02a723b57ca83a523ea61b192b349005c8c3f8a10579877477d5b652409c",
+    "source": "https://github.com/drawpile/Drawpile/releases/tag/2.3.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2025-11-19T14:31:06Z"
+  }
+}

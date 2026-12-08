@@ -1,0 +1,58 @@
+{
+  "id": "logseq-previous",
+  "url": "https://github.com/logseq/logseq/releases/download/2.0.3/Logseq-darwin-arm64-2.0.3.zip",
+  "filename": "Logseq-darwin-arm64-2.0.3.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:23:20+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "Logseq.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Logseq.app",
+        "identity": {
+          "CFBundleIdentifier": "com.logseq.logseq",
+          "CFBundleShortVersionString": "2.0.3",
+          "CFBundleVersion": "2.0.3",
+          "CFBundleExecutable": "Logseq"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.logseq.logseq",
+          "TeamIdentifier=K378MFWK59"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Logseq Inc. (K378MFWK59)"
+        ],
+        "permissions": "PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription"
+      }
+    ]
+  },
+  "bytes": 175328387,
+  "sha256": "f920605f2cde6ac54bbc4803c2fa6b3a6a60f5f2ef2c25adc853af7c7392b426",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 175328387,
+    "sha256": "f920605f2cde6ac54bbc4803c2fa6b3a6a60f5f2ef2c25adc853af7c7392b426"
+  },
+  "app_id": "logseq",
+  "pair_index": 0,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "2.0.3",
+    "tag": "2.0.3",
+    "name": "Logseq-darwin-arm64-2.0.3.zip",
+    "url": "https://github.com/logseq/logseq/releases/download/2.0.3/Logseq-darwin-arm64-2.0.3.zip",
+    "bytes": 175328387,
+    "sha256": "f920605f2cde6ac54bbc4803c2fa6b3a6a60f5f2ef2c25adc853af7c7392b426",
+    "source": "https://github.com/logseq/logseq/releases/tag/2.0.3",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-03T12:39:10Z"
+  }
+}

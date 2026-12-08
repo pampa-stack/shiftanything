@@ -1,0 +1,50 @@
+{
+  "id": "librecad-current",
+  "url": "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-arm64.dmg",
+  "filename": "LibreCAD-v2.2.1.6-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:55:41+0100",
+  "checks": {
+    "bundles": [
+      "LibreCAD.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "LibreCAD.app",
+        "identity": {
+          "CFBundleIdentifier": "com.yourcompany.LibreCAD",
+          "CFBundleShortVersionString": "v2.2.1",
+          "CFBundleVersion": "v2.2.1",
+          "CFBundleExecutable": "LibreCAD"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.yourcompany.LibreCAD",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 98795332,
+  "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 98795332,
+    "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879"
+  },
+  "app_id": "librecad",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.2.1.6",
+    "tag": "v2.2.1.6",
+    "name": "LibreCAD-v2.2.1.6-arm64.dmg",
+    "url": "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-arm64.dmg",
+    "bytes": 98795332,
+    "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
+    "source": "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-17T01:07:16Z"
+  }
+}

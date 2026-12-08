@@ -1,0 +1,56 @@
+{
+  "id": "nicotine-previous",
+  "url": "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.10/macos-arm64-installer.zip",
+  "filename": "macos-arm64-installer.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:55:57+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "nested_archives": [
+      "nicotine+-3.3.10.dmg"
+    ],
+    "bundles": [
+      "Nicotine+.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Nicotine+.app",
+        "identity": {
+          "CFBundleIdentifier": "org.nicotine_plus.Nicotine",
+          "CFBundleShortVersionString": "3.3.10",
+          "CFBundleVersion": "3.3.10",
+          "CFBundleExecutable": "Nicotine+"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.nicotine_plus.Nicotine",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 32055791,
+  "sha256": "ae752794c8b8683ed47ce3c45e1cd55730179c04ca214dfe625a404f5af37b45",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 32055791,
+    "sha256": null
+  },
+  "app_id": "nicotine",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "3.3.10",
+    "tag": "3.3.10",
+    "name": "macos-arm64-installer.zip",
+    "url": "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.10/macos-arm64-installer.zip",
+    "bytes": 32055791,
+    "sha256": null,
+    "source": "https://github.com/nicotine-plus/nicotine-plus/releases/tag/3.3.10",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2025-03-10T13:39:56Z"
+  }
+}

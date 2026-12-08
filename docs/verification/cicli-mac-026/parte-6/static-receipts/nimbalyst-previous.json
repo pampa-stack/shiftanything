@@ -1,0 +1,55 @@
+{
+  "id": "nimbalyst-previous",
+  "url": "https://github.com/nimbalyst/nimbalyst/releases/download/v0.84.5/Nimbalyst-macOS-arm64.dmg",
+  "filename": "Nimbalyst-macOS-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:24:32+0100",
+  "checks": {
+    "bundles": [
+      "Nimbalyst.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Nimbalyst.app",
+        "identity": {
+          "CFBundleIdentifier": "com.nimbalyst.electron",
+          "CFBundleShortVersionString": "0.84.5",
+          "CFBundleVersion": "0.36.5",
+          "CFBundleExecutable": "Nimbalyst"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.nimbalyst.electron",
+          "TeamIdentifier=3GYP4YJ3DH"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Gregory Hinkle (3GYP4YJ3DH)"
+        ],
+        "permissions": "PERMISSION NSAppleEventsUsageDescription NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSLocalNetworkUsageDescription NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription com.apple.security.device.audio-input"
+      }
+    ]
+  },
+  "bytes": 579507571,
+  "sha256": "124f4c5981252b6d3ac31f7942467156c5dec7d5ff490172b17c881edaa1ba5e",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 579507571,
+    "sha256": "124f4c5981252b6d3ac31f7942467156c5dec7d5ff490172b17c881edaa1ba5e"
+  },
+  "app_id": "nimbalyst",
+  "pair_index": 0,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "0.84.5",
+    "tag": "v0.84.5",
+    "name": "Nimbalyst-macOS-arm64.dmg",
+    "url": "https://github.com/nimbalyst/nimbalyst/releases/download/v0.84.5/Nimbalyst-macOS-arm64.dmg",
+    "bytes": 579507571,
+    "sha256": "124f4c5981252b6d3ac31f7942467156c5dec7d5ff490172b17c881edaa1ba5e",
+    "source": "https://github.com/nimbalyst/nimbalyst/releases/tag/v0.84.5",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-27T17:10:30Z"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "flameshot-current",
+  "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0-macos-arm64.dmg",
+  "filename": "Flameshot-15.0.0-macos-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:08:09+0100",
+  "checks": {
+    "bundles": [
+      "Flameshot.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Flameshot.app",
+        "identity": {
+          "CFBundleIdentifier": "org.flameshot.Flameshot",
+          "CFBundleShortVersionString": "15.0.0",
+          "CFBundleVersion": "15.0.0",
+          "CFBundleExecutable": "flameshot"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.flameshot.Flameshot",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 38997972,
+  "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 38997972,
+    "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d"
+  },
+  "app_id": "flameshot",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "15.0.0",
+    "tag": "v15.0.0",
+    "name": "Flameshot-15.0.0-macos-arm64.dmg",
+    "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0-macos-arm64.dmg",
+    "bytes": 38997972,
+    "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
+    "source": "https://github.com/flameshot-org/flameshot/releases/tag/v15.0.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-07T16:42:38Z"
+  }
+}

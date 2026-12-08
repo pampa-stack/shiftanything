@@ -1,0 +1,36 @@
+{
+  "id": "rawtherapee-current",
+  "url": "https://github.com/RawTherapee/RawTherapee/releases/download/5.13/RawTherapee_MacOS_26.0_Universal_5.13.zip",
+  "filename": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:16:24+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "nested_archives": [
+      "RawTherapee_MacOS_26.0_Universal_5.13/RawTherapee_MacOS_26.0_Universal_5.13.dmg"
+    ]
+  },
+  "bytes": 163367004,
+  "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+  "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+  "published_receipt": {
+    "bytes": 163367004,
+    "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7"
+  },
+  "app_id": "rawtherapee",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "5.13",
+    "tag": "5.13",
+    "name": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
+    "url": "https://github.com/RawTherapee/RawTherapee/releases/download/5.13/RawTherapee_MacOS_26.0_Universal_5.13.zip",
+    "bytes": 163367004,
+    "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+    "source": "https://github.com/RawTherapee/RawTherapee/releases/tag/5.13",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-07-26T18:07:26Z"
+  }
+}

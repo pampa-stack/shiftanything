@@ -1,0 +1,48 @@
+{
+  "id": "parabolic-current",
+  "url": "https://github.com/NickvisionApps/Parabolic/releases/download/2026.5.0/Parabolic-macOS-arm64.zip",
+  "filename": "Parabolic-macOS-arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:22:34+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "Parabolic.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Parabolic.app",
+        "identity": {
+          "CFBundleIdentifier": "org.nickvision.tubeconverter",
+          "CFBundleShortVersionString": "2026.5.0",
+          "CFBundleVersion": "2026.5.0",
+          "CFBundleExecutable": "Nickvision.Parabolic.GNOME"
+        },
+        "archs": "fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: can't figure out the architecture type of: <air-clone>/.prova/parte-6/static/packages/parabolic-current/content-0/Parabolic.app/Contents/MacOS/Nickvision.Parabolic.GNOME"
+      }
+    ]
+  },
+  "bytes": 141818176,
+  "sha256": "e1593ac65059f7f99621cd4bf570cbaec6b8b35eab16e6f0f2ab0e84d048733d",
+  "stop": "architettura arm64 del main non verificabile: lipo rifiuta il file",
+  "published_receipt": {
+    "bytes": 141818176,
+    "sha256": "e1593ac65059f7f99621cd4bf570cbaec6b8b35eab16e6f0f2ab0e84d048733d"
+  },
+  "app_id": "parabolic",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "2026.5.0",
+    "tag": "2026.5.0",
+    "name": "Parabolic-macOS-arm64.zip",
+    "url": "https://github.com/NickvisionApps/Parabolic/releases/download/2026.5.0/Parabolic-macOS-arm64.zip",
+    "bytes": 141818176,
+    "sha256": "e1593ac65059f7f99621cd4bf570cbaec6b8b35eab16e6f0f2ab0e84d048733d",
+    "source": "https://github.com/NickvisionApps/Parabolic/releases/tag/2026.5.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-05-24T19:23:15Z"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "easytier-previous",
+  "url": "https://github.com/EasyTier/EasyTier/releases/download/v2.4.5/easytier-gui_2.4.5_aarch64.dmg",
+  "filename": "easytier-gui_2.4.5_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:11:57+0100",
+  "checks": {
+    "bundles": [
+      "easytier-gui.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "easytier-gui.app",
+        "identity": {
+          "CFBundleIdentifier": "com.kkrainbow.easytier",
+          "CFBundleShortVersionString": "2.4.5",
+          "CFBundleVersion": "2.4.5",
+          "CFBundleExecutable": "easytier-gui"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=easytier_gui-3778d66434d1e3dd",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/easytier-gui.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 9319024,
+  "sha256": "6d95ed6b53cf1cce7229700fb47645d927c6092e5eddcfbf84be19b4ab5cd473",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 9319024,
+    "sha256": "6d95ed6b53cf1cce7229700fb47645d927c6092e5eddcfbf84be19b4ab5cd473"
+  },
+  "app_id": "easytier",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.4.5",
+    "tag": "v2.4.5",
+    "name": "easytier-gui_2.4.5_aarch64.dmg",
+    "url": "https://github.com/EasyTier/EasyTier/releases/download/v2.4.5/easytier-gui_2.4.5_aarch64.dmg",
+    "bytes": 9319024,
+    "sha256": "6d95ed6b53cf1cce7229700fb47645d927c6092e5eddcfbf84be19b4ab5cd473",
+    "source": "https://github.com/EasyTier/EasyTier/releases/tag/v2.4.5",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2025-09-26T03:04:11Z"
+  }
+}

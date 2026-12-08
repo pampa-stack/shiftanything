@@ -1,0 +1,50 @@
+{
+  "id": "opendeck-previous",
+  "url": "https://github.com/nekename/OpenDeck/releases/download/v2.14.2/OpenDeck_2.14.2_aarch64.dmg",
+  "filename": "OpenDeck_2.14.2_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:12:49+0100",
+  "checks": {
+    "bundles": [
+      "OpenDeck.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "OpenDeck.app",
+        "identity": {
+          "CFBundleIdentifier": "opendeck",
+          "CFBundleShortVersionString": "2.14.2",
+          "CFBundleVersion": "2.14.2",
+          "CFBundleExecutable": "opendeck"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=opendeck",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 34990284,
+  "sha256": "cb8e4592210e895abfaa92bc7093a07df4a7caa6e45745f711a5c466cb014da4",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 34990284,
+    "sha256": "cb8e4592210e895abfaa92bc7093a07df4a7caa6e45745f711a5c466cb014da4"
+  },
+  "app_id": "opendeck",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.14.2",
+    "tag": "v2.14.2",
+    "name": "OpenDeck_2.14.2_aarch64.dmg",
+    "url": "https://github.com/nekename/OpenDeck/releases/download/v2.14.2/OpenDeck_2.14.2_aarch64.dmg",
+    "bytes": 34990284,
+    "sha256": "cb8e4592210e895abfaa92bc7093a07df4a7caa6e45745f711a5c466cb014da4",
+    "source": "https://github.com/nekename/OpenDeck/releases/tag/v2.14.2",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-21T09:45:26Z"
+  }
+}

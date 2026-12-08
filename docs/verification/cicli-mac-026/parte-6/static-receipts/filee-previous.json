@@ -1,0 +1,50 @@
+{
+  "id": "filee-previous",
+  "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.4.1/Filee-2.4.1-osx-arm64.dmg",
+  "filename": "Filee-2.4.1-osx-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:00:51+0100",
+  "checks": {
+    "bundles": [
+      "Filee.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Filee.app",
+        "identity": {
+          "CFBundleIdentifier": "com.filee.app",
+          "CFBundleShortVersionString": "2.4.1",
+          "CFBundleVersion": "2.4.1",
+          "CFBundleExecutable": "Filee"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.filee.app",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 137903039,
+  "sha256": "0f73d0e9a251260be5be3a300c453d4c60cf30d41a4e4a8cf07c09d37c56d9fa",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 137903039,
+    "sha256": "0f73d0e9a251260be5be3a300c453d4c60cf30d41a4e4a8cf07c09d37c56d9fa"
+  },
+  "app_id": "filee",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.4.1",
+    "tag": "v2.4.1",
+    "name": "Filee-2.4.1-osx-arm64.dmg",
+    "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.4.1/Filee-2.4.1-osx-arm64.dmg",
+    "bytes": 137903039,
+    "sha256": "0f73d0e9a251260be5be3a300c453d4c60cf30d41a4e4a8cf07c09d37c56d9fa",
+    "source": "https://github.com/KnifeLemon/Filee/releases/tag/v2.4.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-14T03:45:28Z"
+  }
+}

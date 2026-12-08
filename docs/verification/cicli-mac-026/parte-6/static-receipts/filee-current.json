@@ -1,0 +1,50 @@
+{
+  "id": "filee-current",
+  "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-osx-arm64.dmg",
+  "filename": "Filee-2.5.0-osx-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:01:13+0100",
+  "checks": {
+    "bundles": [
+      "Filee.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Filee.app",
+        "identity": {
+          "CFBundleIdentifier": "com.filee.app",
+          "CFBundleShortVersionString": "2.5.0",
+          "CFBundleVersion": "2.5.0",
+          "CFBundleExecutable": "Filee"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.filee.app",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 152142653,
+  "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 152142653,
+    "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b"
+  },
+  "app_id": "filee",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.5.0",
+    "tag": "v2.5.0",
+    "name": "Filee-2.5.0-osx-arm64.dmg",
+    "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-osx-arm64.dmg",
+    "bytes": 152142653,
+    "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b",
+    "source": "https://github.com/KnifeLemon/Filee/releases/tag/v2.5.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-16T08:52:44Z"
+  }
+}

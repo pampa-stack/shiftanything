@@ -1,0 +1,55 @@
+{
+  "id": "duplicati-previous",
+  "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.dmg",
+  "filename": "duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:30:19+0100",
+  "checks": {
+    "bundles": [
+      "Duplicati.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Duplicati.app",
+        "identity": {
+          "CFBundleIdentifier": "com.duplicati.app",
+          "CFBundleShortVersionString": "2.4.1.1_stable_2026-11-25",
+          "CFBundleVersion": "2.4.1.1_stable_2026-11-25",
+          "CFBundleExecutable": "duplicati"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.duplicati.app",
+          "TeamIdentifier=K5M7VR369R"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Duplicati Inc (K5M7VR369R)"
+        ],
+        "permissions": "PERMISSION NSAppleEventsUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSNetworkVolumesUsageDescription NSPhotoLibraryUsageDescription NSRemovableVolumesUsageDescription com.apple.security.automation.apple-events com.apple.security.personal-information."
+      }
+    ]
+  },
+  "bytes": 100922588,
+  "sha256": "c976df9fa9fc912e120e5ee444cd49806e4d413c9397762f6ccc4b028f06c162",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 100922588,
+    "sha256": "c976df9fa9fc912e120e5ee444cd49806e4d413c9397762f6ccc4b028f06c162"
+  },
+  "app_id": "duplicati",
+  "pair_index": 0,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "2.4.1.1",
+    "tag": "v2.4.1.1_stable_2026-11-25",
+    "name": "duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.dmg",
+    "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.dmg",
+    "bytes": 100922588,
+    "sha256": "c976df9fa9fc912e120e5ee444cd49806e4d413c9397762f6ccc4b028f06c162",
+    "source": "https://github.com/duplicati/duplicati/releases/tag/v2.4.1.1_stable_2026-11-25",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-25T16:32:57Z"
+  }
+}

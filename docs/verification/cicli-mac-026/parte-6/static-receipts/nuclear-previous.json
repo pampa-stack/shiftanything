@@ -1,0 +1,50 @@
+{
+  "id": "nuclear-previous",
+  "url": "https://github.com/nukeop/nuclear/releases/download/player%401.57.0/Nuclear_1.57.0_aarch64.dmg",
+  "filename": "Nuclear_1.57.0_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:08:19+0100",
+  "checks": {
+    "bundles": [
+      "Nuclear.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Nuclear.app",
+        "identity": {
+          "CFBundleIdentifier": "com.nuclearplayer",
+          "CFBundleShortVersionString": "1.57.0",
+          "CFBundleVersion": "1.57.0",
+          "CFBundleExecutable": "nuclear-music-player"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.nuclearplayer",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 23836434,
+  "sha256": "0b088781fdcc6d1269cb5bec1c93697e5a50cac235bb68e8a8620f26f75e5d7b",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 23836434,
+    "sha256": "0b088781fdcc6d1269cb5bec1c93697e5a50cac235bb68e8a8620f26f75e5d7b"
+  },
+  "app_id": "nuclear",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.57.0",
+    "tag": "player@1.57.0",
+    "name": "Nuclear_1.57.0_aarch64.dmg",
+    "url": "https://github.com/nukeop/nuclear/releases/download/player%401.57.0/Nuclear_1.57.0_aarch64.dmg",
+    "bytes": 23836434,
+    "sha256": "0b088781fdcc6d1269cb5bec1c93697e5a50cac235bb68e8a8620f26f75e5d7b",
+    "source": "https://github.com/nukeop/nuclear/releases/tag/player%401.57.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-02T00:40:35Z"
+  }
+}

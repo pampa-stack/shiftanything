@@ -1,0 +1,29 @@
+{
+  "id": "ultimaker-cura-previous",
+  "url": "https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-macos-ARM64.dmg",
+  "filename": "UltiMaker-Cura-5.14.0-macos-ARM64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:17:08+0100",
+  "checks": {},
+  "bytes": 189533112,
+  "sha256": "b517488218c134ef36a7845540dd0778205ffedb24f83f0ee41f67423ffcbf21",
+  "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+  "published_receipt": {
+    "bytes": 189533112,
+    "sha256": "b517488218c134ef36a7845540dd0778205ffedb24f83f0ee41f67423ffcbf21"
+  },
+  "app_id": "ultimaker-cura",
+  "pair_index": 0,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "5.14.0",
+    "tag": "5.14.0",
+    "name": "UltiMaker-Cura-5.14.0-macos-ARM64.dmg",
+    "url": "https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-macos-ARM64.dmg",
+    "bytes": 189533112,
+    "sha256": "b517488218c134ef36a7845540dd0778205ffedb24f83f0ee41f67423ffcbf21",
+    "source": "https://github.com/Ultimaker/Cura/releases/tag/5.14.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-05T13:48:23Z"
+  }
+}

@@ -1,0 +1,76 @@
+Frpc Desktop: controlli finali reali Air Apple Silicon, 2026-12-08.
+Fonte test b97b0ddafa1bcb4713d7b9b09f217096001b6c85; ciclo BUILT-FROM c121aa9017d74dc50729f1a0ac364464b388ed09.
+Solo Air, 4 job, CARGO_TARGET_DIR nel clone .prova/target. Agent-pool assente: fallback diretto. Nessun test sul Pro.
+Base origin/main674c3801 nuovamente controllata prima di pronta: merge già aggiornato.
+PASS cargo fmt --all --check
+PASS cargo clippy core/native/ui-egui --all-targets -- -D warnings
+
+cargo test -p artcraft-launcher-core --no-fail-fast: PASS
+test result: ok. 475 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.42s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test -p artcraft-launcher-native --no-fail-fast: PASS
+test result: ok. 744 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 51.66s
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.67s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo test -p artcraft-launcher-ui-egui --no-fail-fast: PASS
+test result: ok. 172 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.93s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.64s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.96s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.40s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+NON TUTTO VERDE: cargo test -p shiftanything-tauri-proof --no-fail-fast: 80 PASS / 1 FAIL.
+Fixture the_signing_script_passes_the_key_only_to_the_signer_and_never_prints_it: SHIFT_TAURI_CLI is not Tauri CLI 2.
+Stesso errore della parte5, issue #440. Test signed.rs e packaging/sign-updater-assets.sh byte identici a origin/main674. Nessun test indebolito, nessuna chiave reale o firma reale usata.
+SOURCE main-identical packaging/sign-updater-assets.sh SHA256 1b0103fd4fe5ead5a9333de18f7bbc97893bdb6110f2a82ffa46d5a80544b6f8
+SOURCE main-identical apps/shiftanything-tauri-proof/src/launcher_update/signed.rs SHA256 6951765471c12ca01f6a8dc5b64d9585a1bf66bb50b7f3ab58d1d94909622101
+
+PASS cargo xtask wasm: artcraft-launcher-core e artcraft-launcher-web.
+PASS python
+Ran 71 tests in 3.024s
+OK
+PASS node
+# tests 21
+# pass 21
+# fail 0
+# skipped 0
+PASS guard
+Ran 107 tests in 0.596s
+OK
+PASS helper
+Ran 31 tests in 0.074s
+OK
+PASS versions
+verified-versions.json e verified-platforms.json elencano le stesse app
+
+PASS generatori leggeri: catalogo_remoto build --out privato e check; funzioni_catalogo genera/verifica; versioni_provate check.
+Edizione pubblicata33 conservata; build privato propone34 senza scriverla nel repo.
+release-notes.py HEAD e origin/main: entrambi exit2, edizione non pronta perché elenco verificate cambiato. Non è PASS; nessuna release, bump edizione o tag.
+Conteggio reale verified-platforms/versioni: Mac184, Linux351, Windows124; una nuova Mac nella PR446.
+Nessuna pagina HTML/JS modificata: export_tauri_proof non necessario/non eseguito.
+
+PASS pulizia da elenco esatto scritto prima: cargo clean 32904 file/11.3GiB; esempio e sonda propri, soli file/output Frpc, scratch parte6/frpc rimossi.
+Metadati proof prepared-recipes/repos ripristinati ai byte esatti precedenti Frpc, nessuna app o profilo personale toccato.
+Referti privati archiviati sul Pro, CRC gzip/tar e ogni membro verificati: parte6 157 file, Frpc32 file. Dati estranei aggiunti dal trasporto SSH esclusi dagli archivi, contenuto tar completo verificato.
+PASS CG/AX stretto finale dopo pulizia 2026-12-08T22:04:29.220372+00:00; nessun processo/profilo proprio, target/probe/scratch assenti; git Air pulito.
+Portachiavi personale invariato nel ciclo e nel confronto indipendente prima/dopo.
+Air28GiB liberi,swap0 al controllo finale risorse; nessuna VM avviata, caffeinate della regia lasciato attivo.
+Restano intenzionalmente helper e backup storici del proof riusabile, stash di sincronizzazione; nessuno cancellato. Copie private sul Pro ignorate da git.
+MAIN3d50: STOP definitivo a ulteriori cicli e filtri.

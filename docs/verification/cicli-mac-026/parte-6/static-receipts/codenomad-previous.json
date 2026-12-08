@@ -1,0 +1,53 @@
+{
+  "id": "codenomad-previous",
+  "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.2.1/CodeNomad-Electron-macos-arm64-1.2.1.zip",
+  "filename": "CodeNomad-Electron-macos-arm64-1.2.1.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:05:42+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "CodeNomad.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "CodeNomad.app",
+        "identity": {
+          "CFBundleIdentifier": "ai.neuralnomads.codenomad.client",
+          "CFBundleShortVersionString": "1.2.1",
+          "CFBundleVersion": "1.2.1",
+          "CFBundleExecutable": "CodeNomad"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=ai.neuralnomads.codenomad.client",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 207039320,
+  "sha256": "1228fa6e3cddbfb7e56b36403f5afbd4b9473f397b3bec97e161376d6283d0e6",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 207039320,
+    "sha256": "1228fa6e3cddbfb7e56b36403f5afbd4b9473f397b3bec97e161376d6283d0e6"
+  },
+  "app_id": "codenomad",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.2.1",
+    "tag": "v1.2.1",
+    "name": "CodeNomad-Electron-macos-arm64-1.2.1.zip",
+    "url": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.2.1/CodeNomad-Electron-macos-arm64-1.2.1.zip",
+    "bytes": 207039320,
+    "sha256": "1228fa6e3cddbfb7e56b36403f5afbd4b9473f397b3bec97e161376d6283d0e6",
+    "source": "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.2.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-30T15:05:47Z"
+  }
+}

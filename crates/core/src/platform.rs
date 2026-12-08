@@ -1341,7 +1341,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform == mac_arm64 && stems.contains(&crate::curated::SOLOMD.id) {
         return true;
     }
-    if platform == mac_arm64 && stems.contains(&crate::curated::FRESCOBALDI.id) {
+    if platform == mac_arm64 && [crate::curated::FRESCOBALDI.id, crate::curated::FRPC_DESKTOP.id].iter().any(|id| stems.contains(id)) {
         return true;
     }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
@@ -2058,7 +2058,9 @@ mod tests {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
-                    let mac = ["koharu", "dashbeam", "wasabi-wallet", "frescobaldi"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
+                    let mac = ["koharu", "dashbeam", "wasabi-wallet", "frescobaldi", "frpc-desktop"].contains(&id)
+                        && os == Os::MacOs
+                        && arch == Arch::Arm64;
                     let linux = [
                         "linux-command-library",
                         "lrcget",

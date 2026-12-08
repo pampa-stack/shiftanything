@@ -839,6 +839,26 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
     }
+    #[cfg(windows)]
+    if app.id == artcraft_launcher_core::curated::PIXELORAMA.id && asset.name.ends_with(".zip") {
+        return release::pixelorama_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
+    if app.id == artcraft_launcher_core::curated::SHOTCUT.id && asset.name.ends_with(".zip") {
+        return release::shotcut_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
+    if app.id == artcraft_launcher_core::curated::RUFFLE.id && asset.name.ends_with(".zip") {
+        return release::ruffle_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
+    if app.id == artcraft_launcher_core::curated::PENCIL2D.id && asset.name.ends_with(".zip") {
+        return release::pencil2d_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
+    if app.id == artcraft_launcher_core::curated::NOTEPAD_NEXT.id && asset.name.ends_with(".zip") {
+        return release::notepadnext_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
     // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
         return Err(mismatch());

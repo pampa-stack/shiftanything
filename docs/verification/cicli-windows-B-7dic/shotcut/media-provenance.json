@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "adc789b524371e237a4fd41c7183c2b4a85d563f79319af94fdcd3ad3f33b24d",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Shotcut"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "42a189e754cbe67e237d44e7282624b4f32d87ed26a2cb0bc2f6ab1a1b7acd60",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Shotcut"
+    }
+  ]
+}

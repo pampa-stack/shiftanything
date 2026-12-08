@@ -551,6 +551,54 @@ fn reviewed_windows_zip<'a>(
     if stems.contains(&crate::curated::LOCALSEND.id) {
         return Some(localsend_windows_package(release, platform, kinds));
     }
+    if stems.contains(&crate::curated::PIXELORAMA.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release
+                .assets
+                .iter()
+                .find(|asset| crate::release::pixelorama_windows_asset(release, asset))
+                .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::SHOTCUT.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::shotcut_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::RUFFLE.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::ruffle_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::PENCIL2D.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::pencil2d_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::NOTEPAD_NEXT.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release
+                .assets
+                .iter()
+                .find(|asset| crate::release::notepadnext_windows_asset(release, asset))
+                .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     if stems.contains(&crate::curated::FREAC.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1025,7 +1073,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 44] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 45] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -1040,7 +1088,8 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 44] = [
     ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("mailcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("nextcloud-desktop", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
-    ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("ruffle", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("pixelorama", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("aiderdesk", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1181,6 +1230,11 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return false;
     }
+    if [crate::curated::NOTEPAD_NEXT.id, crate::curated::PENCIL2D.id, crate::curated::SHOTCUT.id].iter().any(|id| stems.contains(id))
+        && platform == (Platform { os: Os::Windows, arch: Arch::X64 })
+    {
+        return true;
+    }
     // Apps whose recipe covers some systems only are offered exactly where the catalog verified them (#149).
     if let Some(systems) = verified_systems(stems) {
         return systems.contains(&platform);
@@ -1306,6 +1360,30 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reviewed_windows_zips_reject_changed_bytes_and_other_architectures() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let other_arch = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for (app, tags) in [
+            (crate::curated::NOTEPAD_NEXT, ["v0.14", "v0.15"]),
+            (crate::curated::PENCIL2D, ["v0.7.1", "v0.7.2"]),
+            (crate::curated::RUFFLE, ["v0.7.1", "v0.8.0"]),
+            (crate::curated::SHOTCUT, ["v26.9.27", "v26.11.15"]),
+            (crate::curated::PIXELORAMA, ["v1.2.3", "v1.2.4"]),
+        ] {
+            for tag in tags {
+                let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+                let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed ZIP");
+                assert_eq!(kind, PackageKind::PortableZip);
+                let name = asset.name.clone();
+                assert!(pick_asset(&release, &[app.id], other_arch, &[PackageKind::PortableZip]).is_none());
+                let asset = release.assets.iter_mut().find(|asset| asset.name == name).expect("ZIP");
+                asset.sha256 = Some("0".repeat(64));
+                assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+            }
+        }
+    }
 
     #[test]
     fn caesium_windows_zip_requires_the_exact_proven_release_bytes() {

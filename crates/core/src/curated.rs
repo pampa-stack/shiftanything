@@ -4963,7 +4963,29 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const PIXELORAMA: crate::CraftApp = crate::CraftApp {
+    id: "pixelorama",
+    name: "Pixelorama",
+    tagline: "Draw and animate pixel art",
+    repo: "Orama-Interactive/Pixelorama",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [90, 130, 170],
+    ink_light: [35, 75, 110],
+    ink_dark: [170, 210, 235],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Orama Interactive",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://pixelorama.org/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    PIXELORAMA,
     CAESIUM,
     DUPLICATI,
     NORMCAP,

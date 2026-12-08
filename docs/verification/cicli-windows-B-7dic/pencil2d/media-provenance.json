@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "1e1cf5cddc114814b8e7e0b7fdc44e9a357d4ecd78744491c6a84705359794ac",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Pencil2D"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "c5fab2c0c0051828ac2b605f0936b8d795f1d89d29b2ecc7ddbe230000754f8a",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Pencil2D"
+    }
+  ]
+}

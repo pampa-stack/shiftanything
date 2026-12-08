@@ -464,6 +464,20 @@ mod tests {
         }
     }
 
+    /// The key the builds compile (build.rs refuses any other) opens a channel, and it is not the key retired on 2026-12-08,
+    /// whose private half was exposed: from 0.26.0 on, launchers must trust only the new key.
+    #[test]
+    fn the_recorded_update_key_is_a_valid_channel_key_and_not_the_retired_one() {
+        let recorded = include_str!("../../../../packaging/updater-public-key.txt");
+        let (_, accepted) = channel(Some(URL), Some(recorded)).unwrap();
+        let text = String::from_utf8(STANDARD.decode(accepted).unwrap()).unwrap();
+        let (comment, record) = text.split_once('\n').unwrap();
+        let record = STANDARD.decode(record.trim()).unwrap();
+        let key_id: String = record[2..10].iter().rev().map(|byte| format!("{byte:02X}")).collect();
+        assert!(comment.ends_with(&key_id), "the comment names the key's own ID: {comment}");
+        assert_ne!(key_id, "2507AFA05790C9FB");
+    }
+
     #[test]
     fn a_complete_configuration_opens_the_channel_on_its_endpoint_and_trims_the_key() {
         let key = real_key();

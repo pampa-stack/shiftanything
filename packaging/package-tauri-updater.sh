@@ -3,13 +3,16 @@
 set -euo pipefail
 umask 077
 export LC_ALL=C
-unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+# The key comes from a file; TAURI_SIGNING_PRIVATE_KEY_PASSWORD stays, because the key used since 0.27.0 is encrypted.
+unset TAURI_SIGNING_PRIVATE_KEY
 
 usage() {
   printf '%s\n' 'Usage: package-tauri-updater.sh VERSION DMG DMG_SHA256 DEB DEB_SHA256 WINDOWS_SETUP WINDOWS_SHA256 RELEASE_OWNER/REPO NEW_OUTPUT_DIRECTORY' \
     'Requires APPLE_TEAM_ID and a preconfigured TAURI_SIGNING_PRIVATE_KEY_PATH.' \
     'WINDOWS_SETUP comes from packaging/windows/release-nsis.ps1, WINDOWS_SHA256 from its windows-receipt.json.' \
-    'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must match all updater signatures.'
+    'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must be packaging/updater-public-key.txt.' \
+    'All updater signatures must match SHIFT_UPDATER_SIGNING_PUBKEY, the key the previous launchers trust;' \
+    'it defaults to SHIFT_LAUNCHER_UPDATE_PUBKEY and differs only in a release that changes the key (packaging/RELEASE.md).'
 }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
 if [[ $# = 1 && ( "$1" = --help || "$1" = -h ) ]]; then usage; exit 0; fi
@@ -32,8 +35,15 @@ output=$9
 [[ -f "$input_dmg" && -f "$input_deb" && -f "$input_setup" ]] || fail 'All three packages must exist.'
 [[ "${APPLE_TEAM_ID:-}" =~ ^[A-Z0-9]{10}$ ]] || fail 'Configure the Apple Developer signing team.'
 [[ -n "${SHIFT_LAUNCHER_UPDATE_PUBKEY:-}" ]] || fail 'Set SHIFT_LAUNCHER_UPDATE_PUBKEY to the updater public key compiled into the launchers.'
+recorded_key="$(cd "$(dirname "${BASH_SOURCE[0]}")" && tr -d '[:space:]' < updater-public-key.txt)"
+[[ "$(tr -d '[:space:]' <<< "$SHIFT_LAUNCHER_UPDATE_PUBKEY")" = "$recorded_key" ]] \
+  || fail 'SHIFT_LAUNCHER_UPDATE_PUBKEY is not packaging/updater-public-key.txt, the key the launchers are built with.'
+export SHIFT_UPDATER_SIGNING_PUBKEY="${SHIFT_UPDATER_SIGNING_PUBKEY:-$SHIFT_LAUNCHER_UPDATE_PUBKEY}"
 [[ "${TAURI_SIGNING_PRIVATE_KEY_PATH:-}" = /* && -f "$TAURI_SIGNING_PRIVATE_KEY_PATH" && -r "$TAURI_SIGNING_PRIVATE_KEY_PATH" ]] \
   || fail 'Configure the existing Tauri signing key file by absolute path.'
+# Tauri cannot open an encrypted key whose file ends with a newline: read it with op read --no-newline.
+[[ "$(tail -c 1 "$TAURI_SIGNING_PRIVATE_KEY_PATH" | od -An -tx1 | tr -d ' ')" != 0a ]] \
+  || fail 'The Tauri signing key file ends with a newline; write it without one (op read --no-newline).'
 [[ ! -e "$output" && ! -L "$output" ]] || fail 'Choose a fresh output directory.'
 [[ "$(/usr/sbin/spctl --status)" = 'assessments enabled' ]] || fail 'Gatekeeper assessments are required.'
 if command -v tauri >/dev/null; then
@@ -149,7 +159,7 @@ import sys
 
 assets = Path(sys.argv[1])
 repo, version, mac_name, linux_name, windows_name = sys.argv[2:]
-public = os.environ["SHIFT_LAUNCHER_UPDATE_PUBKEY"]
+public = os.environ["SHIFT_UPDATER_SIGNING_PUBKEY"]
 lines = base64.b64decode(public.strip(), validate=True).decode("utf-8").splitlines()
 if len(lines) != 2:
     sys.exit("Unexpected Tauri public key format.")
@@ -169,7 +179,7 @@ for target, name in [("darwin-aarch64", mac_name), ("linux-x86_64-deb", linux_na
     key_id = record[2:10]
     key_ids.add(key_id)
     if key_id != public_record[2:10]:
-        sys.exit(f"The Tauri signing key for {target} does not match the configured updater public key.")
+        sys.exit(f"The Tauri signing key for {target} does not match SHIFT_UPDATER_SIGNING_PUBKEY.")
     platforms[target] = {"signature": signature, "url": f"https://github.com/{repo}/releases/download/v{version}/{name}"}
 if len(key_ids) != 1:
     sys.exit("The updater assets were signed by different keys.")

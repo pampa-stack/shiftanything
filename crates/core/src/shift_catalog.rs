@@ -714,8 +714,11 @@ mod tests {
     }
 
     /// The edition built into the app carries the hash of the list it stands for. If the list is
-    /// edited without `python3 tools/catalogo_remoto.py build`, an older online file with the same
+    /// edited without `python3 tools/catalogo_remoto.py release`, an older online file with the same
     /// sequence number would be taken for the same bytes and could bring back a removed app.
+    /// The edition is made only at release (#344): a data PR does not touch it, so in a PR the edition may
+    /// be older than the list and this only checks that it is well formed; the release sets
+    /// `SHIFT_CATALOG_RELEASE=1` and then it must be exactly the list's.
     #[test]
     fn the_embedded_edition_matches_the_embedded_verified_list() {
         #[derive(Deserialize)]
@@ -724,17 +727,33 @@ mod tests {
             date: String,
             content_sha256: String,
             file_sha256: String,
+            v2: EditionV2,
+        }
+        #[derive(Deserialize)]
+        struct EditionV2 {
+            sequence: u64,
+            date: String,
+            content_sha256: String,
         }
         let list = include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json");
         let edition = include_str!("../../../apps/shiftanything-tauri-proof/catalog-edition.json");
         let edition: Edition = serde_json::from_str(edition).unwrap();
         let parsed: BTreeMap<String, BTreeMap<String, Vec<String>>> = serde_json::from_str(list).unwrap();
+        assert!(edition.sequence >= 1);
+        assert!(edition.content_sha256.len() == 64 && edition.file_sha256.len() == 64, "the edition's hashes are sha256");
+        assert!(parse_date(&edition.date).is_ok(), "the edition has a valid date");
+        assert!(edition.v2.content_sha256.len() == 64 && parse_date(&edition.v2.date).is_ok(), "the v2 block is well formed");
+        let digits = edition.v2.sequence.to_string();
+        assert_eq!(format!("{}-{}-{}", &digits[..4], &digits[4..6], &digits[6..8]), edition.v2.date, "the v2 sequence says its date");
+        if std::env::var("SHIFT_CATALOG_RELEASE").as_deref() != Ok("1") {
+            return;
+        }
         // Compact JSON with sorted object keys and the ids in file order: what the script hashes.
         let canonical = serde_json::to_string(&parsed).unwrap();
         assert_eq!(
             format!("{:x}", Sha256::digest(canonical.as_bytes())),
             edition.content_sha256,
-            "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
+            "the edition is older than the list: run `python3 tools/catalogo_remoto.py release --out DIR` and commit catalog-edition.json"
         );
         // The exact bytes of the edition's file (the app compares an online file of the same
         // sequence with this hash): the script writes the same compact JSON with sorted keys, then `\n`.
@@ -745,9 +764,8 @@ mod tests {
         assert_eq!(
             format!("{:x}", Sha256::digest(file.as_bytes())),
             edition.file_sha256,
-            "run `python3 tools/catalogo_remoto.py build --out DIR` and commit catalog-edition.json"
+            "the edition is older than the list: run `python3 tools/catalogo_remoto.py release --out DIR` and commit catalog-edition.json"
         );
-        assert!(edition.sequence >= 1);
     }
 
     fn body_v2(sequence: u64, date: &str, cards: &str, card_count: usize) -> String {

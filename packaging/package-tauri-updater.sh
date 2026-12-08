@@ -35,6 +35,9 @@ output=$9
   || fail 'Provide the approved GitHub release owner and repository as OWNER/REPO.'
 [[ "$(uname -s)" = Darwin && "$(uname -m)" = arm64 ]] || fail 'Run this tool on macOS Apple Silicon.'
 [[ -f "$input_dmg" && -f "$input_deb" && -f "$input_setup" ]] || fail 'All three packages must exist.'
+# The catalog edition built into the packages is made only at release (#344): refuse to sign updates when it is older than the lists.
+python3 "$(dirname "${BASH_SOURCE[0]}")/../tools/catalogo_remoto.py" check --release >&2 \
+  || fail 'The catalog edition is older than the lists: run tools/catalogo_remoto.py release and merge it first (packaging/RELEASE.md, step 1).'
 [[ "${APPLE_TEAM_ID:-}" =~ ^[A-Z0-9]{10}$ ]] || fail 'Configure the Apple Developer signing team.'
 [[ -n "${SHIFT_LAUNCHER_UPDATE_PUBKEY:-}" ]] || fail 'Set SHIFT_LAUNCHER_UPDATE_PUBKEY to the updater public key compiled into the launchers.'
 recorded_key="$(cd "$(dirname "${BASH_SOURCE[0]}")" && tr -d '[:space:]' < updater-public-key.txt)"

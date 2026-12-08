@@ -14,6 +14,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import isola_git  # noqa: E402,F401  (git isolato dalla configurazione dell'utente, #144)
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import catalogo_remoto  # noqa: E402
+
 SCRIPT = Path(__file__).resolve().parents[2] / "packaging" / "release-notes.py"
 TAURI = "apps/shiftanything-tauri-proof"
 
@@ -25,15 +28,28 @@ def load_script():
     return module
 
 
-def commit(root, version, windows):
+def edition_of(cards, verified, stale=False):
+    """The catalog edition the release script wants (#344): the one `catalogo_remoto.py release` writes for these lists, or an older one."""
+    base = {"sequence": 1, "date": "2026-12-01"}
+    base["content_sha256"] = catalogo_remoto.content_digest({} if stale else verified)
+    base["file_sha256"] = __import__("hashlib").sha256(catalogo_remoto.render(base, {} if stale else verified)).hexdigest()
+    views = [catalogo_remoto.card_view(card) for card in cards]
+    base["v2"] = {"sequence": 2026120101, "date": "2026-12-01", "content_sha256": catalogo_remoto.content_digest_v2({} if stale else verified, views, {})}
+    return base
+
+
+def commit(root, version, windows, stale_edition=False):
     ids = [f"app-{n}" for n in range(30)]
+    cards = [{"id": app} for app in ids]
+    verified = {
+        "macos": {"arm64": ids[:2]},
+        "linux": {"x64": ids[:2]},
+        "windows": {"x64": ids[:windows]},
+    }
     files = {
-        "crates/core/curated.json": [{"id": app} for app in ids],
-        f"{TAURI}/verified-platforms.json": {
-            "macos": {"arm64": ids[:2]},
-            "linux": {"x64": ids[:2]},
-            "windows": {"x64": ids[:windows]},
-        },
+        "crates/core/curated.json": cards,
+        f"{TAURI}/verified-platforms.json": verified,
+        f"{TAURI}/catalog-edition.json": edition_of(cards, verified, stale_edition),
         f"{TAURI}/tauri.conf.json": {"version": version},
     }
     for name, data in files.items():
@@ -63,6 +79,57 @@ class ReleaseNotesTests(unittest.TestCase):
                 except SystemExit as exit_:
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
         self.assertIn(f"**Windows x64** — {2 + notes.MIN_NEW_VERIFICATIONS} app", out.getvalue())
+
+    def run_notes(self, notes, root, ref, *extra):
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(notes, "ROOT", root), patch("sys.argv", ["release-notes.py", ref, *extra]), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                notes.main()
+            except SystemExit as exit_:
+                return exit_.code, out.getvalue(), err.getvalue()
+        return 0, out.getvalue(), err.getvalue()
+
+    def test_a_release_with_an_edition_older_than_the_lists_is_stopped_before_any_build(self):
+        # #344: a data PR no longer rewrites the edition, so main may carry an old one; the release must not go out with it.
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            fresh = commit(root, "0.1.0", windows=2)
+            old = commit(root, "0.2.0", windows=2, stale_edition=True)
+            code, out, _ = self.run_notes(notes, root, fresh)
+            self.assertEqual(code, 0, "a fresh edition passes")
+            self.assertIn("0.1.0", out)
+            code, out, err = self.run_notes(notes, root, old)
+            self.assertEqual(code, 2)
+            self.assertEqual(out, "", "no notes for a release that must not go out")
+            self.assertIn("catalog edition is not ready for a release", err)
+            self.assertIn("release --out DIR", err)
+            # An urgent launcher fix (no --previous) carries the same embedded edition: same stop.
+            self.assertEqual(self.run_notes(notes, root, old, "--previous", fresh)[0], 2)
+
+
+class ReleaseProcedureTests(unittest.TestCase):
+    """#344: the edition check is a step of the procedure that the release scripts run, not a command to remember."""
+
+    def test_the_updater_script_refuses_an_old_edition_before_it_signs_anything(self):
+        script = (SCRIPT.parent / "package-tauri-updater.sh").read_text(encoding="utf-8")
+        check = script.find('catalogo_remoto.py" check --release')
+        self.assertGreater(check, 0, "package-tauri-updater.sh must run catalogo_remoto.py check --release")
+        self.assertIn("|| fail", script[check : check + 400], "a failing check must stop the script")
+        for later in ("signer sign", "mount", "hdiutil"):
+            at = script.find(later)
+            self.assertTrue(at == -1 or at > check, f"{later} comes before the edition check")
+
+    def test_the_procedure_names_the_edition_step_before_the_builds(self):
+        steps = (SCRIPT.parent / "RELEASE.md").read_text(encoding="utf-8").split("## Chiave degli aggiornamenti")[0]
+        numbered = [line for line in steps.splitlines() if line[:2].rstrip(". ").isdigit()]
+        self.assertIn("catalogo_remoto.py release", numbered[0])
+        self.assertIn("check --release", numbered[0])
+        build = next(i for i, line in enumerate(numbered) if "Compila il setup Windows" in line)
+        self.assertLess(0, build, "the edition step comes before the Windows build")
+        self.assertIn("release-notes.py", numbered[1], "the release notes script is the step that runs the check")
 
 
 if __name__ == "__main__":

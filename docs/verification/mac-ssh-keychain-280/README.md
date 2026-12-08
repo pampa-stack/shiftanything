@@ -247,3 +247,42 @@ Correzione del referto precedente (#402): `0f51f343` era stato pushato dopo
 riconosceva soltanto `.plist` e suffissi). Ora anche il nome esatto appartiene
 alla app: resta STOP e non può ottenere NOTICE. Nessuna apertura dopo quel
 commit; nuova esecuzione Air:67PASS in0.314s, prima dell’unico ritentativo GRASS.
+
+
+## EPERM modificato: confronto TCC obbligatorio (#431)
+
+Decisione MAIN `msg_1ca20f2201f0`, 8 dicembre: nella modalità `--identity-guard`,
+una directory già opaca con stat variato può ottenere NOTICE soltanto dopo
+il confronto con `tcc_permissions.py`, da copiare accanto agli altri moduli.
+Nessun identificativo della app può comparire nel percorso, anche nei genitori.
+La tabella `SERVICE_FOLDERS` associa esattamente servizio e cartelle relative
+alla home: Contatti→AddressBook, Calendario→Calendars/iCal, Promemoria→Reminders,
+Foto→Photos, FileProvider/iCloud→CloudDocs/CloudStorage, e Desktop/Documenti/Download
+alle rispettive directory. Le varianti Containers/Group Containers sono esplicite;
+il confronto rispetta i componenti, mai un semplice prefisso del nome.
+
+Concessioni Full Disk/App Data, Accessibilità o Automazione fermano ogni directory
+opaca cambiata. Una concessione del servizio proprietario ferma la sua cartella;
+servizio concesso sconosciuto o cartella fuori tabella con qualsiasi concessione
+sono STOP. Recenti sharedfilelist, loginwindow, CloudDocs e gli altri archivi Apple
+elencati esplicitamente non ereditano una concessione Contatti. Questo non prova
+chi ha scritto: la guardia non legge, copia, cancella o ripristina quelle cartelle.
+
+Il lettore usa solo il log unificato TCC dal momento precedente alla baseline,
+senza TCC.db e senza cambiare permessi. Legge tutte le righe TCC dell’intervallo, senza prefiltro `identifier=` o
+`AUTHREQ_ATTRIBUTION`: comprende anche una richiesta nota soltanto dal soggetto.
+Confronta bundle ID, percorso sotto Applications privata e PID propri osservati
+con `ps pid,comm` durante i controlli; conserva i PID anche dopo la chiusura e
+ricava inoltre PID dalle identità nel log. Considera soggetto, responsabile e
+accesso; un ruolo soltanto richiedente senza altra attribuzione resta incompleto.
+Un helper Apple con app responsabile conta; AX del nostro osservatore con altro
+soggetto/responsabile non diventa una concessione della app. 0/1 non sono concessioni,
+2/3 lo sono; prompt, risultato mancante/ambiguo, valore ignoto, query fallita,
+diagnostica, budget superato o nessuna richiesta recuperata fermano il controllo.
+
+Il log osservato non è l'inventario dei permessi preesistenti. L'interno EPERM resta
+non verificato anche con stat invariato: “zero identificativi” riguarda soltanto
+i percorsi leggibili. [Riesame delle quattro app](../cicli-mac-026/parte-4/tcc-four-app-review.md).
+Le prove del filtro usano fixture nostre; il riesame storico non riapre app.
+
+Decisione MAIN3a6a sul limite dell’Air, senza aggirarlo: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Questo presupposto sulle quattro app è attestato dal MAIN; il helper non inventaria concessioni preesistenti.

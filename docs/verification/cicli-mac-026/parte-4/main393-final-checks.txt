@@ -1,0 +1,91 @@
+Controlli completi Air dopo main365969ae (#393/#425).
+Data raccolta UTC: 2026-12-08T19:13:09.272698+00:00
+Rust, wasm, tools e Node: HEAD f419555c580db7d97b654a994b7870d15b8ab342;4job,target privato .prova/target.
+Mac183/Linux349/Windows115. Nessuna app catalogo aperta durante i controlli.
+fmt: PASS
+clippy: PASS
+core: PASS
+test result: ok. 462 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+native: PASS
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.16s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.22s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.12s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.11s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.29s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.40s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.11s
+test result: ok. 742 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 49.28s
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+ui: PASS
+test result: ok. 171 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.89s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.82s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.12s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+wasm: PASS
+python: PASS
+Ran 63 tests in 1.865s
+OK
+node: PASS
+# tests 11
+# pass 11
+# fail 0
+# skipped 0
+guard: PASS
+Ran 102 tests in 0.586s
+OK
+helper: PASS
+Ran 27 tests in 0.069s
+OK
+Comandi: cargo fmt --all --check; cargo clippy -p artcraft-launcher-core -p artcraft-launcher-native -p artcraft-launcher-ui-egui --all-targets -- -D warnings; cargo test -p <stessi3crate> --no-fail-fast; cargo xtask wasm.
+Python tools: Homebrew3.15 gia presente con cryptography; unittest tools.tests.test_catalogo_remoto tools.tests.test_funzioni_catalogo tools.tests.test_release_notes; nessuno skip.
+Node: node --test tools/tests/test_numeri.mjs. Guardie/helper: Python Apple -B unittest discover.
+Ignorati preesistenti1core/8native; nessuno nuovo, nessun test indebolito.
+Guardia TCC finale8d2b638b:107testPASS+replay4appPASS; prova separata su sorgenti tracciati dopo FF registrata sotto.
+Generatori Pro leggeri dopo merge: catalogo_remoto build --out scratch/check; funzioni_catalogo genera/verifica PASS. Edizione pubblicata33 conservata; build scratch ed34 non pubblicata.
+release-notes.py HEAD eseguita: exit2, qualifiche cambiate dopo edizione congelata; conteggi dal JSON verificato, nessuna release.
+bash -n eseguito separatamente sui6helper shell:PASS. Shellcheck non disponibile Air; nessuna modifica shell finale.
+
+Conferma finale su sorgenti tracciati8d2b638b3f95877e7abb17d2c6ba6d4c925ccad0, Air fast-forward esatto e tracked clean prima/dopo:
+Python Apple -B unittest discover guardie: Ran107tests in0.659s,OK.
+Python Apple -B unittest discover helperparte4: Ran27tests in0.064s,OK.
+Rispetto a f419555c cambiano soltanto helper Python, test e referti; Rust/catalogo/pagine invariati.
+
+Chiusura reale Air, dopo tutti i controlli:
+Piano privato scritto prima: .prova/parte-4/final-cleanup-paths.txt, tre percorsi esatti.
+cargo clean .prova/target: Removed79195files,20.8GiB total.
+cargo clean .prova/mac-copy-394/.prova/target: Removed9818files,3.5GiB total.
+Sonda privata .prova/proof/lotto-cycle obsoleta rimossa per percorso esatto, SHA verificato prima; ricompilare da fonte rivista prima del riuso.
+PASS preferenze personali Keychain default/search identiche prima/dopo cleanup.
+PASS zero profili privati, zero processi propri delle app; gate finale CG/AX stretto senza finestre di sistema e osservatore AX trusted.
+PASS residuo LabPlot org.kde.UserFeedback assente; backup privato conservato.
+Air33GiB liberi,swap0. Nessuna VM/guest accesa da questo lavoro.
+Conservati fuori Git:10DMG esatti autorizzati, backup privati, metadati/log, stash di sincronizzazione. Nessun'altra rimozione.
+CaffeinatePID95652 resta attivo per la regia. Cache Python fuori worktree (#423) lasciata intatta per il MAIN.
+Quarta lettura MAIN6e87 su8d2b638b:0problemi gravi,limite ambiente dichiarato e accettato.
+Ultimo commit della ricevuta: soltanto documentazione, nessun cambio dei sorgenti testati.

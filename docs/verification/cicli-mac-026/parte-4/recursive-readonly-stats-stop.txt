@@ -1,0 +1,56 @@
+Ricevuta solo metadata, percorso home anonimizzato. Nessun contenuto personale, app o portachiavi avviato; nessun cleanup personale eseguito.
+
+BASELINE non leggibile per TCC: ~/Library/Application Support/AddressBook; stat=(16777231, 256693, 16832, 352, 1686235583728223940, 1686235583728223940); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/CallHistoryDB; stat=(16777231, 258977, 16877, 192, 1796426722321842908, 1796426722321842908); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/CallHistoryTransactions; stat=(16777231, 259646, 16877, 96, 1686235528223448967, 1686235528223448967); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/CloudDocs; stat=(16777231, 263674, 16877, 288, 1796665817872389568, 1796665817872389568); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/DifferentialPrivacy; stat=(16777231, 37508110, 16877, 192, 1771242365651436784, 1771242365651436784); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/FaceTime; stat=(16777231, 259031, 16877, 160, 1686235527812267092, 1686235527812267092); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/FileProvider; stat=(16777231, 262733, 16877, 352, 1686235550401896557, 1777275498946906753); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/Knowledge; stat=(16777231, 257735, 16877, 160, 1686235520933082392, 1686235520933082392); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/com.apple.AuthenticationServices/CredentialProviders; stat=(16777231, 63289395, 16877, 96, 1793128189920824781, 1793128189920824781); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/com.apple.TCC; stat=(16777231, 256166, 16832, 96, 1796084663448014436, 1796084663448014436); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/com.apple.avfoundation/Frecents; stat=(16777231, 10104970, 16877, 96, 1710352927118833700, 1710352927118833700); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Application Support/com.apple.sharedfilelist; stat=(16777231, 257342, 16877, 352, 1796746839118688120, 1796746839118688120); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/CloudKit; stat=(16777231, 256926, 16877, 2240, 1795859252416596382, 1795859252416596382); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/FamilyCircle; stat=(16777231, 263962, 16877, 96, 1796665273319895657, 1796665273319895657); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.HomeKit; stat=(16777231, 257072, 16877, 128, 1686235527381530218, 1686235527381530218); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.Music; stat=(16777231, 19967949, 16877, 320, 1772671968686458054, 1772671968686458054); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.Safari; stat=(16777231, 648079, 16877, 128, 1690393860462624165, 1690393860462624165); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.Safari.SafeBrowsing; stat=(16777231, 56700523, 16877, 192, 1789049389207093606, 1789049389207093606); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.TV; stat=(16777231, 58485439, 16877, 224, 1790638315487213748, 1790638315487213748); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.ap.adprivacyd; stat=(16777231, 264016, 16877, 192, 1686235575481557837, 1686235575481557837); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.containermanagerd; stat=(16777231, 14634710, 16832, 96, 1718547350006467932, 1771027596909622283); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/com.apple.homed; stat=(16777231, 257062, 16877, 64, 1686235516590985146, 1686235516590985146); errno=EPERM
+BASELINE non leggibile per TCC: ~/Library/Caches/familycircled; stat=(16777231, 15515889, 16877, 192, 1720275165947574004, 1720275165947574004); errno=EPERM
+BASELINE entries 191725 seconds 9.127
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/AddressBook; stat=(16777231, 256693, 16832, 352, 1686235583728223940, 1686235583728223940); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/CallHistoryDB; stat=(16777231, 258977, 16877, 192, 1796426722321842908, 1796426722321842908); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/CallHistoryTransactions; stat=(16777231, 259646, 16877, 96, 1686235528223448967, 1686235528223448967); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/CloudDocs; stat=(16777231, 263674, 16877, 288, 1796665817872389568, 1796665817872389568); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/DifferentialPrivacy; stat=(16777231, 37508110, 16877, 192, 1771242365651436784, 1771242365651436784); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/FaceTime; stat=(16777231, 259031, 16877, 160, 1686235527812267092, 1686235527812267092); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/FileProvider; stat=(16777231, 262733, 16877, 352, 1686235550401896557, 1777275498946906753); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/Knowledge; stat=(16777231, 257735, 16877, 160, 1686235520933082392, 1686235520933082392); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/com.apple.AuthenticationServices/CredentialProviders; stat=(16777231, 63289395, 16877, 96, 1793128189920824781, 1793128189920824781); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/com.apple.TCC; stat=(16777231, 256166, 16832, 96, 1796084663448014436, 1796084663448014436); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/com.apple.avfoundation/Frecents; stat=(16777231, 10104970, 16877, 96, 1710352927118833700, 1710352927118833700); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Application Support/com.apple.sharedfilelist; stat=(16777231, 257342, 16877, 352, 1796746839118688120, 1796746839118688120); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/CloudKit; stat=(16777231, 256926, 16877, 2240, 1795859252416596382, 1795859252416596382); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/FamilyCircle; stat=(16777231, 263962, 16877, 96, 1796665273319895657, 1796665273319895657); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.HomeKit; stat=(16777231, 257072, 16877, 128, 1686235527381530218, 1686235527381530218); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.Music; stat=(16777231, 19967949, 16877, 320, 1772671968686458054, 1772671968686458054); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.Safari; stat=(16777231, 648079, 16877, 128, 1690393860462624165, 1690393860462624165); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.Safari.SafeBrowsing; stat=(16777231, 56700523, 16877, 192, 1789049389207093606, 1789049389207093606); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.TV; stat=(16777231, 58485439, 16877, 224, 1790638315487213748, 1790638315487213748); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.ap.adprivacyd; stat=(16777231, 264016, 16877, 192, 1686235575481557837, 1686235575481557837); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.containermanagerd; stat=(16777231, 14634710, 16832, 96, 1718547350006467932, 1771027596909622283); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/com.apple.homed; stat=(16777231, 257062, 16877, 64, 1686235516590985146, 1686235516590985146); errno=EPERM
+NOTICE non leggibile per TCC, invariata: ~/Library/Caches/familycircled; stat=(16777231, 15515889, 16877, 192, 1720275165947574004, 1720275165947574004); errno=EPERM
+Traceback (most recent call last):
+  File "<air-worktree>/.prova/parte-4/check-recursive-readonly.py", line 16, in <module>
+    guard.check()
+  File "<air-worktree>/docs/verification/mac-ssh-keychain-280/new_entry_cleanup.py", line 224, in check
+    raise RuntimeError('STOP existing entries changed outside profile:\n' + '\n'.join(blocked))
+RuntimeError: STOP existing entries changed outside profile:
+~/Library/Application Support/Stats/lldb/000057.log

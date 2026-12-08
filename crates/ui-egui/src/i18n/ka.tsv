@@ -725,5 +725,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} დაყენებულია სისტემურ პაკეტად, რომლის ვერსიას არც ერთი პროგრამული წყარო არ სთავაზობს, მაშინ როცა წყაროებში მისი სხვა ვერსიებია. ArtCraft Launcher ვერ ადგენს, მათგან მოვიდა თუ ხელით დაყენდა, ამიტომ არ ეხება. განაახლეთ ან წაშალეთ apt-ით.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} დაყენებულია სისტემურ პაკეტად, მაგრამ apt-მა არ თქვა, საიდან მოვიდა, ამიტომ ArtCraft Launcher არ ეხება. სცადეთ თავიდან ან განაახლეთ ან წაშალეთ apt-ით.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} დაყენებულია სისტემურ პაკეტად, რომლის ზუსტ ვერსიას არც ერთი პროგრამული წყარო არ სთავაზობს, მაგრამ ერთ-ერთ წყაროში იგივე ვერსიის ნომერია სხვა რევიზიით. ArtCraft Launcher ვერ ადგენს, რომელია, ამიტომ არ ეხება. განაახლეთ ან წაშალეთ apt-ით.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name}-ის ინსტალერს კომპიუტერის ყველა მომხმარებლისთვის დასაყენებლად ადმინისტრატორის უფლებები სჭირდება. ლანჩერი მხოლოდ თქვენი ანგარიშისთვის აყენებს, ამიტომ არ გაუშვა.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	ლანჩერი ადმინისტრატორის უფლებებით მუშაობს, ამიტომ ინსტალერიც ასე იმუშავებდა და მთელი კომპიუტერისთვის დააყენებდა. გაუშვით ლანჩერი ჩვეულებრივ მომხმარებლად, რომ {name} დააყენოთ ან წაშალოთ.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	გადმოწერილი ინსტალერი {found} ტიპისაა და არა {expected} ტიპის, რომლითაც ეს აპი შემოწმდა. არ გაშვებულა.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	გადმოწერილი ინსტალერი არ არის ლანჩერისთვის ცნობილი Inno Setup ან NSIS. არ გაშვებულა.
+@msg	{name} has no reviewed setup program.	{name}-ს არ აქვს შემოწმებული ინსტალაციის პროგრამა.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} ამ ტიპის ინსტალერით არ დაყენებულა, ამიტომ ლანჩერი მასზე ინსტალერს არ უშვებს.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} უკვე არსებობს და ლანჩერს იქ არ დაუდია. ჯერ წაშალეთ.
+@msg	{reason} The installation was rolled back.	{reason} ინსტალაცია გაუქმდა.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} არსებული ასლი განახლდა; თუ არ ირთვება, წაშალეთ და თავიდან დააყენეთ.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} ლანჩერმა ვერ გააუქმა ის, რაც ინსტალერმა ჩაწერა ({why}). წაშალეთ {folder} და პროგრამის ჩანაწერი Windows-ის პარამეტრებში, აპებში.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	ლანჩერს არ აქვს ჩანაწერი ამ აპისთვის გაშვებული ინსტალერის შესახებ, ამიტომ არაფერს შლის.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	წამშლელი {file} არ არის {folder}-ში. წაშალეთ აპი Windows-ის პარამეტრებში, აპებში.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	წამშლელი კოდით {code} გაჩერდა. აპი არ წაშლილა.
+@msg	The uninstaller finished but {exe} is still in {folder}.	წამშლელი დასრულდა, მაგრამ {exe} ჯერ კიდევ {folder}-შია.
+@msg	The installed program does not report the selected version.	დაყენებული პროგრამა არჩეულ ვერსიას არ აცხადებს.
+@msg	couldn't start the installer ({e})	ინსტალერის გაშვება ვერ მოხერხდა ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	ინსტალერს გასაშვებად ადმინისტრატორის უფლებები სჭირდება, რომელსაც ლანჩერი არ აძლევს. არ გაშვებულა.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	ინსტალერი ნახევარ საათში არ დასრულდა, ამიტომ ლანჩერმა გააჩერა.
+@msg	The installation folder cannot be used by a setup program: {path}	ინსტალაციის პროგრამას არ შეუძლია ინსტალაციის საქაღალდის გამოყენება: {path}
+@msg	couldn't read the downloaded installer ({e})	გადმოწერილი ინსტალერის წაკითხვა ვერ მოხერხდა ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} ინსტალერი კოდით {code} გაჩერდა. ის ადმინისტრატორის უფლებების გარეშე მუშაობს; თუ ისინი სჭირდება, აქ ვერ დაყენდება.
+@msg	The installer finished but {exe} is not in {folder}.	ინსტალერი დასრულდა, მაგრამ {exe} არ არის {folder}-ში.
+@msg	{reason} Nothing was kept.	{reason} არაფერი შენახულა.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} არსებული ასლი შეიძლება უვარგისი იყოს: წაშალეთ და თავიდან დააყენეთ.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} ლანჩერმა ვერ შეინახა დარჩენილის ჩანაწერი ({e}).
 	Start without a window	ფანჯრის გარეშე გაშვება
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	მუშაობს ფანჯრის გარეშე, მხოლოდ ამ კომპიუტერზე ({address}) და ჩერდება, როცა გამშვებს დახურავთ.

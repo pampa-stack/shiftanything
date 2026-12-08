@@ -1,0 +1,2 @@
+## inside the app folder, newer than the install
+./data/sqlite.db

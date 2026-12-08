@@ -51,7 +51,8 @@ def seed_downloads(root, home, app_id, packages):
     source = root / 'prefetch' / app_id
     if not source.exists() and not source.is_symlink():
         return
-    if app_id not in {'grass-gis', 'jasp'} or source.resolve() != source or not source.is_dir():
+    approved = {'grass-gis', 'jasp', 'frescobaldi', 'tigervnc', 'librepcb', 'kid3', 'labplot'}
+    if app_id not in approved or source.resolve() != source or not source.is_dir():
         raise RuntimeError('STOP unapproved or linked predownload directory')
     destination = home / 'Library/Caches/ShiftAnything/downloads'
     if destination.exists() or destination.is_symlink():

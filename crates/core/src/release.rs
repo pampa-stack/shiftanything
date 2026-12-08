@@ -1419,7 +1419,6 @@ pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
-        crate::curated::LABPLOT,
         crate::curated::KID3,
         crate::curated::LIBREPCB,
         crate::curated::FRESCOBALDI,
@@ -2137,6 +2136,20 @@ pub fn windows_zip_admitted(repo: &str, release: &Release, asset: &Asset, review
         && release.version.is_some()
         && release_tag_version(repo, &release.tag) == release.version
         && asset.name.ends_with(".zip")
+        && reviewed.iter().any(|receipt| receipt == asset)
+}
+
+/// Repository of an app with a reviewed Windows x64 setup program ([`crate::windows_setups`]).
+pub fn reviewed_windows_setup_repo(id: &str) -> Option<&'static str> {
+    crate::windows_setups::recipe_of(id).map(|setup| setup.repo)
+}
+
+/// Admit only the exact official setup program whose cycle was reviewed, of a stable release whose tag names its version.
+pub fn windows_setup_admitted(repo: &str, release: &Release, asset: &Asset, reviewed: &[Asset]) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".exe")
         && reviewed.iter().any(|receipt| receipt == asset)
 }
 
@@ -3906,7 +3919,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .copied()
         .chain(crate::linux_receipts::for_release(repo, tag))
         .chain(crate::mac_receipts::for_release(repo, tag))
-        .chain(crate::windows_zips::for_release(repo, tag));
+        .chain(crate::windows_zips::for_release(repo, tag))
+        .chain(crate::windows_setups::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let archive_url = match (repo, tag, name) {
             ("https://invent.kde.org/education/labplot", "v2.12.0", "labplot-2.12.0-arm64.dmg") => {
@@ -4772,9 +4786,13 @@ mod tests {
         let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"])] {
             let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
+            let matches_receipt = |rel: &Release| rel.assets.iter().any(|asset| qualified_mac_dmg_asset(&app, rel, asset));
+            // LabPlot keeps its measured receipts, but the failed isolated cycle withdrew its Mac qualification (#427).
+            assert_eq!(qualified_mac_dmg_recipe(&[app.id]).is_some(), app.id == KID3.id);
             for tag in tags {
                 let expected = publisher_mac_release(app.repo, tag).unwrap();
-                assert!(select(&expected).is_some());
+                assert!(matches_receipt(&expected));
+                assert_eq!(select(&expected).is_some(), app.id == KID3.id);
                 assert!(!expected.html_url.contains("github.com"));
                 for field in 0..5 {
                     let mut changed = expected.clone();
@@ -4785,6 +4803,7 @@ mod tests {
                         3 => changed.html_url.push_str("foreign"),
                         _ => changed.version = crate::version::parse("99.0.0"),
                     }
+                    assert!(!matches_receipt(&changed), "{} {tag} {field}", app.id);
                     assert!(select(&changed).is_none(), "{} {tag} {field}", app.id);
                 }
                 let intel = Platform { arch: Arch::X64, ..host };

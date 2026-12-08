@@ -1,0 +1,180 @@
+##### step r 2026-12-08T12:49:36Z
+REMOVED C:\sq\w2\data-openscreen
+##### step a 2026-12-08T12:51:07Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v2.3.0
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\openscreen-v2.3.0.json
+OFFICIAL https://github.com/getopenscreen/openscreen/releases/download/v2.3.0/Openscreen.Setup.2.3.0-x64.exe bytes=179379629 sha256=3a27a687587a509e53c25fddb4fc67ce28ad8c8a48d65479f7c27d24cfc3becc
+PINNED v2.3.0 from GitHub
+AFTER version=2.3.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe package=
+VERIFIED Openscreen.Setup.2.3.0-x64.exe v2.3.0 bytes=179379629 sha256=3a27a687587a509e53c25fddb4fc67ce28ad8c8a48d65479f7c27d24cfc3becc
+PASS install 47.1s: OpenScreen installed: 2.3.0
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL 5b412b41-8d8b-5faf-b557-de4fe681e5fc
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen
+
+Name                        Length
+----                        ------
+chrome_100_percent.pak      116089
+chrome_200_percent.pak      187558
+d3dcompiler_47.dll         4741480
+dxcompiler.dll            25666560
+dxil.dll                   1503600
+ffmpeg.dll                 3096576
+icudtl.dat                10822192
+libEGL.dll                  522752
+libGLESv2.dll              7958528
+LICENSE.electron.txt          1096
+LICENSES.chromium.html    19474757
+Openscreen.exe           223298048
+resources.pak              6747349
+snapshot_blob.bin           341312
+Uninstall Openscreen.exe    518958
+v8_context_snapshot.bin     715208
+vk_swiftshader.dll         5624320
+vk_swiftshader_icd.json        106
+vulkan-1.dll                954880
+
+
+
+### launch
+BEFORE version=2.3.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+Openscreen  4832 openscreen      2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  4940                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  6264                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  8304                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 10308                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 10532                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 11100                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+
+
+
+### window
+WINDOW 186 71 1094 767 openscreen
+SHOT openscreen-open-old.png 908 x 681 sha256=5c9bb57fb7763a0b3ebb09bd37cb4371300fa93ca8ace5b62bd3f1343e05eee7
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+Openscreen  4832 openscreen      2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  4940                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  6264                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  8304                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 10308                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 10532                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 11100                 2.3.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+
+
+
+CLOSED 7 forced=0
+APP_DATA_FILES_1=33
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Openscreen.lnk 2589 7a1b3ca5aaee1f61e1670135631589823044fd5248152a7ee12a57539b2e65e0
+C:\Users\Administrator\AppData\Roaming\openscreen\DIPS 36864 11d21de8016e1658297ce590fc4e7eda0b3e4426e92f701ed7d97cbee5a9b3b7
+C:\Users\Administrator\AppData\Roaming\openscreen\Local State 490 6dbd7abd448b115e77eb173a27bfdf9a82c4d82fc7ca6ee6a92c188912ea811c
+C:\Users\Administrator\AppData\Roaming\openscreen\Preferences 168 53191d37764ae272f8ed6d00f09481ddd0f0b8dea897112bad8e0655adb2e485
+C:\Users\Administrator\AppData\Roaming\openscreen\usage-ping.json 97 60b707e9710381884113db943e71cc4954e4a7ee54b4ff2fa640d928461217ca
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnGraphiteCache\data_1 270336 77de9652c684c5a284dc32909d44d8a8499c3fb78d42ce6f4bfb14284404c8f4
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnGraphiteCache\index 262512 94efe49a2c3ce933abec09472db3823b7dc38c809a5366093fa711ea544e5633
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnWebGPUCache\data_1 270336 6c438a171ffc1ae9d7cf80303f4ade23c3970ab05dc8faafb9232c6e1087fcb6
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\openscreen\DawnWebGPUCache\index 262512 9d6a8c8cff6837138cded05a17652fbf86a412ca8e3644270285b72bcf1c09a0
+C:\Users\Administrator\AppData\Roaming\openscreen\Local Storage\leveldb\000003.log 158 a3543d6009a42d81001306a9b6b5da462b513bf8b8df089c3cf28cec6b97ed1b
+C:\Users\Administrator\AppData\Roaming\openscreen\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\openscreen\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\openscreen\Local Storage\leveldb\LOG 269 b8d0122a46f784fa8bbc7d4e713db877d1006093c6b2600a6187fb52c50e65d5
+C:\Users\Administrator\AppData\Roaming\openscreen\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\openscreen\logs\main.log 452 fc0b5af65aa484d0679cd83bc062b686f70c289a708b76e47fa654f8c5310f54
+C:\Users\Administrator\AppData\Roaming\openscreen\Network\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
+C:\Users\Administrator\AppData\Roaming\openscreen\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\openscreen\Network\Trust Tokens 36864 fe03fb82cfe74a64c7094c810f9e8167c3b61c254c27569cc6b7db5ed84b0b18
+C:\Users\Administrator\AppData\Roaming\openscreen\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\openscreen\Session Storage\000003.log 68 bd25adf5d7bb8fa202eb194c0a1258f3f27d745f1cc562472baeb908ffc57f63
+C:\Users\Administrator\AppData\Roaming\openscreen\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\openscreen\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\openscreen\Session Storage\LOG 257 56c118d581f58a01be2607bf31d08d6fc2ec43ff32486c2014e4d098ecdee372
+C:\Users\Administrator\AppData\Roaming\openscreen\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\openscreen\Shared Dictionary\db 45056 9dfba1d139c9933668e58e9c7777804c8ae01b2942dcc2dfaaa65ac139853a59
+C:\Users\Administrator\AppData\Roaming\openscreen\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\openscreen-updater\installer.exe 179379629 3a27a687587a509e53c25fddb4fc67ce28ad8c8a48d65479f7c27d24cfc3becc
+##### step b 2026-12-08T12:52:19Z
+### update v2.4.0
+BEFORE version=2.3.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe package=
+RELEASE_JSON C:\sq\w2\releases\openscreen-v2.4.0.json
+OFFICIAL https://github.com/getopenscreen/openscreen/releases/download/v2.4.0/Openscreen.Setup.2.4.0-x64.exe bytes=179442222 sha256=0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562
+AFTER version=2.4.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe package=
+VERIFIED Openscreen.Setup.2.4.0-x64.exe v2.4.0 bytes=179442222 sha256=0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562
+PASS update 26.9s: OpenScreen updated to 2.4.0
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL 5b412b41-8d8b-5faf-b557-de4fe681e5fc
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=2.4.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+Openscreen  1196                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  4040 openscreen      2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  4772                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  5348                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  6924                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 11224                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+
+
+
+### window
+WINDOW 186 71 1094 767 openscreen
+SHOT openscreen-open-new.png 908 x 681 sha256=5c9bb57fb7763a0b3ebb09bd37cb4371300fa93ca8ace5b62bd3f1343e05eee7
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+Openscreen  1196                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  4040 openscreen      2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  4772                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  5348                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen  6924                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+Openscreen 11224                 2.4.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe
+
+
+
+CLOSED 6 forced=0
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T12:52:31Z
+### uninstall
+BEFORE version=2.4.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe package=
+AFTER none
+PASS uninstall 6.6s: OpenScreen was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openscreen\Openscreen.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE openscreen

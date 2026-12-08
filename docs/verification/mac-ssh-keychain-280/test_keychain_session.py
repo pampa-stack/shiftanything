@@ -21,6 +21,48 @@ class KeychainSessionTests(unittest.TestCase):
         labels.start()
         self.addCleanup(labels.stop)
 
+    def test_identity_collector_keeps_bundle_names_helpers_team_and_signer(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            bundle = home / 'Applications/Own.app'
+            child = bundle / 'Contents/Helpers/Child.app'
+            for app, domain in [(bundle, 'org.own.application'), (child, 'org.own.helper')]:
+                (app / 'Contents').mkdir(parents=True)
+                (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+                    'CFBundleIdentifier': domain, 'CFBundleName': 'Own Name', 'CFBundleExecutable': 'OwnExe'}))
+            result = SimpleNamespace(returncode=0, stdout='', stderr='TeamIdentifier=OWNTEAM42\nAuthority=Developer ID Application: Own Publisher (OWNTEAM42)\n')
+            cache = {}
+            with patch.object(module.subprocess, 'run', return_value=result) as command:
+                identities = module.profile_app_identifiers(home, cache)
+                self.assertTrue({'org.own.application', 'org.own.helper', 'Own Name', 'OwnExe', 'OWNTEAM42', 'Own Publisher'} <= identities)
+                calls = command.call_count
+                self.assertEqual(identities, module.profile_app_identifiers(home, cache))
+                self.assertEqual(command.call_count, calls)
+                self.assertTrue(all(call.args[0][:3] == ['/usr/bin/codesign', '-dv', '--verbose=4'] for call in command.call_args_list))
+
+    def test_labplot_excludes_shared_python_framework_but_keeps_own_domain_helper(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary); main = home / 'Applications/LabPlot.app'
+            fixtures = [
+                (main, 'org.kde.labplot', 'LabPlot'),
+                (main / 'Contents/Helpers/Own.app', 'org.kde.labplot.helper', 'OwnHelper'),
+                (main / 'Contents/Frameworks/Python.app', 'org.python.python', 'Python'),
+                (main / 'Contents/Helpers/Qt.app', 'org.qt-project.QtWebEngineProcess', 'QtWebEngineProcess'),
+                (main / 'Contents/Helpers/Sparkle.app', 'com.sparkle-project.Updater', 'SparkleUpdater'),
+                (main / 'Contents/Helpers/Lookalike.app', 'org.kdeevil.helper', 'Lookalike')]
+            for app, domain, name in fixtures:
+                (app / 'Contents').mkdir(parents=True, exist_ok=True)
+                (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+                    'CFBundleIdentifier': domain, 'CFBundleName': name, 'CFBundleExecutable': name}))
+            signed = SimpleNamespace(returncode=0, stdout='', stderr='TeamIdentifier=OWNTEAM42\nAuthority=Developer ID Application: Own Publisher (OWNTEAM42)\n')
+            with patch.object(module.subprocess, 'run', return_value=signed) as command, patch('sys.stdout', io.StringIO()) as output:
+                identities = module.profile_app_identifiers(home, {})
+            self.assertTrue({'org.kde.labplot', 'LabPlot', 'org.kde.labplot.helper', 'OwnHelper', 'OWNTEAM42', 'Own Publisher'} <= identities)
+            for _, domain, name in fixtures[2:]:
+                self.assertNotIn(domain, identities); self.assertNotIn(name, identities)
+                self.assertIn(domain, output.getvalue()); self.assertIn('third-party domain', output.getvalue())
+            self.assertEqual({call.args[0][-1] for call in command.call_args_list}, {str(main), str(fixtures[1][0])})
+
     def test_preexisting_other_application_requires_continuous_process(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

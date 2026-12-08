@@ -164,17 +164,19 @@ mod windows {
 
     use artcraft_launcher_core::platform::pick_asset;
     use artcraft_launcher_core::protocol::{Backend, Event, JobPhase, LatestRelease};
-    use artcraft_launcher_core::release::{Asset, Release, parse_github_release, reviewed_windows_msi_repo, reviewed_windows_zip_repo};
+    use artcraft_launcher_core::release::{
+        Asset, Release, parse_github_release, reviewed_windows_msi_repo, reviewed_windows_setup_repo, reviewed_windows_zip_repo,
+    };
     use artcraft_launcher_core::{Arch, CraftApp, Installed, Os, PackageKind, Platform};
     use artcraft_launcher_native::{NativeBackend, http, install, paths};
 
     const PLATFORM: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
 
     /// The repository of the app's reviewed Windows MSI, or else of its reviewed portable ZIP (the table, or one of the four
-    /// apps whose ZIP rule is its own function: Kopia, Cutter, Material Maker and Godot).
+    /// apps whose ZIP rule is its own function: Kopia, Cutter, Material Maker and Godot), or of its reviewed setup program.
     fn reviewed_repo(id: &str) -> Option<&'static str> {
         use artcraft_launcher_core::curated::{CUTTER, GODOT, GODOT_RELEASES_REPO, KOPIA, MATERIAL_MAKER};
-        reviewed_windows_msi_repo(id).or_else(|| reviewed_windows_zip_repo(id)).or_else(|| match id {
+        reviewed_windows_msi_repo(id).or_else(|| reviewed_windows_zip_repo(id)).or_else(|| reviewed_windows_setup_repo(id)).or_else(|| match id {
             id if id == GODOT.id => Some(GODOT_RELEASES_REPO),
             id if [KOPIA.id, CUTTER.id, MATERIAL_MAKER.id].contains(&id) => CraftApp::by_id(id).map(|app| app.repo),
             _ => None,
@@ -204,9 +206,13 @@ mod windows {
         };
         let release = parse_github_release(&body, repo)?;
         let stems: Vec<_> = app.stems().collect();
-        let (asset, kind) =
-            pick_asset(&release, &stems, PLATFORM, &[PackageKind::Msi, PackageKind::PortableZip]).ok_or("release has no reviewed x64 MSI or ZIP")?;
-        if release.tag != tag || release.prerelease || !matches!(kind, PackageKind::Msi | PackageKind::PortableZip) || asset.sha256.is_none() {
+        let (asset, kind) = pick_asset(&release, &stems, PLATFORM, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe])
+            .ok_or("release has no reviewed x64 MSI, ZIP or setup program")?;
+        if release.tag != tag
+            || release.prerelease
+            || !matches!(kind, PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe)
+            || asset.sha256.is_none()
+        {
             return Err(format!("official release metadata differs from the reviewed MSI: {} {}", release.tag, asset.name));
         }
         println!("OFFICIAL {} bytes={} sha256={}", asset.url, asset.size, asset.sha256.as_deref().unwrap_or_default());

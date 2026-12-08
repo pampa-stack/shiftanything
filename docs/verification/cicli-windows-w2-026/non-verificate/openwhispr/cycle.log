@@ -1,0 +1,150 @@
+##### step r 2026-12-08T13:45:47Z
+REMOVED C:\sq\w2\data-openwhispr
+##### step a 2026-12-08T13:47:32Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v1.12.2
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\openwhispr-v1.12.2.json
+OFFICIAL https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.2/OpenWhispr-Setup-1.12.2.exe bytes=281395800 sha256=f21ddbacbdfed618d9982b6c98bd849195711ad8f2d25336ec8aa3a7f3f33f6e
+PINNED v1.12.2 from GitHub
+AFTER version=1.12.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe package=
+VERIFIED OpenWhispr-Setup-1.12.2.exe v1.12.2 bytes=281395800 sha256=f21ddbacbdfed618d9982b6c98bd849195711ad8f2d25336ec8aa3a7f3f33f6e
+PASS install 28.7s: OpenWhispr Local installed: 1.12.2
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL 69b301d3-943a-521b-b7b8-a2661047b2d2
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr
+
+Name                        Length
+----                        ------
+chrome_100_percent.pak      119905
+chrome_200_percent.pak      197089
+d3dcompiler_47.dll         4741488
+dxcompiler.dll            25625888
+dxil.dll                   1509760
+ffmpeg.dll                 3076896
+icudtl.dat                10875024
+libEGL.dll                  483616
+libGLESv2.dll              8085280
+LICENSE.electron.txt          1096
+LICENSES.chromium.html    20313960
+OpenWhispr.exe           239694112
+resources.pak              7236872
+snapshot_blob.bin           365744
+Uninstall OpenWhispr.exe    388456
+v8_context_snapshot.bin     740304
+vk_swiftshader.dll         5521184
+vk_swiftshader_icd.json        106
+vulkan-1.dll                939808
+
+
+
+### launch
+BEFORE version=1.12.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+OpenWhispr  3888                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  5512                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  5552                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  9680                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 10764                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 10768                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 11108                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+
+
+
+### window
+WINDOW 0 0 0 0 
+WINDOW_TOO_SMALL openwhispr-open-old.png
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+OpenWhispr  3888                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  5512 Control Panel   1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  5552                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  9680                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 10764                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 10768                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 11108                 1.12.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+
+
+
+CLOSED 7 forced=7
+APP_DATA_FILES_1=1
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenWhispr.lnk 2669 aa1f8c020bc2b8f04ce5693abcf215689944a294fe3c0859843b7a6a908941c2
+##### step b 2026-12-08T13:49:24Z
+### update v1.12.5
+BEFORE version=1.12.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe package=
+RELEASE_JSON C:\sq\w2\releases\openwhispr-v1.12.5.json
+OFFICIAL https://github.com/OpenWhispr/openwhispr/releases/download/v1.12.5/OpenWhispr-Setup-1.12.5.exe bytes=281872280 sha256=6867dd707d24d960be383db2487166bfdfada5e6893c8555b635517f84bc8a89
+AFTER version=1.12.5 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe package=
+VERIFIED OpenWhispr-Setup-1.12.5.exe v1.12.5 bytes=281872280 sha256=6867dd707d24d960be383db2487166bfdfada5e6893c8555b635517f84bc8a89
+PASS update 29.3s: OpenWhispr Local updated to 1.12.5
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL 69b301d3-943a-521b-b7b8-a2661047b2d2
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=1.12.5 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+OpenWhispr  1492                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  1712                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  2468                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  5004                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  7512                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  9880                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 11032                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+
+
+
+### window
+WINDOW 0 0 0 0 
+WINDOW_TOO_SMALL openwhispr-open-new.png
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                                             
+----          -- --------------- ----------- ----                                                                             
+OpenWhispr  1492                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  1712                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  2468                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  5004                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  7512                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr  9880 Control Panel   1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+OpenWhispr 11032                 1.12.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe
+
+
+
+CLOSED 7 forced=7
+DATA_AFTER_REOPEN_SAME=True
+##### step c 2026-12-08T13:49:45Z
+### uninstall
+BEFORE version=1.12.5 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe package=
+AFTER none
+PASS uninstall 10.4s: OpenWhispr Local was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openwhispr\OpenWhispr.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE openwhispr

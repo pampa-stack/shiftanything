@@ -1,3 +1,5 @@
+QUALIFICA MAC RITIRATA MAIN3dfe (8dic):questa ricevuta storica NON VALE come ciclo pulito. Lo script aveva copiato e rimosso il plist UserFeedback fuori profilo,righeBACKUP/REMOVED sotto. Nuova prova ricorsiva lo rileva eSTOP;vedi labplot-recursive-userfeedback-stop.txt/#427. Mac183,LabPlot nonverificata.
+
 Ricevuta AX/CG testuale: percorsi personali anonimizzati, 0 tooltip HTML omessi; ruoli e risultati conservati.
 
 AIR assigned by MAIN; no personal-input idle wait

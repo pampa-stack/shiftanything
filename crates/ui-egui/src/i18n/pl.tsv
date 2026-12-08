@@ -727,5 +727,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego wersji nie oferuje żadne źródło oprogramowania, choć źródła zawierają inne jego wersje. ArtCraft Launcher nie wie, czy pochodzi z nich, czy został zainstalowany ręcznie, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie powiedział, skąd pochodzi, więc ArtCraft Launcher go nie rusza. Spróbuj ponownie albo zaktualizuj lub usuń go za pomocą apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego dokładnej wersji nie oferuje żadne źródło oprogramowania, ale jedno ze źródeł zawiera ten sam numer wersji z inną rewizją. ArtCraft Launcher nie wie, który to pakiet, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalator aplikacji {name} potrzebuje uprawnień administratora, by zainstalować ją dla całego komputera. Launcher instaluje tylko dla Twojego konta, więc go nie uruchomił.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Launcher działa z uprawnieniami administratora, więc program instalacyjny też by je miał i zainstalował aplikację dla całego komputera. Uruchom launchera jako zwykły użytkownik, aby zainstalować lub usunąć {name}.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Pobrany instalator jest typu {found}, a nie typu {expected}, z którym ta aplikacja była sprawdzana. Nie został uruchomiony.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	Pobrany instalator nie jest znanym launcherowi Inno Setup ani NSIS. Nie został uruchomiony.
+@msg	{name} has no reviewed setup program.	{name} nie ma sprawdzonego programu instalacyjnego.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} nie została zainstalowana takim instalatorem, więc launcher nie uruchamia go na wierzchu.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} już istnieje i nie umieścił go tam launcher. Najpierw go usuń.
+@msg	{reason} The installation was rolled back.	{reason} Instalację wycofano.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Dotychczasowa kopia została zaktualizowana; jeśli się nie uruchamia, usuń ją i zainstaluj ponownie.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Launcher nie zdołał cofnąć tego, co zapisał instalator ({why}). Usuń {folder} i wpis programu w Ustawieniach Windows, Aplikacje.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	Launcher nie ma zapisu o instalatorze uruchomionym dla tej aplikacji, więc niczego nie usuwa.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Brakuje dezinstalatora {file} w {folder}. Usuń aplikację w Ustawieniach Windows, Aplikacje.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	Dezinstalator zakończył się kodem {code}. Aplikacja nie została usunięta.
+@msg	The uninstaller finished but {exe} is still in {folder}.	Dezinstalator zakończył pracę, ale {exe} nadal jest w {folder}.
+@msg	The installed program does not report the selected version.	Zainstalowany program nie podaje wybranej wersji.
+@msg	couldn't start the installer ({e})	nie udało się uruchomić instalatora ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	Instalator potrzebuje uprawnień administratora do uruchomienia, a launcher mu ich nie daje. Nie został uruchomiony.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalator nie zakończył pracy w pół godziny, więc launcher go zatrzymał.
+@msg	The installation folder cannot be used by a setup program: {path}	Program instalacyjny nie może użyć folderu instalacji: {path}
+@msg	couldn't read the downloaded installer ({e})	nie udało się odczytać pobranego instalatora ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalator {family} zakończył się kodem {code}. Działa bez uprawnień administratora; jeśli ich potrzebuje, nie można go tu zainstalować.
+@msg	The installer finished but {exe} is not in {folder}.	Instalator zakończył pracę, ale {exe} nie ma w {folder}.
+@msg	{reason} Nothing was kept.	{reason} Nic nie zostało zachowane.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Dotychczasowa kopia może nie działać: usuń ją i zainstaluj ponownie.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Launcher nie zdołał zapisać informacji o tym, co zostało ({e}).
 	Start without a window	Uruchom bez okna
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Działa bez okna, tylko na tym komputerze ({address}) i zatrzymuje się po zamknięciu launchera.

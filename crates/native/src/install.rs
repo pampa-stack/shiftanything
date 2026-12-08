@@ -745,6 +745,38 @@ fn install_at_with_profile(
             }
             .map(Some)
         }
+        #[cfg(windows)]
+        PackageKind::SetupExe => {
+            let mut accept = |record: &Record, stage: crate::setup_exe::Stage| {
+                if stage == crate::setup_exe::Stage::Leftover {
+                    return match commit.as_deref_mut() {
+                        Some(commit) => commit(record),
+                        None => Ok(()),
+                    };
+                }
+                let found = match artcraft_launcher_core::windows_setups::recipe_of(app.id).map(|setup| setup.version_from) {
+                    Some(artcraft_launcher_core::windows_setups::VersionFrom::Registry) => {
+                        crate::detect::windows::registered_version(app.id, &crate::setup_exe::folder_of(app, job.paths))
+                    }
+                    _ => crate::detect::windows::executable_version_for(app.id, &record.path),
+                };
+                if release.version.is_some() && !portable_version_matches(app.id, found, release.version.as_ref()) {
+                    return Err("The installed program does not report the selected version.".into());
+                }
+                match commit.as_deref_mut() {
+                    Some(commit) => commit(record),
+                    None => Ok(()),
+                }
+            };
+            crate::setup_exe::install(
+                app,
+                crate::setup_exe::Package { file: &file, version: &version, previous, elevated: crate::setup_exe::launcher_is_elevated() },
+                job.paths,
+                &crate::setup_exe::run_program,
+                &mut accept,
+            )
+            .map(Some)
+        }
         #[cfg(target_os = "linux")]
         PackageKind::Deb | PackageKind::Rpm | PackageKind::ArchPkg | PackageKind::Flatpak => {
             // Whatever detection said (it may have failed), apt-get never replaces a package the
@@ -866,6 +898,12 @@ fn reviewed_windows_msi_bound(app: &CraftApp, repo: &str, release: &Release, ass
     app.release_repository() == repo && release::reviewed_windows_msi_asset(repo, release, asset)
 }
 
+/// A reviewed setup program is taken only on Windows x64, from the app's own release repository, at the exact bytes of its receipt.
+fn reviewed_windows_setup_bound(app: &CraftApp, repo: &str, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    let reviewed = release::reviewed_assets_of(repo, &release.tag);
+    windows_x64 && app.release_repository() == repo && release::windows_setup_admitted(repo, release, asset, &reviewed)
+}
+
 #[cfg(any(windows, test))]
 fn cutter_receipt_without_version(app: &CraftApp, found: Option<&version::Version>, release: &Release, asset: &Asset) -> bool {
     app.id == artcraft_launcher_core::curated::CUTTER.id
@@ -907,6 +945,11 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    if let Some(repo) = release::reviewed_windows_setup_repo(app.id).filter(|_| asset.name.ends_with(".exe")) {
+        return reviewed_windows_setup_bound(app, repo, release, asset, cfg!(all(windows, target_arch = "x86_64")))
+            .then_some(())
+            .ok_or_else(mismatch);
     }
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_zip_repo(app.id).filter(|_| asset.name.ends_with(".zip")) {
@@ -1160,6 +1203,7 @@ pub fn occupied(
     let target = match kind {
         PackageKind::Msi => folder,
         PackageKind::PortableZip => Some(folder.unwrap_or_else(|| paths.apps()).join(app.id)),
+        PackageKind::SetupExe => Some(paths.apps().join(app.id)),
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg | PackageKind::MacTarGz | PackageKind::MacTarXz => {
             folder.and_then(|f| app.mac_bundle_names().map(|n| f.join(format!("{n}.app"))).find(|t| std::fs::symlink_metadata(t).is_ok()))
         }
@@ -1267,7 +1311,7 @@ pub fn default_folder(kind: PackageKind, arch: Option<Arch>, paths: &Paths) -> O
                 Some(_) => Some(PathBuf::from(std::env::var_os("ProgramFiles")?).join("ArtCraft")),
                 None => None,
             },
-            PackageKind::PortableZip => Some(paths.apps()),
+            PackageKind::PortableZip | PackageKind::SetupExe => Some(paths.apps()),
             _ => None,
         }
     }
@@ -1485,7 +1529,7 @@ pub fn available_kinds() -> Vec<PackageKind> {
     #[cfg(target_os = "macos")]
     return vec![PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacPkg, PackageKind::MacTarGz, PackageKind::MacTarXz];
     #[cfg(windows)]
-    return vec![PackageKind::Msi, PackageKind::PortableZip];
+    return vec![PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe];
     #[cfg(target_os = "linux")]
     return linux::available_kinds();
     #[cfg(target_os = "freebsd")]
@@ -1714,6 +1758,14 @@ pub fn uninstall(
             crate::portable::remove(app, record.ok_or("the launcher has no record of these files")?)
         }
         #[cfg(windows)]
+        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::SetupExe) => crate::setup_exe::remove(
+            app,
+            record.ok_or("the launcher has no record of these files")?,
+            paths,
+            crate::setup_exe::launcher_is_elevated(),
+            &crate::setup_exe::run_program,
+        ),
+        #[cfg(windows)]
         InstallSource::Msi => windows::uninstall_msi(app, stop, phase),
         #[cfg(target_os = "macos")]
         InstallSource::MacApp | InstallSource::Launcher => macos::move_to_trash(&path),
@@ -1842,7 +1894,12 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 cmd.current_dir(dir);
             }
             match (service, path.parent()) {
-                (Some(service), Some(folder)) => servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90)),
+                (Some(service), Some(folder)) => {
+                    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+                        archivi_gz::make_user_folders(folder, &recipe.layout)?;
+                    }
+                    servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90))
+                }
                 _ => process::start_desktop_app(cmd, &log),
             }
         }

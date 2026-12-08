@@ -1,0 +1,19 @@
+Riprova ricorsiva #421 fermata durante installazione, prima di qualsiasi apertura. Nessuna attribuzione della scrittura; soltanto nomi e metadata, contenuti personali mai letti o toccati. Nessun ciclo riuscito e nessun nuovo conteggio. Le ricevute native-static preesistenti non vengono riusate come prova di questa ripetizione.
+Log completo privato: .prova/parte-4/frescobaldi-recursive-native.log; qui estratto delle fasi e dello STOP (268 righe baseline/AVVISO EPERM omesse, nessun finale ricorsivo riuscito).
+Verifica dopo uscita: nessun profilo privato né processo della app privata; gate CG/AX di sistema finale PASS. Due pacchetti DMG fuori profilo conservati con SHA identici alle ricevute.
+
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS predownload copied and SHA-256 checked Frescobaldi-4.0.5.dmg
+PASS predownload copied and SHA-256 checked Frescobaldi-4.0.7.dmg
+PASS own AX observer trusted; no permission requested
+BEGIN NATIVE frescobaldi install
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/Caches/io.sentry/16ecbdbe8eb86036d29e6baa2f953c42ac17dfcf
+<login-home>/Library/Caches/io.sentry/16ecbdbe8eb86036d29e6baa2f953c42ac17dfcf/envelopes
+<login-home>/Library/Caches/io.sentry/16ecbdbe8eb86036d29e6baa2f953c42ac17dfcf/lastInForeground.timestamp
+<login-home>/Library/Caches/io.sentry/16ecbdbe8eb86036d29e6baa2f953c42ac17dfcf/session.current
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

@@ -19,7 +19,7 @@ use crate::model::AppEntry;
 /// depend on its package managers, so none are certain.
 fn platform_kinds(os: Os) -> &'static [PackageKind] {
     match os {
-        Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip],
+        Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe],
         Os::MacOs => &[PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacPkg, PackageKind::MacTarGz, PackageKind::MacTarXz],
         Os::FreeBsd => &[PackageKind::TarGz],
         Os::Linux => &[],
@@ -54,6 +54,10 @@ fn fresh_kinds(app: &CraftApp, os: Os, preferred: &[PackageKind]) -> Vec<Package
 fn installed_kind(app: &CraftApp, os: Os, source: InstallSource) -> Option<PackageKind> {
     match (os, source) {
         (Os::Windows, InstallSource::Msi) => Some(PackageKind::Msi),
+        // What the launcher put on Windows is a portable ZIP, or the program of a setup it ran for an app that only has one.
+        (Os::Windows, InstallSource::Launcher) if artcraft_launcher_core::release::reviewed_windows_setup_repo(app.id).is_some() => {
+            Some(PackageKind::SetupExe)
+        }
         (Os::Windows, InstallSource::Launcher) => Some(PackageKind::PortableZip),
         (Os::MacOs, InstallSource::MacApp | InstallSource::Launcher) => Some(app.mac_package_kind()),
         (Os::Linux, InstallSource::AppImage) => Some(PackageKind::AppImage),
@@ -128,10 +132,10 @@ mod tests {
     #[test]
     fn a_fresh_install_tries_the_preferred_format_then_the_rest() {
         let app = &artcraft_launcher_core::SUITE[0];
-        assert_eq!(fresh_kinds(app, Os::Windows, &[]), [PackageKind::Msi, PackageKind::PortableZip]);
-        assert_eq!(fresh_kinds(app, Os::Windows, &[PackageKind::PortableZip]), [PackageKind::PortableZip, PackageKind::Msi]);
+        assert_eq!(fresh_kinds(app, Os::Windows, &[]), [PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe]);
+        assert_eq!(fresh_kinds(app, Os::Windows, &[PackageKind::PortableZip]), [PackageKind::PortableZip, PackageKind::Msi, PackageKind::SetupExe]);
         // A preference this platform cannot install is skipped, as the backend does.
-        assert_eq!(fresh_kinds(app, Os::Windows, &[PackageKind::Deb]), [PackageKind::Msi, PackageKind::PortableZip]);
+        assert_eq!(fresh_kinds(app, Os::Windows, &[PackageKind::Deb]), [PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe]);
         assert!(fresh_kinds(app, Os::Linux, &[PackageKind::AppImage]).is_empty());
     }
 
@@ -158,7 +162,7 @@ mod tests {
         // An MSI install updates as an MSI, even with the portable ZIP preferred.
         assert_eq!(kinds(Os::Windows, Some(InstallSource::Msi), &[PortableZip]), [Msi]);
         // Nothing installed: the preference, then the rest.
-        assert_eq!(kinds(Os::Windows, None, &[PortableZip]), [PortableZip, Msi]);
+        assert_eq!(kinds(Os::Windows, None, &[PortableZip]), [PortableZip, Msi, PackageKind::SetupExe]);
         assert_eq!(kinds(Os::MacOs, Some(InstallSource::MacApp), &[]), [Dmg]);
         // FreeBSD installs only the tarball.
         assert_eq!(kinds(Os::FreeBsd, None, &[]), [PackageKind::TarGz]);

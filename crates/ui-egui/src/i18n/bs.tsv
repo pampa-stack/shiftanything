@@ -693,5 +693,30 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju verziju nijedan softverski izvor ne nudi, iako izvori navode druge njegove verzije. ArtCraft Launcher ne može utvrditi potiče li iz njih ili je instaliran ručno, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} je instaliran kao sistemski paket, ali apt nije rekao odakle potiče, pa ga ArtCraft Launcher ne dira. Pokušajte ponovo ili ga ažurirajte ili uklonite pomoću apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} je instaliran kao sistemski paket čiju tačnu verziju nijedan softverski izvor ne nudi, ali jedan izvor navodi isti broj verzije s drugom revizijom. ArtCraft Launcher ne može utvrditi o kojem je riječ, pa ga ne dira. Ažurirajte ga ili uklonite pomoću apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	Instalacijski program za {name} treba administratorska prava da bi instalirao za cijeli računar. Pokretač instalira samo za vaš račun, pa ga nije pokrenuo.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	Pokretač radi s administratorskim pravima, pa bi ih imao i instalacijski program i instalirao bi za cijeli računar. Pokrenite pokretač kao običan korisnik da instalirate ili uklonite {name}.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	Preuzeti instalacijski program je tipa {found}, a ne tipa {expected} s kojim je ova aplikacija provjerena. Nije pokrenut.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	Preuzeti instalacijski program nije Inno Setup ni NSIS koji pokretač poznaje. Nije pokrenut.
+@msg	{name} has no reviewed setup program.	{name} nema provjeren instalacijski program.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} nije instaliran ovakvim instalacijskim programom, pa pokretač ne pokreće takav povrh njega.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} već postoji i nije ga tu stavio pokretač. Prvo ga uklonite.
+@msg	{reason} The installation was rolled back.	{reason} Instalacija je poništena.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Postojeća kopija je ažurirana; ako se ne pokrene, uklonite je i instalirajte ponovo.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Pokretač nije mogao poništiti ono što je instalacijski program upisao ({why}). Uklonite {folder} i unos programa u Windows postavkama, Aplikacije.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	Pokretač nema zapis o instalacijskom programu koji je pokrenuo za ovu aplikaciju, pa ništa ne uklanja.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Program za deinstalaciju {file} nedostaje u {folder}. Uklonite aplikaciju u Windows postavkama, Aplikacije.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	Program za deinstalaciju zaustavio se s kodom {code}. Aplikacija nije uklonjena.
+@msg	The uninstaller finished but {exe} is still in {folder}.	Program za deinstalaciju je završio, ali je {exe} još uvijek u {folder}.
+@msg	The installed program does not report the selected version.	Instalirani program ne prijavljuje odabranu verziju.
+@msg	couldn't start the installer ({e})	nije moguće pokrenuti instalacijski program ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	Instalacijski program treba administratorska prava za pokretanje, a pokretač mu ih ne daje. Nije pokrenut.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalacijski program nije završio za pola sata, pa ga je pokretač zaustavio.
+@msg	The installation folder cannot be used by a setup program: {path}	Instalacijski program ne može koristiti instalacijski folder: {path}
+@msg	couldn't read the downloaded installer ({e})	nije moguće pročitati preuzeti instalacijski program ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalacijski program {family} zaustavio se s kodom {code}. Radi bez administratorskih prava; ako ih treba, ne može se ovdje instalirati.
+@msg	The installer finished but {exe} is not in {folder}.	Instalacijski program je završio, ali {exe} nije u {folder}.
+@msg	{reason} Nothing was kept.	{reason} Ništa nije sačuvano.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Postojeća kopija možda ne radi: uklonite je i instalirajte ponovo.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Pokretač nije mogao sačuvati zapis o onome što je ostalo ({e}).
 	Start without a window	Pokreni bez prozora
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Radi bez prozora, samo na ovom računaru ({address}) i zaustavlja se kada zatvorite launcher.

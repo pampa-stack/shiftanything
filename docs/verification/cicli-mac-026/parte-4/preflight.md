@@ -32,7 +32,7 @@ L’eccezione Qt è esplicita solo per le candidate assegnate e richiede metodo 
 
 | App | Precedente statica | Attuale già misurata | Ciclo |
 | --- | --- | --- | --- |
-| Scribus | [1.6.6 PASS](receipts/qt-previous-scribus.json) | [1.6.7](receipts/scribus.json) | Ciclo in corso; nessuna qualifica finché non termina |
+| Scribus | [1.6.6 PASS](receipts/qt-previous-scribus.json) | [1.6.7](receipts/scribus.json) | [NON VERIFICATA: nessuna finestra della corrente AX/CG](scribus-native-no-window.txt); nessuna qualifica |
 | Kid3 | [3.10.1 PASS](receipts/qt-previous-kid3.json) | [3.10.2](receipts/kid3.json) | [Ciclo normale completo PASS](kid3-native-pass.txt), fonte ufficiale SourceForge; Mac qualificata |
 | LibrePCB | [2.1.0 PASS](receipts/qt-previous-librepcb.json) | [2.1.1](receipts/librepcb.json) | Da eseguire; release ufficiali GitHub con pacchetti sul sito editore |
 | LabPlot | [2.12.0 PASS](receipts/qt-previous-labplot.json) | [2.12.1](receipts/labplot.json) | Da eseguire; serve fonte aggiornamenti ufficiale KDE |

@@ -14,7 +14,7 @@ import subprocess
 import time
 from system_preferences import (system_preference_name, system_shared_file_list, system_help_cache,
                                 loaded_launchd_labels, loaded_preference_label, launchd_notice,
-                                running_launchd_apps, application_still_running)
+                                running_launchd_apps, application_still_running, running_app_storage_record)
 
 
 WATCHED = ('Preferences', 'Application Support', 'Caches',
@@ -131,6 +131,14 @@ class NewEntryCleanup:
                     self.before[name] = after[name]
                 else:
                     blocked.append(name)
+            elif name in after and (record := running_app_storage_record(
+                    path, self.login_home, domains, self.launchd_apps)):
+                current_labels = loaded_launchd_labels()
+                if application_still_running(record, running_launchd_apps(current_labels & {record[3]})):
+                    launchd_notice(path, record)
+                    self.before[name] = after[name]
+                else:
+                    blocked.append(name)
             else:
                 blocked.append(name)
         for name in sorted(after.keys() - self.before.keys() - self.observed):
@@ -152,6 +160,10 @@ class NewEntryCleanup:
                                                 or system_help_cache(Path(name), self.login_home))]
         if new_recent:
             raise RuntimeError('STOP new macOS protected cache/recent-items entry: never copied or removed:\n' + '\n'.join(new_recent))
+        new_other_storage = [name for name in paths if running_app_storage_record(
+            Path(name), self.login_home, self.known_app_domains, self.launchd_apps)]
+        if new_other_storage:
+            raise RuntimeError('STOP new storage of another baseline app: never copied or removed:\n' + '\n'.join(new_other_storage))
         cleanup_env = dict(real_env, HOME=str(self.login_home))
         cleanup_env['LC_ALL'] = 'C'
         for key in ('CFFIXED_USER_HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',

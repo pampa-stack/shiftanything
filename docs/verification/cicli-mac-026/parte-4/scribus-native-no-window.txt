@@ -1,0 +1,72 @@
+NON VERIFICATA: nessuna finestra della versione corrente AX/CG. La barra menu precedente non vale come apertura.
+STOP anche per modifica di file preesistente CleanMyMac; nessuna attribuzione a Scribus. File non letto/toccato.
+Profilo rimosso, app private assenti e preferenze personali portachiavi invariate; nessuna qualifica.
+Ricevuta testuale, percorsi personali anonimizzati.
+
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE scribus install
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS OFFICIAL 1.6.6 Dmg https://sourceforge.net/projects/scribus/files/scribus/1.6.6/scribus-1.6.6-arm64.dmg/download 228836972 0666a15e843575dea51233f874f2a840c73dc1cc5cbdf676fcff2e8978a71815
+PASS OFFICIAL 1.6.7 Dmg https://sourceforge.net/projects/scribus/files/scribus/1.6.7/scribus-1.6.7-arm64.dmg/download 186093678 46729a3bdc0e432bd3cfbae508da401aeb9f7a0159a7a03f3fef1de631557ac6
+NATIVE ORIGIN scribus SourceForge
+PASS OFFICIAL 1.6.6 Dmg https://sourceforge.net/projects/scribus/files/scribus/1.6.6/scribus-1.6.6-arm64.dmg/download 228836972 0666a15e843575dea51233f874f2a840c73dc1cc5cbdf676fcff2e8978a71815
+BUNDLE <air-worktree>/.prova/proof/profile-scribus.7TVXQtL1/Applications/Scribus.app
+PASS NATIVE scribus install: Scribus installed: 1.6.6; package_bytes=228836972; elapsed=105.361s
+PASS copied native bundle static gate 1.6.6 {'CFBundleIdentifier': 'net.scribus', 'CFBundleShortVersionString': '1.6.6', 'CFBundleVersion': None, 'CFBundleExecutable': 'Scribus'} ['Identifier=net.scribus', 'TeamIdentifier=627FV4LMG7']
+BEGIN NATIVE scribus open-before
+PASS NATIVE scribus open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-scribus.7TVXQtL1/Applications/Scribus.app
+PRIVATE APP PIDS ['82647']
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+APP OPEN EVIDENCE AX roles
+NO WINDOWS AXStatus=0 trusted=true
+AXMenuBar
+
+TCC open-before services ['Accessibility', 'DeveloperTool', 'ListenEvent'] prompted []
+PASS private app processes absent after open-before
+BEGIN NATIVE scribus update
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NATIVE ORIGIN scribus SourceForge
+OFFERED 1.6.7 newer_without_package=None
+PASS OFFICIAL 1.6.7 Dmg https://sourceforge.net/projects/scribus/files/scribus/1.6.7/scribus-1.6.7-arm64.dmg/download 186093678 46729a3bdc0e432bd3cfbae508da401aeb9f7a0159a7a03f3fef1de631557ac6
+BUNDLE <air-worktree>/.prova/proof/profile-scribus.7TVXQtL1/Applications/Scribus.app
+PASS NATIVE scribus update: Scribus updated to 1.6.7; package_bytes=186093678; elapsed=68.584s
+PASS copied native bundle static gate 1.6.7 {'CFBundleIdentifier': 'net.scribus', 'CFBundleShortVersionString': '1.6.7', 'CFBundleVersion': None, 'CFBundleExecutable': 'Scribus'} ['Identifier=net.scribus', 'TeamIdentifier=627FV4LMG7']
+BEGIN NATIVE scribus open
+PASS NATIVE scribus open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-scribus.7TVXQtL1/Applications/Scribus.app
+PRIVATE APP PIDS ['88118']
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+FAIL STOP no AX or onscreen private window: NO WINDOWS AXStatus=-25204 trusted=true
+NO WINDOW OR MENU BAR; no content read
+NO ONSCREEN WINDOW FOR PRIVATE PID 88118
+
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/HTTPStorages/com.macpaw.CleanMyMac4.Menu.binarycookies
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

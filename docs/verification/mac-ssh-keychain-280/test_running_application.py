@@ -49,7 +49,27 @@ class RunningApplicationTests(unittest.TestCase):
         with patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, 'PID Status Label\n- 0 ' + label + '\n', '')):
             self.assertFalse(m.running_launchd_apps({label}))
         with patch.object(subprocess, 'run') as run:
-            self.assertFalse(m.running_launchd_apps({'other.agent'}))
+            self.assertFalse(m.running_launchd_apps(set()))
             run.assert_not_called()
+
+    def test_exact_bundle_job_requires_kernel_path_and_a_process_start(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            app = Path(temporary)/'Own.app'; executable = app/'Contents/MacOS/Own'
+            executable.parent.mkdir(parents=True); executable.write_bytes(b'own fixture')
+            domain = 'org.own.synthetic'
+            (app/'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier':domain}))
+            def run(args, **_kwargs):
+                if args[0] == '/bin/launchctl': text='PID Status Label\n42 0 '+domain+'\n'
+                elif args[-1] == 'comm=': text=domain
+                else: text='own process start'
+                return subprocess.CompletedProcess(args,0,text,'')
+            with patch.object(subprocess,'run',side_effect=run), patch.object(m,'kernel_process_path',return_value=str(executable)) as kernel:
+                records=m.running_launchd_apps({domain})
+                self.assertEqual(records[domain][0][:3],('42',str(executable),'own process start'))
+                self.assertEqual(kernel.call_count,2)
+                kernel.side_effect=[str(executable),'/different/path']
+                self.assertFalse(m.running_launchd_apps({domain}))
+                kernel.side_effect=None; kernel.return_value=''
+                self.assertFalse(m.running_launchd_apps({domain}))
 
 if __name__ == '__main__': unittest.main()

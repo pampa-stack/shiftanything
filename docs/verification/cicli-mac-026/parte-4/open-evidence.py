@@ -19,9 +19,11 @@ def evidence(root, pid, run=subprocess.run):
     if status != 1 or 'NO WINDOWS' not in state or 'trusted=true' not in state:
         raise RuntimeError('STOP app AX failed: ' + state[-1400:])
     ax_status, roles = probe('ax-roles')
-    if ax_status == 0 and ('AXMenuBar' in roles or 'AXWindow' in roles):
+    if ax_status == 0 and 'AXWindow' in roles:
         return 'AX roles', state + roles
-    if ax_status != 1 or 'NO WINDOW OR MENU BAR' not in roles:
+    menu_only = ax_status == 0 and 'AXMenuBar' in roles
+    no_roles = ax_status == 1 and 'NO WINDOW OR MENU BAR' in roles
+    if not (menu_only or no_roles):
         raise RuntimeError('STOP app AX roles failed: ' + roles[-1400:])
     cg_status, windows = probe('window-info')
     if cg_status == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in windows.splitlines()):

@@ -50,6 +50,60 @@ class CleanupTests(unittest.TestCase):
             with self.assertRaises(RuntimeError): guard.check()
             self.assertEqual(path.read_bytes(), b'own changed again')
 
+    def test_existing_other_app_storage_requires_the_same_baseline_process(self):
+        domain = 'org.own.synthetic'
+        label = 'application.' + domain + '.1.2'
+        record = ('42', '/own/Synthetic.app/Contents/MacOS/Own', 'own start', label)
+        apps = {domain: (record,)}
+        paths = [self.login / 'Library/HTTPStorages' / (domain + '.binarycookies'),
+                 self.login / 'Library/Caches' / domain]
+        for path in paths: path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(b'own old')
+        with patch.object(module, 'loaded_launchd_labels', return_value={label}), patch.object(module, 'running_launchd_apps', return_value=apps) as running:
+            guard = self.guard()
+            for path in paths: path.write_bytes(b'own changed')
+            with patch.object(Path, 'open', side_effect=AssertionError('no personal values read')), patch('sys.stdout', io.StringIO()) as output:
+                guard.check()
+            self.assertIn('pid=42', output.getvalue())
+            self.assertTrue(all(path.read_bytes() == b'own changed' for path in paths))
+            running.return_value = {}
+            for path in paths: path.write_bytes(b'own changed again')
+            with self.assertRaises(RuntimeError): guard.check()
+            self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_app_storage_never_exempts_owned_restarted_new_deleted_or_other_paths(self):
+        domain = 'org.own.synthetic'; label = 'application.' + domain + '.1.2'
+        record = ('42', '/own/Synthetic.app/Contents/MacOS/Own', 'own start', label)
+        apps = {domain: (record,)}
+        for case in ['owned', 'restarted', 'new_process', 'deleted', 'other_root', 'cache_suffix', 'symlink']:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                login = Path(temporary)/'login'; home = Path(temporary)/'private'; home.mkdir(); (home/'.shift280-profile').touch()
+                folder = 'Application Support' if case == 'other_root' else ('Caches' if case == 'cache_suffix' else 'HTTPStorages')
+                path = login/'Library'/folder/(domain+'.binarycookies'); path.parent.mkdir(parents=True); path.write_bytes(b'own old')
+                with patch.object(module, 'loaded_launchd_labels', return_value={label}), patch.object(module, 'running_launchd_apps', return_value={} if case == 'new_process' else apps) as running:
+                    guard = module.NewEntryCleanup(login, home, lambda _home: {domain} if case == 'owned' else set())
+                    if case == 'restarted': running.return_value = {domain: ((record[0],record[1],'new start',label),)}
+                    if case == 'new_process': running.return_value = apps
+                    if case == 'deleted': path.unlink()
+                    elif case == 'symlink':
+                        target = login/'own-target'; target.write_bytes(b'own fixture'); path.unlink(); path.symlink_to(target)
+                    else: path.write_bytes(b'own changed')
+                    with self.assertRaises(RuntimeError): guard.check()
+
+    def test_existing_cache_directory_is_notice_but_new_other_app_storage_is_not_cleaned(self):
+        domain='org.own.synthetic'; label='application.'+domain+'.1.2'
+        apps={domain:(('42','/own/Own.app/Contents/MacOS/Own','own start',label),)}
+        cache=self.login/'Library/Caches'/domain; cache.mkdir(parents=True)
+        with patch.object(module,'loaded_launchd_labels',return_value={label}), patch.object(module,'running_launchd_apps',return_value=apps):
+            guard=self.guard()
+            (cache/'own-new-child').write_bytes(b'own fixture')
+            with patch.object(Path,'open',side_effect=AssertionError('no personal values read')), patch('sys.stdout',io.StringIO()):
+                guard.check()
+            created=self.login/'Library/HTTPStorages'/(domain+'.binarycookies'); created.parent.mkdir(); created.write_bytes(b'own fixture')
+            with patch.object(Path,'open',side_effect=AssertionError('no personal values read')):
+                with self.assertRaisesRegex(RuntimeError,'never copied or removed'): guard.finish({},wait=lambda _seconds:None)
+            self.assertTrue(created.is_file())
+            self.assertFalse((self.home/'.outside-backup').exists())
+
     def test_loaded_other_agent_exact_preexisting_domain_is_notice_without_touching(self):
         path = self.prefs / 'us.synthetic.updater.plist'
         path.write_bytes(b'own fixture old')

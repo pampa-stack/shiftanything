@@ -90,13 +90,45 @@ def launchd_notice(path, label):
           f'observed_utc={observed}; never touched: {path}', flush=True)
 
 
+def running_app_storage_record(path, login_home, app_domains, applications):
+    """Existing other-app storage metadata only; caller checks continuous process."""
+    if path.is_symlink() or not (path.is_file() or path.is_dir()):
+        return None
+    http = login_home / 'Library/HTTPStorages'
+    cache = login_home / 'Library/Caches'
+    for domain, records in applications.items():
+        if any(domain == owned or domain.startswith(owned + '.') or owned.startswith(domain + '.')
+               for owned in app_domains):
+            continue
+        matches = ((path.parent == http and path.is_file()
+                    and (path.name == domain or path.name.startswith(domain + '.')))
+                   or (path.parent == cache and path.name == domain))
+        if matches and records:
+            return records[0]
+    return None
+
+
+def kernel_process_path(pid):
+    """Read the executable path, never argv; launchd jobs can replace their name."""
+    import ctypes
+    try:
+        lib = ctypes.CDLL('/usr/lib/libproc.dylib', use_errno=True)
+        query = lib.proc_pidpath
+        query.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+        query.restype = ctypes.c_int
+        buffer = ctypes.create_string_buffer(4096)
+        return buffer.value.decode() if query(int(pid), buffer, len(buffer)) > 0 else ''
+    except (OSError, ValueError, UnicodeError, AttributeError):
+        return ''
+
+
 def running_launchd_apps(labels):
-    """Only loaded application jobs: PID, executable, start time, public bundle ID."""
+    """Loaded app or exact bundle-ID jobs: PID, executable, start, public bundle ID."""
     import plistlib
     import re
     import subprocess
     from pathlib import Path
-    if not any(label.startswith('application.') for label in labels):
+    if not labels:
         return {}
     result = subprocess.run(['/bin/launchctl', 'list'], capture_output=True, text=True, timeout=5)
     if result.returncode or not result.stdout.splitlines() or result.stdout.splitlines()[0].split() != ['PID', 'Status', 'Label']:
@@ -104,11 +136,13 @@ def running_launchd_apps(labels):
     apps = {}
     for line in result.stdout.splitlines()[1:]:
         parts = line.split(maxsplit=2)
-        if len(parts) != 3 or not parts[0].isdigit() or parts[2] not in labels or not parts[2].startswith('application.'):
+        if len(parts) != 3 or not parts[0].isdigit() or parts[2] not in labels:
             continue
         pid, _, label = parts
         process = subprocess.run(['/bin/ps', '-p', pid, '-o', 'comm='], capture_output=True, text=True, timeout=5)
         executable = process.stdout.strip()
+        if not executable.startswith('/'):
+            executable = kernel_process_path(pid)
         marker = '.app/Contents/MacOS/'
         if process.returncode or not executable.startswith('/') or marker not in executable:
             continue
@@ -120,11 +154,17 @@ def running_launchd_apps(labels):
                 domain = plistlib.load(stream).get('CFBundleIdentifier')
         except (OSError, ValueError, plistlib.InvalidFileException):
             continue
-        if not isinstance(domain, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,254}', domain) or not label.startswith('application.' + domain + '.'):
+        if (not isinstance(domain, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,254}', domain)
+                or not (label == domain or label.startswith('application.' + domain + '.'))):
             continue
-        running = subprocess.run(['/usr/bin/pgrep', '-f', '^' + re.escape(executable) + r'($| )'], capture_output=True, text=True, timeout=5)
+        if label == domain:
+            # Service-style login items may use their bundle ID as argv[0].
+            same_path = kernel_process_path(pid) == executable
+        else:
+            running = subprocess.run(['/usr/bin/pgrep', '-f', '^' + re.escape(executable) + r'($| )'], capture_output=True, text=True, timeout=5)
+            same_path = running.returncode == 0 and pid in running.stdout.splitlines()
         start = subprocess.run(['/bin/ps', '-p', pid, '-o', 'lstart='], capture_output=True, text=True, timeout=5)
-        if running.returncode or pid not in running.stdout.splitlines() or start.returncode or not start.stdout.strip():
+        if not same_path or start.returncode or not start.stdout.strip():
             continue
         apps.setdefault(domain, []).append((pid, executable, start.stdout.strip(), label))
     return {domain: tuple(records) for domain, records in apps.items()}

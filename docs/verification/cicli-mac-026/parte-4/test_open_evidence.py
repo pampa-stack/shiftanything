@@ -76,10 +76,23 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(m.evidence(Path('/own'), '42', run)[0], 'AX window')
         self.assertEqual(run.call_count, 1)
 
-    def test_menu_bar_is_valid_without_a_document_window(self):
-        run = Mock(side_effect=[result(1, 'NO WINDOWS AXStatus=0 trusted=true\n'), result(0, 'AXMenuBar\n')])
-        self.assertEqual(m.evidence(Path('/own'), '42', run)[0], 'AX roles')
-        self.assertEqual(run.call_count, 2)
+    def test_menu_bar_without_an_app_window_cannot_pass(self):
+        run = Mock(side_effect=[result(1, 'NO WINDOWS AXStatus=0 trusted=true\n'),
+                               result(0, 'AXMenuBar\n'),
+                               result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42')])
+        with self.assertRaises(RuntimeError): m.evidence(Path('/own'), '42', run)
+        self.assertEqual(run.call_count, 3)
+
+    def test_menu_bar_needs_an_onscreen_window_of_the_same_private_pid(self):
+        for owner in ['42', '7']:
+            run = Mock(side_effect=[result(1, 'NO WINDOWS AXStatus=0 trusted=true\n'),
+                                   result(0, 'AXMenuBar\n'),
+                                   result(0, 'CGWINDOW pid=' + owner + ' width=300 height=200 onscreen=true\n')])
+            if owner == '42':
+                self.assertEqual(m.evidence(Path('/own'), '42', run)[0], 'CG onscreen window')
+            else:
+                with self.assertRaises(RuntimeError): m.evidence(Path('/own'), '42', run)
+            self.assertEqual(run.call_count, 3)
 
     def test_private_onscreen_window_is_fallback_only_after_empty_ax(self):
         run = Mock(side_effect=[result(1, 'NO WINDOWS AXStatus=0 trusted=true\n'),

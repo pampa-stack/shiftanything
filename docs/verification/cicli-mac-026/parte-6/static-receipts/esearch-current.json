@@ -1,0 +1,50 @@
+{
+  "id": "esearch-current",
+  "url": "https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-darwin-arm64.dmg",
+  "filename": "eSearch-15.8.0-darwin-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:58:42+0100",
+  "checks": {
+    "bundles": [
+      "e-search.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "e-search.app",
+        "identity": {
+          "CFBundleIdentifier": "com.esearch.app",
+          "CFBundleShortVersionString": "15.8.0",
+          "CFBundleVersion": "15.8.0",
+          "CFBundleExecutable": "e-search"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/e-search.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 182017863,
+  "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 182017863,
+    "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9"
+  },
+  "app_id": "esearch",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "15.8.0",
+    "tag": "15.8.0",
+    "name": "eSearch-15.8.0-darwin-arm64.dmg",
+    "url": "https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-darwin-arm64.dmg",
+    "bytes": 182017863,
+    "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
+    "source": "https://github.com/xushengfeng/eSearch/releases/tag/15.8.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-11T15:39:10Z"
+  }
+}

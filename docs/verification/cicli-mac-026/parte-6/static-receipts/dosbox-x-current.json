@@ -1,0 +1,54 @@
+{
+  "id": "dosbox-x-current",
+  "url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-arm64-2026.12.01.zip",
+  "filename": "dosbox-x-macosx-arm64-2026.12.01.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:56:29+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "dosbox-x-sdl2/dosbox-x.app",
+      "dosbox-x/dosbox-x.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "dosbox-x-sdl2/dosbox-x.app",
+        "identity": {
+          "CFBundleIdentifier": "com.dosbox-x",
+          "CFBundleShortVersionString": "2026.12.01 Commit 9a9f97e",
+          "CFBundleVersion": "ARM SDL2",
+          "CFBundleExecutable": "dosbox-x"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.dosbox-x",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 94487400,
+  "sha256": "e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 94487400,
+    "sha256": "e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b"
+  },
+  "app_id": "dosbox-x",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2026.12.01",
+    "tag": "dosbox-x-v2026.12.01",
+    "name": "dosbox-x-macosx-arm64-2026.12.01.zip",
+    "url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-arm64-2026.12.01.zip",
+    "bytes": 94487400,
+    "sha256": "e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b",
+    "source": "https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.12.01",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-01T18:23:51Z"
+  }
+}

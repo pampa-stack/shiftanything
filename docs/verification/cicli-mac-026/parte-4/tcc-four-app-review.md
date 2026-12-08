@@ -194,4 +194,4 @@ Esiti app/helper recuperati, riga per richiesta (nessun percorso personale):
 Prompt nei 22 msgID attribuiti: 0. Esiti app/helper: 20, concessioni: 0. Gli altri msgID, inclusa AX del nostro osservatore, non sono conteggiati come concessioni della app.
 
 
-[Regressione rossa, 102 test verdi e replay storico con la nuova tabella](tcc-service-guard-checks.txt). Nessuna nuova apertura.
+[Regressione rossa, 103 test verdi e replay storico con la nuova tabella](tcc-service-guard-checks.txt). Nessuna nuova apertura.

@@ -1,10 +1,10 @@
-**Riesame TCC MAIN1ca:** quattro app mantenute, Mac183/Linux349/Windows108. [Riepilogo nominativo delle cartelle EPERM cambiate, ore ed esiti TCC](tcc-four-app-review.md), ripetuto in ciascun referto. Lo stat EPERM cambiato non è più AVVISO senza il confronto dei servizi: la nuova guardia e i suoi test sono descritti sotto. Nessuna nuova apertura.
+**Riesame TCC MAIN1ca:** quattro app mantenute, Mac183/Linux349/Windows115. [Riepilogo nominativo delle cartelle EPERM cambiate, ore ed esiti TCC](tcc-four-app-review.md), ripetuto in ciascun referto. Lo stat EPERM cambiato non è più AVVISO senza il confronto dei servizi: la nuova guardia e i suoi test sono descritti sotto. Nessuna nuova apertura.
 
 # Cicli Mac 0.26, parte 4
 
 Stato corrente dopo MAIN3dfe: **quattro app verificate e ripetute con guardia ricorsiva:Mac179→183**,Frescobaldi,TigerVNC,LibrePCB,Kid3. **LabPlot non verificata:scrive fuori dal profilo di prova (org.kde.UserFeedback).** Il primo PASS non vale:lo script aveva tolto lo stesso plist fuori profilo. Qualifica Mac ritirata;ricetta fonte KDE conservata come implementata ma non verificata,senza conteggio. Le ricevute storiche restano come prova del limite precedente. Nessuna altra app aperta;PR in preparazione per revisione.
 
-[Controlli precedenti main418](main418-checks.txt) storici. Su richiesta MAIN b299 si unisce main `6eb5d4e6` (#422 e #425 comprese): conteggi attesi Mac 183, Linux 349, Windows 108. Suite finale su331a verde; ricevuta conclusiva dopo il nuovo merge main richiesto dal MAIN.
+[Controlli precedenti main418](main418-checks.txt) storici. Su richiesta MAIN b299 si unisce main `6eb5d4e6` (#422 e #425 comprese): Suite finale su331a verde. MAIN93d7 richiede poi main `365969ae` (#393, Windows115), unita in `f419555c`; conteggi reali Mac183/Linux349/Windows115. Suite conclusiva Air in corso.
 
 Il MAIN ha riaperto le prove alle12:35UTC dell’8 dicembre, dopo la prova updater. Una sola app alla volta, solo app mai verificate, HOME/portachiavi/Cestino privati. Nessun tocco a ShiftAnything installato o al suo profilo. Nessuna immagine Mac: soltanto testo AX. Una finestra di sistema ferma la prova, senza clic o risposta.
 

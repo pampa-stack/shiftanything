@@ -92,6 +92,8 @@ def permission_evidence(lines, identifiers, expected_requests=None):
     complete = (bool(own) and (expected_requests is None or set(expected_requests) <= requests.keys())
                 and all(len(r['services']) == 1 and len(r['values']) == 1
                                 and r['values'] <= {0, 1, 2, 3} and len(r['subjects']) <= 1
+                                and all(len(actors) == 1 for actors in r['roles'].values())
+                                and (expected_requests is None or bool(r['roles']))
                                 and (bool(r['subjects']) or bool(r['roles'].get('responsible')) or bool(r['roles'].get('accessing')))
                                 for r in requests.values()))
     granted = sorted(key for key, value in own.items() if value['values'] & {2, 3})

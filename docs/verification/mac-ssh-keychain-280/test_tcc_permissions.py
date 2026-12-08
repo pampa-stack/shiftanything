@@ -69,6 +69,13 @@ class TccPermissionsTests(unittest.TestCase):
         unknown_grant = permission_evidence(request(auth='2', service='kTCCServiceFutureService'), {'org.own.application'})
         self.assertFalse(opaque_notice_allowed(unknown_grant, login / 'Library/Safari', login))
 
+    def test_full_request_query_must_recover_attribution_and_unambiguous_roles(self):
+        attribution = 'AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },'
+        self.assertFalse(permission_evidence(request(), {'org.own.application'}, {'1.1'})['complete'])
+        self.assertTrue(permission_evidence(request() + attribution, {'org.own.application'}, {'1.1'})['complete'])
+        ambiguous = attribution.replace('org.own.application', 'other.app.subject')
+        self.assertFalse(permission_evidence(request() + attribution + '\n' + ambiguous, {'org.own.application'}, {'1.1'})['complete'])
+
     def test_log_reader_diagnostics_or_excessive_output_stop_instead_of_granting_notice(self):
         from types import SimpleNamespace
         reader = TccPermissions(Path('/own/login'))
@@ -80,8 +87,9 @@ class TccPermissionsTests(unittest.TestCase):
     def test_live_reader_requires_attribution_and_rechecks_full_interval(self):
         reader = TccPermissions(Path('/own/login'))
         directory = Path('/own/login/Library/Application Support/com.apple.sharedfilelist')
-        attribution = 'AUTHREQ_ATTRIBUTION: msgID=1.1, identifier=org.own.application,'
-        for log, allowed in ((request(), True), (request(auth='2'), False),
+        attribution = 'AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },'
+        attributed_request = request() + attribution
+        for log, allowed in ((attributed_request, True), (request(auth='2') + attribution, False),
                              (request() + 'PROMPT: msgID=1.1, displayed=yes,', False), ('', False)):
             with self.subTest(log=log), patch.object(reader, 'read', side_effect=[attribution, log]) as read:
                 self.assertEqual(reader({'org.own.application'}, directory), allowed)

@@ -54,8 +54,8 @@ snapshot() {
 say "GUEST $(uname -sr) $(. /etc/os-release; echo $PRETTY_NAME) probe=$(sha256sum "$root/archivi-ciclo" | cut -c1-16) uid=$(id -u)"
 probe install
 cp "$root/old.entry.sha256" "$proof/entry-old.sha256"
-cat "$home"/data/applications/*.desktop | tee "$proof/desktop-entry.txt"
-grep -q '^Exec=' "$home"/data/applications/*.desktop
+{ ls "$home"/data/applications/ 2>/dev/null || true; } | tee "$proof/desktop-entry.txt"; echo "(a service gets no menu entry)" >> "$proof/desktop-entry.txt"
+[ -z "$(ls "$home"/data/applications/*.desktop 2>/dev/null)" ]  # a service gets no menu entry: nothing may be written
 marker=$root/.after-install; : > "$marker"; sleep 1
 hold_open old
 { echo "## inside the app folder, newer than the install"; (cd "$folder" && find . -newer "$marker" -not -type d | sort); } > "$proof/scritture.txt"
@@ -72,12 +72,17 @@ hold_open new
 ARCHIVI_LAUNCH_ARGS="--listen 0.0.0.0:$((port+1))" probe open-refused | tee "$proof/open-refused.txt"
 ! ss -ltn | grep -q "0.0.0.0:"; say "NO listener on 0.0.0.0 after the refused launch"
 snapshot > "$proof/user-data-before-remove.txt"
-# the removal of a running service: the launcher stops it, then removes the app
-probe open-remove | tee "$proof/open-remove.txt"
-! service_running; ss -ltn | grep -q ":$port " && { say "service left after removal"; exit 1; }
-say "STOPPED before the removal: the removal succeeded with the service running"
+# a plain removal (the service is not running): the user's data is left as it was
+probe remove
 snapshot_removed() { (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json); for d in $user_dirs; do (cd "$folder" && find "$d" -type f -print0 | sort -z | xargs -0r sha256sum); done; for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done; }
-snapshot_removed | cmp - "$proof/user-data-before-remove.txt" && say "DATA SAME after removal"
+snapshot_removed | cmp - "$proof/user-data-before-remove.txt" && say "DATA SAME after removal" || { say "DATA CHANGED by the removal"; exit 1; }
 (cd "$home" && find . -path ./config -prune -o -path ./cache -prune -o -path ./state -prune -o -path ./runtime -prune -o -print | sort) > "$proof/left-after-remove.txt"
+! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
+# the removal of a service that is running: install again over the data that was left, open, and remove in the same session
+probe install
+probe open-remove | tee "$proof/open-remove.txt"
+if service_running || ss -ltn | grep -q ":$port "; then say "service left after removal"; exit 1; fi
+say "STOPPED before the removal: the removal succeeded with the service running, nothing listens on $port"
+(cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json) | cmp - <(head -2 "$proof/user-data-before-remove.txt") && say "synthetic data SAME after the second removal"
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
 say "PASS NATIVE SERVICE CYCLE $id; DATA KEPT"

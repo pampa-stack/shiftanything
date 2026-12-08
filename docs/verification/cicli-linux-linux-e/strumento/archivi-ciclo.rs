@@ -119,8 +119,8 @@ fn main() -> Result<(), String> {
     let label = |which| official(app, &root, which).map(|official| official.release.version_label());
     let expected = match phase {
         "install" | "install-refused" => None,
-        "update" | "open-old" => Some(label("old")?),
-        "open-refused" | "open-remove" => Some(label("new")?),
+        "update" | "open-old" | "open-remove" => Some(label("old")?),
+        "open-refused" => Some(label("new")?),
         _ => Some(label("new")?),
     };
     let detected = before.as_ref().and_then(|installed| installed.version.as_ref()).map(artcraft_launcher_core::version::label);
@@ -188,7 +188,8 @@ fn main() -> Result<(), String> {
     let result = result?;
     if let Some(Official { release, name, size, sha, entry_sha }) = &after {
         let record = manifest.apps.get(app.id).ok_or("the app folder is missing from the manifest")?;
-        if record.version != release.version_label() || record.kind != PackageKind::TarGzFolder || record.needs_root || record.path != entry || !record.files.contains(&desktop) {
+        if record.version != release.version_label() || record.kind != PackageKind::TarGzFolder || record.needs_root || record.path != entry || record.files.contains(&desktop) || desktop.exists() {
+            // a program without a window gets no menu entry: none is recorded and none is written
             return Err(format!("unexpected app folder record: {record:?}"));
         }
         // The identity file is the one inside the downloaded archive, byte for byte, and differs between the versions.

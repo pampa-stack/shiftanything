@@ -100,7 +100,6 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "beekeeper-studio", repo: "beekeeper-studio/beekeeper-studio", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "game-save-manager", repo: "mcthesw/game-save-manager", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "anythingllm", repo: "Mintplex-Labs/anything-llm", kind: PackageKind::AppImage, package: "", executable: "" },
-    LotRecipe { id: "easytier", repo: "EasyTier/EasyTier", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -226,8 +225,6 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("game-save-manager", "v1.8.0", "RGSM_1.8.0_amd64.AppImage", 89_278_968, "556fe06d233ee54a7ba50e2643c066974e06ebcaf238bdeedb201e263e7dadd9"),
     ("anythingllm", "v1.19.0", "AnythingLLMDesktop.AppImage", 905_441_828, "8b407abafa281e5f2b58af04399011784894a5a0414fb58eb32062dad6cc8ef2"),
     ("anythingllm", "v1.20.0", "AnythingLLMDesktop.AppImage", 951_055_817, "bf101b602c590eae0a96e96c3fac609763565f4ad39f860434ed50ce2480daad"),
-    ("easytier", "v2.4.5", "easytier-gui_2.4.5_amd64.AppImage", 95_020_224, "5449234fd4f834f50def843e26eaccb7abad4c7381857f5d34d731cbe30e9daf"),
-    ("easytier", "v2.6.4", "easytier-gui_2.6.4_amd64.AppImage", 97_793_216, "d49b0fd888913e0f6796ef0d046e78ab499b2833e7274e08db0cf4a5189316d9"),
     // LOT-RECEIPTS-END
 ];
 

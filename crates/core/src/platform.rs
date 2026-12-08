@@ -1546,6 +1546,7 @@ mod tests {
                         "blinko",
                         "capptivo",
                         "frpc-desktop",
+                        "beekeeper-studio",
                     ]
                     .contains(&id)
                         && os == Os::Linux

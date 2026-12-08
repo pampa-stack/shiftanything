@@ -1,0 +1,3 @@
+# Beekeeper Studio — Linux x64, 6.3.4 → 6.3.5
+
+Ciclo AppImage con il backend nativo: installa [v6.3.4](https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.4), apre, aggiorna alla [v6.3.5](https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5), riapre, rimuove. Ricevuta, `sha256sum` separato e digest GitHub coincidono; sonda commit `bcdd4eb8`. Dati sintetici con lo stesso SHA-256 in ogni passo ([ciclo.txt](ciclo.txt), righe `DATA`). Finestre lette: [prima](previous.png) · [dopo](current.png); la cattura dopo mostra «Beekeeper Studio 6.3.5» in basso, e la versione è provata anche dal log (`FILE … version=`, `DETECTED`). Nessuna connessione creata, nessuna rete all'apertura. Nessun sorgente letto.

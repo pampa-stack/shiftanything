@@ -1,0 +1,6 @@
+title=Beekeeper Studio - Free Version
+WM_CLASS(STRING) = "beekeeper-studio", "beekeeper-studio"
+WM_NAME(UTF8_STRING) = "Beekeeper Studio - Free Version"
+_NET_WM_PID(CARDINAL) = 1826
+  Width: 1200
+  Height: 800

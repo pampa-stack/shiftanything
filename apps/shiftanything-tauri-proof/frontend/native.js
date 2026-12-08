@@ -240,7 +240,7 @@
     if (percent === undefined) bar.removeAttribute('value');
     else if (bar.position < 0 || bar.value !== percent) bar.value = percent;
   }
-  const {appActivity, cardMessage} = window.shiftActivity.create({it, progressLabel});
+  const {appActivity, cardMessage, proofNote} = window.shiftActivity.create({it, progressLabel});
   window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
@@ -313,7 +313,7 @@
         : (it?'Installazione non ancora verificata su questo sistema.':'Installation not yet verified on this system.'),
     };
   }
-  function showInstallStatus(button, action, verified, platformReady, progress) {
+  function showInstallStatus(button, action, verified, platformReady, progress, proof) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');
     const heart = surface?.querySelector('button[data-favorite-app]');
     if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop') {
@@ -323,8 +323,9 @@
         badge.className = 'install-indicator';
         heart.before(badge);
       }
+      const note = proofNote(proof);
       const ready = verified && action.enabled === true && Boolean(action.operation);
-      const label = ready ? (it?'Installazione verificata':'Installation verified')
+      const label = ready ? (note ? `${it?'Installazione verificata':'Installation verified'}. ${note}` : (it?'Installazione verificata':'Installation verified'))
         : verified ? (it?'Installazione provata. Controlla lo stato del pacchetto.':'Installation tested. Check package status.')
           : (it?'Installazione non ancora verificata':'Installation not yet verified');
       badge.dataset.verified = String(ready);
@@ -336,7 +337,9 @@
     const actions = button.parentElement;
     const appId = button.dataset.nativeApp;
     const activity = appActivity(current, appId);
-    const message = cardMessage(activity, action.reason);
+    // The detail page says it in words; a card row keeps its badge (the words would crowd the list).
+    const note = verified && surface?.matches('[data-app-content]') ? proofNote(proof) : undefined;
+    const message = [cardMessage(activity, action.reason), note].filter(Boolean).join(' ') || undefined;
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
     if (!reason && (message || reserveSpace || progress)) {
@@ -418,7 +421,7 @@
         else button.removeAttribute('aria-busy');
         if (action.target) button.dataset.externalTarget = action.target;
         else delete button.dataset.externalTarget;
-        showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp]);
+        showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp], app?.verified_proof);
         continue;
       }
       button.textContent = labels[operation];

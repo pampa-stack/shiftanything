@@ -402,6 +402,7 @@ impl NativeState {
                     latest_version: release.and_then(|entry| entry.version.as_ref()).map(artcraft_launcher_core::version::label),
                     newer_without_package: release.and_then(|entry| entry.newer_without_package.as_deref().map(str::to_string)),
                     left_alone: None,
+                    verified_proof: None,
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
                 };
                 entry.note_left_alone(installed);
@@ -425,9 +426,15 @@ impl NativeState {
                     latest_version: None,
                     newer_without_package: None,
                     left_alone: None,
+                    verified_proof: None,
                     job: self.jobs.get(id).map(|phase| format!("{phase:?}")),
                 },
             );
+        }
+        // What the verified cycle proves against the card's version now (#385).
+        let proofs = crate::catalog_list::proofs(platform);
+        for entry in &mut apps {
+            entry.verified_proof = proofs.get(&entry.id).cloned();
         }
         let ai = crate::ai_install::automation_roots(self.isolated, &self.diagnostics).and_then(|roots| roots.status(None, None)).unwrap_or_default();
         Inventory { updated_at: self.backend.now(), apps, results: self.results.clone(), launcher_update, ai }
@@ -1102,6 +1109,7 @@ mod tests {
             latest_version: Some("33.0.3".into()),
             newer_without_package: None,
             left_alone: None,
+            verified_proof: None,
             job: None,
         };
         inventory.apps.push(asset);
@@ -1120,6 +1128,7 @@ mod tests {
                 latest_version: None,
                 newer_without_package: None,
                 left_alone: None,
+                verified_proof: None,
                 job: None,
             },
         );

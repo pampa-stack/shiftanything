@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+OFFICIAL v2.7.1 https://github.com/go-vikunja/vikunja/releases/download/v2.7.1/vikunja-v2.7.1-linux-amd64-full.zip bytes=49223446 sha256=2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+OPENED vikunja 762 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+PASS vikunja open-old 762 ms Vikunja is running without a window and answers on 127.0.0.1:3456

@@ -34,6 +34,7 @@ pub mod shift_cards;
 pub mod shift_catalog;
 pub mod status;
 pub mod time;
+pub mod verified_versions;
 pub mod version;
 pub mod windows_setups;
 pub mod windows_zips;

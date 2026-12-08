@@ -47,6 +47,10 @@ Il ciclo di Orca come utente standard bloccò la VM A per oltre 85 minuti. La ca
 | OpenWhispr | la finestra non si trova in questa VM ([log](non-verificate/openwhispr/cycle.log)) |
 | Geany, Filee, CopyQ, Notepad Next | Geany: 2.0.0 senza digest; Filee: né Inno né NSIS; CopyQ: nessuna scheda-ricetta nel codice; Notepad Next: già provata e non verificata |
 
+## Da dove viene il verificatore (#430)
+
+I log di questo lotto sono antecedenti alla riga `BUILT-FROM` (il commit sta solo qui sopra). Lo strumento ora la scrive: `strumenti/build.sh <N>` rifiuta un albero con modifiche nel codice, fa l'archivio da `HEAD`, fa costruire il verificatore nel guest e scrive in `built-from-<N>.txt` il commit e lo SHA-256 del binario; `make-jobs.py` non fa job senza quel file, ogni job (a, b, c) stampa `BUILT-FROM commit=… launcher-binary-sha256=…` e si ferma se il binario non è quello costruito, e `cycle.sh` rifiuta un log senza la riga nei tre passi. Test: `tools/tests/test_cicli_windows_built_from.py`.
+
 ## Strumenti
 
 [strumenti](strumenti): `w2common.ps1` (passi comuni: utente standard, snapshot di ambito, catture), `make-probe.py` (sonda: installa e rimuove a mano con gli stessi interruttori), `make-jobs.py`, `make-config.py`, `add-setup-app.py`, `cycle.sh` (limite di 20 minuti per passo), `clean-std.ps1`, `build-job.ps1`, configurazioni in [apps-config](apps-config).

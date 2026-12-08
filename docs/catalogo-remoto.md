@@ -97,6 +97,31 @@ numerici e non passano.
 Il testo non è HTML: la pagina lo scrive con `textContent` e `setAttribute`, mai come markup (`cards.js` non usa
 `innerHTML`; un test lo controlla e una prova in Chromium usa testi ostili).
 
+## La versione su cui un'app è stata provata (#385)
+
+`verified-platforms.json` dice **quali** app hanno un ciclo di pacchetto verificato su un sistema, non **su quale versione**.
+Lo dice `apps/shiftanything-tauri-proof/verified-versions.json`: stessa forma (sistema → architettura), ma un id → una versione
+(la stessa scritta dalla scheda, con o senza `v`), oppure `sconosciuta` quando i referti non la dicono. Il file è dentro l'app,
+come l'elenco; il file firmato scaricato porta solo gli id, quindi un id che solo il file firmato verifica non ha riga ed è
+«sconosciuto» (non si inventa una versione).
+
+- **Regola (decisione di Pampa, 8 dic 2026, #387)**: la verifica è una progressione, non si ripete a ogni aggiornamento. Un'app verificata
+  una volta su un sistema resta contata come verificata, anche quando la scheda passa a una versione più nuova; la versione provata è
+  solo un'informazione («verificata sulla 1.2»), mai un «non verificata». Il confronto con la versione della scheda è in
+  `crates/core/src/verified_versions.rs` e in `tools/versioni_provate.py`.
+- **Dove si vede**: nell'inventario dell'automazione (`verified_proof`: `state` = `current`, `earlier` o `unknown`, e `proven`), nel
+  titolo del segno accanto all'app e, nella pagina di dettaglio, in una riga sotto il bottone («Verificata sulla versione X», solo
+  quando la scheda ne mostra un'altra). `packaging/release-notes.py` conta tutte le app dell'elenco e aggiunge una riga informativa
+  «di cui N provate sulla versione attuale».
+- **Chi la scrive**: chi aggiunge un'app a `verified-platforms.json` scrive nello stesso commit la versione su cui il ciclo è
+  passato (quella a cui ha aggiornato): `python3 tools/versioni_provate.py set SISTEMA ARCH ID VERSIONE`; `add-zip-app.py` lo fa da sé.
+  Se un'app già verificata ripete il ciclo su una versione nuova, lo stesso comando aggiorna la riga. `python3 tools/versioni_provate.py check`
+  (e un test del core) falliscono se le due liste elencano app diverse.
+- **Le righe di oggi** vengono da `docs/verification/versione-provata-385/derivazione.py`: la versione che la scheda aveva nel commit
+  che ha messo l'app nell'elenco, tenuta solo se un referto la nomina con l'app (`derivazione.tsv` dice per ogni riga se la conferma
+  è nello stesso commit o in un referto); le altre sono `sconosciuta`. Un ciclo ripetuto più tardi senza toccare l'elenco non è visto:
+  quella riga resta ferma alla prima versione finché qualcuno non la aggiorna con `set`.
+
 ## Cosa non può fare
 
 - **Non porta ricette.** Nessuna ricetta, identità Flathub, pacchetto o checksum vengono dal file. Un id verificato

@@ -643,7 +643,7 @@ mod tests {
         assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
     }
 
-    /// A launcher binary is tied to the commit whose catalog files it embeds: a stand-in binary with this commit's three files
+    /// A launcher binary is tied to the commit whose catalog files it embeds: a stand-in binary with this commit's four files
     /// passes, one that lacks a file or carries a changed copy fails.
     #[cfg(unix)]
     #[test]
@@ -651,7 +651,8 @@ mod tests {
         let checker = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/check-embedded-catalog.py");
         let dir = tempfile::tempdir().unwrap();
         let file = |name: &str| std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/").to_owned() + name).unwrap();
-        let (verified, edition, auto) = (file("verified-platforms.json"), file("catalog-edition.json"), file("auto-checked-platforms.json"));
+        let (verified, edition, auto, versions) =
+            (file("verified-platforms.json"), file("catalog-edition.json"), file("auto-checked-platforms.json"), file("verified-versions.json"));
         let binary = dir.path().join("launcher");
         let accepts = |parts: &[&[u8]]| {
             std::fs::write(&binary, parts.concat()).unwrap();
@@ -660,18 +661,28 @@ mod tests {
         };
         // The working copy is the commit under test, except when a test run sits on uncommitted catalog edits.
         let committed = std::process::Command::new("git")
-            .args(["diff", "--quiet", "HEAD", "--", "verified-platforms.json", "catalog-edition.json", "auto-checked-platforms.json"])
+            .args([
+                "diff",
+                "--quiet",
+                "HEAD",
+                "--",
+                "verified-platforms.json",
+                "catalog-edition.json",
+                "auto-checked-platforms.json",
+                "verified-versions.json",
+            ])
             .current_dir(env!("CARGO_MANIFEST_DIR"))
             .status()
             .unwrap()
             .success();
         assert!(committed, "commit the catalog files before running this test");
-        assert!(accepts(&[b"\x7fELF code", &verified, b"\0", &edition, b"\0", &auto, b"\0 more code"]));
-        assert!(!accepts(&[b"\x7fELF code", &verified, b"\0", &auto]), "the edition is missing");
+        assert!(accepts(&[b"\x7fELF code", &verified, b"\0", &edition, b"\0", &auto, b"\0", &versions, b"\0 more code"]));
+        assert!(!accepts(&[b"\x7fELF code", &verified, b"\0", &auto, b"\0", &versions]), "the edition is missing");
+        assert!(!accepts(&[b"\x7fELF code", &verified, b"\0", &edition, b"\0", &auto]), "the proven versions are missing");
         let mut changed = edition.clone();
         let middle = changed.len() / 2;
         changed[middle] = if changed[middle] == b'0' { b'1' } else { b'0' };
-        assert!(!accepts(&[&verified, &changed, &auto]), "the edition differs from the commit's");
+        assert!(!accepts(&[&verified, &changed, &auto, &versions]), "the edition differs from the commit's");
     }
 
     /// A signature made here with OpenSSL in the Tauri format verifies with its key, and the check refuses a changed file, a

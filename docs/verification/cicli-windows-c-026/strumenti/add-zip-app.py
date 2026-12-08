@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Adds one app to the Windows x64 portable-ZIP table (crates/core/src/windows_zips.rs): the APPS row, the two receipts, the
-catalog id in verified-platforms.json, the row in the Tauri session fixtures, the id in the core test, and the CraftApp
+catalog id in verified-platforms.json and the version it was proven on in verified-versions.json (#385, the update target
+of the cycle), the row in the Tauri session fixtures, the id in the core test, and the CraftApp
 constant when the app has none. Usage: add-zip-app.py <config.json> (see apps/*.json beside this file); run from the repository root."""
 import json, re, sys
 c = json.load(open(sys.argv[1])); root = '.'
@@ -29,6 +30,9 @@ vp = f'{root}/apps/shiftanything-tauri-proof/verified-platforms.json'
 raw = open(vp).read(); d = json.loads(raw); l = d['windows']['x64']
 if c['id'] not in l: l.append(c['id']); l.sort()
 open(vp, 'w').write(json.dumps(d, indent=2) + ('\n' if raw.endswith('\n') else ''))
+# The version the cycle proved: the one it updated to (tools/versioni_provate.py refuses an app that is not verified).
+import subprocess
+subprocess.run([sys.executable, f'{root}/tools/versioni_provate.py', 'set', 'windows', 'x64', c['id'], n['tag']], check=True)
 cur = f'{root}/crates/core/src/curated.rs'; s = open(cur).read()
 const = c['id'].upper().replace('-', '_')
 if f'id: "{c["id"]}",' not in s:

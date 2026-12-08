@@ -3,8 +3,15 @@
 Usage: make-jobs.py <config.json> <out-dir>. The config names the app, its repo, the two tags, the packages (name, size, digest),
 the process name, the folders to look at for the app's own data (`like`) and how to find its uninstall entry.
 The jobs run in VM A, call the verifier build C:\\sq\\w2\\verify<N>.exe and keep the app's own data files' SHA-256 in C:\\sq\\w2\\data-<id>."""
-import json, sys, urllib.parse, pathlib
+import json, re, sys, urllib.parse, pathlib
 cfg = json.load(open(sys.argv[1])); out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+# Where the verifier comes from (#430): the lot's built-from-<build>.txt, written by build.sh from what the build job reported. Without it no job is made.
+built = pathlib.Path(__file__).resolve().parent.parent / f"built-from-{cfg['build']}.txt"
+if not built.is_file():
+    sys.exit(f"no {built.name}: build verifier build {cfg['build']} with build.sh first, so the logs can say where it comes from")
+built_line = built.read_text().strip()
+if not re.fullmatch(r"commit=[0-9a-f]{40} launcher-binary-sha256=[0-9a-f]{64}", built_line):
+    sys.exit(f"{built.name} is not a BUILT-FROM record: {built_line!r}")
 a = cfg['id']; old, new = cfg['old'], cfg['new']
 for r in (old, new):
     url = f"https://github.com/{cfg['repo']}/releases/download/{urllib.parse.quote(r['tag'], safe='')}/{urllib.parse.quote(r['name'])}"
@@ -13,8 +20,9 @@ exes = ','.join("'" + e + "'" for e in cfg.get('exes', []))
 names = ','.join("'" + n + "'" for n in cfg['names'])
 head = f"""$ErrorActionPreference='Stop'
 $App='{a}'; $Proc='{cfg['proc']}'; $Exes=@({exes}); $Names=@({names}); $Prefix=$null; $Extra=@({','.join(repr(x) for x in cfg.get('extra', []))}); $Like='{cfg['like']}'; $Also=@({','.join(repr(x) for x in cfg.get('also', []))})
-$Exe='C:\\sq\\w2\\verify{cfg['build']}.exe'
+$Exe='C:\\sq\\w2\\verify{cfg['build']}.exe'; $ExpectBuilt='{built_line}'
 . ([scriptblock]::Create([IO.File]::ReadAllText('C:\\sq\\w2\\w2common.ps1')))
+Built-From
 $D="$W\\data-{a}"; New-Item -ItemType Directory -Force $D | Out-Null
 """
 launch = f"""V launch

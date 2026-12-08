@@ -81,10 +81,10 @@ pub fn start(app_id: &str, folder: &Path, mut cmd: Command, service: &Service, l
             };
             match entry.2.try_wait() {
                 Ok(Some(status)) => {
-                    running.retain(|(_, _, child)| child.id() != pid);
                     drop(running);
-                    // What the program started may outlive it: the group is stopped too.
-                    let rest = stop_group(pid, None, "kill", PATIENCE);
+                    // What the program started may outlive it: the group is stopped too, and the record goes only
+                    // once that has worked (otherwise a later stop can try again).
+                    let rest = forget_after_group_stop(pid, "kill", PATIENCE);
                     return Err(match rest {
                         Ok(()) => format!("The program stopped on its own ({status}) before it answered; its output is in {}", log.display()),
                         Err(stop) => format!("The program stopped on its own ({status}) but what it started could not be stopped: {stop}"),
@@ -159,6 +159,14 @@ fn stop_group(pgid: u32, mut child: Option<&mut Child>, signal_with: &str, patie
         log::error!("{error}");
         return Err(error);
     }
+    Ok(())
+}
+
+/// Stops the group of a program that has already ended, and only then takes it out of the record: if the group does
+/// not stop, the record stays, so the launcher still knows something of its own is alive.
+fn forget_after_group_stop(pid: u32, signal_with: &str, patience: Patience) -> Result<(), String> {
+    stop_group(pid, None, signal_with, patience)?;
+    RUNNING.lock().unwrap_or_else(PoisonError::into_inner).retain(|(_, _, child)| child.id() != pid);
     Ok(())
 }
 
@@ -403,6 +411,27 @@ mod tests {
         assert!(RUNNING.lock().unwrap().iter().any(|(id, _, _)| id == "stubborn"), "it is still recorded, so a later stop can try again");
         assert_eq!(stop_in(&folder), Ok(true), "and the real stop works");
         assert!(gone(port));
+    }
+
+    #[test]
+    fn a_group_left_behind_by_an_ended_program_stays_in_the_record_until_it_is_stopped() {
+        let _serial = lock();
+        let dir = tempfile::tempdir().unwrap();
+        let folder = dir.path().join("app");
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c").arg("sleep 300 & exit 0").stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).process_group(0);
+        let mut child = cmd.spawn().unwrap();
+        let pid = child.id();
+        child.wait().unwrap();
+        RUNNING.lock().unwrap().push(("leftover".to_owned(), folder.clone(), child));
+        // the signals can't be sent: the stop fails, and the record must still be there
+        let quick = Patience { term: Duration::from_millis(300), kill: Duration::from_millis(300) };
+        assert!(forget_after_group_stop(pid, "false", quick).is_err());
+        assert!(RUNNING.lock().unwrap().iter().any(|(id, _, _)| id == "leftover"), "the launcher still knows it");
+        // a real stop works, and then the record goes
+        assert_eq!(stop_in(&folder), Ok(true));
+        assert!(!group_alive(pid));
+        assert!(RUNNING.lock().unwrap().iter().all(|(id, _, _)| id != "leftover"));
     }
 
     #[test]

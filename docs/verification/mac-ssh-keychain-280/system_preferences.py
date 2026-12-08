@@ -25,6 +25,17 @@ def system_shared_file_list(path, login_home):
             and path.resolve().is_relative_to(recent.resolve()))
 
 
+def system_help_cache(path, login_home):
+    """Only the exact Apple Help cache; never values, links or sibling paths."""
+    cache = login_home / 'Library/Caches/com.apple.helpd'
+    if cache.is_symlink() or not cache.is_dir() or path.is_symlink():
+        return False
+    if path == cache:
+        return True
+    return (path.is_relative_to(cache) and path.is_file()
+            and path.resolve().is_relative_to(cache.resolve()))
+
+
 def loaded_launchd_labels():
     """Labels only, no job arguments, environment or personal preference contents."""
     import re

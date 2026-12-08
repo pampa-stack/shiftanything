@@ -12,7 +12,7 @@ import shutil
 import stat
 import subprocess
 import time
-from system_preferences import (system_preference_name, system_shared_file_list,
+from system_preferences import (system_preference_name, system_shared_file_list, system_help_cache,
                                 loaded_launchd_labels, loaded_preference_label, launchd_notice,
                                 running_launchd_apps, application_still_running)
 
@@ -115,7 +115,7 @@ class NewEntryCleanup:
             path = Path(name)
             owned = any(path.name == domain + '.plist' or path.name.startswith(domain + '.')
                         for domain in domains)
-            if name in after and not owned and system_shared_file_list(path, self.login_home):
+            if name in after and not owned and (system_shared_file_list(path, self.login_home) or system_help_cache(path, self.login_home)):
                 print('NOTICE modificata dal sistema, non toccata: ' + name, flush=True)
                 self.before[name] = after[name]
             elif (name in after and system_preference_name(path.name) and not owned):
@@ -148,9 +148,10 @@ class NewEntryCleanup:
             prior_failure = error
         current = entry_snapshot(self.login_home)
         paths = sorted(current.keys() - self.before.keys())
-        new_recent = [name for name in paths if system_shared_file_list(Path(name), self.login_home)]
+        new_recent = [name for name in paths if (system_shared_file_list(Path(name), self.login_home)
+                                                or system_help_cache(Path(name), self.login_home))]
         if new_recent:
-            raise RuntimeError('STOP new macOS recent-items entry: never copied or removed:\n' + '\n'.join(new_recent))
+            raise RuntimeError('STOP new macOS protected cache/recent-items entry: never copied or removed:\n' + '\n'.join(new_recent))
         cleanup_env = dict(real_env, HOME=str(self.login_home))
         cleanup_env['LC_ALL'] = 'C'
         for key in ('CFFIXED_USER_HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',

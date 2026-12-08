@@ -221,3 +221,22 @@ simile o della prova e la continuità in entrambe le guardie. Nessuna app avviat
 per questi test. Jellyfin resta esclusa (#399): il ciclo ora interrompe anche
 l’errore AX noto sulla cartella Applications privata prima dell’aggiornamento;
 una finestra presente da sola non dimostra l’avvio riuscito dell’applicazione.
+
+## Cache Aiuto Apple esatta — decisione MAIN 8 dicembre, 14:58 CET
+
+La sola cartella **preesistente** `~/Library/Caches/com.apple.helpd` e i suoi
+file regolari possono cambiare con NOTICE, come il percorso esatto degli
+elenchi recenti. È la cache Aiuto che MAIN ha associato al demone Apple helpd;
+la guardia non attribuisce da sola una scrittura. Legge soltanto metadati,
+non contenuti; non copia, cancella o ripristina questo percorso. Nuovi percorsi
+con questo nome fermano la pulizia prima del backup. Rimozioni, symlink,
+dominio posseduto dalla app e qualunque altra **cartella** in Caches restano
+STOP, anche `com.apple.helpd.extra` o `com.apple.other`.
+
+[Test sintetici Air](../cicli-mac-026/parte-4/help-cache-tests.txt): caso positivo
+senza aprire file, altre cartelle STOP, symlink/dominio posseduto/rimozione STOP,
+nuova cartella mai copiata o rimossa. Il totale helper/finestre è67PASS.
+Nessun dato della cache personale letto. La prima GRASS si è fermata correttamente
+su questa modifica prima dell’apertura: [ricevuta](../cicli-mac-026/parte-4/grass-native-existing-cache-stop.txt).
+MAIN autorizza una baseline nuova e **un solo** nuovo tentativo GRASS; un altro
+arresto la lascia esclusa. Questo non aggiunge una qualifica.

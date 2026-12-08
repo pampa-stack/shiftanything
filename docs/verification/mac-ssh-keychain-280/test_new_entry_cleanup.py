@@ -78,6 +78,50 @@ class CleanupTests(unittest.TestCase):
                 if path.exists(): path.unlink()
                 (self.home / 'outside-baseline.json').unlink()
 
+    def test_existing_help_cache_is_notice_without_reading_or_touching_it(self):
+        cache = self.login / 'Library/Caches/com.apple.helpd'
+        cache.mkdir(parents=True)
+        guard = self.guard()
+        child = cache / 'own-synthetic-index'; child.write_bytes(b'own fixture')
+        with patch.object(Path, 'open', side_effect=AssertionError('no personal values read')), patch('sys.stdout', io.StringIO()) as output:
+            guard.check()
+        self.assertIn(str(cache), output.getvalue())
+        self.assertIn('NOTICE', output.getvalue())
+        guard.finish({}, wait=lambda _seconds: None)
+        self.assertEqual(child.read_bytes(), b'own fixture')
+        self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_other_cache_directories_remain_stop(self):
+        paths = [self.login / 'Library/Caches' / name for name in ['com.apple.helpd.extra', 'com.apple.other', 'own.other']]
+        for path in paths: path.mkdir(parents=True)
+        guard = self.guard()
+        for path in paths:
+            (path / 'own-synthetic').touch()
+            with self.assertRaises(RuntimeError) as error: guard.check()
+            self.assertIn(str(path), str(error.exception))
+
+    def test_help_cache_links_owned_domain_and_removal_still_stop(self):
+        cache = self.login / 'Library/Caches/com.apple.helpd'; cache.mkdir(parents=True)
+        child = cache / 'own-synthetic'; child.touch()
+        self.assertTrue(module.system_help_cache(child, self.login))
+        linked = cache / 'linked'; linked.symlink_to(child)
+        self.assertFalse(module.system_help_cache(linked, self.login))
+        self.assertFalse(module.system_help_cache(self.login / 'Library/Application Support/com.apple.helpd', self.login))
+        guard = self.guard({'com.apple.helpd'})
+        (cache / 'another-own-synthetic').touch()
+        with self.assertRaises(RuntimeError): guard.check()
+        for path in [child, linked, cache / 'another-own-synthetic']: path.unlink()
+        cache.rmdir()
+        with self.assertRaises(RuntimeError): guard.check()
+
+    def test_new_help_cache_is_never_copied_or_removed(self):
+        guard = self.guard()
+        cache = self.login / 'Library/Caches/com.apple.helpd'; cache.mkdir(parents=True)
+        with self.assertRaisesRegex(RuntimeError, 'never copied or removed'):
+            guard.finish({}, wait=lambda _seconds: None)
+        self.assertTrue(cache.is_dir())
+        self.assertFalse((self.home / '.outside-backup').exists())
+
     def test_existing_macos_recent_items_directory_is_notice_and_never_touched(self):
         recent = self.login / 'Library/Application Support/com.apple.sharedfilelist'
         recent.mkdir(parents=True)

@@ -395,6 +395,11 @@ fn u16_at(bytes: &[u8], at: usize) -> Option<u16> {
     Some(u16::from_le_bytes(bytes.get(at..at + 2)?.try_into().ok()?))
 }
 
+/// The little-endian 32-bit words of `bytes` (a trailing part of a word is dropped).
+fn words(bytes: &[u8]) -> Vec<u32> {
+    (0..bytes.len() / 4).filter_map(|i| u32_at(bytes, 4 * i)).collect()
+}
+
 fn u32_at(bytes: &[u8], at: usize) -> Option<u32> {
     Some(u32::from_le_bytes(bytes.get(at..at + 4)?.try_into().ok()?))
 }
@@ -467,12 +472,14 @@ impl<R: Read + io::Seek> Compound<R> {
         fat_sectors.truncate(fat_count.min(1 << 14) as usize);
         for id in fat_sectors {
             let block = this.read_sector(id)?;
-            this.fat.extend(block.chunks_exact(4).filter_map(|word| word.try_into().ok().map(u32::from_le_bytes)));
+            this.fat.extend(words(&block));
         }
         let directory = this.read_chain(first_dir, None)?;
-        for raw in directory.chunks_exact(128) {
+        for slot in 0..directory.len() / 128 {
+            let raw = &directory[slot * 128..slot * 128 + 128];
             let name_len = usize::from(u16_at(raw, 64).unwrap_or(0)).min(64);
-            let units: Vec<u16> = raw[..name_len.saturating_sub(2)].chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
+            let name_bytes = &raw[..name_len.saturating_sub(2)];
+            let units: Vec<u16> = (0..name_bytes.len() / 2).filter_map(|i| u16_at(name_bytes, 2 * i)).collect();
             let kind = raw[66];
             let start = u32_at(raw, 116).unwrap_or(END_OF_CHAIN);
             let size = u64::from(u32_at(raw, 120).unwrap_or(0));
@@ -488,7 +495,7 @@ impl<R: Read + io::Seek> Compound<R> {
         }
         if mini_fat_count > 0 {
             let table = this.read_chain(first_mini_fat, None)?;
-            this.mini_fat = table.chunks_exact(4).filter_map(|word| word.try_into().ok().map(u32::from_le_bytes)).collect();
+            this.mini_fat = words(&table);
         }
         Ok(this)
     }
@@ -551,19 +558,21 @@ pub mod test_support {
     /// The name of a table stream as a database writes it: the mark, then the characters packed 6 bits each.
     pub fn stream_name(name: &str) -> String {
         const ALPHABET: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._";
-        let value = |c: char| ALPHABET.find(c).unwrap() as u32;
+        let value = |c: char| ALPHABET.find(c).map_or(0, |at| at as u32);
         let chars: Vec<char> = name.chars().collect();
         let mut out = String::from('\u{4840}');
         for pair in chars.chunks(2) {
             let code = if pair.len() == 2 { 0x3800 + value(pair[0]) + (value(pair[1]) << 6) } else { 0x4800 + value(pair[0]) };
-            out.push(char::from_u32(code).unwrap());
+            out.push(char::from_u32(code).unwrap_or('?'));
         }
         out
     }
 
     /// A version 3 compound file (512-byte sectors) holding `streams`, the small ones in the mini stream like a real package.
     pub fn compound(streams: &[(String, Vec<u8>)], loop_in_fat: bool) -> Vec<u8> {
-        let (mut mini, mut mini_fat, mut big): (Vec<u8>, Vec<u32>, Vec<(usize, Vec<u8>)>) = (Vec::new(), Vec::new(), Vec::new());
+        let mut mini: Vec<u8> = Vec::new();
+        let mut mini_fat: Vec<u32> = Vec::new();
+        let mut big: Vec<(usize, Vec<u8>)> = Vec::new();
         let mut entries: Vec<(String, u32, u64)> = Vec::new();
         for (index, (name, data)) in streams.iter().enumerate() {
             if data.len() < 4096 {
@@ -683,7 +692,7 @@ pub mod test_support {
             data.extend(text.as_bytes());
         }
         let width = if wide { 3 } else { 2 };
-        let index = |text: &str| (texts.iter().position(|t| *t == text).unwrap() + 1) as u32;
+        let index = |text: &str| texts.iter().position(|t| *t == text).map_or(0, |at| at as u32 + 1);
         let mut table = Vec::new();
         for (key, _) in rows {
             table.extend(&index(key).to_le_bytes()[..width]);

@@ -185,6 +185,38 @@ class EditionCommittedTests(Workspace):
             self.assertEqual(tool.main(argv), 1)
         self.assertFalse(signed.exists())
 
+    def test_signing_is_refused_when_origin_main_cannot_be_fetched(self):
+        argv, signed = self.sign_argv()
+        with mock.patch.object(tool, "edition_committed", return_value=True), mock.patch.object(tool, "edition_on_main", return_value=True), \
+                mock.patch.object(tool, "fetch_main", return_value=False) as fetch:
+            self.assertEqual(tool.main(argv), 1)
+        fetch.assert_called_once()
+        self.assertFalse(signed.exists())
+
+    def test_the_release_check_reads_the_built_commit_not_the_folder(self):
+        """#369: an edition fresh in the folder does not hide a stale edition in the commit the packages were built from."""
+        import subprocess
+
+        root = Path(self.dir.name)
+        git = lambda *args: subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout.strip()
+        git("init", "-q")
+        git("config", "user.email", "test@example.invalid")
+        git("config", "user.name", "Test")
+        self.build()
+        self.verified.write_text(json.dumps({**VERIFIED, "windows": {"x64": ["gamma"]}}))
+        git("add", "-A")
+        git("commit", "-q", "-m", "lists newer than the edition")
+        stale = git("rev-parse", "HEAD")
+        self.build()  # the folder now has a fresh edition, not committed
+        tool.check_edition(release=True)
+        with self.assertRaises(tool.Refused):
+            tool.check_edition_at(stale, root)
+        git("add", "-A")
+        git("commit", "-q", "-m", "fresh edition")
+        self.assertEqual(tool.check_edition_at("HEAD", root), git("rev-parse", "HEAD"))
+        with self.assertRaises(tool.Refused):
+            tool.check_edition_at("0" * 40, root)
+
     def test_the_edition_on_main_is_the_one_in_origin_main(self):
         def git(shown, found=True):
             def run(command, **kwargs):

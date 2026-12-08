@@ -535,6 +535,10 @@ mod tests {
         std::fs::write(
             &signer,
             "#!/bin/sh\n\
+             if [ \"$1\" = --version ]; then\n\
+             [ -n \"$TAURI_SIGNING_PRIVATE_KEY$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\" ] && echo leaked > \"$SIGNER_RECEIVED.version\"\n\
+             echo 'tauri-cli 2.12.6'; exit 0\n\
+             fi\n\
              echo \"key=$TAURI_SIGNING_PRIVATE_KEY password=$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\"\n\
              echo \"key=$TAURI_SIGNING_PRIVATE_KEY\" >&2\n\
              for last; do :; done\n\
@@ -586,6 +590,7 @@ mod tests {
             assert!(signed, "{shown}");
             assert_eq!(std::fs::read_to_string(&received).unwrap(), format!("{key}\n{password}\n"), "the signer received both values");
             assert!(signature.exists());
+            assert!(!dir.path().join("received.txt.version").exists(), "the version question never carries the key");
             if trace {
                 assert!(shown.contains("+ set +x"), "the run was traced until the script turned tracing off: {shown}");
             }
@@ -606,6 +611,36 @@ mod tests {
         let (signed, shown) = run(false, "0", Some(&key), false);
         assert!(!signed && shown.contains("SHIFT_TAURI_CLI"), "{shown}");
         assert!(!received.exists(), "without SHIFT_TAURI_CLI the tauri on PATH never runs");
+    }
+
+    /// The release script turns tracing off before it reads the key: under `bash -x`, with xtrace also inherited through
+    /// SHELLOPTS, the made-up key and password never reach the output. The script stops at its first check that fails here (not a
+    /// Mac, or packages that do not exist), after it has read and set aside the key.
+    #[cfg(unix)]
+    #[test]
+    fn the_release_script_never_traces_the_key() {
+        let script = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/package-tauri-updater.sh");
+        let dir = tempfile::tempdir().unwrap();
+        let (key, password) = (fake_secret("key"), fake_secret("password"));
+        let missing = dir.path().join("missing");
+        let missing = missing.to_str().unwrap();
+        let out = dir.path().join("out");
+        let hash = "0".repeat(64);
+        let output = std::process::Command::new("bash")
+            .arg("-x")
+            .arg(script)
+            .args(["0.27.0", missing, &hash, missing, &hash, missing, &hash, "pampa-stack/shiftanything", out.to_str().unwrap()])
+            .env("SHELLOPTS", "xtrace")
+            .env("TAURI_SIGNING_PRIVATE_KEY", &key)
+            .env("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", &password)
+            .env_remove("TAURI_SIGNING_PRIVATE_KEY_PATH")
+            .output()
+            .unwrap();
+        let shown = format!("{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+        assert!(!output.status.success(), "{shown}");
+        assert!(shown.contains("+ set +x"), "the run was traced until the script turned tracing off: {shown}");
+        assert!(shown.contains("error: "), "the script stopped at one of its checks: {shown}");
+        assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
     }
 
     /// A signature made here with OpenSSL in the Tauri format verifies with its key, and the check refuses a changed file, a

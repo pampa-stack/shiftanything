@@ -31,6 +31,8 @@ shift
 [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || fail 'Expected a three-part stable version.'
 cli="${SHIFT_TAURI_CLI-}"
 [[ "$cli" = /* && -f "$cli" && -x "$cli" ]] || fail 'Set SHIFT_TAURI_CLI to the absolute path of the Tauri CLI.'
+# Asked without the key in its environment: the key is already out of this script's environment.
+[[ "$("$cli" --version 2>/dev/null)" =~ ^tauri-cli\ 2\.[0-9]+\.[0-9]+ ]] || fail 'SHIFT_TAURI_CLI is not Tauri CLI 2.'
 
 for asset in "$@"; do
   [[ -f "$asset" && ! -L "$asset" ]] || fail "Missing asset ${asset##*/}."

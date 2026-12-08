@@ -16,20 +16,31 @@ printf 'Synthetic data should survive\n' > "$home/synthetic.txt"
 mkdir -p "$home/config/shift-synthetic"; printf '{"synthetic":"user setting"}\n' > "$home/config/shift-synthetic/settings.json"
 exec > >(tee "$proof/lifecycle.log") 2>&1
 say() { printf '%s\t%s\n' "$(date -Is)" "$*"; }
-probe() { env -i PATH=/usr/bin:/bin HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache" XDG_STATE_HOME="$home/state" XDG_RUNTIME_DIR="$home/runtime" ARCHIVI_IDENTITY="$entry" setsid "$root/archivi-ciclo" "$id" "$1"; }
-stop_service() {
-    for p in $(ls /proc | grep -E '^[0-9]+$'); do
-        for l in exe cwd; do
-            t=$(readlink "/proc/$p/$l" 2>/dev/null || true)
-            case "$t" in "$folder"/*|"$folder") kill "$p" 2>/dev/null && say "STOP pid $p ($l $t)"; break;; esac
-        done
-    done
-    for i in $(seq 1 30); do
-        left=0
-        for p in $(ls /proc | grep -E '^[0-9]+$'); do t=$(readlink "/proc/$p/cwd" 2>/dev/null || true); e=$(readlink "/proc/$p/exe" 2>/dev/null || true); case "$t$e" in *"$folder"*) left=1;; esac; done
-        [ $left = 0 ] && return 0; sleep 1
-    done
-    say "the service did not stop"; return 1
+probe() { env -i PATH=/usr/bin:/bin HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache" XDG_STATE_HOME="$home/state" XDG_RUNTIME_DIR="$home/runtime" ARCHIVI_IDENTITY="$entry" ARCHIVI_LAUNCH_ARGS="${ARCHIVI_LAUNCH_ARGS:-}" setsid "$root/archivi-ciclo" "$id" "$1"; }
+hold_open() {  # $1 = old|new: open with the backend held, look at the service, then close the backend
+    local phase=open-$1 hold=$root/hold-$1
+    rm -f "$hold" "$hold.ready"
+    ( env -i PATH=/usr/bin:/bin HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache" XDG_STATE_HOME="$home/state" XDG_RUNTIME_DIR="$home/runtime" ARCHIVI_IDENTITY="$entry" ARCHIVI_HOLD_FILE="$hold" setsid "$root/archivi-ciclo" "$id" "$phase" ) > "$proof/$phase.out" 2>&1 &
+    local probe_pid=$!
+    for i in $(seq 1 150); do [ -e "$hold.ready" ] && break; sleep 1; done
+    [ -e "$hold.ready" ] || { cat "$proof/$phase.out"; say "the service did not open"; return 1; }
+    cat "$proof/$phase.out"
+    capture "$1"
+    # it listens only on the loopback address, and the process that listens is the one in the app folder
+    ss -ltn | grep ":$port " | tee "$proof/listen-$1.txt"
+    ! grep -v "127.0.0.1:$port" "$proof/listen-$1.txt" | grep -q .
+    grep -q "127.0.0.1:$port" "$proof/listen-$1.txt"
+    : > "$hold"
+    wait "$probe_pid" || true
+    cat "$proof/$phase.out" | tail -2
+    # closing the launcher (the probe's backend) stopped it
+    for i in $(seq 1 30); do ss -ltn | grep -q ":$port " || break; sleep 1; done
+    if ss -ltn | grep -q ":$port "; then say "the service is still there after the launcher closed"; return 1; fi
+    say "STOPPED at close of the launcher ($1): nothing listens on $port, no process in the folder"
+    ! service_running
+}
+service_running() {
+    for p in $(ls /proc | grep -E '^[0-9]+$'); do for l in exe cwd; do t=$(readlink "/proc/$p/$l" 2>/dev/null || true); case "$t" in "$folder"/*|"$folder") return 0;; esac; done; done; return 1
 }
 capture() {  # $1 = old|new
     { echo "## GET http://127.0.0.1:$port$path"; curl -s -i --max-time 10 "http://127.0.0.1:$port$path" | head -c 700; echo; echo "## listening"; ss -ltn 2>/dev/null | grep ":$port" || true; } > "$proof/open-$1-answer.txt"
@@ -40,29 +51,38 @@ snapshot() {
     for d in $user_dirs; do (cd "$folder" && find "$d" -type f -print0 2>/dev/null | sort -z | xargs -0r sha256sum); done
     for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done
 }
-say "GUEST $(uname -sr) $(. /etc/os-release; echo $PRETTY_NAME) probe=$(sha256sum "$root/archivi-ciclo" | cut -c1-16)"
+say "GUEST $(uname -sr) $(. /etc/os-release; echo $PRETTY_NAME) probe=$(sha256sum "$root/archivi-ciclo" | cut -c1-16) uid=$(id -u)"
 probe install
 cp "$root/old.entry.sha256" "$proof/entry-old.sha256"
 cat "$home"/data/applications/*.desktop | tee "$proof/desktop-entry.txt"
 grep -q '^Exec=' "$home"/data/applications/*.desktop
 marker=$root/.after-install; : > "$marker"; sleep 1
-probe open-old
-capture old
-stop_service
+hold_open old
 { echo "## inside the app folder, newer than the install"; (cd "$folder" && find . -newer "$marker" -not -type d | sort); } > "$proof/scritture.txt"
 for d in $user_dirs; do printf 'Synthetic file of the user, kept by the update and the removal\n' > "$folder/$d/synthetic-user.txt"; done
 for f in $keep_files; do printf '\n# synthetic edit by the user, kept by the update and the removal\n' >> "$folder/$f"; done
 snapshot > "$proof/user-data-before.txt"; cat "$proof/user-data-before.txt"
+# an update while the service runs: the launcher stops its own service first (it started it), then updates
+env -i PATH=/usr/bin:/bin HOME="$home" XDG_CONFIG_HOME="$home/config" XDG_DATA_HOME="$home/data" XDG_CACHE_HOME="$home/cache" XDG_STATE_HOME="$home/state" XDG_RUNTIME_DIR="$home/runtime" ARCHIVI_IDENTITY="$entry" true
 probe update
 snapshot | cmp - "$proof/user-data-before.txt" && say "DATA SAME after update"
 cp "$root/new.entry.sha256" "$proof/entry-new.sha256"
-probe open-new
-capture new
-stop_service
+hold_open new
+# the user's arguments can't open the service to the network: refused, nothing listens
+ARCHIVI_LAUNCH_ARGS="--listen 0.0.0.0:$((port+1))" probe open-refused | tee "$proof/open-refused.txt"
+! ss -ltn | grep -q "0.0.0.0:"; say "NO listener on 0.0.0.0 after the refused launch"
 snapshot > "$proof/user-data-before-remove.txt"
+# a plain removal (the service is not running): the user's data is left as it was
 probe remove
 snapshot_removed() { (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json); for d in $user_dirs; do (cd "$folder" && find "$d" -type f -print0 | sort -z | xargs -0r sha256sum); done; for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done; }
-snapshot_removed | cmp - "$proof/user-data-before-remove.txt" && say "DATA SAME after removal"
+snapshot_removed | cmp - "$proof/user-data-before-remove.txt" && say "DATA SAME after removal" || { say "DATA CHANGED by the removal"; exit 1; }
 (cd "$home" && find . -path ./config -prune -o -path ./cache -prune -o -path ./state -prune -o -path ./runtime -prune -o -print | sort) > "$proof/left-after-remove.txt"
+! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
+# the removal of a service that is running: install again over the data that was left, open, and remove in the same session
+probe install
+probe open-remove | tee "$proof/open-remove.txt"
+if service_running || ss -ltn | grep -q ":$port "; then say "service left after removal"; exit 1; fi
+say "STOPPED before the removal: the removal succeeded with the service running, nothing listens on $port"
+(cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json) | cmp - <(head -2 "$proof/user-data-before-remove.txt") && say "synthetic data SAME after the second removal"
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
 say "PASS NATIVE SERVICE CYCLE $id; DATA KEPT"

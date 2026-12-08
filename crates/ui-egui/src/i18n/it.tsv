@@ -291,3 +291,5 @@ month	Dec	dic
 
 	Cancelled: Windows didn't get permission. Nothing was changed.	Annullata: Windows non ha avuto il permesso. Nulla è cambiato.
 	{latest} has no verified package for this system yet.	La {latest} non ha ancora un pacchetto verificato per questo sistema.
+	Start without a window	Avvia senza finestra
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Funziona senza finestra, solo su questo computer ({address}), e si ferma quando chiudi il launcher.

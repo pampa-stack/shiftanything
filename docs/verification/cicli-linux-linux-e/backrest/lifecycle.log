@@ -1,8 +1,8 @@
-2026-12-08T12:40:20+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
+2026-12-08T13:14:43+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=d6fc187f1bc5dbc2 uid=1000
 DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
 OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
 FOLDER /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest version=1.14.0 archive=backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424 identity-file-sha256=8515367bc661716ba4093f26628bb5617ea2da5d1e1e690a8665eed01fbb5b1e
-PASS backrest install 681 ms Backrest installed: 1.14.0
+PASS backrest install 682 ms Backrest installed: 1.14.0
 [Desktop Entry]
 Type=Application
 Name=Backrest
@@ -14,7 +14,7 @@ StartupWMClass=ai.storyteller.backrest
 X-ArtCraft-Launcher=true
 DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
 OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
-PASS backrest open-old 5052 ms Launch request accepted
+OPENED backrest 3008 ms Backrest is running without a window and answers on 127.0.0.1:9898
 ## GET http://127.0.0.1:9898/
 HTTP/1.1 200 OK
 Accept-Ranges: bytes
@@ -22,21 +22,24 @@ Content-Length: 851
 Content-Type: text/html; charset=utf-8
 Etag: 1v5x8g029yfz9
 Vary: Accept-Encoding
-Date: Tue, 08 Dec 2026 12:40:27 GMT
+Date: Tue, 08 Dec 2026 13:14:48 GMT
 
 <!doctype html>
 <html>
   <head>
-2026-12-08T12:40:27+00:00	STOP pid 25703 (exe /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest/backrest)
+LISTEN 0      4096       127.0.0.1:9898      0.0.0.0:*          
+OPENED backrest 3008 ms Backrest is running without a window and answers on 127.0.0.1:9898
+PASS backrest open-old 3008 ms Backrest is running without a window and answers on 127.0.0.1:9898
+2026-12-08T13:14:50+00:00	STOPPED at close of the launcher (old): nothing listens on 9898, no process in the folder
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/install.lock
-8b4f96add06e33f1f0e0ff5d1fc897dbbb911e0b04e427b685977d2e5ee3f93e  data/jwt-secret
+7160a869cd78fae5834f9fe828989f51ddc2d3d313e44a58c10395fe7344fa22  data/jwt-secret
 c82fe6b58bf293d324c6fdca85584854e4e41ebad8332c299979d4628a38a155  data/kvdb.sqlite
 1f92f74fb84ae54dd9314dede7ed89cdeb52b49c78d71bea5f73130e5c5d68bf  data/oplog.sqlite
-11f7fa33abeb087d88079cc2f57559c4962f6bda989a606ab30b8e0e28372051  data/oplog.sqlite-20261208.124024.111-s06m06.backup
+11f7fa33abeb087d88079cc2f57559c4962f6bda989a606ab30b8e0e28372051  data/oplog.sqlite-20261208.131447.510-s06m06.backup
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/oplog.sqlite.lock
-7a057b95b6b873871013319dc924580fa296cae0bde10b4f4aac1bbc3e55f790  data/processlogs/backrest.log
+c36b8e3092a88ea44a9f3d9b5192ff47209d3ad4c602bbdd3b1c7f662d761dda  data/processlogs/backrest.log
 20d4142678d0d95ec11a4759def1b73fd9190abc9ca19e4b62d067c0b387e639  data/restic
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
 56709359f7af29a70a6fd7dfd223c0eb3e241109711bad1a07181c3521d3946c  data/tasklogs/logs.sqlite
@@ -45,11 +48,11 @@ OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.1
 DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
 OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
 FOLDER /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest version=1.14.1 archive=backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c identity-file-sha256=de243216fd65f3533c08516cc26c252f84b5808259f541a667f65e5e8249bba8
-PASS backrest update 441 ms Backrest updated to 1.14.1
-2026-12-08T12:40:28+00:00	DATA SAME after update
+PASS backrest update 722 ms Backrest updated to 1.14.1
+2026-12-08T13:14:51+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
 OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
-PASS backrest open-new 5054 ms Launch request accepted
+OPENED backrest 280 ms Backrest is running without a window and answers on 127.0.0.1:9898
 ## GET http://127.0.0.1:9898/
 HTTP/1.1 200 OK
 Accept-Ranges: bytes
@@ -57,14 +60,31 @@ Content-Length: 851
 Content-Type: text/html; charset=utf-8
 Etag: 39756n8k381v1
 Vary: Accept-Encoding
-Date: Tue, 08 Dec 2026 12:40:33 GMT
+Date: Tue, 08 Dec 2026 13:14:52 GMT
 
 <!doctype html>
 <html>
   <head>
-2026-12-08T12:40:33+00:00	STOP pid 26812 (exe /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest/backrest)
+LISTEN 0      4096       127.0.0.1:9898      0.0.0.0:*          
+OPENED backrest 280 ms Backrest is running without a window and answers on 127.0.0.1:9898
+PASS backrest open-new 280 ms Backrest is running without a window and answers on 127.0.0.1:9898
+2026-12-08T13:14:52+00:00	STOPPED at close of the launcher (new): nothing listens on 9898, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+PASS backrest open-refused 40 ms: `0.0.0.0:9899` opens the service to the network
+2026-12-08T13:14:53+00:00	NO listener on 0.0.0.0 after the refused launch
 DIGESTS sha256sum=receipt=launcher=github acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
 OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
 PASS backrest remove 40 ms Backrest was removed
-2026-12-08T12:40:34+00:00	DATA SAME after removal
-2026-12-08T12:40:34+00:00	PASS NATIVE SERVICE CYCLE backrest; DATA KEPT
+2026-12-08T13:14:53+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+FOLDER /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest version=1.14.0 archive=backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424 identity-file-sha256=8515367bc661716ba4093f26628bb5617ea2da5d1e1e690a8665eed01fbb5b1e
+PASS backrest install 682 ms Backrest installed: 1.14.0
+DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OPENED backrest 280 ms Backrest is running without a window and answers on 127.0.0.1:9898
+PASS backrest open-remove 280 ms: running service stopped by the removal: Backrest was removed
+2026-12-08T13:14:54+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 9898
+2026-12-08T13:14:54+00:00	synthetic data SAME after the second removal
+2026-12-08T13:14:54+00:00	PASS NATIVE SERVICE CYCLE backrest; DATA KEPT

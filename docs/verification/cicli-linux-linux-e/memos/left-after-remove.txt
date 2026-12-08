@@ -11,6 +11,5 @@
 ./data/shiftanything/installed.json
 ./data/shiftanything/logs
 ./data/shiftanything/logs/apps
-./data/shiftanything/logs/apps/memos.end.log
 ./data/shiftanything/logs/apps/memos.log
 ./synthetic.txt

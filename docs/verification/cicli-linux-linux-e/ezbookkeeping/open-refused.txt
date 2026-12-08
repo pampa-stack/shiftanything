@@ -1,0 +1,3 @@
+DIGESTS sha256sum=receipt=launcher=github fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
+OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
+PASS ezbookkeeping open-refused 40 ms: `0.0.0.0:8081` opens the service to the network

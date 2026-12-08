@@ -57,12 +57,8 @@ impl Service {
     pub fn problem(&self) -> Option<String> {
         let words = self.args.iter().copied().chain(self.env.iter().map(|(_, value)| *value));
         for word in words {
-            let everywhere = word.contains("0.0.0.0") || word.contains("[::]") || word.contains("::") || {
-                let host_port = word.rsplit('=').next().unwrap_or(word);
-                host_port.starts_with(':') && host_port[1..].bytes().all(|b| b.is_ascii_digit())
-            };
-            if everywhere {
-                return Some(format!("`{word}` opens the service to the network"));
+            if let Some(why) = leaves_loopback(word) {
+                return Some(why);
             }
         }
         if self.port < 1024 {
@@ -73,6 +69,45 @@ impl Service {
         }
         None
     }
+
+    /// The command line of a start: the user's own arguments first, then the recipe's, which always stay. Refused
+    /// when a user's argument names a flag the recipe sets (the address, the port, the data folder: the user's
+    /// copy would come first, but a program may take the first one) or points anywhere but the loopback address.
+    pub fn command_line(&self, user: &[String]) -> Result<Vec<String>, String> {
+        let flags: Vec<&str> = self.args.iter().filter(|arg| arg.starts_with('-')).map(|arg| arg.split('=').next().unwrap_or(arg)).collect();
+        for word in user {
+            let name = word.split('=').next().unwrap_or(word);
+            if name.starts_with('-') && flags.contains(&name) {
+                return Err(format!("`{name}` is set by the reviewed recipe and can't be changed"));
+            }
+            if let Some(why) = leaves_loopback(word) {
+                return Err(why);
+            }
+        }
+        Ok(user.iter().cloned().chain(self.args.iter().map(|arg| (*arg).to_owned())).collect())
+    }
+}
+
+/// Why `word` (an argument, or the value of one) would open a program to the network, if it would: an address that is
+/// not a loopback one, `:port` and `[::]` forms included.
+fn leaves_loopback(word: &str) -> Option<String> {
+    let value = word.rsplit_once('=').map_or(word, |(_, value)| value);
+    let host = if let Some(rest) = value.strip_prefix('[') {
+        rest.split(']').next().unwrap_or(rest)
+    } else if value.matches(':').count() == 1 {
+        value.split(':').next().unwrap_or("")
+    } else {
+        value
+    };
+    let numeric = host.parse::<std::net::IpAddr>().ok();
+    let open = match numeric {
+        Some(ip) => !ip.is_loopback(),
+        None => {
+            // `:8080`, `::`, and a bare unspecified host
+            (value.starts_with(':') && value[1..].bytes().all(|b| b.is_ascii_digit())) || value.contains("::")
+        }
+    };
+    open.then(|| format!("`{word}` opens the service to the network"))
 }
 
 /// One reviewed `.tar.gz` app folder.
@@ -719,6 +754,11 @@ pub fn recipe_of(id: &str, repo: &str) -> Option<&'static ArchiveRecipe> {
     RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo)
 }
 
+/// How the app opens when it is a program without a window; `None` for every other app.
+pub fn service_of(id: &str, repo: &str) -> Option<&'static Service> {
+    recipe_of(id, repo).and_then(|recipe| recipe.service.as_ref())
+}
+
 /// The layout of the app `id`, for the installer's shared archive code.
 pub fn layout(id: &str) -> Option<&'static ArchiveLayout> {
     RECIPES.iter().find(|recipe| recipe.id == id).map(|recipe| &recipe.layout)
@@ -852,6 +892,25 @@ mod tests {
         assert!(open(&["--listen", ":8080"], &[], 8080).is_some());
         assert!(open(&[], &[("BIND", "[::]:80")], 8080).is_some());
         assert!(open(&[], &[], 80).is_some());
+    }
+
+    #[test]
+    fn the_recipes_arguments_always_stay_and_come_after_the_users() {
+        let service = Service { args: &["--addr", "127.0.0.1", "--data", "./data"], env: &[], port: 5230, path: "/", status: &[200] };
+        let line = |user: &[&str]| service.command_line(&user.iter().map(|word| (*word).to_owned()).collect::<Vec<_>>());
+        assert_eq!(line(&["--log-level", "debug"]).unwrap(), ["--log-level", "debug", "--addr", "127.0.0.1", "--data", "./data"]);
+        assert_eq!(line(&[]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data"]);
+        // the user can't change what the recipe sets, in either spelling
+        assert!(line(&["--addr", "0.0.0.0"]).is_err());
+        assert!(line(&["--data=/etc"]).is_err());
+        assert!(line(&["--data", "/etc"]).is_err());
+        // nor open the service through a flag the recipe doesn't know
+        assert!(line(&["--listen", "0.0.0.0:8080"]).is_err());
+        assert!(line(&["--listen=:8080"]).is_err());
+        assert!(line(&["--bind", "192.168.1.5"]).is_err());
+        assert!(line(&["--bind", "[::]:80"]).is_err());
+        assert!(line(&["--listen", "127.0.0.1:9000"]).is_ok());
+        assert!(line(&["--listen=[::1]:9000"]).is_ok());
     }
 
     #[test]

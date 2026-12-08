@@ -18,6 +18,5 @@
 ./data/shiftanything/installed.json
 ./data/shiftanything/logs
 ./data/shiftanything/logs/apps
-./data/shiftanything/logs/apps/ezbookkeeping.end.log
 ./data/shiftanything/logs/apps/ezbookkeeping.log
 ./synthetic.txt

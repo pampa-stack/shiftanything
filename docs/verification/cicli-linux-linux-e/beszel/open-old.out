@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OPENED beszel 762 ms Beszel is running without a window and answers on 127.0.0.1:8090
+PASS beszel open-old 762 ms Beszel is running without a window and answers on 127.0.0.1:8090

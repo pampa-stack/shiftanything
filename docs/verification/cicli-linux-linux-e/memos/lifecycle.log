@@ -1,8 +1,8 @@
-2026-12-08T12:39:30+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
+2026-12-08T13:14:08+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=d6fc187f1bc5dbc2 uid=1000
 DIGESTS sha256sum=receipt=launcher=github 2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
 OFFICIAL 26.11.2 https://github.com/usememos/memos/releases/download/26.11.2/memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
 FOLDER /home/ubuntu/c/memos/profile/data/shiftanything/apps/memos version=26.11.2 archive=memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab identity-file-sha256=259fea6478b1978184716a40b23bce8f74bd1731db991352d04246a331cb4c14
-PASS memos install 882 ms Memos installed: 26.11.2
+PASS memos install 1002 ms Memos installed: 26.11.2
 [Desktop Entry]
 Type=Application
 Name=Memos
@@ -14,7 +14,7 @@ StartupWMClass=ai.storyteller.memos
 X-ArtCraft-Launcher=true
 DIGESTS sha256sum=receipt=launcher=github 2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
 OFFICIAL 26.11.2 https://github.com/usememos/memos/releases/download/26.11.2/memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
-PASS memos open-old 5055 ms Launch request accepted
+OPENED memos 762 ms Memos is running without a window and answers on 127.0.0.1:5230
 ## GET http://127.0.0.1:5230/healthz
 HTTP/1.1 200 OK
 Cache-Control: no-cache, no-store, must-revalidate
@@ -22,26 +22,29 @@ Content-Type: text/plain; charset=UTF-8
 Expires: 0
 Pragma: no-cache
 Vary: Origin
-Date: Tue, 08 Dec 2026 12:39:37 GMT
+Date: Tue, 08 Dec 2026 13:14:11 GMT
 Content-Length: 14
 
 Service ready.
 ## listening
-2026-12-08T12:39:37+00:00	STOP pid 17804 (exe /home/ubuntu/c/memos/profile/data/shiftanything/apps/memos/memos)
+LISTEN 0      4096       127.0.0.1:5230      0.0.0.0:*          
+OPENED memos 762 ms Memos is running without a window and answers on 127.0.0.1:5230
+PASS memos open-old 762 ms Memos is running without a window and answers on 127.0.0.1:5230
+2026-12-08T13:14:11+00:00	STOPPED at close of the launcher (old): nothing listens on 5230, no process in the folder
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
-3685e2660d1462f6466fd26b55cb9dc5c151c2901045e85285a0792b7d531514  data/memos_prod.db
+28f51e37762be5fe8a6e552d4d7032c0a95d77bf7d1acaf15ee8bad99e5edd68  data/memos_prod.db
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
 DIGESTS sha256sum=receipt=launcher=github 971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
 OFFICIAL 26.11.3 https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_amd64.tar.gz bytes=26098183 sha256=971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
 DIGESTS sha256sum=receipt=launcher=github 2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
 OFFICIAL 26.11.2 https://github.com/usememos/memos/releases/download/26.11.2/memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
 FOLDER /home/ubuntu/c/memos/profile/data/shiftanything/apps/memos version=26.11.3 archive=memos_26.11.3_linux_amd64.tar.gz bytes=26098183 sha256=971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590 identity-file-sha256=53b6292c621b47354178d623395e84bf18837307f039db0e2f67b96eae92fabf
-PASS memos update 922 ms Memos updated to 26.11.3
-2026-12-08T12:39:39+00:00	DATA SAME after update
+PASS memos update 2527 ms Memos updated to 26.11.3
+2026-12-08T13:14:14+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github 971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
 OFFICIAL 26.11.3 https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_amd64.tar.gz bytes=26098183 sha256=971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
-PASS memos open-new 5054 ms Launch request accepted
+OPENED memos 280 ms Memos is running without a window and answers on 127.0.0.1:5230
 ## GET http://127.0.0.1:5230/healthz
 HTTP/1.1 200 OK
 Cache-Control: no-cache, no-store, must-revalidate
@@ -49,14 +52,31 @@ Content-Type: text/plain; charset=UTF-8
 Expires: 0
 Pragma: no-cache
 Vary: Origin
-Date: Tue, 08 Dec 2026 12:39:44 GMT
+Date: Tue, 08 Dec 2026 13:14:15 GMT
 Content-Length: 14
 
 Service ready.
 ## listening
-2026-12-08T12:39:44+00:00	STOP pid 18908 (exe /home/ubuntu/c/memos/profile/data/shiftanything/apps/memos/memos)
+LISTEN 0      4096       127.0.0.1:5230      0.0.0.0:*          
+OPENED memos 280 ms Memos is running without a window and answers on 127.0.0.1:5230
+PASS memos open-new 280 ms Memos is running without a window and answers on 127.0.0.1:5230
+2026-12-08T13:14:16+00:00	STOPPED at close of the launcher (new): nothing listens on 5230, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
+OFFICIAL 26.11.3 https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_amd64.tar.gz bytes=26098183 sha256=971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
+PASS memos open-refused 40 ms: `0.0.0.0:5231` opens the service to the network
+2026-12-08T13:14:17+00:00	NO listener on 0.0.0.0 after the refused launch
 DIGESTS sha256sum=receipt=launcher=github 971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
 OFFICIAL 26.11.3 https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_linux_amd64.tar.gz bytes=26098183 sha256=971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590
 PASS memos remove 40 ms Memos was removed
-2026-12-08T12:39:45+00:00	DATA SAME after removal
-2026-12-08T12:39:45+00:00	PASS NATIVE SERVICE CYCLE memos; DATA KEPT
+2026-12-08T13:14:17+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
+OFFICIAL 26.11.2 https://github.com/usememos/memos/releases/download/26.11.2/memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
+FOLDER /home/ubuntu/c/memos/profile/data/shiftanything/apps/memos version=26.11.2 archive=memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab identity-file-sha256=259fea6478b1978184716a40b23bce8f74bd1731db991352d04246a331cb4c14
+PASS memos install 962 ms Memos installed: 26.11.2
+DIGESTS sha256sum=receipt=launcher=github 2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
+OFFICIAL 26.11.2 https://github.com/usememos/memos/releases/download/26.11.2/memos_26.11.2_linux_amd64.tar.gz bytes=21417059 sha256=2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab
+OPENED memos 280 ms Memos is running without a window and answers on 127.0.0.1:5230
+PASS memos open-remove 280 ms: running service stopped by the removal: Memos was removed
+2026-12-08T13:14:19+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 5230
+2026-12-08T13:14:19+00:00	synthetic data SAME after the second removal
+2026-12-08T13:14:19+00:00	PASS NATIVE SERVICE CYCLE memos; DATA KEPT

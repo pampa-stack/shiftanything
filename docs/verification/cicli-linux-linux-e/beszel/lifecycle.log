@@ -1,8 +1,8 @@
-2026-12-08T12:39:46+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
+2026-12-08T13:14:20+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=d6fc187f1bc5dbc2 uid=1000
 DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
 OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
 FOLDER /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel version=0.21.1 archive=beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a identity-file-sha256=1299f21cb32b82437858f1431e84c09375c7086c15357135a1c0c7546782bf8a
-PASS beszel install 802 ms Beszel installed: 0.21.1
+PASS beszel install 561 ms Beszel installed: 0.21.1
 [Desktop Entry]
 Type=Application
 Name=Beszel
@@ -14,7 +14,7 @@ StartupWMClass=ai.storyteller.beszel
 X-ArtCraft-Launcher=true
 DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
 OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
-PASS beszel open-old 5054 ms Launch request accepted
+OPENED beszel 762 ms Beszel is running without a window and answers on 127.0.0.1:8090
 ## GET http://127.0.0.1:8090/api/health
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -23,27 +23,30 @@ Vary: Origin
 X-Content-Type-Options: nosniff
 X-Frame-Options: SAMEORIGIN
 X-Xss-Protection: 1; mode=block
-Date: Tue, 08 Dec 2026 12:39:53 GMT
+Date: Tue, 08 Dec 2026 13:14:22 GMT
 Content-Length: 50
 
 {"message":"API is healthy.","code":200,"data":{}}
-2026-12-08T12:39:53+00:00	STOP pid 20241 (exe /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel/beszel)
+LISTEN 0      4096       127.0.0.1:8090      0.0.0.0:*          
+OPENED beszel 762 ms Beszel is running without a window and answers on 127.0.0.1:8090
+PASS beszel open-old 762 ms Beszel is running without a window and answers on 127.0.0.1:8090
+2026-12-08T13:14:23+00:00	STOPPED at close of the launcher (old): nothing listens on 8090, no process in the folder
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
 dc8939a83b4aa6c6bf5d5cee1dfa255151c1939ce05688ba56f20329eecbc993  beszel_data/auxiliary.db
-8179b527cf4f7efddedb24507bfe3d7788061950c781f02b6a577b1171792aaf  beszel_data/data.db
-5a663090d1cedbd79c8ee293c6d09d2679e94eb5dbdc00f786a23d57478ef6c2  beszel_data/id_ed25519
+48453010a81096c7e7940d878c973e428247e9ddb0163bc3136e3f0e5e48f3ed  beszel_data/data.db
+e053cae4781e6c5836f7ce64c9a69d55127846187a23ffbe94a1d1012eecf4e9  beszel_data/id_ed25519
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  beszel_data/synthetic-user.txt
 DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
 OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
 DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
 OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
 FOLDER /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel version=0.21.2 archive=beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045 identity-file-sha256=5d0c3c337045d8d7f013191f9283c88589cf883d0fdfafedf08c28fcd1f56016
-PASS beszel update 1043 ms Beszel updated to 0.21.2
-2026-12-08T12:39:56+00:00	DATA SAME after update
+PASS beszel update 601 ms Beszel updated to 0.21.2
+2026-12-08T13:14:24+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
 OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
-PASS beszel open-new 5054 ms Launch request accepted
+OPENED beszel 280 ms Beszel is running without a window and answers on 127.0.0.1:8090
 ## GET http://127.0.0.1:8090/api/health
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -52,13 +55,30 @@ Vary: Origin
 X-Content-Type-Options: nosniff
 X-Frame-Options: SAMEORIGIN
 X-Xss-Protection: 1; mode=block
-Date: Tue, 08 Dec 2026 12:40:01 GMT
+Date: Tue, 08 Dec 2026 13:14:25 GMT
 Content-Length: 50
 
 {"message":"API is healthy.","code":200,"data":{}}
-2026-12-08T12:40:01+00:00	STOP pid 21893 (exe /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel/beszel)
+LISTEN 0      4096       127.0.0.1:8090      0.0.0.0:*          
+OPENED beszel 280 ms Beszel is running without a window and answers on 127.0.0.1:8090
+PASS beszel open-new 280 ms Beszel is running without a window and answers on 127.0.0.1:8090
+2026-12-08T13:14:26+00:00	STOPPED at close of the launcher (new): nothing listens on 8090, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+PASS beszel open-refused 40 ms: `0.0.0.0:8091` opens the service to the network
+2026-12-08T13:14:26+00:00	NO listener on 0.0.0.0 after the refused launch
 DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
 OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
 PASS beszel remove 40 ms Beszel was removed
-2026-12-08T12:40:02+00:00	DATA SAME after removal
-2026-12-08T12:40:02+00:00	PASS NATIVE SERVICE CYCLE beszel; DATA KEPT
+2026-12-08T13:14:26+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+FOLDER /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel version=0.21.1 archive=beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a identity-file-sha256=1299f21cb32b82437858f1431e84c09375c7086c15357135a1c0c7546782bf8a
+PASS beszel install 601 ms Beszel installed: 0.21.1
+DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OPENED beszel 280 ms Beszel is running without a window and answers on 127.0.0.1:8090
+PASS beszel open-remove 280 ms: running service stopped by the removal: Beszel was removed
+2026-12-08T13:14:28+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8090
+2026-12-08T13:14:28+00:00	synthetic data SAME after the second removal
+2026-12-08T13:14:28+00:00	PASS NATIVE SERVICE CYCLE beszel; DATA KEPT

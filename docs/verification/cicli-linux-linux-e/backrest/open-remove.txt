@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OPENED backrest 280 ms Backrest is running without a window and answers on 127.0.0.1:9898
+PASS backrest open-remove 280 ms: running service stopped by the removal: Backrest was removed

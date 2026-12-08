@@ -24,3 +24,16 @@ La failure fixture Tauri Bash macOS #440 della parte5 resta documentata, fuori p
 
 PASS runner statico Air: 3 test sintetici (digest diverso blocca PASS; pubblicato ignoto resta ignoto; entrambe le versioni pianificate anche per firme già escluse).
 BUILT-FROM statico: c5e725e8c80a98b6d370dd92260ff559e2e82b8b, quattro sorgenti confrontati Pro/Air, osservatore e permission helper byte-esatti rispetto ai sorgenti del commit.
+
+PASS filtro Air completo: 128/128 pacchetti, 2 PASS della sola Frpc-Desktop 2.1.0→2.1.1.
+Altri esiti per pacchetto: 68 firma assente, 18 nessun bundle, 18 permessi,
+12 DMG non leggibile o SLA (motivo aggregato, non prova di 12 licenze), 8 lipo rifiutato, 2 Info.plist InvalidFile.
+Nessun mismatch di byte/SHA pubblicati e nessun download fallito.
+PASS node strumenti: 21 test, 0 fail/skip, solo Air.
+PASS gate CG/AX finale 2026-12-08T21:35:38.137106+00:00; nessun profilo/processo nostro.
+PASS workdir statici vuoti dopo smontaggio e rimozione dai percorsi scritti prima.
+PASS preferenze default/lista portachiavi uguali allo snapshot statico privato;
+lo snapshot è successivo all’avvio delle prime ispezioni, prima di ogni apertura app (nessuna in parte6).
+Main674c3801 (nuove verifiche Windows) unita in4b076797: solo fonte Windows/qualifiche altrui nella main;
+nessuna immagine Mac aggiunta dalla parte6. Mac183/Linux351/Windows124 dopo aggiornamento main.
+La prova Frpc sarà separata da questa PR dello script/fix442; 0 qualifiche parte6.

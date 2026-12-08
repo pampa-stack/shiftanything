@@ -1,0 +1,58 @@
+{
+  "id": "atomic-chat-previous",
+  "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/atomic-chat-mac-universal-2.6.5.zip",
+  "filename": "atomic-chat-mac-universal-2.6.5.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:28:16+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "Atomic Chat.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Atomic Chat.app",
+        "identity": {
+          "CFBundleIdentifier": "chat.atomic.app",
+          "CFBundleShortVersionString": "2.6.5",
+          "CFBundleVersion": "2.6.5",
+          "CFBundleExecutable": "Atomic-Chat"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=chat.atomic.app",
+          "TeamIdentifier=UT6WGPGTGR"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: SpaceshipIntelligence OU (UT6WGPGTGR)"
+        ],
+        "permissions": "PERMISSION NSAppleEventsUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSLocalNetworkUsageDescription NSMicrophoneUsageDescription com.apple.security.automation.apple-events com.apple.security.device.audio-input"
+      }
+    ]
+  },
+  "bytes": 463676229,
+  "sha256": "913888877d35fe481842b4d1041c4f4d1813aa0c1790437445e293e278ad8b11",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 463676229,
+    "sha256": "913888877d35fe481842b4d1041c4f4d1813aa0c1790437445e293e278ad8b11"
+  },
+  "app_id": "atomic-chat",
+  "pair_index": 0,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "2.6.5",
+    "tag": "v2.6.5",
+    "name": "atomic-chat-mac-universal-2.6.5.zip",
+    "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/atomic-chat-mac-universal-2.6.5.zip",
+    "bytes": 463676229,
+    "sha256": "913888877d35fe481842b4d1041c4f4d1813aa0c1790437445e293e278ad8b11",
+    "source": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.5",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-07T15:10:36Z"
+  }
+}

@@ -925,6 +925,7 @@ mod tests {
         assert!(verified_installs(Some(windows)).contains("photocraft"));
         // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
         let windows_zips = [
+            ("cutter", "v2.5.0", "Cutter-v2.5.0-Windows-x86_64.zip", 140_530_846, "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"),
             (
                 "godot-engine",
                 "4.7.2-stable",

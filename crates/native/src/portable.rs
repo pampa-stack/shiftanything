@@ -386,6 +386,8 @@ fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
             }
             app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe")))
                 || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
+                || artcraft_launcher_core::release::windows_zip_recipe(app.id)
+                    .is_some_and(|recipe| !recipe.exe.is_empty() && name.eq_ignore_ascii_case(recipe.exe))
                 || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
                 || (app.id == "logseq-db" && name.eq_ignore_ascii_case("Logseq.exe"))
                 || (app.id == "material-maker" && name.eq_ignore_ascii_case("material_maker.exe"))

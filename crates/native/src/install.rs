@@ -877,6 +877,12 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
     }
     #[cfg(windows)]
+    if let Some(repo) = release::reviewed_windows_zip_repo(app.id).filter(|_| asset.name.ends_with(".zip")) {
+        return (cfg!(target_arch = "x86_64") && app.release_repository() == repo && release::reviewed_windows_zip_asset(repo, release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
     if let Some(bound) = reviewed_windows_zip_bound(app, release, asset, cfg!(target_arch = "x86_64")) {
         return bound.then_some(()).ok_or_else(mismatch);
     }

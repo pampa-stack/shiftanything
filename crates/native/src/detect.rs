@@ -674,7 +674,9 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
 
 #[cfg(any(windows, test))]
 fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
-    if ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"].contains(&app) {
+    if ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"].contains(&app)
+        || artcraft_launcher_core::release::windows_zip_recipe(app).is_some_and(|recipe| recipe.zero_revision)
+    {
         version::parse_zero_revision_windows(product)
     } else if app == "godot-engine" {
         let label = product.trim().strip_suffix(".stable.official")?;

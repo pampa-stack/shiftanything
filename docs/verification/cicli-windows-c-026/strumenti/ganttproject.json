@@ -1,0 +1,3 @@
+{"id":"ganttproject","repo":"bardsoftware/ganttproject","proc":"GanttProject","like":"anttProject","names":["GanttProject-3.3","GanttProject-3.4"],"exes":[],"build":3,"wait":40,
+ "old":{"tag":"ganttproject-3.3.3330","name":"ganttproject-3.3.3330.msi","size":144514119,"sha256":"b4ac76bbfcfec8434478cf93a12dbd58536bf88a16e2f63c19d56415fcf459cb"},
+ "new":{"tag":"ganttproject-3.4.3400","name":"ganttproject-3.4.3400.msi","size":176370116,"sha256":"5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69"}}

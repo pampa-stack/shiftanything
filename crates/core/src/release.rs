@@ -2059,6 +2059,40 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
     })
 }
 
+/// A Windows x64 app that installs from a reviewed portable ZIP (receipts in [`crate::windows_zips`]): the repository whose
+/// releases carry it, and whether its executable reports the version with a trailing `.0` (`4.5.4.0` for `4.5.4`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WindowsZipRecipe {
+    pub repo: &'static str,
+    pub zero_revision: bool,
+    /// The executable at the root of the ZIP when it is not `<id>.exe`.
+    pub exe: &'static str,
+}
+
+/// The reviewed Windows x64 portable-ZIP recipe of an app, if it has one.
+pub fn windows_zip_recipe(id: &str) -> Option<WindowsZipRecipe> {
+    crate::windows_zips::recipe_of(id).map(|(repo, zero_revision, exe)| WindowsZipRecipe { repo, zero_revision, exe })
+}
+
+/// Repository of an app with a reviewed Windows x64 portable ZIP.
+pub fn reviewed_windows_zip_repo(id: &str) -> Option<&'static str> {
+    windows_zip_recipe(id).map(|recipe| recipe.repo)
+}
+
+/// Admit only the exact official ZIP whose cycle was reviewed, of a stable release whose tag names its version.
+pub fn reviewed_windows_zip_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    windows_zip_admitted(repo, release, asset, &reviewed_assets(repo, &release.tag).collect::<Vec<_>>())
+}
+
+/// The rule of [`reviewed_windows_zip_asset`] against the given receipts (`reviewed`), so a test can use receipts of its own.
+pub fn windows_zip_admitted(repo: &str, release: &Release, asset: &Asset, reviewed: &[Asset]) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".zip")
+        && reviewed.iter().any(|receipt| receipt == asset)
+}
+
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
     #[cfg(feature = "test-support")]
@@ -2308,6 +2342,11 @@ pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
                 && asset.name == format!("caesium-image-compressor-{version}-win-portable.zip")
         })
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// The reviewed assets of a release, for the callers outside this module.
+pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
+    reviewed_assets(repo, tag).collect()
 }
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
@@ -3791,7 +3830,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         _ => &[],
     };
-    let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));
+    let receipts = receipts
+        .iter()
+        .copied()
+        .chain(crate::linux_receipts::for_release(repo, tag))
+        .chain(crate::mac_receipts::for_release(repo, tag))
+        .chain(crate::windows_zips::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let url = if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))

@@ -168,6 +168,10 @@ async fn decide_native_action(request_id: String, approve: bool, open_after_inst
     state.lock().map_err(|e| e.to_string())?.decide(&request_id, approve, open_after_install.unwrap_or(false), quit_results)
 }
 #[tauri::command]
+fn decide_consent(app_id: String, sha256: String, approve: bool, state: tauri::State<'_, Mutex<NativeState>>) -> Result<(), String> {
+    state.lock().map_err(|e| e.to_string())?.decide_consent(&app_id, &sha256, approve)
+}
+#[tauri::command]
 async fn decide_ai_action(request_id: String, approve: bool, app: tauri::AppHandle) -> Result<(), String> {
     let state = app.state::<Mutex<NativeState>>();
     let work = state.lock().map_err(|e| e.to_string())?.begin_ai_decision(&request_id, approve)?;
@@ -309,6 +313,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             request_native_action,
             decide_native_action,
             decide_ai_action,
+            decide_consent,
             set_favorite,
             set_language,
             check_native_updates,

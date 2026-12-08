@@ -2687,10 +2687,10 @@ pub const FRPC_DESKTOP: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Frpc Desktop project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("priv.liujiawei.frpc.desktop"),
     site: Some("https://jwinks.com/p/frp/"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("Frpc-Desktop"),
+    mac_team: Some("8ZBJUXQCR8"),
 };
 
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {
@@ -5131,7 +5131,30 @@ pub const WIRESHARK: crate::CraftApp = crate::CraftApp {
     mac_team: Some("7Z6EMTD2C6"),
 };
 
+/// Installed on macOS only with the person's consent ([`crate::mac_consent`]).
+pub const CZKAWKA: crate::CraftApp = crate::CraftApp {
+    id: "czkawka",
+    name: "Czkawka",
+    tagline: "Find duplicate files and similar images",
+    repo: "qarmin/czkawka",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [56, 113, 193],
+    ink_light: [30, 82, 148],
+    ink_dark: [157, 197, 253],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Rafał Mikrut",
+    msi_publisher: None,
+    bundle: Some("com.github.qarmin.krokiet"),
+    site: Some("https://github.com/qarmin/czkawka"),
+    mac_bundle_name: Some("Krokiet"),
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    CZKAWKA,
     WIRESHARK,
     LABPLOT,
     KID3,

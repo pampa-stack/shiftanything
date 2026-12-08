@@ -1,0 +1,28 @@
+{
+ "id": "openwork-desktop",
+ "repo": "different-ai/openwork",
+ "proc": "OpenWork",
+ "like": "penwork",
+ "names": [
+  "OpenWork"
+ ],
+ "exes": [
+  "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\openwork-desktop\\OpenWork.exe"
+ ],
+ "build": 4,
+ "wait": 30,
+ "old": {
+  "tag": "v0.18.75",
+  "name": "openwork-win-x64-0.18.75.exe",
+  "size": 336232688,
+  "sha256": "297c38b9cd0c325a29ace0e0f3fc0ab610c4c88e134fb750db879f9c28d5d91b"
+ },
+ "new": {
+  "tag": "v0.18.76",
+  "name": "openwork-win-x64-0.18.76.exe",
+  "size": 350438024,
+  "sha256": "0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb"
+ },
+ "leftovers": [],
+ "force_close": true
+}

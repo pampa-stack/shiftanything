@@ -22,3 +22,15 @@ A program without a window gets no menu entry: an entry would start it outside t
 checks. Only the launcher starts it, and it stops the whole process group (what the program started too) on close, on a failed
 check, when the program ends before it answers, and before an update or a removal. A stop that does not succeed is an error,
 and the service stays in the launcher's record.
+
+## macOS: installs that need the person's consent
+
+`crates/core/src/mac_consent.rs` names where an app sits inside its publisher's Apple Silicon package: release file, bundle, and when needed the disk image inside a ZIP or the bare program inside it. The download must match the SHA-256 the release publishes. For each recipe one release is written down with size and hash, so it stays installable when the check has only GitHub's release pages; a newer release is taken only with the hash GitHub's API reports.
+
+- A disk image with a licence is not opened until the person has read the licence in the app and accepted it.
+- An app signed ad-hoc, or not by a Developer ID Apple has notarised, is placed only after the person agrees. The quarantine mark is then removed from that app's own folder.
+- An app whose bundle carries no signature at all, or a broken one, is not installed.
+- A bare program is put in a bundle of the launcher's own.
+- The architecture is read from the Mach-O headers of the program, or of the programs a starting script uses.
+
+The answer is kept for one app, release and hash (`mac-consent.json` in the launcher's data folder). Agents can request the install; only the person can answer, in the window. The older egui window cannot ask: there the install stops and says so.

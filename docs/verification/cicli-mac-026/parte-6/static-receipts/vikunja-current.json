@@ -1,0 +1,39 @@
+{
+  "id": "vikunja-current",
+  "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/veans-v2.8.0-darwin-10.15-arm64-full.zip",
+  "filename": "veans-v2.8.0-darwin-10.15-arm64-full.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:58:15+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "LICENSE",
+      "veans-v2.8.0-darwin-10.15-arm64",
+      "veans-v2.8.0-darwin-10.15-arm64.sha256"
+    ]
+  },
+  "bytes": 9194636,
+  "sha256": "d52872dc2bc8d2def62394735d40d2376d3ec7e8d1b33bec8729ae3c64fe252d",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 9194636,
+    "sha256": "d52872dc2bc8d2def62394735d40d2376d3ec7e8d1b33bec8729ae3c64fe252d"
+  },
+  "app_id": "vikunja",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.8.0",
+    "tag": "v2.8.0",
+    "name": "veans-v2.8.0-darwin-10.15-arm64-full.zip",
+    "url": "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/veans-v2.8.0-darwin-10.15-arm64-full.zip",
+    "bytes": 9194636,
+    "sha256": "d52872dc2bc8d2def62394735d40d2376d3ec7e8d1b33bec8729ae3c64fe252d",
+    "source": "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-05T20:44:21Z"
+  }
+}

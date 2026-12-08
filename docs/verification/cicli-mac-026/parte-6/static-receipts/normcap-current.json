@@ -1,0 +1,50 @@
+{
+  "id": "normcap-current",
+  "url": "https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-arm64-macOS.dmg",
+  "filename": "NormCap-0.6.0-arm64-macOS.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:53:19+0100",
+  "checks": {
+    "bundles": [
+      "NormCap.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "NormCap.app",
+        "identity": {
+          "CFBundleIdentifier": "eu.dynobo.normcap",
+          "CFBundleShortVersionString": "0.6.0",
+          "CFBundleVersion": "1",
+          "CFBundleExecutable": "NormCap"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=eu.dynobo.normcap",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 76008653,
+  "sha256": "69ce59d6ac3fb6420d62b7fc2ac5bf703b5b34eec05ad319a41b1c2f979f9ee2",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 76008653,
+    "sha256": "69ce59d6ac3fb6420d62b7fc2ac5bf703b5b34eec05ad319a41b1c2f979f9ee2"
+  },
+  "app_id": "normcap",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "0.6.0",
+    "tag": "v0.6.0",
+    "name": "NormCap-0.6.0-arm64-macOS.dmg",
+    "url": "https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-arm64-macOS.dmg",
+    "bytes": 76008653,
+    "sha256": "69ce59d6ac3fb6420d62b7fc2ac5bf703b5b34eec05ad319a41b1c2f979f9ee2",
+    "source": "https://github.com/dynobo/normcap/releases/tag/v0.6.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2025-08-31T18:35:22Z"
+  }
+}

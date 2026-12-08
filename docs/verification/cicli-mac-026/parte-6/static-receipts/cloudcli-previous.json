@@ -1,0 +1,55 @@
+{
+  "id": "cloudcli-previous",
+  "url": "https://github.com/siteboon/claudecodeui/releases/download/v1.37.8/cloudcli-desktop-1.37.8-mac-arm64.dmg",
+  "filename": "cloudcli-desktop-1.37.8-mac-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:27:22+0100",
+  "checks": {
+    "bundles": [
+      "CloudCLI.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "CloudCLI.app",
+        "identity": {
+          "CFBundleIdentifier": "ai.cloudcli.desktop",
+          "CFBundleShortVersionString": "1.37.8",
+          "CFBundleVersion": "1.37.8",
+          "CFBundleExecutable": "CloudCLI"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=ai.cloudcli.desktop",
+          "TeamIdentifier=4N7Y65SC4D"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Siteboon AI BV (4N7Y65SC4D)"
+        ],
+        "permissions": "PERMISSION NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription"
+      }
+    ]
+  },
+  "bytes": 119315739,
+  "sha256": "3d71ae41e4f47173683129c1b44ee2ca08c9899d3e3f40b1a8d8e58e616fdeb5",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 119315739,
+    "sha256": "3d71ae41e4f47173683129c1b44ee2ca08c9899d3e3f40b1a8d8e58e616fdeb5"
+  },
+  "app_id": "cloudcli",
+  "pair_index": 0,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "1.37.8",
+    "tag": "v1.37.8",
+    "name": "cloudcli-desktop-1.37.8-mac-arm64.dmg",
+    "url": "https://github.com/siteboon/claudecodeui/releases/download/v1.37.8/cloudcli-desktop-1.37.8-mac-arm64.dmg",
+    "bytes": 119315739,
+    "sha256": "3d71ae41e4f47173683129c1b44ee2ca08c9899d3e3f40b1a8d8e58e616fdeb5",
+    "source": "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.8",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-07T13:51:06Z"
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "aiderdesk",
+ "repo": "magiksoft/aider-desk",
+ "proc": "aider-desk",
+ "like": "aider-desk",
+ "names": [
+  "aider-desk"
+ ],
+ "exes": [
+  "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\aiderdesk\\aider-desk.exe"
+ ],
+ "build": 5,
+ "wait": 30,
+ "old": {
+  "tag": "v0.94.0",
+  "name": "aider-desk-0.94.0-setup.exe",
+  "size": 286171561,
+  "sha256": "61558e1f953cbc6d1cedf3ec033b2ff2113a17582c6d666feabccdaa0e475df8"
+ },
+ "new": {
+  "tag": "v0.95.0",
+  "name": "aider-desk-0.95.0-setup.exe",
+  "size": 286276195,
+  "sha256": "66dacbc1c7fd2184a746729f3ab42fb330032859aad0eaa5a9278d72055de8f7"
+ },
+ "leftovers": [],
+ "force_close": true
+}

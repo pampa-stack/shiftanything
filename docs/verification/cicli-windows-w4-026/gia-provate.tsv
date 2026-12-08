@@ -1,0 +1,19 @@
+id	motivo	referto
+bespoke-synth	si chiude all'avvio (0xC0000005)	cicli-windows-103
+qview	ZIP con due cartelle radice, rifiutato	cicli-windows-B-7dic
+sniffnet	nessuna finestra (manca wpcap.dll)	cicli-windows-B-7dic
+sunshine	servizio sempre attivo	cicli-windows-103
+trilium	ZIP con separatori inversi, rifiutato	cicli-windows-B-7dic
+ultimaker-cura	«Failed to probe OpenGL» nella VM	cicli-windows-103
+clash-verge-rev	la setup scrive HKLM, un servizio in ProgramData e il Menu Start di tutti: per macchina	cicli-windows-w2-026
+xournal	Program Files e HKLM: per macchina	cicli-windows-w2-026
+bleachbit	senza elevazione la setup esce con 666660	cicli-windows-w2-026
+activitywatch	app da vassoio: nessuna finestra da catturare	cicli-windows-w2-026
+openscreen	finestra trasparente: la cattura mostra ciò che sta dietro	cicli-windows-w2-026
+openhands-canvas	la 1.49.0 si apre con un errore di avvio dei servizi	cicli-windows-w2-026
+openwhispr	la finestra non si trova nella VM	cicli-windows-w2-026
+geany	la 2.0.0 non ha digest	cicli-windows-w2-026
+filee	né Inno né NSIS	cicli-windows-w2-026
+copyq	nessuna scheda-ricetta nel codice	cicli-windows-w2-026
+notepadnext	già provata e non verificata	cicli-windows-w2-026
+anythingllm	la setup da 396 MB non finisce entro 15 minuti nel probe	cicli-windows-w3-026

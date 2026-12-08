@@ -1,0 +1,37 @@
+{
+  "id": "vibe-kanban-previous",
+  "url": "https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.47.1795936102/macos-arm64-vibe-kanban-mcp.zip",
+  "filename": "macos-arm64-vibe-kanban-mcp.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:08+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "vibe-kanban-mcp"
+    ]
+  },
+  "bytes": 4648521,
+  "sha256": "67097ae08dc0cbcea243d4100eccb12fcb8f82e0e7afe6e2edd7c15a286d7a91",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 4648521,
+    "sha256": "67097ae08dc0cbcea243d4100eccb12fcb8f82e0e7afe6e2edd7c15a286d7a91"
+  },
+  "app_id": "vibe-kanban",
+  "pair_index": 0,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "0.1.47.1795936102",
+    "tag": "v0.1.47.1795936102",
+    "name": "macos-arm64-vibe-kanban-mcp.zip",
+    "url": "https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.47.1795936102/macos-arm64-vibe-kanban-mcp.zip",
+    "bytes": 4648521,
+    "sha256": "67097ae08dc0cbcea243d4100eccb12fcb8f82e0e7afe6e2edd7c15a286d7a91",
+    "source": "https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.47.1795936102",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-29T09:12:56Z"
+  }
+}

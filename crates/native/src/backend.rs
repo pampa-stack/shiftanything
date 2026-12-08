@@ -485,6 +485,20 @@ impl NativeBackend {
         crate::screenshots::CreatorMedia::new(self.http.clone(), self.paths.clone())
     }
 
+    /// Installs that stopped to ask the person something (macOS, see [`crate::mac_consent`]).
+    pub fn consent_questions(&self) -> Vec<artcraft_launcher_core::mac_consent::Question> {
+        crate::mac_consent::load(&self.paths).pending
+    }
+
+    /// The person's own answer to a waiting question; `false` when none matches.
+    pub fn answer_consent(&self, app: &str, sha256: &str, yes: bool) -> Result<bool, String> {
+        crate::mac_consent::answer(&self.paths, app, sha256, yes)
+    }
+
+    pub fn forget_consent_questions(&self) {
+        crate::mac_consent::forget_questions(&self.paths);
+    }
+
     /// Explicit verification context for macOS. Requires a redirected HOME/CF profile, uses
     /// only its owned manifest, destinations and pins, and cannot configure external clients.
     /// This is a profile boundary, not an OS sandbox for third-party software.

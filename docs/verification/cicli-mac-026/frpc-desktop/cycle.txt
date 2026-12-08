@@ -1,0 +1,58 @@
+Ciclo reale Air Apple Silicon, 2026-12-08T21:49→21:53Z.
+BUILT-FROM c121aa9017d74dc50729f1a0ac364464b388ed09
+Solo testo: nessuna immagine Mac.
+Inventario preventivo: 224542 voci; 377 protette opache nei contenuti, limite dichiarato.
+Baseline opache e NOTICE di altre app omessi: mai letti nei contenuti, copiati, rimossi o ripristinati.
+PASS identity seed before profile frpc-desktop ["8zbjuxqcr8", "frpc-desktop", "nanjing qpace technology co., ltd.", "priv.liujiawei.frpc.desktop"]
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+PASS OFFICIAL v2.1.0 Dmg https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.0/Frpc-Desktop_2.1.0_universal.dmg 17517283 3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2
+PASS OFFICIAL v2.1.1 Dmg https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.1/Frpc-Desktop_2.1.1_universal.dmg 17517462 7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc
+NATIVE ORIGIN frpc-desktop GitHub
+PASS OFFICIAL v2.1.0 Dmg https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.0/Frpc-Desktop_2.1.0_universal.dmg 17517283 3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2
+PASS NATIVE frpc-desktop install: Frpc Desktop installed: 2.1.0; package_bytes=17517283; elapsed=41.702s
+PASS copied native bundle static gate v2.1.0 {'CFBundleIdentifier': 'priv.liujiawei.frpc.desktop', 'CFBundleShortVersionString': '2.1.0', 'CFBundleVersion': '2.1.0', 'CFBundleExecutable': 'frpc-desktop'} ['Identifier=priv.liujiawei.frpc.desktop', 'TeamIdentifier=8ZBJUXQCR8']
+PASS NATIVE frpc-desktop open: Launch request accepted; bundle=<profile>/Applications/Frpc-Desktop.app
+PRIVATE APP PIDS ['53900']
+APP OPEN EVIDENCE AX window
+0 AXWindow | Frpc-Desktop
+1  AXGroup
+2  AXButton
+3  AXButton
+4   AXGroup
+5  AXButton
+6  AXStaticText | Frpc-Desktop
+
+TCC open-before services ['Camera', 'DeveloperTool', 'ListenEvent', 'Microphone', 'ScreenCapture'] prompted []
+TCC OPEN EVIDENCE {"complete": true, "granted": [], "prompted": [], "requests": [{"authReasons": [5], "authValues": [1], "msgID": "450.5160", "roles": {"accessing": ["priv.liujiawei.frpc.desktop"], "requesting": ["com.apple.windowserver"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "450.5257", "roles": {"accessing": ["priv.liujiawei.frpc.desktop"], "requesting": ["com.apple.windowserver"]}, "services": ["kTCCServiceScreenCapture"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "450.5258", "roles": {"accessing": ["com.apple.appkit.xpc.themewidgetcontrolviewservice"], "requesting": ["com.apple.windowserver"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [0], "msgID": "460.200", "roles": {"accessing": ["com.apple.webkit.gpu"], "requesting": ["com.apple.tccd"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceMicrophone"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "53900.1", "roles": {"requesting": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [0], "authValues": [1], "msgID": "53900.2", "roles": {"requesting": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceMicrophone"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [0], "authValues": [1], "msgID": "53900.3", "roles": {"requesting": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceCamera"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [0], "msgID": "53932.2", "roles": {"requesting": ["com.apple.webkit.gpu"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceMicrophone"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "54097.1", "roles": {"requesting": ["com.apple.appkit.xpc.themewidgetcontrolviewservice"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [0], "msgID": "553.2004", "roles": {"accessing": ["priv.liujiawei.frpc.desktop"], "requesting": ["com.apple.syspolicyd"]}, "services": ["kTCCServiceDeveloperTool"], "subjects": ["priv.liujiawei.frpc.desktop"]}]}
+PASS private app processes absent after open-before
+NATIVE ORIGIN frpc-desktop GitHub
+PASS OFFICIAL v2.1.1 Dmg https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.1/Frpc-Desktop_2.1.1_universal.dmg 17517462 7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc
+PASS NATIVE frpc-desktop update: Frpc Desktop updated to 2.1.1; package_bytes=17517462; elapsed=11.433s
+PASS copied native bundle static gate v2.1.1 {'CFBundleIdentifier': 'priv.liujiawei.frpc.desktop', 'CFBundleShortVersionString': '2.1.1', 'CFBundleVersion': '2.1.1', 'CFBundleExecutable': 'frpc-desktop'} ['Identifier=priv.liujiawei.frpc.desktop', 'TeamIdentifier=8ZBJUXQCR8']
+PASS NATIVE frpc-desktop open: Launch request accepted; bundle=<profile>/Applications/Frpc-Desktop.app
+PRIVATE APP PIDS ['54203']
+APP OPEN EVIDENCE AX window
+0 AXWindow | Frpc-Desktop
+1  AXGroup
+2  AXButton
+3  AXButton
+4   AXGroup
+5  AXButton
+6  AXStaticText | Frpc-Desktop
+
+TCC open services ['Camera', 'DeveloperTool', 'ListenEvent', 'Microphone', 'ScreenCapture'] prompted []
+TCC OPEN EVIDENCE {"complete": true, "granted": [], "prompted": [], "requests": [{"authReasons": [5], "authValues": [1], "msgID": "450.5271", "roles": {"accessing": ["priv.liujiawei.frpc.desktop"], "requesting": ["com.apple.windowserver"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "450.5368", "roles": {"accessing": ["priv.liujiawei.frpc.desktop"], "requesting": ["com.apple.windowserver"]}, "services": ["kTCCServiceScreenCapture"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "450.5369", "roles": {"accessing": ["com.apple.appkit.xpc.themewidgetcontrolviewservice"], "requesting": ["com.apple.windowserver"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [0], "msgID": "460.202", "roles": {"accessing": ["com.apple.webkit.gpu"], "requesting": ["com.apple.tccd"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceMicrophone"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "54203.1", "roles": {"requesting": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [0], "authValues": [1], "msgID": "54203.2", "roles": {"requesting": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceMicrophone"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [0], "authValues": [1], "msgID": "54203.3", "roles": {"requesting": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceCamera"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [0], "msgID": "54215.2", "roles": {"requesting": ["com.apple.webkit.gpu"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceMicrophone"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [1], "msgID": "54449.1", "roles": {"requesting": ["com.apple.appkit.xpc.themewidgetcontrolviewservice"], "responsible": ["priv.liujiawei.frpc.desktop"]}, "services": ["kTCCServiceListenEvent"], "subjects": ["priv.liujiawei.frpc.desktop"]}, {"authReasons": [5], "authValues": [0], "msgID": "553.2008", "roles": {"accessing": ["priv.liujiawei.frpc.desktop"], "requesting": ["com.apple.syspolicyd"]}, "services": ["kTCCServiceDeveloperTool"], "subjects": ["priv.liujiawei.frpc.desktop"]}]}
+PASS private app processes absent after open
+PASS NATIVE frpc-desktop remove: Frpc Desktop was removed; package_bytes=0; elapsed=0.141s
+PASS NATIVE LIFECYCLE frpc-desktop await outside cleanup and personal Keychain final checks
+PASS no app identifiers in readable paths outside profile after 10s; TCC opaque contents not covered; no personal entries copied or removed
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+PASS NATIVE CYCLE frpc-desktop, private Trash and synthetic data preserved

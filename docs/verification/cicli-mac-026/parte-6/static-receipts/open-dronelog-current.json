@@ -1,0 +1,50 @@
+{
+  "id": "open-dronelog-current",
+  "url": "https://github.com/arpanghosh8453/open-dronelog/releases/download/4.0.0/open-dronelog_4.0.0_darwin_aarch64.dmg",
+  "filename": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:14:34+0100",
+  "checks": {
+    "bundles": [
+      "Open DroneLog.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Open DroneLog.app",
+        "identity": {
+          "CFBundleIdentifier": "com.drone-logbook",
+          "CFBundleShortVersionString": "4.0.0",
+          "CFBundleVersion": "4.0.0",
+          "CFBundleExecutable": "open-dronelog"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=open_dronelog",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/Open DroneLog.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 17298503,
+  "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 17298503,
+    "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e"
+  },
+  "app_id": "open-dronelog",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "4.0.0",
+    "tag": "4.0.0",
+    "name": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+    "url": "https://github.com/arpanghosh8453/open-dronelog/releases/download/4.0.0/open-dronelog_4.0.0_darwin_aarch64.dmg",
+    "bytes": 17298503,
+    "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+    "source": "https://github.com/arpanghosh8453/open-dronelog/releases/tag/4.0.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-07T21:49:05Z"
+  }
+}

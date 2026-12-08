@@ -1,0 +1,50 @@
+{
+  "id": "openhands-canvas-previous",
+  "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.50.0/OpenHands-Agent-Canvas-1.50.0-universal.dmg",
+  "filename": "OpenHands-Agent-Canvas-1.50.0-universal.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:08:30+0100",
+  "checks": {
+    "bundles": [
+      "OpenHands Agent Canvas.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "OpenHands Agent Canvas.app",
+        "identity": {
+          "CFBundleIdentifier": "dev.openhands.agent-canvas",
+          "CFBundleShortVersionString": "1.50.0",
+          "CFBundleVersion": "1.50.0",
+          "CFBundleExecutable": "OpenHands Agent Canvas"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/OpenHands Agent Canvas.app: code object is not signed at all\n"
+      }
+    ]
+  },
+  "bytes": 350444321,
+  "sha256": "8a0a572cb4c6a3f954ce409949a25fb7bc4b015af99ebc03ca08f21e818425a2",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 350444321,
+    "sha256": "8a0a572cb4c6a3f954ce409949a25fb7bc4b015af99ebc03ca08f21e818425a2"
+  },
+  "app_id": "openhands-canvas",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.50.0",
+    "tag": "v1.50.0",
+    "name": "OpenHands-Agent-Canvas-1.50.0-universal.dmg",
+    "url": "https://github.com/OpenHands/OpenHands/releases/download/v1.50.0/OpenHands-Agent-Canvas-1.50.0-universal.dmg",
+    "bytes": 350444321,
+    "sha256": "8a0a572cb4c6a3f954ce409949a25fb7bc4b015af99ebc03ca08f21e818425a2",
+    "source": "https://github.com/OpenHands/OpenHands/releases/tag/v1.50.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-07T10:13:23Z"
+  }
+}

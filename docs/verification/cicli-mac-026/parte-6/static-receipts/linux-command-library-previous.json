@@ -1,0 +1,37 @@
+{
+  "id": "linux-command-library-previous",
+  "url": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v3.6.0/cli-macos-arm64.zip",
+  "filename": "cli-macos-arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:13:56+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "lcl"
+    ]
+  },
+  "bytes": 6347073,
+  "sha256": "a67591dddfc218662f1f0612466d39a42b7b1e07804507f6184e694f9a42407a",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 6347073,
+    "sha256": "a67591dddfc218662f1f0612466d39a42b7b1e07804507f6184e694f9a42407a"
+  },
+  "app_id": "linux-command-library",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "3.6.0",
+    "tag": "v3.6.0",
+    "name": "cli-macos-arm64.zip",
+    "url": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v3.6.0/cli-macos-arm64.zip",
+    "bytes": 6347073,
+    "sha256": "a67591dddfc218662f1f0612466d39a42b7b1e07804507f6184e694f9a42407a",
+    "source": "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/tag/v3.6.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-03-12T12:23:07Z"
+  }
+}

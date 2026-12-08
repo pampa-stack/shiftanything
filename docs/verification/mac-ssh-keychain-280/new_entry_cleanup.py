@@ -27,9 +27,11 @@ def metadata(path):
 
 def entry_snapshot(login_home):
     result = {}
-    for folder in WATCHED:
-        root = login_home / 'Library' / folder
-        roots = [root, root / 'ByHost'] if folder == 'Preferences' else [root]
+    roots_to_watch = [(login_home / 'Library' / folder, folder == 'Preferences')
+                      for folder in WATCHED]
+    roots_to_watch.append((login_home / '.config', False))
+    for root, preferences in roots_to_watch:
+        roots = [root, root / 'ByHost'] if preferences else [root]
         for directory in roots:
             if directory.is_symlink():
                 raise RuntimeError(f'STOP symlinked watched directory: {directory}')
@@ -38,7 +40,7 @@ def entry_snapshot(login_home):
             with os.scandir(directory) as entries:
                 for entry in entries:
                     path = directory / entry.name
-                    if folder == 'Preferences' and not entry.name.endswith('.plist'):
+                    if preferences and not entry.name.endswith('.plist'):
                         continue
                     result[str(path)] = metadata(path)
     return result

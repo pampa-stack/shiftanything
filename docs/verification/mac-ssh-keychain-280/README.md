@@ -152,7 +152,7 @@ La regia ha autorizzato `--cleanup-new-entries` dopo la dimostrazione che HOME e
 CFFIXED_USER_HOME non isolano CFPreferences. Senza il flag rimane lo STOP sui nuovi
 file. Con il flag, per il solo ciclo di prova: baseline persistente di nomi e
 metadati dei plist Preferences/ByHost e delle voci al primo livello di Application
-Support, Caches, Saved Application State, HTTPStorages e WebKit; i nuovi percorsi
+Support, Caches, Saved Application State, HTTPStorages, WebKit e `~/.config`; i nuovi percorsi
 sono registrati e ammessi. Una voce già presente modificata o cancellata ferma la
 prova. Le modifiche a plist Apple preesistenti estranei ai bundle privati sono
 NOTICE: `com.apple.*`, `systemgroup.com.apple.*` e la lista chiusa ContextStoreAgent,

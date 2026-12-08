@@ -28,6 +28,40 @@ class CleanupTests(unittest.TestCase):
     def guard(self, domains=()):
         return module.NewEntryCleanup(self.login, self.home, lambda _home: set(domains))
 
+    def test_new_config_folder_is_backed_up_before_exact_removal(self):
+        config = self.login / '.config'
+        config.mkdir()
+        old = config / 'existing'
+        old.write_bytes(b'old synthetic data')
+        guard = self.guard()
+        new = config / 'new-app'
+        new.mkdir()
+        (new / 'settings').write_bytes(b'new synthetic data')
+        guard.check()
+        guard.finish({}, wait=lambda _seconds: None)
+        self.assertFalse(new.exists())
+        backup = self.home / '.outside-backup/.config/new-app/settings'
+        self.assertEqual(backup.read_bytes(), b'new synthetic data')
+        self.assertEqual(old.read_bytes(), b'old synthetic data')
+        self.assertIn(str(new), (self.home / 'outside-cleanup-paths.txt').read_text())
+
+    def test_existing_config_entry_change_stops_and_preserves_it(self):
+        config = self.login / '.config'
+        config.mkdir()
+        old = config / 'com.apple.synthetic'
+        old.touch()
+        guard = self.guard()
+        old.write_bytes(b'changed existing synthetic data')
+        with self.assertRaisesRegex(RuntimeError, r'\.config/com.apple.synthetic'):
+            guard.check()
+        self.assertTrue(old.exists())
+
+    def test_symlinked_config_root_stops_before_baseline(self):
+        (self.login / '.config').symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(RuntimeError, 'symlinked watched directory'):
+            self.guard()
+        self.assertFalse((self.home / 'outside-baseline.json').exists())
+
     def test_backup_precedes_defaults_delete_and_old_entries_are_preserved(self):
         old = self.prefs / 'org.example.old.plist'
         old.write_bytes(b'old synthetic data')

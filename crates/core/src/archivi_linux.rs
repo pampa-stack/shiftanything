@@ -435,6 +435,94 @@ pub const CERTIMATE: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of SFTPGo Community (a server without a window).
+pub const SFTPGO: crate::CraftApp = crate::CraftApp {
+    id: "sftpgo",
+    name: "SFTPGo Community",
+    tagline: "File transfer server for SFTP, FTP and WebDAV with a web admin panel",
+    repo: "drakkan/sftpgo",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [225, 120, 50],
+    ink_light: [130, 64, 16],
+    ink_dark: [246, 196, 150],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "SFTPGo Project",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://sftpgo.com/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Velociraptor (a server without a window).
+pub const VELOCIRAPTOR: crate::CraftApp = crate::CraftApp {
+    id: "velociraptor",
+    name: "Velociraptor",
+    tagline: "Collect and hunt for forensic evidence on endpoints from a local web console",
+    repo: "Velocidex/velociraptor",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 110, 170],
+    ink_light: [28, 66, 112],
+    ink_dark: [168, 200, 238],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Velocidex contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://docs.velociraptor.app"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of WireGuard Portal (a server without a window).
+pub const WG_PORTAL: crate::CraftApp = crate::CraftApp {
+    id: "wg-portal",
+    name: "WireGuard Portal",
+    tagline: "Manage WireGuard interfaces, peers and configuration files from a web portal",
+    repo: "h44z/wg-portal",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [160, 40, 40],
+    ink_light: [110, 24, 24],
+    ink_dark: [238, 168, 168],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Christoph Haas and contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://wgportal.org/latest/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of SilverBullet Server (a server without a window).
+pub const SILVERBULLET: crate::CraftApp = crate::CraftApp {
+    id: "silverbullet",
+    name: "SilverBullet Server",
+    tagline: "Markdown notes and personal knowledge base in the browser, kept as plain files",
+    repo: "silverbulletmd/silverbullet",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 70, 120],
+    ink_light: [40, 40, 90],
+    ink_dark: [180, 180, 238],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Zef Hemel and contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://silverbullet.md/server"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// The install identity of Navidrome (a music server without a window).
 pub const NAVIDROME: crate::CraftApp = crate::CraftApp {
     id: "navidrome",
@@ -1003,6 +1091,187 @@ pub static RECIPES: &[ArchiveRecipe] = &[
             },
         ],
     },
+    // SFTPGo ships its program with its web pages (`static/`, `templates/`, `openapi/`) at the top of the archive, with no
+    // folder around them. `--config-dir ./data` puts the database and the host keys it makes in `data/`; the pages are found from
+    // there (`../static`). The web admin and the SFTP listener are put on the loopback address; every other listener is off by
+    // default. "Open" is `/healthz` answering 200 (`docs/verification/cicli-linux-linux-g/sftpgo`). The archive is a `.tar.xz`.
+    ArchiveRecipe {
+        id: "sftpgo",
+        repo: "drakkan/sftpgo",
+        layout: ArchiveLayout {
+            entry: "sftpgo",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Network;FileTransfer;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 400, bytes: 200_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["serve", "--config-dir", "./data"],
+            env: &[
+                ("SFTPGO_HTTPD__BINDINGS__0__ADDRESS", "127.0.0.1"),
+                ("SFTPGO_HTTPD__BINDINGS__0__PORT", "8080"),
+                ("SFTPGO_HTTPD__STATIC_FILES_PATH", "../static"),
+                ("SFTPGO_HTTPD__TEMPLATES_PATH", "../templates"),
+                ("SFTPGO_HTTPD__OPENAPI_PATH", "../openapi"),
+                ("SFTPGO_SMTP__TEMPLATES_PATH", "../templates"),
+                ("SFTPGO_SFTPD__BINDINGS__0__ADDRESS", "127.0.0.1"),
+                ("SFTPGO_SFTPD__BINDINGS__0__PORT", "2022"),
+            ],
+            port: 8080,
+            path: "/healthz",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v2.7.5",
+                name: "sftpgo_v2.7.5_linux_x86_64.tar.xz",
+                size: 14_974_788,
+                sha256: "6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa",
+            },
+            Receipt {
+                tag: "v2.7.6",
+                name: "sftpgo_v2.7.6_linux_x86_64.tar.xz",
+                size: 16_285_680,
+                sha256: "71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4",
+            },
+        ],
+    },
+    // Velociraptor is one program in a `.gz` (the file inside is the program). `gui` is its single-computer mode: it keeps
+    // its datastore in `data/`, brings up the console on `127.0.0.1:8889` (HTTPS) and its monitoring page on `127.0.0.1:8003`;
+    // `--noclient` leaves out the endpoint agent and `--nobrowser` the browser. "Open" is the monitoring page answering
+    // 200 (`/metrics`), because the console itself speaks HTTPS only. In this mode the console needs no password: whoever
+    // can reach 127.0.0.1 is its administrator (`docs/verification/cicli-linux-linux-g/velociraptor`).
+    ArchiveRecipe {
+        id: "velociraptor",
+        repo: "Velocidex/velociraptor",
+        layout: ArchiveLayout {
+            entry: "velociraptor",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Security;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1, bytes: 160_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["gui", "--datastore", "./data", "--nobrowser", "--noclient", "--nobanner"],
+            env: &[],
+            port: 8003,
+            path: "/metrics",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v0.77.3",
+                name: "velociraptor-v0.77.3-linux-amd64.gz",
+                size: 30_350_671,
+                sha256: "c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8",
+            },
+            Receipt {
+                tag: "v0.77.4",
+                name: "velociraptor-v0.77.4-linux-amd64.gz",
+                size: 30_819_627,
+                sha256: "890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157",
+            },
+        ],
+    },
+    // WireGuard Portal is one program with no extension. It keeps its database in `data/` of its folder. Its web page and
+    // its metrics page are both put on the loopback address. "Open" is `/api/v0/config/settings` answering 200
+    // (`docs/verification/cicli-linux-linux-g/wg-portal`). It manages WireGuard interfaces only when it runs with the
+    // rights to (the launcher starts it as the user), so here it is the portal and its database.
+    ArchiveRecipe {
+        id: "wg-portal",
+        repo: "h44z/wg-portal",
+        layout: ArchiveLayout {
+            entry: "wg-portal",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Network;Security;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[],
+            env: &[
+                ("WG_PORTAL_WEB_LISTENING_ADDRESS", "127.0.0.1:8888"),
+                ("WG_PORTAL_WEB_EXTERNAL_URL", "http://127.0.0.1:8888"),
+                ("WG_PORTAL_STATISTICS_LISTENING_ADDRESS", "127.0.0.1:8787"),
+            ],
+            port: 8888,
+            path: "/api/v0/config/settings",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v2.3.0",
+                name: "wg-portal_linux_amd64",
+                size: 43_237_538,
+                sha256: "241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61",
+            },
+            Receipt {
+                tag: "v2.3.1",
+                name: "wg-portal_linux_amd64",
+                size: 43_237_538,
+                sha256: "f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51",
+            },
+        ],
+    },
+    // SilverBullet's `.zip` holds one program. It serves the folder it is given (`space/`, the user's notes) on the loopback
+    // address. The first visit (an empty folder) is its setup page, which redirects (307); once the folder holds notes the
+    // server asks for a login (401). Either answer is "open" (`docs/verification/cicli-linux-linux-g/silverbullet`).
+    ArchiveRecipe {
+        id: "silverbullet",
+        repo: "silverbulletmd/silverbullet",
+        layout: ArchiveLayout {
+            entry: "silverbullet",
+            keep: &[],
+            user_folders: &[UserFolder { path: "space", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;TextEditor;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["--hostname", "127.0.0.1", "--port", "3000", "./space"],
+            env: &[],
+            port: 3000,
+            path: "/",
+            status: &[200, 302, 303, 307, 401],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "3.0.0",
+                name: "silverbullet-server-linux-x86_64.zip",
+                size: 21_047_921,
+                sha256: "8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e",
+            },
+            Receipt {
+                tag: "3.0.1",
+                name: "silverbullet-server-linux-x86_64.zip",
+                size: 21_077_446,
+                sha256: "daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14",
+            },
+        ],
+    },
     // ARCHIVE-RECIPES-END
 ];
 
@@ -1112,7 +1381,9 @@ mod tests {
             assert_eq!((tags.len(), sums.len()), (recipe.receipts.len(), recipe.receipts.len()), "{}", recipe.id);
             for receipt in recipe.receipts {
                 assert!(is_hex64(receipt.sha256) && receipt.sha256 == receipt.sha256.to_ascii_lowercase(), "{}", receipt.name);
-                assert!((receipt.name.ends_with(".tar.gz") || receipt.name.ends_with(".zip")) && receipt.size > 1_000_000, "{}", receipt.name);
+                // An archive (`.tar.gz`, `.tar.xz`, `.zip`), a `.gz` of one program, or one program with no extension at all.
+                let known = [".tar.gz", ".tar.xz", ".zip", ".gz"].iter().any(|suffix| receipt.name.ends_with(suffix));
+                assert!((known || !receipt.name.contains('.')) && receipt.size > 1_000_000, "{}", receipt.name);
                 let version = release_tag_version(recipe.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
                 assert!(
                     version.pre.is_empty() && (version.build.is_empty() || keeps_publisher_revision(recipe.repo)),

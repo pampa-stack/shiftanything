@@ -1,0 +1,81 @@
+2026-12-08T18:05:47+00:00	BUILT-FROM commit=49634b71336e6c766fcf9ecb7e23ff2408f9ea0c launcher-binary-sha256=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86 sha256-in-guest=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86
+2026-12-08T18:05:47+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=b33c8f9dc0865b15 uid=1000
+DIGESTS sha256sum=receipt=launcher=github 6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa
+OFFICIAL v2.7.5 https://github.com/drakkan/sftpgo/releases/download/v2.7.5/sftpgo_v2.7.5_linux_x86_64.tar.xz bytes=14974788 sha256=6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa
+FOLDER /home/ubuntu/c/sftpgo/profile/data/shiftanything/apps/sftpgo version=2.7.5 archive=sftpgo_v2.7.5_linux_x86_64.tar.xz bytes=14974788 sha256=6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa identity-file-sha256=fe9b7c96eec205e7ab43195de534b0f0ca231a9af5f9667cfe09bc83238d940a
+PASS sftpgo install 1282 ms SFTPGo Community installed: 2.7.5
+DIGESTS sha256sum=receipt=launcher=github 6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa
+OFFICIAL v2.7.5 https://github.com/drakkan/sftpgo/releases/download/v2.7.5/sftpgo_v2.7.5_linux_x86_64.tar.xz bytes=14974788 sha256=6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa
+OPENED sftpgo 281 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+## GET http://127.0.0.1:8080/healthz
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Server: SFTPGo/2.7.5
+Date: Tue, 08 Dec 2026 18:05:51 GMT
+Content-Length: 2
+
+ok
+## listening
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:2022      0.0.0.0:*    users:(("sftpgo",pid=3381,fd=9))
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*    users:(("sftpgo",pid=3381,fd=8))
+OPENED sftpgo 281 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+PASS sftpgo open-old 281 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+2026-12-08T18:05:51+00:00	STOPPED at close of the launcher (old): nothing listens on 8080, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+527017d1dabcc54970b68633332c9262d3ae59b58dbdff6b120c35afec967711  data/id_ecdsa
+02ce41c67b27dc13857b06ea273a7efa4eaeeafa7ec3d977d7d11c5286d40d90  data/id_ecdsa.pub
+361ce19713877bfd7db6fe6e8d5e794b6e0edee95a683ddf228cb8956af52f1c  data/id_ed25519
+3943bb09ed22d1ea7a78652f6ba2e6e310225fb72a14e9a5216051a927bfd0ab  data/id_ed25519.pub
+bbfb2832d8997619fb47ef42722a39d18f7bb93e82e5969c5dbfc982a0af1ad2  data/id_rsa
+b311e852d28043a97e65cfce6938deb69c2e60b24975967188227c9ce5115f03  data/id_rsa.pub
+bd755df23f8356ab71e516bfe6bb2b53a197971060a9ad61d9c86c958449c657  data/sftpgo.db
+5376ff00270af65377252f342e409692d2f8167ab038536b04198aa84a8e6923  data/sftpgo.log
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+DIGESTS sha256sum=receipt=launcher=github 6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa
+OFFICIAL v2.7.5 https://github.com/drakkan/sftpgo/releases/download/v2.7.5/sftpgo_v2.7.5_linux_x86_64.tar.xz bytes=14974788 sha256=6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa
+FOLDER /home/ubuntu/c/sftpgo/profile/data/shiftanything/apps/sftpgo version=2.7.6 archive=sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4 identity-file-sha256=c1b3ee4f7ff0baaf8424a3c0c33c5cc470ed4f72c920a3f7a705bdc60fd77124
+PASS sftpgo update 3730 ms SFTPGo Community updated to 2.7.6
+2026-12-08T18:05:55+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OPENED sftpgo 280 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+## GET http://127.0.0.1:8080/healthz
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+Server: SFTPGo/2.7.6
+Date: Tue, 08 Dec 2026 18:05:56 GMT
+Content-Length: 2
+
+ok
+## listening
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:2022      0.0.0.0:*    users:(("sftpgo",pid=3961,fd=8))
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*    users:(("sftpgo",pid=3961,fd=9))
+OPENED sftpgo 280 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+PASS sftpgo open-new 280 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+2026-12-08T18:05:56+00:00	STOPPED at close of the launcher (new): nothing listens on 8080, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+PASS sftpgo open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T18:05:57+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+PASS sftpgo remove 40 ms SFTPGo Community was removed
+2026-12-08T18:05:57+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+FOLDER /home/ubuntu/c/sftpgo/profile/data/shiftanything/apps/sftpgo version=2.7.6 archive=sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4 identity-file-sha256=c1b3ee4f7ff0baaf8424a3c0c33c5cc470ed4f72c920a3f7a705bdc60fd77124
+PASS sftpgo install 1282 ms SFTPGo Community installed: 2.7.6
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OPENED sftpgo 282 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+PASS sftpgo open-remove 282 ms: running service stopped by the removal: SFTPGo Community was removed
+2026-12-08T18:05:59+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8080
+2026-12-08T18:05:59+00:00	synthetic data SAME after the second removal
+2026-12-08T18:05:59+00:00	PASS NATIVE SERVICE CYCLE sftpgo; DATA KEPT

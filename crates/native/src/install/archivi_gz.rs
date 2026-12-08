@@ -91,6 +91,32 @@ pub fn app_folder(app: &CraftApp, entry: &Path) -> Option<PathBuf> {
     (folder.file_name()? == app.id).then(|| folder.to_path_buf())
 }
 
+/// Makes the recipe's user folders that don't exist yet, inside `folder`, before a program without a window starts: some
+/// programs (Velociraptor) refuse a data folder that isn't there. One component at a time and never through a link: each
+/// step is looked at with `symlink_metadata`, and a link or a file where a folder is expected (in the middle or at the
+/// end) is refused, because the service would otherwise write outside the app folder.
+pub fn make_user_folders(folder: &Path, layout: &artcraft_launcher_core::pending::ArchiveLayout) -> Result<(), String> {
+    for user in layout.user_folders {
+        let relative = Path::new(user.path);
+        if relative.as_os_str().is_empty() || !relative.components().all(|part| matches!(part, std::path::Component::Normal(_))) {
+            return Err("the recipe names a path outside the app folder".into());
+        }
+        let mut here = folder.to_path_buf();
+        for part in relative.components() {
+            here.push(part);
+            match std::fs::symlink_metadata(&here) {
+                Ok(meta) if meta.is_dir() => {}
+                Ok(_) => return Err(format!("{} is a link or a file, not a folder: refusing to start from it", here.display())),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                    std::fs::create_dir(&here).map_err(|e| format!("couldn't create {} ({e})", here.display()))?;
+                }
+                Err(error) => return Err(format!("couldn't look at {} ({error})", here.display())),
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Whether a process of this machine runs from `folder`: its program is inside it, or its working
 /// folder is (a `java` or `python` started by the app's script has neither the entry nor the folder
 /// in its command line). Read from `/proc`; a process that can't be read counts as not running.
@@ -212,5 +238,54 @@ mod tests {
         assert_eq!(status_of(b"HTTP/1.1 302 Found\r\n"), Some(302));
         assert_eq!(status_of(b"SSH-2.0-OpenSSH\r\n"), None);
         assert_eq!(status_of(b""), None);
+    }
+
+    #[test]
+    fn the_users_folders_are_made_one_step_at_a_time_and_never_through_a_link() {
+        use artcraft_launcher_core::pending::UserFolder;
+        let layout = |path: &'static str| ArchiveLayout {
+            entry: "run",
+            keep: &[],
+            user_folders: Box::leak(Box::new([UserFolder { path, shipped: &[] }])),
+            libraries: &[],
+            plain_path_only: false,
+        };
+        let root = tempfile::tempdir().unwrap();
+        let outside = root.path().join("outside");
+        std::fs::create_dir(&outside).unwrap();
+        let fresh = |name: &str| {
+            let folder = root.path().join(name);
+            std::fs::create_dir(&folder).unwrap();
+            folder
+        };
+        // Missing folders are made, nested ones too, and what the user put in stays.
+        let folder = fresh("app");
+        make_user_folders(&folder, &layout("data/deep")).unwrap();
+        assert!(folder.join("data/deep").is_dir());
+        std::fs::write(folder.join("data/deep/mine"), "x").unwrap();
+        make_user_folders(&folder, &layout("data/deep")).unwrap();
+        assert_eq!(std::fs::read_to_string(folder.join("data/deep/mine")).unwrap(), "x");
+        // A link in the middle: nothing is made through it.
+        let middle = fresh("middle");
+        std::os::unix::fs::symlink(&outside, middle.join("data")).unwrap();
+        assert!(make_user_folders(&middle, &layout("data/deep")).is_err());
+        // A link at the end, to a folder outside or to a folder inside, is refused too.
+        let last = fresh("last");
+        std::os::unix::fs::symlink(&outside, last.join("data")).unwrap();
+        assert!(make_user_folders(&last, &layout("data")).is_err());
+        std::fs::create_dir(last.join("real")).unwrap();
+        std::fs::remove_file(last.join("data")).unwrap();
+        std::os::unix::fs::symlink(last.join("real"), last.join("data")).unwrap();
+        assert!(make_user_folders(&last, &layout("data")).is_err());
+        // A dangling link and a plain file are refused as well.
+        let odd = fresh("odd");
+        std::os::unix::fs::symlink(root.path().join("nowhere"), odd.join("data")).unwrap();
+        assert!(make_user_folders(&odd, &layout("data")).is_err());
+        std::fs::write(odd.join("file"), "x").unwrap();
+        assert!(make_user_folders(&odd, &layout("file")).is_err());
+        // The recipe can't climb out, and nothing outside was touched by any of this.
+        assert!(make_user_folders(&folder, &layout("../escape")).is_err());
+        assert!(!root.path().join("escape").exists());
+        assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 0);
     }
 }

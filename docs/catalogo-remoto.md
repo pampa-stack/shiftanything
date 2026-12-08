@@ -153,11 +153,13 @@ op document get "Sh*ftAnything firma catalogo" --vault "<cassaforte>" | openssl 
 
 ## Pubblicare un nuovo elenco
 
-Serve `pip install cryptography` (lo script firma con quella). Dalla radice della repo:
+**L'edizione si rigenera solo qui, al rilascio (#344).** Una PR che cambia dati o schede (`verified-platforms.json`, `curated.json`, le pagine) **non tocca** `catalog-edition.json`: prima ogni PR di dati lo riscriveva (sequenza e hash) e due PR qualsiasi andavano in conflitto. Per questo `build` senza `--release` non scrive il file, e `check` senza `--release` accetta un'edizione più vecchia dei dati (controlla soltanto che sia ben fatta e che dati e schede siano validi).
+
+Serve `pip install cryptography` (lo script firma con quella). Dalla radice della repo, **su `main` aggiornato**:
 
 ```sh
-python3 tools/catalogo_remoto.py build --out /tmp/catalogo        # scrive shift-catalog-v1.json e shift-catalog-v2.json
-git add apps/shiftanything-tauri-proof/catalog-edition.json        # l'edizione va committata PRIMA di firmare
+python3 tools/catalogo_remoto.py release --out /tmp/catalogo       # il punto unico: rigenera l'edizione, la controlla (check --release), scrive v1 e v2
+git add apps/shiftanything-tauri-proof/catalog-edition.json        # l'edizione va committata (e unita in main, con una PR) PRIMA di firmare
 SHIFT_CATALOG_SIGNING_KEY="$(op document get 'Sh*ftAnything firma catalogo' --vault '<cassaforte>')" sh -c '
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v1.json --out /tmp/catalogo/shift-catalog-v1.signed
   python3 tools/catalogo_remoto.py sign --in /tmp/catalogo/shift-catalog-v2.json --out /tmp/catalogo/shift-catalog-v2.signed'
@@ -166,25 +168,39 @@ gh release view catalogo >/dev/null 2>&1 || gh release create catalogo --latest=
 gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/shift-catalog-v2.signed --clobber
 ```
 
+- `release` fa `build --release` (che scrive `catalog-edition.json`) e subito `check --release`; se l'edizione è cambiata dice di committarla.
+  La firma resta qui, al rilascio, e **non firma** un'edizione con modifiche non committate (`sign` guarda `git status` del file;
+  se non c'è git o il file è fuori da una repo non può saperlo e lo dice la documentazione, non lo script).
 - `build` rilegge `verified-platforms.json` e le schede, rifiuta id senza scheda, doppioni, chiavi doppie nei JSON e
   oltre i tetti. Se i dati non sono cambiati non alza le `sequence` e produce gli stessi file. Il v1 cambia solo
   quando cambia l'elenco delle verificate: le schede non lo toccano (la 0.22.0 non scarica niente di più). La
   `sequence` del v2 (`AAAAMMGGnn`) sale se cambiano le schede o le piattaforme. **Il file dell'edizione
-  (`catalog-edition.json`) va committato prima di firmare**: lo script non può sapere se lo è, e due file diversi con la
-  stessa `sequence` sarebbero rifiutati da chi ha già visto il primo.
+  (`catalog-edition.json`) va committato prima di firmare**: due file diversi con la stessa `sequence` sarebbero
+  rifiutati da chi ha già visto il primo. Poiché la sequenza sale **una volta per rilascio** e non una per PR, i numeri
+  saltano: non è un problema, conta solo che crescano.
 - `sign` non firma se i conteggi non tornano, se il file non è quello dell'edizione, se le schede non sono quelle di
   `curated.json`, se la data del v2 è dopo domani, se la chiave pubblica nel repo non è ancora configurata o se la
   privata non le corrisponde (tutte le app rifiuterebbero il file).
 - Se GitHub cambiasse il dominio del CDN delle release, l'app non scaricherebbe più (motivo mostrato: rete; il log dice «outside GitHub's release CDN»): servirebbe una nuova uscita. Durante `--clobber` il file può rispondere 404 per qualche secondo: l'app usa la copia salvata.
 - La release `catalogo` va creata con `--latest=false`: altrimenti diventerebbe la «latest» che
   l'aggiornamento dell'app legge (`latest.json`).
-- `python3 tools/catalogo_remoto.py check` (e il test `RealDataTests`) fallisce se `verified-platforms.json` cambia
-  senza `build`, o se le schede non hanno la forma giusta; **non** chiede una nuova edizione a ogni modifica di
-  `curated.json` (le stelle e le uscite cambiano ogni giorno: sarebbe un conflitto su ogni PR).
+- Il controllo di ogni PR (`python3 tools/catalogo_remoto.py check`, il test `RealDataTests`, il test Rust
+  `the_embedded_edition_matches_the_embedded_verified_list`, il passo `vps/edizione`) **non** chiede un'edizione
+  nuova a ogni modifica di `verified-platforms.json` o di `curated.json` (le stelle e le uscite cambiano ogni giorno):
+  chiede che i dati siano validi e che il file dell'edizione sia ben fatto (sequenza, date, hash di forma giusta).
+  Una PR di dati che riscrive `catalog-edition.json` fa solo un conflitto in più.
 
-**All'uscita dell'app** (prima di pubblicare la versione): `python3 tools/catalogo_remoto.py check --release`
-(l'edizione v2 incorporata deve coincidere con le schede incorporate), poi pubblicare il v1 e il v2 come sopra
-**prima** dell'uscita, così chi aggiorna trova subito il v2.
+**All'uscita dell'app** (prima di pubblicare la versione) c'è un controllo che fallisce se l'edizione è vecchia, **solo qui**:
+
+```sh
+python3 tools/catalogo_remoto.py check --release
+SHIFT_CATALOG_RELEASE=1 python3 -m unittest discover -s tools/tests -p test_catalogo_remoto.py
+SHIFT_CATALOG_RELEASE=1 cargo test -p artcraft-launcher-core shift_catalog
+```
+
+Il primo dice se l'edizione v1 e v2 coincide con i dati e le schede di adesso; gli altri due rifanno la stessa prova con i test Python e Rust,
+che senza `SHIFT_CATALOG_RELEASE=1` controllano solo la forma. Poi pubblicare il v1 e il v2 come sopra **prima** dell'uscita, così chi
+aggiorna trova subito il v2. L'app che esce porta l'edizione incorporata di questo momento: per questo dev'essere fresca qui.
 
 ## Prova in locale (build di prova)
 

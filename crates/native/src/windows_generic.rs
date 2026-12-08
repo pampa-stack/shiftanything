@@ -1,0 +1,794 @@
+//! Generic install, for the user's own account, of a Windows x64 package that arrives as data (a tag, a file, a
+//! SHA-256, a kind), and its removal. The pure part (what a file is, the switches, the uninstall strings) is in
+//! [`artcraft_launcher_core::windows_generic`]; the table of what is reused from the rest of the launcher is in
+//! `docs/windows-installa-generico.md`.
+//!
+//! What this never does: elevate, install for the whole computer, run a program it did not identify from its own
+//! bytes, run a file other than the one whose SHA-256 it checked, or run an uninstaller that is not inside the
+//! folder it gave the app. Every refusal is a sentence for the person using the launcher, in the result and not
+//! only in a log.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::{Read, Write};
+use std::path::{Component, Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use artcraft_launcher_core::windows_generic::{self as generic, Kind, Package};
+use artcraft_launcher_core::{CraftApp, PackageKind};
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+
+use crate::manifest::Record;
+use crate::paths::Paths;
+
+/// How long the files of an uninstalled copy may take to disappear after its uninstaller has returned (an Inno
+/// uninstaller finishes in a copy of itself).
+const SETTLE: Duration = Duration::from_secs(90);
+/// The largest package taken, as the portable ZIP's own tetto is.
+const MAX_PACKAGE_BYTES: u64 = 8 << 30;
+
+/// One entry of the account's own list of installed programs (`HKCU\...\Uninstall\<key>`), as the setup wrote it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Registered {
+    pub key: String,
+    pub display_name: String,
+    pub display_version: String,
+    pub install_location: String,
+    pub display_icon: String,
+    pub uninstall_string: String,
+    pub quiet_uninstall_string: String,
+}
+
+/// What lives in the machine's areas, by name: the keys of `HKLM\...\Uninstall` (both views) and the folders at the top
+/// of Program Files, Program Files (x86) and ProgramData. A setup run without elevation leaves these as they were.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct MachineState {
+    pub uninstall_keys: BTreeSet<String>,
+    pub folders: BTreeSet<String>,
+}
+
+/// The system the install runs on: starts programs and reads the registry. [`RealSystem`] is Windows'; the tests'
+/// is a fake that writes what an installer would.
+pub trait System {
+    /// Whether the launcher itself runs with administrator rights.
+    fn elevated(&self) -> bool;
+    /// Where Windows Installer is.
+    fn msiexec(&self) -> PathBuf;
+    /// Runs `program` with the arguments as they are, never asking for elevation, and returns its exit code.
+    fn run(&self, program: &Path, args: &[String]) -> Result<i32, String>;
+    /// The account's own uninstall entries.
+    fn user_entries(&self) -> Vec<Registered>;
+    /// The machine's areas.
+    fn machine(&self) -> MachineState;
+}
+
+/// What the caller sees before an install is final, to refuse it: the record, and the version the program registered.
+pub type Accept<'a> = &'a mut dyn FnMut(&Record, Option<&str>) -> Result<(), String>;
+
+/// What the launcher keeps about one generic install, beside the manifest.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+struct Stored {
+    kind: String,
+    folder: PathBuf,
+    /// The uninstaller program of a setup, inside `folder`.
+    uninstaller: Option<PathBuf>,
+    /// The product code of an MSI.
+    product_code: Option<String>,
+    tag: String,
+    sha256: String,
+}
+
+fn sidecar(paths: &Paths) -> PathBuf {
+    paths.data.join("windows-generic.json")
+}
+
+fn load(paths: &Paths) -> BTreeMap<String, Stored> {
+    std::fs::read(sidecar(paths)).ok().and_then(|bytes| serde_json::from_slice(&bytes).ok()).unwrap_or_default()
+}
+
+fn save(paths: &Paths, all: &BTreeMap<String, Stored>) -> Result<(), String> {
+    std::fs::create_dir_all(&paths.data).map_err(|e| e.to_string())?;
+    let temporary = sidecar(paths).with_extension("json.part");
+    let mut file = std::fs::File::create(&temporary).map_err(|e| e.to_string())?;
+    file.write_all(&serde_json::to_vec_pretty(all).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    file.sync_all().map_err(|e| e.to_string())?;
+    std::fs::rename(&temporary, sidecar(paths)).map_err(|e| e.to_string())
+}
+
+/// The switches of a setup for `folder`. On Windows the folder is first checked for anything that could end the
+/// argument early or start another one; elsewhere only the tests run, with folders of their own kind.
+fn setup_args(kind: Kind, folder: &str) -> Result<Vec<String>, String> {
+    if cfg!(windows) {
+        return kind.setup_args(folder).map_err(str::to_string);
+    }
+    Ok(kind.setup_args_unchecked(folder))
+}
+
+fn uninstall_args(kind: Kind, folder: &str) -> Result<Vec<String>, String> {
+    if cfg!(windows) {
+        return kind.uninstall_args(folder).map_err(str::to_string);
+    }
+    Ok(kind.uninstall_args_unchecked(folder))
+}
+
+fn kind_name(kind: Kind) -> &'static str {
+    match kind {
+        Kind::Nsis => "nsis",
+        Kind::Inno => "inno",
+        Kind::Msi => "msi",
+        Kind::Zip => "zip",
+    }
+}
+
+fn package_kind(kind: Kind) -> PackageKind {
+    match kind {
+        Kind::Nsis | Kind::Inno => PackageKind::SetupExe,
+        Kind::Msi => PackageKind::Msi,
+        Kind::Zip => PackageKind::PortableZip,
+    }
+}
+
+/// The folder an app of this kind is put in: `<apps>/<id>`. An MSI chooses its own.
+pub fn folder_of(app: &CraftApp, paths: &Paths) -> PathBuf {
+    paths.apps().join(app.id)
+}
+
+fn plain_id(id: &str) -> bool {
+    !id.is_empty() && id != "." && id != ".." && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+}
+
+/// The copy of the package the launcher checked and will run: a folder of its own, removed when this is dropped.
+struct Staged {
+    dir: PathBuf,
+    file: PathBuf,
+}
+
+impl Drop for Staged {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.dir);
+    }
+}
+
+/// Copies `file` into a folder of the launcher's own while hashing it, so the bytes that were checked are the bytes
+/// that run (CWE-367). Refused when it is a link, is not the size the list says, or hashes to anything else.
+fn stage(file: &Path, package: &Package, paths: &Paths, id: &str) -> Result<Staged, String> {
+    let meta = std::fs::symlink_metadata(file).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
+    if meta.file_type().is_symlink() || !meta.is_file() {
+        return Err("The downloaded file is not a plain file. It was not run.".into());
+    }
+    if meta.len() != package.size || meta.len() > MAX_PACKAGE_BYTES {
+        return Err(format!("The downloaded file is {} bytes and the list says {}. It was not run.", meta.len(), package.size));
+    }
+    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_err(|e| e.to_string())?.as_nanos();
+    let dir = paths.cache.join("staging").join(format!("generic-{id}-{}-{stamp}", std::process::id()));
+    std::fs::create_dir_all(dir.parent().ok_or("no staging folder")?).map_err(|e| e.to_string())?;
+    std::fs::create_dir(&dir).map_err(|e| e.to_string())?;
+    let staged = Staged { file: dir.join("package.bin"), dir };
+    let mut input = std::fs::File::open(file).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
+    let mut output = std::fs::OpenOptions::new().write(true).create_new(true).open(&staged.file).map_err(|e| e.to_string())?;
+    let mut hash = Sha256::new();
+    let mut block = vec![0u8; 1 << 20];
+    let mut copied = 0u64;
+    loop {
+        let read = input.read(&mut block).map_err(|e| e.to_string())?;
+        if read == 0 {
+            break;
+        }
+        copied += read as u64;
+        if copied > package.size {
+            return Err("The downloaded file grew while it was read. It was not run.".into());
+        }
+        hash.update(&block[..read]);
+        output.write_all(&block[..read]).map_err(|e| e.to_string())?;
+    }
+    output.sync_all().map_err(|e| e.to_string())?;
+    let found: String = hash.finalize().iter().map(|byte| format!("{byte:02x}")).collect();
+    if copied != package.size || found != package.sha256 {
+        return Err("The downloaded file does not match the checksum in the list. It was not run.".into());
+    }
+    Ok(staged)
+}
+
+/// Whether `path` is inside `folder`, comparing as Windows does (case does not matter) and refusing any `..`.
+fn inside(folder: &Path, path: &Path) -> bool {
+    let lower = |p: &Path| -> Option<Vec<String>> {
+        p.components()
+            .map(|part| match part {
+                Component::ParentDir | Component::CurDir => None,
+                other => Some(other.as_os_str().to_string_lossy().to_lowercase()),
+            })
+            .collect()
+    };
+    match (lower(folder), lower(path)) {
+        (Some(base), Some(target)) => target.len() > base.len() && target[..base.len()] == base[..],
+        _ => false,
+    }
+}
+
+fn is_plain_file(path: &Path) -> bool {
+    std::fs::symlink_metadata(path).is_ok_and(|meta| meta.is_file() && !meta.file_type().is_symlink())
+}
+
+fn folder_has_files(folder: &Path) -> bool {
+    std::fs::read_dir(folder).is_ok_and(|mut files| files.next().is_some())
+}
+
+fn machine_changes(before: &MachineState, after: &MachineState) -> Vec<String> {
+    let keys = after.uninstall_keys.difference(&before.uninstall_keys).map(|key| format!("the machine's list of programs: {key}"));
+    let folders = after.folders.difference(&before.folders).map(|folder| format!("the folder {folder}"));
+    keys.chain(folders).collect()
+}
+
+fn machine_refusal(app: &CraftApp, changes: &[String]) -> String {
+    format!(
+        "{}'s installer wrote for the whole computer ({}), which the launcher does not do. It was not kept; check Windows Settings, Apps if it is still listed there.",
+        app.name,
+        changes.join(", ")
+    )
+}
+
+/// The uninstall entries that appeared during a run.
+fn appeared(before: &BTreeSet<String>, system: &dyn System) -> Vec<Registered> {
+    system.user_entries().into_iter().filter(|entry| !before.contains(&entry.key)).collect()
+}
+
+/// The entry that belongs to the copy in `folder`: the one whose location, uninstaller or icon is inside it.
+fn entry_for<'a>(entries: &'a [Registered], folder: &Path) -> Option<&'a Registered> {
+    let here = |text: &str| -> bool {
+        let text = text.trim();
+        let location = Path::new(text.trim_matches('"'));
+        !text.is_empty()
+            && (location == folder
+                || inside(folder, location)
+                || generic::uninstall_program(text).is_some_and(|program| inside(folder, Path::new(&program)))
+                || icon_path(text).is_some_and(|icon| inside(folder, &icon)))
+    };
+    entries.iter().find(|entry| {
+        here(&entry.install_location) || here(&entry.uninstall_string) || here(&entry.quiet_uninstall_string) || here(&entry.display_icon)
+    })
+}
+
+/// The file a `DisplayIcon` value names (`"C:\a\b.exe",0` or `C:\a\b.exe`).
+fn icon_path(value: &str) -> Option<PathBuf> {
+    let text = value.trim();
+    let path = if let Some(rest) = text.strip_prefix('"') {
+        rest.split('"').next()?.to_string()
+    } else {
+        text.rsplit_once(',').map_or(text, |(path, _)| path).to_string()
+    };
+    (!path.is_empty()).then(|| PathBuf::from(path))
+}
+
+/// The uninstaller of a setup inside `folder`: the one the entry names when it is a plain file there, else the only
+/// program in the folder's root named like an uninstaller.
+fn find_uninstaller(folder: &Path, entry: Option<&Registered>) -> Option<PathBuf> {
+    if let Some(entry) = entry {
+        for text in [&entry.quiet_uninstall_string, &entry.uninstall_string] {
+            if let Some(program) =
+                generic::uninstall_program(text).map(PathBuf::from).filter(|program| inside(folder, program) && is_plain_file(program))
+            {
+                return Some(program);
+            }
+        }
+    }
+    let mut named: Vec<PathBuf> = std::fs::read_dir(folder)
+        .ok()?
+        .flatten()
+        .map(|item| item.path())
+        .filter(|path| {
+            let name = path.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
+            name.ends_with(".exe") && (name.starts_with("unins") || name.starts_with("uninstall")) && is_plain_file(path)
+        })
+        .collect();
+    named.sort();
+    (named.len() == 1).then(|| named.remove(0))
+}
+
+/// The program to record for a setup: the icon the entry names, else the only program in the root of the folder
+/// that is not an uninstaller; the folder itself when there is none to name.
+fn main_program(folder: &Path, entry: Option<&Registered>, uninstaller: Option<&Path>) -> PathBuf {
+    let ours = |path: &Path| {
+        path.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe")) && inside(folder, path) && is_plain_file(path) && Some(path) != uninstaller
+    };
+    if let Some(icon) = entry.and_then(|entry| icon_path(&entry.display_icon)).filter(|icon| ours(icon)) {
+        return icon;
+    }
+    let mut programs: Vec<PathBuf> =
+        std::fs::read_dir(folder).ok().into_iter().flatten().flatten().map(|item| item.path()).filter(|path| ours(path)).collect();
+    programs.sort();
+    if programs.len() == 1 { programs.remove(0) } else { folder.to_path_buf() }
+}
+
+fn version_of(entry: Option<&Registered>, package: &Package) -> String {
+    match entry.map(|entry| entry.display_version.trim()).filter(|version| !version.is_empty()) {
+        Some(version) => version.to_string(),
+        None => package.tag.trim().trim_start_matches(['v', 'V']).to_string(),
+    }
+}
+
+/// Installs the package of the signed list for the account of the person running the launcher.
+///
+/// `file` is the downloaded file; it is copied while its SHA-256 is checked, and the copy is what runs. `previous` is
+/// the record of the copy this replaces, if any. `accept` sees the record (and the version the program registered)
+/// before it is final and may refuse it, which takes the install back out again.
+pub fn install(
+    app: &CraftApp,
+    package: &Package,
+    file: &Path,
+    paths: &Paths,
+    system: &dyn System,
+    previous: Option<&Record>,
+    accept: Accept<'_>,
+) -> Result<Record, String> {
+    if !plain_id(app.id) {
+        return Err(format!("{} has no name the launcher can use for a folder.", app.name));
+    }
+    package.check()?;
+    if system.elevated() {
+        return Err(format!(
+            "The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install {}.",
+            app.name
+        ));
+    }
+    let staged = stage(file, package, paths, app.id)?;
+    let identified = std::fs::File::open(&staged.file).and_then(generic::identify).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
+    let kind = identified.kind.map_err(|problem| problem.sentence().to_string())?;
+    package.agrees_with(kind)?;
+    if let Some(refusal) = identified.elevation_refusal(app.name) {
+        return Err(refusal);
+    }
+    let stored = load(paths);
+    if let Some(record) = previous {
+        let same = stored.get(app.id).is_some_and(|saved| saved.kind == kind_name(kind));
+        if record.kind != package_kind(kind) || !same {
+            return Err(format!("{} was not installed by this kind of package, so the launcher does not put another over it.", app.name));
+        }
+    } else if stored.contains_key(app.id) {
+        return Err(format!("{} is already installed by the launcher. Remove it first.", app.name));
+    }
+    match kind {
+        Kind::Nsis | Kind::Inno => install_setup(app, package, kind, &staged, paths, system, previous, accept),
+        Kind::Msi => install_msi(app, package, &staged, paths, system, accept),
+        Kind::Zip => install_zip(app, package, &staged, paths, previous, accept),
+    }
+}
+
+fn record_of(package: &Package, entry: Option<&Registered>, kind: Kind, path: PathBuf, dirs: Vec<PathBuf>, files: Vec<PathBuf>) -> Record {
+    Record { version: version_of(entry, package), kind: package_kind(kind), path, installed_at: crate::now(), files, needs_root: false, dirs }
+}
+
+fn remember(paths: &Paths, app: &CraftApp, stored: Stored) -> Result<(), String> {
+    let mut all = load(paths);
+    all.insert(app.id.to_string(), stored);
+    save(paths, &all)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn install_setup(
+    app: &CraftApp,
+    package: &Package,
+    kind: Kind,
+    staged: &Staged,
+    paths: &Paths,
+    system: &dyn System,
+    previous: Option<&Record>,
+    accept: Accept<'_>,
+) -> Result<Record, String> {
+    let folder = folder_of(app, paths);
+    let text = folder.to_str().ok_or("The installation folder cannot be used by a setup program.")?;
+    let args = setup_args(kind, text)?;
+    let existed = std::fs::symlink_metadata(&folder).is_ok() && folder_has_files(&folder);
+    if existed && previous.is_none() {
+        return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", folder.display()));
+    }
+    std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
+    let setup = staged.dir.join(kind.staged_name());
+    std::fs::rename(&staged.file, &setup).map_err(|e| e.to_string())?;
+    let before: BTreeSet<String> = system.user_entries().into_iter().map(|entry| entry.key).collect();
+    let before_machine = system.machine();
+    let outcome = system.run(&setup, &args);
+    let entries = appeared(&before, system);
+    let changes = machine_changes(&before_machine, &system.machine());
+    let entry = entry_for(&entries, &folder);
+    let fresh = previous.is_none();
+    let failed = match outcome {
+        Err(error) => Some(error),
+        Ok(0) => None,
+        Ok(code) => Some(format!(
+            "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
+            kind.label()
+        )),
+    };
+    // What a setup that went wrong may have written is taken back by its own uninstaller; the folder, which the launcher
+    // alone gave it, is the last resort.
+    let back_out = |why: String| -> String {
+        if fresh {
+            let _ = take_back_setup(kind, &folder, entry, system);
+            if folder_has_files(&folder) {
+                return format!(
+                    "{why} It wrote files the launcher could not take back: remove {} and the program's entry in Windows Settings, Apps.",
+                    folder.display()
+                );
+            }
+            let _ = std::fs::remove_dir(&folder);
+            return format!("{why} Nothing was kept.");
+        }
+        format!("{why} The copy that was there may be unusable: remove it and install again.")
+    };
+    if let Some(reason) = failed {
+        return Err(back_out(reason));
+    }
+    if !changes.is_empty() {
+        return Err(back_out(machine_refusal(app, &changes)));
+    }
+    let uninstaller = find_uninstaller(&folder, entry);
+    if uninstaller.is_none() {
+        return Err(back_out(format!("{}'s installer left no uninstaller the launcher can run, so it could not be removed later.", app.name)));
+    }
+    let main = main_program(&folder, entry, uninstaller.as_deref());
+    let dirs = match previous {
+        Some(record) => record.dirs.clone(),
+        None => vec![folder.clone()],
+    };
+    let record = record_of(package, entry, kind, main, dirs, Vec::new());
+    let version = entry.map(|entry| entry.display_version.as_str()).filter(|version| !version.trim().is_empty());
+    if let Err(refused) = accept(&record, version) {
+        return Err(back_out(refused));
+    }
+    let saved = remember(
+        paths,
+        app,
+        Stored {
+            kind: kind_name(kind).into(),
+            folder: folder.clone(),
+            uninstaller,
+            product_code: None,
+            tag: package.tag.clone(),
+            sha256: package.sha256.clone(),
+        },
+    );
+    if let Err(why) = saved {
+        return Err(back_out(format!("The launcher could not save a record of the install ({why}).")));
+    }
+    Ok(record)
+}
+
+/// Runs the uninstaller of a setup that is in `folder` and waits until its program is gone. `Err` says what stayed.
+fn take_back_setup(kind: Kind, folder: &Path, entry: Option<&Registered>, system: &dyn System) -> Result<(), String> {
+    let uninstaller = find_uninstaller(folder, entry).ok_or_else(|| format!("There is no uninstaller in {}.", folder.display()))?;
+    uninstall_with(kind, folder, &uninstaller, system)
+}
+
+fn uninstall_with(kind: Kind, folder: &Path, uninstaller: &Path, system: &dyn System) -> Result<(), String> {
+    if !inside(folder, uninstaller) || !is_plain_file(uninstaller) {
+        return Err(format!(
+            "The uninstaller is not a plain file inside {}, so the launcher did not run it. Remove the app from Windows Settings, Apps.",
+            folder.display()
+        ));
+    }
+    let home = uninstaller.parent().and_then(Path::to_str).ok_or("The uninstaller's folder cannot be used.")?;
+    let args = uninstall_args(kind, home)?;
+    let code = system.run(uninstaller, &args)?;
+    if code != 0 {
+        return Err(format!("The uninstaller stopped with code {code}. The app was not removed."));
+    }
+    let started = Instant::now();
+    // An Inno uninstaller finishes in a copy of itself and deletes its own file last.
+    let gone = || !uninstaller.exists() || kind == Kind::Nsis;
+    while !gone() && started.elapsed() < SETTLE {
+        std::thread::sleep(Duration::from_millis(250));
+    }
+    // An NSIS uninstaller run in place (`_?=`) cannot delete itself: that last file is the launcher's to take.
+    if kind == Kind::Nsis && is_plain_file(uninstaller) {
+        let _ = std::fs::remove_file(uninstaller);
+    }
+    Ok(())
+}
+
+fn install_msi(app: &CraftApp, package: &Package, staged: &Staged, paths: &Paths, system: &dyn System, accept: Accept<'_>) -> Result<Record, String> {
+    let msi = staged.dir.join(Kind::Msi.staged_name());
+    std::fs::rename(&staged.file, &msi).map_err(|e| e.to_string())?;
+    let log = staged.dir.join("package.log");
+    let (msi_text, log_text) =
+        (msi.to_str().ok_or("The package's folder cannot be used.")?, log.to_str().ok_or("The package's folder cannot be used.")?);
+    if msi_text.contains('"') || log_text.contains('"') {
+        return Err("The package's folder has a character Windows Installer cannot take on its command line.".into());
+    }
+    let args = generic::msi_install_args(&format!("\"{msi_text}\""), &format!("\"{log_text}\""));
+    let before: BTreeSet<String> = system.user_entries().into_iter().map(|entry| entry.key).collect();
+    let before_machine = system.machine();
+    let outcome = system.run(&system.msiexec(), &args);
+    let entries = appeared(&before, system);
+    let changes = machine_changes(&before_machine, &system.machine());
+    let entry = entries.iter().find(|entry| generic::is_product_code(&entry.key));
+    // Take back what was installed, from the registration it made.
+    let back_out = |why: String| -> String {
+        if let Some(code) = entry.map(|entry| entry.key.clone()) {
+            let removed = remove_msi(&code, system);
+            if removed.is_err() {
+                return format!("{why} It could not be taken back: remove {} in Windows Settings, Apps.", app.name);
+            }
+        }
+        format!("{why} Nothing was kept.")
+    };
+    match outcome {
+        Err(error) => return Err(back_out(error)),
+        // 1925: the package can only install for everyone, and the launcher gave it no rights to.
+        Ok(1925) => {
+            return Err(format!(
+                "{}'s package can only be installed for the whole computer, and the launcher installs only for your own account. It was not installed.",
+                app.name
+            ));
+        }
+        Ok(0 | 3010) => {}
+        Ok(code) => {
+            return Err(back_out(format!(
+                "Windows Installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here."
+            )));
+        }
+    }
+    if !changes.is_empty() {
+        return Err(back_out(machine_refusal(app, &changes)));
+    }
+    let Some(entry) = entry else {
+        return Err(format!(
+            "Windows Installer finished but {} is not in your own list of programs, so the launcher cannot remove it later. It was not kept.",
+            app.name
+        ));
+    };
+    let location = Path::new(entry.install_location.trim().trim_matches('"')).to_path_buf();
+    let main = icon_path(&entry.display_icon).filter(|icon| icon.is_file()).unwrap_or(location);
+    let record = record_of(package, Some(entry), Kind::Msi, main, Vec::new(), Vec::new());
+    let version = Some(entry.display_version.as_str()).filter(|version| !version.trim().is_empty());
+    if let Err(refused) = accept(&record, version) {
+        return Err(back_out(refused));
+    }
+    let saved = remember(
+        paths,
+        app,
+        Stored {
+            kind: "msi".into(),
+            folder: PathBuf::new(),
+            uninstaller: None,
+            product_code: Some(entry.key.to_ascii_uppercase()),
+            tag: package.tag.clone(),
+            sha256: package.sha256.clone(),
+        },
+    );
+    if let Err(why) = saved {
+        return Err(back_out(format!("The launcher could not save a record of the install ({why}).")));
+    }
+    Ok(record)
+}
+
+fn remove_msi(code: &str, system: &dyn System) -> Result<(), String> {
+    let args = generic::msi_uninstall_args(code).ok_or("The product code is not one Windows Installer takes.")?;
+    match system.run(&system.msiexec(), &args)? {
+        0 | 3010 => Ok(()),
+        other => Err(format!("Windows Installer stopped with code {other}. The app was not removed.")),
+    }
+}
+
+fn install_zip(
+    app: &CraftApp,
+    package: &Package,
+    staged: &Staged,
+    paths: &Paths,
+    previous: Option<&Record>,
+    accept: Accept<'_>,
+) -> Result<Record, String> {
+    let destination = folder_of(app, paths);
+    let archive = staged.dir.join(Kind::Zip.staged_name());
+    std::fs::rename(&staged.file, &archive).map_err(|e| e.to_string())?;
+    let unpacked = staged.dir.join("unpacked");
+    std::fs::create_dir(&unpacked).map_err(|e| e.to_string())?;
+    let (files, _) = crate::portable::extract(&archive, &unpacked)?;
+    // The program is at the root of the ZIP, or of its single wrapper folder.
+    let wrapper = {
+        let firsts: BTreeSet<&std::ffi::OsStr> = files
+            .iter()
+            .filter_map(|file| file.components().next().and_then(|part| if let Component::Normal(name) = part { Some(name) } else { None }))
+            .collect();
+        let all_nested = files.iter().all(|file| file.components().count() > 1);
+        if firsts.len() == 1 && all_nested { firsts.into_iter().next().map(PathBuf::from) } else { None }
+    };
+    let relative = |file: &PathBuf| -> PathBuf { wrapper.as_ref().and_then(|wrap| file.strip_prefix(wrap).ok()).unwrap_or(file).to_path_buf() };
+    let files: Vec<PathBuf> = files.iter().map(&relative).collect();
+    let programs: Vec<&PathBuf> =
+        files.iter().filter(|file| file.components().count() == 1 && file.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"))).collect();
+    let chosen = match programs.len() {
+        1 => programs[0].clone(),
+        _ => programs
+            .iter()
+            .find(|file| file.file_stem().is_some_and(|stem| stem.to_string_lossy().eq_ignore_ascii_case(app.id)))
+            .map(|file| (*file).clone())
+            .ok_or_else(|| format!("{}'s ZIP does not have one program at its root the launcher can name, so it was not unpacked.", app.name))?,
+    };
+    if let Some(record) = previous {
+        if record.dirs.is_empty() || !record.dirs.contains(&destination) {
+            return Err(format!("The launcher has no record of the folder it made for {}, so it does not put another copy over it.", app.name));
+        }
+        remove_zip(&destination, record)?;
+    } else if std::fs::symlink_metadata(&destination).is_ok() {
+        if folder_has_files(&destination) {
+            return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", destination.display()));
+        }
+        std::fs::remove_dir(&destination).map_err(|e| e.to_string())?;
+    }
+    std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
+    let source = match &wrapper {
+        Some(wrap) => unpacked.join(wrap),
+        None => unpacked.clone(),
+    };
+    std::fs::rename(&source, &destination).map_err(|e| format!("couldn't put {} in place ({e})", destination.display()))?;
+    let record = record_of(
+        package,
+        None,
+        Kind::Zip,
+        destination.join(&chosen),
+        vec![destination.clone()],
+        files.iter().map(|file| destination.join(file)).collect(),
+    );
+    if let Err(refused) = accept(&record, None) {
+        let _ = remove_zip(&destination, &record);
+        return Err(format!("{refused} The installation was rolled back."));
+    }
+    let saved = remember(
+        paths,
+        app,
+        Stored {
+            kind: "zip".into(),
+            folder: destination.clone(),
+            uninstaller: None,
+            product_code: None,
+            tag: package.tag.clone(),
+            sha256: package.sha256.clone(),
+        },
+    );
+    if let Err(why) = saved {
+        let _ = remove_zip(&destination, &record);
+        return Err(format!("The launcher could not save a record of the install ({why}). It was rolled back."));
+    }
+    Ok(record)
+}
+
+/// Removes the files a ZIP install recorded, then the folders that are empty and the app's own folder when the
+/// launcher made it. A file the user added, and the folder that holds it, stay.
+fn remove_zip(root: &Path, record: &Record) -> Result<(), String> {
+    for file in &record.files {
+        if !inside(root, file) {
+            return Err("An installation record points outside its folder.".into());
+        }
+        if is_plain_file(file) {
+            std::fs::remove_file(file).map_err(|e| e.to_string())?;
+        }
+    }
+    let mut folders: BTreeSet<PathBuf> = BTreeSet::new();
+    for file in &record.files {
+        folders.extend(file.ancestors().skip(1).take_while(|ancestor| inside(root, ancestor)).map(Path::to_path_buf));
+    }
+    let mut folders: Vec<PathBuf> = folders.into_iter().collect();
+    folders.sort_by_key(|folder| std::cmp::Reverse(folder.components().count()));
+    for folder in folders {
+        let _ = std::fs::remove_dir(folder);
+    }
+    if record.dirs.iter().any(|dir| dir == root) {
+        let _ = std::fs::remove_dir(root);
+    }
+    Ok(())
+}
+
+/// Removes the copy `record` describes with the uninstaller the install registered (the program of a setup inside the
+/// app's own folder, `msiexec /x` for an MSI) or by taking away the files of a ZIP.
+pub fn remove(app: &CraftApp, record: &Record, paths: &Paths, system: &dyn System) -> Result<(), String> {
+    if !plain_id(app.id) {
+        return Err(format!("{} has no name the launcher can use for a folder.", app.name));
+    }
+    if system.elevated() {
+        return Err(format!("The launcher is running with administrator rights. Run it as a normal user to remove {}.", app.name));
+    }
+    let mut all = load(paths);
+    let Some(saved) = all.get(app.id).cloned() else {
+        return Err("The launcher has no record of a generic install for this app, so it does not remove anything.".into());
+    };
+    let kind = Kind::declared(&saved.kind).ok_or("The launcher's record of this install is not one it understands.")?;
+    if record.kind != package_kind(kind) {
+        return Err("The launcher's record of this install does not match the installed copy, so it does not remove anything.".into());
+    }
+    match kind {
+        Kind::Nsis | Kind::Inno => {
+            let folder = folder_of(app, paths);
+            if saved.folder != folder {
+                return Err("The launcher's record of this install points to another folder, so it does not remove anything.".into());
+            }
+            let uninstaller = saved.uninstaller.clone().ok_or("The launcher has no uninstaller on record for this app.")?;
+            uninstall_with(kind, &folder, &uninstaller, system)?;
+            if record.dirs.contains(&folder) {
+                let _ = std::fs::remove_dir(&folder);
+            }
+        }
+        Kind::Msi => {
+            let code = saved.product_code.clone().ok_or("The launcher has no product code on record for this app.")?;
+            remove_msi(&code, system)?;
+            if system.user_entries().iter().any(|entry| entry.key.eq_ignore_ascii_case(&code)) {
+                return Err("Windows Installer finished but the app is still in your list of programs.".into());
+            }
+        }
+        Kind::Zip => {
+            let folder = folder_of(app, paths);
+            if saved.folder != folder {
+                return Err("The launcher's record of this install points to another folder, so it does not remove anything.".into());
+            }
+            remove_zip(&folder, record)?;
+        }
+    }
+    all.remove(app.id);
+    save(paths, &all)
+}
+
+/// Windows' own system: real programs, the registry and the folders.
+#[cfg(windows)]
+pub struct RealSystem;
+
+#[cfg(windows)]
+impl System for RealSystem {
+    fn elevated(&self) -> bool {
+        crate::setup_exe::launcher_is_elevated()
+    }
+
+    fn msiexec(&self) -> PathBuf {
+        PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into())).join("System32").join("msiexec.exe")
+    }
+
+    fn run(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        crate::setup_exe::run_command(program, args)
+    }
+
+    fn user_entries(&self) -> Vec<Registered> {
+        use winreg::RegKey;
+        use winreg::enums::{HKEY_CURRENT_USER, KEY_READ};
+        let Ok(root) = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL, KEY_READ) else { return Vec::new() };
+        root.enum_keys()
+            .flatten()
+            .filter_map(|name| {
+                let key = root.open_subkey_with_flags(&name, KEY_READ).ok()?;
+                let text = |value: &str| key.get_value::<String, _>(value).unwrap_or_default();
+                Some(Registered {
+                    display_name: text("DisplayName"),
+                    display_version: text("DisplayVersion"),
+                    install_location: text("InstallLocation"),
+                    display_icon: text("DisplayIcon"),
+                    uninstall_string: text("UninstallString"),
+                    quiet_uninstall_string: text("QuietUninstallString"),
+                    key: name,
+                })
+            })
+            .collect()
+    }
+
+    fn machine(&self) -> MachineState {
+        use winreg::RegKey;
+        use winreg::enums::{HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, KEY_WOW64_64KEY};
+        let mut state = MachineState::default();
+        for view in [KEY_WOW64_64KEY, KEY_WOW64_32KEY] {
+            if let Ok(root) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(UNINSTALL, KEY_READ | view) {
+                state.uninstall_keys.extend(root.enum_keys().flatten());
+            }
+        }
+        for variable in ["ProgramFiles", "ProgramFiles(x86)", "ProgramData"] {
+            let Some(base) = std::env::var_os(variable) else { continue };
+            for item in std::fs::read_dir(&base).into_iter().flatten().flatten() {
+                if item.file_type().is_ok_and(|kind| kind.is_dir()) {
+                    state.folders.insert(item.path().to_string_lossy().to_lowercase());
+                }
+            }
+        }
+        state
+    }
+}
+
+#[cfg(windows)]
+const UNINSTALL: &str = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
+
+#[cfg(test)]
+mod tests;

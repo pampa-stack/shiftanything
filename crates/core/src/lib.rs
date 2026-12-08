@@ -36,6 +36,7 @@ pub mod status;
 pub mod time;
 pub mod verified_versions;
 pub mod version;
+pub mod windows_generic;
 pub mod windows_setups;
 pub mod windows_zips;
 

@@ -237,7 +237,6 @@ fn take_out(folder: &Path, setup: &windows_setups::Setup, run: Runner<'_>) -> Re
 /// The runner of this system: starts the program with the arguments as given, never asking for elevation, and waits.
 #[cfg(windows)]
 pub(crate) fn run_program(program: &Path, family: Installer, folder: &Path, mode: Mode) -> Result<i32, String> {
-    use std::os::windows::process::CommandExt;
     let folder_error = || format!("The installation folder cannot be used by a setup program: {}", folder.display());
     let text = folder.to_str().ok_or_else(folder_error)?;
     let args = match mode {
@@ -245,10 +244,18 @@ pub(crate) fn run_program(program: &Path, family: Installer, folder: &Path, mode
         Mode::Uninstall => family.uninstall_args(text),
     }
     .map_err(|_| folder_error())?;
+    run_command(program, &args)
+}
+
+/// Runs `program` with the arguments as they are (each written to the command line without further quoting), as
+/// privileged as the launcher and no more, and waits for it.
+#[cfg(windows)]
+pub(crate) fn run_command(program: &Path, args: &[String]) -> Result<i32, String> {
+    use std::os::windows::process::CommandExt;
     let mut command = crate::process::command(program);
-    // The setup stays as privileged as the launcher: a setup that needs more fails instead of asking Windows.
+    // The program stays as privileged as the launcher: one that needs more fails instead of asking Windows.
     command.env("__COMPAT_LAYER", "RunAsInvoker");
-    for argument in &args {
+    for argument in args {
         command.raw_arg(argument);
     }
     // 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator rights, which the launcher does not give it.

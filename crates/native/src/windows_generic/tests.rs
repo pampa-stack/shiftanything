@@ -1,0 +1,580 @@
+//! The generic install on a fake system: installers that write what a real one would, and hostile ones.
+
+use super::*;
+use std::cell::RefCell;
+
+const APP: CraftApp = artcraft_launcher_core::curated::KOPIA;
+const GUID: &str = "{3F2504E0-4F89-11D3-9A0C-0305E82C3301}";
+
+fn nsis_bytes() -> Vec<u8> {
+    [&b"MZ"[..], &[0; 4000], b"\xef\xbe\xad\xdeNullsoftInst", &[0; 100]].concat()
+}
+
+fn inno_bytes() -> Vec<u8> {
+    [&b"MZ"[..], &[0; 4000], b"Inno Setup Setup Data (6.4.3) (u)", &[0; 100]].concat()
+}
+
+fn msi_bytes() -> Vec<u8> {
+    let mut bytes = vec![0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
+    bytes.extend_from_slice(&[0; 600]);
+    bytes.extend_from_slice(&[0x84, 0x10, 0x0c, 0x00, 0, 0, 0, 0, 0xc0, 0, 0, 0, 0, 0, 0, 0x46]);
+    bytes
+}
+
+fn zip_bytes(entries: &[(&str, &[u8])]) -> Vec<u8> {
+    use std::io::Write;
+    use zip::write::SimpleFileOptions;
+    let mut writer = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    for (name, data) in entries {
+        writer.start_file(*name, SimpleFileOptions::default()).unwrap();
+        writer.write_all(data).unwrap();
+    }
+    writer.finish().unwrap().into_inner()
+}
+
+fn sha(bytes: &[u8]) -> String {
+    Sha256::digest(bytes).iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+/// The data of an entry for `bytes`, declared as `kind`.
+fn entry(bytes: &[u8], kind: Kind) -> Package {
+    Package { tag: "v1.2.3".into(), file: "demo-setup.exe".into(), sha256: sha(bytes), size: bytes.len() as u64, kind }
+}
+
+struct World {
+    root: tempfile::TempDir,
+    paths: Paths,
+}
+
+impl World {
+    fn new() -> Self {
+        let root = tempfile::tempdir().unwrap();
+        let paths = Paths::under(root.path());
+        Self { root, paths }
+    }
+
+    fn file(&self, bytes: &[u8]) -> PathBuf {
+        let file = self.root.path().join("download.bin");
+        std::fs::write(&file, bytes).unwrap();
+        file
+    }
+
+    fn folder(&self) -> PathBuf {
+        folder_of(&APP, &self.paths)
+    }
+}
+
+/// What a fake installer does when it runs.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Mode {
+    /// Writes the program, an uninstaller, and an uninstall entry for the user.
+    Good,
+    Exit(i32),
+    CannotStart,
+    /// Writes a key in the machine's list of programs and a folder in the machine's areas, like a per-machine setup.
+    Machine,
+    /// Writes the program and an entry, but no uninstaller.
+    NoUninstaller,
+    /// The entry names an uninstaller outside the app's folder.
+    OutsideUninstaller,
+    /// The MSI refuses to install without administrator rights.
+    MsiNeedsAdministrator,
+    /// The MSI finishes but registers nothing for the user.
+    MsiRegistersNothing,
+}
+
+struct Fake {
+    mode: Mode,
+    elevated: bool,
+    entries: RefCell<Vec<Registered>>,
+    machine: RefCell<MachineState>,
+    calls: RefCell<Vec<(PathBuf, Vec<String>)>>,
+    /// The folder a fake MSI installs to.
+    msi_folder: PathBuf,
+    uninstall_code: i32,
+}
+
+impl Fake {
+    fn new(mode: Mode, world: &World) -> Self {
+        Self {
+            mode,
+            elevated: false,
+            entries: RefCell::new(vec![Registered { key: "Existing".into(), display_name: "Something else".into(), ..Registered::default() }]),
+            machine: RefCell::new(MachineState::default()),
+            calls: RefCell::new(Vec::new()),
+            msi_folder: world.root.path().join("msi-home"),
+            uninstall_code: 0,
+        }
+    }
+
+    fn ran(&self) -> usize {
+        self.calls.borrow().len()
+    }
+
+    fn args_of_first(&self) -> Vec<String> {
+        self.calls.borrow()[0].1.clone()
+    }
+
+    fn setup(&self, args: &[String]) -> Result<i32, String> {
+        match self.mode {
+            Mode::CannotStart => {
+                return Err("The installer needs administrator rights to run, which the launcher does not give it. It was not run.".into());
+            }
+            Mode::Exit(code) => {
+                // A setup that fails may still have written files.
+                if let Some(folder) = folder_in(args) {
+                    std::fs::create_dir_all(&folder).unwrap();
+                    std::fs::write(folder.join("half.dat"), b"half").unwrap();
+                }
+                return Ok(code);
+            }
+            _ => {}
+        }
+        let folder = folder_in(args).expect("the install folder is on the command line");
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("Demo.exe"), b"program").unwrap();
+        let nsis = args.iter().any(|arg| arg == "/currentuser");
+        let uninstaller = folder.join(if nsis { "Uninstall Demo.exe" } else { "unins000.exe" });
+        if self.mode != Mode::NoUninstaller {
+            std::fs::write(&uninstaller, b"uninstaller").unwrap();
+        }
+        let shown = match self.mode {
+            Mode::OutsideUninstaller => PathBuf::from("/elsewhere/Windows/cmd.exe"),
+            _ => uninstaller,
+        };
+        self.entries.borrow_mut().push(Registered {
+            key: "demo".into(),
+            display_name: "Demo".into(),
+            display_version: "1.2.3".into(),
+            install_location: folder.display().to_string(),
+            display_icon: format!("\"{}\",0", folder.join("Demo.exe").display()),
+            uninstall_string: format!("\"{}\" /allusers", shown.display()),
+            quiet_uninstall_string: String::new(),
+        });
+        if self.mode == Mode::Machine {
+            let mut machine = self.machine.borrow_mut();
+            machine.uninstall_keys.insert("DemoForEveryone".into());
+            machine.folders.insert("c:\\programdata\\demo".into());
+        }
+        Ok(0)
+    }
+
+    fn uninstall(&self, program: &Path) -> Result<i32, String> {
+        let folder = program.parent().unwrap();
+        std::fs::remove_file(folder.join("Demo.exe")).ok();
+        std::fs::remove_file(folder.join("half.dat")).ok();
+        if program.file_name().unwrap().to_string_lossy().starts_with("unins") {
+            std::fs::remove_file(program).ok();
+        }
+        self.entries.borrow_mut().retain(|entry| entry.key != "demo");
+        Ok(self.uninstall_code)
+    }
+
+    fn msi(&self, args: &[String]) -> Result<i32, String> {
+        match (args.first().map(String::as_str), self.mode) {
+            (Some("/i"), Mode::MsiNeedsAdministrator) => Ok(1925),
+            (Some("/i"), Mode::Exit(code)) => Ok(code),
+            (Some("/i"), Mode::MsiRegistersNothing) => Ok(0),
+            (Some("/i"), _) => {
+                std::fs::create_dir_all(&self.msi_folder).unwrap();
+                std::fs::write(self.msi_folder.join("Demo.exe"), b"program").unwrap();
+                self.entries.borrow_mut().push(Registered {
+                    key: GUID.into(),
+                    display_name: "Demo".into(),
+                    display_version: "1.2.3".into(),
+                    install_location: self.msi_folder.display().to_string(),
+                    display_icon: format!("{},0", self.msi_folder.join("Demo.exe").display()),
+                    ..Registered::default()
+                });
+                if self.mode == Mode::Machine {
+                    self.machine.borrow_mut().uninstall_keys.insert("{AAAAAAAA-0000-0000-0000-000000000000}".into());
+                }
+                Ok(0)
+            }
+            (Some("/x"), _) => {
+                std::fs::remove_dir_all(&self.msi_folder).ok();
+                self.entries.borrow_mut().retain(|entry| entry.key != GUID);
+                Ok(self.uninstall_code)
+            }
+            _ => Ok(1639),
+        }
+    }
+}
+
+/// The folder a fake setup was asked to install into (`/D=…` for NSIS, `/DIR="…"` for Inno).
+fn folder_in(args: &[String]) -> Option<PathBuf> {
+    args.iter().find_map(|arg| {
+        arg.strip_prefix("/D=").map(PathBuf::from).or_else(|| arg.strip_prefix("/DIR=\"").and_then(|rest| rest.strip_suffix('"')).map(PathBuf::from))
+    })
+}
+
+impl System for Fake {
+    fn elevated(&self) -> bool {
+        self.elevated
+    }
+
+    fn msiexec(&self) -> PathBuf {
+        PathBuf::from("msiexec.exe")
+    }
+
+    fn run(&self, program: &Path, args: &[String]) -> Result<i32, String> {
+        self.calls.borrow_mut().push((program.to_path_buf(), args.to_vec()));
+        let name = program.file_name().unwrap().to_string_lossy().to_lowercase();
+        if name == "msiexec.exe" {
+            self.msi(args)
+        } else if name.starts_with("unins") || name.starts_with("uninstall") {
+            self.uninstall(program)
+        } else {
+            self.setup(args)
+        }
+    }
+
+    fn user_entries(&self) -> Vec<Registered> {
+        self.entries.borrow().clone()
+    }
+
+    fn machine(&self) -> MachineState {
+        self.machine.borrow().clone()
+    }
+}
+
+fn accept_all(_: &Record, _: Option<&str>) -> Result<(), String> {
+    Ok(())
+}
+
+fn install_with(world: &World, bytes: &[u8], kind: Kind, fake: &Fake) -> Result<Record, String> {
+    install(&APP, &entry(bytes, kind), &world.file(bytes), &world.paths, fake, None, &mut accept_all)
+}
+
+fn left_in_staging(world: &World) -> usize {
+    std::fs::read_dir(world.paths.cache.join("staging")).map_or(0, |items| items.count())
+}
+
+#[test]
+fn an_nsis_setup_installs_for_the_user_into_the_apps_folder_and_is_removed_by_its_own_uninstaller() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    let args = fake.args_of_first();
+    assert!(args.contains(&"/S".to_string()) && args.contains(&"/currentuser".to_string()));
+    assert_eq!(args.last().unwrap(), &format!("/D={}", world.folder().display()), "/D= is last");
+    assert_eq!(record.kind, PackageKind::SetupExe);
+    assert_eq!(record.path, world.folder().join("Demo.exe"), "the program the entry's icon names");
+    assert_eq!(record.version, "1.2.3");
+    assert_eq!(record.dirs, vec![world.folder()]);
+    assert_eq!(left_in_staging(&world), 0, "the staged copy is gone");
+    assert!(load(&world.paths).contains_key(APP.id));
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    let calls = fake.calls.borrow();
+    let (program, args) = calls.last().unwrap();
+    assert_eq!(program, &world.folder().join("Uninstall Demo.exe"), "the registered uninstaller, inside the app's folder");
+    assert_eq!(args, &["/S".to_string(), format!("_?={}", world.folder().display())]);
+    assert!(!world.folder().exists(), "the folder the launcher made goes with the program");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn an_inno_setup_installs_with_the_per_user_switches() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &inno_bytes(), Kind::Inno, &fake).unwrap();
+    let args = fake.args_of_first();
+    for switch in ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/CURRENTUSER", "/NORESTART"] {
+        assert!(args.contains(&switch.to_string()), "{switch}");
+    }
+    assert!(args.last().unwrap().starts_with("/DIR=\""));
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert!(!world.folder().exists());
+    assert_eq!(fake.calls.borrow().last().unwrap().1, ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"]);
+}
+
+#[test]
+fn an_msi_installs_per_user_and_is_removed_by_its_product_code() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap();
+    let args = fake.args_of_first();
+    assert_eq!(&args[..3], ["/i", &args[1], "/qn"]);
+    assert!(args.contains(&"ALLUSERS=2".to_string()) && args.contains(&"MSIINSTALLPERUSER=1".to_string()));
+    assert!(args[1].starts_with('"') && args[1].ends_with('"'), "the package path is quoted for the command line");
+    assert_eq!(record.kind, PackageKind::Msi);
+    assert_eq!(record.path, fake.msi_folder.join("Demo.exe"));
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert_eq!(fake.calls.borrow().last().unwrap().1, ["/x", GUID, "/qn", "/norestart"]);
+    assert!(fake.entries.borrow().iter().all(|entry| entry.key != GUID));
+}
+
+#[test]
+fn a_zip_unpacks_into_a_folder_of_the_user_and_removal_keeps_what_the_user_added() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = zip_bytes(&[("demo-1.2/Demo.exe", b"program"), ("demo-1.2/lib/a.dll", b"dll"), ("demo-1.2/readme.txt", b"hi")]);
+    let record = install_with(&world, &bytes, Kind::Zip, &fake).unwrap();
+    assert_eq!(fake.ran(), 0, "a ZIP runs nothing");
+    assert_eq!(record.kind, PackageKind::PortableZip);
+    assert_eq!(record.path, world.folder().join("Demo.exe"), "the single wrapper folder is flattened");
+    assert!(world.folder().join("lib/a.dll").is_file());
+    std::fs::write(world.folder().join("my-notes.txt"), b"mine").unwrap();
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert!(!world.folder().join("Demo.exe").exists() && !world.folder().join("lib").exists());
+    assert!(world.folder().join("my-notes.txt").is_file(), "a file the launcher did not put there stays, with its folder");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn the_file_that_runs_is_the_file_that_was_checked() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = nsis_bytes();
+    let mut wrong = entry(&bytes, Kind::Nsis);
+    wrong.sha256 = sha(b"something else");
+    let refused = install(&APP, &wrong, &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert!(refused.contains("does not match the checksum") && refused.ends_with("It was not run."), "{refused}");
+    let mut short = entry(&bytes, Kind::Nsis);
+    short.size += 1;
+    let refused = install(&APP, &short, &world.file(&bytes), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert!(refused.contains("bytes") && refused.ends_with("It was not run."), "{refused}");
+    assert_eq!(fake.ran(), 0);
+    assert_eq!(left_in_staging(&world), 0);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_link_in_place_of_the_download_is_not_followed() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = nsis_bytes();
+    let real = world.file(&bytes);
+    let link = world.root.path().join("link.exe");
+    std::os::unix::fs::symlink(&real, &link).unwrap();
+    let refused = install(&APP, &entry(&bytes, Kind::Nsis), &link, &world.paths, &fake, None, &mut accept_all).unwrap_err();
+    assert!(refused.contains("not a plain file"), "{refused}");
+    assert_eq!(fake.ran(), 0);
+}
+
+#[test]
+fn what_the_list_declares_must_be_what_the_file_is_and_the_file_must_be_a_kind_the_launcher_runs() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Inno, &fake).unwrap_err();
+    assert!(refused.contains("NSIS") && refused.contains("Inno") && refused.ends_with("not run."), "{refused}");
+    for (bytes, why) in [
+        (b"MZ this is some other program".to_vec(), "not an NSIS, Inno Setup"),
+        ([nsis_bytes(), b"Inno Setup Setup Data (6".to_vec()].concat(), "two kinds of setup"),
+        ([nsis_bytes(), b".wixburn".to_vec()].concat(), "WiX bundle"),
+        ([inno_bytes(), b"InstallShield".to_vec()].concat(), "InstallShield"),
+        ([b"MZ".to_vec(), vec![0; 100], b"7z\xbc\xaf\x27\x1c".to_vec()].concat(), "self-extracting"),
+        (b"#!/bin/sh\nrm -rf ~\n".to_vec(), "not an NSIS, Inno Setup"),
+    ] {
+        let refused = install_with(&world, &bytes, Kind::Nsis, &fake).unwrap_err();
+        assert!(refused.contains(why), "{why}: {refused}");
+    }
+    assert_eq!(fake.ran(), 0, "nothing hostile ran");
+}
+
+#[test]
+fn a_setup_that_asks_for_administrator_rights_is_refused_before_it_runs() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let admin = [nsis_bytes(), b"<requestedExecutionLevel level=\"requireAdministrator\" uiAccess=\"false\"/>".to_vec()].concat();
+    let refused = install_with(&world, &admin, Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("asks Windows for administrator rights") && refused.contains(APP.name), "{refused}");
+    assert_eq!(fake.ran(), 0);
+    assert!(!world.folder().exists());
+}
+
+#[test]
+fn an_elevated_launcher_installs_and_removes_nothing() {
+    let world = World::new();
+    let mut fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    fake.elevated = true;
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("administrator rights") && refused.contains("normal user"));
+    let refused = remove(&APP, &record, &world.paths, &fake).unwrap_err();
+    assert!(refused.contains("administrator rights"));
+    assert!(world.folder().join("Demo.exe").exists(), "nothing was touched");
+}
+
+#[test]
+fn a_setup_that_cannot_run_without_elevation_leaves_nothing_and_says_so() {
+    let world = World::new();
+    let fake = Fake::new(Mode::CannotStart, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("administrator rights") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(!world.folder().exists());
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn a_setup_that_fails_after_writing_files_is_taken_back_or_the_leftovers_are_named() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Exit(2), &world);
+    let refused = install_with(&world, &inno_bytes(), Kind::Inno, &fake).unwrap_err();
+    assert!(refused.contains("stopped with code 2") && refused.contains("administrator rights"), "{refused}");
+    // It left a file and no uninstaller: the launcher says what stays, and does not delete what it cannot account for.
+    assert!(refused.contains("remove") && refused.contains(&world.folder().display().to_string()), "{refused}");
+    assert!(world.folder().join("half.dat").exists());
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Machine, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("wrote for the whole computer") && refused.contains("DemoForEveryone") && refused.contains("programdata"), "{refused}");
+    assert!(!world.folder().join("Demo.exe").exists(), "what it put in the app's folder was uninstalled");
+    assert!(load(&world.paths).is_empty());
+    let fake = Fake::new(Mode::Machine, &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("wrote for the whole computer"), "{refused}");
+    assert_eq!(fake.calls.borrow().last().unwrap().1[0], "/x", "the per-user registration it made was removed");
+}
+
+#[test]
+fn a_setup_that_leaves_no_uninstaller_is_not_kept() {
+    let world = World::new();
+    let fake = Fake::new(Mode::NoUninstaller, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("no uninstaller"), "{refused}");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn an_uninstall_string_that_points_outside_the_apps_folder_is_never_run() {
+    let world = World::new();
+    let fake = Fake::new(Mode::OutsideUninstaller, &world);
+    // The entry names `/elsewhere/Windows/cmd.exe`; the real uninstaller is in the folder and is the one used.
+    let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    assert!(fake.calls.borrow().iter().all(|(program, _)| program != Path::new("/elsewhere/Windows/cmd.exe")));
+    remove(&APP, &record, &world.paths, &fake).unwrap();
+    assert!(fake.calls.borrow().iter().all(|(program, _)| program != Path::new("/elsewhere/Windows/cmd.exe")));
+    // A record changed to point outside is refused at removal.
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    let mut all = load(&world.paths);
+    all.get_mut(APP.id).unwrap().uninstaller = Some(PathBuf::from("/elsewhere/Windows/cmd.exe"));
+    save(&world.paths, &all).unwrap();
+    let refused = remove(&APP, &record, &world.paths, &fake).unwrap_err();
+    assert!(refused.contains("not a plain file inside"), "{refused}");
+    assert!(fake.calls.borrow().iter().all(|(program, _)| program != Path::new("/elsewhere/Windows/cmd.exe")));
+}
+
+#[test]
+fn a_package_that_can_only_install_for_everyone_is_refused_with_a_sentence() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiNeedsAdministrator, &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("whole computer") && refused.contains("only for your own account"), "{refused}");
+    assert!(load(&world.paths).is_empty());
+    let fake = Fake::new(Mode::MsiRegistersNothing, &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("not in your own list of programs"), "{refused}");
+    let fake = Fake::new(Mode::Exit(1603), &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("code 1603"), "{refused}");
+}
+
+#[test]
+fn the_version_check_of_the_caller_takes_the_install_back_out() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let mut seen = Vec::new();
+    let refused = install(&APP, &entry(&nsis_bytes(), Kind::Nsis), &world.file(&nsis_bytes()), &world.paths, &fake, None, &mut |_, version| {
+        seen.push(version.map(str::to_string));
+        Err("The installed program does not report the selected version.".into())
+    })
+    .unwrap_err();
+    assert_eq!(seen, [Some("1.2.3".to_string())], "the version the program registered");
+    assert!(refused.contains("does not report the selected version") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(!world.folder().join("Demo.exe").exists());
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn a_folder_that_is_not_the_launchers_is_not_taken_and_a_second_install_is_refused() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    std::fs::create_dir_all(world.folder()).unwrap();
+    std::fs::write(world.folder().join("mine.txt"), b"mine").unwrap();
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("did not put it there"), "{refused}");
+    assert_eq!(fake.ran(), 0);
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("already installed"), "{refused}");
+}
+
+#[test]
+fn a_hostile_zip_is_refused_before_anything_is_put_in_place() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    for (entries, why) in [
+        (vec![("../evil.exe", &b"x"[..]), ("Demo.exe", b"y")], "unsafe path"),
+        (vec![("a/b.exe", &b"x"[..]), ("c/d.exe", b"y")], "does not have one program at its root"),
+        (vec![("one.exe", &b"x"[..]), ("two.exe", b"y")], "does not have one program at its root"),
+        (vec![("readme.txt", &b"x"[..])], "does not have one program at its root"),
+        (vec![("Demo.exe", &b"x"[..]), ("demo.EXE", b"y")], "duplicate"),
+        (vec![("C:\\evil.exe", &b"x"[..])], "unsafe path"),
+    ] {
+        let bytes = zip_bytes(&entries);
+        let refused = install_with(&world, &bytes, Kind::Zip, &fake).unwrap_err();
+        assert!(refused.contains(why), "{why}: {refused}");
+        assert!(!world.folder().exists(), "{why}");
+        assert!(!world.root.path().join("evil.exe").exists() && !world.paths.data.join("evil.exe").exists());
+    }
+    // A ZIP with two programs is taken when one is named like the app.
+    let bytes = zip_bytes(&[("kopia.exe", b"x"), ("helper.exe", b"y")]);
+    assert_eq!(install_with(&world, &bytes, Kind::Zip, &fake).unwrap().path, world.folder().join("kopia.exe"));
+}
+
+#[test]
+fn a_removal_without_a_record_or_with_another_kind_does_nothing() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let record = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap();
+    let mut other = record.clone();
+    other.kind = PackageKind::Msi;
+    assert!(remove(&APP, &other, &world.paths, &fake).unwrap_err().contains("does not match"));
+    let empty = World::new();
+    let refused = remove(&APP, &record, &empty.paths, &fake).unwrap_err();
+    assert!(refused.contains("no record of a generic install"), "{refused}");
+    assert!(world.folder().join("Demo.exe").exists());
+}
+
+#[test]
+fn an_app_name_that_would_leave_the_apps_folder_is_refused() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let mut app = APP;
+    for id in ["..", "a/b", "a\\b", "", "C:evil"] {
+        app.id = id;
+        let refused =
+            install(&app, &entry(&nsis_bytes(), Kind::Nsis), &world.file(&nsis_bytes()), &world.paths, &fake, None, &mut accept_all).unwrap_err();
+        assert!(refused.contains("no name the launcher can use for a folder"), "{id:?}: {refused}");
+    }
+    assert_eq!(fake.ran(), 0);
+}
+
+#[test]
+fn the_machine_diff_names_what_appeared() {
+    let before = MachineState { uninstall_keys: ["A".to_string()].into(), folders: BTreeSet::new() };
+    let after = MachineState { uninstall_keys: ["A".to_string(), "B".to_string()].into(), folders: ["c:\\programdata\\x".to_string()].into() };
+    assert_eq!(machine_changes(&before, &after), ["the machine's list of programs: B", "the folder c:\\programdata\\x"]);
+    assert!(machine_changes(&after, &after).is_empty());
+    assert!(machine_changes(&after, &before).is_empty(), "things that went away are not writes");
+}
+
+#[test]
+fn inside_is_a_whole_path_prefix_that_ignores_case_and_refuses_dots() {
+    let folder = Path::new("/home/u/apps/demo");
+    assert!(inside(folder, Path::new("/home/u/apps/demo/unins000.exe")));
+    assert!(inside(folder, Path::new("/HOME/U/Apps/Demo/x/y.exe")));
+    assert!(!inside(folder, Path::new("/home/u/apps/demo")), "the folder itself is not inside itself");
+    assert!(!inside(folder, Path::new("/home/u/apps/demo2/x.exe")), "a sibling that starts the same is not inside");
+    assert!(!inside(folder, Path::new("/home/u/apps/demo/../other/x.exe")));
+}

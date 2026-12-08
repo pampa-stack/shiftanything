@@ -2,9 +2,9 @@
 
 # Cicli Mac 0.26, parte 4
 
-Stato corrente dopo MAIN3dfe: **quattro app verificate e ripetute con guardia ricorsiva:Mac179→183**,Frescobaldi,TigerVNC,LibrePCB,Kid3. **LabPlot non verificata:scrive fuori dal profilo di prova (org.kde.UserFeedback).** Il primo PASS non vale:lo script aveva tolto lo stesso plist fuori profilo. Qualifica Mac ritirata;ricetta fonte KDE conservata come implementata ma non verificata,senza conteggio. Le ricevute storiche restano come prova del limite precedente. Nessuna altra app aperta;PR in preparazione per revisione.
+Stato corrente dopo MAIN3dfe: **quattro app verificate e ripetute con guardia ricorsiva:Mac179→183**,Frescobaldi,TigerVNC,LibrePCB,Kid3. **LabPlot non verificata:scrive fuori dal profilo di prova (org.kde.UserFeedback).** Il primo PASS non vale:lo script aveva tolto lo stesso plist fuori profilo. Qualifica Mac ritirata;ricetta fonte KDE conservata come implementata ma non verificata,senza conteggio. Le ricevute storiche restano come prova del limite precedente. Nessuna altra app aperta. Quarta lettura MAIN6e87 su8d2b638b:0 problemi gravi,limite ambiente dichiarato e accettato; PR pronta per il MAIN.
 
-[Controlli precedenti main418](main418-checks.txt) storici. Su richiesta MAIN b299 si unisce main `6eb5d4e6` (#422 e #425 comprese): Suite finale su331a verde. MAIN93d7 richiede poi main `365969ae` (#393, Windows115), unita in `f419555c`; conteggi reali Mac183/Linux349/Windows115. Suite conclusiva Air in corso.
+[Controlli precedenti main418](main418-checks.txt) storici. Su richiesta MAIN b299 si unisce main `6eb5d4e6` (#422 e #425 comprese): Suite finale su331a verde. MAIN93d7 richiede poi main `365969ae` (#393, Windows115), unita in `f419555c`; conteggi reali Mac183/Linux349/Windows115. [Suite conclusiva Air verde](main393-final-checks.txt): fmt/Clippy/core/native/UI/wasm/Python63/Node11, poi guardia finale107 e helper27 su8d2b638b. Nessuna nuova apertura.
 
 Il MAIN ha riaperto le prove alle12:35UTC dell’8 dicembre, dopo la prova updater. Una sola app alla volta, solo app mai verificate, HOME/portachiavi/Cestino privati. Nessun tocco a ShiftAnything installato o al suo profilo. Nessuna immagine Mac: soltanto testo AX. Una finestra di sistema ferma la prova, senza clic o risposta.
 
@@ -201,3 +201,5 @@ La fonte è la directory stabile ufficiale KDE, limitata256KiB senza redirect; i
 La ricerca non parte più da `identifier=`: considera tutte le righe TCC dell’intervallo, con identità da soggetto/responsabile/accesso, percorso privato o PID propri osservati. Un test riproduce una concessione nota soltanto dal soggetto che prima era persa. Nessuna nuova apertura.
 
 Decisione MAIN3a6a: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Nessun accesso completo al disco richiesto, nessun TCC.db letto.
+
+Chiusura: [controlli e pulizia finale](main393-final-checks.txt). Due target Rust privati puliti con cargo clean, sonda obsoleta rimossa, zero profili/processi propri, keychain invariato e gate CG/AX stretto PASS. Air33GiB liberi/swap0. DMG, backup e log privati conservati; nessuna VM avviata.

@@ -674,7 +674,7 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
 
 #[cfg(any(windows, test))]
 fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
-    if ["moonlight", "logseq-db"].contains(&app) {
+    if ["moonlight", "logseq-db", "pixelorama"].contains(&app) {
         version::parse_zero_revision_windows(product)
     } else if app == "furnace" {
         version::parse_furnace(product.trim())
@@ -1489,10 +1489,11 @@ mod tests {
 
     #[test]
     fn windows_product_versions_accept_zero_revision_only_for_reviewed_apps() {
-        for app in ["moonlight", "logseq-db"] {
+        for app in ["moonlight", "logseq-db", "pixelorama"] {
             assert_eq!(windows_product_version(app, "2.0.4.0"), version::parse("2.0.4"));
             assert_eq!(windows_product_version(app, "2.0.4.1"), None);
         }
+        assert_eq!(windows_product_version("pixelorama", "1.2.3.0"), version::parse("1.2.3"));
         assert_eq!(windows_product_version("other", "2.0.4.0"), None);
     }
 

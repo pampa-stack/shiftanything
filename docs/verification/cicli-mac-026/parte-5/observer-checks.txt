@@ -3,3 +3,4 @@ ROSSO: nuovo caso CG presente/AX vuoto poi dettaglio completo fallisce sulla ver
 VERDE:31test helper parte4 PASS, inclusi vuoto persistente STOP/scomparsa prima identificazione STOP/pulsanti estranei STOP/owner sbagliato STOP/progresso esatto accettato.
 Swift compilato Air: --test PASS recorded owner645/path; foreign executable/PID/missing CG owner STOP.
 Core dopo ritiro qualifica/offerta Mac Wireshark:464PASS/0FAIL/1ignored storico (test immutato).
+Budget3s applicato anche ai singoli subprocess di lettura; un AX bloccato non può prolungare la rilettura a20s.31helper nuovamentePASS Air.

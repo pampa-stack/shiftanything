@@ -86,11 +86,19 @@ def system_windows(root, verifying_app=None):
 
 
 def system_window(root, agent, pid, verifying_app, deadline=None):
+    read_deadline = time.monotonic() + 3 if agent == 'CoreServicesUIAgent' and verifying_app else None
     def observe(args):
         timeout = 20 if deadline is None else min(20, deadline - time.monotonic())
+        if read_deadline is not None:
+            timeout = min(timeout, read_deadline - time.monotonic())
+            if timeout <= 0:
+                raise RuntimeError('STOP system window unreadable after 3s; never answered')
         if timeout <= 0:
             raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
-        return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        try:
+            return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError('STOP system window read timed out; never answered') from error
     pending = None
     while True:
         windows = observe([str(root / 'window-info'), pid])

@@ -258,6 +258,7 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
     let mut entries = 0usize;
     let mut bytes = 0u64;
     let mut directories = Vec::new();
+    let mut seen = std::collections::HashSet::new();
     for entry in archive.entries().map_err(|e| format!("couldn't read archive entries ({e})"))? {
         let mut entry = entry.map_err(|e| format!("invalid tar entry ({e})"))?;
         entries += 1;
@@ -274,8 +275,13 @@ fn unpack_entries(stream: &mut impl Read, staged: &Path, options: Options) -> Re
         if name.as_os_str().is_empty() && kind == tar::EntryType::Directory {
             continue;
         }
-        if name.as_os_str().is_empty() || !plain_relative(name) {
+        // `\` is no separator here, but it is one for a Windows path (`C:\x`, `\\server\share`): such a name is refused, not kept as an odd file name.
+        if name.as_os_str().is_empty() || !plain_relative(name) || name.as_os_str().as_encoded_bytes().contains(&b'\\') {
             return Err("the archive contains a path outside its folder".into());
+        }
+        // `demo/x` and `./demo/x` are the same file: a second one would silently replace the first.
+        if kind != tar::EntryType::Directory && !seen.insert(name.to_path_buf()) {
+            return Err("the archive contains the same path twice".into());
         }
         match kind {
             tar::EntryType::Regular => {}
@@ -699,6 +705,7 @@ mod tests {
         const TYPE: &str = "entry type the launcher doesn't accept";
         const NO_APP: &str = "doesn't contain the app";
         const NOT_ONE: &str = "isn't a single app folder";
+        const TWICE: &str = "the same path twice";
         let (root, paths) = setup();
         install(&app(), &archive(root.path(), "good.tar.xz", &demo("1", "default")), &LAYOUT, &paths).unwrap();
         let entry = paths.apps().join("umi-ocr/run.sh");
@@ -735,6 +742,48 @@ mod tests {
                 vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Hardlink("./demo/h", "./demo/run.sh")],
                 TYPE,
             ),
+            (
+                "windows drive path",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("C:\\x", b"x", 0o644)],
+                OUTSIDE,
+            ),
+            (
+                "windows drive path with slash (on Linux just a second top folder)",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("C:/x", b"x", 0o644)],
+                NOT_ONE,
+            ),
+            (
+                "windows share path",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("\\\\server\\share\\x", b"x", 0o644)],
+                OUTSIDE,
+            ),
+            ("leading backslash", vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("\\x", b"x", 0o644)], OUTSIDE),
+            (
+                "backslash climbing out",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("demo\\..\\..\\x", b"x", 0o644)],
+                OUTSIDE,
+            ),
+            (
+                "same file twice",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("demo/run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            (
+                "same file with and without dot",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("./demo/run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            (
+                "same file with a dot in the middle",
+                vec![Item::Dir("demo/", 0o755), Item::File("demo/run.sh", b"x", 0o755), Item::File("demo/./run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            (
+                "same file with a doubled dot",
+                vec![Item::Dir("demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::File("././demo/run.sh", b"y", 0o755)],
+                TWICE,
+            ),
+            ("dot in the middle then parent", vec![Item::Dir("demo/", 0o755), Item::File("demo/./../escape", b"x", 0o644)], OUTSIDE),
         ];
         let before = everything_under(root.path());
         for (label, items, reason) in hostile {
@@ -1208,38 +1257,59 @@ mod tests {
 
     #[test]
     fn archives_whose_names_start_with_dot_slash_install_like_the_same_archive_without_it() {
-        let flat = |dot: &str| {
+        // `dot` starts every name, `inner` sits between a folder and what is in it.
+        let flat = |dot: &str, inner: &str| {
             vec![
                 Item::Dir(if dot.is_empty() { "data/" } else { "./" }, 0o755),
                 Item::File(Box::leak(format!("{dot}run.sh").into_boxed_str()), b"#!/bin/sh\necho flat\n", 0o644),
                 Item::Dir(Box::leak(format!("{dot}data/").into_boxed_str()), 0o755),
-                Item::File(Box::leak(format!("{dot}data/.settings").into_boxed_str()), b"s", 0o600),
-                Item::Symlink(Box::leak(format!("{dot}data/link").into_boxed_str()), "../run.sh"),
+                Item::File(Box::leak(format!("{dot}data/{inner}.settings").into_boxed_str()), b"s", 0o600),
+                Item::Symlink(Box::leak(format!("{dot}data/{inner}link").into_boxed_str()), "../run.sh"),
             ]
         };
-        let wrapped = |dot: &str| {
+        let wrapped = |dot: &str, inner: &str| {
             vec![
                 Item::Dir(Box::leak(format!("{dot}demo/").into_boxed_str()), 0o755),
-                Item::File(Box::leak(format!("{dot}demo/run.sh").into_boxed_str()), b"#!/bin/sh\necho wrapped\n", 0o644),
-                Item::Symlink(Box::leak(format!("{dot}demo/alias").into_boxed_str()), "run.sh"),
+                Item::File(Box::leak(format!("{dot}demo/{inner}run.sh").into_boxed_str()), b"#!/bin/sh\necho wrapped\n", 0o644),
+                Item::Symlink(Box::leak(format!("{dot}demo/{inner}alias").into_boxed_str()), "run.sh"),
             ]
         };
-        let tree = |paths: &Paths| tree_files(&paths.apps().join("umi-ocr"));
+        // Every path with its kind, its content (or link target) and whether it is executable.
+        let snapshot = |paths: &Paths| {
+            let top = paths.apps().join("umi-ocr");
+            tree_files(&top)
+                .into_iter()
+                .map(|relative| {
+                    let path = top.join(&relative);
+                    let meta = std::fs::symlink_metadata(&path).unwrap();
+                    let (kind, content) = if meta.file_type().is_symlink() {
+                        ("link", std::fs::read_link(&path).unwrap().into_os_string().into_encoded_bytes())
+                    } else {
+                        ("file", std::fs::read(&path).unwrap())
+                    };
+                    (relative, kind, content, meta.permissions().mode() & 0o111 != 0)
+                })
+                .collect::<Vec<_>>()
+        };
         for (label, make, options) in [
-            ("flat", &flat as &dyn Fn(&str) -> Vec<Item<'static>>, Options { flat: true, ..Options::DEFAULT }),
-            ("wrapped", &wrapped as &dyn Fn(&str) -> Vec<Item<'static>>, Options::DEFAULT),
+            ("flat", &flat as &dyn Fn(&str, &str) -> Vec<Item<'static>>, Options { flat: true, ..Options::DEFAULT }),
+            ("wrapped", &wrapped as &dyn Fn(&str, &str) -> Vec<Item<'static>>, Options::DEFAULT),
         ] {
             let (root, plain) = setup();
-            let (_dotted_root, dotted) = setup();
-            let file = gzip(root.path(), "plain.tar.gz", &tar_bytes(&make("")));
+            let file = gzip(root.path(), "plain.tar.gz", &tar_bytes(&make("", "")));
             install_with(&app(), &file, &LAYOUT, &plain, options).unwrap_or_else(|e| panic!("{label} without ./: {e}"));
-            for (name, file) in
-                [("gz", gzip(root.path(), "dot.tar.gz", &tar_bytes(&make("./")))), ("xz", archive(root.path(), "dot.tar.xz", &make("./")))]
-            {
-                let entry = install_with(&app(), &file, &LAYOUT, &dotted, options).unwrap_or_else(|e| panic!("{label} {name} with ./: {e}"));
-                assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0, "{label} {name}");
-                assert_eq!(tree(&plain), tree(&dotted), "{label} {name}: the ./ archive unpacked to another tree");
-                assert!(!dotted.apps().join(".umi-ocr.new").exists());
+            for (spelling, dot, inner) in [("./", "./", ""), ("././", "././", ""), ("./ in the middle", "", "./"), ("both", "./", "./")] {
+                for (name, file) in [
+                    ("gz", gzip(root.path(), "dot.tar.gz", &tar_bytes(&make(dot, inner)))),
+                    ("xz", archive(root.path(), "dot.tar.xz", &make(dot, inner))),
+                ] {
+                    let (_dotted_root, dotted) = setup();
+                    let entry =
+                        install_with(&app(), &file, &LAYOUT, &dotted, options).unwrap_or_else(|e| panic!("{label} {name} with {spelling}: {e}"));
+                    assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0, "{label} {name} {spelling}");
+                    assert_eq!(snapshot(&plain), snapshot(&dotted), "{label} {name} {spelling}: another tree, content, kind or mode");
+                    assert!(!dotted.apps().join(".umi-ocr.new").exists());
+                }
             }
         }
     }

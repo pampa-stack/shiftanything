@@ -260,6 +260,8 @@ pub enum Origin {
     Inkscape,
     /// Official SourceForge project release index.
     SourceForge,
+    /// KDE stable package directory.
+    Kde,
     /// KDE’s official Kdenlive stable release feed.
     Kdenlive,
     /// iTerm2’s official modern stable appcast.
@@ -287,6 +289,7 @@ impl Origin {
             Self::VideoLan => "VideoLAN",
             Self::Inkscape => "Inkscape",
             Self::SourceForge => "SourceForge",
+            Self::Kde => "KDE",
             Self::Kdenlive => "KDE",
             Self::ITerm2 => "iTerm2",
             Self::Itsycal => "Mowglii",
@@ -323,6 +326,8 @@ pub enum Source {
     Inkscape,
     /// Official SourceForge project release index.
     SourceForge,
+    /// KDE stable package directory.
+    Kde,
     /// KDE’s official Kdenlive stable release feed.
     Kdenlive,
     /// iTerm2’s official modern stable appcast.
@@ -353,6 +358,7 @@ impl Source {
             Self::VideoLan => "VideoLAN",
             Self::Inkscape => "Inkscape",
             Self::SourceForge => "SourceForge",
+            Self::Kde => "KDE",
             Self::Kdenlive => "KDE",
             Self::ITerm2 => "iTerm2",
             Self::Itsycal => "Mowglii",

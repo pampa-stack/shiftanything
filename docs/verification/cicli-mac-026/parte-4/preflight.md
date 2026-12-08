@@ -1,4 +1,4 @@
-**Esito corrente parte4:**4nuovequalifiche(Frescobaldi,TigerVNC,LibrePCB,Kid3),Mac183. [LibrePCB2.1.0→2.1.1](librepcb-native-pass.txt) passa ciclo ecleanup. GRASS **non provata, scaricamento lento** dopo [timeout920s](grass-native-help-cache-timeout.txt),primaapertura;MAINde4d12autorizza nuova prova a fine lotto conprefetchSHA. ResticBrowser supera firma/notarizzazione ma [AppSandboxSTOP](receipts/restic-browser-plain-tar.json),maiaperta. I paragrafi seguenti conservano la storia del censimento; non descrivono lo stato corrente dei cicli.
+**Esito corrente parte 4:** cinque nuove qualifiche (Frescobaldi, TigerVNC, LibrePCB, Kid3, LabPlot), Mac184. [LabPlot2.12.0→2.12.1](labplot-native-pass.txt) passa ciclo, doppia finestra AX e controlli finali. GRASS non provata per scaricamento lento; JASP ultimo tentativo autorizzato ancora da eseguire. Restic Browser App Sandbox, Scribus senza finestra corrente, Clipy richiesta Accessibilità: nessuna qualifica. I paragrafi seguenti conservano la storia del censimento.
 
 **Kid3, quarta nuova app:**3.10.1→3.10.2 SourceForge,ciclo normale completo con doppia AX/nessun prompt/0nuovevoci10s/keychaininvariato/profilorimosso. [Ricevuta](kid3-native-pass.txt). Qualifica Mac183 abilitata con ricetta isolata e [test finali verdi](kid3-checks.txt).
 
@@ -35,7 +35,7 @@ L’eccezione Qt è esplicita solo per le candidate assegnate e richiede metodo 
 | Scribus | [1.6.6 PASS](receipts/qt-previous-scribus.json) | [1.6.7](receipts/scribus.json) | [NON VERIFICATA: nessuna finestra della corrente AX/CG](scribus-native-no-window.txt); nessuna qualifica |
 | Kid3 | [3.10.1 PASS](receipts/qt-previous-kid3.json) | [3.10.2](receipts/kid3.json) | [Ciclo normale completo PASS](kid3-native-pass.txt), fonte ufficiale SourceForge; Mac qualificata |
 | LibrePCB | [2.1.0 PASS](receipts/qt-previous-librepcb.json) | [2.1.1](receipts/librepcb.json) | Da eseguire; release ufficiali GitHub con pacchetti sul sito editore |
-| LabPlot | [2.12.0 PASS](receipts/qt-previous-labplot.json) | [2.12.1](receipts/labplot.json) | Da eseguire; serve fonte aggiornamenti ufficiale KDE |
+| LabPlot | [2.12.0 PASS](receipts/qt-previous-labplot.json) | [2.12.1](receipts/labplot.json) | [Ciclo normale completo PASS](labplot-native-pass.txt), fonte ufficiale KDE; Mac qualificata |
 | JASP | [0.98.8 PASS](receipts/qt-previous-jasp.json) | [0.99.0](receipts/jasp.json) | Da eseguire; CFBundleVersion completa, short version troncata |
 
 Le ricevute attuali conservano il vecchio STOP prudenziale Qt come storia del filtro. Ogni copia installata deve ripassare firma, notarizzazione e permessi prima dell’apertura. Frescobaldi4.0.5→4.0.7 è preparata con i due TeamIdentifier misurati; la qualifica richiede un ciclo nuovo completo. Per MeshLab e Glaxnimate non è ancora identificata una seconda release stabile ufficiale arm64; nessuna qualifica viene dedotta da varianti della stessa versione o prerelease.

@@ -1,5 +1,7 @@
 # Cicli Mac 0.26, parte 4
 
+Stato corrente: cinque nuove app Mac qualificate, Mac179→184: Frescobaldi, TigerVNC, LibrePCB, Kid3 e LabPlot. Le ricevute sotto distinguono cicli conclusi, tentativi fermati e preparazioni.
+
 Il MAIN ha riaperto le prove alle12:35UTC dell’8 dicembre, dopo la prova updater. Una sola app alla volta, solo app mai verificate, HOME/portachiavi/Cestino privati. Nessun tocco a ShiftAnything installato o al suo profilo. Nessuna immagine Mac: soltanto testo AX. Una finestra di sistema ferma la prova, senza clic o risposta.
 
 Inventario A prima/durante/dopo: preferenze anche ByHost, Application Support, Caches, Saved Application State, HTTPStorages, WebKit e `~/.config`. Voci preesistenti modificate o rimosse: STOP. Le nuove voci vengono tutte salvate e verificate prima di rimuovere soltanto gli esatti percorsi pianificati; ricontrollo dopo10s. Il metodo non è una sandbox e non osserva le modifiche dentro directory già presenti.
@@ -80,7 +82,7 @@ Nuova regola MAIN `msg_8dfeb31ec6d2`,precisata da `msg_12ce013477a7`:dopo lo [ST
 
 Tracciamento regola Gatekeeper:[#409](https://github.com/pampa-stack/shiftanything/issues/409). Guardie portachiavi/preferenze57PASS anche dopo la nuova regola;nessuna modifica alle condizioni STOP sui file personali.
 
-Seconda prova JASP: [NON PROVATA, osservatore non funzionante](jasp-native-observer-stop.txt). Il bundle ID reale Apple è `com.apple.coreservices.uiagent`, diverso dal valore erroneamente atteso dal primo observer. Nessun difetto attribuito a JASP. Il controllo owner ora usa PID CG e percorso esatto; fixture dal PID645/percorso registrati e negativi percorso/PID/assenza CG. Il vecchio AX non registrava i subrole dei tre pulsanti vuoti: non vengono inventati. La classificazione AVVISO dell’intero albero reale resta da provare nel solo ultimo tentativo JASP autorizzato a fine lotto.
+Seconda prova JASP: [NON PROVATA, osservatore non funzionante](jasp-native-observer-stop.txt). Il bundle ID reale Apple è `com.apple.coreservices.uiagent`, diverso dal valore erroneamente atteso dal primo observer. Nessun difetto attribuito a JASP. Il controllo owner ora usa PID CG e percorso esatto; fixture dal PID645/percorso registrati e negativi percorso/PID/assenza CG. Il vecchio AX non registrava i subrole dei tre pulsanti vuoti: non vengono inventati. La classificazione AVVISO dell’intero albero reale è stata poi provata nelle due aperture LabPlot: JSON completo e attese0.767s/0.756s nella ricevuta sotto. JASP resta non provata, con il solo ultimo tentativo autorizzato a fine lotto.
 
 Correzione owner ed eccezione generale:Swift compilato su Air,fixture proprietario645/percorso positivo e percorso/PID/assenza CG negativi PASS;6 test policy e11 aperture e3 prefetch PASS su PythonAppleAir. La prima compilazione del fix usava la macro C `PROC_PIDPATHINFO_MAXSIZE` non importabile in Swift;corretta alla sua definizione SDK `4 * MAXPATHLEN` e ricompilata con exit0. Nessuna finestra reale dichiarata AVVISO da questi test.
 
@@ -113,3 +115,13 @@ Il MAIN `msg_a1a2bc347122` estende #412 a processi launchd senza bundle `.app`, 
 [Regressione e63test Air](remindd-storage-checks.txt). Il [primo tentativo LabPlot](labplot-native-remindd-stop.txt) resta NON PROVATO: vecchia finestra AX reale, ma aggiornamento interrotto e controllo modifiche esterne non passato. Nessuna attribuzione della cache a LabPlot; profilo rimosso e portachiavi invariato. Il MAIN autorizza un solo nuovo ciclo da zero dopo questi test.
 
 Main #413 unita in `aef741ab`: [fmt e Clippy Mac core/native/UI all-targets verdi, guard63 e helper27 verdi](main413-checks.txt). La vecchia controprova rossa di main resta storica; nessun lint silenziato. La sonda ignorata viene allineata al codice prima delle verifiche. La finestra Verifico ammessa registra ora anche il JSON AX completo, già limitato dalla policy al testo esatto della app, progress e pulsante Annulla; nessun clic.
+
+## LabPlot, quinta nuova app Mac
+
+[Ciclo completo](labplot-native-pass.txt):2.12.0 installata in433.736s, vera finestra AX Project414nodi e chiusura; controllo normale KDE offre2.12.1 (`newer_without_package=None`), aggiornamento111.003s, seconda finestra AX Project414 e chiusura; rimozione nativa0.120s. Entrambe le copie arm64 sono firmate Developer ID e notarizzate5433B4KXM8, permessi staticiPASS ([precedente](receipts/labplot-native-v2.12.0.json),[corrente](receipts/labplot-native-v2.12.1.json)). Quattro servizi TCC in preflight, zero prompt. Le due verifiche macOS esatte spariscono spontaneamente in0.767s/0.756s: ricevuta JSON AX completa, nessun clic o risposta.
+
+La nuova preferenza UserFeedback viene salvata e rimossa per percorso esatto; il backup resta privato fuori Git. Zero nuove voci esterne dopo10s, portachiavi personale invariato, profiloPh48rOoO rimosso e processi propri assenti. Il primo STOP remindd rimane NON PROVATO nella sua ricevuta storica. Non sono stati aperti dati personali o provate funzioni di analisi. Mac183→184.
+
+La fonte è la directory stabile ufficiale KDE, limitata256KiB senza redirect; i soli pacchetti misurati hanno URL, dimensione e SHA esatti, con la precedente nell’archivio Attic. Versioni nuove restano visibili senza asset installabili finché non misurate. Link estranei, traversal, Intel e prerelease non passano; Flathub Linux conservato. Questo commit aggiunge soltanto LabPlot alle ricette già verificate.
+
+[Controlli finali LabPlot](labplot-checks.txt):fmt/clippy core-native-UI all-targets, core454+2, native731+20+3, UI170 e tutte le lingue, wasm core/web, Python63 senza skip, Node11, guard63 e helper27 PASS Air. Primo interprete Python privo di cryptography: errore dichiarato, poi ripetizione completa su Homebrew già dotato della dipendenza. Sorgenti e sonda pubblica identici a quelli testati; generatori PASS, edizione33 invariata.

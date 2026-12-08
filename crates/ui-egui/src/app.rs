@@ -1333,7 +1333,7 @@ impl LauncherUi {
                     Some(Origin::Krita) => krita = true,
                     Some(Origin::VideoLan) => videolan = true,
                     Some(Origin::Inkscape) => inkscape = true,
-                    Some(Origin::Kdenlive) => kdenlive = true,
+                    Some(Origin::Kdenlive | Origin::Kde) => kdenlive = true,
                     Some(Origin::SourceForge) => sourceforge = true,
                     Some(Origin::ITerm2) => iterm2 = true,
                     Some(Origin::Itsycal) => itsycal = true,

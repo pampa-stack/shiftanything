@@ -513,6 +513,7 @@ impl Http {
     pub(crate) fn get_publisher_index(&self, repo: &str) -> Result<Option<Vec<u8>>, String> {
         let url = match repo {
             "https://invent.kde.org/multimedia/kid3" => "https://sourceforge.net/projects/kid3/rss?path=/kid3",
+            "https://invent.kde.org/education/labplot" => "https://download.kde.org/stable/labplot/",
             _ => return Err("Unsupported publisher release index".into()),
         };
         Self::get_bytes_with(&self.no_redirect, url, 256 * 1024)
@@ -747,6 +748,8 @@ impl Http {
             artcraft_launcher_core::release::KRITA_DMG_URL,
             "https://sourceforge.net/projects/tigervnc/files/stable/",
             "https://sourceforge.net/projects/kid3/files/kid3/",
+            "https://download.kde.org/stable/labplot/",
+            "https://download.kde.org/Attic/labplot/",
             "https://prdownloads.sourceforge.net/kid3/",
             "https://download.librepcb.org/releases/",
         ]

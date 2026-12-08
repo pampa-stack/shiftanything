@@ -5089,7 +5089,29 @@ pub const KID3: crate::CraftApp = crate::CraftApp {
     mac_team: Some("5433B4KXM8"),
 };
 
+pub const LABPLOT: crate::CraftApp = crate::CraftApp {
+    id: "labplot",
+    name: "LabPlot",
+    tagline: "Import experimental data, fit curves and export scientific charts",
+    repo: "https://invent.kde.org/education/labplot",
+    publisher: "KDE / LabPlot Team",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    msi_publisher: None,
+    bundle: Some("org.kde.labplot"),
+    site: Some("https://labplot.org/"),
+    mac_bundle_name: Some("LabPlot"),
+    mac_team: Some("5433B4KXM8"),
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    LABPLOT,
     KID3,
     TIGERVNC,
     LIBREPCB,

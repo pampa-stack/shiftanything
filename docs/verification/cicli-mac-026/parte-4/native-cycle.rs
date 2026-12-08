@@ -67,6 +67,7 @@ fn native_release(backend: &mut NativeBackend, id: &str) -> Result<Release, Stri
             println!("NATIVE ORIGIN {id} {from:?}");
             let allowed = match id {
                 "scribus" | "kid3" => from == Origin::SourceForge,
+                "labplot" => from == Origin::Kde,
                 _ => matches!(from, Origin::GitHub | Origin::ArtCraftApi),
             };
             allowed.then_some(latest)

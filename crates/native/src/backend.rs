@@ -2736,6 +2736,8 @@ fn source_used_of(sources: &[Source]) -> Source {
         Source::Itsycal
     } else if sources.contains(&Source::SourceForge) {
         Source::SourceForge
+    } else if sources.contains(&Source::Kde) {
+        Source::Kde
     } else if sources.contains(&Source::Kdenlive) {
         Source::Kdenlive
     } else if sources.contains(&Source::Krita) {
@@ -3125,6 +3127,7 @@ fn feed_for_app<'a>(feed: Option<&'a Feed>, app: &CraftApp) -> Option<&'a Feed> 
         || app.uses_inkscape_releases()
         || app.uses_kdenlive_releases()
         || app.uses_sourceforge_releases()
+        || app.uses_labplot_releases()
         || app.uses_iterm2_releases()
         || app.uses_itsycal_releases()
         || app.uses_signal_releases()
@@ -3163,6 +3166,8 @@ fn release_origin(app: &CraftApp) -> Origin {
         Origin::Itsycal
     } else if app.uses_sourceforge_releases() {
         Origin::SourceForge
+    } else if app.uses_labplot_releases() {
+        Origin::Kde
     } else if app.uses_kdenlive_releases() {
         Origin::Kdenlive
     } else if app.uses_krita_releases() {
@@ -3832,19 +3837,24 @@ mod tests {
 
     #[test]
     fn publisher_mac_recipes_use_real_sources_and_preserve_linux_flathub() {
-        use artcraft_launcher_core::{Arch, curated::KID3, nightly::InstallChannel};
+        use artcraft_launcher_core::{
+            Arch,
+            curated::{KID3, LABPLOT},
+            nightly::InstallChannel,
+        };
         let feed = Feed::default();
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        let (app, origin) = (KID3, Origin::SourceForge);
-        assert!(feed_for_app(Some(&feed), &app).is_none());
-        assert_eq!(release_query(Some(&feed), &app).repo, app.repo);
-        assert_eq!(release_origin(&app), origin);
-        assert!(routes_to_flathub(app.id, Some(linux), InstallChannel::Stable));
-        assert!(!routes_to_flathub(app.id, Some(mac), InstallChannel::Stable));
-        assert!(!app.releases_url().contains("github.com"));
-        let foreign = CraftApp { repo: "own/foreign", ..app };
-        assert!(!foreign.uses_sourceforge_releases());
+        for (app, origin) in [(KID3, Origin::SourceForge), (LABPLOT, Origin::Kde)] {
+            assert!(feed_for_app(Some(&feed), &app).is_none());
+            assert_eq!(release_query(Some(&feed), &app).repo, app.repo);
+            assert_eq!(release_origin(&app), origin);
+            assert!(routes_to_flathub(app.id, Some(linux), InstallChannel::Stable));
+            assert!(!routes_to_flathub(app.id, Some(mac), InstallChannel::Stable));
+            assert!(!app.releases_url().contains("github.com"));
+            let foreign = CraftApp { repo: "own/foreign", ..app };
+            assert!(!foreign.uses_sourceforge_releases() && !foreign.uses_labplot_releases());
+        }
     }
 
     #[test]

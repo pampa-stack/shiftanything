@@ -1394,6 +1394,7 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
 pub fn publisher_downloads_url(repo: &str) -> Option<&'static str> {
     match repo {
         "https://invent.kde.org/multimedia/kid3" => Some("https://sourceforge.net/projects/kid3/files/kid3/"),
+        "https://invent.kde.org/education/labplot" => Some("https://download.kde.org/stable/labplot/"),
         _ => None,
     }
 }
@@ -1418,6 +1419,7 @@ pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::LABPLOT,
         crate::curated::KID3,
         crate::curated::LIBREPCB,
         crate::curated::FRESCOBALDI,
@@ -1536,7 +1538,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 }
 
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
-    if app.uses_sourceforge_releases() {
+    if app.uses_sourceforge_releases() || app.uses_labplot_releases() {
         return !release.prerelease
             && publisher_mac_release(app.repo, &release.tag).is_some_and(|expected| {
                 expected.version == release.version && expected.html_url == release.html_url && expected.assets.contains(asset)
@@ -2396,6 +2398,12 @@ pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("https://invent.kde.org/education/labplot", "v2.12.0") => {
+            &[("labplot-2.12.0-arm64.dmg", 211_011_569, "b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403")]
+        }
+        ("https://invent.kde.org/education/labplot", "v2.12.1") => {
+            &[("labplot-2.12.1-arm64.dmg", 211_231_456, "6f6f8675189059d08a6a6cfe33b14ff8b864ce18ea2987d412f120a31e32aa56")]
+        }
         ("https://invent.kde.org/multimedia/kid3", "v3.10.1") => {
             &[("kid3-3.10.1-Darwin-arm64.dmg", 32_617_885, "b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950")]
         }
@@ -3901,6 +3909,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .chain(crate::windows_zips::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let archive_url = match (repo, tag, name) {
+            ("https://invent.kde.org/education/labplot", "v2.12.0", "labplot-2.12.0-arm64.dmg") => {
+                Some("https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg")
+            }
+            ("https://invent.kde.org/education/labplot", "v2.12.1", "labplot-2.12.1-arm64.dmg") => {
+                Some("https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg")
+            }
             ("https://invent.kde.org/multimedia/kid3", "v3.10.1", "kid3-3.10.1-Darwin-arm64.dmg") => {
                 Some("https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download")
             }
@@ -4750,9 +4764,13 @@ mod tests {
 
     #[test]
     fn publisher_pairs_require_the_measured_package_and_official_release_page() {
-        use crate::{Arch, Os, Platform, curated::KID3, platform::pick_asset};
+        use crate::{
+            Arch, Os, Platform,
+            curated::{KID3, LABPLOT},
+            platform::pick_asset,
+        };
         let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"])] {
+        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"])] {
             let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
             for tag in tags {
                 let expected = publisher_mac_release(app.repo, tag).unwrap();

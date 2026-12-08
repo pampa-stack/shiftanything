@@ -544,6 +544,67 @@
         }
       ],
       "release_page": "https://sourceforge.net/projects/kid3/files/kid3/"
+    },
+    {
+      "id": "labplot",
+      "repo": "https://invent.kde.org/education/labplot",
+      "name": "LabPlot",
+      "kind": "Dmg",
+      "bundle_id": "org.kde.labplot",
+      "mac_team": "5433B4KXM8",
+      "mac_bundle_name": "LabPlot",
+      "former_bundle_names": [],
+      "qualified": true,
+      "enabled_in_product": true,
+      "packages": [
+        {
+          "role": "previous",
+          "tag": "v2.12.0",
+          "normalized_version": "2.12.0",
+          "source": "https://download.kde.org/Attic/labplot/",
+          "url": "https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg",
+          "name": "labplot-2.12.0-arm64.dmg",
+          "bytes": 211011569,
+          "sha256": "b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403",
+          "bundle": "LabPlot.app",
+          "identity": {
+            "CFBundleIdentifier": "org.kde.labplot",
+            "CFBundleShortVersionString": "2.12.0",
+            "CFBundleVersion": "",
+            "CFBundleExecutable": "labplot"
+          },
+          "signature_identity": [
+            "Identifier=org.kde.labplot",
+            "TeamIdentifier=5433B4KXM8"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/qt-previous-labplot.json"
+        },
+        {
+          "role": "current",
+          "tag": "v2.12.1",
+          "normalized_version": "2.12.1",
+          "source": "https://labplot.org/pages/download/",
+          "url": "https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg",
+          "name": "labplot-2.12.1-arm64.dmg",
+          "bytes": 211231456,
+          "sha256": "6f6f8675189059d08a6a6cfe33b14ff8b864ce18ea2987d412f120a31e32aa56",
+          "bundle": "LabPlot.app",
+          "identity": {
+            "CFBundleIdentifier": "org.kde.labplot",
+            "CFBundleShortVersionString": "2.12.1",
+            "CFBundleVersion": "",
+            "CFBundleExecutable": "labplot"
+          },
+          "signature_identity": [
+            "Identifier=org.kde.labplot",
+            "TeamIdentifier=5433B4KXM8"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/labplot.json"
+        }
+      ],
+      "release_page": "https://download.kde.org/stable/labplot/"
     }
   ]
 }

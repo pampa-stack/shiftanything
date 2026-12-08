@@ -11,8 +11,8 @@ spec.loader.exec_module(cycle)
 
 
 class PrefetchTests(unittest.TestCase):
-    def prepare(self, root):
-        source = root / 'prefetch/grass-gis'
+    def prepare(self, root, app_id='grass-gis'):
+        source = root / 'prefetch' / app_id
         source.mkdir(parents=True)
         home = root / 'profile'
         (home / 'Library/Caches/ShiftAnything').mkdir(parents=True)
@@ -25,12 +25,13 @@ class PrefetchTests(unittest.TestCase):
         return source, home, packages
 
     def test_both_reviewed_packages_are_copied_without_consuming_the_predownload(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary).resolve()
-            source, home, packages = self.prepare(root)
-            cycle.seed_downloads(root, home, 'grass-gis', packages)
-            for _, name, *_ in packages:
-                self.assertEqual((source / name).read_bytes(), (home / 'Library/Caches/ShiftAnything/downloads' / name).read_bytes())
+        for app_id in ('grass-gis', 'wireshark'):
+            with self.subTest(app_id=app_id), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                source, home, packages = self.prepare(root, app_id)
+                cycle.seed_downloads(root, home, app_id, packages)
+                for _, name, *_ in packages:
+                    self.assertEqual((source / name).read_bytes(), (home / 'Library/Caches/ShiftAnything/downloads' / name).read_bytes())
 
     def test_changed_second_package_stops_before_copying_the_first(self):
         for field in ['bytes', 'size']:

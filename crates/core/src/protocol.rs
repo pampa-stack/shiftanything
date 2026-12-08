@@ -262,6 +262,8 @@ pub enum Origin {
     SourceForge,
     /// KDE stable package directory.
     Kde,
+    /// Official Wireshark macOS package directory.
+    Wireshark,
     /// KDE’s official Kdenlive stable release feed.
     Kdenlive,
     /// iTerm2’s official modern stable appcast.
@@ -289,6 +291,7 @@ impl Origin {
             Self::VideoLan => "VideoLAN",
             Self::Inkscape => "Inkscape",
             Self::SourceForge => "SourceForge",
+            Self::Wireshark => "Wireshark",
             Self::Kde => "KDE",
             Self::Kdenlive => "KDE",
             Self::ITerm2 => "iTerm2",
@@ -328,6 +331,8 @@ pub enum Source {
     SourceForge,
     /// KDE stable package directory.
     Kde,
+    /// Official Wireshark macOS package directory.
+    Wireshark,
     /// KDE’s official Kdenlive stable release feed.
     Kdenlive,
     /// iTerm2’s official modern stable appcast.
@@ -358,6 +363,7 @@ impl Source {
             Self::VideoLan => "VideoLAN",
             Self::Inkscape => "Inkscape",
             Self::SourceForge => "SourceForge",
+            Self::Wireshark => "Wireshark",
             Self::Kde => "KDE",
             Self::Kdenlive => "KDE",
             Self::ITerm2 => "iTerm2",

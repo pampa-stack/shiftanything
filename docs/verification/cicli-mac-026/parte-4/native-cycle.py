@@ -51,7 +51,7 @@ def seed_downloads(root, home, app_id, packages):
     source = root / 'prefetch' / app_id
     if not source.exists() and not source.is_symlink():
         return
-    approved = {'grass-gis', 'jasp', 'frescobaldi', 'tigervnc', 'librepcb', 'kid3', 'labplot'}
+    approved = {'grass-gis', 'jasp', 'frescobaldi', 'tigervnc', 'librepcb', 'kid3', 'labplot', 'wireshark'}
     if app_id not in approved or source.resolve() != source or not source.is_dir():
         raise RuntimeError('STOP unapproved or linked predownload directory')
     destination = home / 'Library/Caches/ShiftAnything/downloads'
@@ -83,6 +83,18 @@ def seed_downloads(root, home, app_id, packages):
         print('PASS predownload copied and SHA-256 checked', name, flush=True)
 
 
+def check_tcc_evidence(log, bid, applications, process_ids, phase_name):
+    from tcc_permissions import permission_evidence
+    evidence = permission_evidence(log, {bid}, application_root=applications,
+                                   process_ids={int(pid) for pid in process_ids})
+    services = sorted({service.removeprefix('kTCCService') for row in evidence['requests'] for service in row['services']})
+    print('TCC', phase_name, 'services', services, 'prompted', evidence['prompted'], flush=True)
+    print('TCC OPEN EVIDENCE', json.dumps(evidence, sort_keys=True), flush=True)
+    if not evidence['complete'] or evidence['prompted']:
+        raise RuntimeError('STOP permission prompt or incomplete TCC evidence')
+    return evidence
+
+
 def main():
     app_id, home, out = sys.argv[1:]
     home, out = Path(home), Path(out)
@@ -102,7 +114,7 @@ def main():
     reviewed = {item['tag']: item for item in recipe['packages']}
     seed_downloads(root, home, app_id, packages)
     allow_qt = app_id in {'frescobaldi', 'scribus', 'kid3', 'mesh-lab', 'jasp',
-                         'glaxnimate', 'librepcb', 'labplot', 'grass-gis'}
+                         'glaxnimate', 'librepcb', 'labplot', 'grass-gis', 'wireshark'}
     releases = []
     for tag, name, size, digest, url in packages:
         releases.append(dict(tag=tag, version=reviewed[tag]['normalized_version'], name=tag, published_at=None,
@@ -162,23 +174,7 @@ def main():
         bid = identity['CFBundleIdentifier']
         log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
                           '--predicate', 'subsystem == "com.apple.TCC"'], 90)
-        lines = log.splitlines()
-        ours = {m.group(1) for line in lines if 'AUTHREQ_ATTRIBUTION' in line and f'identifier={bid},' in line
-                for m in [re.search(r'msgID=([0-9.]+)', line)] if m}
-        asked = {}
-        for line in lines:
-            message = re.search(r'msgID=([0-9.]+)', line)
-            if not message or message.group(1) not in ours:
-                continue
-            service = re.search(r'service=(kTCCService\w+)', line)
-            if service:
-                asked.setdefault(message.group(1), [service.group(1)[11:], False])
-            if 'PROMPT' in line.upper() and message.group(1) in asked:
-                asked[message.group(1)][1] = True
-        prompted = sorted({service for service, shown in asked.values() if shown})
-        print('TCC', phase_name, 'services', sorted({s for s, _ in asked.values()}), 'prompted', prompted, flush=True)
-        if prompted or not any(f'identifier={bid},' in line for line in lines):
-            raise RuntimeError('STOP permission prompt or missing TCC attribution evidence')
+        check_tcc_evidence(log, bid, home / 'Applications', ids, phase_name)
         for sig in (signal.SIGTERM, signal.SIGKILL):
             for pid in common.pids(['-f', pattern]):
                 try:

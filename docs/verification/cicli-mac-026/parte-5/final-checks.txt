@@ -1,0 +1,50 @@
+Parte5 — controlli finali reali, 2026-12-08, Air Apple Silicon.
+Base main903ea2d1e65eb057560f8497188e74c5ae08c091 unita in ad026fddeeca7614217735343e4ba65b7e887f9c.
+Suite su ad026fdd; commit successivi fino11fd1318 cambiano solo i referti parte5,
+nessun sorgente Rust/Python/Node/Swift provato cambiato. Nessun test eseguito sul Pro.
+Air4job, CARGO_TARGET_DIR=<clone-air>/.prova/target; agent-pool assente, fallback diretto documentato.
+
+PASS cargo fmt --all --check
+PASS cargo clippy -p artcraft-launcher-core -p artcraft-launcher-native -p artcraft-launcher-ui-egui --all-targets -- -D warnings
+PASS cargo test -p artcraft-launcher-core --no-fail-fast:474unit+2integrazione,1ignored storico.
+PASS cargo test -p artcraft-launcher-native --no-fail-fast:744unit+20integrazione+3doc,
+8ignored preesistenti rispetto a questa PR;15 sottoprocessi di integrazione separati verdi.
+PASS cargo test -p artcraft-launcher-ui-egui --no-fail-fast:172unit,integrazioni e151test lingue verdi.
+PASS cargo xtask wasm:core/web wasm32-unknown-unknown verdi.
+PASS Python Homebrew3.15:unittest catalogo_remoto/funzioni_catalogo/release_notes/versioni_provate,71test,0skip.
+PASS node --test tools/tests/test_numeri.mjs tools/tests/test_scheda.mjs:21test,0fail,0skip.
+PASS guardia mac-ssh-keychain-280:107test.
+PASS helper parte4 (incluso filtro statico/CG-AX/TCC/prefetch):31test.
+PASS tools/versioni_provate.py check:stesse app del file qualifiche.
+Nessun test eliminato, indebolito o saltato da questa PR.
+
+NON TUTTO VERDE: cargo test -p shiftanything-tauri-proof --no-fail-fast:80PASS/1FAIL.
+Fixture the_signing_script_passes_the_key_only_to_the_signer_and_never_prints_it:
+«SHIFT_TAURI_CLI is not Tauri CLI 2.» sotto Bash3.2 macOS nella variante xtrace/SHELLOPTS.
+Script e test sono byte-identici a main903ea2d1. Riproduzione separata usando lo script di quel main
+e lo stesso ramo --version del signer fittizio conferma exit1. /bin/sh macOS eredita nounset;
+lo stub espande variabili assenti prima di stampare la versione. Nessuna firma/chiave reale usata.
+Issue#440, fuori perimetro; nessuna modifica o indebolimento del test/script di firma.
+Non è stata compilata/ripetuta tutta la suite Tauri su un secondo checkout main;
+la controprova è limitata allo script main e alla condizione del signer fittizio che fallisce.
+
+Generatori Pro leggeri dopo903e: catalogo_remoto build --out scratch/check PASS;
+funzioni_catalogo genera/verifica PASS; versioni_provate check PASS, nessuna differenza dati generati.
+release-notes.py HEAD eseguita:exit2, edizione33 congelata e qualifiche cambiate dopo l’ultima edizione.
+Nessun catalog-edition aggiornato, tag, release o pubblicazione.183Mac/351Linux/115Windows,0nuoveparte5.
+435righeJSON/TSV:corrispondenza1:1,IDunici,fonti/blocchi presenti e ricevute locali esistenti.
+Nessun file immagine Mac nella diff. Solo testo AX/CG ristretto alla prova e metadata propri.
+
+Pulizia da elenco esatto scritto prima: .prova/target e .prova/proof/lotto-cycle.
+cargo clean:42999file/13.2GiB rimossi; sonda JASP obsoleta rimossa solo dopo verifica SHA256.
+Preferenze default/lista personali del portachiavi uguali prima/dopo pulizia.
+Gate CG/AX globale stretto PASS2026-12-08T20:26:29.116388+00:00:
+nessun profilo/processo nostro, nessuna finestra di sistema rilevata.
+Air29GiB liberi,swap0. Nessuna VM/guest avviata; caffeinate della regia conservato.
+
+Conservati privati fuori Git:DMG/cache/parzialeGRASS,backupesattiWireshark/storiciparte4,
+log/snapshot/stash di sincronizzazione e riproduzione fittizia #440.
+Nessun target Rust creato sul Pro. Cache Python esterna #423 intatta; nessuna autorizzazione alla rimozione.
+I contenuti delle directory EPERM e le concessioni antecedenti ai cicli restano non verificabili.
+Nessuna nuova apertura, nessuna modifica a ShiftAnything installato o al suo profilo.
+#265/#266 non affrontate in questa parte; referti precedenti restano, nessun fix UI dichiarato.

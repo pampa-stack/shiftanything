@@ -2738,6 +2738,8 @@ fn source_used_of(sources: &[Source]) -> Source {
         Source::Itsycal
     } else if sources.contains(&Source::SourceForge) {
         Source::SourceForge
+    } else if sources.contains(&Source::Wireshark) {
+        Source::Wireshark
     } else if sources.contains(&Source::Kde) {
         Source::Kde
     } else if sources.contains(&Source::Kdenlive) {
@@ -3130,6 +3132,7 @@ fn feed_for_app<'a>(feed: Option<&'a Feed>, app: &CraftApp) -> Option<&'a Feed> 
         || app.uses_kdenlive_releases()
         || app.uses_sourceforge_releases()
         || app.uses_labplot_releases()
+        || app.uses_wireshark_releases()
         || app.uses_iterm2_releases()
         || app.uses_itsycal_releases()
         || app.uses_signal_releases()
@@ -3168,6 +3171,8 @@ fn release_origin(app: &CraftApp) -> Origin {
         Origin::Itsycal
     } else if app.uses_sourceforge_releases() {
         Origin::SourceForge
+    } else if app.uses_wireshark_releases() {
+        Origin::Wireshark
     } else if app.uses_labplot_releases() {
         Origin::Kde
     } else if app.uses_kdenlive_releases() {
@@ -3847,7 +3852,7 @@ mod tests {
         let feed = Feed::default();
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        for (app, origin) in [(KID3, Origin::SourceForge), (LABPLOT, Origin::Kde)] {
+        for (app, origin) in [(KID3, Origin::SourceForge), (LABPLOT, Origin::Kde), (artcraft_launcher_core::curated::WIRESHARK, Origin::Wireshark)] {
             assert!(feed_for_app(Some(&feed), &app).is_none());
             assert_eq!(release_query(Some(&feed), &app).repo, app.repo);
             assert_eq!(release_origin(&app), origin);
@@ -3855,7 +3860,7 @@ mod tests {
             assert!(!routes_to_flathub(app.id, Some(mac), InstallChannel::Stable));
             assert!(!app.releases_url().contains("github.com"));
             let foreign = CraftApp { repo: "own/foreign", ..app };
-            assert!(!foreign.uses_sourceforge_releases() && !foreign.uses_labplot_releases());
+            assert!(!foreign.uses_sourceforge_releases() && !foreign.uses_labplot_releases() && !foreign.uses_wireshark_releases());
         }
     }
 

@@ -202,33 +202,21 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
 /// Gives the program of a flat archive, whose file name carries the version, the fixed name of the recipe's entry. Exactly one
 /// regular file at the top (not a link, not a folder) must match; none or several is not the reviewed archive.
 fn rename_entry(staged: &Path, from: artcraft_launcher_core::archivi_linux::EntryFrom, entry: &str) -> Result<(), String> {
-    // Every name in the tree that fits the rule counts, whatever it is and wherever it is: a link, a folder, or a file inside a
-    // folder next to the program is not the reviewed archive. Links are looked at, never followed.
-    fn scan(
-        dir: &Path,
-        top: bool,
-        from: artcraft_launcher_core::archivi_linux::EntryFrom,
-        depth: usize,
-        found: &mut Vec<(std::ffi::OsString, bool)>,
-    ) -> Result<(), String> {
-        if depth > MAX_CARRY_DEPTH {
-            return Err("the archive's folders are nested too deeply".into());
-        }
-        for item in std::fs::read_dir(dir).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
-            let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
-            let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
-            let name = item.file_name();
-            if name.to_str().is_some_and(|name| from.matches(name)) {
-                found.push((name.clone(), top && kind.is_file()));
-            }
-            if kind.is_dir() {
-                scan(&item.path(), false, from, depth + 1, found)?;
-            }
-        }
-        Ok(())
-    }
+    // The archive is flat and holds only regular files, and exactly one name fits the rule. Links are looked at, never followed.
     let mut found = Vec::new();
-    scan(staged, true, from, 0, &mut found)?;
+    for item in std::fs::read_dir(staged).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
+        let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+        let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+        // Only regular files: a folder (empty, or with files that fit no rule), a link, or any other kind of entry is refused,
+        // whatever its name. The companions of the program (its licence, a checksum file) are regular files.
+        if !kind.is_file() {
+            return Err("the download isn't a flat archive of files: it has a folder, a link or another kind of entry".into());
+        }
+        let name = item.file_name();
+        if name.to_str().is_some_and(|name| from.matches(name)) {
+            found.push((name, kind.is_file()));
+        }
+    }
     match found.as_slice() {
         [(only, true)] if only != OsStr::new(entry) => {
             if std::fs::symlink_metadata(staged.join(entry)).is_ok() {
@@ -1755,6 +1743,29 @@ mod tests {
         for (what, file, options) in refused {
             assert!(install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).is_err(), "{what}");
             assert_eq!(std::fs::read(&entry).unwrap(), program("2"), "{what}: installed copy untouched");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}");
+        }
+    }
+
+    #[test]
+    fn a_tar_with_a_link_that_is_not_a_candidate_is_refused_for_a_fixed_name_program() {
+        use artcraft_launcher_core::archivi_linux::EntryFrom;
+        let (root, paths) = setup();
+        let options = Options { flat: true, entry_from: Some(EntryFrom { prefix: "server-v", suffix: "-linux" }), ..Options::DEFAULT };
+        let good =
+            gzip(root.path(), "good.tar.gz", &tar_bytes(&[Item::File("server-v1-linux", &program("1"), 0o755), Item::File("LICENSE", b"l", 0o644)]));
+        let entry = install_with(&app(), &good, &PROGRAM_LAYOUT, &paths, options).unwrap();
+        // A link inside the archive whose name fits no rule (and one whose target stays inside, so the unpacker alone accepts it).
+        let two = program("2");
+        let bad = [
+            ("a link beside the program", vec![Item::File("server-v1-linux", &two, 0o755), Item::Symlink("docs-link", "server-v1-linux")]),
+            ("a hard link beside the program", vec![Item::File("server-v1-linux", &two, 0o755), Item::Hardlink("copy", "server-v1-linux")]),
+            ("an empty folder beside the program", vec![Item::File("server-v1-linux", &two, 0o755), Item::Dir("empty/", 0o755)]),
+        ];
+        for (what, items) in bad {
+            let file = gzip(root.path(), "bad.tar.gz", &tar_bytes(&items));
+            assert!(install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).is_err(), "{what}");
+            assert_eq!(std::fs::read(&entry).unwrap(), program("1"), "{what}: installed copy untouched");
             assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}");
         }
     }

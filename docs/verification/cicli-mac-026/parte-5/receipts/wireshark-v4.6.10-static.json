@@ -1,0 +1,62 @@
+{
+  "id": "wireshark",
+  "tag": "v4.6.10",
+  "at": "2026-12-08T20:28:44+0100",
+  "bytes": 143928564,
+  "sha256": "1fa2b3cca5da747eedb83cb023f46b876edbf54dcc234b7d2a80863f417f036b",
+  "static_pass": true,
+  "checks": {
+    "top_level_package_names": [
+      ".DS_Store",
+      ".VolumeIcon.icns",
+      ".background.png",
+      "Add Wireshark to the system path.pkg",
+      "Applications",
+      "Donate to the Wireshark Foundation.html",
+      "Install ChmodBPF.pkg",
+      "Read me first.html",
+      "Remove Wireshark from the system path.pkg",
+      "Uninstall ChmodBPF.pkg",
+      "Wireshark.app"
+    ],
+    "identity": {
+      "CFBundleIdentifier": "org.wireshark.Wireshark",
+      "CFBundleShortVersionString": "4.6.10",
+      "CFBundleVersion": "4.6.10",
+      "CFBundleExecutable": "Wireshark"
+    },
+    "archs": "x86_64 arm64",
+    "signature_identity": [
+      "Identifier=org.wireshark.Wireshark",
+      "TeamIdentifier=7Z6EMTD2C6"
+    ],
+    "codesign": "PASS",
+    "gatekeeper": [
+      "source=Notarized Developer ID",
+      "origin=Developer ID Application: Wireshark Foundation (7Z6EMTD2C6)"
+    ],
+    "permissions": "PERMISSION none",
+    "qt_frameworks": [
+      "QtConcurrent.framework",
+      "QtCore.framework",
+      "QtCore5Compat.framework",
+      "QtDBus.framework",
+      "QtGui.framework",
+      "QtMultimedia.framework",
+      "QtNetwork.framework",
+      "QtPrintSupport.framework",
+      "QtSvg.framework",
+      "QtWidgets.framework"
+    ],
+    "preferences_imports": [
+      "_CFPreferencesCopyAppValue",
+      "_CFPreferencesCopyKeyList",
+      "_CFPreferencesCopyValue",
+      "_CFPreferencesSetMultiple",
+      "_CFPreferencesSetValue",
+      "_CFPreferencesSynchronize",
+      "_OBJC_CLASS_$_NSUserDefaults"
+    ],
+    "preferences_imports_unreadable": []
+  }
+}

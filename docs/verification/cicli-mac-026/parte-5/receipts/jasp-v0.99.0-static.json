@@ -1,0 +1,103 @@
+{
+  "id": "jasp",
+  "tag": "v0.99.0",
+  "at": "2026-12-08T21:03:14+0100",
+  "bytes": 1577432460,
+  "sha256": "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec",
+  "static_pass": true,
+  "checks": {
+    "top_level_package_names": [
+      ".DS_Store",
+      ".VolumeIcon.icns",
+      ".background",
+      "Applications",
+      "JASP.app"
+    ],
+    "identity": {
+      "CFBundleIdentifier": "org.jaspstats.jasp",
+      "CFBundleShortVersionString": "0.99",
+      "CFBundleVersion": "0.99.0.0",
+      "CFBundleExecutable": "JASP"
+    },
+    "archs": "arm64",
+    "signature_identity": [
+      "Identifier=org.jaspstats.jasp",
+      "TeamIdentifier=AWJJ3YVK9B"
+    ],
+    "codesign": "PASS",
+    "gatekeeper": [
+      "source=Notarized Developer ID",
+      "origin=Developer ID Application: Bruno Boutin (AWJJ3YVK9B)"
+    ],
+    "permissions": "PERMISSION none",
+    "qt_frameworks": [
+      "QtCore.framework",
+      "QtDBus.framework",
+      "QtGui.framework",
+      "QtHttpServer.framework",
+      "QtLabsFolderListModel.framework",
+      "QtNetwork.framework",
+      "QtNetworkAuth.framework",
+      "QtOpenGL.framework",
+      "QtPositioning.framework",
+      "QtQml.framework",
+      "QtQmlCore.framework",
+      "QtQmlLocalStorage.framework",
+      "QtQmlMeta.framework",
+      "QtQmlModels.framework",
+      "QtQmlWorkerScript.framework",
+      "QtQmlXmlListModel.framework",
+      "QtQuick.framework",
+      "QtQuickControls2.framework",
+      "QtQuickControls2Basic.framework",
+      "QtQuickControls2BasicStyleImpl.framework",
+      "QtQuickControls2FluentWinUI3StyleImpl.framework",
+      "QtQuickControls2Fusion.framework",
+      "QtQuickControls2FusionStyleImpl.framework",
+      "QtQuickControls2IOSStyleImpl.framework",
+      "QtQuickControls2Imagine.framework",
+      "QtQuickControls2ImagineStyleImpl.framework",
+      "QtQuickControls2Impl.framework",
+      "QtQuickControls2MacOSStyleImpl.framework",
+      "QtQuickControls2Material.framework",
+      "QtQuickControls2MaterialStyleImpl.framework",
+      "QtQuickControls2Universal.framework",
+      "QtQuickControls2UniversalStyleImpl.framework",
+      "QtQuickDialogs2.framework",
+      "QtQuickDialogs2QuickImpl.framework",
+      "QtQuickDialogs2Utils.framework",
+      "QtQuickEffects.framework",
+      "QtQuickLayouts.framework",
+      "QtQuickParticles.framework",
+      "QtQuickShapes.framework",
+      "QtQuickShapesDesignHelpers.framework",
+      "QtQuickTemplates2.framework",
+      "QtQuickVectorImage.framework",
+      "QtQuickVectorImageGenerator.framework",
+      "QtQuickVectorImageHelpers.framework",
+      "QtQuickWidgets.framework",
+      "QtSql.framework",
+      "QtSvg.framework",
+      "QtWebChannel.framework",
+      "QtWebChannelQuick.framework",
+      "QtWebEngineCore.framework",
+      "QtWebEngineQuick.framework",
+      "QtWebEngineQuickDelegatesQml.framework",
+      "QtWebSockets.framework",
+      "QtWidgets.framework",
+      "QtXml.framework"
+    ],
+    "preferences_imports": [
+      "_CFPreferencesCopyAppValue",
+      "_CFPreferencesCopyKeyList",
+      "_CFPreferencesCopyValue",
+      "_CFPreferencesSetMultiple",
+      "_CFPreferencesSetValue",
+      "_CFPreferencesSynchronize",
+      "_OBJC_CLASS_$_NSUserDefaults"
+    ],
+    "preferences_imports_unreadable": [
+      "Contents/Frameworks/R.framework/Versions/4.5-arm64/Resources/share/java/getsp.class"
+    ]
+  }
+}

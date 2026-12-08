@@ -246,6 +246,30 @@ mod tests {
     }
 
     #[test]
+    fn every_verified_app_has_a_proof_that_follows_the_version_of_its_card() {
+        use artcraft_launcher_core::verified_versions::{State, same_version};
+        for platform in [Platform { os: Os::Linux, arch: Arch::X64 }, Platform { os: Os::MacOs, arch: Arch::Arm64 }, Platform { os: Os::Windows, arch: Arch::X64 }] {
+            let (system, architecture) = platform_names(Some(platform)).unwrap();
+            let listed = proofs(Some(platform));
+            assert_eq!(listed.keys().collect::<BTreeSet<_>>(), verified(Some(platform)).iter().collect::<BTreeSet<_>>(), "{system}: one proof per verified app");
+            for (id, proof) in listed {
+                let proven = verified_versions::bundled()[&system][&architecture].get(id).map(String::as_str);
+                let card = curated::apps().iter().find(|card| &card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.as_str());
+                match proof.state {
+                    State::Current => {
+                        assert!(same_version(proven.unwrap(), card.unwrap()), "{id}: current but proven on {proven:?} and the card shows {card:?}");
+                    }
+                    State::Earlier => {
+                        assert!(!same_version(proven.unwrap(), card.unwrap()) && proof.proven.as_deref() == proven, "{id}");
+                    }
+                    State::Unknown => assert!(proof.proven.is_none() && (proven == Some(verified_versions::UNKNOWN) || card.is_none()), "{id}"),
+                }
+            }
+            assert!(!listed.is_empty(), "{system}: no verified app");
+        }
+    }
+
+    #[test]
     fn the_built_in_v2_edition_is_a_day_sequence_and_only_a_newer_file_brings_cards() {
         let built_in = bundled();
         assert_eq!(built_in.sequence / 100, built_in.date.replace('-', "").parse::<u64>().unwrap_or(0), "{} {}", built_in.sequence, built_in.date);

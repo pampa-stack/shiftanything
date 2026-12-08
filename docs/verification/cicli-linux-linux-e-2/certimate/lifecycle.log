@@ -1,0 +1,75 @@
+2026-12-08T15:59:18+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=971b38381804fd99 uid=1000
+2026-12-08T15:59:18+00:00	BUILT-FROM commit=78fb1c0585921c3a4638308ad049ab6963dd0817 launcher-binary-sha256=971b38381804fd997cb365452a3f83e3e879c91ae61311c0763361de0907ad8f sha256-in-guest=971b38381804fd997cb365452a3f83e3e879c91ae61311c0763361de0907ad8f
+DIGESTS sha256sum=receipt=launcher=github 951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OFFICIAL v0.4.38 https://github.com/certimate-go/certimate/releases/download/v0.4.38/certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+FOLDER /home/ubuntu/c/certimate/profile/data/shiftanything/apps/certimate version=0.4.38 archive=certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5 identity-file-sha256=0fb647853eb3f0429ddccbc6db073997fa6a38603b76dc243b1e1b8ef04b2942
+PASS certimate install 1123 ms Certimate installed: 0.4.38
+DIGESTS sha256sum=receipt=launcher=github 951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OFFICIAL v0.4.38 https://github.com/certimate-go/certimate/releases/download/v0.4.38/certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OPENED certimate 521 ms Certimate is running without a window and answers on 127.0.0.1:8090
+## GET http://127.0.0.1:8090/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+Date: Tue, 08 Dec 2026 15:59:22 GMT
+Content-Length: 51
+
+{"message":"API is healthy.","code":200,"data":{}}
+
+LISTEN 0      4096       127.0.0.1:8090      0.0.0.0:*          
+OPENED certimate 521 ms Certimate is running without a window and answers on 127.0.0.1:8090
+PASS certimate open-old 521 ms Certimate is running without a window and answers on 127.0.0.1:8090
+2026-12-08T15:59:22+00:00	STOPPED at close of the launcher (old): nothing listens on 8090, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+3e3c39cd566102810cbf0b43ad35a7b99dce319ddb02942103b22fd3f000301c  pb_data/auxiliary.db
+273503849635eb96d99094d8dd9f6e3c6f5368bb2b74631dc90db26443e474fc  pb_data/data.db
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  pb_data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OFFICIAL v0.4.39 https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+DIGESTS sha256sum=receipt=launcher=github 951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OFFICIAL v0.4.38 https://github.com/certimate-go/certimate/releases/download/v0.4.38/certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+FOLDER /home/ubuntu/c/certimate/profile/data/shiftanything/apps/certimate version=0.4.39 archive=certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8 identity-file-sha256=ca879ad646c3df2add70dc5cf97f6ecf9f9026e6f1ba7795c91901c7db6f587d
+PASS certimate update 1122 ms Certimate updated to 0.4.39
+2026-12-08T15:59:23+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OFFICIAL v0.4.39 https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OPENED certimate 280 ms Certimate is running without a window and answers on 127.0.0.1:8090
+## GET http://127.0.0.1:8090/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+Date: Tue, 08 Dec 2026 15:59:24 GMT
+Content-Length: 51
+
+{"message":"API is healthy.","code":200,"data":{}}
+
+LISTEN 0      4096       127.0.0.1:8090      0.0.0.0:*          
+OPENED certimate 280 ms Certimate is running without a window and answers on 127.0.0.1:8090
+PASS certimate open-new 280 ms Certimate is running without a window and answers on 127.0.0.1:8090
+2026-12-08T15:59:25+00:00	STOPPED at close of the launcher (new): nothing listens on 8090, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OFFICIAL v0.4.39 https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+PASS certimate open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T15:59:25+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OFFICIAL v0.4.39 https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+PASS certimate remove 40 ms Certimate was removed
+2026-12-08T15:59:25+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OFFICIAL v0.4.38 https://github.com/certimate-go/certimate/releases/download/v0.4.38/certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+FOLDER /home/ubuntu/c/certimate/profile/data/shiftanything/apps/certimate version=0.4.38 archive=certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5 identity-file-sha256=0fb647853eb3f0429ddccbc6db073997fa6a38603b76dc243b1e1b8ef04b2942
+PASS certimate install 882 ms Certimate installed: 0.4.38
+DIGESTS sha256sum=receipt=launcher=github 951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OFFICIAL v0.4.38 https://github.com/certimate-go/certimate/releases/download/v0.4.38/certimate_v0.4.38_linux_amd64.zip bytes=36510991 sha256=951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5
+OPENED certimate 280 ms Certimate is running without a window and answers on 127.0.0.1:8090
+PASS certimate open-remove 280 ms: running service stopped by the removal: Certimate was removed
+2026-12-08T15:59:27+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8090
+2026-12-08T15:59:27+00:00	synthetic data SAME after the second removal
+2026-12-08T15:59:27+00:00	PASS NATIVE SERVICE CYCLE certimate; DATA KEPT

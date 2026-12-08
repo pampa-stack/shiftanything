@@ -523,20 +523,10 @@ fn pick_asset_inner<'a>(
 }
 
 fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
-    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) || release.prerelease {
+    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
         return None;
     }
-    let version = release.version.as_ref().filter(|v| v.pre.is_empty() && v.build.is_empty())?;
-    if release.tag != format!("v{version}") {
-        return None;
-    }
-    let name = format!("LocalSend-{version}-windows-x86-64.zip");
-    let url = format!("{}{}/{}", crate::release::download_prefix(crate::curated::LOCALSEND.repo), release.tag, name);
-    release
-        .assets
-        .iter()
-        .find(|asset| asset.name == name && asset.url == url && asset.size > 0 && asset.sha256.as_deref().is_some_and(crate::release::is_hex64))
-        .map(|asset| (asset, PackageKind::PortableZip))
+    release.assets.iter().find(|asset| crate::release::localsend_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip))
 }
 
 fn kando_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -1339,6 +1329,34 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn localsend_windows_zip_rejects_unproven_bytes_and_versions() {
+        let app = crate::curated::LOCALSEND;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v1.18.2", "v1.19.0"] {
+            let known = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, _) = pick_asset(&known, &[app.id], windows, &[PackageKind::PortableZip]).expect("proven ZIP");
+            assert_eq!(asset.name, format!("LocalSend-{}-windows-x86-64.zip", tag.trim_start_matches('v')));
+        }
+        let name = "LocalSend-1.19.0-windows-x86-64.zip";
+        let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
+            "size": 26092132, "digest": "sha256:1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
+        }]})
+        .to_string();
+        let release = crate::release::parse_github_release(&body, app.repo).expect("release");
+        assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_some());
+        let mut changed = release.clone();
+        changed.assets[0].sha256 = Some("a".repeat(64));
+        assert!(pick_asset(&changed, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        let mut changed = release.clone();
+        changed.assets[0].size += 1;
+        assert!(pick_asset(&changed, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        let other = body.replace("1.19.0", "1.20.0");
+        let other = crate::release::parse_github_release(&other, app.repo).expect("other release");
+        assert!(pick_asset(&other, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+    }
 
     #[test]
     fn furnace_windows_zip_requires_the_proven_release_and_architecture() {

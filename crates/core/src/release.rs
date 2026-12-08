@@ -887,6 +887,9 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 }
 
 fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
+    if repo == crate::curated::FURNACE.repo {
+        return version::parse_furnace(tag.strip_prefix("v")?);
+    }
     if repo == crate::curated::DOOP.repo {
         return version::parse(tag.strip_prefix("desktop-v")?);
     }
@@ -897,14 +900,12 @@ fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
 
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if [crate::curated::DUPLICATI.repo, crate::curated::DOOP.repo].contains(&repo) {
+    if [crate::curated::DUPLICATI.repo, crate::curated::DOOP.repo, crate::curated::FURNACE.repo].contains(&repo) {
         special_stable_tag_version(repo, tag)
     } else if repo == crate::curated::GANTTPROJECT.repo {
         version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
         version::parse_dbeaver(tag)
-    } else if repo == crate::curated::FURNACE.repo {
-        version::parse_furnace(tag.strip_prefix("v")?)
     } else if repo == crate::curated::KARING.repo {
         version::parse_karing(tag.strip_prefix("v")?)
     } else if repo == crate::curated::PRUSA_SLICER.repo {
@@ -2156,6 +2157,18 @@ pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// LocalSend's Windows ZIP is admitted only at the independently verified bytes.
+pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("LocalSend-{version}-windows-x86-64.zip")
+        })
+        && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Furnace's Windows ZIP is admitted only at the independently measured proven bytes.
 pub fn furnace_windows_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -2360,7 +2373,11 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Handy_0.10.2_amd64.AppImage", 124_029_432, "17c5f1a4a33f9c4c5c234a084cc0aaf766f3a5b62662e02d70e51161800ace17"),
             ("Handy_0.10.2_x64_en-US.msi", 32_935_936, "7f42865ed359836a185ec4eabbea339bb7a54dcb1332ce6558e3781ce9927b29"),
         ],
+        ("localsend/localsend", "v1.18.2") => {
+            &[("LocalSend-1.18.2-windows-x86-64.zip", 26_113_764, "737aab1829d901e1d798cddd1e5fdc06ba9dfcc9ea50cfe3805e047005d5e71a")]
+        }
         ("localsend/localsend", "v1.19.0") => &[
+            ("LocalSend-1.19.0-windows-x86-64.zip", 26_092_132, "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"),
             ("LocalSend-1.19.0.dmg", 52_878_051, "5645789cc976298b893267c025f0945d8673baed3bb302a201eb8b96991e43d4"),
             ("LocalSend-1.19.0-linux-x86-64.AppImage", 61_752_512, "e72ce88383a32beec9701583c22e298037f7683f9590cea7b3a281f58c2ec2b3"),
         ],

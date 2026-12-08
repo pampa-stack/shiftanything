@@ -6007,7 +6007,7 @@ mod recipe_tests {
         let name = "LocalSend-1.19.0-windows-x86-64.zip";
         let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
             "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
-            "size": 26092132, "digest": format!("sha256:{}", "a".repeat(64))
+            "size": 26092132, "digest": "sha256:1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
         }]})
         .to_string();
         let mut release = release::parse_github_release(&body, app.repo).expect("release");

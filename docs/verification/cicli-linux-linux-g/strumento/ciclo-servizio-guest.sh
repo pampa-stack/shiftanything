@@ -93,36 +93,20 @@ snapshot > "$proof/user-data-before-remove.txt"
 # a plain removal (the service is not running): the user's data is left as it was
 probe remove
 snapshot_removed() { (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json); for d in $user_dirs; do (cd "$folder" && find "$d" -type f -print0 | sort -z | xargs -0r sha256sum); done; for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done; }
-if [ -n "$keyfile" ]; then
-    # the removal deletes the key and nothing else of the user's data
-    [ ! -e "$folder/$keyfile" ] && say "KEY deleted by the removal"
-    grep -v "  $keyfile\$" "$proof/user-data-before-remove.txt" > "$proof/.before-remove-no-key" || true
-    snapshot_removed | cmp - "$proof/.before-remove-no-key" && say "DATA SAME after removal (the key excepted)" || { say "DATA CHANGED by the removal"; exit 1; }
-    rm -f "$proof/.before-remove-no-key"
-else
 snapshot_removed | cmp - "$proof/user-data-before-remove.txt" && say "DATA SAME after removal" || { say "DATA CHANGED by the removal"; exit 1; }
-fi
+[ -z "$keyfile" ] || { [ -f "$folder/$keyfile" ] && say "KEY kept by the removal, with the data"; }
 (cd "$home" && find . -path ./config -prune -o -path ./cache -prune -o -path ./state -prune -o -path ./runtime -prune -o -print | sort) > "$proof/left-after-remove.txt"
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
 # the removal of a service that is running: install again over the data that was left, open, and remove in the same session
 ARCHIVI_WHICH=new probe install
-if [ -z "$keyfile" ]; then
-    ARCHIVI_WHICH=new probe open-remove | tee "$proof/open-remove.txt"
-else
-    # The removal deleted the key and left the data. A program that encrypted its data under that key can't read it with a new
-    # key: say so, as it happens, then start from an empty data folder (what the person has to do) and finish the cycle.
-    if ARCHIVI_WHICH=new probe open-remove > "$proof/open-remove-over-old-data.txt" 2>&1; then
-        say "REINSTALL over the data left by the removal starts (the data does not depend on the key)"
-        cp "$proof/open-remove-over-old-data.txt" "$proof/open-remove.txt"
-    else
-        say "REINSTALL over the data left by the removal does NOT start: the data is encrypted under the key the removal deleted"
-        rm -rf "$folder/data"
-        ARCHIVI_WHICH=new probe open-remove | tee "$proof/open-remove.txt"
-    fi
+[ -z "$keyfile" ] || keyhash=$(sha256sum "$folder/$keyfile" | cut -d' ' -f1)
+ARCHIVI_WHICH=new probe open-remove | tee "$proof/open-remove.txt"
+if [ -n "$keyfile" ]; then
+    [ "$keyhash" = "$(sha256sum "$folder/$keyfile" | cut -d' ' -f1)" ] && say "KEY same after the reinstall over the data the removal left" || { say "the key changed"; exit 1; }
 fi
 if service_running || ss -ltn | grep -q ":$port "; then say "service left after removal"; exit 1; fi
 say "STOPPED before the removal: the removal succeeded with the service running, nothing listens on $port"
 (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json) | cmp - <(head -2 "$proof/user-data-before-remove.txt") && say "synthetic data SAME after the second removal"
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
-[ -z "$keyfile" ] || [ ! -e "$folder/$keyfile" ] || { say "the key is still there after the last removal"; exit 1; }
+[ -z "$keyfile" ] || [ -f "$folder/$keyfile" ] || { say "the key went with a removal that left the data"; exit 1; }
 say "PASS NATIVE SERVICE CYCLE $id; DATA KEPT"

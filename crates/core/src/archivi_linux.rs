@@ -150,7 +150,7 @@ impl EntryFrom {
 }
 
 /// A random key for one installation, made by the launcher the first time the program starts and kept in `file`, a file of
-/// one of the recipe's user folders (so an update keeps it and only a removal deletes it, with mode 0o600). The program
+/// one of the recipe's user folders (so an update keeps it, and so does a removal that leaves the data: it goes only when the data does; mode 0o600). The program
 /// gets it as the environment variable `env`, never as an argument, and the launcher never writes it to a log.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Secret {

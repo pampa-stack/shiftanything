@@ -1736,12 +1736,8 @@ pub fn uninstall(
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
-                Some(layout) => {
-                    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
-                        archivi_gz::remove_secrets(&paths.apps().join(app.id), recipe)?;
-                    }
-                    archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record))
-                }
+                // A program's key is part of its data (`data/`): the removal leaves it with the data.
+                Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
                 None => Err("the launcher has no recipe for this archive".into()),
             }
         }

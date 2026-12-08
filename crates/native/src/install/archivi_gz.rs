@@ -183,21 +183,6 @@ pub fn secret_values(folder: &Path, recipe: &ArchiveRecipe) -> Result<Vec<(&'sta
     Ok(values)
 }
 
-/// Deletes the keys of `recipe` from `folder` (a removal): the link or file itself, never what a link points to.
-pub fn remove_secrets(folder: &Path, recipe: &ArchiveRecipe) -> Result<(), String> {
-    for secret in recipe.secrets {
-        if let Some(why) = secret.problem(recipe) {
-            return Err(why);
-        }
-        match std::fs::remove_file(folder.join(secret.file)) {
-            Ok(()) => {}
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
-            Err(error) => return Err(format!("couldn't delete the key file ({error})")),
-        }
-    }
-    Ok(())
-}
-
 /// Whether a process of this machine runs from `folder`: its program is inside it, or its working
 /// folder is (a `java` or `python` started by the app's script has neither the entry nor the folder
 /// in its command line). Read from `/proc`; a process that can't be read counts as not running.
@@ -402,7 +387,7 @@ mod tests {
     };
 
     #[test]
-    fn a_key_is_made_once_kept_with_mode_0600_reused_and_deleted_by_the_removal() {
+    fn a_key_is_made_once_kept_with_mode_0600_and_reused() {
         let root = tempfile::tempdir().unwrap();
         let folder = root.path().join("app");
         std::fs::create_dir(&folder).unwrap();
@@ -428,10 +413,37 @@ mod tests {
         // The key is not among the recipe's arguments or fixed variables.
         let service = KEEPS_A_KEY.service.as_ref().unwrap();
         assert!(service.args.iter().all(|arg| !arg.contains(value.as_str())) && service.env.iter().all(|(_, set)| !set.contains(value.as_str())));
-        // The removal deletes it, and a second removal is not an error.
-        remove_secrets(&folder, &KEEPS_A_KEY).unwrap();
-        assert!(!file.exists());
-        remove_secrets(&folder, &KEEPS_A_KEY).unwrap();
+    }
+
+    #[test]
+    fn the_key_follows_the_data_a_removal_that_leaves_the_data_leaves_the_key_and_a_reinstall_finds_it() {
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of("pocket-id", "pocket-id/pocket-id").unwrap();
+        let app = artcraft_launcher_core::CraftApp::by_id("pocket-id").unwrap();
+        let root = tempfile::tempdir().unwrap();
+        let paths = Paths::under(root.path());
+        let folder = paths.apps().join(app.id);
+        let install = || {
+            std::fs::create_dir_all(&folder).unwrap();
+            std::fs::write(folder.join(recipe.layout.entry), b"program").unwrap();
+            make_user_folders(&folder, &recipe.layout).unwrap();
+        };
+        install();
+        let first = secret_values(&folder, recipe).unwrap();
+        let file = folder.join(recipe.secrets[0].file);
+        std::fs::write(folder.join("data/pocket-id.db"), "the user's data").unwrap();
+        // The removal takes the program and leaves `data/`, key included.
+        archive_tree::remove(app, &recipe.layout, &paths).unwrap();
+        assert!(!folder.join(recipe.layout.entry).exists());
+        assert!(file.is_file(), "the key stays with the data");
+        // The reinstall finds the same key, still readable only by its owner.
+        install();
+        assert_eq!(secret_values(&folder, recipe).unwrap(), first);
+        assert_eq!(std::fs::metadata(&file).unwrap().permissions().mode() & 0o777, 0o600);
+        assert_eq!(std::fs::read_to_string(folder.join("data/pocket-id.db")).unwrap(), "the user's data");
+        // Only when the data goes does the key go: a new installation gets a new key.
+        std::fs::remove_dir_all(folder.join("data")).unwrap();
+        make_user_folders(&folder, &recipe.layout).unwrap();
+        assert_ne!(secret_values(&folder, recipe).unwrap(), first);
     }
 
     #[test]
@@ -448,10 +460,6 @@ mod tests {
         let linked = fresh("linked");
         std::os::unix::fs::symlink(&outside, linked.join("data/.key")).unwrap();
         assert!(secret_values(&linked, &KEEPS_A_KEY).is_err());
-        assert_eq!(std::fs::read_to_string(&outside).unwrap(), "keep me");
-        // Removing deletes the link, not the file it points to.
-        remove_secrets(&linked, &KEEPS_A_KEY).unwrap();
-        assert!(std::fs::symlink_metadata(linked.join("data/.key")).is_err());
         assert_eq!(std::fs::read_to_string(&outside).unwrap(), "keep me");
         let wrong = fresh("wrong");
         std::fs::write(wrong.join("data/.key"), "short").unwrap();

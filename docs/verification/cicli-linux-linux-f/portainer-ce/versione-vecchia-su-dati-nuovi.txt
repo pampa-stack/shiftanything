@@ -1,0 +1,4 @@
+## Portainer 2.45.3 avviato su una cartella dati scritta dalla 2.45.4 (stessi argomenti della ricetta, 8 dicembre 2026)
+2026/12/08 03:59PM INF database/boltdb/db.go:163 > loading PortainerDB | filename=portainer.db
+2026/12/08 03:59PM FTL cmd/portainer/main.go:406 > The database schema version does not align with the server version. Please consider reverting to the previous server version or addressing the database migration issue. |
+exit status 1

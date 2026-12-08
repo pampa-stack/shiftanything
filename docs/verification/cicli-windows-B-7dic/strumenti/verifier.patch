@@ -1,44 +1,20 @@
---- crates/native/examples/verify_windows_msi.rs	2026-12-07 19:54:57.255400543 +0100
-+++ crates/native/examples/verify_notepadnext_windows.rs	2026-12-08 02:46:02.989992017 +0100
-@@ -164,7 +164,7 @@
- 
-     use artcraft_launcher_core::platform::pick_asset;
-     use artcraft_launcher_core::protocol::{Backend, Event, JobPhase, LatestRelease};
+--- a/crates/native/examples/verify_windows_msi.rs
++++ b/crates/native/examples/verify_notepadnext_windows.rs
+@@ -167 +167 @@
 -    use artcraft_launcher_core::release::{Asset, Release, parse_github_release, reviewed_windows_msi_repo};
 +    use artcraft_launcher_core::release::{Asset, Release, parse_github_release};
-     use artcraft_launcher_core::{Arch, CraftApp, Installed, Os, PackageKind, Platform};
-     use artcraft_launcher_native::{NativeBackend, http, install, paths};
- 
-@@ -176,7 +176,11 @@
- 
-     /// The official release `tag` and the one reviewed x64 MSI the platform rules select from it.
-     fn reviewed_release(app: &CraftApp, tag: &str) -> Result<(Release, Asset), String> {
+@@ -179 +179,5 @@
 -        let repo = reviewed_windows_msi_repo(app.id).ok_or("app has no reviewed Windows MSI recipe")?;
 +        let repo = if ["notepadnext", "pencil2d", "ruffle", "shotcut", "pixelorama"].contains(&app.id) {
 +            app.repo
 +        } else {
 +            return Err("Unsupported test app".into());
 +        };
-         // The GitHub API answer for this tag, fetched by the host when the VM's anonymous quota is spent.
-         let saved = std::env::var_os("SHIFT_WINDOWS_MSI_RELEASES")
-             .map(|dir| std::path::PathBuf::from(dir).join(format!("{}-{}.json", app.id, url_segment(tag))))
-@@ -193,8 +197,8 @@
-         };
-         let release = parse_github_release(&body, repo)?;
-         let stems: Vec<_> = app.stems().collect();
+@@ -196,2 +200,2 @@
 -        let (asset, kind) = pick_asset(&release, &stems, PLATFORM, &[PackageKind::Msi]).ok_or("release has no reviewed x64 MSI")?;
 -        if release.tag != tag || release.prerelease || kind != PackageKind::Msi || asset.sha256.is_none() {
 +        let (asset, kind) = pick_asset(&release, &stems, PLATFORM, &[PackageKind::PortableZip]).ok_or("release has no reviewed x64 ZIP")?;
 +        if release.tag != tag || release.prerelease || kind != PackageKind::PortableZip || asset.sha256.is_none() {
-             return Err(format!("official release metadata differs from the reviewed MSI: {} {}", release.tag, asset.name));
-         }
-         println!("OFFICIAL {} bytes={} sha256={}", asset.url, asset.size, asset.sha256.as_deref().unwrap_or_default());
-@@ -258,7 +262,7 @@
-         let target = match tag {
-             Some(tag) => {
-                 let (release, asset) = reviewed_release(app, tag)?;
+@@ -261 +265 @@
 -                let repo = reviewed_windows_msi_repo(id).ok_or("no reviewed repository")?;
 +                let repo = app.repo;
-                 seed(&paths, repo, &release)?;
-                 Some((release, asset))
-             }

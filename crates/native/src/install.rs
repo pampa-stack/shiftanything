@@ -1842,7 +1842,12 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 cmd.current_dir(dir);
             }
             match (service, path.parent()) {
-                (Some(service), Some(folder)) => servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90)),
+                (Some(service), Some(folder)) => {
+                    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+                        archivi_gz::make_user_folders(folder, &recipe.layout)?;
+                    }
+                    servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90))
+                }
                 _ => process::start_desktop_app(cmd, &log),
             }
         }

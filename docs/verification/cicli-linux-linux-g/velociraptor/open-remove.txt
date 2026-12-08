@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
+OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
+OPENED velociraptor 282 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+PASS velociraptor open-remove 282 ms: running service stopped by the removal: Velociraptor was removed

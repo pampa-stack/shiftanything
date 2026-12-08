@@ -1,0 +1,78 @@
+2026-12-08T18:06:00+00:00	BUILT-FROM commit=49634b71336e6c766fcf9ecb7e23ff2408f9ea0c launcher-binary-sha256=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86 sha256-in-guest=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86
+2026-12-08T18:06:01+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=b33c8f9dc0865b15 uid=1000
+DIGESTS sha256sum=receipt=launcher=github 241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+OFFICIAL v2.3.0 https://github.com/h44z/wg-portal/releases/download/v2.3.0/wg-portal_linux_amd64 bytes=43237538 sha256=241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+FOLDER /home/ubuntu/c/wg-portal/profile/data/shiftanything/apps/wg-portal version=2.3.0 archive=wg-portal_linux_amd64 bytes=43237538 sha256=241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61 identity-file-sha256=241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+PASS wg-portal install 1804 ms WireGuard Portal installed: 2.3.0
+DIGESTS sha256sum=receipt=launcher=github 241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+OFFICIAL v2.3.0 https://github.com/h44z/wg-portal/releases/download/v2.3.0/wg-portal_linux_amd64 bytes=43237538 sha256=241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+OPENED wg-portal 4772 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+## GET http://127.0.0.1:8888/api/v0/config/settings
+HTTP/1.1 200 OK
+Content-Type: application/json
+Vary: Origin
+Vary: Cookie
+Vary: Origin
+X-Request-Id: AU8IML5Z
+Date: Tue, 08 Dec 2026 18:06:08 GMT
+Content-Length: 221
+
+{"MailLinkOnly":false,"PersistentConfigSupported":false,"SelfProvisioning":false,"ApiAdminOnly":false,"WebAuthnEnabled":true,"MinPasswordLength":0,"AvailableBackends":[],"LoginFormVisible":true,"CreateDefaultPeer":false}
+
+LISTEN 0      4096       127.0.0.1:8888      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8787      0.0.0.0:*    users:(("wg-portal",pid=5333,fd=10))
+LISTEN 0      4096       127.0.0.1:8888      0.0.0.0:*    users:(("wg-portal",pid=5333,fd=8)) 
+OPENED wg-portal 4772 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+PASS wg-portal open-old 4772 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+2026-12-08T18:06:14+00:00	STOPPED at close of the launcher (old): nothing listens on 8888, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+78ade4758d4739bd2f92bfef3b4b0582a5335a28f7f200e5cb09184d74b79916  data/sqlite.db
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+DIGESTS sha256sum=receipt=launcher=github 241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+OFFICIAL v2.3.0 https://github.com/h44z/wg-portal/releases/download/v2.3.0/wg-portal_linux_amd64 bytes=43237538 sha256=241b6d9bd90c95dd6c9f29aec91c517023883a4086858c9c107527684ae09f61
+FOLDER /home/ubuntu/c/wg-portal/profile/data/shiftanything/apps/wg-portal version=2.3.1 archive=wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51 identity-file-sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+PASS wg-portal update 1845 ms WireGuard Portal updated to 2.3.1
+2026-12-08T18:06:16+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OPENED wg-portal 280 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+## GET http://127.0.0.1:8888/api/v0/config/settings
+HTTP/1.1 200 OK
+Content-Type: application/json
+Vary: Origin
+Vary: Cookie
+Vary: Origin
+X-Request-Id: 0J6IICQ4
+Date: Tue, 08 Dec 2026 18:06:17 GMT
+Content-Length: 221
+
+{"MailLinkOnly":false,"PersistentConfigSupported":false,"SelfProvisioning":false,"ApiAdminOnly":false,"WebAuthnEnabled":true,"MinPasswordLength":0,"AvailableBackends":[],"LoginFormVisible":true,"CreateDefaultPeer":false}
+
+LISTEN 0      4096       127.0.0.1:8888      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8787      0.0.0.0:*    users:(("wg-portal",pid=5920,fd=9))
+LISTEN 0      4096       127.0.0.1:8888      0.0.0.0:*    users:(("wg-portal",pid=5920,fd=8))
+OPENED wg-portal 280 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+PASS wg-portal open-new 280 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+2026-12-08T18:06:22+00:00	STOPPED at close of the launcher (new): nothing listens on 8888, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+PASS wg-portal open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T18:06:22+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+PASS wg-portal remove 40 ms WireGuard Portal was removed
+2026-12-08T18:06:23+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+FOLDER /home/ubuntu/c/wg-portal/profile/data/shiftanything/apps/wg-portal version=2.3.1 archive=wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51 identity-file-sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+PASS wg-portal install 1162 ms WireGuard Portal installed: 2.3.1
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OPENED wg-portal 280 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+PASS wg-portal open-remove 280 ms: running service stopped by the removal: WireGuard Portal was removed
+2026-12-08T18:06:29+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8888
+2026-12-08T18:06:29+00:00	synthetic data SAME after the second removal
+2026-12-08T18:06:29+00:00	PASS NATIVE SERVICE CYCLE wg-portal; DATA KEPT

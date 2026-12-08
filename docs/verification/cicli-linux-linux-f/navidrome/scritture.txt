@@ -1,0 +1,5 @@
+## inside the app folder, newer than the install
+./data/cache/backgrounds/.nd-migrated
+./data/cache/images/.nd-migrated
+./data/cache/transcoding/.nd-migrated
+./data/navidrome.db

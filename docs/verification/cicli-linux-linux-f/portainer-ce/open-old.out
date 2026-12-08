@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+OFFICIAL 2.45.3 https://github.com/portainer/portainer/releases/download/2.45.3/portainer-2.45.3-linux-amd64.tar.gz bytes=44172112 sha256=ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+OPENED portainer-ce 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+PASS portainer-ce open-old 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000

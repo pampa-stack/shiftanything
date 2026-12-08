@@ -1,10 +1,10 @@
-"""Il controllo automatico (#208): il pacchetto che il launcher scegliereebbe, con un hash pubblicato, o niente «Installa»."""
+"""Il controllo automatico (#208): lo standard da script, e «Installa» solo dove il launcher sa installare quel pacchetto."""
 
-import hashlib
 import io
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
@@ -12,6 +12,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import controllo_automatico as tool
+import lettura_statica_mac as lettura
+import standard_installabile as standard
 from dipendenze_prove import richiede_jsonschema
 
 SHA = "a" * 64
@@ -24,116 +26,216 @@ PLAIN = {"name": "beta-1.0-linux-x86_64.AppImage", "size": 10,
 MANIFEST = {"name": "SHA256SUMS.txt", "size": 100, "browser_download_url": "https://github.com/x/beta/releases/download/v1.0/SHA256SUMS.txt"}
 
 
-def release(repo, tag, *assets, prerelease=False):
+def release(repo, tag, *assets, prerelease=False, published="2026-11-01T10:00:00Z"):
     return {"tag_name": tag, "draft": False, "prerelease": prerelease, "html_url": f"https://github.com/{repo}/releases/tag/{tag}",
-            "published_at": "2026-11-01T10:00:00Z", "assets": list(assets)}
+            "published_at": published, "assets": list(assets)}
 
 
-def pick(asset, sha256, kind="AppImage", tag="v1.2.3"):
-    return {"asset": asset, "kind": kind, "sha256": sha256, "tag": tag}
+def card(app_id, stars=5000, repo=None, name=None):
+    return {"id": app_id, "name": name or app_id, "repo": repo or f"https://github.com/x/{app_id}", "stars": {"count": stars}}
+
+
+def asset(repo, tag, name, digest=SHA):
+    row = {"name": name, "size": 10, "browser_download_url": f"https://github.com/{repo}/releases/download/{tag}/{name}"}
+    return {**row, "digest": f"sha256:{digest}"} if digest else row
+
+
+def reading(rule="nessuna", sha=SHA, **app):
+    found = {"bundle_id": "org.gimlet.app", "bundle_name": "Gimlet", "team": "ABCDE12345", "minimum_macos": "13.0"}
+    return {"sha256": sha, "rule": rule, "why": "" if rule == "nessuna" else "motivo", "app": {**found, **app}}
+
+
+class Standard(unittest.TestCase):
+    """I criteri: stelle, release stabile e recente, pacchetto del componente, hash."""
+
+    APPIMAGE = asset("x/gimlet", "v1.2.3", "gimlet-1.2.3-linux-x86_64.AppImage")
+
+    def row(self, data, stars=5000, system="linux/x64", day=DAY):
+        return standard.evaluate(card("gimlet"), stars, data, system, day)
+
+    def test_chi_ha_tutto_passa(self):
+        row = self.row(release("x/gimlet", "v1.2.3", self.APPIMAGE))
+        self.assertTrue(row["passes"], row["why"])
+        self.assertEqual((row["asset"], row["sha256"]), (self.APPIMAGE["name"], SHA))
+
+    def test_le_stelle_devono_essere_oltre_la_soglia(self):
+        data = release("x/gimlet", "v1.2.3", self.APPIMAGE)
+        self.assertFalse(self.row(data, stars=standard.MIN_STARS)["passes"])
+        self.assertFalse(self.row(data, stars=None)["passes"])
+        self.assertTrue(self.row(data, stars=standard.MIN_STARS + 1)["passes"])
+
+    def test_una_release_vecchia_o_non_stabile_non_passa(self):
+        old = release("x/gimlet", "v1.2.3", self.APPIMAGE, published="2025-01-01T00:00:00Z")
+        self.assertIn("365", self.row(old)["why"])
+        self.assertFalse(self.row(release("x/gimlet", "v1.2.3", self.APPIMAGE, prerelease=True))["passes"])
+        self.assertFalse(self.row(release("x/gimlet", "v2.0.0-rc1", self.APPIMAGE))["passes"])
+        self.assertFalse(self.row({"missing": True})["passes"])
+
+    def test_senza_hash_pubblicato_niente(self):
+        data = release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", self.APPIMAGE["name"], digest=None))
+        self.assertEqual(self.row(data)["why"], "nessun hash pubblicato per il pacchetto")
+
+    def test_un_pacchetto_di_un_altro_componente_si_rifiuta(self):
+        # #447: nella release di Vikunja c'è anche `veans`, un altro programma.
+        vikunja = card("vikunja", repo="https://github.com/go-vikunja/vikunja", name="Vikunja")
+        veans = asset("go-vikunja/vikunja", "v2.8.0", "veans-v2.8.0-darwin-10.15-arm64-full.zip")
+        own = asset("go-vikunja/vikunja", "v2.8.0", "Vikunja.Desktop-v2.8.0-mac-arm64.dmg", digest=OTHER)
+        alone = standard.evaluate(vikunja, 5000, release("go-vikunja/vikunja", "v2.8.0", veans), "macos/arm64", DAY)
+        self.assertEqual(alone["why"], "solo pacchetti di un altro componente")
+        both = standard.evaluate(vikunja, 5000, release("go-vikunja/vikunja", "v2.8.0", veans, own), "macos/arm64", DAY,
+                                 preferred=veans["name"])
+        self.assertEqual(both["asset"], own["name"], "neanche se la scelta arriva da fuori")
+
+    def test_nomi_dello_stesso_programma_e_nomi_di_altri(self):
+        names = standard.aliases(card("open-webui", name="Open WebUI"))
+        for mine in ("open-webui-1.2.0-x86_64.AppImage", "OpenWebUI_1.2.0_amd64.AppImage", "Open.WebUI.Desktop-Setup.exe",
+                     "windows-x86_64-installer.zip"):
+            self.assertTrue(standard.same_component(mine, names), mine)
+        for other in ("open-webui-cli-1.2.0-linux-amd64.tar.gz", "pipelines-1.2.0-linux-amd64.zip", "open-webui-server.AppImage"):
+            self.assertFalse(standard.same_component(other, names), other)
+
+    def test_sistema_e_chip_giusti(self):
+        files = ["gimlet-linux-arm64.AppImage", "gimlet-windows-x64.exe", "gimlet-macos-x64.dmg", "gimlet-1.0.tar.gz"]
+        data = release("x/gimlet", "v1.0", *[asset("x/gimlet", "v1.0", name) for name in files])
+        self.assertFalse(self.row(data)["passes"], "niente per Linux x64")
+        self.assertFalse(self.row(data, system="macos/arm64")["passes"], "il dmg è solo Intel")
+        self.assertEqual(self.row(data, system="windows/x64")["asset"], "gimlet-windows-x64.exe")
 
 
 class Flusso(unittest.TestCase):
-    """`build` con GitHub, l'esempio Rust e la rete sostituiti: conta le chiamate e decide gli esiti."""
+    """`build` senza rete: cosa accende il tasto, cosa registra una regola, cosa non entra."""
 
-    def run_build(self, candidates, releases_by_repo, select, manifests=None, hashes=None):
-        calls = {"github": [], "select": [], "fetch": [], "hash": []}
+    def build(self, cards, releases_by_id, mac=None, verified=None, previous=None, manifests=None, head=lambda url: True, day=DAY):
+        return tool.build(cards, verified or {}, releases_by_id, {}, mac or {}, previous, day,
+                          fetcher=lambda url: (manifests or {}).get(url), head=head)
 
-        def reader(repo):
-            calls["github"].append(repo)
-            return releases_by_repo.get(repo)
+    def linux(self, name="gimlet-1.2.3-linux-x86_64.AppImage", *more):
+        return {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", name), *more)}
+
+    def test_un_appimage_che_passa_accende_il_tasto(self):
+        auto, results = self.build([card("gimlet")], self.linux())
+        self.assertEqual(auto["linux"]["x64"]["gimlet"], {
+            "date": "2026-11-30", "tag": "v1.2.3", "asset": "gimlet-1.2.3-linux-x86_64.AppImage", "kind": "AppImage",
+            "sha256": SHA, "source": "digest", "sample": tool.in_sample("gimlet")})
+        self.assertTrue(results["linux/x64"]["gimlet"]["offered"])
+        tool.validate(auto, {"gimlet"}, {})
+
+    def test_un_deb_passa_lo_standard_ma_non_ha_il_tasto(self):
+        auto, results = self.build([card("gimlet")], self.linux("gimlet_1.2.3_amd64.deb"))
+        self.assertEqual(auto, {})
+        self.assertEqual((results["linux/x64"]["gimlet"]["passes"], results["linux/x64"]["gimlet"]["offered"]), (True, False))
+
+    def test_file_che_non_si_scarica_o_sha256sums_diverso_non_passa(self):
+        auto, _ = self.build([card("gimlet")], self.linux(), head=lambda url: False)
+        self.assertEqual(auto, {})
+        manifest = asset("x/gimlet", "v1.2.3", "SHA256SUMS.txt")
+        text = f"{OTHER}  gimlet-1.2.3-linux-x86_64.AppImage\n"
+        auto, results = self.build([card("gimlet")], self.linux("gimlet-1.2.3-linux-x86_64.AppImage", manifest),
+                                   manifests={manifest["browser_download_url"]: text})
+        self.assertEqual(auto, {})
+        self.assertIn("non coincidono", results["linux/x64"]["gimlet"]["why"])
+
+    def mac(self, rule="nessuna", name="Gimlet-1.2.3-arm64.dmg", **app):
+        return self.build([card("gimlet")], {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", name))},
+                          mac={"gimlet": reading(rule, **app)})
+
+    def test_mac_notarizzata_porta_la_sua_identita(self):
+        auto, _ = self.mac()
+        entry = auto["macos"]["arm64"]["gimlet"]
+        self.assertEqual(entry["mac"], {"bundle_id": "org.gimlet.app", "bundle_name": "Gimlet", "team": "ABCDE12345",
+                                        "minimum_macos": "13.0"})
+        self.assertNotIn("rule", entry)
+        tool.validate(auto, {"gimlet"}, {})
+
+    def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
+        auto, results = self.mac("licenza_dmg_con_consenso")
+        entry = auto["macos"]["arm64"]["gimlet"]
+        self.assertEqual((entry["rule"], "mac" in entry), ("licenza_dmg_con_consenso", False))
+        self.assertFalse(results["macos/arm64"]["gimlet"]["offered"])
+        self.assertEqual(tool.counts({}, auto, DAY)["macos/arm64"], {"prima": 0, "dopo": 0})
+        tool.validate(auto, {"gimlet"}, {})
+
+    def test_mac_non_firmata_o_non_letta_resta_fuori(self):
+        self.assertEqual(self.mac("fuori")[0], {})
+        auto, results = self.build([card("gimlet")], {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", "Gimlet-arm64.dmg"))},
+                                   mac={"gimlet": reading(sha=OTHER)})
+        self.assertEqual(auto, {}, "la lettura di un altro file non vale")
+
+    def test_due_schede_della_stessa_app_ne_accendono_una(self):
+        cards = [card("gimlet"), card("gamma")]
+        found = {i: release(f"x/{i}", "v1", asset(f"x/{i}", "v1", f"{i}-arm64.dmg")) for i in ("gimlet", "gamma")}
+        auto, results = self.build(cards, found, mac={"gimlet": reading(), "gamma": reading()})
+        self.assertEqual(list(auto["macos"]["arm64"]), ["gimlet"])
+        self.assertIn("gimlet", results["macos/arm64"]["gamma"]["note"])
+
+    def test_un_esito_che_non_passa_piu_resta_scaduto(self):
+        auto, _ = self.build([card("gimlet")], self.linux())
+        later, _ = self.build([card("gimlet")], {"gimlet": {"missing": True}}, previous=auto)
+        entry = later["linux"]["x64"]["gimlet"]
+        self.assertFalse(tool.is_fresh(entry, DAY), "non offre più niente")
+        self.assertEqual(entry["asset"], auto["linux"]["x64"]["gimlet"]["asset"], "ma l'app installata resta descritta")
+        proven, _ = self.build([card("gimlet")], {}, previous=auto, verified={"linux": {"x64": ["gimlet"]}})
+        self.assertEqual(proven, {}, "una prova vera lo sostituisce")
+
+    def test_windows_entra_nello_standard_senza_tasto(self):
+        data = {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", "gimlet-setup-x64.exe"))}
+        auto, results = self.build([card("gimlet")], data)
+        self.assertEqual(auto, {})
+        self.assertEqual((results["windows/x64"]["gimlet"]["passes"], results["windows/x64"]["gimlet"]["offered"]), (True, False))
+
+    def test_la_scelta_del_launcher_si_chiede_una_volta_e_solo_per_le_release_stabili(self):
+        asked = []
 
         def selector(command, stdin=None):
             if command == "candidates":
-                return candidates
-            calls["select"].append(json.loads(stdin))
-            return select(len(calls["select"]), json.loads(stdin))
+                return [{"id": i, "repo": f"x/{i}", "targets": ["linux/x64"]} for i in ("gimlet", "gamma")]
+            asked.append(set(json.loads(stdin)))
+            return {"gimlet": {"targets": {"linux/x64": {"asset": "a.AppImage", "kind": "AppImage"}}}}
 
-        def fetcher(url):
-            calls["fetch"].append(url)
-            return (manifests or {}).get(url)
+        found = {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", "a.AppImage")), "gamma": release("x/gamma", "v1", prerelease=True)}
+        self.assertEqual(tool.launcher_picks(found, selector), {"gimlet": {"linux/x64": "a.AppImage"}})
+        self.assertEqual(asked, [{"gimlet"}])
 
-        def hasher(url):
-            calls["hash"].append(url)
-            return (hashes or {}).get(url)
+    def test_una_release_si_chiede_una_volta_sola(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as folder:
+            cache = standard.Cache(Path(folder), lambda repo: calls.append(repo) or release(repo, "v1"))
+            cache.release("x/gimlet")
+            standard.Cache(Path(folder), lambda repo: self.fail("già in cache")).release("x/gimlet")
+        self.assertEqual(calls, ["x/gimlet"])
 
-        auto, skipped, count = tool.build(reader=reader, selector=selector, fetcher=fetcher, hasher=hasher, today=DAY)
-        return auto, skipped, count, calls
 
-    def test_un_digest_basta_e_non_si_scarica_nulla(self):
-        candidates = [{"id": "alpha", "repo": "x/alpha", "targets": ["linux/x64"]}]
-        select = lambda pass_, asks: {"alpha": {"sums": None, "targets": {"linux/x64": pick(DIGEST["name"], SHA)}}}
-        auto, skipped, _, calls = self.run_build(candidates, {"x/alpha": release("x/alpha", "v1.2.3", DIGEST)}, select)
-        self.assertEqual(skipped, [])
-        self.assertEqual(calls["github"], ["x/alpha"], "una sola richiesta per app candidata")
-        self.assertEqual((calls["fetch"], calls["hash"]), ([], []), "con il digest non si scarica niente")
-        self.assertEqual(len(calls["select"]), 1)
-        entry = auto["linux"]["x64"]["alpha"]
-        self.assertEqual(entry, {"date": "2026-11-30", "tag": "v1.2.3", "asset": DIGEST["name"], "kind": "AppImage",
-                                 "sha256": SHA, "source": "digest", "sample": tool.in_sample("alpha")})
+class Lettura(unittest.TestCase):
+    """La regola che la lettura statica dà a ciò che ha trovato nel pacchetto."""
 
-    def test_col_solo_manifesto_niente_esito(self):
-        # Il launcher all'installazione rilegge il digest dell'API: un esito dal solo
-        # SHA256SUMS non verrebbe mai accettato (coerenza con `passed()`), quindi non nasce.
-        candidates = [{"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]}]
-        text = f"{SHA}  {PLAIN['name']}\n{OTHER}  other.tar.gz\n"
+    def app(self, **changes):
+        return {"archs": ["arm64"], "signature": "developer_id_notarizzata", "depth": 1, "bundle_id": "a.b", "team": "ABCDE12345", **changes}
 
-        def select(pass_, asks):
-            sha = SHA if asks["beta"]["sums"] else None
-            return {"beta": {"sums": MANIFEST["name"], "targets": {"linux/x64": pick(PLAIN["name"], sha, tag="v1.0")}}}
+    def rule(self, **found):
+        return lettura.classify(found)[0]
 
-        auto, skipped, _, calls = self.run_build(candidates, {"x/beta": release("x/beta", "v1.0", PLAIN, MANIFEST)}, select,
-                                                 {MANIFEST["browser_download_url"]: text}, {PLAIN["browser_download_url"]: SHA})
-        self.assertEqual(auto, {})
-        self.assertEqual([why for _, _, why in skipped], ["solo SHA256SUMS senza digest dell'API: il launcher non lo rileggerebbe"])
-        self.assertEqual(calls["hash"], [], "non si scarica il pacchetto per un esito che non verrebbe accettato")
+    def test_ogni_caso_ha_la_sua_regola(self):
+        self.assertEqual(self.rule(bundles=[self.app()]), "nessuna")
+        self.assertEqual(self.rule(bundles=[self.app(signature="non_developer_id")]), "apri_senza_firma_con_consenso")
+        self.assertEqual(self.rule(bundles=[self.app(signature="non_firmata")]), "fuori")
+        self.assertEqual(self.rule(bundles=[self.app(signature="firma_non_valida")]), "fuori")
+        self.assertEqual(self.rule(bundles=[self.app(archs=["x86_64"])]), "fuori")
+        self.assertEqual(self.rule(license=True), "licenza_dmg_con_consenso")
+        self.assertEqual(self.rule(bundles=[], binaries=2), "eseguibile_senza_app")
+        self.assertEqual(self.rule(bundles=[], nested=True), "archivio_nell_archivio")
+        self.assertEqual(self.rule(pkg=True), "installatore_pkg")
+        self.assertEqual(self.rule(bundles=[self.app(), self.app()]), "fuori")
+        self.assertEqual(self.rule(bundles=[self.app(depth=2)]), "fuori")
 
-    def test_un_pacchetto_che_non_coincide_o_un_hash_mancante_non_ha_esito(self):
-        candidates = [{"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]}, {"id": "gamma", "repo": "x/gamma", "targets": ["linux/x64"]}]
-        text = f"{SHA}  {PLAIN['name']}\n"
-        gamma = dict(PLAIN, name="gamma-1.0-linux-x86_64.AppImage", browser_download_url="https://github.com/x/gamma/releases/download/v1.0/gamma-1.0-linux-x86_64.AppImage")
+    def test_senza_firma_non_si_chiede_altro_agli_strumenti(self):
+        asked = []
 
-        def select(pass_, asks):
-            out = {}
-            if "beta" in asks:
-                out["beta"] = {"sums": MANIFEST["name"], "targets": {"linux/x64": pick(PLAIN["name"], SHA if asks["beta"]["sums"] else None, tag="v1.0")}}
-            if "gamma" in asks:
-                out["gamma"] = {"sums": None, "targets": {"linux/x64": pick(gamma["name"], None, tag="v1.0")}}
-            return out
+        def run(args, timeout=300):
+            asked.append(args[0])
+            return 1, "", "code object is not signed at all"
 
-        auto, skipped, _, calls = self.run_build(candidates, {"x/beta": release("x/beta", "v1.0", PLAIN, MANIFEST), "x/gamma": release("x/gamma", "v1.0", gamma)},
-                                                 select, {MANIFEST["browser_download_url"]: text}, {PLAIN["browser_download_url"]: OTHER})
-        self.assertEqual(auto, {})
-        self.assertEqual([why for _, _, why in skipped], ["solo SHA256SUMS senza digest dell'API: il launcher non lo rileggerebbe", "nessun hash pubblicato per il pacchetto"])
-        self.assertEqual(calls["hash"], [], "senza digest non si scarica niente")
-
-    def test_digest_e_manifesto_che_non_coincidono_non_hanno_esito(self):
-        candidates = [{"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]}]
-        text = f"{OTHER}  {PLAIN['name']}\n"
-        select = lambda pass_, asks: {"beta": {"sums": MANIFEST["name"], "targets": {"linux/x64": pick(PLAIN["name"], SHA)}}}
-        auto, skipped, _, calls = self.run_build(candidates, {"x/beta": release("x/beta", "v1.0", dict(PLAIN, digest=f"sha256:{SHA}"), MANIFEST)}, select,
-                                                 {MANIFEST["browser_download_url"]: text})
-        # Il digest c'è già: il manifesto non si legge nemmeno.
-        self.assertEqual(auto["linux"]["x64"]["beta"]["source"], "digest")
-        self.assertEqual((skipped, calls["fetch"], calls["hash"]), ([], [], []))
-
-    def test_una_release_non_stabile_o_irraggiungibile_non_si_chiede(self):
-        candidates = [{"id": "alpha", "repo": "x/alpha", "targets": ["linux/x64"]}, {"id": "beta", "repo": "x/beta", "targets": ["linux/x64"]},
-                      {"id": "delta", "repo": "x/delta", "targets": ["linux/x64"]}]
-        releases_by_repo = {"x/alpha": release("x/alpha", "v1.2.3", DIGEST, prerelease=True), "x/beta": None,
-                            "x/delta": release("other/delta", "v1.0", PLAIN)}
-        auto, skipped, _, calls = self.run_build(candidates, releases_by_repo, lambda pass_, asks: self.fail(f"niente da scegliere: {asks}"))
-        self.assertEqual(auto, {})
-        self.assertEqual([app for app, _, _ in skipped], ["alpha", "beta", "delta"])
-        self.assertEqual(len(calls["github"]), 3)
-
-    def test_limit_e_only_restringono_le_candidate(self):
-        candidates = [{"id": f"app-{n}", "repo": f"x/app-{n}", "targets": ["linux/x64"]} for n in range(5)]
-        auto, _, count, calls = self.run_build(candidates, {}, lambda pass_, asks: {})
-        self.assertEqual(count, 5)
-        self.assertEqual(len(calls["github"]), 5)
-        auto, _, count, calls = self.run_build(candidates[:2], {}, lambda pass_, asks: {})
-        self.assertEqual((count, len(calls["github"])), (2, 2))
+        self.assertEqual(lettura.signature_of(Path("A.app"), run), ("non_firmata", None))
+        self.assertEqual(asked, ["/usr/bin/codesign"])
 
 
 class Campione(unittest.TestCase):
@@ -166,7 +268,14 @@ class Valida(unittest.TestCase):
 
     def test_un_esito_in_forma_passa(self):
         self.accepted(self.entry())
-        self.refused(self.entry(kind="Dmg", asset="alpha-1.2.3-macos-arm64.dmg"), "spento", system="macos", arch="arm64")
+        identity = {"bundle_id": "org.a", "bundle_name": "A", "team": "ABCDE12345"}
+        mac = self.entry(kind="Dmg", asset="alpha-1.2.3-macos-arm64.dmg", mac=identity)
+        self.accepted(mac, system="macos", arch="arm64")
+        self.refused(self.entry(kind="Dmg"), "identità", system="macos", arch="arm64")
+        for bad in ({"team": "corto"}, {"bundle_name": "../A"}, {"bundle_id": "a b"}):
+            self.refused({**mac, "mac": {**identity, **bad}}, "identità", system="macos", arch="arm64")
+        self.refused(self.entry(mac=identity), "identità")
+        self.refused(self.entry(kind="Dmg", rule="regola-inventata"), "regola", system="macos", arch="arm64")
 
     def test_refiuta_cio_che_il_launcher_non_puo_prendere(self):
         self.refused(self.entry(), "spento", system="macos", arch="x64")
@@ -190,10 +299,10 @@ class Conteggi(unittest.TestCase):
     def test_prima_e_dopo_per_sistema_contando_solo_gli_esiti_freschi(self):
         verified = {"macos": {"arm64": ["a"]}, "linux": {"x64": ["a", "b"]}, "windows": {"x64": ["w"]}}
         auto = {"linux": {"x64": {"a": {"date": "2026-11-30"}, "c": {"date": "2026-11-29"}, "d": {"date": "2026-10-01"}}},
-                "macos": {"arm64": {"m": {"date": "2026-11-30"}}}}
+                "macos": {"arm64": {"m": {"date": "2026-11-30"}, "n": {"date": "2026-11-30", "rule": "installatore_pkg"}}}}
         rows = tool.counts(verified, auto, DAY)
         self.assertEqual(rows["linux/x64"], {"prima": 2, "dopo": 3}, "a è già provata e d è scaduto")
-        self.assertEqual(rows["macos/arm64"], {"prima": 1, "dopo": 1}, "Mac fuori dal controllo automatico (firma/Gatekeeper)")
+        self.assertEqual(rows["macos/arm64"], {"prima": 1, "dopo": 2}, "chi chiede una regola non conta")
         self.assertEqual(rows["windows/x64"], {"prima": 1, "dopo": 1})
         for system in ("macos/x64", "linux/arm64", "freebsd/x64"):
             self.assertEqual(rows[system], {"prima": 0, "dopo": 0})
@@ -215,22 +324,6 @@ class Rete(unittest.TestCase):
                     raise error
                 return chunks.pop(0) if chunks else b""
         return Answer()
-
-    def test_il_pacchetto_si_legge_a_pezzi_senza_scrivere_su_disco(self):
-        payload = bytes(range(256)) * 3000
-        chunks = [payload[:700000], payload[700000:]]
-        with mock.patch.object(tool, "urlopen", return_value=self.answer(chunks)) as opened, mock.patch.object(tool, "MAX_PACKAGE_BYTES", 1_000_000):
-            self.assertEqual(tool.package_hash("https://example.test/pkg"), hashlib.sha256(payload).hexdigest())
-            self.assertEqual(opened.call_count, 1)
-            self.assertFalse((tool.ROOT / "temp").exists() or list((tool.ROOT / "temp").glob("**/*")), "niente resta su disco")
-            big = [bytes(range(256)) * 4096]
-            with mock.patch.object(tool, "urlopen", return_value=self.answer(big)):
-                self.assertIsNone(tool.package_hash("https://example.test/pkg"), "oltre il tetto l'hash non si dà")
-
-    def test_senza_retro_o_senza_url_nessun_hash(self):
-        with mock.patch.object(tool, "urlopen", side_effect=OSError("giù")):
-            self.assertIsNone(tool.package_hash("https://example.test/pkg"))
-        self.assertIsNone(tool.package_hash(None))
 
     def test_il_manifesto_si_legge_con_un_tetto(self):
         with mock.patch.object(tool, "urlopen", return_value=self.answer([b"a" * 10])):

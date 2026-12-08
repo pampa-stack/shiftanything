@@ -156,6 +156,8 @@ fn compatible_asset_inner<'a>(
         {
             &[PackageKind::Deb]
         }
+        // Passed the automatic check (#208): an AppImage needs nothing written for the app.
+        Os::Linux if artcraft_launcher_core::auto_check::checked(auto, &app.stems().collect::<Vec<_>>(), platform) => &[PackageKind::AppImage],
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
         Os::Linux => return None,
         _ => platform.download_kinds(),
@@ -343,7 +345,7 @@ impl NativeState {
     fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
         let verified = offered_installs(platform);
-        let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
+        let mut apps: Vec<_> = artcraft_launcher_core::standard::apps()
             .iter()
             .map(|app| {
                 let installed = self.detected.get(app.id).and_then(Option::as_ref);
@@ -503,7 +505,7 @@ impl NativeState {
         } else {
             BTreeSet::new()
         };
-        let release_assets = artcraft_launcher_core::curated::NATIVE_APPS
+        let release_assets = artcraft_launcher_core::standard::apps()
             .iter()
             .filter_map(|app| {
                 let LatestRelease::Found(release) = self.latest.get(app.id)? else { return None };
@@ -1161,6 +1163,8 @@ mod tests {
             sha256: asset.sha256.clone().expect("the reviewed hash"),
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
         };
         let auto: AutoChecked = std::collections::BTreeMap::from([(
             "linux".to_string(),

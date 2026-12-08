@@ -230,7 +230,18 @@ impl VerifiedCatalog {
 
 /// Runtime catalog, with the compiled suite as the offline/invalid-response fallback.
 pub fn apps() -> &'static [CraftApp] {
-    ACTIVE.get().map_or(&crate::curated::NATIVE_APPS, |s| s.apps.as_slice())
+    let Some(active) = ACTIVE.get() else { return crate::standard::apps() };
+    static JOINED: OnceLock<Vec<CraftApp>> = OnceLock::new();
+    // The website's list, with what the signed list added or completed for this run (#208).
+    let added = crate::standard::added();
+    if added.is_empty() && active.apps.iter().all(|app| crate::standard::completed(app.id).is_none()) {
+        return &active.apps;
+    }
+    JOINED.get_or_init(|| {
+        let mut apps: Vec<CraftApp> = active.apps.iter().map(|app| *crate::standard::completed(app.id).unwrap_or(app)).collect();
+        apps.extend(added.iter().filter(|more| active.apps.iter().all(|app| app.id != more.id)));
+        apps
+    })
 }
 pub fn details(id: &str) -> Option<&'static AppDetails> {
     ACTIVE.get()?.details.iter().find(|p| p.id == id)

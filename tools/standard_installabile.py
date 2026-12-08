@@ -1,0 +1,269 @@
+"""Lo standard per offrire «Installa» senza aprire l'app (#208, decisione dell'8 dic 2026).
+
+Una scheda non provata su un sistema passa lo standard se:
+1. il suo repository ha più di `MIN_STARS` stelle (il dato della scheda);
+2. l'ultima release è stabile e pubblicata da non più di `RELEASE_MAX_DAYS` giorni;
+3. quella release ha un pacchetto per quel sistema e quel chip, del componente della scheda (#447);
+4. GitHub pubblica il digest SHA-256 di quel file e il file si scarica.
+
+`RELEASE_MAX_DAYS` è 365: programmi stabili come quelli di disegno o di archivio escono una o due
+volte l'anno, quindi 180 giorni ne scarterebbe di vivi; oltre un anno senza release il pacchetto
+non è più stato ricostruito per i sistemi di oggi.
+
+Qui si sceglie il pacchetto e si scrive l'esito per scheda. Cosa il launcher può installare davvero
+lo decide `controllo_automatico.py`. Le release si leggono una volta per repository e restano in
+cache su disco; nessun ciclo di attesa.
+"""
+
+import json
+import re
+from datetime import date
+
+MIN_STARS = 1000
+RELEASE_MAX_DAYS = 365
+SYSTEMS = ("macos/arm64", "linux/x64", "windows/x64")
+GITHUB_REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+?)/?")
+
+# Formats per system, in the order the launcher would rather take them.
+SUFFIXES = {
+    "macos/arm64": (".dmg", ".zip", ".pkg", ".tar.gz", ".tar.xz", ".tar.bz2", ".tgz"),
+    "linux/x64": (".appimage", ".deb", ".rpm", ".flatpak", ".pkg.tar.zst", ".tar.gz", ".tar.xz", ".tar.zst", ".tgz", ".zip"),
+    "windows/x64": (".msi", ".exe", ".msix", ".msixbundle", ".zip", ".7z"),
+}
+KINDS = {".dmg": "Dmg", ".zip": "MacZip", ".pkg": "MacPkg", ".tar.gz": "MacTarGz", ".tgz": "MacTarGz",
+         ".tar.xz": "MacTarXz", ".appimage": "AppImage"}
+OS_MARKS = {
+    "macos/arm64": r"mac(?:os|osx)?|darwin|osx|apple",
+    "linux/x64": r"linux|ubuntu|debian|fedora",
+    "windows/x64": r"windows|win32|win64|win",
+}
+# The system a suffix already says, when the name does not.
+OWN_SUFFIXES = {"macos/arm64": (".dmg", ".pkg"), "linux/x64": (".appimage", ".deb", ".rpm", ".flatpak", ".pkg.tar.zst"),
+                "windows/x64": (".msi", ".exe", ".msix", ".msixbundle")}
+ARM = r"arm64|aarch64|armv7l?|armhf|armel|arm"
+X64 = r"x86[-_]64|x86[-_]x64|x64|amd64|win64"
+OTHER_ARCH = r"x86|i386|i486|i586|i686|ia32|win32|riscv64|ppc64(?:le)?|s390x|loongarch64|mips\w*"
+MAC_ARM = r"arm64|aarch64|apple[-_. ]?silicon|universal2?"
+NOISE = re.compile(
+    r"(?:^|[-_. ])(?:symbols?|dsym|debug(?:info)?|pdb|sources?|src|checksums?|sha256sums?|sig|blockmap|delta|patch|"
+    r"updater?|policy[-_]?templates|sdk|headers|docs?|examples?|plugins?|addons?|extension)(?:$|[-_. ])", re.I)
+UNSTABLE = re.compile(r"(?:^|[-_. ])(?:alpha|beta|nightly|preview|rc\d*|canary|snapshot|dev|experimental)(?:$|[-_. ])", re.I)
+# Words that may sit beside the app's own name in a file name without making it another program.
+NEUTRAL = frozenset(
+    "app desktop gui qt gtk cef electron tauri studio community ce oss free open full lite standard setup installer install "
+    "portable bin binary release stable official latest build signed notarized unsigned only version ver v for the "
+    "mac macos macosx osx darwin apple silicon universal universal2 intel linux ubuntu debian fedora appimage glibc gnu musl "
+    "windows win win32 win64 msvc x86 x64 x8664 amd64 arm arm64 aarch64 64 32 bit bits dmg zip pkg exe msi deb rpm "
+    "monterey ventura sonoma sequoia tahoe catalina bigsur noble jammy focal bookworm trixie plucky "
+    "vulkan cpu avx avx2 nsis msix pc package with java jre jdk fixed webview webview2 user system all applesilicon archlinux redhat text".split())
+# Short or vendor-prefixed names a publisher uses in its own file names, read in its release page.
+OWN_FILE_NAMES = {
+    "clash-verge-rev": ("clash verge",),
+    "game-save-manager": ("rgsm",),
+    "money-manager-ex": ("mmex",),
+    "mandelbulber": ("mandelbulber2",),
+    "parabolic": ("nickvision parabolic",),
+    "raspberry-pi-imager": ("imager",),
+    "hydrus": ("hydrus network",),
+}
+# Version numbers, build numbers, hashes and system versions: no component name in them.
+VERSION_WORD = r"v?\d+[a-z]?|(?=[a-f]*\d)[0-9a-f]{5,40}|[a-z]{0,2}\d+[a-z]{0,2}|(?:ubuntu|macos|osx|win|qt|glibc|fc|el|xcode|mac)\d+\w*"
+
+
+def squash(text):
+    return re.sub(r"[^a-z0-9]", "", str(text).lower())
+
+
+def aliases(card, former=()):
+    """The names the card's own program may carry in a file name."""
+    repo = card.get("repo", "").rstrip("/").rsplit("/", 1)[-1]
+    found = set()
+    for value in (card.get("id"), card.get("name"), repo, *former, *OWN_FILE_NAMES.get(card.get("id"), ())):
+        if not value:
+            continue
+        found.add(squash(value))
+        # "OpenShot Video Editor", "desktop-app", "ghost-downloader-3": without the neutral words and the numbers.
+        words = [w for w in re.split(r"[^A-Za-z0-9]+", str(value).lower()) if w]
+        kept = [w for w in words if w not in NEUTRAL and not w.isdigit()]
+        if kept:
+            found.add("".join(kept))
+            if len(kept[0]) >= 4:
+                found.add(kept[0])
+    return {alias for alias in found if len(alias) >= 2}
+
+
+def only_neutral(text):
+    """True when `text` is neutral words written together (`usersetup`, `desktopx64`)."""
+    if not text or text.isdigit() or text in NEUTRAL:
+        return True
+    return any(text.startswith(word) and only_neutral(text[len(word):]) for word in NEUTRAL if len(word) > 1)
+
+
+def same_component(name, names):
+    """True when the file name is the card's program and not another one shipped beside it (#447).
+
+    Every word of the file name must be the card's name, neutral (system, chip, format, `desktop`,
+    `setup`) or a version: `veans-1.0-darwin…` is not Vikunja, `vikunja-cli` neither, while
+    `vikunja-desktop-1.0…` and a nameless `windows-x86_64-installer.zip` are.
+    """
+    stem = name.lower()
+    for suffix in sorted({s for group in SUFFIXES.values() for s in group}, key=len, reverse=True):
+        if stem.endswith(suffix):
+            stem = stem[:-len(suffix)]
+            break
+    stem = re.sub(r"(?<![a-z0-9])x86[-_]64(?![a-z0-9])", "x64", stem)
+    words = [w for w in re.split(r"[^a-z0-9]+", stem) if w]
+    # Runs of words that spell the card's name ("open", "webui" → openwebui), longest first.
+    for size in range(len(words), 0, -1):
+        start = 0
+        while start + size <= len(words):
+            if "".join(words[start:start + size]) in names:
+                words = words[:start] + words[start + size:]
+            else:
+                start += 1
+
+    def fine(word):
+        if word in NEUTRAL or re.fullmatch(VERSION_WORD, word):
+            return True
+        return any(len(alias) >= 3 and word.startswith(alias) and only_neutral(word[len(alias):]) for alias in names)
+
+    return all(fine(word) for word in words)
+
+
+def suffix_of(name, system):
+    lower = name.lower()
+    return next((s for s in sorted(SUFFIXES[system], key=len, reverse=True) if lower.endswith(s)), None)
+
+
+def has(pattern, text):
+    return re.search(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])", text) is not None
+
+
+def platform_fit(name, system):
+    """How well a file name fits `system`: None when it does not, else a rank (0 is best)."""
+    suffix = suffix_of(name, system)
+    if suffix is None:
+        return None
+    lower = name.lower()[:-len(suffix)]
+    if NOISE.search(lower) or UNSTABLE.search(lower):
+        return None
+    others = [mark for other, mark in OS_MARKS.items() if other != system]
+    marked = has(OS_MARKS[system], lower)
+    if any(has(mark, lower) for mark in others) or has(r"android|ios|freebsd|openbsd|wasm|web", lower):
+        return None
+    if not marked and suffix not in OWN_SUFFIXES[system]:
+        return None
+    if system == "macos/arm64":
+        if has(MAC_ARM, lower):
+            return 0
+        # No mark: the Mac reading decides. An Intel-only mark is a no.
+        return None if has(rf"{X64}|{OTHER_ARCH}|intel", lower) else 1
+    if has(ARM, lower):
+        return None
+    if has(X64, lower):
+        return 0
+    return None if has(OTHER_ARCH, lower) else 1
+
+
+def candidates(release, system, names):
+    """The release files of the card's own component for `system`, best first: [(asset, suffix)]."""
+    found, others = [], []
+    for asset in release.get("assets") or []:
+        name = asset.get("name") or ""
+        rank = platform_fit(name, system)
+        if rank is None or not asset.get("size"):
+            continue
+        suffix = suffix_of(name, system)
+        order = (SUFFIXES[system].index(suffix), rank, bool(has("portable", name.lower())), len(name), name)
+        (found if same_component(name, names) else others).append((order, asset, suffix))
+    return [(a, s) for _, a, s in sorted(found, key=lambda row: row[0])], sorted(a["name"] for _, a, _ in others)
+
+
+def stable_release(release):
+    tag = release.get("tag_name") or ""
+    return bool(release) and release.get("draft") is False and release.get("prerelease") is False and not UNSTABLE.search(tag)
+
+
+def age_days(release, today):
+    published = release.get("published_at") or ""
+    try:
+        return (today - date.fromisoformat(published[:10])).days
+    except ValueError:
+        return None
+
+
+def digest_of(asset):
+    digest = str(asset.get("digest") or "")
+    value = digest.removeprefix("sha256:").lower()
+    return value if digest.startswith("sha256:") and re.fullmatch(r"[0-9a-f]{64}", value) else None
+
+
+def official_url(asset, repo, tag):
+    url = asset.get("browser_download_url") or ""
+    return url.lower().startswith(f"https://github.com/{repo}/releases/download/".lower()) and tag is not None
+
+
+def evaluate(card, stars, release, system, today, preferred=None, former=()):
+    """The standard for one card on one system: `{passes, why, …package}`. No network.
+
+    `preferred` is the file the launcher's own recipe takes (`select_asset`), tried first: it too
+    must be of the card's component and have a published hash.
+    """
+    def no(why, **extra):
+        return {"passes": False, "why": why, **extra}
+
+    if type(stars) is not int:
+        return no("stelle sconosciute")
+    if stars <= MIN_STARS:
+        return no("stelle non oltre 1000")
+    if not release or release.get("missing"):
+        return no("nessuna release")
+    if not stable_release(release):
+        return no("ultima release non stabile")
+    age = age_days(release, today)
+    if age is None or age > RELEASE_MAX_DAYS:
+        return no("release più vecchia di 365 giorni")
+    names = aliases(card, former)
+    found, others = candidates(release, system, names)
+    if preferred:
+        chosen = [(a, s) for a in release.get("assets") or [] if a.get("name") == preferred
+                  for s in [suffix_of(preferred, system)] if s and same_component(preferred, names)]
+        found = chosen + [row for row in found if row[0].get("name") != preferred]
+    if not found:
+        if others:
+            return no("solo pacchetti di un altro componente", others=others[:6])
+        return no("nessun pacchetto per questo sistema e chip")
+    repo = card["repo"].removeprefix("https://github.com/").rstrip("/")
+    tag = release.get("tag_name")
+    for asset, suffix in found:
+        digest = digest_of(asset)
+        if digest and official_url(asset, repo, tag):
+            return {"passes": True, "why": "", "tag": tag, "asset": asset["name"], "suffix": suffix, "sha256": digest,
+                    "bytes": asset["size"], "url": asset["browser_download_url"], "release_date": release["published_at"][:10]}
+    return no("nessun hash pubblicato per il pacchetto")
+
+
+def reduce_release(data):
+    """What the cache keeps of GitHub's answer: no description, no author."""
+    if not data:
+        return {"missing": True}
+    fields = ("tag_name", "name", "draft", "prerelease", "html_url", "published_at")
+    return {**{k: data.get(k) for k in fields},
+            "assets": [{k: a.get(k) for k in ("name", "size", "digest", "browser_download_url")} for a in data.get("assets") or []]}
+
+
+class Cache:
+    """One release per repository, kept on disk: a second run asks GitHub nothing."""
+
+    def __init__(self, directory, reader):
+        self.directory, self.reader, self.calls = directory, reader, 0
+        directory.mkdir(parents=True, exist_ok=True)
+
+    def release(self, repo):
+        path = self.directory / (re.sub(r"[^A-Za-z0-9._-]", "__", repo.lower()) + ".json")
+        if path.is_file():
+            return json.loads(path.read_text(encoding="utf-8"))
+        self.calls += 1
+        value = reduce_release(self.reader(repo))
+        path.write_text(json.dumps(value, ensure_ascii=False) + "\n", encoding="utf-8")
+        return value

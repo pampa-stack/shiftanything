@@ -49,21 +49,49 @@ pub struct AutoCheck {
     pub source: Source,
     /// In the repeatable sample that also gets a full proof (about 1 in 10).
     pub sample: bool,
+    /// macOS only: what the static reading of the package found, so the launcher can pin the
+    /// publisher without a recipe compiled for this app ([`crate::standard`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mac: Option<MacIdentity>,
+    /// A launcher rule this package needs and this version does not have (an explicit consent, an
+    /// archive inside an archive): the entry records it and offers nothing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rule: Option<String>,
+}
+
+/// The identity of a notarized Developer ID bundle, as read from the checked package.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MacIdentity {
+    pub bundle_id: String,
+    /// The `.app` name without the extension, at the top of the package.
+    pub bundle_name: String,
+    pub team: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minimum_macos: Option<String>,
+}
+
+impl MacIdentity {
+    /// Whether the three names are ones a bundle can carry, so nothing odd reaches a path or `codesign`.
+    pub fn well_formed(&self) -> bool {
+        let id = !self.bundle_id.is_empty() && self.bundle_id.len() <= 200;
+        let id = id && self.bundle_id.bytes().all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b));
+        let name = !self.bundle_name.is_empty() && self.bundle_name.len() <= 100 && !self.bundle_name.starts_with('.');
+        let name = name && !self.bundle_name.chars().any(|c| c == '/' || c == '\\' || c == ':' || c.is_control());
+        id && name && self.team.len() == 10 && self.team.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit())
+    }
 }
 
 /// Automatic checks by system and architecture: `{os: {arch: {id: entry}}}`.
 pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCheck>>>;
 
-/// The package formats the automatic check may rely on, per system: a format
-/// the launcher takes without a per-app receipt, already proven there by a
-/// full cycle. Only Linux x64 (an AppImage) qualifies. macOS stays out: a
-/// DMG's signing and notarization cannot be read from the check machine
-/// (30 Nov Mac verifications: 14 of 16 candidates failed signing or
-/// Gatekeeper), Windows installs only reviewed MSIs, and macOS x64, Linux
-/// arm64 and FreeBSD have no proven cycle, so the check stays off there.
+/// The package formats an automatic check may install, per system: the ones the launcher can take
+/// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image or a
+/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows installs
+/// only reviewed packages, and the other systems have no proven cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage],
+        (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
         _ => &[],
     }
 }
@@ -127,20 +155,34 @@ pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> b
     kept
 }
 
+/// The entries of one of `stems` on `platform` that install something with this version of the launcher.
+fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> impl Iterator<Item = &'a AutoCheck> {
+    let entries = names(platform).and_then(|(system, architecture)| auto.get(system).and_then(|architectures| architectures.get(architecture)));
+    stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
+}
+
+/// Whether the app goes by an automatic check here: then only the checked package is ever taken.
+pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
+    entries_of(auto, stems, platform).next().is_some()
+}
+
 /// Whether the automatic checks in `auto` let `app` take `(asset, kind)` of `release` on `platform`:
 /// an entry of one of its ids, on a proven format, for this very tag, file and hash. The launcher
 /// reads the hash from the publisher again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
-    let Some((system, architecture)) = names(platform) else { return false };
-    if !proven_kinds(platform).contains(&kind) {
-        return false;
-    }
-    let Some(entries) = auto.get(system).and_then(|architectures| architectures.get(architecture)) else { return false };
-    stems.iter().any(|id| {
-        entries.get(*id).is_some_and(|entry| {
-            entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str())
-        })
-    })
+    entries_of(auto, stems, platform)
+        .any(|entry| entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str()))
+}
+
+/// The checked package of `release`, in one of `kinds`, if this release is the checked one.
+pub fn passed_asset<'a>(
+    auto: &AutoChecked,
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+) -> Option<(&'a crate::release::Asset, PackageKind)> {
+    kinds.iter().find_map(|kind| release.assets.iter().find(|asset| passed(auto, stems, platform, release, asset, *kind)).map(|asset| (asset, *kind)))
 }
 
 static RUN: std::sync::RwLock<Option<AutoChecked>> = std::sync::RwLock::new(None);
@@ -191,6 +233,8 @@ mod tests {
             sha256: "a".repeat(64),
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
         }
     }
 

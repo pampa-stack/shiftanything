@@ -5376,6 +5376,8 @@ mod tests {
             sha256: sha,
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);

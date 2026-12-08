@@ -259,7 +259,9 @@ impl CraftApp {
 
     /// The package format verified for this macOS application.
     pub fn mac_package_kind(&self) -> crate::PackageKind {
-        if (self.id, self.repo) == (crate::curated::NAPS2.id, crate::curated::NAPS2.repo) {
+        if let Some(kind) = crate::standard::mac_kind(self.id) {
+            kind
+        } else if (self.id, self.repo) == (crate::curated::NAPS2.id, crate::curated::NAPS2.repo) {
             crate::PackageKind::MacPkg
         } else if (self.id, self.repo) == (crate::curated::RUFFLE.id, crate::curated::RUFFLE.repo) {
             crate::PackageKind::MacTarGz

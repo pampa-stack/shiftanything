@@ -520,11 +520,12 @@ fn pick_asset_inner<'a>(
     for_update: bool,
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
-    if for_update || recipe_platform_verified(stems, platform) {
-        return select_asset(release, stems, platform, kinds);
+    // An app that goes by an automatic check here takes only the very package the check passed on
+    // (#208), whose name needs no rule of its own: the signed entry says which file it is.
+    if crate::auto_check::checked(auto, stems, platform) {
+        return crate::auto_check::passed_asset(auto, stems, platform, release, kinds);
     }
-    // Not proven here: only the very package the signed automatic check passed on (#208).
-    select_asset(release, stems, platform, kinds).filter(|(asset, kind)| crate::auto_check::passed(auto, stems, platform, release, asset, *kind))
+    (for_update || recipe_platform_verified(stems, platform)).then(|| select_asset(release, stems, platform, kinds)).flatten()
 }
 
 fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -1099,6 +1100,10 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
 /// exactly qualified package): an app the launcher was proven to install there. The check looks
 /// for an older release with a package only for these and for copies already installed (#105).
 pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
+    // A checked package stays the one offered when the publisher releases again (#105).
+    if crate::auto_check::checked(&crate::auto_check::active(), stems, platform) {
+        return true;
+    }
     if platform == (Platform { os: Os::Linux, arch: Arch::X64 }) && crate::archivi_linux::recipe(stems).is_some() {
         return true;
     }
@@ -2299,6 +2304,8 @@ mod tests {
             sha256: sha.clone(),
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);

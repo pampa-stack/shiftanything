@@ -37,6 +37,10 @@ use crate::process;
 fn recipe_macos_minimum(app: &CraftApp) -> Option<(u16, u16)> {
     use artcraft_launcher_core::curated as recipe;
 
+    // A bundle whose identity came with the automatic check says its own minimum.
+    if let Some(minimum) = artcraft_launcher_core::standard::mac_minimum(app.id) {
+        return Some(minimum);
+    }
     if app.id == recipe::SIGIL.id {
         return Some((13, 0));
     }
@@ -942,6 +946,17 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
+    // An app that goes by an automatic check here (#208): the signed entry names the tag, the file and
+    // its hash, so the file name needs no rule of its own.
+    let (stems, auto): (Vec<&str>, _) = (app.stems().collect(), artcraft_launcher_core::auto_check::active());
+    if let Some(platform) = Platform::current()
+        && artcraft_launcher_core::auto_check::checked(&auto, &stems, platform)
+    {
+        let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
+        let kinds = artcraft_launcher_core::auto_check::proven_kinds(platform);
+        let passed = kinds.iter().any(|kind| artcraft_launcher_core::auto_check::passed(&auto, &stems, platform, release, asset, *kind));
+        return (passed && asset.url == url).then_some(()).ok_or_else(mismatch);
+    }
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
@@ -3022,6 +3037,7 @@ pub mod macos {
             || (app.id, app.repo) == (SWIFTBAR.id, SWIFTBAR.repo)
             || app.uses_iterm2_releases()
             || app.uses_itsycal_releases()
+            || artcraft_launcher_core::standard::mac_kind(app.id).is_some()
             || (app.id, app.repo) == (GITHUB_DESKTOP.id, GITHUB_DESKTOP.repo)
             || (app.id, app.repo) == (STELLARIUM.id, STELLARIUM.repo)
             || (app.id, app.repo) == (SLOTH.id, SLOTH.repo);

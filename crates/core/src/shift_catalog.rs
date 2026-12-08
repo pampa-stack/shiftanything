@@ -223,6 +223,9 @@ pub struct Active {
     /// The automatic checks worth using in this run (#208): fresh on `today` and with a recipe compiled
     /// into this version. Chosen once, before anything asks `pick_asset`.
     pub auto: crate::auto_check::AutoChecked,
+    /// Every automatic check of the list, stale ones too: what the recipes of this run are built from
+    /// ([`crate::standard`]), so an app installed on an old check is still managed.
+    pub recipes: crate::auto_check::AutoChecked,
     pub info: CatalogInfo,
 }
 
@@ -263,8 +266,16 @@ impl Active {
             reason,
             cards: CardsInfo::default(),
         };
-        let auto = crate::auto_check::usable(&catalog.auto_checked, today, known);
-        Self { verified, auto, info }
+        // A proven app needs no check, and a check can only name a recipe of this version or a built-in card.
+        let mut recipes = catalog.auto_checked.clone();
+        for (system, architectures) in &mut recipes {
+            for (architecture, entries) in architectures {
+                let proven = verified.get(system).and_then(|a| a.get(architecture));
+                entries.retain(|id, _| !proven.is_some_and(|ids| ids.contains(id)) && (known(id) || crate::standard::has_card(id)));
+            }
+        }
+        let auto = crate::auto_check::usable(&recipes, today, |_| true);
+        Self { verified, auto, recipes, info }
     }
 
     /// The ids whose automatic check counts for one system and architecture in this run (empty when none).
@@ -395,7 +406,9 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && crate::release::is_hex64(&entry.sha256)
                     && entry.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
                     && matches!(entry.source, auto::Source::Digest)
-                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day);
+                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
+                    && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
+                    && entry.rule.as_ref().is_none_or(|rule| id_ok(&rule.replace('_', "-")));
                 if well_formed {
                     kept_entries.insert(id.clone(), entry);
                 }

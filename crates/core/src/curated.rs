@@ -5047,8 +5047,30 @@ pub const TIGERVNC: crate::CraftApp = crate::CraftApp {
     mac_team: Some("S5LX88A9BW"),
 };
 
+pub const LIBREPCB: crate::CraftApp = crate::CraftApp {
+    id: "librepcb",
+    name: "LibrePCB",
+    tagline: "Design schematics and printed circuit boards in a desktop editor",
+    repo: "LibrePCB/LibrePCB",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "LibrePCB contributors",
+    msi_publisher: None,
+    bundle: Some("org.librepcb.LibrePCB"),
+    site: Some("https://librepcb.org"),
+    mac_bundle_name: Some("LibrePCB"),
+    mac_team: Some("U3ZB3VZ344"),
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     TIGERVNC,
+    LIBREPCB,
     PEAZIP,
     PIXELORAMA,
     FURNACE,

@@ -432,8 +432,8 @@
       "mac_team": "U3ZB3VZ344",
       "mac_bundle_name": "LibrePCB",
       "former_bundle_names": [],
-      "qualified": false,
-      "enabled_in_product": false,
+      "qualified": true,
+      "enabled_in_product": true,
       "packages": [
         {
           "role": "previous",
@@ -481,7 +481,8 @@
           "permissions": "PERMISSION none",
           "static_receipt": "receipts/librepcb.json"
         }
-      ]
+      ],
+      "native_receipt": "librepcb-native-pass.txt"
     }
   ]
 }

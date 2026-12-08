@@ -57,3 +57,9 @@ processo presente senza finestre consentito. Prima di ogni nuovo ciclo gate
 CG+AX, e lo stesso controllo durante le aperture. TigerVNC era già in corso
 quando è arrivata questa direttiva, quindi la sua ricevuta conserva il solo
 gate AX effettivamente eseguito; non viene dichiarato CG retroattivamente.
+
+## LibrePCB: terza qualifica nuova
+
+[Ciclo reale](librepcb-native-pass.txt):2.1.0 installata75.776s,aperturaAX;controllo normale offre2.1.1 senzaPIN,aggiorna48.717s,secondaAX;rimozione0.109s. La finestra letta è WorkspaceSetup:non sono provate funzioni di disegno o completamento del wizard. Firma/notarizzazione/permessi ricontrollati sulle due copie,quattro serviziTCCsilenziosi e0prompt,nessun dialogo di sistema cliccato.0nuovinomipost10s,keychainpersonali invariati,profilorimosso. Mac181→182,ricetta e ricevute conservate subito.
+
+GRASS resta esclusa dopo l’unica nuova prova autorizzata: [timeout920s prima dell’apertura](grass-native-help-cache-timeout.txt),nessun altro tentativo. ResticBrowser0.3.3: [ZIP→TAR reale](receipts/restic-browser-plain-tar.json),universal/firma/notarizzazionePASS,AppSandboxSTOP;mai aperta.

@@ -872,6 +872,7 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         crate::curated::AIONUI.repo,
         crate::curated::SCUMMVM.repo,
         crate::curated::TIGERVNC.repo,
+        crate::curated::LIBREPCB.repo,
     ]
     .contains(&repo)
     {
@@ -1392,6 +1393,7 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::LIBREPCB,
         crate::curated::FRESCOBALDI,
         crate::curated::TIGERVNC,
         crate::curated::OPENCLAW,
@@ -1546,6 +1548,7 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
             } else if (app.id, app.repo) == (crate::curated::MIST.id, crate::curated::MIST.repo) {
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
             } else if [
+                crate::curated::LIBREPCB,
                 crate::curated::PIKA_COLOR,
                 crate::curated::KOHARU,
                 crate::curated::GEANY,
@@ -3844,6 +3847,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("TigerVNC/tigervnc", "v1.15.0") => &[("TigerVNC-1.15.0.dmg", 6751177, "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c")],
         ("TigerVNC/tigervnc", "v1.16.0") => &[("TigerVNC-1.16.0.dmg", 6844016, "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d")],
+        ("LibrePCB/LibrePCB", "2.1.0") => {
+            &[("librepcb-2.1.0-mac-arm64.dmg", 53353250, "c7dfd88604d62b88c93229a092f0f16816e6051d702005d7c5e7c2b31516efe7")]
+        }
+        ("LibrePCB/LibrePCB", "2.1.1") => {
+            &[("librepcb-2.1.1-mac-arm64.dmg", 53368611, "d3050399256c0d15cf7e561ca52e09b59facc25801d5bdf56d2df643236e3206")]
+        }
         _ => &[],
     };
     let receipts = receipts
@@ -3854,6 +3863,13 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .chain(crate::windows_zips::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let archive_url = match (repo, tag, name) {
+            ("LibrePCB/LibrePCB", "2.1.0", "librepcb-2.1.0-mac-arm64.dmg") => {
+                Some("https://download.librepcb.org/releases/2.1.0/librepcb-2.1.0-mac-arm64.dmg")
+            }
+            ("LibrePCB/LibrePCB", "2.1.1", "librepcb-2.1.1-mac-arm64.dmg") => {
+                Some("https://download.librepcb.org/releases/2.1.1/librepcb-2.1.1-mac-arm64.dmg")
+            }
+
             ("TigerVNC/tigervnc", "v1.15.0", "TigerVNC-1.15.0.dmg") => {
                 Some("https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download")
             }
@@ -4737,6 +4753,36 @@ mod tests {
             }
         }
         assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
+    }
+
+    #[test]
+    fn librepcb_mac_pair_rejects_changed_bytes_or_locations() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::LIBREPCB};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, before, current, next) in [(LIBREPCB, "2.1.0", "2.1.1", "2.1.2")] {
+            assert!(release_tag_version(app.repo, before) < release_tag_version(app.repo, current));
+            let pick = |release: &Release| crate::platform::pick_asset(release, &[app.id], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
+            for tag in [before, current] {
+                let expected = reviewed_assets(app.repo, tag).next().unwrap();
+                let api = serde_json::json!({"tag_name": tag, "assets": [{"name":expected.name, "size":expected.size, "browser_download_url":expected.url}]});
+                let parsed = parse_github_release(&api.to_string(), app.repo).unwrap();
+                assert_eq!(pick(&parsed), Some(expected.clone()));
+                let release = release_from_sums(app.repo, tag, &[]);
+                assert_eq!(pick(&release), Some(expected));
+                for field in [0, 1, 2] {
+                    let mut changed = release.clone();
+                    for asset in &mut changed.assets {
+                        match field {
+                            0 => asset.size += 1,
+                            1 => asset.url.push_str("?unreviewed"),
+                            _ => asset.sha256 = Some("f".repeat(64)),
+                        }
+                    }
+                    assert!(pick(&changed).is_none());
+                }
+            }
+            assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
+        }
     }
 
     #[test]

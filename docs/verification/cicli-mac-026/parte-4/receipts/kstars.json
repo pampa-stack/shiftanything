@@ -1,0 +1,15 @@
+{
+  "id": "kstars",
+  "attempts": [
+    {
+      "id": "kstars",
+      "url": "https://cdn.kde.org/ci-builds/education/kstars/stable-3.8.6/macos-arm64/kstars-stable-3.8.6-11132-macos-clang-arm64.dmg",
+      "source": "https://kstars.kde.org/download/macos/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:50:12+0100",
+      "checks": {},
+      "stop": "download: curl: (56) The requested URL returned error: 404\n",
+      "filter_version": "V2"
+    }
+  ]
+}

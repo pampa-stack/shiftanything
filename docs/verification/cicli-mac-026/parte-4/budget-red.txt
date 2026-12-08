@@ -1,0 +1,88 @@
+FFFFFEE
+======================================================================
+ERROR: test_budget_accepts_both_boundaries_without_consuming_command_arguments (test_keychain_session.KeychainSessionTests.test_budget_accepts_both_boundaries_without_consuming_command_arguments) (boundary=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 98, in test_budget_accepts_both_boundaries_without_consuming_command_arguments
+    home, command, timeout = module.command_options(['/proof', '--timeout', str(boundary), '--', '/child', '--timeout', 'child-value'])
+                             ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'keychain_session' has no attribute 'command_options'
+
+======================================================================
+ERROR: test_budget_accepts_both_boundaries_without_consuming_command_arguments (test_keychain_session.KeychainSessionTests.test_budget_accepts_both_boundaries_without_consuming_command_arguments) (boundary=1800)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 98, in test_budget_accepts_both_boundaries_without_consuming_command_arguments
+    home, command, timeout = module.command_options(['/proof', '--timeout', str(boundary), '--', '/child', '--timeout', 'child-value'])
+                             ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'keychain_session' has no attribute 'command_options'
+
+======================================================================
+FAIL: test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests.test_invalid_budget_stops_before_reading_or_writing_keychains) (value='0')
+----------------------------------------------------------------------
+ValueError: usage: keychain-session.py <profile> -- <command> [args]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 90, in test_invalid_budget_stops_before_reading_or_writing_keychains
+    with self.assertRaisesRegex(ValueError, 'command timeout'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "command timeout" does not match "usage: keychain-session.py <profile> -- <command> [args]"
+
+======================================================================
+FAIL: test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests.test_invalid_budget_stops_before_reading_or_writing_keychains) (value='-1')
+----------------------------------------------------------------------
+ValueError: usage: keychain-session.py <profile> -- <command> [args]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 90, in test_invalid_budget_stops_before_reading_or_writing_keychains
+    with self.assertRaisesRegex(ValueError, 'command timeout'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "command timeout" does not match "usage: keychain-session.py <profile> -- <command> [args]"
+
+======================================================================
+FAIL: test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests.test_invalid_budget_stops_before_reading_or_writing_keychains) (value='1801')
+----------------------------------------------------------------------
+ValueError: usage: keychain-session.py <profile> -- <command> [args]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 90, in test_invalid_budget_stops_before_reading_or_writing_keychains
+    with self.assertRaisesRegex(ValueError, 'command timeout'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "command timeout" does not match "usage: keychain-session.py <profile> -- <command> [args]"
+
+======================================================================
+FAIL: test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests.test_invalid_budget_stops_before_reading_or_writing_keychains) (value='forever')
+----------------------------------------------------------------------
+ValueError: usage: keychain-session.py <profile> -- <command> [args]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 90, in test_invalid_budget_stops_before_reading_or_writing_keychains
+    with self.assertRaisesRegex(ValueError, 'command timeout'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "command timeout" does not match "usage: keychain-session.py <profile> -- <command> [args]"
+
+======================================================================
+FAIL: test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests.test_invalid_budget_stops_before_reading_or_writing_keychains) (value='inf')
+----------------------------------------------------------------------
+ValueError: usage: keychain-session.py <profile> -- <command> [args]
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/budget-red/test_keychain_session.py", line 90, in test_invalid_budget_stops_before_reading_or_writing_keychains
+    with self.assertRaisesRegex(ValueError, 'command timeout'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "command timeout" does not match "usage: keychain-session.py <profile> -- <command> [args]"
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+FAILED (failures=5, errors=2)

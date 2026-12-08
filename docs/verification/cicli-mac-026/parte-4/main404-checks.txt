@@ -1,0 +1,15 @@
+Air HEAD b84f0409d8c1155a575dd678854a29483070db60, main a9c836b2 unita.
+Conteggi prima della prossima app:Mac182/Linux337/Windows108.
+CARGO_TARGET_DIR=.prova/target,CARGO_BUILD_JOBS=4;nessuna app aperta durante i controlli.
+fmt --all --check PASS;clippy core/native all-targets -D warnings PASS.
+core451+1doc PASS,1ignored preesistente.
+native728+20integrazione+3esempio PASS,8ignored preesistenti.
+core wasm32-unknown-unknown check PASS.
+Python tools catalogo_remoto/funzioni_catalogo/release_notes:63 PASS,0skip.
+Python keychain/cleanup:57 PASS;aperture/CG/timeout:11 PASS;statico:6 PASS.
+Node numeri:11 PASS,0skip.
+Pro build/check catalogo e funzioni genera/verifica PASS;edizione pubblicata33 conservata.
+Il primo tentativo di sincronizzazione usava origin/ramo stantio per fetchconfig ristretto;
+quei test su17472 non sono utilizzati come prova postmerge.
+I test release_notes cambiano FETCH_HEAD:merge eseguito infine sullo SHA esatto sopra,
+HEAD e conteggi verificati prima di ripetere interamente tutti i controlli con exit0.

@@ -115,6 +115,9 @@ impl CraftApp {
     }
 
     pub fn releases_url(&self) -> String {
+        if self.uses_sourceforge_releases() || self.uses_labplot_releases() {
+            return crate::release::publisher_downloads_url(self.repo).unwrap_or_default().into();
+        }
         if self.uses_tdf_releases() {
             return crate::release::LIBREOFFICE_STABLE_URL.to_string();
         }
@@ -158,6 +161,9 @@ impl CraftApp {
     }
 
     pub fn repo_url(&self) -> String {
+        if self.uses_sourceforge_releases() || self.uses_labplot_releases() {
+            return self.repo.into();
+        }
         if self.uses_blender_releases() {
             return "https://projects.blender.org/blender/blender".to_string();
         }
@@ -177,6 +183,14 @@ impl CraftApp {
             return "https://invent.kde.org/multimedia/kdenlive".to_string();
         }
         format!("https://github.com/{}", self.repo)
+    }
+
+    pub fn uses_sourceforge_releases(&self) -> bool {
+        (self.id, self.repo) == (crate::curated::KID3.id, crate::curated::KID3.repo)
+    }
+
+    pub fn uses_labplot_releases(&self) -> bool {
+        (self.id, self.repo) == (crate::curated::LABPLOT.id, crate::curated::LABPLOT.repo)
     }
 
     pub fn uses_tdf_releases(&self) -> bool {

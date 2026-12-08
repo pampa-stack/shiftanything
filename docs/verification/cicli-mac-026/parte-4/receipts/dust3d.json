@@ -1,0 +1,33 @@
+{
+  "id": "dust3d",
+  "attempts": [
+    {
+      "id": "dust3d",
+      "tag": "1.1.6",
+      "url": "https://github.com/huxingyi/dust3d/releases/download/1.1.6/dust3d-1.1.6.dmg",
+      "source": "https://github.com/huxingyi/dust3d/releases/tag/1.1.6",
+      "at": "2026-12-08T01:05:58+0100",
+      "checks": {
+        "bundles": [
+          "dust3d.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.yourcompany.dust3d",
+          "CFBundleShortVersionString": null,
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "dust3d"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.yourcompany.dust3d",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 18997637,
+      "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

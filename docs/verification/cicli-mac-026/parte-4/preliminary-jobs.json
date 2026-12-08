@@ -1,0 +1,116 @@
+[
+  {
+    "id": "clipy",
+    "source": "https://github.com/Clipy/Clipy/releases/tag/1.4.2",
+    "tag": "1.4.2",
+    "url": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg",
+    "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+    "bytes": 14790546,
+    "bundle": "Clipy.app",
+    "identity": {
+      "CFBundleIdentifier": "com.clipy-app.Clipy",
+      "CFBundleShortVersionString": "1.4.2",
+      "CFBundleVersion": "1.4.2",
+      "CFBundleExecutable": "Clipy"
+    },
+    "signature_identity": [
+      "Identifier=com.clipy-app.Clipy",
+      "TeamIdentifier=BBCHAJ584H"
+    ]
+  },
+  {
+    "id": "tigervnc",
+    "source": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/",
+    "tag": "official-download-page",
+    "url": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download",
+    "sha256": "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d",
+    "bytes": 6844016,
+    "bundle": "TigerVNC.app",
+    "identity": {
+      "CFBundleIdentifier": "com.tigervnc.tigervnc",
+      "CFBundleShortVersionString": "1.16.0",
+      "CFBundleVersion": "1.16.0f",
+      "CFBundleExecutable": "vncviewer"
+    },
+    "signature_identity": [
+      "Identifier=com.tigervnc.tigervnc",
+      "TeamIdentifier=S5LX88A9BW"
+    ]
+  },
+  {
+    "id": "grass-gis",
+    "source": "https://cmbarton.github.io/grass-mac/download/",
+    "tag": "official-download-page",
+    "url": "https://download.osgeo.org/grass/mac/grass-8.5.0-arm64.dmg",
+    "sha256": "847329fa67b3a51e8319dbce2f9fbacf5dada276c2aa74dfaecd99451b3a9c8f",
+    "bytes": 741976224,
+    "bundle": "GRASS-8.5.app",
+    "identity": {
+      "CFBundleIdentifier": "org.osgeo.grass",
+      "CFBundleShortVersionString": "8.5.0",
+      "CFBundleVersion": "8.5.0",
+      "CFBundleExecutable": "GRASS"
+    },
+    "signature_identity": [
+      "Identifier=org.osgeo.grass",
+      "TeamIdentifier=4F7N4UDA22"
+    ]
+  },
+  {
+    "id": "sumatrapdf",
+    "source": "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
+    "tag": "26.12.07.1",
+    "url": "https://www.sumatrapdfreader.org/dlng/mac/26.12.07.1/SumatraPDF-mac-arm64.dmg",
+    "sha256": "269962853f7ffc4da3ae73af40cae4f9cd5a1169e08c192e499a5e43c9423718",
+    "bytes": 19173496,
+    "bundle": "SumatraPDF.app",
+    "identity": {
+      "CFBundleIdentifier": "org.sumatrapdfreader.SumatraPDF",
+      "CFBundleShortVersionString": "26.12.07.1",
+      "CFBundleVersion": "26.12.07.1",
+      "CFBundleExecutable": "SumatraPDF"
+    },
+    "signature_identity": [
+      "Identifier=org.sumatrapdfreader.SumatraPDF",
+      "TeamIdentifier=2LGSCEWRR9"
+    ]
+  },
+  {
+    "id": "openra",
+    "source": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+    "tag": "release-20250330",
+    "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+    "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
+    "bytes": 159559841,
+    "bundle": "OpenRA - Red Alert.app",
+    "identity": {
+      "CFBundleIdentifier": "net.openra.mod.ra",
+      "CFBundleShortVersionString": "release-20250330",
+      "CFBundleVersion": "release-20250330",
+      "CFBundleExecutable": "Launcher"
+    },
+    "signature_identity": [
+      "Identifier=net.openra.mod.ra",
+      "TeamIdentifier=XT33TSN4G6"
+    ]
+  },
+  {
+    "id": "jellyfin",
+    "source": "https://repo.jellyfin.org/?path=/server/macos/latest-stable/arm64",
+    "tag": "12.4-macos-arm64",
+    "url": "https://repo.jellyfin.org/files/server/macos/latest-stable/arm64/jellyfin_12.4-arm64.dmg",
+    "sha256": "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d",
+    "bytes": 164688052,
+    "bundle": "Jellyfin.app",
+    "identity": {
+      "CFBundleIdentifier": "Jellyfin.Server",
+      "CFBundleShortVersionString": "12.4",
+      "CFBundleVersion": "12.4",
+      "CFBundleExecutable": "Jellyfin Server"
+    },
+    "signature_identity": [
+      "Identifier=Jellyfin.Server",
+      "TeamIdentifier=6YC6EAV7ES"
+    ]
+  }
+]

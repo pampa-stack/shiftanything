@@ -1,0 +1,46 @@
+{
+  "id": "gifski",
+  "attempts": [
+    {
+      "id": "gifski",
+      "url": "https://github.com/sindresorhus/Gifski/releases/download/v2.23.0/Gifski.2.23.0.-.macOS.13.zip",
+      "source": "https://sindresorhus.com/gifski",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:03:09+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "Gifski.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Gifski.app",
+            "identity": {
+              "CFBundleIdentifier": "com.sindresorhus.Gifski",
+              "CFBundleShortVersionString": "2.23.0-macos13",
+              "CFBundleVersion": "72",
+              "CFBundleExecutable": "Gifski"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.sindresorhus.Gifski",
+              "TeamIdentifier=YG56YK5RN5"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Sindre Sorhus (YG56YK5RN5)"
+            ],
+            "permissions": "PERMISSION com.apple.security.app-sandbox"
+          }
+        ]
+      },
+      "bytes": 3375904,
+      "sha256": "bfa4891464b76be9f306a3e8200b7873c70d2ad90575653575993c08793bf364",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

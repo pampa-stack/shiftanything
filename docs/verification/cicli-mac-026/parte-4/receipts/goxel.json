@@ -1,0 +1,38 @@
+{
+  "id": "goxel",
+  "attempts": [
+    {
+      "id": "goxel",
+      "tag": "v0.15.1",
+      "url": "https://github.com/guillaumechereau/goxel/releases/download/v0.15.1/goxel-0.15.1-mac.zip",
+      "source": "https://github.com/guillaumechereau/goxel/releases/tag/v0.15.1",
+      "at": "2026-12-08T00:44:59+0100",
+      "checks": {
+        "bundles": [
+          "goxel.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.noctuasoftware.goxel",
+          "CFBundleShortVersionString": "0.15.1",
+          "CFBundleVersion": "10",
+          "CFBundleExecutable": "goxel"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.noctuasoftware.goxel",
+          "TeamIdentifier=VH4XTANA7R"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Noctua Software Limited (VH4XTANA7R)"
+        ],
+        "permissions": "PERMISSION com.apple.security.app-sandbox"
+      },
+      "bytes": 3667648,
+      "sha256": "5a9213166e77bbb80f839499943af37524f5866f37d1948bcaddf9a3fec8f27a",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    }
+  ]
+}

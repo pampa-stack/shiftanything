@@ -1,0 +1,58 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE jellyfin install
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.jetpackassetd.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.jetpackassetd.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.cloudphotod.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.mmcs.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.cloudphotod.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.mmcs.plist
+PASS OFFICIAL v12.3 Dmg https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/jellyfin_12.3-arm64.dmg 164726291 4a80f02524fd4884605b6e1ff43414092c39f41be40d3ddb90415af461fba60d
+PASS OFFICIAL v12.4 Dmg https://repo.jellyfin.org/files/server/macos/latest-stable/arm64/jellyfin_12.4-arm64.dmg 164688052 504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d
+NATIVE ORIGIN jellyfin GitHub
+PASS OFFICIAL v12.3 Dmg https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/jellyfin_12.3-arm64.dmg 164726291 4a80f02524fd4884605b6e1ff43414092c39f41be40d3ddb90415af461fba60d
+BUNDLE ~/lavori/shift-025/.prova/proof/profile-jellyfin.eKNbqSXg/Applications/Jellyfin.app
+PASS NATIVE jellyfin install: Jellyfin installed: 12.3.0; package_bytes=164726291; elapsed=188.127s
+PASS copied native bundle static gate v12.3 {'CFBundleIdentifier': 'Jellyfin.Server', 'CFBundleShortVersionString': '12.3', 'CFBundleVersion': '12.3', 'CFBundleExecutable': 'Jellyfin Server'} ['Identifier=Jellyfin.Server', 'TeamIdentifier=6YC6EAV7ES']
+BEGIN NATIVE jellyfin open-before
+PASS NATIVE jellyfin open: Launch request accepted; bundle=~/lavori/shift-025/.prova/proof/profile-jellyfin.eKNbqSXg/Applications/Jellyfin.app
+PRIVATE APP PIDS ['44805']
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.corespotlightui.plist
+CREATED outside profile: ~/Library/Preferences/Jellyfin.Server.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+APP OPEN EVIDENCE AX window
+0 AXWindow
+1  AXButton | Exit
+2  AXStaticText | Jellyfin Server is not running from the Applications folder. Exiting...
+3  AXButton
+4  AXButton
+5   AXGroup
+6  AXButton
+7  AXStaticText
+
+TCC open-before services ['Accessibility', 'DeveloperTool', 'ListenEvent', 'ScreenCapture'] prompted []
+PASS private app processes absent after open-before
+BEGIN NATIVE jellyfin update
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+BACKUP ~/Library/Preferences/Jellyfin.Server.plist -> ~/lavori/shift-025/.prova/proof/profile-jellyfin.eKNbqSXg/.outside-backup/Library/Preferences/Jellyfin.Server.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: ~/Library/Preferences/Jellyfin.Server.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+~/Library/Preferences/io.tailscale.ipn.macsys.plist
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+BACKUP RETAINED PRIVATE ~/lavori/shift-025/.prova/proof/out/jellyfin/outside-backup-profile-jellyfin.eKNbqSXg
+PASS PROFILE REMOVED

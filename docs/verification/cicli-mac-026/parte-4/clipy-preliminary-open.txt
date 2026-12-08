@@ -1,0 +1,15 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS AX observer trusted; only own process checked
+PRELIMINARY ONLY: no native install/update qualification clipy
+PASS ARTIFACT 14790546 1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2 https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg
+PASS copied bundle arm64, Developer ID notarized, permissions; identity {'CFBundleIdentifier': 'com.clipy-app.Clipy', 'CFBundleShortVersionString': '1.4.2', 'CFBundleVersion': '1.4.2', 'CFBundleExecutable': 'Clipy'}
+PRIVATE APP PIDS ['63101']
+PASS personal default/search preferences unchanged at exit
+FAIL STOP: preference domains outside profile:
+<login-home>/Library/Preferences/com.clipy-app.Clipy.plist
+LEFT OUTSIDE THE PROFILE > ~/Library/Preferences/com.clipy-app.Clipy.plist
+PASS PROFILE REMOVED

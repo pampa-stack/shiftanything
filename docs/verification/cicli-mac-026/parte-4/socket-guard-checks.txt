@@ -1,0 +1,5 @@
+Air,Python Apple -B/PYTHONDONTWRITEBYTECODE=1. MAIN779f: socket/pipe profondi estranei possono essere AVVISO con tipo invariato; nuovi primo livello/con identificativi/symlink nuovi o cambiati STOP.
+
+Test di comportamento con guardia precedente:12test,2ERROR nei sottocasi socket e pipe ricreati,entrambi STOP anziché AVVISO. Prima bozza fixture6ERROR di FileExistsError corretta prima della prova ROSSA valida,log privato retained.
+
+Guardia aggiornata:92test PASS0.618s;helper27PASS0.068s. Nessun test precedente tolto/indebolito. Prova vuota reale224485voci/377EPERM,attesa10s,total69.245s,PASS;testo completo in socket-readonly-pass.txt. Nessuna app,keychain o cleanup avviato.

@@ -1,0 +1,54 @@
+{
+  "id": "qgis",
+  "attempts": [
+    {
+      "id": "qgis",
+      "url": "https://download.qgis.org/downloads/macos/ltr/qgis_ltr_final-3_44_16.dmg",
+      "source": "https://qgis.org/download/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:36:21+0100",
+      "checks": {},
+      "stop": "download: curl: (28) Operation timed out after 298883 milliseconds with 1481998073 out of 1555612691 bytes received\n",
+      "filter_version": "V2"
+    },
+    {
+      "id": "qgis",
+      "url": "https://download.qgis.org/downloads/macos/ltr/qgis_ltr_final-3_44_16.dmg",
+      "source": "https://qgis.org/download/",
+      "tag": "official-download-page",
+      "download_timeout": 900,
+      "at": "2026-12-08T02:32:27+0100",
+      "checks": {
+        "bundles": [
+          "QGIS.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "QGIS.app",
+            "identity": {
+              "CFBundleIdentifier": "org.qgis.qgis3",
+              "CFBundleShortVersionString": "3.44.16",
+              "CFBundleVersion": "3.44.16 ()",
+              "CFBundleExecutable": "QGIS"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=org.qgis.qgis3",
+              "TeamIdentifier=4F7N4UDA22"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
+            ],
+            "permissions": "PERMISSION NSLocalNetworkUsageDescription"
+          }
+        ]
+      },
+      "bytes": 1555612691,
+      "sha256": "ad60c6715e7ca9eb38b1dd13e957bfc649339f69d79e09be5bb44e7c35106048",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V4"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "restic-browser",
+  "attempts": [
+    {
+      "id": "restic-browser",
+      "tag": "v0.3.3",
+      "url": "https://github.com/emuell/restic-browser/releases/download/v0.3.3/Restic-Browser-v0.3.3-macOS.zip",
+      "source": "https://github.com/emuell/restic-browser/releases/tag/v0.3.3",
+      "at": "2026-12-08T01:15:48+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [],
+        "archive_entries": [
+          "Restic-Browser.app.tar"
+        ]
+      },
+      "bytes": 8771481,
+      "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
+    }
+  ]
+}

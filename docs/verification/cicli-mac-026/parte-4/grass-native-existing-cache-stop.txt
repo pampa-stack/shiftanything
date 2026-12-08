@@ -1,0 +1,20 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE grass-gis install
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.tipsd.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/Caches/com.apple.helpd
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

@@ -1,0 +1,44 @@
+{
+  "id": "hyperframes",
+  "attempts": [
+    {
+      "id": "hyperframes",
+      "tag": "studio-current-Apple-Silicon",
+      "source": "https://hyperframes.studio/studio",
+      "url": "https://hyperframes.studio/studio/download?os=mac-arm64&src=studio-start",
+      "filename": "HyperFrames-AppleSilicon.dmg",
+      "at": "2026-12-08T02:28:02+0100",
+      "checks": {
+        "bundles": [
+          "Install HyperFrames.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Install HyperFrames.app",
+            "identity": {
+              "CFBundleIdentifier": "dev.hyperframes.installer",
+              "CFBundleShortVersionString": "1.0",
+              "CFBundleVersion": "1",
+              "CFBundleExecutable": "Install HyperFrames"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=dev.hyperframes.installer",
+              "TeamIdentifier=2VW993BDT8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: HeyGen Technology Inc. (2VW993BDT8)"
+            ],
+            "permissions": "PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSMicrophoneUsageDescription"
+          }
+        ]
+      },
+      "bytes": 128983741,
+      "sha256": "98f73bda6f0909f3211eb0d86fc6c7900d6d30cba16a83ca95445128cebc1e8f",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V3"
+    }
+  ]
+}

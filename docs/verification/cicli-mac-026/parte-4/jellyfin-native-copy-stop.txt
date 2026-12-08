@@ -1,0 +1,28 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE jellyfin install
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.bird.containers.notifications.plist
+PASS OFFICIAL v12.3 Dmg https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/jellyfin_12.3-arm64.dmg 164726291 4a80f02524fd4884605b6e1ff43414092c39f41be40d3ddb90415af461fba60d
+PASS OFFICIAL v12.4 Dmg https://repo.jellyfin.org/files/server/macos/latest-stable/arm64/jellyfin_12.4-arm64.dmg 164688052 504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d
+NATIVE ORIGIN jellyfin GitHub
+PASS OFFICIAL v12.3 Dmg https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/jellyfin_12.3-arm64.dmg 164726291 4a80f02524fd4884605b6e1ff43414092c39f41be40d3ddb90415af461fba60d
+FAIL STOP native phase install: Error: "macOS verification did not succeed (signature integrity: ~/lavori/shift-025/.prova/proof/profile-jellyfin.csNc4xSX/Applications/.artcraft-launcher-R0HSRn/Jellyfin.app: code object is not signed at all\nIn subcomponent: ~/lavori/shift-025/.prova/proof/profile-jellyfin.csNc4xSX/Applications/.artcraft-launcher-R0HSRn/Jellyfin.app/Contents/MacOS/System.ServiceModel.Web.dll), so the app wasn't installed"
+
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

@@ -1,0 +1,38 @@
+{
+  "id": "logseq",
+  "attempts": [
+    {
+      "id": "logseq",
+      "tag": "0.10.15",
+      "url": "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-arm64-0.10.15.dmg",
+      "source": "https://github.com/logseq/logseq/releases/tag/0.10.15",
+      "at": "2026-12-08T00:50:36+0100",
+      "checks": {
+        "bundles": [
+          "Logseq.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.electron.logseq",
+          "CFBundleShortVersionString": "0.10.15",
+          "CFBundleVersion": "90",
+          "CFBundleExecutable": "Logseq"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.electron.logseq",
+          "TeamIdentifier=3K44EUN829"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Tiansheng Qin (3K44EUN829)"
+        ],
+        "permissions": "PERMISSION NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription com.apple.security.device.audio-input com.apple.security.device.bluetooth com.apple.security.device.camera com.apple.security.personal-information."
+      },
+      "bytes": 199396040,
+      "sha256": "a0b83e5bdc2b8bb639cec5747cedcc0f0a8cd840ca6fa0d44242dc05312d27cb",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    }
+  ]
+}

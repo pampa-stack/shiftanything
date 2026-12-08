@@ -1,0 +1,13 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS AX observer trusted; only own process checked
+PRELIMINARY ONLY: no native install/update qualification clipy
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

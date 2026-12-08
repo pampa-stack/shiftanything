@@ -1,0 +1,43 @@
+{
+  "id": "tunnelblick",
+  "attempts": [
+    {
+      "id": "tunnelblick",
+      "tag": "v10.0.3",
+      "url": "https://github.com/Tunnelblick/Tunnelblick/releases/download/v10.0.3/Tunnelblick_10.0.3_build_6610.dmg",
+      "source": "https://github.com/Tunnelblick/Tunnelblick/releases/tag/v10.0.3",
+      "at": "2026-12-08T01:15:28+0100",
+      "checks": {
+        "bundles": [
+          "Tunnelblick.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Tunnelblick.app",
+            "identity": {
+              "CFBundleIdentifier": "net.tunnelblick.tunnelblick",
+              "CFBundleShortVersionString": "10.0.3 (build 6610)",
+              "CFBundleVersion": "6610",
+              "CFBundleExecutable": "Tunnelblick"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=net.tunnelblick.tunnelblick",
+              "TeamIdentifier=Z2SG5H3HC8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Jonathan Bullard (Z2SG5H3HC8)"
+            ],
+            "permissions": "PERMISSION Contents/Library/LoginItems"
+          }
+        ]
+      },
+      "bytes": 29389258,
+      "sha256": "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "synfig-studio",
+  "attempts": [
+    {
+      "id": "synfig-studio",
+      "tag": "v1.5.5",
+      "url": "https://github.com/synfig/synfig/releases/download/v1.5.5/SynfigStudio-1.5.5-20260315.dmg",
+      "source": "https://github.com/synfig/synfig/releases/tag/v1.5.5",
+      "at": "2026-12-08T00:37:58+0100",
+      "checks": {
+        "bundles": [
+          "SynfigStudio.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "org.synfig.SynfigStudio",
+          "CFBundleShortVersionString": "1.5.5-20260315",
+          "CFBundleVersion": "1.5.5-20260315",
+          "CFBundleExecutable": "SynfigStudio"
+        },
+        "archs": "x86_64"
+      },
+      "bytes": 75757458,
+      "sha256": "d3855d3b73c6ff1a5d13ff260da9fdf2ff9857f1681d09f4a4d8782285b9537e",
+      "stop": "main senza arm64",
+      "filter_version": "V1"
+    }
+  ]
+}

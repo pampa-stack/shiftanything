@@ -1,0 +1,47 @@
+{
+  "id": "shutter-encoder",
+  "attempts": [
+    {
+      "id": "shutter-encoder",
+      "tag": "20.5-Apple-Silicon-zip",
+      "source": "https://www.shutterencoder.com/",
+      "url": "https://www.shutterencoder.com/sdc_download/2839/?key=j9w3v5csjp8t5tdotw84jbr2oj6bp0",
+      "filename": "ShutterEncoder-20.5-AppleSilicon.zip",
+      "at": "2026-12-08T02:24:28+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "Shutter Encoder.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Shutter Encoder.app",
+            "identity": {
+              "CFBundleIdentifier": "com.paulpacifico.shutterencoder",
+              "CFBundleShortVersionString": "20.5",
+              "CFBundleVersion": "20.5",
+              "CFBundleExecutable": "Shutter Encoder"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.paulpacifico.shutterencoder",
+              "TeamIdentifier=LZ28YRG3Q4"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Codebase Media UG (haftungsbeschrankt) (LZ28YRG3Q4)"
+            ],
+            "permissions": "PERMISSION com.apple.security.device.audio-input"
+          }
+        ]
+      },
+      "bytes": 184574425,
+      "sha256": "8a479bf55ee61df8ad90782a706faed3336e3fa99deb1042cddbdbe08290e5d3",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V3"
+    }
+  ]
+}

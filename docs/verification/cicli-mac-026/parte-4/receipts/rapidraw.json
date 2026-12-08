@@ -1,0 +1,33 @@
+{
+  "id": "rapidraw",
+  "attempts": [
+    {
+      "id": "rapidraw",
+      "tag": "v1.7.2",
+      "url": "https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/02_RapidRAW_v1.7.2_macos-15_aarch64.dmg",
+      "source": "https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.2",
+      "at": "2026-12-08T00:52:25+0100",
+      "checks": {
+        "bundles": [
+          "RapidRAW.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "io.github.CyberTimon.RapidRAW",
+          "CFBundleShortVersionString": "1.7.2",
+          "CFBundleVersion": "1.7.2",
+          "CFBundleExecutable": "RapidRAW"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=io.github.CyberTimon.RapidRAW",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 50699746,
+      "sha256": "80b0c4a026e3193c48a6a78cd8a43b72a2e94c5e1da068f798b15f925344cc02",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

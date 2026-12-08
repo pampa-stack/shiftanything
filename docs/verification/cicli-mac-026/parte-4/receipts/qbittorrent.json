@@ -1,0 +1,38 @@
+{
+  "id": "qbittorrent",
+  "attempts": [
+    {
+      "id": "qbittorrent",
+      "url": "https://sourceforge.net/projects/qbittorrent/files/qbittorrent-mac/qbittorrent-5.2.3/qbittorrent-5.2.3.dmg/download",
+      "source": "https://www.qbittorrent.org/download",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:41:21+0100",
+      "checks": {
+        "bundles": [
+          "qbittorrent.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "qbittorrent.app",
+            "identity": {
+              "CFBundleIdentifier": "org.qbittorrent.qBittorrent",
+              "CFBundleShortVersionString": "5.2.3",
+              "CFBundleVersion": null,
+              "CFBundleExecutable": "qbittorrent"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=org.qbittorrent.qBittorrent",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 48317381,
+      "sha256": "9e37f6c7ff848c7bdd3c10167614c0cb78c00e2ddcc323f1ad3ac6c008a0481f",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

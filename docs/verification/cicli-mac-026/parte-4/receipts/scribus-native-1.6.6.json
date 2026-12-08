@@ -1,0 +1,42 @@
+{
+  "identity": {
+    "CFBundleIdentifier": "net.scribus",
+    "CFBundleShortVersionString": "1.6.6",
+    "CFBundleVersion": null,
+    "CFBundleExecutable": "Scribus"
+  },
+  "archs": "arm64",
+  "signature_identity": [
+    "Identifier=net.scribus",
+    "TeamIdentifier=627FV4LMG7"
+  ],
+  "codesign": "PASS",
+  "gatekeeper": [
+    "source=Notarized Developer ID",
+    "origin=Developer ID Application: Craig Bradney (627FV4LMG7)"
+  ],
+  "permissions": "PERMISSION none",
+  "qt_frameworks": [
+    "QtCore.framework",
+    "QtDBus.framework",
+    "QtGui.framework",
+    "QtNetwork.framework",
+    "QtOpenGL.framework",
+    "QtPrintSupport.framework",
+    "QtSvg.framework",
+    "QtWidgets.framework",
+    "QtXml.framework"
+  ],
+  "preferences_imports": [
+    "_CFPreferencesCopyAppValue",
+    "_CFPreferencesCopyKeyList",
+    "_CFPreferencesCopyValue",
+    "_CFPreferencesSetMultiple",
+    "_CFPreferencesSetValue",
+    "_CFPreferencesSynchronize",
+    "_OBJC_CLASS_$_NSUserDefaults"
+  ],
+  "preferences_imports_unreadable": [
+    "Contents/Frameworks/Python.framework/Versions/3.13/lib/python3.13/config-3.13-darwin/python.o"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "zim",
+  "attempts": [
+    {
+      "id": "zim",
+      "tag": "v0.76.3+344",
+      "source": "https://gitlab.com/dehesselle/zim_macos/-/releases/v0.76.3+344",
+      "url": "https://gitlab.com/api/v4/projects/30529415/packages/generic/zim_macos/0.76.3%2B344/Zim-0.76.3+344_arm64.dmg",
+      "at": "2026-12-08T02:26:24+0100",
+      "checks": {
+        "bundles": [
+          "Zim.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Zim.app",
+            "identity": {
+              "CFBundleIdentifier": "org.zim-wiki.Zim",
+              "CFBundleShortVersionString": "0.76.3",
+              "CFBundleVersion": "344",
+              "CFBundleExecutable": "Zim"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.zim-wiki.Zim",
+              "TeamIdentifier=SW3D6BB6A6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Rene de Hesselle (SW3D6BB6A6)"
+            ],
+            "permissions": "PERMISSION NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription"
+          }
+        ]
+      },
+      "bytes": 59797565,
+      "sha256": "506370d7abbc481c9426e48acb4d03a6c15cf8dd3f10471954a5f8576d4e30e2",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V3"
+    }
+  ]
+}

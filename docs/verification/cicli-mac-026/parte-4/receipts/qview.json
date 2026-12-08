@@ -1,0 +1,33 @@
+{
+  "id": "qview",
+  "attempts": [
+    {
+      "id": "qview",
+      "tag": "7.1",
+      "url": "https://github.com/jurplel/qView/releases/download/7.1/qView-7.1.dmg",
+      "source": "https://github.com/jurplel/qView/releases/tag/7.1",
+      "at": "2026-12-08T00:53:13+0100",
+      "checks": {
+        "bundles": [
+          "qView.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.interversehq.qView",
+          "CFBundleShortVersionString": "7.1",
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "qView"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.interversehq.qView",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 43114041,
+      "sha256": "fa34d0e54601b8557f4e879527b9bb1e728ace5c7c1c69cf126700ca4d0b5817",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

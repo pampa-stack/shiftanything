@@ -1,0 +1,40 @@
+test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops (test_keychain_session.KeychainSessionTests.test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops) ... ERROR
+test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned (test_new_entry_cleanup.CleanupTests.test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned) ... ERROR
+
+======================================================================
+ERROR: test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops (test_keychain_session.KeychainSessionTests.test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_keychain_session.py", line 46, in test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops
+    guard.check()
+    ~~~~~~~~~~~^^
+  File "<login-home>/lavori/shift-025/.prova/proof/keychain-session.py", line 126, in check
+    raise RuntimeError('STOP: preference domains outside profile:\n' + '\n'.join(blocked))
+RuntimeError: STOP: preference domains outside profile:
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpgx2zyv6w/ContextStoreAgent.plist
+
+======================================================================
+ERROR: test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned (test_new_entry_cleanup.CleanupTests.test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_new_entry_cleanup.py", line 99, in test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned
+    guard.check()
+    ~~~~~~~~~~~^^
+  File "<login-home>/lavori/shift-025/.prova/proof/new_entry_cleanup.py", line 119, in check
+    raise RuntimeError('STOP existing entries changed outside profile:\n' + '\n'.join(blocked))
+RuntimeError: STOP existing entries changed outside profile:
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/ContextStoreAgent.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/TokenBucketRateLimiter.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/diagnostics_agent.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/familycircled.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/knowledge-agent.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/loginwindow.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/mbuseragent.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/sharedfilelistd.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/siriknowledged.plist
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp9cr5e2wf/login/Library/Preferences/systemgroup.com.apple.synthetic.plist
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (errors=2)

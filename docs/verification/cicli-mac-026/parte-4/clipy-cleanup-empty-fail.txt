@@ -1,0 +1,35 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.jetpackassetd.plist
+PASS AX observer trusted; only own process checked
+PRELIMINARY ONLY: no native install/update qualification clipy
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS ARTIFACT 14790546 1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2 https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS copied bundle arm64, Developer ID notarized, permissions; identity {'CFBundleIdentifier': 'com.clipy-app.Clipy', 'CFBundleShortVersionString': '1.4.2', 'CFBundleVersion': '1.4.2', 'CFBundleExecutable': 'Clipy'}
+LAUNCH direct executable; inherited private HOME and CFFIXED_USER_HOME
+PRIVATE APP PIDS ['84380']
+CREATED outside profile: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.clipy-app.Clipy.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+APP A11Y
+AXWindow
+AXMenuBar
+
+CREATED outside profile: <login-home>/Library/Preferences/APMExperimentSuiteName.plist
+TCC services ['Accessibility', 'ListenEvent', 'ScreenCapture', 'SystemPolicyAllFiles', 'SystemPolicyAppBundles'] prompted []
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+PASS preliminary app closed, private Trash; native lifecycle NOT RUN
+BACKUP <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.BrB9zOLd/.outside-backup/Library/Preferences/APMAnalyticsSuiteName.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP defaults delete failed for NEW domain: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+LEFT OUTSIDE THE PROFILE > ~/Library/Preferences/APMAnalyticsSuiteName.plist > ~/Library/Preferences/APMExperimentSuiteName.plist > ~/Library/Preferences/com.clipy-app.Clipy.plist > ~/Library/Preferences/com.firebase.FIRInstallations.plist > ~/Library/Preferences/com.google.gmp.measurement.monitor.plist
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+BACKUP RETAINED PRIVATE <login-home>/lavori/shift-025/.prova/proof/out/clipy/outside-backup-profile-clipy.BrB9zOLd
+PASS PROFILE REMOVED

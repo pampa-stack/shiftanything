@@ -1,0 +1,17 @@
+{
+  "id": "mixxx-dj-software",
+  "attempts": [
+    {
+      "id": "mixxx-dj-software",
+      "url": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg",
+      "source": "https://mixxx.org/download/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:04:08+0100",
+      "checks": {},
+      "bytes": 65741985,
+      "sha256": "f724cd8b0048a60963f11694acbffb2438a89c1cf732117559ac3031f8486e27",
+      "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "filter_version": "V2"
+    }
+  ]
+}

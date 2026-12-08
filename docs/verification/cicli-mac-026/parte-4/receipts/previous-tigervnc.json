@@ -1,0 +1,43 @@
+{
+  "id": "tigervnc",
+  "tag": "1.15.0",
+  "source": "https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/",
+  "url": "https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download",
+  "at": "2026-12-08T02:53:43+0100",
+  "checks": {
+    "bundles": [
+      "TigerVNC viewer 1.15.0.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "TigerVNC viewer 1.15.0.app",
+        "identity": {
+          "CFBundleIdentifier": "com.tigervnc.tigervnc",
+          "CFBundleShortVersionString": "1.15.0",
+          "CFBundleVersion": "1.15.0f",
+          "CFBundleExecutable": "TigerVNC viewer"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.tigervnc.tigervnc",
+          "TeamIdentifier=S5LX88A9BW"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Brian Hinz (S5LX88A9BW)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [],
+        "preferences_imports": [
+          "_CFPreferencesCopyAppValue"
+        ],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 6751177,
+  "sha256": "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c",
+  "stop": "",
+  "static_pass": true
+}

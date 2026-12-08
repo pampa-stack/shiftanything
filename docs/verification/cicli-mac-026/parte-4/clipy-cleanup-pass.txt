@@ -1,0 +1,48 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS AX observer trusted; only own process checked
+PRELIMINARY ONLY: no native install/update qualification clipy
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS ARTIFACT 14790546 1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2 https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg
+PASS copied bundle arm64, Developer ID notarized, permissions; identity {'CFBundleIdentifier': 'com.clipy-app.Clipy', 'CFBundleShortVersionString': '1.4.2', 'CFBundleVersion': '1.4.2', 'CFBundleExecutable': 'Clipy'}
+LAUNCH direct executable; inherited private HOME and CFFIXED_USER_HOME
+PRIVATE APP PIDS ['96758']
+CREATED outside profile: <login-home>/Library/Preferences/com.clipy-app.Clipy.plist
+CREATED outside profile: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ByHost/com.apple.controlcenter.displayablemenuextras.<host-id>.plist
+APP A11Y
+AXWindow
+AXMenuBar
+
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+CREATED outside profile: <login-home>/Library/Preferences/APMExperimentSuiteName.plist
+TCC services ['Accessibility', 'ListenEvent', 'ScreenCapture', 'SystemPolicyAllFiles', 'SystemPolicyAppBundles'] prompted []
+PASS preliminary app closed, private Trash; native lifecycle NOT RUN
+BACKUP <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.ZA9p9221/.outside-backup/Library/Preferences/APMAnalyticsSuiteName.plist
+BACKUP <login-home>/Library/Preferences/APMExperimentSuiteName.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.ZA9p9221/.outside-backup/Library/Preferences/APMExperimentSuiteName.plist
+BACKUP <login-home>/Library/Preferences/com.clipy-app.Clipy.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.ZA9p9221/.outside-backup/Library/Preferences/com.clipy-app.Clipy.plist
+BACKUP <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.ZA9p9221/.outside-backup/Library/Preferences/com.firebase.FIRInstallations.plist
+BACKUP <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.ZA9p9221/.outside-backup/Library/Preferences/com.google.gmp.measurement.monitor.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+NOTICE new domain absent from defaults cache: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+REMOVED exact new path: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+REMOVED exact new path: <login-home>/Library/Preferences/APMExperimentSuiteName.plist
+REMOVED exact new path: <login-home>/Library/Preferences/com.clipy-app.Clipy.plist
+REMOVED exact new path: <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist
+REMOVED exact new path: <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ByHost/com.apple.controlcenter.displayablemenuextras.<host-id>.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+BACKUP RETAINED PRIVATE <login-home>/lavori/shift-025/.prova/proof/out/clipy/outside-backup-profile-clipy.ZA9p9221
+PASS PROFILE REMOVED
+PASS PRELIMINARY OPEN clipy, private Trash and synthetic data preserved

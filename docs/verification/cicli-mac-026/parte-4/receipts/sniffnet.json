@@ -1,0 +1,33 @@
+{
+  "id": "sniffnet",
+  "attempts": [
+    {
+      "id": "sniffnet",
+      "tag": "v1.6.0",
+      "url": "https://github.com/GyulyVGC/sniffnet/releases/download/v1.6.0/Sniffnet_macOS_AppleSilicon.dmg",
+      "source": "https://github.com/GyulyVGC/sniffnet/releases/tag/v1.6.0",
+      "at": "2026-12-08T01:17:09+0100",
+      "checks": {
+        "bundles": [
+          "Sniffnet.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Sniffnet.app",
+            "identity": {
+              "CFBundleIdentifier": "io.github.gyulyvgc.sniffnet",
+              "CFBundleShortVersionString": "1.6.0",
+              "CFBundleVersion": "69b7c8b",
+              "CFBundleExecutable": "wrapper.sh"
+            },
+            "archs": "fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: can't figure out the architecture type of: <clone-air>/.prova/parte-4/packages/sniffnet/content-0/Sniffnet.app/Contents/MacOS/wrapper.sh"
+          }
+        ]
+      },
+      "bytes": 16382814,
+      "sha256": "abb83f9c186e1f40e30e1760534af6329ec226fd8a4b8b6b9cce12de11a53626",
+      "stop": "architettura del main non verificabile con lipo",
+      "filter_version": "V2"
+    }
+  ]
+}

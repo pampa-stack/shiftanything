@@ -1,0 +1,11 @@
+8 dicembre 2026 — Air via SSH, fixture sintetiche nostre, nessuna app avviata.
+python3 -m unittest test_running_application test_keychain_session test_new_entry_cleanup test_open_evidence
+Ran 61 tests in 0.303s
+OK
+
+Prima della nuova implementazione: 2 ERROR perché l'API di verifica processo non
+esisteva (la prima esecuzione raggiungeva prima l'attributo subprocess non
+esposto dal modulo). Non è una prova rossa di comportamento della vecchia API.
+Regressioni nuove: continuità PID/percorso/avvio/label, processo assente,
+dominio simile/posseduto, entrambe le guardie, errore di avvio Jellyfin.
+Le 49 regressioni precedenti del helper e le 7 di apertura restano verdi.

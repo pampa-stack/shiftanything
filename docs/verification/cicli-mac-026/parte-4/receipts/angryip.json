@@ -1,0 +1,36 @@
+{
+  "id": "angryip",
+  "attempts": [
+    {
+      "id": "angryip",
+      "tag": "3.12.2",
+      "url": "https://github.com/angryip/ipscan/releases/download/3.12.2/ipscan-3.12.2-macArm64.zip",
+      "source": "https://github.com/angryip/ipscan/releases/tag/3.12.2",
+      "at": "2026-12-08T01:15:10+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "Angry IP Scanner.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Angry IP Scanner.app",
+            "identity": {
+              "CFBundleIdentifier": "net.azib.ipscan",
+              "CFBundleShortVersionString": "3.12.2",
+              "CFBundleVersion": "3.12.2",
+              "CFBundleExecutable": "ipscan"
+            },
+            "archs": "fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: can't figure out the architecture type of: <clone-air>/.prova/parte-4/packages/angryip/content-0/Angry IP Scanner.app/Contents/MacOS/ipscan"
+          }
+        ]
+      },
+      "bytes": 28404478,
+      "sha256": "d27ba31ed018fdb2230f03b57d0a4bc568d31bd6da694d8150c58fcb9862839b",
+      "stop": "architettura del main non verificabile con lipo",
+      "filter_version": "V2"
+    }
+  ]
+}

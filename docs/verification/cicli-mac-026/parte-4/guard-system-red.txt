@@ -1,0 +1,39 @@
+E.EPASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+....E...........
+======================================================================
+ERROR: test_app_and_login_helper_domains_stop_even_with_an_apple_prefix (__main__.KeychainSessionTests.test_app_and_login_helper_domains_stop_even_with_an_apple_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/static-current/test_keychain_session.py", line 62, in test_app_and_login_helper_domains_stop_even_with_an_apple_prefix
+    guard = module.PreferenceGuard(prefs, home)
+TypeError: PreferenceGuard.__init__() takes 2 positional arguments but 3 were given
+
+======================================================================
+ERROR: test_existing_apple_system_change_is_recorded_without_reading_values (__main__.KeychainSessionTests.test_existing_apple_system_change_is_recorded_without_reading_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/static-current/test_keychain_session.py", line 26, in test_existing_apple_system_change_is_recorded_without_reading_values
+    guard.check()
+    ~~~~~~~~~~~^^
+  File "<clone-air>/.prova/parte-4/static-current/keychain-session.py", line 85, in check
+    raise RuntimeError('STOP: preference domains outside profile:\n' + '\n'.join(changed))
+RuntimeError: STOP: preference domains outside profile:
+<temporary-air>
+
+======================================================================
+ERROR: test_new_apple_plist_still_stops_after_an_existing_one_was_recorded (__main__.KeychainSessionTests.test_new_apple_plist_still_stops_after_an_existing_one_was_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/static-current/test_keychain_session.py", line 40, in test_new_apple_plist_still_stops_after_an_existing_one_was_recorded
+    guard.check()
+    ~~~~~~~~~~~^^
+  File "<clone-air>/.prova/parte-4/static-current/keychain-session.py", line 85, in check
+    raise RuntimeError('STOP: preference domains outside profile:\n' + '\n'.join(changed))
+RuntimeError: STOP: preference domains outside profile:
+<temporary-air>
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.196s
+
+FAILED (errors=3)

@@ -1,0 +1,33 @@
+{
+  "id": "peazip",
+  "attempts": [
+    {
+      "id": "peazip",
+      "tag": "11.5.0",
+      "url": "https://github.com/peazip/PeaZip/releases/download/11.5.0/peazip-11.5.0.DARWIN.aarch64.dmg",
+      "source": "https://github.com/peazip/PeaZip/releases/tag/11.5.0",
+      "at": "2026-12-08T00:55:22+0100",
+      "checks": {
+        "bundles": [
+          "peazip.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.peazip.peazip",
+          "CFBundleShortVersionString": "11.5.0",
+          "CFBundleVersion": "1",
+          "CFBundleExecutable": "peazip"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=peazip",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/peazip.app: code has no resources but signature indicates they must be present\n"
+      },
+      "bytes": 25047241,
+      "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

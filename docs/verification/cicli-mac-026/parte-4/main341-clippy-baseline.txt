@@ -1,0 +1,6 @@
+Prova reale Air macOS arm64,4job,target nel clone.
+Mainc9753524c89529f0409ce67b40186652616c1d2f checkout pulito: cargo clippy -p artcraft-launcher-native --all-targets -- -D warnings exit101.
+Stesso errore su ramo9550359e dopo merge: backend.rs366 ServicesGuard campo0mai letto,DropLinux.
+Ticket414,fixPR413 gestita dal MAIN. Nessunallow/testindebolito.
+Ritorno clone a9550359e7caf9ceec2c1b7230ebad3e5d45275bb controllato.
+Altre suite postmerge ancora in corso;nessun PASS globale dichiarato.

@@ -1,0 +1,43 @@
+{
+  "id": "beekeeper-studio",
+  "attempts": [
+    {
+      "id": "beekeeper-studio",
+      "tag": "v6.3.5",
+      "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg",
+      "source": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5",
+      "at": "2026-12-08T01:23:25+0100",
+      "checks": {
+        "bundles": [
+          "Beekeeper Studio.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Beekeeper Studio.app",
+            "identity": {
+              "CFBundleIdentifier": "io.beekeeperstudio.desktop",
+              "CFBundleShortVersionString": "6.3.5",
+              "CFBundleVersion": "6.3.5",
+              "CFBundleExecutable": "Beekeeper Studio"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=io.beekeeperstudio.desktop",
+              "TeamIdentifier=7KK583U8H2"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Matthew Rathbone (7KK583U8H2)"
+            ],
+            "permissions": "PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription"
+          }
+        ]
+      },
+      "bytes": 378077005,
+      "sha256": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

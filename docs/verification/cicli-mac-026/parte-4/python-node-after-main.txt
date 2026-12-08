@@ -1,0 +1,50 @@
+..........................................migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+migra riscrive `functions` di tutte le schede e funzioni.json da zero: il catalogo li ha già. Per portare evidenze nuove usa `assorbi`; se vuoi davvero ripartire dai vecchi file, aggiungi --force.
+....non coincidono col catalogo: trova-app.json - esegui: python3 tools/funzioni_catalogo.py genera
+.schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+evidenze portate nelle schede: 2
+  paint/beta
+  paint/delta
+evidenze portate nelle schede: 0
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+i tre file coincidono col catalogo
+schede 4; voci scritte nelle schede: {'compare': 4, 'kit': 4, 'find': 2}
+scritti shifter.json, kit-di-lavoro.json, trova-app.json
+i tre file coincidono col catalogo
+.
+----------------------------------------------------------------------
+Ran 48 tests in 0.375s
+
+OK
+.PASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+...............
+----------------------------------------------------------------------
+Ran 16 tests in 0.199s
+
+OK
+✔ the formatter writes every count the English catalog shows as the catalog does (91.227333ms)
+✔ the same count changes only its decimal separator between Italian and English (0.838375ms)
+✔ counts at the edges of a unit are written in the next unit up, never as 1000.0k (0.743417ms)
+✔ a missing or broken count is written as nothing, not NaN (0.31775ms)
+✔ Italian author names lose their English "contributors"; other names stay as they are (1.003167ms)
+✔ the catalog links are rewritten in the active language and keep their meaning (0.438458ms)
+✔ on load the page and every app detail template are rewritten (0.439875ms)
+✔ the footer line writes the system by its name and one app in the singular (11.265667ms)
+✔ the footer line names the date, the count for this system, the source and the reason a newer list was not used (0.583916ms)
+✔ a failed update check says so, with its reason, in both languages; a check that found nothing reads differently (#91) (1.867375ms)
+✔ the footer line says how many cards of the signed file are new, updated, not used and not drawn (#81) (0.497917ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.482208

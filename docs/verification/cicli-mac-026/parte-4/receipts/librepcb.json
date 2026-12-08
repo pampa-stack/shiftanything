@@ -1,0 +1,56 @@
+{
+  "id": "librepcb",
+  "attempts": [
+    {
+      "id": "librepcb",
+      "url": "https://download.librepcb.org/releases/2.1.1/librepcb-2.1.1-mac-arm64.dmg",
+      "source": "https://librepcb.org/download/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:35:50+0100",
+      "checks": {
+        "bundles": [
+          "LibrePCB.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "LibrePCB.app",
+            "identity": {
+              "CFBundleIdentifier": "org.librepcb.LibrePCB",
+              "CFBundleShortVersionString": "2.1.1",
+              "CFBundleVersion": "2.1.1",
+              "CFBundleExecutable": "librepcb"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.librepcb.LibrePCB",
+              "TeamIdentifier=U3ZB3VZ344"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Scheibling Consulting AB (U3ZB3VZ344)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [
+              "QtConcurrent.framework",
+              "QtCore.framework",
+              "QtDBus.framework",
+              "QtGui.framework",
+              "QtNetwork.framework",
+              "QtOpenGL.framework",
+              "QtOpenGLWidgets.framework",
+              "QtPrintSupport.framework",
+              "QtSql.framework",
+              "QtSvg.framework",
+              "QtWidgets.framework"
+            ]
+          }
+        ]
+      },
+      "bytes": 53368611,
+      "sha256": "d3050399256c0d15cf7e561ca52e09b59facc25801d5bdf56d2df643236e3206",
+      "stop": "Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    }
+  ]
+}

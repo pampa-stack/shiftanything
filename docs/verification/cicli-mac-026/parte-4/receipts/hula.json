@@ -1,0 +1,17 @@
+{
+  "id": "hula",
+  "attempts": [
+    {
+      "id": "hula",
+      "tag": "v3.0.9",
+      "url": "https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_aarch64.dmg",
+      "source": "https://github.com/HuLaSpark/HuLa/releases/tag/v3.0.9",
+      "at": "2026-12-08T01:26:35+0100",
+      "checks": {},
+      "bytes": 36512223,
+      "sha256": "ee41922a7ccf64543f16694ac08e9d3f593251ef12401c4bf150155cba54190e",
+      "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "filter_version": "V2"
+    }
+  ]
+}

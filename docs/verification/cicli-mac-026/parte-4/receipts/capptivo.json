@@ -1,0 +1,38 @@
+{
+  "id": "capptivo",
+  "attempts": [
+    {
+      "id": "capptivo",
+      "tag": "v1.0.4",
+      "url": "https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.4/Capptivo_1.0.4_aarch64.dmg",
+      "source": "https://github.com/SECHAK-AG/capptivo/releases/tag/v1.0.4",
+      "at": "2026-12-08T01:25:27+0100",
+      "checks": {
+        "bundles": [
+          "Capptivo.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Capptivo.app",
+            "identity": {
+              "CFBundleIdentifier": "com.capptivo.desktop",
+              "CFBundleShortVersionString": "1.0.4",
+              "CFBundleVersion": "1.0.4",
+              "CFBundleExecutable": "desktop"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.capptivo.desktop",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 70570759,
+      "sha256": "441d972fe8af54f181bae8193c1dbfdf22cd539d34b86332993962fdadf126bd",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

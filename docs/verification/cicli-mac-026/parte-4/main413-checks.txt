@@ -1,0 +1,21 @@
+Air HEAD aef741ab61e22b5704834800721794b3f9bd2c15, main b71ef263 (#413) unita.
+CARGO_TARGET_DIR=<air-worktree>/.prova/target, CARGO_BUILD_JOBS=4. Nessuna app aperta dai test.
+fmt --all --check PASS; clippy core/native/ui-egui --all-targets -- -D warnings PASS.
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking artcraft-launcher-ui-egui v0.26.0 (<air-worktree>/crates/ui-egui)
+    Checking artcraft-launcher-native v0.26.0 (<air-worktree>/crates/native)
+    Finished `dev` profile [optimized + debuginfo] target(s) in 1.10s
+
+Guardia/keychain/cleanup:63 test PASS.
+......
+----------------------------------------------------------------------
+Ran 63 tests in 0.400s
+
+OK
+
+Helper parte4:27 test PASS.
+Primo Clippy fallito per mia sonda ignorata LabPlot ancora attiva senza ricetta: conservata e ripristinata versione Kid3 prima di ripetere fmt/clippy con exit0. Nessun errore attribuito a main e nessun allow.
+Generatori build scratch/check e funzioni genera/verifica PASS Pro; edizione33 invariata.
+Suite core/native/UI/wasm/Python/Node completa da ripetere dopo la prossima ricetta.

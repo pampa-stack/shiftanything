@@ -1,0 +1,28 @@
+{
+  "id": "fontforge",
+  "attempts": [
+    {
+      "id": "fontforge",
+      "tag": "20251009",
+      "url": "https://github.com/fontforge/fontforge/releases/download/20251009/FontForge-2025-10-09-MacOS.app.dmg",
+      "source": "https://github.com/fontforge/fontforge/releases/tag/20251009",
+      "at": "2026-12-08T01:06:39+0100",
+      "checks": {
+        "bundles": [
+          "FontForge.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "net.sourceforge.fontforge",
+          "CFBundleShortVersionString": "Version 20251009",
+          "CFBundleVersion": "20251009",
+          "CFBundleExecutable": "../Resources/opt/local/bin/fontforge"
+        },
+        "archs": "x86_64"
+      },
+      "bytes": 60251338,
+      "sha256": "ba9f883389188d822a36cd447e9a9940a2bf4c4254f49f9fa3aa622a69b73110",
+      "stop": "main senza arm64",
+      "filter_version": "V1"
+    }
+  ]
+}

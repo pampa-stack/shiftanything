@@ -1,0 +1,63 @@
+{
+  "id": "qt-previous-scribus",
+  "app_id": "scribus",
+  "tag": "1.6.6",
+  "url": "https://sourceforge.net/projects/scribus/files/scribus/1.6.6/scribus-1.6.6-arm64.dmg/download",
+  "source": "https://sourceforge.net/projects/scribus/files/scribus/1.6.6/",
+  "download_timeout": 900,
+  "at": "2026-12-08T13:26:32+0100",
+  "checks": {
+    "bundles": [
+      "Scribus.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Scribus.app",
+        "identity": {
+          "CFBundleIdentifier": "net.scribus",
+          "CFBundleShortVersionString": "1.6.6",
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "Scribus"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=net.scribus",
+          "TeamIdentifier=627FV4LMG7"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Craig Bradney (627FV4LMG7)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [
+          "QtCore.framework",
+          "QtDBus.framework",
+          "QtGui.framework",
+          "QtNetwork.framework",
+          "QtOpenGL.framework",
+          "QtPrintSupport.framework",
+          "QtSvg.framework",
+          "QtWidgets.framework",
+          "QtXml.framework"
+        ],
+        "preferences_imports": [
+          "_CFPreferencesCopyAppValue",
+          "_CFPreferencesCopyKeyList",
+          "_CFPreferencesCopyValue",
+          "_CFPreferencesSetMultiple",
+          "_CFPreferencesSetValue",
+          "_CFPreferencesSynchronize",
+          "_OBJC_CLASS_$_NSUserDefaults"
+        ],
+        "preferences_imports_unreadable": [
+          "Contents/Frameworks/Python.framework/Versions/3.13/lib/python3.13/config-3.13-darwin/python.o"
+        ]
+      }
+    ]
+  },
+  "bytes": 228836972,
+  "sha256": "0666a15e843575dea51233f874f2a840c73dc1cc5cbdf676fcff2e8978a71815",
+  "stop": "",
+  "static_pass": true
+}

@@ -1,0 +1,79 @@
+Preparing worktree (detached HEAD da3b44e5)
+Updating files:  81% (5164/6328)
+Updating files:  82% (5189/6328)
+Updating files:  83% (5253/6328)
+Updating files:  84% (5316/6328)
+Updating files:  85% (5379/6328)
+Updating files:  86% (5443/6328)
+Updating files:  87% (5506/6328)
+Updating files:  88% (5569/6328)
+Updating files:  89% (5632/6328)
+Updating files:  90% (5696/6328)
+Updating files:  91% (5759/6328)
+Updating files:  92% (5822/6328)
+Updating files:  93% (5886/6328)
+Updating files:  94% (5949/6328)
+Updating files:  95% (6012/6328)
+Updating files:  96% (6075/6328)
+Updating files:  97% (6139/6328)
+Updating files:  98% (6202/6328)
+Updating files:  99% (6265/6328)
+Updating files: 100% (6328/6328)
+Updating files: 100% (6328/6328), done.
+HEAD is now at da3b44e5 Merge pull request #325 from pampa-stack/f/cicli-mac-026-c
+FFE
+======================================================================
+ERROR: test_a_second_run_at_the_same_time_stops_with_a_clear_message (tools.tests.test_sentinella_giornaliera.DailyCommandTests.test_a_second_run_at_the_same_time_stops_with_a_clear_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/main-baseline/tools/tests/test_sentinella_giornaliera.py", line 194, in test_a_second_run_at_the_same_time_stops_with_a_clear_message
+    subprocess.run(["flock", "-n", str(held.fileno())], pass_fds=[held.fileno()], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 669, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 1213, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py", line 2156, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'flock'
+
+======================================================================
+FAIL: test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine (tools.tests.test_controlli_catture_pr.ScriptTests.test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/main-baseline/tools/tests/test_controlli_catture_pr.py", line 245, in test_the_exit_code_is_the_first_nonzero_one_and_a_branch_without_the_catture_runner_is_fine
+    self.assertEqual(self.prova(0, 7), (7, "PRINCIPALE\nCATTURE\n"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (3, '') != (7, 'PRINCIPALE\nCATTURE\n')
+
+First differing element 0:
+3
+7
+
+- (3, '')
++ (7, 'PRINCIPALE\nCATTURE\n')
+
+======================================================================
+FAIL: test_runs_the_script_of_the_branch_and_passes_the_arguments (tools.tests.test_controlli_pr_comando.CommandTests.test_runs_the_script_of_the_branch_and_passes_the_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/main-baseline/tools/tests/test_controlli_pr_comando.py", line 45, in test_runs_the_script_of_the_branch_and_passes_the_arguments
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0 : <clone-air>/.prova/parte-4/main-baseline/deploy/controlli-pr.sh: line 34: flock: command not found
+Un altro giro è già in corso (<temporary-air>
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.380s
+
+FAILED (failures=2, errors=1)

@@ -1,0 +1,53 @@
+{
+  "id": "clipy",
+  "attempts": [
+    {
+      "id": "clipy",
+      "tag": "1.4.2",
+      "url": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg",
+      "source": "https://github.com/Clipy/Clipy/releases/tag/1.4.2",
+      "at": "2026-12-08T01:18:24+0100",
+      "checks": {
+        "bundles": [
+          "Clipy.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Clipy.app",
+            "identity": {
+              "CFBundleIdentifier": "com.clipy-app.Clipy",
+              "CFBundleShortVersionString": "1.4.2",
+              "CFBundleVersion": "1.4.2",
+              "CFBundleExecutable": "Clipy"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.clipy-app.Clipy",
+              "TeamIdentifier=BBCHAJ584H"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Shunsuke Furubayashi (BBCHAJ584H)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_CFPreferencesAppSynchronize",
+              "_CFPreferencesCopyAppValue",
+              "_CFPreferencesCopyKeyList",
+              "_CFPreferencesRemoveSuitePreferencesFromApp",
+              "_CFPreferencesSetAppValue",
+              "_CFPreferencesSetMultiple",
+              "_OBJC_CLASS_$_NSUserDefaults"
+            ]
+          }
+        ]
+      },
+      "bytes": 14790546,
+      "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+      "stop": "accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    }
+  ]
+}

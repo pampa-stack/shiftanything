@@ -1,0 +1,76 @@
+{
+  "id": "atomic-chat",
+  "attempts": [
+    {
+      "id": "atomic-chat",
+      "tag": "v2.6.5",
+      "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/Atomic.Chat_2.6.5_universal.dmg",
+      "source": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.5",
+      "at": "2026-12-08T01:00:53+0100",
+      "checks": {
+        "bundles": [
+          "Atomic Chat.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "chat.atomic.app",
+          "CFBundleShortVersionString": "2.6.5",
+          "CFBundleVersion": "2.6.5",
+          "CFBundleExecutable": "Atomic-Chat"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=chat.atomic.app",
+          "TeamIdentifier=UT6WGPGTGR"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: SpaceshipIntelligence OU (UT6WGPGTGR)"
+        ],
+        "permissions": "PERMISSION NSAppleEventsUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSLocalNetworkUsageDescription NSMicrophoneUsageDescription com.apple.security.automation.apple-events com.apple.security.device.audio-input"
+      },
+      "bytes": 463697223,
+      "sha256": "26d2c47eadb27cc2ccd0065c7b78247b07be471c397d5ac1425ff098d2bc8e55",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    },
+    {
+      "id": "atomic-chat",
+      "tag": "v2.6.6",
+      "url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_universal.dmg",
+      "source": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.6",
+      "at": "2026-12-08T01:29:35+0100",
+      "checks": {
+        "bundles": [
+          "Atomic Chat.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Atomic Chat.app",
+            "identity": {
+              "CFBundleIdentifier": "chat.atomic.app",
+              "CFBundleShortVersionString": "2.6.6",
+              "CFBundleVersion": "2.6.6",
+              "CFBundleExecutable": "Atomic-Chat"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=chat.atomic.app",
+              "TeamIdentifier=UT6WGPGTGR"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: SpaceshipIntelligence OU (UT6WGPGTGR)"
+            ],
+            "permissions": "PERMISSION NSAppleEventsUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSLocalNetworkUsageDescription NSMicrophoneUsageDescription com.apple.security.automation.apple-events com.apple.security.device.audio-input"
+          }
+        ]
+      },
+      "bytes": 463713972,
+      "sha256": "9caa850fdff43cb216f764077e9f955b9d776fd0ac7723bd6de1e3bb427a982b",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

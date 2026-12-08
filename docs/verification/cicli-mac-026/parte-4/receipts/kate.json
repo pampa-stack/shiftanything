@@ -1,0 +1,42 @@
+{
+  "id": "kate",
+  "attempts": [
+    {
+      "id": "kate",
+      "url": "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/kate-master-13144-macos-clang-arm64.dmg",
+      "source": "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/",
+      "tag": "master-ci",
+      "at": "2026-12-08T02:13:18+0100",
+      "checks": {
+        "bundles": [
+          "kate.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "kate.app",
+            "identity": {
+              "CFBundleIdentifier": "org.kde.Kate",
+              "CFBundleShortVersionString": "27.03",
+              "CFBundleVersion": "27.03.70",
+              "CFBundleExecutable": "kate"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.kde.Kate",
+              "TeamIdentifier=5433B4KXM8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Unnotarized Developer ID",
+              "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+            ]
+          }
+        ]
+      },
+      "bytes": 102285557,
+      "sha256": "3db1f611cab206e4143affff1c1fe7a40df82dc0d8ed4fb472498b55741daab3",
+      "stop": "notarizzazione Developer ID non accettata",
+      "filter_version": "V2"
+    }
+  ]
+}

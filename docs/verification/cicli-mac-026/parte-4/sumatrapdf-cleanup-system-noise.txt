@@ -1,0 +1,32 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS AX observer trusted; only own process checked
+PRELIMINARY ONLY: no native install/update qualification sumatrapdf
+PASS ARTIFACT 19173496 269962853f7ffc4da3ae73af40cae4f9cd5a1169e08c192e499a5e43c9423718 https://www.sumatrapdfreader.org/dlng/mac/26.12.07.1/SumatraPDF-mac-arm64.dmg
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS copied bundle arm64, Developer ID notarized, permissions; identity {'CFBundleIdentifier': 'org.sumatrapdfreader.SumatraPDF', 'CFBundleShortVersionString': '26.12.07.1', 'CFBundleVersion': '26.12.07.1', 'CFBundleExecutable': 'SumatraPDF'}
+LAUNCH direct executable; inherited private HOME and CFFIXED_USER_HOME
+PRIVATE APP PIDS ['97303']
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+CREATED outside profile: <login-home>/Library/Preferences/org.sumatrapdfreader.SumatraPDF.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+BACKUP <login-home>/Library/Preferences/org.sumatrapdfreader.SumatraPDF.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-sumatrapdf.0HTiJPLJ/.outside-backup/Library/Preferences/org.sumatrapdfreader.SumatraPDF.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: <login-home>/Library/Preferences/org.sumatrapdfreader.SumatraPDF.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.chronod.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.mobiletimerd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/Preferences/ContextStoreAgent.plist
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+BACKUP RETAINED PRIVATE <login-home>/lavori/shift-025/.prova/proof/out/sumatrapdf/outside-backup-profile-sumatrapdf.0HTiJPLJ
+PASS PROFILE REMOVED

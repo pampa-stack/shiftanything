@@ -1,0 +1,7 @@
+PASS private default/search list; personal preferences unchanged
+...PASS personal default/search preferences unchanged at exit
+................
+----------------------------------------------------------------------
+Ran 19 tests in 0.192s
+
+OK

@@ -1,0 +1,43 @@
+{
+  "id": "librewolf",
+  "attempts": [
+    {
+      "id": "librewolf",
+      "url": "https://dl.librewolf.net/librewolf/161.0.1-1/librewolf-161.0.1-1-macos-arm64-package.dmg",
+      "source": "https://librewolf.net/installation/macos/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:59:12+0100",
+      "checks": {
+        "bundles": [
+          "LibreWolf.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "LibreWolf.app",
+            "identity": {
+              "CFBundleIdentifier": "net.librewolf.librewolf",
+              "CFBundleShortVersionString": "161.0.1",
+              "CFBundleVersion": "16126.12.2",
+              "CFBundleExecutable": "librewolf"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=net.librewolf.librewolf",
+              "TeamIdentifier=2S5C46ZFKS"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Calibour Limited (2S5C46ZFKS)"
+            ],
+            "permissions": "PERMISSION Contents/Library/LaunchServices NSAppleEventsUsageDescription NSCameraUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSLocalNetworkUsageDescription NSLocationAlwaysAndWhenInUseUsageDescription NSLocationUsageDescription NSLocationWhenInUseUsageDescription NSMicrophoneUsageDescription NSNetworkVolumesUsageDescription NSRemovableVolumesUsageDescription com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.personal-information."
+          }
+        ]
+      },
+      "bytes": 135451257,
+      "sha256": "536fea565d9c1bf3438cd57b66e6326fa47f54961e40ce6cd4ac0247f4758b0a",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

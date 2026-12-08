@@ -1,0 +1,46 @@
+{
+  "id": "eul",
+  "attempts": [
+    {
+      "id": "eul",
+      "tag": "v1.6.2",
+      "url": "https://github.com/gao-sun/eul/releases/download/v1.6.2/eul.app.zip",
+      "source": "https://github.com/gao-sun/eul/releases/tag/v1.6.2",
+      "at": "2026-12-08T02:02:17+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "eul.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "eul.app",
+            "identity": {
+              "CFBundleIdentifier": "com.gaosun.eul",
+              "CFBundleShortVersionString": "1.6.2",
+              "CFBundleVersion": "52",
+              "CFBundleExecutable": "eul"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.gaosun.eul",
+              "TeamIdentifier=M8G2RFZVFV"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Gao Sun (M8G2RFZVFV)"
+            ],
+            "permissions": "PERMISSION Contents/Library/LoginItems NSBluetoothAlwaysUsageDescription"
+          }
+        ]
+      },
+      "bytes": 4453426,
+      "sha256": "09b036f1e934472d55a0417e2a3ce736559caf81a38537c94ab2c6331f258851",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

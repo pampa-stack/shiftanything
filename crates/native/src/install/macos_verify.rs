@@ -25,7 +25,8 @@ pub(crate) fn verify_with(
     let path = bundle.to_str().ok_or("couldn't check the app's unusual path, so it wasn't installed")?;
     let requirement = identity_requirement(app, team)?;
     // FreeCAD's official package exceeds one minute during deep verification on Apple Silicon.
-    let signature_timeout = if app.id == FREECAD.id { Duration::from_secs(180) } else { TIMEOUT };
+    let packaged = artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some();
+    let signature_timeout = if app.id == FREECAD.id || packaged { Duration::from_secs(180) } else { TIMEOUT };
     for (check, program, args) in [
         // Do not apply the outer app's team or identifier requirement to its nested code.
         ("signature integrity", CODESIGN, vec!["--verify", "--all-architectures", "--deep", "--strict", path]),
@@ -56,6 +57,7 @@ pub(crate) fn verify_with(
     // Uncached assessments of these large bundles have exceeded the default bound.
     let policy_timeout = if [ACTUAL_BUDGET.id, APPFLOWY.id, FREECAD.id, GODOT.id, OPENWORK_DESKTOP.id, PASEO.id, TERMIX.id].contains(&app.id)
         || (app.id, app.repo) == (STELLARIUM.id, STELLARIUM.repo)
+        || packaged
     {
         Duration::from_secs(180)
     } else {

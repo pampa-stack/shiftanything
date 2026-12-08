@@ -187,6 +187,7 @@ mod proof {
                 installed_at: artcraft_launcher_native::now(),
                 files: vec![],
                 needs_root: false,
+                dirs: Vec::new(),
             },
         );
         manifest.save(&paths.manifest())?;

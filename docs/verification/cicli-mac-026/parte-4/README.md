@@ -2,6 +2,8 @@
 
 Stato corrente: cinque nuove app Mac qualificate, Mac179→184: Frescobaldi, TigerVNC, LibrePCB, Kid3 e LabPlot. Le ricevute sotto distinguono cicli conclusi, tentativi fermati e preparazioni.
 
+[Controlli finali dopo main #418](main418-checks.txt): Air allineata allo SHA40 c0c53b67, fmt/Clippy/core/native/UI/wasm/Python/Node/guardie verdi. Conteggi correnti Mac184/Linux343/Windows108; i cicli delle altre candidate proseguono nella parte5.
+
 Il MAIN ha riaperto le prove alle12:35UTC dell’8 dicembre, dopo la prova updater. Una sola app alla volta, solo app mai verificate, HOME/portachiavi/Cestino privati. Nessun tocco a ShiftAnything installato o al suo profilo. Nessuna immagine Mac: soltanto testo AX. Una finestra di sistema ferma la prova, senza clic o risposta.
 
 Inventario A prima/durante/dopo: preferenze anche ByHost, Application Support, Caches, Saved Application State, HTTPStorages, WebKit e `~/.config`. Voci preesistenti modificate o rimosse: STOP. Le nuove voci vengono tutte salvate e verificate prima di rimuovere soltanto gli esatti percorsi pianificati; ricontrollo dopo10s. Il metodo non è una sandbox e non osserva le modifiche dentro directory già presenti.

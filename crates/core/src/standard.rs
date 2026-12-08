@@ -20,8 +20,14 @@ use crate::platform::{Os, PackageKind, Platform};
 struct Standard {
     /// The compiled recipes, then the ones made from the list.
     apps: Vec<CraftApp>,
-    /// The ids whose macOS identity comes from the list, with the package format and the minimum macOS.
-    mac: Vec<(&'static str, PackageKind, Option<(u16, u16)>)>,
+    /// The recipes whose macOS identity comes from the list.
+    mac: Vec<Completed>,
+}
+
+struct Completed {
+    id: &'static str,
+    kind: PackageKind,
+    minimum: Option<(u16, u16)>,
 }
 
 static RUN: OnceLock<Standard> = OnceLock::new();
@@ -99,7 +105,7 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
                     continue;
                 }
                 apply(&mut app, identity);
-                standard.mac.push((app.id, entry.kind, minimum_macos(identity.minimum_macos.as_deref())));
+                standard.mac.push(Completed { id: app.id, kind: entry.kind, minimum: minimum_macos(identity.minimum_macos.as_deref()) });
             }
         }
         match found.and_then(|at| standard.apps.get_mut(at)) {
@@ -134,24 +140,22 @@ pub(crate) fn added() -> &'static [CraftApp] {
 /// The recipe whose macOS identity the list completed, when `id` is one.
 pub(crate) fn completed(id: &str) -> Option<&'static CraftApp> {
     let run = RUN.get()?;
-    run.mac.iter().any(|(listed, ..)| *listed == id).then(|| run.apps.iter().find(|app| app.id == id)).flatten()
+    run.mac.iter().any(|found| found.id == id).then(|| run.apps.iter().find(|app| app.id == id)).flatten()
 }
 
 /// The package format of a macOS identity that came from the list.
 pub fn mac_kind(id: &str) -> Option<PackageKind> {
-    RUN.get()?.mac.iter().find(|(listed, ..)| *listed == id).map(|(_, kind, _)| *kind)
+    RUN.get()?.mac.iter().find(|found| found.id == id).map(|found| found.kind)
 }
 
 /// The oldest macOS the checked bundle says it runs on.
 pub fn mac_minimum(id: &str) -> Option<(u16, u16)> {
-    RUN.get()?.mac.iter().find(|(listed, ..)| *listed == id).and_then(|(.., minimum)| *minimum)
+    RUN.get()?.mac.iter().find(|found| found.id == id).and_then(|found| found.minimum)
 }
 
 /// Whether a list entry is complete enough to be a recipe on `platform`.
 pub fn installable(entry: &AutoCheck, platform: Platform) -> bool {
-    entry.rule.is_none()
-        && crate::auto_check::proven_kinds(platform).contains(&entry.kind)
-        && (platform.os != Os::MacOs || entry.mac.is_some())
+    entry.rule.is_none() && crate::auto_check::proven_kinds(platform).contains(&entry.kind) && (platform.os != Os::MacOs || entry.mac.is_some())
 }
 
 #[cfg(test)]
@@ -217,7 +221,10 @@ mod tests {
         let handy = crate::curated::HANDY;
         let entries: AutoChecked = BTreeMap::from([(
             "macos".to_string(),
-            BTreeMap::from([("arm64".to_string(), BTreeMap::from([("handy".to_string(), entry(PackageKind::Dmg, Some(identity("evil.app")), None))]))]),
+            BTreeMap::from([(
+                "arm64".to_string(),
+                BTreeMap::from([("handy".to_string(), entry(PackageKind::Dmg, Some(identity("evil.app")), None))]),
+            )]),
         )]);
         let built = build(&entries, MAC, &crate::curated::NATIVE_APPS, crate::curated::bundled());
         let found = built.apps.iter().find(|app| app.id == "handy").map(|app| (app.mac_team, app.bundle));

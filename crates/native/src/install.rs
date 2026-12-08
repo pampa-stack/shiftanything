@@ -949,7 +949,7 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     // An app that goes by an automatic check here (#208): the signed entry names the tag, the file and
     // its hash, so the file name needs no rule of its own.
     let (stems, auto): (Vec<&str>, _) = (app.stems().collect(), artcraft_launcher_core::auto_check::active());
-    if let Some(platform) = Platform::current()
+    if let Some(platform) = artcraft_launcher_core::Platform::current()
         && artcraft_launcher_core::auto_check::checked(&auto, &stems, platform)
     {
         let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);

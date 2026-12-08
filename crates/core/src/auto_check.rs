@@ -170,8 +170,9 @@ pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
 /// an entry of one of its ids, on a proven format, for this very tag, file and hash. The launcher
 /// reads the hash from the publisher again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
-    entries_of(auto, stems, platform)
-        .any(|entry| entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str()))
+    entries_of(auto, stems, platform).any(|entry| {
+        entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+    })
 }
 
 /// The checked package of `release`, in one of `kinds`, if this release is the checked one.
@@ -302,10 +303,22 @@ mod tests {
             )]),
         );
         let release = Release { tag: "v1.0".into(), assets: vec![asset.clone()], ..Default::default() };
-        // macOS is out of the automatic check (signing/Gatekeeper unreadable from the check machine).
-        assert!(!passed(&mac, &["alpha"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &release, &asset, PackageKind::Dmg));
+        // macOS takes a checked image only with the identity that pins its publisher, and never one that
+        // needs a rule this version does not have.
+        let arm = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        assert!(!passed(&mac, &["alpha"], arm, &release, &asset, PackageKind::Dmg), "no identity");
+        let identity = MacIdentity { bundle_id: "org.alpha".into(), bundle_name: "Alpha".into(), team: "ABCDE12345".into(), minimum_macos: None };
+        let mut complete = mac.clone();
+        for entry in complete.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+            entry.mac = Some(identity.clone());
+        }
+        assert!(passed(&complete, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        let mut ruled = complete.clone();
+        for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+            entry.rule = Some("licenza_dmg_con_consenso".into());
+        }
+        assert!(!passed(&ruled, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
         for system in [
-            Platform { os: Os::MacOs, arch: Arch::Arm64 },
             Platform { os: Os::MacOs, arch: Arch::X64 },
             Platform { os: Os::Linux, arch: Arch::Arm64 },
             Platform { os: Os::Windows, arch: Arch::X64 },

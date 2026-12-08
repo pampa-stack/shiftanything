@@ -2281,6 +2281,36 @@ mod tests {
     /// #208 end to end at the gate: an app proven nowhere (Ksnip keeps only its reviewed
     /// Windows route) installs on Linux x64 only the exact package its automatic-check
     /// entry names — tag, file and hash — and nothing without the entry.
+    /// An app that goes by an automatic check takes the file the entry names, whatever its name looks
+    /// like, and nothing else: not another release's package, even one its recipe would take (#208).
+    #[test]
+    fn a_checked_app_takes_only_the_checked_file() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let file = |name: &str| Asset { name: name.into(), size: 1, url: String::new(), sha256: Some("a".repeat(64)) };
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: "Some Publisher Name.AppImage".into(),
+            kind: PackageKind::AppImage,
+            sha256: "a".repeat(64),
+            source: Source::Digest,
+            sample: false,
+            mac: None,
+            rule: None,
+        };
+        let auto: AutoChecked = std::collections::BTreeMap::from([(
+            "linux".to_string(),
+            std::collections::BTreeMap::from([("x64".to_string(), std::collections::BTreeMap::from([("example".to_string(), entry)]))]),
+        )]);
+        let checked =
+            Release { tag: "v1.0".into(), assets: vec![file("other.AppImage"), file("Some Publisher Name.AppImage")], ..Default::default() };
+        let picked = pick_asset_with(&checked, &["example"], linux, &[PackageKind::AppImage], &auto);
+        assert_eq!(picked.map(|(asset, _)| asset.name.as_str()), Some("Some Publisher Name.AppImage"));
+        let newer = Release { tag: "v2.0".into(), assets: vec![file("example-2.0-linux-x86_64.AppImage")], ..Default::default() };
+        assert!(pick_asset_with(&newer, &["example"], linux, &[PackageKind::AppImage], &auto).is_none());
+    }
+
     #[test]
     fn an_unproven_app_installs_only_its_checked_package() {
         use crate::auto_check::{AutoCheck, AutoChecked, Source};

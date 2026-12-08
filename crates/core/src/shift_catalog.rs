@@ -1,9 +1,10 @@
 //! The signed list of verified apps that Sh*ftAnything downloads on its own (#10).
 //!
 //! Pure data and checks: no network and no disk (the desktop shell does those in `crates/native`).
-//! The file says which apps are verified for each system and architecture. It cannot add cards,
-//! links or install recipes: it only chooses among recipes already compiled into the app, and the
-//! install checks (asset, checksum, publisher signature) still apply. See `docs/catalogo-remoto.md`.
+//! The file says which apps are verified for each system and architecture: it only chooses among
+//! recipes already compiled into the app. The one exception is the automatic checks (#208), which
+//! can make a recipe for a built-in card ([`crate::standard`]). The install checks (asset, checksum,
+//! publisher signature) still apply. See `docs/catalogo-remoto.md`.
 //!
 //! File: one line with the base64 Ed25519 signature, then the exact signed JSON bytes.
 
@@ -642,7 +643,8 @@ mod tests {
             serde_json::json!({"linux": {"x64": {"alpha": entry("2026-12-04"), "beta": entry("2026-12-04"), "gamma": entry("2026-11-04")}}});
         let catalog = v2(&signed(&document.to_string()), &none()).unwrap();
         let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), today(), |id| id != "gamma");
-        assert_eq!(active.auto_ids("linux", "x64"), ["alpha".to_string(), "beta".to_string()].into_iter().collect());
+        assert_eq!(active.auto_ids("linux", "x64"), ["beta".to_string()].into_iter().collect(), "alpha is proven: it needs no check");
+        assert!(active.recipes["linux"]["x64"].contains_key("beta"), "the recipes follow the same rule");
         assert_eq!(active.info.platform_count, Some(1), "an automatic check is not a proof: the count of verified apps stays");
         let later = Active::new(&catalog, Source::Cache, None, None, Some(jiff::civil::date(2027, 1, 10)), |_| true);
         assert!(later.auto.is_empty(), "every entry is stale a month later");

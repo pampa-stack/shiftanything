@@ -122,10 +122,30 @@ come l'elenco; il file firmato scaricato porta solo gli id, quindi un id che sol
   è nello stesso commit o in un referto); le altre sono `sconosciuta`. Un ciclo ripetuto più tardi senza toccare l'elenco non è visto:
   quella riga resta ferma alla prima versione finché qualcuno non la aggiorna con `set`.
 
+## Le app che passano il controllo automatico (#208)
+
+Il v2 porta anche `auto_checked` (`apps/shiftanything-tauri-proof/auto-checked-platforms.json`): per le app non
+provate che passano lo standard di `tools/standard_installabile.py` (più di 1.000 stelle, release stabile degli
+ultimi 365 giorni, pacchetto del programma della scheda per quel sistema e chip, digest pubblicato, file che si
+scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file che diventa una ricetta
+(`crates/core/src/standard.rs`), così un'app entra con una nuova edizione dell'elenco, senza una nuova uscita:
+
+- solo per una **scheda incorporata** nell'app; repository, nome e autore sono quelli della scheda;
+- si scarica solo quel file di quella release di quel repository, e solo con quell'hash;
+- solo AppImage su Linux x64; DMG o zip su Mac arm64, con una sola app **Developer ID notarizzata** il cui bundle
+  id, nome e team stanno nel dato e vengono ricontrollati all'installazione. Windows non ha tasti dal controllo;
+- non sostituisce una ricetta compilata di un altro repository né il team di firma di una ricetta compilata;
+- l'esito scade dopo 30 giorni (il tasto sparisce); la voce resta, così l'app installata si apre e si rimuove;
+- un pacchetto che chiede una regola che il launcher non ha (`rule`: consenso per la firma o per la licenza,
+  archivio nell'archivio…) è registrato e non offre niente.
+
+Si rigenera con `python3 tools/controllo_automatico.py build` (letture Mac da `tools/lettura_statica_mac.py`, su un
+Mac e senza aprire le app).
+
 ## Cosa non può fare
 
-- **Non porta ricette.** Nessuna ricetta, identità Flathub, pacchetto o checksum vengono dal file. Un id verificato
-  senza ricetta in questa versione dell'app si ignora (e conta come «richiede una nuova versione»). Un tipo di
+- **Non porta altre ricette.** Oltre a quelle sopra, nessuna ricetta, identità Flathub, pacchetto o checksum vengono
+  dal file. Un id verificato senza ricetta in questa versione dell'app si ignora (e conta come «richiede una nuova versione»). Un tipo di
   installazione nuovo (come la ricetta NAPS2) richiede ancora una nuova uscita. Tutto ciò che decide
   un'installazione (`Request::validate`, `approved_catalog_identity`, le ricette) legge solo le schede incorporate
   (`curated::bundled()`): una scheda del file non è mai installabile.
@@ -151,7 +171,8 @@ anche togliere l'app dall'elenco delle verificate). Due avvii nello stesso istan
 **Rischio che resta**: chi ha la chiave privata può dichiarare «verificata» una ricetta già compilata che non ha avuto
 il ciclo di prova completo; può scrivere testi ingannevoli su qualunque scheda e aggiungere una scheda nuova con un
 `website` a sua scelta (un link secondario: il clic apre il browser di sistema, non scarica né installa). Non può far
-installare un pacchetto diverso né un'app senza ricetta. Una firma prova chi ha scritto il file, non quando: un server
+installare niente fuori dalle release GitHub del repository di una scheda incorporata; dentro quelle release può,
+con il controllo automatico, scegliere il file (AppImage su Linux; su Mac solo un'app notarizzata). Una firma prova chi ha scritto il file, non quando: un server
 può servire a lungo un file vecchio (l'app avvisa oltre 30 giorni; per il v2 il giorno nella `sequence` limita i file
 dal futuro). Non c'è scadenza firmata né chiave di ricambio nel file: cambiare chiave richiede una nuova uscita dell'app.
 

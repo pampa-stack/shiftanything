@@ -1,7 +1,7 @@
-INFO 
+INFO
 INFO OpenRGB - Open source RGB lighting control that doesn't depend on manufacturer
 INFO software
-INFO 
+INFO
 INFO           ID: org.openrgb.OpenRGB
 INFO          Ref: app/org.openrgb.OpenRGB/x86_64/stable
 INFO         Arch: x86_64
@@ -14,7 +14,7 @@ INFO Installation: user
 INFO    Installed: 16.3 MB
 INFO      Runtime: org.kde.Platform/x86_64/6.10
 INFO          Sdk: org.kde.Sdk/x86_64/6.10
-INFO 
+INFO
 INFO       Commit: 047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99
 INFO       Parent: 4dad7d1d00eec63ce938532ee7eba48228fa64f2651160bafbe430367806e750
 INFO      Subject: Update to OpenRGB 1.0 (db2af660c8d5)

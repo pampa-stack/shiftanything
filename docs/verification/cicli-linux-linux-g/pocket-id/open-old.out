@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
+OFFICIAL v2.19.2 https://github.com/pocket-id/pocket-id/releases/download/v2.19.2/pocket-id_linux_amd64 bytes=80273568 sha256=85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
+OPENED pocket-id 4289 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
+PASS pocket-id open-old 4289 ms Pocket ID is running without a window and answers on 127.0.0.1:1411

@@ -29,7 +29,12 @@ import gzip, hashlib, sys, tarfile, zipfile
 path, want = sys.argv[1], sys.argv[2]
 with open(path, "rb") as f:
     magic = f.read(6)
+import fnmatch
 def pick(names, want):
+    if "*" in want:  # the program has the version in its name: a pattern, exactly one match
+        hits = [n for n in names if "/" not in n and fnmatch.fnmatch(n, want)]
+        assert len(hits) == 1, hits
+        return hits[0]
     # the exact name first: `sftpgo` is also the end of `init/sftpgo`
     exact = [n for n in names if n == want]
     return (exact or [n for n in names if n.endswith("/" + want)])[0]

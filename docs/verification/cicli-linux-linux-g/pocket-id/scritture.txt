@@ -1,0 +1,8 @@
+## inside the app folder, newer than the install
+./data/.encryption-key
+./data/pocket-id.db
+./data/pocket-id.db-shm
+./data/pocket-id.db-wal
+./data/uploads/application-images/background.webp
+./data/uploads/application-images/favicon.ico
+./data/uploads/application-images/logoEmail.png

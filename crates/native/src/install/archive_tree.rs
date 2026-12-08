@@ -39,11 +39,13 @@ pub struct Options {
     /// Asked with the installed folder right before it is replaced: whether the app is running by then (a download
     /// of 1 GB takes minutes, long enough for the person to start it). `None` for an app nobody can start meanwhile.
     pub busy: Option<fn(&Path) -> bool>,
+    /// The program has the version in its file name: the one file at the top that matches is installed as the layout's entry.
+    pub entry_from: Option<artcraft_launcher_core::archivi_linux::EntryFrom>,
 }
 
 impl Options {
     /// What the reviewed Umi-OCR archive needs.
-    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None };
+    pub const DEFAULT: Self = Self { entries: MAX_ENTRIES, bytes: MAX_UNPACKED_BYTES, flat: false, busy: None, entry_from: None };
 }
 
 /// Folders the dynamic loader searches on Debian and Ubuntu (multiarch), Fedora and openSUSE
@@ -173,6 +175,12 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
     // into it, and it becomes the app's folder.
     std::fs::set_permissions(staged, std::fs::Permissions::from_mode(0o700)).map_err(|e| format!("couldn't prepare {} ({e})", staged.display()))?;
     unpack(file, staged, layout.entry, options)?;
+    if let Some(from) = options.entry_from {
+        if !options.flat {
+            return Err("the download isn't a single app folder".into());
+        }
+        rename_entry(staged, from, layout.entry)?;
+    }
     let top = if options.flat {
         staged.to_path_buf()
     } else {
@@ -189,6 +197,48 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
     // A regular file inside our own staging folder, so the chmod cannot reach anything else.
     std::fs::set_permissions(&entry, std::fs::Permissions::from_mode(0o755)).map_err(|e| format!("couldn't make the app runnable ({e})"))?; // NOSONAR
     Ok(top)
+}
+
+/// Gives the program of a flat archive, whose file name carries the version, the fixed name of the recipe's entry. Exactly one
+/// regular file at the top (not a link, not a folder) must match; none or several is not the reviewed archive.
+fn rename_entry(staged: &Path, from: artcraft_launcher_core::archivi_linux::EntryFrom, entry: &str) -> Result<(), String> {
+    // Every name in the tree that fits the rule counts, whatever it is and wherever it is: a link, a folder, or a file inside a
+    // folder next to the program is not the reviewed archive. Links are looked at, never followed.
+    fn scan(
+        dir: &Path,
+        top: bool,
+        from: artcraft_launcher_core::archivi_linux::EntryFrom,
+        depth: usize,
+        found: &mut Vec<(std::ffi::OsString, bool)>,
+    ) -> Result<(), String> {
+        if depth > MAX_CARRY_DEPTH {
+            return Err("the archive's folders are nested too deeply".into());
+        }
+        for item in std::fs::read_dir(dir).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
+            let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+            let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+            let name = item.file_name();
+            if name.to_str().is_some_and(|name| from.matches(name)) {
+                found.push((name.clone(), top && kind.is_file()));
+            }
+            if kind.is_dir() {
+                scan(&item.path(), false, from, depth + 1, found)?;
+            }
+        }
+        Ok(())
+    }
+    let mut found = Vec::new();
+    scan(staged, true, from, 0, &mut found)?;
+    match found.as_slice() {
+        [(only, true)] if only != OsStr::new(entry) => {
+            if std::fs::symlink_metadata(staged.join(entry)).is_ok() {
+                return Err("the archive already has a file with the entry's name".into());
+            }
+            std::fs::rename(staged.join(only), staged.join(entry)).map_err(|e| format!("couldn't name the program ({e})"))
+        }
+        [(_, true)] => Ok(()),
+        _ => Err("the download doesn't contain the app".into()),
+    }
 }
 
 /// Reads `file`, a `.tar.gz`, a `.zip`, a `.tar.xz`, a `.gz` of one program or one program, into `staged`. The format comes
@@ -1660,5 +1710,52 @@ mod tests {
         assert!(!paths.apps().join(".umi-ocr.new").exists());
         install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
         assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+    }
+
+    #[test]
+    fn a_program_with_the_version_in_its_name_is_installed_under_the_fixed_entry_name() {
+        use artcraft_launcher_core::archivi_linux::EntryFrom;
+        let (root, paths) = setup();
+        let from = EntryFrom { prefix: "server-v", suffix: "-linux" };
+        let options = Options { flat: true, entry_from: Some(from), ..Options::DEFAULT };
+        let make = |name: &str, items: &[(&str, &[u8], u32)]| zip_file(root.path(), name, items);
+        let good = make(
+            "good.zip",
+            &[("server-v2.8.0-linux", &program("2"), 0o755), ("server-v2.8.0-linux.sha256", b"abc", 0o644), ("LICENSE", b"l", 0o644)],
+        );
+        let entry = install_with(&app(), &good, &PROGRAM_LAYOUT, &paths, options).unwrap();
+        assert_eq!(entry, paths.apps().join("umi-ocr/server"));
+        assert_eq!(std::fs::read(&entry).unwrap(), program("2"));
+        assert!(!paths.apps().join("umi-ocr/server-v2.8.0-linux").exists(), "renamed, not copied");
+        assert!(paths.apps().join("umi-ocr/server-v2.8.0-linux.sha256").exists());
+        // Refused, with the installed copy as it was: two programs, none, a folder with the name, the name already taken,
+        // a recipe that isn't flat.
+        let refused = [
+            ("two", make("two.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux", b"b", 0o755)]), options),
+            ("none", make("none.zip", &[("other", b"a", 0o755)]), options),
+            ("folder", make("dir.zip", &[("server-v1-linux/", b"", 0o755), ("server-v1-linux/x", b"a", 0o755)]), options),
+            (
+                "a folder beside the program",
+                make("dir-beside.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux/", b"", 0o755), ("server-v2-linux/x", b"b", 0o755)]),
+                options,
+            ),
+            (
+                "a link beside the program",
+                make("link-beside.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux", b"/etc/passwd", 0o120777)]),
+                options,
+            ),
+            (
+                "a copy of the name inside a folder",
+                make("nested.zip", &[("server-v1-linux", b"a", 0o755), ("sub/", b"", 0o755), ("sub/server-v3-linux", b"b", 0o755)]),
+                options,
+            ),
+            ("taken", make("taken.zip", &[("server-v1-linux", b"a", 0o755), ("server", b"b", 0o755)]), options),
+            ("not flat", good.clone(), Options { flat: false, ..options }),
+        ];
+        for (what, file, options) in refused {
+            assert!(install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).is_err(), "{what}");
+            assert_eq!(std::fs::read(&entry).unwrap(), program("2"), "{what}: installed copy untouched");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}");
+        }
     }
 }

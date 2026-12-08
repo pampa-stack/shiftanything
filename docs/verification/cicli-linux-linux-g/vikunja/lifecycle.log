@@ -1,0 +1,89 @@
+2026-12-08T19:13:22+00:00	BUILT-FROM commit=eecf9552d39a75ae9c3642a51ecea76f8a4c7db2 launcher-binary-sha256=ba548d0da5629468ce1d4727777f4a303cf4c50a571e6babe2fb2a4a86d1a376 sha256-in-guest=ba548d0da5629468ce1d4727777f4a303cf4c50a571e6babe2fb2a4a86d1a376
+2026-12-08T19:13:22+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=ba548d0da5629468 uid=1000
+DIGESTS sha256sum=receipt=launcher=github 2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+OFFICIAL v2.7.1 https://github.com/go-vikunja/vikunja/releases/download/v2.7.1/vikunja-v2.7.1-linux-amd64-full.zip bytes=49223446 sha256=2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+FOLDER /home/ubuntu/c/vikunja/profile/data/shiftanything/apps/vikunja version=2.7.1 archive=vikunja-v2.7.1-linux-amd64-full.zip bytes=49223446 sha256=2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad identity-file-sha256=517b6b3d43c0b472af69c01ab8a1b412c3bf4c45c20cfba357db3c7cd1200ff8
+PASS vikunja install 1523 ms Vikunja installed: 2.7.1
+DIGESTS sha256sum=receipt=launcher=github 2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+OFFICIAL v2.7.1 https://github.com/go-vikunja/vikunja/releases/download/v2.7.1/vikunja-v2.7.1-linux-amd64-full.zip bytes=49223446 sha256=2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+OPENED vikunja 762 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+## GET http://127.0.0.1:3456/health
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=UTF-8
+Vary: Accept-Encoding
+Vary: Origin
+X-Request-Id: BUJbJNZZcaHJqQscBuTxllhvAZUVXnIe
+Date: Tue, 08 Dec 2026 19:13:26 GMT
+Content-Length: 2
+
+OK
+## listening
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*          
+/home/ubuntu/c/vikunja/ciclo-servizio-guest.sh: line 61: /proc/3791/cmdline: No such file or directory
+/home/ubuntu/c/vikunja/ciclo-servizio-guest.sh: line 61: /proc/3792/cmdline: No such file or directory
+/home/ubuntu/c/vikunja/ciclo-servizio-guest.sh: line 61: /proc/3793/cmdline: No such file or directory
+2026-12-08T19:13:26+00:00	KEY ok: mode 600, 64 characters, not in the reports, the logs or any argument list (value not printed; the checks read it from its file)
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*    users:(("vikunja",pid=3771,fd=9))
+OPENED vikunja 762 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+PASS vikunja open-old 762 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+2026-12-08T19:13:26+00:00	STOPPED at close of the launcher (old): nothing listens on 3456, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+f3a38d6d61a522ae2cfed3e1612b1fbc3dc25ff504949e6c552d55126d118ac6  data/.secret
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+97e8d54f8a7255106f66cf1b213c4a4d7b558d21310b1c2bfedc3d0d526dddda  data/vikunja.db
+7956cd05b1fb0e0107f257e802abe784cb413b80663e098b7aa38ab2c865cf28  data/vikunja.db-shm
+490bd65650bbf5446240bebbefa5f888a1c944a11bd2200dca1254c0204830d9  data/vikunja.db-wal
+DIGESTS sha256sum=receipt=launcher=github 0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OFFICIAL v2.8.0 https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+DIGESTS sha256sum=receipt=launcher=github 2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+OFFICIAL v2.7.1 https://github.com/go-vikunja/vikunja/releases/download/v2.7.1/vikunja-v2.7.1-linux-amd64-full.zip bytes=49223446 sha256=2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad
+FOLDER /home/ubuntu/c/vikunja/profile/data/shiftanything/apps/vikunja version=2.8.0 archive=vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423 identity-file-sha256=e445714cb2c6bd8e6b48c43e1c7abba7718d53a5bf3a017791b1d21188e2607b
+PASS vikunja update 2125 ms Vikunja updated to 2.8.0
+2026-12-08T19:13:29+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github 0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OFFICIAL v2.8.0 https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OPENED vikunja 521 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+## GET http://127.0.0.1:3456/health
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=UTF-8
+Vary: Accept-Encoding
+Vary: Origin
+X-Request-Id: aGeTKVBgfKSwasJHsePgVeaivRilViXg
+Date: Tue, 08 Dec 2026 19:13:30 GMT
+Content-Length: 2
+
+OK
+## listening
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*          
+/home/ubuntu/c/vikunja/ciclo-servizio-guest.sh: line 61: /proc/4610/cmdline: No such file or directory
+/home/ubuntu/c/vikunja/ciclo-servizio-guest.sh: line 61: /proc/4611/cmdline: No such file or directory
+/home/ubuntu/c/vikunja/ciclo-servizio-guest.sh: line 61: /proc/4612/cmdline: No such file or directory
+2026-12-08T19:13:30+00:00	KEY ok: mode 600, 64 characters, not in the reports, the logs or any argument list (value not printed; the checks read it from its file)
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*    users:(("vikunja",pid=4590,fd=9))
+OPENED vikunja 521 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+PASS vikunja open-new 521 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+2026-12-08T19:13:30+00:00	STOPPED at close of the launcher (new): nothing listens on 3456, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OFFICIAL v2.8.0 https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+PASS vikunja open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T19:13:30+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github 0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OFFICIAL v2.8.0 https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+PASS vikunja remove 40 ms Vikunja was removed
+2026-12-08T19:13:31+00:00	DATA SAME after removal
+2026-12-08T19:13:31+00:00	KEY kept by the removal, with the data
+DIGESTS sha256sum=receipt=launcher=github 0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OFFICIAL v2.8.0 https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+FOLDER /home/ubuntu/c/vikunja/profile/data/shiftanything/apps/vikunja version=2.8.0 archive=vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423 identity-file-sha256=e445714cb2c6bd8e6b48c43e1c7abba7718d53a5bf3a017791b1d21188e2607b
+PASS vikunja install 1483 ms Vikunja installed: 2.8.0
+DIGESTS sha256sum=receipt=launcher=github 0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OFFICIAL v2.8.0 https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-linux-amd64-full.zip bytes=48797521 sha256=0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423
+OPENED vikunja 522 ms Vikunja is running without a window and answers on 127.0.0.1:3456
+PASS vikunja open-remove 522 ms: running service stopped by the removal: Vikunja was removed
+2026-12-08T19:13:33+00:00	KEY same after the reinstall over the data the removal left
+2026-12-08T19:13:33+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 3456
+2026-12-08T19:13:33+00:00	synthetic data SAME after the second removal
+2026-12-08T19:13:33+00:00	PASS NATIVE SERVICE CYCLE vikunja; DATA KEPT

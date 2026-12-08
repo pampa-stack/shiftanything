@@ -1,0 +1,10 @@
+## GET http://127.0.0.1:1411/healthz
+HTTP/1.1 204 No Content
+Cache-Control: private, no-store
+Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-uc6mUA8kmhLxCKSX3e3kEQ'
+X-Request-Id: 01f14451-d029-427c-9020-743ad3713fc5
+Date: Tue, 08 Dec 2026 19:13:16 GMT
+
+
+## listening
+LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*          

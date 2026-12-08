@@ -132,6 +132,59 @@ fn leaves_loopback(word: &str) -> Option<String> {
     open.then(|| format!("`{word}` opens the service to the network"))
 }
 
+/// The program of an archive, found by the beginning and the end of its name: exactly one regular file at the top of the
+/// archive must match both, and it becomes `layout.entry`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct EntryFrom {
+    /// What its name starts with.
+    pub prefix: &'static str,
+    /// What its name ends with.
+    pub suffix: &'static str,
+}
+
+impl EntryFrom {
+    /// Whether `name` is a name this describes (`prefix` and `suffix` may not overlap, and the name is longer than both).
+    pub fn matches(&self, name: &str) -> bool {
+        name.len() >= self.prefix.len() + self.suffix.len() && name.starts_with(self.prefix) && name.ends_with(self.suffix)
+    }
+}
+
+/// A random key for one installation, made by the launcher the first time the program starts and kept in `file`, a file of
+/// one of the recipe's user folders (so an update keeps it, and so does a removal that leaves the data: it goes only when the data does; mode 0o600). The program
+/// gets it as the environment variable `env`, never as an argument, and the launcher never writes it to a log.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Secret {
+    /// Environment variable the program reads it from.
+    pub env: &'static str,
+    /// Path of the file that keeps it, relative to the app folder, directly inside a user folder.
+    pub file: &'static str,
+    /// Random bytes in it; the value is their hexadecimal text, twice as long.
+    pub bytes: usize,
+}
+
+impl Secret {
+    /// What is wrong with how this key is declared, if anything.
+    pub fn problem(&self, recipe: &ArchiveRecipe) -> Option<String> {
+        let file = std::path::Path::new(self.file);
+        let plain = file.components().all(|part| matches!(part, std::path::Component::Normal(_))) && file.components().count() >= 2;
+        let in_user_folder =
+            file.parent().is_some_and(|parent| recipe.layout.user_folders.iter().any(|folder| std::path::Path::new(folder.path) == parent));
+        if !plain || !in_user_folder {
+            return Some(format!("the file {} is not directly inside one of the user folders", self.file));
+        }
+        if !(16..=64).contains(&self.bytes) {
+            return Some("a key needs 16 to 64 random bytes".into());
+        }
+        let Some(service) = recipe.service.as_ref() else {
+            return Some("a key is for a program started as a service".into());
+        };
+        if self.env.is_empty() || service.env.iter().any(|(name, _)| *name == self.env) || service.args.iter().any(|arg| arg.contains(self.env)) {
+            return Some(format!("{} is also set by the recipe", self.env));
+        }
+        None
+    }
+}
+
 /// One reviewed `.tar.gz` app folder.
 pub struct ArchiveRecipe {
     /// The catalog id.
@@ -154,6 +207,11 @@ pub struct ArchiveRecipe {
     pub flat: bool,
     /// Set for a program without a window: how it starts and what counts as "it opens".
     pub service: Option<Service>,
+    /// For a program that needs a key of its own, which the launcher makes for each installation (see [`Secret`]).
+    pub secrets: &'static [Secret],
+    /// For an archive whose program has the version in its file name (`vikunja-v2.8.0-linux-amd64`): which file, at the
+    /// top of the archive, is the program. It is installed under `layout.entry`, so the entry stays one fixed name.
+    pub entry_from: Option<EntryFrom>,
     /// The files that completed the cycle, one per release.
     pub receipts: &'static [Receipt],
 }
@@ -523,6 +581,50 @@ pub const SILVERBULLET: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Pocket ID (a server without a window).
+pub const POCKET_ID: crate::CraftApp = crate::CraftApp {
+    id: "pocket-id",
+    name: "Pocket ID",
+    tagline: "Sign in to your own services with passkeys, as a small OIDC identity provider",
+    repo: "pocket-id/pocket-id",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 40, 40],
+    ink_light: [30, 30, 30],
+    ink_dark: [220, 220, 220],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Pocket ID contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://pocket-id.org/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Vikunja (a server without a window).
+pub const VIKUNJA: crate::CraftApp = crate::CraftApp {
+    id: "vikunja",
+    name: "Vikunja",
+    tagline: "Task lists, boards and calendars for you or a team, served from your own computer",
+    repo: "go-vikunja/vikunja",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [25, 115, 255],
+    ink_light: [10, 64, 160],
+    ink_dark: [160, 200, 255],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Vikunja contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://vikunja.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// The install identity of Navidrome (a music server without a window).
 pub const NAVIDROME: crate::CraftApp = crate::CraftApp {
     id: "navidrome",
@@ -588,6 +690,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 720, bytes: 400_000_000 },
         flat: false,
+        secrets: &[],
+        entry_from: None,
         service: None,
         receipts: &[
             Receipt {
@@ -617,6 +721,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 100, bytes: 120_000_000 },
         flat: false,
+        secrets: &[],
+        entry_from: None,
         service: None,
         receipts: &[
             Receipt {
@@ -647,6 +753,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "java", debian_package: "default-jre" }, SystemProgram { name: "curl|wget", debian_package: "curl" }],
         limits: Limits { entries: 1000, bytes: 220_000_000 },
         flat: false,
+        secrets: &[],
+        entry_from: None,
         service: None,
         receipts: &[
             Receipt {
@@ -684,6 +792,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 26_000, bytes: 1_150_000_000 },
         flat: false,
+        secrets: &[],
+        entry_from: None,
         service: None,
         receipts: &[
             Receipt {
@@ -713,6 +823,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 58_000, bytes: 3_300_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: None,
         receipts: &[
             Receipt {
@@ -745,6 +857,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "ffmpeg", debian_package: "ffmpeg" }],
         limits: Limits { entries: 16, bytes: 180_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: None,
         receipts: &[
             Receipt {
@@ -780,6 +894,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 8, bytes: 120_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
             env: &[],
@@ -819,6 +935,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 8, bytes: 50_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service { args: &["serve", "--http", "127.0.0.1:8090"], env: &[], port: 8090, path: "/api/health", status: &[200] }),
         receipts: &[
             Receipt {
@@ -853,6 +971,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 300, bytes: 120_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["server", "run"],
             env: &[("EBK_SERVER_HTTP_ADDR", "127.0.0.1"), ("EBK_SERVER_HTTP_PORT", "8080")],
@@ -893,6 +1013,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 12, bytes: 40_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["-bind-address", "127.0.0.1:9898", "-config-file", "./data/config.json", "-data-dir", "./data"],
             env: &[],
@@ -933,6 +1055,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 8, bytes: 140_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["serve", "--http", "127.0.0.1:8090", "--dir", "./pb_data"],
             env: &[],
@@ -974,6 +1098,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 1_700, bytes: 230_000_000 },
         flat: false,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["--webservice-interface=loopback", "--webservice-port=8200", "--server-datafolder=./data", "--disable-update-check"],
             env: &[],
@@ -1015,6 +1141,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 8, bytes: 120_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &[
                 "--address",
@@ -1069,6 +1197,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 120, bytes: 220_000_000 },
         flat: false,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["--bind", "127.0.0.1:9000", "--bind-https", "127.0.0.1:9443", "--tunnel-addr", "127.0.0.1", "--data", "./data", "--assets", "./"],
             env: &[],
@@ -1111,6 +1241,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 400, bytes: 200_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["serve", "--config-dir", "./data"],
             env: &[
@@ -1163,6 +1295,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 1, bytes: 160_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["gui", "--datastore", "./data", "--nobrowser", "--noclient", "--nobanner"],
             env: &[],
@@ -1205,6 +1339,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 1, bytes: 120_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &[],
             env: &[
@@ -1250,6 +1386,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 1, bytes: 120_000_000 },
         flat: true,
+        secrets: &[],
+        entry_from: None,
         service: Some(Service {
             args: &["--hostname", "127.0.0.1", "--port", "3000", "./space"],
             env: &[],
@@ -1269,6 +1407,102 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "silverbullet-server-linux-x86_64.zip",
                 size: 21_077_446,
                 sha256: "daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14",
+            },
+        ],
+    },
+    // Pocket ID is one program with no extension. It needs a key of its own (`ENCRYPTION_KEY`) that the launcher makes for each
+    // installation, keeps in `data/.encryption-key` (mode 0o600) and gives it through the environment. The sign-in domain
+    // (WebAuthn) must be a name, not an IP address, so the address is `localhost` while the program listens on `127.0.0.1`
+    // only. "Open" is `/healthz` answering 204 (`docs/verification/cicli-linux-linux-g/pocket-id`).
+    ArchiveRecipe {
+        id: "pocket-id",
+        repo: "pocket-id/pocket-id",
+        layout: ArchiveLayout {
+            entry: "pocket-id",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Network;Security;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1, bytes: 160_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[],
+            env: &[("HOST", "127.0.0.1"), ("PORT", "1411"), ("APP_URL", "http://localhost:1411"), ("ANALYTICS_DISABLED", "true")],
+            port: 1411,
+            path: "/healthz",
+            status: &[200, 204],
+        }),
+        secrets: &[Secret { env: "ENCRYPTION_KEY", file: "data/.encryption-key", bytes: 32 }],
+        entry_from: None,
+        receipts: &[
+            Receipt {
+                tag: "v2.19.2",
+                name: "pocket-id_linux_amd64",
+                size: 80_273_568,
+                sha256: "85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb",
+            },
+            Receipt {
+                tag: "v2.19.3",
+                name: "pocket-id_linux_amd64",
+                size: 80_273_568,
+                sha256: "9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b",
+            },
+        ],
+    },
+    // Vikunja's `.zip` holds the program with the version in its file name (`vikunja-v2.8.0-linux-amd64`), a checksum file, a
+    // sample configuration and the licence: the program is installed as `vikunja`. Its address, database and files go to
+    // `data/` of the folder (its own default would be `~/.local/share/vikunja`); the key that signs sessions is made by the
+    // launcher for each installation. "Open" is `/health` answering 200 (`docs/verification/cicli-linux-linux-g/vikunja`).
+    ArchiveRecipe {
+        id: "vikunja",
+        repo: "go-vikunja/vikunja",
+        layout: ArchiveLayout {
+            entry: "vikunja",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;ProjectManagement;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 10, bytes: 200_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[],
+            env: &[
+                ("VIKUNJA_SERVICE_ROOTPATH", "."),
+                ("VIKUNJA_SERVICE_INTERFACE", "127.0.0.1:3456"),
+                ("VIKUNJA_SERVICE_PUBLICURL", "http://127.0.0.1:3456/"),
+                ("VIKUNJA_DATABASE_TYPE", "sqlite"),
+                ("VIKUNJA_DATABASE_PATH", "./data/vikunja.db"),
+                ("VIKUNJA_FILES_BASEPATH", "./data/files"),
+                ("VIKUNJA_METRICS_ENABLED", "false"),
+            ],
+            port: 3456,
+            path: "/health",
+            status: &[200],
+        }),
+        secrets: &[Secret { env: "VIKUNJA_SERVICE_SECRET", file: "data/.secret", bytes: 32 }],
+        entry_from: Some(EntryFrom { prefix: "vikunja-v", suffix: "-linux-amd64" }),
+        receipts: &[
+            Receipt {
+                tag: "v2.7.1",
+                name: "vikunja-v2.7.1-linux-amd64-full.zip",
+                size: 49_223_446,
+                sha256: "2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad",
+            },
+            Receipt {
+                tag: "v2.8.0",
+                name: "vikunja-v2.8.0-linux-amd64-full.zip",
+                size: 48_797_521,
+                sha256: "0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423",
             },
         ],
     },
@@ -1437,6 +1671,50 @@ mod tests {
         assert!(open(&["--listen", ":8080"], &[], 8080).is_some());
         assert!(open(&[], &[("BIND", "[::]:80")], 8080).is_some());
         assert!(open(&[], &[], 80).is_some());
+    }
+
+    #[test]
+    fn a_key_is_declared_inside_a_user_folder_and_never_on_the_command_line() {
+        for recipe in RECIPES {
+            for secret in recipe.secrets {
+                assert_eq!(secret.problem(recipe), None, "{}", recipe.id);
+            }
+            if let Some(from) = recipe.entry_from {
+                assert!(recipe.flat, "{}: a renamed program is at the top of a flat archive", recipe.id);
+                for receipt in recipe.receipts {
+                    // The name a release's file has inside is not the receipt's; what matters is that the rule is not empty.
+                    assert!(!from.prefix.is_empty() && !from.suffix.is_empty(), "{} {}", recipe.id, receipt.name);
+                }
+            }
+        }
+        let recipe = RECIPES.iter().find(|recipe| recipe.service.is_some() && !recipe.layout.user_folders.is_empty()).unwrap();
+        let folder = recipe.layout.user_folders[0].path;
+        let file: &'static str = Box::leak(format!("{folder}/key").into_boxed_str());
+        let ok = Secret { env: "SHIFT_PROOF_KEY", file, bytes: 32 };
+        assert_eq!(ok.problem(recipe), None);
+        let escaping: &'static str = Box::leak(format!("{folder}/../key").into_boxed_str());
+        for bad in [
+            Secret { file: "key", ..ok },
+            Secret { file: escaping, ..ok },
+            Secret { file: "/etc/key", ..ok },
+            Secret { file: "elsewhere/key", ..ok },
+            Secret { bytes: 8, ..ok },
+            Secret { bytes: 4096, ..ok },
+            Secret { env: "", ..ok },
+        ] {
+            assert!(bad.problem(recipe).is_some(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn the_name_of_a_program_with_the_version_in_it_is_matched_by_its_two_ends() {
+        let from = EntryFrom { prefix: "vikunja-v", suffix: "-linux-amd64" };
+        assert!(from.matches("vikunja-v2.8.0-linux-amd64"));
+        assert!(!from.matches("vikunja-v2.8.0-linux-amd64.sha256"));
+        assert!(!from.matches("config.yml.sample"));
+        assert!(!from.matches("vikunja-v-linux-amd6"));
+        let overlap = EntryFrom { prefix: "ab", suffix: "bc" };
+        assert!(!overlap.matches("abc"), "the two ends can't share a letter");
     }
 
     #[test]

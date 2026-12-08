@@ -72,13 +72,18 @@ test.before(async () => {
     {detached: true, stdio: ['ignore', 'ignore', 'pipe']},
   );
   test.browser = browser;
-  await new Promise((resolve, reject) => {
-    browser.stderr.on('data', chunk => {
-      const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
-      if (m) { test.debugPort = m[1]; resolve(); }
+  try {
+    await new Promise((resolve, reject) => {
+      browser.stderr.on('data', chunk => {
+        const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
+        if (m) { test.debugPort = m[1]; resolve(); }
+      });
+      setTimeout(() => reject(new Error('DevTools non parte')), 15000);
     });
-    setTimeout(() => reject(new Error('DevTools non parte')), 15000);
-  });
+  } catch (error) {
+    await closeChromeProfile(browser, profile);  // Chrome che non parte non deve restare vivo (#350)
+    throw error;
+  }
 });
 
 test.after(async () => {

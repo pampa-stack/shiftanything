@@ -175,7 +175,9 @@ for lingua in ('it', 'en'):
     const version = await pipe.send('Browser.getVersion');
     assert.ok(version.result.product.startsWith('Chrome/'));
   } else {
-    for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
+    let pronto = false;
+    for (let i = 0; i < 240 && !pronto; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); pronto = true; } catch { await sleep(250); } }
+    if (!pronto) throw new Error('DevTools non parte entro 60 s');
   }
 });
 test.after(async () => {

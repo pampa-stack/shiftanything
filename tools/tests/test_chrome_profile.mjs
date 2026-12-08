@@ -47,10 +47,15 @@ test('il finto si ferma da solo al limite di tempo e scrive al massimo LIMITE_FI
 });
 
 // Prova di #350: se un test fallisce o scade, non restano né il processo né la cartella.
-for (const scenario of ['fallisce', 'scade']) {
-  test(`dopo un test che ${scenario} non restano processi né profilo`, async () => {
+// Con FINTO_SENZA_GANCIO=1 il gancio sull'uscita è spento: deve bastare afterEach.
+// Con «esce» il processo termina senza afterEach: deve bastare il gancio.
+for (const [scenario, senzaGancio] of [['fallisce', true], ['scade', true], ['esce', false]]) {
+  test(`dopo un test che ${scenario}${senzaGancio ? ' (senza il gancio sull\'uscita)' : ''} non restano processi né profilo`, async () => {
+    const env = {...process.env, NODE_TEST_CONTEXT: undefined, SCENARIO: scenario};
+    if (senzaGancio) env.FINTO_SENZA_GANCIO = '1';
+    else delete env.FINTO_SENZA_GANCIO;
     const out = spawnSync(process.execPath, [fileURLToPath(new URL('./scenario_finto_chrome.mjs', import.meta.url))], {
-      env: {...process.env, NODE_TEST_CONTEXT: undefined, SCENARIO: scenario}, encoding: 'utf8', timeout: 30000,
+      env, encoding: 'utf8', timeout: 30000,
     });
     const trovato = out.stdout.match(/FINTO (\d+) (\S+)/);
     assert.ok(trovato, `lo scenario non ha avviato il finto:\n${out.stdout}${out.stderr}`);

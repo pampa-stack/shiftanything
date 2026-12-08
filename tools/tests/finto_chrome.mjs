@@ -43,7 +43,8 @@ function uccidiSubito(pid) {
   try { process.kill(-pid, 'SIGKILL'); } catch { /* gruppo già vuoto */ }
 }
 
-process.on('exit', () => {
+// FINTO_SENZA_GANCIO=1 lo spegne: la prova degli orfani così dimostra che afterEach basta da solo.
+if (!process.env.FINTO_SENZA_GANCIO) process.on('exit', () => {
   for (const {pid, dir} of vivi) {
     uccidiSubito(pid);
     try { rmSync(dir, {recursive: true, force: true}); } catch { /* profilo già tolto */ }

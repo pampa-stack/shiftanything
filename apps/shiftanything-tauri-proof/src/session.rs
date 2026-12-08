@@ -225,6 +225,7 @@ impl NativeState {
         // A question from an earlier run isn't shown out of the blue.
         if enabled {
             backend.forget_consent_questions();
+            backend.close_images_left_open();
         }
         backend.send(Command::Detect);
         if enabled {

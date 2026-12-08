@@ -651,6 +651,7 @@ fn install_at_with_profile(
                             destination: destination.as_deref(),
                             approved_replace: job.replace.then_some(job.approved_path).flatten(),
                             paths: job.paths,
+                            close: macos::close_image,
                         },
                     )
                 })
@@ -3005,21 +3006,80 @@ pub mod macos {
                     Duration::from_secs(300),
                 )
             };
-            let mut attached = attach();
-            for wait in [1, 2, 4, 8] {
-                if attached.is_ok() {
-                    break;
-                }
-                let _ = detach(mount);
-                std::thread::sleep(Duration::from_secs(wait));
-                attached = attach();
-            }
-            attached
+            attach_with_retry(attach, || close_leftover(mount), |wait| std::thread::sleep(Duration::from_secs(wait)))
         };
-        if let Err(reason) = attached {
-            return Err(format!("couldn't open the disk image: {reason}"));
-        }
+        attached?;
         with_open_image(mount, close_image, |close| copy_app_then(app, mount, existing, destination, approved_replace, expect, close))
+    }
+
+    /// Tries an attach up to five times. A failed attempt can leave the image half open: it is
+    /// closed before the next one, and if it stays open that is reported and nothing is retried.
+    fn attach_with_retry(
+        mut attach: impl FnMut() -> Result<String, String>,
+        mut close_leftover: impl FnMut() -> Result<(), String>,
+        mut pause: impl FnMut(u64),
+    ) -> Result<(), String> {
+        let mut waits = [1, 2, 4, 8].into_iter();
+        loop {
+            let Err(reason) = attach() else { return Ok(()) };
+            let failed = format!("couldn't open the disk image: {reason}");
+            close_leftover().map_err(|still_open| format!("{failed}. {still_open}"))?;
+            let Some(wait) = waits.next() else { return Err(failed) };
+            pause(wait);
+        }
+    }
+
+    /// Closes what a failed attach may have left at `mount`; nothing to do when nothing is there.
+    pub(super) fn close_leftover(mount: &Path) -> Result<(), String> {
+        if is_mounted(mount) { close_image(mount) } else { Ok(()) }
+    }
+
+    /// A folder with a volume on it lives on another device than its parent.
+    fn is_mounted(mount: &Path) -> bool {
+        use std::os::unix::fs::MetadataExt;
+        let device = |path: &Path| std::fs::metadata(path).map(|m| m.dev()).ok();
+        mount.parent().and_then(device).zip(device(mount)).is_some_and(|(parent, own)| parent != own)
+    }
+
+    /// The mount points an earlier run left open (closed or killed during an install), from
+    /// `hdiutil info -plist`: the launcher's own folders, holding an image from `cache` or one
+    /// whose file is gone. An install in progress elsewhere keeps its image file, in its own cache.
+    fn left_open(info: &plist::Value, cache: &Path) -> Vec<PathBuf> {
+        let images = info.as_dictionary().and_then(|d| d.get("images")).and_then(plist::Value::as_array);
+        let mut found = Vec::new();
+        for image in images.into_iter().flatten().filter_map(plist::Value::as_dictionary) {
+            let Some(file) = image.get("image-path").and_then(plist::Value::as_string).map(Path::new) else { continue };
+            if !file.starts_with(cache) && file.try_exists().unwrap_or(true) {
+                continue;
+            }
+            let entities = image.get("system-entities").and_then(plist::Value::as_array);
+            for entity in entities.into_iter().flatten().filter_map(plist::Value::as_dictionary) {
+                let Some(mount) = entity.get("mount-point").and_then(plist::Value::as_string).map(Path::new) else { continue };
+                let ours = mount.parent() == Some(Path::new("/private/tmp"))
+                    && mount.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("shiftanything-dmg-"));
+                if ours {
+                    found.push(mount.to_path_buf());
+                }
+            }
+        }
+        found
+    }
+
+    /// Closes the disk images an earlier run left open. Never by force: one in use stays.
+    pub(crate) fn close_images_left_open(cache: &Path) {
+        let _one_at_a_time = DISK_IMAGES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let Ok(info) = process::run(HDIUTIL, &["info", "-plist"], Duration::from_secs(60)) else { return };
+        let Ok(info) = plist::Value::from_reader_xml(info.as_bytes()) else { return };
+        for mount in left_open(&info, cache) {
+            let Some(path) = mount.to_str() else { continue };
+            match process::run(HDIUTIL, &["detach", path, "-quiet"], Duration::from_secs(60)) {
+                Ok(_) => {
+                    log::info!("closed a disk image left open at {path}");
+                    let _ = std::fs::remove_dir(&mount);
+                }
+                Err(reason) => log::warn!("a disk image left open at {path} couldn't be closed: {reason}"),
+            }
+        }
     }
 
     /// Closes a disk image, by force when a normal detach fails. `Err` when it stays open.
@@ -3869,6 +3929,61 @@ pub mod macos {
         // A failure before the copy ends still says the image stayed open.
         let error = with_open_image::<()>(&source, stuck, |_| Err("bad package".into())).unwrap_err();
         assert!(error.contains("bad package") && error.contains("still open"), "{error}");
+    }
+
+    #[test]
+    fn a_failed_attach_that_leaves_the_image_open_is_reported_and_not_retried() {
+        let mut attempts = 0;
+        let error = attach_with_retry(
+            || {
+                attempts += 1;
+                Err("busy".into())
+            },
+            || Err("still open".into()),
+            |_| {},
+        )
+        .unwrap_err();
+        assert!(attempts == 1 && error.contains("busy") && error.contains("still open"), "{error}");
+        // Closed cleanly, it is tried again.
+        let mut left = 1;
+        let attach = || {
+            if left == 0 {
+                return Ok(String::new());
+            }
+            left -= 1;
+            Err("busy".into())
+        };
+        assert_eq!(attach_with_retry(attach, || Ok(()), |_| {}), Ok(()));
+        // An ordinary folder holds no volume.
+        assert!(close_leftover(tempfile::tempdir().unwrap().path()).is_ok());
+    }
+
+    #[test]
+    fn only_the_launchers_own_abandoned_images_are_closed() {
+        let root = tempfile::tempdir().unwrap();
+        let cache = root.path().join("cache");
+        let elsewhere = root.path().join("someone.dmg");
+        std::fs::write(&elsewhere, "x").unwrap();
+        let image = |file: &Path, mount: &str| {
+            let text = |value: &str| plist::Value::String(value.into());
+            let entity = plist::Value::Dictionary(plist::Dictionary::from_iter([("mount-point", text(mount))]));
+            plist::Value::Dictionary(plist::Dictionary::from_iter([
+                ("image-path", text(&file.display().to_string())),
+                ("system-entities", plist::Value::Array(vec![entity])),
+            ]))
+        };
+        let images = vec![
+            image(&cache.join("downloads/a.dmg"), "/private/tmp/shiftanything-dmg-own"),
+            image(&root.path().join("deleted.dmg"), "/private/tmp/shiftanything-dmg-gone"),
+            // Another launcher's install in progress, and volumes that are not the launcher's.
+            image(&elsewhere, "/private/tmp/shiftanything-dmg-busy"),
+            image(&cache.join("downloads/b.dmg"), "/Volumes/Mine"),
+            image(&root.path().join("deleted.dmg"), "/Volumes/shiftanything-dmg-x"),
+        ];
+        let info = plist::Value::Dictionary(plist::Dictionary::from_iter([("images", plist::Value::Array(images))]));
+        let found = left_open(&info, &cache);
+        assert_eq!(found, ["own", "gone"].map(|n| PathBuf::from(format!("/private/tmp/shiftanything-dmg-{n}"))));
+        assert!(left_open(&plist::Value::Boolean(true), &cache).is_empty());
     }
 
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess

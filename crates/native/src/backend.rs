@@ -491,6 +491,15 @@ impl NativeBackend {
         crate::mac_consent::answer(&self.paths, app, sha256, yes)
     }
 
+    /// Closes, in the background, the disk images an earlier run left open (macOS, #456).
+    pub fn close_images_left_open(&self) {
+        #[cfg(target_os = "macos")]
+        {
+            let cache = crate::paths::resolve_existing(&self.paths.cache);
+            std::thread::spawn(move || install::macos::close_images_left_open(&cache));
+        }
+    }
+
     pub fn forget_consent_questions(&self) {
         crate::mac_consent::forget_questions(&self.paths);
     }

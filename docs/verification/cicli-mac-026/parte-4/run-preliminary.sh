@@ -2,7 +2,7 @@
 # Protected preliminary open, derived from our cicli-mac-026/run-air.sh.
 # No native install/update or lifecycle qualification. Usage: run-air.sh <app-id>
 # from <worktree>/.prova/proof with preliminary-jobs.json and .shift-owned.
-# HOME, Keychain, downloads, Applications and Trash stay in that private root. No images.
+# Private HOME/Keychain/Trash; explicit backup and cleanup of new outside entries. No images.
 set -euo pipefail
 umask 077
 root="$(cd "$(dirname "$0")" && pwd -P)"
@@ -53,14 +53,24 @@ cleanup() {
         fi
     fi
     if [[ "$profile" == "$root/profile-$id."* && -f "$profile/.shift89-cycle" ]]; then
-        python3 -I - "$root" "$profile" <<'CLEANPY'
+        python3 -I - "$root" "$profile" "$out" <<'CLEANPY'
 from pathlib import Path
 import os,shutil,sys
-root,profile=map(Path,sys.argv[1:]); planned=set((root/'cleanup-paths.txt').read_text().splitlines())
+root,profile,out=map(Path,sys.argv[1:]); planned=set((root/'cleanup-paths.txt').read_text().splitlines())
 assert str(profile) in planned and profile.parent==root and (profile/'.shift89-cycle').is_file()
 assert not os.path.ismount(profile/'tmp/mount'), 'STOP: private image still mounted; profile retained'
 for path in sorted((profile/'Library/Preferences').rglob('*.plist')):
     print('PRIVATE PREFERENCE PATH', path.relative_to(profile))
+backup=profile/'.outside-backup'
+if backup.exists():
+    retained=out/('outside-backup-'+profile.name)
+    with (root/'cleanup-paths.txt').open('a') as plan:
+        plan.write(str(retained)+'\n')
+    assert not retained.exists() and not backup.is_symlink()
+    backup.rename(retained)
+    shutil.copy2(profile/'outside-cleanup-paths.txt', retained/'cleanup-paths.txt')
+    shutil.copy2(profile/'outside-baseline.json', retained/'baseline-metadata.json')
+    print('BACKUP RETAINED PRIVATE', retained)
 shutil.rmtree(profile)
 assert not profile.exists()
 print("PASS PROFILE REMOVED")
@@ -87,4 +97,4 @@ outside > "$out/outside-before.txt"
 printf 'synthetic user data\n' > "$profile/synthetic-user-data.txt"
 mkdir -p "$profile/"{tmp,Applications,.Trash,Library/Caches/ShiftAnything,Library/Keychains}
 touch "$profile/.shift280-profile"
-python3 "$root/keychain-session.py" "$profile" --timeout "${SHIFT_CYCLE_SECONDS:-300}" -- /usr/bin/python3 "$root/preliminary-open.py" "$id" "$profile" "$out"
+python3 "$root/keychain-session.py" "$profile" --cleanup-new-entries --timeout "${SHIFT_CYCLE_SECONDS:-300}" -- /usr/bin/python3 "$root/preliminary-open.py" "$id" "$profile" "$out"

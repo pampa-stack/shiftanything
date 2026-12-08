@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Own Air proof: old install/open, normal update, new open, native remove."""
+import datetime
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    app_id, home, out = sys.argv[1:]
+    home, out = Path(home), Path(out)
+    root = home.parent
+    assert root.name == 'proof' and root.parent.name == '.prova'
+    assert (root / '.shift-owned').is_file() and (root / '.air-authorized').is_file()
+    assert os.environ['HOME'] == str(home) and os.environ['CFFIXED_USER_HOME'] == str(home)
+    assert (home / '.shift280-profile').is_file()
+    common = load('preliminary', root / 'preliminary-open.py')
+    static = load('static_air', root / 'static-air.py')
+    job = next(x for x in json.loads((root / 'preliminary-jobs.json').read_text()) if x['id'] == app_id)
+    repo = dict(line.split('\t') for line in (root / 'repos.tsv').read_text().splitlines())[app_id]
+    packages = [line.split('\t') for line in (root / (app_id + '.tsv')).read_text().splitlines()]
+    assert len(packages) == 2
+    releases = []
+    for tag, name, size, digest, url in packages:
+        releases.append(dict(tag=tag, version=tag.removeprefix('v'), name=tag, published_at=None,
+                             html_url=f'https://github.com/{repo}/releases/tag/{tag}', notes='',
+                             prerelease=False, assets=[dict(name=name, size=int(size), sha256=digest, url=url)]))
+    (home / 'Library/Caches/ShiftAnything/releases.json').write_text(json.dumps({
+        'entries': {}, 'versions': {repo: [int(time.time()), releases[::-1]]}}) + '\n')
+    observer = subprocess.run([str(root / 'ax'), str(os.getpid()), 'tree'],
+                              capture_output=True, text=True, timeout=20)
+    assert 'NO WINDOWS' in observer.stdout and 'trusted=true' in observer.stdout
+    print('PASS own AX observer trusted; no permission requested', flush=True)
+    print('NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout', flush=True)
+    env = {key: value for key, value in os.environ.items()
+           if key in {'HOME', 'CFFIXED_USER_HOME', 'TMPDIR', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',
+                      'XDG_CACHE_HOME', 'CRAFT_VERSIONS_FILE'}}
+    env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
+    def phase(name):
+        print('BEGIN NATIVE', app_id, name, flush=True)
+        result = subprocess.run([str(root / 'lotto-cycle'), app_id, name], env=env,
+                                capture_output=True, text=True, timeout=920)
+        print(result.stdout, end='', flush=True)
+        if result.returncode:
+            raise RuntimeError('STOP native phase ' + name + ': ' + result.stderr[-1500:])
+    def bundle_gate(tag):
+        bundles = list((home / 'Applications').glob('*.app'))
+        assert len(bundles) == 1
+        bundle = bundles[0]
+        checks = {}
+        failure = static.inspect_bundle(root, home, bundle, checks)
+        (out / ('native-static-' + tag + '.json')).write_text(json.dumps(checks, indent=2) + '\n')
+        if failure:
+            raise RuntimeError('STOP installed bundle: ' + failure)
+        identity = checks['identity']
+        assert identity['CFBundleIdentifier'] == job['identity']['CFBundleIdentifier']
+        assert identity['CFBundleShortVersionString'] == tag.removeprefix('v')
+        assert checks['signature_identity'] == job['signature_identity']
+        print('PASS copied native bundle static gate', tag, identity, checks['signature_identity'], flush=True)
+        return bundle, identity
+    def open_check(phase_name, bundle, identity):
+        common.system_windows(root)
+        opened = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        phase(phase_name)
+        pattern = '^' + re.escape(str(home / 'Applications')) + '/'
+        main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
+        ids = []
+        for _ in range(40):
+            common.system_windows(root)
+            ids = common.pids(['-f', main_pattern])
+            if ids:
+                break
+            time.sleep(0.5)
+        if not ids:
+            raise RuntimeError('STOP no private app process after native open')
+        print('PRIVATE APP PIDS', ids, flush=True)
+        for _ in range(16):
+            time.sleep(0.5)
+            common.system_windows(root)
+        state = common.run(([str(root / 'ax-roles'), ids[0]] if app_id == 'clipy'
+                            else [str(root / 'ax'), ids[0], 'tree']), 20)
+        print('APP A11Y\n' + state, flush=True)
+        if 'AXWindow' not in state and 'AXMenuBar' not in state:
+            raise RuntimeError('STOP no accessible window or menu bar')
+        bid = identity['CFBundleIdentifier']
+        log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
+                          '--predicate', 'subsystem == "com.apple.TCC"'], 90)
+        lines = log.splitlines()
+        ours = {m.group(1) for line in lines if 'AUTHREQ_ATTRIBUTION' in line and f'identifier={bid},' in line
+                for m in [re.search(r'msgID=([0-9.]+)', line)] if m}
+        asked = {}
+        for line in lines:
+            message = re.search(r'msgID=([0-9.]+)', line)
+            if not message or message.group(1) not in ours:
+                continue
+            service = re.search(r'service=(kTCCService\w+)', line)
+            if service:
+                asked.setdefault(message.group(1), [service.group(1)[11:], False])
+            if 'PROMPT' in line.upper() and message.group(1) in asked:
+                asked[message.group(1)][1] = True
+        prompted = sorted({service for service, shown in asked.values() if shown})
+        print('TCC', phase_name, 'services', sorted({s for s, _ in asked.values()}), 'prompted', prompted, flush=True)
+        if prompted or not any(f'identifier={bid},' in line for line in lines):
+            raise RuntimeError('STOP permission prompt or missing TCC attribution evidence')
+        for sig in (signal.SIGTERM, signal.SIGKILL):
+            for pid in common.pids(['-f', pattern]):
+                try:
+                    os.kill(int(pid), sig)
+                except ProcessLookupError:
+                    pass
+            time.sleep(0.5)
+        assert not common.pids(['-f', pattern])
+        print('PASS private app processes absent after', phase_name, flush=True)
+    phase('install')
+    bundle, identity = bundle_gate(packages[0][0])
+    open_check('open-before', bundle, identity)
+    phase('update')
+    bundle, identity = bundle_gate(packages[1][0])
+    open_check('open', bundle, identity)
+    phase('remove')
+    assert (home / 'synthetic-user-data.txt').read_bytes() == b'synthetic user data\n'
+    print('PASS NATIVE LIFECYCLE', app_id, 'await outside cleanup and personal Keychain final checks', flush=True)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as error:
+        print('FAIL', error, flush=True)
+        sys.exit(1)

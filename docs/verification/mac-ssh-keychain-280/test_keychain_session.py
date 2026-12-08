@@ -36,6 +36,19 @@ class KeychainSessionTests(unittest.TestCase):
             self.assertIn(str(residue), diagnostic.getvalue())
             self.assertTrue(residue.is_file())
 
+    def test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            known = root / 'ContextStoreAgent.plist'
+            known.touch()
+            guard = module.PreferenceGuard(root)
+            known.write_bytes(b'synthetic change')
+            guard.check()
+            new = root / 'loginwindow.plist'
+            new.touch()
+            with self.assertRaisesRegex(RuntimeError, 'loginwindow.plist'):
+                guard.check()
+
     def test_existing_apple_system_change_is_recorded_without_reading_values(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

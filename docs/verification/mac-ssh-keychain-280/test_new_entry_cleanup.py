@@ -1,0 +1,259 @@
+"""Synthetic own fixtures only. No test touches a real login Library."""
+import importlib.util
+import io
+import os
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('new_entry_cleanup', Path(__file__).with_name('new_entry_cleanup.py'))
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class CleanupTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.login = self.root / 'login'
+        self.prefs = self.login / 'Library/Preferences'
+        self.prefs.mkdir(parents=True)
+        self.home = self.root / 'private'
+        self.home.mkdir()
+        (self.home / '.shift280-profile').touch()
+
+    def guard(self, domains=()):
+        return module.NewEntryCleanup(self.login, self.home, lambda _home: set(domains))
+
+    def test_backup_precedes_defaults_delete_and_old_entries_are_preserved(self):
+        old = self.prefs / 'org.example.old.plist'
+        old.write_bytes(b'old synthetic data')
+        (self.prefs / '.GlobalPreferences.plist').touch()
+        guard = self.guard()
+        new = self.prefs / 'org.example.new.plist'
+        new.write_bytes(b'new synthetic data')
+        def delete(args, **kwargs):
+            backup = self.home / '.outside-backup/Library/Preferences' / new.name
+            self.assertEqual(backup.read_bytes(), new.read_bytes())
+            self.assertEqual(args, ['/usr/bin/defaults', 'delete', 'org.example.new'])
+            self.assertEqual(kwargs['env']['HOME'], str(self.login))
+            self.assertNotIn('CFFIXED_USER_HOME', kwargs['env'])
+            self.assertIn(str(new), (self.home / 'outside-cleanup-paths.txt').read_text())
+            new.unlink()
+            return SimpleNamespace(returncode=0)
+        waited = []
+        with patch('sys.stdout', io.StringIO()) as receipt:
+            guard.check()
+            guard.finish({'HOME': str(self.home), 'CFFIXED_USER_HOME': str(self.home)}, wait=waited.append, run=delete)
+        self.assertTrue(waited)
+        self.assertFalse(new.exists())
+        self.assertEqual(old.read_bytes(), b'old synthetic data')
+        self.assertIn('CREATED', receipt.getvalue())
+        self.assertIn('BACKUP', receipt.getvalue())
+        self.assertIn('REMOVED', receipt.getvalue())
+        self.assertNotIn('synthetic data', receipt.getvalue())
+
+    def test_new_folder_backup_does_not_follow_links_and_preserves_old_folder(self):
+        support = self.login / 'Library/Application Support'
+        support.mkdir()
+        old = support / 'old-app'
+        old.mkdir()
+        (old / 'keep').write_bytes(b'baseline')
+        guard = self.guard()
+        new = support / 'new-app'
+        new.mkdir()
+        (new / 'payload').write_bytes(b'synthetic')
+        (new / 'link').symlink_to(old, target_is_directory=True)
+        guard.finish({}, wait=lambda _seconds: None)
+        backup = self.home / '.outside-backup/Library/Application Support/new-app'
+        self.assertEqual((backup / 'payload').read_bytes(), b'synthetic')
+        self.assertTrue((backup / 'link').is_symlink())
+        self.assertEqual((old / 'keep').read_bytes(), b'baseline')
+        self.assertFalse(new.exists())
+
+    def test_existing_change_and_removal_stop_without_reading_or_deleting_the_entry(self):
+        old = self.prefs / 'org.example.old.plist'
+        old.write_bytes(b'baseline')
+        guard = self.guard()
+        for remove in (False, True):
+            with self.subTest(remove=remove):
+                old.unlink() if remove else old.write_bytes(b'changed')
+                with patch.object(Path, 'open', side_effect=AssertionError('no baseline values read')):
+                    with self.assertRaisesRegex(RuntimeError, 'existing entries changed'):
+                        guard.check()
+
+    def test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned(self):
+        names = [name + '.plist' for name in ('ContextStoreAgent', 'TokenBucketRateLimiter',
+                 'diagnostics_agent', 'familycircled', 'knowledge-agent', 'pbs',
+                 'siriknowledged', 'mbuseragent', 'sharedfilelistd', 'loginwindow')]
+        names.append('systemgroup.com.apple.synthetic.plist')
+        for name in names:
+            (self.prefs / name).touch()
+        guard = self.guard(['pbs'])
+        for name in names:
+            if name != 'pbs.plist':
+                (self.prefs / name).write_bytes(b'synthetic change')
+        guard.check()
+        (self.prefs / 'pbs.plist').write_bytes(b'owned app')
+        with self.assertRaisesRegex(RuntimeError, 'pbs.plist'):
+            guard.check()
+
+    def test_nearby_names_and_deleted_system_agent_still_stop(self):
+        known = self.prefs / 'ContextStoreAgent.plist'
+        nearby = self.prefs / 'ContextStoreAgent.extra.plist'
+        known.touch()
+        nearby.touch()
+        guard = self.guard()
+        nearby.write_bytes(b'changed')
+        with self.assertRaisesRegex(RuntimeError, 'ContextStoreAgent.extra'):
+            guard.check()
+        nearby.write_bytes(b'changed again')
+        known.unlink()
+        with self.assertRaisesRegex(RuntimeError, 'ContextStoreAgent.plist'):
+            guard.check()
+
+    def test_existing_apple_noise_is_recorded_but_owned_helper_is_blocked(self):
+        system = self.prefs / 'com.apple.system.plist'
+        helper = self.prefs / 'com.apple.synthetic-helper.plist'
+        system.touch()
+        helper.touch()
+        caches = self.login / 'Library/Caches'
+        caches.mkdir()
+        cache = caches / 'com.apple.nsservicescache.plist'
+        cache.touch()
+        guard = self.guard(['com.apple.synthetic-helper'])
+        system.write_bytes(b'noise')
+        cache.write_bytes(b'noise')
+        with patch('sys.stdout', io.StringIO()) as receipt:
+            guard.check()
+        self.assertIn(str(system), receipt.getvalue())
+        self.assertIn(str(cache), receipt.getvalue())
+        helper.write_bytes(b'app')
+        with self.assertRaises(RuntimeError) as error:
+            guard.check()
+        self.assertIn(str(helper), str(error.exception))
+
+    def test_reappearance_after_wait_fails_and_keeps_backup(self):
+        guard = self.guard()
+        new = self.prefs / 'com.apple.new.plist'
+        new.touch()
+        def delete(*_args, **_kwargs):
+            new.unlink()
+            return SimpleNamespace(returncode=0)
+        def recreate(_seconds):
+            new.touch()
+        with self.assertRaisesRegex(RuntimeError, 'reappeared'):
+            guard.finish({}, wait=recreate, run=delete)
+        self.assertTrue(new.exists())
+        self.assertTrue((self.home / '.outside-backup/Library/Preferences' / new.name).exists())
+
+    def test_copy_failure_never_deletes_the_new_entry(self):
+        guard = self.guard()
+        new = self.prefs / 'org.example.new.plist'
+        new.touch()
+        with patch.object(module.shutil, 'copy2', side_effect=OSError('synthetic disk error')), patch.object(module.subprocess, 'run') as delete:
+            with self.assertRaises(OSError):
+                guard.finish({}, wait=lambda _seconds: None, run=delete)
+            delete.assert_not_called()
+        self.assertTrue(new.exists())
+
+    def test_second_backup_failure_leaves_both_new_entries_in_place(self):
+        guard = self.guard()
+        first = self.prefs / 'org.example.a.plist'
+        second = self.prefs / 'org.example.b.plist'
+        first.touch()
+        second.touch()
+        real_copy = module.shutil.copy2
+        def copy(source, destination, **kwargs):
+            if source == second:
+                raise OSError('synthetic second-copy failure')
+            return real_copy(source, destination, **kwargs)
+        with patch.object(module.shutil, 'copy2', side_effect=copy), patch.object(module.subprocess, 'run') as delete:
+            with self.assertRaises(OSError):
+                guard.finish({}, wait=lambda _seconds: None, run=delete)
+            delete.assert_not_called()
+        self.assertTrue(first.exists())
+        self.assertTrue(second.exists())
+        self.assertTrue((self.home / 'outside-baseline.json').exists())
+
+    def test_new_byhost_file_cannot_delete_a_preexisting_domain(self):
+        old = self.prefs / 'org.example.old.plist'
+        old.touch()
+        byhost = self.prefs / 'ByHost'
+        byhost.mkdir()
+        guard = self.guard()
+        new = byhost / 'org.example.old.12345678-1234-1234-1234-123456789abc.plist'
+        new.touch()
+        with patch.object(module.subprocess, 'run') as delete:
+            with self.assertRaisesRegex(RuntimeError, 'existing domain'):
+                guard.finish({}, wait=lambda _seconds: None, run=delete)
+            delete.assert_not_called()
+        self.assertTrue(old.exists())
+        self.assertTrue(new.exists())
+
+    def test_new_top_level_symlink_is_never_followed_or_removed(self):
+        guard = self.guard()
+        target = self.root / 'unrelated'
+        target.write_bytes(b'synthetic untouched')
+        link = self.prefs / 'org.example.new.plist'
+        link.symlink_to(target)
+        with self.assertRaisesRegex(RuntimeError, 'unsafe new entry'):
+            guard.finish({}, wait=lambda _seconds: None)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(target.read_bytes(), b'synthetic untouched')
+
+    def test_new_global_alias_cannot_delete_personal_global_preferences(self):
+        guard = self.guard()
+        new = self.prefs / 'NSGlobalDomain.plist'
+        new.touch()
+        with patch.object(module.subprocess, 'run') as delete:
+            with self.assertRaisesRegex(RuntimeError, 'identify new preference domain'):
+                guard.finish({}, wait=lambda _seconds: None, run=delete)
+            delete.assert_not_called()
+        self.assertTrue(new.exists())
+
+    def test_absent_cached_domain_still_removes_only_the_backed_new_file(self):
+        guard = self.guard()
+        new = self.prefs / 'org.example.empty.plist'
+        new.touch()
+        def absent(*args, **kwargs):
+            self.assertTrue((self.home / '.outside-backup/Library/Preferences' / new.name).exists())
+            return SimpleNamespace(returncode=1, stderr=b'Domain (org.example.empty) not found.\nDefaults have not been changed.\n')
+        guard.finish({}, wait=lambda _seconds: None, run=absent)
+        self.assertFalse(new.exists())
+
+    def assert_defaults_error_preserves_backup_and_entry(self, diagnostic):
+        guard = self.guard()
+        new = self.prefs / 'org.example.new.plist'
+        new.touch()
+        with self.assertRaisesRegex(RuntimeError, 'defaults delete failed'):
+            guard.finish({}, wait=lambda _seconds: None,
+                         run=lambda *_args, **_kwargs: SimpleNamespace(returncode=1, stderr=diagnostic))
+        self.assertTrue(new.exists())
+        self.assertTrue((self.home / '.outside-backup/Library/Preferences' / new.name).exists())
+
+    def test_defaults_permission_error_preserves_backup_and_entry(self):
+        self.assert_defaults_error_preserves_backup_and_entry(b'Permission denied')
+
+    def test_missing_other_domain_cannot_authorize_removal(self):
+        self.assert_defaults_error_preserves_backup_and_entry(
+            b'Domain (org.example.someone-else) not found.\nDefaults have not been changed.')
+
+    def test_new_mounted_entry_is_never_copied_or_removed(self):
+        caches = self.login / 'Library/Caches'
+        caches.mkdir()
+        guard = self.guard()
+        new = caches / 'new-mount'
+        new.mkdir()
+        with patch.object(module.os.path, 'ismount', side_effect=lambda path: path == new), patch.object(module.shutil, 'copytree') as copy:
+            with self.assertRaisesRegex(RuntimeError, 'mounted new entry'):
+                guard.finish({}, wait=lambda _seconds: None)
+            copy.assert_not_called()
+        self.assertTrue(new.exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

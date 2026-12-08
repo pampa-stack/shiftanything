@@ -57,25 +57,6 @@
     ]
   },
   {
-    "id": "hermes-agent",
-    "source": "https://hermesagent.com/desktop",
-    "tag": "desktop-0f4598039095",
-    "url": "https://hermes-assets.nousresearch.com/Hermes-Setup.dmg?build=0f4598039095",
-    "sha256": "b61e047efe3059faf1c55fec3252e661f2d2a993a7a3eebf5cc6a9aa5c1790f5",
-    "bytes": 6752854,
-    "bundle": "Hermes.app",
-    "identity": {
-      "CFBundleIdentifier": "com.nousresearch.hermes.setup",
-      "CFBundleShortVersionString": "0.0.1",
-      "CFBundleVersion": "0.0.1",
-      "CFBundleExecutable": "Hermes-Setup"
-    },
-    "signature_identity": [
-      "Identifier=com.nousresearch.hermes.setup",
-      "TeamIdentifier=T2F6S8MF7C"
-    ]
-  },
-  {
     "id": "sumatrapdf",
     "source": "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
     "tag": "26.12.07.1",
@@ -95,22 +76,41 @@
     ]
   },
   {
-    "id": "webodm",
-    "source": "https://webodm.org/download/",
-    "tag": "v3.3.0-manager",
-    "url": "https://github.com/WebODM/WebODM/releases/download/v3.3.0/WebODM_Manager.dmg",
-    "sha256": "a6ee268bbd14a243e0801c73e199722e48d966a5cf12b3f2a7aa9c5ed10671b7",
-    "bytes": 3854162,
-    "bundle": "WebODM Manager.app",
+    "id": "openra",
+    "source": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+    "tag": "release-20250330",
+    "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+    "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
+    "bytes": 159559841,
+    "bundle": "OpenRA - Red Alert.app",
     "identity": {
-      "CFBundleIdentifier": "com.masseranolabs.WebODM-Manager",
-      "CFBundleShortVersionString": "1.5.1",
-      "CFBundleVersion": "1",
-      "CFBundleExecutable": "WebODM Manager"
+      "CFBundleIdentifier": "net.openra.mod.ra",
+      "CFBundleShortVersionString": "release-20250330",
+      "CFBundleVersion": "release-20250330",
+      "CFBundleExecutable": "Launcher"
     },
     "signature_identity": [
-      "Identifier=com.masseranolabs.WebODM-Manager",
-      "TeamIdentifier=A43476BK95"
+      "Identifier=net.openra.mod.ra",
+      "TeamIdentifier=XT33TSN4G6"
+    ]
+  },
+  {
+    "id": "jellyfin",
+    "source": "https://repo.jellyfin.org/?path=/server/macos/latest-stable/arm64",
+    "tag": "12.4-macos-arm64",
+    "url": "https://repo.jellyfin.org/files/server/macos/latest-stable/arm64/jellyfin_12.4-arm64.dmg",
+    "sha256": "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d",
+    "bytes": 164688052,
+    "bundle": "Jellyfin.app",
+    "identity": {
+      "CFBundleIdentifier": "Jellyfin.Server",
+      "CFBundleShortVersionString": "12.4",
+      "CFBundleVersion": "12.4",
+      "CFBundleExecutable": "Jellyfin Server"
+    },
+    "signature_identity": [
+      "Identifier=Jellyfin.Server",
+      "TeamIdentifier=6YC6EAV7ES"
     ]
   }
 ]

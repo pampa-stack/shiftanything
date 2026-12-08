@@ -4,7 +4,7 @@ Censimento chiuso l’08/12/2026 alle 02:46 CET: **618 schede** nella base conge
 
 **157 schede hanno una distribuzione ufficiale Mac arm64/universal dichiarata o misurata**, non ancora verificata sul Mac. Sono incluse **21 CLI/server** e **3 distribuzioni solo PKG**: il numero non equivale alle app desktop qualificabili. Sono escluse dal totale Wazuh Agent (prodotto diverso dal server della scheda), Hermes-Setup (bootstrapper) e WebODM Manager (manager Docker), conservati fra le **61 altre piste Mac**. Per **221** schede non è stato individuato un asset Mac nelle fonti ispezionate.
 
-Filtro statico completo: **176 tentativi su 148 schede**, oltre a **18 ricevute precedenti** riutilizzate per la versione specificata. **8 PASS tecnici**, dei quali 2 installer/manager non qualificabili e **6 vere candidate**: Clipy, TigerVNC, GRASS, SumatraPDF, OpenRA e Jellyfin. Solo Clipy è stata aperta, in due prove preliminari distinte: entrambe fallite per preferenze esterne. **0 cicli nativi completati, 0 nuove qualifiche: Mac179**. Gli altri avvii sono sospesi mentre viene predisposto il metodo con pulizia esplicita autorizzato dalla regia. Questa ricevuta non dichiara zero candidate.
+Filtro statico completo: **176 tentativi su 148 schede**, oltre a **18 ricevute precedenti** riutilizzate per la versione specificata. **8 PASS tecnici**, dei quali 2 installer/manager non qualificabili e **6 vere candidate**: Clipy, TigerVNC, GRASS, SumatraPDF, OpenRA e Jellyfin. Clipy e SumatraPDF sono state aperte in prove protette. Clipy 1.4.2 passa la preliminare con metodo A; il ciclo nativo 1.4.1→1.4.2 si ferma dopo installazione e apertura della 1.4.1 per una vera finestra di sistema Accessibilità ([#352](https://github.com/pampa-stack/shiftanything/issues/352)), mai risposta. Ricetta provvisoria rimossa. Sumatra si ferma per ContextStoreAgent preesistente, successivamente riconosciuto dalla regia come rumore di sistema; nessuna attribuzione alla app. **0 cicli nativi completati, 0 nuove qualifiche: Mac179**. Le altre cinque candidate restano da provare; avvii sospesi finché la finestra Clipy di sistema rimane. Il censimento non dichiara zero candidate. Sono aggiunte separatamente quattro ricevute statiche delle versioni precedenti Clipy/OpenRA/TigerVNC/GRASS, tutte PASS; i 176 tentativi iniziali non le includono.
 
 ## Fonti e limiti del censimento
 
@@ -22,10 +22,10 @@ La sola importazione CFPreferences/NSUserDefaults, anche Swift e nei helper, **n
 
 | Candidata | Versione e bundle | Esito dopo filtro |
 | --- | --- | --- |
-| Clipy | 1.4.2, Clipy.app | PASS statico; FAIL preliminare con entrambi i metodi di avvio |
+| Clipy | 1.4.2, Clipy.app | PASS statico e preliminare A; ciclo nativo STOP finestra Accessibilità della1.4.1 |
 | TigerVNC | 1.16.0, TigerVNC.app | PASS statico; apertura non eseguita |
 | GRASS | 8.5.0, GRASS-8.5.app | PASS statico; apertura non eseguita |
-| SumatraPDF | Mac26.12.07.1, SumatraPDF.app | PASS statico; apertura non eseguita |
+| SumatraPDF | Mac26.12.07.1, SumatraPDF.app | PASS statico; preliminare STOP rumore Apple preesistente, da riprovare |
 | OpenRA | release-20250330, Dune2000/RedAlert/TiberianDawn | Tutti e 3 i bundle PASS statico; apertura non eseguita |
 | Jellyfin | server Mac12.4, Jellyfin.app | PASS statico; apertura non eseguita |
 
@@ -506,3 +506,16 @@ Un record per scheda, anche se ha più varianti. Ogni esito indica il primo STOP
 | **Zabbix** (`zabbix`) | nessun asset Mac individuato | n.e. / n.e. | Nessun asset Mac nella release in catalogo/latest e nelle pagine ufficiali ispezionate; nessuna apertura — [fonte](https://github.com/zabbix/zabbix/releases/latest) |
 | **Zammad** (`zammad`) | nessun asset Mac individuato | n.e. / n.e. | Nessun asset Mac nella release in catalogo/latest e nelle pagine ufficiali ispezionate; nessuna apertura — [fonte](https://github.com/zammad/zammad/releases/latest) |
 | **Zeal** (`zeal`) | nessun asset Mac individuato | n.e. / n.e. | Nessun asset Mac nella release in catalogo/latest e nelle pagine ufficiali ispezionate; nessuna apertura — [fonte](https://github.com/zealdocs/zeal/releases/tag/v0.9.2) |
+
+
+## Metodo A e ciclo nativo interrotto — aggiornamento 03:15 CET
+
+Metodo A opt-in della [guida helper](../../mac-ssh-keychain-280/README.md): baseline persistente, piano dei percorsi, backup di tutte le nuove voci prima della prima rimozione, invalidazione dei soli domini nuovi con ambiente reale, rimozione esatta e ricontrollo dopo10s. Le voci preesistenti non vengono cancellate. La guardia predefinita conserva lo STOP sulle nuove preferenze; questa modalità richiede `--cleanup-new-entries` esplicito. Non è una sandbox e non copre il contenuto di directory personali già esistenti.
+
+[37 test sintetici Air](cleanup-new-tests.txt), inclusi fallimento copia prima/seconda voce, errore defaults, ricomparsa, dominio ByHost presente, alias globali, mount e symlink; i20 casi preesistenti restano verdi. [Due regressioni rosse](system-agent-red.txt) senza l'elenco chiuso Apple senza prefisso. Esclusi dall'eccezione i domini dell'app/helper, le cancellazioni e i nomi simili. Il fallback per il plist nuovo vuoto ammette soltanto l'esatto messaggio defaults `Domain (<dominio>) not found` con `Defaults have not been changed`, dopo backup verificato; [rosso](cleanup-empty-red.txt). Gli errori iniziali A sono conservati: [rumore](clipy-cleanup-before-open.txt), [dominio vuoto](clipy-cleanup-empty-fail.txt), [ambiente reale](clipy-cleanup-real-env-fail.txt).
+
+[Clipy1.4.2 preliminare A PASS](clipy-cleanup-pass.txt): soli ruoli AX, nessuna lettura della clipboard, cinque nuovi plist salvati e rimossi, assenti dopo10s, portachiavi personale invariato. Questo non qualifica il ciclo. [Sumatra preliminare](sumatrapdf-cleanup-system-noise.txt): STOP su modifica ContextStoreAgent già esistente, nuovo plist della app salvato/rimosso, profilo pulito. Nessuna eccezione aggiunta oltre l'elenco chiuso autorizzato dalla regia.
+
+[Ciclo nativo Clipy](clipy-native-stop-accessibility.txt): il vero motore installa1.4.1,14789947byte e manifest corretti, controllo statico della copia PASS, poi LaunchServices apre PID9244 e compare `universalAccessAuthWarn` con «Accesso alle funzioni Accessibilità». Nessun clic o risposta, app chiusa, quattro nuovi plist salvati e rimossi, ricontrollo10s PASS, profilo rimosso, default/lista personali invariati. Update/riapertura/rimozione nativa non raggiunti: la pulizia del wrapper non è l'azione Rimuovi del prodotto. Ricetta provvisoria non conservata nel codice. Finestra ancora presente alla lettura AX successiva, segnalata al MAIN. Un primo tentativo si era fermato prima dell'installazione per un errore dell'osservatore nostro: [ricevuta](native-observer-before-install.txt), corretto distinguendo NO WINDOWS dal suo exit nonzero.
+
+[Probe nativo](native-cycle.rs), [orchestrazione](native-cycle.py), [wrapper A](run-native.sh), [due pacchetti Clipy](clipy.tsv). Derivano da strumenti nostri; nessun sorgente terzo letto. Non costituiscono una ricetta abilitata per Clipy. Nessuna immagine Mac acquisita; backup privati conservati sull'Air fuori Git per revisione della regia. Tutte le aperture successive richiedono agenti di sistema senza finestre.

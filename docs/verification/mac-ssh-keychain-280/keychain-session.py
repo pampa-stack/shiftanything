@@ -14,6 +14,7 @@ import shlex
 import subprocess
 import sys
 import time
+from system_preferences import system_preference_name
 
 
 def preference_domain_snapshot(root):
@@ -110,7 +111,7 @@ class PreferenceGuard:
         changed = sorted(path for path in self.before.keys() | after.keys()
                          if self.before.get(path) != after.get(path))
         existing_system = [path for path in changed if path in self.before and path in after
-                           and Path(path).name.startswith('com.apple.')]
+                           and system_preference_name(Path(path).name)]
         domains = profile_app_domains(self.home) if existing_system else set()
         blocked = []
         for path in changed:
@@ -143,6 +144,26 @@ class PreferenceGuard:
             except BaseException:
                 stop_proof(child, home)
                 raise
+
+
+class CleanupPreferenceGuard(PreferenceGuard):
+    """Explicit cycle mode. Default PreferenceGuard remains fail-on-new-entry."""
+    def __init__(self, login_home, home):
+        from new_entry_cleanup import NewEntryCleanup
+        self.cleanup = NewEntryCleanup(login_home, home, profile_app_domains)
+
+    def check(self):
+        self.cleanup.check()
+
+    def finish(self, real_env, home):
+        # Stop detached LaunchServices processes before touching any new entry.
+        stop_profile_apps(home, signal.SIGTERM)
+        stop_profile_apps(home, signal.SIGKILL)
+        alive = subprocess.run(['/usr/bin/pgrep', '-f', '^' + re.escape(str(home / 'Applications')) + '/'],
+                               capture_output=True, text=True, timeout=5)
+        if alive.returncode != 1:
+            raise RuntimeError('STOP private apps still present or cannot be enumerated before cleanup')
+        self.cleanup.finish(real_env)
 
 
 def private_environment(home):
@@ -263,6 +284,9 @@ def command_options(argv):
 
 def main(argv):
     os.umask(0o077)
+    cleanup_new = argv[1:2] == ['--cleanup-new-entries']
+    if cleanup_new:
+        argv = [argv[0], *argv[2:]]
     home, command, timeout = command_options(argv)
     env = private_environment(home)
     (home / "tmp").mkdir(exist_ok=True)
@@ -270,7 +294,9 @@ def main(argv):
     before = preferences(real_env)
     preference_paths(before)  # Refuse writes unless both personal values can be restored.
     # The login home comes from the account database, not the proof's HOME override.
-    guard = PreferenceGuard(Path(pwd.getpwuid(os.getuid()).pw_dir) / 'Library/Preferences', home)
+    login_home = Path(pwd.getpwuid(os.getuid()).pw_dir)
+    guard = (CleanupPreferenceGuard(login_home, home) if cleanup_new else
+             PreferenceGuard(login_home / 'Library/Preferences', home))
     try:
         chain, password = configure(home, env)
         if preferences(real_env) != before:
@@ -292,7 +318,10 @@ def main(argv):
     finally:
         try:
             try:
-                guard.check()
+                if cleanup_new:
+                    guard.finish(real_env, home)
+                else:
+                    guard.check()
             except BaseException:
                 stop_profile_apps(home, signal.SIGTERM)
                 stop_profile_apps(home, signal.SIGKILL)

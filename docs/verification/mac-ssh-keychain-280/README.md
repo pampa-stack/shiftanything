@@ -142,5 +142,39 @@ CLI dopo un figlio che crea un nuovo plist esterno ed esce con successo.
 Clipy 1.4.2 ha dimostrato il limite anche con esecuzione diretta del binario e
 `HOME`/`CFFIXED_USER_HOME` privati: nuove preferenze nella Library reale, rilevate
 dalla guardia, ciclo fallito e processo chiuso. [Ricevuta testuale](../cicli-mac-026/parte-4/clipy-preliminary-direct.txt).
-Le altre aperture della parte 4 sono sospese dalla regia; nessuna nuova qualifica.
+La regia ha poi autorizzato il metodo A esplicito sotto; nessuna nuova qualifica da questa prova.
 Il profilo e il portachiavi privati non costituiscono una sandbox di CFPreferences.
+
+
+## Metodo A esplicito: backup e pulizia dei soli nuovi percorsi
+
+La regia ha autorizzato `--cleanup-new-entries` dopo la dimostrazione che HOME e
+CFFIXED_USER_HOME non isolano CFPreferences. Senza il flag rimane lo STOP sui nuovi
+file. Con il flag, per il solo ciclo di prova: baseline persistente di nomi e
+metadati dei plist Preferences/ByHost e delle voci al primo livello di Application
+Support, Caches, Saved Application State, HTTPStorages e WebKit; i nuovi percorsi
+sono registrati e ammessi. Una voce già presente modificata o cancellata ferma la
+prova. Le modifiche a plist Apple preesistenti estranei ai bundle privati sono
+NOTICE: `com.apple.*`, `systemgroup.com.apple.*` e la lista chiusa ContextStoreAgent,
+TokenBucketRateLimiter, diagnostics_agent, familycircled, knowledge-agent, pbs,
+siriknowledged, mbuseragent, sharedfilelistd, loginwindow. Nomi simili, domini
+app/helper e cancellazioni restano STOP. Questo elenco deriva dal mandato MAIN,
+non dall'attribuzione automatica del processo che scrive.
+
+Dopo la chiusura dei processi privati: scrive prima il piano dei percorsi, copia
+**tutte** le nuove voci nel backup privato e verifica le copie prima della prima
+rimozione. Invalida con `defaults delete` soltanto domini assenti nella baseline,
+con HOME reale e senza CFFIXED/XDG privati, poi rimuove i soli percorsi esatti
+salvati. Un dominio ByHost presente in baseline, alias globali, symlink di radice,
+mount o errore di copia impediscono la rimozione. L'unico errore defaults ammesso
+è `Domain (<dominio esatto>) not found` insieme a `Defaults have not been changed`:
+può restare un plist vuoto sul disco. Altri errori fermano tutto lasciando backup
+ed eventuali originali. Attende dieci secondi e fallisce se restano o ricompaiono
+voci nuove. Anche il ciclo fallito tenta la pulizia dei soli nuovi percorsi.
+
+Il wrapper conserva backup, baseline e piano fuori Git, poi rimuove il profilo.
+Non stampa valori personali o contenuti dei backup. Il metodo può perdere
+scritture transitorie fra campioni e modifiche ai file dentro directory personali
+già esistenti: non è una sandbox né un tracciamento completo. Non attribuisce
+alla app ogni nuovo percorso. I test sintetici usano soltanto directory temporanee
+nostre; la prova reale Clipy è nella [ricevuta A](../cicli-mac-026/parte-4/clipy-cleanup-pass.txt).

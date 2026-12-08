@@ -15,9 +15,11 @@ linux	x64	ark	sconosciuta	nessuna	2826823e
 linux	x64	atomic-chat	sconosciuta	nessuna	57463d3c
 linux	x64	audacious	sconosciuta	nessuna	d0a0c3a1
 linux	x64	audacity	sconosciuta	nessuna	2826823e
+linux	x64	backrest	sconosciuta	nessuna	224ef8e0
 linux	x64	bazaar	sconosciuta	nessuna	81df860e
 linux	x64	beekeeper-studio	v6.3.5	commit	dbf80b47
 linux	x64	bespoke-synth	sconosciuta	nessuna	c4606fdd
+linux	x64	beszel	sconosciuta	nessuna	224ef8e0
 linux	x64	bleachbit	sconosciuta	nessuna	ad2d0839
 linux	x64	blender	sconosciuta	nessuna	fe931fc3
 linux	x64	blinko	1.8.9	commit	71e073d9
@@ -72,6 +74,7 @@ linux	x64	epicenter-whispering	sconosciuta	nessuna	57463d3c
 linux	x64	esearch	15.8.0	referti	08047407
 linux	x64	evince	sconosciuta	nessuna	2826823e
 linux	x64	evolution	sconosciuta	nessuna	2826823e
+linux	x64	ezbookkeeping	sconosciuta	nessuna	224ef8e0
 linux	x64	famistudio	4.5.4	commit	516badc0
 linux	x64	figcraft	v0.18.1	referti	2826823e
 linux	x64	file-roller	sconosciuta	nessuna	c0be87f6
@@ -182,6 +185,7 @@ linux	x64	mailcraft	v0.15.0	referti	2826823e
 linux	x64	mandelbulber	sconosciuta	nessuna	6578919a
 linux	x64	material-maker	sconosciuta	nessuna	4af9f3e7
 linux	x64	mattermost	v6.4.1	referti	285dc0dd
+linux	x64	memos	sconosciuta	nessuna	224ef8e0
 linux	x64	mesh-lab	sconosciuta	nessuna	10416549
 linux	x64	mimi	sconosciuta	nessuna	71e073d9
 linux	x64	mission-center	sconosciuta	nessuna	83b2e294
@@ -219,6 +223,7 @@ linux	x64	openmausbot	sconosciuta	nessuna	57463d3c
 linux	x64	openpencil	sconosciuta	nessuna	ab08852d
 linux	x64	openra	sconosciuta	nessuna	8143f2a7
 linux	x64	openrefine	sconosciuta	nessuna	b1a367cf
+linux	x64	openrgb	1.1	commit	bdc700e4
 linux	x64	openscad	sconosciuta	nessuna	d1a0ba07
 linux	x64	openscreen	sconosciuta	nessuna	6cf65d46
 linux	x64	openshot-video-editor	sconosciuta	nessuna	2826823e
@@ -322,10 +327,12 @@ linux	x64	vorta	sconosciuta	nessuna	3a2b485a
 linux	x64	vscodium	sconosciuta	nessuna	2826823e
 linux	x64	warehouse	sconosciuta	nessuna	c0be87f6
 linux	x64	wasabi-wallet	v2.8.5	referti	6f284fe2
+linux	x64	wireshark	5.0.0	commit	bdc700e4
 linux	x64	wordcraft	v0.19.1	referti	2826823e
 linux	x64	workbench	sconosciuta	nessuna	6b74573d
 linux	x64	wxmaxima	sconosciuta	nessuna	c0be87f6
 linux	x64	xournal	sconosciuta	nessuna	2826823e
+linux	x64	yubico-authenticator	sconosciuta	nessuna	bdc700e4
 linux	x64	zeal	sconosciuta	nessuna	6284c727
 linux	x64	zed	sconosciuta	nessuna	5f353b9d
 linux	x64	zen	sconosciuta	nessuna	8143f2a7
@@ -556,7 +563,7 @@ windows	x64	kando	sconosciuta	nessuna	6f284fe2
 windows	x64	keepassxc	2.8.0	referti	1b7f7294
 windows	x64	kensaku	v1.0.20	commit	57463d3c
 windows	x64	koharu	0.102.2	commit	57463d3c
-windows	x64	kopia	sconosciuta	nessuna	3b53016d
+windows	x64	kopia	v0.23.1	referti	3b53016d
 windows	x64	ksnip	v1.10.1	commit	f416c6fc
 windows	x64	lap	v0.4.1	commit	57463d3c
 windows	x64	lapce	0.4.6	commit	f416c6fc

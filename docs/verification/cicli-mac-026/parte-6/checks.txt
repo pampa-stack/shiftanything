@@ -21,3 +21,6 @@ Nessun binario scaricato/app aperta nella fase di ricerca. Mac183/Linux351/Windo
 Gate CG/AX stretto Air PASS 2026-12-08T20:50:36.144774+00:00; nessun profilo/processo nostro.
 La suite completa native/UI/Tauri/Node/wasm non è stata ripetuta per soli Python/referti.
 La failure fixture Tauri Bash macOS #440 della parte5 resta documentata, fuori perimetro.
+
+PASS runner statico Air: 3 test sintetici (digest diverso blocca PASS; pubblicato ignoto resta ignoto; entrambe le versioni pianificate anche per firme già escluse).
+BUILT-FROM statico: c5e725e8c80a98b6d370dd92260ff559e2e82b8b, quattro sorgenti confrontati Pro/Air, osservatore e permission helper byte-esatti rispetto ai sorgenti del commit.

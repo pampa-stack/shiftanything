@@ -1,0 +1,56 @@
+2026-12-08T02:09:01+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=37696782336
+2026-12-08T02:09:01+00:00	PROBE commit bcdd4eb8 sha256 2471223df50dcb1d1180166a5ec6fcbf1800396c56ff9e3c1765b19bd30d257a
+2026-12-08T02:09:01+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+OFFICIAL v6.3.4 AppImage https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.4/Beekeeper-Studio-6.3.4.AppImage bytes=364281357 sha256=1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 6, minor: 3, patch: 4 }) Launcher "/home/qa/Applications/Beekeeper-Studio-6.3.4.AppImage"
+FILE /home/qa/Applications/Beekeeper-Studio-6.3.4.AppImage version=6.3.4 bytes=364281357 sha256=1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+PASS beekeeper-studio install 7379 ms "Beekeeper Studio installed: 6.3.4"
+total 355752
+drwxr-xr-x  2 qa qa      4096 Dec  8 02:09 .
+drwxr-x--- 10 qa qa      4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 364281357 Dec  8 02:09 Beekeeper-Studio-6.3.4.AppImage
+DIGESTS launcher=sha256sum=github 1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+OFFICIAL v6.3.4 AppImage https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.4/Beekeeper-Studio-6.3.4.AppImage bytes=364281357 sha256=1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+DETECTED before open-old: Some("6.3.4") Some((Launcher, "/home/qa/Applications/Beekeeper-Studio-6.3.4.AppImage"))
+PASS beekeeper-studio open-old 5041 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=960000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Beekeeper Studio - Free Version
+2026-12-08T02:10:13+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+OFFICIAL v6.3.5 AppImage https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5.AppImage bytes=364281356 sha256=89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+DIGESTS launcher=sha256sum=github 1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+OFFICIAL v6.3.4 AppImage https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.4/Beekeeper-Studio-6.3.4.AppImage bytes=364281357 sha256=1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc
+DETECTED before update: Some("6.3.4") Some((Launcher, "/home/qa/Applications/Beekeeper-Studio-6.3.4.AppImage"))
+DETECTED after update: Some(Version { major: 6, minor: 3, patch: 5 }) Launcher "/home/qa/Applications/Beekeeper-Studio-6.3.5.AppImage"
+FILE /home/qa/Applications/Beekeeper-Studio-6.3.5.AppImage version=6.3.5 bytes=364281356 sha256=89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+PASS beekeeper-studio update 5693 ms "Beekeeper Studio updated to 6.3.5"
+total 355752
+drwxr-xr-x  2 qa qa      4096 Dec  8 02:10 .
+drwxr-x--- 10 qa qa      4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 364281356 Dec  8 02:10 Beekeeper-Studio-6.3.5.AppImage
+2026-12-08T02:10:19+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+OFFICIAL v6.3.5 AppImage https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5.AppImage bytes=364281356 sha256=89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+DETECTED before open-new: Some("6.3.5") Some((Launcher, "/home/qa/Applications/Beekeeper-Studio-6.3.5.AppImage"))
+PASS beekeeper-studio open-new 5021 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=960000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Beekeeper Studio - Free Version
+2026-12-08T02:11:13+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+OFFICIAL v6.3.5 AppImage https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5.AppImage bytes=364281356 sha256=89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985
+DETECTED before remove: Some("6.3.5") Some((Launcher, "/home/qa/Applications/Beekeeper-Studio-6.3.5.AppImage"))
+PASS beekeeper-studio remove 161 ms "Beekeeper Studio was removed"
+2026-12-08T02:11:13+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T02:11:13+00:00	PASS NATIVE CYCLE beekeeper-studio; DATA KEPT

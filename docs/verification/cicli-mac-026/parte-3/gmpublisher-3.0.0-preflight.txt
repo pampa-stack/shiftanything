@@ -1,0 +1,11 @@
+2026-12-07T23:59:59+01:00
+ARTIFACT 5fb2e1f0f7aaa21a5be6b873e61df054c988b0b6558eacfcab3e1b4b6d7322ca 11754403 https://github.com/WilliamVenner/gmpublisher/releases/download/3.0.0/gmpublisher_macOS.app.zip
+BUNDLE gmpublisher.app
+CFBundleIdentifier=venner.gmpublisher
+CFBundleShortVersionString=3.0.0
+CFBundleVersion=3.0.0
+CFBundleExecutable=gmpublisher
+x86_64 arm64
+Identifier=gmpublisher-36f6d17ceeef38a0
+TeamIdentifier=not set
+<proof>/preflight/gmpublisher/3.0.0/extracted/gmpublisher.app: code object is not signed at all

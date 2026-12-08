@@ -1,0 +1,32 @@
+2026-12-07T22:42:38+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58475724800
+DIGESTS launcher=sha256sum=github c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+OFFICIAL v1.0.19 AppImage https://github.com/yjid/kensaku/releases/download/v1.0.19/kensaku_1.0.19_amd64.AppImage bytes=103860728 sha256=c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 0, patch: 19 }) Launcher "/home/ubuntu/Applications/kensaku_1.0.19_amd64.AppImage"
+FILE /home/ubuntu/Applications/kensaku_1.0.19_amd64.AppImage version=1.0.19 bytes=103860728 sha256=c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+PASS kensaku install 2468 ms "kensaku installed: 1.0.19"
+DIGESTS launcher=sha256sum=github c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+OFFICIAL v1.0.19 AppImage https://github.com/yjid/kensaku/releases/download/v1.0.19/kensaku_1.0.19_amd64.AppImage bytes=103860728 sha256=c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+DETECTED before open-old: Some("1.0.19") Some((Launcher, "/home/ubuntu/Applications/kensaku_1.0.19_amd64.AppImage"))
+PASS kensaku open-old 5028 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=588800 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Kensaku
+DIGESTS launcher=sha256sum=github 221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+OFFICIAL v1.0.20 AppImage https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_amd64.AppImage bytes=103856632 sha256=221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+DIGESTS launcher=sha256sum=github c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+OFFICIAL v1.0.19 AppImage https://github.com/yjid/kensaku/releases/download/v1.0.19/kensaku_1.0.19_amd64.AppImage bytes=103860728 sha256=c0fdc8097298c038f760d5e547cedc54a8b8d34bd607378090d9186294f9354d
+DETECTED before update: Some("1.0.19") Some((Launcher, "/home/ubuntu/Applications/kensaku_1.0.19_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 0, patch: 20 }) Launcher "/home/ubuntu/Applications/kensaku_1.0.20_amd64.AppImage"
+FILE /home/ubuntu/Applications/kensaku_1.0.20_amd64.AppImage version=1.0.20 bytes=103856632 sha256=221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+PASS kensaku update 2166 ms "kensaku updated to 1.0.20"
+DIGESTS launcher=sha256sum=github 221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+OFFICIAL v1.0.20 AppImage https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_amd64.AppImage bytes=103856632 sha256=221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+DETECTED before open-new: Some("1.0.20") Some((Launcher, "/home/ubuntu/Applications/kensaku_1.0.20_amd64.AppImage"))
+PASS kensaku open-new 5024 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=588800 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Kensaku
+DIGESTS launcher=sha256sum=github 221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+OFFICIAL v1.0.20 AppImage https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_amd64.AppImage bytes=103856632 sha256=221dfc4d774de17e13604f39018b3a2c00e83bc52a68a9a464fa31a9a29f77a5
+DETECTED before remove: Some("1.0.20") Some((Launcher, "/home/ubuntu/Applications/kensaku_1.0.20_amd64.AppImage"))
+PASS kensaku remove 200 ms "kensaku was removed"
+2026-12-07T22:44:00+00:00	PASS NATIVE CYCLE kensaku; DATA KEPT

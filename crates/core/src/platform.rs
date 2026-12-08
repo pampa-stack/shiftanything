@@ -558,7 +558,7 @@ pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform
             .assets
             .iter()
             .find(|asset| match app.id {
-                "ghost-downloader" => crate::release::ghost_downloader_linux_asset(release, asset),
+                id if id == crate::curated::GHOST_DOWNLOADER.id => crate::release::ghost_downloader_linux_asset(release, asset),
                 "handy" => crate::release::handy_linux_asset(release, asset),
                 _ => crate::release::qualified_linux_appimage_asset(app, release, asset),
             })
@@ -1232,6 +1232,16 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ghost_downloader_selects_its_reviewed_linux_package() {
+        let app = crate::curated::GHOST_DOWNLOADER;
+        let release = crate::release::release_from_sums(app.repo, "v4.6.1", &[]);
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let (asset, kind) = pick_asset(&release, &[app.id], linux, &[PackageKind::AppImage]).expect("reviewed Linux AppImage");
+        assert_eq!(kind, PackageKind::AppImage);
+        assert_eq!(asset.name, "Ghost-Downloader-v4.6.1-Linux-x86_64.AppImage");
+    }
     /// The tests' example app (#172): a made-up release is taken for it through the generic rule.
     const EXAMPLE: &str = crate::catalog::EXAMPLE_APP_ID;
 
@@ -1404,7 +1414,10 @@ mod tests {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
                     let mac = ["koharu", "dashbeam", "wasabi-wallet"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
-                    let linux = ["linux-command-library", "koharu", "ueli", "wasabi-wallet"].contains(&id) && os == Os::Linux && arch == Arch::X64;
+                    let linux = ["linux-command-library", "hula", "mattermost", "kensaku", "dashbeam", "lap", "koharu", "ueli", "wasabi-wallet"]
+                        .contains(&id)
+                        && os == Os::Linux
+                        && arch == Arch::X64;
                     assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
             }

@@ -303,7 +303,10 @@ impl CraftApp {
             | crate::PackageKind::MacZip
             | crate::PackageKind::MacPkg
             | crate::PackageKind::MacTarGz
-            | crate::PackageKind::MacTarXz => self.mac_team.is_some() && self.mac_package_kind() == kind,
+            | crate::PackageKind::MacTarXz => {
+                self.mac_team.is_some() && self.mac_package_kind() == kind
+                    || crate::mac_consent::recipe_of(self.id, self.repo).is_some_and(|recipe| recipe.kind == kind)
+            }
             _ => true,
         }
     }
@@ -321,7 +324,10 @@ impl CraftApp {
 
     /// Bundle ids this app may be installed under, current first.
     pub fn bundle_ids(&self) -> impl Iterator<Item = String> + '_ {
-        std::iter::once(self.bundle_id()).chain(self.former_bundles.iter().map(ToString::to_string))
+        let packaged = crate::mac_consent::recipe_of(self.id, self.repo).map(|recipe| recipe.bundle_id.to_owned());
+        std::iter::once(self.bundle_id())
+            .chain(packaged.filter(|id| *id != self.bundle_id()))
+            .chain(self.former_bundles.iter().map(ToString::to_string))
     }
 
     /// Asset stems this app's releases may use, current first.
@@ -342,7 +348,9 @@ impl CraftApp {
     /// Bundle stems a macOS `.app` may carry (`ArtCraft` and `ArtCraft Studio`), release name first.
     pub fn mac_bundle_names(&self) -> impl Iterator<Item = &'static str> + '_ {
         let primary = self.mac_bundle_name();
+        let packaged = crate::mac_consent::recipe_of(self.id, self.repo).map(|recipe| recipe.bundle);
         std::iter::once(primary)
+            .chain(packaged.filter(move |&n| n != primary && n != self.name))
             .chain(std::iter::once(self.name).filter(move |&n| n != primary))
             .chain(self.former_names.iter().copied().filter(move |&n| n != primary && n != self.name))
     }

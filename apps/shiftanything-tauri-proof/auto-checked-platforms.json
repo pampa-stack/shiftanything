@@ -109,6 +109,9 @@
         "asset": "AdGuardHome_darwin_arm64.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "program": "AdGuardHome/AdGuardHome"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
@@ -147,6 +150,10 @@
         "asset": "backrest_Darwin_arm64.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "bundle_id": "com.garethgeorge.backrest",
+          "bundle_name": "Backrest"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": true,
         "sha256": "30079625a085cb41cd7c06d8f43ae58e8de66ae32cc88a89ab0530d7d48dcf36",
@@ -174,6 +181,9 @@
         "asset": "beszel_darwin_arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "beszel"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
@@ -181,10 +191,31 @@
         "source": "digest",
         "tag": "v0.21.2"
       },
+      "blinko": {
+        "asset": "Blinko_1.8.9_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.blinko.app",
+          "bundle_name": "Blinko",
+          "minimum_macos": "10.13"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
+        "size": 14244446,
+        "source": "digest",
+        "tag": "1.8.9"
+      },
       "capptivo": {
         "asset": "Capptivo_1.0.4_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.capptivo.desktop",
+          "bundle_name": "Capptivo",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "441d972fe8af54f181bae8193c1dbfdf22cd539d34b86332993962fdadf126bd",
@@ -207,6 +238,9 @@
         "asset": "casdoor_Darwin_arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "casdoor"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "86631ed133c14f4b6ea401d5237876c1db11eeeb5b1c60ca23b9bf60fd62be8d",
@@ -218,6 +252,9 @@
         "asset": "certimate_v0.4.39_darwin_arm64.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "program": "certimate"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
@@ -257,10 +294,30 @@
         "source": "digest",
         "tag": "v1.9.1"
       },
+      "codenomad": {
+        "asset": "CodeNomad-Tauri-macos-arm64-1.3.0.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "mac": {
+          "bundle_id": "ai.neuralnomads.codenomad.client",
+          "bundle_name": "CodeNomad",
+          "minimum_macos": "14.0"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "32cdeb7a108d384313cdeb7ebe33f3e997ac65905286db31a0dead430fb17203",
+        "size": 144544445,
+        "source": "digest",
+        "tag": "v1.3.0"
+      },
       "darktable": {
         "asset": "darktable-5.6.2-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.darktable",
+          "bundle_name": "darktable"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
@@ -272,6 +329,11 @@
         "asset": "deskflow-1.27.0-macos-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.deskflow.deskflow",
+          "bundle_name": "Deskflow",
+          "team": "5QCJCX8C37"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "dd21e79e566314394214906d3338c505d337af536fc580c022ee3fadffad0c97",
@@ -279,16 +341,69 @@
         "source": "digest",
         "tag": "v1.27.0"
       },
+      "drawpile": {
+        "asset": "Drawpile-2.3.1-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "net.drawpile.DrawpileClient",
+          "bundle_name": "Drawpile",
+          "minimum_macos": "12.0.0"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "37ee88585585b9149e4dbc679e3a821f785814aaa85054591955e53ef0999fad",
+        "size": 32281538,
+        "source": "digest",
+        "tag": "2.3.1"
+      },
       "dust3d": {
         "asset": "dust3d-1.1.6.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.yourcompany.dust3d",
+          "bundle_name": "dust3d",
+          "minimum_macos": "10.13"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
         "size": 18997637,
         "source": "digest",
         "tag": "1.1.6"
+      },
+      "easytier": {
+        "asset": "easytier-gui_2.6.4_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.kkrainbow.easytier",
+          "bundle_name": "easytier-gui",
+          "minimum_macos": "10.13"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
+        "size": 12749698,
+        "source": "digest",
+        "tag": "v2.6.4"
+      },
+      "esearch": {
+        "asset": "eSearch-15.8.0-darwin-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.esearch.app",
+          "bundle_name": "e-search",
+          "minimum_macos": "13.0"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
+        "size": 182017863,
+        "source": "digest",
+        "tag": "15.8.0"
       },
       "everywhere": {
         "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
@@ -305,6 +420,9 @@
         "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "ezbookkeeping"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
@@ -316,6 +434,11 @@
         "asset": "Filee-2.5.0-osx-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.filee.app",
+          "bundle_name": "Filee",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b",
@@ -327,6 +450,11 @@
         "asset": "Flameshot-15.0.0-macos-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.flameshot.Flameshot",
+          "bundle_name": "Flameshot",
+          "minimum_macos": "14.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": true,
         "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
@@ -334,10 +462,31 @@
         "source": "digest",
         "tag": "v15.0.0"
       },
+      "game-save-manager": {
+        "asset": "RGSM_1.8.0_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.game-save-manager",
+          "bundle_name": "RGSM",
+          "minimum_macos": "10.13"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
+        "size": 13433208,
+        "source": "digest",
+        "tag": "v1.8.0"
+      },
       "hula": {
         "asset": "HuLa_3.0.9_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.hula.pc",
+          "bundle_name": "HuLa",
+          "minimum_macos": "10.13"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "ee41922a7ccf64543f16694ac08e9d3f593251ef12401c4bf150155cba54190e",
@@ -372,17 +521,6 @@
         "source": "digest",
         "tag": "v17.0.0"
       },
-      "kensaku": {
-        "asset": "kensaku_1.0.20_universal.dmg",
-        "date": "2026-12-08",
-        "kind": "Dmg",
-        "rule": "licenza_dmg_con_consenso",
-        "sample": false,
-        "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
-        "size": 41646350,
-        "source": "digest",
-        "tag": "v1.0.20"
-      },
       "lap": {
         "asset": "Lap_0.4.1_aarch64.dmg",
         "date": "2026-12-08",
@@ -403,6 +541,10 @@
         "asset": "LibreCAD-v2.2.1.6-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.yourcompany.LibreCAD",
+          "bundle_name": "LibreCAD"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
@@ -414,6 +556,11 @@
         "asset": "LinuxCommandLibrary-4.9.2-macos.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.linuxcommandlibrary",
+          "bundle_name": "LinuxCommandLibrary",
+          "minimum_macos": "10.13"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "4bd76a0e433b8dc08463833bc4d087b7436318f720bfa32de0ca8396cc40cd58",
@@ -425,6 +572,11 @@
         "asset": "LRCGET_2.2.2_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "net.lrclib.lrcget",
+          "bundle_name": "LRCGET",
+          "minimum_macos": "10.13"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "6e168e36b437254df77d8e3da5d7756d606db556aa0045ef1bc1a2fc532d3cd2",
@@ -452,6 +604,11 @@
         "asset": "mandelbulber2-macOS-2.35-xcode15.4-m1.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.mandelbulber.mandelbulber2",
+          "bundle_name": "mandelbulber2",
+          "minimum_macos": "26.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "534fd39bb50ab787c4b76e858ae125debe331d4d45401624413c37aa28c1364b",
@@ -463,6 +620,11 @@
         "asset": "MarkerOn_2.44.0_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.markeron.app",
+          "bundle_name": "MarkerOn",
+          "minimum_macos": "10.13"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "23c75139775ba47bc98d62d4b07e37e38c11bdcf2b78207b65517a262e009a45",
@@ -490,6 +652,9 @@
         "asset": "memos_26.11.3_darwin_arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "memos"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
@@ -501,6 +666,11 @@
         "asset": "mimi_1.7.16_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "app.yuxino.mimi",
+          "bundle_name": "mimi",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
@@ -512,6 +682,12 @@
         "asset": "mmex-1.9.4-Darwin.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.moneymanagerex.mmex",
+          "bundle_name": "mmex",
+          "minimum_macos": "10.7.0",
+          "team": "86W4FUALX9"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "f5eb148c931025e1e49ee3e5f82c24d9157930b2bab0c237e0e37ac5fcd5c965",
@@ -523,6 +699,10 @@
         "asset": "mpv-v0.42.0-macos-15-arm.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "bundle_id": "io.mpv",
+          "bundle_name": "mpv"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "be1b8d2445e6880860869c080b8710dee189721f1fa4689840db6a2c10d7be69",
@@ -534,6 +714,9 @@
         "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "navidrome"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
@@ -556,6 +739,10 @@
         "asset": "macos-arm64-installer.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "bundle_id": "org.nicotine_plus.Nicotine",
+          "bundle_name": "Nicotine+"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
@@ -583,12 +770,31 @@
         "asset": "nomacs-macOS-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.nomacs",
+          "bundle_name": "nomacs"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
         "size": 45760395,
         "source": "digest",
         "tag": "3.22.5"
+      },
+      "notepadnext": {
+        "asset": "NotepadNext-v0.15-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "io.github.dail8859.NotepadNext",
+          "bundle_name": "NotepadNext"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
+        "size": 27752757,
+        "source": "digest",
+        "tag": "v0.15"
       },
       "open-brush": {
         "asset": "OpenBrush_Mac_2.32.0.dmg",
@@ -606,10 +812,31 @@
         "source": "digest",
         "tag": "2.32.0"
       },
+      "open-dronelog": {
+        "asset": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.drone-logbook",
+          "bundle_name": "Open DroneLog",
+          "minimum_macos": "10.13"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+        "size": 17298503,
+        "source": "digest",
+        "tag": "4.0.0"
+      },
       "opendeck": {
         "asset": "OpenDeck_2.14.3_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "opendeck",
+          "bundle_name": "OpenDeck",
+          "minimum_macos": "10.13"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "7f983903b70b09adfc6d5640f087ae85bd67c25e3e56a98e7d1487b050886c99",
@@ -621,6 +848,11 @@
         "asset": "OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "bundle_id": "net.opentabletdriver",
+          "bundle_name": "OpenTabletDriver",
+          "minimum_macos": "10.12"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
@@ -643,6 +875,10 @@
         "asset": "OpenUtau-osx-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.stakira.openutau",
+          "bundle_name": "OpenUtau"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307",
@@ -654,6 +890,12 @@
         "asset": "pdfsam-basic-6.0.11-macos-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.pdfsam.basic",
+          "bundle_name": "PDFsam Basic",
+          "minimum_macos": "10.9",
+          "team": "8XM3GHX436"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
@@ -661,10 +903,29 @@
         "source": "digest",
         "tag": "v6.0.11"
       },
+      "peazip": {
+        "asset": "peazip-11.5.0.DARWIN.aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.peazip.peazip",
+          "bundle_name": "peazip"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
+        "size": 25047241,
+        "source": "digest",
+        "tag": "11.5.0"
+      },
       "pixelorama": {
         "asset": "Pixelorama-Mac.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.orama-interactive.pixelorama",
+          "bundle_name": "Pixelorama"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "aef909572cb008174e758fbc36998823363e44d9eaffa974b156d4284c549ce7",
@@ -676,6 +937,9 @@
         "asset": "plakar_1.1.8_darwin_arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "plakar"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "62a18cf39d3dc5b4a006f565828720540cb11f10c126baa7a33574832c4de941",
@@ -687,6 +951,10 @@
         "asset": "QOwnNotes.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.PBE.QOwnNotes",
+          "bundle_name": "QOwnNotes"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": true,
         "sha256": "1d05ac5c95a42f1d51eef44fcd65b1d796924bc7eb88929131f79d3285c90d1c",
@@ -698,6 +966,11 @@
         "asset": "02_RapidRAW_v1.7.3_macos-15_aarch64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "io.github.CyberTimon.RapidRAW",
+          "bundle_name": "RapidRAW",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "f813ebfdc9f2d7d28b86d0742303a5db0b9b23245711516dd1a684be44fca5a1",
@@ -709,12 +982,34 @@
         "asset": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "bundle_id": "com.rawtherapee.rawtherapee5",
+          "bundle_name": "RawTherapee",
+          "inner": "RawTherapee_MacOS_26.0_Universal_5.13/RawTherapee_MacOS_26.0_Universal_5.13.dmg",
+          "team": "5SJ86G6Q2R"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
         "size": 163367004,
         "source": "digest",
         "tag": "5.13"
+      },
+      "readany": {
+        "asset": "ReadAny_1.3.7_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.readany.app",
+          "bundle_name": "ReadAny",
+          "minimum_macos": "10.13"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
+        "size": 22229754,
+        "source": "digest",
+        "tag": "v1.3.7"
       },
       "rocketchat": {
         "asset": "rocketchat-4.19.5-mac.dmg",
@@ -736,6 +1031,11 @@
         "asset": "rssguard-5.3.0-text-qt6-mac64arm.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "io.github.martinrotter.rssguard",
+          "bundle_name": "RSS Guard",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "8196d69a95403d4022d77d2406544a333fc9b3bf0bc6277227a4b734202d213c",
@@ -758,6 +1058,9 @@
         "asset": "silverbullet-server-darwin-aarch64.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "program": "silverbullet"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "d89f24792bf7232e46d883a3a781561624d3fb3b67eb5c4c228b6d37db5cee65",
@@ -769,6 +1072,9 @@
         "asset": "syncthing-macos-arm64-v2.2.0.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "program": "syncthing-macos-arm64-v2.2.0/syncthing"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
@@ -776,10 +1082,31 @@
         "source": "digest",
         "tag": "v2.2.0"
       },
+      "textgen": {
+        "asset": "textgen-portable-4.9-macos-arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "mac": {
+          "bundle_id": "com.github.Electron",
+          "bundle_name": "Electron",
+          "minimum_macos": "12.0"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "2944ff2c33f7449e9d7d20aae73cb9ce5f6a7d71c5b4da0da6860ffd93cdb19a",
+        "size": 284958802,
+        "source": "digest",
+        "tag": "v4.9"
+      },
       "ueli": {
         "asset": "Ueli-9.29.2-arm64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "OliverSchwendener.Ueli",
+          "bundle_name": "Ueli",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "907ab7ecc6cf6e38766c3ac9d7012a499eae07869273a1953942ff7071a1c98e",
@@ -791,6 +1118,11 @@
         "asset": "UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "nl.ultimaker.cura_UltiMaker_Cura",
+          "bundle_name": "UltiMaker Cura",
+          "team": "V4B3JXRRQS"
+        },
         "rule": "licenza_dmg_con_consenso",
         "sample": false,
         "sha256": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
@@ -802,6 +1134,9 @@
         "asset": "macos-arm64-vibe-kanban.zip",
         "date": "2026-12-08",
         "kind": "MacZip",
+        "mac": {
+          "program": "vibe-kanban"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "d2168db72381d00ceeb4d6dbf21ea77e87e0362c337140f44e0796034dc1d2dc",
@@ -813,6 +1148,11 @@
         "asset": "Vikunja.Desktop-v2.8.0.dmg",
         "date": "2026-12-08",
         "kind": "Dmg",
+        "mac": {
+          "bundle_id": "io.vikunja.desktop",
+          "bundle_name": "Vikunja Desktop",
+          "minimum_macos": "13.0"
+        },
         "rule": "apri_senza_firma_con_consenso",
         "sample": false,
         "sha256": "a075989d690c85f19201fe6d22771c0fb65ec93ac5e4933becb8669011819119",
@@ -831,10 +1171,29 @@
         "source": "digest",
         "tag": "v13.50"
       },
+      "xournal": {
+        "asset": "xournalpp-1.3.8-macOS-ARM64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.github.xournalpp",
+          "bundle_name": "Xournal++",
+          "minimum_macos": "10.15"
+        },
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "7d992ef097afd6db304cb9df70615e67f1a1de412e06f7dc8f907fcde3b7d6d7",
+        "size": 42552771,
+        "source": "digest",
+        "tag": "v1.3.8"
+      },
       "zitadel": {
         "asset": "zitadel-darwin-arm64.tar.gz",
         "date": "2026-12-08",
         "kind": "MacTarGz",
+        "mac": {
+          "program": "zitadel-darwin-arm64/zitadel"
+        },
         "rule": "eseguibile_senza_app",
         "sample": false,
         "sha256": "a1d2fb43cd9342a308dd8ca631ca4f59275e4e6e19bbf2b664eda979cf15c307",

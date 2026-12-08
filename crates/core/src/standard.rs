@@ -13,7 +13,7 @@
 use std::sync::OnceLock;
 
 use crate::CraftApp;
-use crate::auto_check::{AutoCheck, AutoChecked, MacIdentity};
+use crate::auto_check::{AutoCheck, AutoChecked};
 use crate::catalog::AppKind;
 use crate::platform::{Os, PackageKind, Platform};
 
@@ -91,6 +91,10 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
         }
         let Some(card) = cards.iter().find(|card| &card.id == id && !card.remote) else { continue };
         let Some(repository) = card_repository(card) else { continue };
+        // An app installed with the person's consent has its own recipe and its own checks.
+        if platform.os == Os::MacOs && crate::mac_consent::recipe_of(id, repository).is_some() {
+            continue;
+        }
         let found = standard.apps.iter().position(|app| app.id == id);
         // A compiled recipe for another repository is another program: the list never rewrites it.
         if found.and_then(|at| standard.apps.get(at)).is_some_and(|app| app.repo != repository) {
@@ -101,10 +105,13 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
             // A team compiled into this version is reviewed: the list never replaces it.
             if app.mac_team.is_none() {
                 let Some(identity) = entry.mac.as_ref() else { continue };
-                if standard.apps.iter().any(|other| other.id != app.id && other.bundle == Some(identity.bundle_id.as_str())) {
+                let Some((bundle_id, bundle_name, team)) = identity.complete() else { continue };
+                if standard.apps.iter().any(|other| other.id != app.id && other.bundle == Some(bundle_id)) {
                     continue;
                 }
-                apply(&mut app, identity);
+                app.bundle = Some(keep(bundle_id));
+                app.mac_bundle_name = Some(keep(bundle_name));
+                app.mac_team = Some(keep(team));
                 standard.mac.push(Completed { id: app.id, kind: entry.kind, minimum: minimum_macos(identity.minimum_macos.as_deref()) });
             }
         }
@@ -114,12 +121,6 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
         }
     }
     standard
-}
-
-fn apply(app: &mut CraftApp, identity: &MacIdentity) {
-    app.bundle = Some(keep(&identity.bundle_id));
-    app.mac_bundle_name = Some(keep(&identity.bundle_name));
-    app.mac_team = Some(keep(&identity.team));
 }
 
 /// Builds the run's recipes from the list, once, before anything asks for the apps.
@@ -155,13 +156,15 @@ pub fn mac_minimum(id: &str) -> Option<(u16, u16)> {
 
 /// Whether a list entry is complete enough to be a recipe on `platform`.
 pub fn installable(entry: &AutoCheck, platform: Platform) -> bool {
-    entry.rule.is_none() && crate::auto_check::proven_kinds(platform).contains(&entry.kind) && (platform.os != Os::MacOs || entry.mac.is_some())
+    entry.rule.is_none()
+        && crate::auto_check::proven_kinds(platform).contains(&entry.kind)
+        && (platform.os != Os::MacOs || entry.mac.as_ref().and_then(crate::auto_check::MacIdentity::complete).is_some())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::auto_check::Source;
+    use crate::auto_check::{MacIdentity, Source};
     use crate::platform::Arch;
     use std::collections::BTreeMap;
 
@@ -183,7 +186,13 @@ mod tests {
     }
 
     fn identity(bundle: &str) -> MacIdentity {
-        MacIdentity { bundle_id: bundle.into(), bundle_name: "Example".into(), team: "ABCDE12345".into(), minimum_macos: Some("13.0".into()) }
+        MacIdentity {
+            bundle_id: Some(bundle.into()),
+            bundle_name: Some("Example".into()),
+            team: Some("ABCDE12345".into()),
+            minimum_macos: Some("13.0".into()),
+            ..Default::default()
+        }
     }
 
     /// A card with no compiled recipe and one the cards do not have: only the first gets a recipe,

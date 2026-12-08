@@ -520,6 +520,10 @@ fn pick_asset_inner<'a>(
     for_update: bool,
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
+    // An app installed with the person's consent takes only its recipe's file, new or installed.
+    if let Some(picked) = crate::mac_consent::pick(release, stems, platform, kinds) {
+        return picked;
+    }
     // An app that goes by an automatic check here takes only the very package the check passed on
     // (#208), whose name needs no rule of its own: the signed entry says which file it is.
     if crate::auto_check::checked(auto, stems, platform) {
@@ -1299,6 +1303,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         && platform.os == Os::Windows
     {
         return platform.arch == Arch::X64;
+    }
+    // Czkawka has no verified package anywhere: only the macOS consent recipe installs it.
+    if stems.contains(&crate::curated::CZKAWKA.id) {
+        return false;
     }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     // Duplicati keeps its other routes (its Windows MSI): the recipe only adds Linux x86_64.

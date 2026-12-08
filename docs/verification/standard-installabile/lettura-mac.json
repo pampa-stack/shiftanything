@@ -3,9 +3,13 @@
     "app": null,
     "apps": 0,
     "asset": "AdGuardHome_darwin_arm64.zip",
-    "at": "2026-12-08T22:29:16Z",
+    "at": "2026-12-08T23:10:45Z",
     "id": "adguard-home",
+    "inner": null,
     "license": false,
+    "programs": [
+      "AdGuardHome/AdGuardHome"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
     "why": "solo programmi da terminale, nessuna .app"
@@ -93,9 +97,13 @@
     "app": null,
     "apps": 0,
     "asset": "beszel_darwin_arm64.tar.gz",
-    "at": "2026-12-08T22:22:57Z",
+    "at": "2026-12-08T23:08:45Z",
     "id": "beszel",
+    "inner": null,
     "license": false,
+    "programs": [
+      "beszel"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
     "why": "solo programmi da terminale, nessuna .app"
@@ -109,18 +117,20 @@
       "bundle_name": "Blinko",
       "depth": 1,
       "minimum_macos": "10.13",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "1.8.9"
     },
     "apps": 1,
     "asset": "Blinko_1.8.9_aarch64.dmg",
-    "at": "2026-12-08T22:31:41Z",
+    "at": "2026-12-08T23:11:19Z",
     "id": "blinko",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "capptivo": {
     "app": {
@@ -160,9 +170,13 @@
     "app": null,
     "apps": 0,
     "asset": "casdoor_Darwin_arm64.tar.gz",
-    "at": "2026-12-08T22:29:33Z",
+    "at": "2026-12-08T23:10:53Z",
     "id": "casdoor",
+    "inner": null,
     "license": false,
+    "programs": [
+      "casdoor"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "86631ed133c14f4b6ea401d5237876c1db11eeeb5b1c60ca23b9bf60fd62be8d",
     "why": "solo programmi da terminale, nessuna .app"
@@ -171,9 +185,13 @@
     "app": null,
     "apps": 0,
     "asset": "certimate_v0.4.39_darwin_arm64.zip",
-    "at": "2026-12-08T22:29:20Z",
+    "at": "2026-12-08T23:10:49Z",
     "id": "certimate",
+    "inner": null,
     "license": false,
+    "programs": [
+      "certimate"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
     "why": "solo programmi da terminale, nessuna .app"
@@ -194,9 +212,11 @@
     },
     "apps": 1,
     "asset": "chaiNNer-0.26.1-macos-universal.dmg",
-    "at": "2026-12-08T22:20:56Z",
+    "at": "2026-12-08T23:08:20Z",
     "id": "chainner",
+    "inner": null,
     "license": false,
+    "programs": null,
     "rule": "fuori",
     "sha256": "b71538607e05bbce8f000bdfedd73f7817600436c15ce9a6e0f79bfe7e7fd463",
     "why": "firma presente ma non valida"
@@ -255,18 +275,20 @@
       "bundle_name": "CodeNomad",
       "depth": 1,
       "minimum_macos": "14.0",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "1.3.0"
     },
     "apps": 1,
     "asset": "CodeNomad-Tauri-macos-arm64-1.3.0.zip",
-    "at": "2026-12-08T22:24:44Z",
+    "at": "2026-12-08T23:08:47Z",
     "id": "codenomad",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "32cdeb7a108d384313cdeb7ebe33f3e997ac65905286db31a0dead430fb17203",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "copyq": {
     "app": {
@@ -313,12 +335,25 @@
     "why": "firmata, ma non Developer ID notarizzata"
   },
   "deskflow": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.deskflow.deskflow",
+      "bundle_name": "Deskflow",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "developer_id_notarizzata",
+      "team": "5QCJCX8C37",
+      "version": "1.27.0.0"
+    },
+    "apps": 1,
     "asset": "deskflow-1.27.0-macos-arm64.dmg",
-    "at": "2026-12-08T22:30:15Z",
+    "at": "2026-12-08T23:11:13Z",
     "id": "deskflow",
+    "inner": null,
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "dd21e79e566314394214906d3338c505d337af536fc580c022ee3fadffad0c97",
     "why": "il DMG chiede di accettare una licenza"
@@ -343,18 +378,20 @@
       "bundle_name": "Drawpile",
       "depth": 1,
       "minimum_macos": "12.0.0",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "2.3.1"
     },
     "apps": 1,
     "asset": "Drawpile-2.3.1-arm64.dmg",
-    "at": "2026-12-08T22:25:04Z",
+    "at": "2026-12-08T23:09:06Z",
     "id": "drawpile",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "37ee88585585b9149e4dbc679e3a821f785814aaa85054591955e53ef0999fad",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "duplicati": {
     "app": {
@@ -409,18 +446,20 @@
       "bundle_name": "easytier-gui",
       "depth": 1,
       "minimum_macos": "10.13",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "2.6.4"
     },
     "apps": 1,
     "asset": "easytier-gui_2.6.4_aarch64.dmg",
-    "at": "2026-12-08T22:29:51Z",
+    "at": "2026-12-08T23:11:04Z",
     "id": "easytier",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "esearch": {
     "app": {
@@ -431,18 +470,20 @@
       "bundle_name": "e-search",
       "depth": 1,
       "minimum_macos": "13.0",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "15.8.0"
     },
     "apps": 1,
     "asset": "eSearch-15.8.0-darwin-arm64.dmg",
-    "at": "2026-12-08T22:19:06Z",
+    "at": "2026-12-08T23:07:50Z",
     "id": "esearch",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "everywhere": {
     "app": null,
@@ -460,9 +501,13 @@
     "app": null,
     "apps": 0,
     "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
-    "at": "2026-12-08T22:20:43Z",
+    "at": "2026-12-08T23:08:17Z",
     "id": "ezbookkeeping",
+    "inner": null,
     "license": false,
+    "programs": [
+      "ezbookkeeping"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
     "why": "solo programmi da terminale, nessuna .app"
@@ -549,9 +594,11 @@
     },
     "apps": 1,
     "asset": "Friction-1.0.0.dmg",
-    "at": "2026-12-08T22:26:06Z",
+    "at": "2026-12-08T23:09:14Z",
     "id": "friction",
+    "inner": null,
     "license": false,
+    "programs": null,
     "rule": "fuori",
     "sha256": "f2313c6b15bc69a52db433be30bc6f38792d215e1b55ab3163fabad6bf4d1077",
     "why": "firma presente ma non valida"
@@ -588,18 +635,20 @@
       "bundle_name": "RGSM",
       "depth": 1,
       "minimum_macos": "10.13",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "1.8.0"
     },
     "apps": 1,
     "asset": "RGSM_1.8.0_aarch64.dmg",
-    "at": "2026-12-08T22:33:44Z",
+    "at": "2026-12-08T23:11:23Z",
     "id": "game-save-manager",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "gmpublisher": {
     "app": {
@@ -617,16 +666,18 @@
     },
     "apps": 1,
     "asset": "gmpublisher_macOS.app.zip",
-    "at": "2026-12-08T22:35:05Z",
+    "at": "2026-12-08T23:11:48Z",
     "id": "gmpublisher",
+    "inner": null,
     "license": false,
+    "programs": null,
     "rule": "fuori",
     "sha256": "5fb2e1f0f7aaa21a5be6b873e61df054c988b0b6558eacfcab3e1b4b6d7322ca",
     "why": "firma presente ma non valida"
   },
   "gui-for-singbox": {
     "asset": "GUI.for.SingBox-darwin-arm64.zip",
-    "at": "2026-12-08T22:29:57Z",
+    "at": "2026-12-08T23:11:12Z",
     "id": "gui-for-singbox",
     "retry": true,
     "rule": "fuori",
@@ -634,12 +685,25 @@
     "why": "lettura fallita: InvalidFileException"
   },
   "hula": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.hula.pc",
+      "bundle_name": "HuLa",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "3.0.9"
+    },
+    "apps": 1,
     "asset": "HuLa_3.0.9_aarch64.dmg",
-    "at": "2026-12-08T22:34:05Z",
+    "at": "2026-12-08T23:11:28Z",
     "id": "hula",
+    "inner": null,
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "ee41922a7ccf64543f16694ac08e9d3f593251ef12401c4bf150155cba54190e",
     "why": "il DMG chiede di accettare una licenza"
@@ -700,15 +764,29 @@
     "why": "installatore .pkg, non un'app da copiare"
   },
   "kensaku": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.gochi.kensaku",
+      "bundle_name": "kensaku",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.0.20"
+    },
+    "apps": 1,
     "asset": "kensaku_1.0.20_universal.dmg",
-    "at": "2026-12-08T22:34:59Z",
+    "at": "2026-12-08T23:11:43Z",
     "id": "kensaku",
+    "inner": null,
     "license": true,
-    "rule": "licenza_dmg_con_consenso",
+    "programs": null,
+    "rule": "fuori",
     "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
-    "why": "il DMG chiede di accettare una licenza"
+    "why": "firma presente ma non valida"
   },
   "lap": {
     "app": {
@@ -748,9 +826,11 @@
     },
     "apps": 1,
     "asset": "LeoCAD-macOS-26.09.dmg",
-    "at": "2026-12-08T22:15:34Z",
+    "at": "2026-12-08T23:06:31Z",
     "id": "leocad",
+    "inner": null,
     "license": false,
+    "programs": null,
     "rule": "fuori",
     "sha256": "ff11940f01ed171165927dbe69c3e38fe04a8a7127c7176fd25e7e76303cae97",
     "why": "firma presente ma non valida"
@@ -954,9 +1034,13 @@
     "app": null,
     "apps": 0,
     "asset": "memos_26.11.3_darwin_arm64.tar.gz",
-    "at": "2026-12-08T22:20:40Z",
+    "at": "2026-12-08T23:08:14Z",
     "id": "memos",
+    "inner": null,
     "license": false,
+    "programs": [
+      "memos"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
     "why": "solo programmi da terminale, nessuna .app"
@@ -984,12 +1068,26 @@
     "why": "firmata, ma non Developer ID notarizzata"
   },
   "money-manager-ex": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "org.moneymanagerex.mmex",
+      "bundle_name": "mmex",
+      "depth": 1,
+      "minimum_macos": "10.7.0",
+      "signature": "developer_id_notarizzata",
+      "team": "86W4FUALX9",
+      "version": "1.9.4"
+    },
+    "apps": 1,
     "asset": "mmex-1.9.4-Darwin.dmg",
-    "at": "2026-12-08T22:17:50Z",
+    "at": "2026-12-08T23:07:03Z",
     "id": "money-manager-ex",
+    "inner": null,
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "f5eb148c931025e1e49ee3e5f82c24d9157930b2bab0c237e0e37ac5fcd5c965",
     "why": "il DMG chiede di accettare una licenza"
@@ -1020,9 +1118,13 @@
     "app": null,
     "apps": 0,
     "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
-    "at": "2026-12-08T22:26:54Z",
+    "at": "2026-12-08T23:09:23Z",
     "id": "navidrome",
+    "inner": null,
     "license": false,
+    "programs": [
+      "navidrome"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
     "why": "solo programmi da terminale, nessuna .app"
@@ -1114,18 +1216,20 @@
       "bundle_name": "NotepadNext",
       "depth": 1,
       "minimum_macos": "",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": ""
     },
     "apps": 1,
     "asset": "NotepadNext-v0.15-arm64.dmg",
-    "at": "2026-12-08T22:08:42Z",
+    "at": "2026-12-08T23:05:46Z",
     "id": "notepadnext",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "nuclear": {
     "app": {
@@ -1181,18 +1285,20 @@
       "bundle_name": "Open DroneLog",
       "depth": 1,
       "minimum_macos": "10.13",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "4.0.0"
     },
     "apps": 1,
     "asset": "open-dronelog_4.0.0_darwin_aarch64.dmg",
-    "at": "2026-12-08T22:34:23Z",
+    "at": "2026-12-08T23:11:39Z",
     "id": "open-dronelog",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "opendeck": {
     "app": {
@@ -1232,9 +1338,11 @@
     },
     "apps": 1,
     "asset": "OpenHands-Agent-Canvas-1.51.0-universal.dmg",
-    "at": "2026-12-08T22:27:44Z",
+    "at": "2026-12-08T23:09:26Z",
     "id": "openhands-canvas",
+    "inner": null,
     "license": false,
+    "programs": null,
     "rule": "fuori",
     "sha256": "4bdbbf16f5a0125d6d6b223851b4b3b2550bb8b07912a6569103b51618a77d2c",
     "why": "firma presente ma non valida"
@@ -1296,12 +1404,25 @@
     "why": "installatore .pkg, non un'app da copiare"
   },
   "openutau": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.stakira.openutau",
+      "bundle_name": "OpenUtau",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "0.0.0"
+    },
+    "apps": 1,
     "asset": "OpenUtau-osx-arm64.dmg",
-    "at": "2026-12-08T22:13:37Z",
+    "at": "2026-12-08T23:06:06Z",
     "id": "openutau",
+    "inner": null,
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307",
     "why": "il DMG chiede di accettare una licenza"
@@ -1329,12 +1450,25 @@
     "why": "il programma principale non \u00e8 per Apple Silicon: script"
   },
   "pdfsam-basic": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.pdfsam.basic",
+      "bundle_name": "PDFsam Basic",
+      "depth": 1,
+      "minimum_macos": "10.9",
+      "signature": "developer_id_notarizzata",
+      "team": "8XM3GHX436",
+      "version": "6.0.11"
+    },
+    "apps": 1,
     "asset": "pdfsam-basic-6.0.11-macos-arm64.dmg",
-    "at": "2026-12-08T22:14:54Z",
+    "at": "2026-12-08T23:06:20Z",
     "id": "pdfsam-basic",
+    "inner": null,
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
     "why": "il DMG chiede di accettare una licenza"
@@ -1348,18 +1482,20 @@
       "bundle_name": "peazip",
       "depth": 1,
       "minimum_macos": null,
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "11.5.0"
     },
     "apps": 1,
     "asset": "peazip-11.5.0.DARWIN.aarch64.dmg",
-    "at": "2026-12-08T22:15:58Z",
+    "at": "2026-12-08T23:06:52Z",
     "id": "peazip",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "pencil2d": {
     "app": {
@@ -1410,9 +1546,13 @@
     "app": null,
     "apps": 0,
     "asset": "plakar_1.1.8_darwin_arm64.tar.gz",
-    "at": "2026-12-08T22:29:17Z",
+    "at": "2026-12-08T23:10:46Z",
     "id": "plakar-community",
+    "inner": null,
     "license": false,
+    "programs": [
+      "plakar"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "62a18cf39d3dc5b4a006f565828720540cb11f10c126baa7a33574832c4de941",
     "why": "solo programmi da terminale, nessuna .app"
@@ -1463,12 +1603,26 @@
     "why": "firmata, ma non Developer ID notarizzata"
   },
   "rawtherapee": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.rawtherapee.rawtherapee5",
+      "bundle_name": "RawTherapee",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "developer_id_notarizzata",
+      "team": "5SJ86G6Q2R",
+      "version": "5.13"
+    },
+    "apps": 1,
     "asset": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
-    "at": "2026-12-08T22:06:27Z",
+    "at": "2026-12-08T23:04:40Z",
     "id": "rawtherapee",
+    "inner": "RawTherapee_MacOS_26.0_Universal_5.13/RawTherapee_MacOS_26.0_Universal_5.13.dmg",
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
     "why": "il DMG chiede di accettare una licenza"
@@ -1482,18 +1636,20 @@
       "bundle_name": "ReadAny",
       "depth": 1,
       "minimum_macos": "10.13",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "1.3.7"
     },
     "apps": 1,
     "asset": "ReadAny_1.3.7_aarch64.dmg",
-    "at": "2026-12-08T22:34:19Z",
+    "at": "2026-12-08T23:11:33Z",
     "id": "readany",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "rocketchat": {
     "app": {
@@ -1544,9 +1700,11 @@
     "app": null,
     "apps": 0,
     "asset": "Seamly2D-macos.zip",
-    "at": "2026-12-08T22:08:51Z",
+    "at": "2026-12-08T23:05:53Z",
     "id": "seamly",
+    "inner": null,
     "license": false,
+    "programs": [],
     "rule": "archivio_nell_archivio",
     "sha256": "c54d8b18518067877132c3588976a96a65454cc0ae4bec676519534bad4e7578",
     "why": "l'app sta in un archivio dentro l'archivio"
@@ -1555,9 +1713,13 @@
     "app": null,
     "apps": 0,
     "asset": "silverbullet-server-darwin-aarch64.zip",
-    "at": "2026-12-08T22:19:03Z",
+    "at": "2026-12-08T23:07:48Z",
     "id": "silverbullet",
+    "inner": null,
     "license": false,
+    "programs": [
+      "silverbullet"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "d89f24792bf7232e46d883a3a781561624d3fb3b67eb5c4c228b6d37db5cee65",
     "why": "solo programmi da terminale, nessuna .app"
@@ -1588,9 +1750,13 @@
     "app": null,
     "apps": 0,
     "asset": "syncthing-macos-arm64-v2.2.0.zip",
-    "at": "2026-12-08T22:28:36Z",
+    "at": "2026-12-08T23:10:07Z",
     "id": "syncthing",
+    "inner": null,
     "license": false,
+    "programs": [
+      "syncthing-macos-arm64-v2.2.0/syncthing"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
     "why": "solo programmi da terminale, nessuna .app"
@@ -1626,18 +1792,20 @@
       "bundle_name": "Electron",
       "depth": 4,
       "minimum_macos": "12.0",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "41.5.0"
     },
     "apps": 1,
     "asset": "textgen-portable-4.9-macos-arm64.tar.gz",
-    "at": "2026-12-08T22:28:38Z",
+    "at": "2026-12-08T23:10:09Z",
     "id": "textgen",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "2944ff2c33f7449e9d7d20aae73cb9ce5f6a7d71c5b4da0da6860ffd93cdb19a",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "tunnelblick": {
     "app": {
@@ -1685,12 +1853,25 @@
     "why": "firmata, ma non Developer ID notarizzata"
   },
   "ultimaker-cura": {
-    "app": null,
-    "apps": 0,
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "nl.ultimaker.cura_UltiMaker_Cura",
+      "bundle_name": "UltiMaker Cura",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "developer_id_notarizzata",
+      "team": "V4B3JXRRQS",
+      "version": "5.14.1"
+    },
+    "apps": 1,
     "asset": "UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
-    "at": "2026-12-08T22:07:19Z",
+    "at": "2026-12-08T23:05:02Z",
     "id": "ultimaker-cura",
+    "inner": null,
     "license": true,
+    "programs": null,
     "rule": "licenza_dmg_con_consenso",
     "sha256": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
     "why": "il DMG chiede di accettare una licenza"
@@ -1699,9 +1880,13 @@
     "app": null,
     "apps": 0,
     "asset": "macos-arm64-vibe-kanban.zip",
-    "at": "2026-12-08T22:17:44Z",
+    "at": "2026-12-08T23:06:57Z",
     "id": "vibe-kanban",
+    "inner": null,
     "license": false,
+    "programs": [
+      "vibe-kanban"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "d2168db72381d00ceeb4d6dbf21ea77e87e0362c337140f44e0796034dc1d2dc",
     "why": "solo programmi da terminale, nessuna .app"
@@ -1732,9 +1917,17 @@
     "app": null,
     "apps": 0,
     "asset": "wekan-13.50-mac-arm64.zip",
-    "at": "2026-12-08T22:17:54Z",
+    "at": "2026-12-08T23:07:10Z",
     "id": "wekan",
+    "inner": null,
     "license": false,
+    "programs": [
+      "bundle/ferretdb",
+      "bundle/mongo-tools",
+      "bundle/node",
+      "bundle/programs/server/npm/node_modules/meteor/accounts-password/node_modules/bcrypt/node_modules/fsevents/fsevents.node",
+      "bundle/programs/server/npm/node_modules/meteor/accounts-password/node_modules/bcrypt/prebuilds/darwin-arm64/bcrypt.node"
+    ],
     "rule": "archivio_nell_archivio",
     "sha256": "1c1a72046dc6e5269040a7e6840e973d04e20a3a01e26944b7971dc902de7d3a",
     "why": "l'app sta in un archivio dentro l'archivio"
@@ -1748,26 +1941,32 @@
       "bundle_name": "Xournal++",
       "depth": 1,
       "minimum_macos": "10.15",
-      "signature": "firma_non_valida",
+      "signature": "non_developer_id",
       "team": null,
       "version": "1.3.8"
     },
     "apps": 1,
     "asset": "xournalpp-1.3.8-macOS-ARM64.dmg",
-    "at": "2026-12-08T22:06:04Z",
+    "at": "2026-12-08T23:04:31Z",
     "id": "xournal",
+    "inner": null,
     "license": false,
-    "rule": "fuori",
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
     "sha256": "7d992ef097afd6db304cb9df70615e67f1a1de412e06f7dc8f907fcde3b7d6d7",
-    "why": "firma presente ma non valida"
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "zitadel": {
     "app": null,
     "apps": 0,
     "asset": "zitadel-darwin-arm64.tar.gz",
-    "at": "2026-12-08T22:29:38Z",
+    "at": "2026-12-08T23:10:58Z",
     "id": "zitadel",
+    "inner": null,
     "license": false,
+    "programs": [
+      "zitadel-darwin-arm64/zitadel"
+    ],
     "rule": "eseguibile_senza_app",
     "sha256": "a1d2fb43cd9342a308dd8ca631ca4f59275e4e6e19bbf2b664eda979cf15c307",
     "why": "solo programmi da terminale, nessuna .app"

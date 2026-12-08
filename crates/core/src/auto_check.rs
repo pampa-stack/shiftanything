@@ -62,25 +62,49 @@ pub struct AutoCheck {
     pub rule: Option<String>,
 }
 
-/// The identity of a notarized Developer ID bundle, as read from the checked package.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+/// What the static reading found of a macOS package. An entry without a `rule` carries the whole
+/// identity of a notarized Developer ID bundle; one with a `rule` carries what could be read, for
+/// the launcher version that has that rule.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MacIdentity {
-    pub bundle_id: String,
-    /// The `.app` name without the extension, at the top of the package.
-    pub bundle_name: String,
-    pub team: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundle_id: Option<String>,
+    /// The `.app` name without the extension.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundle_name: Option<String>,
+    /// The Developer ID team, only when Apple's checks passed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub team: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub minimum_macos: Option<String>,
+    /// The disk image or archive inside the downloaded one, as a path in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inner: Option<String>,
+    /// A bare program in the package, as a path in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub program: Option<String>,
 }
 
 impl MacIdentity {
-    /// Whether the three names are ones a bundle can carry, so nothing odd reaches a path or `codesign`.
+    /// Whether every name given is one a bundle or a package can carry, so nothing odd reaches a path
+    /// or `codesign`.
     pub fn well_formed(&self) -> bool {
-        let id = !self.bundle_id.is_empty() && self.bundle_id.len() <= 200;
-        let id = id && self.bundle_id.bytes().all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b));
-        let name = !self.bundle_name.is_empty() && self.bundle_name.len() <= 100 && !self.bundle_name.starts_with('.');
-        let name = name && !self.bundle_name.chars().any(|c| c == '/' || c == '\\' || c == ':' || c.is_control());
-        id && name && self.team.len() == 10 && self.team.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit())
+        let id = |id: &str| !id.is_empty() && id.len() <= 200 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b));
+        let part = |name: &str| {
+            !name.is_empty() && name.len() <= 150 && !name.starts_with('.') && !name.chars().any(|c| "/\\:".contains(c) || c.is_control())
+        };
+        let path = |path: &str| path.len() <= 300 && path.split('/').all(part);
+        let team = |team: &str| team.len() == 10 && team.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit());
+        self.bundle_id.as_deref().is_none_or(id)
+            && self.bundle_name.as_deref().is_none_or(part)
+            && self.team.as_deref().is_none_or(team)
+            && self.inner.as_deref().is_none_or(path)
+            && self.program.as_deref().is_none_or(path)
+    }
+
+    /// The identity an install without a consent needs: a bundle and the team Apple checked.
+    pub fn complete(&self) -> Option<(&str, &str, &str)> {
+        Some((self.bundle_id.as_deref()?, self.bundle_name.as_deref()?, self.team.as_deref()?))
     }
 }
 
@@ -343,7 +367,12 @@ mod tests {
         // needs a rule this version does not have.
         let arm = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         assert!(!passed(&mac, &["alpha"], arm, &release, &asset, PackageKind::Dmg), "no identity");
-        let identity = MacIdentity { bundle_id: "org.alpha".into(), bundle_name: "Alpha".into(), team: "ABCDE12345".into(), minimum_macos: None };
+        let identity = MacIdentity {
+            bundle_id: Some("org.alpha".into()),
+            bundle_name: Some("Alpha".into()),
+            team: Some("ABCDE12345".into()),
+            ..Default::default()
+        };
         let mut complete = mac.clone();
         for entry in complete.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
             entry.mac = Some(identity.clone());

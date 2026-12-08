@@ -212,7 +212,8 @@ pub(crate) fn current_macos_major_minor() -> Option<(u16, u16)> {
 pub fn recipe_system_supported(app: &CraftApp) -> bool {
     #[cfg(target_os = "macos")]
     {
-        recipe_macos_minimum(app).is_none_or(|minimum| current_macos_major_minor().is_some_and(|version| version >= minimum))
+        let packaged = artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).and_then(|recipe| recipe.min_macos);
+        recipe_macos_minimum(app).or(packaged).is_none_or(|minimum| current_macos_major_minor().is_some_and(|version| version >= minimum))
     }
     #[cfg(not(target_os = "macos"))]
     {
@@ -642,6 +643,23 @@ fn install_at_with_profile(
         });
     }
     let result = match kind {
+        // An app installed with the person's consent has its own checks.
+        #[cfg(target_os = "macos")]
+        PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
+            macos_consent::recipe_for(app, release, asset)
+                .and_then(|recipe| {
+                    macos_consent::install(
+                        &macos_consent::Package { app, recipe, release, file: &file, sha256: &sha256 },
+                        &macos_consent::Place {
+                            existing,
+                            destination: destination.as_deref(),
+                            approved_replace: job.replace.then_some(job.approved_path).flatten(),
+                            paths: job.paths,
+                        },
+                    )
+                })
+                .map(|path| Some(record(&version, kind, path, Vec::new(), false)))
+        }
         // No team to check the signature against: refuse rather than install it unchecked.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg if !app.installs(kind) => {
@@ -2834,6 +2852,9 @@ pub(crate) mod servizio;
 pub(crate) mod macos_verify;
 
 #[cfg(target_os = "macos")]
+mod macos_consent;
+
+#[cfg(target_os = "macos")]
 pub mod macos {
     use std::time::Duration;
 
@@ -2845,7 +2866,7 @@ pub mod macos {
     const SYSTEM_APPLICATIONS: &str = "/Applications";
 
     /// `/Applications` when we can write there, else `~/Applications`, which is created.
-    fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
+    pub(super) fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
         if let Some(parent) =
             existing.filter(|i| i.source == InstallSource::MacApp).and_then(|i| Path::new(&i.location).parent().map(Path::to_path_buf))
         {
@@ -3742,7 +3763,24 @@ pub mod macos {
             .ok_or_else(|| "the disk image does not contain an app directory".to_string())?;
         crate::detect::macos::read_bundle(app, &src).ok_or("the disk image doesn't contain the app")?;
         let dir = applications_dir(existing, destination)?;
-        let dest = existing.filter(|i| i.source == InstallSource::MacApp).map_or_else(|| dir.join(&bundle), |i| PathBuf::from(&i.location));
+        let dest = destination_for(app, &dir, &bundle, existing, approved_replace)?;
+        let staging = super::staging_dir(&dir)?;
+        let staged = staging.path().join(&bundle);
+        copy_bundle(&src, &staged)?;
+        let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
+        check_and_swap(app, &staged, &dest, &found, expect, process::run_with_output)?;
+        Ok(dest)
+    }
+
+    /// Where `bundle` goes in `dir`, refusing to write over anything the launcher didn't put there.
+    pub(super) fn destination_for(
+        app: &CraftApp,
+        dir: &Path,
+        bundle: &str,
+        existing: Option<&Installed>,
+        approved_replace: Option<&Path>,
+    ) -> Result<PathBuf, String> {
+        let dest = existing.filter(|i| i.source == InstallSource::MacApp).map_or_else(|| dir.join(bundle), |i| PathBuf::from(&i.location));
         if let Some(approved) = approved_replace
             && dest != approved
         {
@@ -3758,20 +3796,21 @@ pub mod macos {
         {
             return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
         }
-        let staging = super::staging_dir(&dir)?;
-        let staged = staging.path().join(&bundle);
+        Ok(dest)
+    }
+
+    /// A copy of an app bundle with its signature data, without the source's ACLs.
+    pub(super) fn copy_bundle(src: &Path, staged: &Path) -> Result<(), String> {
         let (Some(src_s), Some(staged_s)) = (src.to_str(), staged.to_str()) else { return Err("unusual characters in a path".into()) };
         // A non-Mach-O library may carry its code signature in extended attributes.
         // ditto(1): --rsrc preserves forks, --extattr preserves attributes; --noacl
         // still excludes source ACLs. Verification below remains mandatory before swap.
         process::run(DITTO, &["--rsrc", "--extattr", "--noacl", src_s, staged_s], Duration::from_secs(600))
             .map_err(|reason| format!("couldn't copy the app: {reason}"))?;
-        if !std::fs::symlink_metadata(&staged).is_ok_and(|m| m.is_dir()) {
+        if !std::fs::symlink_metadata(staged).is_ok_and(|m| m.is_dir()) {
             return Err("the copied app is not an app directory".into());
         }
-        let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
-        check_and_swap(app, &staged, &dest, &found, expect, process::run_with_output)?;
-        Ok(dest)
+        Ok(())
     }
 
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess
@@ -3907,11 +3946,11 @@ pub mod macos {
 
     /// Whether a bundle's version is the release's. A bundle that reports only the numbers
     /// (`CFBundleShortVersionString`) matches a pre-release with the same numbers.
-    fn same_release(found: &Version, release: &Version) -> bool {
+    pub(super) fn same_release(found: &Version, release: &Version) -> bool {
         (found.major, found.minor, found.patch) == (release.major, release.minor, release.patch) && (found.pre.is_empty() || found.pre == release.pre)
     }
 
-    fn detach(mount: &Path) -> Option<String> {
+    pub(super) fn detach(mount: &Path) -> Option<String> {
         let m = mount.to_str()?;
         if !mount.join(".").exists() {
             return None;

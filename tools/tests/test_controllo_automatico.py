@@ -150,9 +150,19 @@ class Flusso(unittest.TestCase):
     def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
         auto, results = self.mac("licenza_dmg_con_consenso")
         entry = auto["macos"]["arm64"]["gimlet"]
-        self.assertEqual((entry["rule"], "mac" in entry), ("licenza_dmg_con_consenso", False))
+        self.assertEqual((entry["rule"], entry["mac"]["bundle_id"]), ("licenza_dmg_con_consenso", "org.gimlet.app"))
         self.assertFalse(results["macos/arm64"]["gimlet"]["offered"])
         self.assertEqual(tool.counts({}, auto, DAY)["macos/arm64"], {"prima": 0, "dopo": 0})
+        tool.validate(auto, {"gimlet"}, {})
+
+    def test_senza_apple_niente_team_e_il_programma_nudo_ha_il_suo_nome(self):
+        auto, _ = self.mac("apri_senza_firma_con_consenso", signature="non_developer_id")
+        self.assertNotIn("team", auto["macos"]["arm64"]["gimlet"]["mac"])
+        bare = {"sha256": SHA, "rule": "eseguibile_senza_app", "why": "motivo", "app": None,
+                "inner": None, "programs": ["bin/helper", "bin/gimlet"]}
+        auto, _ = self.build([card("gimlet")], {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", "gimlet-macos-arm64.zip"))},
+                             mac={"gimlet": bare})
+        self.assertEqual(auto["macos"]["arm64"]["gimlet"]["mac"], {"program": "bin/gimlet"})
         tool.validate(auto, {"gimlet"}, {})
 
     def test_mac_non_firmata_o_non_letta_resta_fuori(self):
@@ -232,12 +242,24 @@ class Lettura(unittest.TestCase):
         self.assertEqual(self.rule(bundles=[self.app(signature="non_firmata")]), "fuori")
         self.assertEqual(self.rule(bundles=[self.app(signature="firma_non_valida")]), "fuori")
         self.assertEqual(self.rule(bundles=[self.app(archs=["x86_64"])]), "fuori")
-        self.assertEqual(self.rule(license=True), "licenza_dmg_con_consenso")
+        self.assertEqual(self.rule(license=True, bundles=[self.app(signature="non_developer_id")]), "licenza_dmg_con_consenso")
+        self.assertEqual(self.rule(license=True, bundles=[self.app(signature="non_firmata")]), "fuori")
         self.assertEqual(self.rule(bundles=[], binaries=2), "eseguibile_senza_app")
         self.assertEqual(self.rule(bundles=[], nested=True), "archivio_nell_archivio")
         self.assertEqual(self.rule(pkg=True), "installatore_pkg")
         self.assertEqual(self.rule(bundles=[self.app(), self.app()]), "fuori")
         self.assertEqual(self.rule(bundles=[self.app(depth=2)]), "fuori")
+
+    def test_una_firma_senza_risorse_chiede_il_consenso_una_rotta_no(self):
+        def run_with(why):
+            def run(args, timeout=300):
+                if "--verify" in args:
+                    return 1, "", why
+                return 0, "", "TeamIdentifier=not set"
+            return run
+
+        self.assertEqual(lettura.signature_of(Path("A.app"), run_with(lettura.UNSEALED))[0], "non_developer_id")
+        self.assertEqual(lettura.signature_of(Path("A.app"), run_with("a sealed resource is missing or invalid"))[0], "firma_non_valida")
 
     def test_senza_firma_non_si_chiede_altro_agli_strumenti(self):
         asked = []

@@ -17,16 +17,16 @@
 
 ## macos/arm64
 
-- OK `tunnelblick` (tasto): [v10.0.3](https://github.com/Tunnelblick/Tunnelblick/releases/tag/v10.0.3) `Tunnelblick_10.0.3_build_6610.dmg` — ultima=True, file=True, hash=True
 - OK `mattermost` (tasto): [v6.4.1](https://github.com/mattermost/desktop/releases/tag/v6.4.1) `mattermost-desktop-6.4.1-mac-arm64.dmg` — ultima=True, file=True, hash=True
 - OK `rocketchat` (tasto): [4.19.5](https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5) `rocketchat-4.19.5-mac.dmg` — ultima=True, file=True, hash=True
 - OK `nimbalyst` (tasto): [v0.85.2](https://github.com/nimbalyst/nimbalyst/releases/tag/v0.85.2) `Nimbalyst-macOS-arm64.dmg` — ultima=True, file=True, hash=True
 - OK `jasp` (tasto): [v0.99.0](https://github.com/jasp-stats/jasp-desktop/releases/tag/v0.99.0) `JASP-0.99.0.0-MacOS-arm64.dmg` — ultima=True, file=True, hash=True
 - OK `lulu` (tasto): [v4.6.0](https://github.com/objective-see/LuLu/releases/tag/v4.6.0) `LuLu_4.6.0.dmg` — ultima=True, file=True, hash=True
-- OK `duplicati` (tasto): [v2.4.1.2_stable_2026-11-30](https://github.com/duplicati/duplicati/releases/tag/v2.4.1.2_stable_2026-11-30) `duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg` — ultima=True, file=True, hash=True
-- OK `logseq` (tasto): [2.0.4](https://github.com/logseq/logseq/releases/tag/2.0.4) `Logseq-darwin-arm64-2.0.4.dmg` — ultima=True, file=True, hash=True
 - OK `lap` (tasto): [v0.4.1](https://github.com/julyx10/lap/releases/tag/v0.4.1) `Lap_0.4.1_aarch64.dmg` — ultima=True, file=True, hash=True
 - OK `clipy` (tasto): [1.4.2](https://github.com/Clipy/Clipy/releases/tag/1.4.2) `Clipy_1.4.2.dmg` — ultima=True, file=True, hash=True
+- OK `open-brush` (tasto): [2.32.0](https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0) `OpenBrush_Mac_2.32.0.dmg` — ultima=True, file=True, hash=True
+- OK `atomic-chat` (tasto): [v2.6.6](https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.6) `Atomic.Chat_2.6.6_universal.dmg` — ultima=True, file=True, hash=True
+- OK `beekeeper-studio` (tasto): [v6.3.5](https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5) `Beekeeper-Studio-6.3.5-arm64.dmg` — ultima=True, file=True, hash=True
 
 10 su 10 coincidono.
 

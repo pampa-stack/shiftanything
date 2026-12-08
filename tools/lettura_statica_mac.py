@@ -1,8 +1,10 @@
 """Lettura statica dei pacchetti Mac dello standard: scarica, legge firma e architettura, cancella.
 
 Va eseguito su un Mac Apple Silicon di lavoro. L'app non viene mai aperta né eseguita: si usano
-solo strumenti di Apple in lettura (`hdiutil`, `codesign`, `spctl`, `lipo`, `plutil`). Un'immagine con
-licenza non si monta, per non rispondere alla licenza al posto di nessuno. Le regole di lettura
+solo strumenti di Apple in lettura (`hdiutil`, `codesign`, `spctl`, `lipo`, `plutil`). A un'immagine con
+licenza non si risponde mai: per leggere solo nome, identificativo e firma dell'app se ne fa una copia
+senza finestra di licenza (`hdiutil convert`, come fa Homebrew), che si cancella subito; l'esito resta
+«licenza con consenso» e il launcher mostra il testo alla persona. Le regole di lettura
 vengono da `docs/verification/cicli-mac-026/parte-4/static-air.py` (PR #441).
 
     python3 lettura_statica_mac.py elenco.json esiti.json --work CARTELLA
@@ -31,6 +33,9 @@ ARCHIVES = (".dmg", ".zip", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".pkg")
 NONE, UNSIGNED_CONSENT, LICENSE_CONSENT = "nessuna", "apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"
 NO_BUNDLE, NESTED, PKG = "eseguibile_senza_app", "archivio_nell_archivio", "installatore_pkg"
 OUT = "fuori"
+# What `codesign` says of a program signed only by the linker, in a bundle nobody sealed: macOS runs
+# it, and the launcher installs it with the person's consent (`install/macos_consent.rs`).
+UNSEALED = "code has no resources but signature indicates they must be present"
 
 
 def command(args, timeout=300):
@@ -46,9 +51,9 @@ def signature_of(bundle, run=command):
     fields = dict(line.split("=", 1) for line in details.splitlines() if "=" in line)
     team = fields.get("TeamIdentifier")
     team = None if team in (None, "not set") else team
-    code, _, _ = run(["/usr/bin/codesign", "--verify", "--all-architectures", "--deep", "--strict", str(bundle)])
+    code, _, why = run(["/usr/bin/codesign", "--verify", "--all-architectures", "--deep", "--strict", str(bundle)])
     if code:
-        return "firma_non_valida", team
+        return ("non_developer_id" if UNSEALED in why else "firma_non_valida"), None
     if team is None:
         return "non_developer_id", None
     # The same requirement the launcher applies: Developer ID Application of this team, notarized.
@@ -107,7 +112,7 @@ def walk(directory):
     return bundles, nested, binaries
 
 
-def open_package(package, directory, mounts):
+def open_package(package, directory, mounts, found):
     """Mounts or unpacks `package` into the empty `directory`; a reason when it cannot."""
     name = package.name.lower()
     if name.endswith(".dmg"):
@@ -115,7 +120,13 @@ def open_package(package, directory, mounts):
         if code:
             return "immagine non leggibile: " + err.strip()[-200:]
         if plistlib.loads(info.encode()).get("Properties", {}).get("Software License Agreement"):
-            return LICENSE_CONSENT
+            found["license"] = True
+            # A copy without the licence window, next to the download, only to read the bundle's identity.
+            copy = directory.parent / f"{directory.name}-senza-finestra"
+            code, _, err = command(["/usr/bin/hdiutil", "convert", str(package), "-format", "UDTO", "-o", str(copy)], 900)
+            if code:
+                return "copia senza finestra di licenza non riuscita: " + err.strip()[-200:]
+            package = copy.with_name(copy.name + ".cdr")
         code, _, err = command(["/usr/bin/hdiutil", "attach", "-readonly", "-nobrowse", "-noautoopen", "-mountpoint",
                                 str(directory), str(package)])
         if code:
@@ -133,12 +144,13 @@ def open_package(package, directory, mounts):
 
 def classify(found):
     """The rule the launcher needs, and why, from what was read."""
-    if found.get("license"):
-        return LICENSE_CONSENT, "il DMG chiede di accettare una licenza"
+    licensed = found.get("license")
     if found.get("pkg"):
         return PKG, "installatore .pkg, non un'app da copiare"
     bundles = found.get("bundles", [])
     if not bundles:
+        if licensed:
+            return OUT, "immagine con licenza e senza un'app da copiare"
         if found.get("nested"):
             return NESTED, "l'app sta in un archivio dentro l'archivio"
         if found.get("binaries"):
@@ -155,6 +167,8 @@ def classify(found):
         return OUT, "non firmata"
     if app["signature"] == "firma_non_valida":
         return OUT, "firma presente ma non valida"
+    if licensed:
+        return LICENSE_CONSENT, "il DMG chiede di accettare una licenza"
     if app["signature"] == "non_developer_id":
         return UNSIGNED_CONSENT, "firmata, ma non Developer ID notarizzata"
     if app.get("depth") != 1:
@@ -198,25 +212,27 @@ def inspect(item, work, plan):
             for level in range(2):
                 directory = folder / f"contenuto-{level}"
                 directory.mkdir()
-                why = open_package(current, directory, mounts)
-                if why == LICENSE_CONSENT:
-                    found["license"] = True
-                    break
+                why = open_package(current, directory, mounts, found)
                 if why:
                     return {**result, "rule": OUT, "why": why}
                 bundles, nested, binaries = walk(directory)
                 if bundles or len(nested) != 1 or level == 1:
                     found.update(bundles=[], nested=bool(nested), binaries=len(binaries), nested_level=level)
+                    # The bare programs the launcher could wrap in a bundle of its own.
+                    found["programs"] = sorted(str(b.relative_to(directory)) for b in binaries
+                                               if os.access(b, os.X_OK) and b.suffix not in (".dylib", ".so"))[:20]
                     for bundle in bundles:
                         found["bundles"].append({**read_bundle(bundle), "depth": len(bundle.relative_to(directory).parts)})
                     break
                 if nested[0].name.lower().endswith(".pkg"):
                     found["pkg"] = True
                     break
+                found["inner"] = str(nested[0].relative_to(directory))
                 current = nested[0]
         rule, why = classify(found)
         apps = found.get("bundles") or []
         return {**result, "rule": rule, "why": why, "license": bool(found.get("license")),
+                "inner": found.get("inner"), "programs": found.get("programs") if not apps else None,
                 "apps": len(apps), "app": apps[0] if len(apps) == 1 else None}
     except Exception as error:  # one unreadable package must not stop the others
         return {**result, "rule": OUT, "why": f"lettura fallita: {type(error).__name__}", "retry": True}

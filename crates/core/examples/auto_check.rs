@@ -62,7 +62,10 @@ fn candidates() -> Result<String, String> {
 /// The macOS identities the compiled recipes hold: the signed list never gives one of them to another app.
 fn bundles() -> Result<String, String> {
     let mut held = BTreeMap::new();
-    for app in curated::NATIVE_APPS.iter().filter(|app| app.bundle.is_some()) {
+    // A recipe installed with the person's consent keeps its identity in its own table.
+    for app in
+        curated::NATIVE_APPS.iter().filter(|app| app.bundle.is_some() || artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some())
+    {
         for bundle in app.bundle_ids() {
             held.insert(bundle, app.id);
         }

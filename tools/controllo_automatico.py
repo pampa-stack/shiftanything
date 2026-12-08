@@ -60,7 +60,7 @@ RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "
 FIRST_TIME_KINDS = frozenset()
 SOURCES = frozenset({"digest"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
-MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos"})
+MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos", "inner", "program"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 MAX_MANIFEST_BYTES = 1 << 20
 
@@ -234,15 +234,38 @@ def entry_of(app_id, system, row, mac, today):
     # The launcher reads the file name's suffix as it is written: `.dmg` and `.zip` only.
     if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
         return None, "estensione del file che il launcher non riconosce"
-    if rule == "nessuna":
-        # The launcher installs only a bundle whose version is the release's own.
-        if plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version")):
+    # The launcher installs only a bundle whose version is the release's own, with or without a consent.
+    if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
+        if rule == "nessuna":
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
-        minimum = app.get("minimum_macos")
-        entry["mac"] = {"bundle_id": app["bundle_id"], "bundle_name": app["bundle_name"], "team": app["team"],
-                        **({"minimum_macos": str(minimum)} if minimum else {})}
+    identity = mac_identity(reading, app_id)
+    if identity:
+        entry["mac"] = identity
+    if rule == "nessuna":
         return entry, ""
     return {**entry, "rule": rule}, reading["why"]
+
+
+def mac_identity(reading, app_id):
+    """Ciò che la lettura ha trovato nel pacchetto, nelle sole forme che il launcher accetta. Il team
+    c'è solo se i controlli di Apple sono passati: senza, il launcher chiede il consenso."""
+    app = reading.get("app") or {}
+    found = {"bundle_id": app.get("bundle_id"), "bundle_name": app.get("bundle_name"),
+             "team": app.get("team") if app.get("signature", "developer_id_notarizzata") == "developer_id_notarizzata" else None,
+             "minimum_macos": str(app["minimum_macos"]) if app.get("minimum_macos") else None, "inner": reading.get("inner")}
+    programs = reading.get("programs") or []
+    own = [p for p in programs if standard.squash(app_id) in standard.squash(p.rsplit("/", 1)[-1])]
+    if not app and (len(programs) == 1 or len(own) == 1):
+        found["program"] = (own or programs)[0]
+    kept = {}
+    for key, value in found.items():
+        if value:
+            try:
+                check_identity({key: value}, app_id, complete=False)
+                kept[key] = value
+            except Refused:
+                pass
+    return kept
 
 
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None):
@@ -260,7 +283,7 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
             row["offered"] = bool(entry) and "rule" not in entry
             if note:
                 row["note"] = note
-            if entry and "mac" in entry:
+            if entry and "rule" not in entry and "mac" in entry:
                 # Two cards of the same program: the identity goes to one only, or detection would mix them up.
                 owner = taken.setdefault(entry["mac"]["bundle_id"], app_id)
                 if owner != app_id:
@@ -343,10 +366,10 @@ def validate(auto, card_ids, verified):
                 allowed = RULE_KINDS.get(f"{system}/{arch}", frozenset()) if rule else kinds
                 if entry["kind"] not in allowed:
                     raise Refused(f"{where}: formato {entry['kind']} non provato su questo sistema")
-                if system == "macos" and rule is None:
-                    check_identity(identity, where)
+                if system == "macos" and (rule is None or identity is not None):
+                    check_identity(identity, where, complete=rule is None)
                 elif identity is not None:
-                    raise Refused(f"{where}: l'identità Mac sta solo in un esito Mac senza regole")
+                    raise Refused(f"{where}: l'identità Mac sta solo in un esito Mac")
                 if not isinstance(entry["sha256"], str) or not SHA256_RULE.fullmatch(entry["sha256"]):
                     raise Refused(f"{where}: hash non valido")
                 if type(entry["size"]) is not int or entry["size"] <= 0:
@@ -364,15 +387,21 @@ def validate(auto, card_ids, verified):
     return True
 
 
-def check_identity(identity, where):
-    """Le stesse forme di `MacIdentity::well_formed` in crates/core/src/auto_check.rs."""
-    if not isinstance(identity, dict) or not set(identity) <= MAC_KEYS or not {"bundle_id", "bundle_name", "team"} <= set(identity):
+def check_identity(identity, where, complete):
+    """Le stesse forme di `MacIdentity::well_formed` e `complete` in crates/core/src/auto_check.rs."""
+    def part(name):
+        return (0 < len(name.encode()) <= 150 and not name.startswith(".")
+                and not any(c in "/\\:" or ord(c) < 32 for c in name))
+
+    shapes = {"bundle_id": lambda v: re.fullmatch(r"[A-Za-z0-9._-]{1,200}", v), "bundle_name": part,
+              "team": lambda v: re.fullmatch(r"[A-Z0-9]{10}", v), "minimum_macos": lambda v: len(v) <= 20,
+              "inner": lambda v: len(v) <= 300 and all(part(p) for p in v.split("/")),
+              "program": lambda v: len(v) <= 300 and all(part(p) for p in v.split("/"))}
+    if not isinstance(identity, dict) or not set(identity) <= MAC_KEYS:
         raise Refused(f"{where}: identità Mac mancante o con chiavi diverse")
-    name = identity["bundle_name"]
-    if not (isinstance(identity["bundle_id"], str) and re.fullmatch(r"[A-Za-z0-9._-]{1,200}", identity["bundle_id"])
-            and isinstance(name, str) and 0 < len(name.encode()) <= 100 and not name.startswith(".")
-            and not any(c in "/\\:" or ord(c) < 32 for c in name)
-            and isinstance(identity["team"], str) and re.fullmatch(r"[A-Z0-9]{10}", identity["team"])):
+    if complete and not {"bundle_id", "bundle_name", "team"} <= set(identity):
+        raise Refused(f"{where}: identità Mac incompleta per un esito senza regole")
+    if not all(isinstance(value, str) and shapes[key](value) for key, value in identity.items()):
         raise Refused(f"{where}: identità Mac non valida")
 
 

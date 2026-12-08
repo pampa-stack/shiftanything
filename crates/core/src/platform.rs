@@ -1404,7 +1404,7 @@ mod tests {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
                     let mac = ["koharu", "dashbeam", "wasabi-wallet"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
-                    let linux = id == "linux-command-library" && os == Os::Linux && arch == Arch::X64;
+                    let linux = ["linux-command-library", "koharu", "ueli", "wasabi-wallet"].contains(&id) && os == Os::Linux && arch == Arch::X64;
                     assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
             }

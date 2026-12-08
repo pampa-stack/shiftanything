@@ -1,0 +1,6 @@
+title=Koharu
+WM_CLASS(STRING) = "", ""
+WM_NAME(STRING) = "Koharu"
+_NET_WM_PID(CARDINAL) = 15524
+  Width: 1024
+  Height: 768

@@ -80,7 +80,6 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "doop", repo: "doop-design/doop", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "koboldcpp", repo: "LostRuins/koboldcpp", kind: PackageKind::LinuxExecutable, package: "", executable: "" },
     LotRecipe { id: "ueli", repo: "oliverschwendener/ueli", kind: PackageKind::AppImage, package: "", executable: "" },
-    LotRecipe { id: "open-dronelog", repo: "arpanghosh8453/open-dronelog", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "koharu", repo: "koharu-rs/koharu", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
@@ -168,8 +167,6 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("koboldcpp", "v1.126.2", "koboldcpp-linux-x64-nocuda", 109_352_008, "cbb0007d7b96ae6dc030af947601cf30f3ac1128f1c08eea9f6f96e80b1ea269"),
     ("ueli", "v9.29.1", "Ueli-9.29.1.AppImage", 217_256_937, "73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe"),
     ("ueli", "v9.29.2", "Ueli-9.29.2.AppImage", 219_115_309, "6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2"),
-    ("open-dronelog", "3.4.0", "open-dronelog_3.4.0_linux_amd64.AppImage", 112_904_696, "facb7752e71e84266020529908a6c2cf211258749488e4d9ea9e14cf8cb9c6ed"),
-    ("open-dronelog", "4.0.0", "open-dronelog_4.0.0_linux_amd64.AppImage", 113_158_648, "23174c295080a22531547bb3e00ae30bce38631564022cdeef22bf17516cc19a"),
     ("wasabi-wallet", "v2.8.4", "Wasabi-2.8.4.AppImage", 80_587_256, "cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322"),
     ("wasabi-wallet", "v2.8.5", "Wasabi-2.8.5.AppImage", 80_583_160, "a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824"),
     ("koharu", "0.116.3", "Koharu_0.116.3_amd64.AppImage", 202_131_960, "92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c"),

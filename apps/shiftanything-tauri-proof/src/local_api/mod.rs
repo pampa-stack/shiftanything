@@ -27,7 +27,10 @@ pub struct LocalApi {
     error: Mutex<Option<String>>,
     lifecycle: bool,
     isolated: bool,
+    updates: Mutex<Option<Arc<dyn server::UpdateControl>>>,
 }
+
+pub use server::{Step, UpdateControl};
 
 #[derive(Serialize)]
 pub struct View {
@@ -66,7 +69,13 @@ impl LocalApi {
             error: Mutex::default(),
             lifecycle,
             isolated,
+            updates: Mutex::default(),
         })
+    }
+
+    /// Gives the server the launcher's own update, once the window exists. Without it those requests answer 503.
+    pub fn attach_updates(&self, control: Arc<dyn UpdateControl>) {
+        *self.updates.lock().unwrap_or_else(PoisonError::into_inner) = Some(control);
     }
 
     fn settings(&self) -> Settings {
@@ -86,7 +95,16 @@ impl LocalApi {
         let started = self.keys.load().and_then(|()| {
             let bridge = artcraft_launcher_native::automation::directory()?;
             let ai_roots = crate::ai_install::automation_roots(self.isolated, &self.profile_root);
-            server::Server::start(PORT, Arc::new(server::Context::new(self.keys.clone(), self.audit.clone(), bridge, ai_roots)))
+            server::Server::start(
+                PORT,
+                Arc::new(server::Context::new(
+                    self.keys.clone(),
+                    self.audit.clone(),
+                    bridge,
+                    ai_roots,
+                    self.updates.lock().unwrap_or_else(PoisonError::into_inner).clone(),
+                )),
+            )
         });
         let mut error = self.error.lock().unwrap_or_else(PoisonError::into_inner);
         match started {

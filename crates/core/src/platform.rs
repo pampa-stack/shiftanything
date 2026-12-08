@@ -1532,7 +1532,25 @@ mod tests {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
                     let mac = ["koharu", "dashbeam", "wasabi-wallet"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
-                    let linux = ["linux-command-library", "hula", "mattermost", "kensaku", "dashbeam", "lap"].contains(&id)
+                    let linux = [
+                        "linux-command-library",
+                        "lrcget",
+                        "clypra",
+                        "mimi",
+                        "readany",
+                        "hula",
+                        "mattermost",
+                        "kensaku",
+                        "dashbeam",
+                        "lap",
+                        "blinko",
+                        "capptivo",
+                        "frpc-desktop",
+                        "koharu",
+                        "ueli",
+                        "wasabi-wallet",
+                    ]
+                    .contains(&id)
                         && os == Os::Linux
                         && arch == Arch::X64;
                     assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
@@ -2636,6 +2654,58 @@ mod tests {
             assert_eq!(asset.name, filename);
             assert_eq!(asset.size, size);
             assert!(asset.sha256.as_ref().is_some_and(|sha| sha.len() == 64));
+        }
+    }
+
+    /// KoboldCpp ships one Linux x64 file with no installer (`LinuxExecutable`): only the `nocuda` build whose name,
+    /// size and SHA-256 are in the receipt is offered, on Linux x64 only (#309).
+    #[test]
+    fn koboldcpp_offers_only_its_receipted_nocuda_executable_on_linux_x64() {
+        use crate::curated::KOBOLDCPP;
+        let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+        let tag = "v1.126.2";
+        let receipted = crate::linux_lot::receipts(KOBOLDCPP.repo, tag).next().expect("a receipt for the tag");
+        assert_eq!(receipted.name, "koboldcpp-linux-x64-nocuda");
+        let other =
+            |name: &str| Asset { name: name.into(), size: receipted.size, url: format!("https://x/{name}"), sha256: receipted.sha256.clone() };
+        let with = |assets: Vec<Asset>| Release { tag: tag.into(), version: Some(semver::Version::new(1, 126, 2)), assets, ..Release::default() };
+
+        let release = with(vec![
+            other("koboldcpp-linux-x64"),
+            other("koboldcpp-linux-x64-oldpc"),
+            other("koboldcpp.exe"),
+            other("koboldcpp-mac-arm64"),
+            receipted.clone(),
+        ]);
+        let (asset, kind) = pick_asset(&release, &[KOBOLDCPP.id], linux_x64, &[PackageKind::LinuxExecutable]).expect("the receipted file");
+        assert_eq!((asset.name.as_str(), kind), ("koboldcpp-linux-x64-nocuda", PackageKind::LinuxExecutable));
+        assert!(has_package_for(&KOBOLDCPP, &release, linux_x64));
+
+        // The other files of the release, and a file of the right name that is not the receipt's, are refused.
+        let wrong_hash = Asset { sha256: Some("0".repeat(64)), ..receipted.clone() };
+        let wrong_size = Asset { size: receipted.size + 1, ..receipted.clone() };
+        let refused = with(vec![
+            other("koboldcpp-linux-x64"),
+            other("koboldcpp-linux-x64-oldpc"),
+            other("koboldcpp.exe"),
+            other("koboldcpp-mac-arm64"),
+            wrong_hash,
+            wrong_size,
+        ]);
+        assert!(!has_package_for(&KOBOLDCPP, &refused, linux_x64));
+        assert!(pick_asset(&refused, &[KOBOLDCPP.id], linux_x64, &[PackageKind::LinuxExecutable]).is_none());
+
+        // A prerelease is never the reviewed package.
+        let prerelease = Release { prerelease: true, ..release.clone() };
+        assert!(!has_package_for(&KOBOLDCPP, &prerelease, linux_x64));
+
+        // Not offered on any other system, even when the receipted file is in the release.
+        for platform in [
+            Platform { os: Os::Linux, arch: Arch::Arm64 },
+            Platform { os: Os::MacOs, arch: Arch::Arm64 },
+            Platform { os: Os::Windows, arch: Arch::X64 },
+        ] {
+            assert!(!has_package_for(&KOBOLDCPP, &release, platform), "{platform:?}");
         }
     }
 

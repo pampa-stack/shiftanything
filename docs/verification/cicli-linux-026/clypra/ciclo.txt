@@ -1,0 +1,32 @@
+2026-12-07T22:04:13+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58520236032
+DIGESTS launcher=sha256sum=github 09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+OFFICIAL v1.9.0 AppImage https://github.com/AIEraDev/Clypra/releases/download/v1.9.0/Clypra_1.9.0_amd64.AppImage bytes=176597496 sha256=09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 9, patch: 0 }) Launcher "/home/ubuntu/Applications/Clypra_1.9.0_amd64.AppImage"
+FILE /home/ubuntu/Applications/Clypra_1.9.0_amd64.AppImage version=1.9.0 bytes=176597496 sha256=09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+PASS clypra install 3531 ms "Clypra installed: 1.9.0"
+DIGESTS launcher=sha256sum=github 09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+OFFICIAL v1.9.0 AppImage https://github.com/AIEraDev/Clypra/releases/download/v1.9.0/Clypra_1.9.0_amd64.AppImage bytes=176597496 sha256=09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+DETECTED before open-old: Some("1.9.0") Some((Launcher, "/home/ubuntu/Applications/Clypra_1.9.0_amd64.AppImage"))
+PASS clypra open-old 5040 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=936000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Clypra
+DIGESTS launcher=sha256sum=github f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+OFFICIAL v1.9.1 AppImage https://github.com/AIEraDev/Clypra/releases/download/v1.9.1/Clypra_1.9.1_amd64.AppImage bytes=176581112 sha256=f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+DIGESTS launcher=sha256sum=github 09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+OFFICIAL v1.9.0 AppImage https://github.com/AIEraDev/Clypra/releases/download/v1.9.0/Clypra_1.9.0_amd64.AppImage bytes=176597496 sha256=09747280e43881e375b4e21d82fd5f19f8ab61ae7bd383f33ed3c50695c636a2
+DETECTED before update: Some("1.9.0") Some((Launcher, "/home/ubuntu/Applications/Clypra_1.9.0_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 9, patch: 1 }) Launcher "/home/ubuntu/Applications/Clypra_1.9.1_amd64.AppImage"
+FILE /home/ubuntu/Applications/Clypra_1.9.1_amd64.AppImage version=1.9.1 bytes=176581112 sha256=f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+PASS clypra update 2726 ms "Clypra updated to 1.9.1"
+DIGESTS launcher=sha256sum=github f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+OFFICIAL v1.9.1 AppImage https://github.com/AIEraDev/Clypra/releases/download/v1.9.1/Clypra_1.9.1_amd64.AppImage bytes=176581112 sha256=f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+DETECTED before open-new: Some("1.9.1") Some((Launcher, "/home/ubuntu/Applications/Clypra_1.9.1_amd64.AppImage"))
+PASS clypra open-new 5018 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=936000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Clypra
+DIGESTS launcher=sha256sum=github f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+OFFICIAL v1.9.1 AppImage https://github.com/AIEraDev/Clypra/releases/download/v1.9.1/Clypra_1.9.1_amd64.AppImage bytes=176581112 sha256=f29fa995bfb02c252408be706e657a0da319636feac24bd699b8fb28c08609be
+DETECTED before remove: Some("1.9.1") Some((Launcher, "/home/ubuntu/Applications/Clypra_1.9.1_amd64.AppImage"))
+PASS clypra remove 160 ms "Clypra was removed"
+2026-12-07T22:06:09+00:00	PASS NATIVE CYCLE clypra; DATA KEPT

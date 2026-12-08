@@ -1,0 +1,56 @@
+/home/qa/.config
+/home/qa/.config/autostart
+/home/qa/.config/shift-synthetic
+/home/qa/.config/shift-synthetic/settings.json
+/home/qa/.config/ueli
+/home/qa/.config/ueli/Cache
+/home/qa/.config/ueli/Code Cache
+/home/qa/.config/ueli/Crashpad
+/home/qa/.config/ueli/DIPS
+/home/qa/.config/ueli/DIPS-wal
+/home/qa/.config/ueli/DawnGraphiteCache
+/home/qa/.config/ueli/DawnWebGPUCache
+/home/qa/.config/ueli/Dictionaries
+/home/qa/.config/ueli/Extension State
+/home/qa/.config/ueli/FileImageImageGenerator
+/home/qa/.config/ueli/GPUCache
+/home/qa/.config/ueli/GPUPersistentCache
+/home/qa/.config/ueli/Local State
+/home/qa/.config/ueli/Local Storage
+/home/qa/.config/ueli/Network Persistent State
+/home/qa/.config/ueli/PowershellUtility
+/home/qa/.config/ueli/Preferences
+/home/qa/.config/ueli/Session Storage
+/home/qa/.config/ueli/Shared Dictionary
+/home/qa/.config/ueli/Trust Tokens
+/home/qa/.config/ueli/Trust Tokens-journal
+/home/qa/.config/ueli/blob_storage
+/home/qa/.config/ueli/declarative_performance_observer.db
+/home/qa/.config/ueli/declarative_performance_observer.db-journal
+/home/qa/.config/ueli/searchIndex.json
+/home/qa/.config/xfce4
+/home/qa/.config/xfce4/xfconf
+/home/qa/.config/xfce4/xfwm4
+/home/qa/.local
+/home/qa/.local/share
+/home/qa/.local/share/ArtCraft
+/home/qa/.local/share/Koharu
+/home/qa/.local/share/applications
+/home/qa/.local/share/pki
+/home/qa/.walletwasabi
+/home/qa/.walletwasabi/client
+/home/qa/.walletwasabi/client/.wasabi-lock
+/home/qa/.walletwasabi/client/BitcoinStore
+/home/qa/.walletwasabi/client/Config.RegTest.json
+/home/qa/.walletwasabi/client/Config.Signet.json
+/home/qa/.walletwasabi/client/Config.TestNet.json
+/home/qa/.walletwasabi/client/Config.json
+/home/qa/.walletwasabi/client/Logs.txt
+/home/qa/.walletwasabi/client/TorLogs.txt
+/home/qa/.walletwasabi/client/UiConfig.json
+/home/qa/.walletwasabi/client/Wallets
+/home/qa/.walletwasabi/client/network
+/home/qa/.walletwasabi/client/scripts
+/home/qa/.walletwasabi/client/tordata2
+/home/qa/Applications
+/home/qa/synthetic.txt

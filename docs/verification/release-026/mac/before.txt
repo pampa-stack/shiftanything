@@ -15,3 +15,22 @@
 }
 PID=35151
 2026-12-08T12:07:59Z
+
+## Controlli sull'Air prima dell'avvio (2026-12-08, 12:06 UTC circa)
+ShiftAnything-0.25.0-macos-arm64.app.tar.gz: OK (shasum -c contro SHA256SUMS.txt di v0.25.0)
+Info.plist versione: 0.25.0; nessuna chiave di permesso (UsageDescription)
+codesign verify: ok
+app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+shiftanything 0.25.0
+
+## Ricevute dell'archivio 0.25.0 (ripetute sul Pro il 2026-12-08T12:16:57Z, stesso file pubblico usato sull'Air)
+URL=https://github.com/pampa-stack/shiftanything/releases/download/v0.25.0/ShiftAnything-0.25.0-macos-arm64.app.tar.gz
+SHA256_SCARICATO=022a4a866a88150c626718b2f021f78e50ca5e01626068e835aa4a0c2d4cf141
+SHA256SUMS_v0.25.0: 022a4a866a88150c626718b2f021f78e50ca5e01626068e835aa4a0c2d4cf141  ShiftAnything-0.25.0-macos-arm64.app.tar.gz
+ShiftAnything-0.25.0-macos-arm64.app.tar.gz: OK
+Info.plist versione: 0.25.0
+codesign verify: ok
+app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+binario 0.25.0 sha256 30f78f397e1b2c99e80218db23ea195f8290f32d6bc35018deafae26bf760986

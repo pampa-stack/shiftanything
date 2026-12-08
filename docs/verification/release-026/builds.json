@@ -1,0 +1,38 @@
+{
+  "commit": "a13ec7cff636c11155df18c54a5ef611637948c8",
+  "updater_public_key_compiled": "9BEADA6A1F5971CC",
+  "updater_signing_key": "2507AFA05790C9FB",
+  "macos": {
+    "version": "0.26.0",
+    "source_machine": "Air",
+    "source_archive_sha256": "170c06de819010deff0611a0730284a830f94ebc053560e1f6fb55f573f3d086",
+    "release_binary_before_signing_sha256": "031245ab54256462ccf1e59271b03292784638a298d7d186806d4af54899a9c3",
+    "bundle_tar_sha256": "33e2d18a9d1c8aa31f872cc6971d9e9cf7641f62c11072649a04332cb352ba82",
+    "packaging": "Air bundle; Developer ID signing with hardened runtime on Pro; release-dmg --resume from the signed bundle. No Rust build on Pro.",
+    "dmg_sha256": "1e046084c54bef2806757a26bdd08a72f332aac682c8149a380211eb5d588310",
+    "notarization_app": {"id": "c9b38516-90f2-49ca-9203-117605c0acdc", "status": "Accepted"},
+    "notarization_dmg": {"id": "30a238f6-b9a9-4223-80a0-841c657abe99", "status": "Accepted"},
+    "gatekeeper": "accepted, source=Notarized Developer ID",
+    "pubkey_in_binary": {"new": 1, "old": 0}
+  },
+  "linux": {
+    "version": "0.26.0",
+    "machine": "AX42 Ubuntu amd64",
+    "build": "cargo build --locked --release -p shiftanything-tauri-proof -j 6; DEB_PROFILE=release packaging/linux/local-deb.sh",
+    "package": "shiftanything_0.26.0_amd64-local.deb",
+    "sha256": "b471b283b52d413fab2b32800547d66e0991e57882e299b0bb36a4f7f3ee03ab",
+    "binary_sha256": "b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2",
+    "pubkey_in_binary": {"new": 1, "old": 0}
+  },
+  "windows": {
+    "version": "0.26.0",
+    "machine": "Windows 11 x64 VM on AX42",
+    "job": "windows/build-nsis-job.ps1 (release-nsis.ps1 -Authenticode off)",
+    "source_bundle_sha256": "5e4c443d198bd17fcbf8480105c5559b7df036bcea5b9ab4ec4afd4e610bb078",
+    "file": "ShiftAnything-0.26.0-windows-x64-setup.exe",
+    "size": 50466257,
+    "sha256": "a37a06035c3b8fd34299dd1a6c1a41f3ac26533f580962af6bcecf9297437128",
+    "authenticode": "off",
+    "pubkey_in_exe": "new present, old absent"
+  }
+}

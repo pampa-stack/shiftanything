@@ -376,6 +376,11 @@ filter	Installed	Nainstalováno
 @msg	Desktop shortcut created for {name}	Zástupce na ploše pro {name} byl vytvořen
 @msg	Couldn't create the desktop shortcut: {e}	Nepodařilo se vytvořit zástupce na ploše: {e}
 @msg	A desktop shortcut named {name} already exists	Zástupce na ploše s názvem {name} již existuje
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` by změnil to, co určuje ověřený recept, na obyčejná slova, proto je odmítnut
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` je odmítnuto: k programu bez okna lze přidat jen dlouhé volby (`--název`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` je odmítnuto: ověřený recept sám určuje adresu, port i složku s daty
+@msg	`{word}` is refused: it could name an address	`{word}` je odmítnuto: mohlo by určovat adresu
+@msg	`{word}` opens the service to the network	`{word}` otevírá službu do sítě
 	Apps are placed inside this folder.	Aplikace se umístí do této složky.
 	Replace what's there?	Nahradit, co tam je?
 	{path} already exists. Installing {name} will overwrite it.	{path} už existuje. Instalace aplikace {name} ho přepíše.
@@ -707,3 +712,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} Nic nebylo zachováno.
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Dosavadní kopie může být nepoužitelná: odstraňte ji a nainstalujte znovu.
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Spouštěč nedokázal uložit záznam o tom, co zůstalo ({e}).
+	Start without a window	Spustit bez okna
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Běží bez okna, jen na tomto počítači ({address}), a zastaví se, když zavřete launcher.

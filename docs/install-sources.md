@@ -8,3 +8,16 @@
 - **Windows setup programs (`.exe`, lot W2).** A setup program is run, not read, so the rule is narrower than for an MSI or a ZIP (`crates/core/src/windows_setups.rs`, `crates/native/src/setup_exe.rs`). Only a package with a receipt (file name, size, SHA-256 equal to the digest the release publishes) is offered; an app whose two versions don't both publish a digest is not counted. Only the Inno Setup (`/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CURRENTUSER /DIR="<folder>"`) and NSIS (`/S /D=<folder>`) families run, and the family written in the table must be the one the downloaded file shows (a different or unknown one is refused before it runs). The setup installs into the launcher's own `apps\<id>` folder, for the user's own account only, and runs with `__COMPAT_LAYER=RunAsInvoker`, so Windows never shows it an elevation prompt: a setup that needs administrator rights fails and the launcher says so, and a package whose cycle showed it writing for the whole machine (HKLM, Program Files, ProgramData, a service) is not put in the table. Removal runs the uninstaller the setup wrote in that folder, silently, and checks the program is gone. Cycles and the logs of the machine-wide ones that were refused: `docs/verification/cicli-windows-w2-026/`.
 - The details drawer's pictures are JPEGs from a pinned tag of `https://raw.githubusercontent.com/storytold/craft-launcher-assets/` (`core::details`). Each is capped at 2 MB, cached and never run. They are not bundled in this repository.
 - Requests send the User-Agent `ArtCraft-Launcher/<version>` and no personal details.
+
+## Programs without a window (Linux x86_64)
+
+A reviewed `.tar.gz` recipe (`crates/core/src/archivi_linux.rs`) may declare a `Service` for a server or a daemon. The launcher
+starts it with the recipe's arguments first, then the user's (a lone `--`, every option with a single dash and every option that speaks of an address, a host, a port, a socket, a URL or the data folder are refused, in any spelling), and the recipe's environment, always bound to `127.0.0.1`, with its data in a folder of the app that an
+update keeps. "Open" succeeds only when `GET http://127.0.0.1:<port><path>` answers with one of the recipe's statuses within
+90 seconds ([#358](https://github.com/pampa-stack/shiftanything/issues/358)); until then the job ends as an error, with the reason.
+The same rules as any archive apply: a receipt for each version (name, size, SHA-256 equal to the published digest) and a
+recorded install, open, update, open, removal.
+A program without a window gets no menu entry: an entry would start it outside the launcher, with no stop and none of these
+checks. Only the launcher starts it, and it stops the whole process group (what the program started too) on close, on a failed
+check, when the program ends before it answers, and before an update or a removal. A stop that does not succeed is an error,
+and the service stays in the launcher's record.

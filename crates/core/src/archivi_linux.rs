@@ -35,6 +35,103 @@ pub struct Limits {
     pub bytes: u64,
 }
 
+/// A program that has no window: it is "open" when it answers on its own port (#358). The launcher starts it with
+/// `args` (every address in them is the loopback one, never `0.0.0.0`) and asks `GET http://127.0.0.1:<port><path>`
+/// until the status is one of `status`. The data it writes stays in a folder of the app (`user_folders`).
+pub struct Service {
+    /// Command-line arguments of the start, used when the user gave none.
+    pub args: &'static [&'static str],
+    /// Environment variables of the start (the program takes its address or data folder from them), always set.
+    pub env: &'static [(&'static str, &'static str)],
+    /// TCP port on `127.0.0.1` that answers.
+    pub port: u16,
+    /// Path (with its query) the check asks for: a health endpoint the program documents, or its start page.
+    pub path: &'static str,
+    /// The HTTP statuses that mean "answers": 200 for a health page, 302 for a start page that redirects.
+    pub status: &'static [u16],
+}
+
+impl Service {
+    /// What is wrong with the way this service is started, if anything: it must be reachable only from this computer,
+    /// on an unprivileged port, and be asked for an absolute path.
+    pub fn problem(&self) -> Option<String> {
+        let words = self.args.iter().copied().chain(self.env.iter().map(|(_, value)| *value));
+        for word in words {
+            if let Some(why) = leaves_loopback(word) {
+                return Some(why);
+            }
+        }
+        if self.port < 1024 {
+            return Some(format!("port {} needs privileges", self.port));
+        }
+        if !self.path.starts_with('/') || self.status.is_empty() {
+            return Some("the check needs an absolute path and a status".into());
+        }
+        None
+    }
+
+    /// The command line of a start: the recipe's arguments first, which always stay, then the user's. The user's
+    /// arguments may not touch the address, the port or the data folder in any form, so when in doubt a word is
+    /// refused: a lone `--`; any option with a single dash; any option whose name (dashes, case and `_` ignored,
+    /// whatever follows `=` ignored) is one the recipe sets or speaks of an address, a host, a port, a socket, a
+    /// listener or a URL; any word that holds a `:`; and any address that is not the loopback one.
+    pub fn command_line(&self, user: &[String]) -> Result<Vec<String>, String> {
+        let flags: Vec<String> = self.args.iter().filter(|arg| arg.starts_with('-')).map(|arg| option_name(arg)).collect();
+        for word in user {
+            if word == "--" {
+                return Err("`--` would turn what the reviewed recipe sets into plain words, so it is refused".into());
+            }
+            if word.starts_with('-') && !word.starts_with("--") {
+                return Err(format!("`{word}` is refused: only long options (`--name`) can be added to a program without a window"));
+            }
+            if word.starts_with("--") {
+                let name = option_name(word);
+                if name.len() < 2 || flags.contains(&name) || ADDRESS_WORDS.iter().any(|part| name.contains(part)) {
+                    return Err(format!("`{word}` is refused: the reviewed recipe sets the address, the port and the data folder"));
+                }
+            }
+            if word.contains(':') {
+                return Err(format!("`{word}` is refused: it could name an address"));
+            }
+            if let Some(why) = leaves_loopback(word) {
+                return Err(why);
+            }
+        }
+        Ok(self.args.iter().map(|arg| (*arg).to_owned()).chain(user.iter().cloned()).collect())
+    }
+}
+
+/// Parts of an option's name that speak of where a program listens. Any option containing one is refused.
+const ADDRESS_WORDS: [&str; 15] =
+    ["addr", "bind", "host", "listen", "port", "http", "socket", "interface", "url", "origin", "domain", "server", "serve", "data", "dir"];
+
+/// An option's name for comparison: no dashes, lower case, `_` as `-`, nothing from the `=` on.
+fn option_name(word: &str) -> String {
+    word.split('=').next().unwrap_or(word).trim_start_matches('-').to_ascii_lowercase().replace('_', "-")
+}
+
+/// Why `word` (an argument, or the value of one) would open a program to the network, if it would: an address that is
+/// not a loopback one, `:port` and `[::]` forms included.
+fn leaves_loopback(word: &str) -> Option<String> {
+    let value = word.rsplit_once('=').map_or(word, |(_, value)| value);
+    let host = if let Some(rest) = value.strip_prefix('[') {
+        rest.split(']').next().unwrap_or(rest)
+    } else if value.matches(':').count() == 1 {
+        value.split(':').next().unwrap_or("")
+    } else {
+        value
+    };
+    let numeric = host.parse::<std::net::IpAddr>().ok();
+    let open = match numeric {
+        Some(ip) => !ip.is_loopback(),
+        None => {
+            // `:8080`, `::`, and a bare unspecified host
+            (value.starts_with(':') && value[1..].bytes().all(|b| b.is_ascii_digit())) || value.contains("::")
+        }
+    };
+    open.then(|| format!("`{word}` opens the service to the network"))
+}
+
 /// One reviewed `.tar.gz` app folder.
 pub struct ArchiveRecipe {
     /// The catalog id.
@@ -55,6 +152,8 @@ pub struct ArchiveRecipe {
     pub limits: Limits,
     /// The archive has no folder around its files: the files go straight into the app folder.
     pub flat: bool,
+    /// Set for a program without a window: how it starts and what counts as "it opens".
+    pub service: Option<Service>,
     /// The files that completed the cycle, one per release.
     pub receipts: &'static [Receipt],
 }
@@ -226,6 +325,160 @@ static TEXTGEN_USER_FOLDERS: [UserFolder; 14] = [
     UserFolder { path: "user_data/users", shipped: &["Default.yaml"] },
 ];
 
+/// The install identity of Memos (a server: it has no window, the recipe's `service` says how it opens).
+pub const MEMOS: crate::CraftApp = crate::CraftApp {
+    id: "memos",
+    name: "Memos",
+    tagline: "Self-hosted dashboard for quick notes, search, tags and attachments",
+    repo: "usememos/memos",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [84, 140, 100],
+    ink_light: [38, 82, 54],
+    ink_dark: [170, 226, 188],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Memos contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://usememos.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Beszel (the hub; a server without a window).
+pub const BESZEL: crate::CraftApp = crate::CraftApp {
+    id: "beszel",
+    name: "Beszel",
+    tagline: "Lightweight server and container monitoring dashboard",
+    repo: "henrygd/beszel",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 120, 170],
+    ink_light: [28, 70, 108],
+    ink_dark: [160, 205, 238],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "henrygd",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://beszel.dev"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of ezBookkeeping (a server without a window).
+pub const EZBOOKKEEPING: crate::CraftApp = crate::CraftApp {
+    id: "ezbookkeeping",
+    name: "ezBookkeeping",
+    tagline: "Personal dashboard for income, expenses, budgets and reports",
+    repo: "mayswind/ezbookkeeping",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [190, 120, 60],
+    ink_light: [120, 66, 24],
+    ink_dark: [240, 200, 160],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "mayswind",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://ezbookkeeping.mayswind.net"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Backrest (a server without a window).
+pub const BACKREST: crate::CraftApp = crate::CraftApp {
+    id: "backrest",
+    name: "Backrest",
+    tagline: "Schedule encrypted backups and restore files through a local dashboard built on restic",
+    repo: "garethgeorge/backrest",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [110, 90, 160],
+    ink_light: [64, 48, 112],
+    ink_dark: [200, 188, 242],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Gareth George",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://garethgeorge.github.io/backrest/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Certimate (a server without a window, shipped as a `.zip`).
+pub const CERTIMATE: crate::CraftApp = crate::CraftApp {
+    id: "certimate",
+    name: "Certimate",
+    tagline: "Manage TLS certificate issuance and renewal with visual ACME workflows",
+    repo: "certimate-go/certimate",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 120, 110],
+    ink_light: [20, 84, 76],
+    ink_dark: [150, 220, 210],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Certimate",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://docs.certimate.me/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Navidrome (a music server without a window).
+pub const NAVIDROME: crate::CraftApp = crate::CraftApp {
+    id: "navidrome",
+    name: "Navidrome",
+    tagline: "Music server with a web player and library",
+    repo: "navidrome/navidrome",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 180],
+    ink_light: [30, 76, 112],
+    ink_dark: [170, 208, 238],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Navidrome contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.navidrome.org"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Portainer Community Edition (a dashboard served without a window).
+pub const PORTAINER_CE: crate::CraftApp = crate::CraftApp {
+    id: "portainer-ce",
+    name: "Portainer Community Edition",
+    tagline: "Dashboard for administering containers and Docker environments",
+    repo: "portainer/portainer",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [19, 163, 203],
+    ink_light: [8, 92, 120],
+    ink_dark: [150, 220, 240],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Portainer.io",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.portainer.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
     // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
@@ -247,6 +500,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 720, bytes: 400_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v2.4.1",
@@ -275,6 +529,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 100, bytes: 120_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v2.0.1",
@@ -304,6 +559,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "java", debian_package: "default-jre" }, SystemProgram { name: "curl|wget", debian_package: "curl" }],
         limits: Limits { entries: 1000, bytes: 220_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "3.10.0",
@@ -340,6 +596,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 26_000, bytes: 1_150_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v4.8",
@@ -368,6 +625,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 58_000, bytes: 3_300_000_000 },
         flat: true,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "26.01",
@@ -399,6 +657,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "ffmpeg", debian_package: "ffmpeg" }],
         limits: Limits { entries: 16, bytes: 180_000_000 },
         flat: true,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v5.3.0",
@@ -411,6 +670,336 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "SubtitleEdit-Linux-x64.tar.gz",
                 size: 64_318_489,
                 sha256: "e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548",
+            },
+        ],
+    },
+    // Memos is one program (`memos`, a Go server with its web pages inside) that serves on `--port` and keeps a SQLite
+    // database in `--data`. The recipe binds it to the loopback address and puts the data in `data/` of its folder, which
+    // an update carries and a removal leaves. "Open" is `/healthz` answering 200 (`docs/verification/cicli-linux-linux-e/memos`).
+    ArchiveRecipe {
+        id: "memos",
+        repo: "usememos/memos",
+        layout: ArchiveLayout {
+            entry: "memos",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Utility;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
+            env: &[],
+            port: 5230,
+            path: "/healthz",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "26.11.2",
+                name: "memos_26.11.2_linux_amd64.tar.gz",
+                size: 21_417_059,
+                sha256: "2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab",
+            },
+            Receipt {
+                tag: "26.11.3",
+                name: "memos_26.11.3_linux_amd64.tar.gz",
+                size: 26_098_183,
+                sha256: "971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590",
+            },
+        ],
+    },
+    // Beszel's hub is one program (a PocketBase server) that keeps its database in `beszel_data/` beside itself.
+    ArchiveRecipe {
+        id: "beszel",
+        repo: "henrygd/beszel",
+        layout: ArchiveLayout {
+            entry: "beszel",
+            keep: &[],
+            user_folders: &[UserFolder { path: "beszel_data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Monitor;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 50_000_000 },
+        flat: true,
+        service: Some(Service { args: &["serve", "--http", "127.0.0.1:8090"], env: &[], port: 8090, path: "/api/health", status: &[200] }),
+        receipts: &[
+            Receipt {
+                tag: "v0.21.1",
+                name: "beszel_linux_amd64.tar.gz",
+                size: 13_268_504,
+                sha256: "70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a",
+            },
+            Receipt {
+                tag: "v0.21.2",
+                name: "beszel_linux_amd64.tar.gz",
+                size: 13_400_633,
+                sha256: "7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045",
+            },
+        ],
+    },
+    // ezBookkeeping reads its address and port from `EBK_SERVER_HTTP_ADDR` and `EBK_SERVER_HTTP_PORT` (its ini says 0.0.0.0),
+    // keeps its SQLite database in `data/`, uploads in `storage/`, and its settings in `conf/ezbookkeeping.ini`.
+    ArchiveRecipe {
+        id: "ezbookkeeping",
+        repo: "mayswind/ezbookkeeping",
+        layout: ArchiveLayout {
+            entry: "ezbookkeeping",
+            keep: &["conf/ezbookkeeping.ini"],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }, UserFolder { path: "storage", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Finance;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 300, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["server", "run"],
+            env: &[("EBK_SERVER_HTTP_ADDR", "127.0.0.1"), ("EBK_SERVER_HTTP_PORT", "8080")],
+            port: 8080,
+            path: "/",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v2.1.1",
+                name: "ezbookkeeping-v2.1.1-linux-amd64.tar.gz",
+                size: 24_212_813,
+                sha256: "3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c",
+            },
+            Receipt {
+                tag: "v2.2.0",
+                name: "ezbookkeeping-v2.2.0-linux-amd64.tar.gz",
+                size: 24_626_599,
+                sha256: "fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1",
+            },
+        ],
+    },
+    // Backrest listens on `-bind-address` (loopback by default), keeps its settings in `-config-file` and its
+    // databases and logs in `-data-dir`; both are put in `data/` of its folder. It fetches `restic` on its own.
+    ArchiveRecipe {
+        id: "backrest",
+        repo: "garethgeorge/backrest",
+        layout: ArchiveLayout {
+            entry: "backrest",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Archiving;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 12, bytes: 40_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["-bind-address", "127.0.0.1:9898", "-config-file", "./data/config.json", "-data-dir", "./data"],
+            env: &[],
+            port: 9898,
+            path: "/",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v1.14.0",
+                name: "backrest_Linux_x86_64.tar.gz",
+                size: 12_225_066,
+                sha256: "948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424",
+            },
+            Receipt {
+                tag: "v1.14.1",
+                name: "backrest_Linux_x86_64.tar.gz",
+                size: 12_224_740,
+                sha256: "acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c",
+            },
+        ],
+    },
+    // Certimate is a PocketBase program: `serve --http` sets the loopback address and `--dir` keeps its database in
+    // `pb_data/` of its folder. Its archive is a `.zip` with the program at the top.
+    ArchiveRecipe {
+        id: "certimate",
+        repo: "certimate-go/certimate",
+        layout: ArchiveLayout {
+            entry: "certimate",
+            keep: &[],
+            user_folders: &[UserFolder { path: "pb_data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Network;Security;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 140_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["serve", "--http", "127.0.0.1:8090", "--dir", "./pb_data"],
+            env: &[],
+            port: 8090,
+            path: "/api/health",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v0.4.38",
+                name: "certimate_v0.4.38_linux_amd64.zip",
+                size: 36_510_991,
+                sha256: "951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5",
+            },
+            Receipt {
+                tag: "v0.4.39",
+                name: "certimate_v0.4.39_linux_amd64.zip",
+                size: 36_509_130,
+                sha256: "b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8",
+            },
+        ],
+    },
+    // Duplicati's `.zip` for the command line holds `duplicati-server`, the program that serves the dashboard. It is
+    // told to listen on the loopback only, to keep its database in `data/` and not to update itself (the launcher
+    // updates it). The archive has one folder around its files, named after the version.
+    ArchiveRecipe {
+        id: "duplicati",
+        repo: "duplicati/duplicati",
+        layout: ArchiveLayout {
+            entry: "duplicati-server",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Archiving;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1_700, bytes: 230_000_000 },
+        flat: false,
+        service: Some(Service {
+            args: &["--webservice-interface=loopback", "--webservice-port=8200", "--server-datafolder=./data", "--disable-update-check"],
+            env: &[],
+            port: 8200,
+            path: "/",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v2.4.1.1_stable_2026-11-25",
+                name: "duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip",
+                size: 90_018_765,
+                sha256: "c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597",
+            },
+            Receipt {
+                tag: "v2.4.1.2_stable_2026-11-30",
+                name: "duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip",
+                size: 90_019_470,
+                sha256: "5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488",
+            },
+        ],
+    },
+    // Navidrome is one program (a Go server with its web pages inside) next to a LICENSE and a README. `--address` keeps it on
+    // the loopback address, and its database, cache and plugins go to `data/` of its folder (the music folder is
+    // `data/music`, which the user creates). "Open" is `/ping` answering 200 (`docs/verification/cicli-linux-linux-f/navidrome`).
+    ArchiveRecipe {
+        id: "navidrome",
+        repo: "navidrome/navidrome",
+        layout: ArchiveLayout {
+            entry: "navidrome",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "AudioVideo;Audio;Music;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[
+                "--address",
+                "127.0.0.1",
+                "--port",
+                "4533",
+                "--datafolder",
+                "./data",
+                "--cachefolder",
+                "./data/cache",
+                "--musicfolder",
+                "./data/music",
+                "--nobanner",
+            ],
+            env: &[],
+            port: 4533,
+            path: "/ping",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v0.64.2",
+                name: "navidrome_0.64.2_linux_amd64.tar.gz",
+                size: 24_712_357,
+                sha256: "fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e",
+            },
+            Receipt {
+                tag: "v0.65.0",
+                name: "navidrome_0.65.0_linux_amd64.tar.gz",
+                size: 26_428_854,
+                sha256: "27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8",
+            },
+        ],
+    },
+    // Portainer's archive has one folder around a program (`portainer`) and its `public/` pages. Its three listeners
+    // (web `--bind`, HTTPS `--bind-https`, and the edge tunnel `--tunnel-addr`/port 8000) are all put on the loopback address;
+    // the database and the keys it makes go to `data/`. "Open" is `/api/system/status` answering 200
+    // (`docs/verification/cicli-linux-linux-f/portainer-ce`).
+    ArchiveRecipe {
+        id: "portainer-ce",
+        repo: "portainer/portainer",
+        layout: ArchiveLayout {
+            entry: "portainer",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Network;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 120, bytes: 220_000_000 },
+        flat: false,
+        service: Some(Service {
+            args: &["--bind", "127.0.0.1:9000", "--bind-https", "127.0.0.1:9443", "--tunnel-addr", "127.0.0.1", "--data", "./data", "--assets", "./"],
+            env: &[],
+            port: 9000,
+            path: "/api/system/status",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "2.45.3",
+                name: "portainer-2.45.3-linux-amd64.tar.gz",
+                size: 44_172_112,
+                sha256: "ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1",
+            },
+            Receipt {
+                tag: "2.45.4",
+                name: "portainer-2.45.4-linux-amd64.tar.gz",
+                size: 44_210_087,
+                sha256: "785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc",
             },
         ],
     },
@@ -429,6 +1018,11 @@ pub fn recipe_of(id: &str, repo: &str) -> Option<&'static ArchiveRecipe> {
     RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo)
 }
 
+/// How the app opens when it is a program without a window; `None` for every other app.
+pub fn service_of(id: &str, repo: &str) -> Option<&'static Service> {
+    recipe_of(id, repo).and_then(|recipe| recipe.service.as_ref())
+}
+
 /// The layout of the app `id`, for the installer's shared archive code.
 pub fn layout(id: &str) -> Option<&'static ArchiveLayout> {
     RECIPES.iter().find(|recipe| recipe.id == id).map(|recipe| &recipe.layout)
@@ -445,13 +1039,19 @@ pub fn asset_matches(recipe: &ArchiveRecipe, release: &Release, asset: &Asset) -
     };
     !release.prerelease
         && version.pre.is_empty()
-        && version.build.is_empty()
+        && (version.build.is_empty() || keeps_publisher_revision(recipe.repo))
         && release_tag_version(recipe.repo, &release.tag).as_ref() == Some(version)
         && asset.name == receipt.name
         && asset.url == format!("{}{}/{}", download_prefix(recipe.repo), release.tag, receipt.name)
         && asset.size == receipt.size
         && is_hex64(receipt.sha256)
         && asset.sha256.as_deref() == Some(receipt.sha256)
+}
+
+/// Duplicati's stable versions carry a fourth, update-significant number that the version rules keep as the build part
+/// (`2.4.1.2` is 2.4.1 with revision 2): it is the stable number, not a pre-release marker.
+fn keeps_publisher_revision(repo: &str) -> bool {
+    repo == crate::curated::DUPLICATI.repo
 }
 
 /// Gives each asset of `repo`'s release `tag` that has a receipt the receipt's SHA-256 when the
@@ -512,9 +1112,13 @@ mod tests {
             assert_eq!((tags.len(), sums.len()), (recipe.receipts.len(), recipe.receipts.len()), "{}", recipe.id);
             for receipt in recipe.receipts {
                 assert!(is_hex64(receipt.sha256) && receipt.sha256 == receipt.sha256.to_ascii_lowercase(), "{}", receipt.name);
-                assert!(receipt.name.ends_with(".tar.gz") && receipt.size > 1_000_000, "{}", receipt.name);
+                assert!((receipt.name.ends_with(".tar.gz") || receipt.name.ends_with(".zip")) && receipt.size > 1_000_000, "{}", receipt.name);
                 let version = release_tag_version(recipe.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
-                assert!(version.pre.is_empty() && version.build.is_empty(), "{} is not a stable release", receipt.tag);
+                assert!(
+                    version.pre.is_empty() && (version.build.is_empty() || keeps_publisher_revision(recipe.repo)),
+                    "{} is not a stable release",
+                    receipt.tag
+                );
             }
         }
     }
@@ -540,6 +1144,72 @@ mod tests {
                 assert!(!layout.user_folders.iter().any(|folder| folder.path == *kept), "{} keeps the folder {kept}", recipe.id);
             }
         }
+    }
+
+    #[test]
+    fn a_service_is_never_opened_to_the_network_and_keeps_its_data_in_the_folder() {
+        for recipe in RECIPES {
+            if let Some(service) = &recipe.service {
+                assert_eq!(service.problem(), None, "{}", recipe.id);
+                assert!(
+                    !recipe.layout.user_folders.is_empty() || !recipe.layout.keep.is_empty(),
+                    "{} writes data that must survive an update",
+                    recipe.id
+                );
+            }
+        }
+        let open = |args: &'static [&'static str], env: &'static [(&'static str, &'static str)], port| {
+            Service { args, env, port, path: "/", status: &[200] }.problem()
+        };
+        assert_eq!(open(&["--addr", "127.0.0.1"], &[("X_PORT", "127.0.0.1:9898")], 9898), None);
+        assert!(open(&["--addr=0.0.0.0"], &[], 9898).is_some());
+        assert!(open(&["--listen", ":8080"], &[], 8080).is_some());
+        assert!(open(&[], &[("BIND", "[::]:80")], 8080).is_some());
+        assert!(open(&[], &[], 80).is_some());
+    }
+
+    #[test]
+    fn the_recipes_arguments_always_stay_and_come_before_the_users() {
+        let service = Service { args: &["--addr", "127.0.0.1", "--data", "./data"], env: &[], port: 5230, path: "/", status: &[200] };
+        let line = |user: &[&str]| service.command_line(&user.iter().map(|word| (*word).to_owned()).collect::<Vec<_>>());
+        assert_eq!(line(&["--log-level", "debug"]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data", "--log-level", "debug"]);
+        assert_eq!(line(&[]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data"]);
+        // a lone `--` would make the recipe's own flags that follow it plain words
+        assert!(line(&["--"]).is_err());
+        assert!(line(&["--log-level", "debug", "--", "--addr"]).is_err());
+        // the user can't change what the recipe sets, in either spelling
+        assert!(line(&["--addr", "0.0.0.0"]).is_err());
+        assert!(line(&["--data=/etc"]).is_err());
+        assert!(line(&["--data", "/etc"]).is_err());
+        // nor open the service through a flag the recipe doesn't know: every spelling of an address option is refused
+        for refused in [
+            &["--listen", "0.0.0.0:8080"][..],
+            &["--listen=:8080"],
+            &["--listen", "127.0.0.1:9000"],
+            &["--bind", "192.168.1.5"],
+            &["--bind", "[::]:80"],
+            &["--bind-address=HOSTNAME:9898"],
+            &["--bind-address", "HOSTNAME"],
+            &["--bind_address=example.com"],
+            &["--BIND-ADDRESS=example.com"],
+            &["-bind-address=HOSTNAME:9898"],
+            &["-bind-address", "HOSTNAME:9898"],
+            &["-b", "example.com"],
+            &["-p8080"],
+            &["--host=example.com"],
+            &["--hostname", "example.com"],
+            &["--http", "example.com:80"],
+            &["--http-port=80"],
+            &["--port", "80"],
+            &["--socket=/tmp/s"],
+            &["--url=http://example.com"],
+            &["--Addr=example.com"],
+            &["HOSTNAME:9898"],
+            &["--log-level", "debug", "[::1]:9000"],
+        ] {
+            assert!(line(refused).is_err(), "{refused:?} must be refused");
+        }
+        assert!(line(&["--log-level=debug", "--quiet"]).is_ok());
     }
 
     #[test]
@@ -617,7 +1287,8 @@ mod tests {
                 }
             }
             assert!(crate::platform::reviewed_recipe_on(&[recipe.id], linux));
-            assert!(!crate::platform::reviewed_recipe_on(&[recipe.id], Platform { os: Os::Windows, arch: Arch::X64 }));
+            // Duplicati's own Windows MSI is a separate route that the recipe neither adds nor removes.
+            assert!(recipe.id == "duplicati" || !crate::platform::reviewed_recipe_on(&[recipe.id], Platform { os: Os::Windows, arch: Arch::X64 }));
         }
     }
 

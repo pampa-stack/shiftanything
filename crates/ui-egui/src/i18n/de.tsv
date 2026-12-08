@@ -408,6 +408,11 @@ filter	Installed	Installiert
 @msg	Desktop shortcut created for {name}	Desktop-Verknüpfung für {name} erstellt
 @msg	Couldn't create the desktop shortcut: {e}	Desktop-Verknüpfung konnte nicht erstellt werden: {e}
 @msg	A desktop shortcut named {name} already exists	Eine Desktop-Verknüpfung namens {name} existiert bereits
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` würde die Vorgaben des geprüften Rezepts zu gewöhnlichen Wörtern machen und wird deshalb abgelehnt
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` wird abgelehnt: Einem Programm ohne Fenster können nur lange Optionen (`--name`) hinzugefügt werden
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` wird abgelehnt: Das geprüfte Rezept legt Adresse, Port und Datenordner fest
+@msg	`{word}` is refused: it could name an address	`{word}` wird abgelehnt: Es könnte eine Adresse benennen
+@msg	`{word}` opens the service to the network	`{word}` öffnet den Dienst für das Netzwerk
 	Apps are placed inside this folder.	Apps werden in diesem Ordner abgelegt.
 	Replace what's there?	Vorhandenes ersetzen?
 	{path} already exists. Installing {name} will overwrite it.	{path} existiert bereits. Die Installation von {name} überschreibt es.
@@ -745,3 +750,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} Es wurde nichts behalten.
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Die vorhandene Kopie ist möglicherweise unbrauchbar: Entferne sie und installiere neu.
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Der Launcher konnte nicht speichern, was zurückgeblieben ist ({e}).
+	Start without a window	Ohne Fenster starten
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Läuft ohne Fenster, nur auf diesem Computer ({address}) und wird beendet, wenn Sie den Launcher schließen.

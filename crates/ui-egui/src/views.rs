@@ -1333,7 +1333,18 @@ impl LauncherUi {
                 }
             }
             Primary::Open => {
-                if widgets::button_in_slot(ui, tl!("Open"), Kind::Secondary, main_w).clicked() {
+                // A program without a window says so on the button and in its hover text: nothing will appear on screen.
+                let service = artcraft_launcher_core::archivi_linux::service_of(entry.app.id, entry.app.repo);
+                let label = if service.is_some() { tl!("Start without a window") } else { tl!("Open") };
+                let resp = widgets::button_in_slot(ui, label, Kind::Secondary, main_w);
+                let resp = match service {
+                    Some(service) => resp.on_hover_text(fmt(
+                        tl!("Runs without a window, only on this computer ({address}), and stops when you close the launcher."),
+                        &[("address", &format!("127.0.0.1:{}", service.port))],
+                    )),
+                    None => resp,
+                };
+                if resp.clicked() {
                     self.launch_app(id);
                 }
             }
@@ -1524,7 +1535,8 @@ impl LauncherUi {
     /// reinstall (where an install would go ahead), and uninstall (which asks first).
     fn menu_installed(&mut self, ui: &mut Ui, entry: &AppEntry, status: &AppStatus, reveal: &'static str) {
         let id = entry.app.id;
-        if ui.button(tl!("Open")).clicked() {
+        let windowless = artcraft_launcher_core::archivi_linux::service_of(entry.app.id, entry.app.repo).is_some();
+        if ui.button(if windowless { tl!("Start without a window") } else { tl!("Open") }).clicked() {
             self.launch_app(id);
             ui.close();
         }

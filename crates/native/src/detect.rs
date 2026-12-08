@@ -85,7 +85,9 @@ pub(crate) fn from_manifest(app: &CraftApp, manifest: &Manifest) -> Option<Insta
         // Karing's record keeps its four numbers (`1.2.26.2933`), which only `parse_karing` reads.
         version: version::parse(&rec.version)
             .or_else(|| (app.id == artcraft_launcher_core::curated::KARING.id).then(|| version::parse_karing(&rec.version)).flatten())
-            .or_else(|| (app.id == "furnace").then(|| version::parse_furnace(&rec.version)).flatten()),
+            .or_else(|| (app.id == "furnace").then(|| version::parse_furnace(&rec.version)).flatten())
+            // Duplicati's record keeps the four numbers of its stable releases (`2.4.1.2`).
+            .or_else(|| (app.id == artcraft_launcher_core::curated::DUPLICATI.id).then(|| version::parse_duplicati(&rec.version)).flatten()),
         source: InstallSource::Launcher,
         location: rec.path.display().to_string(),
         package: None,

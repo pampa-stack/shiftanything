@@ -452,6 +452,11 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	Desktop shortcut created for {name}	Prečica na radnoj površini je kreirana za {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nije moguće kreirati prečicu na radnoj površini: {e}
 @msg	A desktop shortcut named {name} already exists	Prečica na radnoj površini s nazivom {name} već postoji
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` bi ono što određuje provjereni recept pretvorio u obične riječi, pa je odbijen
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` je odbijen: programu bez prozora mogu se dodati samo duge opcije (`--naziv`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` je odbijen: provjereni recept sam određuje adresu, port i folder s podacima
+@msg	`{word}` is refused: it could name an address	`{word}` je odbijen: mogao bi odrediti adresu
+@msg	`{word}` opens the service to the network	`{word}` otvara uslugu prema mreži
 
 # Pinning apps to the top and the macOS Dock setting.
 	Pin {name} to top	Prikači {name} na vrh
@@ -713,3 +718,5 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	{reason} Nothing was kept.	{reason} Ništa nije sačuvano.
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Postojeća kopija možda ne radi: uklonite je i instalirajte ponovo.
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Pokretač nije mogao sačuvati zapis o onome što je ostalo ({e}).
+	Start without a window	Pokreni bez prozora
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Radi bez prozora, samo na ovom računaru ({address}) i zaustavlja se kada zatvorite launcher.

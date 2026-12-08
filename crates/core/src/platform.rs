@@ -1294,7 +1294,8 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         return platform.arch == Arch::X64;
     }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
-    if crate::archivi_linux::recipe(stems).is_some() {
+    // Duplicati keeps its other routes (its Windows MSI): the recipe only adds Linux x86_64.
+    if crate::archivi_linux::recipe(stems).is_some() && (platform == linux_x64 || !stems.contains(&crate::curated::DUPLICATI.id)) {
         return platform == linux_x64 || (stems.contains(&crate::curated::SUBTITLE_EDIT.id) && platform == mac_arm64);
     }
     if stems.contains(&crate::curated::UMI_OCR.id) {

@@ -1,0 +1,13 @@
+## GET http://127.0.0.1:5230/healthz
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-store, must-revalidate
+Content-Type: text/plain; charset=UTF-8
+Expires: 0
+Pragma: no-cache
+Vary: Origin
+Date: Tue, 08 Dec 2026 15:09:40 GMT
+Content-Length: 14
+
+Service ready.
+## listening
+LISTEN 0      4096       127.0.0.1:5230      0.0.0.0:*          

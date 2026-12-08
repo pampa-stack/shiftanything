@@ -410,6 +410,11 @@ filter	Installed	დაინსტალირებული
 @msg	Desktop shortcut created for {name}	{name}-ის სამუშაო მაგიდის მალსახმობი შეიქმნა
 @msg	Couldn't create the desktop shortcut: {e}	სამუშაო მაგიდის მალსახმობის შექმნა ვერ მოხერხდა: {e}
 @msg	A desktop shortcut named {name} already exists	სამუშაო მაგიდის მალსახმობი სახელით {name} უკვე არსებობს
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` გადამოწმებული რეცეპტის მიერ დაყენებულს ჩვეულებრივ სიტყვებად აქცევდა, ამიტომ უარყოფილია
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` უარყოფილია: ფანჯრის გარეშე პროგრამას მხოლოდ გრძელი პარამეტრების (`--სახელი`) დამატება შეიძლება
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` უარყოფილია: გადამოწმებული რეცეპტი თავად ადგენს მისამართს, პორტსა და მონაცემთა საქაღალდეს
+@msg	`{word}` is refused: it could name an address	`{word}` უარყოფილია: მას შეუძლია მისამართის დასახელება
+@msg	`{word}` opens the service to the network	`{word}` სერვისს ქსელისთვის ხსნის
 	Apps are placed inside this folder.	აპლიკაციები ამ საქაღალდეში განთავსდება.
 	Replace what's there?	ჩანაცვლდეს არსებული?
 	{path} already exists. Installing {name} will overwrite it.	{path} უკვე არსებობს. {name}-ის ინსტალაცია მას გადააწერს.
@@ -745,3 +750,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} არაფერი შენახულა.
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} არსებული ასლი შეიძლება უვარგისი იყოს: წაშალეთ და თავიდან დააყენეთ.
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} ლანჩერმა ვერ შეინახა დარჩენილის ჩანაწერი ({e}).
+	Start without a window	ფანჯრის გარეშე გაშვება
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	მუშაობს ფანჯრის გარეშე, მხოლოდ ამ კომპიუტერზე ({address}) და ჩერდება, როცა გამშვებს დახურავთ.

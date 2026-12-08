@@ -411,6 +411,11 @@ filter	Installed	インストール済み
 @msg	Desktop shortcut created for {name}	{name} のデスクトップショートカットを作成しました
 @msg	Couldn't create the desktop shortcut: {e}	デスクトップショートカットを作成できませんでした: {e}
 @msg	A desktop shortcut named {name} already exists	「{name}」というデスクトップショートカットは既に存在します
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` は検証済みレシピが設定する内容を通常の語に変えてしまうため、拒否されました
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` は拒否されました: ウィンドウのないプログラムに追加できるのは長いオプション（`--name`）だけです
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` は拒否されました: 検証済みレシピがアドレス、ポート、データフォルダーを設定します
+@msg	`{word}` is refused: it could name an address	`{word}` は拒否されました: アドレスを指す可能性があります
+@msg	`{word}` opens the service to the network	`{word}` はサービスをネットワークに公開します
 	Apps are placed inside this folder.	アプリはこのフォルダー内に配置されます。
 	Replace what's there?	既存の項目を置き換えますか？
 	{path} already exists. Installing {name} will overwrite it.	{path} は既に存在します。{name} をインストールすると上書きされます。
@@ -748,3 +753,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} 何も残していません。
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 削除して、もう一度インストールしてください。
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} ランチャーは、残ったものの記録を保存できませんでした ({e})。
+	Start without a window	ウィンドウなしで起動
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	ウィンドウなしで動作し、このコンピューター内（{address}）だけで使われ、ランチャーを閉じると停止します。

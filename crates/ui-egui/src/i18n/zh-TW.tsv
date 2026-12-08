@@ -370,6 +370,11 @@ figcraft	Interface design and prototyping	介面設計與原型製作
 @msg	Desktop shortcut created for {name}	已為 {name} 建立桌面捷徑
 @msg	Couldn't create the desktop shortcut: {e}	無法建立桌面捷徑：{e}
 @msg	A desktop shortcut named {name} already exists	名為 {name} 的桌面捷徑已存在
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` 會把已審核配方設定的內容變成一般詞語，因此被拒絕
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	已拒絕 `{word}`：無視窗程式只能新增長選項（`--名稱`）
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	已拒絕 `{word}`：已審核的配方會設定位址、連接埠和資料資料夾
+@msg	`{word}` is refused: it could name an address	已拒絕 `{word}`：它可能指定一個位址
+@msg	`{word}` opens the service to the network	`{word}` 會把服務開放給網路
 	Apps are placed inside this folder.	應用程式會放在此資料夾內。
 	Replace what's there?	要取代現有內容嗎？
 	{path} already exists. Installing {name} will overwrite it.	{path} 已存在。安裝 {name} 將會覆寫它。
@@ -699,3 +704,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} 沒有保留任何內容。
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 原有的副本可能已無法使用：請刪除後重新安裝。
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} 啟動器無法儲存遺留內容的記錄（{e}）。
+	Start without a window	無視窗啟動
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	無視窗執行，僅限本機（{address}），關閉啟動器時會停止。

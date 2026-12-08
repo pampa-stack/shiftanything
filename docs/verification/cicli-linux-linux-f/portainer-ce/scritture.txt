@@ -1,0 +1,7 @@
+## inside the app folder, newer than the install
+./data/certs/cert.pem
+./data/certs/key.pem
+./data/chisel/private-key.pem
+./data/portainer.db
+./data/portainer.key
+./data/portainer.pub

@@ -389,6 +389,11 @@ filter	Installed	Instaladas
 @msg	Desktop shortcut created for {name}	Acceso directo al escritorio creado para {name}
 @msg	Couldn't create the desktop shortcut: {e}	No se pudo crear el acceso directo al escritorio: {e}
 @msg	A desktop shortcut named {name} already exists	Ya existe un acceso directo al escritorio llamado {name}
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` convertiría lo que fija la receta revisada en simples palabras, por eso se rechaza
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` se rechaza: a un programa sin ventana solo se le pueden añadir opciones largas (`--nombre`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` se rechaza: la receta revisada fija la dirección, el puerto y la carpeta de datos
+@msg	`{word}` is refused: it could name an address	`{word}` se rechaza: podría indicar una dirección
+@msg	`{word}` opens the service to the network	`{word}` abre el servicio a la red
 	Apps are placed inside this folder.	Las aplicaciones se guardan dentro de esta carpeta.
 	Replace what's there?	¿Reemplazar lo que hay?
 	{path} already exists. Installing {name} will overwrite it.	{path} ya existe. Instalar {name} lo sobrescribirá.
@@ -726,3 +731,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} No se conservó nada.
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} La copia que había puede no funcionar: quítala e instala de nuevo.
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} El lanzador no pudo guardar un registro de lo que queda ({e}).
+	Start without a window	Iniciar sin ventana
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Se ejecuta sin ventana, solo en este equipo ({address}), y se detiene cuando cierras el launcher.

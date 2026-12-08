@@ -404,6 +404,11 @@ filter	Installed	Встановлені
 @msg	Desktop shortcut created for {name}	Ярлик на робочому столі для {name} створено
 @msg	Couldn't create the desktop shortcut: {e}	Не вдалося створити ярлик на робочому столі: {e}
 @msg	A desktop shortcut named {name} already exists	Ярлик на робочому столі з назвою {name} уже існує
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` перетворив би те, що задає перевірений рецепт, на звичайні слова, тому його відхилено
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` відхилено: до програми без вікна можна додавати лише довгі параметри (`--назва`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` відхилено: перевірений рецепт сам задає адресу, порт і теку з даними
+@msg	`{word}` is refused: it could name an address	`{word}` відхилено: воно може вказувати адресу
+@msg	`{word}` opens the service to the network	`{word}` відкриває службу для мережі
 	Apps are placed inside this folder.	Застосунки розміщуються всередині цієї папки.
 	Replace what's there?	Замінити наявне?
 	{path} already exists. Installing {name} will overwrite it.	{path} уже існує. Встановлення {name} перезапише його.
@@ -737,3 +742,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{reason} Nothing was kept.	{reason} Нічого не збережено.
 @msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Попередня копія може не працювати: видаліть її й установіть знову.
 @msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Лаунчер не зміг зберегти запис про те, що залишилося ({e}).
+	Start without a window	Запустити без вікна
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Працює без вікна, лише на цьому комп'ютері ({address}) і зупиняється, коли ви закриваєте лаунчер.

@@ -34,3 +34,5 @@ Dopo il conteggio, MAIN ha autorizzato il filtro Air su entrambe le versioni del
 ## Filtro completo
 
 Il filtro è terminato: **128 pacchetti, una coppia con due PASS: Frpc-Desktop 2.1.0→2.1.1**. Le altre 63 coppie restano escluse per gli asset selezionati; nessuna delle 17 coppie “altro” o delle 9 TCC ha due PASS. [Tutte le ricevute](preflight.md). Nessuna app aperta e nessuna qualifica aggiunta in questa PR. Gate finale CG/AX passato, preferenze portachiavi invariate dallo snapshot statico, workdir vuoti. MAIN dispone il solo ciclo Frpc in PR separata, poi stop; la #441 verrà segnata pronta dopo quel ciclo. Main674c3801 unita: Mac183/Linux351/Windows124, crescita Windows proveniente da main.
+
+[Cosa manca ai gruppi esclusi](gruppi-da-sbloccare.md): 12/18/8 pacchetti corrispondono a 6/9/4 schede, con 0 qualifiche garantite. Limite componente Vikunja/veans tracciato nella [#447](https://github.com/pampa-stack/shiftanything/issues/447); le 64 coppie sono candidate di pacchetti, non prova dell’identità di 64 app. Il solo ciclo Frpc è nella PR separata [#446](https://github.com/pampa-stack/shiftanything/pull/446).

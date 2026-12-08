@@ -1,0 +1,58 @@
+Air,8 dicembre2026. Unico tentativo aggiuntivo autorizzato MAIN dopo la policy esatta helpd e67 test guardie/apertura verdi. Gate CG+AX iniziale libero.
+
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE grass-gis install
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.identityservicesd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.identityservicesd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.facetime.bag.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.identityservicesd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.facetime.bag.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.identityservicesd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.AddressBook.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.AddressBook.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.AddressBook.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.TelephonyUtilities.sharePlayAppPolicies.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.calaccessd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.imessage.bag.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.sharingd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.TelephonyUtilities.sharePlayAppPolicies.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.calaccessd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.imessage.bag.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.sharingd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+FAIL Command '['<air-worktree>/.prova/proof/lotto-cycle', 'grass-gis', 'install']' timed out after 920 seconds
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+
+Esito: NON qualificata. Installazione non completata; nessuna fase open-before/apertura raggiunta, nessuna finestra/clic. Ultima misura della sola dimensione del download parziale alle14:15:23UTC:22.510.575byte su684.857.655 attesi; questo non prova una causa di rete specifica. Timeout wrapper920s. Il backend catturato non ha restituito il suo stdout prima del timeout, quindi nessuna durata interna di installazione è dichiarata.
+
+Cleanup:0nuovevoci dopo10s,preferenze portachiavi personali invarianti,profilo rimosso. I due PID privati precedentemente osservati risultano assenti dopo l’uscita. Nessun resetbaseline per riprovare GRASS: esclusa come disposto dal MAIN in caso di altroSTOP. Mac181 invariato.

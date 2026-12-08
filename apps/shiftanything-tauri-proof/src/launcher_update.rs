@@ -230,23 +230,25 @@ pub(crate) fn launcher_update_state(state: State<'_, LauncherUpdater>) -> Result
 
 #[tauri::command]
 pub(crate) fn launcher_update_check(app: AppHandle) -> Result<Snapshot, String> {
-    check(&app)
+    check(&app).map(|(snapshot, _)| snapshot)
 }
 
-fn check(app: &AppHandle) -> Result<Snapshot, String> {
+/// The state after the call and whether this call started the work: a check or a download already under way, or a restart
+/// waiting, is not started by it (`false`), and neither is a refusal that leaves the launcher in `error`.
+fn check(app: &AppHandle) -> Result<(Snapshot, bool), String> {
     let state = app.state::<LauncherUpdater>();
     let mut inner = state.inner.lock().map_err(|e| e.to_string())?;
     if inner.snapshot.status.is_busy() {
-        return Ok(inner.snapshot.clone());
+        return Ok((inner.snapshot.clone(), false));
     }
     inner.snapshot.available = None;
     #[cfg(not(signed_updates))]
-    return Ok(inner.change(app, Status::Error, Some("installation_unsupported")));
+    return Ok((inner.change(app, Status::Error, Some("installation_unsupported")), false));
     #[cfg(signed_updates)]
     {
         let channel = match &state.channel {
             Ok(channel) => channel.clone(),
-            Err(error) => return Ok(inner.change(app, Status::Error, Some(error))),
+            Err(error) => return Ok((inner.change(app, Status::Error, Some(error)), false)),
         };
         inner.pending = None;
         let snapshot = inner.change(app, Status::Checking, None);
@@ -267,13 +269,13 @@ fn check(app: &AppHandle) -> Result<Snapshot, String> {
                 inner.change(&handle, status, error);
             }
         });
-        Ok(snapshot)
+        Ok((snapshot, true))
     }
 }
 
 #[tauri::command]
 pub(crate) fn launcher_update_install(app: AppHandle) -> Result<Snapshot, String> {
-    install(&app)
+    install(&app).map(|(snapshot, _)| snapshot)
 }
 
 /// What the local API runs: the very functions the window's buttons run, so the signed check and the signed install are one path.
@@ -283,30 +285,30 @@ impl crate::local_api::UpdateControl for ForAgents {
     fn state(&self) -> Result<artcraft_launcher_core::automation::LauncherUpdate, String> {
         Ok(self.0.state::<LauncherUpdater>().inner.lock().map_err(|e| e.to_string())?.snapshot.for_agents())
     }
-    fn check(&self) -> Result<artcraft_launcher_core::automation::LauncherUpdate, String> {
-        check(&self.0).map(|snapshot| snapshot.for_agents())
+    fn check(&self) -> Result<crate::local_api::Step, String> {
+        check(&self.0).map(|(snapshot, started)| crate::local_api::Step { update: snapshot.for_agents(), started })
     }
-    fn install(&self) -> Result<artcraft_launcher_core::automation::LauncherUpdate, String> {
-        install(&self.0).map(|snapshot| snapshot.for_agents())
+    fn install(&self) -> Result<crate::local_api::Step, String> {
+        install(&self.0).map(|(snapshot, started)| crate::local_api::Step { update: snapshot.for_agents(), started })
     }
 }
 
-fn install(app: &AppHandle) -> Result<Snapshot, String> {
+fn install(app: &AppHandle) -> Result<(Snapshot, bool), String> {
     let app = app.clone();
     let state = app.state::<LauncherUpdater>();
     let mut inner = state.inner.lock().map_err(|e| e.to_string())?;
     if inner.snapshot.status.is_busy() {
-        return Ok(inner.snapshot.clone());
+        return Ok((inner.snapshot.clone(), false));
     }
     #[cfg(not(signed_updates))]
-    return Ok(inner.change(&app, Status::Error, Some("installation_unsupported")));
+    return Ok((inner.change(&app, Status::Error, Some("installation_unsupported")), false));
     #[cfg(signed_updates)]
     {
         let Some(update) = inner.pending.take() else {
             if matches!(inner.snapshot.status, Status::Error) {
-                return Ok(inner.snapshot.clone());
+                return Ok((inner.snapshot.clone(), false));
             }
-            return Ok(inner.change(&app, Status::Error, Some("update_unavailable")));
+            return Ok((inner.change(&app, Status::Error, Some("update_unavailable")), false));
         };
         let snapshot = inner.change(&app, Status::Downloading, None);
         let handle = app.clone();
@@ -328,7 +330,7 @@ fn install(app: &AppHandle) -> Result<Snapshot, String> {
             drop(inner);
             restart_when_idle(handle);
         });
-        Ok(snapshot)
+        Ok((snapshot, true))
     }
 }
 

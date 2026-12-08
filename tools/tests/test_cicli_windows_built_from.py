@@ -88,7 +88,7 @@ class BuiltFrom(unittest.TestCase):
             self.assertIn("Get-FileHash", build)
             cycle = (lot / "strumenti/cycle.sh").read_text()
             self.assertIn("CYCLE_REFUSED", cycle)
-            self.assertIn("BUILT-FROM commit=", cycle)
+            self.assertIn("controlla-ciclo.py", cycle)
             host = (lot / "strumenti/build.sh").read_text()
             self.assertIn("git -C \"$root\" status --porcelain", host)
             self.assertIn("commit them first", host)
@@ -186,6 +186,102 @@ class BuildScript(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("used before", err)
         self.assertFalse((self.lot / "built-from-4.txt").exists())
+
+
+class ForceClose(unittest.TestCase):
+    """An app that updates itself when it quits is stopped at once (config `force_close`), the others are closed the ordinary way first."""
+
+    def test_the_job_carries_the_choice_and_the_close_honours_it(self):
+        record = f"commit={COMMIT} launcher-binary-sha256={SHA}"
+        for lot in LOTS:
+            for forced in (False, True):
+                config = dict(CONFIG, **({"force_close": True} if forced else {}))
+                with tempfile.TemporaryDirectory() as tmp:
+                    tmp = Path(tmp)
+                    (tmp / "lot/strumenti").mkdir(parents=True)
+                    (tmp / "lot/strumenti/make-jobs.py").write_text((lot / "strumenti/make-jobs.py").read_text())
+                    (tmp / "lot/built-from-9.txt").write_text(record + "\n")
+                    (tmp / "config.json").write_text(json.dumps(config))
+                    run = subprocess.run([sys.executable, "-I", str(tmp / "lot/strumenti/make-jobs.py"), str(tmp / "config.json"), str(tmp / "jobs")], capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    job = (tmp / "jobs/demo-a.ps1").read_text()
+                self.assertIn("$ForceClose=$" + ("true" if forced else "false") + ";", job, lot.name)
+            common = next((lot / "strumenti").glob("w*common.ps1")).read_text()
+            close = common[common.index("function Close-App"):]
+            self.assertIn("if (-not $ForceClose) { $p | Where-Object { $_.MainWindowHandle -ne 0 }", close)
+            self.assertIn("-not $ForceClose -and @(Get-Process", close)
+
+
+class CycleCheck(unittest.TestCase):
+    """controlla-ciclo.py, which cycle.sh runs on every step and on the finished log, on logs as the relay brings them (CR LF line ends)."""
+
+    LINE = "commit=" + "a" * 40 + " launcher-binary-sha256=" + "b" * 64
+    OTHER = "commit=" + "c" * 40 + " launcher-binary-sha256=" + "d" * 64
+
+    def log(self, lot, text, expect=None, eol="\r\n"):
+        return self._log(lot, text.replace("\n", eol), (expect or self.LINE) + "\n")
+
+    def _log(self, lot, text, record):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "cycle.log").write_text(text, newline="")
+            Path(tmp, "built-from.txt").write_text(record)
+            run = subprocess.run([sys.executable, "-I", str(lot / "strumenti/controlla-ciclo.py"), "log", f"{tmp}/cycle.log", "--expect", f"{tmp}/built-from.txt"], capture_output=True, text=True)
+        return run.returncode, run.stderr
+
+    def step(self, lot, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "out").write_text(text, newline="")
+            run = subprocess.run([sys.executable, "-I", str(lot / "strumenti/controlla-ciclo.py"), "step", f"{tmp}/out"], capture_output=True, text=True)
+        return run.returncode, run.stderr
+
+    def good(self, line=None, extra=""):
+        line = line or self.LINE
+        step = lambda name: f"##### step {name} 2026-12-08T10:00:00Z\nBUILT-FROM {line}\nPASS something\n{extra}"
+        return "##### step r 2026-12-08T10:00:00Z\n" + step("a") + step("b") + step("c") + "CYCLE_DONE x\n"
+
+    def test_a_good_log_passes_with_either_line_ending(self):
+        for lot in LOTS:
+            for eol in ("\n", "\r\n"):
+                code, err = self.log(lot, self.good(), eol=eol)
+                self.assertEqual((code, err), (0, ""), f"{lot.name} {eol!r}")
+
+    def test_a_failure_far_down_a_step_refuses_the_cycle_and_the_step(self):
+        for lot in LOTS:
+            filler = "a line of output\n" * 500
+            for failure in ("ERROR: STEP_FAILED update v1.1 EXIT=1\n", "Error: something\nSTEP_FAILED launch EXIT=1 PASS_LINE=False\n", "ERROR: boom\n"):
+                code, err = self.step(lot, f"BUILT-FROM {self.LINE}\n" + filler + failure)
+                self.assertEqual(code, 1, f"{lot.name}: {failure!r}")
+                code, err = self.log(lot, self.good(extra=filler + failure))
+                self.assertEqual(code, 1, f"{lot.name}: {failure!r}")
+                self.assertIn("failed", err)
+            self.assertEqual(self.step(lot, f"BUILT-FROM {self.LINE}\n" + filler)[0], 0)
+
+    def test_two_lines_in_a_step_none_or_different_ones_refuse_the_cycle(self):
+        for lot in LOTS:
+            twice = self.good(extra=f"BUILT-FROM {self.LINE}\n")
+            self.assertEqual(self.log(lot, twice)[0], 1, "two lines in the same step")
+            none = self.good().replace(f"BUILT-FROM {self.LINE}\n", "", 1)
+            self.assertEqual(self.log(lot, none)[0], 1, "a step without the line")
+            parts = self.good().split("##### step c")
+            different = parts[0] + "##### step c" + parts[1].replace(self.LINE, self.OTHER)
+            code, err = self.log(lot, different)
+            self.assertEqual(code, 1, "different lines")
+            self.assertIn("not identical", err)
+            code, err = self.log(lot, self.good(self.OTHER))
+            self.assertEqual(code, 1, "all alike but not the recorded line")
+            self.assertIn("not the one recorded", err)
+            self.assertEqual(self.log(lot, self.good().replace("##### step c", "##### step x"))[0], 1, "a step is missing")
+            malformed = self.good(extra="BUILT-FROM commit=unknown\n")
+            self.assertEqual(self.log(lot, malformed)[0], 1, "a malformed line next to a good one")
+
+    def test_the_cycle_script_uses_the_checker_on_each_step_and_on_the_log(self):
+        for lot in LOTS:
+            cycle = (lot / "strumenti/cycle.sh").read_text()
+            self.assertIn('controlla-ciclo.py" step', cycle)
+            self.assertIn('controlla-ciclo.py" log', cycle)
+            self.assertIn("--expect", cycle)
+            self.assertNotIn("head -3", cycle, "the failure check reads the whole step, not its first lines")
+            self.assertTrue((lot / "strumenti/controlla-ciclo.py").is_file())
 
 
 class BuildJob(unittest.TestCase):

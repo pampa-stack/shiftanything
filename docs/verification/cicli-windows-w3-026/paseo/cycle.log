@@ -1,0 +1,203 @@
+##### step r 2026-12-08T20:54:31Z
+##### step a 2026-12-08T20:55:43Z
+BUILT-FROM commit=54543d40b1c86931949d9a068cc2530ba6db7c3e launcher-binary-sha256=45b23877c107c4ae7cfe90f5bacf90f0fe35f2fce4a645679b8819e54031b854
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### standard user
+STD_USER=W3Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
+### install v0.20.1
+BEFORE none
+RELEASE_JSON C:\sq\w3\releases\paseo-v0.20.1.json
+OFFICIAL https://github.com/getpaseo/paseo/releases/download/v0.20.1/Paseo-Setup-0.20.1-x64.exe bytes=165316389 sha256=d052c0c3007be35f327c8647cb8b54f0781168df126f8b500ca2be3c3cf8e5ed
+PINNED v0.20.1 from GitHub
+AFTER version=0.20.1 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe package=
+VERIFIED Paseo-Setup-0.20.1-x64.exe v0.20.1 bytes=165316389 sha256=d052c0c3007be35f327c8647cb8b54f0781168df126f8b500ca2be3c3cf8e5ed
+PASS install 29.5s: Paseo installed: 0.20.1
+EXIT=0
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo
+
+Name                       Length
+----                       ------
+chrome_100_percent.pak     719654
+chrome_200_percent.pak    1269017
+d3dcompiler_47.dll        4741488
+dxcompiler.dll           25745408
+dxil.dll                  1509760
+ffmpeg.dll                3113472
+icudtl.dat               10876560
+LICENSE.electron.txt         1096
+LICENSES.chromium.html   20472830
+Paseo.exe               246201856
+resources.pak            12435436
+snapshot_blob.bin          368776
+Uninstall Paseo.exe        170772
+v8_context_snapshot.bin    742208
+vk_swiftshader.dll        5520384
+vk_swiftshader_icd.json       106
+vulkan-1.dll               939008
+
+
+
+### launch
+BEFORE version=0.20.1 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path                                                           
+----     -- --------------- ----------- ----                                                           
+Paseo  5544                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  6060                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  9200                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  9388 Paseo           0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 11072                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 11120                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 11232                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+
+
+
+### window
+WINDOW 39 0 1241 753 Paseo
+SHOT paseo-open-old.png 1202 x 752 sha256=90eca7b3ea14006f6b933ad01d00c6a8a5d5aa9f84e6738f5736bee0fbf1410d
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                                           
+----     -- --------------- ----------- ----                                                           
+Paseo  5544                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  6060                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  9200                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  9388 Paseo           0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 11072                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 11120                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 11232                 0.20.1      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+
+
+
+CLOSED 7 forced=7
+APP_DATA_FILES_1=52
+C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Paseo.lnk 2437 92dad25d2f5ec60803e67ae75312c002a185f5473464201cbd28c6b1489ca100
+C:\Users\W3Std\AppData\Roaming\Paseo\.updaterId 36 e6d0c514bbcccb461da9e3574662fa9e14c6d3024256379adbf33fbf90e40c63
+C:\Users\W3Std\AppData\Roaming\Paseo\app-update-pacing.json 98 3c209f86f3761b9d6a83344409908f26354b916063629fa487d8eadbbd1ad2b8
+C:\Users\W3Std\AppData\Roaming\Paseo\declarative_performance_observer.db 32768 6b77b54313df8d759334819fdad7d879f15dce045017bd11bb557dd94ce52f66
+C:\Users\W3Std\AppData\Roaming\Paseo\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\desktop-settings.json 380 3972ff1de621e6466a9fc0f71b209942f5b814652352d2aa0fafa1f8cf26a78f
+C:\Users\W3Std\AppData\Roaming\Paseo\DIPS 4096 da63a52bdf62b3fc863995d79f497584be3ba97c1de4c55d1d301afbafab6cfc
+C:\Users\W3Std\AppData\Roaming\Paseo\DIPS-wal 45352 4251a56d75e0a259cc61079503127b2aa92258d9935f71984e2bd8de82c801b1
+C:\Users\W3Std\AppData\Roaming\Paseo\Local State 490 528a90ed2cd7c6c7adc2d4308e26f40f8b0e942c09eb31972c7919411e5aab77
+C:\Users\W3Std\AppData\Roaming\Paseo\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W3Std\AppData\Roaming\Paseo\window-state.json 125 85569270c858b2f9cc36fca6c0f70656f676cc4b383e33a96b8d812a654a32fc
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnGraphiteCache\index 262512 73349a93b8aefc9851aca5015d24c345c714c3a811dd1bc14726d11de4ddd4ba
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\Paseo\DawnWebGPUCache\index 262512 bddff9fd0130c4df431f4200da6f89bd6ec33302fc52fc3f4426d133f2e94513
+C:\Users\W3Std\AppData\Roaming\Paseo\IndexedDB\paseo_app_0.indexeddb.leveldb\000003.log 29119 e237480fc477cf6309452bcbccf0c869f1e838b61d79893ce17eeb818943c505
+C:\Users\W3Std\AppData\Roaming\Paseo\IndexedDB\paseo_app_0.indexeddb.leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\Paseo\IndexedDB\paseo_app_0.indexeddb.leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\IndexedDB\paseo_app_0.indexeddb.leveldb\LOG 279 233e9bdaaf61f7dadf495d94b25b045545a160628b465fb932ea68649efd4f22
+C:\Users\W3Std\AppData\Roaming\Paseo\IndexedDB\paseo_app_0.indexeddb.leveldb\MANIFEST-000001 23 720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed
+C:\Users\W3Std\AppData\Roaming\Paseo\Local Storage\leveldb\000003.log 2469 e193368baf00bf3a485a6060ee180ba44b1eb5e2cbe3f3f7a1e25cb8b1f90573
+C:\Users\W3Std\AppData\Roaming\Paseo\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\Paseo\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\Local Storage\leveldb\LOG 243 8be56ae62d390c507b3908d5c2556b1b280fa6743c0a958e44f56ccf298f190f
+C:\Users\W3Std\AppData\Roaming\Paseo\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Roaming\Paseo\logs\main.log 3436 32e04c36ed7f0defcb6542405e572740968bf89ef03b3026b47cbd765b2dc812
+C:\Users\W3Std\AppData\Roaming\Paseo\Network\Cookies 20480 02e91e428250a649611888b6a2512df9e5bd7c9fa31830b9b3a9fcc4420d58aa
+C:\Users\W3Std\AppData\Roaming\Paseo\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\Network\Network Persistent State 59 226eec4486509917aa336afebd6ff65777b75b65f1fb06891d2a857a9421a974
+C:\Users\W3Std\AppData\Roaming\Paseo\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\Network\Trust Tokens 36864 48dc8b9acbedb0b7de6579f89e873e9434ca389b8c6ed986f705c86fd2819599
+C:\Users\W3Std\AppData\Roaming\Paseo\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\Session Storage\000003.log 200 1b0a65e53b9e3718e157c2f33c385ce6e24d81631bb82c8d7e39765699843e90
+C:\Users\W3Std\AppData\Roaming\Paseo\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\Paseo\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\Session Storage\LOG 231 7d55a320bd7b52df076e0d0bfeb6ea6ab9b9c05020da9e62881b865046470d6f
+C:\Users\W3Std\AppData\Roaming\Paseo\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Roaming\Paseo\Shared Dictionary\db 45056 db9734c1e3001f7abd08bcc472a7b4f5daf8076eaee708f04ba98b11bd70131d
+C:\Users\W3Std\AppData\Roaming\Paseo\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Paseo\WebStorage\QuotaManager 40960 91c850e397a111f55e972dc5aba8f3cdc7165ea761cd1b8f91c84deb1a757688
+C:\Users\W3Std\AppData\Roaming\Paseo\WebStorage\QuotaManager-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\@getpaseodesktop-updater\current.blockmap 174112 3d90dd3e2f9412183ca1c600c6c74077501d4b03db6807dc2adb600c960b4d9f
+C:\Users\W3Std\AppData\Local\@getpaseodesktop-updater\installer.exe 165316389 d052c0c3007be35f327c8647cb8b54f0781168df126f8b500ca2be3c3cf8e5ed
+C:\Users\W3Std\AppData\Local\@getpaseodesktop-updater\pending\current.blockmap 174112 3d90dd3e2f9412183ca1c600c6c74077501d4b03db6807dc2adb600c960b4d9f
+C:\Users\W3Std\AppData\Local\@getpaseodesktop-updater\pending\Paseo-Setup-0.20.2-x64.exe 165321476 3d18b9c3d56dda1d2f7c7cb119468d19bdd2356559563c04390294ef1e178c28
+C:\Users\W3Std\AppData\Local\@getpaseodesktop-updater\pending\update-info.json 172 59e06fcc548e46af10d587077e5c8d6aba96852f12e0c8dc0f1d2074562f225e
+##### step b 2026-12-08T20:56:58Z
+BUILT-FROM commit=54543d40b1c86931949d9a068cc2530ba6db7c3e launcher-binary-sha256=45b23877c107c4ae7cfe90f5bacf90f0fe35f2fce4a645679b8819e54031b854
+### update v0.20.2
+BEFORE version=0.20.1 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe package=
+RELEASE_JSON C:\sq\w3\releases\paseo-v0.20.2.json
+OFFICIAL https://github.com/getpaseo/paseo/releases/download/v0.20.2/Paseo-Setup-0.20.2-x64.exe bytes=165321476 sha256=3d18b9c3d56dda1d2f7c7cb119468d19bdd2356559563c04390294ef1e178c28
+AFTER version=0.20.2 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe package=
+VERIFIED Paseo-Setup-0.20.2-x64.exe v0.20.2 bytes=165321476 sha256=3d18b9c3d56dda1d2f7c7cb119468d19bdd2356559563c04390294ef1e178c28
+PASS update 31.0s: Paseo updated to 0.20.2
+EXIT=0
+SNAP after-update 503
+SCOPE_NEW HKCU-UNINSTALL ca8eee31-e786-591a-8405-a3710823b93a
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=0.20.2 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe package=
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path                                                           
+----     -- --------------- ----------- ----                                                           
+Paseo  1228                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  1480                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  4740                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  7184                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  9464 Paseo           0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 10936                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 10988                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+
+
+
+### window
+WINDOW 39 0 1241 753 Paseo
+SHOT paseo-open-new.png 1202 x 752 sha256=c264c1fa4a1961123d5b92b87bca861a457a9cb47cf15d6f1136008fe78db014
+### close
+
+Name     Id MainWindowTitle FileVersion Path                                                           
+----     -- --------------- ----------- ----                                                           
+Paseo  1228                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  1480                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  4740                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  7184                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo  9464 Paseo           0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 10936                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+Paseo 10988                 0.20.2      C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe
+
+
+
+CLOSED 7 forced=7
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T20:57:16Z
+BUILT-FROM commit=54543d40b1c86931949d9a068cc2530ba6db7c3e launcher-binary-sha256=45b23877c107c4ae7cfe90f5bacf90f0fe35f2fce4a645679b8819e54031b854
+### uninstall
+BEFORE version=0.20.2 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe package=
+AFTER none
+PASS uninstall 11.2s: Paseo was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\W3Std\AppData\Local\ShiftAnything\apps\paseo\Paseo.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE paseo

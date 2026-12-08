@@ -1,0 +1,252 @@
+##### step r 2026-12-08T20:15:00Z
+##### step a 2026-12-08T20:16:36Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### standard user
+STD_USER=W3Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 504
+### install v1.1.4
+BEFORE none
+RELEASE_JSON C:\sq\w3\releases\deepchat-v1.1.4.json
+OFFICIAL https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.4/DeepChat-1.1.4-windows-x64.exe bytes=327209695 sha256=b14fc715e8c496a78fde22b2b3520b0935681ef124f43a4346a6716812d8ab59
+PINNED v1.1.4 from GitHub
+AFTER version=1.1.4 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe package=
+VERIFIED DeepChat-1.1.4-windows-x64.exe v1.1.4 bytes=327209695 sha256=b14fc715e8c496a78fde22b2b3520b0935681ef124f43a4346a6716812d8ab59
+PASS install 41.2s: DeepChat installed: 1.1.4
+EXIT=0
+SNAP after-install 505
+SCOPE_NEW HKCU-UNINSTALL 5220878b-7ef2-5ee3-b5b9-0403f8853ab4
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat
+
+Name                       Length
+----                       ------
+chrome_100_percent.pak     119905
+chrome_200_percent.pak     197089
+d3dcompiler_47.dll        4741488
+DeepChat.exe            239733760
+dxcompiler.dll           25610240
+dxil.dll                  1509760
+ffmpeg.dll                3061248
+icudtl.dat               10875024
+libEGL.dll                 467968
+libGLESv2.dll             8069632
+LICENSE.electron.txt         1096
+LICENSES.chromium.html   20313960
+resources.pak             7236872
+snapshot_blob.bin          365744
+Uninstall DeepChat.exe     427808
+v8_context_snapshot.bin    740304
+vk_swiftshader.dll        5505536
+vk_swiftshader_icd.json       106
+vulkan-1.dll               924160
+
+
+
+### launch
+BEFORE version=1.1.4 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle FileVersion Path                                                                 
+----        -- --------------- ----------- ----                                                                 
+DeepChat  2176                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat  2824 DeepChat        1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat  4160                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat  5540                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 10864                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+
+
+
+### window
+WINDOW 239 66 1141 707 DeepChat
+SHOT deepchat-open-old.png 902 x 641 sha256=2bfe9f70c0e16d083a7f4d409875f268a4e8525dcd38e77755042788797cab13
+### close
+
+Name        Id MainWindowTitle FileVersion Path                                                                 
+----        -- --------------- ----------- ----                                                                 
+DeepChat  2176                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat  2824 DeepChat        1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat  4160                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat  5540                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 10864                 1.1.4       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+
+
+
+STOPPED_FROM_INSTALL_FOLDER DeepChat 2824
+CLOSED 5 forced=5
+APP_DATA_FILES_1=105
+C:\Users\W3Std\AppData\Roaming\DeepChat\.updaterId 36 ed0be79908e4ff8f45759198369c6a940e37aebe31cea9fc56d6bd29e6a50963
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp_agents.json 132 cfff0e1060e3e67829882fb2ef7b915320c93429ba111c6d1a126c0324dc701e
+C:\Users\W3Std\AppData\Roaming\DeepChat\app-settings.json 3383 25f9c15cd1754ec339e5fd83655c77e2b3bcb394b7a4be5f2ea8930c71973c27
+C:\Users\W3Std\AppData\Roaming\DeepChat\auto_update_marker.json 4750 8943385915a77245e67f920a2bd1e3528c6fe44ac929825df2a26b34c8f2608f
+C:\Users\W3Std\AppData\Roaming\DeepChat\custom_prompts.json 18 fcb07b3757f5b48f795d34b48fbe98aecc1ca939a5db2ac062b0470201652936
+C:\Users\W3Std\AppData\Roaming\DeepChat\database-security.json 110 c5a5e2be68215a372e3f6d1d9fd59b206ed3f2cc43debfb64bbacd233a4fbab7
+C:\Users\W3Std\AppData\Roaming\DeepChat\DIPS 4096 0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977
+C:\Users\W3Std\AppData\Roaming\DeepChat\DIPS-wal 45352 d4bf61a3b422ff34bfba07e00e06ac4df25345e97651a25a757d91928558dbe6
+C:\Users\W3Std\AppData\Roaming\DeepChat\knowledge-configs.json 27 09ec5f457855c256d30300130660407eb0d6ce4c87ef5e45d3014174a75a011c
+C:\Users\W3Std\AppData\Roaming\DeepChat\Local State 490 e1d6e36510eb78ddc71e9f39760897762be389af82777801d84725c159100ed0
+C:\Users\W3Std\AppData\Roaming\DeepChat\mcp-settings.json 9249 932b0d35d706430b5c97b2f32eaae42d463b422d7622f423182d0942d6fa8910
+C:\Users\W3Std\AppData\Roaming\DeepChat\plugin-settings.json 188 402e9cf4361717bec11c2a99be8072857f5a06805bcaf47a08416cc4b71475c9
+C:\Users\W3Std\AppData\Roaming\DeepChat\plugin-tool-policies.json 19 4efa6ec0d2478959fe2222798c14717420a884f15a2e790cd607e64905272b6b
+C:\Users\W3Std\AppData\Roaming\DeepChat\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W3Std\AppData\Roaming\DeepChat\system_prompts.json 18 fcb07b3757f5b48f795d34b48fbe98aecc1ca939a5db2ac062b0470201652936
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\meta.json 179 bd36aa8b82af0dd6e20877c5fc8fe280b2c8c12eac5cd2de1320ca399da36b87
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\registry.json 78447 5a45219fcf0b6827e8a6c698c0dd4f9fca04b137903f39079273d2bfe5243085
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\agoragentic-acp.svg 416 a185cdd875bc41d6b288a639e019391b65f50df75e4d5a8ca07640786704d98b
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\amp-acp.svg 650 8d89c414bec3aa422ea481996bbc7699b7dc2930a49bbd619643f2c4ad26aeb2
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\antigravity-acp.svg 416 ef068db27db956dbf947b59a3e6d21e8aa170656c55ff04d0b66fa673ea852c1
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\auggie.svg 2063 66f6c787deecab872b78e68a413227db20a2be770732682bbd73e14fd2602345
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\autohand.svg 8967 6324e552f6c85025642ca9aabf4adddb4bba318a6f9422c7053fd4c610914120
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\bob.svg 2659 c8c51486eda01dc5f31b32d4542cc469af02f86ca7558939b1618965fd515e56
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\claude-acp.svg 3953 30c1a5c5e597b030d17bd7ff55ad62fd38975a7ba560d32589bd96de99b5fe8d
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\cline.svg 878 e2de9b03c11aa6887796916aa636c910674615639983a20bc47441728412847e
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\codebuddy-code.svg 1518 28b73467b7c439956a1fcafaf5b0f997a552bb2428a0e9ed93b44c1e53565368
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\codex-acp.svg 1377 3304f6c5797ebce8f5c3d0e0af28e1eb970e81697deaae986466970523e46b96
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\cortex-code.svg 2730 70128bcb28473e73b53f93f9fea286004633acca8d378b9d97846463bdbefee1
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\corust-agent.svg 2302 41a66ffc695728671a7bed4ebdf0c1c27e4c22f75e1e06f98e39459190e13157
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\crow-cli.svg 2179 e5bf3c1707a3804f57e4ee12dbefd6ac91d03ec461d951b4ae22cc766bb0a411
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\cursor.svg 573 a77e8aafedef55dd0b4b9ad17b921f31bdf46996f109ec67e8d93a21ab52437f
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\deepagents.svg 973 bb0fed2e9587992e5814c64df443109dd82520559f3527b1a3270477083712e6
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\devin.svg 1449 ab2f979144f0ad4613c8ded9e0562726d6e29e2f5ad95bab64acd0cd526e13d3
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\dimcode.svg 822 0c8a5019f004e420871e9550e55420edaa5ecbf3e5559176338ef0053f966082
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\dirac.svg 532 cb901f52cad80851dc7ea745b0793b051dabd442f8256a475325388a0dda9381
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\factory-droid.svg 3280 931960821fbafd095221a922ca017676d41fbc67f61b708d325413ad6e0bbec7
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\fast-agent.svg 13581 f70197d4bfb23053ad3d25db4f1651211776043deaca1f94565e4683ee40216a
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\gemini.svg 410 f2126f3c449668167d12fea59ea6b796aad39118fdeaecb5e11e152d68fef853
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\github-copilot-cli.svg 2805 730116f6a71597622cf7efa027fe82f1dd597016f8d12c2394577757a1ab73b0
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\gitlab-duo.svg 874 183a791a3eff7591be9f3e909caf7befdbd0140c42abecdd67ea6bf6a7b6ce05
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\glm-acp-agent.svg 302 92d58de607569cad5df45504b45e31602d35eee953c48002623d1fdc6023c56c
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\goose.svg 4864 9dacb0a0324f958fa6fbc270026526b2ad66ea5d2e01bded474546811218a316
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\grok-build.svg 975 b8fe2866adbbfb6352af9a3138916e79c90086566cede68e724c3e19e663b51e
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\harn.svg 335 c87bdd7da801e86406f62518071cffc00c37fea99bde41c0dc68b8eba7257356
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\junie.svg 360 4019de035c99dbeae4f659b43969c7df4f8032ff5c37fb6861fd42609159dc75
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\kilo.svg 808 41509610850a56ee132a764b335806b8c06fc4f9857ec3fe9f9e54a55f51f417
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\kimchi.svg 175 d246ec242fb714ae57c66ce7cfd4d24a05ec092c50b7320c340cc10bf79c7aa4
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\kimi-code.svg 646 e3354675d761f2b27651dce3afda0fcf7351c174bc19ecffe6c907b7121165d5
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\kimi.svg 646 e3354675d761f2b27651dce3afda0fcf7351c174bc19ecffe6c907b7121165d5
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\kiro.svg 1616 a47a577bbffd7b44af19826af82ba113218435c675208ddcc8e1c9d4550f4f32
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\minimax-code.svg 169 ea4d671eb04a1e87a51fbc0b9e708c5d5a6e0440fa8a7f3ffcd9034ccdcbebd2
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\minion-code.svg 1694 a786bb89317134be8211f10826585e14c041016708cbe8d89b18fd7a0f64057c
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\mistral-vibe.svg 919 6b854c405424eb3a4020b6d15ff2d0354bc286d10f56a12f43681c0fc401fcd4
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\muse-code.svg 1896 19f2103e0ece26f4f0e82bb6c36964e2b537cfd5a085ffd1364fca772056fb49
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\nova.svg 782 6fae2c9dd17034305ae0c07410564f3ad15f7c38ce383084fa60df1295e149aa
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\opencode-v2.svg 221 b60bce4476ce81c772f78313e497b98f9489a67580fd89f39354b527241edbc6
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\opencode.svg 221 b60bce4476ce81c772f78313e497b98f9489a67580fd89f39354b527241edbc6
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\pi-acp.svg 307 a902d73df746feba793514b9da3a4b8334caf16f6ae2ef36b1a25c70808b7f91
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\poolside.svg 2440 72d26ef8da930b510e4de0042111e9f82d3400b732991e0828fbf1eb3885afa2
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\qwen-code.svg 987 3d8111d0b871cd80bad55c4bb3011da3c411dd806ba03e0f8fb9c0c9d7daaee5
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\stakpak.svg 179 37668a944f30f03a3af74d98e7fe1b68dcbacdebad9f5b46c4e241a12be244c1
+C:\Users\W3Std\AppData\Roaming\DeepChat\acp-registry\icons\vtcode.svg 398 6f116d7447056cfe38e3512e4957a1360e3be21a72da9589ac702e073513ff5d
+C:\Users\W3Std\AppData\Roaming\DeepChat\app_db\agent.db 1191936 e2c878a08b1116205b2bff9f7cbff649e1742435ecd9243ef3fdc86c4f621fb2
+C:\Users\W3Std\AppData\Roaming\DeepChat\app_db\agent.db-shm 32768 b686010ee92f6734335bde423bcb666c42e02c57a23049a3186b4bf131d12be4
+C:\Users\W3Std\AppData\Roaming\DeepChat\app_db\agent.db-wal 4148872 6b43fcb62c71c95ff3472395a561906b90f86a7a7e7931cea793143d3b5c703c
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnGraphiteCache\index 262512 cf17f5fdc524f0e2aeb1b39ea0acd4ba2c9bb1a4e108e180d28f7371df20afcf
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Roaming\DeepChat\DawnWebGPUCache\index 262512 fa2508eacf6f479a2170aa9d7fed22c6be65265c47c3a3c01db20ebfbef9b810
+C:\Users\W3Std\AppData\Roaming\DeepChat\Local Storage\leveldb\000003.log 257 62e1292d7b885e12d55a9ba15b5466288ff1b597c68ace3277cd37397e7943b3
+C:\Users\W3Std\AppData\Roaming\DeepChat\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\DeepChat\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\DeepChat\Local Storage\leveldb\LOG 247 e4e501f8a0a72c7af40aa2403212517756434b476bb4733646cfaa71f6ba5364
+C:\Users\W3Std\AppData\Roaming\DeepChat\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Roaming\DeepChat\Network\Cookies 20480 815cfc332a41792307ddc84d2f4decd136a679002d6fb15372d8989f25f06e27
+C:\Users\W3Std\AppData\Roaming\DeepChat\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\DeepChat\Network\Network Persistent State 59 226eec4486509917aa336afebd6ff65777b75b65f1fb06891d2a857a9421a974
+C:\Users\W3Std\AppData\Roaming\DeepChat\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\DeepChat\Network\Trust Tokens 36864 8b5a62a399e316009e0c0ee1727ede327893d7f82f38a136e795422b3f9c333c
+C:\Users\W3Std\AppData\Roaming\DeepChat\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\DeepChat\provider-db\meta.json 306 495a61246f37b943d5ee55985d9a017d200b314fe713d89f2327e5f1ceea2294
+C:\Users\W3Std\AppData\Roaming\DeepChat\provider-db\providers.json 12041408 ae68ca2c33162f92e6c185a73688b82ea6113fb477f3d893379af1e334a258da
+C:\Users\W3Std\AppData\Roaming\DeepChat\Session Storage\000003.log 142 6679374ee9d216ebef2f814bdbed711bf10660bf56ca1d61131af0bfb4d573da
+C:\Users\W3Std\AppData\Roaming\DeepChat\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Roaming\DeepChat\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\DeepChat\Session Storage\LOG 237 cd5b48aaaa2477ae106b33ae13658a1bfc8503d6bcddbe8b74cbebcd5e7a8413
+C:\Users\W3Std\AppData\Roaming\DeepChat\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Roaming\DeepChat\Shared Dictionary\db 45056 fbb86c665b2fed35c372ce8996eb1c4e31082aedd6ad5fc6086cfac889c3471b
+C:\Users\W3Std\AppData\Roaming\DeepChat\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\DeepChat\sync-host\host-state.json 283 4f3a691c0e06fb0951ac7704624fce22ac62c346ed568d05903ae5402bcdf24b
+C:\Users\W3Std\AppData\Roaming\DeepChat\sync-replica\replica-id 36 4b7bd395e3d38321d5855b0b28cff9a1f414794b0fcb5cf5a731e0a3f165013d
+C:\Users\W3Std\AppData\Roaming\DeepChat\toolchains\state.json 158 d59a466e65de59e64de219ab903440d2b851b8edeb6a0a4a61cccc9cb809bd32
+C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\DeepChat.lnk 2477 88ab65048c5c18d095d3edc561ff77b9b042d4bca37d4a0aacf72fa2f7f92067
+C:\Users\W3Std\AppData\Local\deepchat-updater\current.blockmap 426986 2b359c13733087f6f5341112a6cb3f784357c1b791cdc72a2afe447b122beba6
+C:\Users\W3Std\AppData\Local\deepchat-updater\installer.exe 327209695 b14fc715e8c496a78fde22b2b3520b0935681ef124f43a4346a6716812d8ab59
+C:\Users\W3Std\AppData\Local\deepchat-updater\pending\current.blockmap 426986 2b359c13733087f6f5341112a6cb3f784357c1b791cdc72a2afe447b122beba6
+C:\Users\W3Std\AppData\Local\deepchat-updater\pending\DeepChat-1.1.5-windows-x64.exe 409787078 05b516d273cad3975e03fc005e53ef020748ea0adb852130d8c104e1c091838e
+C:\Users\W3Std\AppData\Local\deepchat-updater\pending\update-info.json 176 23d3eb3b629f2b234aeef4984a2265256e196021a9cbf8df360337113c412cba
+C:\Users\W3Std\AppData\Local\Microsoft\WindowsApps\deepchat.cmd 562 f9a952d8441198513da2a285620ffd05cbaeb0a5aaae4473b28b30c16e7f16a4
+##### step b 2026-12-08T20:18:30Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+### update v1.1.5
+BEFORE version=1.1.4 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe package=
+RELEASE_JSON C:\sq\w3\releases\deepchat-v1.1.5.json
+OFFICIAL https://github.com/ThinkInAIXYZ/deepchat/releases/download/v1.1.5/DeepChat-1.1.5-windows-x64.exe bytes=409787078 sha256=05b516d273cad3975e03fc005e53ef020748ea0adb852130d8c104e1c091838e
+AFTER version=1.1.5 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe package=
+VERIFIED DeepChat-1.1.5-windows-x64.exe v1.1.5 bytes=409787078 sha256=05b516d273cad3975e03fc005e53ef020748ea0adb852130d8c104e1c091838e
+PASS update 58.6s: DeepChat updated to 1.1.5
+EXIT=0
+SNAP after-update 505
+SCOPE_NEW HKCU-UNINSTALL 5220878b-7ef2-5ee3-b5b9-0403f8853ab4
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=1.1.5 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe package=
+PASS launch 0.5s: Launch request accepted
+EXIT=0
+
+Name       Id MainWindowTitle FileVersion Path                                                                 
+----       -- --------------- ----------- ----                                                                 
+DeepChat 2824 DeepChat        1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 2856                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 3772                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 4840                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 6024                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+
+
+
+### window
+WINDOW 239 66 1141 707 DeepChat
+SHOT deepchat-open-new.png 902 x 641 sha256=74ad61cba4771eaa824c651c568eeefb9004185b5a14386a6d24d48a7144590d
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                                                 
+----       -- --------------- ----------- ----                                                                 
+DeepChat 2824 DeepChat        1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 2856                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 3772                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 4840                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+DeepChat 6024                 1.1.5       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe
+
+
+
+CLOSED 5 forced=5
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T20:18:42Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
+### uninstall
+BEFORE version=1.1.5 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe package=
+AFTER none
+PASS uninstall 8.0s: DeepChat was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\W3Std\AppData\Local\ShiftAnything\apps\deepchat\DeepChat.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 504
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE deepchat

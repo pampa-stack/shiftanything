@@ -37,6 +37,12 @@ RELEASE_REPOSITORIES = {
 }
 PREVIEW = re.compile(r"\b(?:alpha|beta|nightly|preview|pre[- ]?release|rc)\d*\b", re.I)
 PREVIEW_TAG = re.compile(r"^((?:v|release-)?\d+(?:\.\d+)*)-(?:alpha|beta|nightly|preview|pre-release|prerelease|rc)\d*(?:[.-]\d+)*$", re.I)
+# A command-line client, an MCP bridge or a standalone server shipped inside the same release
+# is a companion download, not the file the card reports (#299). The word must be a whole token
+# of the file name, so "vpnclient" or "AdGuardHome" never match, and it must not be a word of the
+# repository name, so an app that is itself a server keeps its own packages.
+COMPANION_TOKENS = frozenset({"cli", "mcp", "server"})
+TOKEN_SPLIT = re.compile(r"[-_.]+")
 WINDOWS_INSTALLER = re.compile(
     r"(?:^|[-_])(?:setup|installer)(?:[-_]v?\d+(?:\.\d+)*)?(?:[-_](?:x64|x86|arm64|amd64|aarch64))?\.exe$"
 )
@@ -125,6 +131,12 @@ def package_platform(name, repo=""):
     return None
 
 
+def companion_tool(name, repo=""):
+    """True when a release file is a tool published next to the app, not the app itself (#299)."""
+    own = {token for token in TOKEN_SPLIT.split(repo.rsplit("/", 1)[-1].lower()) if token}
+    return any(token in COMPANION_TOKENS - own for token in TOKEN_SPLIT.split(name.lower()))
+
+
 def version_key(value):
     if isinstance(value, str) and GODOT_TAG.fullmatch(value):
         value = value.removesuffix("-stable")
@@ -162,6 +174,7 @@ def github_release(repo, data):
     if not official(data["html_url"], release_path("tag", version)):
         raise ValueError("Il rilascio non appartiene al repository richiesto")
     packages = defaultdict(list)
+    companions = defaultdict(list)
     for asset in data["assets"]:
         name, size = asset["name"], asset["size"]
         platform = package_platform(name, repo)
@@ -176,7 +189,13 @@ def github_release(repo, data):
                 platform = "windows"
         expected = release_path("download", f"{version}/{name}")
         if platform and type(size) is int and size > 0 and official(asset["browser_download_url"], expected):
-            packages[platform].append(size)
+            # Companion tools widen the download interval of the real packages (#299), but they
+            # still count for a platform the release cannot reach any other way, because some
+            # catalog apps are themselves a server or a command-line program.
+            (companions if companion_tool(name, repo) else packages)[platform].append(size)
+    for platform, sizes in companions.items():
+        if platform not in packages:
+            packages[platform].extend(sizes)
     notes = list(markdown_lines(data.get("body") or "", repo))
     return {
         "version": version, "date": date.fromisoformat(data["published_at"][:10]).isoformat(),

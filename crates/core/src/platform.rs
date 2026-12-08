@@ -1778,12 +1778,25 @@ mod tests {
                         "koharu",
                         "ueli",
                         "wasabi-wallet",
+                        "beekeeper-studio",
                     ]
                     .contains(&id)
                         && os == Os::Linux
                         && arch == Arch::X64;
                     assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
+            }
+        }
+    }
+
+    /// AnythingLLM has a reviewed Linux AppImage cycle next to its Mac one: Windows and the other targets are not marked verified.
+    #[test]
+    fn anythingllm_is_verified_on_linux_x64_and_mac_only() {
+        for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+            for arch in [Arch::X64, Arch::Arm64] {
+                let platform = Platform { os, arch };
+                let verified = (os == Os::Linux && arch == Arch::X64) || (os == Os::MacOs && arch == Arch::Arm64);
+                assert_eq!(recipe_platform_verified(&["anythingllm"], platform), verified, "anythingllm on {platform:?}");
             }
         }
     }

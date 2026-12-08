@@ -100,6 +100,8 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "ueli", repo: "oliverschwendener/ueli", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "koharu", repo: "koharu-rs/koharu", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "beekeeper-studio", repo: "beekeeper-studio/beekeeper-studio", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "anythingllm", repo: "Mintplex-Labs/anything-llm", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -213,6 +215,22 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("wasabi-wallet", "v2.8.5", "Wasabi-2.8.5.AppImage", 80_583_160, "a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824"),
     ("koharu", "0.116.3", "Koharu_0.116.3_amd64.AppImage", 202_131_960, "92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c"),
     ("koharu", "0.117.0", "Koharu_0.117.0_amd64.AppImage", 202_193_400, "fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80"),
+    (
+        "beekeeper-studio",
+        "v6.3.4",
+        "Beekeeper-Studio-6.3.4.AppImage",
+        364_281_357,
+        "1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc",
+    ),
+    (
+        "beekeeper-studio",
+        "v6.3.5",
+        "Beekeeper-Studio-6.3.5.AppImage",
+        364_281_356,
+        "89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985",
+    ),
+    ("anythingllm", "v1.19.0", "AnythingLLMDesktop.AppImage", 905_441_828, "8b407abafa281e5f2b58af04399011784894a5a0414fb58eb32062dad6cc8ef2"),
+    ("anythingllm", "v1.20.0", "AnythingLLMDesktop.AppImage", 951_055_817, "bf101b602c590eae0a96e96c3fac609763565f4ad39f860434ed50ce2480daad"),
     // LOT-RECEIPTS-END
 ];
 

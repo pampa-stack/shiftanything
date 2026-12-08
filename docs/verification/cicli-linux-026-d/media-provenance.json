@@ -1,0 +1,32 @@
+{
+  "catture": [
+    {
+      "file": "anythingllm/current.png",
+      "sha256": "0be6593a187bd6dd05cb1f95f6f6ff61aad085177aaaa541a644809b2a289d18",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "anythingllm/previous.png",
+      "sha256": "0be6593a187bd6dd05cb1f95f6f6ff61aad085177aaaa541a644809b2a289d18",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "beekeeper-studio/current.png",
+      "sha256": "c11ca9bc161df60f45f90f7e0c4bf2d902f2105f0cc0812f5366e422c73e8e91",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "beekeeper-studio/previous.png",
+      "sha256": "5c2136735c4ce7a42c89a1b28eb565891dd5df49b571f4ccda97efd6ac998f31",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    }
+  ]
+}

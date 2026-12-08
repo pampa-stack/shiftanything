@@ -1,0 +1,9 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 11.79s
+     Running unittests src/lib.rs (.prova/target/debug/deps/artcraft_launcher_native-e107c58b92e6aaad)
+
+running 2 tests
+test install::macos::mac_copy_preserves_nested_detached_signatures ... ok
+test install::macos::mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 733 filtered out; finished in 0.19s
+

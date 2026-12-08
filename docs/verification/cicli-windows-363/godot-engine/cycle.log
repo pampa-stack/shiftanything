@@ -1,0 +1,233 @@
+##### step r 2026-12-08T11:46:02Z
+R_DONE
+##### step a 2026-12-08T11:47:59Z
+PROFILE_BEFORE_FILES=0
+PROFILE_BEFORE: Adobe, ai.storyteller.cadcraft, ai.storyteller.craft-anything, AniCraft, Anki2, Atomic Chat, atomic-managed-runtimes, Audacity, bruno, CADCraft, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.teymz.wealthfolio, craft-anything, Cryptomator, cura, DeckCraft, DesignCraft, Deskflow, deskreen-ce, drawpile, EffectCraft, eSearch, FigCraft, FilmCraft, furnace, GridCraft, io.appflowy, io.github.CyberTimon.RapidRAW, JASP, kando, kopia, kopia-ui, lapce, LightCraft, Locally Uncensored, locally-uncensored, Logseq, MailCraft, MaterialCraft, meetily, Microsoft, MuseScore, NAPS2, Nextcloud, nomacs, OnionShare, org.geolibre.desktop, ownCloud, PBE, pdfarranger, PdfCraft, Photocraft, pooi.moe, Prism, Qarmin, rizin, RustDesk, SaeraSoft, ScreenToGif, ShiftQa50, SimpleX, SolidCraft, sonic-visualiser, termix, VectorCraft, Visual Studio Setup, VSCodium, Zulip, Application Data, ArtCraft, ASP.NET, Audacity, AWSToolkit, BarD Software, bruno-updater, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.purpledoubled.locally-uncensored, com.rzru.client, com.teymz.wealthfolio, ConnectedDevicesPlatform, Cryptomator, cura, D3DSCache, Damien Elmes, DOSBox, Duplicati, EffectCraft, frescobaldi, gtk-4.0, History, io.github.CyberTimon.RapidRAW, JASP, lapce, LizardByte, Logseq, lu-labs, MarkFlowy, materialcraft, MelkaJ, Microsoft, Microsoft SDKs, Moonlight Game Streaming Project, MuseScore, net.dannote.open-pencil, Nextcloud, nvim-data, ONLYOFFICE, org.geolibre.desktop, ownCloud, Packages, PdfCraft, PeerDistRepub, pip, Programs, Publishers, Qarmin, ShiftAnything, Snowflake, SolidCraft, speech, State, tauri, Temp, Temporary Internet Files, ToastNotificationManagerCompat, transmission, upscayl-updater, Wilbert Berendsen, zulip-updater
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install 4.7.1-stable
+BEFORE none
+RELEASE_JSON C:\sq\ct363\releases\godot-engine-4.7.1-stable.json
+OFFICIAL https://github.com/godotengine/godot-builds/releases/download/4.7.1-stable/Godot_v4.7.1-stable_win64.exe.zip bytes=84198557 sha256=c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1
+PINNED 4.7.1-stable from GitHub
+AFTER version=4.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe package=
+VERIFIED Godot_v4.7.1-stable_win64.exe.zip 4.7.1-stable bytes=84198557 sha256=c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1
+PASS install 8.5s: Godot Engine installed: 4.7.1
+EXIT=0
+### launch
+BEFORE version=4.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name                        Id MainWindowTitle                FileVersion ProductVersion        Path                                                                                              
+----                        -- ---------------                ----------- --------------        ----                                                                                              
+Godot_v4.7.1-stable_win64 6356 Godot Engine - Project Manager 4.7.1       4.7.1.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe
+
+
+
+### window
+WINDOW 70 5 1224 818 Godot Engine - Project Manager
+SHOT godot-engine-open-old.png 1154 x 747 sha256=473d3ab95f1be267108b7c98f80350e5e2b2c48b26e112d0066778fc990038f6
+### close
+
+Name                        Id MainWindowTitle                FileVersion ProductVersion        Path                                                                                              
+----                        -- ---------------                ----------- --------------        ----                                                                                              
+Godot_v4.7.1-stable_win64 6356 Godot Engine - Project Manager 4.7.1       4.7.1.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe
+
+
+
+CLOSED 1 forced=0
+APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine
+GODOT_EXE=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe
+### Godot_v4.7.1-stable_win64.exe --headless --path "C:\sq\ct363\data-godot-engine\work\proj" --script res://make.gd
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+SAVE_ERR=0
+WARNING: 2 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+EXIT=0
+### Godot_v4.7.1-stable_win64.exe --headless --path "C:\sq\ct363\data-godot-engine\work\proj" --import
+Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+EXIT=0
+
+Name                        Id MainWindowTitle          FileVersion ProductVersion        Path                                                                                              
+----                        -- ---------------          ----------- --------------        ----                                                                                              
+Godot_v4.7.1-stable_win64 8956 Prova 363 - Godot Engine 4.7.1       4.7.1.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe
+
+
+
+### window
+WINDOW 63 21 1217 701 Prova 363 - Godot Engine
+SHOT godot-engine-data-old.png 1154 x 680 sha256=eef5121ca2ab0aa7d83837d00a3c70560145a2937aa8e4dfc5d72b520ba81c9d
+### close
+
+Name                        Id MainWindowTitle          FileVersion ProductVersion        Path                                                                                              
+----                        -- ---------------          ----------- --------------        ----                                                                                              
+Godot_v4.7.1-stable_win64 8956 Prova 363 - Godot Engine 4.7.1       4.7.1.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe
+
+
+
+CLOSED 1 forced=0
+APP_PROFILE_FILES_1=34
+C:\Users\Administrator\AppData\Roaming\Godot\editor_settings-4.7.tres 17782 44bf4190be2dd5163b37d569b59eb8d75fcc4ccb241a0c4642b6fc25fe5b0827
+C:\Users\Administrator\AppData\Roaming\Godot\projects.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\Godot\app_userdata\Prova 363\logs\godot.log 84 0a8f88a57a6d5fd602c9d3e158476da8d763c0724f88d9fe0a146673b34ccbad
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\CanvasShaderGLES3\55aaf52b31e2158e02ccfa5451f4c3d286caca7e4a0adaa411b0d084a12c0882\fa7b62523470356194bdf709eb2639ab149a07cc.cache 50624 054b2cf69ac2f5bb0b1bcfa474f3644f32c9b728796cb846f4cc73448c144bef
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\CopyShaderGLES3\b598093beb194f910a7b2d25920707d8262c386d3100c457d083071fd4812bcc\fa7b62523470356194bdf709eb2639ab149a07cc.cache 118729 f80036a9cebc2f3b4908c6f550e2f74512b32198a079c1f04a2c095f8374d8fd
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\0jn5l0Y1BpLuiqEnb_uNU8y3KOY=.cache 1535 33a9d814dba11e24da7d982cb5919dc923e891cfb0fd56d71e467c955cd09b6b
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\21qMt5BNnHKEgXEjHKKP6+54uy0=.cache 2184 5419f31b8de1bbc7525148e42a073572cd7a4c781a81268b55a77ca58a8b820e
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\2f6mUXfWu0_B6jT0WKLvhOzCYUY=.cache 4273 31a5c81113b1522accfc2a6bbcdf4e206b452c6a9fc97fcfb47faa0890c3ac37
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\2rHuDyHp855oz1TGn+e40wY_9tE=.cache 2966 62fde8d46edf1e0f612509fddcb116d1e13221982880d8bf2f6b5980cdffd98c
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\8D7TdmsNaj5E1C6GRiDowTA7jhc=.cache 2855 65ac7323a76c66ade7720f2d619a9be2789a5a09f72f741a3c852f00462e445d
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\ecfHDkQUhClp_l0x2nuXs3FDCDA=.cache 2147 11f7c59624d74e1a5ca07f9187a703ce75e9a4b3894acd38ff69d990b31e9238
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\etGJ8iH_XZtlXdwPNXFJlJ4v_Zg=.cache 2381 a34cb4823c476801430a202b61be170f74e5d65c6118eca344b85aeff927904d
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\EUvOy9OPfdfdzl9VlxZv2L0wH+Q=.cache 6455 b8c5d229e463a33499aeeaa147858845dde8824f814eb3f0daf36fc3ef13202f
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\FY35jOt+ssa4Bxkj03MNXkYGlMA=.cache 2031 02f26c1434e04b89d79736287f07503de1b85ec6a4e73d46e45082bc70f83444
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\JsQ1MOTOYZNxkgO7syXA+8X2RDI=.cache 2461 2472afb74363cd0a0eeec425489e52c6e98482d02821c8f8514ee58750093cc6
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\KH+Prf1MztJY4eHZ2mXa4GJN8nI=.cache 2384 2a04b8f995be928b92cb438aab5c80e8b5d707cd752c4bdfff8693127009a81e
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\kOmmR_y6E2wPnivkaG9PTlpnPNk=.cache 2023 551e6213a774fd74d5a78c3774ca578d005d1bcb06be9e5737ad7f12ed326c9e
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\mIV1vqCJlZx9ZQjR1SXr9ToK7No=.cache 2478 1f69ae52c775e2230f3600ac1df642d76dd6f3027b57274590dcbc06d386dfb0
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\MM0V_D3S6gel5R1jfYYLrKfWcMk=.cache 43655 a20005f5550657b0cefae3cbe9090281595f943ee3435de98d54b9633e30d19a
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\oNh2RtCPShYgdHxC1doKcU9pNo4=.cache 2511 16e58e8fc4d0318974987852446c4934031bee10dd34b3a521b46d1ef4cb712a
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\OWkFGIJstbc9A2Ats36vQOiwWYA=.cache 5808 15fc0c85688aa5b509824fce3d87019eb83db98747d28ac55f3daa0d50d38ad0
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\vdEOUFfsGIbWuu11tqn6kwhFqt0=.cache 1864 f6e8db326a62d1e91cd0c87e3721937d847edc310a1d568eb326057c372727db
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\VUqhTaOWrJZGhW5yFAsGrvjsWlY=.cache 5974 b00da73f923893d0a9ede278cd69d9ff925e7273fd6ca06a3201d31db5fd8f95
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\Y7CCD2ufssFpPmAyJxDzeLuUpL8=.cache 43243 a29ff6eb49279f4d02e6edd929ac159f52317f2974e4cec70d4764cd4a555757
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\z2uOY1ngIr3MiC49wo2gYM__Yd4=.cache 5449 78de7a77c80f5f8b56d2d567587ae4bdb9ad827f49bd0beaea382b8b4ee8958d
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\EGL\Zv3TMbeMk1Icdb+KKXC5fvwc544=.cache 2236 2bd94c4cc53b43d633222f38196d4b38d93e79ca86a6d175ddda7bddf508dcb3
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\FeedShaderGLES3\8891f0143b5f57197aec6ba501429bd1d58429f2fc3400de184339a65021382e\fa7b62523470356194bdf709eb2639ab149a07cc.cache 7872 72b9abecf09491180f0e537bc0059937b0138d14c8c6b3d48b7f08ce7004bc90
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\PostShaderGLES3\415eaa1f580947880352182c1964bf04102daf3f6cb464352f7cbc4ace8b885c\fa7b62523470356194bdf709eb2639ab149a07cc.cache 15572 833ef30d41851ecedc0b56123cc0eab1bbbf433ede9b262a68eab4caa60f4aad
+C:\Users\Administrator\AppData\Roaming\Godot\shader_cache\SceneShaderGLES3\bcb27c20f22bd030d5092bc18956f6b91b2fc7685ad51155e027cb5893a33fea\fa7b62523470356194bdf709eb2639ab149a07cc.cache 729768 478f86ca81d00cf3e9563b5c82841f3a45087f5c62b0fb1cf98fc3c5cd1d8923
+C:\Users\Administrator\AppData\Local\Godot\editor_doc_cache-4.7.res 3269270 3eb02a37608f3b7804697698c0bbe785cc6ca25e21a2690322aee49d383e0b16
+C:\Users\Administrator\AppData\Local\Godot\resthumb-bef481eb791e88a80b7c906ae6d9c800.png 601 ce28aeea3c569b20276dda0f4c476c5319076a0072addfdcad7f10844666ca13
+C:\Users\Administrator\AppData\Local\Godot\resthumb-bef481eb791e88a80b7c906ae6d9c800.txt 54 ba824ec074c4378fe9eb89def4c7cfcf489ac6693a74fbf91f24296dc9252db6
+C:\Users\Administrator\AppData\Local\Godot\resthumb-bf84f27404b854613f1e1611f3742e9e.png 516 ab0c5e47ac3a00c55e3c3651e64403c718951f8a88e93d9028e37b1dc1aae29b
+C:\Users\Administrator\AppData\Local\Godot\resthumb-bf84f27404b854613f1e1611f3742e9e.txt 54 d3ddf98d4a2bde9ab254fd0f54664f1351caedab79680f02eb322be4d44665ab
+PROOF_FILES_1=5
+C:\sq\ct363\data-godot-engine\work\proj\.godot\global_script_class_cache.cfg 8 f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16
+C:\sq\ct363\data-godot-engine\work\proj\.godot\scene_groups_cache.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\sq\ct363\data-godot-engine\work\proj\main.tscn 147 9585bdcc1f456f781533e1a2f3e60c4d3053be16fbb7a551bb6b3664596e9932
+C:\Users\Administrator\AppData\Roaming\Godot\editor_settings-4.7.tres 17782 44bf4190be2dd5163b37d569b59eb8d75fcc4ccb241a0c4642b6fc25fe5b0827
+C:\Users\Administrator\AppData\Roaming\Godot\projects.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### step b 2026-12-08T11:49:53Z
+### update 4.7.2-stable
+BEFORE version=4.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe package=
+RELEASE_JSON C:\sq\ct363\releases\godot-engine-4.7.2-stable.json
+OFFICIAL https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip bytes=86013866 sha256=731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+AFTER version=4.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe package=
+VERIFIED Godot_v4.7.2-stable_win64.exe.zip 4.7.2-stable bytes=86013866 sha256=731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+PASS update 5.5s: Godot Engine updated to 4.7.2
+EXIT=0
+APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine
+PROOF_FILES_2=5
+C:\sq\ct363\data-godot-engine\work\proj\.godot\global_script_class_cache.cfg 8 f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16
+C:\sq\ct363\data-godot-engine\work\proj\.godot\scene_groups_cache.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\sq\ct363\data-godot-engine\work\proj\main.tscn 147 9585bdcc1f456f781533e1a2f3e60c4d3053be16fbb7a551bb6b3664596e9932
+C:\Users\Administrator\AppData\Roaming\Godot\editor_settings-4.7.tres 17782 44bf4190be2dd5163b37d569b59eb8d75fcc4ccb241a0c4642b6fc25fe5b0827
+C:\Users\Administrator\AppData\Roaming\Godot\projects.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PROOF_AFTER_UPDATE_SAME=True (files 5 vs 5)
+PROFILE_AFTER_UPDATE_SAME=True
+### Godot_v4.7.2-stable_win64.exe --headless --path "C:\sq\ct363\data-godot-engine\work\proj" --script res://check.gd
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROOT=Radice CHILD=Figlio
+WARNING: 2 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+EXIT=0
+### launch
+BEFORE version=4.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name                        Id MainWindowTitle                FileVersion ProductVersion        Path                                                                                              
+----                        -- ---------------                ----------- --------------        ----                                                                                              
+Godot_v4.7.2-stable_win64 9740 Godot Engine - Project Manager 4.7.2       4.7.2.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe
+
+
+
+### window
+WINDOW 70 5 1224 818 Godot Engine - Project Manager
+SHOT godot-engine-open-new.png 1154 x 747 sha256=473d3ab95f1be267108b7c98f80350e5e2b2c48b26e112d0066778fc990038f6
+### close
+
+Name                        Id MainWindowTitle                FileVersion ProductVersion        Path                                                                                              
+----                        -- ---------------                ----------- --------------        ----                                                                                              
+Godot_v4.7.2-stable_win64 9740 Godot Engine - Project Manager 4.7.2       4.7.2.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe
+
+
+
+CLOSED 1 forced=0
+
+Name                         Id MainWindowTitle          FileVersion ProductVersion        Path                                                                                              
+----                         -- ---------------          ----------- --------------        ----                                                                                              
+Godot_v4.7.2-stable_win64 10032 Prova 363 - Godot Engine 4.7.2       4.7.2.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe
+
+
+
+### window
+WINDOW 63 21 1217 701 Prova 363 - Godot Engine
+SHOT godot-engine-data-new.png 1154 x 680 sha256=d96ee19886bb2e6bb890ddd31c84657347b5cea190586e836383f2bcd0c3ca9e
+### close
+
+Name                         Id MainWindowTitle          FileVersion ProductVersion        Path                                                                                              
+----                         -- ---------------          ----------- --------------        ----                                                                                              
+Godot_v4.7.2-stable_win64 10032 Prova 363 - Godot Engine 4.7.2       4.7.2.stable.official C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe
+
+
+
+CLOSED 1 forced=0
+PROOF_FILES_3=5
+C:\sq\ct363\data-godot-engine\work\proj\.godot\global_script_class_cache.cfg 8 f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16
+C:\sq\ct363\data-godot-engine\work\proj\.godot\scene_groups_cache.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\sq\ct363\data-godot-engine\work\proj\main.tscn 147 9585bdcc1f456f781533e1a2f3e60c4d3053be16fbb7a551bb6b3664596e9932
+C:\Users\Administrator\AppData\Roaming\Godot\editor_settings-4.7.tres 17782 44bf4190be2dd5163b37d569b59eb8d75fcc4ccb241a0c4642b6fc25fe5b0827
+C:\Users\Administrator\AppData\Roaming\Godot\projects.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PROOF_AFTER_REOPEN_SAME=True (files 5 vs 5)
+PROOF_AFTER_REOPEN_VS_FIRST=True (files 5 vs 5)
+##### step c 2026-12-08T11:49:59Z
+### uninstall
+BEFORE version=4.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe package=
+AFTER none
+PASS uninstall 0.3s: Godot Engine was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+UNINSTALL_ENTRIES_LEFT=0
+APP_DIR_PRESENT=False
+PROOF_FILES_4=5
+C:\sq\ct363\data-godot-engine\work\proj\.godot\global_script_class_cache.cfg 8 f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16
+C:\sq\ct363\data-godot-engine\work\proj\.godot\scene_groups_cache.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\sq\ct363\data-godot-engine\work\proj\main.tscn 147 9585bdcc1f456f781533e1a2f3e60c4d3053be16fbb7a551bb6b3664596e9932
+C:\Users\Administrator\AppData\Roaming\Godot\editor_settings-4.7.tres 17782 44bf4190be2dd5163b37d569b59eb8d75fcc4ccb241a0c4642b6fc25fe5b0827
+C:\Users\Administrator\AppData\Roaming\Godot\projects.cfg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PROOF_AFTER_REMOVE_SAME=True (files 5 vs 5)
+PROCESSES_LEFT=0
+CYCLE_DONE godot-engine

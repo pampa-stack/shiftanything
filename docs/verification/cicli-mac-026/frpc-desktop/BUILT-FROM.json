@@ -1,0 +1,23 @@
+{
+  "commit": "c121aa9017d74dc50729f1a0ac364464b388ed09",
+  "native_binary_sha256": "d0235225d94f08f19fa740598ad98bae3c89bd1135ee6bcc2539e20d7d387d44",
+  "sources_sha256": {
+    "docs/verification/mac-ssh-keychain-280/keychain-session.py": "6cfe80fc24c49be03c43b9bfddf55addcefd375483547195ced1a8c8bb0a1f2c",
+    "docs/verification/mac-ssh-keychain-280/identity_entry_guard.py": "184f8bed45e9b592990bfe17e53bcebb7ed3302f84e05a1ce2ca82a2a14994b8",
+    "docs/verification/mac-ssh-keychain-280/tcc_permissions.py": "1b3505968922ccb2ed9a5adde6b9539da2f1aeefe6a7ec9083d8e0619e5e0db9",
+    "docs/verification/mac-ssh-keychain-280/new_entry_cleanup.py": "1dd9e822861f2c8f08102deaef92719bc7e0970b200e31552fe091847130088e",
+    "docs/verification/mac-ssh-keychain-280/system_preferences.py": "4cec93b6069d3193afa31a9769ca8ccae6eefdb38b84ea0a077a66b66df6f600",
+    "docs/verification/mac-ssh-keychain-280/launch-probe.sh": "b5daede4625c91da2511f41a6b8c88f70c7891ab009545931112279b62b2b77c",
+    "docs/verification/mac-ssh-keychain-280/permission-keys.sh": "d0f9bf4dbc44f67145552cf832b2971254c41b6347c565c32f281fd52234c517",
+    "docs/verification/cicli-mac-026/parte-4/native-cycle.py": "226ef22403d9f4ca7227c76f76c5cf609f85b439ec559a5f2da925eb1f7aa858",
+    "docs/verification/cicli-mac-026/parte-4/preliminary-open.py": "61335626a46aded69ecfbbea4664202784596f4d78703553f51cdbc40e2c0c05",
+    "docs/verification/cicli-mac-026/parte-4/open-evidence.py": "ab27d1b2d214b50261bc3415e15cd9e162a718cc178a6280ae262a7d9c4b0953",
+    "docs/verification/cicli-mac-026/parte-4/static-air.py": "719351413fa7148bd1b1eb345b1e4393945b39d762baa2d48854fffd2d48b489",
+    "docs/verification/cicli-mac-026/parte-4/prepare-identity-seed.py": "5366e83adc37d5b678a4077fe1a597866930c1ef3f5bb35c0d2a0e9d53ffabf9",
+    "docs/verification/cicli-mac-026/parte-4/run-native.sh": "f6fcef9771f99102a0cf647702cc0e08559899e4ec20bf38966a3c2c3c5c1f70",
+    "crates/core/src/curated.rs": "b3573df6bbc4f4d77abc6f58fc77ff25a2ebb767460859fafefafc06b0964314",
+    "crates/core/src/platform.rs": "84587b231aa45ef070d51ad6da20f9c75e2a3cd861e6b7c4909f3adadb419fea",
+    "crates/core/src/release.rs": "401d3071271ba63df8623219107e4461c126e8514f210a054fbe27cd25ac1b08",
+    "docs/verification/cicli-mac-026/parte-5/native-cycle.rs": "74ee5baf505ed0abdf8b074a9b20544b4b1c4c42bd8c52ea97a8ac31774af035"
+  }
+}

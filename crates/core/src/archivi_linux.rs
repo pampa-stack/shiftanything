@@ -212,6 +212,10 @@ pub struct ArchiveRecipe {
     /// For an archive whose program has the version in its file name (`vikunja-v2.8.0-linux-amd64`): which file, at the
     /// top of the archive, is the program. It is installed under `layout.entry`, so the entry stays one fixed name.
     pub entry_from: Option<EntryFrom>,
+    /// For a Debian package (`.deb`): the folder of its `data.tar` (for example `usr/share/grafana`) that becomes the app
+    /// folder. The package is opened without root, only that folder is unpacked, and nothing of the package is installed in
+    /// the system; the app must start from it with no file of the system. A recipe with it is `flat` and every receipt is a `.deb`.
+    pub deb_root: Option<&'static str>,
     /// The files that completed the cycle, one per release.
     pub receipts: &'static [Receipt],
 }
@@ -692,6 +696,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -723,6 +728,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -755,6 +761,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -794,6 +801,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -825,6 +833,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -859,6 +868,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -896,6 +906,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
             env: &[],
@@ -937,6 +948,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service { args: &["serve", "--http", "127.0.0.1:8090"], env: &[], port: 8090, path: "/api/health", status: &[200] }),
         receipts: &[
             Receipt {
@@ -973,6 +985,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["server", "run"],
             env: &[("EBK_SERVER_HTTP_ADDR", "127.0.0.1"), ("EBK_SERVER_HTTP_PORT", "8080")],
@@ -1015,6 +1028,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["-bind-address", "127.0.0.1:9898", "-config-file", "./data/config.json", "-data-dir", "./data"],
             env: &[],
@@ -1057,6 +1071,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["serve", "--http", "127.0.0.1:8090", "--dir", "./pb_data"],
             env: &[],
@@ -1100,6 +1115,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--webservice-interface=loopback", "--webservice-port=8200", "--server-datafolder=./data", "--disable-update-check"],
             env: &[],
@@ -1143,6 +1159,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &[
                 "--address",
@@ -1199,6 +1216,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--bind", "127.0.0.1:9000", "--bind-https", "127.0.0.1:9443", "--tunnel-addr", "127.0.0.1", "--data", "./data", "--assets", "./"],
             env: &[],
@@ -1243,6 +1261,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["serve", "--config-dir", "./data"],
             env: &[
@@ -1297,6 +1316,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["gui", "--datastore", "./data", "--nobrowser", "--noclient", "--nobanner"],
             env: &[],
@@ -1341,6 +1361,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &[],
             env: &[
@@ -1388,6 +1409,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--hostname", "127.0.0.1", "--port", "3000", "./space"],
             env: &[],
@@ -1439,6 +1461,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         }),
         secrets: &[Secret { env: "ENCRYPTION_KEY", file: "data/.encryption-key", bytes: 32 }],
         entry_from: None,
+        deb_root: None,
         receipts: &[
             Receipt {
                 tag: "v2.19.2",
@@ -1491,6 +1514,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         }),
         secrets: &[Secret { env: "VIKUNJA_SERVICE_SECRET", file: "data/.secret", bytes: 32 }],
         entry_from: Some(EntryFrom { prefix: "vikunja-v", suffix: "-linux-amd64" }),
+        deb_root: None,
         receipts: &[
             Receipt {
                 tag: "v2.7.1",
@@ -1616,7 +1640,7 @@ mod tests {
             for receipt in recipe.receipts {
                 assert!(is_hex64(receipt.sha256) && receipt.sha256 == receipt.sha256.to_ascii_lowercase(), "{}", receipt.name);
                 // An archive (`.tar.gz`, `.tar.xz`, `.zip`), a `.gz` of one program, or one program with no extension at all.
-                let known = [".tar.gz", ".tar.xz", ".zip", ".gz"].iter().any(|suffix| receipt.name.ends_with(suffix));
+                let known = [".tar.gz", ".tar.xz", ".zip", ".gz", ".deb"].iter().any(|suffix| receipt.name.ends_with(suffix));
                 assert!((known || !receipt.name.contains('.')) && receipt.size > 1_000_000, "{}", receipt.name);
                 let version = release_tag_version(recipe.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
                 assert!(
@@ -1703,6 +1727,27 @@ mod tests {
             Secret { env: "", ..ok },
         ] {
             assert!(bad.problem(recipe).is_some(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn a_package_recipe_names_a_folder_of_the_package_and_every_receipt_is_a_package() {
+        for recipe in RECIPES {
+            let is_deb = |receipt: &Receipt| receipt.name.ends_with(".deb");
+            match recipe.deb_root {
+                Some(root) => {
+                    let path = std::path::Path::new(root);
+                    assert!(
+                        !root.is_empty() && path.components().all(|part| matches!(part, std::path::Component::Normal(_))),
+                        "{}: the folder of the package stays inside it",
+                        recipe.id
+                    );
+                    assert!(recipe.flat && recipe.entry_from.is_none(), "{}: a package's folder becomes the app folder as it is", recipe.id);
+                    assert!(recipe.receipts.iter().all(is_deb), "{}: every receipt is a package", recipe.id);
+                    assert!(recipe.service.is_some(), "{}: a package is only for programs without a window, whose start the recipe sets", recipe.id);
+                }
+                None => assert!(!recipe.receipts.iter().any(is_deb), "{}: a package needs the folder to open", recipe.id),
+            }
         }
     }
 

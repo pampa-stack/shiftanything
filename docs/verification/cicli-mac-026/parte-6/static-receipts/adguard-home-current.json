@@ -1,0 +1,42 @@
+{
+  "id": "adguard-home-current",
+  "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/AdGuardHome_darwin_arm64.zip",
+  "filename": "AdGuardHome_darwin_arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:22+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "AdGuardHome",
+      "AdGuardHome/AdGuardHome",
+      "AdGuardHome/AdGuardHome.sig",
+      "AdGuardHome/CHANGELOG.md",
+      "AdGuardHome/LICENSE.txt",
+      "AdGuardHome/README.md"
+    ]
+  },
+  "bytes": 12061517,
+  "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 12061517,
+    "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b"
+  },
+  "app_id": "adguard-home",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "1.0.2",
+    "tag": "v1.0.2",
+    "name": "AdGuardHome_darwin_arm64.zip",
+    "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/AdGuardHome_darwin_arm64.zip",
+    "bytes": 12061517,
+    "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+    "source": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.2",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-07T16:07:49Z"
+  }
+}

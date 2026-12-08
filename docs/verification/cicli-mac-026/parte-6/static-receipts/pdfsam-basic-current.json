@@ -1,0 +1,29 @@
+{
+  "id": "pdfsam-basic-current",
+  "url": "https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-arm64.dmg",
+  "filename": "pdfsam-basic-6.0.11-macos-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:20:57+0100",
+  "checks": {},
+  "bytes": 96667230,
+  "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
+  "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+  "published_receipt": {
+    "bytes": 96667230,
+    "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0"
+  },
+  "app_id": "pdfsam-basic",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "6.0.11",
+    "tag": "v6.0.11",
+    "name": "pdfsam-basic-6.0.11-macos-arm64.dmg",
+    "url": "https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-arm64.dmg",
+    "bytes": 96667230,
+    "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
+    "source": "https://github.com/torakiki/pdfsam/releases/tag/v6.0.11",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-19T14:47:11Z"
+  }
+}

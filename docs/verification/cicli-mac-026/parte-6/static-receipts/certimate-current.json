@@ -1,0 +1,40 @@
+{
+  "id": "certimate-current",
+  "url": "https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_darwin_arm64.zip",
+  "filename": "certimate_v0.4.39_darwin_arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:33+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "CHANGELOG.md",
+      "LICENSE",
+      "README.md",
+      "certimate"
+    ]
+  },
+  "bytes": 34703842,
+  "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 34703842,
+    "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f"
+  },
+  "app_id": "certimate",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "0.4.39",
+    "tag": "v0.4.39",
+    "name": "certimate_v0.4.39_darwin_arm64.zip",
+    "url": "https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_darwin_arm64.zip",
+    "bytes": 34703842,
+    "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
+    "source": "https://github.com/certimate-go/certimate/releases/tag/v0.4.39",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-07T06:50:16Z"
+  }
+}

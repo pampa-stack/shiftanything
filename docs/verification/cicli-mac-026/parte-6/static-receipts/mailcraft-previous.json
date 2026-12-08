@@ -1,0 +1,50 @@
+{
+  "id": "mailcraft-previous",
+  "url": "https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-macos-universal.dmg",
+  "filename": "mailcraft-0.15.0-macos-universal.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:54:02+0100",
+  "checks": {
+    "bundles": [
+      "MailCraft.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "MailCraft.app",
+        "identity": {
+          "CFBundleIdentifier": "io.github.billsecond.mailcraft",
+          "CFBundleShortVersionString": "0.15.0",
+          "CFBundleVersion": "0.15.0",
+          "CFBundleExecutable": "MailCraft"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=io.github.billsecond.mailcraft",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 53272173,
+  "sha256": "602dcd5d39d0e817a0f527521b5b6333d021d1878b83886f5f31d351a534ebdf",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 53272173,
+    "sha256": "602dcd5d39d0e817a0f527521b5b6333d021d1878b83886f5f31d351a534ebdf"
+  },
+  "app_id": "mailcraft",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "0.15.0",
+    "tag": "v0.15.0",
+    "name": "mailcraft-0.15.0-macos-universal.dmg",
+    "url": "https://github.com/UCSLabs/mailcraft/releases/download/v0.15.0/mailcraft-0.15.0-macos-universal.dmg",
+    "bytes": 53272173,
+    "sha256": "602dcd5d39d0e817a0f527521b5b6333d021d1878b83886f5f31d351a534ebdf",
+    "source": "https://github.com/UCSLabs/mailcraft/releases/tag/v0.15.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-22T19:37:59Z"
+  }
+}

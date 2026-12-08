@@ -1,0 +1,54 @@
+{
+  "id": "syncthing-current",
+  "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-arm64-v2.2.0.zip",
+  "filename": "syncthing-macos-arm64-v2.2.0.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:17+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "syncthing-macos-arm64-v2.2.0",
+      "syncthing-macos-arm64-v2.2.0/.metadata",
+      "syncthing-macos-arm64-v2.2.0/.metadata/release.sig",
+      "syncthing-macos-arm64-v2.2.0/AUTHORS.txt",
+      "syncthing-macos-arm64-v2.2.0/LICENSE.txt",
+      "syncthing-macos-arm64-v2.2.0/README.txt",
+      "syncthing-macos-arm64-v2.2.0/etc",
+      "syncthing-macos-arm64-v2.2.0/etc/README.md",
+      "syncthing-macos-arm64-v2.2.0/etc/firewall-ufw",
+      "syncthing-macos-arm64-v2.2.0/etc/freebsd-rc",
+      "syncthing-macos-arm64-v2.2.0/etc/linux-desktop",
+      "syncthing-macos-arm64-v2.2.0/etc/linux-runit",
+      "syncthing-macos-arm64-v2.2.0/etc/linux-sysctl",
+      "syncthing-macos-arm64-v2.2.0/etc/linux-systemd",
+      "syncthing-macos-arm64-v2.2.0/etc/linux-upstart",
+      "syncthing-macos-arm64-v2.2.0/etc/macos-launchd",
+      "syncthing-macos-arm64-v2.2.0/etc/solaris-smf",
+      "syncthing-macos-arm64-v2.2.0/syncthing"
+    ]
+  },
+  "bytes": 13683397,
+  "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 13683397,
+    "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4"
+  },
+  "app_id": "syncthing",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "2.2.0",
+    "tag": "v2.2.0",
+    "name": "syncthing-macos-arm64-v2.2.0.zip",
+    "url": "https://github.com/syncthing/syncthing/releases/download/v2.2.0/syncthing-macos-arm64-v2.2.0.zip",
+    "bytes": 13683397,
+    "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+    "source": "https://github.com/syncthing/syncthing/releases/tag/v2.2.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-08T10:17:33Z"
+  }
+}

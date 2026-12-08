@@ -1,0 +1,37 @@
+{
+  "id": "silverbullet-current",
+  "url": "https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/sb-darwin-aarch64.zip",
+  "filename": "sb-darwin-aarch64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:13+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "sb"
+    ]
+  },
+  "bytes": 3418682,
+  "sha256": "40d428ce26fece051a5fd99fa6dbfc7cae688d5215ad619a1e045ad0a2482472",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 3418682,
+    "sha256": "40d428ce26fece051a5fd99fa6dbfc7cae688d5215ad619a1e045ad0a2482472"
+  },
+  "app_id": "silverbullet",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "3.0.1",
+    "tag": "3.0.1",
+    "name": "sb-darwin-aarch64.zip",
+    "url": "https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/sb-darwin-aarch64.zip",
+    "bytes": 3418682,
+    "sha256": "40d428ce26fece051a5fd99fa6dbfc7cae688d5215ad619a1e045ad0a2482472",
+    "source": "https://github.com/silverbulletmd/silverbullet/releases/tag/3.0.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-26T11:02:19Z"
+  }
+}

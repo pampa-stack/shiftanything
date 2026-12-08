@@ -1427,6 +1427,7 @@ pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::FRPC_DESKTOP,
         crate::curated::KID3,
         crate::curated::LIBREPCB,
         crate::curated::FRESCOBALDI,
@@ -2419,6 +2420,12 @@ pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("luckjiawei/frpc-desktop", "v2.1.0") => {
+            &[("Frpc-Desktop_2.1.0_universal.dmg", 17517283, "3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2")]
+        }
+        ("luckjiawei/frpc-desktop", "v2.1.1") => {
+            &[("Frpc-Desktop_2.1.1_universal.dmg", 17517462, "7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc")]
+        }
         ("https://gitlab.com/wireshark/wireshark", "v4.6.10") => {
             &[("Wireshark 4.6.10.dmg", 143_928_564, "1fa2b3cca5da747eedb83cb023f46b876edbf54dcc234b7d2a80863f417f036b")]
         }
@@ -4841,6 +4848,47 @@ mod tests {
             }
         }
         assert!(publisher_mac_release("own/foreign", "v1.6.7").is_none());
+    }
+
+    #[test]
+    fn frpc_mac_pair_rejects_other_packages_and_preserves_existing_systems() {
+        use crate::{
+            Arch, Os, PackageKind, Platform,
+            curated::FRPC_DESKTOP,
+            platform::{pick_asset, recipe_platform_verified},
+        };
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let select = |release: &Release| pick_asset(release, &[FRPC_DESKTOP.id], mac, mac.default_kinds()).map(|(asset, _)| asset.clone());
+        for tag in ["v2.1.0", "v2.1.1"] {
+            let release = release_from_sums(FRPC_DESKTOP.repo, tag, &[]);
+            let expected = reviewed_assets(FRPC_DESKTOP.repo, tag).next().unwrap();
+            assert_eq!(select(&release), Some(expected.clone()));
+            for field in 0..5 {
+                let mut changed = release.clone();
+                match field {
+                    0 => changed.assets[0].name = changed.assets[0].name.replace("universal", "aarch64"),
+                    1 => changed.assets[0].url.push_str("?unreviewed"),
+                    2 => changed.assets[0].size += 1,
+                    3 => changed.assets[0].sha256 = Some("f".repeat(64)),
+                    _ => changed.prerelease = true,
+                }
+                assert!(select(&changed).is_none());
+            }
+            let intel = Platform { arch: Arch::X64, ..mac };
+            assert!(pick_asset(&release, &[FRPC_DESKTOP.id], intel, intel.default_kinds()).is_none());
+        }
+        assert!(recipe_platform_verified(&[FRPC_DESKTOP.id], mac));
+        assert!(select(&release_from_sums(FRPC_DESKTOP.repo, "v2.1.2", &[])).is_none());
+        for (host, kind) in
+            [(Platform { os: Os::Windows, arch: Arch::X64 }, PackageKind::Msi), (Platform { os: Os::Linux, arch: Arch::X64 }, PackageKind::Deb)]
+        {
+            let mut release = release_from_sums(FRPC_DESKTOP.repo, "v2.0.3", &[]);
+            release.assets.extend(crate::linux_lot::receipts(FRPC_DESKTOP.repo, "v2.0.3"));
+            assert_eq!(
+                pick_asset(&release, &[FRPC_DESKTOP.id], host, &[kind]).unwrap_or_else(|| panic!("missing {host:?}; assets {:?}", release.assets)).1,
+                kind
+            );
+        }
     }
 
     #[test]

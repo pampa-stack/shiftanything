@@ -96,6 +96,46 @@ def profile_app_domains(home):
     return domains
 
 
+def profile_app_identifiers(home, signature_cache):
+    """Private bundle metadata/signing identity only; never third-party source."""
+    identities = profile_app_domains(home)
+    applications = home / 'Applications'
+    for parent, dirs, files in os.walk(applications, followlinks=False):
+        dirs[:] = [name for name in dirs if not (Path(parent) / name).is_symlink()]
+        if Path(parent).name != 'Contents' or 'Info.plist' not in files:
+            continue
+        info = Path(parent) / 'Info.plist'
+        if info.is_symlink() or not info.resolve().is_relative_to(applications.resolve()):
+            raise RuntimeError('STOP private identifier metadata escaped Applications')
+        if info.stat().st_size > 1024 * 1024:
+            raise RuntimeError('STOP private identifier metadata exceeds budget')
+        try:
+            value = plistlib.loads(info.read_bytes())
+        except plistlib.InvalidFileException:
+            continue  # Still copying; the static gate remains mandatory before open.
+        for key in ('CFBundleIdentifier', 'CFBundleName', 'CFBundleExecutable'):
+            name = value.get(key)
+            if isinstance(name, str) and name.strip():
+                identities.add(name)
+        bundle = Path(parent).parent
+        stamp = (str(info), info.stat().st_ino, info.stat().st_mtime_ns)
+        if stamp not in signature_cache:
+            result = subprocess.run(['/usr/bin/codesign', '-dv', '--verbose=4', str(bundle)],
+                                    capture_output=True, text=True, timeout=15)
+            if result.returncode:
+                continue  # Partial install; no cache, retry metadata next sample.
+            signing = set()
+            for line in (result.stdout + result.stderr).splitlines():
+                if line.startswith('TeamIdentifier=') and line != 'TeamIdentifier=not set':
+                    signing.add(line.split('=', 1)[1])
+                match = re.fullmatch(r'Authority=Developer ID Application: (.+) \([A-Z0-9]+\)', line)
+                if match:
+                    signing.add(match.group(1))
+            signature_cache[stamp] = signing
+        identities.update(signature_cache[stamp])
+    return identities
+
+
 class PreferenceGuard:
     def __init__(self, root, home=None):
         self.root = root
@@ -180,6 +220,15 @@ class CleanupPreferenceGuard(PreferenceGuard):
         if alive.returncode != 1:
             raise RuntimeError('STOP private apps still present or cannot be enumerated before cleanup')
         self.cleanup.finish(real_env)
+
+
+class IdentityPreferenceGuard(CleanupPreferenceGuard):
+    """Explicit MAIN identifier policy; default strict/cleanup modes stay intact."""
+    def __init__(self, login_home, home, seed):
+        from identity_entry_guard import IdentityEntryGuard, read_identity_seed
+        cache = {}
+        self.cleanup = IdentityEntryGuard(login_home, home, read_identity_seed(seed, home),
+                                          lambda profile: profile_app_identifiers(profile, cache))
 
 
 def private_environment(home):
@@ -300,7 +349,15 @@ def command_options(argv):
 
 def main(argv):
     os.umask(0o077)
+    identity_seed = None
+    if argv[1:2] == ['--identity-guard']:
+        if len(argv) < 3:
+            raise ValueError('identity guard requires an owned metadata seed path')
+        identity_seed = Path(argv[2])
+        argv = [argv[0], *argv[3:]]
     cleanup_new = argv[1:2] == ['--cleanup-new-entries']
+    if identity_seed is not None and cleanup_new:
+        raise ValueError('identity guard and legacy cleanup are distinct explicit modes')
     if cleanup_new:
         argv = [argv[0], *argv[2:]]
     home, command, timeout = command_options(argv)
@@ -311,7 +368,8 @@ def main(argv):
     preference_paths(before)  # Refuse writes unless both personal values can be restored.
     # The login home comes from the account database, not the proof's HOME override.
     login_home = Path(pwd.getpwuid(os.getuid()).pw_dir)
-    guard = (CleanupPreferenceGuard(login_home, home) if cleanup_new else
+    guard = (IdentityPreferenceGuard(login_home, home, identity_seed) if identity_seed is not None else
+             CleanupPreferenceGuard(login_home, home) if cleanup_new else
              PreferenceGuard(login_home / 'Library/Preferences', home))
     try:
         chain, password = configure(home, env)
@@ -334,7 +392,7 @@ def main(argv):
     finally:
         try:
             try:
-                if cleanup_new:
+                if cleanup_new or identity_seed is not None:
                     guard.finish(real_env, home)
                 else:
                     guard.check()

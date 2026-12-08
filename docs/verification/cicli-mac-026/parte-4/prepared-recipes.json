@@ -394,7 +394,11 @@
             "TeamIdentifier=BHA4S4TC77"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "../parte-3/frescobaldi-v4.0.5-preflight.txt"
+          "static_receipt": "../parte-3/frescobaldi-v4.0.5-preflight.txt",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Jacques Maurice Menu (BHA4S4TC77)"
+          ]
         },
         {
           "role": "current",
@@ -417,7 +421,11 @@
             "TeamIdentifier=TB8M9U92AJ"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "../parte-3/frescobaldi-v4.0.7-preflight.txt"
+          "static_receipt": "../parte-3/frescobaldi-v4.0.7-preflight.txt",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Matthew Caldwell (TB8M9U92AJ)"
+          ]
         }
       ],
       "native_cycle": "PASS: 4.0.5 install/open AX, plain CheckForUpdates4.0.7/update/open AX/remove, Acleanup10s, profile removed and personal Keychain settings unchanged; product change pending batch commit",
@@ -456,7 +464,11 @@
             "TeamIdentifier=U3ZB3VZ344"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/qt-previous-librepcb.json"
+          "static_receipt": "receipts/qt-previous-librepcb.json",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Scheibling Consulting AB (U3ZB3VZ344)"
+          ]
         },
         {
           "role": "current",
@@ -479,7 +491,11 @@
             "TeamIdentifier=U3ZB3VZ344"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/librepcb.json"
+          "static_receipt": "receipts/librepcb.json",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Scheibling Consulting AB (U3ZB3VZ344)"
+          ]
         }
       ],
       "native_receipt": "librepcb-native-pass.txt"
@@ -517,7 +533,11 @@
             "TeamIdentifier=5433B4KXM8"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/qt-previous-kid3.json"
+          "static_receipt": "receipts/qt-previous-kid3.json",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+          ]
         },
         {
           "role": "current",
@@ -540,7 +560,11 @@
             "TeamIdentifier=5433B4KXM8"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/kid3.json"
+          "static_receipt": "receipts/kid3.json",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+          ]
         }
       ],
       "release_page": "https://sourceforge.net/projects/kid3/files/kid3/"
@@ -578,7 +602,11 @@
             "TeamIdentifier=5433B4KXM8"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/qt-previous-labplot.json"
+          "static_receipt": "receipts/qt-previous-labplot.json",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+          ]
         },
         {
           "role": "current",
@@ -601,7 +629,11 @@
             "TeamIdentifier=5433B4KXM8"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/labplot.json"
+          "static_receipt": "receipts/labplot.json",
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+          ]
         }
       ],
       "release_page": "https://download.kde.org/stable/labplot/"

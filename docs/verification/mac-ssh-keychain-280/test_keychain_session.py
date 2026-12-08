@@ -21,6 +21,25 @@ class KeychainSessionTests(unittest.TestCase):
         labels.start()
         self.addCleanup(labels.stop)
 
+    def test_identity_collector_keeps_bundle_names_helpers_team_and_signer(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            bundle = home / 'Applications/Own.app'
+            child = bundle / 'Contents/Helpers/Child.app'
+            for app, domain in [(bundle, 'org.own.application'), (child, 'org.own.helper')]:
+                (app / 'Contents').mkdir(parents=True)
+                (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+                    'CFBundleIdentifier': domain, 'CFBundleName': 'Own Name', 'CFBundleExecutable': 'OwnExe'}))
+            result = SimpleNamespace(returncode=0, stdout='', stderr='TeamIdentifier=OWNTEAM42\nAuthority=Developer ID Application: Own Publisher (OWNTEAM42)\n')
+            cache = {}
+            with patch.object(module.subprocess, 'run', return_value=result) as command:
+                identities = module.profile_app_identifiers(home, cache)
+                self.assertTrue({'org.own.application', 'org.own.helper', 'Own Name', 'OwnExe', 'OWNTEAM42', 'Own Publisher'} <= identities)
+                calls = command.call_count
+                self.assertEqual(identities, module.profile_app_identifiers(home, cache))
+                self.assertEqual(command.call_count, calls)
+                self.assertTrue(all(call.args[0][:3] == ['/usr/bin/codesign', '-dv', '--verbose=4'] for call in command.call_args_list))
+
     def test_preexisting_other_application_requires_continuous_process(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

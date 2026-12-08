@@ -19,7 +19,8 @@ from system_preferences import (system_preference_name, system_shared_file_list,
 
 
 WATCHED = ('Preferences', 'Application Support', 'Caches',
-           'Saved Application State', 'HTTPStorages', 'WebKit', 'Containers')
+           'Saved Application State', 'HTTPStorages', 'WebKit', 'Containers',
+           'Group Containers', 'Logs', 'LaunchAgents', 'Cookies')
 TCC_EPERM = 'unreadable:TCC:EPERM'
 
 

@@ -2164,6 +2164,15 @@ pub fn pixelorama_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name == "Pixelorama-Windows-64bit.zip")
 }
 
+/// The Windows ZIP is limited to the exact PeaZip releases tested here.
+pub fn peazip_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PEAZIP.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.ends_with(".WIN64.zip"))
+}
+
 /// A fre:ac Windows ZIP is admitted only at the independently measured bytes of the proven releases.
 pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
     let repo = crate::curated::FREAC.repo;
@@ -2751,6 +2760,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("Sigil-Ebook/Sigil", "2.8.6") => {
             &[("Sigil.app-2.8.6-Mac-arm64.txz", 132_137_600, "3be3be094745dfec892a02ac2f8d90934d4da2dc595ec1a95a8525f9ad27efd6")]
+        }
+        ("peazip/PeaZip", "11.4.0") => {
+            &[("peazip_portable-11.4.0.WIN64.zip", 16_490_140, "892426473d70e88738c869b336dd06534f84b7eeec3374494514e7ee32b3b833")]
+        }
+        ("peazip/PeaZip", "11.5.0") => {
+            &[("peazip_portable-11.5.0.WIN64.zip", 16_808_637, "b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20")]
         }
         ("Orama-Interactive/Pixelorama", "v1.2.3") => {
             &[("Pixelorama-Windows-64bit.zip", 40_853_820, "942e38288b818ef44e0c834691a00a521f811739af523a2cfdc09aae58753646")]

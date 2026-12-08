@@ -33,3 +33,7 @@ Il motore ha installato lo ZIP Windows x64 ufficiale [1.2.3](https://github.com/
 ## Altri candidati esclusi
 
 **Trilium**: lo ZIP 0.107.0 usa nomi con separatori inversi, rifiutati dal controllo di sicurezza dell’estrattore; l’installazione non è avvenuta. **qView**: gli ZIP 7.0 e 7.1 hanno due cartelle radice indipendenti, incompatibili con il layout ammesso dal motore. Nessuno dei due viene contato.
+
+## PeaZip
+
+Il motore ha installato lo ZIP Windows x64 ufficiale [11.4.0](https://github.com/peazip/PeaZip/releases/tag/11.4.0), aperto PeaZip, aggiornato a [11.5.0](https://github.com/peazip/PeaZip/releases/tag/11.5.0), riaperto e rimosso l’app. Entrambe le catture sono state lette ([prima](peazip/open-old.png), [dopo](peazip/open-new.png)); il [log](peazip/cycle.log) registra la rimozione dell’eseguibile e lo stesso SHA-256 prima e dopo del file sintetico, separato dal profilo reale. Non sono stati creati o estratti archivi. I due ZIP sono stati misurati indipendentemente su host e guest e verificati dal motore; il sorgente LGPL non è stato letto.

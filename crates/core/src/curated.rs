@@ -4984,7 +4984,29 @@ pub const PIXELORAMA: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const PEAZIP: crate::CraftApp = crate::CraftApp {
+    id: "peazip",
+    name: "PeaZip",
+    tagline: "Browse and create compressed archives",
+    repo: "peazip/PeaZip",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [72, 131, 93],
+    ink_light: [34, 79, 47],
+    ink_dark: [167, 224, 179],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "PeaZip contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://peazip.github.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    PEAZIP,
     PIXELORAMA,
     CAESIUM,
     DUPLICATI,

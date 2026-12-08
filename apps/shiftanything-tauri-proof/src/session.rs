@@ -951,6 +951,7 @@ mod tests {
             ("pencil2d", "v0.7.2", "pencil2d-win64-v0.7.2.zip", 72_220_430, "c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c"),
             ("shotcut", "v26.11.15", "shotcut-win64-26.11.15.zip", 196_097_953, "d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d"),
             ("pixelorama", "v1.2.4", "Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85"),
+            ("peazip", "11.5.0", "peazip_portable-11.5.0.WIN64.zip", 16_808_637, "b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20"),
         ];
         // Windows evidence names only apps with a reviewed x64 MSI or the proven portable ZIP.
         for id in verified_installs(Some(windows)) {

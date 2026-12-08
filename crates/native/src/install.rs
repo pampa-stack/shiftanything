@@ -840,6 +840,10 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
     }
     #[cfg(windows)]
+    if app.id == artcraft_launcher_core::curated::PEAZIP.id && asset.name.ends_with(".zip") {
+        return release::peazip_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
     if app.id == artcraft_launcher_core::curated::PIXELORAMA.id && asset.name.ends_with(".zip") {
         return release::pixelorama_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
     }

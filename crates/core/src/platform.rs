@@ -551,6 +551,14 @@ fn reviewed_windows_zip<'a>(
     if stems.contains(&crate::curated::LOCALSEND.id) {
         return Some(localsend_windows_package(release, platform, kinds));
     }
+    if stems.contains(&crate::curated::PEAZIP.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::peazip_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     if stems.contains(&crate::curated::PIXELORAMA.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1065,7 +1073,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 45] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 46] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -1082,6 +1090,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 45] = [
     ("nextcloud-desktop", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("pixelorama", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("peazip", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("aiderdesk", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1362,6 +1371,7 @@ mod tests {
             (crate::curated::PENCIL2D, ["v0.7.1", "v0.7.2"]),
             (crate::curated::SHOTCUT, ["v26.9.27", "v26.11.15"]),
             (crate::curated::PIXELORAMA, ["v1.2.3", "v1.2.4"]),
+            (crate::curated::PEAZIP, ["11.4.0", "11.5.0"]),
         ] {
             for tag in tags {
                 let mut release = crate::release::release_from_sums(app.repo, tag, &[]);

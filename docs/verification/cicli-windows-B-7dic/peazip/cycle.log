@@ -1,0 +1,86 @@
+### peazip_probe
+FILE 11.4.0 BYTES=16490140 SHA256=892426473d70e88738c869b336dd06534f84b7eeec3374494514e7ee32b3b833
+EXE 11.4.0 FileVersion=11.4.0 ProductVersion=11.4.0
+FILE 11.5.0 BYTES=16808637 SHA256=b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20
+EXE 11.5.0 FileVersion=11.5.0 ProductVersion=11.5.0
+
+### peazip_a
+### detect
+BEFORE none
+EXIT=0
+### install 11.4.0
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\peazip-11.4.0.json
+OFFICIAL https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip_portable-11.4.0.WIN64.zip bytes=16490140 sha256=892426473d70e88738c869b336dd06534f84b7eeec3374494514e7ee32b3b833
+PINNED 11.4.0 from GitHub
+AFTER version=11.4.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe package=
+VERIFIED peazip_portable-11.4.0.WIN64.zip 11.4.0 bytes=16490140 sha256=892426473d70e88738c869b336dd06534f84b7eeec3374494514e7ee32b3b833
+PASS install 13.7s: PeaZip installed: 11.4.0
+EXIT=0
+MARKER_SHA256_BEFORE 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### launch
+BEFORE version=11.4.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+peazip 6624 Computer's root 11.4.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe
+
+
+
+### window
+WINDOW 71 64 1097 716 Computer's root
+
+### peazip_b
+### close
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+peazip 6624 Computer's root 11.4.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe
+
+
+
+CLOSED 1
+### update 11.5.0
+BEFORE version=11.4.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe package=
+RELEASE_JSON C:\sq\w103\releases\peazip-11.5.0.json
+OFFICIAL https://github.com/peazip/PeaZip/releases/download/11.5.0/peazip_portable-11.5.0.WIN64.zip bytes=16808637 sha256=b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20
+AFTER version=11.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe package=
+VERIFIED peazip_portable-11.5.0.WIN64.zip 11.5.0 bytes=16808637 sha256=b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20
+PASS update 5.7s: PeaZip updated to 11.5.0
+EXIT=0
+### launch
+BEFORE version=11.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+peazip 1864 Computer's root 11.5.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe
+
+
+
+### window
+WINDOW 71 64 1097 716 Computer's root
+
+### peazip_c
+### close
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+peazip 1864 Computer's root 11.5.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=11.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe package=
+AFTER none
+PASS uninstall 0.5s: PeaZip was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\peazip.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\peazip\peazip.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_SHA256_AFTER 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370

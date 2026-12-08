@@ -5,7 +5,7 @@
 +    use artcraft_launcher_core::release::{Asset, Release, parse_github_release};
 @@ -179 +179,5 @@
 -        let repo = reviewed_windows_msi_repo(app.id).ok_or("app has no reviewed Windows MSI recipe")?;
-+        let repo = if ["notepadnext", "pencil2d", "ruffle", "shotcut", "pixelorama"].contains(&app.id) {
++        let repo = if ["notepadnext", "pencil2d", "ruffle", "shotcut", "pixelorama", "peazip"].contains(&app.id) {
 +            app.repo
 +        } else {
 +            return Err("Unsupported test app".into());

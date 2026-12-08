@@ -11,3 +11,6 @@ Integration: 2 passed, 0 failed.
 Issue #429: togliere la qualifica JSON non bastava, il filtro offriva ancora la fonte KDE su Mac.
 Correzione: LabPlot nella tabella delle ricette parziali, solo Linux già verificato. Fonte KDE implementata ma non offerta su Mac; qualifica Linux intatta.
 La stessa suite esistente deve tornare verde nella verifica finale post-correzione.
+
+Controprova b065d7b38e3ea46461a8c3466c5c239ee1f2e7fe: il test di offerta senza prova torna PASS. La suite core rileva poi il vecchio test publisher_pairs_require_the_measured_package_and_official_release_page, che richiedeva ancora la selezionabilità di LabPlot. 453 passati, 1 fallito, 1 ignorato preesistente; integrazione 2 passati.
+Correzione coerente con il ritiro: LabPlot tolta anche dall'elenco qualified_mac_dmg_recipe. Il test continua a verificare entrambe le coppie e tutte e cinque le manomissioni di dimensione/digest/URL/pagina/versione direttamente sulle ricevute, richiede Kid3 selezionabile e LabPlot non selezionabile. Nessun test tolto o ignorato.

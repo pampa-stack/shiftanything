@@ -1419,7 +1419,6 @@ pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
-        crate::curated::LABPLOT,
         crate::curated::KID3,
         crate::curated::LIBREPCB,
         crate::curated::FRESCOBALDI,
@@ -4772,9 +4771,13 @@ mod tests {
         let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"])] {
             let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
+            let matches_receipt = |rel: &Release| rel.assets.iter().any(|asset| qualified_mac_dmg_asset(&app, rel, asset));
+            // LabPlot keeps its measured receipts, but the failed isolated cycle withdrew its Mac qualification (#427).
+            assert_eq!(qualified_mac_dmg_recipe(&[app.id]).is_some(), app.id == KID3.id);
             for tag in tags {
                 let expected = publisher_mac_release(app.repo, tag).unwrap();
-                assert!(select(&expected).is_some());
+                assert!(matches_receipt(&expected));
+                assert_eq!(select(&expected).is_some(), app.id == KID3.id);
                 assert!(!expected.html_url.contains("github.com"));
                 for field in 0..5 {
                     let mut changed = expected.clone();
@@ -4785,6 +4788,7 @@ mod tests {
                         3 => changed.html_url.push_str("foreign"),
                         _ => changed.version = crate::version::parse("99.0.0"),
                     }
+                    assert!(!matches_receipt(&changed), "{} {tag} {field}", app.id);
                     assert!(select(&changed).is_none(), "{} {tag} {field}", app.id);
                 }
                 let intel = Platform { arch: Arch::X64, ..host };

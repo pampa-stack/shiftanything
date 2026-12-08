@@ -22,7 +22,7 @@ rm -rf "$bin_dir"; trap - EXIT
 binary=$(sha256sum "$root/target/debug/archivi-ciclo" | cut -d' ' -f1)
 ssh $o -p ${SHIFT_PORT:-46240} ubuntu@127.0.0.1 "rm -rf ~/c/$id && mkdir -p ~/c/$id"
 scp $o -P ${SHIFT_PORT:-46240} -q "$root/target/debug/archivi-ciclo" "$w"/*.json "$w"/*.sha256 "$here/ciclo-servizio-guest.sh" ubuntu@127.0.0.1:c/$id/
-ssh $o -p ${SHIFT_PORT:-46240} ubuntu@127.0.0.1 "SHIFT_COMMIT='$commit' SHIFT_BINARY_SHA256='$binary' bash ~/c/$id/ciclo-servizio-guest.sh '$id' '$port' '$path' '$entry' '$dirs' '$keep'" | tee "$w/run.out"
+ssh $o -p ${SHIFT_PORT:-46240} ubuntu@127.0.0.1 "SHIFT_KEYFILE='${SHIFT_KEYFILE:-}' SHIFT_COMMIT='$commit' SHIFT_BINARY_SHA256='$binary' bash ~/c/$id/ciclo-servizio-guest.sh '$id' '$port' '$path' '$entry' '$dirs' '$keep'" | tee "$w/run.out"
 out=$here/../$id; mkdir -p "$out"
 scp $o -P ${SHIFT_PORT:-46240} -q -r ubuntu@127.0.0.1:c/$id/proof/. "$out/"
 cp "$w/proof/hashes.tsv" "$out/hashes.tsv"

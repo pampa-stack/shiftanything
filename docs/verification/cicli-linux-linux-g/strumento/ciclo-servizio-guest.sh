@@ -6,6 +6,7 @@
 set -euo pipefail
 umask 077
 id=$1 port=$2 path=$3 entry=$4 user_dirs=${5:-} keep_files=${6:-}
+keyfile=${SHIFT_KEYFILE:-}   # a file of the app folder that holds the key the launcher makes for the installation (lot G, part 2)
 root=$HOME/c/$id
 home=$root/profile
 folder=$home/data/shiftanything/apps/$id
@@ -26,6 +27,7 @@ hold_open() {  # $1 = old|new: open with the backend held, look at the service, 
     [ -e "$hold.ready" ] || { cat "$proof/$phase.out"; say "the service did not open"; return 1; }
     cat "$proof/$phase.out"
     capture "$1"
+    check_key
     # it listens only on the loopback address, and the process that listens is the one in the app folder
     ss -ltn | grep ":$port " | tee "$proof/listen-$1.txt"
     ! grep -v "127.0.0.1:$port" "$proof/listen-$1.txt" | grep -q .
@@ -45,6 +47,16 @@ hold_open() {  # $1 = old|new: open with the backend held, look at the service, 
 }
 service_running() {
     for p in $(ls /proc | grep -E '^[0-9]+$'); do for l in exe cwd; do t=$(readlink "/proc/$p/$l" 2>/dev/null || true); case "$t" in "$folder"/*|"$folder") return 0;; esac; done; done; return 1
+}
+check_key() {  # while the service runs: the key exists, is mode 600, and is nowhere it must not be. The value is never printed.
+    [ -n "$keyfile" ] || return 0
+    local key; key=$(cat "$folder/$keyfile")
+    [ "$(stat -c %a "$folder/$keyfile")" = 600 ] || { say "the key file is not mode 600"; return 1; }
+    [ "${#key}" -ge 32 ] || { say "the key is too short"; return 1; }
+    ! grep -rqF -- "$key" "$proof" 2>/dev/null || { say "the key is in the reports"; return 1; }
+    ! grep -rqF -- "$key" "$home/data/shiftanything/logs" 2>/dev/null || { say "the key is in a log"; return 1; }
+    for p in $(ls /proc | grep -E '^[0-9]+$'); do ! tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | grep -qF -- "$key" || { say "the key is in an argument list"; return 1; }; done
+    say "KEY ok: mode 600, ${#key} characters, not in the reports, the logs or any argument list (value not printed)"
 }
 capture() {  # $1 = old|new. A long answer: head closes the pipe early, which must not end the script (pipefail).
     { echo "## GET http://127.0.0.1:$port$path"; { curl -s -i --max-time 10 "http://127.0.0.1:$port$path" || true; } | head -c 700 || true; echo; echo "## listening"; ss -ltn 2>/dev/null | grep ":$port" || true; } > "$proof/open-$1-answer.txt"
@@ -81,7 +93,15 @@ snapshot > "$proof/user-data-before-remove.txt"
 # a plain removal (the service is not running): the user's data is left as it was
 probe remove
 snapshot_removed() { (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json); for d in $user_dirs; do (cd "$folder" && find "$d" -type f -print0 | sort -z | xargs -0r sha256sum); done; for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done; }
+if [ -n "$keyfile" ]; then
+    # the removal deletes the key and nothing else of the user's data
+    [ ! -e "$folder/$keyfile" ] && say "KEY deleted by the removal"
+    grep -v "  $keyfile\$" "$proof/user-data-before-remove.txt" > "$proof/.before-remove-no-key" || true
+    snapshot_removed | cmp - "$proof/.before-remove-no-key" && say "DATA SAME after removal (the key excepted)" || { say "DATA CHANGED by the removal"; exit 1; }
+    rm -f "$proof/.before-remove-no-key"
+else
 snapshot_removed | cmp - "$proof/user-data-before-remove.txt" && say "DATA SAME after removal" || { say "DATA CHANGED by the removal"; exit 1; }
+fi
 (cd "$home" && find . -path ./config -prune -o -path ./cache -prune -o -path ./state -prune -o -path ./runtime -prune -o -print | sort) > "$proof/left-after-remove.txt"
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
 # the removal of a service that is running: install again over the data that was left, open, and remove in the same session
@@ -91,4 +111,5 @@ if service_running || ss -ltn | grep -q ":$port "; then say "service left after 
 say "STOPPED before the removal: the removal succeeded with the service running, nothing listens on $port"
 (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json) | cmp - <(head -2 "$proof/user-data-before-remove.txt") && say "synthetic data SAME after the second removal"
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
+[ -z "$keyfile" ] || [ ! -e "$folder/$keyfile" ] || { say "the key is still there after the last removal"; exit 1; }
 say "PASS NATIVE SERVICE CYCLE $id; DATA KEPT"

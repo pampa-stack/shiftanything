@@ -5048,6 +5048,8 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     crate::archivi_linux::VELOCIRAPTOR,
     crate::archivi_linux::WG_PORTAL,
     crate::archivi_linux::SILVERBULLET,
+    crate::archivi_linux::POCKET_ID,
+    crate::archivi_linux::VIKUNJA,
     crate::archivi_linux::CERTIMATE,
     AIONUI,
     RUFFLE,

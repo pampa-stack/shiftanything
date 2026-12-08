@@ -581,6 +581,50 @@ pub const SILVERBULLET: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Pocket ID (a server without a window).
+pub const POCKET_ID: crate::CraftApp = crate::CraftApp {
+    id: "pocket-id",
+    name: "Pocket ID",
+    tagline: "Sign in to your own services with passkeys, as a small OIDC identity provider",
+    repo: "pocket-id/pocket-id",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 40, 40],
+    ink_light: [30, 30, 30],
+    ink_dark: [220, 220, 220],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Pocket ID contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://pocket-id.org/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Vikunja (a server without a window).
+pub const VIKUNJA: crate::CraftApp = crate::CraftApp {
+    id: "vikunja",
+    name: "Vikunja",
+    tagline: "Task lists, boards and calendars for you or a team, served from your own computer",
+    repo: "go-vikunja/vikunja",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [25, 115, 255],
+    ink_light: [10, 64, 160],
+    ink_dark: [160, 200, 255],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Vikunja contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://vikunja.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// The install identity of Navidrome (a music server without a window).
 pub const NAVIDROME: crate::CraftApp = crate::CraftApp {
     id: "navidrome",
@@ -1363,6 +1407,102 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "silverbullet-server-linux-x86_64.zip",
                 size: 21_077_446,
                 sha256: "daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14",
+            },
+        ],
+    },
+    // Pocket ID is one program with no extension. It needs a key of its own (`ENCRYPTION_KEY`) that the launcher makes for each
+    // installation, keeps in `data/.encryption-key` (mode 0o600) and gives it through the environment. The sign-in domain
+    // (WebAuthn) must be a name, not an IP address, so the address is `localhost` while the program listens on `127.0.0.1`
+    // only. "Open" is `/healthz` answering 204 (`docs/verification/cicli-linux-linux-g/pocket-id`).
+    ArchiveRecipe {
+        id: "pocket-id",
+        repo: "pocket-id/pocket-id",
+        layout: ArchiveLayout {
+            entry: "pocket-id",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Network;Security;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1, bytes: 160_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[],
+            env: &[("HOST", "127.0.0.1"), ("PORT", "1411"), ("APP_URL", "http://localhost:1411"), ("ANALYTICS_DISABLED", "true")],
+            port: 1411,
+            path: "/healthz",
+            status: &[200, 204],
+        }),
+        secrets: &[Secret { env: "ENCRYPTION_KEY", file: "data/.encryption-key", bytes: 32 }],
+        entry_from: None,
+        receipts: &[
+            Receipt {
+                tag: "v2.19.2",
+                name: "pocket-id_linux_amd64",
+                size: 80_273_568,
+                sha256: "85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb",
+            },
+            Receipt {
+                tag: "v2.19.3",
+                name: "pocket-id_linux_amd64",
+                size: 80_273_568,
+                sha256: "9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b",
+            },
+        ],
+    },
+    // Vikunja's `.zip` holds the program with the version in its file name (`vikunja-v2.8.0-linux-amd64`), a checksum file, a
+    // sample configuration and the licence: the program is installed as `vikunja`. Its address, database and files go to
+    // `data/` of the folder (its own default would be `~/.local/share/vikunja`); the key that signs sessions is made by the
+    // launcher for each installation. "Open" is `/health` answering 200 (`docs/verification/cicli-linux-linux-g/vikunja`).
+    ArchiveRecipe {
+        id: "vikunja",
+        repo: "go-vikunja/vikunja",
+        layout: ArchiveLayout {
+            entry: "vikunja",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;ProjectManagement;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 10, bytes: 200_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[],
+            env: &[
+                ("VIKUNJA_SERVICE_ROOTPATH", "."),
+                ("VIKUNJA_SERVICE_INTERFACE", "127.0.0.1:3456"),
+                ("VIKUNJA_SERVICE_PUBLICURL", "http://127.0.0.1:3456/"),
+                ("VIKUNJA_DATABASE_TYPE", "sqlite"),
+                ("VIKUNJA_DATABASE_PATH", "./data/vikunja.db"),
+                ("VIKUNJA_FILES_BASEPATH", "./data/files"),
+                ("VIKUNJA_METRICS_ENABLED", "false"),
+            ],
+            port: 3456,
+            path: "/health",
+            status: &[200],
+        }),
+        secrets: &[Secret { env: "VIKUNJA_SERVICE_SECRET", file: "data/.secret", bytes: 32 }],
+        entry_from: Some(EntryFrom { prefix: "vikunja-v", suffix: "-linux-amd64" }),
+        receipts: &[
+            Receipt {
+                tag: "v2.7.1",
+                name: "vikunja-v2.7.1-linux-amd64-full.zip",
+                size: 49_223_446,
+                sha256: "2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad",
+            },
+            Receipt {
+                tag: "v2.8.0",
+                name: "vikunja-v2.8.0-linux-amd64-full.zip",
+                size: 48_797_521,
+                sha256: "0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423",
             },
         ],
     },

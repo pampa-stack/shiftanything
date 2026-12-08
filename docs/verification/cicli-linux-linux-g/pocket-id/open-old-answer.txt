@@ -1,9 +1,9 @@
 ## GET http://127.0.0.1:1411/healthz
 HTTP/1.1 204 No Content
 Cache-Control: private, no-store
-Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-Ff8bogulprAPvRu0BRsn4g'
-X-Request-Id: 78b132e5-ed5a-4d88-bd50-9c975b1e8eaf
-Date: Tue, 08 Dec 2026 18:46:35 GMT
+Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-loJHoEg6e5Ut_uyjj_62OA'
+X-Request-Id: 0ee7c803-ce5f-46d6-a930-27eb26318086
+Date: Tue, 08 Dec 2026 19:13:12 GMT
 
 
 ## listening

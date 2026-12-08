@@ -46,7 +46,7 @@ Nessuna immagine fatta sui Mac; nessuna immagine in assoluto (nessuna ha finestr
 
 ## Parte 2 (8 dicembre 2026): nome fisso e chiave per installazione
 
-**Verificate: 2** (Linux x64: da 349 a 351), con due meccanismi nuovi del launcher. Cicli sulla punta `03a12df3` (riga `BUILT-FROM` di ogni `lifecycle.log`).
+**Verificate: 2** (Linux x64: da 349 a 351), con due meccanismi nuovi del launcher. Cicli sulla punta `eecf9552` (riga `BUILT-FROM` di ogni `lifecycle.log`).
 
 | App | Pacchetto | Versioni | Porta e percorso | Referto |
 |---|---|---|---|---|

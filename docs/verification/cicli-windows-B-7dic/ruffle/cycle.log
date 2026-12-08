@@ -133,3 +133,84 @@ MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\ruffle.txt
 EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe = False
 UNINSTALL_ENTRIES_LEFT=0
 MARKER_SHA256_AFTER 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+
+### ruffle_repeat_a
+### detect
+BEFORE none
+EXIT=0
+### install v0.7.1
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\ruffle-v0.7.1.json
+OFFICIAL https://github.com/ruffle-rs/ruffle/releases/download/v0.7.1/ruffle-0.7.1-windows-x86_64.zip bytes=21525471 sha256=a5f6df9881771226e330e08a1fa7666f4caff50ddf9f2f993cdd95293edca627
+PINNED v0.7.1 from GitHub
+AFTER version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe package=
+VERIFIED ruffle-0.7.1-windows-x86_64.zip v0.7.1 bytes=21525471 sha256=a5f6df9881771226e330e08a1fa7666f4caff50ddf9f2f993cdd95293edca627
+PASS install 4.0s: Ruffle installed: 0.7.1
+EXIT=0
+MARKER_SHA256_BEFORE 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### launch
+BEFORE version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+ruffle 9184 Ruffle          0.7.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
+
+
+
+### window
+WINDOW 33 26 835 658 Ruffle
+
+### ruffle_repeat_b
+### close
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+ruffle 9184 Ruffle          0.7.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
+
+
+
+CLOSED 1
+### update v0.8.0
+BEFORE version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe package=
+RELEASE_JSON C:\sq\w103\releases\ruffle-v0.8.0.json
+OFFICIAL https://github.com/ruffle-rs/ruffle/releases/download/v0.8.0/ruffle-0.8.0-windows-x86_64.zip bytes=21818922 sha256=7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82
+AFTER version=0.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe package=
+VERIFIED ruffle-0.8.0-windows-x86_64.zip v0.8.0 bytes=21818922 sha256=7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82
+PASS update 1.9s: Ruffle updated to 0.8.0
+EXIT=0
+### launch
+BEFORE version=0.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+ruffle 4636 Ruffle          0.8.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
+
+
+
+### window
+WINDOW 59 52 861 684 Ruffle
+
+### ruffle_repeat_c
+### close
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+ruffle 4636 Ruffle          0.8.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=0.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe package=
+AFTER none
+PASS uninstall 0.4s: Ruffle was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\ruffle.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_SHA256_AFTER 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370

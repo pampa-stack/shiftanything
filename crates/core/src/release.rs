@@ -2117,7 +2117,6 @@ pub fn reviewed_linux_receipt_asset(repo: &str, release: &Release, asset: &Asset
 pub fn ruffle_mac_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
         && release.version.as_ref().is_some_and(|version| release.tag == format!("v{version}"))
-        && asset.name.ends_with("-macos-universal.tar.gz")
         && reviewed_assets(crate::curated::RUFFLE.repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
@@ -2145,15 +2144,6 @@ pub fn pencil2d_windows_asset(release: &Release, asset: &Asset) -> bool {
         && release.version.is_some()
         && release_tag_version(repo, &release.tag) == release.version
         && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.starts_with("pencil2d-win64-"))
-}
-
-/// The Windows ZIP is limited to the exact Ruffle releases tested here.
-pub fn ruffle_windows_asset(release: &Release, asset: &Asset) -> bool {
-    let repo = crate::curated::RUFFLE.repo;
-    !release.prerelease
-        && release.version.is_some()
-        && release_tag_version(repo, &release.tag) == release.version
-        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.ends_with("-windows-x86_64.zip"))
 }
 
 /// The Windows ZIP is limited to the exact Shotcut releases tested here.
@@ -2768,14 +2758,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("Orama-Interactive/Pixelorama", "v1.2.4") => {
             &[("Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85")]
         }
-        ("ruffle-rs/ruffle", "v0.7.1") => &[
-            ("ruffle-0.7.1-macos-universal.tar.gz", 33_270_538, "7a86a09b0ca1d5756abcbb093108265019d77edad79e91c98689126c940bea4e"),
-            ("ruffle-0.7.1-windows-x86_64.zip", 21_525_471, "a5f6df9881771226e330e08a1fa7666f4caff50ddf9f2f993cdd95293edca627"),
-        ],
-        ("ruffle-rs/ruffle", "v0.8.0") => &[
-            ("ruffle-0.8.0-macos-universal.tar.gz", 33_797_959, "da1527c22e2869274be8af07b7fe04fb8fb2a13a810dfc311722f8b328039e0c"),
-            ("ruffle-0.8.0-windows-x86_64.zip", 21_818_922, "7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82"),
-        ],
+        ("ruffle-rs/ruffle", "v0.7.1") => {
+            &[("ruffle-0.7.1-macos-universal.tar.gz", 33_270_538, "7a86a09b0ca1d5756abcbb093108265019d77edad79e91c98689126c940bea4e")]
+        }
+        ("ruffle-rs/ruffle", "v0.8.0") => {
+            &[("ruffle-0.8.0-macos-universal.tar.gz", 33_797_959, "da1527c22e2869274be8af07b7fe04fb8fb2a13a810dfc311722f8b328039e0c")]
+        }
         ("iOfficeAI/AionUi", "v2.2.2") => {
             &[("AionUi-2.2.2-mac-arm64.dmg", 290_125_639, "813dae4972fdc6352567ed201702e79ad67b0332e400a281fcd4a46e36b3b253")]
         }

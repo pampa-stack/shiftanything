@@ -13,6 +13,13 @@
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "QMP screendump, ritaglio sui bordi DWM della finestra Ruffle"
+    },
+    {
+      "file": "after-update-black.png",
+      "sha256": "29884e3bda8097bef1909fad728bf51d81d4b19f6ea407fb244e391496b4fea9",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM dopo aggiornamento"
     }
   ]
 }

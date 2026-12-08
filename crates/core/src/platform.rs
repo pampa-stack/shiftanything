@@ -571,14 +571,6 @@ fn reviewed_windows_zip<'a>(
             release.assets.iter().find(|asset| crate::release::shotcut_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
         );
     }
-    if stems.contains(&crate::curated::RUFFLE.id) {
-        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
-            return Some(None);
-        }
-        return Some(
-            release.assets.iter().find(|asset| crate::release::ruffle_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
-        );
-    }
     if stems.contains(&crate::curated::PENCIL2D.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1088,7 +1080,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 45] = [
     ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("mailcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("nextcloud-desktop", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
-    ("ruffle", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("pixelorama", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1368,7 +1360,6 @@ mod tests {
         for (app, tags) in [
             (crate::curated::NOTEPAD_NEXT, ["v0.14", "v0.15"]),
             (crate::curated::PENCIL2D, ["v0.7.1", "v0.7.2"]),
-            (crate::curated::RUFFLE, ["v0.7.1", "v0.8.0"]),
             (crate::curated::SHOTCUT, ["v26.9.27", "v26.11.15"]),
             (crate::curated::PIXELORAMA, ["v1.2.3", "v1.2.4"]),
         ] {

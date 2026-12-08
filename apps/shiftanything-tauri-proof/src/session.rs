@@ -949,7 +949,6 @@ mod tests {
             ),
             ("notepadnext", "v0.15", "NotepadNext-v0.15-win64.zip", 14_671_502, "148aa88d706bb67a7c1f3727953ed686204be52876336971634b0223e6ed2148"),
             ("pencil2d", "v0.7.2", "pencil2d-win64-v0.7.2.zip", 72_220_430, "c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c"),
-            ("ruffle", "v0.8.0", "ruffle-0.8.0-windows-x86_64.zip", 21_818_922, "7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82"),
             ("shotcut", "v26.11.15", "shotcut-win64-26.11.15.zip", 196_097_953, "d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d"),
             ("pixelorama", "v1.2.4", "Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85"),
         ];

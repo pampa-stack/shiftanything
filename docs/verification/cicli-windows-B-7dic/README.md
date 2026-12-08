@@ -18,9 +18,9 @@ La versione 1.5.1 è stata installata e rimossa tramite il motore, ma non ha mos
 
 Il motore ha installato lo ZIP Windows x64 ufficiale [0.7.1](https://github.com/pencil2d/pencil/releases/tag/v0.7.1), aperto Pencil2D, aggiornato a [0.7.2](https://github.com/pencil2d/pencil/releases/tag/v0.7.2), riaperto e rimosso l’app. Entrambe le catture della finestra sono state lette ([prima](pencil2d/open-old.png), [dopo](pencil2d/open-new.png)); il [log](pencil2d/cycle.log) registra la rimozione dell’eseguibile e lo stesso SHA-256 prima e dopo del file sintetico, separato dal profilo reale. Non sono state provate altre funzioni dell’app. I due ZIP sono stati misurati indipendentemente su host e guest e verificati dal motore; il sorgente GPL non è stato letto.
 
-## Ruffle
+## Ruffle escluso
 
-Il motore ha installato lo ZIP Windows x64 ufficiale [0.7.1](https://github.com/ruffle-rs/ruffle/releases/tag/v0.7.1), aperto Ruffle, aggiornato a [0.8.0](https://github.com/ruffle-rs/ruffle/releases/tag/v0.8.0), riaperto e rimosso l’app. Dopo il ridimensionamento la prima finestra 0.8.0 era nera; reinstallando e riaprendo 0.8.0 senza ridimensionarla, l’interfaccia è comparsa. Le catture sono state lette ([prima](ruffle/open-old.png), [dopo la ripetizione](ruffle/open-new.png)); il [log](ruffle/cycle.log) registra entrambi i tentativi, la rimozione e lo stesso SHA-256 prima e dopo del file sintetico, separato dal profilo reale. Non è stato caricato alcun contenuto. Gli ZIP sono stati misurati indipendentemente su host e guest e verificati dal motore.
+Il motore ha installato 0.7.1, mostrato la finestra, aggiornato a 0.8.0 e rimosso l’app con il file sintetico invariato. Dopo l’aggiornamento la finestra della nuova versione è rimasta nera: una ripetizione senza ridimensionamento ha dato lo stesso esito. L’interfaccia 0.8.0 è comparsa invece dopo una installazione separata. Il comportamento non è sufficiente per un ciclo verificato; Ruffle non è contato. [Issue #356](https://github.com/pampa-stack/shiftanything/issues/356) · [log](ruffle/cycle.log) · [finestra dopo aggiornamento](ruffle/after-update-black.png).
 
 ## Shotcut
 

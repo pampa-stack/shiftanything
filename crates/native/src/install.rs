@@ -848,10 +848,6 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         return release::shotcut_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
     }
     #[cfg(windows)]
-    if app.id == artcraft_launcher_core::curated::RUFFLE.id && asset.name.ends_with(".zip") {
-        return release::ruffle_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
-    }
-    #[cfg(windows)]
     if app.id == artcraft_launcher_core::curated::PENCIL2D.id && asset.name.ends_with(".zip") {
         return release::pencil2d_windows_asset(release, asset).then_some(()).ok_or_else(mismatch);
     }

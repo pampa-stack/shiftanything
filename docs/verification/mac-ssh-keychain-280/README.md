@@ -240,3 +240,10 @@ Nessun dato della cache personale letto. La prima GRASS si è fermata correttame
 su questa modifica prima dell’apertura: [ricevuta](../cicli-mac-026/parte-4/grass-native-existing-cache-stop.txt).
 MAIN autorizza una baseline nuova e **un solo** nuovo tentativo GRASS; un altro
 arresto la lascia esclusa. Questo non aggiunge una qualifica.
+
+Correzione del referto precedente (#402): `0f51f343` era stato pushato dopo
+66PASS e1FAIL, non67PASS. Il nuovo test mostrava che una cartella con nome
+**esattamente** uguale al dominio della app non era protetta (il confronto
+riconosceva soltanto `.plist` e suffissi). Ora anche il nome esatto appartiene
+alla app: resta STOP e non può ottenere NOTICE. Nessuna apertura dopo quel
+commit; nuova esecuzione Air:67PASS in0.314s, prima dell’unico ritentativo GRASS.

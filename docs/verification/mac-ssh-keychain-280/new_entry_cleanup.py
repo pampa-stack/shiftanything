@@ -113,7 +113,7 @@ class NewEntryCleanup:
         blocked = []
         for name in changed:
             path = Path(name)
-            owned = any(path.name == domain + '.plist' or path.name.startswith(domain + '.')
+            owned = any(path.name == domain or path.name == domain + '.plist' or path.name.startswith(domain + '.')
                         for domain in domains)
             if name in after and not owned and (system_shared_file_list(path, self.login_home) or system_help_cache(path, self.login_home)):
                 print('NOTICE modificata dal sistema, non toccata: ' + name, flush=True)

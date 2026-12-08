@@ -59,55 +59,101 @@ def opaque_notice_allowed(evidence, directory, login_home):
     return known or not grants
 
 
-def permission_evidence(lines, identifiers, expected_requests=None):
-    """Attribute grants by subject/responsible/accessing; a requesting app alone is not its AX observer."""
+def permission_evidence(lines, identifiers, expected_requests=None, application_root=None, process_ids=()):
+    """Examine every TCC request, including subject-only and path/PID identities."""
     identifiers = {value.casefold() for value in identifiers}
+    process_ids = set(process_ids)
+    root = str(application_root).rstrip('/') + '/' if application_root is not None else None
+
+    def actor(text):
+        identity = re.search(r'(?:subject|identifier)=([^,}]+)', text)
+        path = re.search(r'(?:binary_path|path)=([^,}]+)', text)
+        pid = re.search(r'(?<![a-z_])pid=(\d+)', text)
+        return (identity.group(1).strip().casefold() if identity else '',
+                path.group(1).strip() if path else '', int(pid.group(1)) if pid else None)
+
+    def named(value):
+        identity, path, _pid = value
+        return identity in identifiers or bool(root and any(item.casefold().startswith(root.casefold()) for item in (identity, path)))
+
+    def belongs(value):
+        return named(value) or value[2] in process_ids
+
     requests = {}
     for line in lines.splitlines():
         match = MESSAGE.search(line)
-        if not match:
+        if not match or ('AUTHREQ_' not in line and 'PROMPT' not in line.upper()):
             continue
         record = requests.setdefault(match.group(1), {'services': set(), 'subjects': set(), 'values': set(), 'reasons': set(), 'roles': {}, 'prompt': False})
+        if len(requests) > 4096:
+            raise RuntimeError('STOP too many TCC requests')
         if 'AUTHREQ_CTX:' in line and (service := re.search(r'service=(kTCCService\w+)', line)):
             record['services'].add(service.group(1))
-        if 'AUTHREQ_SUBJECT:' in line and (subject := re.search(r'subject=([^,]+),', line)):
-            record['subjects'].add(subject.group(1).casefold())
+        if 'AUTHREQ_SUBJECT:' in line:
+            record['subjects'].add(actor(line))
         if 'AUTHREQ_ATTRIBUTION:' in line:
             for role in ('responsible', 'accessing', 'requesting'):
-                if actor := re.search(role + r'=\{TCCDProcess: identifier=([^,]+),', line):
-                    record['roles'].setdefault(role, set()).add(actor.group(1).casefold())
+                if chain := re.search(role + r'=\{TCCDProcess: ([^}]+)\}', line):
+                    record['roles'].setdefault(role, set()).add(actor(chain.group(1)))
         if 'AUTHREQ_RESULT:' in line and (value := re.search(r'authValue=(\d+),', line)):
             record['values'].add(int(value.group(1)))
             if reason := re.search(r'authReason=(\d+),', line):
                 record['reasons'].add(int(reason.group(1)))
         if 'PROMPT' in line.upper():
             record['prompt'] = True
-    def belongs(record):
-        return bool(record['subjects'] & identifiers
-                    or any(record['roles'].get(role, set()) & identifiers for role in ('responsible', 'accessing'))
-                    or (not record['subjects'] and record['roles'].get('requesting', set()) & identifiers))
-    own = {key: value for key, value in requests.items() if belongs(value)}
-    # 0 denied / 1 not determined are not a grant; 2 allowed / 3 limited are grants.
-    # Unknown formats/values, missing results or mixed subjects fail closed.
-    complete = (bool(own) and (expected_requests is None or set(expected_requests) <= requests.keys())
+    # A process identified elsewhere in the interval may also appear only by PID.
+    # Requesting app PID is useful identity evidence, but its observer's AX grant stays separate.
+    for record in requests.values():
+        for value in list(record['subjects']) + [a for actors in record['roles'].values() for a in actors]:
+            if named(value) and value[2] is not None:
+                process_ids.add(value[2])
+
+    def own(record):
+        return (any(belongs(a) for a in record['subjects'])
+                or any(belongs(a) for role in ('responsible', 'accessing') for a in record['roles'].get(role, ()))
+                or (not record['subjects'] and not any(record['roles'].get(role) for role in ('responsible', 'accessing'))
+                    and any(belongs(a) for a in record['roles'].get('requesting', ()))))
+
+    owned = {key: value for key, value in requests.items() if own(value)}
+    # Unknown formats/values, partial requests or mixed subjects fail closed.
+    complete = (bool(owned) and (expected_requests is None or set(expected_requests) <= requests.keys())
                 and all(len(r['services']) == 1 and len(r['values']) == 1
-                                and r['values'] <= {0, 1, 2, 3} and len(r['subjects']) <= 1
-                                and all(len(actors) == 1 for actors in r['roles'].values())
-                                and (expected_requests is None or bool(r['roles']))
-                                and (bool(r['subjects']) or bool(r['roles'].get('responsible')) or bool(r['roles'].get('accessing')))
-                                for r in requests.values()))
-    granted = sorted(key for key, value in own.items() if value['values'] & {2, 3})
+                        and r['values'] <= {0, 1, 2, 3} and len(r['subjects']) <= 1
+                        and all(len(actors) == 1 for actors in r['roles'].values())
+                        and any(any(a[0] or a[1] or a[2] is not None for a in actors)
+                                for actors in [r['subjects'], r['roles'].get('responsible', ()), r['roles'].get('accessing', ())])
+                        for r in requests.values()))
+    granted = sorted(key for key, value in owned.items() if value['values'] & {2, 3})
     prompted = sorted(key for key, value in requests.items() if value['prompt'])
-    rows = [{'msgID': key, 'services': sorted(r['services']), 'subjects': sorted(r['subjects']),
-             'authValues': sorted(r['values']), 'authReasons': sorted(r['reasons']), 'roles': {role: sorted(values) for role, values in r['roles'].items()}} for key, r in sorted(own.items())]
+    def display(value):
+        return value[0] or value[1] or 'pid:' + str(value[2])
+    rows = [{'msgID': key, 'services': sorted(r['services']), 'subjects': sorted(display(a) for a in r['subjects']),
+             'authValues': sorted(r['values']), 'authReasons': sorted(r['reasons']),
+             'roles': {role: sorted(display(a) for a in values) for role, values in r['roles'].items()}}
+            for key, r in sorted(owned.items())]
     return {'complete': complete, 'granted': granted, 'prompted': prompted, 'requests': rows}
 
 
 class TccPermissions:
-    def __init__(self, login_home):
+    def __init__(self, login_home, home=None):
         self.login_home = Path(login_home)
+        self.application_root = Path(home) / 'Applications' if home is not None else None
+        self.process_ids = set()
         # Fixed start, before the baseline: each query covers the whole cycle so far.
         self.start = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+    def observe_processes(self):
+        if self.application_root is None:
+            return
+        result = subprocess.run(['/bin/ps', '-axo', 'pid=,comm='], capture_output=True,
+                                text=True, timeout=10, check=True)
+        if result.stderr.strip():
+            raise RuntimeError('STOP private process metadata unavailable')
+        prefix = str(self.application_root) + '/'
+        for line in result.stdout.splitlines():
+            fields = line.strip().split(None, 1)
+            if len(fields) == 2 and fields[0].isdigit() and fields[1].startswith(prefix):
+                self.process_ids.add(int(fields[0]))
 
     def read(self, predicate):
         result = subprocess.run(['/usr/bin/log', 'show', '--start', self.start, '--style', 'compact',
@@ -123,19 +169,10 @@ class TccPermissions:
         bundles = sorted(value for value in identifiers if BUNDLE.fullmatch(value))
         if not bundles or len(bundles) > 64:
             raise RuntimeError('STOP missing or excessive app TCC identities')
-        attribution = self.read(' OR '.join('eventMessage CONTAINS[c] "identifier=' + value + ',"' for value in bundles))
-        requests = sorted({match.group(1) for line in attribution.splitlines() if 'AUTHREQ_ATTRIBUTION:' in line
-                           for match in [MESSAGE.search(line)] if match})
-        if len(requests) > 512:
-            raise RuntimeError('STOP too many TCC requests')
-        if not requests:
-            print('TCC EPERM evidence incomplete: no attributed requests; STOP', flush=True)
-            return False
-        lines = self.read(' OR '.join('eventMessage CONTAINS "msgID=' + value + ',"' for value in requests))
-        # The predicate is bounded, but validate exact request IDs rather than substring matches.
-        lines = '\n'.join(line for line in lines.splitlines()
-                          if (match := MESSAGE.search(line)) and match.group(1) in requests)
-        evidence = permission_evidence(lines, bundles, requests)
+        self.observe_processes()
+        # No identifier=/attribution prefilter: subject-only, path-only and PID-only requests count.
+        evidence = permission_evidence(self.read('TRUEPREDICATE'), bundles,
+                                       application_root=self.application_root, process_ids=self.process_ids)
         print('TCC EPERM evidence', json.dumps(evidence, sort_keys=True), flush=True)
         allowed = opaque_notice_allowed(evidence, directory, self.login_home)
         print('TCC EPERM directory', str(directory), 'notice_allowed', allowed, flush=True)

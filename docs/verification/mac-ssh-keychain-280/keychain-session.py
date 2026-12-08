@@ -246,9 +246,15 @@ class IdentityPreferenceGuard(CleanupPreferenceGuard):
         from identity_entry_guard import IdentityEntryGuard, read_identity_seed
         from tcc_permissions import TccPermissions
         cache = {}
+        self.tcc_reader = TccPermissions(login_home, home)
+        self.tcc_reader.observe_processes()
         self.cleanup = IdentityEntryGuard(login_home, home, read_identity_seed(seed, home),
                                           lambda profile: profile_app_identifiers(profile, cache),
-                                          tcc_clear=TccPermissions(login_home))
+                                          tcc_clear=self.tcc_reader)
+
+    def check(self):
+        self.tcc_reader.observe_processes()
+        super().check()
 
 
 def private_environment(home):

@@ -955,3 +955,5 @@ Esiti app/helper recuperati, riga per richiesta (nessun percorso personale):
 | 2026-12-08 19:06:09.397 | 450.2800 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
 
 Prompt nei 14 msgID attribuiti: 0. Esiti app/helper: 12, concessioni: 0. Gli altri msgID, inclusa AX del nostro osservatore, non sono conteggiati come concessioni della app.
+
+LIMITE AMBIENTE — decisione MAIN3a6a: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Nessun tentativo di ottenere Accesso completo al disco o leggere TCC.db.

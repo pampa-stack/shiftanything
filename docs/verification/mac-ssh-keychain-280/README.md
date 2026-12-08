@@ -269,8 +269,12 @@ elencati esplicitamente non ereditano una concessione Contatti. Questo non prova
 chi ha scritto: la guardia non legge, copia, cancella o ripristina quelle cartelle.
 
 Il lettore usa solo il log unificato TCC dal momento precedente alla baseline,
-senza TCC.db e senza cambiare permessi. Recupera i msgID attribuiti alle identità
-bundle della app e poi contesto, soggetto, catena responsabile/accesso e risultato.
+senza TCC.db e senza cambiare permessi. Legge tutte le righe TCC dell’intervallo, senza prefiltro `identifier=` o
+`AUTHREQ_ATTRIBUTION`: comprende anche una richiesta nota soltanto dal soggetto.
+Confronta bundle ID, percorso sotto Applications privata e PID propri osservati
+con `ps pid,comm` durante i controlli; conserva i PID anche dopo la chiusura e
+ricava inoltre PID dalle identità nel log. Considera soggetto, responsabile e
+accesso; un ruolo soltanto richiedente senza altra attribuzione resta incompleto.
 Un helper Apple con app responsabile conta; AX del nostro osservatore con altro
 soggetto/responsabile non diventa una concessione della app. 0/1 non sono concessioni,
 2/3 lo sono; prompt, risultato mancante/ambiguo, valore ignoto, query fallita,
@@ -280,3 +284,5 @@ Il log osservato non è l'inventario dei permessi preesistenti. L'interno EPERM 
 non verificato anche con stat invariato: “zero identificativi” riguarda soltanto
 i percorsi leggibili. [Riesame delle quattro app](../cicli-mac-026/parte-4/tcc-four-app-review.md).
 Le prove del filtro usano fixture nostre; il riesame storico non riapre app.
+
+Decisione MAIN3a6a sul limite dell’Air, senza aggirarlo: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Questo presupposto sulle quattro app è attestato dal MAIN; il helper non inventaria concessioni preesistenti.

@@ -22,3 +22,25 @@ kid3 interval_CET 2026-12-08 19:11:21 2026-12-08 19:14:32 attributed 22 complete
 directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
 directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
 PASS historical policy replay; opaque interiors not covered; no app opened
+
+TERZA REVISIONE MAIN3a6a — prefiltro eliminato, tutte le righe TCC dell’intervallo.
+ROSSO reale sul modulo f419555c: test_subject_only_grant_is_not_dropped_next_to_non_granted_attributed_request: NOTICE True erronea, AssertionError True is not false; Ran1test, FAILED(failures=1).
+VERDE nuova versione: Ran107tests in0.586s, OK. Aggiunti soggetto senza attribuzione, percorso/PID nel soggetto e responsabile/accesso, PID ricavato da un altro record, raccolta ps limitata a Applications privata, query senza prefiltro.
+Replay nuovo: tutti i msgID TCC dell’intervallo (compresi gli estranei), identità dalle righe finali, Applications privata e PID dei referti originali. Stessi esiti app/helper, nessuna nuova apertura.
+frescobaldi interval_CET 2026-12-08 18:40:01 2026-12-08 18:46:28 interval_msgIDs 774 complete True own_requests 28 own_grants 4 prompts 0
+directory <login-home>/Library/Application Support/CloudDocs notice_allowed True
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened
+tigervnc interval_CET 2026-12-08 18:52:32 2026-12-08 19:02:17 interval_msgIDs 876 complete True own_requests 18 own_grants 2 prompts 0
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened
+librepcb interval_CET 2026-12-08 19:03:56 2026-12-08 19:07:23 interval_msgIDs 725 complete True own_requests 12 own_grants 0 prompts 0
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened
+kid3 interval_CET 2026-12-08 19:11:21 2026-12-08 19:14:32 interval_msgIDs 734 complete True own_requests 20 own_grants 0 prompts 0
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened

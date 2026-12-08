@@ -195,3 +195,7 @@ Prompt nei 22 msgID attribuiti: 0. Esiti app/helper: 20, concessioni: 0. Gli alt
 
 
 [Regressione rossa, 103 test verdi e replay storico con la nuova tabella](tcc-service-guard-checks.txt). Nessuna nuova apertura.
+
+Terza revisione MAIN3a6a: la ricerca iniziale per `identifier=` poteva perdere richieste note soltanto dal soggetto. Il filtro è sostituito dalla lettura di tutte le righe TCC dell’intervallo; nuovo replay con identità bundle, percorso Applications privato e PID propri presenti nei vecchi referti.
+
+Limite ambiente: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Nessun tentativo di aggirarlo.

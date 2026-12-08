@@ -195,3 +195,9 @@ La nuova preferenza UserFeedback viene salvata e rimossa per percorso esatto; il
 La fonte è la directory stabile ufficiale KDE, limitata256KiB senza redirect; i soli pacchetti misurati hanno URL, dimensione e SHA esatti, con la precedente nell’archivio Attic. Versioni nuove restano visibili senza asset installabili finché non misurate. Link estranei, traversal, Intel e prerelease non passano; Flathub Linux conservato. La fonte KDE resta implementata, ma LabPlot non è qualificata né contata su Mac.
 
 [Controlli finali LabPlot](labplot-checks.txt):fmt/clippy core-native-UI all-targets, core454+2, native731+20+3, UI170 e tutte le lingue, wasm core/web, Python63 senza skip, Node11, guard63 e helper27 PASS Air. Primo interprete Python privo di cryptography: errore dichiarato, poi ripetizione completa su Homebrew già dotato della dipendenza. Sorgenti e sonda pubblica identici a quelli testati; generatori PASS, edizione33 invariata.
+
+## Terza revisione: soggetto TCC e limite ambiente
+
+La ricerca non parte più da `identifier=`: considera tutte le righe TCC dell’intervallo, con identità da soggetto/responsabile/accesso, percorso privato o PID propri osservati. Un test riproduce una concessione nota soltanto dal soggetto che prima era persa. Nessuna nuova apertura.
+
+Decisione MAIN3a6a: «le concessioni già presenti prima del ciclo non sono leggibili sull’Air; per queste 4 app non ce ne possono essere di date dall’utente, perché l’app non era mai stata installata fuori dai cicli e ogni richiesta di permesso ferma il ciclo; restano possibili solo concessioni per diritto di firma, che compaiono nei registri del ciclo». Nessun accesso completo al disco richiesto, nessun TCC.db letto.

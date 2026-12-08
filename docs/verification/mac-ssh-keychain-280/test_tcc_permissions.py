@@ -69,9 +69,9 @@ class TccPermissionsTests(unittest.TestCase):
         unknown_grant = permission_evidence(request(auth='2', service='kTCCServiceFutureService'), {'org.own.application'})
         self.assertFalse(opaque_notice_allowed(unknown_grant, login / 'Library/Safari', login))
 
-    def test_full_request_query_must_recover_attribution_and_unambiguous_roles(self):
+    def test_subject_alone_is_sufficient_but_ambiguous_roles_stop(self):
         attribution = 'AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },'
-        self.assertFalse(permission_evidence(request(), {'org.own.application'}, {'1.1'})['complete'])
+        self.assertTrue(permission_evidence(request(), {'org.own.application'}, {'1.1'})['complete'])
         self.assertTrue(permission_evidence(request() + attribution, {'org.own.application'}, {'1.1'})['complete'])
         ambiguous = attribution.replace('org.own.application', 'other.app.subject')
         self.assertFalse(permission_evidence(request() + attribution + '\n' + ambiguous, {'org.own.application'}, {'1.1'})['complete'])
@@ -84,18 +84,47 @@ class TccPermissionsTests(unittest.TestCase):
             with self.subTest(diagnostic=bool(result.stderr)), patch('tcc_permissions.subprocess.run', return_value=result):
                 with self.assertRaises(RuntimeError): reader.read('own predicate')
 
-    def test_live_reader_requires_attribution_and_rechecks_full_interval(self):
+    def test_subject_only_grant_is_not_dropped_next_to_non_granted_attributed_request(self):
+        reader = TccPermissions(Path('/own/login'))
+        log = request() + 'AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },\n'
+        log += request(message='2.1', auth='2')  # No ATTRIBUTION line for this grant.
+        with patch.object(reader, 'read', return_value=log):
+            self.assertFalse(reader({'org.own.application'}, Path('/own/login/Library/Mail')))
+
+    def test_path_or_observed_pid_in_subject_and_responsible_or_accessing_also_identify_grants(self):
+        root = Path('/own/private/Applications')
+        for subject in (str(root / 'Own App.app/Contents/MacOS/Own App'), 'unknown, pid=42'):
+            evidence = permission_evidence(request(subject=subject, auth='2'), {'org.own.application'}, application_root=root, process_ids={42})
+            self.assertTrue(evidence['complete']); self.assertTrue(evidence['granted'])
+        for role in ('responsible', 'accessing'):
+            log = request(subject='other.apple.helper', auth='2')
+            log += 'AUTHREQ_ATTRIBUTION: msgID=1.1, ' + role + '={TCCDProcess: pid=42, binary_path=/own/private/Applications/Own.app/main, },'
+            evidence = permission_evidence(log, {'org.own.application'}, application_root=root)
+            self.assertTrue(evidence['complete']); self.assertTrue(evidence['granted'])
+        unrelated = permission_evidence(request(subject='/own/private/Applications-similar/main', auth='2'), {'org.own.application'}, application_root=root)
+        self.assertFalse(unrelated['complete'])
+
+    def test_pid_learned_from_a_named_actor_covers_later_pid_only_subject(self):
+        log = request() + 'AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, pid=42, },\n'
+        log += request(message='2.1', subject='unknown, pid=42', auth='2')
+        evidence = permission_evidence(log, {'org.own.application'})
+        self.assertEqual(evidence['granted'], ['2.1'])
+
+    def test_process_metadata_only_remembers_pids_under_the_private_applications_root(self):
+        from types import SimpleNamespace
+        reader = TccPermissions(Path('/own/login'), Path('/own/private'))
+        result = SimpleNamespace(stdout='42 /own/private/Applications/Own App.app/main\n43 /own/private/Applications-similar/main\n44 /Applications/Other.app/main\n', stderr='')
+        with patch('tcc_permissions.subprocess.run', return_value=result): reader.observe_processes()
+        self.assertEqual(reader.process_ids, {42})
+
+    def test_live_reader_reads_every_tcc_line_for_the_full_interval_without_an_identity_prefilter(self):
         reader = TccPermissions(Path('/own/login'))
         directory = Path('/own/login/Library/Application Support/com.apple.sharedfilelist')
-        attribution = 'AUTHREQ_ATTRIBUTION: msgID=1.1, responsible={TCCDProcess: identifier=org.own.application, },'
-        attributed_request = request() + attribution
-        for log, allowed in ((attributed_request, True), (request(auth='2') + attribution, False),
+        for log, allowed in ((request(), True), (request(auth='2'), False),
                              (request() + 'PROMPT: msgID=1.1, displayed=yes,', False), ('', False)):
-            with self.subTest(log=log), patch.object(reader, 'read', side_effect=[attribution, log]) as read:
+            with self.subTest(log=log), patch.object(reader, 'read', return_value=log) as read:
                 self.assertEqual(reader({'org.own.application'}, directory), allowed)
-                self.assertEqual(read.call_count, 2)
-        with patch.object(reader, 'read', return_value=''):
-            self.assertFalse(reader({'org.own.application'}, directory))
+                read.assert_called_once_with('TRUEPREDICATE')
         with patch.object(reader, 'read', side_effect=RuntimeError('STOP unavailable')):
             with self.assertRaises(RuntimeError): reader({'org.own.application'}, directory)
 

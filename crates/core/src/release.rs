@@ -2173,6 +2173,18 @@ pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Admit only the measured KopiaUI Windows packages.
+pub fn kopia_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("KopiaUI-{}-win.zip", release.tag.trim_start_matches('v'))
+        })
+        && reviewed_assets(crate::curated::KOPIA.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Admit only the measured Cutter Windows packages.
 pub fn cutter_windows_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -2459,12 +2471,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("obsproject/obs-studio", "33.0.3") => {
             &[("OBS-Studio-33.0.3-macOS-Apple.dmg", 209_590_030, "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8")]
         }
-        ("kopia/kopia", "v0.23.0") => {
-            &[("KopiaUI-0.23.0-arm64.dmg", 147_215_056, "387ca1530829fc95667b23e88b644f9f0cf9f49a2abfeffeed22e3fc261f6e29")]
-        }
-        ("kopia/kopia", "v0.23.1") => {
-            &[("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c")]
-        }
+        ("kopia/kopia", "v0.23.0") => &[
+            ("KopiaUI-0.23.0-arm64.dmg", 147_215_056, "387ca1530829fc95667b23e88b644f9f0cf9f49a2abfeffeed22e3fc261f6e29"),
+            ("KopiaUI-0.23.0-win.zip", 154_549_140, "748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a"),
+        ],
+        ("kopia/kopia", "v0.23.1") => &[
+            ("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c"),
+            ("KopiaUI-0.23.1-win.zip", 156_437_031, "66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602"),
+        ],
         ("transmission/transmission", "4.1.3") => &[
             ("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a"),
             ("transmission-4.1.3-x64.msi", 23_326_720, "c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8"),

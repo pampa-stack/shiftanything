@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "dec586ebbe2e8fd2f96ae051c4ceae4ae6b935e53a9b4134450813473b99bfd3",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra KopiaUI, letta"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "9cce3da53374a142fd4e40ddffb547b7051b23b6cc3343975b086abc34ead986",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra KopiaUI, letta"
+    }
+  ]
+}

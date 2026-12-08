@@ -865,6 +865,13 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
         return Err(mismatch());
     }
+    if app.id == artcraft_launcher_core::curated::KOPIA.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return (cfg!(all(windows, target_arch = "x86_64"))
+            && app.repo == artcraft_launcher_core::curated::KOPIA.repo
+            && release::kopia_windows_asset(release, asset))
+        .then_some(())
+        .ok_or_else(mismatch);
+    }
     if app.id == artcraft_launcher_core::curated::CUTTER.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
         return (cfg!(all(windows, target_arch = "x86_64"))
             && app.repo == artcraft_launcher_core::curated::CUTTER.repo

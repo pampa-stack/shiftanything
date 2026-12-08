@@ -674,7 +674,7 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
 
 #[cfg(any(windows, test))]
 fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
-    if ["moonlight", "logseq-db", "material-maker"].contains(&app) {
+    if ["moonlight", "logseq-db", "material-maker", "kopia"].contains(&app) {
         version::parse_zero_revision_windows(product)
     } else if app == "godot-engine" {
         let label = product.trim().strip_suffix(".stable.official")?;
@@ -1493,7 +1493,7 @@ mod tests {
 
     #[test]
     fn windows_product_versions_accept_zero_revision_only_for_reviewed_apps() {
-        for app in ["moonlight", "logseq-db", "material-maker"] {
+        for app in ["moonlight", "logseq-db", "material-maker", "kopia"] {
             assert_eq!(windows_product_version(app, "2.0.4.0"), version::parse("2.0.4"));
             assert_eq!(windows_product_version(app, "2.0.4.1"), None);
         }

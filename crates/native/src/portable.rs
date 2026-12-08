@@ -381,6 +381,9 @@ fn install_with_authentication(
 fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
     relative.parent().is_some_and(|parent| parent.as_os_str().is_empty())
         && relative.file_name().and_then(OsStr::to_str).is_some_and(|name| {
+            if app.id == "kopia" {
+                return name.eq_ignore_ascii_case("KopiaUI.exe");
+            }
             app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe")))
                 || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
                 || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
@@ -591,6 +594,16 @@ pub(crate) mod tests {
         assert!(is_root_executable(Path::new("Logseq.exe"), db));
         assert!(!is_root_executable(Path::new("nested/Logseq.exe"), db));
         assert!(!is_root_executable(Path::new("Logseq.exe"), other));
+    }
+
+    #[test]
+    fn kopia_zip_accepts_only_its_root_ui_executable() {
+        let app = CraftApp::by_id("kopia").unwrap();
+        let other = CraftApp::by_id("photocraft").unwrap();
+        assert!(is_root_executable(Path::new("KopiaUI.exe"), app));
+        assert!(!is_root_executable(Path::new("nested/KopiaUI.exe"), app));
+        assert!(!is_root_executable(Path::new("kopia.exe"), app));
+        assert!(!is_root_executable(Path::new("KopiaUI.exe"), other));
     }
 
     #[test]

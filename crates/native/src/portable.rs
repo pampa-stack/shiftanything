@@ -91,7 +91,7 @@ pub(crate) fn same_windows_path(left: &Path, right: &Path) -> bool {
     normalized(left) == normalized(right)
 }
 
-fn linked(meta: &std::fs::Metadata) -> bool {
+pub(crate) fn linked(meta: &std::fs::Metadata) -> bool {
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;

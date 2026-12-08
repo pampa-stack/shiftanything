@@ -34,7 +34,15 @@ fn main() -> Result<(), String> {
         let file = args.next().ok_or("expected a file")?;
         let found = generic::identify(std::fs::File::open(&file).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
         match found.kind {
-            Ok(kind) => println!("IDENTIFIED kind={} asks_administrator={}", kind.label(), found.asks_administrator),
+            Ok(kind) => {
+                println!("IDENTIFIED kind={} asks_administrator={}", kind.label(), found.asks_administrator);
+                if kind == Kind::Msi {
+                    match generic::msi_package_code(std::fs::File::open(&file).map_err(|e| e.to_string())?) {
+                        Ok(code) => println!("PRODUCT_CODE {code}"),
+                        Err(why) => println!("PRODUCT_CODE_UNREADABLE {why}"),
+                    }
+                }
+            }
             Err(problem) => println!("NOT_RUN {}", problem.sentence()),
         }
         return Ok(());

@@ -23,6 +23,12 @@ Un pacchetto Windows x64 che arriva **come dato** (tag, file, SHA-256, tipo dich
 | `root_record.rs` (elenco dei file di un'installazione in `/usr/local`, FreeBSD) | solo FreeBSD/Unix | **non si usa**: non c'è su Windows |
 | `windows_zips.rs` (ricevute degli zip rivisti) | tabella vuota | non si usa: qui il dato viene dall'elenco firmato, non da una ricevuta del codice |
 
+## La garanzia, e cosa è solo un rilevatore
+
+**La garanzia che nulla si installi per tutta la macchina è il token non elevato**: il launcher rifiuta di partire con un token elevato e avvia ogni programma con `__COMPAT_LAYER=RunAsInvoker`, quindi un setup ha i diritti di chi usa il launcher e non può chiederne altri. Il confronto prima/dopo delle aree di macchina (chiavi di `HKLM\...\Uninstall`, cartelle in cima a Program Files e ProgramData) vede **solo i nomi di primo livello**: è un rilevatore dei casi comuni, per dirlo a chi usa il launcher e togliere ciò che si può, non una prova. Visto dal vivo (Nuclear): un MSI con privilegi limitati si registra per macchina anche da un utente normale, perché a scrivere è il servizio di Windows Installer. Per questo di un MSI si toglie **solo il prodotto del pacchetto**, il cui codice si legge dal pacchetto stesso (tabella `Property`), mai i codici nuovi che il sistema mostra.
+
+Altre garanzie, ciascuna con il suo test: il file che parte è quello controllato (copia tenuta aperta in sola lettura, senza condivisione in scrittura né in cancellazione, e SHA-256 ricontrollato dalla copia tenuta); il disinstallatore è eseguito solo se il suo percorso **reale** è dentro la cartella dell'app e nessuna cartella intermedia è un collegamento o una giunzione; una rimozione riuscita vuol dire che il programma e il disinstallatore Inno sono spariti.
+
 ## Cosa fa la funzione
 
 `windows_generic::install(app, package, file, paths, system, accept)` (nel crate `native`; `package` = i dati dell'elenco: tag, nome del file, SHA-256, dimensione, tipo dichiarato):

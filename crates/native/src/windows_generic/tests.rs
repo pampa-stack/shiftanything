@@ -15,10 +15,10 @@ fn inno_bytes() -> Vec<u8> {
 }
 
 fn msi_bytes() -> Vec<u8> {
-    let mut bytes = vec![0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
-    bytes.extend_from_slice(&[0; 600]);
-    bytes.extend_from_slice(&[0x84, 0x10, 0x0c, 0x00, 0, 0, 0, 0, 0xc0, 0, 0, 0, 0, 0, 0, 0x46]);
-    bytes
+    artcraft_launcher_core::windows_generic::test_support::msi_with(
+        &[("ProductName", "Demo"), ("ProductCode", GUID), ("ProductVersion", "1.2.3")],
+        false,
+    )
 }
 
 fn zip_bytes(entries: &[(&str, &[u8])]) -> Vec<u8> {
@@ -94,6 +94,12 @@ struct Fake {
     /// The folder a fake MSI installs to.
     msi_folder: PathBuf,
     uninstall_code: i32,
+    /// The uninstaller returns 0 and removes nothing.
+    uninstall_does_nothing: std::cell::Cell<bool>,
+    /// Where staged copies live: every program run from there is checked against `expected_sha`.
+    staging_hint: RefCell<PathBuf>,
+    /// The SHA-256 every package given to a program must have when it is run.
+    expected_sha: RefCell<Option<String>>,
 }
 
 impl Fake {
@@ -106,6 +112,9 @@ impl Fake {
             calls: RefCell::new(Vec::new()),
             msi_folder: world.root.path().join("msi-home"),
             uninstall_code: 0,
+            uninstall_does_nothing: std::cell::Cell::new(false),
+            expected_sha: RefCell::new(None),
+            staging_hint: RefCell::new(world.paths.cache.join("staging")),
         }
     }
 
@@ -162,6 +171,9 @@ impl Fake {
     }
 
     fn uninstall(&self, program: &Path) -> Result<i32, String> {
+        if self.uninstall_does_nothing.get() {
+            return Ok(0);
+        }
         let folder = program.parent().unwrap();
         std::fs::remove_file(folder.join("Demo.exe")).ok();
         std::fs::remove_file(folder.join("half.dat")).ok();
@@ -183,9 +195,11 @@ impl Fake {
                 Ok(0)
             }
             (Some("/x"), Mode::MsiMachineOnly) => {
-                std::fs::remove_dir_all(&self.msi_folder).ok();
-                self.machine.borrow_mut().uninstall_keys.remove(GUID);
-                Ok(0)
+                if self.uninstall_code == 0 {
+                    std::fs::remove_dir_all(&self.msi_folder).ok();
+                    self.machine.borrow_mut().uninstall_keys.remove(GUID);
+                }
+                Ok(self.uninstall_code)
             }
             (Some("/i"), _) => {
                 std::fs::create_dir_all(&self.msi_folder).unwrap();
@@ -231,6 +245,12 @@ impl System for Fake {
 
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String> {
         self.calls.borrow_mut().push((program.to_path_buf(), args.to_vec()));
+        // The program the launcher starts is the very file it checked.
+        if let Some(expected) = self.expected_sha.borrow().as_ref()
+            && program.starts_with(self.staging_hint.borrow().as_path())
+        {
+            assert_eq!(&sha(&std::fs::read(program).unwrap()), expected, "the staged file differs from what was checked");
+        }
         let name = program.file_name().unwrap().to_string_lossy().to_lowercase();
         if name == "msiexec.exe" {
             self.msi(args)
@@ -441,10 +461,10 @@ fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
     let fake = Fake::new(Mode::Machine, &world);
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
     assert!(refused.contains("wrote for the whole computer"), "{refused}");
-    assert!(fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == GUID), "the per-user registration it made was removed");
+    assert!(fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == GUID), "the package's own registration was removed");
     assert!(
-        fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == "{AAAAAAAA-0000-0000-0000-000000000000}"),
-        "and so was the machine's, by its own product code"
+        fake.calls.borrow().iter().all(|(_, args)| args[0] != "/x" || args[1] == GUID),
+        "and no other product the machine happened to show as new: that is not the package's to remove"
     );
 }
 
@@ -499,7 +519,11 @@ fn a_package_that_can_only_install_for_everyone_is_refused_with_a_sentence() {
     assert!(load(&world.paths).is_empty());
     let fake = Fake::new(Mode::MsiRegistersNothing, &world);
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
-    assert!(refused.contains("not in your own list of programs"), "{refused}");
+    assert!(refused.contains("not in your own list of programs") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(
+        fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == GUID),
+        "the install is really taken back, by the package's own product code, not only said to be"
+    );
     let fake = Fake::new(Mode::Exit(1603), &world);
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
     assert!(refused.contains("code 1603"), "{refused}");
@@ -605,4 +629,123 @@ fn inside_is_a_whole_path_prefix_that_ignores_case_and_refuses_dots() {
     assert!(!inside(folder, Path::new("/home/u/apps/demo")), "the folder itself is not inside itself");
     assert!(!inside(folder, Path::new("/home/u/apps/demo2/x.exe")), "a sibling that starts the same is not inside");
     assert!(!inside(folder, Path::new("/home/u/apps/demo/../other/x.exe")));
+}
+
+#[test]
+fn the_file_is_checked_again_through_the_handle_that_is_held_and_nothing_else_runs() {
+    let world = World::new();
+    let bytes = nsis_bytes();
+    let package = entry(&bytes, Kind::Nsis);
+    // a file swapped between the first check and the hold is caught by the second
+    let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
+    std::fs::write(&staged.file, [&bytes[..bytes.len() - 1], b"X"].concat()).unwrap();
+    let refused = staged.finalize("setup.exe", &package).unwrap_err();
+    assert!(refused.contains("changed after it was checked") && refused.ends_with("It was not run."), "{refused}");
+    assert!(staged.held.is_none());
+    // a file that is the same is held, and its name is the final one
+    let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
+    let final_name = staged.finalize("setup.exe", &package).unwrap();
+    assert_eq!(final_name.file_name().unwrap(), "setup.exe");
+    assert!(staged.held.is_some());
+    // and what the system is asked to run is that file, byte for byte
+    let fake = Fake::new(Mode::Good, &world);
+    *fake.expected_sha.borrow_mut() = Some(package.sha256.clone());
+    install_with(&world, &bytes, Kind::Nsis, &fake).unwrap();
+    assert!(fake.ran() >= 1);
+}
+
+#[cfg(unix)]
+#[test]
+fn an_uninstaller_that_is_inside_the_folder_only_through_a_link_is_never_run() {
+    use std::os::unix::fs::symlink;
+    let world = World::new();
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir_all(&outside).unwrap();
+    std::fs::write(outside.join("unins000.exe"), b"not ours").unwrap();
+    let folder = world.folder();
+    std::fs::create_dir_all(folder.join("real")).unwrap();
+    std::fs::write(folder.join("real").join("unins000.exe"), b"ours").unwrap();
+    let entry_for_path = |path: &Path| Registered { uninstall_string: format!("\"{}\" /S", path.display()), ..Registered::default() };
+    // a plain file in a real folder is found
+    assert!(find_uninstaller(&folder, Some(&entry_for_path(&folder.join("real").join("unins000.exe")))).is_some());
+    // a folder that is a link to somewhere else
+    symlink(&outside, folder.join("linked")).unwrap();
+    let through_folder = folder.join("linked").join("unins000.exe");
+    assert!(inside(&folder, &through_folder), "in words it is inside");
+    assert!(resolved_inside(&folder, &through_folder).is_none(), "in fact it is not");
+    assert!(find_uninstaller(&folder, Some(&entry_for_path(&through_folder))).is_none());
+    // a file that is a link to somewhere else
+    symlink(outside.join("unins000.exe"), folder.join("real").join("uninstall.exe")).unwrap();
+    assert!(resolved_inside(&folder, &folder.join("real").join("uninstall.exe")).is_none());
+    // a link in the middle of a deeper path
+    std::fs::create_dir_all(folder.join("a")).unwrap();
+    symlink(&outside, folder.join("a").join("b")).unwrap();
+    assert!(resolved_inside(&folder, &folder.join("a").join("b").join("unins000.exe")).is_none());
+    // the app's own folder being a link
+    let other = world.root.path().join("other");
+    std::fs::create_dir_all(&other).unwrap();
+    std::fs::write(other.join("unins000.exe"), b"x").unwrap();
+    symlink(&other, world.root.path().join("link-folder")).unwrap();
+    let link_folder = world.root.path().join("link-folder");
+    assert!(resolved_inside(&link_folder, &link_folder.join("unins000.exe")).is_none());
+    // running it is refused with the sentence, and nothing starts
+    let fake = Fake::new(Mode::Good, &world);
+    let refused = uninstall_with(Kind::Nsis, &folder, &through_folder, None, &fake).unwrap_err();
+    assert!(refused.contains("not a plain file inside"), "{refused}");
+    assert_eq!(fake.ran(), 0);
+}
+
+#[test]
+fn an_uninstaller_that_says_it_is_done_but_leaves_the_app_is_not_called_removed() {
+    for (kind, bytes) in [(Kind::Nsis, nsis_bytes()), (Kind::Inno, inno_bytes())] {
+        let world = World::new();
+        let fake = Fake::new(Mode::Good, &world);
+        let record = install_with(&world, &bytes, kind, &fake).unwrap();
+        fake.uninstall_does_nothing.set(true);
+        let refused = remove(&APP, &record, &world.paths, &fake).unwrap_err();
+        assert!(refused.contains("still in") && refused.contains("was not removed"), "{kind:?}: {refused}");
+        assert!(world.folder().join("Demo.exe").exists());
+        assert!(load(&world.paths).contains_key(APP.id), "the record stays, so it can be tried again");
+    }
+    // an Inno uninstaller that has not finished when the wait ends: an error that says so, not success
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let mut record = install_with(&world, &inno_bytes(), Kind::Inno, &fake).unwrap();
+    std::fs::remove_file(world.folder().join("Demo.exe")).unwrap();
+    record.path = world.folder();
+    fake.uninstall_does_nothing.set(true);
+    let refused = remove(&APP, &record, &world.paths, &fake).unwrap_err();
+    assert!(refused.contains("Inno Setup uninstaller did not finish") && refused.contains("partly removed"), "{refused}");
+    assert!(load(&world.paths).contains_key(APP.id));
+}
+
+#[test]
+fn an_msi_whose_product_code_cannot_be_read_is_not_run() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let mut no_code = artcraft_launcher_core::windows_generic::test_support::msi_with(&[("ProductName", "Demo")], false);
+    no_code.extend_from_slice(&[0; 16]);
+    let refused = install_with(&world, &no_code, Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("no ProductCode") && refused.ends_with("It was not run."), "{refused}");
+    assert_eq!(fake.ran(), 0);
+}
+
+#[test]
+fn an_msi_that_is_already_in_the_list_of_programs_is_not_installed_over() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    fake.machine.borrow_mut().uninstall_keys.insert(GUID.to_ascii_lowercase());
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("already installed"), "{refused}");
+    assert_eq!(fake.ran(), 0);
+}
+
+#[test]
+fn a_removal_that_fails_is_told_as_that_when_an_install_is_taken_back() {
+    let world = World::new();
+    let mut fake = Fake::new(Mode::MsiMachineOnly, &world);
+    fake.uninstall_code = 1603;
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("could not be taken back") && !refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(load(&world.paths).is_empty());
 }

@@ -4,7 +4,8 @@
 //!
 //! The kind of a package is read from the file's own bytes, never from its name or from what the data says
 //! ([`identify`]); a kind the data declares that the file does not have is a refusal ([`Package::agrees_with`]).
-//! Four kinds install: NSIS, Inno Setup, Windows Installer (MSI) and a portable ZIP. Everything else a `.exe` can
+//! The product code of an MSI is read from the package itself ([`msi_package_code`]), so that what the launcher takes back
+//! is that product and nothing else. Four kinds install: NSIS, Inno Setup, Windows Installer (MSI) and a portable ZIP. Everything else a `.exe` can
 //! be (a WiX bundle, InstallShield, a self-extracting archive) is refused with the reason in a sentence, and so is a
 //! setup whose manifest asks Windows for administrator rights: the launcher installs for the user's own account and
 //! never elevates ([`Identified::asks_administrator`]).
@@ -349,8 +350,354 @@ pub fn msi_product_code(uninstall_string: &str) -> Option<String> {
     is_product_code(code).then(|| code.to_ascii_uppercase())
 }
 
+/// The ProductCode of a Windows Installer package, read from the package's own `Property` table. The launcher removes
+/// exactly this product, and only this one, if an install has to be taken back or is later removed: the codes a
+/// system happens to show as new are not the package's to remove.
+///
+/// Reads the OLE compound file by hand (header, FAT, directory, mini stream) and the three streams of the database
+/// that hold the table (`_StringPool`, `_StringData`, `Property`); every size and chain is bounded, and a file that is
+/// not as expected gives an error, never a guess.
+pub fn msi_package_code<R: Read + io::Seek>(file: R) -> Result<String, String> {
+    let mut found = Compound::open(file)?;
+    let pool = found.stream("_StringPool")?;
+    let data = found.stream("_StringData")?;
+    let table = found.stream("Property")?;
+    let header = u32_at(&pool, 0).ok_or("The package's string table is cut short.")?;
+    // A pool of more than 65535 strings refers to its strings with 3 bytes instead of 2.
+    let width = if header & 0x8000_0000 != 0 { 3 } else { 2 };
+    let mut strings: Vec<&[u8]> = vec![b""];
+    let mut offset = 0usize;
+    let mut entry = 4usize;
+    while entry + 4 <= pool.len() {
+        let length = usize::from(u16_at(&pool, entry).ok_or("The package's string table is cut short.")?);
+        let text = data.get(offset..offset + length).ok_or("The package's string data is cut short.")?;
+        strings.push(text);
+        offset += length;
+        entry += 4;
+    }
+    let rows = table.len() / (2 * width);
+    let reference = |at: usize| -> Option<usize> {
+        let bytes = table.get(at..at + width)?;
+        Some(bytes.iter().rev().fold(0usize, |value, byte| (value << 8) | usize::from(*byte)))
+    };
+    for row in 0..rows {
+        let (Some(key), Some(value)) = (reference(row * width), reference(rows * width + row * width)) else { break };
+        if strings.get(key) == Some(&b"ProductCode".as_slice()) {
+            let text = strings.get(value).ok_or("The package's ProductCode is not in its string table.")?;
+            let code = String::from_utf8_lossy(text).to_ascii_uppercase();
+            return if is_product_code(&code) { Ok(code) } else { Err("The package's ProductCode is not a product code.".into()) };
+        }
+    }
+    Err("The package has no ProductCode.".into())
+}
+
+fn u16_at(bytes: &[u8], at: usize) -> Option<u16> {
+    Some(u16::from_le_bytes(bytes.get(at..at + 2)?.try_into().ok()?))
+}
+
+fn u32_at(bytes: &[u8], at: usize) -> Option<u32> {
+    Some(u32::from_le_bytes(bytes.get(at..at + 4)?.try_into().ok()?))
+}
+
+/// The largest stream read from a package, and the most sectors followed in one chain.
+const MAX_STREAM: usize = 64 << 20;
+const END_OF_CHAIN: u32 = 0xffff_fffa;
+
+/// The names of an MSI's streams are written with 6 bits per character in the private range `U+3800..U+4840`.
+fn decode_stream_name(raw: &str) -> String {
+    const ALPHABET: &[u8; 64] = b"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._";
+    let mut out = String::new();
+    for ch in raw.chars() {
+        let code = u32::from(ch);
+        match code {
+            0x3800..0x4800 => {
+                let value = (code - 0x3800) as usize;
+                out.push(char::from(ALPHABET[value & 63]));
+                out.push(char::from(ALPHABET[value >> 6]));
+            }
+            0x4800..0x4840 => out.push(char::from(ALPHABET[(code - 0x4800) as usize])),
+            // U+4840 marks a table; the name of the table follows.
+            0x4840 => {}
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+struct Compound<R> {
+    file: R,
+    sector: u64,
+    fat: Vec<u32>,
+    streams: Vec<(String, u32, u64)>,
+    mini_cutoff: u64,
+    mini_fat: Vec<u32>,
+    mini_stream: Vec<u8>,
+}
+
+impl<R: Read + io::Seek> Compound<R> {
+    fn open(mut file: R) -> Result<Self, String> {
+        let bad = |why: &str| format!("The package is not a readable Windows Installer file ({why}).");
+        let mut header = [0u8; 512];
+        file.seek(io::SeekFrom::Start(0)).map_err(|e| e.to_string())?;
+        file.read_exact(&mut header).map_err(|_| bad("too short"))?;
+        if header[..8] != OLE {
+            return Err(bad("no OLE header"));
+        }
+        let shift = u32::from(u16_at(&header, 30).ok_or_else(|| bad("header"))?);
+        if shift != 9 && shift != 12 {
+            return Err(bad("sector size"));
+        }
+        let sector = 1u64 << shift;
+        let field = |at: usize| u32_at(&header, at).ok_or_else(|| bad("header"));
+        let (fat_count, first_dir, mini_cutoff, first_mini_fat, mini_fat_count, first_difat, difat_count) =
+            (field(44)?, field(48)?, u64::from(field(56)?), field(60)?, field(64)?, field(68)?, field(72)?);
+        let mut this = Self { file, sector, fat: Vec::new(), streams: Vec::new(), mini_cutoff, mini_fat: Vec::new(), mini_stream: Vec::new() };
+        // The sectors that hold the FAT: the first 109 are in the header, the rest in a chain of index sectors.
+        let mut fat_sectors: Vec<u32> = (0..109).filter_map(|i| u32_at(&header, 76 + 4 * i)).collect();
+        let mut next = first_difat;
+        for _ in 0..difat_count.min(4096) {
+            if next >= END_OF_CHAIN {
+                break;
+            }
+            let index = this.read_sector(next)?;
+            let entries = (sector / 4) as usize;
+            fat_sectors.extend((0..entries - 1).filter_map(|i| u32_at(&index, 4 * i)));
+            next = u32_at(&index, 4 * (entries - 1)).unwrap_or(END_OF_CHAIN);
+        }
+        fat_sectors.truncate(fat_count.min(1 << 14) as usize);
+        for id in fat_sectors {
+            let block = this.read_sector(id)?;
+            this.fat.extend(block.chunks_exact(4).filter_map(|word| word.try_into().ok().map(u32::from_le_bytes)));
+        }
+        let directory = this.read_chain(first_dir, None)?;
+        for raw in directory.chunks_exact(128) {
+            let name_len = usize::from(u16_at(raw, 64).unwrap_or(0)).min(64);
+            let units: Vec<u16> = raw[..name_len.saturating_sub(2)].chunks_exact(2).map(|pair| u16::from_le_bytes([pair[0], pair[1]])).collect();
+            let kind = raw[66];
+            let start = u32_at(raw, 116).unwrap_or(END_OF_CHAIN);
+            let size = u64::from(u32_at(raw, 120).unwrap_or(0));
+            this.streams.push((
+                if kind == 2 || kind == 5 { decode_stream_name(&String::from_utf16_lossy(&units)) } else { String::new() },
+                start,
+                size,
+            ));
+            if kind == 5 {
+                // The root entry's stream is the mini stream: the small streams, packed.
+                this.mini_stream = this.read_chain(start, Some(size))?;
+            }
+        }
+        if mini_fat_count > 0 {
+            let table = this.read_chain(first_mini_fat, None)?;
+            this.mini_fat = table.chunks_exact(4).filter_map(|word| word.try_into().ok().map(u32::from_le_bytes)).collect();
+        }
+        Ok(this)
+    }
+
+    fn read_sector(&mut self, id: u32) -> Result<Vec<u8>, String> {
+        let mut block = vec![0u8; self.sector as usize];
+        self.file.seek(io::SeekFrom::Start((u64::from(id) + 1) * self.sector)).map_err(|e| e.to_string())?;
+        self.file.read_exact(&mut block).map_err(|_| "The package is cut short.".to_string())?;
+        Ok(block)
+    }
+
+    fn read_chain(&mut self, start: u32, size: Option<u64>) -> Result<Vec<u8>, String> {
+        let mut out = Vec::new();
+        let (mut id, mut steps) = (start, 0usize);
+        while id < END_OF_CHAIN {
+            steps += 1;
+            if steps > self.fat.len() + 1 || out.len() > MAX_STREAM {
+                return Err("The package's sector chain does not end.".into());
+            }
+            out.extend(self.read_sector(id)?);
+            id = *self.fat.get(id as usize).ok_or("The package's sector chain leaves its table.")?;
+        }
+        if let Some(size) = size {
+            out.truncate(size as usize);
+        }
+        Ok(out)
+    }
+
+    /// The bytes of the stream called `name` (as the database names it, without the table mark).
+    fn stream(&mut self, name: &str) -> Result<Vec<u8>, String> {
+        let &(_, start, size) = self.streams.iter().find(|(found, ..)| found == name).ok_or_else(|| format!("The package has no {name}."))?;
+        if size as usize > MAX_STREAM {
+            return Err("The package's database is larger than the launcher reads.".into());
+        }
+        if size < self.mini_cutoff {
+            let (mut out, mut id, mut steps) = (Vec::new(), start, 0usize);
+            while id < END_OF_CHAIN {
+                steps += 1;
+                if steps > self.mini_fat.len() + 1 {
+                    return Err("The package's small-stream chain does not end.".into());
+                }
+                let at = id as usize * 64;
+                out.extend_from_slice(self.mini_stream.get(at..at + 64).ok_or("The package's small stream is cut short.")?);
+                id = *self.mini_fat.get(id as usize).ok_or("The package's small-stream chain leaves its table.")?;
+            }
+            out.truncate(size as usize);
+            return Ok(out);
+        }
+        self.read_chain(start, Some(size))
+    }
+}
+
+/// Builders of Windows Installer packages for the tests of this crate and of the launcher's (feature `test-support`):
+/// a compound file with the three streams that hold the `Property` table.
+#[cfg(any(test, feature = "test-support"))]
+pub mod test_support {
+    use super::MSI_PACKAGE;
+    use super::OLE;
+
+    /// The name of a table stream as a database writes it: the mark, then the characters packed 6 bits each.
+    pub fn stream_name(name: &str) -> String {
+        const ALPHABET: &str = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._";
+        let value = |c: char| ALPHABET.find(c).unwrap() as u32;
+        let chars: Vec<char> = name.chars().collect();
+        let mut out = String::from('\u{4840}');
+        for pair in chars.chunks(2) {
+            let code = if pair.len() == 2 { 0x3800 + value(pair[0]) + (value(pair[1]) << 6) } else { 0x4800 + value(pair[0]) };
+            out.push(char::from_u32(code).unwrap());
+        }
+        out
+    }
+
+    /// A version 3 compound file (512-byte sectors) holding `streams`, the small ones in the mini stream like a real package.
+    pub fn compound(streams: &[(String, Vec<u8>)], loop_in_fat: bool) -> Vec<u8> {
+        let (mut mini, mut mini_fat, mut big): (Vec<u8>, Vec<u32>, Vec<(usize, Vec<u8>)>) = (Vec::new(), Vec::new(), Vec::new());
+        let mut entries: Vec<(String, u32, u64)> = Vec::new();
+        for (index, (name, data)) in streams.iter().enumerate() {
+            if data.len() < 4096 {
+                let start = mini_fat.len() as u32;
+                let count = data.len().div_ceil(64).max(1);
+                for part in 0..count {
+                    mini_fat.push(if part + 1 == count { 0xffff_fffe } else { mini_fat.len() as u32 + 1 });
+                }
+                let mut padded = data.clone();
+                padded.resize(count * 64, 0);
+                mini.extend(padded);
+                entries.push((name.clone(), start, data.len() as u64));
+            } else {
+                entries.push((name.clone(), 0, data.len() as u64));
+                big.push((index, data.clone()));
+            }
+        }
+        let dir_sectors = (1 + entries.len()).div_ceil(4);
+        let mini_fat_sectors = mini_fat.len().div_ceil(128).max(1);
+        let mini_sectors = mini.len().div_ceil(512).max(1);
+        let (fat_at, dir_at, mfat_at, mini_at) = (0u32, 1u32, 1 + dir_sectors as u32, 1 + (dir_sectors + mini_fat_sectors) as u32);
+        let mut next = mini_at + mini_sectors as u32;
+        let mut fat = vec![0xffff_ffffu32; 128];
+        fat[fat_at as usize] = 0xffff_fffd;
+        let chain = |fat: &mut Vec<u32>, start: u32, count: u32| {
+            for part in 0..count {
+                fat[(start + part) as usize] = if part + 1 == count { 0xffff_fffe } else { start + part + 1 };
+            }
+        };
+        chain(&mut fat, dir_at, dir_sectors as u32);
+        chain(&mut fat, mfat_at, mini_fat_sectors as u32);
+        chain(&mut fat, mini_at, mini_sectors as u32);
+        let mut body: Vec<(u32, Vec<u8>)> = Vec::new();
+        for (index, data) in &big {
+            let count = data.len().div_ceil(512) as u32;
+            chain(&mut fat, next, count);
+            entries[*index].1 = next;
+            let mut padded = data.clone();
+            padded.resize(count as usize * 512, 0);
+            body.push((next, padded));
+            next += count;
+        }
+        if loop_in_fat {
+            // The first big stream's chain points back at its own first sector.
+            if let Some((index, _)) = big.first() {
+                let start = entries[*index].1 as usize;
+                let count = big[0].1.len().div_ceil(512);
+                fat[start + count - 1] = start as u32;
+            }
+        }
+        let mut directory = vec![0u8; dir_sectors * 512];
+        let mut put = |slot: usize, name: &str, kind: u8, start: u32, size: u64| {
+            let units: Vec<u16> = name.encode_utf16().collect();
+            let at = slot * 128;
+            for (i, unit) in units.iter().enumerate() {
+                directory[at + 2 * i..at + 2 * i + 2].copy_from_slice(&unit.to_le_bytes());
+            }
+            directory[at + 64..at + 66].copy_from_slice(&((units.len() as u16 + 1) * 2).to_le_bytes());
+            directory[at + 66] = kind;
+            if kind == 5 {
+                directory[at + 80..at + 96].copy_from_slice(&MSI_PACKAGE);
+            }
+            directory[at + 116..at + 120].copy_from_slice(&start.to_le_bytes());
+            directory[at + 120..at + 128].copy_from_slice(&size.to_le_bytes());
+        };
+        put(0, "Root Entry", 5, mini_at, mini.len() as u64);
+        for (slot, (name, start, size)) in entries.iter().enumerate() {
+            put(slot + 1, name, 2, *start, *size);
+        }
+        let mut header = vec![0u8; 512];
+        header[..8].copy_from_slice(&OLE);
+        header[24..26].copy_from_slice(&0x3eu16.to_le_bytes());
+        header[26..28].copy_from_slice(&3u16.to_le_bytes());
+        header[28..30].copy_from_slice(&0xfffeu16.to_le_bytes());
+        header[30..32].copy_from_slice(&9u16.to_le_bytes());
+        header[32..34].copy_from_slice(&6u16.to_le_bytes());
+        header[44..48].copy_from_slice(&1u32.to_le_bytes());
+        header[48..52].copy_from_slice(&dir_at.to_le_bytes());
+        header[56..60].copy_from_slice(&4096u32.to_le_bytes());
+        header[60..64].copy_from_slice(&mfat_at.to_le_bytes());
+        header[64..68].copy_from_slice(&(mini_fat_sectors as u32).to_le_bytes());
+        header[68..72].copy_from_slice(&0xffff_fffeu32.to_le_bytes());
+        header[76..80].copy_from_slice(&fat_at.to_le_bytes());
+        for i in 1..109 {
+            header[76 + 4 * i..80 + 4 * i].copy_from_slice(&0xffff_ffffu32.to_le_bytes());
+        }
+        let mut file = header;
+        file.extend(fat.iter().flat_map(|word| word.to_le_bytes()));
+        file.extend(directory);
+        let mut mini_fat_bytes: Vec<u8> = mini_fat.iter().flat_map(|word| word.to_le_bytes()).collect();
+        mini_fat_bytes.resize(mini_fat_sectors * 512, 0xff);
+        file.extend(mini_fat_bytes);
+        let mut mini_bytes = mini;
+        mini_bytes.resize(mini_sectors * 512, 0);
+        file.extend(mini_bytes);
+        for (_, data) in body {
+            file.extend(data);
+        }
+        file
+    }
+
+    /// A package whose Property table holds `rows`, as `(property, value)`.
+    pub fn msi_with(rows: &[(&str, &str)], wide: bool) -> Vec<u8> {
+        let mut texts: Vec<&str> = Vec::new();
+        for (key, value) in rows {
+            for text in [*key, *value] {
+                if !texts.contains(&text) {
+                    texts.push(text);
+                }
+            }
+        }
+        let mut pool = (if wide { 0x8000_04e4u32 } else { 0x04e4 }).to_le_bytes().to_vec();
+        let mut data = Vec::new();
+        for text in &texts {
+            pool.extend((text.len() as u16).to_le_bytes());
+            pool.extend(1u16.to_le_bytes());
+            data.extend(text.as_bytes());
+        }
+        let width = if wide { 3 } else { 2 };
+        let index = |text: &str| (texts.iter().position(|t| *t == text).unwrap() + 1) as u32;
+        let mut table = Vec::new();
+        for (key, _) in rows {
+            table.extend(&index(key).to_le_bytes()[..width]);
+        }
+        for (_, value) in rows {
+            table.extend(&index(value).to_le_bytes()[..width]);
+        }
+        compound(&[(stream_name("_StringPool"), pool), (stream_name("_StringData"), data), (stream_name("Property"), table)], false)
+    }
+}
+
 #[cfg(test)]
 mod tests {
+    use super::test_support::{compound, msi_with, stream_name};
     use super::*;
 
     const NSIS_MARK: &[u8] = b"\xef\xbe\xad\xdeNullsoftInst";
@@ -544,5 +891,63 @@ mod tests {
             Some("{3F2504E0-4F89-11D3-9A0C-0305E82C3301}")
         );
         assert_eq!(msi_product_code(r#""C:\a\unins000.exe" {3F2504E0-4F89-11D3-9A0C-0305E82C3301}"#), None, "only msiexec takes a product code");
+    }
+
+    const CODE: &str = "{3F2504E0-4F89-11D3-9A0C-0305E82C3301}";
+
+    #[test]
+    fn the_product_code_is_read_from_the_package_itself() {
+        for wide in [false, true] {
+            let bytes = msi_with(&[("ProductName", "Demo"), ("ProductCode", CODE), ("ProductVersion", "1.2.3"), ("Manufacturer", "Me")], wide);
+            assert_eq!(msi_package_code(io::Cursor::new(&bytes)).as_deref(), Ok(CODE), "wide={wide}");
+            assert_eq!(identify(&bytes[..]).unwrap().kind, Ok(Kind::Msi), "the same file is recognised as a package");
+        }
+        // The code is read in capitals, as Windows Installer registers it.
+        let lower = msi_with(&[("ProductCode", &CODE.to_ascii_lowercase())], false);
+        assert_eq!(msi_package_code(io::Cursor::new(&lower)).as_deref(), Ok(CODE));
+    }
+
+    #[test]
+    fn a_package_whose_code_cannot_be_read_is_an_error_not_a_guess() {
+        let other = msi_with(&[("ProductName", "Demo"), ("UpgradeCode", CODE)], false);
+        assert!(msi_package_code(io::Cursor::new(&other)).unwrap_err().contains("no ProductCode"));
+        let not_a_code = msi_with(&[("ProductCode", "{not a code}")], false);
+        assert!(msi_package_code(io::Cursor::new(&not_a_code)).unwrap_err().contains("not a product code"));
+        assert!(msi_package_code(io::Cursor::new(b"MZ not an OLE file at all".to_vec())).is_err());
+        assert!(msi_package_code(io::Cursor::new(Vec::new())).is_err());
+        let full = msi_with(&[("ProductCode", CODE)], false);
+        for cut in [512usize, 600, 1024, 1536, full.len() - 600] {
+            assert!(msi_package_code(io::Cursor::new(full[..cut].to_vec())).is_err(), "cut at {cut}");
+        }
+    }
+
+    #[test]
+    fn hostile_bytes_in_the_container_never_loop_or_panic() {
+        // a chain that points back at itself
+        let big = vec![0u8; 5000];
+        let looped =
+            compound(&[(stream_name("_StringPool"), big), (stream_name("_StringData"), vec![0; 10]), (stream_name("Property"), vec![0; 10])], true);
+        assert!(msi_package_code(io::Cursor::new(&looped)).is_err());
+        // every byte after the header flipped, one at a time over a stretch, must give an answer (a code or an error)
+        let good = msi_with(&[("ProductCode", CODE), ("ProductName", "Demo")], false);
+        for at in (512..good.len()).step_by(7) {
+            let mut broken = good.clone();
+            broken[at] ^= 0xff;
+            let _ = msi_package_code(io::Cursor::new(&broken));
+        }
+        // a header that claims a huge sector chain and one that claims 4096-byte sectors
+        let mut huge = good.clone();
+        huge[44..48].copy_from_slice(&u32::MAX.to_le_bytes());
+        let _ = msi_package_code(io::Cursor::new(&huge));
+        let mut sectors = good;
+        sectors[30..32].copy_from_slice(&12u16.to_le_bytes());
+        assert!(msi_package_code(io::Cursor::new(&sectors)).is_err());
+    }
+
+    #[test]
+    fn stream_names_are_decoded_from_the_packed_form() {
+        assert_eq!(decode_stream_name(&stream_name("_StringPool")), "_StringPool");
+        assert_eq!(decode_stream_name(&stream_name("Property")), "Property");
+        assert_eq!(decode_stream_name("\u{5}SummaryInformation"), "\u{5}SummaryInformation");
     }
 }

@@ -32,11 +32,17 @@ guard CommandLine.arguments.count == 2,
 var pathBuffer = [CChar](repeating: 0, count: 4 * Int(MAXPATHLEN))
 let pathSize = proc_pidpath(pid, &pathBuffer, UInt32(pathBuffer.count))
 let executable = String(decoding: pathBuffer.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
-guard pathSize > 0,
-      let metadata = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[String: Any]],
-      expectedOwner(pid, executable, metadata) else {
-    fputs("STOP verification owner executable or CG owner PID mismatch\n", stderr)
+guard pathSize > 0, executable == expectedExecutable else {
+    fputs("STOP verification owner executable mismatch\n", stderr)
     exit(77)
+}
+guard let metadata = CGWindowListCopyWindowInfo(.optionOnScreenOnly, kCGNullWindowID) as? [[String: Any]] else {
+    fputs("STOP verification CG enumeration failed\n", stderr)
+    exit(77)
+}
+guard expectedOwner(pid, executable, metadata) else {
+    fputs("STOP verification CG window not present; evidence incomplete\n", stderr)
+    exit(1)
 }
 func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
     var value: CFTypeRef?

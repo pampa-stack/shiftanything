@@ -5110,7 +5110,29 @@ pub const LABPLOT: crate::CraftApp = crate::CraftApp {
     mac_team: Some("5433B4KXM8"),
 };
 
+pub const WIRESHARK: crate::CraftApp = crate::CraftApp {
+    id: "wireshark",
+    name: "Wireshark",
+    tagline: "Inspect network traffic and saved packet captures",
+    repo: "https://gitlab.com/wireshark/wireshark",
+    publisher: "Wireshark Foundation",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    msi_publisher: None,
+    bundle: Some("org.wireshark.Wireshark"),
+    site: Some("https://www.wireshark.org"),
+    mac_bundle_name: Some("Wireshark"),
+    mac_team: Some("7Z6EMTD2C6"),
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    WIRESHARK,
     LABPLOT,
     KID3,
     TIGERVNC,

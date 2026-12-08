@@ -1,0 +1,5 @@
+Air, 2026-12-08, issue#439. Solo fixture AX/CG nostre, nessuna app aperta.
+ROSSO: nuovo caso CG presente/AX vuoto poi dettaglio completo fallisce sulla versione precedente: STOP system window.
+VERDE:31test helper parte4 PASS, inclusi vuoto persistente STOP/scomparsa prima identificazione STOP/pulsanti estranei STOP/owner sbagliato STOP/progresso esatto accettato.
+Swift compilato Air: --test PASS recorded owner645/path; foreign executable/PID/missing CG owner STOP.
+Core dopo ritiro qualifica/offerta Mac Wireshark:464PASS/0FAIL/1ignored storico (test immutato).

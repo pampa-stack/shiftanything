@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+OFFICIAL 3.0.0 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.0/silverbullet-server-linux-x86_64.zip bytes=21047921 sha256=8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+PASS silverbullet open-old 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000

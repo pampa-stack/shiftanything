@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OFFICIAL v2.7.6 https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_linux_x86_64.tar.xz bytes=16285680 sha256=71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4
+OPENED sftpgo 280 ms SFTPGo Community is running without a window and answers on 127.0.0.1:8080
+PASS sftpgo open-remove 280 ms: running service stopped by the removal: SFTPGo Community was removed

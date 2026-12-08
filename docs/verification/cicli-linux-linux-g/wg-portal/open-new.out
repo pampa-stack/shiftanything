@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OFFICIAL v2.3.1 https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64 bytes=43237538 sha256=f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51
+OPENED wg-portal 280 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888
+PASS wg-portal open-new 280 ms WireGuard Portal is running without a window and answers on 127.0.0.1:8888

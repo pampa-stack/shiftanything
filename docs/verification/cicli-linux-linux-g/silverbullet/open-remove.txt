@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+PASS silverbullet open-remove 280 ms: running service stopped by the removal: SilverBullet Server was removed

@@ -49,6 +49,18 @@ class KeychainSessionTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'loginwindow.plist'):
                 guard.check()
 
+    def test_app_system_identity_stays_protected_after_bundle_is_removed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            owned = root / 'pbs.plist'
+            owned.touch()
+            guard = module.PreferenceGuard(root)
+            with patch.object(module, 'profile_app_domains', return_value={'pbs'}):
+                guard.check()
+            owned.write_bytes(b'changed after uninstall')
+            with self.assertRaisesRegex(RuntimeError, 'pbs.plist'):
+                guard.check()
+
     def test_existing_apple_system_change_is_recorded_without_reading_values(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

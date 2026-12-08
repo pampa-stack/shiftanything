@@ -178,3 +178,11 @@ scritture transitorie fra campioni e modifiche ai file dentro directory personal
 già esistenti: non è una sandbox né un tracciamento completo. Non attribuisce
 alla app ogni nuovo percorso. I test sintetici usano soltanto directory temporanee
 nostre; la prova reale Clipy è nella [ricevuta A](../cicli-mac-026/parte-4/clipy-cleanup-pass.txt).
+
+
+I moduli `system_preferences.py` e `new_entry_cleanup.py` devono stare accanto al
+helper quando lo si copia nello scratch. I domini delle app/helper osservati sono
+conservati per tutta la sessione: Rimuovi non deve trasformarli in rumore di sistema
+solo perché il bundle privato non esiste più (#355). Due regressioni rosse e39test
+verdi sono conservati nel referto parte4. Il periodo di0,1s è l'attesa fra controlli,
+alla quale si aggiunge il tempo delle letture dei soli metadati e dei bundle privati.

@@ -115,6 +115,17 @@ class CleanupTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'ContextStoreAgent.plist'):
             guard.check()
 
+    def test_app_identity_remains_protected_after_native_uninstall(self):
+        owned = self.prefs / 'pbs.plist'
+        owned.touch()
+        identities = ['pbs']
+        guard = self.guard(identities)
+        guard.check()  # Bundle metadata is present while installed.
+        identities.clear()  # Native remove has removed the private app bundle.
+        owned.write_bytes(b'changed after uninstall')
+        with self.assertRaisesRegex(RuntimeError, 'pbs.plist'):
+            guard.check()
+
     def test_existing_apple_noise_is_recorded_but_owned_helper_is_blocked(self):
         system = self.prefs / 'com.apple.system.plist'
         helper = self.prefs / 'com.apple.synthetic-helper.plist'

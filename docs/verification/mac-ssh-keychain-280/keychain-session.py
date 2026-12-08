@@ -98,6 +98,7 @@ class PreferenceGuard:
     def __init__(self, root, home=None):
         self.root = root
         self.home = home
+        self.known_app_domains = set()
         self.before = self.snapshot()
 
     def snapshot(self):
@@ -107,12 +108,13 @@ class PreferenceGuard:
             raise RuntimeError(f'STOP: cannot monitor preference domains in {self.root}') from error
 
     def check(self):
+        self.known_app_domains.update(profile_app_domains(self.home))
         after = self.snapshot()
         changed = sorted(path for path in self.before.keys() | after.keys()
                          if self.before.get(path) != after.get(path))
         existing_system = [path for path in changed if path in self.before and path in after
                            and system_preference_name(Path(path).name)]
-        domains = profile_app_domains(self.home) if existing_system else set()
+        domains = self.known_app_domains
         blocked = []
         for path in changed:
             name = Path(path).name.removesuffix('.plist')

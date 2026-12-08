@@ -90,6 +90,7 @@ class NewEntryCleanup:
     def __init__(self, login_home, home, app_domains):
         self.login_home, self.home = login_home, home
         self.app_domains = app_domains
+        self.known_app_domains = set()
         if not (home / '.shift280-profile').is_file():
             raise RuntimeError('STOP private cleanup profile marker missing')
         self.before = entry_snapshot(login_home)
@@ -98,10 +99,11 @@ class NewEntryCleanup:
             json.dump(self.before, stream)
 
     def check(self):
+        self.known_app_domains.update(self.app_domains(self.home))
         after = entry_snapshot(self.login_home)
         changed = sorted(path for path in self.before
                          if self.before[path] != after.get(path))
-        domains = self.app_domains(self.home) if changed else set()
+        domains = self.known_app_domains
         blocked = []
         for name in changed:
             path = Path(name)

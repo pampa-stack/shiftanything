@@ -1,0 +1,50 @@
+{
+  "id": "capptivo-previous",
+  "url": "https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.3/Capptivo_1.0.3_aarch64.dmg",
+  "filename": "Capptivo_1.0.3_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:13:03+0100",
+  "checks": {
+    "bundles": [
+      "Capptivo.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Capptivo.app",
+        "identity": {
+          "CFBundleIdentifier": "com.capptivo.desktop",
+          "CFBundleShortVersionString": "1.0.3",
+          "CFBundleVersion": "1.0.3",
+          "CFBundleExecutable": "desktop"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.capptivo.desktop",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 65697066,
+  "sha256": "cc25c47be5065153f1db541c2a4a70f1d5a144f2aa7a45f8120a93b8ebb23e0b",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 65697066,
+    "sha256": "cc25c47be5065153f1db541c2a4a70f1d5a144f2aa7a45f8120a93b8ebb23e0b"
+  },
+  "app_id": "capptivo",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.0.3",
+    "tag": "v1.0.3",
+    "name": "Capptivo_1.0.3_aarch64.dmg",
+    "url": "https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.3/Capptivo_1.0.3_aarch64.dmg",
+    "bytes": 65697066,
+    "sha256": "cc25c47be5065153f1db541c2a4a70f1d5a144f2aa7a45f8120a93b8ebb23e0b",
+    "source": "https://github.com/SECHAK-AG/capptivo/releases/tag/v1.0.3",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-08-05T05:24:49Z"
+  }
+}

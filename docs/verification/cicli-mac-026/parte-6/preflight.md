@@ -1,6 +1,6 @@
 # Filtro statico Air delle 64 coppie
 
-Aggiornamento UTC 2026-12-08T21:00:23Z; PARZIALE: 29/128 pacchetti, nessuna app aperta.
+Aggiornamento UTC 2026-12-08T21:14:40Z; PARZIALE: 72/128 pacchetti, nessuna app aperta.
 
 Fonte statica BUILT-FROM: `c5e725e8c80a98b6d370dd92260ff559e2e82b8b`, hash dei quattro sorgenti in [static-built-from.json](static-built-from.json). Helper parte4 riusato con strada A esplicita per Qt; importare CFPreferences non dimostra una scrittura fuori profilo. Filtro runtime ricorsivo ancora obbligatorio per chi passa. Nessun PKG o codice app eseguito.
 
@@ -33,42 +33,42 @@ Ogni pacchetto viene scaricato e ispezionato separatamente; ricevuta byte/SHA co
 | vikunja | firma | [2.7.1](static-receipts/vikunja-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [2.8.0](static-receipts/vikunja-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | silverbullet | altro | da ispezionare | da ispezionare |
 | esearch | firma | [15.7.1](static-receipts/esearch-previous.json): firma Developer ID valida assente | [15.8.0](static-receipts/esearch-current.json): firma Developer ID valida assente |
-| chainner | firma | [0.26.0](static-receipts/chainner-previous.json): firma Developer ID valida assente | da ispezionare |
-| filee | firma | da ispezionare | da ispezionare |
-| backrest | firma | da ispezionare | da ispezionare |
+| chainner | firma | [0.26.0](static-receipts/chainner-previous.json): firma Developer ID valida assente | [0.26.1](static-receipts/chainner-current.json): firma Developer ID valida assente |
+| filee | firma | [2.4.1](static-receipts/filee-previous.json): firma Developer ID valida assente | [2.5.0](static-receipts/filee-current.json): firma Developer ID valida assente |
+| backrest | firma | [1.14.0](static-receipts/backrest-previous.json): firma Developer ID valida assente | [1.14.1](static-receipts/backrest-current.json): firma Developer ID valida assente |
 | atomic-chat | TCC | da ispezionare | da ispezionare |
-| bolt-diy | firma | da ispezionare | da ispezionare |
-| carla | firma | da ispezionare | da ispezionare |
-| codenomad | firma | da ispezionare | da ispezionare |
-| drawpile | firma | da ispezionare | da ispezionare |
+| bolt-diy | firma | [1.0.2](static-receipts/bolt-diy-previous.json): firma Developer ID valida assente | [1.0.3](static-receipts/bolt-diy-current.json): firma Developer ID valida assente |
+| carla | firma | [2.5.9](static-receipts/carla-previous.json): firma Developer ID valida assente | [2.5.10](static-receipts/carla-current.json): firma Developer ID valida assente |
+| codenomad | firma | [1.2.1](static-receipts/codenomad-previous.json): firma Developer ID valida assente | [1.3.0](static-receipts/codenomad-current.json): firma Developer ID valida assente |
+| drawpile | firma | [2.3.0](static-receipts/drawpile-previous.json): firma Developer ID valida assente | [2.3.1](static-receipts/drawpile-current.json): firma Developer ID valida assente |
 | duplicati | TCC | da ispezionare | da ispezionare |
-| flameshot | firma | da ispezionare | da ispezionare |
-| nuclear | firma | da ispezionare | da ispezionare |
-| openhands-canvas | firma | da ispezionare | da ispezionare |
+| flameshot | firma | [14.0.0](static-receipts/flameshot-previous.json): firma Developer ID valida assente | [15.0.0](static-receipts/flameshot-current.json): firma Developer ID valida assente |
+| nuclear | firma | [1.57.0](static-receipts/nuclear-previous.json): firma Developer ID valida assente | [1.58.0](static-receipts/nuclear-current.json): firma Developer ID valida assente |
+| openhands-canvas | firma | [1.50.0](static-receipts/openhands-canvas-previous.json): firma Developer ID valida assente | [1.51.0](static-receipts/openhands-canvas-current.json): firma Developer ID valida assente |
 | syncthing | altro | da ispezionare | da ispezionare |
-| textgen | firma | da ispezionare | da ispezionare |
+| textgen | firma | [3.22](static-receipts/textgen-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [3.23](static-receipts/textgen-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | adguard-home | altro | da ispezionare | da ispezionare |
 | certimate | altro | da ispezionare | da ispezionare |
-| easytier | firma | da ispezionare | da ispezionare |
+| easytier | firma | [2.4.5](static-receipts/easytier-previous.json): firma Developer ID valida assente | [2.6.4](static-receipts/easytier-current.json): firma Developer ID valida assente |
 | gui-for-singbox | altro | da ispezionare | da ispezionare |
 | sniffnet | altro | da ispezionare | da ispezionare |
 | deskflow | altro | da ispezionare | da ispezionare |
 | parabolic | altro | da ispezionare | da ispezionare |
 | mattermost | TCC | da ispezionare | da ispezionare |
-| blinko | firma | da ispezionare | da ispezionare |
+| blinko | firma | [1.8.8](static-receipts/blinko-previous.json): firma Developer ID valida assente | [1.8.9](static-receipts/blinko-current.json): firma Developer ID valida assente |
 | lap | TCC | da ispezionare | da ispezionare |
-| lrcget | firma | da ispezionare | da ispezionare |
-| opendeck | firma | da ispezionare | da ispezionare |
+| lrcget | firma | [2.2.1](static-receipts/lrcget-previous.json): firma Developer ID valida assente | [2.2.2](static-receipts/lrcget-current.json): firma Developer ID valida assente |
+| opendeck | firma | [2.14.2](static-receipts/opendeck-previous.json): firma Developer ID valida assente | [2.14.3](static-receipts/opendeck-current.json): firma Developer ID valida assente |
 | beekeeper-studio | TCC | da ispezionare | da ispezionare |
 | clypra | TCC | da ispezionare | da ispezionare |
-| capptivo | firma | da ispezionare | da ispezionare |
-| game-save-manager | firma | da ispezionare | da ispezionare |
-| linux-command-library | firma | da ispezionare | da ispezionare |
+| capptivo | firma | [1.0.3](static-receipts/capptivo-previous.json): firma Developer ID valida assente | [1.0.4](static-receipts/capptivo-current.json): firma Developer ID valida assente |
+| game-save-manager | firma | [1.6.0](static-receipts/game-save-manager-previous.json): firma Developer ID valida assente | [1.8.0](static-receipts/game-save-manager-current.json): firma Developer ID valida assente |
+| linux-command-library | firma | [3.6.0](static-receipts/linux-command-library-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [3.6.1](static-receipts/linux-command-library-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | hula | altro | da ispezionare | da ispezionare |
-| markeron | firma | da ispezionare | da ispezionare |
-| mimi | firma | da ispezionare | da ispezionare |
-| readany | firma | da ispezionare | da ispezionare |
-| open-dronelog | firma | da ispezionare | da ispezionare |
+| markeron | firma | [2.43.0](static-receipts/markeron-previous.json): firma Developer ID valida assente | [2.44.0](static-receipts/markeron-current.json): firma Developer ID valida assente |
+| mimi | firma | [1.7.15](static-receipts/mimi-previous.json): firma Developer ID valida assente | [1.7.16](static-receipts/mimi-current.json): firma Developer ID valida assente |
+| readany | firma | [1.3.6](static-receipts/readany-previous.json): firma Developer ID valida assente | [1.3.7](static-receipts/readany-current.json): firma Developer ID valida assente |
+| open-dronelog | firma | [3.4.0](static-receipts/open-dronelog-previous.json): firma Developer ID valida assente | [4.0.0](static-receipts/open-dronelog-current.json): firma Developer ID valida assente |
 | ueli | firma | da ispezionare | da ispezionare |
 | kensaku | altro | da ispezionare | da ispezionare |
 | frpc-desktop | firma | da ispezionare | da ispezionare |

@@ -3034,9 +3034,42 @@ pub mod macos {
         if let Err(reason) = attached {
             return Err(format!("couldn't open the disk image: {reason}"));
         }
-        let result = copy_app(app, mount, existing, destination, approved_replace, expect);
-        let _ = detach(mount);
-        result
+        with_open_image(mount, close_image, |close| copy_app_then(app, mount, existing, destination, approved_replace, expect, close))
+    }
+
+    /// Closes a disk image, by force when a normal detach fails. `Err` when it stays open.
+    pub(super) fn close_image(mount: &Path) -> Result<(), String> {
+        close_image_with(mount, |args| process::run(HDIUTIL, args, Duration::from_secs(60)))
+    }
+
+    fn close_image_with(mount: &Path, mut run: impl FnMut(&[&str]) -> Result<String, String>) -> Result<(), String> {
+        let path = mount.to_str().ok_or("unusual characters in the disk image's folder")?;
+        run(&["detach", path, "-quiet"]).or_else(|_| run(&["detach", path, "-force", "-quiet"])).map(|_| ()).map_err(|reason| {
+            format!("The disk image couldn't be closed ({reason}), so nothing was installed. Eject it in Finder or restart the Mac: {path}")
+        })
+    }
+
+    /// Runs `work` on an open disk image. `work` calls `close` once it has copied what it needs,
+    /// before anything is placed; a way out before that closes the image here. An image that
+    /// stays open is always reported.
+    pub(super) fn with_open_image<T>(
+        mount: &Path,
+        close: impl Fn(&Path) -> Result<(), String>,
+        work: impl FnOnce(&mut dyn FnMut() -> Result<(), String>) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let mut asked = false;
+        let result = work(&mut || {
+            asked = true;
+            close(mount)
+        });
+        if asked {
+            return result;
+        }
+        match (result, close(mount)) {
+            (result, Ok(())) => result,
+            (Ok(_), Err(still_open)) => Err(still_open),
+            (Err(why), Err(still_open)) => Err(format!("{why}. {still_open}")),
+        }
     }
 
     pub fn install_zip(
@@ -3743,6 +3776,19 @@ pub mod macos {
         approved_replace: Option<&Path>,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
+        copy_app_then(app, mount, existing, destination, approved_replace, expect, &mut || Ok(()))
+    }
+
+    /// [`copy_app`], calling `copied` once the app is out of `mount`: its `Err` places nothing.
+    fn copy_app_then(
+        app: &CraftApp,
+        mount: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        approved_replace: Option<&Path>,
+        expect: &Expect<'_>,
+        copied: &mut dyn FnMut() -> Result<(), String>,
+    ) -> Result<PathBuf, String> {
         let prusa = artcraft_launcher_core::curated::PRUSA_SLICER;
         let mount = if (app.id, app.repo) == (prusa.id, prusa.repo) {
             let nested = mount.join("Original Prusa Drivers");
@@ -3767,6 +3813,7 @@ pub mod macos {
         let staging = super::staging_dir(&dir)?;
         let staged = staging.path().join(&bundle);
         copy_bundle(&src, &staged)?;
+        copied()?;
         let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
         check_and_swap(app, &staged, &dest, &found, expect, process::run_with_output)?;
         Ok(dest)
@@ -3811,6 +3858,33 @@ pub mod macos {
             return Err("the copied app is not an app directory".into());
         }
         Ok(())
+    }
+
+    #[test]
+    fn a_disk_image_that_stays_open_is_an_error_and_nothing_is_installed() {
+        let mount = Path::new("/private/tmp/shiftanything-dmg-test");
+        let mut calls = 0;
+        // A forced detach that works is enough.
+        assert!(close_image_with(mount, |args| if args.contains(&"-force") { Ok(String::new()) } else { Err("busy".into()) }).is_ok());
+        let error = close_image_with(mount, |_| {
+            calls += 1;
+            Err("busy".into())
+        })
+        .unwrap_err();
+        assert!(calls == 2 && error.contains("couldn't be closed") && error.contains("shiftanything-dmg-test"), "{error}");
+
+        let root = tempfile::tempdir().unwrap();
+        let (app, _) = detached_fixture(root.path());
+        let applications = root.path().join("Applications");
+        let source = root.path().join("mount");
+        let stuck = |_: &Path| Err("still open".to_string());
+        let expect = Expect { team: None, version: Some(&Version::new(1, 0, 0)) };
+        let result = with_open_image(&source, stuck, |close| copy_app_then(app, &source, None, Some(&applications), None, &expect, close));
+        assert_eq!(result, Err("still open".to_string()));
+        assert!(std::fs::read_dir(&applications).unwrap().next().is_none());
+        // A failure before the copy ends still says the image stayed open.
+        let error = with_open_image::<()>(&source, stuck, |_| Err("bad package".into())).unwrap_err();
+        assert!(error.contains("bad package") && error.contains("still open"), "{error}");
     }
 
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess

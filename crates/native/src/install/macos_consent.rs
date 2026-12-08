@@ -11,7 +11,7 @@ use artcraft_launcher_core::mac_consent::{self, MachO, Question, Recipe};
 use artcraft_launcher_core::{Asset, Release};
 use sha2::{Digest, Sha256};
 
-use super::macos::{DISK_IMAGES, applications_dir, copy_bundle, destination_for, detach, same_release};
+use super::macos::{DISK_IMAGES, applications_dir, close_image, copy_bundle, destination_for, detach, same_release, with_open_image};
 use super::{CraftApp, Installed, Paths, process, staging_dir, swap_into_place};
 use crate::mac_consent::CONSENT_REQUIRED;
 
@@ -57,7 +57,7 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
     let work = tempfile::tempdir_in(&place.paths.cache).map_err(|e| format!("couldn't create a folder to unpack the app ({e})"))?;
     if let Some(program) = recipe.program {
         let bundle = program_bundle(package, program, work.path())?;
-        return place_bundle(package, place, &bundle);
+        return place_bundle(package, place, &bundle, &mut || Ok(()));
     }
     let image = match recipe.inner {
         Some(inner) => {
@@ -80,9 +80,8 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
         .tempdir_in("/private/tmp")
         .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
     attach(&image, mount.path(), accepts, work.path())?;
-    let result = place_bundle(package, place, &mount.path().join(format!("{}.app", recipe.bundle)));
-    let _ = detach(mount.path());
-    result
+    let source = mount.path().join(format!("{}.app", recipe.bundle));
+    with_open_image(mount.path(), close_image, |close| place_bundle(package, place, &source, close))
 }
 
 /// Records the question and stops: the caller places nothing.
@@ -104,7 +103,8 @@ fn ask(package: &Package<'_>, paths: &Paths, license: Option<String>, apple_unch
     Err(format!("{}: {CONSENT_REQUIRED}", app.name))
 }
 
-fn place_bundle(package: &Package<'_>, place: &Place<'_>, source: &Path) -> Result<PathBuf, String> {
+/// `copied` is called once the app is out of `source`: its `Err` places nothing.
+fn place_bundle(package: &Package<'_>, place: &Place<'_>, source: &Path, copied: &mut dyn FnMut() -> Result<(), String>) -> Result<PathBuf, String> {
     let Package { app, recipe, release, sha256, .. } = *package;
     let name = format!("{}.app", recipe.bundle);
     if !std::fs::symlink_metadata(source).is_ok_and(|m| m.is_dir()) {
@@ -116,6 +116,7 @@ fn place_bundle(package: &Package<'_>, place: &Place<'_>, source: &Path) -> Resu
     let staging = staging_dir(&dir)?;
     let staged = staging.path().join(&name);
     copy_bundle(source, &staged)?;
+    copied()?;
     let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
     if let Some(want) = release.version.as_ref()
         && !found.version.as_ref().is_some_and(|version| same_release(version, want))

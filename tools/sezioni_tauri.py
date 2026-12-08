@@ -448,8 +448,8 @@ PC_TESTI = {
         "en": "one-click install, a direct link to the Explain section, signed updates like the other catalog apps. They do not run today: the signed release is missing.",
     },
     "community_testo": {
-        "it": "Gli spazi della community non sono ancora aperti: i tasti restano spenti finché gli account non esistono.",
-        "en": "The community spaces are not open yet: the buttons stay off until the accounts exist.",
+        "it": "Gli spazi della community non sono ancora aperti: il tasto resta spento finché l'account non esiste.",
+        "en": "The community spaces are not open yet: the button stays off until the account exists.",
     },
     "passi": {"it": "Cosa fa «Installa con un clic»", "en": "What “Install in one click” does"},
     "passi_nota": {
@@ -497,7 +497,7 @@ def link_upstream(lingua, href, testo, titolo=None):
 
 
 def pannello_prompticraft(lingua):
-    """La sezione della tavola 08. I tasti Discord e Reddit non hanno un indirizzo."""
+    """La sezione della tavola 08. Il tasto Discord non ha un indirizzo."""
     def bottone_spento(nome, nota_id):
         return (
             f'<button type="button" class="pc-off" aria-disabled="true" aria-describedby="{nota_id}">{escape(nome)}'
@@ -510,7 +510,7 @@ def pannello_prompticraft(lingua):
             f'<h2 class="pc-kicker">{escape(pt("community", lingua))}</h2>'
             f'<section class="pc-community" aria-label="{escape(pt("community", lingua))}">'
             f'<p id="{nota_id}">{escape(pt("community_testo", lingua))}</p>'
-            f'<div class="pc-off-row">{bottone_spento("Discord", nota_id)}{bottone_spento("Reddit", nota_id)}</div>'
+            f'<div class="pc-off-row">{bottone_spento("Discord", nota_id)}</div>'
             f'</section></div>'
         )
 

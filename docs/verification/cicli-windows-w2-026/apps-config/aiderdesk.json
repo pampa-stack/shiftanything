@@ -9,7 +9,7 @@
  "exes": [
   "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\aiderdesk\\aider-desk.exe"
  ],
- "build": 5,
+ "build": 10,
  "wait": 30,
  "old": {
   "tag": "v0.94.0",

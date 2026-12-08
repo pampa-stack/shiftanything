@@ -67,7 +67,6 @@ fn elevated_refusal(app: &CraftApp) -> String {
 /// Whether this process has an elevated token. When Windows cannot say, the answer is yes: the safe one.
 #[cfg(windows)]
 pub(crate) fn launcher_is_elevated() -> bool {
-    use winsafe::prelude::*;
     match winsafe::HACCESSTOKEN::GetCurrentProcessToken().GetTokenInformation(winsafe::co::TOKEN_INFORMATION_CLASS::Elevation) {
         Ok(winsafe::TokenInfo::Elevation(elevation)) => elevation.TokenIsElevated(),
         _ => true,

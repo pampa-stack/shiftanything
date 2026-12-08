@@ -27,6 +27,7 @@ Win
 $since = Get-Date; $since.ToString('o') | Set-Content "$D\\since.txt"
 $rel = Get-ChildItem C:\\sq\\w2\\releases -Filter '{a}-*.json'; "RELEASE_FILES=$($rel.Count)"
 V detect
+Reduced-Check
 Snap before-install
 V install, '{old['tag']}'
 Snap after-install; Scope before-install after-install
@@ -60,4 +61,4 @@ $f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-4.txt" -Value (@(
 
 # r: removes what an earlier try of this same cycle left (the app's own data and the folders named in `leftovers`), by exact path.
 left = [f"C:\\sq\\w2\\data-{a}"] + cfg.get('leftovers', [])
-(out / f'{a}-r.ps1').write_text("$ProgressPreference='SilentlyContinue'\n" + ''.join(f"if (Test-Path -LiteralPath '{p}') {{ Remove-Item -LiteralPath '{p}' -Recurse -Force; 'REMOVED {p}' }}\n" for p in left) + "Invoke-WebRequest http://10.0.2.2:8765/f/w2common.ps1 -OutFile C:\\sq\\w2\\w2common.ps1 -UseBasicParsing\n")
+(out / f'{a}-r.ps1').write_text("$ProgressPreference='SilentlyContinue'\n" + ''.join(f"if (Test-Path -LiteralPath '{p}') {{ Remove-Item -LiteralPath '{p}' -Recurse -Force; 'REMOVED {p}' }}\n" for p in left) + "Invoke-WebRequest http://10.0.2.2:8765/f/w2common.ps1 -OutFile C:\\sq\\w2\\w2common.ps1 -UseBasicParsing\nInvoke-WebRequest http://10.0.2.2:8765/f/w2reduced.ps1 -OutFile C:\\sq\\w2\\w2reduced.ps1 -UseBasicParsing\n")

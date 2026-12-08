@@ -9,7 +9,7 @@
  "exes": [
   "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\mister-download-manager\\misterdownloadmanager.exe"
  ],
- "build": 9,
+ "build": 10,
  "wait": 25,
  "old": {
   "tag": "v0.5.0",

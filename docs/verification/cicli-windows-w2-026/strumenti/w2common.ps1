@@ -36,16 +36,28 @@ public static class WAX3 {
 }
 "@
 }
+# The verifier runs with a reduced token (see reduced.ps1): the same account, NOT elevated, as a standard user's launcher would be. The launcher
+# refuses to run a setup when it is elevated, so the cycles must not run it elevated.
+. ([scriptblock]::Create([IO.File]::ReadAllText("$W\w2reduced.ps1")))
+function Reduced-Check {
+  "### reduced token"
+  $f = "$W\out\reduced-check.txt"; New-Item -ItemType Directory -Force "$W\out" | Out-Null; Remove-Item $f -ErrorAction SilentlyContinue
+  $line = 'cmd /s /c "reg add HKLM\Software\W2ReducedTest /f > "' + $f + '" 2>&1"'
+  $code = [Reduced2]::Run($line, 60000, $true, $true, 0)
+  "REDUCED_HKLM_WRITE exit=$code $((Get-Content $f -ErrorAction SilentlyContinue) -join ' ')"
+  if (Test-Path 'HKLM:\Software\W2ReducedTest') { Remove-Item 'HKLM:\Software\W2ReducedTest' -Force; 'REDUCED_TOKEN_WROTE_HKLM (removed)' }
+}
 function V {
   param([string[]]$a)
   "### $($a -join ' ')"
   $o = "$W\out\v.out"; $e = "$W\out\v.err"
   New-Item -ItemType Directory -Force "$W\out" | Out-Null
-  $p = Start-Process -FilePath $Exe -ArgumentList (@($App) + $a) -RedirectStandardOutput $o -RedirectStandardError $e -NoNewWindow -PassThru
-  $null = $p.Handle; $p.WaitForExit()
-  Get-Content $o, $e
-  "EXIT=$($p.ExitCode)"
-  if ($p.ExitCode -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n" + ((Get-Content $o, $e) -join "`n")) }
+  Remove-Item $o, $e -ErrorAction SilentlyContinue
+  $line = 'cmd /s /c "set SHIFT_WINDOWS_MSI_QA=disposable-vm& set SHIFT_WINDOWS_MSI_RELEASES=' + $env:SHIFT_WINDOWS_MSI_RELEASES + '& set SHIFT_WINDOWS_MSI_JOB_SECS=3600& "' + $Exe + '" ' + $App + ' ' + ($a -join ' ') + ' > "' + $o + '" 2> "' + $e + '""'
+  $code = [Reduced2]::Run($line, 7200000, $true, $true, 0)
+  Get-Content $o, $e -ErrorAction SilentlyContinue
+  "EXIT=$code"
+  if ($code -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$code`n" + ((Get-Content $o, $e -ErrorAction SilentlyContinue) -join "`n")) }
 }
 function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-Object Name, Id, MainWindowTitle, @{n='FileVersion';e={$_.MainModule.FileVersionInfo.FileVersion}}, @{n='Path';e={$_.Path}} | Format-Table -AutoSize | Out-String -Width 250 }
 # The app's main window, brought to the front; returns its rectangle so Shot can capture only that.

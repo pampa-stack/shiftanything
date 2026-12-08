@@ -95,13 +95,13 @@
   const confirmation = document.createElement('dialog');
   confirmation.className = 'native-confirmation';
   confirmation.setAttribute('aria-labelledby', 'native-confirmation-title');
-  confirmation.innerHTML = `<form method="dialog"><h2 id="native-confirmation-title"></h2><p></p><label class="native-first-open" hidden><input type="checkbox"> ${it?'Apri dopo l’installazione e mostra nel Dock':'Open after installation and show in the Dock'}</label><div class="native-decision"><button type="button" data-reject>${it?'Rifiuta':'Reject'}</button><button type="button" data-approve>${it?'Approva':'Approve'}</button></div></form>`;
+  confirmation.innerHTML = `<form method="dialog"><h2 id="native-confirmation-title"></h2><p></p><pre class="native-license" tabindex="0" role="region" aria-label="${it?'Testo della licenza':'License text'}" hidden></pre><label class="native-first-open" hidden><input type="checkbox"> ${it?'Apri dopo l’installazione e mostra nel Dock':'Open after installation and show in the Dock'}</label><div class="native-decision"><button type="button" data-reject>${it?'Rifiuta':'Reject'}</button><button type="button" data-approve>${it?'Approva':'Approve'}</button></div></form>`;
   const firstOpen = confirmation.querySelector('.native-first-open');
   const launchCheckbox = firstOpen.querySelector('input');
   document.body.append(confirmation);
   const labels = it ? {install:'Installa',update:'Aggiorna',open:'Apri',remove:'Rimuovi',cancel:'Annulla operazione',update_all:'Aggiorna tutte'} : {install:'Install',update:'Update',open:'Open',remove:'Remove',cancel:'Cancel operation',update_all:'Update all'};
   let pendingId;
-  let pendingAiId;
+  let pendingConsent, pendingAiId;
   const sizeFormatter = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 1});
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
@@ -356,7 +356,7 @@
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.pending_ai, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
+      snapshot.pending, snapshot.pending_ai, snapshot.consent, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;
@@ -436,6 +436,9 @@
     document.documentElement.dataset.nativeStarted = '';
     const controls = detail?.querySelector('.native-management');
     if (controls) controls.hidden = [...controls.children].every(child => child.hidden);
+    const license = confirmation.querySelector('.native-license');
+    const consent = snapshot.pending || snapshot.pending_ai ? undefined : snapshot.consent;
+    if (!consent) { pendingConsent = undefined; license.hidden = true; license.textContent = ''; }
     if (snapshot.pending) {
       pendingAiId = undefined;
       if (pendingId !== snapshot.pending.id) launchCheckbox.checked = Boolean(snapshot.offer_open_after_install);
@@ -482,14 +485,39 @@
       approveButton.textContent = it ? 'Approva' : 'Approve';
       approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = false;
       if (!confirmation.open) confirmation.showModal();
+    } else if (consent) {
+      pendingId = undefined;
+      pendingAiId = undefined;
+      pendingConsent = {appId:consent.app, sha256:consent.sha256};
+      firstOpen.hidden = true;
+      const who = `${consent.name} ${consent.version}`;
+      const source = `${consent.publisher} (github.com/${consent.repo})`;
+      confirmation.querySelector('h2').textContent = consent.license
+        ? (it ? `Licenza di ${consent.name}` : `${consent.name} license`)
+        : (it ? `Installare ${consent.name} senza il controllo di Apple?` : `Install ${consent.name} without Apple’s check?`);
+      confirmation.querySelector('p').textContent = consent.license
+        ? (it
+          ? `${who}, pubblicata da ${source}, chiede di accettare questa licenza prima di aprire il disco di installazione. Se rifiuti non viene installato niente.`
+          : `${who}, published by ${source}, asks you to accept this license before its disk image is opened. If you refuse, nothing is installed.`)
+        : (it
+          ? `${who} è pubblicata da ${source}. Apple non l’ha controllata. Il file scaricato è quello pubblicato. Se accetti, Sh*ftAnything la installa e toglie il blocco di quarantena solo dalla sua cartella.`
+          : `${who} is published by ${source}. Apple has not checked it. The download is the published file. If you accept, Sh*ftAnything installs it and removes the quarantine mark from its own folder only.`);
+      license.hidden = !consent.license;
+      if (license.textContent !== (consent.license || '')) license.textContent = consent.license || '';
+      const approveButton = confirmation.querySelector('[data-approve]');
+      approveButton.textContent = consent.license ? (it ? 'Accetto la licenza' : 'Accept license') : (it ? 'Accetto e installa' : 'Accept and install');
+      approveButton.disabled = confirmation.querySelector('[data-reject]').disabled = false;
+      if (!confirmation.open) confirmation.showModal();
     } else { pendingId=undefined; pendingAiId=undefined; if (confirmation.open) confirmation.close(); }
   }
   document.addEventListener('app-detail-open', () => { if (current) render(current, {force:true}); });
   async function decide(approve) {
-    if ((!pendingId && !pendingAiId) || requesting) return;
+    if ((!pendingId && !pendingAiId && !pendingConsent) || requesting) return;
     requesting=true;
     try {
-      if (pendingAiId) {
+      if (pendingConsent) {
+        await invoke('decide_consent',{...pendingConsent,approve});
+      } else if (pendingAiId) {
         await invoke('decide_ai_action',{requestId:pendingAiId,approve});
       } else {
         const openAfterInstall = approve && !firstOpen.hidden && launchCheckbox.checked;

@@ -125,9 +125,19 @@ impl From<RunError> for String {
 }
 
 /// [`run_command_with_output`], saying whether a failure was the deadline.
-pub(crate) fn run_command_bounded(mut cmd: Command, program: &str, timeout: Duration) -> Result<RunOutput, RunError> {
+pub(crate) fn run_command_bounded(cmd: Command, program: &str, timeout: Duration) -> Result<RunOutput, RunError> {
+    run_bounded(cmd, Stdio::null(), program, timeout)
+}
+
+/// [`run_command`] for a helper that reads an answer from its standard input.
+#[cfg(target_os = "macos")]
+pub(crate) fn run_with_input(cmd: Command, input: std::fs::File, program: &str, timeout: Duration) -> Result<String, String> {
+    output_result(program, run_bounded(cmd, input.into(), program, timeout).map_err(String::from)?)
+}
+
+fn run_bounded(mut cmd: Command, input: Stdio, program: &str, timeout: Duration) -> Result<RunOutput, RunError> {
     let mut child = cmd
-        .stdin(Stdio::null())
+        .stdin(input)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()

@@ -22,6 +22,7 @@ pub mod hosted_catalog;
 pub mod http;
 pub mod install;
 pub mod login;
+pub mod mac_consent;
 pub mod manifest;
 #[cfg(any(windows, test))]
 mod msi_context;

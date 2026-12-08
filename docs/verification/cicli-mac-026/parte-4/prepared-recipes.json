@@ -578,7 +578,7 @@
       "mac_team": "5433B4KXM8",
       "mac_bundle_name": "LabPlot",
       "former_bundle_names": [],
-      "qualified": true,
+      "qualified": false,
       "enabled_in_product": true,
       "packages": [
         {

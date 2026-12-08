@@ -1,3 +1,5 @@
+Controprova metadata successiva: tutti i3819nomi erano già nel baseline privato readonly-identity.72xf0s4v/outside-baseline.json (224485voci,anteriore alle18:15UTC e alla installazione LabPlot). Zero nomi assenti in quel baseline. Verificata soltanto appartenenza dei percorsi,mai contenuti personali.
+
 LabPlot NON RIPETUTA:STOP prima apertura dopoinstall40.374s. Il collector aggiunge Python e org.python.python dal runtime incluso e trova3819nomi già preesistenti. Non prova scritture LabPlot;nessun contenuto letto/toccato. Profilo rimosso/keychain invariato/zero nuovi nomi;gateCGAX e assenza processi/profili privati ricontrollati dopo exit1. Home/host/account anonimizzati. Elenco nominativo completo falso-positivo conservato privatamente;qui12prefissi con conteggi.
 
 PASS identity seed before profile labplot ["5433b4kxm8", "k desktop environment e.v.", "labplot", "org.kde.labplot"]

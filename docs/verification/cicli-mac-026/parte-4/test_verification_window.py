@@ -24,7 +24,7 @@ def progress():
 
 
 class VerificationTests(unittest.TestCase):
-    def run_gate(self, observation, timeout=False):
+    def run_gate(self, observation, timeout=False, observer_code=0, app_name='JASP'):
         clock = [0.0]
         visible = [True]
         def result(code, text):
@@ -34,7 +34,7 @@ class VerificationTests(unittest.TestCase):
                 return (result(0, 'CGWINDOW pid=42 width=400 height=70 onscreen=true') if visible[0]
                         else result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42'))
             if args[0].endswith('/verification-window'):
-                return result(0, json.dumps(observation))
+                return result(observer_code, json.dumps(observation))
             return result(0, '0 AXWindow') if visible[0] else result(1, 'NO WINDOWS trusted=true')
         def sleep(_):
             clock[0] = 300.0 if timeout else 1.0
@@ -43,7 +43,19 @@ class VerificationTests(unittest.TestCase):
              patch.object(common.subprocess, 'run', side_effect=run), \
              patch.object(common.time, 'monotonic', side_effect=lambda: clock[0]), \
              patch.object(common.time, 'sleep', side_effect=sleep):
-            common.system_windows(Path('/own'), verifying_app='JASP')
+            common.system_windows(Path('/own'), verifying_app=app_name)
+
+    def test_unavailable_or_wrong_owner_observer_stops_even_with_valid_text(self):
+        for code in (1, 77):
+            with self.subTest(code=code), self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+                self.run_gate(progress(), observer_code=code)
+
+    def test_exception_uses_the_exact_current_app_name_for_other_apps(self):
+        observed = progress()
+        observed['windows'][0][1]['text'] = 'Verifico “kid3”…'
+        self.run_gate(observed, app_name='kid3')
+        with self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+            self.run_gate(observed, app_name='Scribus')
 
     def test_only_progress_is_a_notice_then_disappearance_allows_continuing(self):
         self.run_gate(progress())

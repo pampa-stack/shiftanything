@@ -1,5 +1,7 @@
 **Esito corrente parte4:**3nuovequalifiche(Frescobaldi,TigerVNC,LibrePCB),Mac182. [LibrePCB2.1.0→2.1.1](librepcb-native-pass.txt) passa ciclo ecleanup. GRASS **non provata, scaricamento lento** dopo [timeout920s](grass-native-help-cache-timeout.txt),primaapertura;MAINde4d12autorizza nuova prova a fine lotto conprefetchSHA. ResticBrowser supera firma/notarizzazione ma [AppSandboxSTOP](receipts/restic-browser-plain-tar.json),maiaperta. I paragrafi seguenti conservano la storia del censimento; non descrivono lo stato corrente dei cicli.
 
+**JASP, stato attuale:** non provata per osservatore della verifica macOS non funzionante; non esclusa. Due installazioni vecchie PASS, nessun aggiornamento completato. [Secondo STOP e diagnosi](jasp-native-observer-stop.txt). MAIN autorizza le altre candidate e un ultimo JASP a fine lotto dopo correzione/test observer.
+
 # Cicli Mac 0.26 — parte 4
 
 **Aggiornamento dopo i cicli:** Frescobaldi4.0.5→4.0.7 completa installa/apri/aggiorna normalmente/riapri/rimuovi e controlli metodoA: [ricevuta](frescobaldi-native-pass.txt). Prima nuova qualifica di questa parte, Mac179→180. I numeri e gli STOP sotto conservano la storia del filtro iniziale. Jellyfin si ferma prima apertura per perdita della firma nella copia (#394), non è qualificata.

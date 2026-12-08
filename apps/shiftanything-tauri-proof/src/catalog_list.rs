@@ -195,7 +195,7 @@ pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
             }
         }
         // Installed after the person's consent (`mac_consent`): the same «Installa».
-        let apple_silicon = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let apple_silicon = Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
         if let Some(names) = platform_names(Some(apple_silicon)) {
             map.entry(names).or_default().extend(artcraft_launcher_core::mac_consent::offered(apple_silicon).map(str::to_owned));
         }

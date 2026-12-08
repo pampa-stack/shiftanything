@@ -1,0 +1,14 @@
+2026-12-07T23:59:08+01:00
+ARTIFACT 551fdf19e17a7848ad45837b90896327c7fd0449d569e781db8627fc06a1540b 31924503 https://github.com/Yubico/yubioath-flutter/releases/download/7.5.0/yubico-authenticator-7.5.0-macos.dmg
+BUNDLE Yubico Authenticator.app
+CFBundleIdentifier=com.yubico.yubioath
+CFBundleShortVersionString=7.5.0
+CFBundleVersion=70311
+CFBundleExecutable=Yubico Authenticator
+x86_64 arm64
+Identifier=com.yubico.yubioath
+TeamIdentifier=LQA3CS5MM7
+<proof>/preflight/yubico-authenticator/7.5.0/mount/Yubico Authenticator.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Yubico Limited (LQA3CS5MM7)
+PERMISSION com.apple.security.app-sandbox

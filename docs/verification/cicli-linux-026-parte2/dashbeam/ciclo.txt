@@ -1,0 +1,32 @@
+2026-12-07T22:44:08+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58475204608
+DIGESTS launcher=sha256sum=github 7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+OFFICIAL v0.7.2 AppImage https://github.com/tonyantony300/dashbeam/releases/download/v0.7.2/DashBeam_0.7.2_amd64.AppImage bytes=96737784 sha256=7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 0, minor: 7, patch: 2 }) Launcher "/home/ubuntu/Applications/DashBeam_0.7.2_amd64.AppImage"
+FILE /home/ubuntu/Applications/DashBeam_0.7.2_amd64.AppImage version=0.7.2 bytes=96737784 sha256=7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+PASS dashbeam install 1976 ms "DashBeam installed: 0.7.2"
+DIGESTS launcher=sha256sum=github 7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+OFFICIAL v0.7.2 AppImage https://github.com/tonyantony300/dashbeam/releases/download/v0.7.2/DashBeam_0.7.2_amd64.AppImage bytes=96737784 sha256=7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+DETECTED before open-old: Some("0.7.2") Some((Launcher, "/home/ubuntu/Applications/DashBeam_0.7.2_amd64.AppImage"))
+PASS dashbeam open-old 5032 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=696320 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=DashBeam
+DIGESTS launcher=sha256sum=github a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+OFFICIAL v0.7.3 AppImage https://github.com/tonyantony300/dashbeam/releases/download/v0.7.3/DashBeam_0.7.3_amd64.AppImage bytes=97417720 sha256=a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+DIGESTS launcher=sha256sum=github 7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+OFFICIAL v0.7.2 AppImage https://github.com/tonyantony300/dashbeam/releases/download/v0.7.2/DashBeam_0.7.2_amd64.AppImage bytes=96737784 sha256=7ee12db9cabd04dfffc05e1661317579ddbd8f04da12df9cc738dba1102726ea
+DETECTED before update: Some("0.7.2") Some((Launcher, "/home/ubuntu/Applications/DashBeam_0.7.2_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 0, minor: 7, patch: 3 }) Launcher "/home/ubuntu/Applications/DashBeam_0.7.3_amd64.AppImage"
+FILE /home/ubuntu/Applications/DashBeam_0.7.3_amd64.AppImage version=0.7.3 bytes=97417720 sha256=a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+PASS dashbeam update 1844 ms "DashBeam updated to 0.7.3"
+DIGESTS launcher=sha256sum=github a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+OFFICIAL v0.7.3 AppImage https://github.com/tonyantony300/dashbeam/releases/download/v0.7.3/DashBeam_0.7.3_amd64.AppImage bytes=97417720 sha256=a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+DETECTED before open-new: Some("0.7.3") Some((Launcher, "/home/ubuntu/Applications/DashBeam_0.7.3_amd64.AppImage"))
+PASS dashbeam open-new 5019 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=696320 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=DashBeam
+DIGESTS launcher=sha256sum=github a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+OFFICIAL v0.7.3 AppImage https://github.com/tonyantony300/dashbeam/releases/download/v0.7.3/DashBeam_0.7.3_amd64.AppImage bytes=97417720 sha256=a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9
+DETECTED before remove: Some("0.7.3") Some((Launcher, "/home/ubuntu/Applications/DashBeam_0.7.3_amd64.AppImage"))
+PASS dashbeam remove 201 ms "DashBeam was removed"
+2026-12-07T22:45:27+00:00	PASS NATIVE CYCLE dashbeam; DATA KEPT

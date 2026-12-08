@@ -1,0 +1,44 @@
+2026-12-07T22:30:17+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58479980544
+DIGESTS launcher=sha256sum=github 63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+OFFICIAL v3.0.8 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_amd64.deb bytes=38436438 sha256=63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+DETECTED before refuse-install: None None
+REFUSED hula refuse-install 2084 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+OFFICIAL v3.0.8 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_amd64.deb bytes=38436438 sha256=63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 3, minor: 0, patch: 8 }) Deb "/usr/bin/hula"
+DPKG hu-la 3.0.8 HuLa_3.0.8_amd64.deb bytes=38436438 sha256=63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+PASS hula install 4735 ms "HuLa installed: 3.0.8"
+DIGESTS launcher=sha256sum=github 63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+OFFICIAL v3.0.8 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_amd64.deb bytes=38436438 sha256=63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+DETECTED before open-old: Some("3.0.8") Some((Deb, "/usr/bin/hula"))
+PASS hula open-old 5045 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=143360 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194319 title=HuLa
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+OFFICIAL v3.0.9 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_amd64.deb bytes=38428628 sha256=9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+DIGESTS launcher=sha256sum=github 63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+OFFICIAL v3.0.8 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_amd64.deb bytes=38436438 sha256=63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+DETECTED before refuse-update: Some("3.0.8") Some((Deb, "/usr/bin/hula"))
+REFUSED hula refuse-update 3998 ms still Some("3.0.8"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+OFFICIAL v3.0.9 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_amd64.deb bytes=38428628 sha256=9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+DIGESTS launcher=sha256sum=github 63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+OFFICIAL v3.0.8 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_amd64.deb bytes=38436438 sha256=63b7b373c4d95eb9acdd328bbe72dbe9d922ee291123d0e028b11aec35e991d2
+DETECTED before update: Some("3.0.8") Some((Deb, "/usr/bin/hula"))
+DETECTED after update: Some(Version { major: 3, minor: 0, patch: 9 }) Deb "/usr/bin/hula"
+DPKG hu-la 3.0.9 HuLa_3.0.9_amd64.deb bytes=38428628 sha256=9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+PASS hula update 16229 ms "HuLa updated to 3.0.9"
+DIGESTS launcher=sha256sum=github 9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+OFFICIAL v3.0.9 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_amd64.deb bytes=38428628 sha256=9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+DETECTED before open-new: Some("3.0.9") Some((Deb, "/usr/bin/hula"))
+PASS hula open-new 5158 ms "Launch request accepted"
+CAPTURE open-new attempts=13 area=143360 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194319 title=HuLa
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+OFFICIAL v3.0.9 Deb https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_amd64.deb bytes=38428628 sha256=9bdba188de092a542204f8449c6b387ae5f5ad639af551f705191e4231db4235
+DETECTED before remove: Some("3.0.9") Some((Deb, "/usr/bin/hula"))
+PASS hula remove 3212 ms "HuLa was removed"
+2026-12-07T22:38:03+00:00	PASS NATIVE CYCLE hula; DATA KEPT

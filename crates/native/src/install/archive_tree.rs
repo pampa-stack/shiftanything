@@ -1,7 +1,7 @@
-//! A self-contained app folder shipped as a reviewed `.tar.xz` or `.tar.gz` (Linux).
+//! A self-contained app folder shipped as a reviewed `.tar.xz`, `.tar.gz` or `.zip` (Linux).
 //!
 //! A `.tar.xz` is decompressed by the system `xz`, a `.tar.gz` by `flate2`; both are read by the
-//! `tar` crate, so no new dependency is needed. The format is read from the file's first bytes, not
+//! `tar` crate. A `.zip` is read by the `zip` crate, which the launcher already uses elsewhere. The format is read from the file's first bytes, not
 //! from its name. Only reviewed archives reach it: Umi-OCR
 //! ([`PackageKind::TarXz`](artcraft_launcher_core::PackageKind), `artcraft_launcher_core::pending`)
 //! and the apps of `artcraft_launcher_core::archivi_linux` (`PackageKind::TarGzFolder`).
@@ -188,12 +188,79 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
     Ok(top)
 }
 
-/// Reads `file`, a `.tar.gz` or a `.tar.xz`, into `staged`. The format comes from the first bytes:
-/// gzip starts with `1f 8b`, and anything else goes to `xz`, which refuses what it can't read.
+/// Reads `file`, a `.tar.gz`, a `.zip` or a `.tar.xz`, into `staged`. The format comes from the first bytes:
+/// gzip starts with `1f 8b`, a ZIP with `PK\x03\x04`, and anything else goes to `xz`, which refuses what it can't read.
 fn unpack(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
-    let mut magic = [0u8; 2];
-    let gzip = std::fs::File::open(file).and_then(|mut f| f.read_exact(&mut magic)).is_ok() && magic == [0x1f, 0x8b];
-    if gzip { unpack_gz(file, staged, options) } else { unpack_xz(file, staged, options) }
+    let mut magic = [0u8; 4];
+    let read = std::fs::File::open(file).and_then(|mut f| f.read_exact(&mut magic)).is_ok();
+    if read && magic[..2] == [0x1f, 0x8b] {
+        unpack_gz(file, staged, options)
+    } else if read && magic == *b"PK\x03\x04" {
+        unpack_zip(file, staged, options)
+    } else {
+        unpack_xz(file, staged, options)
+    }
+}
+
+/// Reads a `.zip` into `staged` with the rules of the tar readers: only files and folders (a link, or any entry with an
+/// odd type, is refused), no encrypted entry, plain relative names without `\`, no path twice, the reviewed number of
+/// entries and size (counted from what is really read, not from what the header says), the execute bits kept and
+/// setuid, setgid and sticky dropped.
+fn unpack_zip(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+    let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+    let mut archive = zip::ZipArchive::new(std::io::BufReader::new(source)).map_err(|e| format!("the archive is damaged ({e})"))?;
+    if archive.len() > options.entries {
+        return Err("the archive has too many entries".into());
+    }
+    let mut bytes = 0u64;
+    let mut seen = std::collections::HashSet::new();
+    let mut directories: Vec<PathBuf> = Vec::new();
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index).map_err(|e| format!("invalid zip entry ({e})"))?;
+        if entry.encrypted() {
+            return Err("the archive contains an entry type the launcher doesn't accept".into());
+        }
+        let mode = entry.unix_mode().unwrap_or(if entry.is_dir() { 0o755 } else { 0o644 });
+        // S_IFMT: 0o100000 a file, 0o040000 a folder; a link, a device, a pipe are refused.
+        let kind = mode & 0o170000;
+        if kind != 0 && kind != 0o100000 && kind != 0o040000 {
+            return Err("the archive contains an entry type the launcher doesn't accept".into());
+        }
+        let raw = entry.name().map_err(|_| "the archive contains a path outside its folder".to_string())?.into_owned();
+        let path = Path::new(raw.strip_prefix("./").unwrap_or(&raw).trim_end_matches('/'));
+        if raw.is_empty() || path.as_os_str().is_empty() || !plain_relative(path) || raw.contains('\\') || raw.starts_with('/') {
+            return Err("the archive contains a path outside its folder".into());
+        }
+        if !seen.insert(path.to_path_buf()) {
+            return Err("the archive contains the same path twice".into());
+        }
+        let target = staged.join(path);
+        if entry.is_dir() {
+            std::fs::create_dir_all(&target).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+            directories.push(target);
+            continue;
+        }
+        if let Some(parent) = target.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| format!("couldn't unpack an archive folder ({e})"))?;
+        }
+        let left = options.bytes.saturating_sub(bytes);
+        let mut out = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(mode & 0o777)
+            .open(&target)
+            .map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+        let written =
+            std::io::copy(&mut (&mut entry).take(left.saturating_add(1)), &mut out).map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+        bytes = bytes.saturating_add(written);
+        if bytes > options.bytes {
+            return Err("the archive is larger than the reviewed limit".into());
+        }
+    }
+    for dir in directories.iter().rev() {
+        make_owner_writable(dir)?;
+    }
+    Ok(())
 }
 
 fn unpack_gz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
@@ -1358,5 +1425,86 @@ mod tests {
         let tight_bytes = Options { bytes: 3, ..Options::DEFAULT };
         assert!(install_with(&app(), &file, &LAYOUT, &paths, tight_bytes).unwrap_err().contains("larger than the reviewed limit"));
         install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 6, bytes: 100, ..Options::DEFAULT }).unwrap();
+    }
+
+    /// A `.zip` with the entries given as (name, content, unix mode); a name ending in `/` is a folder, a mode of
+    /// 0o120777 a link whose target is the content.
+    fn zip_file(dir: &Path, name: &str, items: &[(&str, &[u8], u32)]) -> PathBuf {
+        let out = dir.join(name);
+        let mut writer = zip::ZipWriter::new(std::fs::File::create(&out).unwrap());
+        for (path, data, mode) in items {
+            let options = zip::write::SimpleFileOptions::default().unix_permissions(*mode);
+            if path.ends_with('/') {
+                writer.add_directory(*path, options).unwrap();
+            } else if mode & 0o170000 == 0o120000 {
+                writer.add_symlink(*path, std::str::from_utf8(data).unwrap(), options).unwrap();
+            } else {
+                writer.start_file(*path, options).unwrap();
+                writer.write_all(data).unwrap();
+            }
+        }
+        writer.finish().unwrap();
+        out
+    }
+
+    #[test]
+    fn a_zip_installs_updates_and_keeps_the_users_settings_like_a_tarball() {
+        let (root, paths) = setup();
+        let good = |version: &str| {
+            let script = format!("#!/bin/sh\necho {version}\n");
+            zip_file(
+                root.path(),
+                &format!("demo-{version}.zip"),
+                &[
+                    ("demo/", b"", 0o755),
+                    ("demo/run.sh", script.as_bytes(), 0o644),
+                    ("demo/data/", b"", 0o755),
+                    ("demo/data/.settings", b"default", 0o4600),
+                ],
+            )
+        };
+        let entry = install(&app(), &good("1"), &LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(&entry).unwrap(), "#!/bin/sh\necho 1\n");
+        assert_ne!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111, 0, "the entry runs");
+        let settings = paths.apps().join("umi-ocr/data/.settings");
+        assert_eq!(std::fs::metadata(&settings).unwrap().permissions().mode() & 0o7000, 0, "setuid is dropped");
+        std::fs::write(&settings, "mine").unwrap();
+        install(&app(), &good("2"), &LAYOUT, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(&settings).unwrap(), "mine", "the user's settings survive the update");
+        assert!(std::fs::read_to_string(&entry).unwrap().contains("echo 2"));
+    }
+
+    #[test]
+    fn hostile_zips_are_refused_and_never_disturb_the_installed_copy() {
+        let (root, paths) = setup();
+        let ok: &[(&str, &[u8], u32)] = &[("demo/", b"", 0o755), ("demo/run.sh", b"x", 0o755)];
+        install(&app(), &zip_file(root.path(), "good.zip", ok), &LAYOUT, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/run.sh");
+        let before = std::fs::read(&entry).unwrap();
+        let with = |extra: (&'static str, &'static [u8], u32)| {
+            let mut items = ok.to_vec();
+            items.push(extra);
+            items
+        };
+        let hostile: Vec<(&str, Vec<(&str, &[u8], u32)>, &str)> = vec![
+            ("parent path", with(("demo/../escape", b"x", 0o644)), "outside its folder"),
+            ("absolute path", with(("/tmp/escape", b"x", 0o644)), "outside its folder"),
+            ("backslash path", with(("demo\\evil", b"x", 0o644)), "outside its folder"),
+            ("link", with(("demo/up", b"/etc", 0o120777)), "entry type the launcher doesn't accept"),
+            ("device", with(("demo/dev", b"", 0o020644)), "entry type the launcher doesn't accept"),
+            ("same path twice", with(("./demo/run.sh", b"y", 0o755)), "the same path twice"),
+        ];
+        for (what, items, why) in hostile {
+            let file = zip_file(root.path(), "hostile.zip", &items);
+            let error = install(&app(), &file, &LAYOUT, &paths).unwrap_err();
+            assert!(error.contains(why), "{what}: {error}");
+            assert_eq!(std::fs::read(&entry).unwrap(), before, "{what}: the installed copy is untouched");
+            assert!(!paths.apps().join("escape").exists() && !root.path().join("escape").exists(), "{what}: nothing escaped");
+        }
+        let file = zip_file(root.path(), "many.zip", ok);
+        assert!(install_with(&app(), &file, &LAYOUT, &paths, Options { entries: 1, ..Options::DEFAULT }).unwrap_err().contains("too many entries"));
+        let big = zip_file(root.path(), "big.zip", &[("demo/", b"", 0o755), ("demo/run.sh", &[b'x'; 5000], 0o755)]);
+        assert!(install_with(&app(), &big, &LAYOUT, &paths, Options { bytes: 1000, ..Options::DEFAULT }).unwrap_err().contains("larger than"));
+        assert_eq!(std::fs::read(&entry).unwrap(), before);
     }
 }

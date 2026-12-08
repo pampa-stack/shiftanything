@@ -1,0 +1,50 @@
+{
+  "id": "darktable-current",
+  "url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg",
+  "filename": "darktable-5.6.2-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:55:20+0100",
+  "checks": {
+    "bundles": [
+      "darktable.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "darktable.app",
+        "identity": {
+          "CFBundleIdentifier": "org.darktable",
+          "CFBundleShortVersionString": "5.6.2",
+          "CFBundleVersion": "5.6.2.0",
+          "CFBundleExecutable": "darktable"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.darktable",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 88884896,
+  "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 88884896,
+    "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c"
+  },
+  "app_id": "darktable",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "5.6.2",
+    "tag": "release-5.6.2",
+    "name": "darktable-5.6.2-arm64.dmg",
+    "url": "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg",
+    "bytes": 88884896,
+    "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+    "source": "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-04T16:36:31Z"
+  }
+}

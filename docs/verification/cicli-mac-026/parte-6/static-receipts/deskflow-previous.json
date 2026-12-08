@@ -1,0 +1,29 @@
+{
+  "id": "deskflow-previous",
+  "url": "https://github.com/deskflow/deskflow/releases/download/v1.26.0/deskflow-1.26.0-macos-arm64.dmg",
+  "filename": "deskflow-1.26.0-macos-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:50+0100",
+  "checks": {},
+  "bytes": 28361858,
+  "sha256": "bae6befc2c3119de3d751c1200aab30af3efa5496e91d5ca1029cc388eea69c5",
+  "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+  "published_receipt": {
+    "bytes": 28361858,
+    "sha256": "bae6befc2c3119de3d751c1200aab30af3efa5496e91d5ca1029cc388eea69c5"
+  },
+  "app_id": "deskflow",
+  "pair_index": 0,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "1.26.0",
+    "tag": "v1.26.0",
+    "name": "deskflow-1.26.0-macos-arm64.dmg",
+    "url": "https://github.com/deskflow/deskflow/releases/download/v1.26.0/deskflow-1.26.0-macos-arm64.dmg",
+    "bytes": 28361858,
+    "sha256": "bae6befc2c3119de3d751c1200aab30af3efa5496e91d5ca1029cc388eea69c5",
+    "source": "https://github.com/deskflow/deskflow/releases/tag/v1.26.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-02-16T13:37:47Z"
+  }
+}

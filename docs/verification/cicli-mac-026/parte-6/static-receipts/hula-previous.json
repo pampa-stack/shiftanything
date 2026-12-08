@@ -1,0 +1,29 @@
+{
+  "id": "hula-previous",
+  "url": "https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_aarch64.dmg",
+  "filename": "HuLa_3.0.8_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:22:55+0100",
+  "checks": {},
+  "bytes": 36518349,
+  "sha256": "935b0f393fde8c5a5c32a83ad459cc0fb984527e44c1e4cc0a118bd826d2bc98",
+  "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+  "published_receipt": {
+    "bytes": 36518349,
+    "sha256": "935b0f393fde8c5a5c32a83ad459cc0fb984527e44c1e4cc0a118bd826d2bc98"
+  },
+  "app_id": "hula",
+  "pair_index": 0,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "3.0.8",
+    "tag": "v3.0.8",
+    "name": "HuLa_3.0.8_aarch64.dmg",
+    "url": "https://github.com/HuLaSpark/HuLa/releases/download/v3.0.8/HuLa_3.0.8_aarch64.dmg",
+    "bytes": 36518349,
+    "sha256": "935b0f393fde8c5a5c32a83ad459cc0fb984527e44c1e4cc0a118bd826d2bc98",
+    "source": "https://github.com/HuLaSpark/HuLa/releases/tag/v3.0.8",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2025-12-31T11:21:01Z"
+  }
+}

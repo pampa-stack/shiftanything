@@ -1,0 +1,50 @@
+{
+  "id": "readany-previous",
+  "url": "https://github.com/codedogQBY/ReadAny/releases/download/v1.3.6/ReadAny_1.3.6_aarch64.dmg",
+  "filename": "ReadAny_1.3.6_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:14:20+0100",
+  "checks": {
+    "bundles": [
+      "ReadAny.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "ReadAny.app",
+        "identity": {
+          "CFBundleIdentifier": "com.readany.app",
+          "CFBundleShortVersionString": "1.3.6",
+          "CFBundleVersion": "1.3.6",
+          "CFBundleExecutable": "app"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=app-606872b7cd761b3c",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/ReadAny.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 21897045,
+  "sha256": "9ade724871aaffdd915938d174b18c7f54c7f296a871b51556fb0abd31fa85b7",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 21897045,
+    "sha256": "9ade724871aaffdd915938d174b18c7f54c7f296a871b51556fb0abd31fa85b7"
+  },
+  "app_id": "readany",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.3.6",
+    "tag": "v1.3.6",
+    "name": "ReadAny_1.3.6_aarch64.dmg",
+    "url": "https://github.com/codedogQBY/ReadAny/releases/download/v1.3.6/ReadAny_1.3.6_aarch64.dmg",
+    "bytes": 21897045,
+    "sha256": "9ade724871aaffdd915938d174b18c7f54c7f296a871b51556fb0abd31fa85b7",
+    "source": "https://github.com/codedogQBY/ReadAny/releases/tag/v1.3.6",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-08-16T07:35:40Z"
+  }
+}

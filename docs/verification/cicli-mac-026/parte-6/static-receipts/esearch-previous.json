@@ -1,0 +1,50 @@
+{
+  "id": "esearch-previous",
+  "url": "https://github.com/xushengfeng/eSearch/releases/download/15.7.1/eSearch-15.7.1-darwin-arm64.dmg",
+  "filename": "eSearch-15.7.1-darwin-arm64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:58:17+0100",
+  "checks": {
+    "bundles": [
+      "e-search.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "e-search.app",
+        "identity": {
+          "CFBundleIdentifier": "com.esearch.app",
+          "CFBundleShortVersionString": "15.7.1",
+          "CFBundleVersion": "15.7.1",
+          "CFBundleExecutable": "e-search"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/e-search.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 180749666,
+  "sha256": "37ee2cfe83c0f07c85a41d096ca281687580445a1a82d544eb14b1c8c39573bd",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 180749666,
+    "sha256": "37ee2cfe83c0f07c85a41d096ca281687580445a1a82d544eb14b1c8c39573bd"
+  },
+  "app_id": "esearch",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "15.7.1",
+    "tag": "15.7.1",
+    "name": "eSearch-15.7.1-darwin-arm64.dmg",
+    "url": "https://github.com/xushengfeng/eSearch/releases/download/15.7.1/eSearch-15.7.1-darwin-arm64.dmg",
+    "bytes": 180749666,
+    "sha256": "37ee2cfe83c0f07c85a41d096ca281687580445a1a82d544eb14b1c8c39573bd",
+    "source": "https://github.com/xushengfeng/eSearch/releases/tag/15.7.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-04T08:30:55Z"
+  }
+}

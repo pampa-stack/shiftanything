@@ -1,0 +1,9 @@
+{
+  "commit": "c5e725e8c80a98b6d370dd92260ff559e2e82b8b",
+  "files": {
+    "docs/verification/cicli-mac-026/parte-6/static-pairs.py": "c57a9dc94890c62865b3575c0c876e6daa7e739a2a3cd93d2802120e455baaea",
+    "docs/verification/cicli-mac-026/parte-4/static-air.py": "719351413fa7148bd1b1eb345b1e4393945b39d762baa2d48854fffd2d48b489",
+    "docs/verification/mac-ssh-keychain-280/permission-keys.sh": "d0f9bf4dbc44f67145552cf832b2971254c41b6347c565c32f281fd52234c517",
+    "docs/verification/cicli-mac-026/parte-4/preliminary-open.py": "61335626a46aded69ecfbbea4664202784596f4d78703553f51cdbc40e2c0c05"
+  }
+}

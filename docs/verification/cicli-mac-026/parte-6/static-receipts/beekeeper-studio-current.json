@@ -1,0 +1,58 @@
+{
+  "id": "beekeeper-studio-current",
+  "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64-mac.zip",
+  "filename": "Beekeeper-Studio-6.3.5-arm64-mac.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:33:56+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "Beekeeper Studio.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Beekeeper Studio.app",
+        "identity": {
+          "CFBundleIdentifier": "io.beekeeperstudio.desktop",
+          "CFBundleShortVersionString": "6.3.5",
+          "CFBundleVersion": "6.3.5",
+          "CFBundleExecutable": "Beekeeper Studio"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=io.beekeeperstudio.desktop",
+          "TeamIdentifier=7KK583U8H2"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Matthew Rathbone (7KK583U8H2)"
+        ],
+        "permissions": "PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription"
+      }
+    ]
+  },
+  "bytes": 378600464,
+  "sha256": "962c532a87bd9c160f6529650dcff4cece54acbdec460abb68a9ecf8ec4651b1",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 378600464,
+    "sha256": "962c532a87bd9c160f6529650dcff4cece54acbdec460abb68a9ecf8ec4651b1"
+  },
+  "app_id": "beekeeper-studio",
+  "pair_index": 1,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "6.3.5",
+    "tag": "v6.3.5",
+    "name": "Beekeeper-Studio-6.3.5-arm64-mac.zip",
+    "url": "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64-mac.zip",
+    "bytes": 378600464,
+    "sha256": "962c532a87bd9c160f6529650dcff4cece54acbdec460abb68a9ecf8ec4651b1",
+    "source": "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-04T16:56:40Z"
+  }
+}

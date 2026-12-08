@@ -27,7 +27,7 @@ function G {{
   New-Item -ItemType Directory -Force "$W\\out" | Out-Null
   $code = Std-Run ('set SHIFT_WINDOWS_MSI_QA=disposable-vm& "' + $Exe + '" ' + $argline + ' > "' + $o + '" 2> "' + $e + '"')
   $text = @(Get-Content $o, $e -ErrorAction SilentlyContinue); $text; "EXIT=$code"
-  $global:LastText = ($text -join "`n"); return $code
+  $global:LastText = ($text -join "`n"); $global:LastCode = $code
 }}
 $Folder = "$StdLocal\\ShiftAnything\\apps\\{a}"
 function Mine {{ @(Std-Uninstall-Keys | Where-Object {{ $Names -contains $_.DisplayName }}) }}
@@ -39,10 +39,10 @@ Invoke-WebRequest '{cfg['url']}' -OutFile $f -UseBasicParsing
 $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower(); "DOWNLOAD {cfg['file']} bytes=$((Get-Item $f).Length) sha256=$h expected={cfg['sha256']} match=$($h -eq '{cfg['sha256']}')"
 if ($h -ne '{cfg['sha256']}') {{ throw 'DIGEST_MISMATCH' }}
 icacls $f /grant "${{StdUser}}:R" | Out-Null
-"### identify"; $null = G ('identify "' + $f + '"')
+"### identify"; G ('identify "' + $f + '"')
 "### install"
-$code = G ('install {a} "{name}" {kind} "' + $f + '" {cfg['tag']} {cfg['sha256']} {cfg['size']}')
-"OUTCOME install " + $(if ($code -eq 0 -and $global:LastText -match 'PASS install') {{ 'INSTALLED' }} else {{ 'REFUSED' }})
+G ('install {a} "{name}" {kind} "' + $f + '" {cfg['tag']} {cfg['sha256']} {cfg['size']}')
+"OUTCOME install " + $(if ($global:LastCode -eq 0 -and $global:LastText -match 'PASS install') {{ 'INSTALLED' }} else {{ 'REFUSED' }})
 "FOLDER_EXISTS=$(Test-Path $Folder)"
 "HKCU_ENTRIES=$((Mine | ForEach-Object {{ $_.Key + ' / ' + $_.DisplayName }}) -join '; ')"
 Snap after-install; Scope before after-install
@@ -50,7 +50,7 @@ Get-ChildItem $Folder -ErrorAction SilentlyContinue | Select-Object -First 12 | 
 """
 b_job = head + f"""$kept = "$StdLocal\\ShiftAnything\\generic-proof-{a}.json"
 "RECORD_KEPT=$(Test-Path $kept)"
-if (Test-Path $kept) {{ "### remove"; $code = G 'remove {a} "{name}"'; "OUTCOME remove " + $(if ($code -eq 0 -and $global:LastText -match 'PASS remove') {{ 'REMOVED' }} else {{ 'FAILED' }}) }} else {{ "OUTCOME remove NOTHING_TO_REMOVE" }}
+if (Test-Path $kept) {{ "### remove"; G 'remove {a} "{name}"'; "OUTCOME remove " + $(if ($global:LastCode -eq 0 -and $global:LastText -match 'PASS remove') {{ 'REMOVED' }} else {{ 'FAILED' }}) }} else {{ "OUTCOME remove NOTHING_TO_REMOVE" }}
 """
 c_job = head + f"""Snap after-remove; Scope before after-remove
 "FOLDER_LEFT=$(Test-Path $Folder)"

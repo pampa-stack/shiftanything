@@ -81,6 +81,8 @@ enum Mode {
     MsiNeedsAdministrator,
     /// The MSI finishes but registers nothing for the user.
     MsiRegistersNothing,
+    /// The MSI installs without elevation (its package allows it) but registers for the whole computer only.
+    MsiMachineOnly,
 }
 
 struct Fake {
@@ -175,6 +177,16 @@ impl Fake {
             (Some("/i"), Mode::MsiNeedsAdministrator) => Ok(1925),
             (Some("/i"), Mode::Exit(code)) => Ok(code),
             (Some("/i"), Mode::MsiRegistersNothing) => Ok(0),
+            (Some("/i"), Mode::MsiMachineOnly) => {
+                std::fs::create_dir_all(&self.msi_folder).unwrap();
+                self.machine.borrow_mut().uninstall_keys.insert(GUID.into());
+                Ok(0)
+            }
+            (Some("/x"), Mode::MsiMachineOnly) => {
+                std::fs::remove_dir_all(&self.msi_folder).ok();
+                self.machine.borrow_mut().uninstall_keys.remove(GUID);
+                Ok(0)
+            }
             (Some("/i"), _) => {
                 std::fs::create_dir_all(&self.msi_folder).unwrap();
                 std::fs::write(self.msi_folder.join("Demo.exe"), b"program").unwrap();
@@ -429,7 +441,23 @@ fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
     let fake = Fake::new(Mode::Machine, &world);
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
     assert!(refused.contains("wrote for the whole computer"), "{refused}");
-    assert_eq!(fake.calls.borrow().last().unwrap().1[0], "/x", "the per-user registration it made was removed");
+    assert!(fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == GUID), "the per-user registration it made was removed");
+    assert!(
+        fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == "{AAAAAAAA-0000-0000-0000-000000000000}"),
+        "and so was the machine's, by its own product code"
+    );
+}
+
+#[test]
+fn an_msi_that_a_normal_user_can_install_for_the_whole_computer_is_refused_and_taken_back_by_its_product_code() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiMachineOnly, &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("wrote for the whole computer") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert_eq!(fake.calls.borrow().last().unwrap().1, ["/x", GUID, "/qn", "/norestart"]);
+    assert!(fake.machine.borrow().uninstall_keys.is_empty(), "the registration is gone");
+    assert!(!fake.msi_folder.exists());
+    assert!(load(&world.paths).is_empty());
 }
 
 #[test]

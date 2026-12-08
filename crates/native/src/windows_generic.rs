@@ -501,13 +501,16 @@ fn install_msi(app: &CraftApp, package: &Package, staged: &Staged, paths: &Paths
     let entries = appeared(&before, system);
     let changes = machine_changes(&before_machine, &system.machine());
     let entry = entries.iter().find(|entry| generic::is_product_code(&entry.key));
-    // Take back what was installed, from the registration it made.
+    // Take back what was installed, from the registration it made: the account's own, and the machine's too, which a
+    // package that lets a normal user install it can still make (the Windows Installer service writes it, not the
+    // launcher). The package's own product code removes it, run as the user.
+    let machine_codes: Vec<String> =
+        system.machine().uninstall_keys.difference(&before_machine.uninstall_keys).filter(|key| generic::is_product_code(key)).cloned().collect();
     let back_out = |why: String| -> String {
-        if let Some(code) = entry.map(|entry| entry.key.clone()) {
-            let removed = remove_msi(&code, system);
-            if removed.is_err() {
-                return format!("{why} It could not be taken back: remove {} in Windows Settings, Apps.", app.name);
-            }
+        let codes: Vec<String> = entry.map(|entry| entry.key.clone()).into_iter().chain(machine_codes.iter().cloned()).collect();
+        let stuck = codes.iter().any(|code| remove_msi(code, system).is_err());
+        if stuck {
+            return format!("{why} It could not be taken back: remove {} in Windows Settings, Apps.", app.name);
         }
         format!("{why} Nothing was kept.")
     };

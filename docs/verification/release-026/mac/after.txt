@@ -1,0 +1,22 @@
+# Personal signing-certificate name omitted; checks preserved.
+RUNNING_PID=38825
+shiftanything 0.26.0
+0.26.0
+codesign verify: ok
+app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+binary sha256 a239fe8b599860a54119ce2daa30a4a233353e5ead7e99798d69b4fd933dbe1c
+pubkey nuova nel binario: 1
+{
+  "snapshot_updated_at": 1796731715,
+  "launcher_update": {
+    "current": "0.26.0",
+    "status": "idle",
+    "last_check": {
+      "outcome": "up_to_date",
+      "at": 1796731709
+    }
+  }
+}
+nessun dialogo di sistema a schermo
+2026-12-08T12:08:35Z

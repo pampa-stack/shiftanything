@@ -4,7 +4,7 @@
 
 ## Perché è un ponte
 
-La chiave che firma gli aggiornamenti cambia ([packaging/RELEASE.md](../../../packaging/RELEASE.md#chiave-degli-aggiornamenti)). La 0.26.0 compila la chiave pubblica nuova `9BEADA6A1F5971CC` e i suoi aggiornamenti sono firmati con la vecchia `2507AFA05790C9FB`, così i launcher dalla 0.22 alla 0.25 la installano. Questo referto prova solo il passaggio 0.25.0 → 0.26.0 su Ubuntu e Windows: per i launcher 0.22, 0.23 e 0.24 l'installazione è attesa, perché si fidano della stessa chiave e leggono lo stesso manifest, ma non è stata provata. Dalla 0.27.0 firma solo la chiave nuova. Una prima serie di pacchetti dal commit `72ad5684` (con la chiave pubblica vecchia compilata) è stata scartata e non è mai stata pubblicata.
+La chiave che firma gli aggiornamenti cambia ([packaging/RELEASE.md](../../../packaging/RELEASE.md#chiave-degli-aggiornamenti)). La 0.26.0 compila la chiave pubblica nuova `9BEADA6A1F5971CC` e i suoi aggiornamenti sono firmati con la vecchia `2507AFA05790C9FB`, così i launcher dalla 0.22 alla 0.25 la installano. Questo referto prova solo il passaggio 0.25.0 → 0.26.0 su Mac, Ubuntu e Windows: per i launcher 0.22, 0.23 e 0.24 l'installazione è attesa, perché si fidano della stessa chiave e leggono lo stesso manifest, ma non è stata provata. Dalla 0.27.0 firma solo la chiave nuova. Una prima serie di pacchetti dal commit `72ad5684` (con la chiave pubblica vecchia compilata) è stata scartata e non è mai stata pubblicata.
 
 ## Build e chiave compilata
 
@@ -15,7 +15,7 @@ La chiave che firma gli aggiornamenti cambia ([packaging/RELEASE.md](../../../pa
 
 ## Firme degli aggiornamenti
 
-`package-tauri-updater.sh` con `SHIFT_LAUNCHER_UPDATE_PUBKEY` = chiave nuova e `SHIFT_UPDATER_SIGNING_PUBKEY` = chiave vecchia. La chiave privata è stata letta in un file `600` dentro una cartella temporanea, cancellata alla fine con ricevuta di assenza. Verifica crittografica indipendente con openssl: tre firme valide della chiave `2507AFA05790C9FB`, ciascuna vincolata a `version:0.26.0` ([risultati](signatures.txt)). [Manifest pubblicato](latest.json): `darwin-aarch64`, `linux-x86_64-deb`, `windows-x86_64`. Il manifest offre già l'aggiornamento Mac (`darwin-aarch64`) ai launcher installati, anche se la prova dell'updater sul Mac non è ancora fatta (vedi sotto); il DMG e l'archivio Mac sono notarizzati e verificati con Gatekeeper.
+`package-tauri-updater.sh` con `SHIFT_LAUNCHER_UPDATE_PUBKEY` = chiave nuova e `SHIFT_UPDATER_SIGNING_PUBKEY` = chiave vecchia. La chiave privata è stata letta in un file `600` dentro una cartella temporanea, cancellata alla fine con ricevuta di assenza. Verifica crittografica indipendente con openssl: tre firme valide della chiave `2507AFA05790C9FB`, ciascuna vincolata a `version:0.26.0` ([risultati](signatures.txt)). [Manifest pubblicato](latest.json): `darwin-aarch64`, `linux-x86_64-deb`, `windows-x86_64`. Il manifest ha offerto l'aggiornamento Mac (`darwin-aarch64`) dalla pubblicazione; la prova dell'updater sul Mac è arrivata dopo, alle 12:08 UTC, ed è riuscita (vedi sotto).
 
 ## Download anonimi
 
@@ -33,12 +33,18 @@ VM Windows 11 x64 dell'AX42. Il setup 0.25.0 ufficiale (SHA-256 `61c638ac…`, u
 
 Un solo click su **Installa** con la tavoletta QMP alle 05:28:40 UTC, ora dell'host AX42 ([azione](windows/action.txt)). L'orologio della VM è avanti di circa 9 ore: le righe `UTC=` e `UTC_GUEST=` dei log Windows (14:28 e 14:29) sono l'ora del guest, non l'UTC reale; i log e le ore di questo referto seguono l'host. [Dopo](windows/after.log): registro ed eseguibile 0.26.0, processo con finestra, snapshot `current=0.26.0`, `idle`, `up_to_date`; nell'eseguibile installato la chiave nuova c'è e la vecchia no. L'eseguibile installato differisce da quello della cartella di build solo per 3 byte, il marcatore che Tauri scrive nel pacchetto (`__TAURI_BUNDLE_TYPE_VAR_UNK` → `NSS`) ([confronto](windows/exe-diff.log)). Letta la [finestra dopo](windows/after.png): banner sparito.
 
-## Updater Mac
+## Updater Mac: 0.25.0 pubblicata → 0.26.0 pubblica
 
-Non ancora provato: sull'Air è aperta una finestra di sistema che non va toccata. La prova si fa quando sarà chiusa; il referto non dichiara il Mac.
+Air, solo ricevute a testo: nessuna cattura del Mac. Prima di partire, alle 12:05 UTC, l'elenco delle finestre a schermo (`CGWindowListCopyWindowInfo`, sola lettura) non mostrava nessun dialogo di sistema; lo stesso controllo è stato ripetuto prima e dopo il click e alla pulizia, sempre senza dialoghi. Il dialogo di Accessibilità rimasto aperto da un ciclo precedente aveva fermato la prova al primo tentativo: non è stato toccato.
+
+L'archivio ufficiale `ShiftAnything-0.25.0-macos-arm64.app.tar.gz` è stato scaricato in forma anonima dalla release v0.25.0 e verificato contro il suo `SHA256SUMS.txt`; app estratta in una cartella di prova, `codesign` valido, Gatekeeper `accepted`, `Notarized Developer ID`, nessuna chiave di permesso nell'`Info.plist`. Avvio normale con `open -n --env HOME=<profilo di prova>`, quindi dati e stato in un profilo separato.
+
+[Stato iniziale](mac/before.txt): banner «Aggiornamento Sh*ftAnything 0.26.0», «Versione in uso: 0.25.0», pulsante **Installa**; snapshot `current=0.25.0`, `available_version=0.26.0`. Una sola azione di Accessibilità (`AXPress`) sul pulsante **Installa** del banner alle 12:08:00 UTC ([azione](mac/action.txt), [strumento](mac/ax-install.swift): chiede solo `AXIsProcessTrusted()`, senza aprire richieste di permesso, e preme solo quel pulsante dopo aver letto versione offerta e versione in uso).
+
+L'updater ha scaricato l'archivio firmato con la chiave vecchia, sostituito l'app e riavviato da PID 35151 a 38825. [Dopo](mac/after.txt), alle 12:08:35 UTC: CLI e `Info.plist` 0.26.0, `codesign` valido, Gatekeeper `accepted` e `Notarized Developer ID`, snapshot `current=0.26.0`, `idle`, `up_to_date`; il binario installato (`a239fe8b…`) è identico a quello del DMG 0.26.0 pubblicato e contiene la chiave pubblica nuova. Il nome personale del certificato è omesso. Chiuso il solo processo di prova, rimossi profilo, app e download di prova ([pulizia](mac/cleanup.txt)).
 
 ## Note
 
 Le [note pubblicate](release-notes.md) vengono da `release-notes.py a13ec7cf --previous v0.25.0`: release del catalogo con 43 nuove verifiche (Mac 179, Linux 334, Windows 108; 618 schede), con in testa la riga sull'aggiornamento di sicurezza e l'invito ad aggiornare.
 
-Le catture sono solo finestre Linux e Windows, aperte e lette prima del commit ([provenienza](media-provenance.json)); nessuna immagine del Mac.
+Le catture sono solo finestre Linux e Windows, aperte e lette prima del commit ([provenienza](media-provenance.json)); per il Mac solo ricevute a testo, nessuna immagine.

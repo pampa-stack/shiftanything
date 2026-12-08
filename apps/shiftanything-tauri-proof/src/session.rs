@@ -980,7 +980,9 @@ mod tests {
         ];
         // Windows evidence names only apps with a reviewed x64 MSI or the proven portable ZIP.
         for id in verified_installs(Some(windows)) {
-            if artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some() {
+            if artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some()
+                || artcraft_launcher_core::windows_setups::recipe_of(id).is_some()
+            {
                 continue;
             }
             let (_, tag, name, size, digest) =
@@ -995,6 +997,24 @@ mod tests {
         }
         for (id, ..) in windows_zips {
             assert!(verified_installs(Some(windows)).contains(id), "{id} has a Windows ZIP recipe but no verified Windows cycle");
+        }
+        // A setup program (Inno or NSIS) is selectable only at the exact bytes of each receipt, and only on Windows x64.
+        for setup in artcraft_launcher_core::windows_setups::APPS {
+            assert!(verified_installs(Some(windows)).contains(setup.id), "{} has a Windows setup recipe but no verified Windows cycle", setup.id);
+            let app = CraftApp::by_id(setup.id).expect("setup app in the catalog");
+            for receipt in artcraft_launcher_core::windows_setups::RECEIPTS.iter().filter(|receipt| receipt.repo == setup.repo) {
+                let url = format!("https://github.com/{}/releases/download/{}/{}", app.release_repository(), receipt.tag, receipt.name);
+                let json = serde_json::json!({"tag_name": receipt.tag, "assets": [{"name": receipt.name, "size": receipt.size, "digest": format!("sha256:{}", receipt.sha256), "browser_download_url": url}]});
+                let release =
+                    artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.release_repository()).expect("reviewed release");
+                assert_eq!(
+                    compatible_asset(app, windows, &release).map(|asset| asset.name.as_str()),
+                    Some(receipt.name),
+                    "{} setup is not selectable",
+                    setup.id
+                );
+                assert!(compatible_asset(app, Platform { arch: Arch::Arm64, ..windows }, &release).is_none(), "{} setup offered on ARM64", setup.id);
+            }
         }
         // And the other way round: the launcher installs a reviewed Windows MSI only for an app whose
         // whole Windows cycle passed and is in the evidence.

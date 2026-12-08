@@ -520,6 +520,10 @@ fn pick_asset_inner<'a>(
     for_update: bool,
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
+    // An app installed with the person's consent takes only its recipe's file, new or installed.
+    if let Some(picked) = crate::mac_consent::pick(release, stems, platform, kinds) {
+        return picked;
+    }
     if for_update || recipe_platform_verified(stems, platform) {
         return select_asset(release, stems, platform, kinds);
     }
@@ -1295,6 +1299,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform.arch == Arch::X64;
     }
+    // Czkawka has no verified package anywhere: only the macOS consent recipe installs it.
+    if stems.contains(&crate::curated::CZKAWKA.id) {
+        return false;
+    }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     // Duplicati keeps its other routes (its Windows MSI): the recipe only adds Linux x86_64.
     if crate::archivi_linux::recipe(stems).is_some() && (platform == linux_x64 || !stems.contains(&crate::curated::DUPLICATI.id)) {
@@ -1336,7 +1344,7 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform == mac_arm64 && stems.contains(&crate::curated::SOLOMD.id) {
         return true;
     }
-    if platform == mac_arm64 && stems.contains(&crate::curated::FRESCOBALDI.id) {
+    if platform == mac_arm64 && [crate::curated::FRESCOBALDI.id, crate::curated::FRPC_DESKTOP.id].iter().any(|id| stems.contains(id)) {
         return true;
     }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
@@ -2053,7 +2061,9 @@ mod tests {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
-                    let mac = ["koharu", "dashbeam", "wasabi-wallet", "frescobaldi"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
+                    let mac = ["koharu", "dashbeam", "wasabi-wallet", "frescobaldi", "frpc-desktop"].contains(&id)
+                        && os == Os::MacOs
+                        && arch == Arch::Arm64;
                     let linux = [
                         "linux-command-library",
                         "lrcget",

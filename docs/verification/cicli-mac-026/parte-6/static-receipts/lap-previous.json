@@ -1,0 +1,55 @@
+{
+  "id": "lap-previous",
+  "url": "https://github.com/julyx10/lap/releases/download/v0.4.0/Lap_0.4.0_aarch64.dmg",
+  "filename": "Lap_0.4.0_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:32:04+0100",
+  "checks": {
+    "bundles": [
+      "Lap.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Lap.app",
+        "identity": {
+          "CFBundleIdentifier": "com.julyx10.lap",
+          "CFBundleShortVersionString": "0.4.0",
+          "CFBundleVersion": "0.4.0",
+          "CFBundleExecutable": "Lap"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.julyx10.lap",
+          "TeamIdentifier=ZCWB5VR2KR"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Lichuan Liu (ZCWB5VR2KR)"
+        ],
+        "permissions": "PERMISSION NSAppleEventsUsageDescription com.apple.security.automation.apple-events"
+      }
+    ]
+  },
+  "bytes": 210085762,
+  "sha256": "8749d4f680f010d230939501900744823d6a1c883b699387fa35a8af54c57c0f",
+  "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+  "published_receipt": {
+    "bytes": 210085762,
+    "sha256": "8749d4f680f010d230939501900744823d6a1c883b699387fa35a8af54c57c0f"
+  },
+  "app_id": "lap",
+  "pair_index": 0,
+  "first_filter_group": "TCC",
+  "official_package": {
+    "version": "0.4.0",
+    "tag": "v0.4.0",
+    "name": "Lap_0.4.0_aarch64.dmg",
+    "url": "https://github.com/julyx10/lap/releases/download/v0.4.0/Lap_0.4.0_aarch64.dmg",
+    "bytes": 210085762,
+    "sha256": "8749d4f680f010d230939501900744823d6a1c883b699387fa35a8af54c57c0f",
+    "source": "https://github.com/julyx10/lap/releases/tag/v0.4.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-17T13:56:29Z"
+  }
+}

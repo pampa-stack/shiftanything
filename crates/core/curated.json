@@ -62791,14 +62791,19 @@
       "date": "2026-11-29"
     },
     "release": {
-      "version": "v2.0.3",
-      "date": "2026-11-17",
-      "source": "https://github.com/luckjiawei/frpc-desktop/releases/tag/v2.0.3",
+      "version": "v2.1.1",
+      "date": "2026-12-08",
+      "source": "https://github.com/luckjiawei/frpc-desktop/releases/tag/v2.1.1",
       "packages": [
         {
           "platform": "windows",
-          "size_min": 7000064,
-          "size_max": 7000064
+          "size_min": 8732672,
+          "size_max": 8732672
+        },
+        {
+          "platform": "macos",
+          "size_min": 17517462,
+          "size_max": 17517462
         }
       ]
     }

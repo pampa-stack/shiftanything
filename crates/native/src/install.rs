@@ -208,7 +208,8 @@ pub(crate) fn current_macos_major_minor() -> Option<(u16, u16)> {
 pub fn recipe_system_supported(app: &CraftApp) -> bool {
     #[cfg(target_os = "macos")]
     {
-        recipe_macos_minimum(app).is_none_or(|minimum| current_macos_major_minor().is_some_and(|version| version >= minimum))
+        let packaged = artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).and_then(|recipe| recipe.min_macos);
+        recipe_macos_minimum(app).or(packaged).is_none_or(|minimum| current_macos_major_minor().is_some_and(|version| version >= minimum))
     }
     #[cfg(not(target_os = "macos"))]
     {
@@ -638,6 +639,23 @@ fn install_at_with_profile(
         });
     }
     let result = match kind {
+        // An app installed with the person's consent has its own checks.
+        #[cfg(target_os = "macos")]
+        PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
+            macos_consent::recipe_for(app, release, asset)
+                .and_then(|recipe| {
+                    macos_consent::install(
+                        &macos_consent::Package { app, recipe, release, file: &file, sha256: &sha256 },
+                        &macos_consent::Place {
+                            existing,
+                            destination: destination.as_deref(),
+                            approved_replace: job.replace.then_some(job.approved_path).flatten(),
+                            paths: job.paths,
+                        },
+                    )
+                })
+                .map(|path| Some(record(&version, kind, path, Vec::new(), false)))
+        }
         // No team to check the signature against: refuse rather than install it unchecked.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacPkg if !app.installs(kind) => {
@@ -2819,6 +2837,9 @@ pub(crate) mod servizio;
 pub(crate) mod macos_verify;
 
 #[cfg(target_os = "macos")]
+mod macos_consent;
+
+#[cfg(target_os = "macos")]
 pub mod macos {
     use std::time::Duration;
 
@@ -2830,7 +2851,7 @@ pub mod macos {
     const SYSTEM_APPLICATIONS: &str = "/Applications";
 
     /// `/Applications` when we can write there, else `~/Applications`, which is created.
-    fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
+    pub(super) fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
         if let Some(parent) =
             existing.filter(|i| i.source == InstallSource::MacApp).and_then(|i| Path::new(&i.location).parent().map(Path::to_path_buf))
         {
@@ -2998,9 +3019,42 @@ pub mod macos {
         if let Err(reason) = attached {
             return Err(format!("couldn't open the disk image: {reason}"));
         }
-        let result = copy_app(app, mount, existing, destination, approved_replace, expect);
-        let _ = detach(mount);
-        result
+        with_open_image(mount, close_image, |close| copy_app_then(app, mount, existing, destination, approved_replace, expect, close))
+    }
+
+    /// Closes a disk image, by force when a normal detach fails. `Err` when it stays open.
+    pub(super) fn close_image(mount: &Path) -> Result<(), String> {
+        close_image_with(mount, |args| process::run(HDIUTIL, args, Duration::from_secs(60)))
+    }
+
+    fn close_image_with(mount: &Path, mut run: impl FnMut(&[&str]) -> Result<String, String>) -> Result<(), String> {
+        let path = mount.to_str().ok_or("unusual characters in the disk image's folder")?;
+        run(&["detach", path, "-quiet"]).or_else(|_| run(&["detach", path, "-force", "-quiet"])).map(|_| ()).map_err(|reason| {
+            format!("The disk image couldn't be closed ({reason}), so nothing was installed. Eject it in Finder or restart the Mac: {path}")
+        })
+    }
+
+    /// Runs `work` on an open disk image. `work` calls `close` once it has copied what it needs,
+    /// before anything is placed; a way out before that closes the image here. An image that
+    /// stays open is always reported.
+    pub(super) fn with_open_image<T>(
+        mount: &Path,
+        close: impl Fn(&Path) -> Result<(), String>,
+        work: impl FnOnce(&mut dyn FnMut() -> Result<(), String>) -> Result<T, String>,
+    ) -> Result<T, String> {
+        let mut asked = false;
+        let result = work(&mut || {
+            asked = true;
+            close(mount)
+        });
+        if asked {
+            return result;
+        }
+        match (result, close(mount)) {
+            (result, Ok(())) => result,
+            (Ok(_), Err(still_open)) => Err(still_open),
+            (Err(why), Err(still_open)) => Err(format!("{why}. {still_open}")),
+        }
     }
 
     pub fn install_zip(
@@ -3706,6 +3760,19 @@ pub mod macos {
         approved_replace: Option<&Path>,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
+        copy_app_then(app, mount, existing, destination, approved_replace, expect, &mut || Ok(()))
+    }
+
+    /// [`copy_app`], calling `copied` once the app is out of `mount`: its `Err` places nothing.
+    fn copy_app_then(
+        app: &CraftApp,
+        mount: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        approved_replace: Option<&Path>,
+        expect: &Expect<'_>,
+        copied: &mut dyn FnMut() -> Result<(), String>,
+    ) -> Result<PathBuf, String> {
         let prusa = artcraft_launcher_core::curated::PRUSA_SLICER;
         let mount = if (app.id, app.repo) == (prusa.id, prusa.repo) {
             let nested = mount.join("Original Prusa Drivers");
@@ -3726,7 +3793,25 @@ pub mod macos {
             .ok_or_else(|| "the disk image does not contain an app directory".to_string())?;
         crate::detect::macos::read_bundle(app, &src).ok_or("the disk image doesn't contain the app")?;
         let dir = applications_dir(existing, destination)?;
-        let dest = existing.filter(|i| i.source == InstallSource::MacApp).map_or_else(|| dir.join(&bundle), |i| PathBuf::from(&i.location));
+        let dest = destination_for(app, &dir, &bundle, existing, approved_replace)?;
+        let staging = super::staging_dir(&dir)?;
+        let staged = staging.path().join(&bundle);
+        copy_bundle(&src, &staged)?;
+        copied()?;
+        let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
+        check_and_swap(app, &staged, &dest, &found, expect, process::run_with_output)?;
+        Ok(dest)
+    }
+
+    /// Where `bundle` goes in `dir`, refusing to write over anything the launcher didn't put there.
+    pub(super) fn destination_for(
+        app: &CraftApp,
+        dir: &Path,
+        bundle: &str,
+        existing: Option<&Installed>,
+        approved_replace: Option<&Path>,
+    ) -> Result<PathBuf, String> {
+        let dest = existing.filter(|i| i.source == InstallSource::MacApp).map_or_else(|| dir.join(bundle), |i| PathBuf::from(&i.location));
         if let Some(approved) = approved_replace
             && dest != approved
         {
@@ -3742,20 +3827,48 @@ pub mod macos {
         {
             return Err(format!("{} already exists and wasn't installed by ArtCraft Launcher", dest.display()));
         }
-        let staging = super::staging_dir(&dir)?;
-        let staged = staging.path().join(&bundle);
+        Ok(dest)
+    }
+
+    /// A copy of an app bundle with its signature data, without the source's ACLs.
+    pub(super) fn copy_bundle(src: &Path, staged: &Path) -> Result<(), String> {
         let (Some(src_s), Some(staged_s)) = (src.to_str(), staged.to_str()) else { return Err("unusual characters in a path".into()) };
         // A non-Mach-O library may carry its code signature in extended attributes.
         // ditto(1): --rsrc preserves forks, --extattr preserves attributes; --noacl
         // still excludes source ACLs. Verification below remains mandatory before swap.
         process::run(DITTO, &["--rsrc", "--extattr", "--noacl", src_s, staged_s], Duration::from_secs(600))
             .map_err(|reason| format!("couldn't copy the app: {reason}"))?;
-        if !std::fs::symlink_metadata(&staged).is_ok_and(|m| m.is_dir()) {
+        if !std::fs::symlink_metadata(staged).is_ok_and(|m| m.is_dir()) {
             return Err("the copied app is not an app directory".into());
         }
-        let found = crate::detect::macos::read_bundle(app, &staged).ok_or("the copied app is incomplete")?;
-        check_and_swap(app, &staged, &dest, &found, expect, process::run_with_output)?;
-        Ok(dest)
+        Ok(())
+    }
+
+    #[test]
+    fn a_disk_image_that_stays_open_is_an_error_and_nothing_is_installed() {
+        let mount = Path::new("/private/tmp/shiftanything-dmg-test");
+        let mut calls = 0;
+        // A forced detach that works is enough.
+        assert!(close_image_with(mount, |args| if args.contains(&"-force") { Ok(String::new()) } else { Err("busy".into()) }).is_ok());
+        let error = close_image_with(mount, |_| {
+            calls += 1;
+            Err("busy".into())
+        })
+        .unwrap_err();
+        assert!(calls == 2 && error.contains("couldn't be closed") && error.contains("shiftanything-dmg-test"), "{error}");
+
+        let root = tempfile::tempdir().unwrap();
+        let (app, _) = detached_fixture(root.path());
+        let applications = root.path().join("Applications");
+        let source = root.path().join("mount");
+        let stuck = |_: &Path| Err("still open".to_string());
+        let expect = Expect { team: None, version: Some(&Version::new(1, 0, 0)) };
+        let result = with_open_image(&source, stuck, |close| copy_app_then(app, &source, None, Some(&applications), None, &expect, close));
+        assert_eq!(result, Err("still open".to_string()));
+        assert!(std::fs::read_dir(&applications).unwrap().next().is_none());
+        // A failure before the copy ends still says the image stayed open.
+        let error = with_open_image::<()>(&source, stuck, |_| Err("bad package".into())).unwrap_err();
+        assert!(error.contains("bad package") && error.contains("still open"), "{error}");
     }
 
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess
@@ -3891,11 +4004,11 @@ pub mod macos {
 
     /// Whether a bundle's version is the release's. A bundle that reports only the numbers
     /// (`CFBundleShortVersionString`) matches a pre-release with the same numbers.
-    fn same_release(found: &Version, release: &Version) -> bool {
+    pub(super) fn same_release(found: &Version, release: &Version) -> bool {
         (found.major, found.minor, found.patch) == (release.major, release.minor, release.patch) && (found.pre.is_empty() || found.pre == release.pre)
     }
 
-    fn detach(mount: &Path) -> Option<String> {
+    pub(super) fn detach(mount: &Path) -> Option<String> {
         let m = mount.to_str()?;
         if !mount.join(".").exists() {
             return None;

@@ -1,0 +1,51 @@
+{
+  "id": "carla-previous",
+  "url": "https://github.com/falkTX/Carla/releases/download/v2.5.9/Carla-2.5.9-macOS-universal.dmg",
+  "filename": "Carla-2.5.9-macOS-universal.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:02:48+0100",
+  "checks": {
+    "bundles": [
+      "Carla-Control.app",
+      "Carla.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Carla-Control.app",
+        "identity": {
+          "CFBundleIdentifier": "CarlaControl",
+          "CFBundleShortVersionString": null,
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "Carla-Control"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=Console-cp39-macosx-1012-universal2",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/Carla-Control.app: code object is not signed at all\n"
+      }
+    ]
+  },
+  "bytes": 381733941,
+  "sha256": "d797ec83ac9bbd402cb116d1b562cbb6d786b355f42233436546fbf2bc4015e9",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 381733941,
+    "sha256": null
+  },
+  "app_id": "carla",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.5.9",
+    "tag": "v2.5.9",
+    "name": "Carla-2.5.9-macOS-universal.dmg",
+    "url": "https://github.com/falkTX/Carla/releases/download/v2.5.9/Carla-2.5.9-macOS-universal.dmg",
+    "bytes": 381733941,
+    "sha256": null,
+    "source": "https://github.com/falkTX/Carla/releases/tag/v2.5.9",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2024-09-22T09:15:44Z"
+  }
+}

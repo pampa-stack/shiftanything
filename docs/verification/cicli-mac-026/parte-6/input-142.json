@@ -1,0 +1,2869 @@
+{
+  "provenance": "Censimento parte5 unito in mainb1447756;142ARM con secondo pacchetto non ricercato,non142appammesseal ciclo.",
+  "source": "../parte-5/candidate-residue.json",
+  "cards": [
+    {
+      "id": "normcap",
+      "name": "NormCap",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "0.6.0: firma Developer ID assente",
+      "receipt": "../parte-4/../../pro-371-macos-overnight/normcap-macos-preflight.log",
+      "sources": [
+        "https://github.com/dynobo/normcap/releases/tag/v0.6.0",
+        "https://github.com/dynobo/normcap/releases/latest",
+        "https://dynobo.github.io/normcap/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/dynobo/normcap/releases/download/v0.6.0/NormCap-0.6.0-arm64-macOS.dmg"
+      ],
+      "repo": "https://github.com/dynobo/normcap",
+      "website": "https://dynobo.github.io/normcap/"
+    },
+    {
+      "id": "mailcraft",
+      "name": "MailCraft",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/mailcraft.json",
+      "sources": [
+        "https://github.com/UCSLabs/mailcraft/releases/tag/v0.16.0",
+        "https://github.com/UCSLabs/mailcraft/releases/latest",
+        "https://mailcraft.work"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-0.16.0-macos-universal.dmg",
+        "https://github.com/UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-cli-0.16.0-macos-universal.zip"
+      ],
+      "repo": "https://github.com/UCSLabs/mailcraft",
+      "website": "https://mailcraft.work"
+    },
+    {
+      "id": "okular",
+      "name": "Okular",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "notarizzazione Developer ID non accettata",
+      "receipt": "../parte-4/receipts/okular.json",
+      "sources": [
+        "https://okular.kde.org/",
+        "https://apps.kde.org/okular/",
+        "https://cdn.kde.org/ci-builds/graphics/okular/master/macos-arm64/"
+      ],
+      "arm_asset_evidence": [
+        "https://cdn.kde.org/ci-builds/graphics/okular/master/macos-arm64/okular-master-8358-macos-clang-arm64.dmg"
+      ],
+      "repo": "https://invent.kde.org/graphics/okular",
+      "website": "https://okular.kde.org/"
+    },
+    {
+      "id": "xournal",
+      "name": "Xournal++",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/xournal.json",
+      "sources": [
+        "https://github.com/xournalpp/xournalpp/releases/tag/v1.3.8",
+        "https://github.com/xournalpp/xournalpp/releases/latest",
+        "https://xournalpp.github.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/xournalpp/xournalpp/releases/download/v1.3.8/xournalpp-1.3.8-macOS-ARM64.dmg"
+      ],
+      "repo": "https://github.com/xournalpp/xournalpp",
+      "website": "https://xournalpp.github.io/"
+    },
+    {
+      "id": "rnote",
+      "name": "Rnote",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/rnote.json",
+      "sources": [
+        "https://github.com/flxzt/rnote/releases/tag/v0.14.2",
+        "https://github.com/flxzt/rnote/releases/latest",
+        "https://rnote.flxzt.net",
+        "https://gitlab.com/dehesselle/rnote_macos/-/releases/permalink/latest"
+      ],
+      "arm_asset_evidence": [
+        "https://gitlab.com/api/v4/projects/44053427/packages/generic/rnote_macos/0.14.2%2B239/Rnote-0.14.2+239_arm64.dmg"
+      ],
+      "repo": "https://github.com/flxzt/rnote",
+      "website": "https://rnote.flxzt.net"
+    },
+    {
+      "id": "kate",
+      "name": "Kate",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "notarizzazione Developer ID non accettata",
+      "receipt": "../parte-4/receipts/kate.json",
+      "sources": [
+        "https://kate-editor.org/",
+        "https://apps.kde.org/kate/",
+        "https://kate-editor.org/get-it/",
+        "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/"
+      ],
+      "arm_asset_evidence": [
+        "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/kate-master-13144-macos-clang-arm64.dmg"
+      ],
+      "repo": "https://invent.kde.org/utilities/kate",
+      "website": "https://kate-editor.org/"
+    },
+    {
+      "id": "filezilla",
+      "name": "FileZilla",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/filezilla.json",
+      "sources": [
+        "https://filezilla-project.org/",
+        "https://filezilla-project.org/download.php?show_all=1"
+      ],
+      "arm_asset_evidence": [
+        "https://dl2.cdn.filezilla-project.org/client/FileZilla_3.72.1_macos-arm64.app.tar.bz2?h=kIuOjkIYn3DLnIebmKR4HA&x=1796690323"
+      ],
+      "repo": "https://svn.filezilla-project.org/svn/FileZilla3/trunk/",
+      "website": "https://filezilla-project.org/"
+    },
+    {
+      "id": "czkawka",
+      "name": "Czkawka",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/czkawka.json",
+      "sources": [
+        "https://github.com/qarmin/czkawka/releases/tag/12.0.2",
+        "https://github.com/qarmin/czkawka/releases/latest",
+        "https://github.com/qarmin/czkawka"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_czkawka_cli_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_czkawka_cli_heif_avif_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_czkawka_gui_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_czkawka_gui_heif_avif_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_all_backends_arm64.zip",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_femtovg_wgpu_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_heif_avif_all_backends_arm64.zip",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_heif_avif_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_heif_avif_femtovg_wgpu_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_skia_vulkan_arm64",
+        "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_skia_vulkan_heif_avif_arm64"
+      ],
+      "repo": "https://github.com/qarmin/czkawka",
+      "website": "https://github.com/qarmin/czkawka"
+    },
+    {
+      "id": "darktable",
+      "name": "darktable",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "5.6.2: TeamIdentifier non impostato",
+      "receipt": "../parte-4/../../cicli-mac-7-dic/preflight-aggiuntivi.tsv",
+      "sources": [
+        "https://github.com/darktable-org/darktable/releases/tag/release-5.6.2",
+        "https://github.com/darktable-org/darktable/releases/latest",
+        "https://www.darktable.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/darktable-org/darktable/releases/download/release-5.6.2/darktable-5.6.2-arm64.dmg"
+      ],
+      "repo": "https://github.com/darktable-org/darktable",
+      "website": "https://www.darktable.org/"
+    },
+    {
+      "id": "rawtherapee",
+      "name": "RawTherapee",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "receipt": "../parte-4/receipts/rawtherapee.json",
+      "sources": [
+        "https://github.com/RawTherapee/RawTherapee/releases/tag/5.13",
+        "https://github.com/RawTherapee/RawTherapee/releases/latest",
+        "https://www.rawtherapee.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/RawTherapee/RawTherapee/releases/download/5.13/RawTherapee_MacOS_26.0_Universal_5.13.zip"
+      ],
+      "repo": "https://github.com/RawTherapee/RawTherapee",
+      "website": "https://www.rawtherapee.com"
+    },
+    {
+      "id": "digikam",
+      "name": "digiKam",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "PKG Qt6 9.2.0: nessuna installazione; isolamento HOME non dimostrato",
+      "receipt": "",
+      "sources": [
+        "https://www.digikam.org/",
+        "https://www.digikam.org/download/",
+        "https://apps.kde.org/digikam/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://invent.kde.org/graphics/digikam",
+      "website": "https://www.digikam.org/"
+    },
+    {
+      "id": "librecad",
+      "name": "LibreCAD",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/librecad.json",
+      "sources": [
+        "https://github.com/LibreCAD/LibreCAD/releases/tag/v2.2.1.6",
+        "https://github.com/LibreCAD/LibreCAD/releases/latest",
+        "https://librecad.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/LibreCAD/LibreCAD/releases/download/v2.2.1.6/LibreCAD-v2.2.1.6-arm64.dmg"
+      ],
+      "repo": "https://github.com/LibreCAD/LibreCAD",
+      "website": "https://librecad.org/"
+    },
+    {
+      "id": "ultimaker-cura",
+      "name": "UltiMaker Cura",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "receipt": "../parte-4/receipts/ultimaker-cura.json",
+      "sources": [
+        "https://github.com/Ultimaker/Cura/releases/tag/5.14.0",
+        "https://github.com/Ultimaker/Cura/releases/latest",
+        "https://ultimaker.com/en/software/ultimaker-cura"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-macos-ARM64.dmg",
+        "https://github.com/Ultimaker/Cura/releases/download/5.14.0/UltiMaker-Cura-5.14.0-macos-ARM64.pkg"
+      ],
+      "repo": "https://github.com/Ultimaker/Cura",
+      "website": "https://ultimaker.com/en/software/ultimaker-cura"
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/mpv.json",
+      "sources": [
+        "https://github.com/mpv-player/mpv/releases/tag/v0.42.0",
+        "https://github.com/mpv-player/mpv/releases/latest",
+        "https://mpv.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-macos-15-arm.zip",
+        "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-macos-26-arm.zip",
+        "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-macos-27-arm.zip"
+      ],
+      "repo": "https://github.com/mpv-player/mpv",
+      "website": "https://mpv.io/"
+    },
+    {
+      "id": "librewolf",
+      "name": "LibreWolf",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/librewolf.json",
+      "sources": [
+        "https://librewolf.net/",
+        "https://librewolf.net/installation/macos/"
+      ],
+      "arm_asset_evidence": [
+        "https://dl.librewolf.net/librewolf/161.0.1-1/librewolf-161.0.1-1-macos-arm64-package.dmg"
+      ],
+      "repo": "https://librewolf.dev/librewolf",
+      "website": "https://librewolf.net/"
+    },
+    {
+      "id": "strawberry-music-player",
+      "name": "Strawberry Music Player",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Binario Mac riservato ai sostenitori ($7/mese); nessuna spesa o download",
+      "receipt": "",
+      "sources": [
+        "https://github.com/strawberrymusicplayer/strawberry/releases/tag/1.2.31",
+        "https://github.com/strawberrymusicplayer/strawberry/releases/latest",
+        "https://www.strawberrymusicplayer.org/",
+        "https://www.strawberrymusicplayer.org/downloads/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/strawberrymusicplayer/strawberry",
+      "website": "https://www.strawberrymusicplayer.org/"
+    },
+    {
+      "id": "nicotine",
+      "name": "Nicotine+",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/nicotine.json",
+      "sources": [
+        "https://github.com/nicotine-plus/nicotine-plus/releases/tag/3.3.11",
+        "https://github.com/nicotine-plus/nicotine-plus/releases/latest",
+        "https://nicotine-plus.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.11/macos-arm64-installer.zip"
+      ],
+      "repo": "https://github.com/nicotine-plus/nicotine-plus",
+      "website": "https://nicotine-plus.org/"
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/qbittorrent.json",
+      "sources": [
+        "https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.1",
+        "https://github.com/qbittorrent/qBittorrent/releases/latest",
+        "https://www.qbittorrent.org/download",
+        "https://www.qbittorrent.org/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/qbittorrent/qBittorrent",
+      "website": "https://www.qbittorrent.org/"
+    },
+    {
+      "id": "pixelorama",
+      "name": "Pixelorama",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/pixelorama.json",
+      "sources": [
+        "https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.2.4",
+        "https://github.com/Orama-Interactive/Pixelorama/releases/latest",
+        "https://pixelorama.org/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/Orama-Interactive/Pixelorama",
+      "website": "https://pixelorama.org/"
+    },
+    {
+      "id": "dosbox-x",
+      "name": "DOSBox-X",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/dosbox-x.json",
+      "sources": [
+        "https://github.com/joncampbell123/dosbox-x/releases/latest",
+        "https://dosbox-x.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-arm64-2026.12.01.zip"
+      ],
+      "repo": "https://github.com/joncampbell123/dosbox-x",
+      "website": "https://dosbox-x.com"
+    },
+    {
+      "id": "qgis",
+      "name": "QGIS",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/qgis.json",
+      "sources": [
+        "https://github.com/qgis/QGIS/releases/latest",
+        "https://qgis.org/download/",
+        "https://qgis.org/resources/installation-guide/#macos",
+        "https://qgis.org"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/qgis/QGIS",
+      "website": "https://qgis.org"
+    },
+    {
+      "id": "scilab",
+      "name": "Scilab",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "architettura del main non verificabile con lipo",
+      "receipt": "../parte-4/receipts/scilab.json",
+      "sources": [
+        "https://www.scilab.org",
+        "https://www.scilab.org/download/latest",
+        "https://www.scilab.org/download/scilab-2026.1.0"
+      ],
+      "arm_asset_evidence": [
+        "https://www.scilab.org/download/2026.1.0/scilab-2026.1.0-arm64.dmg"
+      ],
+      "repo": "https://gitlab.com/scilab/scilab",
+      "website": "https://www.scilab.org"
+    },
+    {
+      "id": "kicad",
+      "name": "KiCad",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/kicad.json",
+      "sources": [
+        "https://www.kicad.org/",
+        "https://www.kicad.org/download/macos/",
+        "https://www.kicad.org/download/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/KiCad/kicad-source-mirror/releases/download/10.0.8/kicad-unified-universal-10.0.8.dmg"
+      ],
+      "repo": "https://gitlab.com/kicad/code/kicad",
+      "website": "https://www.kicad.org/"
+    },
+    {
+      "id": "libresprite",
+      "name": "LibreSprite",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 dichiarato; firma non valida",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "1.3: firma non valida, architettura non misurata",
+      "receipt": "../parte-4/../../cicli-mac-7-dic/preflight-aggiuntivi.tsv",
+      "sources": [
+        "https://github.com/LibreSprite/LibreSprite/releases/tag/v1.3",
+        "https://github.com/LibreSprite/LibreSprite/releases/latest",
+        "https://libresprite.github.io"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/LibreSprite/LibreSprite/releases/download/v1.3/libresprite-v1.3-macos-arm64.dmg"
+      ],
+      "repo": "https://github.com/LibreSprite/LibreSprite",
+      "website": "https://libresprite.github.io"
+    },
+    {
+      "id": "openrgb",
+      "name": "OpenRGB",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/openrgb.json",
+      "sources": [
+        "https://openrgb.org",
+        "https://openrgb.org/releases.html"
+      ],
+      "arm_asset_evidence": [
+        "https://codeberg.org/OpenRGB/OpenRGB/releases/download/release_1.1/OpenRGB_1.1_MacOS_ARM64_8e16de2.zip"
+      ],
+      "repo": "https://gitlab.com/CalcProgrammer1/OpenRGB",
+      "website": "https://openrgb.org"
+    },
+    {
+      "id": "opentabletdriver",
+      "name": "OpenTabletDriver",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/opentabletdriver.json",
+      "sources": [
+        "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/tag/v0.6.8.1",
+        "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/latest",
+        "https://www.opentabletdriver.net/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz"
+      ],
+      "repo": "https://github.com/OpenTabletDriver/OpenTabletDriver",
+      "website": "https://www.opentabletdriver.net/"
+    },
+    {
+      "id": "notepadnext",
+      "name": "Notepad Next",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/notepadnext.json",
+      "sources": [
+        "https://github.com/dail8859/NotepadNext/releases/tag/v0.15",
+        "https://github.com/dail8859/NotepadNext/releases/latest",
+        "https://github.com/dail8859/NotepadNext"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/dail8859/NotepadNext/releases/download/v0.15/NotepadNext-v0.15-arm64.dmg"
+      ],
+      "repo": "https://github.com/dail8859/NotepadNext",
+      "website": "https://github.com/dail8859/NotepadNext"
+    },
+    {
+      "id": "zim",
+      "name": "Zim",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/zim.json",
+      "sources": [
+        "https://github.com/zim-desktop-wiki/zim-desktop-wiki/releases/latest",
+        "https://zim-wiki.org/",
+        "https://zim-wiki.org/downloads.html",
+        "https://gitlab.com/dehesselle/zim_macos/-/releases/permalink/latest"
+      ],
+      "arm_asset_evidence": [
+        "https://gitlab.com/api/v4/projects/30529415/packages/generic/zim_macos/0.76.3%2B344/Zim-0.76.3+344_arm64.dmg"
+      ],
+      "repo": "https://github.com/zim-desktop-wiki/zim-desktop-wiki",
+      "website": "https://zim-wiki.org/"
+    },
+    {
+      "id": "jami",
+      "name": "Jami",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/jami.json",
+      "sources": [
+        "https://jami.net/",
+        "https://jami.net/download-jami-macos/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://git.jami.net/savoirfairelinux/jami-project",
+      "website": "https://jami.net/"
+    },
+    {
+      "id": "mumble",
+      "name": "Mumble",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/mumble.json",
+      "sources": [
+        "https://github.com/mumble-voip/mumble/releases/tag/v1.5.939",
+        "https://github.com/mumble-voip/mumble/releases/latest",
+        "https://www.mumble.info",
+        "https://www.mumble.info/downloads/",
+        "https://dl.mumble.info/latest/snapshot/client-macos-arm64"
+      ],
+      "arm_asset_evidence": [
+        "https://dl.mumble.info/snapshot/mumble_client-1.6.1001.arm64.dmg"
+      ],
+      "repo": "https://github.com/mumble-voip/mumble",
+      "website": "https://www.mumble.info"
+    },
+    {
+      "id": "angryip",
+      "name": "Angry IP Scanner",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "architettura del main non verificabile con lipo",
+      "receipt": "../parte-4/receipts/angryip.json",
+      "sources": [
+        "https://github.com/angryip/ipscan/releases/tag/3.12.2",
+        "https://github.com/angryip/ipscan/releases/latest",
+        "https://angryip.org"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/angryip/ipscan/releases/download/3.12.2/ipscan-3.12.2-macArm64.zip"
+      ],
+      "repo": "https://github.com/angryip/ipscan",
+      "website": "https://angryip.org"
+    },
+    {
+      "id": "goxel",
+      "name": "Goxel",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/goxel.json",
+      "sources": [
+        "https://github.com/guillaumechereau/goxel/releases/tag/v0.15.1",
+        "https://github.com/guillaumechereau/goxel/releases/latest",
+        "https://goxel.xyz/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/guillaumechereau/goxel",
+      "website": "https://goxel.xyz/"
+    },
+    {
+      "id": "kstars",
+      "name": "KStars",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "download: curl: (56) The requested URL returned error: 404",
+      "receipt": "../parte-4/receipts/kstars.json",
+      "sources": [
+        "https://kstars.kde.org/",
+        "https://kstars.kde.org/download/macos/",
+        "https://apps.kde.org/kstars/"
+      ],
+      "arm_asset_evidence": [
+        "https://cdn.kde.org/ci-builds/education/kstars/stable-3.8.6/macos-arm64/kstars-stable-3.8.6-11132-macos-clang-arm64.dmg"
+      ],
+      "repo": "https://invent.kde.org/education/kstars",
+      "website": "https://kstars.kde.org/"
+    },
+    {
+      "id": "openutau",
+      "name": "OpenUtau",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 dichiarato; DMG non montato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "0.1.576: DMG con SLA, nessuna risposta né apertura",
+      "receipt": "../parte-4/../openutau-preflight.txt",
+      "sources": [
+        "https://github.com/openutau/OpenUtau/releases/tag/0.1.576",
+        "https://github.com/openutau/OpenUtau/releases/latest",
+        "https://github.com/openutau/OpenUtau"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/openutau/OpenUtau/releases/download/0.1.576/OpenUtau-osx-arm64.dmg"
+      ],
+      "repo": "https://github.com/openutau/OpenUtau",
+      "website": "https://github.com/openutau/OpenUtau"
+    },
+    {
+      "id": "rssguard",
+      "name": "RSS Guard",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/rssguard.json",
+      "sources": [
+        "https://github.com/martinrotter/rssguard/releases/tag/5.3.0",
+        "https://github.com/martinrotter/rssguard/releases/latest",
+        "https://github.com/martinrotter/rssguard"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/martinrotter/rssguard/releases/download/5.3.0/rssguard-5.3.0-text-qt6-mac64arm.dmg",
+        "https://github.com/martinrotter/rssguard/releases/download/5.3.0/rssguard-5.3.0-web-qt6-mac64arm.dmg"
+      ],
+      "repo": "https://github.com/martinrotter/rssguard",
+      "website": "https://github.com/martinrotter/rssguard"
+    },
+    {
+      "id": "plane",
+      "name": "Plane Community",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "receipt": "../parte-4/receipts/plane.json",
+      "sources": [
+        "https://github.com/makeplane/plane/releases/tag/v1.5.1",
+        "https://github.com/makeplane/plane/releases/latest",
+        "https://plane.so",
+        "https://go.plane.so/macos",
+        "https://plane.so/download"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/makeplane/plane",
+      "website": "http://plane.so"
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/logseq.json",
+      "sources": [
+        "https://github.com/logseq/logseq/releases/tag/0.10.15",
+        "https://github.com/logseq/logseq/releases/latest",
+        "https://logseq.com/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-arm64-0.10.15.dmg",
+        "https://github.com/logseq/logseq/releases/download/0.10.15/Logseq-darwin-arm64-0.10.15.zip",
+        "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.dmg",
+        "https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-darwin-arm64-2.0.4.zip"
+      ],
+      "repo": "https://github.com/logseq/logseq",
+      "website": "https://logseq.com/"
+    },
+    {
+      "id": "cherrytree",
+      "name": "CherryTree",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/cherrytree.json",
+      "sources": [
+        "https://github.com/giuspen/cherrytree/releases/tag/v1.7.4",
+        "https://github.com/giuspen/cherrytree/releases/latest",
+        "https://www.giuspen.net/cherrytree/",
+        "https://gitlab.com/dehesselle/cherrytree_macos/-/releases"
+      ],
+      "arm_asset_evidence": [
+        "https://gitlab.com/api/v4/projects/40236162/packages/generic/cherrytree_macos/1.7.1%2B88/CherryTree-1.7.1+88_arm64.dmg"
+      ],
+      "repo": "https://github.com/giuspen/cherrytree",
+      "website": "https://www.giuspen.net/cherrytree/"
+    },
+    {
+      "id": "qownnotes",
+      "name": "QOwnNotes",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/qownnotes.json",
+      "sources": [
+        "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5",
+        "https://github.com/pbek/QOwnNotes/releases/latest",
+        "https://www.qownnotes.org/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/pbek/QOwnNotes",
+      "website": "https://www.qownnotes.org/"
+    },
+    {
+      "id": "pdfsam-basic",
+      "name": "PDFsam Basic",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/pdfsam-basic.json",
+      "sources": [
+        "https://github.com/torakiki/pdfsam/releases/tag/v6.0.11",
+        "https://github.com/torakiki/pdfsam/releases/latest",
+        "https://pdfsam.org/pdfsam-basic/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-arm64.dmg",
+        "https://github.com/torakiki/pdfsam/releases/download/v6.0.11/pdfsam-basic-6.0.11-macos-arm64.zip"
+      ],
+      "repo": "https://github.com/torakiki/pdfsam",
+      "website": "https://pdfsam.org/pdfsam-basic/"
+    },
+    {
+      "id": "rapidraw",
+      "name": "RapidRAW",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/rapidraw.json",
+      "sources": [
+        "https://github.com/CyberTimon/RapidRAW/releases/tag/v1.7.2",
+        "https://github.com/CyberTimon/RapidRAW/releases/latest",
+        "https://getrapidraw.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/02_RapidRAW_v1.7.2_macos-15_aarch64.app.tar.gz",
+        "https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/02_RapidRAW_v1.7.2_macos-15_aarch64.dmg",
+        "https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/02_tethering_RapidRAW_v1.7.2_macos-15_aarch64.app.tar.gz",
+        "https://github.com/CyberTimon/RapidRAW/releases/download/v1.7.2/02_tethering_RapidRAW_v1.7.2_macos-15_aarch64.dmg"
+      ],
+      "repo": "https://github.com/CyberTimon/RapidRAW",
+      "website": "https://getrapidraw.com"
+    },
+    {
+      "id": "nomacs",
+      "name": "nomacs",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/nomacs.json",
+      "sources": [
+        "https://github.com/nomacs/nomacs/releases/tag/3.22.5",
+        "https://github.com/nomacs/nomacs/releases/latest",
+        "https://nomacs.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/nomacs/nomacs/releases/download/3.22.5/nomacs-macOS-arm64.dmg"
+      ],
+      "repo": "https://github.com/nomacs/nomacs",
+      "website": "https://nomacs.org/"
+    },
+    {
+      "id": "qview",
+      "name": "qView",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/qview.json",
+      "sources": [
+        "https://github.com/jurplel/qView/releases/tag/7.1",
+        "https://github.com/jurplel/qView/releases/latest",
+        "https://interversehq.com/qview/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/jurplel/qView",
+      "website": "https://interversehq.com/qview/"
+    },
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/furnace.json",
+      "sources": [
+        "https://github.com/tildearrow/furnace/releases/tag/v0.6.8.3",
+        "https://github.com/tildearrow/furnace/releases/latest",
+        "https://tildearrow.org/furnace/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/tildearrow/furnace/releases/download/v0.6.8.3/furnace-0.6.8.3-mac-arm64.dmg"
+      ],
+      "repo": "https://github.com/tildearrow/furnace",
+      "website": "https://tildearrow.org/furnace/"
+    },
+    {
+      "id": "leocad",
+      "name": "LeoCAD",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/leocad.json",
+      "sources": [
+        "https://github.com/leozide/leocad/releases/tag/v26.09",
+        "https://github.com/leozide/leocad/releases/latest",
+        "https://www.leocad.org"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/leozide/leocad",
+      "website": "https://www.leocad.org"
+    },
+    {
+      "id": "peazip",
+      "name": "PeaZip",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/peazip.json",
+      "sources": [
+        "https://github.com/peazip/PeaZip/releases/tag/11.5.0",
+        "https://github.com/peazip/PeaZip/releases/latest",
+        "https://peazip.github.io"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/peazip/PeaZip/releases/download/11.5.0/peazip-11.5.0.DARWIN.aarch64.dmg"
+      ],
+      "repo": "https://github.com/peazip/PeaZip",
+      "website": "https://peazip.github.io"
+    },
+    {
+      "id": "copyq",
+      "name": "CopyQ",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/copyq.json",
+      "sources": [
+        "https://github.com/hluk/CopyQ/releases/tag/v17.0.0",
+        "https://github.com/hluk/CopyQ/releases/latest",
+        "https://hluk.github.io/CopyQ/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/hluk/CopyQ",
+      "website": "https://hluk.github.io/CopyQ/"
+    },
+    {
+      "id": "nimbalyst",
+      "name": "Nimbalyst",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "0.85.2: Developer ID notarizzato, richieste TCC dichiarate",
+      "receipt": "../parte-4/../nimbalyst-preflight.txt",
+      "sources": [
+        "https://github.com/nimbalyst/nimbalyst/releases/tag/v0.84.5",
+        "https://github.com/nimbalyst/nimbalyst/releases/latest",
+        "https://nimbalyst.com/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/nimbalyst/nimbalyst/releases/download/v0.84.5/Nimbalyst-macOS-arm64.dmg",
+        "https://github.com/nimbalyst/nimbalyst/releases/download/v0.84.5/Nimbalyst-macOS-arm64.zip",
+        "https://github.com/nimbalyst/nimbalyst/releases/download/v0.85.2/Nimbalyst-macOS-arm64.dmg",
+        "https://github.com/nimbalyst/nimbalyst/releases/download/v0.85.2/Nimbalyst-macOS-arm64.zip"
+      ],
+      "repo": "https://github.com/nimbalyst/nimbalyst",
+      "website": "https://nimbalyst.com/"
+    },
+    {
+      "id": "cloudcli",
+      "name": "CloudCLI UI",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/cloudcli.json",
+      "sources": [
+        "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.11",
+        "https://github.com/siteboon/claudecodeui/releases/latest",
+        "https://github.com/siteboon/claudecodeui#deployment-options",
+        "https://cloudcli.ai/download/macos"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/siteboon/claudecodeui/releases/download/v1.37.9/cloudcli-desktop-1.37.9-mac-arm64.dmg"
+      ],
+      "repo": "https://github.com/siteboon/claudecodeui",
+      "website": "https://github.com/siteboon/claudecodeui#deployment-options"
+    },
+    {
+      "id": "vibe-kanban",
+      "name": "Vibe Kanban",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/vibe-kanban.json",
+      "sources": [
+        "https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290",
+        "https://github.com/BloopAI/vibe-kanban/releases/latest",
+        "https://github.com/BloopAI/vibe-kanban"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.48.1796459290/macos-arm64-vibe-kanban-mcp.zip",
+        "https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.48.1796459290/macos-arm64-vibe-kanban-review.zip",
+        "https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.48.1796459290/macos-arm64-vibe-kanban.zip"
+      ],
+      "repo": "https://github.com/BloopAI/vibe-kanban",
+      "website": "https://github.com/BloopAI/vibe-kanban"
+    },
+    {
+      "id": "ganttproject",
+      "name": "GanttProject",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "notarizzazione Developer ID non accettata",
+      "receipt": "../parte-4/receipts/ganttproject.json",
+      "sources": [
+        "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-3.3.3330",
+        "https://github.com/bardsoftware/ganttproject/releases/latest",
+        "https://www.ganttproject.biz/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.3.3330/ganttproject-3.3.3330-silicon.dmg"
+      ],
+      "repo": "https://github.com/bardsoftware/ganttproject",
+      "website": "https://www.ganttproject.biz/"
+    },
+    {
+      "id": "wekan",
+      "name": "WeKan",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "13.47: TeamIdentifier non impostato",
+      "receipt": "../parte-4/../wekan-preflight.txt",
+      "sources": [
+        "https://github.com/wekan/wekan/releases/tag/v13.47",
+        "https://github.com/wekan/wekan/releases/latest",
+        "https://wekan.fi/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/wekan/wekan/releases/download/v13.47/WeKan-13.47-mac-arm64.app.zip",
+        "https://github.com/wekan/wekan/releases/download/v13.47/wekan-13.47-mac-arm64-single-file",
+        "https://github.com/wekan/wekan/releases/download/v13.47/wekan-13.47-mac-arm64.zip"
+      ],
+      "repo": "https://github.com/wekan/wekan",
+      "website": "https://wekan.fi/"
+    },
+    {
+      "id": "vikunja",
+      "name": "Vikunja Open Source",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/vikunja.json",
+      "sources": [
+        "https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0",
+        "https://github.com/go-vikunja/vikunja/releases/latest",
+        "https://vikunja.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/veans-v2.8.0-darwin-10.15-arm64-full.zip",
+        "https://github.com/go-vikunja/vikunja/releases/download/v2.8.0/vikunja-v2.8.0-darwin-10.15-arm64-full.zip"
+      ],
+      "repo": "https://github.com/go-vikunja/vikunja",
+      "website": "https://vikunja.io/"
+    },
+    {
+      "id": "silverbullet",
+      "name": "SilverBullet Server",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/silverbullet.json",
+      "sources": [
+        "https://github.com/silverbulletmd/silverbullet/releases/tag/3.0.1",
+        "https://github.com/silverbulletmd/silverbullet/releases/latest",
+        "https://silverbullet.md/server"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/sb-darwin-aarch64.zip",
+        "https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-darwin-aarch64.zip"
+      ],
+      "repo": "https://github.com/silverbulletmd/silverbullet",
+      "website": "https://silverbullet.md/server"
+    },
+    {
+      "id": "sweethome3d",
+      "name": "Sweet Home 3D",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/sweethome3d.json",
+      "sources": [
+        "https://www.sweethome3d.com/",
+        "https://www.sweethome3d.com/download/",
+        "https://sourceforge.net/projects/sweethome3d/files/SweetHome3D/SweetHome3D-7.5/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://sourceforge.net/p/sweethome3d/code/HEAD/tree/",
+      "website": "https://www.sweethome3d.com/"
+    },
+    {
+      "id": "cloudcompare",
+      "name": "CloudCompare",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "2.13.2: download delegato OpenFields richiede consenso; firma/notarizzazione non lette",
+      "receipt": "",
+      "sources": [
+        "https://github.com/CloudCompare/CloudCompare/releases/tag/v2.13.2",
+        "https://github.com/CloudCompare/CloudCompare/releases/latest",
+        "https://www.cloudcompare.org/release/",
+        "https://www.cloudcompare.org/",
+        "https://www.simulation.openfields.fr/index.php/cloudcompare-downloads/7-cloudcompare-macos-binaries",
+        "https://www.simulation.openfields.fr/index.php/cloudcompare-downloads/7-cloudcompare-macos-binaries/110-cloudcompare-2-13-2-universal-intel-x86-64-and-apple-arm64-without-python-plugin"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/CloudCompare/CloudCompare",
+      "website": "https://www.cloudcompare.org/"
+    },
+    {
+      "id": "celestia",
+      "name": "Celestia",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/celestia.json",
+      "sources": [
+        "https://github.com/CelestiaProject/Celestia/releases/tag/1.6.4",
+        "https://github.com/CelestiaProject/Celestia/releases/latest",
+        "https://celestiaproject.space/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/CelestiaProject/Celestia",
+      "website": "https://celestiaproject.space/"
+    },
+    {
+      "id": "tux-paint",
+      "name": "Tux Paint",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/tux-paint.json",
+      "sources": [
+        "https://tuxpaint.org/",
+        "https://tuxpaint.org/download/macos/",
+        "https://tuxpaint.org/download/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://sourceforge.net/p/tuxpaint/tuxpaint/ci/master/tree/",
+      "website": "https://tuxpaint.org/"
+    },
+    {
+      "id": "esearch",
+      "name": "eSearch",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/esearch.json",
+      "sources": [
+        "https://github.com/xushengfeng/eSearch/releases/tag/15.8.0",
+        "https://github.com/xushengfeng/eSearch/releases/latest",
+        "https://esearch-app.netlify.app/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-darwin-arm64.dmg",
+        "https://github.com/xushengfeng/eSearch/releases/download/15.8.0/eSearch-15.8.0-darwin-arm64.zip"
+      ],
+      "repo": "https://github.com/xushengfeng/eSearch",
+      "website": "https://esearch-app.netlify.app/"
+    },
+    {
+      "id": "memos",
+      "name": "Memos",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/memos.json",
+      "sources": [
+        "https://github.com/usememos/memos/releases/tag/26.11.3",
+        "https://github.com/usememos/memos/releases/latest",
+        "https://usememos.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/usememos/memos",
+      "website": "https://usememos.com"
+    },
+    {
+      "id": "ezbookkeeping",
+      "name": "ezBookkeeping",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/ezbookkeeping.json",
+      "sources": [
+        "https://github.com/mayswind/ezbookkeeping/releases/tag/v2.2.0",
+        "https://github.com/mayswind/ezbookkeeping/releases/latest",
+        "https://ezbookkeeping.mayswind.net"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-macos-arm64.tar.gz"
+      ],
+      "repo": "https://github.com/mayswind/ezbookkeeping",
+      "website": "https://ezbookkeeping.mayswind.net"
+    },
+    {
+      "id": "everywhere",
+      "name": "Everywhere",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "0.9.0: soltanto PKG Mac; nessuna installazione, isolamento HOME non dimostrato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/Sylinko/Everywhere/releases/tag/v0.9.0",
+        "https://github.com/Sylinko/Everywhere/releases/latest",
+        "https://everywhere.sylinko.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/Sylinko/Everywhere/releases/download/v0.9.0/Everywhere-macOS-arm64-v0.9.0.pkg"
+      ],
+      "repo": "https://github.com/Sylinko/Everywhere",
+      "website": "https://everywhere.sylinko.com"
+    },
+    {
+      "id": "chainner",
+      "name": "chaiNNer",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "0.26.1: firma invalida, nessun Developer ID",
+      "receipt": "../parte-4/../../cicli-mac-7-dic/preflight-aggiuntivi.tsv",
+      "sources": [
+        "https://github.com/chaiNNer-org/chaiNNer/releases/tag/v0.26.1",
+        "https://github.com/chaiNNer-org/chaiNNer/releases/latest",
+        "https://chaiNNer.app"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/chaiNNer-org/chaiNNer/releases/download/v0.26.1/chaiNNer-0.26.1-macos-universal.dmg"
+      ],
+      "repo": "https://github.com/chaiNNer-org/chaiNNer",
+      "website": "https://chaiNNer.app"
+    },
+    {
+      "id": "mister-download-manager",
+      "name": "Mister Download Manager",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "0.5.2: TeamIdentifier non impostato",
+      "receipt": "../parte-4/../../cicli-mac-7-dic/preflight-aggiuntivi.tsv",
+      "sources": [
+        "https://github.com/anefzaoui/misterdownloadmanager/releases/tag/v0.5.2",
+        "https://github.com/anefzaoui/misterdownloadmanager/releases/latest",
+        "https://misterdownloadmanager.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-macos-arm64-experimental.dmg"
+      ],
+      "repo": "https://github.com/anefzaoui/misterdownloadmanager",
+      "website": "https://misterdownloadmanager.com"
+    },
+    {
+      "id": "filee",
+      "name": "Filee",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "2.5.0: nessun Developer ID; AppleEvents/input monitoring",
+      "receipt": "../parte-4/../../cicli-mac-7-dic/preflight-aggiuntivi.tsv",
+      "sources": [
+        "https://github.com/KnifeLemon/Filee/releases/tag/v2.5.0",
+        "https://github.com/KnifeLemon/Filee/releases/latest",
+        "https://filee.sh"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-osx-arm64.dmg",
+        "https://github.com/KnifeLemon/Filee/releases/download/v2.5.0/Filee-2.5.0-osx-arm64.tar.gz"
+      ],
+      "repo": "https://github.com/KnifeLemon/Filee",
+      "website": "https://filee.sh"
+    },
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames Browser Editor",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/hyperframes.json",
+      "sources": [
+        "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.20",
+        "https://github.com/heygen-com/hyperframes/releases/latest",
+        "https://hyperframes.heygen.com",
+        "https://hyperframes.studio/studio/download",
+        "https://hyperframes.studio/studio/download?os=mac-arm64"
+      ],
+      "arm_asset_evidence": [
+        "https://hyperframes.studio/studio/download?os=mac-arm64&src=studio-start"
+      ],
+      "repo": "https://github.com/heygen-com/hyperframes",
+      "website": "https://hyperframes.heygen.com"
+    },
+    {
+      "id": "backrest",
+      "name": "Backrest",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/backrest.json",
+      "sources": [
+        "https://github.com/garethgeorge/backrest/releases/tag/v1.14.1",
+        "https://github.com/garethgeorge/backrest/releases/latest",
+        "https://garethgeorge.github.io/backrest/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Darwin_arm64.tar.gz",
+        "https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Darwin_arm64.zip"
+      ],
+      "repo": "https://github.com/garethgeorge/backrest",
+      "website": "https://garethgeorge.github.io/backrest/"
+    },
+    {
+      "id": "atomic-chat",
+      "name": "Atomic Chat",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/atomic-chat.json",
+      "sources": [
+        "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.5",
+        "https://github.com/AtomicBot-ai/Atomic-Chat/releases/latest",
+        "https://atomic.chat"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/Atomic.Chat_2.6.5_universal.dmg",
+        "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_universal.dmg"
+      ],
+      "repo": "https://github.com/AtomicBot-ai/Atomic-Chat",
+      "website": "https://atomic.chat"
+    },
+    {
+      "id": "bespoke-synth",
+      "name": "Bespoke Synth",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/bespoke-synth.json",
+      "sources": [
+        "https://github.com/BespokeSynth/BespokeSynth/releases/tag/v1.3.0",
+        "https://github.com/BespokeSynth/BespokeSynth/releases/latest",
+        "https://www.bespokesynth.com/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/BespokeSynth/BespokeSynth",
+      "website": "https://www.bespokesynth.com/"
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/beszel.json",
+      "sources": [
+        "https://github.com/henrygd/beszel/releases/tag/v0.21.2",
+        "https://github.com/henrygd/beszel/releases/latest",
+        "https://beszel.dev"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel-agent_darwin_arm64.tar.gz",
+        "https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/henrygd/beszel",
+      "website": "https://beszel.dev"
+    },
+    {
+      "id": "bolt-diy",
+      "name": "bolt.diy",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/bolt-diy.json",
+      "sources": [
+        "https://github.com/stackblitz-labs/bolt.diy/releases/tag/v1.0.3",
+        "https://github.com/stackblitz-labs/bolt.diy/releases/latest",
+        "https://stackblitz-labs.github.io/bolt.diy/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.3/Bolt.Local-1.0.3-arm64.dmg"
+      ],
+      "repo": "https://github.com/stackblitz-labs/bolt.diy",
+      "website": "https://stackblitz-labs.github.io/bolt.diy/"
+    },
+    {
+      "id": "cardinal",
+      "name": "Cardinal",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "26.02: soltanto PKG Mac; nessuna installazione, isolamento HOME non dimostrato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/DISTRHO/Cardinal/releases/tag/26.02",
+        "https://github.com/DISTRHO/Cardinal/releases/latest",
+        "https://cardinal.kx.studio/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/DISTRHO/Cardinal/releases/download/26.02/Cardinal-macOS-universal-26.02.pkg"
+      ],
+      "repo": "https://github.com/DISTRHO/Cardinal",
+      "website": "https://cardinal.kx.studio/"
+    },
+    {
+      "id": "carla",
+      "name": "Carla",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/carla.json",
+      "sources": [
+        "https://github.com/falkTX/Carla/releases/tag/v2.5.10",
+        "https://github.com/falkTX/Carla/releases/latest",
+        "https://kx.studio/carla"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/falkTX/Carla/releases/download/v2.5.10/Carla-2.5.10-macOS-universal.dmg"
+      ],
+      "repo": "https://github.com/falkTX/Carla",
+      "website": "https://kx.studio/carla"
+    },
+    {
+      "id": "codenomad",
+      "name": "CodeNomad",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/codenomad.json",
+      "sources": [
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.3.0",
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/latest",
+        "https://neuralnomadsai.github.io/CodeNomad/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.3.0/CodeNomad-Electron-macos-arm64-1.3.0.zip",
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.3.0/CodeNomad-Rune-macos-arm64-1.3.0.app.tar.gz",
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.3.0/CodeNomad-Server-macos-arm64-1.3.0.tar.gz",
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.3.0/CodeNomad-Tauri-macos-arm64-1.3.0.app.tar.gz",
+        "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v1.3.0/CodeNomad-Tauri-macos-arm64-1.3.0.zip"
+      ],
+      "repo": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "website": "https://neuralnomadsai.github.io/CodeNomad/"
+    },
+    {
+      "id": "drawpile",
+      "name": "Drawpile",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/drawpile.json",
+      "sources": [
+        "https://github.com/drawpile/Drawpile/releases/tag/2.3.1",
+        "https://github.com/drawpile/Drawpile/releases/latest",
+        "https://drawpile.net/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/drawpile/Drawpile/releases/download/2.3.1/Drawpile-2.3.1-arm64.dmg"
+      ],
+      "repo": "https://github.com/drawpile/Drawpile",
+      "website": "https://drawpile.net/"
+    },
+    {
+      "id": "duplicati",
+      "name": "Duplicati",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/duplicati.json",
+      "sources": [
+        "https://github.com/duplicati/duplicati/releases/tag/v2.4.1.1_stable_2026-11-25",
+        "https://github.com/duplicati/duplicati/releases/latest",
+        "https://docs.duplicati.com/duplicati-programs/license/duplicati-inc-and-open-source"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-agent.pkg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-cli.pkg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.dmg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.pkg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-agent.pkg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-cli.pkg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
+        "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.pkg"
+      ],
+      "repo": "https://github.com/duplicati/duplicati",
+      "website": "https://docs.duplicati.com/duplicati-programs/license/duplicati-inc-and-open-source"
+    },
+    {
+      "id": "dust3d",
+      "name": "Dust3D",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/dust3d.json",
+      "sources": [
+        "https://github.com/huxingyi/dust3d/releases/tag/1.1.6",
+        "https://github.com/huxingyi/dust3d/releases/latest",
+        "https://dust3d.org/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/huxingyi/dust3d",
+      "website": "https://dust3d.org/"
+    },
+    {
+      "id": "etherpad",
+      "name": "Etherpad",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/etherpad.json",
+      "sources": [
+        "https://github.com/ether/etherpad/releases/tag/v3.3.22",
+        "https://github.com/ether/etherpad/releases/latest",
+        "https://github.com/ether/etherpad-desktop/releases/latest",
+        "https://etherpad.org"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/ether/etherpad-desktop/releases/download/v0.4.4/Etherpad-Desktop-0.4.4-arm64-mac.zip",
+        "https://github.com/ether/etherpad-desktop/releases/download/v0.4.4/Etherpad-Desktop-0.4.4-arm64.dmg"
+      ],
+      "repo": "https://github.com/ether/etherpad",
+      "website": "https://etherpad.org"
+    },
+    {
+      "id": "flameshot",
+      "name": "Flameshot",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/flameshot.json",
+      "sources": [
+        "https://github.com/flameshot-org/flameshot/releases/tag/v15.0.0",
+        "https://github.com/flameshot-org/flameshot/releases/latest",
+        "https://flameshot.org"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0-macos-arm64.dmg"
+      ],
+      "repo": "https://github.com/flameshot-org/flameshot",
+      "website": "https://flameshot.org"
+    },
+    {
+      "id": "friction",
+      "name": "Friction",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/friction.json",
+      "sources": [
+        "https://github.com/friction2d/friction/releases/tag/v1.0.0",
+        "https://github.com/friction2d/friction/releases/latest",
+        "https://friction.graphics"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/friction2d/friction",
+      "website": "https://friction.graphics"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana OSS",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "13.3.2: archivio server Darwin arm64, nessun bundle GUI; non eseguito",
+      "receipt": "",
+      "sources": [
+        "https://github.com/grafana/grafana/releases/tag/v13.3.2",
+        "https://github.com/grafana/grafana/releases/latest",
+        "https://grafana.com/oss/grafana/",
+        "https://grafana.com/grafana/download?edition=oss&platform=mac"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/grafana/grafana",
+      "website": "https://grafana.com/oss/grafana/"
+    },
+    {
+      "id": "koboldcpp",
+      "name": "KoboldCpp",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/LostRuins/koboldcpp/releases/tag/v1.126.2",
+        "https://github.com/LostRuins/koboldcpp/releases/latest",
+        "https://koboldcpp.net"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/LostRuins/koboldcpp/releases/download/v1.126.2/koboldcpp-mac-arm64"
+      ],
+      "repo": "https://github.com/LostRuins/koboldcpp",
+      "website": "https://koboldcpp.net"
+    },
+    {
+      "id": "mandelbulber",
+      "name": "Mandelbulber",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "notarizzazione Developer ID non accettata",
+      "receipt": "../parte-4/receipts/mandelbulber.json",
+      "sources": [
+        "https://github.com/buddhi1980/mandelbulber2/releases/tag/2.35",
+        "https://github.com/buddhi1980/mandelbulber2/releases/latest",
+        "https://www.mandelbulber.com/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/buddhi1980/mandelbulber2",
+      "website": "https://www.mandelbulber.com/"
+    },
+    {
+      "id": "navidrome",
+      "name": "Navidrome",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/navidrome.json",
+      "sources": [
+        "https://github.com/navidrome/navidrome/releases/tag/v0.65.0",
+        "https://github.com/navidrome/navidrome/releases/latest",
+        "https://www.navidrome.org"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/navidrome/navidrome",
+      "website": "https://www.navidrome.org"
+    },
+    {
+      "id": "nuclear",
+      "name": "Nuclear",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/nuclear.json",
+      "sources": [
+        "https://github.com/nukeop/nuclear/releases/tag/player%401.56.4",
+        "https://github.com/nukeop/nuclear/releases/latest",
+        "https://nuclearplayer.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/nukeop/nuclear/releases/download/player%401.56.4/Nuclear_1.56.4_aarch64.dmg",
+        "https://github.com/nukeop/nuclear/releases/download/player%401.58.0/Nuclear_1.58.0_aarch64.dmg"
+      ],
+      "repo": "https://github.com/nukeop/nuclear",
+      "website": "https://nuclearplayer.com"
+    },
+    {
+      "id": "open-brush",
+      "name": "Open Brush",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/open-brush.json",
+      "sources": [
+        "https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0",
+        "https://github.com/icosa-foundation/open-brush/releases/latest",
+        "https://openbrush.app"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/icosa-foundation/open-brush",
+      "website": "https://openbrush.app"
+    },
+    {
+      "id": "openhands-canvas",
+      "name": "OpenHands Agent Canvas",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/openhands-canvas.json",
+      "sources": [
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.50.0",
+        "https://github.com/OpenHands/OpenHands/releases/latest",
+        "https://www.openhands.dev/product/canvas"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/OpenHands/OpenHands/releases/download/v1.50.0/OpenHands-Agent-Canvas-1.50.0-universal.dmg"
+      ],
+      "repo": "https://github.com/OpenHands/OpenHands",
+      "website": "https://www.openhands.dev/product/canvas"
+    },
+    {
+      "id": "quickrecorder",
+      "name": "QuickRecorder",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "notarizzazione Developer ID non accettata",
+      "receipt": "../parte-4/receipts/quickrecorder.json",
+      "sources": [
+        "https://github.com/lihaoyun6/QuickRecorder/releases/tag/1.6.9",
+        "https://github.com/lihaoyun6/QuickRecorder/releases/latest",
+        "https://lihaoyun6.github.io/quickrecorder/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/lihaoyun6/QuickRecorder",
+      "website": "https://lihaoyun6.github.io/quickrecorder/"
+    },
+    {
+      "id": "ragflow",
+      "name": "RAGFlow",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/infiniflow/ragflow/releases/tag/v1.0.0",
+        "https://github.com/infiniflow/ragflow/releases/latest",
+        "https://ragflow.io"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/infiniflow/ragflow/releases/download/v1.0.0/ragflow-cli-v1.0.0-darwin-arm64",
+        "https://github.com/infiniflow/ragflow/releases/download/v1.1.0/ragflow-cli-v1.1.0-darwin-arm64"
+      ],
+      "repo": "https://github.com/infiniflow/ragflow",
+      "website": "https://ragflow.io"
+    },
+    {
+      "id": "sonic-visualiser",
+      "name": "Sonic Visualiser",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/sonic-visualiser.json",
+      "sources": [
+        "https://github.com/sonic-visualiser/sonic-visualiser/releases/tag/sv_v5.2.1",
+        "https://github.com/sonic-visualiser/sonic-visualiser/releases/latest",
+        "https://sonicvisualiser.org"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/sonic-visualiser/sonic-visualiser",
+      "website": "https://sonicvisualiser.org"
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/syncthing.json",
+      "sources": [
+        "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
+        "https://github.com/syncthing/syncthing/releases/latest",
+        "https://syncthing.net/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-macos-arm64-v2.1.7.zip",
+        "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-macos-universal-v2.1.7.zip"
+      ],
+      "repo": "https://github.com/syncthing/syncthing",
+      "website": "https://syncthing.net/"
+    },
+    {
+      "id": "textgen",
+      "name": "textgen",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/textgen.json",
+      "sources": [
+        "https://github.com/oobabooga/textgen/releases/tag/v4.9",
+        "https://github.com/oobabooga/textgen/releases/latest",
+        "https://github.com/oobabooga/textgen"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/oobabooga/textgen/releases/download/v4.9/textgen-portable-4.9-macos-arm64.tar.gz"
+      ],
+      "repo": "https://github.com/oobabooga/textgen",
+      "website": "https://github.com/oobabooga/textgen"
+    },
+    {
+      "id": "listmonk",
+      "name": "listmonk",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/listmonk.json",
+      "sources": [
+        "https://github.com/knadh/listmonk/releases/tag/v6.2.0",
+        "https://github.com/knadh/listmonk/releases/latest",
+        "https://listmonk.app"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/knadh/listmonk/releases/download/v6.2.0/listmonk_6.2.0_darwin_arm64.tar.gz",
+        "https://github.com/knadh/listmonk/releases/download/v7.0.0-beta.3/listmonk_7.0.0-beta.3_darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/knadh/listmonk",
+      "website": "https://listmonk.app"
+    },
+    {
+      "id": "netbird",
+      "name": "NetBird self-hosted",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "receipt": "../parte-4/receipts/netbird.json",
+      "sources": [
+        "https://github.com/netbirdio/netbird/releases/tag/v0.84.1",
+        "https://github.com/netbirdio/netbird/releases/latest",
+        "https://netbird.io"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/netbirdio/netbird/releases/download/v0.84.1/nblink_0.84.1_darwin_arm64.tar.gz",
+        "https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird-ui_0.84.1_darwin_arm64.tar.gz",
+        "https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird-ui_0.84.1_darwin_arm64_signed.zip",
+        "https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird_0.84.1_darwin_arm64.pkg",
+        "https://github.com/netbirdio/netbird/releases/download/v0.84.1/netbird_0.84.1_darwin_arm64.tar.gz",
+        "https://github.com/netbirdio/netbird/releases/download/v0.85.0/nblink_0.85.0_darwin_arm64.tar.gz",
+        "https://github.com/netbirdio/netbird/releases/download/v0.85.0/netbird-ui_0.85.0_darwin_arm64.tar.gz",
+        "https://github.com/netbirdio/netbird/releases/download/v0.85.0/netbird-ui_0.85.0_darwin_arm64_signed.zip",
+        "https://github.com/netbirdio/netbird/releases/download/v0.85.0/netbird_0.85.0_darwin_arm64.pkg",
+        "https://github.com/netbirdio/netbird/releases/download/v0.85.0/netbird_0.85.0_darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/netbirdio/netbird",
+      "website": "https://netbird.io"
+    },
+    {
+      "id": "adguard-home",
+      "name": "AdGuard Home",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1",
+        "https://github.com/AdguardTeam/AdGuardHome/releases/latest",
+        "https://adguard.com/en/adguard-home/overview.html"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.1/AdGuardHome_darwin_arm64.zip",
+        "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.2/AdGuardHome_darwin_arm64.zip"
+      ],
+      "repo": "https://github.com/AdguardTeam/AdGuardHome",
+      "website": "https://adguard.com/en/adguard-home/overview.html"
+    },
+    {
+      "id": "velociraptor",
+      "name": "Velociraptor",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/Velocidex/velociraptor/releases/tag/v0.77.4",
+        "https://github.com/Velocidex/velociraptor/releases/latest",
+        "https://docs.velociraptor.app"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-darwin-arm64.gz"
+      ],
+      "repo": "https://github.com/Velocidex/velociraptor",
+      "website": "https://docs.velociraptor.app"
+    },
+    {
+      "id": "authentik-community",
+      "name": "authentik Community",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/goauthentik/authentik/releases/tag/version/2026.8.7",
+        "https://github.com/goauthentik/authentik/releases/latest",
+        "https://goauthentik.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/goauthentik/authentik/releases/download/version%2F2026.8.7/authentik-outpost-ldap_darwin_arm64",
+        "https://github.com/goauthentik/authentik/releases/download/version%2F2026.8.7/authentik-outpost-proxy-aarch64-apple-darwin",
+        "https://github.com/goauthentik/authentik/releases/download/version%2F2026.8.7/authentik-outpost-radius_darwin_arm64",
+        "https://github.com/goauthentik/authentik/releases/download/version%2F2026.11.0/authentik-outpost-ldap_darwin_arm64",
+        "https://github.com/goauthentik/authentik/releases/download/version%2F2026.11.0/authentik-outpost-proxy-aarch64-apple-darwin",
+        "https://github.com/goauthentik/authentik/releases/download/version%2F2026.11.0/authentik-outpost-radius_darwin_arm64"
+      ],
+      "repo": "https://github.com/goauthentik/authentik",
+      "website": "https://goauthentik.io/"
+    },
+    {
+      "id": "pocket-id",
+      "name": "Pocket ID",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3",
+        "https://github.com/pocket-id/pocket-id/releases/latest",
+        "https://pocket-id.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/pocket-id/pocket-id/releases/download/v2.19.3/pocket-id_darwin_arm64"
+      ],
+      "repo": "https://github.com/pocket-id/pocket-id",
+      "website": "https://pocket-id.org/"
+    },
+    {
+      "id": "plakar-community",
+      "name": "Plakar Community",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/PlakarKorp/plakar/releases/tag/v1.1.8",
+        "https://github.com/PlakarKorp/plakar/releases/latest",
+        "https://plakar.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/PlakarKorp/plakar/releases/download/v1.1.8/plakar_1.1.8_darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/PlakarKorp/plakar",
+      "website": "https://plakar.io/"
+    },
+    {
+      "id": "freetube",
+      "name": "FreeTube",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/freetube.json",
+      "sources": [
+        "https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.26.0-beta",
+        "https://github.com/FreeTubeApp/FreeTube/releases/latest",
+        "https://freetubeapp.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/FreeTubeApp/FreeTube/releases/download/v0.26.0-beta/freetube-0.26.0-beta-mac-arm64.7z",
+        "https://github.com/FreeTubeApp/FreeTube/releases/download/v0.26.0-beta/freetube-0.26.0-beta-mac-arm64.dmg",
+        "https://github.com/FreeTubeApp/FreeTube/releases/download/v0.26.0-beta/freetube-0.26.0-beta-mac-arm64.zip"
+      ],
+      "repo": "https://github.com/FreeTubeApp/FreeTube",
+      "website": "https://freetubeapp.io/"
+    },
+    {
+      "id": "certimate",
+      "name": "Certimate",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/certimate-go/certimate/releases/tag/v0.4.38",
+        "https://github.com/certimate-go/certimate/releases/latest",
+        "https://docs.certimate.me/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/certimate-go/certimate/releases/download/v0.4.38/certimate_v0.4.38_darwin_arm64.zip",
+        "https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_darwin_arm64.zip"
+      ],
+      "repo": "https://github.com/certimate-go/certimate",
+      "website": "https://docs.certimate.me/"
+    },
+    {
+      "id": "tunnelblick",
+      "name": "Tunnelblick",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/tunnelblick.json",
+      "sources": [
+        "https://github.com/Tunnelblick/Tunnelblick/releases/tag/v10.0.3",
+        "https://github.com/Tunnelblick/Tunnelblick/releases/latest",
+        "https://tunnelblick.net/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/Tunnelblick/Tunnelblick",
+      "website": "https://tunnelblick.net/"
+    },
+    {
+      "id": "imageoptim",
+      "name": "ImageOptim",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "App Sandbox nel helper: container personale non escluso",
+      "receipt": "../parte-4/receipts/imageoptim.json",
+      "sources": [
+        "https://github.com/ImageOptim/ImageOptim/releases/latest",
+        "https://imageoptim.com/mac"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/ImageOptim/ImageOptim",
+      "website": "https://imageoptim.com/mac"
+    },
+    {
+      "id": "shutter-encoder",
+      "name": "Shutter Encoder",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/shutter-encoder.json",
+      "sources": [
+        "https://github.com/paulpacifico/shutter-encoder/releases/tag/20.5",
+        "https://github.com/paulpacifico/shutter-encoder/releases/latest",
+        "https://www.shutterencoder.com/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/paulpacifico/shutter-encoder",
+      "website": "https://www.shutterencoder.com/"
+    },
+    {
+      "id": "casdoor",
+      "name": "Casdoor",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/casdoor/casdoor/releases/tag/v4.34.0",
+        "https://github.com/casdoor/casdoor/releases/latest",
+        "https://casdoor.ai"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/casdoor/casdoor/releases/download/v4.34.0/casdoor_Darwin_arm64.tar.gz"
+      ],
+      "repo": "https://github.com/casdoor/casdoor",
+      "website": "https://casdoor.ai"
+    },
+    {
+      "id": "zitadel",
+      "name": "ZITADEL",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/zitadel/zitadel/releases/tag/v4.21.0",
+        "https://github.com/zitadel/zitadel/releases/latest",
+        "https://zitadel.com/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/zitadel/zitadel/releases/download/v4.21.0/zitadel-darwin-arm64.tar.gz"
+      ],
+      "repo": "https://github.com/zitadel/zitadel",
+      "website": "https://zitadel.com/"
+    },
+    {
+      "id": "lulu",
+      "name": "LuLu",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/lulu.json",
+      "sources": [
+        "https://github.com/objective-see/LuLu/releases/tag/v4.6.0",
+        "https://github.com/objective-see/LuLu/releases/latest",
+        "https://objective-see.org/products/lulu.html"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/objective-see/LuLu",
+      "website": "https://objective-see.org/products/lulu.html"
+    },
+    {
+      "id": "sftpgo",
+      "name": "SFTPGo Community",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/drakkan/sftpgo/releases/tag/v2.7.6",
+        "https://github.com/drakkan/sftpgo/releases/latest",
+        "https://docs.sftpgo.com/latest/installation/#macos",
+        "https://sftpgo.com/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/drakkan/sftpgo/releases/download/v2.7.6/sftpgo_v2.7.6_macOS_arm64.tar.xz"
+      ],
+      "repo": "https://github.com/drakkan/sftpgo",
+      "website": "https://sftpgo.com/"
+    },
+    {
+      "id": "easytier",
+      "name": "EasyTier",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/easytier.json",
+      "sources": [
+        "https://github.com/EasyTier/EasyTier/releases/tag/v2.6.4",
+        "https://github.com/EasyTier/EasyTier/releases/latest",
+        "https://easytier.rs/en/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-gui_2.6.4_aarch64.dmg",
+        "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-macos-aarch64-v2.6.4.zip"
+      ],
+      "repo": "https://github.com/EasyTier/EasyTier",
+      "website": "https://easytier.rs/en/"
+    },
+    {
+      "id": "gui-for-singbox",
+      "name": "GUI.for.SingBox",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "InvalidFileException: Invalid file",
+      "receipt": "../parte-4/receipts/gui-for-singbox.json",
+      "sources": [
+        "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/tag/v1.29.0",
+        "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/latest",
+        "https://gui-for-cores.github.io/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-darwin-arm64.zip"
+      ],
+      "repo": "https://github.com/GUI-for-Cores/GUI.for.SingBox",
+      "website": "https://gui-for-cores.github.io/"
+    },
+    {
+      "id": "v2raya",
+      "name": "v2rayA",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/v2rayA/v2rayA/releases/tag/v2.5.17",
+        "https://github.com/v2rayA/v2rayA/releases/latest",
+        "https://v2raya.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_arm64_2.5.17",
+        "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_arm64_2.5.17"
+      ],
+      "repo": "https://github.com/v2rayA/v2rayA",
+      "website": "https://v2raya.org/"
+    },
+    {
+      "id": "sniffnet",
+      "name": "Sniffnet",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "architettura del main non verificabile con lipo",
+      "receipt": "../parte-4/receipts/sniffnet.json",
+      "sources": [
+        "https://github.com/GyulyVGC/sniffnet/releases/tag/v1.6.0",
+        "https://github.com/GyulyVGC/sniffnet/releases/latest",
+        "https://sniffnet.app/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/GyulyVGC/sniffnet/releases/download/v1.6.0/Sniffnet_macOS_AppleSilicon.dmg"
+      ],
+      "repo": "https://github.com/GyulyVGC/sniffnet",
+      "website": "https://sniffnet.app/"
+    },
+    {
+      "id": "zoraxy",
+      "name": "Zoraxy",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "Asset Mac arm64 CLI/server, nessun bundle GUI portabile: non aperto né installato",
+      "receipt": "",
+      "sources": [
+        "https://github.com/tobychui/zoraxy/releases/tag/v3.3.5",
+        "https://github.com/tobychui/zoraxy/releases/latest",
+        "https://zoraxy.aroz.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/tobychui/zoraxy/releases/download/v3.3.5/zoraxy_darwin_arm64"
+      ],
+      "repo": "https://github.com/tobychui/zoraxy",
+      "website": "https://zoraxy.aroz.org/"
+    },
+    {
+      "id": "aerospace",
+      "name": "AeroSpace",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/aerospace.json",
+      "sources": [
+        "https://github.com/nikitabobko/AeroSpace/releases/tag/v0.21.3-Beta",
+        "https://github.com/nikitabobko/AeroSpace/releases/latest",
+        "https://nikitabobko.github.io/AeroSpace/guide"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/nikitabobko/AeroSpace",
+      "website": "https://nikitabobko.github.io/AeroSpace/guide"
+    },
+    {
+      "id": "aerial",
+      "name": "Aerial",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/aerial.json",
+      "sources": [
+        "https://github.com/AerialScreensaver/Aerial/releases/tag/v4.1.12",
+        "https://github.com/AerialScreensaver/Aerial/releases/latest",
+        "https://aerialscreensaver.github.io/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/AerialScreensaver/Aerial",
+      "website": "https://aerialscreensaver.github.io/"
+    },
+    {
+      "id": "boring-notch",
+      "name": "Boring Notch",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "notarizzazione Developer ID non accettata",
+      "receipt": "../parte-4/receipts/boring-notch.json",
+      "sources": [
+        "https://github.com/TheBoredTeam/boring.notch/releases/tag/v2.7.3",
+        "https://github.com/TheBoredTeam/boring.notch/releases/latest",
+        "https://theboring.name/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/TheBoredTeam/boring.notch",
+      "website": "https://theboring.name/"
+    },
+    {
+      "id": "eul",
+      "name": "eul",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/eul.json",
+      "sources": [
+        "https://github.com/gao-sun/eul/releases/tag/v1.6.2",
+        "https://github.com/gao-sun/eul/releases/latest",
+        "https://github.com/gao-sun/eul"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/gao-sun/eul",
+      "website": "https://github.com/gao-sun/eul"
+    },
+    {
+      "id": "gifski",
+      "name": "Gifski",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/gifski.json",
+      "sources": [
+        "https://github.com/sindresorhus/Gifski/releases/tag/v3.0.6",
+        "https://github.com/sindresorhus/Gifski/releases/latest",
+        "https://sindresorhus.com/gifski"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/sindresorhus/Gifski",
+      "website": "https://sindresorhus.com/gifski"
+    },
+    {
+      "id": "openinterminal",
+      "name": "OpenInTerminal",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/openinterminal.json",
+      "sources": [
+        "https://github.com/Ji4n1ng/OpenInTerminal/releases/tag/v2.3.9",
+        "https://github.com/Ji4n1ng/OpenInTerminal/releases/latest",
+        "https://github.com/Ji4n1ng/OpenInTerminal"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/Ji4n1ng/OpenInTerminal",
+      "website": "https://github.com/Ji4n1ng/OpenInTerminal"
+    },
+    {
+      "id": "deskflow",
+      "name": "Deskflow",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "receipt": "../parte-4/receipts/deskflow.json",
+      "sources": [
+        "https://github.com/deskflow/deskflow/releases/tag/v1.27.0",
+        "https://github.com/deskflow/deskflow/releases/latest",
+        "https://deskflow.org/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/deskflow/deskflow/releases/download/v1.27.0/deskflow-1.27.0-macos-arm64.dmg"
+      ],
+      "repo": "https://github.com/deskflow/deskflow",
+      "website": "https://deskflow.org/"
+    },
+    {
+      "id": "parabolic",
+      "name": "Parabolic",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "architettura del main non verificabile con lipo",
+      "receipt": "../parte-4/receipts/parabolic.json",
+      "sources": [
+        "https://github.com/NickvisionApps/Parabolic/releases/tag/2026.5.0",
+        "https://github.com/NickvisionApps/Parabolic/releases/latest",
+        "https://nickvision.org/parabolic.html"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/NickvisionApps/Parabolic/releases/download/2026.5.0/Parabolic-macOS-arm64.zip"
+      ],
+      "repo": "https://github.com/NickvisionApps/Parabolic",
+      "website": "https://nickvision.org/parabolic.html"
+    },
+    {
+      "id": "mattermost",
+      "name": "Mattermost",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/mattermost.json",
+      "sources": [
+        "https://github.com/mattermost/desktop/releases/tag/v6.4.1",
+        "https://github.com/mattermost/desktop/releases/latest",
+        "https://github.com/mattermost/desktop"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-arm64.dmg",
+        "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip",
+        "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-universal.dmg"
+      ],
+      "repo": "https://github.com/mattermost/desktop",
+      "website": "https://github.com/mattermost/desktop"
+    },
+    {
+      "id": "rocketchat",
+      "name": "Rocket.Chat",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/rocketchat.json",
+      "sources": [
+        "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5",
+        "https://github.com/RocketChat/Rocket.Chat.Electron/releases/latest",
+        "https://www.rocket.chat/download-apps"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/RocketChat/Rocket.Chat.Electron",
+      "website": "https://www.rocket.chat/download-apps"
+    },
+    {
+      "id": "yubico-authenticator",
+      "name": "Yubico Authenticator",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "7.5.0: Developer ID notarizzato; App Sandbox, container personale",
+      "receipt": "../parte-4/../parte-3/yubico-7.5.0-preflight.txt",
+      "sources": [
+        "https://github.com/Yubico/yubioath-flutter/releases/tag/7.5.1",
+        "https://github.com/Yubico/yubioath-flutter/releases/latest",
+        "https://developers.yubico.com/yubioath-flutter/",
+        "https://developers.yubico.com/yubioath-flutter/Releases/"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/Yubico/yubioath-flutter",
+      "website": "https://developers.yubico.com/yubioath-flutter/"
+    },
+    {
+      "id": "blinko",
+      "name": "Blinko",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/blinko.json",
+      "sources": [
+        "https://github.com/blinkospace/blinko/releases/tag/1.8.9",
+        "https://github.com/blinkospace/blinko/releases/latest",
+        "https://blinko.space"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/blinkospace/blinko/releases/download/1.8.9/Blinko_1.8.9_aarch64.dmg"
+      ],
+      "repo": "https://github.com/blinkospace/blinko",
+      "website": "https://blinko.space"
+    },
+    {
+      "id": "lap",
+      "name": "Lap",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/lap.json",
+      "sources": [
+        "https://github.com/julyx10/lap/releases/tag/v0.4.1",
+        "https://github.com/julyx10/lap/releases/latest",
+        "https://julyx10.github.io/lap/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/julyx10/lap/releases/download/v0.4.1/Lap_0.4.1_aarch64.dmg"
+      ],
+      "repo": "https://github.com/julyx10/lap",
+      "website": "https://julyx10.github.io/lap/"
+    },
+    {
+      "id": "lrcget",
+      "name": "LRCGET",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/lrcget.json",
+      "sources": [
+        "https://github.com/tranxuanthang/lrcget/releases/tag/2.2.2",
+        "https://github.com/tranxuanthang/lrcget/releases/latest",
+        "https://github.com/tranxuanthang/lrcget"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/tranxuanthang/lrcget/releases/download/2.2.2/LRCGET_2.2.2_aarch64.dmg"
+      ],
+      "repo": "https://github.com/tranxuanthang/lrcget",
+      "website": "https://github.com/tranxuanthang/lrcget"
+    },
+    {
+      "id": "opendeck",
+      "name": "OpenDeck",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/opendeck.json",
+      "sources": [
+        "https://github.com/nekename/OpenDeck/releases/tag/v2.14.3",
+        "https://github.com/nekename/OpenDeck/releases/latest",
+        "https://github.com/nekename/OpenDeck"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/nekename/OpenDeck/releases/download/v2.14.3/OpenDeck_2.14.3_aarch64.dmg"
+      ],
+      "repo": "https://github.com/nekename/OpenDeck",
+      "website": "https://github.com/nekename/OpenDeck"
+    },
+    {
+      "id": "beekeeper-studio",
+      "name": "Beekeeper Studio",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/beekeeper-studio.json",
+      "sources": [
+        "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v6.3.5",
+        "https://github.com/beekeeper-studio/beekeeper-studio/releases/latest",
+        "https://www.beekeeperstudio.io"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64-mac.zip",
+        "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v6.3.5/Beekeeper-Studio-6.3.5-arm64.dmg"
+      ],
+      "repo": "https://github.com/beekeeper-studio/beekeeper-studio",
+      "website": "https://www.beekeeperstudio.io"
+    },
+    {
+      "id": "clypra",
+      "name": "Clypra",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "receipt": "../parte-4/receipts/clypra.json",
+      "sources": [
+        "https://github.com/AIEraDev/Clypra/releases/tag/v1.9.1",
+        "https://github.com/AIEraDev/Clypra/releases/latest",
+        "https://github.com/AIEraDev/Clypra"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/AIEraDev/Clypra/releases/download/v1.9.1/Clypra_1.9.1_aarch64.dmg"
+      ],
+      "repo": "https://github.com/AIEraDev/Clypra",
+      "website": "https://github.com/AIEraDev/Clypra"
+    },
+    {
+      "id": "capptivo",
+      "name": "Capptivo",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/capptivo.json",
+      "sources": [
+        "https://github.com/SECHAK-AG/capptivo/releases/tag/v1.0.4",
+        "https://github.com/SECHAK-AG/capptivo/releases/latest",
+        "https://capptivo.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.4/Capptivo_1.0.4_aarch64.dmg"
+      ],
+      "repo": "https://github.com/SECHAK-AG/capptivo",
+      "website": "https://capptivo.com"
+    },
+    {
+      "id": "game-save-manager",
+      "name": "Game Save Manager",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/game-save-manager.json",
+      "sources": [
+        "https://github.com/mcthesw/game-save-manager/releases/tag/v1.8.0",
+        "https://github.com/mcthesw/game-save-manager/releases/latest",
+        "https://help.sworld.club"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/mcthesw/game-save-manager/releases/download/v1.8.0/RGSM_1.8.0_aarch64.dmg"
+      ],
+      "repo": "https://github.com/mcthesw/game-save-manager",
+      "website": "https://help.sworld.club"
+    },
+    {
+      "id": "linux-command-library",
+      "name": "Linux Command Library",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/linux-command-library.json",
+      "sources": [
+        "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/tag/v4.9.2",
+        "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/latest",
+        "https://linuxcommandlibrary.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/SimonSchubert/LinuxCommandLibrary/releases/download/v4.9.2/LinuxCommandLibrary-4.9.2-cli-macos-arm64.zip"
+      ],
+      "repo": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+      "website": "https://linuxcommandlibrary.com"
+    },
+    {
+      "id": "hula",
+      "name": "HuLa",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "receipt": "../parte-4/receipts/hula.json",
+      "sources": [
+        "https://github.com/HuLaSpark/HuLa/releases/tag/v3.0.9",
+        "https://github.com/HuLaSpark/HuLa/releases/latest",
+        "https://hulaspark.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/HuLaSpark/HuLa/releases/download/v3.0.9/HuLa_3.0.9_aarch64.dmg"
+      ],
+      "repo": "https://github.com/HuLaSpark/HuLa",
+      "website": "https://hulaspark.com"
+    },
+    {
+      "id": "markeron",
+      "name": "MarkerOn",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/markeron.json",
+      "sources": [
+        "https://github.com/ifer47/markeron/releases/tag/v2.42.0",
+        "https://github.com/ifer47/markeron/releases/latest",
+        "https://markeron.cn/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/ifer47/markeron/releases/download/v2.42.0/MarkerOn_2.42.0_aarch64.dmg"
+      ],
+      "repo": "https://github.com/ifer47/markeron",
+      "website": "https://markeron.cn/"
+    },
+    {
+      "id": "mimi",
+      "name": "Mimi",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/mimi.json",
+      "sources": [
+        "https://github.com/yuxino/Mimi/releases/tag/v1.7.16",
+        "https://github.com/yuxino/Mimi/releases/latest",
+        "https://mimi.yuxino.cn"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_aarch64.dmg"
+      ],
+      "repo": "https://github.com/yuxino/Mimi",
+      "website": "https://mimi.yuxino.cn"
+    },
+    {
+      "id": "readany",
+      "name": "ReadAny",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/readany.json",
+      "sources": [
+        "https://github.com/codedogQBY/ReadAny/releases/tag/v1.3.7",
+        "https://github.com/codedogQBY/ReadAny/releases/latest",
+        "https://codedogqby.github.io/ReadAny/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/codedogQBY/ReadAny/releases/download/v1.3.7/ReadAny_1.3.7_aarch64.dmg"
+      ],
+      "repo": "https://github.com/codedogQBY/ReadAny",
+      "website": "https://codedogqby.github.io/ReadAny/"
+    },
+    {
+      "id": "open-dronelog",
+      "name": "Open DroneLog",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/open-dronelog.json",
+      "sources": [
+        "https://github.com/arpanghosh8453/open-dronelog/releases/tag/3.4.0",
+        "https://github.com/arpanghosh8453/open-dronelog/releases/latest",
+        "https://www.opendronelog.com"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/arpanghosh8453/open-dronelog/releases/download/3.4.0/open-dronelog_3.4.0_darwin_aarch64.app.tar.gz",
+        "https://github.com/arpanghosh8453/open-dronelog/releases/download/3.4.0/open-dronelog_3.4.0_darwin_aarch64.dmg",
+        "https://github.com/arpanghosh8453/open-dronelog/releases/download/4.0.0/open-dronelog_4.0.0_darwin_aarch64.app.tar.gz",
+        "https://github.com/arpanghosh8453/open-dronelog/releases/download/4.0.0/open-dronelog_4.0.0_darwin_aarch64.dmg"
+      ],
+      "repo": "https://github.com/arpanghosh8453/open-dronelog",
+      "website": "https://www.opendronelog.com"
+    },
+    {
+      "id": "ueli",
+      "name": "ueli",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/ueli.json",
+      "sources": [
+        "https://github.com/oliverschwendener/ueli/releases/tag/v9.29.2",
+        "https://github.com/oliverschwendener/ueli/releases/latest",
+        "https://ueli.app"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/oliverschwendener/ueli/releases/download/v9.29.2/Ueli-9.29.2-arm64-mac.zip",
+        "https://github.com/oliverschwendener/ueli/releases/download/v9.29.2/Ueli-9.29.2-arm64.dmg"
+      ],
+      "repo": "https://github.com/oliverschwendener/ueli",
+      "website": "https://ueli.app"
+    },
+    {
+      "id": "kensaku",
+      "name": "kensaku",
+      "category": "arm_asset",
+      "architecture_evidence": "arm64/universal dichiarato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "receipt": "../parte-4/receipts/kensaku.json",
+      "sources": [
+        "https://github.com/yjid/kensaku/releases/tag/v1.0.20",
+        "https://github.com/yjid/kensaku/releases/latest",
+        "https://github.com/yjid/kensaku"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku-cli-macos-aarch64",
+        "https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku-cli-macos-universal",
+        "https://github.com/yjid/kensaku/releases/download/v1.0.20/kensaku_1.0.20_universal.dmg"
+      ],
+      "repo": "https://github.com/yjid/kensaku",
+      "website": "https://github.com/yjid/kensaku"
+    },
+    {
+      "id": "gmpublisher",
+      "name": "gmpublisher",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64; ricevuta",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "3.0.0: firma Developer ID assente",
+      "receipt": "../parte-4/../parte-3/gmpublisher-3.0.0-preflight.txt",
+      "sources": [
+        "https://github.com/WilliamVenner/gmpublisher/releases/tag/3.0.0",
+        "https://github.com/WilliamVenner/gmpublisher/releases/latest",
+        "https://github.com/WilliamVenner/gmpublisher"
+      ],
+      "arm_asset_evidence": [],
+      "repo": "https://github.com/WilliamVenner/gmpublisher",
+      "website": "https://github.com/WilliamVenner/gmpublisher"
+    },
+    {
+      "id": "frpc-desktop",
+      "name": "Frpc Desktop",
+      "category": "arm_asset",
+      "architecture_evidence": "universal arm64 misurato",
+      "versions_with_official_packages_identified": [],
+      "second_version_state": "seconda versione non valutata: primo artefatto non ammesso/non verificabile al filtro",
+      "current_obstacle": "firma Developer ID valida assente",
+      "receipt": "../parte-4/receipts/frpc-desktop.json",
+      "sources": [
+        "https://github.com/luckjiawei/frpc-desktop/releases/tag/v2.0.3",
+        "https://github.com/luckjiawei/frpc-desktop/releases/latest",
+        "https://jwinks.com/p/frp/"
+      ],
+      "arm_asset_evidence": [
+        "https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_universal.dmg"
+      ],
+      "repo": "https://github.com/luckjiawei/frpc-desktop",
+      "website": "https://jwinks.com/p/frp/"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "backrest-previous",
+  "url": "https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Darwin_arm64.zip",
+  "filename": "backrest_Darwin_arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:01:32+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "Backrest.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Backrest.app",
+        "identity": {
+          "CFBundleIdentifier": "com.garethgeorge.backrest",
+          "CFBundleShortVersionString": "1.14.0",
+          "CFBundleVersion": "1.14.0",
+          "CFBundleExecutable": "backrest"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.garethgeorge.backrest",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 10907128,
+  "sha256": "a4786bdd231d7d4392a34f51dac5018d85d7302536f0c57bbad42b064e844f4b",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 10907128,
+    "sha256": "a4786bdd231d7d4392a34f51dac5018d85d7302536f0c57bbad42b064e844f4b"
+  },
+  "app_id": "backrest",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.14.0",
+    "tag": "v1.14.0",
+    "name": "backrest_Darwin_arm64.zip",
+    "url": "https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Darwin_arm64.zip",
+    "bytes": 10907128,
+    "sha256": "a4786bdd231d7d4392a34f51dac5018d85d7302536f0c57bbad42b064e844f4b",
+    "source": "https://github.com/garethgeorge/backrest/releases/tag/v1.14.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-07-12T03:42:26Z"
+  }
+}

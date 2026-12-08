@@ -1,0 +1,50 @@
+{
+  "id": "blinko-previous",
+  "url": "https://github.com/blinkospace/blinko/releases/download/1.8.8/Blinko_1.8.8_aarch64.dmg",
+  "filename": "Blinko_1.8.8_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:12:09+0100",
+  "checks": {
+    "bundles": [
+      "Blinko.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Blinko.app",
+        "identity": {
+          "CFBundleIdentifier": "com.blinko.app",
+          "CFBundleShortVersionString": "1.8.8",
+          "CFBundleVersion": "1.8.8",
+          "CFBundleExecutable": "Blinko"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Blinko-54d5a2c8579e36aa",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/Blinko.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 14524938,
+  "sha256": "c40e6fc2eef9552dbc9c198d47dc7b601784c5f6cd35dafbb823f0de045d0642",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 14524938,
+    "sha256": "c40e6fc2eef9552dbc9c198d47dc7b601784c5f6cd35dafbb823f0de045d0642"
+  },
+  "app_id": "blinko",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.8.8",
+    "tag": "1.8.8",
+    "name": "Blinko_1.8.8_aarch64.dmg",
+    "url": "https://github.com/blinkospace/blinko/releases/download/1.8.8/Blinko_1.8.8_aarch64.dmg",
+    "bytes": 14524938,
+    "sha256": "c40e6fc2eef9552dbc9c198d47dc7b601784c5f6cd35dafbb823f0de045d0642",
+    "source": "https://github.com/blinkospace/blinko/releases/tag/1.8.8",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-06-20T08:30:09Z"
+  }
+}

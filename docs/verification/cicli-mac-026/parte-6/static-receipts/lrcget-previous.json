@@ -1,0 +1,50 @@
+{
+  "id": "lrcget-previous",
+  "url": "https://github.com/tranxuanthang/lrcget/releases/download/2.2.1/LRCGET_2.2.1_aarch64.dmg",
+  "filename": "LRCGET_2.2.1_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:12:22+0100",
+  "checks": {
+    "bundles": [
+      "LRCGET.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "LRCGET.app",
+        "identity": {
+          "CFBundleIdentifier": "net.lrclib.lrcget",
+          "CFBundleShortVersionString": "2.2.1",
+          "CFBundleVersion": "2.2.1",
+          "CFBundleExecutable": "LRCGET"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=net.lrclib.lrcget",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 80828240,
+  "sha256": "6f1846351179db98de8a7a88459696717cbc8a60ecac71c7c9f6a5c95e952b03",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 80828240,
+    "sha256": "6f1846351179db98de8a7a88459696717cbc8a60ecac71c7c9f6a5c95e952b03"
+  },
+  "app_id": "lrcget",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.2.1",
+    "tag": "2.2.1",
+    "name": "LRCGET_2.2.1_aarch64.dmg",
+    "url": "https://github.com/tranxuanthang/lrcget/releases/download/2.2.1/LRCGET_2.2.1_aarch64.dmg",
+    "bytes": 80828240,
+    "sha256": "6f1846351179db98de8a7a88459696717cbc8a60ecac71c7c9f6a5c95e952b03",
+    "source": "https://github.com/tranxuanthang/lrcget/releases/tag/2.2.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-24T04:36:41Z"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "mimi-current",
+  "url": "https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_aarch64.dmg",
+  "filename": "mimi_1.7.16_aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:14:15+0100",
+  "checks": {
+    "bundles": [
+      "mimi.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "mimi.app",
+        "identity": {
+          "CFBundleIdentifier": "app.yuxino.mimi",
+          "CFBundleShortVersionString": "1.7.16",
+          "CFBundleVersion": "1.7.16",
+          "CFBundleExecutable": "mimi"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=app.yuxino.mimi",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 8843954,
+  "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 8843954,
+    "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e"
+  },
+  "app_id": "mimi",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.7.16",
+    "tag": "v1.7.16",
+    "name": "mimi_1.7.16_aarch64.dmg",
+    "url": "https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_aarch64.dmg",
+    "bytes": 8843954,
+    "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+    "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.16",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-07T10:31:31Z"
+  }
+}

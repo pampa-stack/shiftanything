@@ -1,0 +1,22 @@
+##### step r 2026-12-08T07:14:28Z
+REMOVED C:\sq\ct026-c\data-dbeaver-ce
+##### step a 2026-12-08T07:14:43Z
+
+ERROR: STEP_FAILED install 26.2.5.2 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\ct026-c\releases\dbeaver-ce-26.2.5.2.json
+OFFICIAL https://github.com/dbeaver/dbeaver/releases/download/26.2.5.2/dbeaver-ce-26.2.5.2-windows-x86_64.zip bytes=126292719 sha256=c18ce1f6b7bde503a4532eb7a4c5120a41d8546776d45303d7bd1dce806667ea
+PINNED 26.2.5.2 from GitHub
+Error: "install failed after 12.1s: The portable executable does not match the selected version. The installation was rolled back.; the installation folder was retained (The directory is not empty. (os error 145))"
+At line:47 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED ins...os error 145))":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED install 26.2.5.2 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\ct026-c\releases\dbeaver-ce-26.2.5.2.json
+    OFFICIAL https://github.com/dbeaver/dbeaver/releases/download/26.2.5.2/dbeaver-ce-26.2.5.2-windows-x86_64.zip byte    s=126292719 sha256=c18ce1f6b7bde503a4532eb7a4c5120a41d8546776d45303d7bd1dce806667ea
+PINNED 26.2.5.2 from GitHub
+    Error: "install failed after 12.1s: The portable executable does not match the selected version. The installation     was rolled back.; the installation folder was retained (The directory is not empty. (os error 145))"
+ 
+CYCLE_STOPPED dbeaver-ce at a

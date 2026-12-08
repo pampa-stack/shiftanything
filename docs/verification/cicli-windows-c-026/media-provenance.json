@@ -1,0 +1,32 @@
+{
+  "catture": [
+    {
+      "file": "upscayl/open-old.png",
+      "sha256": "6c89437cb60d033ecdf477019fd5e4ec46b58ec611bdff3797262c185e624615",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
+    },
+    {
+      "file": "upscayl/open-new.png",
+      "sha256": "14458537e0fe70bd5401b13aebdf8366b80eeb00765f0a7ab957c94141d5c3a5",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
+    },
+    {
+      "file": "restic-browser/open-old.png",
+      "sha256": "7294c68e654445d24d2510aab946d06ed8d07318e44cec4e6ecf9a8ecaa08fb3",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
+    },
+    {
+      "file": "restic-browser/open-new.png",
+      "sha256": "e44d4dd8c5fc7f558bdf9462794c0cc50ec7d61c1e08c570969ab40998abc0c1",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
+    }
+  ]
+}

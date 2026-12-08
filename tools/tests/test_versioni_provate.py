@@ -31,7 +31,7 @@ class CheckTests(unittest.TestCase):
 
     def test_the_lists_must_name_the_same_apps(self):
         vp.check(self.verified, {"linux": {"x64": {"a": "1", "b": "sconosciuta"}}})
-        with self.assertRaisesRegex(vp.Refused, "senza versione.*'b'"):
+        with self.assertRaisesRegex(vp.Refused, "senza riga.*'b'.*versioni_provate.py set linux x64 ID VERSIONE"):
             vp.check(self.verified, {"linux": {"x64": {"a": "1"}}})
         with self.assertRaisesRegex(vp.Refused, "senza app verificata.*'c'"):
             vp.check(self.verified, {"linux": {"x64": {"a": "1", "b": "1", "c": "1"}}})

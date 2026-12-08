@@ -56,7 +56,11 @@ def check(verified, versions):
                 raise Refused(f"{system} {architecture}: id doppi in verified-platforms.json")
             if set(ids) != set(rows):
                 missing, extra = sorted(set(ids) - set(rows)), sorted(set(rows) - set(ids))
-                raise Refused(f"{system} {architecture}: senza versione {missing[:5]}, versione senza app verificata {extra[:5]}")
+                raise Refused(
+                    f"{system} {architecture}: app verificate senza riga in verified-versions.json {missing[:20]}, "
+                    f"righe senza app verificata {extra[:20]}. Chi aggiunge un'app a verified-platforms.json scrive anche la sua riga, "
+                    f"con la versione che il ciclo ha provato (dal referto): "
+                    f"python3 tools/versioni_provate.py set {system} {architecture} ID VERSIONE")
             for app_id, version in rows.items():
                 if not isinstance(version, str) or not version.strip():
                     raise Refused(f"{system} {architecture} {app_id}: versione vuota")

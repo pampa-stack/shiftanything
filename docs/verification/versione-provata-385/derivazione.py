@@ -9,7 +9,7 @@ la versione che la scheda aveva in quel commit (`crates/core/curated.json`) → 
     per i nomi comuni (nomi corti o parole di tutti i giorni: free, orca, element…) vale solo `commit`;
   in tutti e due i casi la riga deve anche: valere per QUEL sistema (lo nomina la riga, oppure, se la riga non nomina
   nessun sistema, la cartella o il nome del file del referto), non nominare un'altra architettura, dire un ESITO
-  positivo (pass, riuscito, ok, ✓… oppure un aggiornamento «A → B» che arriva alla versione) e nessun esito negativo (fail, ko, errore, fallit…);
+  positivo (pass, riuscito, ok, ✓… oppure un aggiornamento «A → B» che arriva proprio alla versione cercata) e nessun esito negativo (fail, ko, errore, fallit…);
   - altrimenti la voce è `sconosciuta` (non si indovina).
 Uso: derivazione.py [--tsv FILE] > verified-versions.json   (da lanciare nella radice del repo, con la storia completa)
 """
@@ -19,6 +19,13 @@ VERIFIED = "apps/shiftanything-tauri-proof/verified-platforms.json"
 CARDS = "crates/core/curated.json"
 UNKNOWN = "sconosciuta"
 EXTS = (".md", ".txt", ".csv", ".tsv", ".log", ".json")
+
+
+# Righe scritte a mano da chi ha aggiunto l'app (tools/versioni_provate.py set), dal referto: la versione a cui il ciclo è arrivato
+# non è quella della scheda in quel commit. La derivazione le tiene, non le indovina.
+MANUALI = {
+    ("linux", "x64", "duplicati"): "v2.4.1.2_stable_2026-11-30",  # cicli-linux-linux-e-2/duplicati/lifecycle.log: «updated to 2.4.1.2»
+}
 
 
 def git(*args):
@@ -54,21 +61,33 @@ PASSED = re.compile(r"(?<![\w-])(pass|passed|passato|passati|riuscit[oaie]|ok|ve
 FAILED = re.compile(r"(?<![\w-])(fail|failed|fallit[oaie]|ko|errore|errori|error|bloccat[oaie]|non riuscit[oaie])(?![\w-])|❌")
 
 
-ARROW = re.compile(r"\d\s*(→|->)\s*v?\d")  # «0.25.0 → 0.26.0»: la riga descrive un ciclo di aggiornamento che è arrivato alla versione
+def spaced(path):
+    """Il percorso di un referto con - _ / . come spazi: «pro-371-macos-overnight» nomina macos."""
+    return re.sub(r"[-_/.]+", " ", path.lower())
 
 
-def valid_for(line, path, system, arch):
-    """La riga vale per questo sistema e architettura, e dice un esito positivo."""
+def arrow_to(version):
+    """«0.25.0 → 0.26.0»: la riga descrive un aggiornamento che ARRIVA a questa versione (non uno che parte da lei)."""
+    return re.compile(r"(→|->)\s*v?" + re.escape(version.lstrip("vV").lower()) + r"(?![\d]|\.\d)")
+
+
+def valid_for(line, path, system, arch, version):
+    """La riga vale per questo sistema e architettura, e dice un esito positivo per QUESTA versione."""
     named = {name for name, found in SYSTEMS.items() if found.search(line)}
     if named:
         if system not in named:
             return False
-    elif not SYSTEMS[system].search(path.lower()):
+    elif not SYSTEMS[system].search(spaced(path)):
         return False
-    archs = {name for name, found in ARCHS.items() if found.search(line)}
-    if archs and arch not in archs:
-        return False
-    return bool(PASSED.search(line) or ARROW.search(line)) and not FAILED.search(line)
+    # L'architettura: la riga, o se la riga tace il nome del file/cartella del referto, deve nominare questa e non un'altra.
+    for text in (line, spaced(path)):
+        archs = {name for name, found in ARCHS.items() if found.search(text)}
+        if archs:
+            if arch not in archs:
+                return False
+            break
+    positive = PASSED.search(line) or arrow_to(version).search(line)
+    return bool(positive) and not FAILED.search(line)
 
 
 CYCLE = re.compile(r"→|->|install|aggiorn|update|ciclo|cycle|verific|verified|proven|prova")
@@ -133,16 +152,18 @@ def main():
                 name = card["name"].lower()
                 word = re.compile(r"(?<![\w-])(" + re.escape(app_id) + "|" + re.escape(name) + r")(?![\w-])")
                 if any(
-                    pattern.search(line) and word.search(line) and valid_for(line, path, system, arch)
+                    pattern.search(line) and word.search(line) and valid_for(line, path, system, arch, version)
                     for path, text in docs.items()
                     for line in text.split("\n")
                     if len(line) < 2000
                 ):
                     result, proof = version, "commit"
                 elif not generic(card) and any(
-                    pattern.search(line) and CYCLE.search(line) and valid_for(line, path, system, arch) for path, line in hits.get(app_id, [])
+                    pattern.search(line) and CYCLE.search(line) and valid_for(line, path, system, arch, version) for path, line in hits.get(app_id, [])
                 ):
                     result, proof = version, "referti"
+            if (system, arch, app_id) in MANUALI:
+                result, proof = MANUALI[(system, arch, app_id)], "manuale"
             out.setdefault(system, {}).setdefault(arch, {})[app_id] = result
             how.append((system, arch, app_id, result, proof, commit[:8]))
     ordered = {s: {a: dict(sorted(ids.items())) for a, ids in sorted(archs.items())} for s, archs in sorted(out.items())}

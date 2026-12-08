@@ -72,7 +72,7 @@ Aperture con `--no-sandbox` (come in `pro-371-beta-021-lot/termix/verify.rs`: Ch
 2. `strumento/prepara.sh <id> <repo> <tag vecchio> <file vecchio> <tag nuovo> <file nuovo>`.
 3. `strumento/aggiungi_app.py <id> <COSTANTE> <repo> <categorie> <classe finestra o -> <tag prossimo>` (copia `lotto-appimage.rs` in `crates/native/src/bin/` e `cargo build --locked -p artcraft-launcher-native --bin lotto-appimage`).
 4. `strumento/run-ciclo.sh <id> <secondi di attesa>` (con `LOTTO_STABLE=0` o `LOTTO_SPREAD=0.05` per le app animate).
-5. Leggere i PNG, poi `strumento/salva_prova.py <id>` e `strumento/aggiungi_verificata.py <id>`.
+5. Leggere i PNG, poi `strumento/salva_prova.py <id>` e `strumento/aggiungi_verificata.py <id>=<versione provata>`.
 
 ## Hash
 

@@ -165,7 +165,14 @@ mod tests {
             for (architecture, ids) in architectures {
                 let ids: BTreeSet<_> = ids.iter().cloned().collect();
                 let rows: BTreeSet<_> = proven.get(system).and_then(|a| a.get(architecture)).map(|r| r.keys().cloned().collect()).unwrap_or_default();
-                assert_eq!(rows, ids, "{system} {architecture}: verified-versions.json and verified-platforms.json list different apps");
+                let missing: Vec<_> = ids.difference(&rows).collect();
+                let extra: Vec<_> = rows.difference(&ids).collect();
+                assert!(
+                    missing.is_empty() && extra.is_empty(),
+                    "{system} {architecture}: verified-versions.json has no row for {missing:?} and has rows for {extra:?} that verified-platforms.json does not list. \
+                     Whoever adds an app to verified-platforms.json writes its row in the same commit, with the version the cycle proved (from its report): \
+                     `python3 tools/versioni_provate.py set {system} {architecture} <id> <version>` (Linux lot tools: `aggiungi_verificata.py <id>=<version>`)"
+                );
             }
         }
         assert_eq!(proven.keys().collect::<Vec<_>>(), list.keys().collect::<Vec<_>>());

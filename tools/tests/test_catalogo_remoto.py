@@ -193,6 +193,30 @@ class EditionCommittedTests(Workspace):
         fetch.assert_called_once()
         self.assertFalse(signed.exists())
 
+    def test_the_fetch_before_signing_never_sees_the_private_key(self):
+        """The fetch runs ssh, credential helpers and hooks: the catalog key must not reach them. A stand-in git records
+        whether it saw the key variable, so the test fails if the fetch inherits it, and also if the fetch never ran."""
+        root = Path(self.dir.name)
+        bin_dir, seen = root / "bin", root / "seen"
+        bin_dir.mkdir()
+        fake_git = bin_dir / "git"
+        fake_git.write_text('#!/bin/sh\nif [ -n "${SHIFT_TEST_KEY+set}" ]; then echo key > "$SEEN"; else echo clean > "$SEEN"; fi\n')
+        fake_git.chmod(0o755)
+        environment = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "SEEN": str(seen), "SHIFT_TEST_KEY": "made-up-key"}
+        with mock.patch.dict("os.environ", environment):
+            self.assertTrue(tool.fetch_main(root, hidden=("SHIFT_TEST_KEY",)))
+            self.assertEqual(seen.read_text().strip(), "clean")
+            self.assertTrue(tool.fetch_main(root))
+            self.assertEqual(seen.read_text().strip(), "key", "without hiding it, the stand-in sees the variable")
+
+    def test_signing_hides_its_key_variable_from_the_fetch(self):
+        argv, signed = self.sign_argv()
+        with mock.patch.object(tool, "edition_committed", return_value=True), mock.patch.object(tool, "edition_on_main", return_value=True), \
+                mock.patch.object(tool, "fetch_main", return_value=False) as fetch:
+            self.assertEqual(tool.main(argv), 1)
+        self.assertEqual(fetch.call_args.kwargs.get("hidden"), ("SHIFT_TEST_KEY",))
+        self.assertFalse(signed.exists())
+
     def test_the_release_check_reads_the_built_commit_not_the_folder(self):
         """#369: an edition fresh in the folder does not hide a stale edition in the commit the packages were built from."""
         import subprocess

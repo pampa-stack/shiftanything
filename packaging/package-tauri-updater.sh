@@ -44,6 +44,12 @@ output=$9
 [[ -f "$input_dmg" && -f "$input_deb" && -f "$input_setup" ]] || fail 'All three packages must exist.'
 # The packages come from one commit: SHIFT_RELEASE_COMMIT. The Windows receipt, written by the build, must name it.
 [[ "${SHIFT_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]] || fail 'Set SHIFT_RELEASE_COMMIT to the full commit the three packages were built from.'
+# These tools run from that commit, with no local change, and the commit is already on main.
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+[[ "$(git -C "$repo_root" rev-parse HEAD)" = "$SHIFT_RELEASE_COMMIT" ]] || fail 'Check out SHIFT_RELEASE_COMMIT before signing its packages.'
+[[ -z "$(git -C "$repo_root" status --porcelain)" ]] || fail 'The checkout has local changes: sign from a clean checkout of SHIFT_RELEASE_COMMIT.'
+git -C "$repo_root" merge-base --is-ancestor "$SHIFT_RELEASE_COMMIT" refs/remotes/origin/main \
+  || fail 'SHIFT_RELEASE_COMMIT is not on origin/main: merge it, then git fetch.'
 receipt="$(dirname -- "$input_setup")/windows-receipt.json"
 [[ -f "$receipt" ]] || fail 'Keep windows-receipt.json from release-nsis.ps1 next to the Windows setup.'
 python3 - "$receipt" "$SHIFT_RELEASE_COMMIT" "$version" "$expected_setup_hash" <<'PY' || fail 'The Windows receipt does not match the release commit, version and setup hash.'
@@ -152,6 +158,9 @@ hdiutil verify -quiet "$dmg"
 hdiutil attach "$dmg" -readonly -nobrowse -noautoopen -mountpoint "$mount" -quiet
 mounted=1
 verify_app "$mount/$app_name"
+# The app embeds the catalog files of the commit it was built from: they must be those of SHIFT_RELEASE_COMMIT.
+python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$mount/$app_name/Contents/MacOS/ShiftAnything" \
+  || fail 'The macOS app was not built from SHIFT_RELEASE_COMMIT.'
 /usr/bin/tar --mac-metadata -czf "$assets/$mac_name" -C "$mount" "$app_name"
 /usr/bin/tar --mac-metadata -xzpf "$assets/$mac_name" -C "$work/extracted"
 verify_app "$work/extracted/$app_name"
@@ -159,6 +168,10 @@ hdiutil detach "$mount" -quiet
 mounted=0
 printf 'PASS notarized macOS installer and updater archive round-trip\n'
 
+ar -p "$deb" data.tar.zst | tar -xOf - ./usr/bin/shiftanything > "$work/linux-shiftanything" \
+  || fail 'Cannot read the launcher in the Debian package.'
+python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$work/linux-shiftanything" \
+  || fail 'The Debian package was not built from SHIFT_RELEASE_COMMIT.'
 bash "$here/linux/portable-tar.sh" "$version" "$deb" "$expected_deb_hash" "$assets"
 
 TAURI_SIGNING_PRIVATE_KEY="$signing_key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" \

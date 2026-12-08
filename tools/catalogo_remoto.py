@@ -306,10 +306,12 @@ def check_edition_at(commit, root=ROOT):
     return sha
 
 
-def fetch_main(root=ROOT):
-    """Aggiorna `origin/main` prima di confrontarci l'edizione: senza `fetch` il confronto userebbe una main vecchia."""
+def fetch_main(root=ROOT, hidden=()):
+    """Aggiorna `origin/main` prima di confrontarci l'edizione: senza `fetch` il confronto userebbe una main vecchia. `fetch` lancia ssh,
+    helper delle credenziali e hook: le variabili in `hidden` (la chiave privata del catalogo) non arrivano a nessuno di loro."""
+    env = {name: value for name, value in os.environ.items() if name not in hidden}
     try:
-        return subprocess.run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"], capture_output=True, timeout=120).returncode == 0
+        return subprocess.run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"], capture_output=True, timeout=120, env=env).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False
 
@@ -479,7 +481,7 @@ def main(argv=None):
             check_edition(release=True)
             if edition_committed() is False:
                 raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")
-            if edition_on_main() is not None and not fetch_main():
+            if edition_on_main() is not None and not fetch_main(hidden=(args.key_env,)):
                 raise Refused("`git fetch origin main` non è riuscito: senza la main aggiornata non si può sapere se l'edizione è già su main")
             if edition_on_main() is False:
                 raise Refused("catalog-edition.json non è quello di origin/main (fai `git fetch`): unisci prima l'edizione in main con una PR, poi firma")

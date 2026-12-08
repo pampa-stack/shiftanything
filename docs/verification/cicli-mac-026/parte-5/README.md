@@ -11,3 +11,5 @@ Wireshark: i due pacchetti ufficiali sono universal, firmati Developer ID e nota
 I precedenti tentativi GRASS/JASP restano [documentati](../parte-4/README.md), senza attribuire il timeout di download o gli errori del nostro osservatore alle app. Gli aggiornamenti devono provenire dal controllo normale del backend, senza versione fissata. Una qualifica richiede due vere finestre AX oppure metadata CG dello stesso PID, chiusura/rimozione e controlli finali del profilo/portachiavi.
 
 Osservatore #439: CG presente e AX vuoto bloccano ogni azione; lettura ripetuta per massimo3s. Solo dettaglio completo della verifica esatta autorizza l’attesa spontanea; finestra scomparsa prima di identificazione, proprietario errato o pulsanti estranei restano STOP. Test ROSSO reale poi31helper verdi sull’Air; nessuna app riaperta per il fix.
+
+GRASS esclusa prima di avvio: [download lento e documentazione del controllo Terminale](grass-gis-not-tested.md), nessuna richiesta osservata in prova. Nessuna ricetta provvisoria GRASS è mantenuta nel prodotto. Rimane il solo ultimo tentativo JASP.

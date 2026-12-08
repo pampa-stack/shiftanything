@@ -283,6 +283,13 @@ mod tests {
         assert!(make_user_folders(&odd, &layout("data")).is_err());
         std::fs::write(odd.join("file"), "x").unwrap();
         assert!(make_user_folders(&odd, &layout("file")).is_err());
+        // An absolute path is refused (it would make a folder wherever it says), and nothing is made there.
+        let absolute = root.path().join("absolute-target");
+        let absolute_path: &'static str = Box::leak(absolute.to_string_lossy().into_owned().into_boxed_str());
+        let from = fresh("from");
+        assert!(make_user_folders(&from, &layout(absolute_path)).is_err());
+        assert!(!absolute.exists());
+        assert_eq!(std::fs::read_dir(&from).unwrap().count(), 0);
         // The recipe can't climb out, and nothing outside was touched by any of this.
         assert!(make_user_folders(&folder, &layout("../escape")).is_err());
         assert!(!root.path().join("escape").exists());

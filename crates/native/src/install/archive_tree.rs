@@ -169,6 +169,9 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
         return Err(format!("couldn't clear {}, left by an earlier try", staged.display()));
     }
     std::fs::create_dir_all(staged).map_err(|e| format!("couldn't create {} ({e})", staged.display()))?;
+    // Explicitly the owner's only, whatever the umask: an archive with no folder around its files (`flat`) unpacks straight
+    // into it, and it becomes the app's folder.
+    std::fs::set_permissions(staged, std::fs::Permissions::from_mode(0o700)).map_err(|e| format!("couldn't prepare {} ({e})", staged.display()))?;
     unpack(file, staged, layout.entry, options)?;
     let top = if options.flat {
         staged.to_path_buf()
@@ -1642,5 +1645,20 @@ mod tests {
         // A gzip of a plain text is neither: refused.
         let text = gzip(root.path(), "text.gz", b"hello, not a program and not a tar");
         assert!(install_with(&app(), &text, &PROGRAM_LAYOUT, &paths, FLAT).is_err());
+    }
+
+    #[test]
+    fn the_folder_of_a_flat_app_is_the_owners_only_not_left_to_the_umask() {
+        let (root, paths) = setup();
+        let bare = root.path().join("server");
+        std::fs::write(&bare, program("1")).unwrap();
+        // The usual umask (022) would give 0o755: the mode is set, not left to it. (The umask is the process's, so it isn't changed here.)
+        install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        let mode = |path: &Path| std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+        // No staging folder is left behind, and an update keeps the mode.
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
     }
 }

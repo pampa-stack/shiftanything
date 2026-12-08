@@ -2863,12 +2863,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("tonyantony300/dashbeam", "v0.7.3") => {
             &[("DashBeam_0.7.3_aarch64.dmg", 16_889_010, "3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f")]
         }
-        ("rizinorg/cutter", "v2.4.1") => &[
-            ("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9"),
-        ],
-        ("rizinorg/cutter", "v2.5.0") => &[
-            ("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452"),
-        ],
+        ("rizinorg/cutter", "v2.4.1") => {
+            &[("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9")]
+        }
+        ("rizinorg/cutter", "v2.5.0") => {
+            &[("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452")]
+        }
         ("koharu-rs/koharu", "0.116.3") => {
             &[("Koharu_0.116.3_aarch64.dmg", 208_934_305, "d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff")]
         }

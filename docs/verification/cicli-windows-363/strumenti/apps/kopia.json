@@ -1,5 +1,5 @@
 {
- "id": "kopia", "repo": "kopia/kopia", "proc": "KopiaUI", "like": "kopia", "names": ["KopiaUI"], "exes": [], "build": 363, "wait": 40,
+ "id": "kopia", "repo": "kopia/kopia", "proc": "KopiaUI", "like": "kopia", "names": ["KopiaUI"], "exes": [], "build": 365, "wait": 40,
  "old": {"tag": "v0.23.0", "name": "KopiaUI-0.23.0-win.zip", "size": 154549140, "sha256": "748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a"},
  "new": {"tag": "v0.23.1", "name": "KopiaUI-0.23.1-win.zip", "size": 156437031, "sha256": "66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602"}
 }

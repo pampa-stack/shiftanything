@@ -1546,6 +1546,9 @@ mod tests {
                         "blinko",
                         "capptivo",
                         "frpc-desktop",
+                        "koharu",
+                        "ueli",
+                        "wasabi-wallet",
                     ]
                     .contains(&id)
                         && os == Os::Linux

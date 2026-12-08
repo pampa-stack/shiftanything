@@ -1,0 +1,46 @@
+{
+  "catture": [
+    {
+      "file": "koharu/current.png",
+      "sha256": "037c16465b5db5f7070912d07a89421bd662220b98926a6573c4994d19afbffb",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "koharu/previous.png",
+      "sha256": "037c16465b5db5f7070912d07a89421bd662220b98926a6573c4994d19afbffb",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "ueli/current.png",
+      "sha256": "51796b2463395e2a279b605c1ae1c4d19120f75796e47a05af892b200f9eecae",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "ueli/previous.png",
+      "sha256": "51796b2463395e2a279b605c1ae1c4d19120f75796e47a05af892b200f9eecae",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "wasabi-wallet/current.png",
+      "sha256": "9101976ac6e54d3fb25c41e781598968f0aa7ee152caaed46e9718552f55ee03",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    },
+    {
+      "file": "wasabi-wallet/previous.png",
+      "sha256": "9c9da36b8aa321049b78f78df7028845bb31b9f5623f7a3fbb349af692a080aa",
+      "macchina": "vm-linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, xwd -id della sola finestra (guest Ubuntu 24.04 QEMU/KVM)"
+    }
+  ]
+}

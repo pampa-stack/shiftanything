@@ -188,6 +188,35 @@ class BuildScript(unittest.TestCase):
         self.assertFalse((self.lot / "built-from-4.txt").exists())
 
 
+class CycleCheck(unittest.TestCase):
+    """The check in cycle.sh run on logs as the relay brings them (the guest ends its lines with CR LF) and on logs that lack the line."""
+
+    LINE = "BUILT-FROM commit=" + "a" * 40 + " launcher-binary-sha256=" + "b" * 64
+
+    def check(self, lot, log):
+        text = (lot / "strumenti/cycle.sh").read_text()
+        start = text.index("if [ \"$(tr -d")
+        end = text.index("then", start)
+        condition = text[start:end] + "then echo REFUSED; else echo ACCEPTED; fi"
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "cycle.log").write_text(log, newline="")
+            run = subprocess.run(["bash", "-c", condition.replace('"$OUT', f'"{tmp}')], capture_output=True, text=True)
+        return run.stdout.strip()
+
+    def test_a_log_with_the_line_in_three_steps_passes_with_crlf_endings_too(self):
+        for lot in LOTS:
+            step = f"##### step a\r\n{self.LINE}\r\nPASS install\r\n"
+            self.assertEqual(self.check(lot, step * 3), "ACCEPTED", lot.name)
+            self.assertEqual(self.check(lot, step.replace("\r\n", "\n") * 3), "ACCEPTED", lot.name)
+
+    def test_a_log_with_fewer_than_three_lines_or_a_malformed_one_is_refused(self):
+        for lot in LOTS:
+            step = f"##### step a\r\n{self.LINE}\r\n"
+            self.assertEqual(self.check(lot, step * 2), "REFUSED", lot.name)
+            self.assertEqual(self.check(lot, step * 2 + "BUILT-FROM commit=unknown launcher-binary-sha256=x\r\n"), "REFUSED", lot.name)
+            self.assertEqual(self.check(lot, "no line here\r\n" * 3), "REFUSED", lot.name)
+
+
 class BuildJob(unittest.TestCase):
     """The guest side of the build and of the check read the same file, and a build that failed leaves no verifier to record."""
 

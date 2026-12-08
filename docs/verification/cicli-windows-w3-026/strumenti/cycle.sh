@@ -22,6 +22,7 @@ for step in r a b c; do
   if head -3 "$R/out/w3-$TAG-$step" | grep -q '^ERROR\|STEP_FAILED'; then echo "CYCLE_STOPPED $ID at $step" | tee -a "$OUT/cycle.log"; exit 1; fi
 done
 # Every cycle log says where the verifier comes from (#430): the three steps each print BUILT-FROM; without them the cycle is not a proof.
-if [ "$(grep -c '^BUILT-FROM commit=[0-9a-f]\{40\} launcher-binary-sha256=[0-9a-f]\{64\}$' "$OUT/cycle.log")" -lt 3 ]; then echo "CYCLE_REFUSED $ID: the log has no BUILT-FROM line in each of the three steps" | tee -a "$OUT/cycle.log"; exit 1; fi
+# (the guest's lines end with CR LF: the carriage returns go before the lines are matched)
+if [ "$(tr -d '\r' < "$OUT/cycle.log" | grep -c '^BUILT-FROM commit=[0-9a-f]\{40\} launcher-binary-sha256=[0-9a-f]\{64\}$')" -lt 3 ]; then echo "CYCLE_REFUSED $ID: the log has no BUILT-FROM line in each of the three steps" | tee -a "$OUT/cycle.log"; exit 1; fi
 for f in open-old open-new; do [ -f "$R/up/$ID-$f.png" ] && cp "$R/up/$ID-$f.png" "$OUT/$f.png"; done
 echo "CYCLE_DONE $ID" | tee -a "$OUT/cycle.log"

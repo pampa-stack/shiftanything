@@ -42,7 +42,8 @@ public static class WAX3 {
 # the secondary logon (Start-Process -Credential), so its windows appear on this desktop and can be captured.
 $StdUser = 'W2Std'; $StdHome = "C:\Users\$StdUser"; $StdRoaming = "$StdHome\AppData\Roaming"; $StdLocal = "$StdHome\AppData\Local"
 function Std-Ensure {
-  if ($global:W2Cred) { return }
+  # The password of an account that was removed and made again is not the one this session remembers: remembered only while the account is there.
+  if ($global:W2Cred -and (Get-LocalUser -Name $StdUser -ErrorAction SilentlyContinue)) { return }
   $chars = (48..57) + (65..90) + (97..122); $pw = (-join ($chars | Get-Random -Count 20 | ForEach-Object { [char]$_ })) + 'aZ9!'
   $sec = ConvertTo-SecureString $pw -AsPlainText -Force; $pw = $null
   if (Get-LocalUser -Name $StdUser -ErrorAction SilentlyContinue) { Set-LocalUser -Name $StdUser -Password $sec } else { New-LocalUser -Name $StdUser -Password $sec -PasswordNeverExpires -AccountNeverExpires -Description 'Standard user of lot W2 cycles' | Out-Null }

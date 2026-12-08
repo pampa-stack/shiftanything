@@ -18,7 +18,7 @@ PASS NATIVE frpc-desktop install: Frpc Desktop installed: 2.1.0; package_bytes=1
 PASS copied native bundle static gate v2.1.0 {'CFBundleIdentifier': 'priv.liujiawei.frpc.desktop', 'CFBundleShortVersionString': '2.1.0', 'CFBundleVersion': '2.1.0', 'CFBundleExecutable': 'frpc-desktop'} ['Identifier=priv.liujiawei.frpc.desktop', 'TeamIdentifier=8ZBJUXQCR8']
 PASS NATIVE frpc-desktop open: Launch request accepted; bundle=<profile>/Applications/Frpc-Desktop.app
 PRIVATE APP PIDS ['53900']
-APP OPEN EVIDENCE AX window 
+APP OPEN EVIDENCE AX window
 0 AXWindow | Frpc-Desktop
 1  AXGroup
 2  AXButton
@@ -36,7 +36,7 @@ PASS NATIVE frpc-desktop update: Frpc Desktop updated to 2.1.1; package_bytes=17
 PASS copied native bundle static gate v2.1.1 {'CFBundleIdentifier': 'priv.liujiawei.frpc.desktop', 'CFBundleShortVersionString': '2.1.1', 'CFBundleVersion': '2.1.1', 'CFBundleExecutable': 'frpc-desktop'} ['Identifier=priv.liujiawei.frpc.desktop', 'TeamIdentifier=8ZBJUXQCR8']
 PASS NATIVE frpc-desktop open: Launch request accepted; bundle=<profile>/Applications/Frpc-Desktop.app
 PRIVATE APP PIDS ['54203']
-APP OPEN EVIDENCE AX window 
+APP OPEN EVIDENCE AX window
 0 AXWindow | Frpc-Desktop
 1  AXGroup
 2  AXButton

@@ -9,3 +9,5 @@ DMG universal ufficiali Developer ID, team 8ZBJUXQCR8, notarizzati; bundle priv.
 Processi propri assenti, nessun identificatore app nei percorsi leggibili fuori profilo dopo 10 s; nessuna voce personale copiata, rimossa o ripristinata. Default/lista del portachiavi personale invariati prima/dopo; profilo privato eliminato. Nessun dialogo di sistema cliccato e nessuna immagine Mac. Dopo questa app nessun’altra apertura, come richiesto dal MAIN.
 
 Una nuova qualifica Mac e riga versione provata 2.1.1. Mac 184 / Linux 351 / Windows 124 su questa base. Le verifiche Windows/Linux precedenti restano riferite alla 2.0.3; i byte Windows 2.1.1 aggiornano soltanto i metadati pubblici della scheda dalla cache della release ufficiale, senza dichiarare una nuova prova Windows.
+
+[Controlli finali e pulizia](checks.txt): fmt/clippy/core/native/UI/wasm/Python/Node/guardie verdi; Tauri 80 PASS e la sola failure preesistente #440. release-notes HEAD e main exit2 per edizione congelata, non riportato verde. Nessun ulteriore ciclo o filtro dopo lo STOP della regia.

@@ -1,0 +1,23 @@
+Parte 6 — ricerca metadati, controlli reali Air Apple Silicon, 2026-12-08.
+Base main b1447756159bbc62efcccf8d6617c33e9c1e5c44; sorgenti strumento bd7cb5c0 + fix a328ddbf.
+Test soltanto Air, Python Homebrew 3.15, Rust 4 job, target privato .prova/target.
+Agent-pool assente sull’Air: fallback diretto; nessun test sul Pro.
+
+PASS cargo fmt --all --check
+PASS cargo clippy -p artcraft-launcher-core --all-targets -- -D warnings
+PASS cargo test -p artcraft-launcher-core --no-fail-fast: 474 unit + 2 integrazioni, 1 ignored storico.
+PASS Python unittest test_coppie_mac: 13 test, 0 skip.
+PASS Python strumenti coppie_mac/catalogo_remoto/funzioni_catalogo/release_notes/versioni_provate: 84 test, 0 skip.
+ROSSO prima del fix #442: 12 test, 1 failure, notarizzazione positiva classificata firma anziché sandbox.
+VERDE dopo fix: 13 test, compreso replay offline senza richieste a cache mancante.
+La sola modifica finale rispetto ai 13 test è la spaziatura del Markdown prodotto.
+
+Ricerca completa 142/142: 64 coppie candidate, 0 qualifiche; 156 chiamate API seriali iniziali.
+Replay --offline completo: 0 chiamate API, coppie identiche; gruppi corretti firma38/TCC9/altro17.
+124/128 byte pubblicati; 119/128 SHA pubblicati, ignoti lasciati vuoti.
+26 schede con errori di una o più fonti, conservati per riga. Nessuna assenza assoluta dedotta.
+MAIN avvisato prima di qualsiasi ciclo: msg_73ffc892b96c; risposta VIA filtro msg_5d1a294ad96a.
+Nessun binario scaricato/app aperta nella fase di ricerca. Mac183/Linux351/Windows115 invariati.
+Gate CG/AX stretto Air PASS 2026-12-08T20:50:36.144774+00:00; nessun profilo/processo nostro.
+La suite completa native/UI/Tauri/Node/wasm non è stata ripetuta per soli Python/referti.
+La failure fixture Tauri Bash macOS #440 della parte5 resta documentata, fuori perimetro.

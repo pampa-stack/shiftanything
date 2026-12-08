@@ -1,4 +1,4 @@
-# Cicli Mac0.26, parte6: ricerca delle coppie
+# Cicli Mac 0.26, parte 6: ricerca delle coppie
 
 Mainb1447756 contiene la #420, Mac183/Linux351/Windows115. Il MAIN assegna le142 schede ARM con primo filtro bloccante e seconda release non cercata. [Input congelato](input-142.json), ricavato dal censimento parte5;130fonti GitHub e12distribuzioni esterne. Nessun nuovo ciclo o qualifica in questa fase.
 
@@ -17,3 +17,12 @@ python3 tools/coppie_mac.py --cache .prova/parte-6/http --out docs/verification/
 Il JSON `complete` indica che tutte142le schede sono state elaborate, non che ogni fonte abbia risposto o che la ricerca di tutte le release sia esaustiva: errori e budget esauriti sono per-riga. Il TSV elenca tutte le schede, comprese quelle senza coppia, e conserva byte/SHA quando pubblicati. Nessun file qualifiche/versioni modificato. Conteggio da comunicare al MAIN prima di avviare cicli.
 
 Fonti del contratto API: [release GitHub](https://docs.github.com/en/rest/releases/releases), [richieste seriali/cache/limiti](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api). Test con soli metadati/HTML sintetici nostri, senza codice o asset di prodotti terzi.
+
+## Risultato, 8 dicembre 2026 alle 20:48 UTC
+
+**142 schede elaborate, 64 coppie candidate, 0 nuove qualifiche.** [Riepilogo per filtro](coppie.md), [tabella completa](coppie.tsv), [fonti e ricevute pubblicate](coppie.json).
+Primo filtro precedente delle coppie: firma 38, sandbox 0, TCC 9, installatore 0, altro 17. Sulle 142 schede i gruppi contano rispettivamente 65, 8, 21, 8 e 40.
+
+La prima ricerca ha usato 156 chiamate API. Ricalcolo completo dalla cache con `--offline`: 0 nuove richieste; cache assente ferma il comando. Conservati byte pubblicati per 124 pacchetti su 128 e SHA256 per 119; gli altri restano ignoti. Per 26 schede una o più fonti hanno dato errore: i dettagli restano per riga. Le 78 schede senza coppia individuata non sono dichiarate prive di una seconda versione. Il conteggio è stato comunicato al MAIN prima di qualunque ciclo; nessun binario scaricato o aperto durante la ricerca.
+
+La #442 corregge il raggruppamento: “Developer ID notarizzato; App Sandbox, container personale” conta come sandbox, mentre “nessun Developer ID; AppleEvents” mantiene firma come primo blocco. Test ROSSO prima del fix, 13 test dello strumento verdi dopo sull’Air; suite Python degli strumenti: 84 verdi. Fmt, clippy e core reali sull’Air: 474 unit e 2 integrazioni verdi, 1 ignored storico. [Ricevuta dei controlli](checks.txt). PR dello strumento separata dalle future qualifiche app.

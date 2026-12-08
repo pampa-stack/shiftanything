@@ -1,0 +1,3 @@
+DIGESTS sha256sum=receipt=launcher=github b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+OFFICIAL v0.4.39 https://github.com/certimate-go/certimate/releases/download/v0.4.39/certimate_v0.4.39_linux_amd64.zip bytes=36509130 sha256=b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8
+PASS certimate open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder

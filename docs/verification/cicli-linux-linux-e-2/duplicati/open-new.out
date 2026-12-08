@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OFFICIAL v2.4.1.2_stable_2026-11-30 https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip bytes=90019470 sha256=5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OPENED duplicati 1283 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+PASS duplicati open-new 1283 ms Duplicati is running without a window and answers on 127.0.0.1:8200

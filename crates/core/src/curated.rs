@@ -5044,6 +5044,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     crate::archivi_linux::BACKREST,
     crate::archivi_linux::NAVIDROME,
     crate::archivi_linux::PORTAINER_CE,
+    crate::archivi_linux::CERTIMATE,
     AIONUI,
     RUFFLE,
     SIGIL,

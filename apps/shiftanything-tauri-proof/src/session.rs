@@ -925,6 +925,7 @@ mod tests {
         assert!(verified_installs(Some(windows)).contains("photocraft"));
         // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
         let windows_zips = [
+            ("logseq-db", "2.0.4", "Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2"),
             (
                 "appflowy",
                 "0.15.2",

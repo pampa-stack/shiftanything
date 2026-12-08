@@ -556,6 +556,7 @@
       "locally-uncensored",
       "localsend",
       "logseq",
+      "logseq-db",
       "lrcget",
       "mailcraft",
       "markeron",

@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "d3f6c5dd0b32c2f6baf89e8a0b278df898418a39787461091d44bd78494e8613",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Logseq DB nel profilo isolato"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "ac295c226155ce939b1d71908195a2500345e7089e671297309c3a039a11b2d0",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Logseq DB nel profilo isolato"
+    }
+  ]
+}

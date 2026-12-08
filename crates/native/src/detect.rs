@@ -697,8 +697,8 @@ pub mod windows {
         let info = winsafe::HVERSIONINFO::GetFileVersionInfo(path.to_str()?).ok()?;
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
-        if app == "moonlight" {
-            version::parse_moonlight_windows(&product)
+        if ["moonlight", "logseq-db"].contains(&app) {
+            version::parse_zero_revision_windows(&product)
         } else if app == "furnace" {
             version::parse_furnace(product.trim())
         } else {

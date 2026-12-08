@@ -51,8 +51,8 @@ pub fn parse_dbeaver(text: &str) -> Option<Version> {
     parse_publisher_revision(text, DBEAVER_HOTFIX)
 }
 
-/// Moonlight's Windows executable appends a zero fourth component to its stable release version.
-pub fn parse_moonlight_windows(text: &str) -> Option<Version> {
+/// Reads a Windows executable version with a zero fourth component for explicitly reviewed apps.
+pub fn parse_zero_revision_windows(text: &str) -> Option<Version> {
     let core = text.trim().strip_suffix(".0")?;
     let version = Version::parse(core).ok()?;
     (version.pre.is_empty() && version.build.is_empty() && version.to_string() == core).then_some(version)
@@ -204,9 +204,11 @@ mod tests {
 
     #[test]
     fn moonlight_windows_version_requires_a_zero_fourth_component() {
-        assert_eq!(parse_moonlight_windows("6.2.0.0"), parse("6.2.0"));
-        assert_eq!(parse_moonlight_windows("6.2.0.1"), None);
-        assert_eq!(parse_moonlight_windows("6.2.0"), None);
+        assert_eq!(parse_zero_revision_windows("6.2.0.0"), parse("6.2.0"));
+        assert_eq!(parse_zero_revision_windows("6.2.0.1"), None);
+        assert_eq!(parse_zero_revision_windows("6.2.0"), None);
+        assert_eq!(parse_zero_revision_windows("2.0.4.0"), parse("2.0.4"));
+        assert_eq!(parse_zero_revision_windows("2.0.4.1"), None);
     }
 
     fn v(s: &str) -> Version {

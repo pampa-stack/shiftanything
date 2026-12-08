@@ -1,5 +1,6 @@
 //! Typed lifecycle adapter. The core approval contract and native installer remain authoritative.
 use crate::app_restart::{self, OpenBundles};
+use artcraft_launcher_core::mac_consent::Question;
 use artcraft_launcher_core::{
     CraftApp, Os, PackageKind, Platform,
     ai_install::AiRequest,
@@ -16,6 +17,7 @@ use artcraft_launcher_native::{
     NativeBackend,
     ai_automation::{AiAutomationRoots, AiOutcome},
     automation, install,
+    mac_consent::CONSENT_REQUIRED,
 };
 use serde::Serialize;
 use std::{
@@ -44,6 +46,8 @@ pub struct NativeState {
     reopen_after_update: BTreeSet<String>,
     reopening: BTreeSet<String>,
     open_after_install: BTreeSet<String>,
+    /// Kept while an install waits for the person's consent: open (or reopen) it after the yes.
+    open_after_consent: BTreeSet<String>,
     next_request: u64,
     last_update_check: Instant,
     initial_detection_complete: bool,
@@ -84,6 +88,8 @@ pub struct Snapshot {
     install_checks_pending: BTreeSet<String>,
     pending: Option<Request>,
     pending_ai: Option<AiRequest>,
+    /// An install waiting for the person's yes or no.
+    consent: Option<Question>,
     offer_open_after_install: bool,
     open_for_update: Vec<String>,
     quitting_for_update: bool,
@@ -129,6 +135,7 @@ fn session_installable(
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> bool {
     let offered = proven.contains(app.id)
+        || artcraft_launcher_core::mac_consent::offered(platform).any(|id| id == app.id)
         || artcraft_launcher_core::auto_check::names(platform)
             .is_some_and(|(system, arch)| artcraft_launcher_core::auto_check::ids(auto, system, arch).contains(app.id));
     offered && compatible_asset_with(app, platform, release, auto).is_some()
@@ -215,6 +222,10 @@ impl NativeState {
                 ..Default::default()
             }));
         }
+        // A question from an earlier run isn't shown out of the blue.
+        if enabled {
+            backend.forget_consent_questions();
+        }
         backend.send(Command::Detect);
         if enabled {
             backend.send(Command::CheckForUpdates { force: false });
@@ -237,6 +248,7 @@ impl NativeState {
             reopen_after_update: BTreeSet::new(),
             reopening: BTreeSet::new(),
             open_after_install: BTreeSet::new(),
+            open_after_consent: BTreeSet::new(),
             next_request: 0,
             last_update_check: Instant::now(),
             initial_detection_complete: false,
@@ -275,6 +287,11 @@ impl NativeState {
                         };
                         self.results.insert(format!("app:{app}"), message);
                         continue;
+                    }
+                    if result.as_ref().is_err_and(|error| error.ends_with(CONSENT_REQUIRED))
+                        && (self.open_after_install.contains(&app) || self.reopen_after_update.contains(&app))
+                    {
+                        self.open_after_consent.insert(app.clone());
                     }
                     let reopen = self.reopen_after_update.remove(&app) && result.is_ok();
                     let launch = self.open_after_install.remove(&app) && result.is_ok();
@@ -532,6 +549,7 @@ impl NativeState {
             inventory,
             pending: self.pending.clone(),
             pending_ai: self.pending_ai.clone(),
+            consent: self.enabled.then(|| self.backend.consent_questions().into_iter().next()).flatten(),
             offer_open_after_install: self.pending.as_ref().is_some_and(|request| can_open_after_install(request, self.pending_from_ui, platform)),
             open_for_update: self.pending_open.keys().cloned().collect(),
             quitting_for_update: self.deciding && !self.pending_open.is_empty(),
@@ -592,6 +610,31 @@ impl NativeState {
                 }
             }
         }
+    }
+
+    /// The person's answer in the window. Agents have no way to give it: the automation bridge
+    /// carries only operation requests.
+    pub fn decide_consent(&mut self, app: &str, sha256: &str, approve: bool) -> Result<(), String> {
+        self.poll();
+        if !self.enabled || self.restarting {
+            return Err("Read-only proof".into());
+        }
+        if !self.backend.answer_consent(app, sha256, approve)? {
+            return Err("No question about this package is waiting".into());
+        }
+        let open = self.open_after_consent.remove(app);
+        if !approve {
+            self.results.insert(format!("app:{app}"), "rejected: you did not agree, so nothing was installed".into());
+            return Ok(());
+        }
+        if open {
+            self.open_after_install.insert(app.into());
+        }
+        self.jobs.insert(app.into(), JobPhase::Queued);
+        self.results.remove(&format!("app:{app}"));
+        let installed = self.detected.get(app).is_some_and(Option::is_some);
+        self.backend.send(Command::InstallExpected { apps: vec![app.into()], installed });
+        Ok(())
     }
 
     pub fn begin_ai_decision(&mut self, id: &str, approve: bool) -> Result<Option<(AiRequest, AiAutomationRoots)>, String> {

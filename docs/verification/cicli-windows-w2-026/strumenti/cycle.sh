@@ -19,9 +19,12 @@ for step in r a b c; do
   cp "$J/$ID-$step.ps1" "$R/jobs/w2-$TAG-$step.ps1"
   wait_out "w2-$TAG-$step" || { echo "TIMEOUT $step" | tee -a "$OUT/cycle.log"; exit 1; }
   echo "##### step $step $(date -u +%FT%TZ)" >> "$OUT/cycle.log"; cat "$R/out/w2-$TAG-$step" >> "$OUT/cycle.log"
-  if head -3 "$R/out/w2-$TAG-$step" | grep -q '^ERROR\|STEP_FAILED'; then echo "CYCLE_STOPPED $ID at $step" | tee -a "$OUT/cycle.log"; exit 1; fi
+  # the whole output of the step is read for a failure, not its first lines (#443)
+  if ! python3 -I "$D/controlla-ciclo.py" step "$R/out/w2-$TAG-$step" 2>> "$OUT/cycle.log"; then echo "CYCLE_STOPPED $ID at $step" | tee -a "$OUT/cycle.log"; exit 1; fi
 done
-# Every cycle log says where the verifier comes from (#430): the three steps each print BUILT-FROM; without them the cycle is not a proof.
-if [ "$(grep -c '^BUILT-FROM commit=[0-9a-f]\{40\} launcher-binary-sha256=[0-9a-f]\{64\}$' "$OUT/cycle.log")" -lt 3 ]; then echo "CYCLE_REFUSED $ID: the log has no BUILT-FROM line in each of the three steps" | tee -a "$OUT/cycle.log"; exit 1; fi
+# Every cycle log says where the verifier comes from (#430): each of the steps a, b and c holds exactly one BUILT-FROM line, the three are identical and are the
+# line the host recorded for this build (built-from-<N>.txt); no step holds an error anywhere (#443). Without that the cycle is not a proof.
+BUILD=$(python3 -c "import json,sys;print(json.load(open('$CFG'))['build'])")
+if ! python3 -I "$D/controlla-ciclo.py" log "$OUT/cycle.log" --expect "$D/../built-from-$BUILD.txt" 2>> "$OUT/cycle.log"; then echo "CYCLE_REFUSED $ID: the log does not pass the check (see the lines above)" | tee -a "$OUT/cycle.log"; exit 1; fi
 for f in open-old open-new; do [ -f "$R/up/$ID-$f.png" ] && cp "$R/up/$ID-$f.png" "$OUT/$f.png"; done
 echo "CYCLE_DONE $ID" | tee -a "$OUT/cycle.log"

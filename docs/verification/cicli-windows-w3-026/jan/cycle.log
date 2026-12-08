@@ -1,0 +1,275 @@
+##### step r 2026-12-08T21:02:14Z
+##### step a 2026-12-08T21:04:08Z
+BUILT-FROM commit=54543d40b1c86931949d9a068cc2530ba6db7c3e launcher-binary-sha256=45b23877c107c4ae7cfe90f5bacf90f0fe35f2fce4a645679b8819e54031b854
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### standard user
+STD_USER=W3Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
+### install v0.8.7
+BEFORE none
+RELEASE_JSON C:\sq\w3\releases\jan-v0.8.7.json
+OFFICIAL https://github.com/janhq/jan/releases/download/v0.8.7/Jan_0.8.7_x64-setup.exe bytes=559876648 sha256=d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952
+PINNED v0.8.7 from GitHub
+AFTER version=0.8.7 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+VERIFIED Jan_0.8.7_x64-setup.exe v0.8.7 bytes=559876648 sha256=d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952
+PASS install 62.6s: Jan installed: 0.8.7
+EXIT=0
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan
+
+Name              Length
+----              ------
+bun.exe         96390232
+Jan-Desktop.exe 55973208
+LICENSE              746
+uninstall.exe     113865
+uv.exe          32095024
+
+
+
+### launch
+BEFORE version=0.8.7 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                               
+----          -- --------------- ----------- ----                                                               
+Jan-Desktop 8568 Jan             0.8.7       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe
+
+
+
+### window
+WINDOW 59 0 1261 802 Jan
+SHOT jan-open-old.png 1202 x 752 sha256=a3ab9ec574c94e9b1fac6e2b6aa623e3917882a961ba536fe31abf7e3405c185
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                               
+----          -- --------------- ----------- ----                                                               
+Jan-Desktop 8568 Jan             0.8.7       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe
+
+
+
+CLOSED 1 forced=1
+APP_DATA_FILES_1=160
+C:\Users\W3Std\AppData\Roaming\Jan\settings.json 63 5ce87053184530c7dd2f8ab3fa89e3e4233f5ffd80d6dd56ecc769ef0fc3e514
+C:\Users\W3Std\AppData\Roaming\Jan\data\mcp_config.json 1408 27dc8f4a109a7384dc10593befe98a172154e2ca99b5dc7699306e5e9fc34a1d
+C:\Users\W3Std\AppData\Roaming\Jan\data\settings.json 38721 b84bfb2eae7fbd87fca7bf270ac5bcdfc3a8c17fbcd3d44400baf5c4f2922692
+C:\Users\W3Std\AppData\Roaming\Jan\data\store.json 44 0e17e22379a49dc0ec699e8a8cb692f9a5817419f040505b3a0604754ee93ee7
+C:\Users\W3Std\AppData\Roaming\Jan\data\assistants\.migration_version 1 4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce
+C:\Users\W3Std\AppData\Roaming\Jan\data\assistants\jan\assistant.json 1971 11e9570fbc338d70af6f6fae9c0337a1521746bc940c77e5612e847f1322fe6a
+C:\Users\W3Std\AppData\Roaming\Jan\data\db\__status__.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Roaming\Jan\data\llamacpp\router.preset.ini 373 72a16c896a58873ff8db1d211984df846c7bda948da734ba2072ca7ab7ec99fc
+C:\Users\W3Std\AppData\Roaming\Jan\data\llamacpp\settings.json 18573 642e2d1bf1289c61e2fb89c4da53324bb8458b9d019a2c810751700ce039016a
+C:\Users\W3Std\AppData\Roaming\Jan\data\llamacpp\models\sentence-transformer-mini\model.gguf 45949216 797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662
+C:\Users\W3Std\AppData\Roaming\Jan\data\llamacpp\models\sentence-transformer-mini\model.yml 271 9a697f2a4a748713ee217bb91ca5b313bac28c19871141320f498255af5656ec
+C:\Users\W3Std\AppData\Roaming\Jan\data\logs\app.log 22992 3297648df302978333be9edaae9916b08784dc34fddad2799c3f73494e2d4909
+C:\Users\W3Std\AppData\Roaming\jan.ai.app\updater.json 58 24fff9a9b6e234c9cf49105619f9acac3cbcc9e90096a7d8922fd302c4be941f
+C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Jan.lnk 1453 2a0dc2bc92a17fc2e9d9682874f7126dbb1176ddf001a8605a50d168b820a7e4
+C:\Users\W3Std\AppData\Local\jan.ai.app\.cookies 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Last Version 13 e920c1dd0aa61b578a8b0281445c36665d291b37e655abc389ff39cc79bac92d
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Local State 8696 c05d6419bbef4c58dae9a714f66b8274dfd03f2b9ea67fa4ec8bf1d88fd09e6a
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Variations 85 b26da4f8c7e283aa74386da0229d66af14a37986b8ca828e054fc932f68dd557
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\VariationsRuntimeSeedV2 333 6ba9880ad535ff0adc005eaae024ce842d8029532bbbf2aa82b0573a25a2a957
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\VariationsSafeSeedV2 11 b4cc4174735c28360b9081be3c3d0552d8a4b3cdb54431ac00ed0d622bab6296
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\VariationsSeedV2 1298 4fcf83cf56aa55a9724d5fb1564061f5a6e3c7d17f1d2acca1c2efbf391740c0
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\component_crx_cache\metadata.json 13 2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\BookmarkMergedSurfaceOrdering 6 4489f9e3e454748b3521eb214e0a5694d562cff3d9ff511cb456953c8f534c00
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\declarative_performance_observer.db 32768 6b77b54313df8d759334819fdad7d879f15dce045017bd11bb557dd94ce52f66
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DIPS 36864 daef4462d3fa06b40fd305dd9bf0960076b20513c6cbc084434135c5675d7ef9
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ExtensionActivityComp 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ExtensionActivityEdge 32768 ef51ca2cb2b029ea18a7a79d035aaaf74536fe4cd9abf2dd78591b0c1b645798
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ExtensionActivityEdge-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Favicons 22528 e1da96fd6eac9038d8b6aac149e2e9fae266a788ac68c2050cb232d031de6575
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Favicons-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\favorites_diagnostic.log 837 ad517870acb53e1d81fd6d1f388ae49c0ab0571809f0ea13a3184af70c2560a6
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\History 212992 5d55b7be230401f32655455164187102015e50ea8d87804cf19b7d59e1f38ee6
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\History-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Login Data 43008 5f8daa34697a8009be01cbfc9790e9c673c940e087bf50e4ce847b4ac8dbc66e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Login Data For Account 43008 5f8daa34697a8009be01cbfc9790e9c673c940e087bf50e4ce847b4ac8dbc66e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Login Data For Account-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Login Data-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network Action Predictor 53248 f80e317042bc1ae1487064021897a16af9c7c5b22f969388adf50603de0dd089
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network Action Predictor-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Preferences 8252 94d715bb679d5358742c7b4aa83b5ec749e033abaa639aabfc788c6df7b4d368
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\README 182 a0c9abae18599f0a65fc654ad36251f6330794bea66b718a09d8b297f3e38e87
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Secure Preferences 9856 e613263fe07748f83c9c27950833529dc4593a08d105e20ce19a0c4b21a0a304
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ServerCertificate 20480 6760d3a8e5f41f831b2edc09c45002a910c01011f899ef0dbe201d9e8b1ecb02
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ServerCertificate-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Vpn Tokens 28672 092030060a38d40c8611a7fd375835a54594879094f2134baf252b32721b2047
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Vpn Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Web Data 235520 229b9b8e3536e5bd9f8c1b74e8cf58f0458066d463f83f22ac2e9c171fed0655
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Web Data-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\AutofillAiModelCache\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\AutofillAiModelCache\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\AutofillStrikeDatabase\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\AutofillStrikeDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\BudgetDatabase\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\BudgetDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ClientCertificates\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\ClientCertificates\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\commerce_subscription_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\commerce_subscription_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnGraphiteCache\index 262512 7f466da2be98e4bc4559bb580b11376b7e52ffaa4c1f1a18ea225549e6d1c92d
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\DawnWebGPUCache\index 262512 61af493f5f466cd5c382460c59e9ac83c6dc5da0d2afcbec79d6e7f21908586d
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\discounts_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\discounts_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\discount_infos_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\discount_infos_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\EdgeSessions\SessionRestoreLog 333 8ffb5a8e6dd797e9d55d5e18dee9188f1c55105acf66fc97af02e75a076e4b73
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Rules\000003.log 38 1c43a1bda1e458863c46dfae7fb43bfb3e27802169f37320399b1dd799a819ac
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Rules\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Rules\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Rules\LOG 273 8e88545179a74af2066ed7fe073d6077409a221058f2d98ef3e3426b424b9d65
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Rules\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Scripts\000003.log 38 1c43a1bda1e458863c46dfae7fb43bfb3e27802169f37320399b1dd799a819ac
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Scripts\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Scripts\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Scripts\LOG 277 8979a4d502b651978b0bd7a7217dbf368eacdab3dbd8043ca8d73f88bb541a54
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension Scripts\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension State\000003.log 114 e2610960c3757d1757f206c7b84378efa22d86dcf161a98096a5f0e56e1a367e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension State\LOG 273 1ed15601cf95948449c31541143e3135afbeb8f83f2412916a466cb5bf6255e5
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\EventDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\EventDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\000003.log 3710 265a5e6fdfac26711d08b17aaccbed9e2da3e43323d380f96fae4a7aed7256d2
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\LOG 283 dce9abcc02c9b7b23d191ced4d03b93090a0993429d02f70eb72f6d6a44f30b7
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Cookies 20480 0144a78028fc96e7d6b17868b8df03e0ebeabd70c61700af3f09f68f77c10cf3
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Device Bound Sessions 20480 5dea582961aea120ccfd668da5da2b09bacfa18d7d8adc3c1b741d2434ed4760
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Device Bound Sessions-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Network Persistent State 381 4a9da06bbe645a0e61904d751dd245cc0614bfeb186b9433fef8f8c3b40ea167
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Reporting and NEL 36864 bb4b94c440df5c493a205aabc4d44cd7a9059a1424db1641a7c9022a2c1fa259
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Reporting and NEL-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\SCT Auditing Pending Reports 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Sdch Dictionaries 40 6028bd681dbf11a0a58dde8a0cd884115c04caa59d080ba51bde1b086ce0079d
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\TransportSecurity 356 4c078bfb092c5eaa880907ae5d4d76dd64253225a97589e4ec9be998082dcd13
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Trust Tokens 36864 48dc8b9acbedb0b7de6579f89e873e9434ca389b8c6ed986f705c86fd2819599
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\optimization_guide_hint_cache_store\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\optimization_guide_hint_cache_store\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\parcel_tracking_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\parcel_tracking_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\PersistentOriginTrials\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\PersistentOriginTrials\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\000003.log 49 ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\LOG 271 af18fd894153c5e43081a710452665aa9564dce0e51bf6246246ac5839913afb
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Shared Dictionary\db 45056 db9734c1e3001f7abd08bcc472a7b4f5daf8076eaee708f04ba98b11bd70131d
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\000003.log 69 6dafd996f6c08312d852ed4efa7e41fc21dd15d75469df29030d8e712fcd3928
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\LOG 273 d048e7a9ed2169b22750b223cb0d083085922115b42ee953ef0d32b5e4dae7b1
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\000003.log 706 5c30181da99f9e5c06ea3d0b67e5c1d83a8db5f5fda99b4cfe2c30d685080267
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\LOG 291 20abc918f78f6022aac20ba6f12ccc41ff4f44a00a016ea83534dc950e0d94d8
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\000003.log 112 35f3677a634ff762cde7ac772939aaaf075646a705e007e167bed5397a5ab2a1
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\LOG 301 54b1d794d3ce254d12588ab972d230e29c499cfe354b507ad943944f5342fa28
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Sync Data\LevelDB\000003.log 65 8ff00d859349a3ea206706cdd3fa2762ae7c8efe2fdd33a95a72fee45aac6bc4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Sync Data\LevelDB\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Sync Data\LevelDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Sync Data\LevelDB\LOG 277 423b3b4e06999c9a314f289ed2a49717da723d717a2ca6e1f02a8d348c8db9a0
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\Default\Sync Data\LevelDB\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\extensions_crx_cache\metadata.json 13 2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GPUPersistentCache\DawnGraphiteCache\3VTFBHJDFNU2V4IGSN4IATDSGV2NT3ME\cache.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GPUPersistentCache\DawnGraphiteCache\3VTFBHJDFNU2V4IGSN4IATDSGV2NT3ME\cache.db-wal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GPUPersistentCache\DawnGraphiteCache\3VTFBHJDFNU2V4IGSN4IATDSGV2NT3ME\cache.journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GrShaderCache\data_1 270336 ade9e01f829d3bd31738cab87fb9053c5b92324cb543d855fb0b4466156a7ff1
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\GrShaderCache\index 262512 9ddd3a72994965d65d92c1b70c4af60667f946e68169fc2b1427d059f7445118
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\ShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\ShaderCache\data_1 270336 0386140cc11fbb9365a9380f14fbf8ed9c5a0c841a8cef67844854dba2028cdd
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\ShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\ShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W3Std\AppData\Local\jan.ai.app\EBWebView\ShaderCache\index 262512 44c516b853e37e215e68e22fc44d7a93a84ab1ee718829bc901ff0caa0427115
+##### step b 2026-12-08T21:05:44Z
+BUILT-FROM commit=54543d40b1c86931949d9a068cc2530ba6db7c3e launcher-binary-sha256=45b23877c107c4ae7cfe90f5bacf90f0fe35f2fce4a645679b8819e54031b854
+### update v0.8.8
+BEFORE version=0.8.7 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+RELEASE_JSON C:\sq\w3\releases\jan-v0.8.8.json
+OFFICIAL https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe bytes=571697752 sha256=08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b
+AFTER version=0.8.8 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+VERIFIED Jan_0.8.8_x64-setup.exe v0.8.8 bytes=571697752 sha256=08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b
+PASS update 44.0s: Jan updated to 0.8.8
+EXIT=0
+SNAP after-update 503
+SCOPE_NEW HKCU-UNINSTALL Jan
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=True
+### launch
+BEFORE version=0.8.8 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                               
+----          -- --------------- ----------- ----                                                               
+Jan-Desktop 8300 Jan             0.8.8       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe
+
+
+
+### window
+WINDOW 33 0 1235 802 Jan
+SHOT jan-open-new.png 1202 x 752 sha256=8c79f898393a3fb48e4d8825368f599f8e44e6089a81eeeb5c0fc36f2ab5ab49
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                               
+----          -- --------------- ----------- ----                                                               
+Jan-Desktop 8300 Jan             0.8.8       C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe
+
+
+
+CLOSED 1 forced=1
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T21:05:50Z
+BUILT-FROM commit=54543d40b1c86931949d9a068cc2530ba6db7c3e launcher-binary-sha256=45b23877c107c4ae7cfe90f5bacf90f0fe35f2fce4a645679b8819e54031b854
+### uninstall
+BEFORE version=0.8.8 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+AFTER none
+PASS uninstall 0.8s: Jan was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\W3Std\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE jan

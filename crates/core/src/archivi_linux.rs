@@ -1593,7 +1593,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         categories: "Development;Monitor;",
         wm_class: None,
         programs: &[SystemProgram { name: "xz", debian_package: "xz-utils" }],
-        limits: Limits { entries: 15_000, bytes: 2_000_000_000 },
+        limits: Limits { entries: 25_000, bytes: 2_000_000_000 },
         flat: true,
         service: Some(Service {
             args: &["server"],

@@ -1,0 +1,28 @@
+{
+ "id": "paseo",
+ "repo": "getpaseo/paseo",
+ "proc": "Paseo",
+ "like": "aseo",
+ "names": [
+  "Paseo"
+ ],
+ "exes": [
+  "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\paseo\\Paseo.exe"
+ ],
+ "build": 5,
+ "wait": 30,
+ "old": {
+  "tag": "v0.20.1",
+  "name": "Paseo-Setup-0.20.1-x64.exe",
+  "size": 165316389,
+  "sha256": "d052c0c3007be35f327c8647cb8b54f0781168df126f8b500ca2be3c3cf8e5ed"
+ },
+ "new": {
+  "tag": "v0.20.2",
+  "name": "Paseo-Setup-0.20.2-x64.exe",
+  "size": 165321476,
+  "sha256": "3d18b9c3d56dda1d2f7c7cb119468d19bdd2356559563c04390294ef1e178c28"
+ },
+ "leftovers": [],
+ "force_close": true
+}

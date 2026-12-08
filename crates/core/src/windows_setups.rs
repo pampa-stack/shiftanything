@@ -76,6 +76,36 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
+        id: "jan",
+        repo: "janhq/jan",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "Jan-Desktop.exe",
+        uninstaller: "uninstall.exe",
+        zero_revision: false,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
+        id: "paseo",
+        repo: "getpaseo/paseo",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "Paseo.exe",
+        uninstaller: "Uninstall Paseo.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
+        id: "aiderdesk",
+        repo: "magiksoft/aider-desk",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "aider-desk.exe",
+        uninstaller: "Uninstall aider-desk.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
         id: "jitsi-meet",
         repo: "jitsi/jitsi-meet-electron",
         installer: Installer::Nsis,
@@ -208,6 +238,48 @@ pub const APPS: &[Setup] = &[
 ];
 
 pub const RECEIPTS: &[Receipt] = &[
+    Receipt {
+        repo: "janhq/jan",
+        tag: "v0.8.7",
+        name: "Jan_0.8.7_x64-setup.exe",
+        size: 559_876_648,
+        sha256: "d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952",
+    },
+    Receipt {
+        repo: "janhq/jan",
+        tag: "v0.8.8",
+        name: "Jan_0.8.8_x64-setup.exe",
+        size: 571_697_752,
+        sha256: "08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b",
+    },
+    Receipt {
+        repo: "getpaseo/paseo",
+        tag: "v0.20.1",
+        name: "Paseo-Setup-0.20.1-x64.exe",
+        size: 165_316_389,
+        sha256: "d052c0c3007be35f327c8647cb8b54f0781168df126f8b500ca2be3c3cf8e5ed",
+    },
+    Receipt {
+        repo: "getpaseo/paseo",
+        tag: "v0.20.2",
+        name: "Paseo-Setup-0.20.2-x64.exe",
+        size: 165_321_476,
+        sha256: "3d18b9c3d56dda1d2f7c7cb119468d19bdd2356559563c04390294ef1e178c28",
+    },
+    Receipt {
+        repo: "magiksoft/aider-desk",
+        tag: "v0.94.0",
+        name: "aider-desk-0.94.0-setup.exe",
+        size: 286_171_561,
+        sha256: "61558e1f953cbc6d1cedf3ec033b2ff2113a17582c6d666feabccdaa0e475df8",
+    },
+    Receipt {
+        repo: "magiksoft/aider-desk",
+        tag: "v0.95.0",
+        name: "aider-desk-0.95.0-setup.exe",
+        size: 286_276_195,
+        sha256: "66dacbc1c7fd2184a746729f3ab42fb330032859aad0eaa5a9278d72055de8f7",
+    },
     Receipt {
         repo: "jitsi/jitsi-meet-electron",
         tag: "v2026.8.0",

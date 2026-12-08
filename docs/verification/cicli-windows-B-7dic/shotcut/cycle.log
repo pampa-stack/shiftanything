@@ -1,0 +1,90 @@
+### shotcut_probe
+FILE 26.9.27 BYTES=213335062 SHA256=1f8c50ce7b125a2f0dcb60777b358e86baf03b8515982612b6adae10a83d93a5
+EXE 26.9.27 FileVersion=26.9.27 ProductVersion=26.9.27
+FILE 26.11.15 BYTES=196097953 SHA256=d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d
+EXE 26.11.15 FileVersion=26.11.15 ProductVersion=26.11.15
+
+### shotcut_a
+### detect
+BEFORE none
+EXIT=0
+### install v26.9.27
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\shotcut-v26.9.27.json
+OFFICIAL https://github.com/mltframework/shotcut/releases/download/v26.9.27/shotcut-win64-26.9.27.zip bytes=213335062 sha256=1f8c50ce7b125a2f0dcb60777b358e86baf03b8515982612b6adae10a83d93a5
+PINNED v26.9.27 from GitHub
+AFTER version=26.9.27 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe package=
+VERIFIED shotcut-win64-26.9.27.zip v26.9.27 bytes=213335062 sha256=1f8c50ce7b125a2f0dcb60777b358e86baf03b8515982612b6adae10a83d93a5
+PASS install 53.2s: Shotcut installed: 26.9.27
+EXIT=0
+MARKER_SHA256_BEFORE 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### launch
+BEFORE version=26.9.27 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
+shotcut 2368 Untitled - Automatic - Shotcut 26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+shotcut 7508                                26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+
+
+
+### window
+WINDOW 7 0 1279 720 Untitled - Automatic - Shotcut
+
+### shotcut_b
+### close
+
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
+shotcut 2368 Untitled - Automatic - Shotcut 26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+shotcut 7508                                26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+
+
+
+CLOSED 2
+### update v26.11.15
+BEFORE version=26.9.27 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe package=
+RELEASE_JSON C:\sq\w103\releases\shotcut-v26.11.15.json
+OFFICIAL https://github.com/mltframework/shotcut/releases/download/v26.11.15/shotcut-win64-26.11.15.zip bytes=196097953 sha256=d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d
+AFTER version=26.11.15 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe package=
+VERIFIED shotcut-win64-26.11.15.zip v26.11.15 bytes=196097953 sha256=d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d
+PASS update 115.8s: Shotcut updated to 26.11.15
+EXIT=0
+### launch
+BEFORE version=26.11.15 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
+shotcut 6512                                26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+shotcut 7852 Untitled - Automatic - Shotcut 26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+
+
+
+### window
+WINDOW 7 0 1279 720 Untitled - Automatic - Shotcut
+
+### shotcut_c
+### close
+
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
+shotcut 6512                                26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+shotcut 7852 Untitled - Automatic - Shotcut 26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
+
+
+
+CLOSED 2
+### uninstall
+BEFORE version=26.11.15 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe package=
+AFTER none
+PASS uninstall 10.1s: Shotcut was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\shotcut.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_SHA256_AFTER 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370

@@ -2132,6 +2132,42 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 }
 
 // Official package receipts apply only to the original repository, tag and exact asset.
+/// The Windows ZIP is limited to the exact Pencil2D releases tested here.
+pub fn pencil2d_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PENCIL2D.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.starts_with("pencil2d-win64-"))
+}
+
+/// The Windows ZIP is limited to the exact Shotcut releases tested here.
+pub fn shotcut_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::SHOTCUT.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.starts_with("shotcut-win64-"))
+}
+
+/// The Windows ZIP is limited to the exact Pixelorama releases tested here.
+pub fn pixelorama_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PIXELORAMA.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name == "Pixelorama-Windows-64bit.zip")
+}
+
+/// The Windows ZIP is limited to the exact PeaZip releases tested here.
+pub fn peazip_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::PEAZIP.repo;
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && reviewed_assets(repo, &release.tag).any(|reviewed| reviewed == *asset && asset.name.ends_with(".WIN64.zip"))
+}
+
 /// A fre:ac Windows ZIP is admitted only at the independently measured bytes of the proven releases.
 pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
     let repo = crate::curated::FREAC.repo;
@@ -2486,12 +2522,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Joplin-3.7.24.AppImage", 207_407_075, "64d544b8c865b53d975d1cc9438300465be860dfd9b6c7d4bb6f66a9f3777584"),
             ("Joplin-3.7.24-arm64.DMG", 212_067_439, "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e"),
         ],
-        ("mltframework/shotcut", "v26.9.27") => {
-            &[("shotcut-macos-26.9.27.dmg", 210_131_979, "629b056bfee1670c1669dd73f19f76fe48e0cdf90e184dc1aa1bdd6d09aa2548")]
-        }
-        ("mltframework/shotcut", "v26.11.15") => {
-            &[("shotcut-macos-26.11.15.dmg", 211_234_714, "664c6ea4195d58dbf3fd43f3d74ae46d59b6310f9ac628d5e70a8e2786a4f80b")]
-        }
+        ("mltframework/shotcut", "v26.9.27") => &[
+            ("shotcut-macos-26.9.27.dmg", 210_131_979, "629b056bfee1670c1669dd73f19f76fe48e0cdf90e184dc1aa1bdd6d09aa2548"),
+            ("shotcut-win64-26.9.27.zip", 213_335_062, "1f8c50ce7b125a2f0dcb60777b358e86baf03b8515982612b6adae10a83d93a5"),
+        ],
+        ("mltframework/shotcut", "v26.11.15") => &[
+            ("shotcut-macos-26.11.15.dmg", 211_234_714, "664c6ea4195d58dbf3fd43f3d74ae46d59b6310f9ac628d5e70a8e2786a4f80b"),
+            ("shotcut-win64-26.11.15.zip", 196_097_953, "d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d"),
+        ],
         ("PintaProject/Pinta", "3.1.1") => {
             &[("Pinta-macos-arm64.dmg", 67_815_026, "84912d381d835a912a11c092e74fef7ad5c13e8563d94dedb1f5e9ad7e9b2b3a")]
         }
@@ -2792,6 +2830,18 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("Sigil-Ebook/Sigil", "2.8.6") => {
             &[("Sigil.app-2.8.6-Mac-arm64.txz", 132_137_600, "3be3be094745dfec892a02ac2f8d90934d4da2dc595ec1a95a8525f9ad27efd6")]
+        }
+        ("peazip/PeaZip", "11.4.0") => {
+            &[("peazip_portable-11.4.0.WIN64.zip", 16_490_140, "892426473d70e88738c869b336dd06534f84b7eeec3374494514e7ee32b3b833")]
+        }
+        ("peazip/PeaZip", "11.5.0") => {
+            &[("peazip_portable-11.5.0.WIN64.zip", 16_808_637, "b9e438e3c1b252a57407fce4abc08d3b398b25c4ad8825fd09867ba9967d5c20")]
+        }
+        ("Orama-Interactive/Pixelorama", "v1.2.3") => {
+            &[("Pixelorama-Windows-64bit.zip", 40_853_820, "942e38288b818ef44e0c834691a00a521f811739af523a2cfdc09aae58753646")]
+        }
+        ("Orama-Interactive/Pixelorama", "v1.2.4") => {
+            &[("Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85")]
         }
         ("ruffle-rs/ruffle", "v0.7.1") => {
             &[("ruffle-0.7.1-macos-universal.tar.gz", 33_270_538, "7a86a09b0ca1d5756abcbb093108265019d77edad79e91c98689126c940bea4e")]
@@ -3196,12 +3246,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => {
             &[("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e")]
         }
-        ("pencil2d/pencil", "v0.7.1") => {
-            &[("pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800, "02416a6777f3b5aca826285b85d66476c1352d0d8252b55714cc7bc55ba463f6")]
-        }
-        ("pencil2d/pencil", "v0.7.2") => {
-            &[("pencil2d-linux-amd64-v0.7.2.AppImage", 60_471_800, "4034b036258b6a13d4540911ebce085f31ee18a9dacf438845ac71998d42ff91")]
-        }
+        ("pencil2d/pencil", "v0.7.1") => &[
+            ("pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800, "02416a6777f3b5aca826285b85d66476c1352d0d8252b55714cc7bc55ba463f6"),
+            ("pencil2d-win64-v0.7.1.zip", 72_212_368, "0e4177b05c4139fd8bae432c6baae146e41cd241090c6599f44bc56f78082c60"),
+        ],
+        ("pencil2d/pencil", "v0.7.2") => &[
+            ("pencil2d-linux-amd64-v0.7.2.AppImage", 60_471_800, "4034b036258b6a13d4540911ebce085f31ee18a9dacf438845ac71998d42ff91"),
+            ("pencil2d-win64-v0.7.2.zip", 72_220_430, "c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c"),
+        ],
         ("OpenShot/openshot-qt", "v4.1.0") => {
             &[("OpenShot-v4.1.0-x86_64.AppImage", 258_708_672, "43af897622628b6ee092d5cfc5b555d50d6253dd32c5562060c9759b041d7e4c")]
         }

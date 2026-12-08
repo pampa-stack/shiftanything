@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "91418063a897430cd0beff9e121d96f5d2313a496f6b31b791d4828a1b933b3c",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Pixelorama"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "cd23adae94d7d7ae3aae54a88eabd7819e0e5e126d999824fa14b8bcd28f0c77",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Pixelorama"
+    }
+  ]
+}

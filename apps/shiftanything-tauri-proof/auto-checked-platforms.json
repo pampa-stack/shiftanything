@@ -279,21 +279,6 @@
         "source": "digest",
         "tag": "v1.27.0"
       },
-      "duplicati": {
-        "asset": "duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
-        "date": "2026-12-08",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.duplicati.app",
-          "bundle_name": "Duplicati",
-          "team": "K5M7VR369R"
-        },
-        "sample": false,
-        "sha256": "e3fcc3dbbc1899d65d42eb01219ed97a2d8515108d9b038a7ab7c6fcb84896f5",
-        "size": 100827135,
-        "source": "digest",
-        "tag": "v2.4.1.2_stable_2026-11-30"
-      },
       "dust3d": {
         "asset": "dust3d-1.1.6.dmg",
         "date": "2026-12-08",
@@ -435,22 +420,6 @@
         "size": 76090450,
         "source": "digest",
         "tag": "v4.9.2"
-      },
-      "logseq": {
-        "asset": "Logseq-darwin-arm64-2.0.4.dmg",
-        "date": "2026-12-08",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.logseq.logseq",
-          "bundle_name": "Logseq",
-          "minimum_macos": "12.0",
-          "team": "K378MFWK59"
-        },
-        "sample": true,
-        "sha256": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
-        "size": 181463206,
-        "source": "digest",
-        "tag": "2.0.4"
       },
       "lrcget": {
         "asset": "LRCGET_2.2.2_aarch64.dmg",
@@ -806,22 +775,6 @@
         "size": 13683397,
         "source": "digest",
         "tag": "v2.2.0"
-      },
-      "tunnelblick": {
-        "asset": "Tunnelblick_10.0.3_build_6610.dmg",
-        "date": "2026-12-08",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "net.tunnelblick.tunnelblick",
-          "bundle_name": "Tunnelblick",
-          "minimum_macos": "13.0",
-          "team": "Z2SG5H3HC8"
-        },
-        "sample": false,
-        "sha256": "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc",
-        "size": 29389258,
-        "source": "digest",
-        "tag": "v10.0.3"
       },
       "ueli": {
         "asset": "Ueli-9.29.2-arm64.dmg",

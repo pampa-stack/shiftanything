@@ -10,7 +10,7 @@
 //! `candidates` prints `[{id, repo, targets: ["macos/arm64", …]}]`: the apps with a recipe and a card
 //! that were not proven on a system. `select` reads `{id: {targets, release}}`, with GitHub's release
 //! answer, and prints `{id: {targets: {target: {asset, kind}}}}`: the file the launcher's own recipe
-//! takes per system. The standard (`tools/standard_installabile.py`) decides whether it passes.
+//! takes per system. `bundles` prints `{bundle_id: id}` of the compiled recipes. The standard (`tools/standard_installabile.py`) decides whether it passes.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use std::collections::BTreeMap;
@@ -57,6 +57,17 @@ fn candidates() -> Result<String, String> {
         }
     }
     serde_json::to_string(&rows).map_err(|error| error.to_string())
+}
+
+/// The macOS identities the compiled recipes hold: the signed list never gives one of them to another app.
+fn bundles() -> Result<String, String> {
+    let mut held = BTreeMap::new();
+    for app in curated::NATIVE_APPS.iter().filter(|app| app.bundle.is_some()) {
+        for bundle in app.bundle_ids() {
+            held.insert(bundle, app.id);
+        }
+    }
+    serde_json::to_string(&held).map_err(|error| error.to_string())
 }
 
 #[derive(Deserialize)]
@@ -114,12 +125,13 @@ mod tests {
 
 fn main() -> Result<(), String> {
     let mut arguments = std::env::args().skip(1);
-    let command = arguments.next().ok_or("usage: auto_check candidates | select")?;
+    let command = arguments.next().ok_or("usage: auto_check candidates | bundles | select")?;
     if arguments.next().is_some() {
-        return Err("usage: auto_check candidates | select".into());
+        return Err("usage: auto_check candidates | bundles | select".into());
     }
     let output = match command.as_str() {
         "candidates" => candidates()?,
+        "bundles" => bundles()?,
         "select" => {
             let mut text = String::new();
             use std::io::Read;
@@ -127,7 +139,7 @@ fn main() -> Result<(), String> {
             let asks: BTreeMap<String, Ask> = serde_json::from_str(&text).map_err(|e| format!("unreadable input: {e}"))?;
             select(asks)?
         }
-        _ => return Err("usage: auto_check candidates | select".into()),
+        _ => return Err("usage: auto_check candidates | bundles | select".into()),
     };
     println!("{output}");
     Ok(())

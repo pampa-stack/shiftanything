@@ -144,8 +144,15 @@ def read_releases(cards, cache):
     return found, errors
 
 
+def plain_version(text):
+    """`X.Y` o `X.Y.Z` (con una `v` davanti) come tre numeri, o None: le forme che `version::parse` legge senza regole per app."""
+    found = re.fullmatch(r"[vV]?(\d+)\.(\d+)(?:\.(\d+))?", str(text or "").strip())
+    return tuple(int(part or 0) for part in found.groups()) if found else None
+
+
 def launcher_picks(found, selector=None):
-    """`{id: {sistema: file}}`: il pacchetto che la ricetta del launcher prende (`select_asset`)."""
+    """`{id: {sistema: file}}`: il pacchetto che la ricetta del launcher prende (`select_asset`). In
+    `_bundles`, le identità Mac già di una ricetta compilata: `{bundle_id: id}`."""
     selector = selector or rust
     asks = {}
     for row in selector("candidates"):
@@ -153,7 +160,8 @@ def launcher_picks(found, selector=None):
         if release and not release.get("missing") and standard.stable_release(release):
             asks[row["id"]] = {"targets": row["targets"], "release": release}
     chosen = selector("select", json.dumps(asks)) if asks else {}
-    return {app_id: {target: pick["asset"] for target, pick in result["targets"].items()} for app_id, result in chosen.items()}
+    picks = {app_id: {target: pick["asset"] for target, pick in result["targets"].items()} for app_id, result in chosen.items()}
+    return {**picks, "_bundles": selector("bundles")}
 
 
 def sums_agree(release, name, digest, fetcher):
@@ -227,6 +235,9 @@ def entry_of(app_id, system, row, mac, today):
     if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
         return None, "estensione del file che il launcher non riconosce"
     if rule == "nessuna":
+        # The launcher installs only a bundle whose version is the release's own.
+        if plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version")):
+            return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
         minimum = app.get("minimum_macos")
         entry["mac"] = {"bundle_id": app["bundle_id"], "bundle_name": app["bundle_name"], "team": app["team"],
                         **({"minimum_macos": str(minimum)} if minimum else {})}
@@ -238,7 +249,8 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
     results = evaluate(cards, verified, found, picks or {}, today, fetcher, head)
-    auto, taken = {}, {}
+    # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
+    auto, taken = {}, dict((picks or {}).get("_bundles", {}))
     for system, rows in results.items():
         os_name, arch = system.split("/")
         for app_id, row in rows.items():

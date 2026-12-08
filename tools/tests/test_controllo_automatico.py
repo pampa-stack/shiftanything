@@ -41,7 +41,7 @@ def asset(repo, tag, name, digest=SHA):
 
 
 def reading(rule="nessuna", sha=SHA, **app):
-    found = {"bundle_id": "org.gimlet.app", "bundle_name": "Gimlet", "team": "ABCDE12345", "minimum_macos": "13.0"}
+    found = {"bundle_id": "org.gimlet.app", "bundle_name": "Gimlet", "team": "ABCDE12345", "minimum_macos": "13.0", "version": "1.2.3"}
     return {"sha256": sha, "rule": rule, "why": "" if rule == "nessuna" else "motivo", "app": {**found, **app}}
 
 
@@ -163,10 +163,20 @@ class Flusso(unittest.TestCase):
 
     def test_due_schede_della_stessa_app_ne_accendono_una(self):
         cards = [card("gimlet"), card("gamma")]
-        found = {i: release(f"x/{i}", "v1", asset(f"x/{i}", "v1", f"{i}-arm64.dmg")) for i in ("gimlet", "gamma")}
+        found = {i: release(f"x/{i}", "v1.2.3", asset(f"x/{i}", "v1.2.3", f"{i}-arm64.dmg")) for i in ("gimlet", "gamma")}
         auto, results = self.build(cards, found, mac={"gimlet": reading(), "gamma": reading()})
         self.assertEqual(list(auto["macos"]["arm64"]), ["gimlet"])
         self.assertIn("gimlet", results["macos/arm64"]["gamma"]["note"])
+
+    def test_versione_diversa_o_identita_gia_presa_non_hanno_il_tasto(self):
+        # Trovati installando davvero: il launcher li avrebbe rifiutati dopo il tasto.
+        for version in ("10.0.3 (build 6610)", "2.4.1.2_stable", "1.2.2"):
+            self.assertEqual(self.mac(version=version)[0], {}, version)
+        found = {"gimlet": release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", "Gimlet-arm64.dmg"))}
+        auto, results = tool.build([card("gimlet")], {}, found, {"_bundles": {"org.gimlet.app": "compiled"}},
+                                   {"gimlet": reading()}, None, DAY, fetcher=lambda url: None, head=lambda url: True)
+        self.assertEqual(auto, {})
+        self.assertIn("compiled", results["macos/arm64"]["gimlet"]["note"])
 
     def test_un_esito_che_non_passa_piu_resta_scaduto(self):
         auto, _ = self.build([card("gimlet")], self.linux())
@@ -189,11 +199,13 @@ class Flusso(unittest.TestCase):
         def selector(command, stdin=None):
             if command == "candidates":
                 return [{"id": i, "repo": f"x/{i}", "targets": ["linux/x64"]} for i in ("gimlet", "gamma")]
+            if command == "bundles":
+                return {"org.taken": "other"}
             asked.append(set(json.loads(stdin)))
             return {"gimlet": {"targets": {"linux/x64": {"asset": "a.AppImage", "kind": "AppImage"}}}}
 
         found = {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", "a.AppImage")), "gamma": release("x/gamma", "v1", prerelease=True)}
-        self.assertEqual(tool.launcher_picks(found, selector), {"gimlet": {"linux/x64": "a.AppImage"}})
+        self.assertEqual(tool.launcher_picks(found, selector), {"gimlet": {"linux/x64": "a.AppImage"}, "_bundles": {"org.taken": "other"}})
         self.assertEqual(asked, [{"gimlet"}])
 
     def test_una_release_si_chiede_una_volta_sola(self):

@@ -978,3 +978,27 @@ fn picker_lists_english_first_then_names_alphabetically() {
     assert!(pos("ru") < pos("ja"), "Cyrillic names come before CJK");
     assert_eq!(name_sort_key("Čeština"), "cestina");
 }
+
+#[test]
+fn every_refusal_of_a_program_without_a_window_is_translated_with_the_word_kept() {
+    use artcraft_launcher_core::archivi_linux::Service;
+    let service = Service { args: &["--addr", "127.0.0.1"], env: &[], port: 5230, path: "/", status: &[200] };
+    let refused = ["--", "-b", "--addr=x", "--log-level", "HOSTNAME:9898", "--quiet"];
+    let mut errors: Vec<(String, String)> = Vec::new();
+    for word in refused {
+        if let Err(error) = service.command_line(&[word.to_owned()]) {
+            errors.push((word.to_owned(), error));
+        }
+    }
+    errors.extend(service.command_line(&["--ok".to_owned(), "10.0.0.1".to_owned()]).err().map(|e| ("10.0.0.1".to_owned(), e)));
+    assert!(errors.len() >= 4, "the refusals this test needs: {errors:?}");
+    for lang in Lang::all().filter(|l| l.complete_menus()) {
+        for (word, error) in &errors {
+            let shown = message(lang, error);
+            assert_ne!(&shown, error, "{}: `{error}` is not in the catalog", lang.code());
+            if error.contains(word.as_str()) && word != "--" {
+                assert!(shown.contains(word.as_str()), "{}: the word `{word}` is kept in `{shown}`", lang.code());
+            }
+        }
+    }
+}

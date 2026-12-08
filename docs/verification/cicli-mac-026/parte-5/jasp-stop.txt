@@ -1,0 +1,52 @@
+JASP NON PROVATA — 2026-12-08, Air Apple Silicon; ultimo tentativo autorizzato.
+Due DMG ufficiali arm64 con byte/SHA esatti, firma profonda valida, Developer ID notarizzato,
+PERMISSION none; ricevute receipts/jasp-v0.98.8-static.json e jasp-v0.99.0-static.json.
+Fonte del tentativo: main10b541bf unita in8c065f0c + quattro file Rust JASP provvisori,
+confrontati byte-esatti Pro/Air, mai committati e poi interamente ritirati.
+Sonda SHA256 e256ac3199345b822c467b062fad1a8b56ac0bb7133b72de60dd4e8dcc82bc72.
+Inventario iniziale224517 voci/377 directory EPERM; nessun identificativo app nei percorsi leggibili,
+nessuna installazione personale JASP nei due percorsi Applications, gate CG/AX stretto verde.
+Profilo HOME/portachiavi/Cestino privati, una sola app, nessun accesso al profilo ShiftAnything installato.
+
+PASS NATIVE jasp install: JASP installed: 0.98.8; package_bytes=1656189843; elapsed=123.108s
+PASS NATIVE jasp open: Launch request accepted
+PRIVATE APP PIDS ['31835']
+L’osservatore corretto #439 riconosce la sola verifica iniziale macOS della app corrente:
+owner CoreServicesUIAgent, pid645,
+executable /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent
+AXWindow / AXSystemDialog; AXStaticText «Verifico “JASP”…»; AXProgressIndicator;
+AXButton «interrompi progresso», controlli standard AXCloseButton/AXZoomButton/AXMinimizeButton.
+Dettaglio completo e corrispondenza CG dello stesso PID; sola attesa, nessun clic o risposta.
+Non è una finestra applicativa JASP e non dimostra l’apertura riuscita della app.
+
+STOP durante la verifica iniziale: metadata della directory protetta preesistente
+~/Library/Group Containers/group.com.apple.loginwindow.persistent-apps cambiati.
+Prima: dev16777231, inode36768865, mode16832, size160,
+mtime_ns1796759106169358193, ctime_ns1796759106169358193, unreadable:TCC:EPERM.
+Dopo al primo STOP: stesso dev/inode/mode/size,
+mtime_ns1796760651550652301, ctime_ns1796760651550652301, unreadable:TCC:EPERM.
+TCC EPERM evidence {"complete": false, "granted": [], "prompted": [], "requests": []}
+notice_allowed False
+FAIL STOP new first-level entry or unsafe metadata change
+
+Il parser condiviso richiede almeno una richiesta attribuibile completa: nessuna era presente
+nel primo campione. Non risulta un errore diagnostico del lettore né si attribuisce la scrittura
+opaca a JASP. L’assenza di evidenza non autorizza NOTICE: regola fail-closed rispettata.
+La lettura successiva durante il cleanup risulta complete=true, con sola richiesta propria
+kTCCServiceDeveloperTool (accessing/subject org.jaspstats.jasp, requesting com.apple.syspolicyd,
+authValue0, authReason5), nessun prompt/concessione osservato. Non sana il ciclo fermato.
+Contenuti delle377 directory EPERM e concessioni anteriori all’intervallo non verificabili.
+
+Nessuna AX/CG della finestra applicativa JASP, nessun aggiornamento normale,
+nessuna apertura della corrente e nessuna rimozione nativa provati. Nessun retry.
+Chiusura della sola app privata; nessun contenuto personale letto, copiato, rimosso o ripristinato.
+PASS no app identifiers in readable paths outside profile after10s; TCC opaque contents not covered
+PASS personal default/search preferences unchanged at exit
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+Gate globale finale CG/AX stretto PASS 2026-12-08T20:14:57.046557+00:00:
+nessun profilo/processo nostro e nessuna finestra di sistema rilevata.
+Nessuna immagine Mac acquisita nel repository, nessun sorgente GPL/LGPL/AGPL letto.
+MAIN msg_219b5b8919c2 conferma NON PROVATA e nessun nuovo tentativo.
+JASP non qualificata/non abilitata Mac; quattro file Rust provvisori ritirati,
+nessuna nuova riga in verified-platforms.json o verified-versions.json.

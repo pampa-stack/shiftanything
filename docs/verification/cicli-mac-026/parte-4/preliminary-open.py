@@ -107,6 +107,7 @@ def system_window(root, agent, pid, verifying_app, deadline=None):
             except (ValueError, TypeError, AttributeError):
                 allowed = False
             if allowed:
+                print('VERIFICATION OBSERVER\n' + detail.stdout, flush=True)
                 return True
             print('VERIFICATION OBSERVER\n' + detail.stdout + detail.stderr, flush=True)
         print('SYSTEM WINDOW ' + agent + '\n' + window_state + '\nAX\n' + state, flush=True)

@@ -716,6 +716,25 @@ mod tests {
             ("entry is a link", vec![Item::Dir("demo/", 0o755), Item::File("demo/real", b"x", 0o755), Item::Symlink("demo/run.sh", "real")], NO_APP),
             ("two top folders", vec![Item::File("a/run.sh", b"x", 0o755), Item::File("b/run.sh", b"x", 0o755)], NOT_ONE),
             ("no folder at all", vec![Item::File("run.sh", b"x", 0o755)], NOT_ONE),
+            // The same hostile shapes behind a leading `./` must still be refused for the same reason.
+            ("dot then parent path", vec![Item::Dir("./demo/", 0o755), Item::File("./demo/../escape", b"x", 0o644)], OUTSIDE),
+            ("dot then parent of the root", vec![Item::Dir("./", 0o755), Item::File("./../escape", b"x", 0o644)], OUTSIDE),
+            ("dot entry then absolute path", vec![Item::Dir("./", 0o755), Item::File("/tmp/escape", b"x", 0o644)], OUTSIDE),
+            (
+                "dot then absolute link",
+                vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Symlink("./demo/etc", "/etc")],
+                LEAVES,
+            ),
+            (
+                "dot then link out of the folder",
+                vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Symlink("./demo/up", "../..")],
+                LEAVES,
+            ),
+            (
+                "dot then hard link",
+                vec![Item::Dir("./demo/", 0o755), Item::File("./demo/run.sh", b"x", 0o755), Item::Hardlink("./demo/h", "./demo/run.sh")],
+                TYPE,
+            ),
         ];
         let before = everything_under(root.path());
         for (label, items, reason) in hostile {
@@ -1185,6 +1204,44 @@ mod tests {
         install_with(&app(), &gzip(root.path(), "flat.tar.gz", &tar_bytes(&items("../run.sh"))), &LAYOUT, &paths, flat).unwrap();
         let error = install_with(&app(), &gzip(root.path(), "flat-bad.tar.gz", &tar_bytes(&items("../../out"))), &LAYOUT, &paths, flat).unwrap_err();
         assert!(error.contains("leaves its folder"), "{error}");
+    }
+
+    #[test]
+    fn archives_whose_names_start_with_dot_slash_install_like_the_same_archive_without_it() {
+        let flat = |dot: &str| {
+            vec![
+                Item::Dir(if dot.is_empty() { "data/" } else { "./" }, 0o755),
+                Item::File(Box::leak(format!("{dot}run.sh").into_boxed_str()), b"#!/bin/sh\necho flat\n", 0o644),
+                Item::Dir(Box::leak(format!("{dot}data/").into_boxed_str()), 0o755),
+                Item::File(Box::leak(format!("{dot}data/.settings").into_boxed_str()), b"s", 0o600),
+                Item::Symlink(Box::leak(format!("{dot}data/link").into_boxed_str()), "../run.sh"),
+            ]
+        };
+        let wrapped = |dot: &str| {
+            vec![
+                Item::Dir(Box::leak(format!("{dot}demo/").into_boxed_str()), 0o755),
+                Item::File(Box::leak(format!("{dot}demo/run.sh").into_boxed_str()), b"#!/bin/sh\necho wrapped\n", 0o644),
+                Item::Symlink(Box::leak(format!("{dot}demo/alias").into_boxed_str()), "run.sh"),
+            ]
+        };
+        let tree = |paths: &Paths| tree_files(&paths.apps().join("umi-ocr"));
+        for (label, make, options) in [
+            ("flat", &flat as &dyn Fn(&str) -> Vec<Item<'static>>, Options { flat: true, ..Options::DEFAULT }),
+            ("wrapped", &wrapped as &dyn Fn(&str) -> Vec<Item<'static>>, Options::DEFAULT),
+        ] {
+            let (root, plain) = setup();
+            let (_dotted_root, dotted) = setup();
+            let file = gzip(root.path(), "plain.tar.gz", &tar_bytes(&make("")));
+            install_with(&app(), &file, &LAYOUT, &plain, options).unwrap_or_else(|e| panic!("{label} without ./: {e}"));
+            for (name, file) in
+                [("gz", gzip(root.path(), "dot.tar.gz", &tar_bytes(&make("./")))), ("xz", archive(root.path(), "dot.tar.xz", &make("./")))]
+            {
+                let entry = install_with(&app(), &file, &LAYOUT, &dotted, options).unwrap_or_else(|e| panic!("{label} {name} with ./: {e}"));
+                assert!(std::fs::metadata(&entry).unwrap().permissions().mode() & 0o111 != 0, "{label} {name}");
+                assert_eq!(tree(&plain), tree(&dotted), "{label} {name}: the ./ archive unpacked to another tree");
+                assert!(!dotted.apps().join(".umi-ocr.new").exists());
+            }
+        }
     }
 
     #[test]

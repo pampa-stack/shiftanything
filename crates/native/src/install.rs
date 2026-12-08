@@ -767,7 +767,17 @@ fn install_at_with_profile(
         #[cfg(target_os = "freebsd")]
         PackageKind::TarGz => freebsd::install_tree(app, &file, job.paths).map(|(bin, files, root)| Some(record(&version, kind, bin, files, root))),
         #[cfg(target_os = "linux")]
-        PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        PackageKind::TarGz => {
+            let root = job.paths.apps().join(app.id);
+            let owned = previous.is_some_and(|r| r.dirs.contains(&root));
+            linux::install_tree_owning(app, &file, job.paths, owned).map(|(path, ours)| {
+                let mut made = record(&version, kind, path, Vec::new(), false);
+                if ours {
+                    made.dirs = vec![root];
+                }
+                Some(made)
+            })
+        }
         #[cfg(target_os = "linux")]
         PackageKind::TarGzFolder => match artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
             Some(recipe) => archivi_gz::install(app, &file, recipe, job.paths).map(|path| {
@@ -1330,7 +1340,7 @@ pub fn download_path(paths: &Paths, asset: &Asset) -> PathBuf {
 
 #[allow(dead_code)]
 fn record(version: &str, kind: PackageKind, path: PathBuf, files: Vec<PathBuf>, needs_root: bool) -> Record {
-    Record { version: version.to_string(), kind, path, installed_at: crate::now(), files, needs_root }
+    Record { version: version.to_string(), kind, path, installed_at: crate::now(), files, needs_root, dirs: Vec::new() }
 }
 
 /// The package format to install `app` with: the format of the copy that's there (an update
@@ -1681,7 +1691,7 @@ pub fn uninstall(
         // A tarball the launcher unpacked into its own folder: take the tree out and leave the
         // app's settings (`home/`) alone, so a reinstall finds its projects where they were.
         #[cfg(target_os = "linux")]
-        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths),
+        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths, record),
         // A folder unpacked from a reviewed .tar.xz: everything goes except the settings files.
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
@@ -2466,14 +2476,22 @@ pub(crate) mod linux {
     /// Flatpak launcher when the host has no usable Flatpak: the app then runs inside the
     /// sandbox instead of on the host. `bin` and `share` are swapped in one at a time, so an
     /// update leaves the app's own `home/` beside them untouched.
+    #[cfg(test)]
     pub fn install_tree(app: &CraftApp, file: &Path, paths: &Paths) -> Result<PathBuf, String> {
+        install_tree_owning(app, file, paths, false).map(|(bin, _)| bin)
+    }
+
+    /// [`install_tree`], also saying whether the app's folder is the launcher's: it made the
+    /// folder now, or `owned` says an earlier install of this app did (#354). Only then does a
+    /// removal take the folder itself away.
+    pub fn install_tree_owning(app: &CraftApp, file: &Path, paths: &Paths, owned: bool) -> Result<(PathBuf, bool), String> {
         let staged = paths.cache.join(format!("{}.new", app.id));
-        let result = unpack_tree(app, file, &staged, paths);
+        let result = unpack_tree(app, file, &staged, paths, owned);
         let _ = std::fs::remove_dir_all(&staged);
         result
     }
 
-    fn unpack_tree(app: &CraftApp, file: &Path, staged: &Path, paths: &Paths) -> Result<PathBuf, String> {
+    fn unpack_tree(app: &CraftApp, file: &Path, staged: &Path, paths: &Paths, owned: bool) -> Result<(PathBuf, bool), String> {
         let tree = tree::unpack(app, file, staged)?;
         // Verify tree root is strictly within staged and is not a symlink (CWE-59).
         let rel_tree = tree.strip_prefix(staged).map_err(|_| "staging layout escapes staging".to_string())?;
@@ -2490,13 +2508,19 @@ pub(crate) mod linux {
         let staged_bin = tree.join("bin").join(app.id);
         make_runnable_within(&tree, &staged_bin)?;
         let root = paths.apps().join(app.id);
-        std::fs::create_dir_all(&root).map_err(|e| format!("couldn't create {} ({e})", root.display()))?;
+        std::fs::create_dir_all(paths.apps()).map_err(|e| format!("couldn't create {} ({e})", paths.apps().display()))?;
+        // Only a folder made by this very call is the launcher's; one that was there is not.
+        let made = match std::fs::create_dir(&root) {
+            Ok(()) => true,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => false,
+            Err(e) => return Err(format!("couldn't create {} ({e})", root.display())),
+        };
         for dir in ["bin", "share"] {
             if tree.join(dir).is_dir() {
                 swap_into_place(&tree.join(dir), &root.join(dir))?;
             }
         }
-        Ok(root.join("bin").join(app.id))
+        Ok((root.join("bin").join(app.id), made || owned))
     }
 
     /// Makes `bin` executable (0755) without ever following an archive-controlled symlink out of
@@ -2535,7 +2559,7 @@ pub(crate) mod linux {
     /// Removes a tree the launcher unpacked in [`install_tree`], keeping the app's `home/`: the
     /// settings and projects in it are the user's, not the installer's. Only the two folders the
     /// launcher put there are removed, and only inside the launcher's own apps folder.
-    pub fn remove_tree(app: &CraftApp, paths: &Paths) -> Result<(), String> {
+    pub fn remove_tree(app: &CraftApp, paths: &Paths, record: Option<&Record>) -> Result<(), String> {
         let root = paths.apps().join(app.id);
         let mut removed = false;
         for dir in ["bin", "share"] {
@@ -2544,6 +2568,11 @@ pub(crate) mod linux {
                 std::fs::remove_dir_all(&path).map_err(|e| format!("couldn't remove {} ({e})", path.display()))?;
                 removed = true;
             }
+        }
+        // The app's own folder goes when the record says the launcher made it and nothing is
+        // left in it; a folder that was there before, a `home/`, or anything of the user's stays.
+        if record.is_some_and(|r| r.dirs.contains(&root)) && std::fs::symlink_metadata(&root).is_ok_and(|meta| meta.is_dir()) {
+            let _ = std::fs::remove_dir(&root);
         }
         if removed { Ok(()) } else { Err(format!("{} isn't installed in this folder", app.name)) }
     }
@@ -5247,7 +5276,15 @@ mod tests {
         let (release, asset) = (Release::default(), Asset::default());
         let reinstall = Some(Downgrade::Reinstall { previous: &release, asset: &asset });
         let keep = Some(Downgrade::KeepOldCopy);
-        let record = |kind| Record { version: "0.5.0".into(), kind, path: PathBuf::new(), installed_at: 0, files: Vec::new(), needs_root: false };
+        let record = |kind| Record {
+            version: "0.5.0".into(),
+            kind,
+            path: PathBuf::new(),
+            installed_at: 0,
+            files: Vec::new(),
+            needs_root: false,
+            dirs: Vec::new(),
+        };
         let (appimage, tarball) = (record(PackageKind::AppImage), record(PackageKind::TarGz));
         // A macOS bundle over a Mac app, or an AppImage over one the launcher installed, keeps its
         // old copy until the new one is in place.
@@ -5297,6 +5334,7 @@ mod tests {
             installed_at: 0,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let cases = [
             (
@@ -5590,10 +5628,88 @@ mod tests {
         assert_eq!(std::fs::read_to_string(home.join(".config/wordcraft/settings.toml")).unwrap(), "keep me");
 
         // Removing the install takes the tree and nothing else.
-        linux::remove_tree(app, &paths).unwrap();
+        linux::remove_tree(app, &paths, None).unwrap();
         assert!(!bin.exists() && !root.join("share").exists());
         assert!(home.join(".config/wordcraft/settings.toml").is_file(), "the app's settings were removed with it");
-        assert!(linux::remove_tree(app, &paths).is_err(), "a second removal says there is nothing there");
+        assert!(linux::remove_tree(app, &paths, None).is_err(), "a second removal says there is nothing there");
+    }
+
+    /// The record a tarball install leaves: the app's folder is listed when the launcher made it.
+    #[cfg(target_os = "linux")]
+    fn tarball_record(paths: &Paths, bin: PathBuf, ours: bool) -> Record {
+        let dirs = if ours { vec![paths.apps().join("wordcraft")] } else { Vec::new() };
+        Record { version: "0.3.0".into(), kind: PackageKind::TarGz, path: bin, installed_at: 0, files: Vec::new(), needs_root: false, dirs }
+    }
+
+    #[cfg(target_os = "linux")]
+    fn wordcraft_tarball(dir: &Path, entries: &[&str]) -> PathBuf {
+        let file = dir.join("wordcraft-0.3.0-linux-x86_64.tar.gz");
+        tarball(&file, entries);
+        file
+    }
+
+    /// #354: with no settings of the app to keep, the folder the launcher made for it goes too.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_without_settings_leaves_no_empty_folder() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file =
+            wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft", "wordcraft-0.3.0-linux-x86_64/share/doc/wordcraft/README"]);
+        let (bin, ours) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        assert!(ours, "the launcher made the app's folder");
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, ours))).unwrap();
+        assert!(!paths.apps().join("wordcraft").exists(), "the app's folder was left empty");
+        assert!(paths.apps().exists(), "the folder of all the apps is shared and stays");
+    }
+
+    /// A folder that was there before the install is the user's: the removal takes the launcher's
+    /// two folders and leaves it, empty as it is.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_keeps_a_folder_it_did_not_make() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        std::fs::create_dir_all(paths.apps().join("wordcraft")).unwrap();
+        let file = wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        let (bin, ours) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        assert!(!ours, "the folder was there before");
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, ours))).unwrap();
+        assert!(paths.apps().join("wordcraft").is_dir(), "a folder the launcher did not make was removed");
+        // The same when the record is gone or never listed folders.
+        assert!(linux::remove_tree(app, &paths, None).is_err());
+    }
+
+    /// An update keeps the ownership the first install recorded.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_update_of_a_tarball_app_keeps_the_ownership_of_its_folder() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file = wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        let (_, first) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        let (bin, second) = linux::install_tree_owning(app, &file, &paths, first).unwrap();
+        assert!(first && second);
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, second))).unwrap();
+        assert!(!paths.apps().join("wordcraft").exists());
+    }
+
+    /// A file of the user in the app's folder keeps the folder; the launcher takes only its own two.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_keeps_its_folder_when_it_holds_something_of_the_user() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file = wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        let (bin, ours) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        let mine = paths.apps().join("wordcraft/notes.txt");
+        std::fs::write(&mine, "mine").unwrap();
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, ours))).unwrap();
+        assert_eq!(std::fs::read_to_string(mine).unwrap(), "mine");
     }
 
     #[cfg(target_os = "linux")]
@@ -6611,6 +6727,7 @@ mod shared_selection_cleanup_tests {
             installed_at: 1,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let result = complete_nightly_install(&download, Some(&snapshot), |selected| {
             assert_eq!(selected, snapshot);

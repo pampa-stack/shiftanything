@@ -50,6 +50,8 @@ egui = { workspace = true, features = ["default_fonts"] }
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
 # The tests' fake server answers with real gzip streams (Reply::Gzipped), on every platform.
 flate2 = "1"
+# The portable-ZIP code runs its tests on every platform (it only ships on Windows).
+zip = { version = "9", default-features = false, features = ["deflate"] }
 
 # Existing ZIP reader, also needed for the dedicated macOS nightly bundle. No revision change.
 [target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]

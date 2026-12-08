@@ -1,0 +1,4 @@
+test portable::tests::a_folder_renamed_away_while_held_does_not_take_its_replacement_with_it ... FAILED
+test portable::tests::a_level_swapped_for_a_link_at_the_last_moment_is_not_followed ... FAILED
+test result: FAILED. 34 passed; 2 failed; 1 ignored; 0 measured; 788 filtered out; finished in 1.04s
+error: test failed, to rerun pass `-p artcraft-launcher-native --lib`

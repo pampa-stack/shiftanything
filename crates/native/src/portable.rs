@@ -384,6 +384,7 @@ fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
             app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe")))
                 || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
                 || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
+                || (app.id == "logseq-db" && name.eq_ignore_ascii_case("Logseq.exe"))
         })
 }
 
@@ -570,6 +571,15 @@ fn single_top_folder(files: &[PathBuf]) -> Option<PathBuf> {
 pub(crate) mod tests {
     use super::*;
     use std::io::Write;
+
+    #[test]
+    fn logseq_db_zip_accepts_its_executable_only_at_the_root() {
+        let db = CraftApp::by_id("logseq-db").unwrap();
+        let other = CraftApp::by_id("appflowy").unwrap();
+        assert!(is_root_executable(Path::new("Logseq.exe"), db));
+        assert!(!is_root_executable(Path::new("nested/Logseq.exe"), db));
+        assert!(!is_root_executable(Path::new("Logseq.exe"), other));
+    }
 
     #[test]
     fn localsend_zip_executable_is_accepted_only_at_the_root_for_localsend() {

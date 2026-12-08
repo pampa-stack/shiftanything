@@ -2,7 +2,7 @@
 
 Cicli sulla VM Windows A (Windows 11 x64) di app con un setup `.exe` NSIS mai verificate su Windows x64, come **utente standard** (`W3Std`, fuori dal gruppo Administrators; la password è fatta a caso in memoria e non è mai scritta), con il verificatore costruito dal commit del ramo e la riga `BUILT-FROM` in ogni passo di ogni log (#430). Come nel lotto W2 ([README](../cicli-windows-w2-026/README.md)): installa la versione precedente col motore del launcher, apre e cattura la finestra, aggiorna, riapre, rimuove; snapshot di HKLM, Program Files, ProgramData, Menu Start di tutti e servizi prima e dopo; l'utente standard non può scrivere in HKLM.
 
-**Esito: 4 verificate** (altre due, OpenChamber e Jitsi Meet, sono nella parte successiva) (versione provata in `verified-versions.json`):
+**Esito: 6 verificate** (versione provata in `verified-versions.json`):
 
 | App | Versioni | Verificatore (`BUILT-FROM commit`) |
 |---|---|---|
@@ -10,6 +10,8 @@ Cicli sulla VM Windows A (Windows 11 x64) di app con un setup `.exe` NSIS mai ve
 | [Zettlr](zettlr/cycle.log) | 4.10.0 → 4.11.0 | `c347a951` (build 3) |
 | [DeepChat](deepchat/cycle.log) | 1.1.4 → 1.1.5 | `c347a951` (build 3) |
 | [OpenWork](openwork-desktop/cycle.log) | 0.18.75 → 0.18.76 | `d9a65f9c` (build 4) |
+| [OpenChamber](openchamber/cycle.log) | 2.8.2 → 2.9.0 | `d9a65f9c` (build 4) |
+| [Jitsi Meet](jitsi-meet/cycle.log) | 2026.8.0 → 2026.10.0 | `d9a65f9c` (build 4) |
 
 Le righe `BUILT-FROM commit=… launcher-binary-sha256=…` complete sono nei log e in `built-from-3.txt` e `built-from-4.txt`; ogni job le confronta col record scritto dalla build nel guest e con quello atteso dall'host, e il ciclo si rifiuta senza.
 
@@ -19,7 +21,7 @@ Le righe `BUILT-FROM commit=… launcher-binary-sha256=…` complete sono nei lo
 
 ## Cosa hanno insegnato i cicli
 
-**Alcune app si aggiornano da sole quando le si chiude.** Con una release più nuova già pubblicata, l'app vecchia scarica la nuova setup e, appena si chiude, la lancia (electron-updater, `autoInstallOnAppQuit`). Se in quel momento arriva la setup del launcher, le due si pestano i piedi e la setup NSIS esce con codice 2 (`update failed after 5s: The NSIS installer stopped with code 2`). Provato su OpenWork: l'aggiornamento silenzioso a freddo riesce, quello dopo aver avviato e chiuso l'app esce con 2 (con un `old-uninstaller` e una setup già in corso nel guest). Per le app così il ciclo ferma l'app subito, senza la chiusura che farebbe partire l'aggiornamento (`"force_close": true` nella configurazione, `$ForceClose` nel job): OpenWork, OpenChamber e Jitsi Meet falliscono senza e passano con (OpenChamber e Jitsi Meet nella parte successiva). È la stessa causa, con ogni probabilità, dei codici 2 di AiderDesk, Paseo e Jan del lotto W2 (non rifatti qui).
+**Alcune app si aggiornano da sole quando le si chiude.** Con una release più nuova già pubblicata, l'app vecchia scarica la nuova setup e, appena si chiude, la lancia (electron-updater, `autoInstallOnAppQuit`). Se in quel momento arriva la setup del launcher, le due si pestano i piedi e la setup NSIS esce con codice 2 (`update failed after 5s: The NSIS installer stopped with code 2`). Provato su OpenWork: l'aggiornamento silenzioso a freddo riesce, quello dopo aver avviato e chiuso l'app esce con 2 (con un `old-uninstaller` e una setup già in corso nel guest). Per le app così il ciclo ferma l'app subito, senza la chiusura che farebbe partire l'aggiornamento (`"force_close": true` nella configurazione, `$ForceClose` nel job): OpenWork, OpenChamber e Jitsi Meet falliscono senza e passano con. È la stessa causa, con ogni probabilità, dei codici 2 di AiderDesk, Paseo e Jan del lotto W2 (non rifatti qui).
 
 **Due difetti dello strumento, corretti con i loro test:** il controllo `BUILT-FROM` di `cycle.sh` non vedeva le righe perché il guest chiude le righe con CR LF; `Std-Ensure` si fidava della password ricordata anche dopo che l'utente era stato rimosso e rifatto.
 

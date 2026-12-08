@@ -1,0 +1,28 @@
+{
+ "id": "jitsi-meet",
+ "repo": "jitsi/jitsi-meet-electron",
+ "proc": "Jitsi Meet",
+ "like": "itsi",
+ "names": [
+  "Jitsi Meet"
+ ],
+ "exes": [
+  "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\jitsi-meet\\Jitsi Meet.exe"
+ ],
+ "build": 4,
+ "wait": 30,
+ "old": {
+  "tag": "v2026.8.0",
+  "name": "jitsi-meet.exe",
+  "size": 287556661,
+  "sha256": "7879fd567241dc741ffce9cbc3ab6d52a52a2f2142a24a39d28dd091ac6c54e2"
+ },
+ "new": {
+  "tag": "v2026.10.0",
+  "name": "jitsi-meet.exe",
+  "size": 323096616,
+  "sha256": "30e56ea530efd1eeee44ef9ef9f8db9e3d2890f1543024574de5d56bffe5d9dc"
+ },
+ "leftovers": [],
+ "force_close": true
+}

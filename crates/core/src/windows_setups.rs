@@ -76,6 +76,26 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
+        id: "jitsi-meet",
+        repo: "jitsi/jitsi-meet-electron",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "Jitsi Meet.exe",
+        uninstaller: "Uninstall Jitsi Meet.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
+        id: "openchamber",
+        repo: "openchamber/openchamber",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "OpenChamber.exe",
+        uninstaller: "Uninstall OpenChamber.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
         id: "openwork-desktop",
         repo: "different-ai/openwork",
         installer: Installer::Nsis,
@@ -188,6 +208,34 @@ pub const APPS: &[Setup] = &[
 ];
 
 pub const RECEIPTS: &[Receipt] = &[
+    Receipt {
+        repo: "jitsi/jitsi-meet-electron",
+        tag: "v2026.8.0",
+        name: "jitsi-meet.exe",
+        size: 287_556_661,
+        sha256: "7879fd567241dc741ffce9cbc3ab6d52a52a2f2142a24a39d28dd091ac6c54e2",
+    },
+    Receipt {
+        repo: "jitsi/jitsi-meet-electron",
+        tag: "v2026.10.0",
+        name: "jitsi-meet.exe",
+        size: 323_096_616,
+        sha256: "30e56ea530efd1eeee44ef9ef9f8db9e3d2890f1543024574de5d56bffe5d9dc",
+    },
+    Receipt {
+        repo: "openchamber/openchamber",
+        tag: "v2.8.2",
+        name: "OpenChamber-2.8.2-win-x64.exe",
+        size: 158_524_841,
+        sha256: "65894499bcf8867e2fd895eb54d8a0a49272335d0f1ad10e3fc87e412819bbb1",
+    },
+    Receipt {
+        repo: "openchamber/openchamber",
+        tag: "v2.9.0",
+        name: "OpenChamber-2.9.0-win-x64.exe",
+        size: 170_393_713,
+        sha256: "08bc590cd24d829376490a15d2066371576186bf25dcee41a78e58d96dc39220",
+    },
     Receipt {
         repo: "different-ai/openwork",
         tag: "v0.18.75",

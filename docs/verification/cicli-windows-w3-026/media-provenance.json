@@ -55,6 +55,34 @@
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "openchamber/open-old.png",
+      "sha256": "1a74bc4beb2c0e147a63997d92376e6886b95f0f71d71d5eb97d2b6b31ae4f5f",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "openchamber/open-new.png",
+      "sha256": "987128d4920ea023865c33da488e0f1c8c00ea8a38ce067b803c6b22f4a312d6",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "jitsi-meet/open-old.png",
+      "sha256": "1e7375d3d69da0149dba9ff9f4a24df6437cb6df660383d5db639bebc2ab634c",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "jitsi-meet/open-new.png",
+      "sha256": "0cf3ef6c8e8098e57e740af2edc92f338face92ce8ecfd4011db33258dd7fadd",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
     }
   ]
 }

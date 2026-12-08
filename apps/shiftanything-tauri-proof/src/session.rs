@@ -578,7 +578,8 @@ impl NativeState {
     }
 
     fn poll_automation_bridge(&mut self) {
-        if self.pending.is_some() || self.pending_ai.is_some() {
+        // While a consent question is on screen, no agent request takes its place under the person's click.
+        if self.pending.is_some() || self.pending_ai.is_some() || !self.backend.consent_questions().is_empty() {
             return;
         }
         if let Some(request) = automation::take_request() {

@@ -1,0 +1,20 @@
+INFO 
+INFO Wireshark - Network protocol analyzer (without capture support)
+INFO 
+INFO           ID: org.wireshark.Wireshark
+INFO          Ref: app/org.wireshark.Wireshark/x86_64/stable
+INFO         Arch: x86_64
+INFO       Branch: stable
+INFO      Version: 4.6.10
+INFO      License: GPL-2.0
+INFO       Origin: flathub
+INFO   Collection: org.flathub.Stable
+INFO Installation: user
+INFO    Installed: 185.7 MB
+INFO      Runtime: org.kde.Platform/x86_64/6.11
+INFO          Sdk: org.kde.Sdk/x86_64/6.11
+INFO 
+INFO       Commit: 16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa
+INFO       Parent: 92c8d886a35b75f7cfb11d41028bdae6745c2fc6f86490172d23ef02516574e6
+INFO      Subject: Merge pull request #299 from flathub/update-master-425e587 (52be189604ba)
+INFO         Date: 2026-11-27 22:26:07 +0000

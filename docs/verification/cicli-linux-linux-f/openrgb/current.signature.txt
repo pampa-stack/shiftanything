@@ -1,0 +1,19 @@
+commit d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33
+Parent:  44f0615c7220f77a82fa0bc85016e043481f6f82dd731a31b958478a8c40c656
+ContentChecksum:  d45821d0f75bbe71c4582371960632028592f68900d63ba2fb7f92a41d93f62d
+Date:  2026-10-17 00:54:47 +0000
+
+    Update to OpenRGB 1.1 (9de864efd653)
+
+    Name: org.openrgb.OpenRGB
+    Arch: x86_64
+    Branch: stable
+    Built with: Flatpak 1.18.1
+
+Found 1 signature:
+
+  Signature made Sat Oct 17 02:00:53 2026 using RSA key ID 562702E9E3ED7EE8
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+  Key expires Mon Jun 14 13:19:40 2027
+  Primary key expires Mon Jun 14 13:18:56 2027

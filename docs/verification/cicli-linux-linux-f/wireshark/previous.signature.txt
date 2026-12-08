@@ -1,0 +1,19 @@
+commit 16685ca6c5c86200920f1b85a6df337e260519c6086ea0319cff3e21dd8db5aa
+Parent:  92c8d886a35b75f7cfb11d41028bdae6745c2fc6f86490172d23ef02516574e6
+ContentChecksum:  82ac628a016b2b26a4bc055fc1ac0c9cf564e3b88c7ed5e03883f6d5ef513b67
+Date:  2026-11-27 22:26:07 +0000
+
+    Merge pull request #299 from flathub/update-master-425e587 (52be189604ba)
+
+    Name: org.wireshark.Wireshark
+    Arch: x86_64
+    Branch: stable
+    Built with: Flatpak 1.18.1
+
+Found 1 signature:
+
+  Signature made Fri Nov 27 22:28:28 2026 using RSA key ID 562702E9E3ED7EE8
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+  Key expires Mon Jun 14 13:19:40 2027
+  Primary key expires Mon Jun 14 13:18:56 2027

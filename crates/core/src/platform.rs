@@ -757,10 +757,7 @@ pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform
 
     use crate::curated::NEXTCLOUD_DESKTOP;
 
-    if let Some(picked) = reviewed_windows_setup(release, stems, platform, kinds) {
-        return picked;
-    }
-    if let Some(picked) = reviewed_windows_zip(release, stems, platform, kinds) {
+    if let Some(picked) = reviewed_windows_setup(release, stems, platform, kinds).or_else(|| reviewed_windows_zip(release, stems, platform, kinds)) {
         return picked;
     }
 

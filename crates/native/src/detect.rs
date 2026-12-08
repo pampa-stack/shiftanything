@@ -719,6 +719,20 @@ pub mod windows {
         windows_product_version(app, &product)
     }
 
+    /// The version a setup program registered for the copy in `folder`: the `DisplayVersion` of the user's own
+    /// uninstall entry whose `InstallLocation` is that folder. For the programs whose executable reports another
+    /// number. Only the account's own entries are read: the launcher never installs for the machine.
+    pub fn registered_version(app: &str, folder: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
+        let root = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL, KEY_READ).ok()?;
+        root.enum_keys().flatten().find_map(|name| {
+            let key = root.open_subkey_with_flags(&name, KEY_READ).ok()?;
+            let location: String = key.get_value("InstallLocation").ok()?;
+            let same = crate::portable::same_windows_path(std::path::Path::new(location.trim().trim_matches('"')), folder);
+            let shown: String = key.get_value("DisplayVersion").ok()?;
+            same.then(|| windows_product_version(app, &shown)).flatten()
+        })
+    }
+
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,
     /// Windows-1252 and no code page, as .NET's `FileVersionInfo` also tries when a file lists none
     /// or its listed one has no strings.

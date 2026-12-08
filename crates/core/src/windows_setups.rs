@@ -36,6 +36,16 @@ pub enum Scope {
     Administrator,
 }
 
+/// Where the installed version is read from, to check it is the release that was asked for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum VersionFrom {
+    /// The program's own `ProductVersion`.
+    Exe,
+    /// The `DisplayVersion` the setup registered under the user's uninstall entries for the install folder (for the
+    /// programs whose executable reports another number).
+    Registry,
+}
+
 /// One app that installs on Windows x64 from a reviewed setup program.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Setup {
@@ -51,6 +61,7 @@ pub struct Setup {
     pub uninstaller: &'static str,
     /// The executable reports its version with a trailing `.0` (`2.0.0.0` for `2.0.0`).
     pub zero_revision: bool,
+    pub version_from: VersionFrom,
 }
 
 /// One reviewed setup program: exact repository, release tag, file name, size and SHA-256.
@@ -63,9 +74,59 @@ pub struct Receipt {
 }
 
 /// The apps that install on Windows x64 from a reviewed setup program.
-pub const APPS: &[Setup] = &[];
+pub const APPS: &[Setup] = &[
+    Setup {
+        id: "activitywatch",
+        repo: "ActivityWatch/activitywatch",
+        installer: Installer::Inno,
+        scope: Scope::PerUser,
+        exe: "aw-tauri.exe",
+        uninstaller: "unins000.exe",
+        zero_revision: false,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
+        id: "vibe-transcribe",
+        repo: "thewh1teagle/vibe",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "vibe.exe",
+        uninstaller: "uninstall.exe",
+        zero_revision: false,
+        version_from: VersionFrom::Registry,
+    },
+];
 
-pub const RECEIPTS: &[Receipt] = &[];
+pub const RECEIPTS: &[Receipt] = &[
+    Receipt {
+        repo: "ActivityWatch/activitywatch",
+        tag: "v0.14.2",
+        name: "activitywatch-tauri-v0.14.2-windows-x86_64-setup.exe",
+        size: 44_239_210,
+        sha256: "b8666a2ce290c982fdb46bd9099885f4b9097ea54dfec4aec822dfbf9f0bb70e",
+    },
+    Receipt {
+        repo: "ActivityWatch/activitywatch",
+        tag: "v0.14.3",
+        name: "activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
+        size: 44_261_204,
+        sha256: "8b805abf933f1a57b8944f8af8515667cee61ffb82daac8f19e1740a363a5e88",
+    },
+    Receipt {
+        repo: "thewh1teagle/vibe",
+        tag: "v3.3.8",
+        name: "vibe_3.3.8_x64-setup.exe",
+        size: 44_869_408,
+        sha256: "0dc1d82390fa2dc51d5a25cbcebc96ba7818f5711e3dc4ec0e727f0d91bcabdd",
+    },
+    Receipt {
+        repo: "thewh1teagle/vibe",
+        tag: "v3.4.0",
+        name: "vibe_3.4.0_x64-setup.exe",
+        size: 45_026_768,
+        sha256: "f8930c332a27b7d5fcb159b0795462861915f931b68b99f5dc218550fd2bfd27",
+    },
+];
 
 /// The setup recipe of an app, if it has a reviewed one.
 pub fn recipe_of(id: &str) -> Option<&'static Setup> {
@@ -208,7 +269,16 @@ mod tests {
     const FOLDER: &str = r"C:\Users\Ada Lovelace\AppData\Local\ShiftAnything\apps\copyq";
 
     fn setup(scope: Scope, installer: Installer) -> Setup {
-        Setup { id: "x", repo: "o/x", installer, scope, exe: "x.exe", uninstaller: "unins000.exe", zero_revision: false }
+        Setup {
+            id: "x",
+            repo: "o/x",
+            installer,
+            scope,
+            exe: "x.exe",
+            uninstaller: "unins000.exe",
+            zero_revision: false,
+            version_from: VersionFrom::Exe,
+        }
     }
 
     fn inno_file() -> Vec<u8> {
@@ -272,6 +342,8 @@ mod tests {
     fn the_table_is_per_user_and_every_receipt_is_a_full_digest_of_a_listed_repository() {
         for setup in APPS {
             assert_eq!(setup.scope, Scope::PerUser, "{}: the table lists only what the launcher installs", setup.id);
+            let app = crate::CraftApp::by_id(setup.id).unwrap_or_else(|| panic!("{}: not in the catalog", setup.id));
+            assert_eq!(app.release_repository(), setup.repo, "{}: the recipe's repository is the app's release repository", setup.id);
             assert!(
                 !setup.exe.is_empty()
                     && !setup.uninstaller.is_empty()

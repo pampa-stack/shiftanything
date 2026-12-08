@@ -726,8 +726,13 @@ fn install_at_with_profile(
         #[cfg(windows)]
         PackageKind::SetupExe => {
             let mut accept = |record: &Record| {
-                let executable_version = crate::detect::windows::executable_version_for(app.id, &record.path);
-                if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) {
+                let found = match artcraft_launcher_core::windows_setups::recipe_of(app.id).map(|setup| setup.version_from) {
+                    Some(artcraft_launcher_core::windows_setups::VersionFrom::Registry) => {
+                        crate::detect::windows::registered_version(app.id, &crate::setup_exe::folder_of(app, job.paths))
+                    }
+                    _ => crate::detect::windows::executable_version_for(app.id, &record.path),
+                };
+                if release.version.is_some() && !portable_version_matches(app.id, found, release.version.as_ref()) {
                     return Err("The installed program does not report the selected version.".into());
                 }
                 match commit.as_deref_mut() {
@@ -735,7 +740,14 @@ fn install_at_with_profile(
                     None => Ok(()),
                 }
             };
-            crate::setup_exe::install(app, &file, &version, previous, job.paths, &crate::setup_exe::run_program, &mut accept).map(Some)
+            crate::setup_exe::install(
+                app,
+                crate::setup_exe::Package { file: &file, version: &version, previous },
+                job.paths,
+                &crate::setup_exe::run_program,
+                &mut accept,
+            )
+            .map(Some)
         }
         #[cfg(target_os = "linux")]
         PackageKind::Deb | PackageKind::Rpm | PackageKind::ArchPkg | PackageKind::Flatpak => {

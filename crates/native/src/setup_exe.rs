@@ -37,34 +37,37 @@ pub(crate) fn folder_of(app: &CraftApp, paths: &Paths) -> PathBuf {
     paths.apps().join(app.id)
 }
 
+/// What is installed: the downloaded setup, the release version it stands for, and the record of the copy it replaces.
+pub(crate) struct Package<'a> {
+    pub file: &'a Path,
+    pub version: &'a str,
+    pub previous: Option<&'a Record>,
+}
+
 /// Installs or updates `app` from `file`, a setup program whose receipt the caller has already matched, and returns
 /// what the launcher records. `accept` sees the record before it is final and may refuse it (the version check);
 /// a refused fresh install is uninstalled again.
 pub(crate) fn install(
     app: &CraftApp,
-    file: &Path,
-    version: &str,
-    previous: Option<&Record>,
+    package: Package<'_>,
     paths: &Paths,
     run: Runner<'_>,
     accept: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
     let setup = windows_setups::recipe_of(app.id).ok_or_else(|| format!("{} has no reviewed setup program.", app.name))?;
-    install_with(app, setup, file, version, previous, paths, run, accept)
+    install_with(app, setup, package, paths, run, accept)
 }
 
 /// [`install`] with the recipe given, so the steps can be tried on a recipe of a test's own.
-#[allow(clippy::too_many_arguments)]
 fn install_with(
     app: &CraftApp,
     setup: &windows_setups::Setup,
-    file: &Path,
-    version: &str,
-    previous: Option<&Record>,
+    package: Package<'_>,
     paths: &Paths,
     run: Runner<'_>,
     accept: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
+    let Package { file, version, previous } = package;
     if let Some(refusal) = setup.refusal(app.name) {
         return Err(refusal);
     }
@@ -206,7 +209,16 @@ mod tests {
     const APP: CraftApp = artcraft_launcher_core::curated::KOPIA;
 
     fn setup(installer: Installer, scope: Scope) -> Setup {
-        Setup { id: APP.id, repo: APP.repo, installer, scope, exe: "app.exe", uninstaller: "unins000.exe", zero_revision: false }
+        Setup {
+            id: APP.id,
+            repo: APP.repo,
+            installer,
+            scope,
+            exe: "app.exe",
+            uninstaller: "unins000.exe",
+            zero_revision: false,
+            version_from: windows_setups::VersionFrom::Exe,
+        }
     }
 
     fn inno_file(dir: &Path) -> PathBuf {
@@ -252,7 +264,14 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let fake = Fake::new(0, true);
         let file = inno_file(dir.path());
-        let error = install(&APP, &file, "1.0.0", None, &paths(dir.path()), &|a, b, c, d| fake.run(a, b, c, d), &mut |_| Ok(())).unwrap_err();
+        let error = install(
+            &APP,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths(dir.path()),
+            &|a, b, c, d| fake.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap_err();
         assert!(error.contains("no reviewed setup"), "{error}");
         let record = Record {
             version: "1".into(),
@@ -273,8 +292,15 @@ mod tests {
         let fake = Fake::new(0, true);
         let file = inno_file(dir.path());
         let admin = setup(Installer::Inno, Scope::Administrator);
-        let error =
-            install_with(&APP, &admin, &file, "1.0.0", None, &paths(dir.path()), &|a, b, c, d| fake.run(a, b, c, d), &mut |_| Ok(())).unwrap_err();
+        let error = install_with(
+            &APP,
+            &admin,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths(dir.path()),
+            &|a, b, c, d| fake.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap_err();
         assert!(error.contains("administrator"), "{error}");
         assert!(fake.calls.borrow().is_empty());
     }
@@ -285,12 +311,26 @@ mod tests {
         let fake = Fake::new(0, true);
         let nsis_recipe = setup(Installer::Nsis, Scope::PerUser);
         let file = inno_file(dir.path());
-        let error = install_with(&APP, &nsis_recipe, &file, "1.0.0", None, &paths(dir.path()), &|a, b, c, d| fake.run(a, b, c, d), &mut |_| Ok(()))
-            .unwrap_err();
+        let error = install_with(
+            &APP,
+            &nsis_recipe,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths(dir.path()),
+            &|a, b, c, d| fake.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap_err();
         assert!(error.contains("not the NSIS one"), "{error}");
         std::fs::write(&file, b"MZ just a program").unwrap();
-        let error = install_with(&APP, &nsis_recipe, &file, "1.0.0", None, &paths(dir.path()), &|a, b, c, d| fake.run(a, b, c, d), &mut |_| Ok(()))
-            .unwrap_err();
+        let error = install_with(
+            &APP,
+            &nsis_recipe,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths(dir.path()),
+            &|a, b, c, d| fake.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap_err();
         assert!(error.contains("not run"), "{error}");
         assert!(fake.calls.borrow().is_empty());
     }
@@ -303,7 +343,7 @@ mod tests {
         let recipe = setup(Installer::Inno, Scope::PerUser);
         let file = inno_file(dir.path());
         let run = |a: &Path, b, c: &Path, d| fake.run(a, b, c, d);
-        let record = install_with(&APP, &recipe, &file, "1.2.3", None, &paths, &run, &mut |_| Ok(())).unwrap();
+        let record = install_with(&APP, &recipe, Package { file: &file, version: "1.2.3", previous: None }, &paths, &run, &mut |_| Ok(())).unwrap();
         let folder = paths.apps().join(APP.id);
         assert_eq!(
             (record.kind, record.path.as_path(), record.dirs.as_slice()),
@@ -321,10 +361,26 @@ mod tests {
         let recipe = setup(Installer::Inno, Scope::PerUser);
         let file = inno_file(dir.path());
         let failing = Fake::new(5, true);
-        let error = install_with(&APP, &recipe, &file, "1.0.0", None, &paths, &|a, b, c, d| failing.run(a, b, c, d), &mut |_| Ok(())).unwrap_err();
+        let error = install_with(
+            &APP,
+            &recipe,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths,
+            &|a, b, c, d| failing.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap_err();
         assert!(error.contains("code 5") && error.contains("Nothing was kept"), "{error}");
         let empty = Fake::new(0, false);
-        let error = install_with(&APP, &recipe, &file, "1.0.0", None, &paths, &|a, b, c, d| empty.run(a, b, c, d), &mut |_| Ok(())).unwrap_err();
+        let error = install_with(
+            &APP,
+            &recipe,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths,
+            &|a, b, c, d| empty.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap_err();
         assert!(error.contains("is not in"), "{error}");
     }
 
@@ -335,9 +391,15 @@ mod tests {
         let fake = Fake::new(0, true);
         let recipe = setup(Installer::Inno, Scope::PerUser);
         let file = inno_file(dir.path());
-        let error =
-            install_with(&APP, &recipe, &file, "1.0.0", None, &paths, &|a, b, c, d| fake.run(a, b, c, d), &mut |_| Err("Wrong version.".into()))
-                .unwrap_err();
+        let error = install_with(
+            &APP,
+            &recipe,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths,
+            &|a, b, c, d| fake.run(a, b, c, d),
+            &mut |_| Err("Wrong version.".into()),
+        )
+        .unwrap_err();
         assert!(error.contains("Wrong version") && error.contains("rolled back"), "{error}");
         assert!(!paths.apps().join(APP.id).join("app.exe").exists());
         assert_eq!(fake.calls.borrow().iter().map(|call| call.1).collect::<Vec<_>>(), [Mode::Install, Mode::Uninstall]);
@@ -354,7 +416,8 @@ mod tests {
         std::fs::create_dir_all(&folder).unwrap();
         std::fs::write(folder.join("mine.txt"), b"mine").unwrap();
         let run = |a: &Path, b, c: &Path, d| fake.run(a, b, c, d);
-        let error = install_with(&APP, &recipe, &file, "1.0.0", None, &paths, &run, &mut |_| Ok(())).unwrap_err();
+        let error =
+            install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None }, &paths, &run, &mut |_| Ok(())).unwrap_err();
         assert!(error.contains("did not put it there"), "{error}");
         // A record for another place, or of another kind, is no licence to run an uninstaller.
         let foreign = Record {

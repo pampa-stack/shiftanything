@@ -436,7 +436,7 @@ mod tests {
                     ]);
                     let xml = root.path().join("license.plist");
                     plist::Value::Dictionary(resources).to_file_xml(&xml).unwrap();
-                    tool(HDIUTIL, &["udifrez", "-xml", xml.to_str().unwrap(), "-quiet", image.to_str().unwrap()]);
+                    tool(HDIUTIL, &["udifrez", image.to_str().unwrap(), "-xml", xml.to_str().unwrap(), "-quiet"]);
                 }
             }
             let sha256 = sha256_of(&image).unwrap();

@@ -1299,6 +1299,10 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     {
         return platform.arch == Arch::X64;
     }
+    // Czkawka has no verified package anywhere: only the macOS consent recipe installs it.
+    if stems.contains(&crate::curated::CZKAWKA.id) {
+        return false;
+    }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
     // Duplicati keeps its other routes (its Windows MSI): the recipe only adds Linux x86_64.
     if crate::archivi_linux::recipe(stems).is_some() && (platform == linux_x64 || !stems.contains(&crate::curated::DUPLICATI.id)) {

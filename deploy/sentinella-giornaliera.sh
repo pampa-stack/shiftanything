@@ -10,7 +10,7 @@
 # Variabili d'ambiente, tutte facoltative:
 #   GITHUB_REPOSITORY  proprietario/nome (predefinita: pampa-stack/shiftanything)
 #   SENTINELLA_COPIA   copia dedicata (predefinita: /mnt/dati/lavori/shiftanything-sentinella)
-#   SENTINELLA_RAMO    ramo da leggere (predefinito: f/pro-371-next-verification)
+#   SENTINELLA_RAMO    ramo da leggere (predefinito: main, scaricato da origin a ogni giro prima di leggere)
 set -euo pipefail
 
 work=""
@@ -19,7 +19,7 @@ trap 'if [ -n "$work" ]; then rm -r "$work"; fi' EXIT
 main() {
   local repo="${GITHUB_REPOSITORY:-pampa-stack/shiftanything}"
   local copy="${SENTINELLA_COPIA:-/mnt/dati/lavori/shiftanything-sentinella}"
-  local branch="${SENTINELLA_RAMO:-f/pro-371-next-verification}"
+  local branch="${SENTINELLA_RAMO:-main}"
   export PYTHONDONTWRITEBYTECODE=1
 
   if [ ! -e "$copy/.git" ]; then

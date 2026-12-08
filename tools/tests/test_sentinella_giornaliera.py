@@ -90,6 +90,7 @@ class DailyCommandTests(unittest.TestCase):
         env = {**inherited, "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}", "FAKE_LOG": str(self.root / "gh.log"), "FAKE_RELEASE": str(FIXTURE),
                "FAKE_BODY": str(self.root / "body.md"), "SENTINELLA_COPIA": str(self.copy),
                "SENTINELLA_RAMO": BRANCH, **flags}
+        env = {key: value for key, value in env.items() if value is not None}  # SENTINELLA_RAMO=None: variabile non impostata
         result = subprocess.run(
             [str(COMMAND), "--catalog", str(self.root / "catalog.json"), "--shifter", str(self.root / "shifter.json"),
              "--approved", str(self.root / "rules.json"), *extra],
@@ -168,6 +169,24 @@ class DailyCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git(self.copy, "rev-parse", "HEAD"), self.git(self.seed, "rev-parse", "HEAD"))
         self.assertFalse(list(self.copy.rglob("__pycache__")))
+
+    def test_without_a_branch_override_the_copy_follows_a_freshly_fetched_main_not_an_old_branch(self):
+        # Il ramo vecchio resta fermo; main avanza dopo l'ultimo clone della copia (#375).
+        self.git(self.seed, "checkout", "-q", "-b", "main")
+        (self.seed / "solo-main.txt").write_text("fatto su main", encoding="utf-8")
+        self.git(self.seed, "add", "-A")
+        self.git(self.seed, "commit", "-q", "-m", "avanza main")
+        old_tip = self.git(self.seed, "rev-parse", BRANCH)
+        result, _ = self.run_command(self.observed, SENTINELLA_RAMO=None)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git(self.copy, "rev-parse", "HEAD"), self.git(self.seed, "rev-parse", "main"))
+        self.assertNotEqual(self.git(self.copy, "rev-parse", "HEAD"), old_tip)
+        self.assertTrue((self.copy / "solo-main.txt").exists())
+
+    def test_the_default_branch_is_main_and_the_fetch_comes_before_the_checkout(self):
+        text = COMMAND.read_text(encoding="utf-8")
+        self.assertIn('SENTINELLA_RAMO:-main}', text)
+        self.assertLess(text.index(" fetch --quiet origin"), text.index("checkout --quiet --detach"))
 
     def test_a_missing_copy_is_a_clear_error_and_writes_nothing(self):
         shutil.rmtree(self.copy)

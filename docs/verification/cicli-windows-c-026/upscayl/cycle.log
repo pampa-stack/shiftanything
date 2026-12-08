@@ -1,7 +1,5 @@
-##### step r 2026-12-08T07:19:16Z
-REMOVED C:\sq\ct026-c\data-upscayl
-REMOVED C:\Users\Administrator\AppData\Roaming\Upscayl
-##### step a 2026-12-08T07:20:13Z
+##### step r 2026-12-08T07:37:10Z
+##### step a 2026-12-08T07:38:49Z
 RELEASE_FILES=2
 ### detect
 BEFORE none
@@ -13,7 +11,7 @@ OFFICIAL https://github.com/upscayl/upscayl/releases/download/v2.11.5/upscayl-2.
 PINNED v2.11.5 from GitHub
 AFTER version=2.11.5 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe package=
 VERIFIED upscayl-2.11.5-win.zip v2.11.5 bytes=266427610 sha256=48733847804d4534b4f35239a1f0513ec86669e0c78b936cdf7c01ec2ff9a966
-PASS install 17.3s: Upscayl installed: 2.11.5
+PASS install 60.2s: Upscayl installed: 2.11.5
 EXIT=0
 ### launch
 BEFORE version=2.11.5 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe package=
@@ -22,10 +20,10 @@ EXIT=0
 
 Name      Id MainWindowTitle FileVersion Path                                                                       
 ----      -- --------------- ----------- ----                                                                       
-Upscayl 2716                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 6152                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 9652                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 9676 Upscayl         2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 1976                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9468                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9580                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9768 Upscayl         2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
 
 
 
@@ -36,17 +34,17 @@ SHOT upscayl-open-old.png 1266 x 745 sha256=6c89437cb60d033ecdf477019fd5e4ec46b5
 
 Name      Id MainWindowTitle FileVersion Path                                                                       
 ----      -- --------------- ----------- ----                                                                       
-Upscayl 2716                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 6152                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 9652                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 9676 Upscayl         2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 1976                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9468                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9580                 2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9768 Upscayl         2.11.5      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
 
 
 
 CLOSED 4 forced=0
-APP_DATA_FILES_1=37
-C:\Users\Administrator\AppData\Roaming\Upscayl\.updaterId 36 0ef191c89b75b20ffb7fff845a0f49efa84905dcf9beb31a94e8f8b4b49a7e71
-C:\Users\Administrator\AppData\Roaming\Upscayl\Local State 434 42ce6e1cf576a9fbfd33dcd9f4a5de97964cfcafd5438d94dafdc480033bc52f
+APP_DATA_FILES_1=36
+C:\Users\Administrator\AppData\Roaming\Upscayl\.updaterId 36 09f77088c1774a151d3b93b1e45db38a43c99fd212a4cf3ac2b2e1b9e7107498
+C:\Users\Administrator\AppData\Roaming\Upscayl\Local State 434 1da73ddc4e0585f94aef757bd242378bb2302b6341c3235d092636894ae42795
 C:\Users\Administrator\AppData\Roaming\Upscayl\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
 C:\Users\Administrator\AppData\Roaming\Upscayl\settings.json 2 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
 C:\Users\Administrator\AppData\Roaming\Upscayl\databases\Databases.db 28672 4dc3bf7a36ab5da80c0995faf61ed0f96c4de572f2d6ff9f120f9bc44b69e444
@@ -55,54 +53,53 @@ C:\Users\Administrator\AppData\Roaming\Upscayl\DawnCache\data_0 8192 d6a5fe39cd6
 C:\Users\Administrator\AppData\Roaming\Upscayl\DawnCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
 C:\Users\Administrator\AppData\Roaming\Upscayl\DawnCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
 C:\Users\Administrator\AppData\Roaming\Upscayl\DawnCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\Administrator\AppData\Roaming\Upscayl\DawnCache\index 262512 f08a583aecdc549c386c4f423e5e03d723a2448ab5e59cd1ae1f5f4098c3627d
-C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\000004.log 2046 63418aee142b9d889e10a843573c409a00cd1017181f1b71bfdac64808b0b0ab
-C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\000005.ldb 630 366d8fe53af7b7d2c3a2840e3abe438746527daee3162411f9a00ebd726ceb31
+C:\Users\Administrator\AppData\Roaming\Upscayl\DawnCache\index 262512 b0c592bdde182ed40f8301e0978383c9c503f1edd565a16d359e8c8e296a452d
+C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\000003.log 2894 c249f84b2e60458fb1028ce5ea02686c4fe68738bef1139a729d1c3887a36e37
 C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\LOG 616 fd8f5f126d366d86f664481e04a492e95ea9849191b4e8a63682bd18e8576068
-C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\MANIFEST-000001 71 ad73e51eeb27043a0862fa22e7706ca360ee1067db2f4a2fe1ddf706faf13082
-C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\000003.log 216 68d4d252ec044459bd355047d843f2b3ce23514aa85d059ac01283f5c3f408b4
+C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\LOG 453 d7ddf8b3f609b8f0d24bc85939d4e50a922d80cce8a7e14b3ff1c1f9978a893b
+C:\Users\Administrator\AppData\Roaming\Upscayl\IndexedDB\file__0.indexeddb.leveldb\MANIFEST-000001 23 720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed
+C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\000003.log 216 447d857c65c7902c8fdbdb66ab63ef15ea6d587ad116d136ba7dbfa5fbf1a777
 C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\LOG 263 8dd8f03b7140ecb122c449062fab2ff2bb5f9f398ded69e9d93f55655e3a6255
+C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\LOG 261 3d3f547a8a977bb452bb10f9ca3b045f22b057a1acb16f6131724540ddba81f9
 C:\Users\Administrator\AppData\Roaming\Upscayl\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\Upscayl\logs\main.log 638 a10965e79bfc2ee17c538155b5c1b1700873ffd1fbe23cdcaca6de407fd43424
+C:\Users\Administrator\AppData\Roaming\Upscayl\logs\main.log 638 0932385163db6c8316e3611e5bdfd7ee028b185b722a49092af7cac5d95b256b
 C:\Users\Administrator\AppData\Roaming\Upscayl\Network\Cookies 20480 6f1ca729609806af88218d0a35c3b9e34252900341a0e15d71f7f9199e422e13
 C:\Users\Administrator\AppData\Roaming\Upscayl\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 C:\Users\Administrator\AppData\Roaming\Upscayl\Network\Network Persistent State 197 91d54cc773f774fda1f4cddcbba913f12e1388da1e1f67c2d0d1b6079f80f15c
 C:\Users\Administrator\AppData\Roaming\Upscayl\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\Upscayl\Network\TransportSecurity 189 5e503d3600ef5d453d4e53413cef8423f9e476c41e8e17a33506e78aee99292d
+C:\Users\Administrator\AppData\Roaming\Upscayl\Network\TransportSecurity 189 cc5d686b560254be50538abf4a9ae11bffed43534dfddf465475aff14ad46e3a
 C:\Users\Administrator\AppData\Roaming\Upscayl\Network\Trust Tokens 36864 6e019b8b9e389216d5bdf1f2fe63f41ef98e71da101f2a6be04f41cc5954532d
 C:\Users\Administrator\AppData\Roaming\Upscayl\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\000003.log 211 5d7cebc1df840a88197d91b680d112e53dcd8e60457634130ef1d5e7c7a50df4
+C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\000003.log 211 e7317b52c7b2aa66433b31e275637ed6aadf90008185860e4d7d0f1a04bfeb55
 C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\LOG 249 3e138eea2ce296b344b1d7068d8361ee85b8a8505c3443f92cc07d0984d3e6e5
+C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\LOG 249 4cd5dc4794c55148e39a88d019815f797ab4c2ba77499e3e9600927c157a17a2
 C:\Users\Administrator\AppData\Roaming\Upscayl\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\Upscayl\WebStorage\QuotaManager 40960 6db188c950810914909c11a836ca3dbb24c5014c3cf3084347bef3e57eb471de
+C:\Users\Administrator\AppData\Roaming\Upscayl\WebStorage\QuotaManager 40960 2e8825f8d33c6f359be4286d1d1dba4ab12a038fbcdeddf018e1c766e709b5e3
 C:\Users\Administrator\AppData\Roaming\Upscayl\WebStorage\QuotaManager-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-##### step b 2026-12-08T07:21:13Z
+##### step b 2026-12-08T07:39:55Z
 ### update v2.15.0
 BEFORE version=2.11.5 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe package=
 RELEASE_JSON C:\sq\ct026-c\releases\upscayl-v2.15.0.json
 OFFICIAL https://github.com/upscayl/upscayl/releases/download/v2.15.0/upscayl-2.15.0-win.zip bytes=304247780 sha256=6aa2f137ce45bac3877c5634bb0829f398ed757cbf4a72ccdef12b7473407823
 AFTER version=2.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe package=
 VERIFIED upscayl-2.15.0-win.zip v2.15.0 bytes=304247780 sha256=6aa2f137ce45bac3877c5634bb0829f398ed757cbf4a72ccdef12b7473407823
-PASS update 21.5s: Upscayl updated to 2.15.0
+PASS update 24.5s: Upscayl updated to 2.15.0
 EXIT=0
 DATA_AFTER_UPDATE_SAME=True
 ### launch
 BEFORE version=2.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe package=
-PASS launch 0.2s: Launch request accepted
+PASS launch 0.3s: Launch request accepted
 EXIT=0
 
-Name       Id MainWindowTitle FileVersion Path                                                                       
-----       -- --------------- ----------- ----                                                                       
-Upscayl  3120 Upscayl         2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl  4380                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl  6976                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 10064                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Name      Id MainWindowTitle FileVersion Path                                                                       
+----      -- --------------- ----------- ----                                                                       
+Upscayl 1812                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 2084                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9672                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9676 Upscayl         2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
 
 
 
@@ -111,18 +108,18 @@ WINDOW 7 0 1273 745 Upscayl
 SHOT upscayl-open-new.png 1266 x 745 sha256=14458537e0fe70bd5401b13aebdf8366b80eeb00765f0a7ab957c94141d5c3a5
 ### close
 
-Name       Id MainWindowTitle FileVersion Path                                                                       
-----       -- --------------- ----------- ----                                                                       
-Upscayl  3120 Upscayl         2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl  4380                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl  6976                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
-Upscayl 10064                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Name      Id MainWindowTitle FileVersion Path                                                                       
+----      -- --------------- ----------- ----                                                                       
+Upscayl 1812                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 2084                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9672                 2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
+Upscayl 9676 Upscayl         2.15.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe
 
 
 
 CLOSED 4 forced=0
 DATA_AFTER_REOPEN_SAME=False
-##### step c 2026-12-08T07:21:19Z
+##### step c 2026-12-08T07:40:01Z
 ### uninstall
 BEFORE version=2.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\upscayl\Upscayl.exe package=
 AFTER none

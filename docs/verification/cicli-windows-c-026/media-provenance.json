@@ -16,14 +16,14 @@
     },
     {
       "file": "restic-browser/open-old.png",
-      "sha256": "7294c68e654445d24d2510aab946d06ed8d07318e44cec4e6ecf9a8ecaa08fb3",
+      "sha256": "1298e6f1ccad1891c273eed19c9fcd1049ea0a7bea355808500072b638e6b4dc",
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
     },
     {
       "file": "restic-browser/open-new.png",
-      "sha256": "e44d4dd8c5fc7f558bdf9462794c0cc50ec7d61c1e08c570969ab40998abc0c1",
+      "sha256": "d2e0a9cc3095b9a16c63d320fa254bb83213fcae5a280b1a0d5fd66767d72d75",
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"

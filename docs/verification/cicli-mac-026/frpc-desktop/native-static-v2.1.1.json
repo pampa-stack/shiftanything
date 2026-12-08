@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "CFBundleIdentifier": "priv.liujiawei.frpc.desktop",
+    "CFBundleShortVersionString": "2.1.1",
+    "CFBundleVersion": "2.1.1",
+    "CFBundleExecutable": "frpc-desktop"
+  },
+  "archs": "x86_64 arm64",
+  "signature_identity": [
+    "Identifier=priv.liujiawei.frpc.desktop",
+    "TeamIdentifier=8ZBJUXQCR8"
+  ],
+  "codesign": "PASS",
+  "gatekeeper": [
+    "source=Notarized Developer ID",
+    "origin=Developer ID Application: Nanjing Qpace Technology Co., Ltd. (8ZBJUXQCR8)"
+  ],
+  "permissions": "PERMISSION none",
+  "qt_frameworks": [],
+  "preferences_imports": [],
+  "preferences_imports_unreadable": []
+}

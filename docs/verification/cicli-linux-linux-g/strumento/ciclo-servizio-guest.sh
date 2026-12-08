@@ -106,7 +106,20 @@ fi
 ! grep -rlF 'X-ArtCraft-Launcher=true' "$home/data/applications" 2>/dev/null
 # the removal of a service that is running: install again over the data that was left, open, and remove in the same session
 ARCHIVI_WHICH=new probe install
-ARCHIVI_WHICH=new probe open-remove | tee "$proof/open-remove.txt"
+if [ -z "$keyfile" ]; then
+    ARCHIVI_WHICH=new probe open-remove | tee "$proof/open-remove.txt"
+else
+    # The removal deleted the key and left the data. A program that encrypted its data under that key can't read it with a new
+    # key: say so, as it happens, then start from an empty data folder (what the person has to do) and finish the cycle.
+    if ARCHIVI_WHICH=new probe open-remove > "$proof/open-remove-over-old-data.txt" 2>&1; then
+        say "REINSTALL over the data left by the removal starts (the data does not depend on the key)"
+        cp "$proof/open-remove-over-old-data.txt" "$proof/open-remove.txt"
+    else
+        say "REINSTALL over the data left by the removal does NOT start: the data is encrypted under the key the removal deleted"
+        rm -rf "$folder/data"
+        ARCHIVI_WHICH=new probe open-remove | tee "$proof/open-remove.txt"
+    fi
+fi
 if service_running || ss -ltn | grep -q ":$port "; then say "service left after removal"; exit 1; fi
 say "STOPPED before the removal: the removal succeeded with the service running, nothing listens on $port"
 (cd "$home" && sha256sum synthetic.txt config/shift-synthetic/settings.json) | cmp - <(head -2 "$proof/user-data-before-remove.txt") && say "synthetic data SAME after the second removal"

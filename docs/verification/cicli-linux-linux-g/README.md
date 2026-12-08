@@ -43,3 +43,16 @@ Nessuna immagine fatta sui Mac; nessuna immagine in assoluto (nessuna ha finestr
 ## Sul commit dei cicli
 
 `BUILT-FROM` dice `49634b71`, la punta con il codice finale dei crate; dopo c'è solo il commit dei referti e dei documenti.
+
+## Parte 2 (8 dicembre 2026): nome fisso e chiave per installazione
+
+**Verificate: 2** (Linux x64: da 349 a 351), con due meccanismi nuovi del launcher.
+
+| App | Pacchetto | Versioni | Porta e percorso | Referto |
+|---|---|---|---|---|
+| Pocket ID | programma nudo | v2.19.2 → v2.19.3 | 1411 `/healthz` → 204 | [pocket-id](pocket-id/README.md) |
+| Vikunja | `.zip` con la versione nel nome del programma | v2.7.1 → v2.8.0 | 3456 `/health` → 200 | [vikunja](vikunja/README.md) |
+
+- **Nome fisso** (`ArchiveRecipe::entry_from`): il file in cima all'archivio il cui nome comincia e finisce come dice la ricetta (`vikunja-v…-linux-amd64`) è installato come `layout.entry`. Deve esserci esattamente un file normale che corrisponde (non una cartella, non un collegamento); zero o più d'uno, un nome già occupato, o un archivio non piatto sono rifiutati e la copia installata resta com'è.
+- **Chiave per installazione** (`ArchiveRecipe::secrets`): 16–64 byte casuali da `/dev/urandom`, in esadecimale, in un file nuovo con modo 0o600 direttamente dentro una cartella dell'utente della ricetta, fatto alla prima partenza e riletto alle successive; passato al programma solo come variabile d'ambiente; mai nei log, negli argomenti o nei referti (il ciclo lo controlla con `KEY ok`). Un file chiave che è un collegamento, una cartella o non ha la forma giusta è rifiutato e mai riscritto né seguito; un modo più largo è ristretto a 0o600. L'aggiornamento lo conserva (sta in `data/`), la rimozione lo cancella (il collegamento stesso, mai ciò che indica). Una ricetta che dichiara una chiave fuori da una cartella dell'utente, troppo corta o con lo stesso nome di una variabile della ricetta è rifiutata da un test.
+- **Conseguenza da conoscere:** cancellare la chiave e tenere i dati rende illeggibili i dati cifrati con essa (Pocket ID): vedi il suo referto.

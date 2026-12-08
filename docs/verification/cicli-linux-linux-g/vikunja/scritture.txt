@@ -1,0 +1,5 @@
+## inside the app folder, newer than the install
+./data/.secret
+./data/vikunja.db
+./data/vikunja.db-shm
+./data/vikunja.db-wal

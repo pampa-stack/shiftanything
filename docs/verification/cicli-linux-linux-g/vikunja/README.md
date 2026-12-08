@@ -1,0 +1,11 @@
+# Vikunja — Linux x64, v2.7.1 → v2.8.0 (`.zip` con il programma (con la versione nel nome), un file di controllo, un esempio di configurazione e la licenza: il programma è installato come `vikunja` (nome fisso); senza finestra)
+
+Ciclo nativo completo l'8 dicembre 2026 nel guest QEMU/KVM (Ubuntu 24.04.5 x64, utente normale), con il `NativeBackend` e un profilo usa e getta; sonda costruita dal commit della riga `BUILT-FROM` di [lifecycle.log](lifecycle.log) (con lo SHA-256 del binario).
+
+«Apri» = risponde: 3456 `/health` → 200 ([vecchia](open-old-answer.txt), [nuova](open-new-answer.txt)). `ss` vede solo `127.0.0.1` ([listen-all-old.txt](listen-all-old.txt), [listen-all-new.txt](listen-all-new.txt)); alla chiusura del launcher nessuno ascolta e nessun processo resta.
+
+**Pacchetti.** `vikunja-v2.7.1-linux-amd64-full.zip` (49,223,446 byte, `2d0b64a477341977958067a42a32655b74f5e72e6eb02f57942faa19d9ee76ad`) e `vikunja-v2.8.0-linux-amd64-full.zip` (48,797,521 byte, `0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423`); digest uguale in quattro fonti ([hashes.tsv](hashes.tsv)). Il programma installato è uguale, byte per byte, a quello dell'archivio (`entry-old.sha256`, `entry-new.sha256`).
+
+**La chiave di questa installazione** (`VIKUNJA_SERVICE_SECRET`). Il launcher la fa la prima volta che il programma parte (32 byte casuali dal sistema, scritti in esadecimale in un file nuovo con modo 0o600 dentro `data/`) e la passa al programma per variabile d'ambiente: mai come argomento, mai in un log. Alla riga `KEY ok` del log, mentre il servizio gira: il file ha modo 600, la chiave non compare nei referti, nei log del servizio né in nessun elenco di argomenti di nessun processo (il valore non è stampato). L'aggiornamento la conserva (`DATA SAME after update` include il suo hash); la rimozione la cancella (`KEY deleted by the removal`) e lascia il resto dei dati (`DATA SAME after removal (the key excepted)`).
+
+Il resto del ciclo: installa la vecchia, apri, aggiorna, riapri, `--listen 0.0.0.0:…` rifiutato, rimuovi a servizio fermo, e a servizio acceso. Dati tenuti: `data/` (database SQLite e file) e la chiave `data/.secret`. Nessuna voce di menu, nessuna immagine (non c'è finestra). Licenza AGPL-3.0: nessun sorgente letto.

@@ -1,0 +1,4 @@
+Sh*ftAnything
+5494 /usr/bin/shiftanything
+2026-12-08T05:21:51Z
+One Installa click dispatched to app window (1230,70)

@@ -1,0 +1,23 @@
+ENV_BEFORE: APPDATA=C:\Users\Administrator\AppData\Roaming; HOMEDRIVE=C:; HOMEPATH=\Users\Administrator; LOCALAPPDATA=C:\Users\Administrator\AppData\Local; TEMP=C:\Users\ADMINI~1\AppData\Local\Temp; TMP=C:\Users\ADMINI~1\AppData\Local\Temp; USERPROFILE=C:\Users\Administrator
+LOCALAPPDATA=C:\Users\Administrator\AppData\Local APPDATA=C:\Users\Administrator\AppData\Roaming
+SETUP025 sha256=61c638ac9a91c0d19abb75355393a0e5bf3dd8868af506457011ce9853849a77 size=47952554
+MANIFEST_VERSION=0.26.0
+BEFORE_INSTALL:
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.25.0
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+CLOSE pid=8060 path=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe
+INSTALL025 exit=0
+AFTER_INSTALL:
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.25.0
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+EXEVERSION=0.25.0
+EXESHA256=7d7c2c56206ed1fcd2cf71019ff357a4893e10fc84a257c3e3d7bc5a7fb4178e
+STARTED pid=9284
+PROCESS=9284 WINDOW=Sh*ftAnything PATH=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe
+SCREEN=1280x800 WINDOWRECT=0,0,1300,820
+SNAPSHOT=C:\Users\Administrator\AppData\Local\ShiftAnything\automation\snapshot.json
+LAUNCHER_UPDATE={"current":"0.25.0","status":"available","available_version":"0.26.0","last_check":{"outcome":"available","at":1796740015}}
+WORK=C:\sq\upd026-20261208062641
+UTC=2026-12-08T14:28:13Z

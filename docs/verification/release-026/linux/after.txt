@@ -1,0 +1,22 @@
+shiftanything 0.26.0
+linux-x86_64-deb https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json
+b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2  /usr/bin/shiftanything
+6805 /usr/bin/shiftanything
+WINDOW=6291459
+X=0
+Y=48
+WIDTH=1280
+HEIGHT=876
+SCREEN=0
+{
+  "updated_at": 1796707327,
+  "launcher_update": {
+    "current": "0.26.0",
+    "status": "idle",
+    "last_check": {
+      "outcome": "up_to_date",
+      "at": 1796707319
+    }
+  }
+}
+2026-12-08T05:22:07Z

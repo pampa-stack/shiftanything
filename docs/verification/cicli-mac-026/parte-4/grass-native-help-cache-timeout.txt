@@ -56,3 +56,5 @@ PASS PROFILE REMOVED
 Esito: NON qualificata. Installazione non completata; nessuna fase open-before/apertura raggiunta, nessuna finestra/clic. Ultima misura della sola dimensione del download parziale alle14:15:23UTC:22.510.575byte su684.857.655 attesi; questo non prova una causa di rete specifica. Timeout wrapper920s. Il backend catturato non ha restituito il suo stdout prima del timeout, quindi nessuna durata interna di installazione è dichiarata.
 
 Cleanup:0nuovevoci dopo10s,preferenze portachiavi personali invarianti,profilo rimosso. I due PID privati precedentemente osservati risultano assenti dopo l’uscita. Nessun resetbaseline per riprovare GRASS: esclusa come disposto dal MAIN in caso di altroSTOP. Mac181 invariato.
+
+Rettifica del MAIN msg_de4d12f56ee9: NON PROVATA, SCARICAMENTO LENTO. Timeout920s=15min20s;ultima misura22.510.575/684.857.655byte alle14:15:23UTC,non il totale finale. Non è un difetto della app. A fine lotto è autorizzata una nuova prova con predownload e SHA-256,tempo installa/apri invariato. La precedente disposizione di esclusione sopra resta storia del tentativo.

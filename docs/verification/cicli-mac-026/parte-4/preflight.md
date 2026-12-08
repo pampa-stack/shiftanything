@@ -1,4 +1,4 @@
-**Esito corrente parte4:**3nuovequalifiche(Frescobaldi,TigerVNC,LibrePCB),Mac182. [LibrePCB2.1.0→2.1.1](librepcb-native-pass.txt) passa ciclo ecleanup. GRASS esclusa dopo [unica riprova autorizzata](grass-native-help-cache-timeout.txt),timeoutinstallprimaapertura. ResticBrowser supera firma/notarizzazione ma [AppSandboxSTOP](receipts/restic-browser-plain-tar.json),maiaperta. I paragrafi seguenti conservano la storia del censimento; non descrivono lo stato corrente dei cicli.
+**Esito corrente parte4:**3nuovequalifiche(Frescobaldi,TigerVNC,LibrePCB),Mac182. [LibrePCB2.1.0→2.1.1](librepcb-native-pass.txt) passa ciclo ecleanup. GRASS **non provata, scaricamento lento** dopo [timeout920s](grass-native-help-cache-timeout.txt),primaapertura;MAINde4d12autorizza nuova prova a fine lotto conprefetchSHA. ResticBrowser supera firma/notarizzazione ma [AppSandboxSTOP](receipts/restic-browser-plain-tar.json),maiaperta. I paragrafi seguenti conservano la storia del censimento; non descrivono lo stato corrente dei cicli.
 
 # Cicli Mac 0.26 — parte 4
 

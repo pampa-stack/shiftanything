@@ -1,0 +1,15 @@
+2026-12-07T23:29:41+01:00
+ARTIFACT fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb 367117641 https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg
+BUNDLE Frescobaldi.app
+CFBundleIdentifier=org.frescobaldi.frescobaldi
+CFBundleShortVersionString=4.0.7
+CFBundleVersion=1
+CFBundleExecutable=Frescobaldi
+x86_64 arm64
+Identifier=org.frescobaldi.frescobaldi
+TeamIdentifier=TB8M9U92AJ
+<air-worktree>/.prova/proof/preflight/frescobaldi/v4.0.7/mount/Frescobaldi.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: <publisher> (TB8M9U92AJ)
+PERMISSION none
+PASS STATIC PREFLIGHT frescobaldi v4.0.7; app never opened

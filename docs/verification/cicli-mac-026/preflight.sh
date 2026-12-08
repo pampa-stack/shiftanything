@@ -6,7 +6,12 @@ root=$(pwd -P)
 [[ $(uname -m) == arm64 && ${root##*/} == proof && -f .shift-owned && -f .air-authorized ]]
 source "$root/permission-keys.sh"
 id=$1; tag=$2; name=$3; url=$4
-[[ $id =~ ^[a-z0-9-]+$ && $tag =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && $name != */* && $url == https://github.com/*/releases/download/* ]]
+[[ $id =~ ^[a-z0-9-]+$ && $tag =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && $name != */* ]]
+if [[ $id == wireshark ]]; then
+ [[ $tag =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $name == "Wireshark $tag.dmg" && $url == "https://www.wireshark.org/download/osx/all-versions/Wireshark%20${tag}.dmg" ]]
+else
+ [[ $url == https://github.com/*/releases/download/* ]]
+fi
 work="$root/preflight/$id/$tag"
 [[ ! -e $work ]]
 mkdir -p "$work/mount"

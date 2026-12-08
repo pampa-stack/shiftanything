@@ -663,8 +663,7 @@ fn install_at_with_profile(
             Err("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg => macos::install_dmg_noting(
-            Some(&job.paths.cache),
+        PackageKind::Dmg => macos::install_dmg(
             app,
             &file,
             existing,
@@ -2986,27 +2985,11 @@ pub mod macos {
         approved_replace: Option<&Path>,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
-        install_dmg_noting(None, app, dmg, existing, destination, approved_replace, expect)
-    }
-
-    /// [`install_dmg`], noting the mounted image under `cache` so a killed run's can be closed.
-    #[allow(clippy::too_many_arguments)]
-    pub(super) fn install_dmg_noting(
-        cache: Option<&Path>,
-        app: &CraftApp,
-        dmg: &Path,
-        existing: Option<&Installed>,
-        destination: Option<&Path>,
-        approved_replace: Option<&Path>,
-        expect: &Expect<'_>,
-    ) -> Result<PathBuf, String> {
         // DiskImages can read a DMG from an external cache, but may reject a mount point on
-        // that volume. Create a private, empty directory on the system volume for each attempt.
-        let mount_dir = tempfile::Builder::new()
-            .prefix("shiftanything-dmg-")
-            .tempdir_in("/private/tmp")
-            .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
-        let mount = mount_dir.path();
+        // that volume. The mount folder is the user's own on the system volume, and is noted
+        // there before anything is mounted (see `macos_images`).
+        let mut opened = super::macos_images::Opened::new(&super::macos_images::mounts_folder(), dmg)?;
+        let mount = &opened.mount().to_path_buf();
         let (Some(dmg_s), Some(mount_s)) = (dmg.to_str(), mount.to_str()) else {
             return Err("unusual characters in the cache folder's path".into());
         };
@@ -3015,8 +2998,6 @@ pub mod macos {
         // once), and wait a little and try again when something outside the launcher holds it.
         // The download's SHA-256 is already checked, so hdiutil's own checksum pass (-noverify)
         // would only add minutes on a large image.
-        // Declared after the folder, so it is dropped while the folder is still there.
-        let mut opened = cache.map(super::macos_images::Opened::begin).transpose()?;
         let attached = {
             let _one_at_a_time = DISK_IMAGES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             let attach = || {
@@ -3030,9 +3011,7 @@ pub mod macos {
         };
         attached?;
         with_open_image(mount, close_image, |close| {
-            if let Some(opened) = opened.as_mut() {
-                opened.note(mount, dmg)?;
-            }
+            opened.mounted()?;
             copy_app_then(app, mount, existing, destination, approved_replace, expect, close)
         })
     }

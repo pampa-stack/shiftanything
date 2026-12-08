@@ -11,7 +11,7 @@ use artcraft_launcher_core::mac_consent::{self, MachO, Question, Recipe};
 use artcraft_launcher_core::{Asset, Release};
 
 use super::macos::{DISK_IMAGES, applications_dir, close_leftover, copy_bundle, destination_for, same_release, with_open_image};
-use super::macos_images::{Opened, sha256_of};
+use super::macos_images::{Opened, mounts_folder, sha256_of};
 use super::{CraftApp, Installed, Paths, process, staging_dir, swap_into_place};
 use crate::mac_consent::CONSENT_REQUIRED;
 
@@ -76,17 +76,12 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
     {
         return ask(package, place.paths, Some(text), false);
     }
-    // The mount point must be on the system volume (see `macos::install_dmg`).
-    let mount = tempfile::Builder::new()
-        .prefix("shiftanything-dmg-")
-        .tempdir_in("/private/tmp")
-        .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
-    // Declared after the folder, so it is dropped while the folder is still there.
-    let mut opened = Opened::begin(&place.paths.cache)?;
-    attach(&image, mount.path(), accepts, work.path())?;
-    let source = mount.path().join(format!("{}.app", recipe.bundle));
-    with_open_image(mount.path(), place.close, |close| {
-        opened.note(mount.path(), &image)?;
+    let mut opened = Opened::new(&mounts_folder(), &image)?;
+    let mount = opened.mount().to_path_buf();
+    attach(&image, &mount, accepts, work.path())?;
+    let source = mount.join(format!("{}.app", recipe.bundle));
+    with_open_image(&mount, place.close, |close| {
+        opened.mounted()?;
         place_bundle(package, place, &source, close)
     })
 }

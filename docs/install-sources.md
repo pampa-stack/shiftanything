@@ -35,4 +35,4 @@ and the service stays in the launcher's record.
 
 The answer is kept for one app, release and hash (`mac-consent.json` in the launcher's data folder). Agents can request the install; only the person can answer, in the window. The older egui window cannot ask: there the install stops and says so.
 
-A disk image that stays open is an error and nothing is installed. The launcher notes each image it mounts (folder, device, image file and its SHA-256) under its cache. When the app starts it closes, never by force, only a noted image that still matches, and nothing while any instance sharing that cache has an install open.
+A disk image that stays open is an error and nothing is installed. Images are mounted in `/private/tmp/shiftanything-mounts-<uid>/`, a folder only that user can write. A note of each (folder, image file, its SHA-256, then the device) is written there before mounting. When the app starts it closes, never by force, only a noted image that still matches, believes only a plain unlinked file of the user's that names a folder inside that one, and closes nothing while any launcher instance has an install open.

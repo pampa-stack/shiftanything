@@ -695,9 +695,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	{name} has no reviewed setup program.	{name} nema provjeren instalacijski program.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} nije instaliran ovakvim instalacijskim programom, pa pokretač ne pokreće takav povrh njega.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} već postoji i nije ga tu stavio pokretač. Prvo ga uklonite.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	Instalacijski program {family} zaustavio se s kodom {code}. Radi bez administratorskih prava; ako ih treba, ne može se ovdje instalirati. Ništa nije sačuvano.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	Instalacijski program {family} zaustavio se s kodom {code}. Radi bez administratorskih prava; ako ih treba, ne može se ovdje instalirati. Postojeća kopija možda ne radi: uklonite je i instalirajte ponovo.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	Instalacijski program je završio, ali {exe} nije u {folder}. Ništa nije sačuvano.
 @msg	{reason} The installation was rolled back.	{reason} Instalacija je poništena.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Postojeća kopija je ažurirana; ako se ne pokrene, uklonite je i instalirajte ponovo.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Pokretač nije mogao poništiti ono što je instalacijski program upisao ({why}). Uklonite {folder} i unos programa u Windows postavkama, Aplikacije.
@@ -711,3 +708,8 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalacijski program nije završio za pola sata, pa ga je pokretač zaustavio.
 @msg	The installation folder cannot be used by a setup program: {path}	Instalacijski program ne može koristiti instalacijski folder: {path}
 @msg	couldn't read the downloaded installer ({e})	nije moguće pročitati preuzeti instalacijski program ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalacijski program {family} zaustavio se s kodom {code}. Radi bez administratorskih prava; ako ih treba, ne može se ovdje instalirati.
+@msg	The installer finished but {exe} is not in {folder}.	Instalacijski program je završio, ali {exe} nije u {folder}.
+@msg	{reason} Nothing was kept.	{reason} Ništa nije sačuvano.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Postojeća kopija možda ne radi: uklonite je i instalirajte ponovo.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Pokretač nije mogao sačuvati zapis o onome što je ostalo ({e}).

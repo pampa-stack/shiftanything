@@ -727,9 +727,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	{name}-ს არ აქვს შემოწმებული ინსტალაციის პროგრამა.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} ამ ტიპის ინსტალერით არ დაყენებულა, ამიტომ ლანჩერი მასზე ინსტალერს არ უშვებს.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} უკვე არსებობს და ლანჩერს იქ არ დაუდია. ჯერ წაშალეთ.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	{family} ინსტალერი კოდით {code} გაჩერდა. ის ადმინისტრატორის უფლებების გარეშე მუშაობს; თუ ისინი სჭირდება, აქ ვერ დაყენდება. არაფერი შენახულა.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	{family} ინსტალერი კოდით {code} გაჩერდა. ის ადმინისტრატორის უფლებების გარეშე მუშაობს; თუ ისინი სჭირდება, აქ ვერ დაყენდება. არსებული ასლი შეიძლება უვარგისი იყოს: წაშალეთ და თავიდან დააყენეთ.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	ინსტალერი დასრულდა, მაგრამ {exe} არ არის {folder}-ში. არაფერი შენახულა.
 @msg	{reason} The installation was rolled back.	{reason} ინსტალაცია გაუქმდა.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} არსებული ასლი განახლდა; თუ არ ირთვება, წაშალეთ და თავიდან დააყენეთ.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} ლანჩერმა ვერ გააუქმა ის, რაც ინსტალერმა ჩაწერა ({why}). წაშალეთ {folder} და პროგრამის ჩანაწერი Windows-ის პარამეტრებში, აპებში.
@@ -743,3 +740,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	ინსტალერი ნახევარ საათში არ დასრულდა, ამიტომ ლანჩერმა გააჩერა.
 @msg	The installation folder cannot be used by a setup program: {path}	ინსტალაციის პროგრამას არ შეუძლია ინსტალაციის საქაღალდის გამოყენება: {path}
 @msg	couldn't read the downloaded installer ({e})	გადმოწერილი ინსტალერის წაკითხვა ვერ მოხერხდა ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} ინსტალერი კოდით {code} გაჩერდა. ის ადმინისტრატორის უფლებების გარეშე მუშაობს; თუ ისინი სჭირდება, აქ ვერ დაყენდება.
+@msg	The installer finished but {exe} is not in {folder}.	ინსტალერი დასრულდა, მაგრამ {exe} არ არის {folder}-ში.
+@msg	{reason} Nothing was kept.	{reason} არაფერი შენახულა.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} არსებული ასლი შეიძლება უვარგისი იყოს: წაშალეთ და თავიდან დააყენეთ.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} ლანჩერმა ვერ შეინახა დარჩენილის ჩანაწერი ({e}).

@@ -689,9 +689,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	{name} 没有经过审核的安装程序。
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} 不是用这种安装程序安装的，因此启动器不会在其上运行安装程序。
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} 已存在，且不是启动器放置的。请先删除它。
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	{family} 安装程序以代码 {code} 停止。它不带管理员权限运行；如果需要，就无法在这里安装。没有保留任何内容。
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	{family} 安装程序以代码 {code} 停止。它不带管理员权限运行；如果需要，就无法在这里安装。原有的副本可能已无法使用：请删除后重新安装。
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	安装程序已结束，但 {exe} 不在 {folder} 中。没有保留任何内容。
 @msg	{reason} The installation was rolled back.	{reason} 安装已回滚。
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} 原有的副本已更新；如果无法启动，请删除后重新安装。
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} 启动器无法撤销安装程序写入的内容（{why}）。请删除 {folder} 以及“Windows 设置”“应用”中该程序的条目。
@@ -705,3 +702,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	安装程序半小时内没有结束，因此启动器将其停止。
 @msg	The installation folder cannot be used by a setup program: {path}	安装程序无法使用该安装文件夹：{path}
 @msg	couldn't read the downloaded installer ({e})	无法读取下载的安装程序（{e}）
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} 安装程序以代码 {code} 停止。它不带管理员权限运行；如果需要，就无法在这里安装。
+@msg	The installer finished but {exe} is not in {folder}.	安装程序已结束，但 {exe} 不在 {folder} 中。
+@msg	{reason} Nothing was kept.	{reason} 没有保留任何内容。
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 原有的副本可能已无法使用：请删除后重新安装。
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} 启动器无法保存遗留内容的记录（{e}）。

@@ -725,9 +725,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	{name} n'a pas de programme d'installation vérifié.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} n'a pas été installée par ce type de programme d'installation : le lanceur n'en exécute donc pas par-dessus.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} existe déjà et ce n'est pas le lanceur qui l'a créé. Supprimez-le d'abord.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	Le programme d'installation {family} s'est arrêté avec le code {code}. Il s'exécute sans droits d'administrateur ; s'il en a besoin, il ne peut pas être installé ici. Rien n'a été conservé.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	Le programme d'installation {family} s'est arrêté avec le code {code}. Il s'exécute sans droits d'administrateur ; s'il en a besoin, il ne peut pas être installé ici. La copie existante est peut-être inutilisable : supprimez-la et réinstallez.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	Le programme d'installation a terminé mais {exe} n'est pas dans {folder}. Rien n'a été conservé.
 @msg	{reason} The installation was rolled back.	{reason} L'installation a été annulée.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} La copie existante a été mise à jour ; supprimez-la et réinstallez si elle ne démarre pas.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Le lanceur n'a pas pu défaire ce que le programme d'installation a écrit ({why}). Supprimez {folder} et l'entrée du programme dans Paramètres Windows, Applications.
@@ -741,3 +738,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	Le programme d'installation n'a pas terminé en une demi-heure : le lanceur l'a arrêté.
 @msg	The installation folder cannot be used by a setup program: {path}	Le dossier d'installation ne peut pas être utilisé par un programme d'installation : {path}
 @msg	couldn't read the downloaded installer ({e})	impossible de lire le programme d'installation téléchargé ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Le programme d'installation {family} s'est arrêté avec le code {code}. Il s'exécute sans droits d'administrateur ; s'il en a besoin, il ne peut pas être installé ici.
+@msg	The installer finished but {exe} is not in {folder}.	Le programme d'installation a terminé mais {exe} n'est pas dans {folder}.
+@msg	{reason} Nothing was kept.	{reason} Rien n'a été conservé.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} La copie existante est peut-être inutilisable : supprimez-la et réinstallez.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Le lanceur n'a pas pu enregistrer ce qui reste ({e}).

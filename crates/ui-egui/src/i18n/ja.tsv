@@ -730,9 +730,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	{name} には確認済みのセットアップがありません。
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} はこの種のセットアップでインストールされていないため、ランチャーはその上でセットアップを実行しません。
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} はすでに存在し、ランチャーが置いたものではありません。先に削除してください。
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	{family} インストーラーがコード {code} で停止しました。管理者権限なしで実行されるため、権限が必要な場合はここではインストールできません。何も残していません。
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	{family} インストーラーがコード {code} で停止しました。管理者権限なしで実行されるため、権限が必要な場合はここではインストールできません。以前のコピーは使えなくなっている可能性があります。削除して、もう一度インストールしてください。
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	インストーラーは終了しましたが、{exe} が {folder} にありません。何も残していません。
 @msg	{reason} The installation was rolled back.	{reason} インストールを取り消しました。
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} 以前のコピーは更新されました。起動しない場合は、削除してもう一度インストールしてください。
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} ランチャーは、インストーラーが書き込んだものを元に戻せませんでした ({why})。{folder} と、Windows の設定、アプリにあるこのプログラムの項目を削除してください。
@@ -746,3 +743,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	インストーラーが 30 分で終わらなかったため、ランチャーが停止しました。
 @msg	The installation folder cannot be used by a setup program: {path}	セットアップはインストール先フォルダーを使用できません: {path}
 @msg	couldn't read the downloaded installer ({e})	ダウンロードしたインストーラーを読み込めませんでした ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} インストーラーがコード {code} で停止しました。管理者権限なしで実行されるため、権限が必要な場合はここではインストールできません。
+@msg	The installer finished but {exe} is not in {folder}.	インストーラーは終了しましたが、{exe} が {folder} にありません。
+@msg	{reason} Nothing was kept.	{reason} 何も残していません。
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 削除して、もう一度インストールしてください。
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} ランチャーは、残ったものの記録を保存できませんでした ({e})。

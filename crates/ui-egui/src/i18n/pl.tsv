@@ -729,9 +729,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	{name} nie ma sprawdzonego programu instalacyjnego.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} nie została zainstalowana takim instalatorem, więc launcher nie uruchamia go na wierzchu.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} już istnieje i nie umieścił go tam launcher. Najpierw go usuń.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	Instalator {family} zakończył się kodem {code}. Działa bez uprawnień administratora; jeśli ich potrzebuje, nie można go tu zainstalować. Nic nie zostało zachowane.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	Instalator {family} zakończył się kodem {code}. Działa bez uprawnień administratora; jeśli ich potrzebuje, nie można go tu zainstalować. Dotychczasowa kopia może nie działać: usuń ją i zainstaluj ponownie.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	Instalator zakończył pracę, ale {exe} nie ma w {folder}. Nic nie zostało zachowane.
 @msg	{reason} The installation was rolled back.	{reason} Instalację wycofano.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Dotychczasowa kopia została zaktualizowana; jeśli się nie uruchamia, usuń ją i zainstaluj ponownie.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Launcher nie zdołał cofnąć tego, co zapisał instalator ({why}). Usuń {folder} i wpis programu w Ustawieniach Windows, Aplikacje.
@@ -745,3 +742,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalator nie zakończył pracy w pół godziny, więc launcher go zatrzymał.
 @msg	The installation folder cannot be used by a setup program: {path}	Program instalacyjny nie może użyć folderu instalacji: {path}
 @msg	couldn't read the downloaded installer ({e})	nie udało się odczytać pobranego instalatora ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalator {family} zakończył się kodem {code}. Działa bez uprawnień administratora; jeśli ich potrzebuje, nie można go tu zainstalować.
+@msg	The installer finished but {exe} is not in {folder}.	Instalator zakończył pracę, ale {exe} nie ma w {folder}.
+@msg	{reason} Nothing was kept.	{reason} Nic nie zostało zachowane.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Dotychczasowa kopia może nie działać: usuń ją i zainstaluj ponownie.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Launcher nie zdołał zapisać informacji o tym, co zostało ({e}).

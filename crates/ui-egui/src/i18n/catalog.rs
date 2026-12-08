@@ -71,7 +71,10 @@ impl Template {
     /// The translation with this message's placeholder values filled in, if `s` fits the template.
     /// Each placeholder matches at least one character; between two literals it takes the
     /// shortest text that fits, the last one takes everything up to the final literal.
-    fn apply(&self, s: &str) -> Option<String> {
+    ///
+    /// A value that is itself a message with a row of its own (`{reason}` holding a whole sentence) is translated
+    /// too, by `inner`; any other value is carried over as it is.
+    fn apply(&self, s: &str, inner: &dyn Fn(&str) -> Option<String>) -> Option<String> {
         let (first, between) = self.literals.split_first()?;
         let mut rest = s.strip_prefix(first.as_str())?;
         let mut values = Vec::with_capacity(self.names.len());
@@ -93,7 +96,8 @@ impl Template {
             }
             values.push(value);
         }
-        let args: Vec<(&str, &str)> = self.names.iter().map(String::as_str).zip(values).collect();
+        let shown: Vec<String> = values.iter().map(|value| inner(value).unwrap_or_else(|| (*value).to_string())).collect();
+        let args: Vec<(&str, &str)> = self.names.iter().map(String::as_str).zip(shown.iter().map(String::as_str)).collect();
         Some(super::translate::fmt(&self.translation, &args))
     }
 }
@@ -173,7 +177,7 @@ impl Catalog {
         if let Some(t) = self.messages.get(s) {
             return Some(t.clone());
         }
-        self.templates.iter().find_map(|t| t.apply(s))
+        self.templates.iter().find_map(|t| t.apply(s, &|value| self.message(value)))
     }
 }
 

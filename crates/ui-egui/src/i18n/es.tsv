@@ -708,9 +708,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	{name} no tiene un programa de instalación revisado.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} no se instaló con este tipo de instalador, así que el lanzador no ejecuta uno encima.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} ya existe y el lanzador no lo puso ahí. Quítalo primero.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	El instalador {family} se detuvo con el código {code}. Se ejecuta sin derechos de administrador; si los necesita, no se puede instalar aquí. No se conservó nada.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	El instalador {family} se detuvo con el código {code}. Se ejecuta sin derechos de administrador; si los necesita, no se puede instalar aquí. La copia que había puede no funcionar: quítala e instala de nuevo.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	El instalador terminó pero {exe} no está en {folder}. No se conservó nada.
 @msg	{reason} The installation was rolled back.	{reason} Se deshizo la instalación.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Se actualizó la copia que había; quítala e instala de nuevo si no arranca.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} El lanzador no pudo deshacer lo que escribió el instalador ({why}). Quita {folder} y la entrada del programa en Configuración de Windows, Aplicaciones.
@@ -724,3 +721,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	El instalador no terminó en media hora, así que el lanzador lo detuvo.
 @msg	The installation folder cannot be used by a setup program: {path}	Un programa de instalación no puede usar la carpeta de instalación: {path}
 @msg	couldn't read the downloaded installer ({e})	no se pudo leer el instalador descargado ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	El instalador {family} se detuvo con el código {code}. Se ejecuta sin derechos de administrador; si los necesita, no se puede instalar aquí.
+@msg	The installer finished but {exe} is not in {folder}.	El instalador terminó pero {exe} no está en {folder}.
+@msg	{reason} Nothing was kept.	{reason} No se conservó nada.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} La copia que había puede no funcionar: quítala e instala de nuevo.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} El lanzador no pudo guardar un registro de lo que queda ({e}).

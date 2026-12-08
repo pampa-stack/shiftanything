@@ -719,9 +719,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	Для {name} немає перевіреної програми встановлення.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} установлено не такою програмою встановлення, тому лаунчер не запускає її поверх.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} уже існує, і його створив не лаунчер. Спершу видаліть його.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	Інсталятор {family} завершився з кодом {code}. Він працює без прав адміністратора; якщо вони потрібні, установити його тут не можна. Нічого не збережено.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	Інсталятор {family} завершився з кодом {code}. Він працює без прав адміністратора; якщо вони потрібні, установити його тут не можна. Попередня копія може не працювати: видаліть її й установіть знову.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	Інсталятор завершив роботу, але {exe} немає в {folder}. Нічого не збережено.
 @msg	{reason} The installation was rolled back.	{reason} Установлення скасовано.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Попередню копію оновлено; якщо вона не запускається, видаліть її й установіть знову.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Лаунчер не зміг скасувати те, що записав інсталятор ({why}). Видаліть {folder} і запис про програму в розділі «Параметри Windows» → «Застосунки».
@@ -735,3 +732,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	Інсталятор не завершився за півгодини, і лаунчер його зупинив.
 @msg	The installation folder cannot be used by a setup program: {path}	Програма встановлення не може використати теку встановлення: {path}
 @msg	couldn't read the downloaded installer ({e})	не вдалося прочитати завантажений інсталятор ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Інсталятор {family} завершився з кодом {code}. Він працює без прав адміністратора; якщо вони потрібні, установити його тут не можна.
+@msg	The installer finished but {exe} is not in {folder}.	Інсталятор завершив роботу, але {exe} немає в {folder}.
+@msg	{reason} Nothing was kept.	{reason} Нічого не збережено.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Попередня копія може не працювати: видаліть її й установіть знову.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Лаунчер не зміг зберегти запис про те, що залишилося ({e}).

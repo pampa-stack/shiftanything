@@ -728,9 +728,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	A(z) {name} nem rendelkezik ellenőrzött telepítőprogrammal.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	A(z) {name} nem ilyen telepítővel lett telepítve, ezért az indító nem futtat ilyet fölötte.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	A(z) {path} már létezik, és nem az indító tette oda. Előbb töröld.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	A(z) {family} telepítő {code} kóddal leállt. Rendszergazdai jog nélkül fut; ha szüksége van rá, itt nem telepíthető. Semmi sem maradt meg.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	A(z) {family} telepítő {code} kóddal leállt. Rendszergazdai jog nélkül fut; ha szüksége van rá, itt nem telepíthető. A korábbi példány használhatatlan lehet: töröld, és telepíts újra.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	A telepítő befejeződött, de a(z) {exe} nincs a(z) {folder} mappában. Semmi sem maradt meg.
 @msg	{reason} The installation was rolled back.	{reason} A telepítést visszavontuk.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} A korábbi példány frissült; ha nem indul, töröld, és telepíts újra.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Az indító nem tudta visszavonni, amit a telepítő írt ({why}). Töröld a(z) {folder} mappát és a program bejegyzését a Windows Beállítások, Alkalmazások részben.
@@ -744,3 +741,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	A telepítő fél óra alatt sem fejeződött be, ezért az indító leállította.
 @msg	The installation folder cannot be used by a setup program: {path}	A telepítőprogram nem használhatja a telepítési mappát: {path}
 @msg	couldn't read the downloaded installer ({e})	a letöltött telepítőt nem sikerült beolvasni ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	A(z) {family} telepítő {code} kóddal leállt. Rendszergazdai jog nélkül fut; ha szüksége van rá, itt nem telepíthető.
+@msg	The installer finished but {exe} is not in {folder}.	A telepítő befejeződött, de a(z) {exe} nincs a(z) {folder} mappában.
+@msg	{reason} Nothing was kept.	{reason} Semmi sem maradt meg.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} A korábbi példány használhatatlan lehet: töröld, és telepíts újra.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Az indító nem tudta elmenteni, mi maradt hátra ({e}).

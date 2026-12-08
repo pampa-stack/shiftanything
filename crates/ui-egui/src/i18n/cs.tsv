@@ -689,9 +689,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	{name} has no reviewed setup program.	Aplikace {name} nemá ověřený instalační program.
 @msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	Aplikace {name} nebyla nainstalována tímto druhem instalátoru, proto spouštěč žádný nespouští přes ni.
 @msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} už existuje a spouštěč ho tam nedal. Nejdřív ho odstraňte.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	Instalátor {family} skončil s kódem {code}. Běží bez práv správce; pokud je potřebuje, nelze ho tu nainstalovat. Nic nebylo zachováno.
-@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	Instalátor {family} skončil s kódem {code}. Běží bez práv správce; pokud je potřebuje, nelze ho tu nainstalovat. Dosavadní kopie může být nepoužitelná: odstraňte ji a nainstalujte znovu.
-@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	Instalátor skončil, ale {exe} není ve složce {folder}. Nic nebylo zachováno.
 @msg	{reason} The installation was rolled back.	{reason} Instalace byla vrácena zpět.
 @msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Dosavadní kopie byla aktualizována; pokud se nespustí, odstraňte ji a nainstalujte znovu.
 @msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} Spouštěč nedokázal vrátit zpět, co instalátor zapsal ({why}). Odstraňte {folder} a záznam programu v Nastavení Windows, Aplikace.
@@ -705,3 +702,8 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 @msg	The installer did not finish in half an hour, so the launcher stopped it.	Instalátor neskončil do půl hodiny, proto ho spouštěč zastavil.
 @msg	The installation folder cannot be used by a setup program: {path}	Instalační program nemůže použít instalační složku: {path}
 @msg	couldn't read the downloaded installer ({e})	stažený instalátor se nepodařilo přečíst ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	Instalátor {family} skončil s kódem {code}. Běží bez práv správce; pokud je potřebuje, nelze ho tu nainstalovat.
+@msg	The installer finished but {exe} is not in {folder}.	Instalátor skončil, ale {exe} není ve složce {folder}.
+@msg	{reason} Nothing was kept.	{reason} Nic nebylo zachováno.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} Dosavadní kopie může být nepoužitelná: odstraňte ji a nainstalujte znovu.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} Spouštěč nedokázal uložit záznam o tom, co zůstalo ({e}).

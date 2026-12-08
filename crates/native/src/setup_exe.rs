@@ -116,7 +116,8 @@ fn install_with(
         return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", folder.display()));
     }
     std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
-    let code = run(file, setup.installer, &folder, Mode::Install)?;
+    // A setup that fails to start, is stopped for taking too long, or exits with a code may still have written files.
+    let outcome = run(file, setup.installer, &folder, Mode::Install);
     let exe = folder.join(setup.exe);
     let dirs = match previous {
         Some(record) => record.dirs.clone(),
@@ -131,28 +132,37 @@ fn install_with(
         needs_root: false,
         dirs,
     };
-    // What the user is told when the copy cannot be put back as it was: the files stay, and so does a record of them.
+    // What the user is told when the copy cannot be put back as it was: the files stay, and so does a record of them
+    // (and if even the record cannot be saved, the message says that too).
     let stuck = |why: String, reason: String, accept: &mut dyn FnMut(&Record, Stage) -> Result<(), String>| {
-        let _ = accept(&record, Stage::Leftover);
-        format!(
+        let saved = accept(&record, Stage::Leftover);
+        let told = format!(
             "{reason} The launcher could not take back what the installer wrote ({why}). Remove {} and the program's entry in Windows Settings, Apps.",
             folder.display()
-        )
+        );
+        match saved {
+            Ok(()) => told,
+            Err(e) => format!("{told} The launcher could not save a record of what is left ({e})."),
+        }
     };
-    if code != 0 || !exe.is_file() {
-        let reason = match code {
-            0 => format!("The installer finished but {} is not in {}.", setup.exe, folder.display()),
-            code => format!(
-                "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
-                setup.installer.label()
-            ),
-        };
+    let failed = match outcome {
+        Err(error) => Some(error),
+        Ok(0) if exe.is_file() => None,
+        Ok(0) => Some(format!("The installer finished but {} is not in {}.", setup.exe, folder.display())),
+        Ok(code) => Some(format!(
+            "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
+            setup.installer.label()
+        )),
+    };
+    if let Some(reason) = failed {
         // Whatever a half-finished setup wrote, its own uninstaller takes back, when it got far enough to write one.
-        if previous.is_none()
-            && std::fs::symlink_metadata(&folder).is_ok()
-            && let Err(why) = take_out(&folder, setup, run)
-        {
-            return Err(stuck(why, reason, accept));
+        if previous.is_none() {
+            let wrote = std::fs::read_dir(&folder).is_ok_and(|mut files| files.next().is_some());
+            if wrote && let Err(why) = take_out(&folder, setup, run) {
+                return Err(stuck(why, reason, accept));
+            }
+            // Only an empty folder goes: whatever else is in it was not the setup's to give up.
+            let _ = std::fs::remove_dir(&folder);
         }
         return Err(format!("{reason} {}", unfinished(previous)));
     }
@@ -587,5 +597,58 @@ mod tests {
         assert!(!error.contains("Nothing was kept"), "{error}");
         assert!(error.contains("administrator rights"), "the failure explains what a setup that needs them runs into: {error}");
         assert_eq!(kept.into_inner(), [(folder.join("app.exe"), Stage::Leftover)]);
+    }
+
+    /// A setup that cannot even be started, or is stopped for taking too long, after it wrote files: the launcher takes them back.
+    #[test]
+    fn a_runner_error_after_files_were_written_is_taken_back_and_said() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = paths(dir.path());
+        let recipe = setup(Installer::Inno, Scope::PerUser);
+        let file = inno_file(dir.path());
+        let folder = paths.apps().join(APP.id);
+        let calls = RefCell::new(Vec::new());
+        let run = |_: &Path, _: Installer, f: &Path, mode: Mode| {
+            calls.borrow_mut().push(mode);
+            if mode == Mode::Install {
+                std::fs::create_dir_all(f).unwrap();
+                std::fs::write(f.join("app.exe"), b"app").unwrap();
+                std::fs::write(f.join("unins000.exe"), b"unins").unwrap();
+                return Err("The installer did not finish in half an hour, so the launcher stopped it.".to_string());
+            }
+            std::fs::remove_file(f.join("app.exe")).unwrap();
+            std::fs::remove_file(f.join("unins000.exe")).unwrap();
+            Ok(0)
+        };
+        let error =
+            install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None, elevated: false }, &paths, &run, &mut |_, _| Ok(()))
+                .unwrap_err();
+        assert!(error.contains("half an hour") && error.contains("Nothing was kept"), "{error}");
+        assert_eq!(calls.into_inner(), [Mode::Install, Mode::Uninstall]);
+        assert!(!folder.exists(), "the emptied folder goes too");
+    }
+
+    /// When the uninstaller fails as well, and the record cannot be saved either, the message says all three.
+    #[test]
+    fn a_record_that_cannot_be_saved_is_said_too() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = paths(dir.path());
+        let recipe = setup(Installer::Inno, Scope::PerUser);
+        let file = inno_file(dir.path());
+        let run = |_: &Path, _: Installer, f: &Path, mode: Mode| {
+            if mode == Mode::Install {
+                std::fs::create_dir_all(f).unwrap();
+                std::fs::write(f.join("app.exe"), b"app").unwrap();
+                std::fs::write(f.join("unins000.exe"), b"unins").unwrap();
+                return Err("couldn't start the installer (broken)".to_string());
+            }
+            Ok(1)
+        };
+        let error =
+            install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None, elevated: false }, &paths, &run, &mut |_, _| {
+                Err("disk full".into())
+            })
+            .unwrap_err();
+        assert!(error.contains("could not take back") && error.contains("could not save a record") && error.contains("disk full"), "{error}");
     }
 }

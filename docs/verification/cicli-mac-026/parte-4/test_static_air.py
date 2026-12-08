@@ -25,6 +25,38 @@ class StaticFilterTests(unittest.TestCase):
         if 'spctl' in args[0]: return 0, 'source=Notarized Developer ID\n'
         return 0, ''
 
+    def test_nested_plain_tar_reaches_bundle_gate_and_rejects_traversal(self):
+        import io
+        import shutil
+        import tarfile
+        import zipfile
+        original_command = module.command
+        for unsafe in [False, True]:
+            with self.subTest(unsafe=unsafe), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                stream = io.BytesIO()
+                with tarfile.open(fileobj=stream, mode='w') as archive:
+                    info = tarfile.TarInfo('../escaped' if unsafe else 'Own.app/Contents/Info.plist')
+                    body = b'own synthetic metadata'; info.size = len(body)
+                    archive.addfile(info, io.BytesIO(body))
+                fixture = root / 'own-fixture.zip'
+                with zipfile.ZipFile(fixture, 'w') as archive:
+                    archive.writestr('Own.app.tar', stream.getvalue())
+                def command(args, timeout=120):
+                    if args[0] == '/usr/bin/curl':
+                        shutil.copy2(fixture, args[args.index('-o') + 1]); return 0, ''
+                    return original_command(args, timeout)
+                with patch.object(module, 'command', side_effect=command), patch.object(module, 'inspect_bundle', return_value='') as gate:
+                    result = module.inspect(root, {'id': 'own', 'url': 'https://own.invalid/fixture.zip'})
+                if unsafe:
+                    self.assertIn('archivio non ispezionabile', result['stop'])
+                    gate.assert_not_called()
+                    self.assertFalse((root / 'packages/own/content-0/escaped').exists())
+                else:
+                    self.assertTrue(result['static_pass'])
+                    self.assertEqual(gate.call_args.args[2].name, 'Own.app')
+                self.assertFalse((root / 'packages/own').exists())
+
     def test_qt_requires_explicit_method_a_permission_and_keeps_other_gates(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

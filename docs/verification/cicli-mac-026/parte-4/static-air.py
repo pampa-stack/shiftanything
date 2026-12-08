@@ -141,7 +141,7 @@ def inspect(root, item, *, allow_qt=False):
                     result['stop'] = 'mount rifiutato: ' + diagnostic[-400:]
                     return result
                 mounts.append(directory)
-            elif current.name.endswith(('.zip', '.tar.gz', '.tar.bz2', '.tgz', '.tbz2')):
+            elif current.name.endswith(('.zip', '.tar', '.tar.gz', '.tar.bz2', '.tgz', '.tbz2')):
                 code, listing = command(['/usr/bin/tar', '-tf', str(current)])
                 if code or any(Path(x).is_absolute() or '..' in Path(x).parts for x in listing.splitlines()):
                     result['stop'] = 'archivio non ispezionabile in sicurezza'
@@ -169,7 +169,7 @@ def inspect(root, item, *, allow_qt=False):
                         dirs.remove(name)
                 for name in files:
                     path = Path(parent) / name
-                    if not path.is_symlink() and name.endswith(('.dmg', '.zip', '.tar.gz', '.tar.bz2', '.tbz2')):
+                    if not path.is_symlink() and name.endswith(('.dmg', '.zip', '.tar', '.tar.gz', '.tar.bz2', '.tbz2')):
                         nested.append(path)
             if bundles or len(nested) != 1:
                 break

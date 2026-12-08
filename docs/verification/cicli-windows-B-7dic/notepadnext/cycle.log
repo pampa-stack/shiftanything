@@ -36,8 +36,8 @@ BEFORE version=0.14.0 source=Launcher location=\\?\C:\Users\Administrator\AppDat
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name          Id MainWindowTitle                        FileVersion Path                                                                               
-----          -- ---------------                        ----------- ----                                                                               
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
 NotepadNext 6600 New 1 - [Administrator] - Notepad Next 0.14        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
 
 
@@ -48,8 +48,8 @@ WINDOW 211 22 1068 700 New 1 - [Administrator] - Notepad Next
 ### notepad_b
 ### close
 
-Name          Id MainWindowTitle                        FileVersion Path                                                                               
-----          -- ---------------                        ----------- ----                                                                               
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
 NotepadNext 6600 New 1 - [Administrator] - Notepad Next 0.14        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
 
 
@@ -68,8 +68,8 @@ BEFORE version=0.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppDat
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name          Id MainWindowTitle                        FileVersion Path                                                                               
-----          -- ---------------                        ----------- ----                                                                               
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
 NotepadNext 6052 New 1 - [Administrator] - Notepad Next 0.15        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
 
 
@@ -80,8 +80,8 @@ WINDOW 211 22 1068 700 New 1 - [Administrator] - Notepad Next
 ### notepad_c
 ### close
 
-Name          Id MainWindowTitle                        FileVersion Path                                                                               
-----          -- ---------------                        ----------- ----                                                                               
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
 NotepadNext 6052 New 1 - [Administrator] - Notepad Next 0.15        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
 
 

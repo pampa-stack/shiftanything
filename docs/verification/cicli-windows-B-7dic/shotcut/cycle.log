@@ -23,8 +23,8 @@ BEFORE version=26.9.27 source=Launcher location=\\?\C:\Users\Administrator\AppDa
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name      Id MainWindowTitle                FileVersion Path                                                                       
-----      -- ---------------                ----------- ----                                                                       
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
 shotcut 2368 Untitled - Automatic - Shotcut 26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 shotcut 7508                                26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 
@@ -36,8 +36,8 @@ WINDOW 7 0 1279 720 Untitled - Automatic - Shotcut
 ### shotcut_b
 ### close
 
-Name      Id MainWindowTitle                FileVersion Path                                                                       
-----      -- ---------------                ----------- ----                                                                       
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
 shotcut 2368 Untitled - Automatic - Shotcut 26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 shotcut 7508                                26.9.27     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 
@@ -57,8 +57,8 @@ BEFORE version=26.11.15 source=Launcher location=\\?\C:\Users\Administrator\AppD
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name      Id MainWindowTitle                FileVersion Path                                                                       
-----      -- ---------------                ----------- ----                                                                       
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
 shotcut 6512                                26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 shotcut 7852 Untitled - Automatic - Shotcut 26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 
@@ -70,8 +70,8 @@ WINDOW 7 0 1279 720 Untitled - Automatic - Shotcut
 ### shotcut_c
 ### close
 
-Name      Id MainWindowTitle                FileVersion Path                                                                       
-----      -- ---------------                ----------- ----                                                                       
+Name      Id MainWindowTitle                FileVersion Path
+----      -- ---------------                ----------- ----
 shotcut 6512                                26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 shotcut 7852 Untitled - Automatic - Shotcut 26.11.15    C:\Users\Administrator\AppData\Local\ShiftAnything\apps\shotcut\shotcut.exe
 

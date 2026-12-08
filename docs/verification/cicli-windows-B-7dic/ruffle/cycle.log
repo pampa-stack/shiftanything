@@ -23,8 +23,8 @@ BEFORE version=0.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name     Id MainWindowTitle FileVersion Path                                                                     
-----     -- --------------- ----------- ----                                                                     
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
 ruffle 6056 Ruffle          0.7.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
 
 
@@ -39,8 +39,8 @@ WINDOW 107 30 993 673 Ruffle
 ### ruffle_b
 ### close
 
-Name     Id MainWindowTitle FileVersion Path                                                                     
-----     -- --------------- ----------- ----                                                                     
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
 ruffle 6056 Ruffle          0.7.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
 
 
@@ -59,8 +59,8 @@ BEFORE version=0.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name     Id MainWindowTitle FileVersion Path                                                                     
-----     -- --------------- ----------- ----                                                                     
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
 ruffle 3856 Ruffle          0.8.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
 
 
@@ -71,8 +71,8 @@ WINDOW 107 30 993 673 Ruffle
 ### ruffle_c
 ### close
 
-Name     Id MainWindowTitle FileVersion Path                                                                     
-----     -- --------------- ----------- ----                                                                     
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
 ruffle 3856 Ruffle          0.8.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
 
 
@@ -104,8 +104,8 @@ BEFORE version=0.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name     Id MainWindowTitle FileVersion Path                                                                     
-----     -- --------------- ----------- ----                                                                     
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
 ruffle 1740 Ruffle          0.8.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
 
 
@@ -116,8 +116,8 @@ WINDOW 59 52 861 684 Ruffle
 ### ruffle_retry_c
 ### close
 
-Name     Id MainWindowTitle FileVersion Path                                                                     
-----     -- --------------- ----------- ----                                                                     
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
 ruffle 1740 Ruffle          0.8.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\ruffle\ruffle.exe
 
 

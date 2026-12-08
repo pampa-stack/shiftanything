@@ -11,6 +11,7 @@ fn main() {
         "the catalog-test-endpoint feature must not be enabled in a release build"
     );
     check_catalog();
+    check_update_key();
     // Signed launcher updates exist where an installed package can be replaced safely.
     println!("cargo::rustc-check-cfg=cfg(signed_updates)");
     let os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
@@ -26,6 +27,21 @@ fn main() {
     assert_eq!(windows["mainBinaryName"].as_str(), Some(product), "Windows mainBinaryName must equal productName");
     println!("cargo::rustc-env=SHIFT_WINDOWS_PRODUCT={product}");
     tauri_build::build()
+}
+
+/// A launcher trusts the update key compiled into it, so a package built with a stale or mistyped key could never
+/// update again. When a build sets the key, it must be the one `packaging/updater-public-key.txt` records.
+fn check_update_key() {
+    let path = "../../packaging/updater-public-key.txt";
+    println!("cargo:rerun-if-changed={path}");
+    println!("cargo:rerun-if-env-changed=SHIFT_LAUNCHER_UPDATE_PUBKEY");
+    if let Some(compiled) = std::env::var_os("SHIFT_LAUNCHER_UPDATE_PUBKEY") {
+        let expected = fs::read_to_string(path).expect("read updater public key");
+        assert!(
+            compiled.to_str().map(str::trim) == Some(expected.trim()),
+            "SHIFT_LAUNCHER_UPDATE_PUBKEY differs from {path}: build with the current updater key"
+        );
+    }
 }
 
 fn check_catalog() {

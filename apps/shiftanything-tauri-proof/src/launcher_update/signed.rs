@@ -464,6 +464,52 @@ mod tests {
         }
     }
 
+    const RECORDED_KEY: &str = include_str!("../../../../packaging/updater-public-key.txt");
+
+    /// A build that compiles an update key compiles exactly the recorded one. Package builds set the key, so running the
+    /// tests with `SHIFT_LAUNCHER_UPDATE_PUBKEY` set checks the key that ships; build.rs refuses any other before this.
+    #[test]
+    fn the_compiled_update_key_is_exactly_the_recorded_one() {
+        if let Some(compiled) = super::PUBLIC_KEY {
+            assert_eq!(compiled.trim(), RECORDED_KEY.trim());
+        }
+    }
+
+    /// The retired key signs only the 0.26.0 bridge; the recorded key signs any version.
+    #[cfg(unix)]
+    #[test]
+    fn the_signing_script_lets_the_retired_key_sign_only_the_bridge() {
+        let policy = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/updater-signing-key.py");
+        // A public key record: algorithm, key ID (little-endian), then the 32 bytes of the key, here zeros.
+        let mut record = b"Ed".to_vec();
+        record.extend(0x2507_AFA0_5790_C9FB_u64.to_le_bytes());
+        record.extend([0; 32]);
+        let retired = STANDARD.encode(format!("untrusted comment: minisign public key: 2507AFA05790C9FB\n{}\n", STANDARD.encode(record)));
+        let accepts = |version: &str, key: &str| {
+            let output = std::process::Command::new("python3").args([policy, version, key]).output().unwrap();
+            output.status.success()
+        };
+        assert!(accepts("0.26.0", &retired));
+        assert!(!accepts("0.27.0", &retired));
+        assert!(!accepts("0.25.1", &retired));
+        assert!(accepts("0.27.0", RECORDED_KEY));
+        assert!(!accepts("0.27.0", "bWluaXNpZ24="));
+    }
+
+    /// The key the builds compile (build.rs refuses any other) opens a channel, and it is not the key retired on 2026-12-08,
+    /// whose private half was exposed: from 0.26.0 on, launchers must trust only the new key.
+    #[test]
+    fn the_recorded_update_key_is_a_valid_channel_key_and_not_the_retired_one() {
+        let recorded = RECORDED_KEY;
+        let (_, accepted) = channel(Some(URL), Some(recorded)).unwrap();
+        let text = String::from_utf8(STANDARD.decode(accepted).unwrap()).unwrap();
+        let (comment, record) = text.split_once('\n').unwrap();
+        let record = STANDARD.decode(record.trim()).unwrap();
+        let key_id: String = record[2..10].iter().rev().map(|byte| format!("{byte:02X}")).collect();
+        assert!(comment.ends_with(&key_id), "the comment names the key's own ID: {comment}");
+        assert_ne!(key_id, "2507AFA05790C9FB");
+    }
+
     #[test]
     fn a_complete_configuration_opens_the_channel_on_its_endpoint_and_trims_the_key() {
         let key = real_key();

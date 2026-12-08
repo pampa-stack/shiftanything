@@ -4,7 +4,7 @@
 
 ## Perché è un ponte
 
-La chiave che firma gli aggiornamenti cambia ([packaging/RELEASE.md](../../../packaging/RELEASE.md#chiave-degli-aggiornamenti)). La 0.26.0 compila la chiave pubblica nuova `9BEADA6A1F5971CC` e i suoi aggiornamenti sono firmati con la vecchia `2507AFA05790C9FB`, così i launcher dalla 0.22 alla 0.25 la installano. Dalla 0.27.0 firma solo la chiave nuova. Una prima serie di pacchetti dal commit `72ad5684` (con la chiave pubblica vecchia compilata) è stata scartata e non è mai stata pubblicata.
+La chiave che firma gli aggiornamenti cambia ([packaging/RELEASE.md](../../../packaging/RELEASE.md#chiave-degli-aggiornamenti)). La 0.26.0 compila la chiave pubblica nuova `9BEADA6A1F5971CC` e i suoi aggiornamenti sono firmati con la vecchia `2507AFA05790C9FB`, così i launcher dalla 0.22 alla 0.25 la installano. Questo referto prova solo il passaggio 0.25.0 → 0.26.0 su Ubuntu e Windows: per i launcher 0.22, 0.23 e 0.24 l'installazione è attesa, perché si fidano della stessa chiave e leggono lo stesso manifest, ma non è stata provata. Dalla 0.27.0 firma solo la chiave nuova. Una prima serie di pacchetti dal commit `72ad5684` (con la chiave pubblica vecchia compilata) è stata scartata e non è mai stata pubblicata.
 
 ## Build e chiave compilata
 
@@ -15,7 +15,7 @@ La chiave che firma gli aggiornamenti cambia ([packaging/RELEASE.md](../../../pa
 
 ## Firme degli aggiornamenti
 
-`package-tauri-updater.sh` con `SHIFT_LAUNCHER_UPDATE_PUBKEY` = chiave nuova e `SHIFT_UPDATER_SIGNING_PUBKEY` = chiave vecchia. La chiave privata è stata letta in un file `600` dentro una cartella temporanea, cancellata alla fine con ricevuta di assenza. Verifica crittografica indipendente con openssl: tre firme valide della chiave `2507AFA05790C9FB`, ciascuna vincolata a `version:0.26.0` ([risultati](signatures.txt)). [Manifest pubblicato](latest.json): `darwin-aarch64`, `linux-x86_64-deb`, `windows-x86_64`.
+`package-tauri-updater.sh` con `SHIFT_LAUNCHER_UPDATE_PUBKEY` = chiave nuova e `SHIFT_UPDATER_SIGNING_PUBKEY` = chiave vecchia. La chiave privata è stata letta in un file `600` dentro una cartella temporanea, cancellata alla fine con ricevuta di assenza. Verifica crittografica indipendente con openssl: tre firme valide della chiave `2507AFA05790C9FB`, ciascuna vincolata a `version:0.26.0` ([risultati](signatures.txt)). [Manifest pubblicato](latest.json): `darwin-aarch64`, `linux-x86_64-deb`, `windows-x86_64`. Il manifest offre già l'aggiornamento Mac (`darwin-aarch64`) ai launcher installati, anche se la prova dell'updater sul Mac non è ancora fatta (vedi sotto); il DMG e l'archivio Mac sono notarizzati e verificati con Gatekeeper.
 
 ## Download anonimi
 
@@ -31,7 +31,7 @@ Avvio normale con HOME/XDG separati su Xvfb. [Stato iniziale](linux/before.json)
 
 VM Windows 11 x64 dell'AX42. Il setup 0.25.0 ufficiale (SHA-256 `61c638ac…`, uguale alla release) è stato reinstallato in silenzio, uscita zero; registro ed eseguibile 0.25.0. Il runner della VM conservava variabili d'ambiente di job precedenti: il [job](windows/rel026b-upd-prep.ps1) ripristina le cartelle utente vere e toglie le variabili `SHIFT_*`, `TAURI_*`, `XDG_*` prima di avviare l'app ([log](windows/prep.log)). Stato: `current=0.25.0`, `available_version=0.26.0`; letta la [finestra prima](windows/before.png).
 
-Un solo click su **Installa** con la tavoletta QMP alle 05:28:40 UTC ([azione](windows/action.txt)). [Dopo](windows/after.log): registro ed eseguibile 0.26.0, processo con finestra, snapshot `current=0.26.0`, `idle`, `up_to_date`; nell'eseguibile installato la chiave nuova c'è e la vecchia no. L'eseguibile installato differisce da quello della cartella di build solo per 3 byte, il marcatore che Tauri scrive nel pacchetto (`__TAURI_BUNDLE_TYPE_VAR_UNK` → `NSS`) ([confronto](windows/exe-diff.log)). Letta la [finestra dopo](windows/after.png): banner sparito.
+Un solo click su **Installa** con la tavoletta QMP alle 05:28:40 UTC, ora dell'host AX42 ([azione](windows/action.txt)). L'orologio della VM è avanti di circa 9 ore: le righe `UTC=` e `UTC_GUEST=` dei log Windows (14:28 e 14:29) sono l'ora del guest, non l'UTC reale; i log e le ore di questo referto seguono l'host. [Dopo](windows/after.log): registro ed eseguibile 0.26.0, processo con finestra, snapshot `current=0.26.0`, `idle`, `up_to_date`; nell'eseguibile installato la chiave nuova c'è e la vecchia no. L'eseguibile installato differisce da quello della cartella di build solo per 3 byte, il marcatore che Tauri scrive nel pacchetto (`__TAURI_BUNDLE_TYPE_VAR_UNK` → `NSS`) ([confronto](windows/exe-diff.log)). Letta la [finestra dopo](windows/after.png): banner sparito.
 
 ## Updater Mac
 

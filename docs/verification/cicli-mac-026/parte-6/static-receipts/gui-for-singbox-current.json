@@ -1,0 +1,41 @@
+{
+  "id": "gui-for-singbox-current",
+  "url": "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-darwin-arm64.zip",
+  "filename": "GUI.for.SingBox-darwin-arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:21:39+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "GUI.for.SingBox.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "GUI.for.SingBox.app"
+      }
+    ]
+  },
+  "bytes": 5568133,
+  "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+  "stop": "InvalidFileException: Invalid file",
+  "published_receipt": {
+    "bytes": 5568133,
+    "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2"
+  },
+  "app_id": "gui-for-singbox",
+  "pair_index": 1,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "1.29.0",
+    "tag": "v1.29.0",
+    "name": "GUI.for.SingBox-darwin-arm64.zip",
+    "url": "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-darwin-arm64.zip",
+    "bytes": 5568133,
+    "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+    "source": "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/tag/v1.29.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-11-10T14:28:10Z"
+  }
+}

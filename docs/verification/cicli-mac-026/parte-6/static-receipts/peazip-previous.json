@@ -1,0 +1,50 @@
+{
+  "id": "peazip-previous",
+  "url": "https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip-11.4.0.DARWIN.aarch64.dmg",
+  "filename": "peazip-11.4.0.DARWIN.aarch64.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:58:00+0100",
+  "checks": {
+    "bundles": [
+      "peazip.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "peazip.app",
+        "identity": {
+          "CFBundleIdentifier": "com.peazip.peazip",
+          "CFBundleShortVersionString": "11.4.0",
+          "CFBundleVersion": "1",
+          "CFBundleExecutable": "peazip"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=peazip",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/content-0/peazip.app: code has no resources but signature indicates they must be present\n"
+      }
+    ]
+  },
+  "bytes": 26237034,
+  "sha256": "b31ec81e13dbe21a6189637855e55b827b2c7de046ba97060b689ace3f6248f9",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": 26237034,
+    "sha256": "b31ec81e13dbe21a6189637855e55b827b2c7de046ba97060b689ace3f6248f9"
+  },
+  "app_id": "peazip",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "11.4.0",
+    "tag": "11.4.0",
+    "name": "peazip-11.4.0.DARWIN.aarch64.dmg",
+    "url": "https://github.com/peazip/PeaZip/releases/download/11.4.0/peazip-11.4.0.DARWIN.aarch64.dmg",
+    "bytes": 26237034,
+    "sha256": "b31ec81e13dbe21a6189637855e55b827b2c7de046ba97060b689ace3f6248f9",
+    "source": "https://github.com/peazip/PeaZip/releases/tag/11.4.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-10-17T06:08:59Z"
+  }
+}

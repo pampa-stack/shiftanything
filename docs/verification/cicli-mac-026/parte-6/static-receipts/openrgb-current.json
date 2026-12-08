@@ -1,0 +1,52 @@
+{
+  "id": "openrgb-current",
+  "url": "https://codeberg.org/OpenRGB/OpenRGB/releases/download/release_1.1/OpenRGB_1.1_MacOS_ARM64_8e16de2.zip",
+  "filename": "OpenRGB_1.1_MacOS_ARM64_8e16de2.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T21:56:50+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [
+      "OpenRGB.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "OpenRGB.app",
+        "identity": {
+          "CFBundleIdentifier": "com.yourcompany.OpenRGB",
+          "CFBundleShortVersionString": "1.0",
+          "CFBundleVersion": "1.0.0",
+          "CFBundleExecutable": "OpenRGB"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.yourcompany.OpenRGB",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      }
+    ]
+  },
+  "bytes": 44436430,
+  "sha256": "b370d3365eaae8b6a9217e7d1b1ffd5fb6ddffaaff3395fd3cac3673df83191f",
+  "stop": "firma Developer ID valida assente",
+  "published_receipt": {
+    "bytes": null,
+    "sha256": null
+  },
+  "app_id": "openrgb",
+  "pair_index": 1,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "1.1",
+    "tag": "OpenRGB_1.1_MacOS_ARM64_8e16de2.zip",
+    "name": "OpenRGB_1.1_MacOS_ARM64_8e16de2.zip",
+    "url": "https://codeberg.org/OpenRGB/OpenRGB/releases/download/release_1.1/OpenRGB_1.1_MacOS_ARM64_8e16de2.zip",
+    "bytes": null,
+    "sha256": null,
+    "source": "https://openrgb.org",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato"
+  }
+}

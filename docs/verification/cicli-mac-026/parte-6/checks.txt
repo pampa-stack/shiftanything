@@ -1,0 +1,43 @@
+Parte 6 — ricerca metadati, controlli reali Air Apple Silicon, 2026-12-08.
+Base main b1447756159bbc62efcccf8d6617c33e9c1e5c44; sorgenti strumento bd7cb5c0 + fix a328ddbf.
+Test soltanto Air, Python Homebrew 3.15, Rust 4 job, target privato .prova/target.
+Agent-pool assente sull’Air: fallback diretto; nessun test sul Pro.
+
+PASS cargo fmt --all --check
+PASS cargo clippy -p artcraft-launcher-core --all-targets -- -D warnings
+PASS cargo test -p artcraft-launcher-core --no-fail-fast: 474 unit + 2 integrazioni, 1 ignored storico.
+PASS Python unittest test_coppie_mac: 13 test, 0 skip.
+PASS Python strumenti coppie_mac/catalogo_remoto/funzioni_catalogo/release_notes/versioni_provate: 84 test, 0 skip.
+ROSSO prima del fix #442: 12 test, 1 failure, notarizzazione positiva classificata firma anziché sandbox.
+VERDE dopo fix: 13 test, compreso replay offline senza richieste a cache mancante.
+La sola modifica finale rispetto ai 13 test è la spaziatura del Markdown prodotto.
+
+Ricerca completa 142/142: 64 coppie candidate, 0 qualifiche; 156 chiamate API seriali iniziali.
+Replay --offline completo: 0 chiamate API, coppie identiche; gruppi corretti firma38/TCC9/altro17.
+124/128 byte pubblicati; 119/128 SHA pubblicati, ignoti lasciati vuoti.
+26 schede con errori di una o più fonti, conservati per riga. Nessuna assenza assoluta dedotta.
+MAIN avvisato prima di qualsiasi ciclo: msg_73ffc892b96c; risposta VIA filtro msg_5d1a294ad96a.
+Nessun binario scaricato/app aperta nella fase di ricerca. Mac183/Linux351/Windows115 invariati.
+Gate CG/AX stretto Air PASS 2026-12-08T20:50:36.144774+00:00; nessun profilo/processo nostro.
+La suite completa native/UI/Tauri/Node/wasm non è stata ripetuta per soli Python/referti.
+La failure fixture Tauri Bash macOS #440 della parte5 resta documentata, fuori perimetro.
+
+PASS runner statico Air: 3 test sintetici (digest diverso blocca PASS; pubblicato ignoto resta ignoto; entrambe le versioni pianificate anche per firme già escluse).
+BUILT-FROM statico: c5e725e8c80a98b6d370dd92260ff559e2e82b8b, quattro sorgenti confrontati Pro/Air, osservatore e permission helper byte-esatti rispetto ai sorgenti del commit.
+
+PASS filtro Air completo: 128/128 pacchetti, 2 PASS della sola Frpc-Desktop 2.1.0→2.1.1.
+Altri esiti per pacchetto: 68 firma assente, 18 nessun bundle, 18 permessi,
+12 DMG non leggibile o SLA (motivo aggregato, non prova di 12 licenze), 8 lipo rifiutato, 2 Info.plist InvalidFile.
+Nessun mismatch di byte/SHA pubblicati e nessun download fallito.
+PASS node strumenti: 21 test, 0 fail/skip, solo Air.
+PASS gate CG/AX finale 2026-12-08T21:35:38.137106+00:00; nessun profilo/processo nostro.
+PASS workdir statici vuoti dopo smontaggio e rimozione dai percorsi scritti prima.
+PASS preferenze default/lista portachiavi uguali allo snapshot statico privato;
+lo snapshot è successivo all’avvio delle prime ispezioni, prima di ogni apertura app (nessuna in parte6).
+Main674c3801 (nuove verifiche Windows) unita in4b076797: solo fonte Windows/qualifiche altrui nella main;
+nessuna immagine Mac aggiunta dalla parte6. Mac183/Linux351/Windows124 dopo aggiornamento main.
+La prova Frpc sarà separata da questa PR dello script/fix442; 0 qualifiche parte6.
+
+Chiusura: Frpc ciclo reale PASS separato nella PR446; parte6 resta0qualifiche.
+STOP MAIN3d50 rispettato: nessun altro ciclo/filtro. Cargo clean Air 32904file/11.3GiB; scratch proprio parte6/frpc rimosso da elenco esatto dopo archivio privato sul Pro. Helper/backup storici proof e stash conservati. CG/AX finale22:04:29UTC PASS.
+release-notes.py origin/main674 e HEAD: exit2 edizione congelata non allineata, mai riportato PASS.

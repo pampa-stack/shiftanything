@@ -18,38 +18,9 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed portable ZIP: catalog id, repository, whether the
 /// executable reports its version with a trailing `.0` (`2.0.0.0` for `2.0.0`), and the executable's name when it is
 /// not `<id>.exe` (empty otherwise).
-pub const APPS: &[(&str, &str, bool, &str)] = &[("restic-browser", "emuell/restic-browser", false, ""), ("upscayl", "upscayl/upscayl", true, "")];
+pub const APPS: &[(&str, &str, bool, &str)] = &[];
 
-pub const RECEIPTS: &[Receipt] = &[
-    Receipt {
-        repo: "upscayl/upscayl",
-        tag: "v2.11.5",
-        name: "upscayl-2.11.5-win.zip",
-        size: 266_427_610,
-        sha256: "48733847804d4534b4f35239a1f0513ec86669e0c78b936cdf7c01ec2ff9a966",
-    },
-    Receipt {
-        repo: "upscayl/upscayl",
-        tag: "v2.15.0",
-        name: "upscayl-2.15.0-win.zip",
-        size: 304_247_780,
-        sha256: "6aa2f137ce45bac3877c5634bb0829f398ed757cbf4a72ccdef12b7473407823",
-    },
-    Receipt {
-        repo: "emuell/restic-browser",
-        tag: "v0.3.2",
-        name: "Restic-Browser-v0.3.2-windows.zip",
-        size: 2_623_106,
-        sha256: "62603e4629895591caec57310a14ee1eaadd641bae08fde5de332062046d253d",
-    },
-    Receipt {
-        repo: "emuell/restic-browser",
-        tag: "v0.3.3",
-        name: "Restic-Browser-v0.3.3-windows.zip",
-        size: 4_137_452,
-        sha256: "1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef",
-    },
-];
+pub const RECEIPTS: &[Receipt] = &[];
 
 /// The repository, the `.0` spelling and the executable name of an app with a reviewed ZIP.
 pub fn recipe_of(id: &str) -> Option<(&'static str, bool, &'static str)> {

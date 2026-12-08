@@ -1,9 +1,11 @@
 # Schede provate e non verificate (lotto Windows C)
 
-Sette candidate MSI o ZIP del [censimento](../candidate.md) sono state provate nella VM A e non entrano nel conteggio. Per ognuna: l'esito e il motivo. Nessuna è stata lasciata installata nella VM.
+Nove candidate MSI o ZIP del [censimento](../candidate.md) sono state provate nella VM A e non entrano nel conteggio (le prime due hanno un ciclo tecnicamente passato). Per ognuna: l'esito e il motivo. Nessuna è stata lasciata installata nella VM.
 
 | Scheda | Pacchetto | Esito | Motivo |
 |---|---|---|---|
+| Upscayl | ZIP 2.11.5 → 2.15.0 | Ciclo passato, non contata | Nessun digest upstream: né digest sulla pagina né `SHA256SUMS` (solo `latest.yml` del setup `.exe`). Le misure host e VM coincidono ma non hanno una fonte indipendente. [Log](../upscayl/cycle.log). |
+| Restic Browser | ZIP 0.3.2 → 0.3.3 | Ciclo passato, non contata | La 0.3.3 ha il digest sulla pagina ed è uguale; la 0.3.2 no, e senza fonte upstream per entrambe le versioni la coppia non si conta. [Log](../restic-browser/cycle.log). |
 | Nuclear | MSI `player@1.57.0` → `player@1.58.0` | Non si installa | Il launcher ammette nei tag di release solo `[A-Za-z0-9._+-]` (`valid_tag`); i tag di Nuclear contengono `@`. Il passo di installazione si ferma con «no release found» prima di scaricare. Allargare quel controllo cambia un validatore condiviso e non è parte di questo lavoro. |
 | GanttProject | MSI 3.3.3330 → 3.4.3400 | Non aggiornabile | Le due versioni sono prodotti diversi: UpgradeCode `{6B0B9CEF-…}` e `{A628A08B-…}`, cartella `C:\Program Files\GanttProject-3.3` e eseguibile `GanttProject-3.3.exe` con la versione nel nome. L'MSI 3.3.3330 si installa (rilevata la versione) e si rimuove pulito, ma un aggiornamento 3.3 → 3.4 non esiste per Windows Installer, e la ricetta non può nominare un eseguibile che cambia a ogni versione. I due MSI non sono firmati. |
 | HandBrake | ZIP 1.11.1 → 1.11.2 | Non si apre | Il pacchetto passa la verifica (installazione riuscita, digest uguale alla pagina) ma il processo resta vivo con una finestra senza contenuto titolata `HandBrake.exe`: l'interfaccia richiede il runtime .NET Desktop e nella VM `dotnet` non c'è. Non installo runtime nella VM condivisa. |

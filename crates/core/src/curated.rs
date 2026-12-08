@@ -2672,27 +2672,6 @@ pub const GMPUBLISHER: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
-pub const RESTIC_BROWSER: crate::CraftApp = crate::CraftApp {
-    id: "restic-browser",
-    name: "Restic Browser",
-    tagline: "Browse and restore restic backups",
-    repo: "emuell/restic-browser",
-    former_repo: None,
-    former_ids: &[],
-    former_names: &[],
-    former_bundles: &[],
-    color: [90, 130, 190],
-    ink_light: [45, 70, 120],
-    ink_dark: [180, 205, 240],
-    kind: crate::catalog::AppKind::Community,
-    publisher: "emuell",
-    msi_publisher: None,
-    bundle: None,
-    site: Some("https://github.com/emuell/restic-browser"),
-    mac_bundle_name: None,
-    mac_team: None,
-};
-
 pub const FRPC_DESKTOP: crate::CraftApp = crate::CraftApp {
     id: "frpc-desktop",
     name: "Frpc Desktop",
@@ -5123,7 +5102,6 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     KENSAKU,
     GMPUBLISHER,
     FRPC_DESKTOP,
-    RESTIC_BROWSER,
     AIDER_DESK,
     SCUMMVM,
     GHOST_DOWNLOADER,

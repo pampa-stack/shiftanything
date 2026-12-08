@@ -1315,7 +1315,6 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
         crate::curated::KENSAKU.id,
         crate::curated::GMPUBLISHER.id,
         crate::curated::FRPC_DESKTOP.id,
-        crate::curated::RESTIC_BROWSER.id,
     ]
     .iter()
     .any(|id| stems.contains(id))
@@ -1612,25 +1611,23 @@ mod tests {
         }
     }
 
-    /// Apps with a reviewed portable ZIP in the table (`windows_zip_recipe`) are offered on Windows x64 only, at the exact reviewed bytes.
+    /// Every app of the portable-ZIP table (`windows_zip_recipe`) is offered on Windows x64 only, at the exact reviewed bytes of each receipt.
     #[test]
     fn table_windows_zips_require_the_reviewed_bytes_and_x64() {
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         let arm = Platform { arch: Arch::Arm64, ..windows };
-        for (id, tags) in [
-            ("restic-browser", [("v0.3.2", "Restic-Browser-v0.3.2-windows.zip"), ("v0.3.3", "Restic-Browser-v0.3.3-windows.zip")]),
-            ("upscayl", [("v2.11.5", "upscayl-2.11.5-win.zip"), ("v2.15.0", "upscayl-2.15.0-win.zip")]),
-        ] {
-            let repo = crate::release::reviewed_windows_zip_repo(id).unwrap();
-            for (tag, name) in tags {
-                let mut release = crate::release::release_from_sums(repo, tag, &[]);
+        for (id, repo, ..) in crate::windows_zips::APPS {
+            let receipts: Vec<_> = crate::windows_zips::RECEIPTS.iter().filter(|receipt| receipt.repo == *repo).collect();
+            assert!(receipts.len() >= 2, "{id} needs the receipts of two versions");
+            for receipt in receipts {
+                let mut release = crate::release::release_from_sums(repo, receipt.tag, &[]);
                 let (asset, kind) = pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).expect("reviewed ZIP");
-                assert_eq!((kind, asset.name.as_str()), (PackageKind::PortableZip, name));
+                assert_eq!((kind, asset.name.as_str()), (PackageKind::PortableZip, receipt.name));
                 assert!(pick_asset(&release, &[id], arm, &[PackageKind::PortableZip]).is_none());
                 assert!(pick_asset(&release, &[id], windows, &[PackageKind::Msi]).is_none());
                 assert!(recipe_platform_verified(&[id], windows) && !recipe_platform_verified(&[id], arm));
-                release.assets.iter_mut().find(|asset| asset.name == name).unwrap().sha256 = Some("0".repeat(64));
-                assert!(pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).is_none(), "changed bytes of {id} {tag}");
+                release.assets.iter_mut().find(|asset| asset.name == receipt.name).unwrap().sha256 = Some("0".repeat(64));
+                assert!(pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).is_none(), "changed bytes of {id} {}", receipt.tag);
             }
         }
     }

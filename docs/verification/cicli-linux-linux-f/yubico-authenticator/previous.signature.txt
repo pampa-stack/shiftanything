@@ -1,0 +1,19 @@
+commit cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7
+Parent:  c870287ac245baecce8b757f8d71b453d477edc076140e5024b982c8f20ca8e9
+ContentChecksum:  d835e7da6a8e0965610304c9706fa1b70835c1d1946488b7e6aa51b7cfab02dd
+Date:  2026-06-16 11:32:30 +0000
+
+    Merge pull request #141 from flathub/update-master-ee51815 (ff86a0497f72)
+
+    Name: com.yubico.yubioath
+    Arch: x86_64
+    Branch: stable
+    Built with: Flatpak 1.18.1
+
+Found 1 signature:
+
+  Signature made Tue Jun 16 12:00:52 2026 using RSA key ID 562702E9E3ED7EE8
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+  Key expires Mon Jun 14 13:19:40 2027
+  Primary key expires Mon Jun 14 13:18:56 2027

@@ -1,0 +1,21 @@
+INFO 
+INFO Yubico Authenticator - Graphical interface for displaying OATH codes with a
+INFO YubiKey
+INFO 
+INFO           ID: com.yubico.yubioath
+INFO          Ref: app/com.yubico.yubioath/x86_64/stable
+INFO         Arch: x86_64
+INFO       Branch: stable
+INFO      Version: 7.4.0
+INFO      License: BSD-2-Clause
+INFO       Origin: flathub
+INFO   Collection: org.flathub.Stable
+INFO Installation: user
+INFO    Installed: 142.8 MB
+INFO      Runtime: org.freedesktop.Platform/x86_64/25.08
+INFO          Sdk: org.freedesktop.Sdk/x86_64/25.08
+INFO 
+INFO       Commit: cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7
+INFO       Parent: c870287ac245baecce8b757f8d71b453d477edc076140e5024b982c8f20ca8e9
+INFO      Subject: Merge pull request #141 from flathub/update-master-ee51815 (ff86a0497f72)
+INFO         Date: 2026-06-16 11:32:30 +0000

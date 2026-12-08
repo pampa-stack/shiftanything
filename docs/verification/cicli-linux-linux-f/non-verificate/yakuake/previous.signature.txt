@@ -1,0 +1,19 @@
+commit 6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac
+Parent:  d10cf3579206f29e80daf50fa7f8c2976241d6a3d562f46c2d84e89121b226dc
+ContentChecksum:  c2fd728412d6795f17e562986aac662d2fb96513f5e44eea0df8347902e8f82a
+Date:  2026-11-12 23:32:47 +0000
+
+    Konsole: Disable ssh support (157689d2b73d)
+
+    Name: org.kde.yakuake
+    Arch: x86_64
+    Branch: stable
+    Built with: Flatpak 1.18.1
+
+Found 1 signature:
+
+  Signature made Fri Nov 13 00:00:11 2026 using RSA key ID 562702E9E3ED7EE8
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+  Key expires Mon Jun 14 13:19:40 2027
+  Primary key expires Mon Jun 14 13:18:56 2027

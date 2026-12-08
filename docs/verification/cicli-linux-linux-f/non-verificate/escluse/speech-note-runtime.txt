@@ -1,0 +1,8 @@
+# runtime di Speech Note (letto 2026-12-08 12:59 UTC dal remoto Flathub)
+org.kde.Platform/x86_64/5.15-24.08
+--- ref richiesto:
+         ID: org.kde.Platform
+        Ref: runtime/org.kde.Platform/x86_64/5.15-24.08
+       Arch: x86_64
+--- runtime KDE 5.15 presenti sul remoto:
+runtime/org.kde.Platform/x86_64/5.15-25.08

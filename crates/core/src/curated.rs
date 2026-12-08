@@ -5130,6 +5130,7 @@ pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     crate::archivi_linux::BESZEL,
     crate::archivi_linux::EZBOOKKEEPING,
     crate::archivi_linux::BACKREST,
+    crate::archivi_linux::CERTIMATE,
     AIONUI,
     RUFFLE,
     SIGIL,

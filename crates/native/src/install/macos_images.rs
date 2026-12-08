@@ -95,7 +95,8 @@ fn still_the_noted_one(note: &Note, info: &plist::Value) -> bool {
     let list = |dict: &plist::Dictionary, key: &str| dict.get(key).and_then(plist::Value::as_array).cloned().unwrap_or_default();
     let Some(info) = info.as_dictionary() else { return false };
     let mounted_from_it = list(info, "images").iter().filter_map(plist::Value::as_dictionary).any(|image| {
-        text(image, "image-path").as_ref() == Some(&note.image)
+        // macOS reports the path as it was given (`/var/…`); the note holds the resolved one.
+        text(image, "image-path").and_then(|path| path.canonicalize().ok()).as_ref() == Some(&note.image)
             && list(image, "system-entities")
                 .iter()
                 .filter_map(plist::Value::as_dictionary)

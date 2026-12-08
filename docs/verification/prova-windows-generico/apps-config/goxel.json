@@ -1,0 +1,11 @@
+{
+ "id": "goxel",
+ "name": "Goxel",
+ "kind": "zip",
+ "url": "https://github.com/guillaumechereau/goxel/releases/download/v0.15.1/goxel-0.15.1-windows.zip",
+ "file": "goxel-0.15.1-windows.zip",
+ "tag": "v0.15.1",
+ "sha256": "d752773e3190b6c4a85bc0ed6426da05fea64e22c1655b632861aa87de15e843",
+ "size": 3220679,
+ "build": 2
+}

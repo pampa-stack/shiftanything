@@ -25,6 +25,7 @@ EXTS = (".md", ".txt", ".csv", ".tsv", ".log", ".json")
 # non è quella della scheda in quel commit. La derivazione le tiene, non le indovina.
 MANUALI = {
     ("linux", "x64", "yubico-authenticator"): "7.4.1",  # cicli-linux-linux-f/README.md: «7.4.0 → 7.4.1» (Flatpak)
+    ("windows", "x64", "orca"): "1.4.297",  # cicli-windows-w2-026/orca/cycle.log: «PASS update: Orca updated to 1.4.297»
     ("linux", "x64", "duplicati"): "v2.4.1.2_stable_2026-11-30",  # cicli-linux-linux-e-2/duplicati/lifecycle.log: «updated to 2.4.1.2»
 }
 
@@ -62,6 +63,21 @@ PASSED = re.compile(r"(?<![\w-])(pass|passed|passato|passati|riuscit[oaie]|ok|ve
 FAILED = re.compile(r"(?<![\w-])(fail|failed|fallit[oaie]|ko|errore|errori|error|bloccat[oaie]|non riuscit[oaie])(?![\w-])|❌")
 
 
+_COVER = {}
+
+
+def cover(path):
+    """L'inizio del README della cartella del referto (le prime 4000 lettere): dice su quale macchina è stato fatto il ciclo."""
+    parts = path.replace("\\", "/").split("/")
+    folder = "/".join(parts[:3])
+    if folder not in _COVER:
+        try:
+            _COVER[folder] = open(os.path.join(folder, "README.md"), encoding="utf-8", errors="ignore").read(4000).lower()
+        except OSError:
+            _COVER[folder] = ""
+    return _COVER[folder]
+
+
 ARROW_ANY = re.compile(r"(→|->)")
 
 
@@ -85,7 +101,7 @@ def valid_for(line, path, system, arch, version):
         return False
     # L'architettura va nominata, dalla riga o (se la riga tace) dal nome del file/cartella del referto, e deve essere questa:
     # senza nome non vale (la voce resta sconosciuta).
-    for text in (line, spaced(path)):
+    for text in (line, spaced(path), cover(path)):
         archs = {name for name, found in ARCHS.items() if found.search(text)}
         if archs:
             if arch not in archs:

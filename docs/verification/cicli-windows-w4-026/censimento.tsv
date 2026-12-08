@@ -2,7 +2,7 @@ id	nome	motivo	tipo	attuale	precedente	nota
 photocraft	PhotoCraft	verificata				
 handy	Handy	verificata				
 meetily	Meetily Community	verificata				
-rizzo-pii	Rizzo-PII	candidata	setup_exe	v2.2.0	v2.1.0	
+rizzo-pii	Rizzo-PII	architettura_da_accertare				
 normcap	NormCap	verificata				
 libreoffice	LibreOffice	verificata				
 joplin	Joplin	verificata				
@@ -72,9 +72,9 @@ filelight	Filelight	fonte_non_github
 flatseal	Flatseal	release_illeggibili				
 warehouse	Warehouse	nessun_pacchetto				
 firmware	Firmware	fonte_non_github				
-czkawka	Czkawka	candidata	exe	12.0.2	12.0.1	
+czkawka	Czkawka	architettura_da_accertare				
 localsend	LocalSend	verificata				
-raspberry-pi-imager	Raspberry Pi Imager	candidata	exe	v2.0.12	v2.0.11.1	
+raspberry-pi-imager	Raspberry Pi Imager	architettura_da_accertare				
 yakuake	Yakuake	fonte_non_github				
 mission-center	Mission Center	fonte_non_github				
 wireshark	Wireshark	fonte_non_github				
@@ -92,8 +92,8 @@ scribus	Scribus	fonte_non_github
 synfig-studio	Synfig Studio	candidata	exe	v1.5.5	v1.5.4	
 drawing	Drawing	nessun_pacchetto				
 librecad	LibreCAD	candidata	exe	v2.2.1.6	v2.2.1.5	
-openscad	OpenSCAD	nessun_pacchetto				
-prusaslicer	PrusaSlicer	candidata	setup_exe	version_2.9.7	version_2.9.6	
+openscad	OpenSCAD	una_sola_release				
+prusaslicer	PrusaSlicer	architettura_da_accertare				
 ultimaker-cura	UltiMaker Cura	gia_provata				«Failed to probe OpenGL» nella VM
 godot-engine	Godot Engine	verificata				
 lmms	LMMS	candidata	exe	v1.2.2	v1.2.1	
@@ -112,8 +112,8 @@ passwords-and-keys	Passwords and Keys	fonte_non_github
 ungoogled-chromium	Ungoogled Chromium	nessun_pacchetto				
 floorp	Floorp	candidata	setup_exe	v12.21.4	v12.21.3	
 librewolf	LibreWolf	fonte_non_github				
-zen	Zen	candidata	setup_exe	1.25.1b	1.25b	
-musicbrainz-picard	MusicBrainz Picard	candidata	setup_exe	release-3.0.6	release-3.0.5	
+zen	Zen	architettura_da_accertare				
+musicbrainz-picard	MusicBrainz Picard	architettura_da_accertare				
 rhythmbox	Rhythmbox	fonte_non_github				
 strawberry-music-player	Strawberry Music Player	nessun_pacchetto				
 nicotine	Nicotine+	candidata	zip	3.3.11	3.3.10	
@@ -132,7 +132,7 @@ gnome-clocks	GNOME Clocks	fonte_non_github
 ark	Ark	fonte_non_github				
 file-roller	File Roller	fonte_non_github				
 simple-scan	Simple Scan	fonte_non_github				
-opentoonz	OpenToonz	candidata	setup_exe	v1.8.0	v1.8.0rc	
+opentoonz	OpenToonz	architettura_da_accertare				
 neochat	NeoChat	fonte_non_github				
 gnu-octave	GNU Octave	fonte_non_github				
 db-browser-for-sqlite	DB Browser for SQLite	verificata				
@@ -146,11 +146,11 @@ pdfarranger	PDF Arranger	verificata
 musescore	MuseScore Studio	verificata				
 ruffle	Ruffle	solo_prerelease				
 audacious	Audacious	nessun_pacchetto				
-dosbox-x	DOSBox-X	candidata	setup_exe	dosbox-x-v2026.12.01-osfree	dosbox-x-v2026.12.01-ai	
+dosbox-x	DOSBox-X	candidata	zip	dosbox-x-v2026.12.01-osfree	dosbox-x-v2026.12.01-ai	
 scummvm	ScummVM	nessun_pacchetto				
 openttd	OpenTTD	nessun_pacchetto				
 openra	OpenRA	candidata	exe	release-20250330	release-20250303	
-gnucash	GnuCash	candidata	setup_exe	5.17	5.16	
+gnucash	GnuCash	architettura_da_accertare				
 homebank	HomeBank	fonte_non_github				
 qgis	QGIS	nessun_pacchetto				
 stellarium	Stellarium	candidata	exe	v26.3	v26.2	
@@ -158,7 +158,7 @@ wxmaxima	wxMaxima	candidata	exe	Version-26.12.0	Version-26.10.0
 scilab	Scilab	fonte_non_github				
 frescobaldi	Frescobaldi	verificata				
 kid3	Kid3	fonte_non_github				
-hydrus	Hydrus	candidata	setup_exe	v697	v696	
+hydrus	Hydrus	architettura_da_accertare				
 gromit	Gromit-MPX	nessun_pacchetto				
 kicad	KiCad	fonte_non_github				
 geany	Geany	gia_provata				la 2.0.0 non ha digest
@@ -169,29 +169,29 @@ openrgb	OpenRGB	fonte_non_github
 opentabletdriver	OpenTabletDriver	candidata	zip	v0.6.8.1	v0.6.8	
 blockbench	Blockbench	candidata	exe	v5.2.4	v5.2.3	
 bazaar	Bazaar	fonte_non_github				
-mesh-lab	MeshLab	candidata	exe	MeshLab-2025.07	MeshLab-2023.12	
+mesh-lab	MeshLab	una_sola_release				
 headlamp	Headlamp	verificata				
 lapce	Lapce	verificata				
 notepadnext	Notepad Next	gia_provata				già provata e non verificata
 zim	Zim	release_illeggibili				
 abiword	AbiWord	fonte_non_github				
-lazpaint	LazPaint	candidata	zip	v7.3	v7.2.2	
+lazpaint	LazPaint	candidata	setup_exe	v7.3	v7.2.2	
 freac	fre:ac	verificata				
 subtitlecomposer	Subtitle Composer	fonte_non_github				
-famistudio	FamiStudio	candidata	zip	4.5.4	4.5.3	
+famistudio	FamiStudio	architettura_da_accertare				
 jami	Jami	fonte_non_github				
 mumble	Mumble	verificata				
 liferea	Liferea	nessun_pacchetto				
-angryip	Angry IP Scanner	candidata	setup_exe	3.12.2	3.12.1	
+angryip	Angry IP Scanner	architettura_da_accertare				
 virt-manager	Virtual Machine Manager	nessun_pacchetto				
-seamly	Seamly2D	candidata	zip	v2026.12.7.131	v2026.11.30.131	
-goxel	Goxel	candidata	zip	v0.15.1	v0.15.0	
+seamly	Seamly2D	architettura_da_accertare				
+goxel	Goxel	architettura_da_accertare				
 kstars	KStars	fonte_non_github				
 jasp	JASP	verificata				
 qalculate	Qalculate! (GTK)	verificata				
 gnome-connections	Connections	fonte_non_github				
 openutau	OpenUtau	solo_prerelease				
-rssguard	RSS Guard	candidata	exe	5.3.0	5.2.5	
+rssguard	RSS Guard	architettura_da_accertare				
 kaneo	Kaneo	senza_finestra				
 plane	Plane Community	senza_finestra				
 paperless-ngx	Paperless-ngx	senza_finestra				
@@ -203,7 +203,7 @@ onlyoffice	ONLYOFFICE Desktop Editors	verificata
 sharex	ShareX	candidata	setup_exe	v22.5.0	v22.4.0	
 actual	Actual Budget	verificata				
 siyuan	SiYuan	solo_prerelease				
-saber	Saber	candidata	setup_exe	v1.38.0	v1.37.2	
+saber	Saber	architettura_da_accertare				
 naps2	NAPS2	verificata				
 losslesscut	LosslessCut	solo_formati_non_installabili				
 zotero	Zotero	release_illeggibili				
@@ -217,11 +217,11 @@ qownnotes	QOwnNotes	verificata
 pdf4qt	PDF4QT	verificata				
 sumatrapdf	SumatraPDF	nessun_pacchetto				
 pdfsam-basic	PDFsam Basic	verificata				
-openboard	OpenBoard	candidata	setup_exe	v1.7.7	v1.7.6	
+openboard	OpenBoard	architettura_da_accertare				
 anki	Anki	verificata				
 sigil	Sigil	verificata				
 rapidraw	RapidRAW	verificata				
-upscayl	Upscayl	candidata	exe	v2.15.0	v2.11.5	
+upscayl	Upscayl	architettura_da_accertare				
 nomacs	nomacs	verificata				
 qview	qView	gia_provata				ZIP con due cartelle radice, rifiutato
 iina	IINA	nessun_pacchetto				
@@ -231,7 +231,7 @@ hydrogen	Hydrogen	candidata	exe	1.2.7	1.2.6
 furnace	Furnace	verificata				
 tenacity	Tenacity	fonte_non_github				
 glaxnimate	Glaxnimate	fonte_non_github				
-leocad	LeoCAD	candidata	exe	v26.09	v25.09	
+leocad	LeoCAD	architettura_da_accertare				
 librepcb	LibrePCB	nessun_pacchetto				
 peazip	PeaZip	verificata				
 copyq	CopyQ	gia_provata				nessuna scheda-ricetta nel codice
@@ -241,7 +241,7 @@ jan	Jan	verificata
 alpaca	Alpaca	nessun_pacchetto				
 anythingllm	AnythingLLM	gia_provata				la setup da 396 MB non finisce entro 15 minuti nel probe
 osaurus	Osaurus	nessun_pacchetto				
-ollama	Ollama	candidata	setup_exe	v0.40.21	v0.40.20	
+ollama	Ollama	candidata	zip	v0.40.21	v0.40.20	
 librechat	LibreChat	senza_finestra				
 docsgpt	DocsGPT	senza_finestra				
 aionui	AionUi	nessun_pacchetto				
@@ -252,7 +252,7 @@ neovide	Neovide	verificata
 bruno	Bruno	verificata				
 dbeaver-ce	DBeaver Community	candidata	exe	26.3.0	26.2.5.2	
 zed	Zed	candidata	exe	v1.31.0	v1.30.2	
-sioyek	Sioyek	candidata	zip	v2.0.0	v1.5.0	
+sioyek	Sioyek	architettura_da_accertare				
 gpt4all	GPT4All	candidata	setup_exe	v3.10.0	v3.9.0	
 docmost	Docmost Community	senza_finestra				
 leantime	Leantime	senza_finestra				
@@ -273,7 +273,7 @@ krayin	Krayin CRM	senza_finestra
 prestashop	PrestaShop Core	senza_finestra				
 woocommerce	WooCommerce	senza_finestra				
 bagisto	Bagisto	senza_finestra				
-ganttproject	GanttProject	candidata	msi	ganttproject-3.4.3400	ganttproject-3.3.3330	
+ganttproject	GanttProject	architettura_da_accertare				
 kanboard	Kanboard	senza_finestra				
 wekan	WeKan	senza_finestra				
 vikunja	Vikunja Open Source	senza_finestra				
@@ -284,11 +284,11 @@ cloudcompare	CloudCompare	nessun_pacchetto
 grass-gis	GRASS GIS	nessun_pacchetto				
 openorienteering-mapper	OpenOrienteering Mapper	candidata	exe	v0.9.6	v0.9.5	
 webodm	WebODM	senza_finestra				
-nvda	NVDA	candidata	exe	release-2026.3.2	release-2026.3.1	
+nvda	NVDA	architettura_da_accertare				
 keycastr	KeyCastr	nessun_pacchetto				
 input-remapper	Input Remapper	nessun_pacchetto				
 speech-note	Speech Note	nessun_pacchetto				
-celestia	Celestia	candidata	exe	1.6.4	1.6.3	
+celestia	Celestia	architettura_da_accertare				
 gcompris	GCompris	fonte_non_github				
 labplot	LabPlot	fonte_non_github				
 jamovi	jamovi	nessun_pacchetto				
@@ -302,19 +302,19 @@ vibe-transcribe	Vibe	verificata
 openwhispr	OpenWhispr Local	gia_provata				la finestra non si trova nella VM
 kooha	Kooha	nessun_pacchetto				
 easyeffects	Easy Effects	release_illeggibili				
-umi-ocr	Umi-OCR	candidata	exe	v2.1.5	v2.1.4	
-esearch	eSearch	nessun_pacchetto				
-openrefine	OpenRefine	candidata	setup_exe	3.10.1	3.10.0	
+umi-ocr	Umi-OCR	architettura_da_accertare				
+esearch	eSearch	candidata	exe	15.8.0	15.7.1	
+openrefine	OpenRefine	architettura_da_accertare				
 memos	Memos	senza_finestra				
 ezbookkeeping	ezBookkeeping	senza_finestra				
 gatus	Gatus	senza_finestra				
 everywhere	Everywhere	una_sola_release				
 live-captions	Live Captions	nessun_pacchetto				
-text-grab	Text Grab	candidata	exe	v4.17.1	v4.16.0	
+text-grab	Text Grab	candidata	zip	v4.17.1	v4.16.0	
 pensieve	Pensieve	senza_finestra				
 deepchat	DeepChat	verificata				
 subtitle-edit	Subtitle Edit	solo_prerelease				
-chainner	chaiNNer	candidata	setup_exe	v0.26.1	v0.26.0	
+chainner	chaiNNer	candidata	zip	v0.26.1	v0.26.0	
 ghost-downloader-3	Ghost Downloader 3	candidata	setup_exe	v4.6.6	v4.6.5	
 mister-download-manager	Mister Download Manager	verificata				
 clash-verge-rev	Clash Verge Rev	gia_provata				la setup scrive HKLM, un servizio in ProgramData e il Menu Start di tutti: per macchina
@@ -324,7 +324,7 @@ ebook2audiobook	ebook2audiobook	senza_finestra
 videolingo	VideoLingo	senza_finestra				
 karakeep	Karakeep	senza_finestra				
 open-notebook	Open Notebook	senza_finestra				
-deeptutor	DeepTutor	candidata	setup_exe	v1.7.5	v1.7.4	
+deeptutor	DeepTutor	architettura_da_accertare				
 openmaic	OpenMAIC	senza_finestra				
 weknora	WeKnora	senza_finestra				
 odysseus	Odysseus	senza_finestra				
@@ -355,13 +355,13 @@ drawdb	drawDB	senza_finestra
 drawpile	Drawpile	verificata				
 duplicati	Duplicati	verificata				
 dust3d	Dust3D	nessun_pacchetto				
-dyad	Dyad Community	candidata	setup_exe	v1.25.0	v1.24.0	
+dyad	Dyad Community	architettura_da_accertare				
 enchanted-llm	Enchanted	nessun_pacchetto				
 etherpad	Etherpad	senza_finestra				
 excalidraw	Excalidraw	senza_finestra				
 flameshot	Flameshot	verificata				
-flow-launcher	Flow Launcher	candidata	setup_exe	v2.1.4	v2.1.3	
-fontforge	FontForge	candidata	exe	20251009	20230101	
+flow-launcher	Flow Launcher	architettura_da_accertare				
+fontforge	FontForge	una_sola_release				
 freshrss	FreshRSS	senza_finestra				
 friction	Friction	candidata	setup_exe	v1.0.0	v1.0.0-rc.3	
 github-desktop	GitHub Desktop	candidata	msi	release-3.7.2	release-3.7.1	
@@ -371,12 +371,12 @@ jellyfin	Jellyfin	senza_finestra
 jellyfin-desktop	Jellyfin Desktop	candidata	exe	v1.12.0	v1.11.1	
 kap	Kap	nessun_pacchetto				
 keycloak	Keycloak	senza_finestra				
-koboldcpp	KoboldCpp	candidata	exe	v1.126.2	v1.125.1	
+koboldcpp	KoboldCpp	architettura_da_accertare				
 ksnip	Ksnip	verificata				
 langflow	Langflow	senza_finestra				
 localai	LocalAI Desktop	candidata	setup_exe	v5.2.0	v5.1.1	
 mailcow-dockerized	mailcow	senza_finestra				
-mandelbulber	Mandelbulber	candidata	setup_exe	2.35	2.34	
+mandelbulber	Mandelbulber	candidata	zip	2.35	2.34	
 material-maker	Material Maker	verificata				
 meshroom	Meshroom	una_sola_release				
 powertoys	Microsoft PowerToys	candidata	setup_exe	v0.102.3290	v0.102.3101	
@@ -409,7 +409,7 @@ surge-xt	Surge XT	una_sola_release
 swarmui	SwarmUI	senza_finestra				
 syncthing	Syncthing	senza_finestra				
 docs	Teedy	senza_finestra				
-textgen	textgen	candidata	zip	v4.9	v4.8	
+textgen	textgen	architettura_da_accertare				
 tigervnc	TigerVNC Viewer	nessun_pacchetto				
 vaultwarden	Vaultwarden	senza_finestra				
 vokoscreenng	vokoscreenNG	nessun_pacchetto				
@@ -483,19 +483,19 @@ tunnelblick	Tunnelblick	nessun_pacchetto
 amnezia-vpn	AmneziaVPN	candidata	exe	5.1.1.10	5.1.0.6	
 openvpn-gui	OpenVPN GUI	release_illeggibili				
 rescuezilla	Rescuezilla	nessun_pacchetto				
-restic-browser	Restic Browser	candidata	zip	v0.3.3	v0.3.2	
+restic-browser	Restic Browser	architettura_da_accertare				
 caesium	Caesium Image Compressor	verificata				
 imageoptim	ImageOptim	release_illeggibili				
 photodemon	PhotoDemon	nessun_pacchetto				
 shutter-encoder	Shutter Encoder	nessun_pacchetto				
-sonobus	SonoBus	candidata	exe	1.7.2	1.7.1	
+sonobus	SonoBus	architettura_da_accertare				
 azuracast	AzuraCast	senza_finestra				
 kimai	Kimai	senza_finestra				
 corteza	Corteza	senza_finestra				
 zammad	Zammad	senza_finestra				
 frappe-helpdesk	Frappe Helpdesk	senza_finestra				
 glpi	GLPI Community	senza_finestra				
-softether-vpn-client	SoftEther VPN Client	nessun_pacchetto				
+softether-vpn-client	SoftEther VPN Client	candidata	exe	v4.44-9807-rtm	v4.43-9799-beta	
 mullvad-browser	Mullvad Browser	candidata	exe	16.0.4	16.0.3	
 aliasvault	AliasVault	senza_finestra				
 harbor	Harbor	senza_finestra				
@@ -506,10 +506,10 @@ headplane	Headplane	senza_finestra
 casdoor	Casdoor	senza_finestra				
 zitadel	ZITADEL	senza_finestra				
 lulu	LuLu	nessun_pacchetto				
-system-informer	System Informer	candidata	setup_exe	v4.0.26241.138	v3.2.25011.2103	
+system-informer	System Informer	architettura_da_accertare				
 onionshare	OnionShare	verificata				
 authelia	Authelia	senza_finestra				
-taskexplorer	Task Explorer	candidata	exe	v2.1.1	v2.1.0	
+taskexplorer	Task Explorer	architettura_da_accertare				
 bleachbit	BleachBit	gia_provata				senza elevazione la setup esce con 666660
 infisical	Infisical Community	senza_finestra				
 opencti	OpenCTI Community	senza_finestra				
@@ -520,14 +520,14 @@ guacamole	Apache Guacamole	senza_finestra
 meshcentral	MeshCentral	senza_finestra				
 bunkerweb	BunkerWeb Community	senza_finestra				
 easytier	EasyTier	candidata	setup_exe	v2.6.4	v2.4.5	
-outline-vpn	Outline VPN	candidata	exe	v1.10.1	v1.10.0-2	
+outline-vpn	Outline VPN	architettura_da_accertare				
 trayscale	Trayscale	nessun_pacchetto				
 tailscale-linux	Tailscale per Linux	nessun_pacchetto				
 gui-for-singbox	GUI.for.SingBox	candidata	zip	v1.29.0	v1.28.1	
 v2raya	v2rayA	senza_finestra				
 sniffnet	Sniffnet	gia_provata				nessuna finestra (manca wpcap.dll)
 termix	Termix	verificata				
-simplewall	simplewall	candidata	setup_exe	v.3.8.7	v.3.8.6.1	
+simplewall	simplewall	architettura_da_accertare				
 karing	Karing	candidata	exe	v1.2.26.2934	v1.2.26.2933	
 zoraxy	Zoraxy	senza_finestra				
 opengame	OpenGame	senza_finestra				
@@ -583,10 +583,10 @@ macshot	macshot	nessun_pacchetto
 itsycal	Itsycal	release_illeggibili				
 pika-color	Pika	nessun_pacchetto				
 syncthing-macos	Syncthing for macOS	nessun_pacchetto				
-freeplane	Freeplane	candidata	setup_exe	release-1.13.5	release-1.13.4	
+freeplane	Freeplane	architettura_da_accertare				
 deskflow	Deskflow	candidata	msi	v1.27.0	v1.26.0	
 openmtp	OpenMTP	nessun_pacchetto				
-parabolic	Parabolic	candidata	setup_exe	2026.5.0	2026.4.1	
+parabolic	Parabolic	architettura_da_accertare				
 markedit	MarkEdit	nessun_pacchetto				
 capso	Capso	nessun_pacchetto				
 vorssaint	Vorssaint	nessun_pacchetto				

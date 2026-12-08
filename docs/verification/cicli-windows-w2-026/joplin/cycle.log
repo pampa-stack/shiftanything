@@ -1,24 +1,27 @@
-##### step r 2026-12-08T13:38:40Z
+##### step r 2026-12-08T17:55:20Z
 REMOVED C:\sq\w2\data-joplin
-##### step a 2026-12-08T13:39:56Z
+##### step a 2026-12-08T17:56:50Z
 RELEASE_FILES=2
 ### detect
 BEFORE none
 EXIT=0
-SNAP before-install 505
+### standard user
+STD_USER=W2Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
 ### install v3.7.22
 BEFORE none
 RELEASE_JSON C:\sq\w2\releases\joplin-v3.7.22.json
 OFFICIAL https://github.com/laurent22/joplin/releases/download/v3.7.22/Joplin-Setup-3.7.22.exe bytes=368820432 sha256=ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
 PINNED v3.7.22 from GitHub
-AFTER version=3.7.22 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+AFTER version=3.7.22 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
 VERIFIED Joplin-Setup-3.7.22.exe v3.7.22 bytes=368820432 sha256=ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
-PASS install 21.8s: Joplin installed: 3.7.22
+PASS install 36.7s: Joplin installed: 3.7.22
 EXIT=0
-SNAP after-install 506
+SNAP after-install 503
 SCOPE_NEW HKCU-UNINSTALL 499c114e-8890-5040-9c02-24abe7d3ebe9
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
-INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin
+INSTALL_FOLDER=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin
 
 Name                                 Length
 ----                                 ------
@@ -46,107 +49,131 @@ vulkan-1.dll                         925696
 
 
 ### launch
-BEFORE version=3.7.22 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
-PASS launch 0.2s: Launch request accepted
+BEFORE version=3.7.22 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+PASS launch 0.3s: Launch request accepted
 EXIT=0
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-Joplin  1712                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  1796                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  2804                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  4748                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  8948                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  9816 Joplin          3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 11016                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Name      Id MainWindowTitle FileVersion Path                                                             
+----      -- --------------- ----------- ----                                                             
+Joplin  1296                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3328 Joplin          3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3688                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  4512                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  5468                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  6972                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 11220                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
 
 
 
 ### window
 WINDOW 135 75 1145 670 Joplin
-SHOT joplin-open-old.png 1010 x 595 sha256=659039bbae5a977a6036f8bffddc2c992afca2923ed993ec3d5053e22255e56f
+SHOT joplin-open-old.png 1010 x 595 sha256=f8d1b6cb578a27e9da64afd9cbd8a950c33322213db65af26b78d868e7308dbf
 ### close
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-Joplin  1712                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  1796                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  2804                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  4748                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  8948                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  9816 Joplin          3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 11016                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Name      Id MainWindowTitle FileVersion Path                                                             
+----      -- --------------- ----------- ----                                                             
+Joplin  1296                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3328 Joplin          3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3688                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  4512                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  5468                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  6972                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 11220                 3.7.22      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
 
 
 
 CLOSED 7 forced=7
-APP_DATA_FILES_1=4
-C:\Users\Administrator\AppData\Roaming\Joplin\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
-C:\Users\Administrator\AppData\Roaming\Joplin\Local Storage\leveldb\LOG 302 9f1ad112daa5e53a2b5681d0f1c996b72e0c7828a88d3aa36e42ad687b6278cb
-C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Joplin.lnk 2473 126a292dae66b0a4c890248f497add2edb66426814a07efa71c8c00dac6016e2
-C:\Users\Administrator\AppData\Local\@joplinapp-desktop-updater\installer.exe 368820432 ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
-##### step b 2026-12-08T13:41:23Z
+APP_DATA_FILES_1=28
+C:\Users\W2Std\AppData\Roaming\Joplin\DIPS 4096 f1c1d714b195aa1795c50ed2db1795613d868a07340cbf0b1a563384fdfebdcf
+C:\Users\W2Std\AppData\Roaming\Joplin\DIPS-wal 45352 47bfd53b47f0c0fc735d956b1c44e66163aa16695dd7e3ea59a4d0943d36df51
+C:\Users\W2Std\AppData\Roaming\Joplin\Local State 490 562c8233627addaf80a42dfd90090040ed37093533809d95bafd3e7da9a2574e
+C:\Users\W2Std\AppData\Roaming\Joplin\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnGraphiteCache\data_1 270336 902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnGraphiteCache\index 262512 0393e993770fe9a75d76575654c7ce74081cb4ce17ad3c146bc75040f6021dbf
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnWebGPUCache\data_1 270336 902f30c1fb0597d0734bc34b979ec5d131f8f39a4b71b338083821216ec8d61b
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\Joplin\DawnWebGPUCache\index 262512 76a3004b594079eefb583d7770bd21874975f1e645e811307840c91179089dcf
+C:\Users\W2Std\AppData\Roaming\Joplin\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
+C:\Users\W2Std\AppData\Roaming\Joplin\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\Joplin\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\Joplin\Local Storage\leveldb\LOG 245 caada912719bc134453b9f5f582884001a4890222231945ac93ce848013ad381
+C:\Users\W2Std\AppData\Roaming\Joplin\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\Joplin\Network\6774fb97-8a3a-479c-948e-52e51c47ee7c.tmp 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\Joplin\Network\Network Persistent State 59 226eec4486509917aa336afebd6ff65777b75b65f1fb06891d2a857a9421a974
+C:\Users\W2Std\AppData\Roaming\Joplin\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\Joplin\Network\Trust Tokens 36864 96c6bb59ca9c0e33bc09bf2d28b682e1785ee5c6d4f6d15cee322833cc643143
+C:\Users\W2Std\AppData\Roaming\Joplin\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\Joplin\Shared Dictionary\db 45056 b87da9786c3fb75b92ca41e78f7a8cacba24040a26ad85674782ad2cbf5ad814
+C:\Users\W2Std\AppData\Roaming\Joplin\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Joplin.lnk 2437 301dff4ec17be1d51865d4f57721d46762ebd6376df138277e90dbe0db71c173
+C:\Users\W2Std\AppData\Local\@joplinapp-desktop-updater\installer.exe 368820432 ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
+##### step b 2026-12-08T17:59:05Z
 ### update v3.7.24
-BEFORE version=3.7.22 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+BEFORE version=3.7.22 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
 RELEASE_JSON C:\sq\w2\releases\joplin-v3.7.24.json
 OFFICIAL https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-Setup-3.7.24.exe bytes=368947560 sha256=9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9
-AFTER version=3.7.24 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+AFTER version=3.7.24 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
 VERIFIED Joplin-Setup-3.7.24.exe v3.7.24 bytes=368947560 sha256=9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9
-PASS update 28.4s: Joplin updated to 3.7.24
+PASS update 83.9s: Joplin updated to 3.7.24
 EXIT=0
-SNAP after-update 506
+SNAP after-update 503
 SCOPE_NEW HKCU-UNINSTALL 499c114e-8890-5040-9c02-24abe7d3ebe9
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
 DATA_AFTER_UPDATE_SAME=False
 ### launch
-BEFORE version=3.7.24 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
-PASS launch 0.2s: Launch request accepted
+BEFORE version=3.7.24 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+PASS launch 0.4s: Launch request accepted
 EXIT=0
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-Joplin   340 Joplin          3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  1344                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  2916                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  3688                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 10460                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 10828                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 10940                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Name      Id MainWindowTitle FileVersion Path                                                             
+----      -- --------------- ----------- ----                                                             
+Joplin  3308                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3384                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  5148 Joplin          3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  6328                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  7152                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10196                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 11116                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
 
 
 
 ### window
 WINDOW 135 75 1145 670 Joplin
-SHOT joplin-open-new.png 1010 x 595 sha256=659039bbae5a977a6036f8bffddc2c992afca2923ed993ec3d5053e22255e56f
+SHOT joplin-open-new.png 1010 x 595 sha256=f8d1b6cb578a27e9da64afd9cbd8a950c33322213db65af26b78d868e7308dbf
 ### close
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-Joplin   340 Joplin          3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  1344                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  2916                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin  3688                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 10460                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 10828                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
-Joplin 10940                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Name      Id MainWindowTitle FileVersion Path                                                             
+----      -- --------------- ----------- ----                                                             
+Joplin  3308                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3384                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  5148 Joplin          3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  6328                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  7152                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10196                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 11116                 3.7.24      C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
 
 
 
 CLOSED 7 forced=7
 DATA_AFTER_REOPEN_SAME=False
-##### step c 2026-12-08T13:41:38Z
+##### step c 2026-12-08T17:59:23Z
 ### uninstall
-BEFORE version=3.7.24 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+BEFORE version=3.7.24 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
 AFTER none
-PASS uninstall 5.9s: Joplin was removed
+PASS uninstall 10.7s: Joplin was removed
 EXIT=0
 ### detect
 BEFORE none
 EXIT=0
 ### check
-EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe = False
+EXE_PRESENT C:\Users\W2Std\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe = False
 UNINSTALL_ENTRIES_LEFT=0
-SNAP after-remove 505
+SNAP after-remove 502
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
 INSTALL_FOLDER_LEFT=False
 DATA_AFTER_REMOVE_SAME=False

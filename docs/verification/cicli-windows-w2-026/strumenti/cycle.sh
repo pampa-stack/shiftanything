@@ -12,7 +12,7 @@ J=$(mktemp -d); mkdir -p "$OUT"; python3 "$D/make-jobs.py" "$CFG" "$J"
 # the release JSON files go to the guest first
 for f in "$J"/*.json; do cp "$f" "$R/files/w2-rel-$(basename "$f" | tr -c 'A-Za-z0-9.\n-' '_')"; done
 { echo '$ProgressPreference="SilentlyContinue"; $ErrorActionPreference="Stop"; New-Item -ItemType Directory -Force C:\sq\w2\releases | Out-Null'; for f in "$J"/*.json; do b=$(basename "$f"); u=w2-rel-$(echo "$b" | tr -c 'A-Za-z0-9.\n-' '_'); echo "Invoke-WebRequest http://10.0.2.2:8765/f/$u -OutFile 'C:\\sq\\w2\\releases\\$b' -UseBasicParsing"; done; } > "$R/jobs/w2-$TAG-0.ps1"
-wait_out() { for i in $(seq 1 1200); do [ -f "$R/out/$1" ] && return 0; sleep 3; done; return 1; }
+wait_out() { for i in $(seq 1 400); do [ -f "$R/out/$1" ] && return 0; sleep 3; done; return 1; }
 wait_out "w2-$TAG-0" || { echo TIMEOUT setup; exit 1; }
 : > "$OUT/cycle.log"
 for step in r a b c; do

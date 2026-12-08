@@ -27,11 +27,11 @@ Win
 $since = Get-Date; $since.ToString('o') | Set-Content "$D\\since.txt"
 $rel = Get-ChildItem C:\\sq\\w2\\releases -Filter '{a}-*.json'; "RELEASE_FILES=$($rel.Count)"
 V detect
-Reduced-Check
+Std-Check
 Snap before-install
 V install, '{old['tag']}'
 Snap after-install; Scope before-install after-install
-"INSTALL_FOLDER=$env:LOCALAPPDATA\\ShiftAnything\\apps\\{a}"; Get-ChildItem "$env:LOCALAPPDATA\\ShiftAnything\\apps\\{a}" -File -Force | Select-Object Name, Length | Format-Table -Auto | Out-String
+"INSTALL_FOLDER=$StdLocal\\ShiftAnything\\apps\\{a}"; Get-ChildItem "$StdLocal\\ShiftAnything\\apps\\{a}" -File -Force | Select-Object Name, Length | Format-Table -Auto | Out-String
 """ + launch + f"""Shot '{a}-open-old.png'
 Close-App
 $f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-1.txt" -Value (@($f) -join "`n"); "APP_DATA_FILES_1=$(@($f).Count)"; $f
@@ -53,7 +53,7 @@ V uninstall
 V detect
 Check
 Snap after-remove; Scope before-install after-remove
-"INSTALL_FOLDER_LEFT=$(Test-Path "$env:LOCALAPPDATA\\ShiftAnything\\apps\\{a}")"
+"INSTALL_FOLDER_LEFT=$(Test-Path "$StdLocal\\ShiftAnything\\apps\\{a}")"
 $f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-4.txt" -Value (@($f) -join "`n")
 "DATA_AFTER_REMOVE_SAME=$(@(Compare-Object (Get-Content "$D\\files-3.txt") (Get-Content "$D\\files-4.txt")).Count -eq 0)"
 "PROCESSES_LEFT=$(@(Get-Process -Name $Proc -ErrorAction SilentlyContinue).Count)"
@@ -61,4 +61,4 @@ $f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-4.txt" -Value (@(
 
 # r: removes what an earlier try of this same cycle left (the app's own data and the folders named in `leftovers`), by exact path.
 left = [f"C:\\sq\\w2\\data-{a}"] + cfg.get('leftovers', [])
-(out / f'{a}-r.ps1').write_text("$ProgressPreference='SilentlyContinue'\n" + ''.join(f"if (Test-Path -LiteralPath '{p}') {{ Remove-Item -LiteralPath '{p}' -Recurse -Force; 'REMOVED {p}' }}\n" for p in left) + "Invoke-WebRequest http://10.0.2.2:8765/f/w2common.ps1 -OutFile C:\\sq\\w2\\w2common.ps1 -UseBasicParsing\nInvoke-WebRequest http://10.0.2.2:8765/f/w2reduced.ps1 -OutFile C:\\sq\\w2\\w2reduced.ps1 -UseBasicParsing\n")
+(out / f'{a}-r.ps1').write_text("$ProgressPreference='SilentlyContinue'\n" + ''.join(f"if (Test-Path -LiteralPath '{p}') {{ Remove-Item -LiteralPath '{p}' -Recurse -Force; 'REMOVED {p}' }}\n" for p in left) + "Invoke-WebRequest http://10.0.2.2:8765/f/w2common.ps1 -OutFile C:\\sq\\w2\\w2common.ps1 -UseBasicParsing\n")

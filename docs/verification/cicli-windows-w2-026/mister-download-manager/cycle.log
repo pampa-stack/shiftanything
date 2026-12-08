@@ -1,124 +1,128 @@
-##### step r 2026-12-08T14:08:21Z
+##### step r 2026-12-08T18:23:53Z
 REMOVED C:\sq\w2\data-mister-download-manager
-##### step a 2026-12-08T14:09:30Z
+##### step a 2026-12-08T18:24:56Z
 RELEASE_FILES=2
 ### detect
 BEFORE none
 EXIT=0
-SNAP before-install 505
+### standard user
+STD_USER=W2Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
 ### install v0.5.0
 BEFORE none
 RELEASE_JSON C:\sq\w2\releases\mister-download-manager-v0.5.0.json
 OFFICIAL https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.0/MisterDownloadManager-0.5.0-setup.exe bytes=16939645 sha256=b9d38c1279bb9f28cfd0d82b116d55cd31da3c885d5c4a2fd6b422e9117682a9
 PINNED v0.5.0 from GitHub
-AFTER version=0.5.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
+AFTER version=0.5.0 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
 VERIFIED MisterDownloadManager-0.5.0-setup.exe v0.5.0 bytes=16939645 sha256=b9d38c1279bb9f28cfd0d82b116d55cd31da3c885d5c4a2fd6b422e9117682a9
-PASS install 17.6s: Mister Download Manager installed: 0.5.0
+PASS install 15.9s: Mister Download Manager installed: 0.5.0
 EXIT=0
-SNAP after-install 506
-SCOPE_NEW HKCU-UNINSTALL {667DB4D8-32C2-4487-A0E5-5825BF29778C}_is1
-SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
-INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager
 
 Name                                          Length
 ----                                          ------
 ATTRIBUTION.txt                                 5783
-com.misterdownloadmanager.host.firefox.json      318
-com.misterdownloadmanager.host.json              390
+com.misterdownloadmanager.host.firefox.json      310
+com.misterdownloadmanager.host.json              382
 LICENSE.txt                                    35823
 misterdownloadmanager-cli.exe                 236032
 misterdownloadmanager-mcp.exe                2017280
 misterdownloadmanager-nmhost.exe              526848
 misterdownloadmanager.exe                   40032768
-unins000.dat                                   41094
+unins000.dat                                   38966
 unins000.exe                                 4482306
 
 
 
 ### launch
-BEFORE version=0.5.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
+BEFORE version=0.5.0 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
 PASS launch 0.3s: Launch request accepted
 EXIT=0
 
-Name                    Id MainWindowTitle               FileVersion Path                                                                                                     
-----                    -- ---------------               ----------- ----                                                                                                     
-misterdownloadmanager 4136                               0.5.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
-misterdownloadmanager 5708 Mister Download Manager 0.5.0 0.5.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+Name                    Id MainWindowTitle               FileVersion Path                                                                                             
+----                    -- ---------------               ----------- ----                                                                                             
+misterdownloadmanager 3440 Mister Download Manager 0.5.0 0.5.0       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+misterdownloadmanager 4512                               0.5.0       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
 
 
 
 ### window
-WINDOW 111 104 1043 606 Mister Download Manager 0.5.0
-SHOT mister-download-manager-open-old.png 932 x 502 sha256=b0207be9cadb78ba8cb1b197fd37192db15bb98b431e02fb52f35c916e870e0b
+WINDOW 85 78 1017 580 Mister Download Manager 0.5.0
+SHOT mister-download-manager-open-old.png 932 x 502 sha256=e5d30d52057ff96289dfd57198e9112f7bee7efb259bf1f469cb402f7ab986f4
 ### close
 
-Name                    Id MainWindowTitle               FileVersion Path                                                                                                     
-----                    -- ---------------               ----------- ----                                                                                                     
-misterdownloadmanager 4136                               0.5.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
-misterdownloadmanager 5708 Mister Download Manager 0.5.0 0.5.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+Name                    Id MainWindowTitle               FileVersion Path                                                                                             
+----                    -- ---------------               ----------- ----                                                                                             
+misterdownloadmanager 3440 Mister Download Manager 0.5.0 0.5.0       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+misterdownloadmanager 4512                               0.5.0       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
 
 
 
 CLOSED 2 forced=2
-APP_DATA_FILES_1=6
-C:\Users\Administrator\AppData\Roaming\misterdownloadmanager\downloads.json 7498 50094d71dc0a2fd2e0f3b41f2ba3784bd0e5e7dc034479c6e60eedc6fb100c6f
-C:\Users\Administrator\AppData\Roaming\misterdownloadmanager\downloads.json.1.bak 7593 84810734d925a0a58edfdf03cf31afbf0e63614582eb2c07f82b119cb007d7a2
-C:\Users\Administrator\AppData\Roaming\misterdownloadmanager\downloads.json.bak 7593 84810734d925a0a58edfdf03cf31afbf0e63614582eb2c07f82b119cb007d7a2
-C:\Users\Administrator\AppData\Roaming\misterdownloadmanager\ipc.json 100 9d8a9aa026e1ebd500d3201de0cc8bdb8622a4dc040c863e32b7aacb6f1d83bf
-C:\Users\Administrator\AppData\Roaming\misterdownloadmanager\logs\mdm.log 7658 37777b278d5d71a1b6e405d5536f16a185b21857af760c40ba62b315164f5979
-C:\Users\Administrator\AppData\Roaming\misterdownloadmanager\logs\monitor.log 329 2d6f288a8bc1d969e25402fa3d07c528483e6fb263b834cb697af3d403f7cbb5
-##### step b 2026-12-08T14:10:27Z
+APP_DATA_FILES_1=8
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\direct3d-failed.txt 169 17628496f3c40de681b2f47a0f175d5dbc4471df1f9d904fb19c2a89e87cc9c0
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\downloads.json 6474 aa125872e58626e8863ab57fa9d3e9059dc7003767f3eae03e199ada0a6a37af
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\downloads.json.1.bak 6465 6abd95a1196f3ef13fd0bb5ee87be5503f28c74130a4d656b1f49d23e5ef8dd7
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\downloads.json.bak 6465 6abd95a1196f3ef13fd0bb5ee87be5503f28c74130a4d656b1f49d23e5ef8dd7
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\instance.lock 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\ipc.json 100 ebb499cfe174ea5929e2da44d74d00d2c6b3f97dfbeb465b6740f6afee9ab78a
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\logs\mdm.log 2632 012061133ad3cc26b1859694b546aa12b663ffad2f36de8f2b76ca3d958d1742
+C:\Users\W2Std\AppData\Roaming\misterdownloadmanager\logs\monitor.log 109 5d81044c2468f6945cfe7165e67eca06a91c27af47243985b0243f7214304c72
+##### step b 2026-12-08T18:25:47Z
 ### update v0.5.2
-BEFORE version=0.5.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
+BEFORE version=0.5.0 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
 RELEASE_JSON C:\sq\w2\releases\mister-download-manager-v0.5.2.json
 OFFICIAL https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.5.2/MisterDownloadManager-0.5.2-setup.exe bytes=17065873 sha256=a8c9586fd6e9c6385e3b85242bb658e029be1b9d81ed0911200e272c380ec31d
-AFTER version=0.5.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
+AFTER version=0.5.2 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
 VERIFIED MisterDownloadManager-0.5.2-setup.exe v0.5.2 bytes=17065873 sha256=a8c9586fd6e9c6385e3b85242bb658e029be1b9d81ed0911200e272c380ec31d
-PASS update 3.5s: Mister Download Manager updated to 0.5.2
+PASS update 3.6s: Mister Download Manager updated to 0.5.2
 EXIT=0
-SNAP after-update 506
+SNAP after-update 503
 SCOPE_NEW HKCU-UNINSTALL {667DB4D8-32C2-4487-A0E5-5825BF29778C}_is1
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
 DATA_AFTER_UPDATE_SAME=True
 ### launch
-BEFORE version=0.5.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
+BEFORE version=0.5.2 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
 PASS launch 0.3s: Launch request accepted
 EXIT=0
 
-Name                    Id MainWindowTitle               FileVersion Path                                                                                                     
-----                    -- ---------------               ----------- ----                                                                                                     
-misterdownloadmanager 4760                               0.5.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
-misterdownloadmanager 7744 Mister Download Manager 0.5.2 0.5.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+Name                     Id MainWindowTitle               FileVersion Path                                                                                             
+----                     -- ---------------               ----------- ----                                                                                             
+misterdownloadmanager  4384 Mister Download Manager 0.5.2 0.5.2       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+misterdownloadmanager 11000                               0.5.2       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
 
 
 
 ### window
-WINDOW 111 104 1043 606 Mister Download Manager 0.5.2
-SHOT mister-download-manager-open-new.png 932 x 502 sha256=90aace1870ba68b1c7f4be525e80c5e2bfe1067caa85f00f1dc5eadfa2ac69cf
+WINDOW 85 78 1017 580 Mister Download Manager 0.5.2
+SHOT mister-download-manager-open-new.png 932 x 502 sha256=e2b6862e5ad457649b2366027c74faaa871cf8749a2778d8565e0f8f3d35f326
 ### close
 
-Name                    Id MainWindowTitle               FileVersion Path                                                                                                     
-----                    -- ---------------               ----------- ----                                                                                                     
-misterdownloadmanager 4760                               0.5.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
-misterdownloadmanager 7744 Mister Download Manager 0.5.2 0.5.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+Name                     Id MainWindowTitle               FileVersion Path                                                                                             
+----                     -- ---------------               ----------- ----                                                                                             
+misterdownloadmanager  4384 Mister Download Manager 0.5.2 0.5.2       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
+misterdownloadmanager 11000                               0.5.2       C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe
 
 
 
 CLOSED 2 forced=2
 DATA_AFTER_REOPEN_SAME=False
-##### step c 2026-12-08T14:10:36Z
+##### step c 2026-12-08T18:25:50Z
 ### uninstall
-BEFORE version=0.5.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
+BEFORE version=0.5.2 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe package=
 AFTER none
-PASS uninstall 1.3s: Mister Download Manager was removed
+PASS uninstall 1.4s: Mister Download Manager was removed
 EXIT=0
 ### detect
 BEFORE none
 EXIT=0
 ### check
-EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe = False
+EXE_PRESENT C:\Users\W2Std\AppData\Local\ShiftAnything\apps\mister-download-manager\misterdownloadmanager.exe = False
 UNINSTALL_ENTRIES_LEFT=0
-SNAP after-remove 505
+SNAP after-remove 502
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
 INSTALL_FOLDER_LEFT=False
 DATA_AFTER_REMOVE_SAME=True

@@ -106,16 +106,6 @@ pub const APPS: &[Setup] = &[
         version_from: VersionFrom::Exe,
     },
     Setup {
-        id: "aiderdesk",
-        repo: "magiksoft/aider-desk",
-        installer: Installer::Nsis,
-        scope: Scope::PerUser,
-        exe: "aider-desk.exe",
-        uninstaller: "Uninstall aider-desk.exe",
-        zero_revision: true,
-        version_from: VersionFrom::Exe,
-    },
-    Setup {
         id: "super-productivity",
         repo: "super-productivity/super-productivity",
         installer: Installer::Nsis,
@@ -199,20 +189,6 @@ pub const RECEIPTS: &[Receipt] = &[
         name: "Joplin-Setup-3.7.24.exe",
         size: 368_947_560,
         sha256: "9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9",
-    },
-    Receipt {
-        repo: "magiksoft/aider-desk",
-        tag: "v0.94.0",
-        name: "aider-desk-0.94.0-setup.exe",
-        size: 286_171_561,
-        sha256: "61558e1f953cbc6d1cedf3ec033b2ff2113a17582c6d666feabccdaa0e475df8",
-    },
-    Receipt {
-        repo: "magiksoft/aider-desk",
-        tag: "v0.95.0",
-        name: "aider-desk-0.95.0-setup.exe",
-        size: 286_276_195,
-        sha256: "66dacbc1c7fd2184a746729f3ab42fb330032859aad0eaa5a9278d72055de8f7",
     },
     Receipt {
         repo: "super-productivity/super-productivity",

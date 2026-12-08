@@ -990,6 +990,8 @@ fn a_message_inside_a_message_is_translated() {
     assert_eq!(shown, "Das installierte Programm meldet nicht die gewählte Version. Die Installation wurde rückgängig gemacht.");
     // A value with no row of its own stays as it is.
     assert!(cat.message("Boom. The installation was rolled back.").is_some_and(|text| text.contains("Boom.")));
+}
+
 #[test]
 fn every_refusal_of_a_program_without_a_window_is_translated_with_the_word_kept() {
     use artcraft_launcher_core::archivi_linux::Service;

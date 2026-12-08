@@ -1,24 +1,26 @@
-##### step r 2026-12-08T14:05:42Z
-REMOVED C:\sq\w2\data-sigil
-##### step a 2026-12-08T14:06:57Z
+##### step r 2026-12-08T18:05:57Z
+##### step a 2026-12-08T18:07:33Z
 RELEASE_FILES=2
 ### detect
 BEFORE none
 EXIT=0
-SNAP before-install 505
+### standard user
+STD_USER=W2Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
 ### install 2.8.1
 BEFORE none
 RELEASE_JSON C:\sq\w2\releases\sigil-2.8.1.json
 OFFICIAL https://github.com/Sigil-Ebook/Sigil/releases/download/2.8.1/Sigil-2.8.1-Windows-x64-Setup.exe bytes=146876685 sha256=9370ffd21c2c650201019ab6b8b8bc2c28e142689cb62cfe77344d82e62a03d7
 PINNED 2.8.1 from GitHub
-AFTER version=2.8.1 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
+AFTER version=2.8.1 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
 VERIFIED Sigil-2.8.1-Windows-x64-Setup.exe 2.8.1 bytes=146876685 sha256=9370ffd21c2c650201019ab6b8b8bc2c28e142689cb62cfe77344d82e62a03d7
-PASS install 30.0s: Sigil installed: 2.8.1
+PASS install 46.7s: Sigil installed: 2.8.1
 EXIT=0
-SNAP after-install 506
+SNAP after-install 503
 SCOPE_NEW HKCU-UNINSTALL Sigil_is1
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
-INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil
+INSTALL_FOLDER=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil
 
 Name                       Length
 ----                       ------
@@ -58,93 +60,103 @@ Qt6Widgets.dll            6539264
 QtWebEngineProcess.exe     778752
 Sigil.exe                 6992384
 sigilgumbo.dll             371200
-unins000.dat               458817
+unins000.dat               425297
 unins000.exe              4429037
 
 
 
 ### launch
-BEFORE version=2.8.1 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
-PASS launch 0.1s: Launch request accepted
+BEFORE version=2.8.1 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
+PASS launch 0.2s: Launch request accepted
 EXIT=0
 
-Name    Id MainWindowTitle                       FileVersion Path                                                                   
-----    -- ---------------                       ----------- ----                                                                   
-Sigil 3928 untitled.epub - epub3.0 - Sigil [std] 2.8.1.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
+Name    Id MainWindowTitle FileVersion Path                                                           
+----    -- --------------- ----------- ----                                                           
+Sigil 4820 Sigil           2.8.1.0     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
 
 
 
 ### window
-WINDOW 7 0 1026 732 untitled.epub - epub3.0 - Sigil [std]
-SHOT sigil-open-old.png 1019 x 732 sha256=810663feed788dc693fbd948487c19b04d50ffbbadeba08e0569e1d4882c855a
+WINDOW 455 277 806 427 Sigil
+SHOT sigil-open-old.png 351 x 150 sha256=fbb231d25581b27b22818f3584ef5e8441cf5e65739a697f65141b1c87a91f97
 ### close
 
-Name    Id MainWindowTitle                       FileVersion Path                                                                   
-----    -- ---------------                       ----------- ----                                                                   
-Sigil 3928 untitled.epub - epub3.0 - Sigil [std] 2.8.1.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
+Name    Id MainWindowTitle FileVersion Path                                                           
+----    -- --------------- ----------- ----                                                           
+Sigil 4820 Sigil           2.8.1.0     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
 
 
 
-CLOSED 1 forced=0
-APP_DATA_FILES_1=8
-C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sigil\Sigil.lnk 1392 28556c97ac326c5560c7a579fb5b62a8c469d9569e0c22c8a607c889e675f387
-C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sigil\Uninstall Sigil.lnk 1411 02a8a80fa962fc77144f8795ef4dbc2d39b505cda29c434251437453f74c9d89
-C:\Users\Administrator\AppData\Local\sigil-ebook\sigil\sigil_clips_v6.ini 2644 f4adc9434542bfc4e245ae361ab54ff6cdf58295c3809e10ae079b1a2e438db0
-C:\Users\Administrator\AppData\Local\sigil-ebook\sigil\sigil_index_v6.ini 25 4c9be7a82815ebe77b8f75816719310e3d22034719b2630b6b538ac771f4826e
-C:\Users\Administrator\AppData\Local\sigil-ebook\sigil\sigil_searches_v6.ini 3869 02dc7b5255d2569c27804d8927a90c8c16a69ed100ffa342815a8cfdb55cd7d8
-C:\Users\Administrator\AppData\Local\sigil-ebook\sigil\sigil_v6.ini 17688 ba82ea679dd7111325b95600ee659b8d1f470e9b7b1d9acb2cfa640374a1091f
-C:\Users\Administrator\AppData\Local\sigil-ebook\sigil\local-devtools\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
-C:\Users\Administrator\AppData\Local\sigil-ebook\sigil\local-devtools\Local Storage\leveldb\LOG 350 49ba36de5b7d3b601fc9e36033e6e549e912a4d9d7ff98f3f2d4bb19bb848164
-##### step b 2026-12-08T14:08:06Z
+CLOSED 1 forced=1
+APP_DATA_FILES_1=18
+C:\Users\W2Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sigil\Sigil.lnk 1372 e258f272a8db5d38faefba6f3becdece4587e44392dddbeafff46dfc9325deaa
+C:\Users\W2Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Sigil\Uninstall Sigil.lnk 1391 63f71463e6e676279592df0443f2b3f1a737a25d012c2467cf8f60a2657a2ec5
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\prettyprint.xml 2315 849d076e79b50e2f9286eab9fb7a83a348d9e1b888e4781f99d9c769c9bea202
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\sigil_clips_v6.ini 2644 f4adc9434542bfc4e245ae361ab54ff6cdf58295c3809e10ae079b1a2e438db0
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\sigil_index_v6.ini 25 4c9be7a82815ebe77b8f75816719310e3d22034719b2630b6b538ac771f4826e
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\sigil_searches_v6.ini 3869 02dc7b5255d2569c27804d8927a90c8c16a69ed100ffa342815a8cfdb55cd7d8
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\sigil_v6.ini 223 b10bf50b33a6102f39a07ab142e5bccbfeb0e689a444dbf68f6c8a188a35b2c6
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Trust Tokens 36864 9a630db06f61596b3b3e446f6a564b41e8075e8e6e56a430f248f3674ce7aef0
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Local Storage\leveldb\000003.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Local Storage\leveldb\LOG 291 b013be547ad7d1eee1895d76360f5c6f9b495af0c7977ddce8b0d067c0a65e16
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Shared Dictionary\db 45056 159acf13dab0e8300bbf0da94df6e9968c65eb62237b960985929b26f41e45fb
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\local-devtools\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Local\sigil-ebook\sigil\user_dictionaries\default 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+##### step b 2026-12-08T18:08:45Z
 ### update 2.8.6
-BEFORE version=2.8.1 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
+BEFORE version=2.8.1 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
 RELEASE_JSON C:\sq\w2\releases\sigil-2.8.6.json
 OFFICIAL https://github.com/Sigil-Ebook/Sigil/releases/download/2.8.6/Sigil-2.8.6-Windows-x64-Setup.exe bytes=150104398 sha256=95cf12e2611f5cbf38ba079281f7806f696c6e7c81ba5c52112508be2a482d6b
-AFTER version=2.8.6 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
+AFTER version=2.8.6 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
 VERIFIED Sigil-2.8.6-Windows-x64-Setup.exe 2.8.6 bytes=150104398 sha256=95cf12e2611f5cbf38ba079281f7806f696c6e7c81ba5c52112508be2a482d6b
-PASS update 18.8s: Sigil updated to 2.8.6
+PASS update 28.4s: Sigil updated to 2.8.6
 EXIT=0
-SNAP after-update 506
+SNAP after-update 503
 SCOPE_NEW HKCU-UNINSTALL Sigil_is1
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
 DATA_AFTER_UPDATE_SAME=False
 ### launch
-BEFORE version=2.8.6 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
+BEFORE version=2.8.6 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
 PASS launch 0.1s: Launch request accepted
 EXIT=0
 
-Name    Id MainWindowTitle                       FileVersion Path                                                                   
-----    -- ---------------                       ----------- ----                                                                   
-Sigil 5348 untitled.epub - epub3.0 - Sigil [std] 2.8.6.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
+Name     Id MainWindowTitle                       FileVersion Path                                                           
+----     -- ---------------                       ----------- ----                                                           
+Sigil 10604 untitled.epub - epub3.0 - Sigil [std] 2.8.6.0     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
 
 
 
 ### window
 WINDOW 7 0 1026 732 untitled.epub - epub3.0 - Sigil [std]
-SHOT sigil-open-new.png 1019 x 732 sha256=d46b7f39d51bf6f842612e96b20a9a75b4dc3efb025a30ca9c10d2ea854a0b79
+SHOT sigil-open-new.png 1019 x 732 sha256=55a8ef0cfba226cfc4da5b8919a03e935732aa9726cce189a5b69f3621fda44f
 ### close
 
-Name    Id MainWindowTitle                       FileVersion Path                                                                   
-----    -- ---------------                       ----------- ----                                                                   
-Sigil 5348 untitled.epub - epub3.0 - Sigil [std] 2.8.6.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
+Name     Id MainWindowTitle                       FileVersion Path                                                           
+----     -- ---------------                       ----------- ----                                                           
+Sigil 10604 untitled.epub - epub3.0 - Sigil [std] 2.8.6.0     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe
 
 
 
 CLOSED 1 forced=0
 DATA_AFTER_REOPEN_SAME=False
-##### step c 2026-12-08T14:08:15Z
+##### step c 2026-12-08T18:08:51Z
 ### uninstall
-BEFORE version=2.8.6 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
+BEFORE version=2.8.6 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe package=
 AFTER none
-PASS uninstall 1.9s: Sigil was removed
+PASS uninstall 2.6s: Sigil was removed
 EXIT=0
 ### detect
 BEFORE none
 EXIT=0
 ### check
-EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe = False
+EXE_PRESENT C:\Users\W2Std\AppData\Local\ShiftAnything\apps\sigil\Sigil.exe = False
 UNINSTALL_ENTRIES_LEFT=0
-SNAP after-remove 505
+SNAP after-remove 502
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
 INSTALL_FOLDER_LEFT=False
 DATA_AFTER_REMOVE_SAME=False

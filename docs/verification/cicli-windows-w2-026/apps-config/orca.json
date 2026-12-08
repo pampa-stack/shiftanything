@@ -7,9 +7,9 @@
   "Orca"
  ],
  "exes": [
-  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\orca\\Orca.exe"
+  "C:\\Users\\W2Std\\AppData\\Local\\ShiftAnything\\apps\\orca\\Orca.exe"
  ],
- "build": 10,
+ "build": 11,
  "wait": 30,
  "old": {
   "tag": "v1.4.296",

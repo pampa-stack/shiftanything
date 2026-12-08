@@ -36,28 +36,83 @@ public static class WAX3 {
 }
 "@
 }
-# The verifier runs with a reduced token (see reduced.ps1): the same account, NOT elevated, as a standard user's launcher would be. The launcher
-# refuses to run a setup when it is elevated, so the cycles must not run it elevated.
-. ([scriptblock]::Create([IO.File]::ReadAllText("$W\w2reduced.ps1")))
-function Reduced-Check {
-  "### reduced token"
-  $f = "$W\out\reduced-check.txt"; New-Item -ItemType Directory -Force "$W\out" | Out-Null; Remove-Item $f -ErrorAction SilentlyContinue
-  $line = 'cmd /s /c "reg add HKLM\Software\W2ReducedTest /f > "' + $f + '" 2>&1"'
-  $code = [Reduced2]::Run($line, 60000, $true, $true, 0)
-  "REDUCED_HKLM_WRITE exit=$code $((Get-Content $f -ErrorAction SilentlyContinue) -join ' ')"
-  if (Test-Path 'HKLM:\Software\W2ReducedTest') { Remove-Item 'HKLM:\Software\W2ReducedTest' -Force; 'REDUCED_TOKEN_WROTE_HKLM (removed)' }
+# The verifier runs as a real standard user (W2Std, made for this lot, outside the Administrators group), never elevated: the launcher refuses to
+# run a setup when it is elevated, and a standard user's launcher is what the people who install apps run. The user's password is made at random in
+# memory when the account is made and lives only in this session's memory (never in a file, a log or a command line). The process is started with
+# the secondary logon (Start-Process -Credential), so its windows appear on this desktop and can be captured.
+$StdUser = 'W2Std'; $StdHome = "C:\Users\$StdUser"; $StdRoaming = "$StdHome\AppData\Roaming"; $StdLocal = "$StdHome\AppData\Local"
+function Std-Ensure {
+  if ($global:W2Cred) { return }
+  $chars = (48..57) + (65..90) + (97..122); $pw = (-join ($chars | Get-Random -Count 20 | ForEach-Object { [char]$_ })) + 'aZ9!'
+  $sec = ConvertTo-SecureString $pw -AsPlainText -Force; $pw = $null
+  if (Get-LocalUser -Name $StdUser -ErrorAction SilentlyContinue) { Set-LocalUser -Name $StdUser -Password $sec } else { New-LocalUser -Name $StdUser -Password $sec -PasswordNeverExpires -AccountNeverExpires -Description 'Standard user of lot W2 cycles' | Out-Null }
+  Add-LocalGroupMember -Group 'Users' -Member $StdUser -ErrorAction SilentlyContinue
+  Remove-LocalGroupMember -Group 'Administrators' -Member $StdUser -ErrorAction SilentlyContinue
+  icacls $W /grant "${StdUser}:(OI)(CI)M" /T /Q | Out-Null
+  $global:W2Cred = New-Object System.Management.Automation.PSCredential("$env:COMPUTERNAME\$StdUser", $sec)
+}
+# Runs a cmd line as the standard user and waits; returns the exit code of the line. A process made with the secondary logon does not give its
+# exit code back to PowerShell (it reads as 0), so the line writes its own ERRORLEVEL to a file that is read here.
+function Std-Run {
+  param([string]$cmdline, [int]$timeoutSec = 900)
+  $null = Std-Ensure
+  $codeFile = "$W\out\std-code.txt"; New-Item -ItemType Directory -Force "$W\out" | Out-Null; Remove-Item $codeFile -ErrorAction SilentlyContinue
+  $line = "($cmdline) & echo !errorlevel! > `"$codeFile`""
+  $p = Start-Process -FilePath "$env:SystemRoot\System32\cmd.exe" -ArgumentList @('/v:on', '/s', '/c', "`"$line`"") -Credential $global:W2Cred -LoadUserProfile -WorkingDirectory $W -WindowStyle Hidden -PassThru
+  if (-not $p.WaitForExit($timeoutSec * 1000)) { $p | Stop-Process -Force; return -999 }
+  for ($i = 0; $i -lt 20 -and -not (Test-Path $codeFile); $i++) { Start-Sleep -Milliseconds 250 }
+  if (-not (Test-Path $codeFile)) { return -998 }
+  return [int]((Get-Content $codeFile -Raw).Trim())
+}
+# The user's own uninstall entries (its registry hive is only loaded while it is logged on, so it is loaded here for a moment).
+function Std-Uninstall-Keys {
+  # Only reg.exe is used on the user's hive: the PowerShell registry provider left handles on a hive that was then unloaded, and the unhandled
+  # exception that came of it ended the PowerShell process that runs the jobs (the relay stood still for hours).
+  $hive = "$StdHome\NTUSER.DAT"; if (-not (Test-Path $hive)) { return @() }
+  $sid = (Get-LocalUser -Name $StdUser -ErrorAction SilentlyContinue).SID.Value
+  $root = "HKU\$sid"; $mine = $false
+  cmd /c "reg query `"$root`" >nul 2>nul"
+  if ($LASTEXITCODE -ne 0) {
+    cmd /c "reg load HKU\W2StdHive `"$hive`" >nul 2>nul"
+    if ($LASTEXITCODE -ne 0) { return @() }
+    $root = 'HKU\W2StdHive'; $mine = $true
+  }
+  $base = "$root\Software\Microsoft\Windows\CurrentVersion\Uninstall"
+  $out = @()
+  $listed = @(cmd /c "reg query `"$base`" 2>nul" | Where-Object { $_ -like 'HKEY_USERS*' })
+  foreach ($k in $listed) {
+    $name = $k.Substring($k.LastIndexOf('\') + 1)
+    $dn = (cmd /c "reg query `"$k`" /v DisplayName 2>nul" | Where-Object { $_ -match 'DisplayName' } | ForEach-Object { ($_ -split 'REG_SZ\s+', 2)[1] } | Select-Object -First 1)
+    $out += [pscustomobject]@{ Key = $name; DisplayName = "$dn" }
+  }
+  if ($mine) { cmd /c "reg unload HKU\W2StdHive >nul 2>nul" }
+  return $out
+}
+function Std-Check {
+  "### standard user"
+  $null = Std-Ensure
+  "STD_USER=$StdUser IN_ADMINISTRATORS=$(@(Get-LocalGroupMember -Group Administrators | Where-Object { $_.Name -like "*\$StdUser" }).Count -gt 0)"
+  $f = "$W\out\std-check.txt"; New-Item -ItemType Directory -Force "$W\out" | Out-Null; Remove-Item $f -ErrorAction SilentlyContinue
+  $code = Std-Run ('reg add HKLM\Software\W2StdTest /f > "' + $f + '" 2>&1') 60
+  "STD_HKLM_WRITE exit=$code $((Get-Content $f -ErrorAction SilentlyContinue) -join ' ')"
+  if (Test-Path 'HKLM:\Software\W2StdTest') { Remove-Item 'HKLM:\Software\W2StdTest' -Force; 'STD_USER_WROTE_HKLM (removed)' }
 }
 function V {
   param([string[]]$a)
   "### $($a -join ' ')"
-  $o = "$W\out\v.out"; $e = "$W\out\v.err"
+  # One pair of output files per call: an app the verifier started keeps the redirected files open, so a shared name could be locked or stale.
+  $id = [guid]::NewGuid().ToString('N').Substring(0, 8)
+  $o = "$W\out\v-$id.out"; $e = "$W\out\v-$id.err"
   New-Item -ItemType Directory -Force "$W\out" | Out-Null
-  Remove-Item $o, $e -ErrorAction SilentlyContinue
-  $line = 'cmd /s /c "set SHIFT_WINDOWS_MSI_QA=disposable-vm& set SHIFT_WINDOWS_MSI_RELEASES=' + $env:SHIFT_WINDOWS_MSI_RELEASES + '& set SHIFT_WINDOWS_MSI_JOB_SECS=3600& "' + $Exe + '" ' + $App + ' ' + ($a -join ' ') + ' > "' + $o + '" 2> "' + $e + '""'
-  $code = [Reduced2]::Run($line, 7200000, $true, $true, 0)
-  Get-Content $o, $e -ErrorAction SilentlyContinue
+  $line = 'set SHIFT_WINDOWS_MSI_QA=disposable-vm& set SHIFT_WINDOWS_MSI_RELEASES=' + $env:SHIFT_WINDOWS_MSI_RELEASES + '& set SHIFT_WINDOWS_MSI_JOB_SECS=3600& "' + $Exe + '" ' + $App + ' ' + ($a -join ' ') + ' > "' + $o + '" 2> "' + $e + '"'
+  $code = Std-Run $line
+  $text = @(Get-Content $o, $e -ErrorAction SilentlyContinue)
+  $text
   "EXIT=$code"
-  if ($code -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$code`n" + ((Get-Content $o, $e -ErrorAction SilentlyContinue) -join "`n")) }
+  # A step that says nothing of its own result did not run: install, update, launch and uninstall must print PASS <phase>.
+  $phase = $a[0]
+  $passed = ($phase -notin 'install', 'update', 'launch', 'uninstall') -or (($text -join "`n") -match "PASS $phase ")
+  if ($code -ne 0 -or -not $passed) { throw ("STEP_FAILED $($a -join ' ') EXIT=$code PASS_LINE=$passed`n" + ($text -join "`n")) }
 }
 function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-Object Name, Id, MainWindowTitle, @{n='FileVersion';e={$_.MainModule.FileVersionInfo.FileVersion}}, @{n='Path';e={$_.Path}} | Format-Table -AutoSize | Out-String -Width 250 }
 # The app's main window, brought to the front; returns its rectangle so Shot can capture only that.
@@ -100,6 +155,10 @@ function Close-App {
   $left = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if ($left.Count) { $left | Stop-Process -Force }
   # Helper processes the app starts (a server, watchers) are stopped too, or they keep its files open.
   foreach ($n in $Extra) { Get-Process -Name $n -ErrorAction SilentlyContinue | Stop-Process -Force }
+  # And whatever still runs from the app's own install folder (a helper the app started under another name): an NSIS setup that finds the folder's
+  # programs running stops with code 2 instead of replacing them.
+  $installRoot = "$StdLocal\ShiftAnything\apps\$App\"
+  Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($installRoot, [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { "STOPPED_FROM_INSTALL_FOLDER $($_.Name) $($_.Id)"; $_ | Stop-Process -Force }
   "CLOSED $($p.Count) forced=$($left.Count)"
   Start-Sleep 3
 }
@@ -108,7 +167,7 @@ function AppFiles {
   param([datetime]$Since, [string]$Like, [string[]]$Also = @())
   # Portable apps keep their data beside the program: the wildcard paths in $Also name those files.
   foreach ($a in $Also) { Get-ChildItem -Path $a -File -Force -ErrorAction SilentlyContinue | ForEach-Object { '{0} {1} {2}' -f $_.FullName, $_.Length, (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() } }
-  foreach ($root in $env:APPDATA, $env:LOCALAPPDATA) {
+  foreach ($root in $StdRoaming, $StdLocal) {
     Get-ChildItem -LiteralPath $root -Recurse -File -Force -ErrorAction SilentlyContinue |
       Where-Object { $_.FullName -like "*$Like*" -and $_.FullName -notlike '*\ShiftAnything\*' -and $_.FullName -notmatch '\\(Cache|Code Cache|GPUCache|Crashpad|Temp)\\' -and $_.LastWriteTime -ge $Since } |
       ForEach-Object { $h = (Get-FileHash $_.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash; '{0} {1} {2}' -f $_.FullName, $_.Length, $(if ($h) { $h.ToLower() } else { 'IN_USE' }) }
@@ -117,7 +176,8 @@ function AppFiles {
 function Check {
   "### check"
   foreach ($x in $Exes) { "EXE_PRESENT $x = $(Test-Path $x)" }
-  "UNINSTALL_ENTRIES_LEFT=$(@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $Names -contains $_.DisplayName -or ($Prefix -and "$($_.DisplayName)".StartsWith($Prefix)) }).Count)"
+  $mine = @(Std-Uninstall-Keys | Where-Object { $Names -contains $_.DisplayName -or $Names -contains $_.Key })
+  "UNINSTALL_ENTRIES_LEFT=$(@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object { $Names -contains $_.DisplayName -or ($Prefix -and "$($_.DisplayName)".StartsWith($Prefix)) }).Count + $mine.Count)"
 }
 
 # Clicks inside the window found by the last Win: dx from its left edge, dy from its bottom edge (the OK of a dialog).
@@ -138,7 +198,7 @@ function Snap {
   foreach ($k in 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\Software', 'HKLM:\Software\WOW6432Node') {
     Get-ChildItem $k -ErrorAction SilentlyContinue | ForEach-Object { $lines += "HKLM $k\$($_.PSChildName)" }
   }
-  Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | ForEach-Object { $lines += "HKCU-UNINSTALL $($_.PSChildName)" }
+  Std-Uninstall-Keys | ForEach-Object { $lines += "HKCU-UNINSTALL $($_.Key)" }
   foreach ($d in $env:ProgramFiles, ${env:ProgramFiles(x86)}, $env:ProgramData) { Get-ChildItem $d -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $lines += "MACHINE-FOLDER $($_.FullName)" } }
   Get-ChildItem $env:ProgramData\Microsoft\Windows\'Start Menu'\Programs -Force -ErrorAction SilentlyContinue | ForEach-Object { $lines += "ALLUSERS-STARTMENU $($_.FullName)" }
   Get-Service -ErrorAction SilentlyContinue | ForEach-Object { $lines += "SERVICE $($_.Name)" }

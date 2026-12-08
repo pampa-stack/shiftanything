@@ -7,9 +7,9 @@
   "Joplin"
  ],
  "exes": [
-  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\joplin\\Joplin.exe"
+  "C:\\Users\\W2Std\\AppData\\Local\\ShiftAnything\\apps\\joplin\\Joplin.exe"
  ],
- "build": 10,
+ "build": 11,
  "wait": 30,
  "old": {
   "tag": "v3.7.22",

@@ -7,9 +7,9 @@
   "OpenMausBot"
  ],
  "exes": [
-  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\openmausbot\\OpenMausBot.exe"
+  "C:\\Users\\W2Std\\AppData\\Local\\ShiftAnything\\apps\\openmausbot\\OpenMausBot.exe"
  ],
- "build": 10,
+ "build": 11,
  "wait": 30,
  "old": {
   "tag": "v0.1.197",

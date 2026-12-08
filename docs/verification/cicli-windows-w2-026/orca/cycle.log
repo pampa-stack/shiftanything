@@ -1,24 +1,27 @@
-##### step r 2026-12-08T12:52:37Z
+##### step r 2026-12-08T17:40:43Z
 REMOVED C:\sq\w2\data-orca
-##### step a 2026-12-08T12:54:16Z
+##### step a 2026-12-08T17:45:16Z
 RELEASE_FILES=2
 ### detect
 BEFORE none
 EXIT=0
-SNAP before-install 505
+### standard user
+STD_USER=W2Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
 ### install v1.4.296
 BEFORE none
 RELEASE_JSON C:\sq\w2\releases\orca-v1.4.296.json
 OFFICIAL https://github.com/stablyai/orca/releases/download/v1.4.296/orca-windows-setup.exe bytes=226592640 sha256=41258ca16a26ef832a4d00b09d791facb202bf424bc49d537aa994a868130fd9
 PINNED v1.4.296 from GitHub
-AFTER version=1.4.296 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
+AFTER version=1.4.296 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
 VERIFIED orca-windows-setup.exe v1.4.296 bytes=226592640 sha256=41258ca16a26ef832a4d00b09d791facb202bf424bc49d537aa994a868130fd9
-PASS install 44.9s: Orca installed: 1.4.296
+PASS install 183.4s: Orca installed: 1.4.296
 EXIT=0
-SNAP after-install 506
+SNAP after-install 503
 SCOPE_NEW HKCU-UNINSTALL 2b325ec9-0ed1-575f-ad70-e08307aee879
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
-INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca
+INSTALL_FOLDER=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca
 
 Name                       Length
 ----                       ------
@@ -43,366 +46,287 @@ vulkan-1.dll               969496
 
 
 ### launch
-BEFORE version=1.4.296 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
-PASS launch 0.3s: Launch request accepted
+BEFORE version=1.4.296 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
+PASS launch 0.4s: Launch request accepted
 EXIT=0
 
-Name    Id MainWindowTitle FileVersion Path                                                                                                               
-----    -- --------------- ----------- ----                                                                                                               
-Orca  2464                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  4108                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  9768                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  9956                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10112                 1.4.296     C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\Orca.exe
-Orca 10176 Orca            1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10260                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10948                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Name    Id MainWindowTitle FileVersion Path                                                                                                       
+----    -- --------------- ----------- ----                                                                                                       
+Orca  2884                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  5000                 1.4.296     C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\Orca.exe
+Orca  5964                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  7588                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10388 Orca            1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10396                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10716                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 11196                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
 
 
 
 ### window
 WINDOW -1 0 1281 753 Orca
-SHOT orca-open-old.png 1280 x 752 sha256=8270103f630d9ac83096674d0896b6e301b75861bbedc7b1406b75e335f84afe
+SHOT orca-open-old.png 1280 x 752 sha256=251d9072c1172fa48347edd388b74099a6aad420850c13945a3a43cf69bf7262
 ### close
 
-Name    Id MainWindowTitle FileVersion Path                                                                                                               
-----    -- --------------- ----------- ----                                                                                                               
-Orca  2464                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  4108                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  9768                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  9956                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10112                 1.4.296     C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\Orca.exe
-Orca 10176 Orca            1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10260                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10948                 1.4.296     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Name    Id MainWindowTitle FileVersion Path                                                                                                       
+----    -- --------------- ----------- ----                                                                                                       
+Orca  2884                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  5000                 1.4.296     C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\Orca.exe
+Orca  5964                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  7588                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10388 Orca            1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10396                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10716                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 11196                 1.4.296     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
 
 
 
 CLOSED 8 forced=2
-APP_DATA_FILES_1=263
-C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Orca.lnk 2475 bfc23f03d0d82157986bf3f6618550cc6c33f3eff4bd216f8c8ed7cda3f709fc
-C:\Users\Administrator\AppData\Roaming\orca\.updaterId 36 c5b2af6277d1877ccf9d35a28f5c8b61dd4f63598d4c09336747157be92b76d4
-C:\Users\Administrator\AppData\Roaming\orca\agent-session-authority.key 32 56d3492c2d582b0b0a5cc217d56a6b043d7881a733f6c000c2de6bee9ad6a876
-C:\Users\Administrator\AppData\Roaming\orca\agent-session-domain.db 716800 d6f17967ddc6eece1f67cb3b4fa7e3b5b0620189fcd6b15f3d97afd5daacb7ec
-C:\Users\Administrator\AppData\Roaming\orca\agent-session-recovery-automatic.json 39 da5e1b168103e1625c71c6972fa962075f6dfd2bc6e80dfeb7e7020e48f5ad39
-C:\Users\Administrator\AppData\Roaming\orca\agent-session-recovery.json 26 bc4ee2f38173d15cb93d14b860f399a8cd38da2288050d0d522c1dca5de25317
-C:\Users\Administrator\AppData\Roaming\orca\codex-pane-accounts.json 164 96d433a2682cf4886159e6fb845d9c292a885a39b4c3945a93237ae39e1a14f2
-C:\Users\Administrator\AppData\Roaming\orca\declarative_performance_observer.db 32768 eda4c9567974174f08a1dbcd8badf4d6199a7e9a8b78b8826548f49e20e7badf
-C:\Users\Administrator\AppData\Roaming\orca\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\DIPS 36864 61877e0b344b9268dd23d728b9e0439641430d07a900183250dab8859f67ca94
-C:\Users\Administrator\AppData\Roaming\orca\host-installation.json 57 84a67ee233e5d655fef258e45c6a5f4622ec4df9fefd882b7f4ccfe7535f0d59
-C:\Users\Administrator\AppData\Roaming\orca\http1-compatibility.json 63 0034720f7746ef670e7d9961e67aac1844f4a3e06b0aded7ab6cb3c4d0177542
-C:\Users\Administrator\AppData\Roaming\orca\orca-e2ee-keypair.json 144 7bcd7114537f0ca254051a285df5c3418fda5604bff20b938959e68647803d8e
-C:\Users\Administrator\AppData\Roaming\orca\orca-profile-index.json 384 7bc1159826177d2423bac5f6109e72fb93535ae9e37ceb89030f169271da79e2
-C:\Users\Administrator\AppData\Roaming\orca\orca-stats.json 146 aa1c2f25af1ffd855d363770c68e23b043c5c2bf1fb2f2b4c1326f6f361349dc
-C:\Users\Administrator\AppData\Roaming\orca\orca-usage-worktree-history.json 104 b502366e2cee9b56271f0b811f80b534c06bbe787e25bd8104dda04fec70b33c
-C:\Users\Administrator\AppData\Roaming\orca\orchestration.db 1495040 958b8e45ac7f25d6f3b74bd6bceea30016c28d213227d3e57311898ea2c2fbbe
-C:\Users\Administrator\AppData\Roaming\orca\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
-C:\Users\Administrator\AppData\Roaming\orca\rollout-flags.json 127 a75458483f311050dd3c427621f7ac63183f51514c31e0185a5a84eda2fa1009
-C:\Users\Administrator\AppData\Roaming\orca\terminal-reattach-paint.json 26 8e84b2514d23b7cb2bb9b6625585e53c4eebea5c7c6c06ab878ee873f2a73059
-C:\Users\Administrator\AppData\Roaming\orca\windows-acl-grant.json 105 0e82e7637d676e3521bac76416549e0beeebb11b1c70a79fb7f8ac95e4c4c624
-C:\Users\Administrator\AppData\Roaming\orca\wsl-usage-telemetry.json 28 3fc0e94369dbe97c64623526fdbc669de831c8e8646599b87141b2e5bd169391
-C:\Users\Administrator\AppData\Roaming\orca\agent-hooks\endpoint.cmd 296 dd4f0a63a6dd17aab4798a71ca13189011fc0de3fc3300394564a61ca2194b32
-C:\Users\Administrator\AppData\Roaming\orca\agent-hooks\endpoint.curl 74 d2874856fb4e0a60decd8bbe29b3b2f9d3c86d2b02452d2a6a9e9b627dc1e41f
-C:\Users\Administrator\AppData\Roaming\orca\agent-hooks\last-status.db 24576 7396dc20af8726d2489f8b92722ca413f74be3bb09f92245638d0748fa33117f
-C:\Users\Administrator\AppData\Roaming\orca\agent-session-runtimes\5bd97458-8dd3-44ec-8183-9fa165a6a5a5.json 120 d82d16c72b7f012f70358f2e3901d021a8acae3794df0d83512eeb98ba1c29d8
-C:\Users\Administrator\AppData\Roaming\orca\claude-agent-view\a5202a763f4335758f70\orca-agent-view\.claude-plugin\plugin.json 149 edafd55960ef8909736bd1706c7df0fb599ed24dd035d8f830b84240fc50b052
-C:\Users\Administrator\AppData\Roaming\orca\claude-agent-view\a5202a763f4335758f70\orca-agent-view\hooks\hooks.json 29 e47a3a3658ccc60c5200b689979b97807a5b0169da04c2f81dd7bfce70119b25
-C:\Users\Administrator\AppData\Roaming\orca\claude-agent-view\a5202a763f4335758f70\orca-agent-view\hooks\register.js 7696 633cbbb9191dc22ebdc5411286823c97f835b275018c1b40d3480b5027a65fc6
-C:\Users\Administrator\AppData\Roaming\orca\codex-runtime-home\migration-v1-history.json 30 2bbce37eb2ac742a91dc13386a96f918653159a0928e6368de29773cd2d24b0d
-C:\Users\Administrator\AppData\Roaming\orca\codex-runtime-home\migration-v1.json 52 058851c31970ee7f5ccca8afde4d554df9f3794834f8810bf97687b62ba959af
-C:\Users\Administrator\AppData\Roaming\orca\codex-session-backfill\audit.jsonl 374 1422d1ed3913c699a659ace43c6797cddf6f17b4ca6df140aae90e7da16c477d
-C:\Users\Administrator\AppData\Roaming\orca\codex-session-backfill\backfill-complete.json 641 fb38c5dcf3f04ad755dcd92b955095fe0cc1c3de2330287f05df2dcda3745ad5
-C:\Users\Administrator\AppData\Roaming\orca\codex-session-backfill\index-heal-complete.json 209 7e274f45c326e30f6000cc2d19101b97e829ac6b666702f4660239c9d54209fd
-C:\Users\Administrator\AppData\Roaming\orca\daemon\daemon-v73.automatic-work-run.json 106 745eac83fa17afa76f2bb8f10d624fd3b2c4714fe6749fa6526efe62c15462b0
-C:\Users\Administrator\AppData\Roaming\orca\daemon\daemon-v73.pid 431 86eaf4ed679f02c833de213a5f61a0fb9275a30e50f7ec0ab9d05fc718b36036
-C:\Users\Administrator\AppData\Roaming\orca\daemon\daemon-v73.token 36 8a4f1cf791c4ce1d270fe362a05388b70316ff8d61fc593a42728f5021de047c
-C:\Users\Administrator\AppData\Roaming\orca\daemon\pty-host-v1.pid 312 653039e72a906d01eb174154586aea0d18481bf1a3f2b425bdb872646382a091
-C:\Users\Administrator\AppData\Roaming\orca\daemon\pty-host-v1.token 65 8904831008f79c5d6f19e270cffabf9fb659362c95ad6f23d26e3a7bd24b917d
-C:\Users\Administrator\AppData\Roaming\orca\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
-C:\Users\Administrator\AppData\Roaming\orca\DawnGraphiteCache\data_1 270336 2d240392bdcef4a911374ae4635ff90240b108fe2301cb6124d743ff0c1fcecc
-C:\Users\Administrator\AppData\Roaming\orca\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
-C:\Users\Administrator\AppData\Roaming\orca\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\Administrator\AppData\Roaming\orca\DawnGraphiteCache\index 262512 ac03f289e12c06ac4cdf147da1dd09d8ebe45d634e4a02810dd701e6f4e94234
-C:\Users\Administrator\AppData\Roaming\orca\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
-C:\Users\Administrator\AppData\Roaming\orca\DawnWebGPUCache\data_1 270336 4af4a265150521a695e2cc804e9e4d850aba9162ce9ff4048d3283a7e1b46c19
-C:\Users\Administrator\AppData\Roaming\orca\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
-C:\Users\Administrator\AppData\Roaming\orca\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\Administrator\AppData\Roaming\orca\DawnWebGPUCache\index 262512 b19ba4154b10ac9c82f36f668f1882adb1e8f243b260de4638006e6b5a08c948
-C:\Users\Administrator\AppData\Roaming\orca\Extension State\000003.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Extension State\LOG 245 370494c534a1f8f5234b2643e2c483bfebf717b307dad988ae0efd59bc3d6bf3
-C:\Users\Administrator\AppData\Roaming\orca\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\orca\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
-C:\Users\Administrator\AppData\Roaming\orca\GrShaderCache\data_1 270336 0eb910bf407e4804a48325f1ad5a7e4f7cd8949d29719c469d0c2fd6041585d2
-C:\Users\Administrator\AppData\Roaming\orca\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
-C:\Users\Administrator\AppData\Roaming\orca\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\Administrator\AppData\Roaming\orca\GrShaderCache\index 262512 6aea74be5704eb7740db899e84748336cc83e6fa51bf126c4038f9cb6ba9ff27
-C:\Users\Administrator\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\000003.log 1013 8fbbd575b97d6b6c667f8057fc736f326f6ea6d8390873ff361907022b08de38
-C:\Users\Administrator\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\LOG 285 9fb64ce72b3a7009cd758e7ef284d66f10e26438efdaf7df7b77a89a32a46d04
-C:\Users\Administrator\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\MANIFEST-000001 23 720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed
-C:\Users\Administrator\AppData\Roaming\orca\Local Storage\leveldb\000003.log 234 2b321a306501b8ddfed483bcdf86f3f630f2a0123adf14aa245f425924c60c7a
-C:\Users\Administrator\AppData\Roaming\orca\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Local Storage\leveldb\LOG 257 276f6e17d957e68432750e3de652dcdccd0426fe02448c60337d6a3d34f9c17d
-C:\Users\Administrator\AppData\Roaming\orca\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\orca\logs\daemon.log 1611 b4cfa0172f960b0f3b3bb53e1abc2cf41e6b826c21a93a91545577ca8578c874
-C:\Users\Administrator\AppData\Roaming\orca\logs\main.trace.ndjson 40892 c494e15ebe3844b79b7251daf96b6df48d31f8930c5bf41d17b68b6769a941ca
-C:\Users\Administrator\AppData\Roaming\orca\Network\Cookies 20480 e566a8fbe22828fe8567bee1c172ef99171cc6fc47025750f07a021904c13789
-C:\Users\Administrator\AppData\Roaming\orca\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Network\Network Persistent State 633 ab9be1a17b3b38bb7b789dc90dd7d11a8d9be697b4e230f0afdfd4bbc8d59472
-C:\Users\Administrator\AppData\Roaming\orca\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Network\TransportSecurity 523 b37ae5ed1584155e0696ea790c55ae9813f07dd95ef9011bb8380e6de2f6277f
-C:\Users\Administrator\AppData\Roaming\orca\Network\Trust Tokens 36864 88bafa2a265212152b2405502209d64438a416ff594a040e666f031ef442a812
-C:\Users\Administrator\AppData\Roaming\orca\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\omp-managed-status-extension\fresh-session.yml 18 3091232110dc4f1ffe1230b54f1cf0d5a24ee262f36b7ca35d782f4a96357946
-C:\Users\Administrator\AppData\Roaming\orca\omp-managed-status-extension\orca-agent-status.ts 59396 74bcc25b25a7ab494677451c85ed7444e0f09c42d9e5801fccfb1174504aa77a
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\declarative_performance_observer.db 32768 eda4c9567974174f08a1dbcd8badf4d6199a7e9a8b78b8826548f49e20e7badf
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Extension State\000003.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Extension State\LOG 293 c575b5125bc8380f264bc6a16c25970b596d25c6670ef97b68098558e30c3a3d
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\LOG 305 4586c6d317251b8edc6915ab9484c484944d5ad82fecddd34dd8dd2a28eb2807
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Network\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Network\Trust Tokens 36864 88bafa2a265212152b2405502209d64438a416ff594a040e666f031ef442a812
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\000003.log 30 ace9875fef7e1426d3590993377bc2e4af93c1c323a00266cdca240e91c0c82a
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\LOG 293 52358ea2360cdd98f9f1f1258c496c2651ea6c0a193d8a4a1a626b19bef93c45
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Shared Dictionary\db 45056 0d6287fecedbc44ed9f51ded9de88629ec9f385ecff5da9a34e47e96fd5a9cba
-C:\Users\Administrator\AppData\Roaming\orca\Partitions\orca-browser\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\plugins\plugins.lock.json 993 9c814b3b3617e30e2f2d107d6ee34f84f0608dac6595aed73549165ddd1baed4
-C:\Users\Administrator\AppData\Roaming\orca\plugins\stablyai.orca-github-vscode-theme\current 64 9ac93f40f7a8c4165e6c4a57097c536dab3bcab2c041d9ff41092fc28bc0f2b9
-C:\Users\Administrator\AppData\Roaming\orca\plugins\stablyai.orca-github-vscode-theme\.install-provenance\7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3.json 445 938f54e45bca8aac86367741c2596c1cc0590a9103896c41da5bd0e3e394a013
-C:\Users\Administrator\AppData\Roaming\orca\plugins\stablyai.orca-vscode-default-themes\current 64 05e7c98c3b2f699b339d9e9eee3edf90b57c72a4252cdc0e2e175dbdc172c2a0
-C:\Users\Administrator\AppData\Roaming\orca\plugins\stablyai.orca-vscode-default-themes\.install-provenance\ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139.json 449 903b5065f46db7cf1ceb7229b3460ba845e639068a0cf62ad3b1592bb6ba5871
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\plugin-kill-list.json 77 2579d3059927ad934bf6f8c0b7ae538352d3b6495b13e7ef8dab5896d2535847
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\055488d690f6626493a2adb9deef8a0a687671300f43d4be4ffdbdb7f10edacf 128498 055488d690f6626493a2adb9deef8a0a687671300f43d4be4ffdbdb7f10edacf
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\061cd0cbb434268186cbb6163697e78af15a0c726241404fb51e27c53d813df6 229701 061cd0cbb434268186cbb6163697e78af15a0c726241404fb51e27c53d813df6
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85 211035 0d372d31c4545f22403861ebbb9589cba9327db3cdc4f991d63800eeac9a3c85
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0 220534 0ecedf63664f568b52e5019cfd96b467e732a89194cabaa50babffbfff08aaf0
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\10582c4daeb61cde06b11c0bd50c80c9a5647875995139e9747093ff45c0df17 226359 10582c4daeb61cde06b11c0bd50c80c9a5647875995139e9747093ff45c0df17
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\109d05e1d8c95db333b157b6f04d7f72854246cf2a2fcf48ff8b9bf179db6140 203119 109d05e1d8c95db333b157b6f04d7f72854246cf2a2fcf48ff8b9bf179db6140
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\138c43ecd911f630b89d5290f9fb28fcefd33068bc38dcc8e8a351eef28887bd 242772 138c43ecd911f630b89d5290f9fb28fcefd33068bc38dcc8e8a351eef28887bd
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b 293190 152389782bc1b80638f518084620d75303c79f82f6c396ad9429bc21be5cae9b
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\17c7ce694d4f6aaf7b5ff902c524864dfadbdcd006d0a37c31172077f2efd5a7 231039 17c7ce694d4f6aaf7b5ff902c524864dfadbdcd006d0a37c31172077f2efd5a7
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589 222390 1803bbe86d4f9674654151c8e0d65e9646126771d5ca83d3a700cad00175d589
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\1c2f298f70e0b74886ee09f1a131ddc52fffc08799687d6d20ff1cb08ea4e3f6 89025 1c2f298f70e0b74886ee09f1a131ddc52fffc08799687d6d20ff1cb08ea4e3f6
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\21d13deaa12d594d70e9d2158a2105d593451d4a1716d7ad3a6f68fdfb95a78e 219796 21d13deaa12d594d70e9d2158a2105d593451d4a1716d7ad3a6f68fdfb95a78e
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\223cb14ca9afad1fe72a0ddfee9a2f379b57ce19188984e7bd0783b390ee4c31 228622 223cb14ca9afad1fe72a0ddfee9a2f379b57ce19188984e7bd0783b390ee4c31
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\2a9e6630b2382cafc2f0b3250897097371bce604043a53b6463097775bf22398 389920 2a9e6630b2382cafc2f0b3250897097371bce604043a53b6463097775bf22398
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\2daaec134aff9d8a30ca1e99664db3ebc61995438abceb9404b4fba79b529225 150464 2daaec134aff9d8a30ca1e99664db3ebc61995438abceb9404b4fba79b529225
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\314f09e5e0b69249efe8028c7186c00b4ee4d0ff52481fea18acfa722025ee63 134570 314f09e5e0b69249efe8028c7186c00b4ee4d0ff52481fea18acfa722025ee63
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad 222043 332ab0bb4b2d9b638a68b341a291f6f0d6e1d187bb990b0fe16ba24d73803fad
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\333304f97a4e7f9a5d2ee19b2bdb5183a8059a2119ecb85134ecd0ebe980b51d 319501 333304f97a4e7f9a5d2ee19b2bdb5183a8059a2119ecb85134ecd0ebe980b51d
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\34988d2389baca80cfa77fd79f1df673315544a03e4d0d224107d60da679e0dc 137898 34988d2389baca80cfa77fd79f1df673315544a03e4d0d224107d60da679e0dc
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\39d136fcc481191250faedf379f9d5081fee354dfd40525d90b0ff3695a6b774 168015 39d136fcc481191250faedf379f9d5081fee354dfd40525d90b0ff3695a6b774
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\3d993d065b6258ff7efe54aeec2b7853c7a4e70c054c16a3f0e1446bd38d7cec 329588 3d993d065b6258ff7efe54aeec2b7853c7a4e70c054c16a3f0e1446bd38d7cec
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\3e2305691fbc296c2914e3416235119a3f3b75d606e0d43c94b97623caa692e4 228858 3e2305691fbc296c2914e3416235119a3f3b75d606e0d43c94b97623caa692e4
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\3eeb8dc5080745ab62803232f77d0ee79fc6ac1fc2c1bf97466910b2872c425f 41368 3eeb8dc5080745ab62803232f77d0ee79fc6ac1fc2c1bf97466910b2872c425f
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\3fa96a073351d17375b0088781ee2e77ef71718e0ae9ee85a45f871758770b92 232464 3fa96a073351d17375b0088781ee2e77ef71718e0ae9ee85a45f871758770b92
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c 15875 4068b51ad31f96c5e0136d6926fd2ba60b93b81223663d707279b7514d3fac8c
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137 257320 45a43a6c45b04e0382050cb9c78f90a18cf3146cc79163d049c2fa6d082d7137
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\493a38512f086cddf8e0ca9b31229c296e2dbdf96e65035d6310374c816a7555 230073 493a38512f086cddf8e0ca9b31229c296e2dbdf96e65035d6310374c816a7555
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\4bf69a3d594d6545d51a27cf895fbd433cecf96decd1d056d7d09f403746062a 131765 4bf69a3d594d6545d51a27cf895fbd433cecf96decd1d056d7d09f403746062a
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\51bca6e96759f842c886d4fd0da4c0ed2f31863d403bffa6b48af8245322917b 233429 51bca6e96759f842c886d4fd0da4c0ed2f31863d403bffa6b48af8245322917b
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\52e5f60d2101d3ad627145d71796d6df9cba0927d147a72bff7ae6c81c7da229 134293 52e5f60d2101d3ad627145d71796d6df9cba0927d147a72bff7ae6c81c7da229
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\5406f139714066f3161c60a0ae6d8beffb4bc8d9311d969b9f9cbd9ba21a0ba5 210463 5406f139714066f3161c60a0ae6d8beffb4bc8d9311d969b9f9cbd9ba21a0ba5
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\57ca0b906449b569e8bbd7d46de8819b39f28ee453cf6449ea8cc73ff8976c30 326770 57ca0b906449b569e8bbd7d46de8819b39f28ee453cf6449ea8cc73ff8976c30
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\5b73a5d6ff662f69a3a05a042089e4bc0918dc535726cb2d43352c16099f42b7 252176 5b73a5d6ff662f69a3a05a042089e4bc0918dc535726cb2d43352c16099f42b7
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\5db71c99c28336bf8b942de84a8327bf81d23b33d4eff7788c6efed0ebc463c9 77455 5db71c99c28336bf8b942de84a8327bf81d23b33d4eff7788c6efed0ebc463c9
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\5f03b2fcb834b33221e2597613f6e848c5ec68e9ed01aba5a257ec63c49eec92 224660 5f03b2fcb834b33221e2597613f6e848c5ec68e9ed01aba5a257ec63c49eec92
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\60565d006e8dd868eae755fa131195ec62cab829135ad0d8c866b3ec61f1b311 240295 60565d006e8dd868eae755fa131195ec62cab829135ad0d8c866b3ec61f1b311
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1 177752 6c183bc8a56414e8bda11f9e3ea1393979165077776dfd3a279a00f80ffb50a1
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\73502357dc51570be15677d6533367df8ad730b37e889abc99584423f27514f1 327992 73502357dc51570be15677d6533367df8ad730b37e889abc99584423f27514f1
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e 7003 755f8980020b9c29d0495ff2c9c2fc2e90493864b0cb21c0684ebf6e2950424e
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\7674c8f717f4cfc5dcd369b3217b4d4d7a86927e97a5e8d835af2769619a0d26 48690 7674c8f717f4cfc5dcd369b3217b4d4d7a86927e97a5e8d835af2769619a0d26
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\7a5a5ca29ecaae681baaf991c07030c62cb2a708f0199287fffb312f716fe18e 231768 7a5a5ca29ecaae681baaf991c07030c62cb2a708f0199287fffb312f716fe18e
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba 232544 7d1078ccb573bb3d746bc7a6c5543ab1ec5fe8c9bfdda8e5e2e08574f7dd2dba
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\81889263317b9285c2607f7ccc108cb2199180929d2090f6f33e72b5380d4d73 317664 81889263317b9285c2607f7ccc108cb2199180929d2090f6f33e72b5380d4d73
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\8268b50b308df3773250925538ae1d41ed3846d92004a3d7356dbb6d8cfe080c 229135 8268b50b308df3773250925538ae1d41ed3846d92004a3d7356dbb6d8cfe080c
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\85cc3391dbb7569b271d8367da9232b9806e0ea0bf183112e34fb304260f327d 76356 85cc3391dbb7569b271d8367da9232b9806e0ea0bf183112e34fb304260f327d
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a 199490 86642fbb7e7237556b6c724f8c8a642e7a4f0e28862e6ab58257cda4008ff18a
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\877ebfa585c421372b9663304690757fc8ca36d2a426d9894c4db5453dc5650b 206276 877ebfa585c421372b9663304690757fc8ca36d2a426d9894c4db5453dc5650b
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\8dc88528274f7741f95fb15c87ca918add69f8be3148abeb08e635266e473e1f 230308 8dc88528274f7741f95fb15c87ca918add69f8be3148abeb08e635266e473e1f
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\8fec31d4f6f3a77a643f70391914e4d310add2571786b3110951c7d0efb3f671 474571 8fec31d4f6f3a77a643f70391914e4d310add2571786b3110951c7d0efb3f671
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\91fea1694d407b6ccfc6473f68ccfb0a895b7be23cd663c9a2ba8d1d4d934aa7 126494 91fea1694d407b6ccfc6473f68ccfb0a895b7be23cd663c9a2ba8d1d4d934aa7
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\922e60b11b4a73c56eebf28ece76e39f5cca8f23291351baa2cb7b80863635a8 344447 922e60b11b4a73c56eebf28ece76e39f5cca8f23291351baa2cb7b80863635a8
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\9490fccc49dba758e9e0fc190922919601c67688da8265cf9f5384dce5680cd1 246119 9490fccc49dba758e9e0fc190922919601c67688da8265cf9f5384dce5680cd1
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\9acfcd03e2f83793a9ab377901bf5c0db34a815ef2bd5a45d60801e5ac85ee0e 314542 9acfcd03e2f83793a9ab377901bf5c0db34a815ef2bd5a45d60801e5ac85ee0e
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\9b9d7be4eed1fd0c1a7e743fb718d6227661ee4dd1b7813a720c512fcc342f6a 120290 9b9d7be4eed1fd0c1a7e743fb718d6227661ee4dd1b7813a720c512fcc342f6a
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\9cfd4347e7308e917b36b757bd795b6f0f1b958961a37d29a43a612832578ba9 99180 9cfd4347e7308e917b36b757bd795b6f0f1b958961a37d29a43a612832578ba9
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\a485fd14f4e0950e90a5ac31faf9793442723553679fc7acccc78d78f66d2fcf 145280 a485fd14f4e0950e90a5ac31faf9793442723553679fc7acccc78d78f66d2fcf
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\a7526bf00fb227d86e22a43508372a016375d1072203384c1d2a8d46cf6cdb96 137866 a7526bf00fb227d86e22a43508372a016375d1072203384c1d2a8d46cf6cdb96
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\aadaad6d9521b36da82a664b27fbdaf9898f02b3fa241b2e7b73c31882c2a028 228713 aadaad6d9521b36da82a664b27fbdaf9898f02b3fa241b2e7b73c31882c2a028
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\aaf8bc8a37bc461e9949bb2bd8429e62e882c3d1577981569323b75a05e1000d 238557 aaf8bc8a37bc461e9949bb2bd8429e62e882c3d1577981569323b75a05e1000d
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27 252775 b1d09b818f47e3d82df9c4ac432fc2ef1f0d94e6e9d2532aef2b2fcce7fbbc27
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b2614cedfec38ec336874f49756845ab4a3266feeb13c598d7dcd6903a556ca6 134525 b2614cedfec38ec336874f49756845ab4a3266feeb13c598d7dcd6903a556ca6
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b2945739c293ebf28d4f0c01f22e1e9f15398bbdf6c25f0087ade530d56e2c90 230353 b2945739c293ebf28d4f0c01f22e1e9f15398bbdf6c25f0087ade530d56e2c90
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b507f15dd3ae86ca619dbaddb3af2e594da53249d99bd7ce240159dd79cccbc7 361458 b507f15dd3ae86ca619dbaddb3af2e594da53249d99bd7ce240159dd79cccbc7
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b51a83c323b4bb44c229c05bfad76505fb9adba3ae01c298f0da48b8b15563c5 313560 b51a83c323b4bb44c229c05bfad76505fb9adba3ae01c298f0da48b8b15563c5
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b7fdb8e3e2604e015b9a6e5af00d3d7b69d8eea810ad76ba6f7bbe8482b00b39 117149 b7fdb8e3e2604e015b9a6e5af00d3d7b69d8eea810ad76ba6f7bbe8482b00b39
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b8d9657683f7cb16f09c6a932d569f893e37659ee3ef7b707155e50044916706 219734 b8d9657683f7cb16f09c6a932d569f893e37659ee3ef7b707155e50044916706
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\b90ddf453132990d62d20d8444bf12f0c4cc606f402821ba76538425e4a18d76 231245 b90ddf453132990d62d20d8444bf12f0c4cc606f402821ba76538425e4a18d76
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\bd07b5e0fa7c6646461713ad6fbfacf8b5dcd168f8414aaeaeb23b59f41552e8 119325 bd07b5e0fa7c6646461713ad6fbfacf8b5dcd168f8414aaeaeb23b59f41552e8
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\be7b3869c14370b25cc3d1d5dcfd4cfb188709eb5ab67ba516dbaf2928e58255 309596 be7b3869c14370b25cc3d1d5dcfd4cfb188709eb5ab67ba516dbaf2928e58255
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\c0c29963ab192ce02809731affec4768cc641eef8d3b0ccf97aa3f86b0f63529 278200 c0c29963ab192ce02809731affec4768cc641eef8d3b0ccf97aa3f86b0f63529
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\c724bb03167fb308b71e40e24da08d0451d368a6f73679f67fc16a1614aa798d 236050 c724bb03167fb308b71e40e24da08d0451d368a6f73679f67fc16a1614aa798d
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\c86ab142104a529b3790fedf7f96f257a35d62288e7f40d2993eb9d34da89200 314331 c86ab142104a529b3790fedf7f96f257a35d62288e7f40d2993eb9d34da89200
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\cf14ff5105a08d396765816de52be2eba5a0076af20e72f667a29ffcc2521152 100643 cf14ff5105a08d396765816de52be2eba5a0076af20e72f667a29ffcc2521152
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d 219987 cfe0a0a34d0b503b00fce34441d3b0a4368f577317e0efd563ef64276dc6c55d
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3 120048 d0cddaa1f820242ae286ef606d23ef69ee4afad4328b28ee83070016471779f3
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\d67d50ea182604fed2673c5faf856ae8c30a143bc5659ba74f061644bf65d4cf 313994 d67d50ea182604fed2673c5faf856ae8c30a143bc5659ba74f061644bf65d4cf
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\da1b05bfe6873a455069ed08f55f36189fde2270221c6063ce556e2425fd35ef 377617 da1b05bfe6873a455069ed08f55f36189fde2270221c6063ce556e2425fd35ef
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\dd1fee986ff548210270367424c4828f2d6ff944cfcda2a8889b190eccc6f2ba 230734 dd1fee986ff548210270367424c4828f2d6ff944cfcda2a8889b190eccc6f2ba
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\de8c8a2a7f411ab3c8622632b1a491b4af5e4f252091b3597f7d2240b2814fa7 144890 de8c8a2a7f411ab3c8622632b1a491b4af5e4f252091b3597f7d2240b2814fa7
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\e08f69ec7b91faed608669fc50cbf1ad0b95266e0a513ef8bf6a381176d44975 72359 e08f69ec7b91faed608669fc50cbf1ad0b95266e0a513ef8bf6a381176d44975
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\e1b6f182206b8a0465f981ee34c81cc678ca410326e0ed341197d68d2ebca9e1 230855 e1b6f182206b8a0465f981ee34c81cc678ca410326e0ed341197d68d2ebca9e1
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\e2c2ae500be8942ebf6149828721bebe41152647bf3eb338a9936660adb7a05d 231575 e2c2ae500be8942ebf6149828721bebe41152647bf3eb338a9936660adb7a05d
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\e407d386782a26e7d4db955bc3bfaa91bff020f3be1b80d7d3dc39afba14747b 229628 e407d386782a26e7d4db955bc3bfaa91bff020f3be1b80d7d3dc39afba14747b
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\eb88face5c23510871dc8861870bc628540978aaf3d83b0fcd88d39058e6b469 92901 eb88face5c23510871dc8861870bc628540978aaf3d83b0fcd88d39058e6b469
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\f0a05865a39625bf590c5989ef5f929059abfb411927a1f013cb7901d1fb55c9 305177 f0a05865a39625bf590c5989ef5f929059abfb411927a1f013cb7901d1fb55c9
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\f4040e07aa6a41d31b865fabb1fbae1d2623e9e8c9b1c6222f3a1018c76bc3b0 119719 f4040e07aa6a41d31b865fabb1fbae1d2623e9e8c9b1c6222f3a1018c76bc3b0
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\f9cb212c983d4ebc5a3a62e8290b11c1f105048616c2ed8258e0b749f060bc90 326075 f9cb212c983d4ebc5a3a62e8290b11c1f105048616c2ed8258e0b749f060bc90
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\image-cache\fb129868e1098a8a1f485705c40bea727eabe544ddbabff2b136b297f030beed 229067 fb129868e1098a8a1f485705c40bea727eabe544ddbabff2b136b297f030beed
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\marketplaces\sources.json 271 8b913d7d05966347064c2bfc27fa91c51f8ae47060b16027c60857cfa45fe0cc
-C:\Users\Administrator\AppData\Roaming\orca\plugins-data\marketplaces\snapshots\4d2d29f4c4179fd73c3af1c6cd95245e.v2.json 93038 a738a2c64e1ec0d2ee25c85c20289e05381b1be364bea3715f48ca51bdbf2c53
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\active-view.json 26 1f68dd029208b3b69c6273fbaa4394237f56df31a0ffc5943030ab8f2dc05eec
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\browser-host-client-identity.json 75 0451576264230641ffcceb70d1b782a2a929956d4104046e9d9892aadeff4be0
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\orca-github-cache.db 24576 5d3bb70d15219e266c71d7cce41c4e65ddbe3b1748f9b77628e0bc4f5ae06cb5
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\orca-secret-protection.json 24 658d359a1b8b752a59fdc33513dc9993396d9c1bbbf938ef23392b49075162ad
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\profile-state.db 102400 2176c347034ddf9953f1ee5dae94c366d5b99208f28207cd05fa0228a0a6d5db
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\profile-state.db.authority 7 698b5de538ef432f94c475e03545eaaee5a55949d72ca159942ef7c3955d4742
-C:\Users\Administrator\AppData\Roaming\orca\profiles\local-default\profile-state.db.backup.1796766809304-7f6fe797-3a6d-44b9-a52b-48875766b880.db 86016 4c15edc642b74f745eef7ac5554753064361dfe97dc708bb82b9f9f85b2d5a83
-C:\Users\Administrator\AppData\Roaming\orca\Session Storage\000003.log 363 2dd281fa3a0e0173afa421def1035b3e11bc13701cb875115c9259a3a3337ba0
-C:\Users\Administrator\AppData\Roaming\orca\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
-C:\Users\Administrator\AppData\Roaming\orca\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\Session Storage\LOG 245 042b339564c1225a302544cb431aaaa4f3601b154a9424717661821e0464576f
-C:\Users\Administrator\AppData\Roaming\orca\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
-C:\Users\Administrator\AppData\Roaming\orca\ShaderCache\data_1 270336 094db9c8211a285a25e136946b9eff854b8f000cdbc5787b353ef819d0060b07
-C:\Users\Administrator\AppData\Roaming\orca\Shared Dictionary\db 45056 0d6287fecedbc44ed9f51ded9de88629ec9f385ecff5da9a34e47e96fd5a9cba
-C:\Users\Administrator\AppData\Roaming\orca\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\orca\terminal-history\3c104049-69a4-46be-8005-fab5f9c7961b%3A%3AC%3A%5CUsers%5CAdministrator%40%402185917c\checkpoint.json 577 e9c473304d9abf1eb2303736ed59ffd7fc96f63da876bb938fc597814761bef8
-C:\Users\Administrator\AppData\Roaming\orca\terminal-history\3c104049-69a4-46be-8005-fab5f9c7961b%3A%3AC%3A%5CUsers%5CAdministrator%40%402185917c\meta.json 186 8f63afd96f43016afdab4547b1f60040fd7a2319c0a830099b89b5d33ff66517
-C:\Users\Administrator\AppData\Roaming\orca\terminal-history\3c104049-69a4-46be-8005-fab5f9c7961b%3A%3AC%3A%5CUsers%5CAdministrator%40%402185917c\output.log 9 c2a753ad1cf251928956582f20bbbfb57a260fd0be6f641370ed8f30cd7d778b
-C:\Users\Administrator\AppData\Roaming\orca\WebStorage\QuotaManager 40960 52abfe63018ea3e122a3c8ad44e8420a1e85d4ada9187f9d37f0353f2b8537c5
-C:\Users\Administrator\AppData\Roaming\orca\WebStorage\QuotaManager-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\.materialized.json 6679 4c01122999f2efeb2a1c91c705f69543a49a60865d6ab38d1dafb1f435abf677
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\package.json 158 fffbb036e46f88fba17c79ed74d24da4229d45cfd3e4f37895e5c226464d15d4
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\daemon-entry.js 188032 1ac40d77d22778b9abbdd490ac42c797b975e7325bae90294f5d72dfd147f84e
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-daemon-startup-C-O5aLe-.js 1104682 e45dc7237d868c993b2c9865b9c8ce3589810e3c24621c5c84ec37857c0afbac
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-daemon-X47ei7Sr.js 125571 1e050d2f00c7c3b2c17f90f12dcbac6bd6d83c81f45a374763921f594b400db3
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-rolldown-runtime-CPphcqRB.js 1302 7bab974d852905fed9cb4b7ff3a555f1e4e4567c89b2c7c925679ec1d3dc0189
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-scanner-startup-DiATM9y8.js 352218 4574311bfa41ff8bf61e05121ed6557890bd93ea929c9d441c4e78cbfc77cb58
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-worker-core-Cagdxi5S.js 13370 445e56ce83ad01bf5e81b95610e786adf24c46ed12f86ef96903355d21cb2b3c
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-worker-daemon-BC-2_Owh.js 87508 f5d48fbaec117829a4013f2f2e7d24420bd4c7a7857a0526df1b0218ca66673e
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\app.asar.unpacked\out\main\chunks\node-worker-shared-CsyRs9Pk.js 119591 c23f7a8eea4402ac5c9f299ac4e2bfe70b2b8de9ef42365e5571eff4732f9526
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\bin\orca-terminal-host.exe 618792 8c02b160e7efc42a1878914695244aa49c188e2a0eadcce172c71fc356af79cf
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\package.json 5773 3afe831c10761c163a1a047528851dfc32c3b229f99f732fb6e9476c47da49fd
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\bounded-output-sink.js 901 0418a6e3d23395222626d8aa363d766f2adfa344b58011cd83effc182b556e58
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\cancel-process-acquisition.js 535 0b2a0938d248d52ca23a4db5bc4ecfa9097799fef995ab097004541a2094382d
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\child-termination-reporter.js 346 052bec52ac44d8c4bca06cd284c0d4cf1fcaaba210af4cc614d641dbc871829c
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\close-process-registry.js 496 68f43d072eb7f0e956dd9707e41b068ea28434c7272daf226dac4fbf4756e863
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\fork-process.js 537 344c88b29d5fe4d9c27aa95f14a73091ec33395d79d9dd6ceec858239c2e34c3
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\growing-byte-buffer.js 2786 dadebb7a8f9cf6de99314477bae657d9bfff18d2318eb40983e4af1a2dc6c2b8
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\isolated-detached-spawn.js 3038 ecaa515b070bc54785ee79aa5d6e90df721e4c1999843352e0bb597ac0588ac0
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\native-executable-resolution.js 3924 8e8991d0ae718eaeb89cf6dbd1ec8c9f8dae3301541570779564de559e2ec3e6
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\native-process-spawn.js 5220 dff0a926ae4b184cf652921243375f41a0868906a28e0d71b2438f9b29b84cf5
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\posix-group-termination.js 1377 88135b2ba9eca513dcdba33f1a9a02914c5c5819b29fd9a3b780a63c27c0faef
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\posix-lsof-probe.js 5537 7d0e1bf7e6b57751b21e2cdf56554306be30c9c16c90f789de690664ab66e2c3
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\process-spec.js 228 621d35359a7020a5e186193b66a392c2cc228db115adb72978f4fcb7e156afa0
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\process-tree-kill-gate.js 315 58bf7c1d44739c3b1ad85a03d9dea3e18469d910032e7f09fdd5edb726b9c942
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\process-tree-termination.js 4350 36dbd8cf01191eddf306d803a6b2ee38ac48ce40fd9dc5a416a84d88bfea14bf
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\retryable-process-exit-proof.js 539 70a694ab965e88183255ab13d59af3d1a9d8d5721818b0d3c5d14f44db933cf3
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\run-process-sync.js 1417 387d596bad46396a5da67e49a40e73d183e87eb42fa3cba867c5310294d1f796
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\run-process.js 8202 e0c2834acc07691c273338d97e6308929fc504776541cc4f8f5e5f466bd9fad4
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\spawn-observer.js 1170 8742530276f37e0a15d48b43d373a7059b5a9cb47aec170511af33956b6cc3ca
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\spawn-process.js 1098 9fbe8ffa3915c0ae168f0f9e0649169a23e623473023907fb390a0b4ba96d05d
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\spawn-resolution.js 1561 42ae7ae9a756ecdba8c699dd9ada5c70c68bd93f482b7f71c996fc5fa767f021
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\windows-cmd-shim-resolution.js 5693 ca3614d6a3ca4cc839ab795ed7369c4d67c5e2df4dd42d611d3e967924eb0c94
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\windows-command-line.js 3204 42783a5f2b6fbd45e99b059ad5469b0ecbfba42098c6e366b6f7036902aa656b
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\windows-path-executable.js 3668 6780f72534ea82a6ed8e12094b9db6a601769127e304d0d1892ef09049726c55
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\windows-system-binary.js 588 80843ebe91378393e254974b5ee5ccfc2af6be68c829f43b4339a5b240f005f8
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\windows-tree-kill.js 3208 0b19051594afe54cee7636842c6853e83712ca8f6faa961660fc6aba112b985c
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\wsl-distro-allowlist.js 2722 3790a47ca6d57437b38e4e5147a09d9ba13fb6343a896effb3fe77f515e10075
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\process-host\dist\wsl-not-installed-latch.js 823 cf519a44ccba9d8390a34302c566c68a820b3ae9697ddaea91cc70b8308161e2
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\windows-registry\index.js 1111 a7da52c5dc0fb63e3011d501ddc09796734209c3cd2bac3e759fce0e3ef34462
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\windows-registry\package.json 427 7c1b26887bb0b6dd132c9f5d0f723c8c9b3411bb79491b832c21fc2571e11683
-C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.296\build-b1542c4674b0\resources\node_modules\@orca\windows-registry\build\Release\orca_windows_registry.node 143152 96bb030e490192456b8e3a9a400bacf390c1d39eb77f07f0dd06a34a51e09ceb
-C:\Users\Administrator\AppData\Local\orca-updater\installer.exe 226592640 41258ca16a26ef832a4d00b09d791facb202bf424bc49d537aa994a868130fd9
-##### step b 2026-12-08T12:56:07Z
+APP_DATA_FILES_1=182
+C:\Users\W2Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Orca.lnk 2439 99d8fea16829a6e9e55717c5caf0449805c36c0cc0380cfe41d52dcaa37351d4
+C:\Users\W2Std\AppData\Roaming\orca\.updaterId 36 ddfe38ac050053bd5f889276975d764d6fe3efe786c47a89a04003e1b6bd831b
+C:\Users\W2Std\AppData\Roaming\orca\agent-session-authority.key 32 55874620c2a3c8f273e43fff0b4a16bbd83368d91d924d39c88416e4db1d7ca0
+C:\Users\W2Std\AppData\Roaming\orca\agent-session-domain.db 716800 d6f17967ddc6eece1f67cb3b4fa7e3b5b0620189fcd6b15f3d97afd5daacb7ec
+C:\Users\W2Std\AppData\Roaming\orca\agent-session-recovery-automatic.json 39 da5e1b168103e1625c71c6972fa962075f6dfd2bc6e80dfeb7e7020e48f5ad39
+C:\Users\W2Std\AppData\Roaming\orca\agent-session-recovery.json 26 bc4ee2f38173d15cb93d14b860f399a8cd38da2288050d0d522c1dca5de25317
+C:\Users\W2Std\AppData\Roaming\orca\codex-pane-accounts.json 156 ba2050c747dbe12047169a8314b4c9b21a02057d50a8275086c539abf0e89a96
+C:\Users\W2Std\AppData\Roaming\orca\declarative_performance_observer.db 32768 eda4c9567974174f08a1dbcd8badf4d6199a7e9a8b78b8826548f49e20e7badf
+C:\Users\W2Std\AppData\Roaming\orca\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\DIPS 36864 349c0182235c6ac3d11d9b51e28901b5807bf68e101083d31acd6a4dc92cec67
+C:\Users\W2Std\AppData\Roaming\orca\host-installation.json 57 4aa42b8b3c7ed780a833a6bbc8466003abbd247c98893839f90c7426bee0eadb
+C:\Users\W2Std\AppData\Roaming\orca\http1-compatibility.json 63 0034720f7746ef670e7d9961e67aac1844f4a3e06b0aded7ab6cb3c4d0177542
+C:\Users\W2Std\AppData\Roaming\orca\Local State 490 5ef77e5e9a0cc8f1b671e1a253f871f0303df32a900ca12b1c708912fa948d84
+C:\Users\W2Std\AppData\Roaming\orca\orca-e2ee-keypair.json 144 b0002dfe6b89f1458731a0a05a8e028e843dffbc04f423961e13c30daaad0dac
+C:\Users\W2Std\AppData\Roaming\orca\orca-profile-index.json 384 ac3224525b164ef82df067542a54d6285f55c31b9b69359bd2d8dec433903eca
+C:\Users\W2Std\AppData\Roaming\orca\orca-stats.json 146 aa1c2f25af1ffd855d363770c68e23b043c5c2bf1fb2f2b4c1326f6f361349dc
+C:\Users\W2Std\AppData\Roaming\orca\orca-usage-worktree-history.json 96 9b9bd63c87ad801675a5b7f817ef5999cd18defe65cf4ed8a355ff3647bf0fb8
+C:\Users\W2Std\AppData\Roaming\orca\orchestration.db 1495040 0a3da3baad542fdcdfc5d208e842360e594276c304b1501c7472f088cb2c111f
+C:\Users\W2Std\AppData\Roaming\orca\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W2Std\AppData\Roaming\orca\rollout-flags.json 127 a75458483f311050dd3c427621f7ac63183f51514c31e0185a5a84eda2fa1009
+C:\Users\W2Std\AppData\Roaming\orca\terminal-reattach-paint.json 26 8e84b2514d23b7cb2bb9b6625585e53c4eebea5c7c6c06ab878ee873f2a73059
+C:\Users\W2Std\AppData\Roaming\orca\windows-acl-grant.json 106 33723595d0b03ffbc8fb115fe3c55fa13488d4b213bd2a55e9e860d3356e26cd
+C:\Users\W2Std\AppData\Roaming\orca\wsl-usage-telemetry.json 28 c0ad3b4cfa8e6ede6b65ca12c5cb11fdeeeb583f382a5e0dab951e7ec04b4ca6
+C:\Users\W2Std\AppData\Roaming\orca\agent-hooks\endpoint.cmd 296 b061ba469f05ec9b748b068643226375767e5a2f0f9eb81c127338606985d6a6
+C:\Users\W2Std\AppData\Roaming\orca\agent-hooks\endpoint.curl 74 2b18b3d286fcd93395242b07c939d1e194bc12e999e5d586ab245d9f3a574d18
+C:\Users\W2Std\AppData\Roaming\orca\agent-hooks\last-status.db 24576 7396dc20af8726d2489f8b92722ca413f74be3bb09f92245638d0748fa33117f
+C:\Users\W2Std\AppData\Roaming\orca\agent-session-runtimes\71a9d08f-ba85-4e8c-a060-ee865906b5fc.json 120 8dabb8e8691dc8d4dcd69c2f6e0474a3ce2f852cf8ddac26cd8aea4cad5a5689
+C:\Users\W2Std\AppData\Roaming\orca\claude-agent-view\a5202a763f4335758f70\orca-agent-view\.claude-plugin\plugin.json 149 edafd55960ef8909736bd1706c7df0fb599ed24dd035d8f830b84240fc50b052
+C:\Users\W2Std\AppData\Roaming\orca\claude-agent-view\a5202a763f4335758f70\orca-agent-view\hooks\hooks.json 29 e47a3a3658ccc60c5200b689979b97807a5b0169da04c2f81dd7bfce70119b25
+C:\Users\W2Std\AppData\Roaming\orca\claude-agent-view\a5202a763f4335758f70\orca-agent-view\hooks\register.js 7696 633cbbb9191dc22ebdc5411286823c97f835b275018c1b40d3480b5027a65fc6
+C:\Users\W2Std\AppData\Roaming\orca\codex-runtime-home\migration-v1-history.json 30 2bbce37eb2ac742a91dc13386a96f918653159a0928e6368de29773cd2d24b0d
+C:\Users\W2Std\AppData\Roaming\orca\codex-runtime-home\migration-v1.json 52 d4807fbd6adbea16b4d3d9a3be13f79823cb918f11e45d8a94ee3fda98e96ba4
+C:\Users\W2Std\AppData\Roaming\orca\codex-session-backfill\audit.jsonl 374 14d1c8051f0563a098b5aeb177a6702f03ecfef73b29534fabe17b386b696d77
+C:\Users\W2Std\AppData\Roaming\orca\codex-session-backfill\backfill-complete.json 633 c33d04b8f689a621c7943508c6fbea1dde73fb564b48e9077855d5aa285bb387
+C:\Users\W2Std\AppData\Roaming\orca\codex-session-backfill\index-heal-complete.json 201 9dc4565abb1eede1b08fa43ed6d0b556722dbfed984c7e5eaffa54436a3f6b6b
+C:\Users\W2Std\AppData\Roaming\orca\daemon\daemon-v73.automatic-work-run.json 106 745eac83fa17afa76f2bb8f10d624fd3b2c4714fe6749fa6526efe62c15462b0
+C:\Users\W2Std\AppData\Roaming\orca\daemon\daemon-v73.pid 413 7ad38c695716af53f62700ad354947494979f049d581e17841d5e88fc9917f18
+C:\Users\W2Std\AppData\Roaming\orca\daemon\daemon-v73.token 36 365d901b053458c0270712c73eee58c840beddea7b65f513b7febcecabee9057
+C:\Users\W2Std\AppData\Roaming\orca\daemon\pty-host-v1.pid 305 0d0c7feccb22bb3f71852862655669964a0935ee9697ad10b539414dbd056f19
+C:\Users\W2Std\AppData\Roaming\orca\daemon\pty-host-v1.token 65 d71b0048fcd7847328fe42023182fe383aa8c54ade68213bc66f1b0f0e1a1660
+C:\Users\W2Std\AppData\Roaming\orca\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\orca\DawnGraphiteCache\data_1 270336 1067f56418c273127e7481a528a0a648448c1a982f42f0497bddd3459d87b1b3
+C:\Users\W2Std\AppData\Roaming\orca\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\orca\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\orca\DawnGraphiteCache\index 262512 1f5e1bbf4f92430e6de786878b833206e436129d103bf677ad65874b01dd5e6b
+C:\Users\W2Std\AppData\Roaming\orca\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\orca\DawnWebGPUCache\data_1 270336 92dab4e1ed6c0cbc14b2d5740aa434b3a56915abc90d6d80bf6aa31a738c7acb
+C:\Users\W2Std\AppData\Roaming\orca\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\orca\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\orca\DawnWebGPUCache\index 262512 c904f134387385ad64d0dd9e38008e5d0c54f17e66c9780731d571e4bc1b4696
+C:\Users\W2Std\AppData\Roaming\orca\Extension State\000003.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Extension State\LOG 229 35896521148429ea90005b8ddcd7de3ebcbbb8cd1b66b3984c47ea14d366b6da
+C:\Users\W2Std\AppData\Roaming\orca\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\orca\GPUPersistentCache\DawnGraphiteCache\VOBR7YHK3QG6ICONFRBDKZRPK6XHNHJW\cache.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\GPUPersistentCache\DawnGraphiteCache\VOBR7YHK3QG6ICONFRBDKZRPK6XHNHJW\cache.db-wal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\GPUPersistentCache\DawnGraphiteCache\VOBR7YHK3QG6ICONFRBDKZRPK6XHNHJW\cache.journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\orca\GrShaderCache\data_1 270336 699d30e9eb914663868f64c0630122540044c44e025abf1daaa9dbb61121a4e1
+C:\Users\W2Std\AppData\Roaming\orca\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\orca\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\orca\GrShaderCache\index 262512 670a028e33b6106679cb958852879f4078450d7312ed56e44b04e61f60cb61cb
+C:\Users\W2Std\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\000003.log 1013 8fbbd575b97d6b6c667f8057fc736f326f6ea6d8390873ff361907022b08de38
+C:\Users\W2Std\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\LOG 269 1f351b62cb7528d28dc1e4082007b42caa8744d7191d0679cb8617f98732a814
+C:\Users\W2Std\AppData\Roaming\orca\IndexedDB\file__0.indexeddb.leveldb\MANIFEST-000001 23 720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed
+C:\Users\W2Std\AppData\Roaming\orca\Local Storage\leveldb\000003.log 234 04ec79d250d84505e292056985c8751df49f4cc3f0deda47405ac02b555a9dd4
+C:\Users\W2Std\AppData\Roaming\orca\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Local Storage\leveldb\LOG 241 cdd770c812df089bd595f47c89e3ac05e93e1de57643f9a1c9da7993f8767d7f
+C:\Users\W2Std\AppData\Roaming\orca\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\orca\logs\daemon.log 1482 ad949a615990dadf371caf0e1fc4dcab994420739a60851a9402dadcdcf87d9a
+C:\Users\W2Std\AppData\Roaming\orca\logs\main.trace.ndjson 4977 a4ba69688b3bac971e883b06e537be607c7e6f7717f972af0294f7f60dcb14ff
+C:\Users\W2Std\AppData\Roaming\orca\Network\Cookies 20480 dd2e10cdcada030a8cf0a05d01b391d3ebe9879609e222dc2662620efd710251
+C:\Users\W2Std\AppData\Roaming\orca\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Network\Network Persistent State 612 8e53cb453588da2f5e69ed310a57ce081fdf1cf8daa86f31c571a5a2aa61ee11
+C:\Users\W2Std\AppData\Roaming\orca\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Network\TransportSecurity 523 5a1a5e820ee9502dbb4d2123428d869c4055feb4762283de449d7d435e3f6be5
+C:\Users\W2Std\AppData\Roaming\orca\Network\Trust Tokens 36864 88bafa2a265212152b2405502209d64438a416ff594a040e666f031ef442a812
+C:\Users\W2Std\AppData\Roaming\orca\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\omp-managed-status-extension\fresh-session.yml 18 3091232110dc4f1ffe1230b54f1cf0d5a24ee262f36b7ca35d782f4a96357946
+C:\Users\W2Std\AppData\Roaming\orca\omp-managed-status-extension\orca-agent-status.ts 59396 74bcc25b25a7ab494677451c85ed7444e0f09c42d9e5801fccfb1174504aa77a
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\declarative_performance_observer.db 32768 eda4c9567974174f08a1dbcd8badf4d6199a7e9a8b78b8826548f49e20e7badf
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Extension State\000003.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Extension State\LOG 277 b20a277b4bef7d8ea448c7617f44e20c58ea61d7d30e486c0395f652bab0b7bb
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\LOG 289 32596ad61f6f646f4eca83ef9bf3e5be01d337c7d421c3b26e2d16cca7848535
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Network\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Network\Trust Tokens 36864 88bafa2a265212152b2405502209d64438a416ff594a040e666f031ef442a812
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\000003.log 30 ace9875fef7e1426d3590993377bc2e4af93c1c323a00266cdca240e91c0c82a
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\LOG 277 3ddf16708c11d62e0704d38c698654ebbb7bc3d7ef8b1dc545b53ab632ee8989
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Shared Dictionary\db 45056 0d6287fecedbc44ed9f51ded9de88629ec9f385ecff5da9a34e47e96fd5a9cba
+C:\Users\W2Std\AppData\Roaming\orca\Partitions\orca-browser\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\plugins\plugins.lock.json 993 e9233eeb2cf1e8f6241d9bbf312b53f6f4500318522b114beb4201f65b51a3b3
+C:\Users\W2Std\AppData\Roaming\orca\plugins\stablyai.orca-github-vscode-theme\current 64 9ac93f40f7a8c4165e6c4a57097c536dab3bcab2c041d9ff41092fc28bc0f2b9
+C:\Users\W2Std\AppData\Roaming\orca\plugins\stablyai.orca-github-vscode-theme\.install-provenance\7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3.json 445 401e5250b5472cd87fff8afa41d785ecafe33346bf1d2b6fa8a4e9eb05e0e234
+C:\Users\W2Std\AppData\Roaming\orca\plugins\stablyai.orca-vscode-default-themes\current 64 05e7c98c3b2f699b339d9e9eee3edf90b57c72a4252cdc0e2e175dbdc172c2a0
+C:\Users\W2Std\AppData\Roaming\orca\plugins\stablyai.orca-vscode-default-themes\.install-provenance\ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139.json 449 a1c82afc10c59177444d5f9f10cb4d8c3639bc39d1be010514012467e53cd994
+C:\Users\W2Std\AppData\Roaming\orca\plugins-data\plugin-kill-list.json 77 2579d3059927ad934bf6f8c0b7ae538352d3b6495b13e7ef8dab5896d2535847
+C:\Users\W2Std\AppData\Roaming\orca\plugins-data\marketplaces\sources.json 271 4f9de7d0f2148ebf5ca1bca5f9d0d36e7507c35d9a181459d78b0e6cda150240
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\active-view.json 26 1f68dd029208b3b69c6273fbaa4394237f56df31a0ffc5943030ab8f2dc05eec
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\browser-host-client-identity.json 75 28b720582d17879ade18c6970cc005e8648d20684ba6637009f4e36a05a4c539
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\orca-github-cache.db 24576 5d3bb70d15219e266c71d7cce41c4e65ddbe3b1748f9b77628e0bc4f5ae06cb5
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\orca-secret-protection.json 24 658d359a1b8b752a59fdc33513dc9993396d9c1bbbf938ef23392b49075162ad
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\profile-state.db 98304 06986f5e1b694cdad1872e39e2e9af4e98d33a540f33970a8ce2d9fd728b60df
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\profile-state.db.authority 7 698b5de538ef432f94c475e03545eaaee5a55949d72ca159942ef7c3955d4742
+C:\Users\W2Std\AppData\Roaming\orca\profiles\local-default\profile-state.db.backup.1796784271131-d27ae3e6-0805-46a8-b877-f11888b473eb.db 86016 dcd376a27dad5589353ecb7f7f655b4e5e9635806791bf11608397bcb15e0f6d
+C:\Users\W2Std\AppData\Roaming\orca\Session Storage\000003.log 363 2499a2e52c69d1d3de70fd9210f974ad46fc922170d7a1696cc184e6bace2ecb
+C:\Users\W2Std\AppData\Roaming\orca\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\orca\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\Session Storage\LOG 229 de38391623e99be982f8d473fc391b9b09c61c8e48e8f106e9cf0a686fdb0414
+C:\Users\W2Std\AppData\Roaming\orca\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\orca\ShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\orca\ShaderCache\data_1 270336 594a145919fd1ba825142de565e682b10db7f6982d0fe2c48498f5faf36cd238
+C:\Users\W2Std\AppData\Roaming\orca\ShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\orca\ShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\orca\ShaderCache\index 262512 4cb59320a1b505b1edb0aed30c6b51642b72ec4cb5129331771232ff12bda2c9
+C:\Users\W2Std\AppData\Roaming\orca\Shared Dictionary\db 45056 0d6287fecedbc44ed9f51ded9de88629ec9f385ecff5da9a34e47e96fd5a9cba
+C:\Users\W2Std\AppData\Roaming\orca\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\orca\terminal-history\7aaedce5-35da-497c-898b-174b333b6853%3A%3AC%3A%5CUsers%5CW2Std%40%402974feff\checkpoint.json 469 116d9253b1a2c2d61f094be17f9e086b05eb373dca2302de48c9eb0ebfaaf576
+C:\Users\W2Std\AppData\Roaming\orca\terminal-history\7aaedce5-35da-497c-898b-174b333b6853%3A%3AC%3A%5CUsers%5CW2Std%40%402974feff\meta.json 178 eb5b34fe835ee0cf3c5851ea7984d6e85ec36c60d609753ee28dddfc4846f1c2
+C:\Users\W2Std\AppData\Roaming\orca\terminal-history\7aaedce5-35da-497c-898b-174b333b6853%3A%3AC%3A%5CUsers%5CW2Std%40%402974feff\output.log 9 c2a753ad1cf251928956582f20bbbfb57a260fd0be6f641370ed8f30cd7d778b
+C:\Users\W2Std\AppData\Roaming\orca\WebStorage\QuotaManager 40960 fd7494bacd0873b441b580290be6c2906928ce59a5404143b00df4e9a830b921
+C:\Users\W2Std\AppData\Roaming\orca\WebStorage\QuotaManager-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\.materialized.json 6679 0124f336c2332b2749e6e634a0753a8a153197834526ae8a67fe7b8f700f3392
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\package.json 158 fffbb036e46f88fba17c79ed74d24da4229d45cfd3e4f37895e5c226464d15d4
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\daemon-entry.js 188032 1ac40d77d22778b9abbdd490ac42c797b975e7325bae90294f5d72dfd147f84e
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-daemon-startup-C-O5aLe-.js 1104682 e45dc7237d868c993b2c9865b9c8ce3589810e3c24621c5c84ec37857c0afbac
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-daemon-X47ei7Sr.js 125571 1e050d2f00c7c3b2c17f90f12dcbac6bd6d83c81f45a374763921f594b400db3
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-rolldown-runtime-CPphcqRB.js 1302 7bab974d852905fed9cb4b7ff3a555f1e4e4567c89b2c7c925679ec1d3dc0189
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-scanner-startup-DiATM9y8.js 352218 4574311bfa41ff8bf61e05121ed6557890bd93ea929c9d441c4e78cbfc77cb58
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-worker-core-Cagdxi5S.js 13370 445e56ce83ad01bf5e81b95610e786adf24c46ed12f86ef96903355d21cb2b3c
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-worker-daemon-BC-2_Owh.js 87508 f5d48fbaec117829a4013f2f2e7d24420bd4c7a7857a0526df1b0218ca66673e
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\app.asar.unpacked\out\main\chunks\node-worker-shared-CsyRs9Pk.js 119591 c23f7a8eea4402ac5c9f299ac4e2bfe70b2b8de9ef42365e5571eff4732f9526
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\bin\orca-terminal-host.exe 618792 8c02b160e7efc42a1878914695244aa49c188e2a0eadcce172c71fc356af79cf
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\package.json 5773 3afe831c10761c163a1a047528851dfc32c3b229f99f732fb6e9476c47da49fd
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\bounded-output-sink.js 901 0418a6e3d23395222626d8aa363d766f2adfa344b58011cd83effc182b556e58
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\cancel-process-acquisition.js 535 0b2a0938d248d52ca23a4db5bc4ecfa9097799fef995ab097004541a2094382d
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\child-termination-reporter.js 346 052bec52ac44d8c4bca06cd284c0d4cf1fcaaba210af4cc614d641dbc871829c
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\close-process-registry.js 496 68f43d072eb7f0e956dd9707e41b068ea28434c7272daf226dac4fbf4756e863
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\fork-process.js 537 344c88b29d5fe4d9c27aa95f14a73091ec33395d79d9dd6ceec858239c2e34c3
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\growing-byte-buffer.js 2786 dadebb7a8f9cf6de99314477bae657d9bfff18d2318eb40983e4af1a2dc6c2b8
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\isolated-detached-spawn.js 3038 ecaa515b070bc54785ee79aa5d6e90df721e4c1999843352e0bb597ac0588ac0
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\native-executable-resolution.js 3924 8e8991d0ae718eaeb89cf6dbd1ec8c9f8dae3301541570779564de559e2ec3e6
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\native-process-spawn.js 5220 dff0a926ae4b184cf652921243375f41a0868906a28e0d71b2438f9b29b84cf5
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\posix-group-termination.js 1377 88135b2ba9eca513dcdba33f1a9a02914c5c5819b29fd9a3b780a63c27c0faef
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\posix-lsof-probe.js 5537 7d0e1bf7e6b57751b21e2cdf56554306be30c9c16c90f789de690664ab66e2c3
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\process-spec.js 228 621d35359a7020a5e186193b66a392c2cc228db115adb72978f4fcb7e156afa0
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\process-tree-kill-gate.js 315 58bf7c1d44739c3b1ad85a03d9dea3e18469d910032e7f09fdd5edb726b9c942
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\process-tree-termination.js 4350 36dbd8cf01191eddf306d803a6b2ee38ac48ce40fd9dc5a416a84d88bfea14bf
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\retryable-process-exit-proof.js 539 70a694ab965e88183255ab13d59af3d1a9d8d5721818b0d3c5d14f44db933cf3
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\run-process-sync.js 1417 387d596bad46396a5da67e49a40e73d183e87eb42fa3cba867c5310294d1f796
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\run-process.js 8202 e0c2834acc07691c273338d97e6308929fc504776541cc4f8f5e5f466bd9fad4
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\spawn-observer.js 1170 8742530276f37e0a15d48b43d373a7059b5a9cb47aec170511af33956b6cc3ca
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\spawn-process.js 1098 9fbe8ffa3915c0ae168f0f9e0649169a23e623473023907fb390a0b4ba96d05d
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\spawn-resolution.js 1561 42ae7ae9a756ecdba8c699dd9ada5c70c68bd93f482b7f71c996fc5fa767f021
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\windows-cmd-shim-resolution.js 5693 ca3614d6a3ca4cc839ab795ed7369c4d67c5e2df4dd42d611d3e967924eb0c94
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\windows-command-line.js 3204 42783a5f2b6fbd45e99b059ad5469b0ecbfba42098c6e366b6f7036902aa656b
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\windows-path-executable.js 3668 6780f72534ea82a6ed8e12094b9db6a601769127e304d0d1892ef09049726c55
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\windows-system-binary.js 588 80843ebe91378393e254974b5ee5ccfc2af6be68c829f43b4339a5b240f005f8
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\windows-tree-kill.js 3208 0b19051594afe54cee7636842c6853e83712ca8f6faa961660fc6aba112b985c
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\wsl-distro-allowlist.js 2722 3790a47ca6d57437b38e4e5147a09d9ba13fb6343a896effb3fe77f515e10075
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\process-host\dist\wsl-not-installed-latch.js 823 cf519a44ccba9d8390a34302c566c68a820b3ae9697ddaea91cc70b8308161e2
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\windows-registry\index.js 1111 a7da52c5dc0fb63e3011d501ddc09796734209c3cd2bac3e759fce0e3ef34462
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\windows-registry\package.json 427 7c1b26887bb0b6dd132c9f5d0f723c8c9b3411bb79491b832c21fc2571e11683
+C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.296\build-64c553925a21\resources\node_modules\@orca\windows-registry\build\Release\orca_windows_registry.node 143152 96bb030e490192456b8e3a9a400bacf390c1d39eb77f07f0dd06a34a51e09ceb
+C:\Users\W2Std\AppData\Local\orca-updater\installer.exe 226592640 41258ca16a26ef832a4d00b09d791facb202bf424bc49d537aa994a868130fd9
+##### step b 2026-12-08T17:47:43Z
 ### update v1.4.297
-BEFORE version=1.4.296 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
+BEFORE version=1.4.296 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
 RELEASE_JSON C:\sq\w2\releases\orca-v1.4.297.json
 OFFICIAL https://github.com/stablyai/orca/releases/download/v1.4.297/orca-windows-setup.exe bytes=226701376 sha256=b6b8459472aef6c32e4f28f42998cb9c22134f5fe044d52133ff5dcb7eb395f0
-AFTER version=1.4.297 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
+AFTER version=1.4.297 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
 VERIFIED orca-windows-setup.exe v1.4.297 bytes=226701376 sha256=b6b8459472aef6c32e4f28f42998cb9c22134f5fe044d52133ff5dcb7eb395f0
-PASS update 55.6s: Orca updated to 1.4.297
+PASS update 95.5s: Orca updated to 1.4.297
 EXIT=0
-SNAP after-update 506
+SNAP after-update 503
 SCOPE_NEW HKCU-UNINSTALL 2b325ec9-0ed1-575f-ad70-e08307aee879
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
 DATA_AFTER_UPDATE_SAME=False
 ### launch
-BEFORE version=1.4.297 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
+BEFORE version=1.4.297 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
 PASS launch 0.3s: Launch request accepted
 EXIT=0
 
-Name    Id MainWindowTitle FileVersion Path                                                                                                               
-----    -- --------------- ----------- ----                                                                                                               
-Orca  3528                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  4240 Orca            1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  7932                 1.4.297     C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\Orca.exe
-Orca 10416                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10696                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 11056                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Name    Id MainWindowTitle FileVersion Path                                                                                                       
+----    -- --------------- ----------- ----                                                                                                       
+Orca  2444 Orca            1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  3460                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  5372                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  5544                 1.4.297     C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.297\build-438b26ce1ace\Orca.exe
+Orca  6908                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  8372                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10392                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
 
 
 
 ### window
 WINDOW -1 0 1281 753 Orca
-SHOT orca-open-new.png 1280 x 752 sha256=1c6e0ed810de8da22c87548023273937fcc9f54b200a28816662a6a35b5e7ea6
+SHOT orca-open-new.png 1280 x 752 sha256=cae009f97eb4ff97d6a204b3f393710e597c0e525cef32bae58274043acb5732
 ### close
 
-Name    Id MainWindowTitle FileVersion Path                                                                                                               
-----    -- --------------- ----------- ----                                                                                                               
-Orca  3528                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  4240 Orca            1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca  7932                 1.4.297     C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\Orca.exe
-Orca 10416                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 10696                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
-Orca 11056                 1.4.297     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Name    Id MainWindowTitle FileVersion Path                                                                                                       
+----    -- --------------- ----------- ----                                                                                                       
+Orca  2444 Orca            1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  3460                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  5372                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  5544                 1.4.297     C:\Users\W2Std\AppData\Local\Orca\daemon-host-profiles\c103ce9164fc34fa\1.4.297\build-438b26ce1ace\Orca.exe
+Orca  6908                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca  8372                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
+Orca 10392                 1.4.297     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe                                              
 
 
 
-CLOSED 6 forced=2
+CLOSED 7 forced=2
 DATA_AFTER_REOPEN_SAME=False
-##### step c 2026-12-08T12:56:16Z
+##### step c 2026-12-08T17:47:55Z
 ### uninstall
-BEFORE version=1.4.297 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
+BEFORE version=1.4.297 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe package=
 AFTER none
-PASS uninstall 4.9s: Orca was removed
+PASS uninstall 7.7s: Orca was removed
 EXIT=0
 ### detect
 BEFORE none
 EXIT=0
 ### check
-EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\orca\Orca.exe = False
+EXE_PRESENT C:\Users\W2Std\AppData\Local\ShiftAnything\apps\orca\Orca.exe = False
 UNINSTALL_ENTRIES_LEFT=0
-SNAP after-remove 505
+SNAP after-remove 502
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
 INSTALL_FOLDER_LEFT=False
 DATA_AFTER_REMOVE_SAME=False

@@ -1,37 +1,37 @@
-2026-12-08T18:37:10+00:00	BUILT-FROM commit=ea276266f9a0ae1e3e97d78ecf0cb10915400140 launcher-binary-sha256=bb3c718a60b7698c0e8f78a2be8c6507f840fbfb90d89b297825e7be9dfd7a5c sha256-in-guest=bb3c718a60b7698c0e8f78a2be8c6507f840fbfb90d89b297825e7be9dfd7a5c
-2026-12-08T18:37:11+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=bb3c718a60b7698c uid=1000
+2026-12-08T18:46:28+00:00	BUILT-FROM commit=03a12df3ce27f9c5097332a4bf7298b772615f71 launcher-binary-sha256=867556911e90f7ecb985827dd5ada522cfb8077f0fa8b4b1bf790e60e1c991e0 sha256-in-guest=867556911e90f7ecb985827dd5ada522cfb8077f0fa8b4b1bf790e60e1c991e0
+2026-12-08T18:46:28+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=867556911e90f7ec uid=1000
 DIGESTS sha256sum=receipt=launcher=github 85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
 OFFICIAL v2.19.2 https://github.com/pocket-id/pocket-id/releases/download/v2.19.2/pocket-id_linux_amd64 bytes=80273568 sha256=85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
 FOLDER /home/ubuntu/c/pocket-id/profile/data/shiftanything/apps/pocket-id version=2.19.2 archive=pocket-id_linux_amd64 bytes=80273568 sha256=85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb identity-file-sha256=85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
-PASS pocket-id install 1683 ms Pocket ID installed: 2.19.2
+PASS pocket-id install 1242 ms Pocket ID installed: 2.19.2
 DIGESTS sha256sum=receipt=launcher=github 85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
 OFFICIAL v2.19.2 https://github.com/pocket-id/pocket-id/releases/download/v2.19.2/pocket-id_linux_amd64 bytes=80273568 sha256=85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
-OPENED pocket-id 3768 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
+OPENED pocket-id 3527 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
 ## GET http://127.0.0.1:1411/healthz
 HTTP/1.1 204 No Content
 Cache-Control: private, no-store
-Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-DM5DTNWr-y-RN9VEs4TvGA'
-X-Request-Id: c6d637ad-880b-4f52-aa0d-8dda58629b40
-Date: Tue, 08 Dec 2026 18:37:17 GMT
+Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-Ff8bogulprAPvRu0BRsn4g'
+X-Request-Id: 78b132e5-ed5a-4d88-bd50-9c975b1e8eaf
+Date: Tue, 08 Dec 2026 18:46:35 GMT
 
 
 ## listening
 LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*          
-/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/5952/cmdline: No such file or directory
-/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/5953/cmdline: No such file or directory
-/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/5954/cmdline: No such file or directory
-2026-12-08T18:37:17+00:00	KEY ok: mode 600, 64 characters, not in the reports, the logs or any argument list (value not printed)
+/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/1379/cmdline: No such file or directory
+/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/1380/cmdline: No such file or directory
+/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/1381/cmdline: No such file or directory
+2026-12-08T18:46:35+00:00	KEY ok: mode 600, 64 characters, not in the reports, the logs or any argument list (value not printed)
 LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*          
-LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*    users:(("pocket-id",pid=5929,fd=10))
-OPENED pocket-id 3768 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
-PASS pocket-id open-old 3768 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
-2026-12-08T18:37:18+00:00	STOPPED at close of the launcher (old): nothing listens on 1411, no process in the folder
+LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*    users:(("pocket-id",pid=1353,fd=10))
+OPENED pocket-id 3527 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
+PASS pocket-id open-old 3527 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
+2026-12-08T18:46:36+00:00	STOPPED at close of the launcher (old): nothing listens on 1411, no process in the folder
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
-55f9ccd96419c421d1118ae319676a306e72acd0100a316f893e8abb679b2e79  data/.encryption-key
-828daca9e9f38cd51e46b4fe562ee47ccb29af239ad80cec2afe30200629b1a6  data/pocket-id.db
-fe35817225c139b482aa0308085486378e8ddfbdb20058911da8ad280867cdee  data/pocket-id.db-shm
-5e139b9d6a3894210de19d072d4175c5d5eb6005d32e28c29392fadf1935157d  data/pocket-id.db-wal
+440eef6f05ef25e59949ae4b31768fb78bbff5b50a51bfa652144684462cd8df  data/.encryption-key
+88e02581aed34d7501bf67b6911b280a9f0a4c7afd37a6321f9c1c3e2a2ae474  data/pocket-id.db
+ba1d6bc8c69f3c3a147dfdf59e5cb401000e2797aefabf99849d459280ffb87f  data/pocket-id.db-shm
+feb3b56e424837cbfafd69c204527b04fdc116c2e881b39d57482c36f3c3d409  data/pocket-id.db-wal
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
 fc9ea4a7d9ac36321d9d5a34e7f0c346f5cb47254e1ee8fb75aac8b58db04230  data/uploads/application-images/background.webp
 70f9c4b6bd4781ade5fc96958b1267511751e91957f83c2354fb880b35ec890a  data/uploads/application-images/favicon.ico
@@ -41,48 +41,48 @@ OFFICIAL v2.19.3 https://github.com/pocket-id/pocket-id/releases/download/v2.19.
 DIGESTS sha256sum=receipt=launcher=github 85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
 OFFICIAL v2.19.2 https://github.com/pocket-id/pocket-id/releases/download/v2.19.2/pocket-id_linux_amd64 bytes=80273568 sha256=85881ea87d78710c34f127b2d849d27dd7e69963723d9e590f66de26e87fc4fb
 FOLDER /home/ubuntu/c/pocket-id/profile/data/shiftanything/apps/pocket-id version=2.19.3 archive=pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b identity-file-sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
-PASS pocket-id update 1483 ms Pocket ID updated to 2.19.3
-2026-12-08T18:37:20+00:00	DATA SAME after update
+PASS pocket-id update 1644 ms Pocket ID updated to 2.19.3
+2026-12-08T18:46:39+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github 9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 OFFICIAL v2.19.3 https://github.com/pocket-id/pocket-id/releases/download/v2.19.3/pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 OPENED pocket-id 280 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
 ## GET http://127.0.0.1:1411/healthz
 HTTP/1.1 204 No Content
 Cache-Control: private, no-store
-Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-pZy5GPZamunxn7XOoF2URg'
-X-Request-Id: c9f1f0cf-b71f-4f09-bfee-688f36e51081
-Date: Tue, 08 Dec 2026 18:37:21 GMT
+Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src * blob:;font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'nonce-APet4B-HGKDmTsUBwik9Eg'
+X-Request-Id: 1e01509e-cab8-4279-94e1-6a50eb333027
+Date: Tue, 08 Dec 2026 18:46:40 GMT
 
 
 ## listening
 LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*          
-/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/6790/cmdline: No such file or directory
-/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/6791/cmdline: No such file or directory
-/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/6792/cmdline: No such file or directory
-2026-12-08T18:37:21+00:00	KEY ok: mode 600, 64 characters, not in the reports, the logs or any argument list (value not printed)
+/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/2229/cmdline: No such file or directory
+/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/2230/cmdline: No such file or directory
+/home/ubuntu/c/pocket-id/ciclo-servizio-guest.sh: line 58: /proc/2231/cmdline: No such file or directory
+2026-12-08T18:46:40+00:00	KEY ok: mode 600, 64 characters, not in the reports, the logs or any argument list (value not printed)
 LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*          
-LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*    users:(("pocket-id",pid=6770,fd=10))
+LISTEN 0      4096       127.0.0.1:1411      0.0.0.0:*    users:(("pocket-id",pid=2209,fd=10))
 OPENED pocket-id 280 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
 PASS pocket-id open-new 280 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
-2026-12-08T18:37:22+00:00	STOPPED at close of the launcher (new): nothing listens on 1411, no process in the folder
+2026-12-08T18:46:41+00:00	STOPPED at close of the launcher (new): nothing listens on 1411, no process in the folder
 DIGESTS sha256sum=receipt=launcher=github 9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 OFFICIAL v2.19.3 https://github.com/pocket-id/pocket-id/releases/download/v2.19.3/pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 PASS pocket-id open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
-2026-12-08T18:37:22+00:00	NO listener on 0.0.0.0 after the refused launch
+2026-12-08T18:46:41+00:00	NO listener on 0.0.0.0 after the refused launch
 DIGESTS sha256sum=receipt=launcher=github 9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 OFFICIAL v2.19.3 https://github.com/pocket-id/pocket-id/releases/download/v2.19.3/pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 PASS pocket-id remove 40 ms Pocket ID was removed
-2026-12-08T18:37:22+00:00	KEY deleted by the removal
-2026-12-08T18:37:22+00:00	DATA SAME after removal (the key excepted)
+2026-12-08T18:46:41+00:00	DATA SAME after removal
+2026-12-08T18:46:41+00:00	KEY kept by the removal, with the data
 DIGESTS sha256sum=receipt=launcher=github 9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 OFFICIAL v2.19.3 https://github.com/pocket-id/pocket-id/releases/download/v2.19.3/pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 FOLDER /home/ubuntu/c/pocket-id/profile/data/shiftanything/apps/pocket-id version=2.19.3 archive=pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b identity-file-sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
-PASS pocket-id install 1885 ms Pocket ID installed: 2.19.3
-2026-12-08T18:37:25+00:00	REINSTALL over the data left by the removal does NOT start: the data is encrypted under the key the removal deleted
+PASS pocket-id install 1684 ms Pocket ID installed: 2.19.3
 DIGESTS sha256sum=receipt=launcher=github 9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
 OFFICIAL v2.19.3 https://github.com/pocket-id/pocket-id/releases/download/v2.19.3/pocket-id_linux_amd64 bytes=80273568 sha256=9c70adaaa4e4490c8b4db882de724f8a0672573ca50ba59d5250d3b40ab72a6b
-OPENED pocket-id 3006 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
-PASS pocket-id open-remove 3006 ms: running service stopped by the removal: Pocket ID was removed
-2026-12-08T18:37:28+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 1411
-2026-12-08T18:37:28+00:00	synthetic data SAME after the second removal
-2026-12-08T18:37:28+00:00	PASS NATIVE SERVICE CYCLE pocket-id; DATA KEPT
+OPENED pocket-id 280 ms Pocket ID is running without a window and answers on 127.0.0.1:1411
+PASS pocket-id open-remove 280 ms: running service stopped by the removal: Pocket ID was removed
+2026-12-08T18:46:44+00:00	KEY same after the reinstall over the data the removal left
+2026-12-08T18:46:44+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 1411
+2026-12-08T18:46:44+00:00	synthetic data SAME after the second removal
+2026-12-08T18:46:44+00:00	PASS NATIVE SERVICE CYCLE pocket-id; DATA KEPT

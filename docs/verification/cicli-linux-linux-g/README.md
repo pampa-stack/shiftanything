@@ -46,7 +46,7 @@ Nessuna immagine fatta sui Mac; nessuna immagine in assoluto (nessuna ha finestr
 
 ## Parte 2 (8 dicembre 2026): nome fisso e chiave per installazione
 
-**Verificate: 2** (Linux x64: da 349 a 351), con due meccanismi nuovi del launcher.
+**Verificate: 2** (Linux x64: da 349 a 351), con due meccanismi nuovi del launcher. Cicli sulla punta `03a12df3` (riga `BUILT-FROM` di ogni `lifecycle.log`).
 
 | App | Pacchetto | Versioni | Porta e percorso | Referto |
 |---|---|---|---|---|
@@ -54,5 +54,20 @@ Nessuna immagine fatta sui Mac; nessuna immagine in assoluto (nessuna ha finestr
 | Vikunja | `.zip` con la versione nel nome del programma | v2.7.1 → v2.8.0 | 3456 `/health` → 200 | [vikunja](vikunja/README.md) |
 
 - **Nome fisso** (`ArchiveRecipe::entry_from`): il file in cima all'archivio il cui nome comincia e finisce come dice la ricetta (`vikunja-v…-linux-amd64`) è installato come `layout.entry`. Deve esserci esattamente un file normale che corrisponde (non una cartella, non un collegamento); zero o più d'uno, un nome già occupato, o un archivio non piatto sono rifiutati e la copia installata resta com'è.
-- **Chiave per installazione** (`ArchiveRecipe::secrets`): 16–64 byte casuali da `/dev/urandom`, in esadecimale, in un file nuovo con modo 0o600 direttamente dentro una cartella dell'utente della ricetta, fatto alla prima partenza e riletto alle successive; passato al programma solo come variabile d'ambiente; mai nei log, negli argomenti o nei referti (il ciclo lo controlla con `KEY ok`). Un file chiave che è un collegamento, una cartella o non ha la forma giusta è rifiutato e mai riscritto né seguito; un modo più largo è ristretto a 0o600. L'aggiornamento lo conserva (sta in `data/`), la rimozione lo cancella (il collegamento stesso, mai ciò che indica). Una ricetta che dichiara una chiave fuori da una cartella dell'utente, troppo corta o con lo stesso nome di una variabile della ricetta è rifiutata da un test.
-- **Conseguenza da conoscere:** cancellare la chiave e tenere i dati rende illeggibili i dati cifrati con essa (Pocket ID): vedi il suo referto.
+- **Chiave per installazione** (`ArchiveRecipe::secrets`): 16–64 byte casuali da `/dev/urandom`, in esadecimale, in un file nuovo con modo 0o600 direttamente dentro una cartella dell'utente della ricetta, fatto alla prima partenza e riletto alle successive; passato al programma solo come variabile d'ambiente; mai nei log, negli argomenti o nei referti (il ciclo lo controlla con `KEY ok`). Un file chiave che è un collegamento, una cartella o non ha la forma giusta è rifiutato e mai riscritto né seguito; un modo più largo è ristretto a 0o600. L'aggiornamento lo conserva (sta in `data/`) e anche la rimozione che lascia i dati: la chiave fa parte dei dati e si cancella solo insieme a loro. Una ricetta che dichiara una chiave fuori da una cartella dell'utente, troppo corta o con lo stesso nome di una variabile della ricetta è rifiutata da un test.
+- Una prima versione cancellava la chiave alla rimozione: Pocket ID reinstallato sopra i dati rimasti non partiva (`failed to decrypt key`). Per decisione presa la chiave segue i dati; il ciclo rifatto lo conferma.
+
+## Censimento finale del lotto G (8 dicembre 2026)
+
+Linux x64 verificate: **345 → 351** (349 con la PR #422, 351 con questa). Candidate dell'ordine e loro stato:
+
+| App | Stato |
+|---|---|
+| SFTPGo, Velociraptor, WireGuard Portal, SilverBullet | verificate (parte 1, #422) |
+| Pocket ID, Vikunja | verificate (parte 2, questa PR) |
+| Wekan | non fatta: richiede MongoDB (dalla documentazione; non provata) |
+| GUI.for.SingBox | non fatta: `.zip` di un'app con finestra; serve una prova con finestra e cattura da Linux |
+| Etherpad, Euro Office, Grafana, Calibre-Web | non fatte: solo `.deb`/`.rpm`; l'estrazione senza root non è stata provata e Grafana si scarica dal sito del produttore, fuori dalle fonti consentite |
+| Syncthing | già esclusa (apre `*:22000`) |
+
+Formati nuovi del launcher: programma nudo, `.gz` di un programma, nome fisso con la versione nel nome del file, chiave per installazione. Il `.tar.xz` si legge con il `xz` di sistema (nessuna libreria aggiunta).

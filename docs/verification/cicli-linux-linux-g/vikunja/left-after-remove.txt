@@ -5,6 +5,7 @@
 ./data/shiftanything/apps
 ./data/shiftanything/apps/vikunja
 ./data/shiftanything/apps/vikunja/data
+./data/shiftanything/apps/vikunja/data/.secret
 ./data/shiftanything/apps/vikunja/data/files
 ./data/shiftanything/apps/vikunja/data/files/.tmp
 ./data/shiftanything/apps/vikunja/data/synthetic-user.txt

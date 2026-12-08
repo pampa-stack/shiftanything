@@ -1,1 +1,1 @@
-LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*    users:(("vikunja",pid=9303,fd=9))
+LISTEN 0      4096       127.0.0.1:3456      0.0.0.0:*    users:(("vikunja",pid=4686,fd=9))

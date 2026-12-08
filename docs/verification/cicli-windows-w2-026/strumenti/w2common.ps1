@@ -214,3 +214,17 @@ function Scope {
   $machine = @($new | Where-Object { $_ -match '^(HKLM|MACHINE-FOLDER|ALLUSERS-STARTMENU|SERVICE) ' })
   "SCOPE_MACHINE_NEW=$($machine.Count) SCOPE_USER_NEW=$(@($new | Where-Object { $_ -match '^HKCU-UNINSTALL ' }).Count)"
 }
+
+# ---- Where the verifier comes from (#430) ----
+# The build job wrote "<verifier>.built-from" (the commit the source archive was made from and the SHA-256 of the binary it built); the host put the
+# same line in the job as $ExpectBuilt. A job prints it as BUILT-FROM, and stops when the record is missing, when it differs from what the host expects,
+# or when the verifier file in use hashes to something else than the record says.
+function Built-From {
+  $record = "$Exe.built-from"
+  if (-not (Test-Path $record)) { throw "BUILT_FROM_MISSING no record of how $Exe was built" }
+  $line = (Get-Content $record -Raw).Trim()
+  $sha = (Get-FileHash $Exe -Algorithm SHA256).Hash.ToLower()
+  if ($line -ne $ExpectBuilt) { throw "BUILT_FROM_MISMATCH the record says [$line], the host expects [$ExpectBuilt]" }
+  if ($line -notmatch "launcher-binary-sha256=$sha`$") { throw "BUILT_FROM_MISMATCH $Exe hashes to $sha, not what the record says [$line]" }
+  "BUILT-FROM $line"
+}

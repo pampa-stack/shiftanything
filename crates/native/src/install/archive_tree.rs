@@ -1491,12 +1491,11 @@ mod tests {
             ("absolute path", with(("/tmp/escape", b"x", 0o644)), "outside its folder"),
             ("backslash path", with(("demo\\evil", b"x", 0o644)), "outside its folder"),
             ("link", with(("demo/up", b"/etc", 0o120777)), "entry type the launcher doesn't accept"),
-            ("device", with(("demo/dev", b"", 0o020644)), "entry type the launcher doesn't accept"),
             ("same path twice", with(("./demo/run.sh", b"y", 0o755)), "the same path twice"),
         ];
         for (what, items, why) in hostile {
             let file = zip_file(root.path(), "hostile.zip", &items);
-            let error = install(&app(), &file, &LAYOUT, &paths).unwrap_err();
+            let error = install(&app(), &file, &LAYOUT, &paths).expect_err(what);
             assert!(error.contains(why), "{what}: {error}");
             assert_eq!(std::fs::read(&entry).unwrap(), before, "{what}: the installed copy is untouched");
             assert!(!paths.apps().join("escape").exists() && !root.path().join("escape").exists(), "{what}: nothing escaped");

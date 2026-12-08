@@ -1,0 +1,356 @@
+{
+  "purpose": "Preparatory recipe metadata only; does not enable a product recipe or qualify an app.",
+  "gate": "No native app launch until MAIN confirms the system window is closed; read-only system-window check still required.",
+  "recipes": [
+    {
+      "id": "openra",
+      "repo": "OpenRA/OpenRA",
+      "name": "OpenRA",
+      "site": "https://www.openra.net",
+      "license": "GPL-3.0",
+      "kind": "Dmg",
+      "bundle_id": "net.openra.mod.ra",
+      "mac_team": "XT33TSN4G6",
+      "mac_bundle_name": "OpenRA - Red Alert",
+      "former_bundle_names": [],
+      "packages": [
+        {
+          "role": "previous",
+          "tag": "release-20250303",
+          "source": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250303",
+          "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250303/OpenRA-release-20250303.dmg",
+          "name": "OpenRA-release-20250303.dmg",
+          "bytes": 159440118,
+          "sha256": "3e2239d9776e660d49ce509cf318a305eed086feccaa799c0f7c3b0c0b1d0d1b",
+          "bundle": "OpenRA - Red Alert.app",
+          "identity": {
+            "CFBundleIdentifier": "net.openra.mod.ra",
+            "CFBundleShortVersionString": "release-20250303",
+            "CFBundleVersion": "release-20250303",
+            "CFBundleExecutable": "Launcher"
+          },
+          "signature_identity": [
+            "Identifier=net.openra.mod.ra",
+            "TeamIdentifier=XT33TSN4G6"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/previous-openra.json"
+        },
+        {
+          "role": "current",
+          "tag": "release-20250330",
+          "source": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+          "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+          "name": "OpenRA-release-20250330.dmg",
+          "bytes": 159559841,
+          "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
+          "bundle": "OpenRA - Red Alert.app",
+          "identity": {
+            "CFBundleIdentifier": "net.openra.mod.ra",
+            "CFBundleShortVersionString": "release-20250330",
+            "CFBundleVersion": "release-20250330",
+            "CFBundleExecutable": "Launcher"
+          },
+          "signature_identity": [
+            "Identifier=net.openra.mod.ra",
+            "TeamIdentifier=XT33TSN4G6"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/openra.json"
+        }
+      ],
+      "qualified": false,
+      "enabled_in_product": false,
+      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "preparation": "two official versions statically filtered",
+      "implementation_requirements": [
+        "Tag e CFBundleVersion release-AAAAMMGG: parser ristretto al repo, validazione data con jiff e confronto/versione manifest coerenti.",
+        "Selezionare solo OpenRA - Red Alert.app; gli altri due bundle sono stati filtrati ma non vanno contati come altre schede."
+      ]
+    },
+    {
+      "id": "jellyfin",
+      "repo": "jellyfin/jellyfin",
+      "name": "Jellyfin",
+      "site": "https://jellyfin.org",
+      "license": "GPL-2.0",
+      "kind": "Dmg",
+      "bundle_id": "Jellyfin.Server",
+      "mac_team": "6YC6EAV7ES",
+      "mac_bundle_name": "Jellyfin",
+      "former_bundle_names": [],
+      "packages": [
+        {
+          "role": "previous",
+          "tag": "v12.3",
+          "source": "https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/",
+          "url": "https://repo.jellyfin.org/files/server/macos/stable/v12.3/arm64/jellyfin_12.3-arm64.dmg",
+          "name": "jellyfin_12.3-arm64.dmg",
+          "bytes": 164726291,
+          "sha256": "4a80f02524fd4884605b6e1ff43414092c39f41be40d3ddb90415af461fba60d",
+          "bundle": "Jellyfin.app",
+          "identity": {
+            "CFBundleIdentifier": "Jellyfin.Server",
+            "CFBundleShortVersionString": "12.3",
+            "CFBundleVersion": "12.3",
+            "CFBundleExecutable": "Jellyfin Server"
+          },
+          "signature_identity": [
+            "Identifier=Jellyfin.Server",
+            "TeamIdentifier=6YC6EAV7ES"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Anthony Lavado (6YC6EAV7ES)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/previous-jellyfin.json"
+        },
+        {
+          "role": "current",
+          "tag": "v12.4",
+          "source": "https://repo.jellyfin.org/?path=/server/macos/latest-stable/arm64",
+          "url": "https://repo.jellyfin.org/files/server/macos/latest-stable/arm64/jellyfin_12.4-arm64.dmg",
+          "name": "jellyfin_12.4-arm64.dmg",
+          "bytes": 164688052,
+          "sha256": "504c0e201e4d9374403300622317b9a6b8b86f860a2a52eea5734f9abf70769d",
+          "bundle": "Jellyfin.app",
+          "identity": {
+            "CFBundleIdentifier": "Jellyfin.Server",
+            "CFBundleShortVersionString": "12.4",
+            "CFBundleVersion": "12.4",
+            "CFBundleExecutable": "Jellyfin Server"
+          },
+          "signature_identity": [
+            "Identifier=Jellyfin.Server",
+            "TeamIdentifier=6YC6EAV7ES"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Anthony Lavado (6YC6EAV7ES)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/jellyfin.json"
+        }
+      ],
+      "qualified": false,
+      "enabled_in_product": false,
+      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "preparation": "two official versions statically filtered",
+      "implementation_requirements": [
+        "Aggiungere soltanto i due DMG ufficiali esterni alle release GH v12.3/v12.4 usando il modello reviewed_assets esistente.",
+        "Versione bundle a due componenti 12.3/12.4; normalizzare a12.3.0/12.4.0 nel confronto. Non usare la scheda Jellyfin Desktop."
+      ]
+    },
+    {
+      "id": "tigervnc",
+      "repo": "TigerVNC/tigervnc",
+      "name": "TigerVNC Viewer",
+      "site": "https://tigervnc.org",
+      "license": "GPL-2.0",
+      "kind": "Dmg",
+      "bundle_id": "com.tigervnc.tigervnc",
+      "mac_team": "S5LX88A9BW",
+      "mac_bundle_name": "TigerVNC",
+      "former_bundle_names": [
+        "TigerVNC viewer 1.15.0"
+      ],
+      "packages": [
+        {
+          "role": "previous",
+          "tag": "v1.15.0",
+          "source": "https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/",
+          "url": "https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download",
+          "name": "TigerVNC-1.15.0.dmg",
+          "bytes": 6751177,
+          "sha256": "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c",
+          "bundle": "TigerVNC viewer 1.15.0.app",
+          "identity": {
+            "CFBundleIdentifier": "com.tigervnc.tigervnc",
+            "CFBundleShortVersionString": "1.15.0",
+            "CFBundleVersion": "1.15.0f",
+            "CFBundleExecutable": "TigerVNC viewer"
+          },
+          "signature_identity": [
+            "Identifier=com.tigervnc.tigervnc",
+            "TeamIdentifier=S5LX88A9BW"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Brian Hinz (S5LX88A9BW)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/previous-tigervnc.json"
+        },
+        {
+          "role": "current",
+          "tag": "v1.16.0",
+          "source": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/",
+          "url": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download",
+          "name": "TigerVNC-1.16.0.dmg",
+          "bytes": 6844016,
+          "sha256": "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d",
+          "bundle": "TigerVNC.app",
+          "identity": {
+            "CFBundleIdentifier": "com.tigervnc.tigervnc",
+            "CFBundleShortVersionString": "1.16.0",
+            "CFBundleVersion": "1.16.0f",
+            "CFBundleExecutable": "vncviewer"
+          },
+          "signature_identity": [
+            "Identifier=com.tigervnc.tigervnc",
+            "TeamIdentifier=S5LX88A9BW"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Brian Hinz (S5LX88A9BW)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/tigervnc.json"
+        }
+      ],
+      "qualified": false,
+      "enabled_in_product": false,
+      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "preparation": "two official versions statically filtered",
+      "implementation_requirements": [
+        "Aggiungere i due DMG SourceForge esterni alle release GH v1.15.0/v1.16.0 e controllare redirect soloHTTPS.",
+        "GH corrente v1.16.2 senza pacchetto Mac: il controllo normale deve offrire1.16.0 come pacchetto revisionato con newer_without_package.",
+        "Il CFBundleExecutable cambia da TigerVNC viewer a vncviewer; usare sempre il plist della copia installata."
+      ]
+    },
+    {
+      "id": "grass-gis",
+      "repo": "OSGeo/grass",
+      "name": "GRASS GIS",
+      "site": "https://grass.osgeo.org/",
+      "license": "GPL-2.0-or-later",
+      "kind": "Dmg",
+      "bundle_id": "org.osgeo.grass",
+      "mac_team": "4F7N4UDA22",
+      "mac_bundle_name": "GRASS-8.5",
+      "former_bundle_names": [
+        "GRASS-8.4"
+      ],
+      "packages": [
+        {
+          "role": "previous",
+          "tag": "8.4.2",
+          "source": "https://download.osgeo.org/grass/mac/",
+          "url": "https://download.osgeo.org/grass/mac/grass-8.4.2-arm64.dmg",
+          "name": "grass-8.4.2-arm64.dmg",
+          "bytes": 684857655,
+          "sha256": "c425e9bde0a9930bf1a8a0215bfdd9899d4091aade79fc65774fcefcbee929e0",
+          "bundle": "GRASS-8.4.app",
+          "identity": {
+            "CFBundleIdentifier": "org.osgeo.grass",
+            "CFBundleShortVersionString": "8.4.2",
+            "CFBundleVersion": "8.4.2",
+            "CFBundleExecutable": "GRASS"
+          },
+          "signature_identity": [
+            "Identifier=org.osgeo.grass",
+            "TeamIdentifier=4F7N4UDA22"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/previous-grass-gis.json"
+        },
+        {
+          "role": "current",
+          "tag": "8.5.0",
+          "source": "https://cmbarton.github.io/grass-mac/download/",
+          "url": "https://download.osgeo.org/grass/mac/grass-8.5.0-arm64.dmg",
+          "name": "grass-8.5.0-arm64.dmg",
+          "bytes": 741976224,
+          "sha256": "847329fa67b3a51e8319dbce2f9fbacf5dada276c2aa74dfaecd99451b3a9c8f",
+          "bundle": "GRASS-8.5.app",
+          "identity": {
+            "CFBundleIdentifier": "org.osgeo.grass",
+            "CFBundleShortVersionString": "8.5.0",
+            "CFBundleVersion": "8.5.0",
+            "CFBundleExecutable": "GRASS"
+          },
+          "signature_identity": [
+            "Identifier=org.osgeo.grass",
+            "TeamIdentifier=4F7N4UDA22"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/grass-gis.json"
+        }
+      ],
+      "qualified": false,
+      "enabled_in_product": false,
+      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "preparation": "two official versions statically filtered",
+      "implementation_requirements": [
+        "Aggiungere i due DMG OSGeo esterni alle release GH8.4.2/8.5.0, tag senza prefisso.",
+        "Il bundle cambia GRASS-8.4.app→GRASS-8.5.app: usare mac_bundle_name/former_names e provare che aggiorna la copia gestita mantenendo percorso/manifest corretti."
+      ]
+    },
+    {
+      "id": "sumatrapdf",
+      "repo": "sumatrapdfreader/sumatrapdf",
+      "name": "SumatraPDF",
+      "site": "https://www.sumatrapdfreader.org",
+      "license": "GPL-3.0",
+      "kind": "Dmg",
+      "bundle_id": "org.sumatrapdfreader.SumatraPDF",
+      "mac_team": "2LGSCEWRR9",
+      "mac_bundle_name": "SumatraPDF",
+      "former_bundle_names": [],
+      "packages": [
+        {
+          "role": "current",
+          "tag": "26.12.07.1",
+          "source": "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
+          "url": "https://www.sumatrapdfreader.org/dlng/mac/26.12.07.1/SumatraPDF-mac-arm64.dmg",
+          "name": "SumatraPDF-mac-arm64.dmg",
+          "bytes": 19173496,
+          "sha256": "269962853f7ffc4da3ae73af40cae4f9cd5a1169e08c192e499a5e43c9423718",
+          "bundle": "SumatraPDF.app",
+          "identity": {
+            "CFBundleIdentifier": "org.sumatrapdfreader.SumatraPDF",
+            "CFBundleShortVersionString": "26.12.07.1",
+            "CFBundleVersion": "26.12.07.1",
+            "CFBundleExecutable": "SumatraPDF"
+          },
+          "signature_identity": [
+            "Identifier=org.sumatrapdfreader.SumatraPDF",
+            "TeamIdentifier=2LGSCEWRR9"
+          ],
+          "gatekeeper": [
+            "source=Notarized Developer ID",
+            "origin=Developer ID Application: Krzysztof Kowalczyk (2LGSCEWRR9)"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "receipts/sumatrapdf.json"
+        }
+      ],
+      "qualified": false,
+      "enabled_in_product": false,
+      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "preparation": "current version only; previous missing",
+      "implementation_requirements": [
+        "Nessuna versione Mac precedente identificata nelle fonti pubbliche lette; non inventare un URL storico.",
+        "Il feed Mac26.12.07.1 è indipendente dai tag Windows3.6.1rel. Servono due versioni Mac ufficiali e un parser esatto delle quattro componenti con ordine numerico dell ultima.",
+        "Info.plist della release corrente non espone SUFeedURL né SUUpdateFeedURL. La pagina previous/prerelease letta espone solo Windows."
+      ]
+    }
+  ]
+}

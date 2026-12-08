@@ -6695,12 +6695,13 @@
           "https://www.sumatrapdfreader.org/dlng/mac/26.12.07.1/SumatraPDF-mac-arm64.dmg"
         ],
         "receipt": "receipts/sumatrapdf.json",
-        "result": "PASS statico; apertura non eseguita: metodo di isolamento fermato dopo Clipy (#323)",
+        "result": "PASS statico; preliminare STOP ContextStoreAgent preesistente, successivo elenco chiuso autorizzato; da riprovare",
         "signature_notarization": "valida; Team presente / notarizzata",
         "static_pass_current_policy": true,
-        "native_opened": false,
+        "native_opened": true,
         "native_eligible_static": true,
-        "native_result": "NOT RUN"
+        "native_result": "STOP preliminary open: pre-existing ContextStoreAgent metadata changed; MAIN recognized system noise; full cycle NOT RUN",
+        "native_evidence": "sumatrapdf-cleanup-system-noise.txt"
       }
     },
     {
@@ -20890,12 +20891,13 @@
         "architecture": "universal arm64 misurato",
         "arm_asset_evidence": [],
         "receipt": "receipts/clipy.json",
-        "result": "PASS statico; FAIL apertura LaunchServices e diretta: nuove preferenze nella Library reale (#323), nessuna qualifica",
+        "result": "PASS statico; preliminare1.4.2 A PASS; ciclo nativo1.4.1 STOP dialogo sistema Accessibilità (#352), nessuna qualifica",
         "signature_notarization": "valida; Team presente / notarizzata",
         "static_pass_current_policy": true,
         "native_opened": true,
-        "native_eligible_static": true,
-        "native_result": "FAIL preliminary open: external preference domains, method isolation not demonstrated"
+        "native_eligible_static": false,
+        "native_result": "STOP system Accessibility dialog on native open of 1.4.1; no update/current open/remove reached; provisional recipe removed; #352",
+        "native_evidence": "clipy-native-stop-accessibility.txt"
       }
     },
     {

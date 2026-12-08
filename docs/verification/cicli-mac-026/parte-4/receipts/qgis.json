@@ -1,0 +1,15 @@
+{
+  "id": "qgis",
+  "attempts": [
+    {
+      "id": "qgis",
+      "url": "https://download.qgis.org/downloads/macos/ltr/qgis_ltr_final-3_44_16.dmg",
+      "source": "https://qgis.org/download/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:36:21+0100",
+      "checks": {},
+      "stop": "download: curl: (28) Operation timed out after 298883 milliseconds with 1481998073 out of 1555612691 bytes received\n",
+      "filter_version": "V2"
+    }
+  ]
+}

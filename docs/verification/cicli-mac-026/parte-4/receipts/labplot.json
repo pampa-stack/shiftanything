@@ -1,0 +1,15 @@
+{
+  "id": "labplot",
+  "attempts": [
+    {
+      "id": "labplot",
+      "url": "https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg",
+      "source": "https://labplot.org/pages/download/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:41:53+0100",
+      "checks": {},
+      "stop": "download: curl: (28) Operation timed out after 298982 milliseconds with 138257296 out of 211231456 bytes received\n",
+      "filter_version": "V2"
+    }
+  ]
+}

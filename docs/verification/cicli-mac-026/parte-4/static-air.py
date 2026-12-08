@@ -109,9 +109,11 @@ def inspect(root, item):
     result = dict(item, at=time.strftime('%Y-%m-%dT%H:%M:%S%z'), checks={})
     checks = result['checks']
     try:
+        download_timeout = item.get('download_timeout', 300)
+        assert isinstance(download_timeout, int) and 1 <= download_timeout <= 900
         code, diagnostic = command(['/usr/bin/curl', '--proto', '=https', '--proto-redir', '=https',
-                                    '-fLsS', '--max-time', '300', '--max-filesize', '2200000000',
-                                    '-o', str(archive), url], 310)
+                                    '-fLsS', '--max-time', str(download_timeout), '--max-filesize', '2200000000',
+                                    '-o', str(archive), url], download_timeout + 10)
         if code:
             result['stop'] = 'download: ' + diagnostic[-400:]
             return result

@@ -1,0 +1,11 @@
+RUN ['python3', 'tools/catalogo_remoto.py', 'build', '--out', '.prova/parte-4/catalog-generated']
+edizione 22 del 2026-12-08 scritta in .prova/parte-4/catalog-generated
+EXIT 0
+RUN ['python3', 'tools/catalogo_remoto.py', 'check', '--release']
+EXIT 0
+RUN ['python3', 'tools/funzioni_catalogo.py', 'genera']
+scritti shifter.json, kit-di-lavoro.json, trova-app.json
+EXIT 0
+RUN ['python3', 'tools/funzioni_catalogo.py', 'verifica']
+i tre file coincidono col catalogo
+EXIT 0

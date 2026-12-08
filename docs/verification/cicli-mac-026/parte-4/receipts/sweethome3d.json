@@ -1,0 +1,43 @@
+{
+  "id": "sweethome3d",
+  "attempts": [
+    {
+      "id": "sweethome3d",
+      "url": "https://sourceforge.net/projects/sweethome3d/files/SweetHome3D/SweetHome3D-7.6.1/SweetHome3D-7.6.1-macosx.dmg/download",
+      "source": "https://www.sweethome3d.com/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:46:53+0100",
+      "checks": {
+        "bundles": [
+          "Sweet Home 3D.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Sweet Home 3D.app",
+            "identity": {
+              "CFBundleIdentifier": "com.eteks.sweethome3d.SweetHome3D",
+              "CFBundleShortVersionString": "7.6.1",
+              "CFBundleVersion": "7611",
+              "CFBundleExecutable": "SweetHome3D"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.eteks.sweethome3d.SweetHome3D",
+              "TeamIdentifier=5ZL37D89B3"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: AI Photo Editor Lab SRL (5ZL37D89B3)"
+            ],
+            "permissions": "PERMISSION com.apple.security.automation.apple-events"
+          }
+        ]
+      },
+      "bytes": 122476463,
+      "sha256": "5aa8cd3140342f825a00c0b202e75e5d34bd888c6dec05b7c00c7a13e27e4442",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

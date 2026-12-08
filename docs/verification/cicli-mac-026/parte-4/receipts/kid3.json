@@ -1,0 +1,61 @@
+{
+  "id": "kid3",
+  "attempts": [
+    {
+      "id": "kid3",
+      "url": "https://prdownloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg?download",
+      "source": "https://kid3.kde.org/#download",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:49:40+0100",
+      "checks": {
+        "bundles": [
+          "kid3.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "kid3.app",
+            "identity": {
+              "CFBundleIdentifier": "org.kde.kid3",
+              "CFBundleShortVersionString": "3.10.2",
+              "CFBundleVersion": "",
+              "CFBundleExecutable": "kid3"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.kde.kid3",
+              "TeamIdentifier=5433B4KXM8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [
+              "QtConcurrent.framework",
+              "QtCore.framework",
+              "QtDBus.framework",
+              "QtGui.framework",
+              "QtMultimedia.framework",
+              "QtNetwork.framework",
+              "QtOpenGL.framework",
+              "QtQml.framework",
+              "QtQmlMeta.framework",
+              "QtQmlModels.framework",
+              "QtQmlWorkerScript.framework",
+              "QtQuick.framework",
+              "QtQuickLayouts.framework",
+              "QtSvg.framework",
+              "QtWidgets.framework",
+              "QtXml.framework"
+            ]
+          }
+        ]
+      },
+      "bytes": 33712917,
+      "sha256": "851181d89f68f70a198153a0091fb40f6d0282a358db38268dfb00bf31279a95",
+      "stop": "Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    }
+  ]
+}

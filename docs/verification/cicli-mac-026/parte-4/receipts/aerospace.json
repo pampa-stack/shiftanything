@@ -1,0 +1,41 @@
+{
+  "id": "aerospace",
+  "attempts": [
+    {
+      "id": "aerospace",
+      "tag": "v0.21.3-Beta",
+      "url": "https://github.com/nikitabobko/AeroSpace/releases/download/v0.21.3-Beta/AeroSpace-v0.21.3-Beta.zip",
+      "source": "https://github.com/nikitabobko/AeroSpace/releases/tag/v0.21.3-Beta",
+      "at": "2026-12-08T02:01:48+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "AeroSpace-v0.21.3-Beta/AeroSpace.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "AeroSpace-v0.21.3-Beta/AeroSpace.app",
+            "identity": {
+              "CFBundleIdentifier": "bobko.aerospace",
+              "CFBundleShortVersionString": "0.21.3-Beta",
+              "CFBundleVersion": null,
+              "CFBundleExecutable": "AeroSpace"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=bobko.aerospace",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 7944479,
+      "sha256": "bdbd3fedb3a41bdd3987d241dd5cc1d8b74a56fdbc0d76a98e6925c5cfef4ce4",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

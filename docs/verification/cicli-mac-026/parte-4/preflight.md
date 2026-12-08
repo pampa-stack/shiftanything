@@ -67,3 +67,6 @@ Le [ricevute per pacchetto](receipts/) contengono URL pubblico, SHA256 misurato
 quando il download termina, metadati e primo motivo di arresto. Gli esiti
 preliminari del filtro V1 sono conservati insieme alle ripetizioni V2; un
 errore di lipo su un launcher non Mach-O non viene chiamato Intel.
+
+
+Aggiornamento dopo main `81134c8c`: [fmt/clippy, core 429+2, Python 48, helper 16, statici 4 e Node 11](check-after-final-main.txt) verdi sull’Air; un ignored Rust preesistente. Generatori catalogo edizione 22 e funzioni senza differenze. Censimento arm64 provvisorio: **155**, ancora in attesa degli ultimi lotti; **128** ricevute per app e **134** tentativi già conservati. Nessuna apertura. QGIS e Labplot avranno una sola seconda prova di download con budget esteso a 900 secondi; il timeout precedente non dà un esito sulla firma.

@@ -303,6 +303,28 @@ static TEXTGEN_USER_FOLDERS: [UserFolder; 14] = [
     UserFolder { path: "user_data/users", shipped: &["Default.yaml"] },
 ];
 
+/// The install identity of Memos (a server: it has no window, the recipe's `service` says how it opens).
+pub const MEMOS: crate::CraftApp = crate::CraftApp {
+    id: "memos",
+    name: "Memos",
+    tagline: "Self-hosted dashboard for quick notes, search, tags and attachments",
+    repo: "usememos/memos",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [84, 140, 100],
+    ink_light: [38, 82, 54],
+    ink_dark: [170, 226, 188],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Memos contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://usememos.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
     // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
@@ -494,6 +516,47 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "SubtitleEdit-Linux-x64.tar.gz",
                 size: 64_318_489,
                 sha256: "e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548",
+            },
+        ],
+    },
+    // Memos is one program (`memos`, a Go server with its web pages inside) that serves on `--port` and keeps a SQLite
+    // database in `--data`. The recipe binds it to the loopback address and puts the data in `data/` of its folder, which
+    // an update carries and a removal leaves. "Open" is `/healthz` answering 200 (`docs/verification/cicli-linux-linux-e/memos`).
+    ArchiveRecipe {
+        id: "memos",
+        repo: "usememos/memos",
+        layout: ArchiveLayout {
+            entry: "memos",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Utility;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
+            env: &[],
+            port: 5230,
+            path: "/healthz",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "26.11.2",
+                name: "memos_26.11.2_linux_amd64.tar.gz",
+                size: 21_417_059,
+                sha256: "2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab",
+            },
+            Receipt {
+                tag: "26.11.3",
+                name: "memos_26.11.3_linux_amd64.tar.gz",
+                size: 26_098_183,
+                sha256: "971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590",
             },
         ],
     },

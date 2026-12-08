@@ -6,14 +6,14 @@ Cicli sulla VM Windows A (Windows 11 x64, Administrator, relay locale) delle app
 
 | App | Versioni | Famiglia | Build (commit) |
 |---|---|---|---|
-| [Vibe](vibe-transcribe/cycle.log) | 3.3.8 → 3.4.0 | NSIS | 9 (ae948c53) |
+| [Vibe](vibe-transcribe/cycle.log) | 3.3.8 → 3.4.0 | NSIS | 9 (5121958b) |
 | [Orca](orca/cycle.log) | 1.4.296 → 1.4.297 | NSIS | 4 (3c56052a) |
-| [Mister Download Manager](mister-download-manager/cycle.log) | 0.5.0 → 0.5.2 | Inno | 9 (ae948c53) |
+| [Mister Download Manager](mister-download-manager/cycle.log) | 0.5.0 → 0.5.2 | Inno | 9 (5121958b) |
 | [Super Productivity](super-productivity/cycle.log) | 20.2.0 → 20.3.2 | NSIS | 4 (3c56052a) |
-| [AiderDesk](aiderdesk/cycle.log) | 0.94.0 → 0.95.0 | NSIS | 5 (85276452) |
-| [Joplin](joplin/cycle.log) | 3.7.22 → 3.7.24 | NSIS | 6 (45f54ad6) |
-| [OpenMausBot](openmausbot/cycle.log) | 0.1.197 → 0.1.198 | NSIS | 6 (45f54ad6) |
-| [Sigil](sigil/cycle.log) | 2.8.1 → 2.8.6 | Inno | 9 (ae948c53) |
+| [AiderDesk](aiderdesk/cycle.log) | 0.94.0 → 0.95.0 | NSIS | 5 (58f23f73) |
+| [Joplin](joplin/cycle.log) | 3.7.22 → 3.7.24 | NSIS | 6 (f39599aa) |
+| [OpenMausBot](openmausbot/cycle.log) | 0.1.197 → 0.1.198 | NSIS | 6 (f39599aa) |
+| [Sigil](sigil/cycle.log) | 2.8.1 → 2.8.6 | Inno | 9 (5121958b) |
 
 **Il digest.** Ogni pacchetto ha il digest che la pagina della release pubblica (`sha256:` nell'elenco degli asset); il verificatore lo confronta col file scaricato (`VERIFIED … bytes=… sha256=…` nei log) e le ricevute della tabella portano nome, byte e SHA-256. Le app per cui una delle due versioni non pubblica il digest non si contano (Geany 2.0.0).
 

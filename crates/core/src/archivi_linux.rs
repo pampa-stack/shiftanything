@@ -1232,8 +1232,8 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         ],
     },
     // SilverBullet's `.zip` holds one program. It serves the folder it is given (`space/`, the user's notes) on the loopback
-    // address; the first visit is its setup page, which redirects (307). "Open" is that answer
-    // (`docs/verification/cicli-linux-linux-g/silverbullet`).
+    // address. The first visit (an empty folder) is its setup page, which redirects (307); once the folder holds notes the
+    // server asks for a login (401). Either answer is "open" (`docs/verification/cicli-linux-linux-g/silverbullet`).
     ArchiveRecipe {
         id: "silverbullet",
         repo: "silverbulletmd/silverbullet",
@@ -1255,7 +1255,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
             env: &[],
             port: 3000,
             path: "/",
-            status: &[200, 302, 303, 307],
+            status: &[200, 302, 303, 307, 401],
         }),
         receipts: &[
             Receipt {

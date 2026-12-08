@@ -1,6 +1,6 @@
 # Godot: the editor itself saves a scene in a project folder (script run by the editor, headless), imports the project, and writes its settings to the real profile.
 $GodotName = 'Godot_v*_win64.exe'
-$ProofPaths = @("$D\work\proj\main.tscn", "$D\work\proj\.godot", "$env:APPDATA\Godot")
+$ProofPaths = @("$D\work\proj\main.tscn", "$D\work\proj\.godot\global_script_class_cache.cfg", "$D\work\proj\.godot\scene_groups_cache.cfg", "$env:APPDATA\Godot\projects.cfg", "$env:APPDATA\Godot\editor_settings-4.7.tres")
 $CleanupPaths = @("$D\work")
 function GodotExe { $f = Get-ChildItem -LiteralPath $AppDirPath -File -Filter $GodotName | Where-Object { $_.Name -notlike '*console*' } | Select-Object -First 1; if (-not $f) { throw 'STEP_FAILED no Godot editor in the app folder' }; $f.FullName }
 function MakeData {

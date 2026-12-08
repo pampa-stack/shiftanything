@@ -57,6 +57,8 @@ function Win {
   [WAX]::ShowWindow($h, 9) | Out-Null; [WAX2]::SetWindowPos($h, [IntPtr](-1), 0, 0, 0, 0, 0x43) | Out-Null; [WAX]::SetForegroundWindow($h) | Out-Null; $script:Top = $h; Start-Sleep 3
   $r = New-Object WAX+RECT
   [WAX]::DwmGetWindowAttribute($h, 9, [ref]$r, 16) | Out-Null
+  # A window that opens partly off the screen is moved so its title bar shows (position only; the size stays).
+  if ($r.L -lt 0 -or $r.T -lt 0) { [WAX2]::SetWindowPos($h, [IntPtr]::Zero, [Math]::Max($r.L, 5), [Math]::Max($r.T, 5), 0, 0, 0x0005) | Out-Null; Start-Sleep 2; [WAX]::DwmGetWindowAttribute($h, 9, [ref]$r, 16) | Out-Null }
   $script:Rect = $r
   "WINDOW $($r.L) $($r.T) $($r.R) $($r.B) $($w[0].MainWindowTitle)"
 }
@@ -129,11 +131,11 @@ function Proof {
     if (Test-Path -LiteralPath $_ -PathType Container) { Get-ChildItem -LiteralPath $_ -Recurse -File -Force } elseif (Test-Path -LiteralPath $_) { Get-Item -LiteralPath $_ -Force }
   } | Sort-Object FullName | ForEach-Object { '{0} {1} {2}' -f $_.FullName, $_.Length, (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLower() }
 }
-function SaveProof { param([int]$n); $f = @(Proof $ProofPaths); $f | Set-Content "$D\proof-$n.txt"; "PROOF_FILES_$n=$($f.Count)"; $f }
+function SaveProof { param([int]$n); $f = @(Proof $ProofPaths); Lines "$D\proof-$n.txt" @($f); "PROOF_FILES_$n=$($f.Count)"; $f }
 function CompareProof {
   param([int]$a, [int]$b, [string]$label)
   $x = @(Get-Content "$D\proof-$a.txt"); $y = @(Get-Content "$D\proof-$b.txt")
-  $diff = @(Compare-Object $x $y)
+  $diff = @(); foreach ($l in $x) { if ($y -notcontains $l) { $diff += [pscustomobject]@{ SideIndicator = '<='; InputObject = $l } } }; foreach ($l in $y) { if ($x -notcontains $l) { $diff += [pscustomobject]@{ SideIndicator = '=>'; InputObject = $l } } }
   "$label=$(($diff.Count -eq 0) -and ($x.Count -gt 0)) (files $($x.Count) vs $($y.Count))"
   $diff | ForEach-Object { "  DIFF $($_.SideIndicator) $($_.InputObject)" }
 }
@@ -145,10 +147,14 @@ function Run {
   $p = Start-Process -FilePath $File -ArgumentList $a -RedirectStandardOutput $o -RedirectStandardError $e -NoNewWindow -PassThru
   $null = $p.Handle
   if (-not $p.WaitForExit($Secs * 1000)) { $p.Kill(); throw "STEP_FAILED timeout $File" }
-  Get-Content $o, $e -ErrorAction SilentlyContinue
+  $global:RunOut = ((Get-Content $o -ErrorAction SilentlyContinue) -join "`n"); Get-Content $o, $e -ErrorAction SilentlyContinue
   "EXIT=$($p.ExitCode)"
   if ($p.ExitCode -ne 0) { throw "STEP_FAILED $File $($a -join ' ') EXIT=$($p.ExitCode)" }
 }
 # Files and folders of the app's own profile folders (the top-level folders of AppData\Roaming and Local whose name contains $Like), to tell later what the cycle added.
 function ProfileDirs { foreach ($r in $env:APPDATA, $env:LOCALAPPDATA) { Get-ChildItem -LiteralPath $r -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $Like -and $_.Name -ne 'ShiftAnything' } | ForEach-Object { $_.FullName; Get-ChildItem -LiteralPath $_.FullName -Recurse -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object FullName } } }
 function ProfileList { foreach ($r in $env:APPDATA, $env:LOCALAPPDATA) { Get-ChildItem -LiteralPath $r -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $Like -and $_.Name -ne 'ShiftAnything' } | ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Recurse -File -Force -ErrorAction SilentlyContinue | ForEach-Object FullName } } }
+function Lines { param([string]$Path, [string[]]$Items); [IO.File]::WriteAllLines($Path, [string[]]@($Items)) }
+function SameLines { param([string]$a, [string]$b); ((@(Get-Content $a)) -join "`n") -eq ((@(Get-Content $b)) -join "`n") }
+# What the app's own folder holds after the removal (the empty folders left by #354 show here).
+function AppFolder { $p = "$env:LOCALAPPDATA\ShiftAnything\apps\$App"; "APP_DIR_PRESENT=$(Test-Path -LiteralPath $p)"; if (Test-Path -LiteralPath $p) { Get-ChildItem -LiteralPath $p -Recurse -Force | ForEach-Object { "  LEFT $($_.FullName) dir=$($_.PSIsContainer)" } } }

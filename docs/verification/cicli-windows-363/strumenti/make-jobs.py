@@ -29,8 +29,8 @@ Win
 if (-not $script:Rect) {{ "NO_WINDOW_LAUNCH_AGAIN"; V launch; Start-Sleep 10; Procs; Win }}
 """
 (out / f'{a}-a.ps1').write_text(head + body(f"""if (Test-Path "$D\\since.txt") {{ throw 'cycle data already exists' }}
-$since = Get-Date; $since.ToString('o') | Set-Content "$D\\since.txt"
-ProfileList | Set-Content "$D\\before-files.txt"; ProfileDirs | Set-Content "$D\\before-dirs.txt"; "PROFILE_BEFORE_FILES=$(@(Get-Content "$D\\before-files.txt").Count)"
+$since = Get-Date; Lines "$D\\since.txt" @($since.ToString('o'))
+Lines "$D\\before-files.txt" @(ProfileList); Lines "$D\\before-dirs.txt" @(ProfileDirs); "PROFILE_BEFORE_FILES=$(@(Get-Content "$D\\before-files.txt").Count)"
 "PROFILE_BEFORE: " + ((Get-ChildItem $env:APPDATA, $env:LOCALAPPDATA -Directory -Force | ForEach-Object Name) -join ', ')
 $rel = Get-ChildItem C:\\sq\\ct363\\releases -Filter '{a}-*.json'; "RELEASE_FILES=$($rel.Count)"
 V detect
@@ -40,32 +40,33 @@ Close-App
 $script:AppDirPath = AppDir; "APP_DIR=$AppDirPath"
 MakeData
 if (Get-Command OpenData -ErrorAction SilentlyContinue) {{ OpenData '{a}-data-old.png' }}
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-1.txt"; "APP_PROFILE_FILES_1=$(@($f).Count)"; $f
+$f = AppFiles $since $Like $Also; Lines "$D\\files-1.txt" @($f); "APP_PROFILE_FILES_1=$(@($f).Count)"; $f
 SaveProof 1
 """))
 (out / f'{a}-b.ps1').write_text(head + body(f"""$since=[datetime]::Parse((Get-Content "$D\\since.txt"))
 $own=@(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if($own.Count){{ $own | Stop-Process -Force; Start-Sleep 3 }}
 V update, '{new['tag']}'
 $script:AppDirPath = AppDir; "APP_DIR=$AppDirPath"
-SaveProof 2 | Select-Object -First 1
+SaveProof 2
 CompareProof 1 2 PROOF_AFTER_UPDATE_SAME
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-2.txt"
-"PROFILE_AFTER_UPDATE_SAME=$(@(Compare-Object (Get-Content "$D\\files-1.txt") (Get-Content "$D\\files-2.txt")).Count -eq 0)"
+$f = AppFiles $since $Like $Also; Lines "$D\\files-2.txt" @($f)
+"PROFILE_AFTER_UPDATE_SAME=$(SameLines "$D\\files-1.txt" "$D\\files-2.txt")"
 UseData
 """ + launch + f"""Shot '{a}-open-new.png'
 Close-App
 if (Get-Command OpenData -ErrorAction SilentlyContinue) {{ OpenData '{a}-data-new.png' }}
-SaveProof 3 | Select-Object -First 1
+SaveProof 3
 CompareProof 2 3 PROOF_AFTER_REOPEN_SAME
 CompareProof 1 3 PROOF_AFTER_REOPEN_VS_FIRST
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-3.txt"
+$f = AppFiles $since $Like $Also; Lines "$D\\files-3.txt" @($f)
 """))
 (out / f'{a}-c.ps1').write_text(head + body(f"""$since=[datetime]::Parse((Get-Content "$D\\since.txt"))
 $p=@(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if($p.Count){{ $p | Stop-Process -Force; Start-Sleep 3 }}
 V uninstall
 V detect
 Check
-SaveProof 4 | Select-Object -First 1
+AppFolder
+SaveProof 4
 CompareProof 3 4 PROOF_AFTER_REMOVE_SAME
 "PROCESSES_LEFT=$(@(Get-Process -Name $Proc -ErrorAction SilentlyContinue).Count)"
 """))

@@ -1,0 +1,38 @@
+{
+  "id": "mumble",
+  "attempts": [
+    {
+      "id": "mumble",
+      "url": "https://dl.mumble.info/snapshot/mumble_client-1.6.1001.arm64.dmg",
+      "source": "https://www.mumble.info/downloads/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:11:23+0100",
+      "checks": {
+        "bundles": [
+          "Mumble.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Mumble.app",
+            "identity": {
+              "CFBundleIdentifier": "mumble-client",
+              "CFBundleShortVersionString": "1.6.1001",
+              "CFBundleVersion": "1.6.1001",
+              "CFBundleExecutable": "Mumble"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=Mumble",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/Mumble.app: code has no resources but signature indicates they must be present\n"
+          }
+        ]
+      },
+      "bytes": 48845873,
+      "sha256": "332c3a1343719bbcea345cb5a1060c7322132244a2165f1325ff06bb7eea3c9e",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

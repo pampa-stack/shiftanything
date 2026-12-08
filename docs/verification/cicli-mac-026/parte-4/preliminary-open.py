@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""One preliminary open, never a native lifecycle qualification. Own proof tool."""
+import datetime
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import signal
+import subprocess
+import sys
+import time
+
+
+def run(args, timeout=120):
+    result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    if result.returncode:
+        raise RuntimeError(f'STOP command {Path(args[0]).name}: {result.stderr[-700:]}')
+    return result.stdout
+
+
+def pids(args):
+    result = subprocess.run(['/usr/bin/pgrep', *args], capture_output=True, text=True, timeout=10)
+    if result.returncode not in (0, 1):
+        raise RuntimeError('STOP process enumeration failed')
+    return result.stdout.split()
+
+
+def system_windows(root):
+    for agent in ('UserNotificationCenter', 'SecurityAgent', 'universalAccessAuthWarn', 'CoreServicesUIAgent'):
+        for pid in pids(['-x', agent]):
+            tree = subprocess.run([str(root / 'ax'), pid, 'tree'], capture_output=True, text=True, timeout=20)
+            state = tree.stdout + tree.stderr
+            if 'AXWindow' in state:
+                print('SYSTEM A11Y ' + agent + '\n' + state, flush=True)
+                raise RuntimeError('STOP system window; never answered')
+            if tree.returncode and 'NO WINDOWS' not in state:
+                raise RuntimeError('STOP cannot read system windows: ' + agent)
+
+
+def main():
+    app_id, home, out = sys.argv[1:]
+    home, out = Path(home), Path(out)
+    root = home.parent
+    assert root.name == 'proof' and root.parent.name == '.prova'
+    assert (root / '.shift-owned').is_file() and (root / '.air-authorized').is_file()
+    assert os.environ['HOME'] == str(home) and (home / '.shift280-profile').is_file()
+    observer = subprocess.run([str(root / 'ax'), str(os.getpid()), 'tree'], capture_output=True, text=True, timeout=20)
+    if 'NO WINDOWS' not in observer.stdout or 'trusted=true' not in observer.stdout:
+        raise RuntimeError('STOP AX observer unavailable; no permission requested')
+    print('PASS AX observer trusted; only own process checked', flush=True)
+    job = next(x for x in json.loads((root / 'preliminary-jobs.json').read_text()) if x['id'] == app_id)
+    assert re.fullmatch('[a-z0-9-]+', app_id) and job['url'].startswith('https://')
+    print('PRELIMINARY ONLY: no native install/update qualification', app_id, flush=True)
+    archive = home / 'tmp/current.dmg'
+    run(['/usr/bin/curl', '--proto', '=https', '--proto-redir', '=https', '-fLsS',
+         '--max-time', '900', '--max-filesize', '2200000000', '-o', str(archive), job['url']], 910)
+    digest = hashlib.sha256()
+    with archive.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(block)
+    assert archive.stat().st_size == job['bytes'] and digest.hexdigest() == job['sha256']
+    print('PASS ARTIFACT', archive.stat().st_size, digest.hexdigest(), job['url'], flush=True)
+    info = plistlib.loads(subprocess.check_output(['/usr/bin/hdiutil', 'imageinfo', '-plist', str(archive)], stderr=subprocess.PIPE))
+    if info.get('Properties', {}).get('Software License Agreement'):
+        raise RuntimeError('STOP DMG has SLA; never mounted or answered')
+    mount = home / 'tmp/mount'
+    mount.mkdir()
+    run(['/usr/bin/hdiutil', 'attach', '-readonly', '-nobrowse', '-noautoopen', '-verify',
+         '-mountpoint', str(mount), str(archive)])
+    installed = home / 'Applications' / Path(job['bundle']).name
+    try:
+        bundle = mount / job['bundle']
+        assert bundle.resolve().is_relative_to(mount.resolve()) and not bundle.is_symlink()
+        run(['/usr/bin/ditto', '--norsrc', '--noextattr', '--noacl', str(bundle), str(installed)])
+    finally:
+        run(['/usr/bin/hdiutil', 'detach', str(mount)])
+    spec = importlib.util.spec_from_file_location('static_air', root / 'static-air.py')
+    static = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(static)
+    checks = {}
+    failure = static.inspect_bundle(root, home, installed, checks)
+    (out / 'preliminary-static.json').write_text(json.dumps(checks, indent=2) + '\n')
+    if failure:
+        raise RuntimeError('STOP installed copy: ' + failure)
+    assert checks['identity'] == job['identity'] and checks['signature_identity'] == job['signature_identity']
+    print('PASS copied bundle arm64, Developer ID notarized, permissions; identity', checks['identity'], flush=True)
+    system_windows(root)
+    opened = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    executable = installed / 'Contents/MacOS' / checks['identity']['CFBundleExecutable']
+    assert executable.resolve().is_relative_to(installed.resolve())
+    assert os.environ['CFFIXED_USER_HOME'] == str(home)
+    # Direct exec inherits the proof's private HOME before the app starts.
+    # Discard app output: a clipboard manager may print personal clipboard data.
+    app_process = subprocess.Popen([str(executable)], cwd=home, env=dict(os.environ),
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print('LAUNCH direct executable; inherited private HOME and CFFIXED_USER_HOME', flush=True)
+    pattern = '^' + re.escape(str(home / 'Applications')) + '/'
+    main_pattern = '^' + re.escape(str(installed / 'Contents/MacOS')) + '/'
+    process_ids = []
+    for _ in range(40):
+        system_windows(root)
+        process_ids = pids(['-f', main_pattern])
+        if process_ids:
+            break
+        time.sleep(0.5)
+    if not process_ids:
+        raise RuntimeError('STOP no app process after open')
+    print('PRIVATE APP PIDS', process_ids, flush=True)
+    for _ in range(16):
+        time.sleep(0.5)
+        system_windows(root)
+    # Read only; no click, key press, permission answer or app configuration.
+    # A clipboard manager might expose the person's current clipboard in AX.
+    # Its preliminary probe reads only window roles, never any content.
+    state = run(([str(root / 'ax-roles'), process_ids[0]] if app_id == 'clipy'
+                 else [str(root / 'ax'), process_ids[0], 'tree']), 20)
+    print('APP A11Y\n' + state, flush=True)
+    if 'AXWindow' not in state and 'AXMenuBar' not in state:
+        raise RuntimeError('STOP no accessible window or menu bar')
+    bid = checks['identity']['CFBundleIdentifier']
+    log = run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
+               '--predicate', 'subsystem == "com.apple.TCC"'], 90)
+    lines = log.splitlines()
+    ours = {m.group(1) for line in lines if 'AUTHREQ_ATTRIBUTION' in line and f'identifier={bid},' in line
+            for m in [re.search(r'msgID=([0-9.]+)', line)] if m}
+    asked = {}
+    for line in lines:
+        message = re.search(r'msgID=([0-9.]+)', line)
+        if not message or message.group(1) not in ours:
+            continue
+        service = re.search(r'service=(kTCCService\w+)', line)
+        if service:
+            asked.setdefault(message.group(1), [service.group(1)[11:], False])
+        if 'PROMPT' in line.upper() and message.group(1) in asked:
+            asked[message.group(1)][1] = True
+    prompted = sorted({service for service, shown in asked.values() if shown})
+    print('TCC services', sorted({s for s, _ in asked.values()}), 'prompted', prompted, flush=True)
+    if prompted or not any(f'identifier={bid},' in line for line in lines):
+        raise RuntimeError('STOP permission prompt or missing TCC attribution evidence')
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        for pid in pids(['-f', pattern]):
+            try:
+                os.kill(int(pid), sig)
+            except ProcessLookupError:
+                pass
+        time.sleep(0.5)
+    assert not pids(['-f', pattern])
+    app_process.wait(timeout=5)
+    installed.rename(home / '.Trash' / installed.name)
+    print('PASS preliminary app closed, private Trash; native lifecycle NOT RUN', flush=True)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as error:
+        print('FAIL', error, flush=True)
+        sys.exit(1)

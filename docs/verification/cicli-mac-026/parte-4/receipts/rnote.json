@@ -1,0 +1,43 @@
+{
+  "id": "rnote",
+  "attempts": [
+    {
+      "id": "rnote",
+      "url": "https://gitlab.com/api/v4/projects/44053427/packages/generic/rnote_macos/0.14.2%2B239/Rnote-0.14.2+239_arm64.dmg",
+      "source": "https://gitlab.com/dehesselle/rnote_macos/-/releases/v0.14.2+239",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:05:05+0100",
+      "checks": {
+        "bundles": [
+          "Rnote.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Rnote.app",
+            "identity": {
+              "CFBundleIdentifier": "net.flxzt.Rnote",
+              "CFBundleShortVersionString": "0.14.2",
+              "CFBundleVersion": "239",
+              "CFBundleExecutable": "Rnote"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=net.flxzt.Rnote",
+              "TeamIdentifier=SW3D6BB6A6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Rene de Hesselle (SW3D6BB6A6)"
+            ],
+            "permissions": "PERMISSION NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription"
+          }
+        ]
+      },
+      "bytes": 42148238,
+      "sha256": "6db9e55b9a2c7ca19f4f02f779f930926da289ead4f6086915dc48e70159410b",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "etherpad",
+  "attempts": [
+    {
+      "id": "etherpad",
+      "tag": "v0.4.4-desktop",
+      "source": "https://github.com/ether/etherpad-desktop/releases/tag/v0.4.4",
+      "url": "https://github.com/ether/etherpad-desktop/releases/download/v0.4.4/Etherpad-Desktop-0.4.4-arm64.dmg",
+      "at": "2026-12-08T02:27:25+0100",
+      "checks": {
+        "bundles": [
+          "Etherpad Desktop.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Etherpad Desktop.app",
+            "identity": {
+              "CFBundleIdentifier": "org.etherpad.desktop",
+              "CFBundleShortVersionString": "0.4.4",
+              "CFBundleVersion": "0.4.4",
+              "CFBundleExecutable": "Etherpad Desktop"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=Electron",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/Etherpad Desktop.app: code has no resources but signature indicates they must be present\n"
+          }
+        ]
+      },
+      "bytes": 123956140,
+      "sha256": "7c798118af2e1aad383da594bb94c35f66eb8b7b3aeba960886915d959644bdd",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V3"
+    }
+  ]
+}

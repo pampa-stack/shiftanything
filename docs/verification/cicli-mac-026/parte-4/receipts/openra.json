@@ -18,6 +18,146 @@
       "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "openra",
+      "tag": "release-20250330",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+      "source": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+      "at": "2026-12-08T02:16:53+0100",
+      "checks": {
+        "bundles": [
+          "OpenRA - Dune 2000.app",
+          "OpenRA - Red Alert.app",
+          "OpenRA - Tiberian Dawn.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "OpenRA - Dune 2000.app",
+            "identity": {
+              "CFBundleIdentifier": "net.openra.mod.d2k",
+              "CFBundleShortVersionString": "release-20250330",
+              "CFBundleVersion": "release-20250330",
+              "CFBundleExecutable": "Launcher"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=net.openra.mod.d2k",
+              "TeamIdentifier=XT33TSN4G6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_OBJC_CLASS_$_NSUserDefaults"
+            ]
+          }
+        ]
+      },
+      "bytes": 159559841,
+      "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
+      "stop": "accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    },
+    {
+      "id": "openra",
+      "tag": "release-20250330",
+      "url": "https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg",
+      "source": "https://github.com/OpenRA/OpenRA/releases/tag/release-20250330",
+      "at": "2026-12-08T02:31:30+0100",
+      "checks": {
+        "bundles": [
+          "OpenRA - Dune 2000.app",
+          "OpenRA - Red Alert.app",
+          "OpenRA - Tiberian Dawn.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "OpenRA - Dune 2000.app",
+            "identity": {
+              "CFBundleIdentifier": "net.openra.mod.d2k",
+              "CFBundleShortVersionString": "release-20250330",
+              "CFBundleVersion": "release-20250330",
+              "CFBundleExecutable": "Launcher"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=net.openra.mod.d2k",
+              "TeamIdentifier=XT33TSN4G6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_OBJC_CLASS_$_NSUserDefaults"
+            ],
+            "preferences_imports_unreadable": []
+          },
+          {
+            "bundle": "OpenRA - Red Alert.app",
+            "identity": {
+              "CFBundleIdentifier": "net.openra.mod.ra",
+              "CFBundleShortVersionString": "release-20250330",
+              "CFBundleVersion": "release-20250330",
+              "CFBundleExecutable": "Launcher"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=net.openra.mod.ra",
+              "TeamIdentifier=XT33TSN4G6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_OBJC_CLASS_$_NSUserDefaults"
+            ],
+            "preferences_imports_unreadable": []
+          },
+          {
+            "bundle": "OpenRA - Tiberian Dawn.app",
+            "identity": {
+              "CFBundleIdentifier": "net.openra.mod.cnc",
+              "CFBundleShortVersionString": "release-20250330",
+              "CFBundleVersion": "release-20250330",
+              "CFBundleExecutable": "Launcher"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=net.openra.mod.cnc",
+              "TeamIdentifier=XT33TSN4G6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_OBJC_CLASS_$_NSUserDefaults"
+            ],
+            "preferences_imports_unreadable": []
+          }
+        ]
+      },
+      "bytes": 159559841,
+      "sha256": "2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab",
+      "stop": "",
+      "static_pass": true,
+      "filter_version": "V4"
     }
   ]
 }

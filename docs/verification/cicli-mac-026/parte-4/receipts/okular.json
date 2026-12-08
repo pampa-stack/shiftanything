@@ -1,0 +1,42 @@
+{
+  "id": "okular",
+  "attempts": [
+    {
+      "id": "okular",
+      "url": "https://cdn.kde.org/ci-builds/graphics/okular/master/macos-arm64/okular-master-8358-macos-clang-arm64.dmg",
+      "source": "https://cdn.kde.org/ci-builds/graphics/okular/master/macos-arm64/",
+      "tag": "master-ci",
+      "at": "2026-12-08T02:11:48+0100",
+      "checks": {
+        "bundles": [
+          "okular.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "okular.app",
+            "identity": {
+              "CFBundleIdentifier": "org.kde.okular",
+              "CFBundleShortVersionString": "27.03",
+              "CFBundleVersion": "27.03.70",
+              "CFBundleExecutable": "okular"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.kde.okular",
+              "TeamIdentifier=5433B4KXM8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Unnotarized Developer ID",
+              "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+            ]
+          }
+        ]
+      },
+      "bytes": 118908280,
+      "sha256": "d8fe2a1568e184b31423463bceb082b590c27afb68bf45d67cde6eb06bf12b12",
+      "stop": "notarizzazione Developer ID non accettata",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -10,6 +10,118 @@
       "checks": {},
       "stop": "download: curl: (28) Operation timed out after 298982 milliseconds with 138257296 out of 211231456 bytes received\n",
       "filter_version": "V2"
+    },
+    {
+      "id": "labplot",
+      "url": "https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg",
+      "source": "https://labplot.org/pages/download/",
+      "tag": "official-download-page",
+      "download_timeout": 900,
+      "at": "2026-12-08T02:38:27+0100",
+      "checks": {
+        "bundles": [
+          "LabPlot.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "LabPlot.app",
+            "identity": {
+              "CFBundleIdentifier": "org.kde.labplot",
+              "CFBundleShortVersionString": "2.12.1",
+              "CFBundleVersion": "",
+              "CFBundleExecutable": "labplot"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.kde.labplot",
+              "TeamIdentifier=5433B4KXM8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [
+              "QtCharts.framework",
+              "QtChartsQml.framework",
+              "QtConcurrent.framework",
+              "QtCore.framework",
+              "QtDBus.framework",
+              "QtDesigner.framework",
+              "QtDesignerComponents.framework",
+              "QtGui.framework",
+              "QtHelp.framework",
+              "QtLabsAnimation.framework",
+              "QtLabsFolderListModel.framework",
+              "QtLabsPlatform.framework",
+              "QtLabsQmlModels.framework",
+              "QtLabsSettings.framework",
+              "QtLabsSharedImage.framework",
+              "QtLabsWavefrontMesh.framework",
+              "QtMqtt.framework",
+              "QtMultimedia.framework",
+              "QtMultimediaQuick.framework",
+              "QtMultimediaWidgets.framework",
+              "QtNetwork.framework",
+              "QtOpenGL.framework",
+              "QtOpenGLWidgets.framework",
+              "QtPrintSupport.framework",
+              "QtQml.framework",
+              "QtQmlCompiler.framework",
+              "QtQmlCore.framework",
+              "QtQmlLocalStorage.framework",
+              "QtQmlMeta.framework",
+              "QtQmlModels.framework",
+              "QtQmlNetwork.framework",
+              "QtQmlWorkerScript.framework",
+              "QtQmlXmlListModel.framework",
+              "QtQuick.framework",
+              "QtQuickControls2.framework",
+              "QtQuickControls2Basic.framework",
+              "QtQuickControls2BasicStyleImpl.framework",
+              "QtQuickControls2FluentWinUI3StyleImpl.framework",
+              "QtQuickControls2Fusion.framework",
+              "QtQuickControls2FusionStyleImpl.framework",
+              "QtQuickControls2IOSStyleImpl.framework",
+              "QtQuickControls2Imagine.framework",
+              "QtQuickControls2ImagineStyleImpl.framework",
+              "QtQuickControls2Impl.framework",
+              "QtQuickControls2MacOSStyleImpl.framework",
+              "QtQuickControls2Material.framework",
+              "QtQuickControls2MaterialStyleImpl.framework",
+              "QtQuickControls2Universal.framework",
+              "QtQuickControls2UniversalStyleImpl.framework",
+              "QtQuickDialogs2.framework",
+              "QtQuickDialogs2QuickImpl.framework",
+              "QtQuickDialogs2Utils.framework",
+              "QtQuickEffects.framework",
+              "QtQuickLayouts.framework",
+              "QtQuickParticles.framework",
+              "QtQuickShapes.framework",
+              "QtQuickTemplates2.framework",
+              "QtQuickTest.framework",
+              "QtQuickVectorImage.framework",
+              "QtQuickVectorImageGenerator.framework",
+              "QtQuickWidgets.framework",
+              "QtSerialPort.framework",
+              "QtSpatialAudio.framework",
+              "QtSql.framework",
+              "QtSvg.framework",
+              "QtSvgWidgets.framework",
+              "QtTest.framework",
+              "QtTextToSpeech.framework",
+              "QtUiTools.framework",
+              "QtWidgets.framework",
+              "QtXml.framework"
+            ]
+          }
+        ]
+      },
+      "bytes": 211231456,
+      "sha256": "6f6f8675189059d08a6a6cfe33b14ff8b864ce18ea2987d412f120a31e32aa56",
+      "stop": "Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente",
+      "filter_version": "V4"
     }
   ]
 }

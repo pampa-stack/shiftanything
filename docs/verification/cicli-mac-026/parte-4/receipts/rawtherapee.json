@@ -14,6 +14,25 @@
       "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "rawtherapee",
+      "tag": "5.13",
+      "url": "https://github.com/RawTherapee/RawTherapee/releases/download/5.13/RawTherapee_MacOS_26.0_Universal_5.13.zip",
+      "source": "https://github.com/RawTherapee/RawTherapee/releases/tag/5.13",
+      "at": "2026-12-08T02:15:00+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "nested_archives": [
+          "RawTherapee_MacOS_26.0_Universal_5.13/RawTherapee_MacOS_26.0_Universal_5.13.dmg"
+        ]
+      },
+      "bytes": 163367004,
+      "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+      "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "filter_version": "V2"
     }
   ]
 }

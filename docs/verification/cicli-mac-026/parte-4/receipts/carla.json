@@ -17,6 +17,40 @@
       "sha256": "a30e98409974493ade18f598566628369fee67f179a84e1c2cc3ae46a71808b1",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "carla",
+      "tag": "v2.5.10",
+      "url": "https://github.com/falkTX/Carla/releases/download/v2.5.10/Carla-2.5.10-macOS-universal.dmg",
+      "source": "https://github.com/falkTX/Carla/releases/tag/v2.5.10",
+      "at": "2026-12-08T02:19:51+0100",
+      "checks": {
+        "bundles": [
+          "Carla-Control.app",
+          "Carla.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Carla-Control.app",
+            "identity": {
+              "CFBundleIdentifier": "CarlaControl",
+              "CFBundleShortVersionString": null,
+              "CFBundleVersion": null,
+              "CFBundleExecutable": "Carla-Control"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=Console-cp39-macosx-1012-universal2",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/Carla-Control.app: code object is not signed at all\n"
+          }
+        ]
+      },
+      "bytes": 368461548,
+      "sha256": "a30e98409974493ade18f598566628369fee67f179a84e1c2cc3ae46a71808b1",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
     }
   ]
 }

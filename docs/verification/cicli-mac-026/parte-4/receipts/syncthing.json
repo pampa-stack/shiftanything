@@ -14,6 +14,43 @@
       "sha256": "2df075b463231a307c91da657157beaed06383a941ba7ea04d33d536e3c4af38",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "syncthing",
+      "tag": "v2.1.7",
+      "url": "https://github.com/syncthing/syncthing/releases/download/v2.1.7/syncthing-macos-arm64-v2.1.7.zip",
+      "source": "https://github.com/syncthing/syncthing/releases/tag/v2.1.7",
+      "at": "2026-12-08T02:23:28+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [],
+        "archive_entries": [
+          "syncthing-macos-arm64-v2.1.7",
+          "syncthing-macos-arm64-v2.1.7/.metadata",
+          "syncthing-macos-arm64-v2.1.7/.metadata/release.sig",
+          "syncthing-macos-arm64-v2.1.7/AUTHORS.txt",
+          "syncthing-macos-arm64-v2.1.7/LICENSE.txt",
+          "syncthing-macos-arm64-v2.1.7/README.txt",
+          "syncthing-macos-arm64-v2.1.7/etc",
+          "syncthing-macos-arm64-v2.1.7/etc/README.md",
+          "syncthing-macos-arm64-v2.1.7/etc/firewall-ufw",
+          "syncthing-macos-arm64-v2.1.7/etc/freebsd-rc",
+          "syncthing-macos-arm64-v2.1.7/etc/linux-desktop",
+          "syncthing-macos-arm64-v2.1.7/etc/linux-runit",
+          "syncthing-macos-arm64-v2.1.7/etc/linux-sysctl",
+          "syncthing-macos-arm64-v2.1.7/etc/linux-systemd",
+          "syncthing-macos-arm64-v2.1.7/etc/linux-upstart",
+          "syncthing-macos-arm64-v2.1.7/etc/macos-launchd",
+          "syncthing-macos-arm64-v2.1.7/etc/solaris-smf",
+          "syncthing-macos-arm64-v2.1.7/syncthing"
+        ]
+      },
+      "bytes": 13372993,
+      "sha256": "2df075b463231a307c91da657157beaed06383a941ba7ea04d33d536e3c4af38",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
     }
   ]
 }

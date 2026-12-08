@@ -14,6 +14,45 @@
       "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "nicotine",
+      "tag": "3.3.11",
+      "url": "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.11/macos-arm64-installer.zip",
+      "source": "https://github.com/nicotine-plus/nicotine-plus/releases/tag/3.3.11",
+      "at": "2026-12-08T02:16:02+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "nested_archives": [
+          "Nicotine+-3.3.11-arm64.dmg"
+        ],
+        "bundles": [
+          "Nicotine+.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Nicotine+.app",
+            "identity": {
+              "CFBundleIdentifier": "org.nicotine_plus.Nicotine",
+              "CFBundleShortVersionString": "3.3.11",
+              "CFBundleVersion": "3.3.11",
+              "CFBundleExecutable": "Nicotine+"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.nicotine_plus.Nicotine",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 65369196,
+      "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "id": "tux-paint",
+  "attempts": [
+    {
+      "id": "tux-paint",
+      "url": "https://sourceforge.net/projects/tuxpaint/files/tuxpaint/0.9.35/TuxPaint-0.9.35.dmg/download",
+      "source": "https://tuxpaint.org/download/macos/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:04:19+0100",
+      "checks": {
+        "bundles": [
+          "TuxPaint.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "TuxPaint.app",
+            "identity": {
+              "CFBundleIdentifier": "com.newbreedsoftware.tuxpaint",
+              "CFBundleShortVersionString": "0.9.35",
+              "CFBundleVersion": "2025-05-26",
+              "CFBundleExecutable": "tuxpaint"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.newbreedsoftware.tuxpaint",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 81768295,
+      "sha256": "e5d893e9ab72c9f4ed3bc7d6c38e9bd4660544c79d9787c69059431675ad7f64",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

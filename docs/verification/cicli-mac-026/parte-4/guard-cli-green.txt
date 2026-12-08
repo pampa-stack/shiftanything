@@ -1,0 +1,27 @@
+test_app_and_login_helper_domains_stop_even_with_an_apple_prefix (test_keychain_session.KeychainSessionTests) ... ok
+test_budget_accepts_both_boundaries_without_consuming_command_arguments (test_keychain_session.KeychainSessionTests) ... ok
+test_existing_apple_system_change_is_recorded_without_reading_values (test_keychain_session.KeychainSessionTests) ... ok
+test_failed_independent_probe_prevents_child_launch (test_keychain_session.KeychainSessionTests) ... PASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+ok
+test_interactive_error_never_exposes_password (test_keychain_session.KeychainSessionTests) ... ok
+test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests) ... ok
+test_longer_budget_keeps_the_command_and_its_arguments (test_keychain_session.KeychainSessionTests) ... ok
+test_new_apple_plist_still_stops_after_an_existing_one_was_recorded (test_keychain_session.KeychainSessionTests) ... ok
+test_new_external_plist_makes_the_cli_fail_even_when_child_exits_successfully (test_keychain_session.KeychainSessionTests) ... ok
+test_outside_domain_changes_include_existing_and_byhost_without_reading_contents (test_keychain_session.KeychainSessionTests) ... ok
+test_outside_write_stops_the_running_proof_and_preserves_the_residue (test_keychain_session.KeychainSessionTests) ... ok
+test_password_is_only_in_stdin_not_arguments_or_environment (test_keychain_session.KeychainSessionTests) ... ok
+test_personal_change_restores_both_values_before_stopping (test_keychain_session.KeychainSessionTests) ... ok
+test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure (test_keychain_session.KeychainSessionTests) ... ok
+test_refuses_reuse_of_existing_keychain (test_keychain_session.KeychainSessionTests) ... ok
+test_refuses_unmarked_or_symlinked_profile (test_keychain_session.KeychainSessionTests) ... ok
+test_restoration_is_checked_and_failure_stays_a_failure (test_keychain_session.KeychainSessionTests) ... ok
+test_unreadable_or_symlinked_preferences_stop_before_starting_a_child (test_keychain_session.KeychainSessionTests) ... ok
+test_unrestorable_baseline_prevents_any_keychain_write (test_keychain_session.KeychainSessionTests) ... ok
+test_wrong_private_search_list_stops_before_success (test_keychain_session.KeychainSessionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.253s
+
+OK

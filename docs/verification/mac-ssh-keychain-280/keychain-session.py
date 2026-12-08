@@ -2,6 +2,7 @@
 """Run one proof command with an unlocked, private Keychain; passwords use stdin only."""
 from contextlib import contextmanager
 import os
+import plistlib
 import pwd
 import re
 import signal
@@ -66,9 +67,36 @@ def stop_proof(child, home):
     child.wait(timeout=5)
 
 
+def profile_app_domains(home):
+    """Only bundle identities from private installed apps and nested helpers."""
+    domains = set()
+    if home is None:
+        return domains
+    applications = home / 'Applications'
+    for parent, dirs, files in os.walk(applications, followlinks=False):
+        dirs[:] = [name for name in dirs if not (Path(parent) / name).is_symlink()]
+        if Path(parent).name != 'Contents' or 'Info.plist' not in files:
+            continue
+        info = Path(parent) / 'Info.plist'
+        if info.is_symlink() or not info.resolve().is_relative_to(applications.resolve()):
+            raise RuntimeError(f'STOP: private bundle identity is outside Applications: {info}')
+        try:
+            if info.stat().st_size > 1024 * 1024:
+                raise RuntimeError(f'STOP: private bundle identity exceeds budget: {info}')
+            identity = plistlib.loads(info.read_bytes()).get('CFBundleIdentifier')
+        except plistlib.InvalidFileException:
+            # An installer may still be copying it. The static gate must succeed
+            # before any app opens; no app is run from an incomplete bundle.
+            continue
+        if isinstance(identity, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,254}', identity):
+            domains.add(identity)
+    return domains
+
+
 class PreferenceGuard:
-    def __init__(self, root):
+    def __init__(self, root, home=None):
         self.root = root
+        self.home = home
         self.before = self.snapshot()
 
     def snapshot(self):
@@ -81,8 +109,20 @@ class PreferenceGuard:
         after = self.snapshot()
         changed = sorted(path for path in self.before.keys() | after.keys()
                          if self.before.get(path) != after.get(path))
-        if changed:
-            raise RuntimeError('STOP: preference domains outside profile:\n' + '\n'.join(changed))
+        existing_system = [path for path in changed if path in self.before and path in after
+                           and Path(path).name.startswith('com.apple.')]
+        domains = profile_app_domains(self.home) if existing_system else set()
+        blocked = []
+        for path in changed:
+            name = Path(path).name.removesuffix('.plist')
+            owned = any(name == domain or name.startswith(domain + '.') for domain in domains)
+            if path in existing_system and not owned:
+                print('NOTICE existing system preference metadata: ' + path, flush=True)
+                self.before[path] = after[path]
+            else:
+                blocked.append(path)
+        if blocked:
+            raise RuntimeError('STOP: preference domains outside profile:\n' + '\n'.join(blocked))
 
     def run(self, command, env, timeout, home):
         self.check()
@@ -230,7 +270,7 @@ def main(argv):
     before = preferences(real_env)
     preference_paths(before)  # Refuse writes unless both personal values can be restored.
     # The login home comes from the account database, not the proof's HOME override.
-    guard = PreferenceGuard(Path(pwd.getpwuid(os.getuid()).pw_dir) / 'Library/Preferences')
+    guard = PreferenceGuard(Path(pwd.getpwuid(os.getuid()).pw_dir) / 'Library/Preferences', home)
     try:
         chain, password = configure(home, env)
         if preferences(real_env) != before:
@@ -264,9 +304,13 @@ def main(argv):
             print("PASS personal default/search preferences unchanged at exit", flush=True)
 
 
-if __name__ == "__main__":
+def cli(argv):
     try:
-        sys.exit(main(sys.argv[1:]))
+        return main(argv)
     except Exception as error:
         print(f"FAIL {error}", file=sys.stderr)
-        sys.exit(1)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(cli(sys.argv[1:]))

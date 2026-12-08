@@ -1,0 +1,116 @@
+[
+  {
+    "id": "clipy",
+    "source": "https://github.com/Clipy/Clipy/releases/tag/1.4.2",
+    "tag": "1.4.2",
+    "url": "https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg",
+    "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+    "bytes": 14790546,
+    "bundle": "Clipy.app",
+    "identity": {
+      "CFBundleIdentifier": "com.clipy-app.Clipy",
+      "CFBundleShortVersionString": "1.4.2",
+      "CFBundleVersion": "1.4.2",
+      "CFBundleExecutable": "Clipy"
+    },
+    "signature_identity": [
+      "Identifier=com.clipy-app.Clipy",
+      "TeamIdentifier=BBCHAJ584H"
+    ]
+  },
+  {
+    "id": "tigervnc",
+    "source": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/",
+    "tag": "official-download-page",
+    "url": "https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download",
+    "sha256": "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d",
+    "bytes": 6844016,
+    "bundle": "TigerVNC.app",
+    "identity": {
+      "CFBundleIdentifier": "com.tigervnc.tigervnc",
+      "CFBundleShortVersionString": "1.16.0",
+      "CFBundleVersion": "1.16.0f",
+      "CFBundleExecutable": "vncviewer"
+    },
+    "signature_identity": [
+      "Identifier=com.tigervnc.tigervnc",
+      "TeamIdentifier=S5LX88A9BW"
+    ]
+  },
+  {
+    "id": "grass-gis",
+    "source": "https://cmbarton.github.io/grass-mac/download/",
+    "tag": "official-download-page",
+    "url": "https://download.osgeo.org/grass/mac/grass-8.5.0-arm64.dmg",
+    "sha256": "847329fa67b3a51e8319dbce2f9fbacf5dada276c2aa74dfaecd99451b3a9c8f",
+    "bytes": 741976224,
+    "bundle": "GRASS-8.5.app",
+    "identity": {
+      "CFBundleIdentifier": "org.osgeo.grass",
+      "CFBundleShortVersionString": "8.5.0",
+      "CFBundleVersion": "8.5.0",
+      "CFBundleExecutable": "GRASS"
+    },
+    "signature_identity": [
+      "Identifier=org.osgeo.grass",
+      "TeamIdentifier=4F7N4UDA22"
+    ]
+  },
+  {
+    "id": "hermes-agent",
+    "source": "https://hermesagent.com/desktop",
+    "tag": "desktop-0f4598039095",
+    "url": "https://hermes-assets.nousresearch.com/Hermes-Setup.dmg?build=0f4598039095",
+    "sha256": "b61e047efe3059faf1c55fec3252e661f2d2a993a7a3eebf5cc6a9aa5c1790f5",
+    "bytes": 6752854,
+    "bundle": "Hermes.app",
+    "identity": {
+      "CFBundleIdentifier": "com.nousresearch.hermes.setup",
+      "CFBundleShortVersionString": "0.0.1",
+      "CFBundleVersion": "0.0.1",
+      "CFBundleExecutable": "Hermes-Setup"
+    },
+    "signature_identity": [
+      "Identifier=com.nousresearch.hermes.setup",
+      "TeamIdentifier=T2F6S8MF7C"
+    ]
+  },
+  {
+    "id": "sumatrapdf",
+    "source": "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
+    "tag": "26.12.07.1",
+    "url": "https://www.sumatrapdfreader.org/dlng/mac/26.12.07.1/SumatraPDF-mac-arm64.dmg",
+    "sha256": "269962853f7ffc4da3ae73af40cae4f9cd5a1169e08c192e499a5e43c9423718",
+    "bytes": 19173496,
+    "bundle": "SumatraPDF.app",
+    "identity": {
+      "CFBundleIdentifier": "org.sumatrapdfreader.SumatraPDF",
+      "CFBundleShortVersionString": "26.12.07.1",
+      "CFBundleVersion": "26.12.07.1",
+      "CFBundleExecutable": "SumatraPDF"
+    },
+    "signature_identity": [
+      "Identifier=org.sumatrapdfreader.SumatraPDF",
+      "TeamIdentifier=2LGSCEWRR9"
+    ]
+  },
+  {
+    "id": "webodm",
+    "source": "https://webodm.org/download/",
+    "tag": "v3.3.0-manager",
+    "url": "https://github.com/WebODM/WebODM/releases/download/v3.3.0/WebODM_Manager.dmg",
+    "sha256": "a6ee268bbd14a243e0801c73e199722e48d966a5cf12b3f2a7aa9c5ed10671b7",
+    "bytes": 3854162,
+    "bundle": "WebODM Manager.app",
+    "identity": {
+      "CFBundleIdentifier": "com.masseranolabs.WebODM-Manager",
+      "CFBundleShortVersionString": "1.5.1",
+      "CFBundleVersion": "1",
+      "CFBundleExecutable": "WebODM Manager"
+    },
+    "signature_identity": [
+      "Identifier=com.masseranolabs.WebODM-Manager",
+      "TeamIdentifier=A43476BK95"
+    ]
+  }
+]

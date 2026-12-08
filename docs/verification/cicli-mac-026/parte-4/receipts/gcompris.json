@@ -1,0 +1,17 @@
+{
+  "id": "gcompris",
+  "attempts": [
+    {
+      "id": "gcompris",
+      "url": "https://download.kde.org/stable/gcompris/qt/macos/gcompris-qt-4.3-Darwin.dmg",
+      "source": "https://gcompris.net/downloads-en.html",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:03:46+0100",
+      "checks": {},
+      "bytes": 78737410,
+      "sha256": "f00499a654ca1a62582247737f12f3d7d2ca8cdba906e304616eaf9826dce085",
+      "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "filter_version": "V2"
+    }
+  ]
+}

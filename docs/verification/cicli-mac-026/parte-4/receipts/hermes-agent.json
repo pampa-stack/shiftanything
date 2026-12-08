@@ -1,0 +1,47 @@
+{
+  "id": "hermes-agent",
+  "attempts": [
+    {
+      "id": "hermes-agent",
+      "tag": "desktop-0f4598039095",
+      "source": "https://hermesagent.com/desktop",
+      "url": "https://hermes-assets.nousresearch.com/Hermes-Setup.dmg?build=0f4598039095",
+      "at": "2026-12-08T02:24:07+0100",
+      "checks": {
+        "bundles": [
+          "Hermes.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Hermes.app",
+            "identity": {
+              "CFBundleIdentifier": "com.nousresearch.hermes.setup",
+              "CFBundleShortVersionString": "0.0.1",
+              "CFBundleVersion": "0.0.1",
+              "CFBundleExecutable": "Hermes-Setup"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.nousresearch.hermes.setup",
+              "TeamIdentifier=T2F6S8MF7C"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Brooklyn Nicholson (T2F6S8MF7C)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [],
+            "preferences_imports_unreadable": []
+          }
+        ]
+      },
+      "bytes": 6752854,
+      "sha256": "b61e047efe3059faf1c55fec3252e661f2d2a993a7a3eebf5cc6a9aa5c1790f5",
+      "stop": "",
+      "static_pass": true,
+      "filter_version": "V3"
+    }
+  ]
+}

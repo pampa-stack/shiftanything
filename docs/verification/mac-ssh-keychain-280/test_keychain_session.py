@@ -1,7 +1,9 @@
 import importlib.util
+import io
 from pathlib import Path
 import tempfile
 import os
+import plistlib
 import subprocess
 import sys
 import unittest
@@ -14,6 +16,78 @@ spec.loader.exec_module(module)
 
 
 class KeychainSessionTests(unittest.TestCase):
+    def test_new_external_plist_makes_the_cli_fail_even_when_child_exits_successfully(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'personal-preferences'
+            prefs.mkdir()
+            home = root / 'profile'
+            home.mkdir()
+            residue = prefs / 'org.example.new-domain.plist'
+            guard = module.PreferenceGuard(prefs)
+            command = [sys.executable, '-c', 'from pathlib import Path; import sys; Path(sys.argv[1]).touch()', str(residue)]
+            def proof(_argv):
+                return guard.run(command, dict(os.environ), 5, home).returncode
+            diagnostic = io.StringIO()
+            with patch.object(module, 'main', side_effect=proof), patch.object(sys, 'stderr', diagnostic):
+                status = module.cli([])
+            self.assertNotEqual(status, 0)
+            self.assertIn('FAIL STOP:', diagnostic.getvalue())
+            self.assertIn(str(residue), diagnostic.getvalue())
+            self.assertTrue(residue.is_file())
+
+    def test_existing_apple_system_change_is_recorded_without_reading_values(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            system = root / 'com.apple.xpc.activity2.plist'
+            system.write_bytes(b'old')
+            guard = module.PreferenceGuard(root)
+            system.write_bytes(b'changed')
+            with patch.object(Path, 'read_bytes', side_effect=AssertionError('no personal values')), patch('builtins.print') as receipt:
+                guard.check()
+                guard.check()
+            self.assertEqual(len(receipt.call_args_list), 1)
+            self.assertIn(str(system), str(receipt.call_args))
+            self.assertNotIn('changed', str(receipt.call_args))
+
+    def test_new_apple_plist_still_stops_after_an_existing_one_was_recorded(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            system = root / 'com.apple.xpc.activity2.plist'
+            system.touch()
+            guard = module.PreferenceGuard(root)
+            system.write_bytes(b'updated')
+            with patch('builtins.print'):
+                guard.check()
+            new = root / 'com.apple.new-domain.plist'
+            new.touch()
+            with self.assertRaises(RuntimeError) as error:
+                guard.check()
+            self.assertIn(str(new), str(error.exception))
+
+    def test_app_and_login_helper_domains_stop_even_with_an_apple_prefix(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'preferences'
+            (prefs / 'ByHost').mkdir(parents=True)
+            home = root / 'private-profile'
+            app = home / 'Applications/Synthetic.app/Contents'
+            helper = app / 'Library/LoginItems/Helper.app/Contents'
+            helper.mkdir(parents=True)
+            for bundle, domain in [(app, 'com.apple.synthetic'), (helper, 'com.apple.separate-helper')]:
+                (bundle / 'Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': domain}))
+            existing = prefs / 'com.apple.synthetic.plist'
+            nested = prefs / 'ByHost/com.apple.separate-helper.host-id.plist'
+            existing.touch()
+            nested.touch()
+            guard = module.PreferenceGuard(prefs, home)
+            existing.write_bytes(b'main')
+            nested.write_bytes(b'helper')
+            with self.assertRaises(RuntimeError) as error:
+                guard.check()
+            self.assertIn(str(existing), str(error.exception))
+            self.assertIn(str(nested), str(error.exception))
+
     def test_outside_domain_changes_include_existing_and_byhost_without_reading_contents(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

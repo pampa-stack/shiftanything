@@ -14,6 +14,28 @@
       "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "navidrome",
+      "tag": "v0.65.0",
+      "url": "https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_darwin_arm64.tar.gz",
+      "source": "https://github.com/navidrome/navidrome/releases/tag/v0.65.0",
+      "at": "2026-12-08T02:21:22+0100",
+      "checks": {
+        "extractors": [
+          "tar"
+        ],
+        "bundles": [],
+        "archive_entries": [
+          "LICENSE",
+          "README.md",
+          "navidrome"
+        ]
+      },
+      "bytes": 24948598,
+      "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
     }
   ]
 }

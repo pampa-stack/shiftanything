@@ -14,6 +14,26 @@
       "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
       "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
       "filter_version": "V1"
+    },
+    {
+      "id": "memos",
+      "tag": "26.11.3",
+      "url": "https://github.com/usememos/memos/releases/download/26.11.3/memos_26.11.3_darwin_arm64.tar.gz",
+      "source": "https://github.com/usememos/memos/releases/tag/26.11.3",
+      "at": "2026-12-08T02:19:00+0100",
+      "checks": {
+        "extractors": [
+          "tar"
+        ],
+        "bundles": [],
+        "archive_entries": [
+          "memos"
+        ]
+      },
+      "bytes": 25127782,
+      "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
     }
   ]
 }

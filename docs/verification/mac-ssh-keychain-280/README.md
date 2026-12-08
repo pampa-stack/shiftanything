@@ -113,8 +113,12 @@ attuali. Nessuno di questi limiti è presentato come nuova verifica riuscita.
 
 La parte 4 aggiunge un controllo dei metadati in `Library/Preferences` e
 `ByHost` della home dell'account, ricavata dal database utenti anziché da
-`HOME`. Non legge i valori. File nuovi, modificati o rimossi fanno fallire la
-prova con `STOP` e l'elenco dei percorsi; directory non leggibili o symlink
+`HOME`. Non legge i valori. File nuovi, rimossi o modificati fanno fallire la
+prova con `STOP`, exit nonzero e l'elenco dei percorsi. Fa eccezione la sola modifica
+di un dominio `com.apple.*` già esistente, annotata come `NOTICE` se non appartiene
+alla app o a uno dei suoi helper. Le identità sono lette soltanto dai bundle
+privati, compresi login item e helper; un nuovo dominio Apple resta bloccante. Le
+directory non leggibili o symlink
 impediscono il lancio. La guardia controlla prima, durante e dopo il comando,
 ferma il gruppo dei processi di prova e i processi nella sola `Applications`
 privata. Non cancella i residui personali. Il confronto e l'eventuale ripristino
@@ -122,7 +126,7 @@ di default/lista del portachiavi restano attivi anche in caso di errore.
 
 Il campionamento avviene ogni 0,1 secondi: non impedisce la prima scrittura
 e può perdere un file creato e cancellato interamente fra due letture. Una
-modifica contemporanea fatta da un altro processo provoca comunque uno STOP;
+modifica contemporanea estranea alla prova può comunque provocare uno STOP;
 il rilevatore non attribuisce la scrittura all'app. Non è una sandbox né una
 prova dell'assenza di modifiche nel resto della home. La sola importazione di
 CFPreferences/NSUserDefaults non prova una scrittura esterna e non esclude un'app
@@ -132,4 +136,11 @@ reali. Qt con il backend nativo QSettings non isolato resta escluso prima dell'a
 [Regressioni e limiti della prova](../cicli-mac-026/parte-4/preflight.md):
 quattro nuovi casi, inclusa una scrittura sintetica esterna da un vero processo
 figlio arrestato dalla guardia; nessuna scrittura di prova nelle preferenze
-personali. I 16 test complessivi del helper passano sull'Air.
+personali. I 20 test complessivi del helper passano sull'Air, compreso il fallimento della
+CLI dopo un figlio che crea un nuovo plist esterno ed esce con successo.
+
+Clipy 1.4.2 ha dimostrato il limite anche con esecuzione diretta del binario e
+`HOME`/`CFFIXED_USER_HOME` privati: nuove preferenze nella Library reale, rilevate
+dalla guardia, ciclo fallito e processo chiuso. [Ricevuta testuale](../cicli-mac-026/parte-4/clipy-preliminary-direct.txt).
+Le altre aperture della parte 4 sono sospese dalla regia; nessuna nuova qualifica.
+Il profilo e il portachiavi privati non costituiscono una sandbox di CFPreferences.

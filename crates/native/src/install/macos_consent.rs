@@ -433,6 +433,8 @@ mod tests {
                     let resources = plist::Dictionary::from_iter([
                         ("LPic", resource(vec![0, 0, 0, 1, 0, 0, 0, 0, 0, 0])),
                         ("TEXT", resource(text.as_bytes().to_vec())),
+                        // The button labels: without them macOS sees no licence.
+                        ("STR#", resource(b"\x00\x06\x07English\x05Agree\x08Disagree\x05Print\x07Save...\x01x".to_vec())),
                     ]);
                     let xml = root.path().join("license.plist");
                     plist::Value::Dictionary(resources).to_file_xml(&xml).unwrap();

@@ -1,6 +1,9 @@
-//! The Creator section's entries (#212, data phase): people or small studios who teach or report on AI,
+//! The Creator section's entries (#212 data, #433 coverage): people or small studios who teach or report on AI,
 //! each with over 10,000 followers on at least one official channel and a latest content item within
-//! three months of `checked_on`. Public profiles only; every count carries its source and reading date.
+//! six months of `checked_on`. Public profiles only; every count carries its source and reading date,
+//! and every channel picture is the creator's own official one, recorded with provenance (#433:
+//! read from the YouTube Data API, shown by loading it from its official URL; never copied into the
+//! repository, whose licence could not cover it).
 //! `creator.json` is checked here and by `tools/tests/test_creator_catalogo.py` (JSON Schema in
 //! `creator.schema.json`), with the same rule codes.
 use crate::shifter::Text;
@@ -9,7 +12,7 @@ use std::{collections::BTreeSet, sync::OnceLock};
 
 /// «Over»: exactly 10,000 followers is not enough.
 pub const MIN_FOLLOWERS_EXCLUSIVE: u64 = 10_000;
-pub const MAX_INACTIVITY_MONTHS: i32 = 3;
+pub const MAX_INACTIVITY_MONTHS: i32 = 6;
 pub const MIN_ENTRIES: usize = 100;
 /// Target was 15 (#212); only 11 Italian AI creators passed source verification on 2026-11-30.
 /// Pampa decided on #212: 11 verified Italians, no off-topic fillers — so the floor is the verified count.
@@ -50,6 +53,18 @@ pub struct Entry {
     pub level: String,
     /// One sentence in each language, written for this catalog.
     pub description: Text,
+    /// The channel's own official picture (#433): URL it is served from, page it was read from and
+    /// reading date. Never committed as a copy; the panel loads it from the URL and falls back to
+    /// the entry's initials when it cannot be used.
+    pub image: Option<Image>,
+}
+
+/// Provenance of a channel picture: where it is served, where it was read, when.
+#[derive(Debug, Deserialize, Serialize)]
+pub struct Image {
+    pub url: String,
+    pub source: String,
+    pub checked_on: String,
 }
 #[derive(Debug, Deserialize, Serialize)]
 pub struct Channel {
@@ -186,6 +201,20 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
                 return no("E_TESTO", format!("{id}: descrizione {language} mancante o oltre 220 caratteri"));
             }
         }
+        if let Some(image) = &entry.image {
+            // The picture's URL is only ever YouTube's own image hosts, so the native loader can
+            // fetch it without trusting an arbitrary address from the catalog.
+            const PICTURE_HOSTS: [&str; 2] = ["https://yt3.googleusercontent.com/", "https://yt3.ggpht.com/"];
+            if !https(&image.url) || !https(&image.source) || !PICTURE_HOSTS.iter().any(|host| image.url.starts_with(host)) {
+                return no("E_IMMAGINE", format!("{id}: url dell'immagine non https o non di un host immagini ufficiale"));
+            }
+            let Some(read) = civil(&image.checked_on) else {
+                return no("E_IMMAGINE", format!("{id}: checked_on dell'immagine non è una data AAAA-MM-GG"));
+            };
+            if read > today {
+                return no("E_IMMAGINE", format!("{id}: data immagine futura rispetto a {today}"));
+            }
+        }
         let (mut qualifies, mut active) = (false, false);
         for channel in &entry.channels {
             if !CHANNEL_TYPES.contains(&channel.kind.as_str()) {
@@ -199,7 +228,12 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             }
             // Source display rounds to three significant figures, so a round count from a stats/publisher
             // page is the reading itself; a round count below 100k from any other page was not read there.
-            if channel.followers % 1000 == 0 && channel.followers < 100_000 && !channel.followers_source.contains("vidiq.com") {
+            // The YouTube Data API returns exact counts, so it reads like a stats page (#433).
+            if channel.followers % 1000 == 0
+                && channel.followers < 100_000
+                && !channel.followers_source.contains("vidiq.com")
+                && !channel.followers_source.contains("googleapis.com")
+            {
                 return no("E_ARROTONDATI", format!("{id}: numero tondo sotto 100.000 da fonte non statistica"));
             }
             let Some(read) = civil(&channel.followers_checked_on) else {
@@ -264,6 +298,7 @@ mod tests {
             topics: TOPICS.iter().map(|topic| topic.to_string()).collect(),
             level: "principiante".into(),
             description: Text { it: "Prova.".into(), en: "Test.".into() },
+            image: None,
         }
     }
 
@@ -314,8 +349,12 @@ mod tests {
 
     #[test]
     fn content_older_than_three_months_on_every_channel_is_refused() {
+        // The window is six months (#433), so the old three-month date from the #227 test now passes:
+        // a date outside the six-month window is what must fail.
         let mut catalog = synthetic();
         catalog.entries[0].channels[0].last_content_on = "2026-08-01".into();
+        assert_eq!(check(&catalog), Ok(101));
+        catalog.entries[0].channels[0].last_content_on = "2026-05-01".into();
         assert!(check(&catalog).unwrap_err().starts_with("E_ATTIVITA:"));
     }
 
@@ -343,6 +382,40 @@ mod tests {
         catalog.entries[0].channels[0].followers = 50_000;
         catalog.entries[0].channels[0].followers_source = "https://example.com/stats".into();
         assert!(check(&catalog).unwrap_err().starts_with("E_ARROTONDATI:"));
+    }
+
+    #[test]
+    fn a_round_count_from_the_youtube_api_is_accepted() {
+        // The API returns exact counts, so an exact multiple of a thousand can be a real reading (#433).
+        let mut catalog = synthetic();
+        catalog.entries[0].channels[0].followers = 40_000;
+        catalog.entries[0].channels[0].followers_source = "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=UCprova".into();
+        assert_eq!(check(&catalog), Ok(101));
+    }
+
+    #[test]
+    fn an_image_with_provenance_passes_and_a_bad_one_is_refused() {
+        let mut catalog = synthetic();
+        catalog.entries[0].image = Some(Image {
+            url: "https://yt3.googleusercontent.com/abc=s176".into(),
+            source: "https://www.googleapis.com/youtube/v3/channels?part=snippet&id=UCprova".into(),
+            checked_on: "2026-11-29".into(),
+        });
+        assert_eq!(check(&catalog), Ok(101));
+
+        catalog.entries[0].image = Some(Image {
+            url: "https://example.com/pic.png".into(),
+            source: "https://www.googleapis.com/youtube/v3/channels?part=snippet&id=UCprova".into(),
+            checked_on: "2026-11-29".into(),
+        });
+        assert!(check(&catalog).unwrap_err().starts_with("E_IMMAGINE:"));
+
+        catalog.entries[0].image = Some(Image {
+            url: "https://yt3.googleusercontent.com/abc=s176".into(),
+            source: "https://www.googleapis.com/youtube/v3/channels?part=snippet&id=UCprova".into(),
+            checked_on: "2026-12-01".into(),
+        });
+        assert!(check(&catalog).unwrap_err().starts_with("E_IMMAGINE:"));
     }
 
     #[test]

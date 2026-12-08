@@ -1,0 +1,1775 @@
+{
+  "adguard-home": {
+    "app": null,
+    "apps": 0,
+    "asset": "AdGuardHome_darwin_arm64.zip",
+    "at": "2026-12-08T22:29:16Z",
+    "id": "adguard-home",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "atomic-chat": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "chat.atomic.app",
+      "bundle_name": "Atomic Chat",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "developer_id_notarizzata",
+      "team": "UT6WGPGTGR",
+      "version": "2.6.6"
+    },
+    "apps": 1,
+    "asset": "Atomic.Chat_2.6.6_universal.dmg",
+    "at": "2026-12-08T22:21:58Z",
+    "id": "atomic-chat",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "9caa850fdff43cb216f764077e9f955b9d776fd0ac7723bd6de1e3bb427a982b",
+    "why": ""
+  },
+  "background-music": {
+    "app": null,
+    "apps": 0,
+    "asset": "BackgroundMusic-0.5.0.pkg",
+    "at": "2026-12-08T22:30:08Z",
+    "id": "background-music",
+    "license": false,
+    "pkg_notarized": true,
+    "rule": "installatore_pkg",
+    "sha256": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
+    "why": "installatore .pkg, non un'app da copiare"
+  },
+  "backrest": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.garethgeorge.backrest",
+      "bundle_name": "Backrest",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.14.1"
+    },
+    "apps": 1,
+    "asset": "backrest_Darwin_arm64.zip",
+    "at": "2026-12-08T22:21:56Z",
+    "id": "backrest",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "30079625a085cb41cd7c06d8f43ae58e8de66ae32cc88a89ab0530d7d48dcf36",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "beekeeper-studio": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "io.beekeeperstudio.desktop",
+      "bundle_name": "Beekeeper Studio",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "developer_id_notarizzata",
+      "team": "7KK583U8H2",
+      "version": "6.3.5"
+    },
+    "apps": 1,
+    "asset": "Beekeeper-Studio-6.3.5-arm64.dmg",
+    "at": "2026-12-08T22:32:32Z",
+    "id": "beekeeper-studio",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
+    "why": ""
+  },
+  "beszel": {
+    "app": null,
+    "apps": 0,
+    "asset": "beszel_darwin_arm64.tar.gz",
+    "at": "2026-12-08T22:22:57Z",
+    "id": "beszel",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "blinko": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.blinko.app",
+      "bundle_name": "Blinko",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.8.9"
+    },
+    "apps": 1,
+    "asset": "Blinko_1.8.9_aarch64.dmg",
+    "at": "2026-12-08T22:31:41Z",
+    "id": "blinko",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
+    "why": "firma presente ma non valida"
+  },
+  "capptivo": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.capptivo.desktop",
+      "bundle_name": "Capptivo",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.0.4"
+    },
+    "apps": 1,
+    "asset": "Capptivo_1.0.4_aarch64.dmg",
+    "at": "2026-12-08T22:33:33Z",
+    "id": "capptivo",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "441d972fe8af54f181bae8193c1dbfdf22cd539d34b86332993962fdadf126bd",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "cardinal": {
+    "app": null,
+    "apps": 0,
+    "asset": "Cardinal-macOS-universal-26.02.pkg",
+    "at": "2026-12-08T22:22:59Z",
+    "id": "cardinal",
+    "license": false,
+    "pkg_notarized": true,
+    "rule": "installatore_pkg",
+    "sha256": "5f62f020aab3987aea4bf7bfde4caf09b4c41ab555f485c0e7ebf46944bdb415",
+    "why": "installatore .pkg, non un'app da copiare"
+  },
+  "casdoor": {
+    "app": null,
+    "apps": 0,
+    "asset": "casdoor_Darwin_arm64.tar.gz",
+    "at": "2026-12-08T22:29:33Z",
+    "id": "casdoor",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "86631ed133c14f4b6ea401d5237876c1db11eeeb5b1c60ca23b9bf60fd62be8d",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "certimate": {
+    "app": null,
+    "apps": 0,
+    "asset": "certimate_v0.4.39_darwin_arm64.zip",
+    "at": "2026-12-08T22:29:20Z",
+    "id": "certimate",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "chainner": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "app.chainner",
+      "bundle_name": "chaiNNer",
+      "depth": 1,
+      "minimum_macos": "11.0.0",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "0.26.1"
+    },
+    "apps": 1,
+    "asset": "chaiNNer-0.26.1-macos-universal.dmg",
+    "at": "2026-12-08T22:20:56Z",
+    "id": "chainner",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "b71538607e05bbce8f000bdfedd73f7817600436c15ce9a6e0f79bfe7e7fd463",
+    "why": "firma presente ma non valida"
+  },
+  "clipy": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.clipy-app.Clipy",
+      "bundle_name": "Clipy",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "developer_id_notarizzata",
+      "team": "BBCHAJ584H",
+      "version": "1.4.2"
+    },
+    "apps": 1,
+    "asset": "Clipy_1.4.2.dmg",
+    "at": "2026-12-08T22:30:09Z",
+    "id": "clipy",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+    "why": ""
+  },
+  "clypra": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.deenminder.clypra",
+      "bundle_name": "Clypra",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "developer_id_notarizzata",
+      "team": "H7CDJ2LYJX",
+      "version": "1.9.1"
+    },
+    "apps": 1,
+    "asset": "Clypra_1.9.1_aarch64.dmg",
+    "at": "2026-12-08T22:33:20Z",
+    "id": "clypra",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "bf0c80683391beb46ea1ad6b418b8c555d13cc33e94454e2ae14e9e2377a0a8d",
+    "why": ""
+  },
+  "codenomad": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "ai.neuralnomads.codenomad.client",
+      "bundle_name": "CodeNomad",
+      "depth": 1,
+      "minimum_macos": "14.0",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.3.0"
+    },
+    "apps": 1,
+    "asset": "CodeNomad-Tauri-macos-arm64-1.3.0.zip",
+    "at": "2026-12-08T22:24:44Z",
+    "id": "codenomad",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "32cdeb7a108d384313cdeb7ebe33f3e997ac65905286db31a0dead430fb17203",
+    "why": "firma presente ma non valida"
+  },
+  "copyq": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "io.github.hluk.CopyQ",
+      "bundle_name": "CopyQ",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_firmata",
+      "team": null,
+      "version": "17.0"
+    },
+    "apps": 1,
+    "asset": "CopyQ-17.0.0-macos-13.dmg",
+    "at": "2026-12-08T22:16:15Z",
+    "id": "copyq",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "ab5b10a799741fd6c750ba5ef8dd9c6d8ff8804ff8d93a68d3facf3150f0a6b8",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
+  "darktable": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.darktable",
+      "bundle_name": "darktable",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "5.6.2"
+    },
+    "apps": 1,
+    "asset": "darktable-5.6.2-arm64.dmg",
+    "at": "2026-12-08T22:06:14Z",
+    "id": "darktable",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "deskflow": {
+    "app": null,
+    "apps": 0,
+    "asset": "deskflow-1.27.0-macos-arm64.dmg",
+    "at": "2026-12-08T22:30:15Z",
+    "id": "deskflow",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "dd21e79e566314394214906d3338c505d337af536fc580c022ee3fadffad0c97",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "dosbox-x": {
+    "app": null,
+    "apps": 2,
+    "asset": "dosbox-x-macosx-arm64-2026.12.01.zip",
+    "at": "2026-12-08T22:08:15Z",
+    "id": "dosbox-x",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b",
+    "why": "pi\u00f9 di un'app nel pacchetto"
+  },
+  "drawpile": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "net.drawpile.DrawpileClient",
+      "bundle_name": "Drawpile",
+      "depth": 1,
+      "minimum_macos": "12.0.0",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "2.3.1"
+    },
+    "apps": 1,
+    "asset": "Drawpile-2.3.1-arm64.dmg",
+    "at": "2026-12-08T22:25:04Z",
+    "id": "drawpile",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "37ee88585585b9149e4dbc679e3a821f785814aaa85054591955e53ef0999fad",
+    "why": "firma presente ma non valida"
+  },
+  "duplicati": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.duplicati.app",
+      "bundle_name": "Duplicati",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "developer_id_notarizzata",
+      "team": "K5M7VR369R",
+      "version": "2.4.1.2_stable_2026-11-30"
+    },
+    "apps": 1,
+    "asset": "duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
+    "at": "2026-12-08T22:25:11Z",
+    "id": "duplicati",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "e3fcc3dbbc1899d65d42eb01219ed97a2d8515108d9b038a7ab7c6fcb84896f5",
+    "why": ""
+  },
+  "dust3d": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.yourcompany.dust3d",
+      "bundle_name": "dust3d",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": null
+    },
+    "apps": 1,
+    "asset": "dust3d-1.1.6.dmg",
+    "at": "2026-12-08T22:25:51Z",
+    "id": "dust3d",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "easytier": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.kkrainbow.easytier",
+      "bundle_name": "easytier-gui",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "2.6.4"
+    },
+    "apps": 1,
+    "asset": "easytier-gui_2.6.4_aarch64.dmg",
+    "at": "2026-12-08T22:29:51Z",
+    "id": "easytier",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
+    "why": "firma presente ma non valida"
+  },
+  "esearch": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.esearch.app",
+      "bundle_name": "e-search",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "15.8.0"
+    },
+    "apps": 1,
+    "asset": "eSearch-15.8.0-darwin-arm64.dmg",
+    "at": "2026-12-08T22:19:06Z",
+    "id": "esearch",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "b1cd3f57c69e0784319d763ed9fa51c9534fb5259f6f6d6a5195801ea8bcfaa9",
+    "why": "firma presente ma non valida"
+  },
+  "everywhere": {
+    "app": null,
+    "apps": 0,
+    "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
+    "at": "2026-12-08T22:20:46Z",
+    "id": "everywhere",
+    "license": false,
+    "pkg_notarized": true,
+    "rule": "installatore_pkg",
+    "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
+    "why": "installatore .pkg, non un'app da copiare"
+  },
+  "ezbookkeeping": {
+    "app": null,
+    "apps": 0,
+    "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
+    "at": "2026-12-08T22:20:43Z",
+    "id": "ezbookkeeping",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "famistudio": {
+    "app": {
+      "archs": [
+        "script"
+      ],
+      "bundle_id": "com.BleuBleu.FamiStudio",
+      "bundle_name": "FamiStudio",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_firmata",
+      "team": null,
+      "version": "4.5.4"
+    },
+    "apps": 1,
+    "asset": "FamiStudio454-MacOS.zip",
+    "at": "2026-12-08T22:08:47Z",
+    "id": "famistudio",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "b4e61459115592b926a3b21cdef1e978d2c928e68dcdc33943144de2d451bfee",
+    "why": "il programma principale non \u00e8 per Apple Silicon: script"
+  },
+  "filee": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.filee.app",
+      "bundle_name": "Filee",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "2.5.0"
+    },
+    "apps": 1,
+    "asset": "Filee-2.5.0-osx-arm64.dmg",
+    "at": "2026-12-08T22:21:32Z",
+    "id": "filee",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "flameshot": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.flameshot.Flameshot",
+      "bundle_name": "Flameshot",
+      "depth": 1,
+      "minimum_macos": "14.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "15.0.0"
+    },
+    "apps": 1,
+    "asset": "Flameshot-15.0.0-macos-arm64.dmg",
+    "at": "2026-12-08T22:25:58Z",
+    "id": "flameshot",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "friction": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "graphics.friction",
+      "bundle_name": "Friction",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.0"
+    },
+    "apps": 1,
+    "asset": "Friction-1.0.0.dmg",
+    "at": "2026-12-08T22:26:06Z",
+    "id": "friction",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "f2313c6b15bc69a52db433be30bc6f38792d215e1b55ab3163fabad6bf4d1077",
+    "why": "firma presente ma non valida"
+  },
+  "frpc-desktop": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "priv.liujiawei.frpc.desktop",
+      "bundle_name": "Frpc-Desktop",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "developer_id_notarizzata",
+      "team": "8ZBJUXQCR8",
+      "version": "2.1.1"
+    },
+    "apps": 1,
+    "asset": "Frpc-Desktop_2.1.1_universal.dmg",
+    "at": "2026-12-08T22:35:06Z",
+    "id": "frpc-desktop",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc",
+    "why": ""
+  },
+  "game-save-manager": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.game-save-manager",
+      "bundle_name": "RGSM",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.8.0"
+    },
+    "apps": 1,
+    "asset": "RGSM_1.8.0_aarch64.dmg",
+    "at": "2026-12-08T22:33:44Z",
+    "id": "game-save-manager",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "03dfcc68d08af7352ec397c59ddce765b615580459d8cd5a94b124c1a3be28a8",
+    "why": "firma presente ma non valida"
+  },
+  "gmpublisher": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "venner.gmpublisher",
+      "bundle_name": "gmpublisher",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "3.0.0"
+    },
+    "apps": 1,
+    "asset": "gmpublisher_macOS.app.zip",
+    "at": "2026-12-08T22:35:05Z",
+    "id": "gmpublisher",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "5fb2e1f0f7aaa21a5be6b873e61df054c988b0b6558eacfcab3e1b4b6d7322ca",
+    "why": "firma presente ma non valida"
+  },
+  "gui-for-singbox": {
+    "asset": "GUI.for.SingBox-darwin-arm64.zip",
+    "at": "2026-12-08T22:29:57Z",
+    "id": "gui-for-singbox",
+    "retry": true,
+    "rule": "fuori",
+    "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+    "why": "lettura fallita: InvalidFileException"
+  },
+  "hula": {
+    "app": null,
+    "apps": 0,
+    "asset": "HuLa_3.0.9_aarch64.dmg",
+    "at": "2026-12-08T22:34:05Z",
+    "id": "hula",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "ee41922a7ccf64543f16694ac08e9d3f593251ef12401c4bf150155cba54190e",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "hydrogen": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "Hydrogen",
+      "bundle_name": "Hydrogen",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_firmata",
+      "team": null,
+      "version": "1.2.7"
+    },
+    "apps": 1,
+    "asset": "Hydrogen-1.2.7.dmg",
+    "at": "2026-12-08T22:15:22Z",
+    "id": "hydrogen",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "3c7427fadcb492da15786cb14f7b6b9728ebbc9fad7254eedffc0ffb85faf127",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
+  "jasp": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.jaspstats.jasp",
+      "bundle_name": "JASP",
+      "depth": 1,
+      "minimum_macos": "12.0",
+      "signature": "developer_id_notarizzata",
+      "team": "AWJJ3YVK9B",
+      "version": "0.99"
+    },
+    "apps": 1,
+    "asset": "JASP-0.99.0.0-MacOS-arm64.dmg",
+    "at": "2026-12-08T22:09:10Z",
+    "id": "jasp",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec",
+    "why": ""
+  },
+  "karabiner-elements": {
+    "app": null,
+    "apps": 0,
+    "asset": "Karabiner-Elements-17.0.0.dmg",
+    "at": "2026-12-08T22:30:03Z",
+    "id": "karabiner-elements",
+    "license": false,
+    "rule": "installatore_pkg",
+    "sha256": "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa",
+    "why": "installatore .pkg, non un'app da copiare"
+  },
+  "kensaku": {
+    "app": null,
+    "apps": 0,
+    "asset": "kensaku_1.0.20_universal.dmg",
+    "at": "2026-12-08T22:34:59Z",
+    "id": "kensaku",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "lap": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.julyx10.lap",
+      "bundle_name": "Lap",
+      "depth": 1,
+      "minimum_macos": "11.0",
+      "signature": "developer_id_notarizzata",
+      "team": "ZCWB5VR2KR",
+      "version": "0.4.1"
+    },
+    "apps": 1,
+    "asset": "Lap_0.4.1_aarch64.dmg",
+    "at": "2026-12-08T22:31:47Z",
+    "id": "lap",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "5cc7b9563f130540bb678534d299356ab08e8f7743b92ed6abd72d4bd1abeb7c",
+    "why": ""
+  },
+  "leocad": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.leozide.leocad",
+      "bundle_name": "LeoCAD",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": null
+    },
+    "apps": 1,
+    "asset": "LeoCAD-macOS-26.09.dmg",
+    "at": "2026-12-08T22:15:34Z",
+    "id": "leocad",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "ff11940f01ed171165927dbe69c3e38fe04a8a7127c7176fd25e7e76303cae97",
+    "why": "firma presente ma non valida"
+  },
+  "librecad": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.yourcompany.LibreCAD",
+      "bundle_name": "LibreCAD",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "v2.2.1"
+    },
+    "apps": 1,
+    "asset": "LibreCAD-v2.2.1.6-arm64.dmg",
+    "at": "2026-12-08T22:07:04Z",
+    "id": "librecad",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "libresprite": {
+    "app": {
+      "bundle_id": "libresprite.libresprite.github",
+      "bundle_name": "libresprite",
+      "depth": 1,
+      "error": "eseguibile principale assente",
+      "minimum_macos": null,
+      "version": "1.3"
+    },
+    "apps": 1,
+    "asset": "libresprite-v1.3-macos-arm64.dmg",
+    "at": "2026-12-08T22:08:25Z",
+    "id": "libresprite",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "3a0a90ada15ec81f89a7c450c56530cbbd50a74deecee8b21aca72ee79a970de",
+    "why": "eseguibile principale assente"
+  },
+  "linux-command-library": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.linuxcommandlibrary",
+      "bundle_name": "LinuxCommandLibrary",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "4.9.2"
+    },
+    "apps": 1,
+    "asset": "LinuxCommandLibrary-4.9.2-macos.dmg",
+    "at": "2026-12-08T22:33:51Z",
+    "id": "linux-command-library",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "4bd76a0e433b8dc08463833bc4d087b7436318f720bfa32de0ca8396cc40cd58",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "logseq": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.logseq.logseq",
+      "bundle_name": "Logseq",
+      "depth": 1,
+      "minimum_macos": "12.0",
+      "signature": "developer_id_notarizzata",
+      "team": "K378MFWK59",
+      "version": "2.0.4"
+    },
+    "apps": 1,
+    "asset": "Logseq-darwin-arm64-2.0.4.dmg",
+    "at": "2026-12-08T22:14:06Z",
+    "id": "logseq",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
+    "why": ""
+  },
+  "lrcget": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "net.lrclib.lrcget",
+      "bundle_name": "LRCGET",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "2.2.2"
+    },
+    "apps": 1,
+    "asset": "LRCGET_2.2.2_aarch64.dmg",
+    "at": "2026-12-08T22:32:14Z",
+    "id": "lrcget",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "6e168e36b437254df77d8e3da5d7756d606db556aa0045ef1bc1a2fc532d3cd2",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "lulu": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.objective-see.lulu.app",
+      "bundle_name": "LuLu",
+      "depth": 1,
+      "minimum_macos": "10.15",
+      "signature": "developer_id_notarizzata",
+      "team": "VBG97UB4TA",
+      "version": "4.6.0"
+    },
+    "apps": 1,
+    "asset": "LuLu_4.6.0.dmg",
+    "at": "2026-12-08T22:29:45Z",
+    "id": "lulu",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+    "why": ""
+  },
+  "mandelbulber": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.mandelbulber.mandelbulber2",
+      "bundle_name": "mandelbulber2",
+      "depth": 1,
+      "minimum_macos": "26.0",
+      "signature": "non_developer_id",
+      "team": "5JPHGJ2993",
+      "version": null
+    },
+    "apps": 1,
+    "asset": "mandelbulber2-macOS-2.35-xcode15.4-m1.dmg",
+    "at": "2026-12-08T22:26:17Z",
+    "id": "mandelbulber",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "534fd39bb50ab787c4b76e858ae125debe331d4d45401624413c37aa28c1364b",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "markeron": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.markeron.app",
+      "bundle_name": "MarkerOn",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "2.44.0"
+    },
+    "apps": 1,
+    "asset": "MarkerOn_2.44.0_aarch64.dmg",
+    "at": "2026-12-08T22:34:09Z",
+    "id": "markeron",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "23c75139775ba47bc98d62d4b07e37e38c11bdcf2b78207b65517a262e009a45",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "mattermost": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "Mattermost.Desktop",
+      "bundle_name": "Mattermost",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "developer_id_notarizzata",
+      "team": "UQ8HT4Q2XM",
+      "version": "6.4.1"
+    },
+    "apps": 1,
+    "asset": "mattermost-desktop-6.4.1-mac-arm64.dmg",
+    "at": "2026-12-08T22:30:34Z",
+    "id": "mattermost",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5",
+    "why": ""
+  },
+  "memos": {
+    "app": null,
+    "apps": 0,
+    "asset": "memos_26.11.3_darwin_arm64.tar.gz",
+    "at": "2026-12-08T22:20:40Z",
+    "id": "memos",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "mimi": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "app.yuxino.mimi",
+      "bundle_name": "mimi",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.7.16"
+    },
+    "apps": 1,
+    "asset": "mimi_1.7.16_aarch64.dmg",
+    "at": "2026-12-08T22:34:14Z",
+    "id": "mimi",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "money-manager-ex": {
+    "app": null,
+    "apps": 0,
+    "asset": "mmex-1.9.4-Darwin.dmg",
+    "at": "2026-12-08T22:17:50Z",
+    "id": "money-manager-ex",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "f5eb148c931025e1e49ee3e5f82c24d9157930b2bab0c237e0e37ac5fcd5c965",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "mpv": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "io.mpv",
+      "bundle_name": "mpv",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "0.42.0"
+    },
+    "apps": 1,
+    "asset": "mpv-v0.42.0-macos-15-arm.zip",
+    "at": "2026-12-08T22:07:38Z",
+    "id": "mpv",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "be1b8d2445e6880860869c080b8710dee189721f1fa4689840db6a2c10d7be69",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "navidrome": {
+    "app": null,
+    "apps": 0,
+    "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
+    "at": "2026-12-08T22:26:54Z",
+    "id": "navidrome",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "netbird": {
+    "app": null,
+    "apps": 0,
+    "asset": "netbird_0.85.0_darwin_arm64.pkg",
+    "at": "2026-12-08T22:29:12Z",
+    "id": "netbird",
+    "license": false,
+    "pkg_notarized": true,
+    "rule": "installatore_pkg",
+    "sha256": "698eba15ba87609c065052c70efbd1746383953d047532bc149a8fef64eead8b",
+    "why": "installatore .pkg, non un'app da copiare"
+  },
+  "nicotine": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.nicotine_plus.Nicotine",
+      "bundle_name": "Nicotine+",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "3.3.11"
+    },
+    "apps": 1,
+    "asset": "macos-arm64-installer.zip",
+    "at": "2026-12-08T22:07:44Z",
+    "id": "nicotine",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "nimbalyst": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.nimbalyst.electron",
+      "bundle_name": "Nimbalyst",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "developer_id_notarizzata",
+      "team": "3GYP4YJ3DH",
+      "version": "0.85.2"
+    },
+    "apps": 1,
+    "asset": "Nimbalyst-macOS-arm64.dmg",
+    "at": "2026-12-08T22:16:23Z",
+    "id": "nimbalyst",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "cae76090672729f0cdcfeb353bad1ec1cc78e755ed42defed7f87bba9857ee9e",
+    "why": ""
+  },
+  "nomacs": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.nomacs",
+      "bundle_name": "nomacs",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "3.22"
+    },
+    "apps": 1,
+    "asset": "nomacs-macOS-arm64.dmg",
+    "at": "2026-12-08T22:15:15Z",
+    "id": "nomacs",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "notepadnext": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "io.github.dail8859.NotepadNext",
+      "bundle_name": "NotepadNext",
+      "depth": 1,
+      "minimum_macos": "",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": ""
+    },
+    "apps": 1,
+    "asset": "NotepadNext-v0.15-arm64.dmg",
+    "at": "2026-12-08T22:08:42Z",
+    "id": "notepadnext",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
+    "why": "firma presente ma non valida"
+  },
+  "nuclear": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.nuclearplayer",
+      "bundle_name": "Nuclear",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.58.0"
+    },
+    "apps": 1,
+    "asset": "Nuclear_1.58.0_aarch64.dmg",
+    "at": "2026-12-08T22:26:58Z",
+    "id": "nuclear",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "aab6bc503621bd2169a6a8666c5a86bdc0a86d5741350fe84f35cbd0e52adbfd",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "open-brush": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "foundation.icosa.openbrush",
+      "bundle_name": "OpenBrush",
+      "depth": 1,
+      "minimum_macos": "10.13.0",
+      "signature": "developer_id_notarizzata",
+      "team": "8TT966BAN7",
+      "version": "2.32.0"
+    },
+    "apps": 1,
+    "asset": "OpenBrush_Mac_2.32.0.dmg",
+    "at": "2026-12-08T22:27:04Z",
+    "id": "open-brush",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "f57e973e276b9487b8ab5847869ee2840748ce9c41afadd7124a6e252fca8043",
+    "why": ""
+  },
+  "open-dronelog": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.drone-logbook",
+      "bundle_name": "Open DroneLog",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "4.0.0"
+    },
+    "apps": 1,
+    "asset": "open-dronelog_4.0.0_darwin_aarch64.dmg",
+    "at": "2026-12-08T22:34:23Z",
+    "id": "open-dronelog",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "1f9b160ad9ec271616160d59bb3f84e78ced12e2bbb9e2662ff350a55c604a0e",
+    "why": "firma presente ma non valida"
+  },
+  "opendeck": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "opendeck",
+      "bundle_name": "OpenDeck",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "2.14.3"
+    },
+    "apps": 1,
+    "asset": "OpenDeck_2.14.3_aarch64.dmg",
+    "at": "2026-12-08T22:32:25Z",
+    "id": "opendeck",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "7f983903b70b09adfc6d5640f087ae85bd67c25e3e56a98e7d1487b050886c99",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "openhands-canvas": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "dev.openhands.agent-canvas",
+      "bundle_name": "OpenHands Agent Canvas",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.51.0"
+    },
+    "apps": 1,
+    "asset": "OpenHands-Agent-Canvas-1.51.0-universal.dmg",
+    "at": "2026-12-08T22:27:44Z",
+    "id": "openhands-canvas",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "4bdbbf16f5a0125d6d6b223851b4b3b2550bb8b07912a6569103b51618a77d2c",
+    "why": "firma presente ma non valida"
+  },
+  "openrefine": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "com.google.refine.Refine",
+      "bundle_name": "OpenRefine",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "developer_id_notarizzata",
+      "team": "P7W52F7J7L",
+      "version": "3.10.1"
+    },
+    "apps": 1,
+    "asset": "openrefine-mac-3.10.1.dmg",
+    "at": "2026-12-08T22:19:28Z",
+    "id": "openrefine",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "5aeedcd9eaca5aef3b938bb7766d28a85dffb19550635196c38586d24ffb93f3",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
+  "opentabletdriver": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "net.opentabletdriver",
+      "bundle_name": "OpenTabletDriver",
+      "depth": 1,
+      "minimum_macos": "10.12",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.0"
+    },
+    "apps": 1,
+    "asset": "OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
+    "at": "2026-12-08T22:08:31Z",
+    "id": "opentabletdriver",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "opentoonz": {
+    "app": null,
+    "apps": 0,
+    "asset": "OpenToonz.pkg",
+    "at": "2026-12-08T22:07:53Z",
+    "id": "opentoonz",
+    "license": false,
+    "pkg_notarized": false,
+    "rule": "installatore_pkg",
+    "sha256": "6360efbde7739910d4eefe9d494b6b57e852a3f75bdbeb1e6d75abb84e609d13",
+    "why": "installatore .pkg, non un'app da copiare"
+  },
+  "openutau": {
+    "app": null,
+    "apps": 0,
+    "asset": "OpenUtau-osx-arm64.dmg",
+    "at": "2026-12-08T22:13:37Z",
+    "id": "openutau",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "parabolic": {
+    "app": {
+      "archs": [
+        "script"
+      ],
+      "bundle_id": "org.nickvision.tubeconverter",
+      "bundle_name": "Parabolic",
+      "depth": 1,
+      "minimum_macos": "10.15",
+      "signature": "non_firmata",
+      "team": null,
+      "version": "2026.5.0"
+    },
+    "apps": 1,
+    "asset": "Parabolic-macOS-arm64.zip",
+    "at": "2026-12-08T22:30:19Z",
+    "id": "parabolic",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "e1593ac65059f7f99621cd4bf570cbaec6b8b35eab16e6f0f2ab0e84d048733d",
+    "why": "il programma principale non \u00e8 per Apple Silicon: script"
+  },
+  "pdfsam-basic": {
+    "app": null,
+    "apps": 0,
+    "asset": "pdfsam-basic-6.0.11-macos-arm64.dmg",
+    "at": "2026-12-08T22:14:54Z",
+    "id": "pdfsam-basic",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "peazip": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.peazip.peazip",
+      "bundle_name": "peazip",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "11.5.0"
+    },
+    "apps": 1,
+    "asset": "peazip-11.5.0.DARWIN.aarch64.dmg",
+    "at": "2026-12-08T22:15:58Z",
+    "id": "peazip",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07",
+    "why": "firma presente ma non valida"
+  },
+  "pencil2d": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "org.pencil2d.Pencil2D",
+      "bundle_name": "Pencil2D",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "developer_id_notarizzata",
+      "team": "XSY55CHRP5",
+      "version": "0.7.2"
+    },
+    "apps": 1,
+    "asset": "pencil2d-mac-v0.7.2.dmg",
+    "at": "2026-12-08T22:28:23Z",
+    "id": "pencil2d",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "9d65cb23326c0b0bc9f86995e70c74d6745212c61d8f535fd340866854f64fe0",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
+  "pixelorama": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.orama-interactive.pixelorama",
+      "bundle_name": "Pixelorama",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.2.4"
+    },
+    "apps": 1,
+    "asset": "Pixelorama-Mac.dmg",
+    "at": "2026-12-08T22:08:05Z",
+    "id": "pixelorama",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "aef909572cb008174e758fbc36998823363e44d9eaffa974b156d4284c549ce7",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "plakar-community": {
+    "app": null,
+    "apps": 0,
+    "asset": "plakar_1.1.8_darwin_arm64.tar.gz",
+    "at": "2026-12-08T22:29:17Z",
+    "id": "plakar-community",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "62a18cf39d3dc5b4a006f565828720540cb11f10c126baa7a33574832c4de941",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "qownnotes": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.PBE.QOwnNotes",
+      "bundle_name": "QOwnNotes",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "26.12.5"
+    },
+    "apps": 1,
+    "asset": "QOwnNotes.dmg",
+    "at": "2026-12-08T22:14:32Z",
+    "id": "qownnotes",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "1d05ac5c95a42f1d51eef44fcd65b1d796924bc7eb88929131f79d3285c90d1c",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "rapidraw": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "io.github.CyberTimon.RapidRAW",
+      "bundle_name": "RapidRAW",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "1.7.3"
+    },
+    "apps": 1,
+    "asset": "02_RapidRAW_v1.7.3_macos-15_aarch64.dmg",
+    "at": "2026-12-08T22:15:05Z",
+    "id": "rapidraw",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "f813ebfdc9f2d7d28b86d0742303a5db0b9b23245711516dd1a684be44fca5a1",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "rawtherapee": {
+    "app": null,
+    "apps": 0,
+    "asset": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
+    "at": "2026-12-08T22:06:27Z",
+    "id": "rawtherapee",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "readany": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.readany.app",
+      "bundle_name": "ReadAny",
+      "depth": 1,
+      "minimum_macos": "10.13",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.3.7"
+    },
+    "apps": 1,
+    "asset": "ReadAny_1.3.7_aarch64.dmg",
+    "at": "2026-12-08T22:34:19Z",
+    "id": "readany",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
+    "why": "firma presente ma non valida"
+  },
+  "rocketchat": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "chat.rocket",
+      "bundle_name": "Rocket.Chat",
+      "depth": 1,
+      "minimum_macos": "12.0",
+      "signature": "developer_id_notarizzata",
+      "team": "S6UPZG7ZR3",
+      "version": "4.19.5"
+    },
+    "apps": 1,
+    "asset": "rocketchat-4.19.5-mac.dmg",
+    "at": "2026-12-08T22:30:54Z",
+    "id": "rocketchat",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+    "why": ""
+  },
+  "rssguard": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "io.github.martinrotter.rssguard",
+      "bundle_name": "RSS Guard",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "5.3.0"
+    },
+    "apps": 1,
+    "asset": "rssguard-5.3.0-text-qt6-mac64arm.dmg",
+    "at": "2026-12-08T22:13:51Z",
+    "id": "rssguard",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "8196d69a95403d4022d77d2406544a333fc9b3bf0bc6277227a4b734202d213c",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "seamly": {
+    "app": null,
+    "apps": 0,
+    "asset": "Seamly2D-macos.zip",
+    "at": "2026-12-08T22:08:51Z",
+    "id": "seamly",
+    "license": false,
+    "rule": "archivio_nell_archivio",
+    "sha256": "c54d8b18518067877132c3588976a96a65454cc0ae4bec676519534bad4e7578",
+    "why": "l'app sta in un archivio dentro l'archivio"
+  },
+  "silverbullet": {
+    "app": null,
+    "apps": 0,
+    "asset": "silverbullet-server-darwin-aarch64.zip",
+    "at": "2026-12-08T22:19:03Z",
+    "id": "silverbullet",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "d89f24792bf7232e46d883a3a781561624d3fb3b67eb5c4c228b6d37db5cee65",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "sniffnet": {
+    "app": {
+      "archs": [
+        "script"
+      ],
+      "bundle_id": "io.github.gyulyvgc.sniffnet",
+      "bundle_name": "Sniffnet",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_firmata",
+      "team": null,
+      "version": "1.6.0"
+    },
+    "apps": 1,
+    "asset": "Sniffnet_macOS_AppleSilicon.dmg",
+    "at": "2026-12-08T22:29:58Z",
+    "id": "sniffnet",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "abb83f9c186e1f40e30e1760534af6329ec226fd8a4b8b6b9cce12de11a53626",
+    "why": "il programma principale non \u00e8 per Apple Silicon: script"
+  },
+  "syncthing": {
+    "app": null,
+    "apps": 0,
+    "asset": "syncthing-macos-arm64-v2.2.0.zip",
+    "at": "2026-12-08T22:28:36Z",
+    "id": "syncthing",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "synfig-studio": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "org.synfig.SynfigStudio",
+      "bundle_name": "SynfigStudio",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_firmata",
+      "team": null,
+      "version": "1.5.5-20260315"
+    },
+    "apps": 1,
+    "asset": "SynfigStudio-1.5.5-20260315.dmg",
+    "at": "2026-12-08T22:06:47Z",
+    "id": "synfig-studio",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "d3855d3b73c6ff1a5d13ff260da9fdf2ff9857f1681d09f4a4d8782285b9537e",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
+  "textgen": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.github.Electron",
+      "bundle_name": "Electron",
+      "depth": 4,
+      "minimum_macos": "12.0",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "41.5.0"
+    },
+    "apps": 1,
+    "asset": "textgen-portable-4.9-macos-arm64.tar.gz",
+    "at": "2026-12-08T22:28:38Z",
+    "id": "textgen",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "2944ff2c33f7449e9d7d20aae73cb9ce5f6a7d71c5b4da0da6860ffd93cdb19a",
+    "why": "firma presente ma non valida"
+  },
+  "tunnelblick": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "net.tunnelblick.tunnelblick",
+      "bundle_name": "Tunnelblick",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "developer_id_notarizzata",
+      "team": "Z2SG5H3HC8",
+      "version": "10.0.3 (build 6610)"
+    },
+    "apps": 1,
+    "asset": "Tunnelblick_10.0.3_build_6610.dmg",
+    "at": "2026-12-08T22:29:24Z",
+    "id": "tunnelblick",
+    "license": false,
+    "rule": "nessuna",
+    "sha256": "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc",
+    "why": ""
+  },
+  "ueli": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "OliverSchwendener.Ueli",
+      "bundle_name": "Ueli",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "9.29.2"
+    },
+    "apps": 1,
+    "asset": "Ueli-9.29.2-arm64.dmg",
+    "at": "2026-12-08T22:34:29Z",
+    "id": "ueli",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "907ab7ecc6cf6e38766c3ac9d7012a499eae07869273a1953942ff7071a1c98e",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "ultimaker-cura": {
+    "app": null,
+    "apps": 0,
+    "asset": "UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
+    "at": "2026-12-08T22:07:19Z",
+    "id": "ultimaker-cura",
+    "license": true,
+    "rule": "licenza_dmg_con_consenso",
+    "sha256": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
+    "why": "il DMG chiede di accettare una licenza"
+  },
+  "vibe-kanban": {
+    "app": null,
+    "apps": 0,
+    "asset": "macos-arm64-vibe-kanban.zip",
+    "at": "2026-12-08T22:17:44Z",
+    "id": "vibe-kanban",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "d2168db72381d00ceeb4d6dbf21ea77e87e0362c337140f44e0796034dc1d2dc",
+    "why": "solo programmi da terminale, nessuna .app"
+  },
+  "vikunja": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "io.vikunja.desktop",
+      "bundle_name": "Vikunja Desktop",
+      "depth": 1,
+      "minimum_macos": "13.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "2.8.0"
+    },
+    "apps": 1,
+    "asset": "Vikunja.Desktop-v2.8.0.dmg",
+    "at": "2026-12-08T22:18:43Z",
+    "id": "vikunja",
+    "license": false,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "a075989d690c85f19201fe6d22771c0fb65ec93ac5e4933becb8669011819119",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "wekan": {
+    "app": null,
+    "apps": 0,
+    "asset": "wekan-13.50-mac-arm64.zip",
+    "at": "2026-12-08T22:17:54Z",
+    "id": "wekan",
+    "license": false,
+    "rule": "archivio_nell_archivio",
+    "sha256": "1c1a72046dc6e5269040a7e6840e973d04e20a3a01e26944b7971dc902de7d3a",
+    "why": "l'app sta in un archivio dentro l'archivio"
+  },
+  "xournal": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.github.xournalpp",
+      "bundle_name": "Xournal++",
+      "depth": 1,
+      "minimum_macos": "10.15",
+      "signature": "firma_non_valida",
+      "team": null,
+      "version": "1.3.8"
+    },
+    "apps": 1,
+    "asset": "xournalpp-1.3.8-macOS-ARM64.dmg",
+    "at": "2026-12-08T22:06:04Z",
+    "id": "xournal",
+    "license": false,
+    "rule": "fuori",
+    "sha256": "7d992ef097afd6db304cb9df70615e67f1a1de412e06f7dc8f907fcde3b7d6d7",
+    "why": "firma presente ma non valida"
+  },
+  "zitadel": {
+    "app": null,
+    "apps": 0,
+    "asset": "zitadel-darwin-arm64.tar.gz",
+    "at": "2026-12-08T22:29:38Z",
+    "id": "zitadel",
+    "license": false,
+    "rule": "eseguibile_senza_app",
+    "sha256": "a1d2fb43cd9342a308dd8ca631ca4f59275e4e6e19bbf2b664eda979cf15c307",
+    "why": "solo programmi da terminale, nessuna .app"
+  }
+}

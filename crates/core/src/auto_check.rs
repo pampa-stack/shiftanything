@@ -45,6 +45,9 @@ pub struct AutoCheck {
     pub kind: PackageKind,
     /// Lowercase hex SHA-256 published for it.
     pub sha256: String,
+    /// Its length in bytes.
+    #[serde(default)]
+    pub size: u64,
     /// Where that hash comes from.
     pub source: Source,
     /// In the repeatable sample that also gets a full proof (about 1 in 10).
@@ -186,6 +189,38 @@ pub fn passed_asset<'a>(
     kinds.iter().find_map(|kind| release.assets.iter().find(|asset| passed(auto, stems, platform, release, asset, *kind)).map(|asset| (asset, *kind)))
 }
 
+/// Puts the checked files of `repo`'s release `tag` on this system into `assets`. A release read from
+/// github.com's pages (the API's quota spent, or the API blocked) lists only what its checksum
+/// manifest names, so without this a checked app would have nothing to install; the signed entry says
+/// the file and its hash, and the download must match it. A hash the publisher's answer already
+/// gives is left as it is, so a replaced file still fails [`passed`].
+pub fn add_checked_assets(repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
+    let Some(platform) = Platform::current() else { return };
+    add_from(&active(), crate::standard::apps(), platform, repo, tag, assets);
+}
+
+fn add_from(auto: &AutoChecked, apps: &[crate::CraftApp], platform: Platform, repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
+    for app in apps.iter().filter(|app| app.release_repository() == repo) {
+        let stems: Vec<&str> = app.stems().collect();
+        for entry in entries_of(auto, &stems, platform).filter(|entry| entry.tag == tag && entry.size > 0) {
+            match assets.iter_mut().find(|asset| asset.name == entry.asset) {
+                Some(asset) => {
+                    asset.sha256.get_or_insert_with(|| entry.sha256.clone());
+                    if asset.size == 0 {
+                        asset.size = entry.size;
+                    }
+                }
+                None => assets.push(crate::release::Asset {
+                    name: entry.asset.clone(),
+                    size: entry.size,
+                    url: format!("{}{tag}/{}", crate::release::download_prefix(repo), entry.asset),
+                    sha256: Some(entry.sha256.clone()),
+                }),
+            }
+        }
+    }
+}
+
 static RUN: std::sync::RwLock<Option<AutoChecked>> = std::sync::RwLock::new(None);
 
 fn run() -> std::sync::RwLockReadGuard<'static, Option<AutoChecked>> {
@@ -232,6 +267,7 @@ mod tests {
             asset: "alpha-1.0-linux-x86_64.AppImage".into(),
             kind,
             sha256: "a".repeat(64),
+            size: 1,
             source: Source::Digest,
             sample: false,
             mac: None,
@@ -330,6 +366,30 @@ mod tests {
             !passed(&mac, &["alpha"], Platform { os: Os::Linux, arch: Arch::X64 }, &release, &asset, PackageKind::Dmg),
             "the entry is for another system"
         );
+    }
+
+    /// A release read from github.com's pages names no package: the checked file comes from the entry,
+    /// only for its own tag and repository, and a hash the publisher gave is never overwritten.
+    #[test]
+    fn a_release_without_the_checked_file_gets_it_from_the_entry() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = crate::curated::HANDY;
+        let auto = BTreeMap::from([(
+            "linux".to_string(),
+            BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), entry(PackageKind::AppImage, DAY))]))]),
+        )]);
+        let mut assets = vec![];
+        add_from(&auto, &[app], linux, app.repo, "v2.0", &mut assets);
+        add_from(&auto, &[app], linux, "someone/else", "v1.0", &mut assets);
+        assert!(assets.is_empty());
+        add_from(&auto, &[app], linux, app.repo, "v1.0", &mut assets);
+        assert!(assets.iter().any(|asset| asset.url.starts_with("https://github.com/cjpais/Handy/releases/download/v1.0/") && asset.size > 0));
+        let published = "b".repeat(64);
+        if let Some(asset) = assets.first_mut() {
+            asset.sha256 = Some(published.clone());
+        }
+        add_from(&auto, &[app], linux, app.repo, "v1.0", &mut assets);
+        assert_eq!((assets.len(), assets.first().and_then(|asset| asset.sha256.clone())), (1, Some(published)));
     }
 
     #[test]

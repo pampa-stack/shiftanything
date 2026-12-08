@@ -5374,6 +5374,7 @@ mod tests {
             asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
             kind: PackageKind::AppImage,
             sha256: sha,
+            size: 1,
             source: Source::Digest,
             sample: false,
             mac: None,

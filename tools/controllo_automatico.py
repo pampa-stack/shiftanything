@@ -59,7 +59,7 @@ RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", 
 RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "MacTarXz"})}
 FIRST_TIME_KINDS = frozenset()
 SOURCES = frozenset({"digest"})
-ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "source", "sample"})
+ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
 MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 MAX_MANIFEST_BYTES = 1 << 20
@@ -200,7 +200,8 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
 
 def entry_of(app_id, system, row, mac, today):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
-    base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "source": "digest"}
+    base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
+            "source": "digest"}
     for field in ("tag", "asset"):
         value = base[field]
         if not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
@@ -336,6 +337,8 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: l'identità Mac sta solo in un esito Mac senza regole")
                 if not isinstance(entry["sha256"], str) or not SHA256_RULE.fullmatch(entry["sha256"]):
                     raise Refused(f"{where}: hash non valido")
+                if type(entry["size"]) is not int or entry["size"] <= 0:
+                    raise Refused(f"{where}: lunghezza del file non valida")
                 if not isinstance(entry["date"], str) or not DATE_RULE.fullmatch(entry["date"]):
                     raise Refused(f"{where}: data non valida")
                 for field in ("tag", "asset"):

@@ -116,7 +116,7 @@ class Flusso(unittest.TestCase):
         auto, results = self.build([card("gimlet")], self.linux())
         self.assertEqual(auto["linux"]["x64"]["gimlet"], {
             "date": "2026-11-30", "tag": "v1.2.3", "asset": "gimlet-1.2.3-linux-x86_64.AppImage", "kind": "AppImage",
-            "sha256": SHA, "source": "digest", "sample": tool.in_sample("gimlet")})
+            "sha256": SHA, "size": 10, "source": "digest", "sample": tool.in_sample("gimlet")})
         self.assertTrue(results["linux/x64"]["gimlet"]["offered"])
         tool.validate(auto, {"gimlet"}, {})
 
@@ -255,7 +255,7 @@ class Campione(unittest.TestCase):
 
 class Valida(unittest.TestCase):
     def entry(self, **changes):
-        entry = {"date": "2026-11-30", "tag": "v1.2.3", "asset": DIGEST["name"], "kind": "AppImage", "sha256": SHA, "source": "digest", "sample": tool.in_sample("alpha")}
+        entry = {"date": "2026-11-30", "tag": "v1.2.3", "asset": DIGEST["name"], "kind": "AppImage", "sha256": SHA, "size": 10, "source": "digest", "sample": tool.in_sample("alpha")}
         entry.update(changes)
         return entry
 
@@ -358,13 +358,13 @@ class SchemaDato(unittest.TestCase):
         import jsonschema
 
         entry = {"type": "object", "additionalProperties": False,
-                 "required": ["date", "tag", "asset", "kind", "sha256", "source", "sample"],
+                 "required": ["date", "tag", "asset", "kind", "sha256", "size", "source", "sample"],
                  "properties": {"date": {"pattern": r"^\d{4}-\d{2}-\d{2}$"}, "tag": {"type": "string", "minLength": 1, "maxLength": 64},
                                 "asset": {"type": "string", "minLength": 1, "maxLength": 200}, "kind": {"enum": ["Dmg", "AppImage"]},
-                                "sha256": {"pattern": "^[0-9a-f]{64}$"}, "source": {"enum": ["digest"]}, "sample": {"type": "boolean"}}}
+                                "sha256": {"pattern": "^[0-9a-f]{64}$"}, "size": {"type": "integer"}, "source": {"enum": ["digest"]}, "sample": {"type": "boolean"}}}
         schema = {"type": "object", "additionalProperties": False, "properties": {"macos": {"additionalProperties": False, "properties": {"arm64": {"type": "object", "additionalProperties": entry}}},
                                                                                    "linux": {"additionalProperties": False, "properties": {"x64": {"type": "object", "additionalProperties": entry}}}}}
-        dato = {"linux": {"x64": {"alpha": {"date": "2026-11-30", "tag": "v1.2.3", "asset": "a.AppImage", "kind": "AppImage", "sha256": SHA, "source": "digest", "sample": False}}}}
+        dato = {"linux": {"x64": {"alpha": {"date": "2026-11-30", "tag": "v1.2.3", "asset": "a.AppImage", "kind": "AppImage", "sha256": SHA, "size": 10, "source": "digest", "sample": False}}}}
         jsonschema.validate(dato, schema)
         dato["linux"]["x64"]["alpha"]["sha256"] = "corto"
         with self.assertRaises(jsonschema.ValidationError):

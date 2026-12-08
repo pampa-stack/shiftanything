@@ -1,1 +1,894 @@
-{}
+{
+  "linux": {
+    "x64": {
+      "deeptutor": {
+        "asset": "Open-DeepTutor-Linux.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6c90638af361224710c392eb65cc154d0b623866e5720a1cd4bc8550c5efc50b",
+        "size": 591058112,
+        "source": "digest",
+        "tag": "v1.7.5"
+      },
+      "easytier": {
+        "asset": "easytier-gui_2.6.4_amd64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "d49b0fd888913e0f6796ef0d046e78ab499b2833e7274e08db0cf4a5189316d9",
+        "size": 97793216,
+        "source": "digest",
+        "tag": "v2.6.4"
+      },
+      "game-save-manager": {
+        "asset": "RGSM_1.8.0_amd64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "556fe06d233ee54a7ba50e2643c066974e06ebcaf238bdeedb201e263e7dadd9",
+        "size": 89278968,
+        "source": "digest",
+        "tag": "v1.8.0"
+      },
+      "meetily": {
+        "asset": "meetily_0.5.0_amd64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "dc540e766eec46138a3d47b2e9d8f1f36a8ad953f8553aaddc7789f7a670d2f8",
+        "size": 145361400,
+        "source": "digest",
+        "tag": "v0.5.0"
+      },
+      "mouzi": {
+        "asset": "Mouzi_0.2.1_amd64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "85a9e63c1c35c37269b77044613dc9e78e12fa62f0c1c94f7201e12407ad72d7",
+        "size": 86604280,
+        "source": "digest",
+        "tag": "v0.2.1"
+      },
+      "nimbalyst": {
+        "asset": "Nimbalyst-Linux.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fad1a0fd253370415129a1ba8a2caf5bafa50330b9d3988a8c2095a8801676a8",
+        "size": 648503735,
+        "source": "digest",
+        "tag": "v0.85.2"
+      },
+      "open-dronelog": {
+        "asset": "open-dronelog_4.0.0_linux_amd64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "23174c295080a22531547bb3e00ae30bce38631564022cdeef22bf17516cc19a",
+        "size": 113158648,
+        "source": "digest",
+        "tag": "4.0.0"
+      },
+      "openutau": {
+        "asset": "OpenUtau-linux-x64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "631abab283b7d003fa432c4515658033a117607480cedcfdbeb56fc5ca6bc319",
+        "size": 297150968,
+        "source": "digest",
+        "tag": "0.1.576"
+      },
+      "sunshine": {
+        "asset": "Sunshine_2026.914.233613_x86_64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "6f80297a853bcf8cda114ff131b5c0a8c9a4d96a2a9c3dee1f04c39c54206846",
+        "size": 43883000,
+        "source": "digest",
+        "tag": "v2026.914.233613"
+      },
+      "wekan": {
+        "asset": "WeKan-13.50-x86_64.AppImage",
+        "date": "2026-12-08",
+        "kind": "AppImage",
+        "sample": false,
+        "sha256": "fd9798028ed3ff860dad9b43aac0299d2d058c100cde956bf728194d8f43315e",
+        "size": 206825976,
+        "source": "digest",
+        "tag": "v13.50"
+      }
+    }
+  },
+  "macos": {
+    "arm64": {
+      "adguard-home": {
+        "asset": "AdGuardHome_darwin_arm64.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "f812cfa792abbefbd66aca1296e3b971afe6e980e0628bc89a5b046d41e9ca8b",
+        "size": 12061517,
+        "source": "digest",
+        "tag": "v1.0.2"
+      },
+      "atomic-chat": {
+        "asset": "Atomic.Chat_2.6.6_universal.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "chat.atomic.app",
+          "bundle_name": "Atomic Chat",
+          "minimum_macos": "10.13",
+          "team": "UT6WGPGTGR"
+        },
+        "sample": false,
+        "sha256": "9caa850fdff43cb216f764077e9f955b9d776fd0ac7723bd6de1e3bb427a982b",
+        "size": 463713972,
+        "source": "digest",
+        "tag": "v2.6.6"
+      },
+      "background-music": {
+        "asset": "BackgroundMusic-0.5.0.pkg",
+        "date": "2026-12-08",
+        "kind": "MacPkg",
+        "rule": "installatore_pkg",
+        "sample": false,
+        "sha256": "c7742b48ac2e9ea955fea66e5c13bb56be5f1487e0b12bad93820984bccb69ef",
+        "size": 806818,
+        "source": "digest",
+        "tag": "v0.5.0"
+      },
+      "backrest": {
+        "asset": "backrest_Darwin_arm64.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": true,
+        "sha256": "30079625a085cb41cd7c06d8f43ae58e8de66ae32cc88a89ab0530d7d48dcf36",
+        "size": 10906321,
+        "source": "digest",
+        "tag": "v1.14.1"
+      },
+      "beekeeper-studio": {
+        "asset": "Beekeeper-Studio-6.3.5-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "io.beekeeperstudio.desktop",
+          "bundle_name": "Beekeeper Studio",
+          "minimum_macos": "13.0",
+          "team": "7KK583U8H2"
+        },
+        "sample": false,
+        "sha256": "95fda554a45ffbc5b666fa3bf82d1c419434f8c465eb5faee0c06e1fa09781fb",
+        "size": 378077005,
+        "source": "digest",
+        "tag": "v6.3.5"
+      },
+      "beszel": {
+        "asset": "beszel_darwin_arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "4c715c9f3d58c07f9675a7e6619dbf86ea1214e74e162473672f612064dff632",
+        "size": 12788285,
+        "source": "digest",
+        "tag": "v0.21.2"
+      },
+      "capptivo": {
+        "asset": "Capptivo_1.0.4_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "441d972fe8af54f181bae8193c1dbfdf22cd539d34b86332993962fdadf126bd",
+        "size": 70570759,
+        "source": "digest",
+        "tag": "v1.0.4"
+      },
+      "cardinal": {
+        "asset": "Cardinal-macOS-universal-26.02.pkg",
+        "date": "2026-12-08",
+        "kind": "MacPkg",
+        "rule": "installatore_pkg",
+        "sample": false,
+        "sha256": "5f62f020aab3987aea4bf7bfde4caf09b4c41ab555f485c0e7ebf46944bdb415",
+        "size": 974061970,
+        "source": "digest",
+        "tag": "26.02"
+      },
+      "casdoor": {
+        "asset": "casdoor_Darwin_arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "86631ed133c14f4b6ea401d5237876c1db11eeeb5b1c60ca23b9bf60fd62be8d",
+        "size": 41005383,
+        "source": "digest",
+        "tag": "v4.34.0"
+      },
+      "certimate": {
+        "asset": "certimate_v0.4.39_darwin_arm64.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "7f51b3c02210769ca1d9c57cf87da1cbeb8135773a88a81c872a1f28d1cd729f",
+        "size": 34703842,
+        "source": "digest",
+        "tag": "v0.4.39"
+      },
+      "clipy": {
+        "asset": "Clipy_1.4.2.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.clipy-app.Clipy",
+          "bundle_name": "Clipy",
+          "minimum_macos": "13.0",
+          "team": "BBCHAJ584H"
+        },
+        "sample": false,
+        "sha256": "1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2",
+        "size": 14790546,
+        "source": "digest",
+        "tag": "1.4.2"
+      },
+      "clypra": {
+        "asset": "Clypra_1.9.1_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.deenminder.clypra",
+          "bundle_name": "Clypra",
+          "minimum_macos": "10.13",
+          "team": "H7CDJ2LYJX"
+        },
+        "sample": false,
+        "sha256": "bf0c80683391beb46ea1ad6b418b8c555d13cc33e94454e2ae14e9e2377a0a8d",
+        "size": 81555339,
+        "source": "digest",
+        "tag": "v1.9.1"
+      },
+      "darktable": {
+        "asset": "darktable-5.6.2-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
+        "size": 88884896,
+        "source": "digest",
+        "tag": "release-5.6.2"
+      },
+      "deskflow": {
+        "asset": "deskflow-1.27.0-macos-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "dd21e79e566314394214906d3338c505d337af536fc580c022ee3fadffad0c97",
+        "size": 29145871,
+        "source": "digest",
+        "tag": "v1.27.0"
+      },
+      "duplicati": {
+        "asset": "duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.duplicati.app",
+          "bundle_name": "Duplicati",
+          "team": "K5M7VR369R"
+        },
+        "sample": false,
+        "sha256": "e3fcc3dbbc1899d65d42eb01219ed97a2d8515108d9b038a7ab7c6fcb84896f5",
+        "size": 100827135,
+        "source": "digest",
+        "tag": "v2.4.1.2_stable_2026-11-30"
+      },
+      "dust3d": {
+        "asset": "dust3d-1.1.6.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
+        "size": 18997637,
+        "source": "digest",
+        "tag": "1.1.6"
+      },
+      "everywhere": {
+        "asset": "Everywhere-macOS-arm64-v0.9.0.pkg",
+        "date": "2026-12-08",
+        "kind": "MacPkg",
+        "rule": "installatore_pkg",
+        "sample": true,
+        "sha256": "97b7231b545db3777a3ccde4d7c0b702f2c5ef3a572d06658e89d71b71b6e155",
+        "size": 94867861,
+        "source": "digest",
+        "tag": "v0.9.0"
+      },
+      "ezbookkeeping": {
+        "asset": "ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
+        "size": 23152243,
+        "source": "digest",
+        "tag": "v2.2.0"
+      },
+      "filee": {
+        "asset": "Filee-2.5.0-osx-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "2044f1237049bc1a39c66ae1976883bb58d7da99a9f4deef20b98ff82376c82b",
+        "size": 152142653,
+        "source": "digest",
+        "tag": "v2.5.0"
+      },
+      "flameshot": {
+        "asset": "Flameshot-15.0.0-macos-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": true,
+        "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
+        "size": 38997972,
+        "source": "digest",
+        "tag": "v15.0.0"
+      },
+      "hula": {
+        "asset": "HuLa_3.0.9_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "ee41922a7ccf64543f16694ac08e9d3f593251ef12401c4bf150155cba54190e",
+        "size": 36512223,
+        "source": "digest",
+        "tag": "v3.0.9"
+      },
+      "jasp": {
+        "asset": "JASP-0.99.0.0-MacOS-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "org.jaspstats.jasp",
+          "bundle_name": "JASP",
+          "minimum_macos": "12.0",
+          "team": "AWJJ3YVK9B"
+        },
+        "sample": false,
+        "sha256": "f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec",
+        "size": 1577432460,
+        "source": "digest",
+        "tag": "v0.99.0"
+      },
+      "karabiner-elements": {
+        "asset": "Karabiner-Elements-17.0.0.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "installatore_pkg",
+        "sample": false,
+        "sha256": "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa",
+        "size": 36850918,
+        "source": "digest",
+        "tag": "v17.0.0"
+      },
+      "kensaku": {
+        "asset": "kensaku_1.0.20_universal.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "2b05133357caaed8a0db1f45a10ea77b400a0b8985197445ed18090026854f3b",
+        "size": 41646350,
+        "source": "digest",
+        "tag": "v1.0.20"
+      },
+      "lap": {
+        "asset": "Lap_0.4.1_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.julyx10.lap",
+          "bundle_name": "Lap",
+          "minimum_macos": "11.0",
+          "team": "ZCWB5VR2KR"
+        },
+        "sample": false,
+        "sha256": "5cc7b9563f130540bb678534d299356ab08e8f7743b92ed6abd72d4bd1abeb7c",
+        "size": 210104476,
+        "source": "digest",
+        "tag": "v0.4.1"
+      },
+      "librecad": {
+        "asset": "LibreCAD-v2.2.1.6-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
+        "size": 98795332,
+        "source": "digest",
+        "tag": "v2.2.1.6"
+      },
+      "linux-command-library": {
+        "asset": "LinuxCommandLibrary-4.9.2-macos.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "4bd76a0e433b8dc08463833bc4d087b7436318f720bfa32de0ca8396cc40cd58",
+        "size": 76090450,
+        "source": "digest",
+        "tag": "v4.9.2"
+      },
+      "logseq": {
+        "asset": "Logseq-darwin-arm64-2.0.4.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.logseq.logseq",
+          "bundle_name": "Logseq",
+          "minimum_macos": "12.0",
+          "team": "K378MFWK59"
+        },
+        "sample": true,
+        "sha256": "6e91d3d1d6a4700319453cf9e91c641fbda841ed556e111a1d8c7f6a37540693",
+        "size": 181463206,
+        "source": "digest",
+        "tag": "2.0.4"
+      },
+      "lrcget": {
+        "asset": "LRCGET_2.2.2_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "6e168e36b437254df77d8e3da5d7756d606db556aa0045ef1bc1a2fc532d3cd2",
+        "size": 80833210,
+        "source": "digest",
+        "tag": "2.2.2"
+      },
+      "lulu": {
+        "asset": "LuLu_4.6.0.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.objective-see.lulu.app",
+          "bundle_name": "LuLu",
+          "minimum_macos": "10.15",
+          "team": "VBG97UB4TA"
+        },
+        "sample": false,
+        "sha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+        "size": 6737625,
+        "source": "digest",
+        "tag": "v4.6.0"
+      },
+      "mandelbulber": {
+        "asset": "mandelbulber2-macOS-2.35-xcode15.4-m1.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "534fd39bb50ab787c4b76e858ae125debe331d4d45401624413c37aa28c1364b",
+        "size": 299087904,
+        "source": "digest",
+        "tag": "2.35"
+      },
+      "markeron": {
+        "asset": "MarkerOn_2.44.0_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "23c75139775ba47bc98d62d4b07e37e38c11bdcf2b78207b65517a262e009a45",
+        "size": 4311875,
+        "source": "digest",
+        "tag": "v2.44.0"
+      },
+      "mattermost": {
+        "asset": "mattermost-desktop-6.4.1-mac-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "Mattermost.Desktop",
+          "bundle_name": "Mattermost",
+          "minimum_macos": "13.0",
+          "team": "UQ8HT4Q2XM"
+        },
+        "sample": false,
+        "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5",
+        "size": 127900706,
+        "source": "digest",
+        "tag": "v6.4.1"
+      },
+      "memos": {
+        "asset": "memos_26.11.3_darwin_arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
+        "size": 25127782,
+        "source": "digest",
+        "tag": "26.11.3"
+      },
+      "mimi": {
+        "asset": "mimi_1.7.16_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+        "size": 8843954,
+        "source": "digest",
+        "tag": "v1.7.16"
+      },
+      "money-manager-ex": {
+        "asset": "mmex-1.9.4-Darwin.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "f5eb148c931025e1e49ee3e5f82c24d9157930b2bab0c237e0e37ac5fcd5c965",
+        "size": 31872260,
+        "source": "digest",
+        "tag": "v1.9.4"
+      },
+      "mpv": {
+        "asset": "mpv-v0.42.0-macos-15-arm.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "be1b8d2445e6880860869c080b8710dee189721f1fa4689840db6a2c10d7be69",
+        "size": 48835385,
+        "source": "digest",
+        "tag": "v0.42.0"
+      },
+      "navidrome": {
+        "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "f3a4adaa00c983876dff05eca9565a2cf603d067a80d8d5f01fe96af269c8243",
+        "size": 24948598,
+        "source": "digest",
+        "tag": "v0.65.0"
+      },
+      "netbird": {
+        "asset": "netbird_0.85.0_darwin_arm64.pkg",
+        "date": "2026-12-08",
+        "kind": "MacPkg",
+        "rule": "installatore_pkg",
+        "sample": false,
+        "sha256": "698eba15ba87609c065052c70efbd1746383953d047532bc149a8fef64eead8b",
+        "size": 23639240,
+        "source": "digest",
+        "tag": "v0.85.0"
+      },
+      "nicotine": {
+        "asset": "macos-arm64-installer.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
+        "size": 65369196,
+        "source": "digest",
+        "tag": "3.3.11"
+      },
+      "nimbalyst": {
+        "asset": "Nimbalyst-macOS-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "com.nimbalyst.electron",
+          "bundle_name": "Nimbalyst",
+          "minimum_macos": "13.0",
+          "team": "3GYP4YJ3DH"
+        },
+        "sample": false,
+        "sha256": "cae76090672729f0cdcfeb353bad1ec1cc78e755ed42defed7f87bba9857ee9e",
+        "size": 597257291,
+        "source": "digest",
+        "tag": "v0.85.2"
+      },
+      "nomacs": {
+        "asset": "nomacs-macOS-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
+        "size": 45760395,
+        "source": "digest",
+        "tag": "3.22.5"
+      },
+      "open-brush": {
+        "asset": "OpenBrush_Mac_2.32.0.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "foundation.icosa.openbrush",
+          "bundle_name": "OpenBrush",
+          "minimum_macos": "10.13.0",
+          "team": "8TT966BAN7"
+        },
+        "sample": false,
+        "sha256": "f57e973e276b9487b8ab5847869ee2840748ce9c41afadd7124a6e252fca8043",
+        "size": 307540297,
+        "source": "digest",
+        "tag": "2.32.0"
+      },
+      "opendeck": {
+        "asset": "OpenDeck_2.14.3_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "7f983903b70b09adfc6d5640f087ae85bd67c25e3e56a98e7d1487b050886c99",
+        "size": 35002545,
+        "source": "digest",
+        "tag": "v2.14.3"
+      },
+      "opentabletdriver": {
+        "asset": "OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
+        "size": 102441312,
+        "source": "digest",
+        "tag": "v0.6.8.1"
+      },
+      "opentoonz": {
+        "asset": "OpenToonz.pkg",
+        "date": "2026-12-08",
+        "kind": "MacPkg",
+        "rule": "installatore_pkg",
+        "sample": false,
+        "sha256": "6360efbde7739910d4eefe9d494b6b57e852a3f75bdbeb1e6d75abb84e609d13",
+        "size": 110493957,
+        "source": "digest",
+        "tag": "v1.8.0"
+      },
+      "openutau": {
+        "asset": "OpenUtau-osx-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307",
+        "size": 128926511,
+        "source": "digest",
+        "tag": "0.1.576"
+      },
+      "pdfsam-basic": {
+        "asset": "pdfsam-basic-6.0.11-macos-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0",
+        "size": 96667230,
+        "source": "digest",
+        "tag": "v6.0.11"
+      },
+      "pixelorama": {
+        "asset": "Pixelorama-Mac.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "aef909572cb008174e758fbc36998823363e44d9eaffa974b156d4284c549ce7",
+        "size": 72186942,
+        "source": "digest",
+        "tag": "v1.2.4"
+      },
+      "plakar-community": {
+        "asset": "plakar_1.1.8_darwin_arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "62a18cf39d3dc5b4a006f565828720540cb11f10c126baa7a33574832c4de941",
+        "size": 20964722,
+        "source": "digest",
+        "tag": "v1.1.8"
+      },
+      "qownnotes": {
+        "asset": "QOwnNotes.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": true,
+        "sha256": "1d05ac5c95a42f1d51eef44fcd65b1d796924bc7eb88929131f79d3285c90d1c",
+        "size": 59315636,
+        "source": "digest",
+        "tag": "v26.12.5"
+      },
+      "rapidraw": {
+        "asset": "02_RapidRAW_v1.7.3_macos-15_aarch64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "f813ebfdc9f2d7d28b86d0742303a5db0b9b23245711516dd1a684be44fca5a1",
+        "size": 49758620,
+        "source": "digest",
+        "tag": "v1.7.3"
+      },
+      "rawtherapee": {
+        "asset": "RawTherapee_MacOS_26.0_Universal_5.13.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+        "size": 163367004,
+        "source": "digest",
+        "tag": "5.13"
+      },
+      "rocketchat": {
+        "asset": "rocketchat-4.19.5-mac.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "chat.rocket",
+          "bundle_name": "Rocket.Chat",
+          "minimum_macos": "12.0",
+          "team": "S6UPZG7ZR3"
+        },
+        "sample": true,
+        "sha256": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+        "size": 242661881,
+        "source": "digest",
+        "tag": "4.19.5"
+      },
+      "rssguard": {
+        "asset": "rssguard-5.3.0-text-qt6-mac64arm.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "8196d69a95403d4022d77d2406544a333fc9b3bf0bc6277227a4b734202d213c",
+        "size": 87724748,
+        "source": "digest",
+        "tag": "5.3.0"
+      },
+      "seamly": {
+        "asset": "Seamly2D-macos.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "archivio_nell_archivio",
+        "sample": false,
+        "sha256": "c54d8b18518067877132c3588976a96a65454cc0ae4bec676519534bad4e7578",
+        "size": 118249072,
+        "source": "digest",
+        "tag": "v2026.12.7.131"
+      },
+      "silverbullet": {
+        "asset": "silverbullet-server-darwin-aarch64.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "d89f24792bf7232e46d883a3a781561624d3fb3b67eb5c4c228b6d37db5cee65",
+        "size": 17991772,
+        "source": "digest",
+        "tag": "3.0.1"
+      },
+      "syncthing": {
+        "asset": "syncthing-macos-arm64-v2.2.0.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "03b1a6e64ee32d953d3f4739e6e5134eb8ad6595045a55c1961427e47f3b73c4",
+        "size": 13683397,
+        "source": "digest",
+        "tag": "v2.2.0"
+      },
+      "tunnelblick": {
+        "asset": "Tunnelblick_10.0.3_build_6610.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "mac": {
+          "bundle_id": "net.tunnelblick.tunnelblick",
+          "bundle_name": "Tunnelblick",
+          "minimum_macos": "13.0",
+          "team": "Z2SG5H3HC8"
+        },
+        "sample": false,
+        "sha256": "8bb0f38b44c69a6c0ab4a3959d6091e5d3682af4019e99c4b79233fdc4ea7cdc",
+        "size": 29389258,
+        "source": "digest",
+        "tag": "v10.0.3"
+      },
+      "ueli": {
+        "asset": "Ueli-9.29.2-arm64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "907ab7ecc6cf6e38766c3ac9d7012a499eae07869273a1953942ff7071a1c98e",
+        "size": 211548915,
+        "source": "digest",
+        "tag": "v9.29.2"
+      },
+      "ultimaker-cura": {
+        "asset": "UltiMaker-Cura-5.14.1-macos-ARM64.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "licenza_dmg_con_consenso",
+        "sample": false,
+        "sha256": "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5",
+        "size": 189580204,
+        "source": "digest",
+        "tag": "5.14.1"
+      },
+      "vibe-kanban": {
+        "asset": "macos-arm64-vibe-kanban.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "d2168db72381d00ceeb4d6dbf21ea77e87e0362c337140f44e0796034dc1d2dc",
+        "size": 48820331,
+        "source": "digest",
+        "tag": "v0.1.48.1796459290"
+      },
+      "vikunja": {
+        "asset": "Vikunja.Desktop-v2.8.0.dmg",
+        "date": "2026-12-08",
+        "kind": "Dmg",
+        "rule": "apri_senza_firma_con_consenso",
+        "sample": false,
+        "sha256": "a075989d690c85f19201fe6d22771c0fb65ec93ac5e4933becb8669011819119",
+        "size": 121798897,
+        "source": "digest",
+        "tag": "v2.8.0"
+      },
+      "wekan": {
+        "asset": "wekan-13.50-mac-arm64.zip",
+        "date": "2026-12-08",
+        "kind": "MacZip",
+        "rule": "archivio_nell_archivio",
+        "sample": false,
+        "sha256": "1c1a72046dc6e5269040a7e6840e973d04e20a3a01e26944b7971dc902de7d3a",
+        "size": 247145692,
+        "source": "digest",
+        "tag": "v13.50"
+      },
+      "zitadel": {
+        "asset": "zitadel-darwin-arm64.tar.gz",
+        "date": "2026-12-08",
+        "kind": "MacTarGz",
+        "rule": "eseguibile_senza_app",
+        "sample": false,
+        "sha256": "a1d2fb43cd9342a308dd8ca631ca4f59275e4e6e19bbf2b664eda979cf15c307",
+        "size": 51575036,
+        "source": "digest",
+        "tag": "v4.21.0"
+      }
+    }
+  }
+}

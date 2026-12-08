@@ -233,6 +233,7 @@ impl GitHubSource {
         // A release saved before its archive had a receipt has no digest for it.
         if let Some(release) = entry.as_mut().and_then(|entry| entry.release.as_mut()) {
             release::add_reviewed_digests(&query.repo, &release.tag, &mut release.assets);
+            artcraft_launcher_core::auto_check::add_checked_assets(&query.repo, &release.tag, &mut release.assets);
         }
         entry
     }
@@ -499,6 +500,7 @@ impl GitHubSource {
         // nothing about whether github.com itself can be reached for the next app.
         let sums = self.http.get_text(&sums_url)?.map(|t| release::parse_sha256sums(&t)).unwrap_or_default();
         let mut r = release::release_from_sums(repo, &tag, &sums);
+        artcraft_launcher_core::auto_check::add_checked_assets(repo, &tag, &mut r.assets);
         if repo == TERMIX.repo {
             complete_termix_package(&mut r, |url| self.http.github_asset_size(url))?;
         }

@@ -1161,6 +1161,7 @@ mod tests {
             asset: asset.name.clone(),
             kind: PackageKind::AppImage,
             sha256: asset.sha256.clone().expect("the reviewed hash"),
+            size: 1,
             source: Source::Digest,
             sample: false,
             mac: None,

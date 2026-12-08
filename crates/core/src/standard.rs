@@ -174,6 +174,7 @@ mod tests {
             asset: "App.dmg".into(),
             kind,
             sha256: "a".repeat(64),
+            size: 1,
             source: Source::Digest,
             sample: false,
             mac,

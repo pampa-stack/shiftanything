@@ -124,9 +124,10 @@ Il campionamento avviene ogni 0,1 secondi: non impedisce la prima scrittura
 e può perdere un file creato e cancellato interamente fra due letture. Una
 modifica contemporanea fatta da un altro processo provoca comunque uno STOP;
 il rilevatore non attribuisce la scrittura all'app. Non è una sandbox né una
-prova dell'assenza di modifiche nel resto della home. Le app con Qt o importazioni
-CFPreferences/NSUserDefaults senza destinazione privata dimostrata vengono
-escluse già dal filtro statico della parte 4.
+prova dell'assenza di modifiche nel resto della home. La sola importazione di
+CFPreferences/NSUserDefaults non prova una scrittura esterna e non esclude un'app
+dal ciclo. Il filtro conserva questi metadati, poi la guardia controlla le scritture
+reali. Qt con il backend nativo QSettings non isolato resta escluso prima dell'apertura.
 
 [Regressioni e limiti della prova](../cicli-mac-026/parte-4/preflight.md):
 quattro nuovi casi, inclusa una scrittura sintetica esterna da un vero processo

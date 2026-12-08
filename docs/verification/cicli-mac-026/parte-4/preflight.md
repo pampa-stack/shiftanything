@@ -26,7 +26,7 @@ con arresto immediato e soli percorsi. Nessuna nuova qualifica ancora.
   eseguita, nessun installer avviato. Gli archivi con DMG annidati o più app vengono
   controllati anche internamente prima dell’esito finale.
 - [Test del filtro](static-tests.txt): 4 test sintetici sull’Air, nessuna fixture
-  di terzi: preferenze importate dal main FAT64 o dal helper Swift, sandbox del helper e Info.plist
+  di terzi: importazioni di preferenze dal main FAT64 e dal helper Swift conservate senza falso STOP; sandbox del helper e Info.plist
   che punta fuori dal bundle fermano l’apertura.
 - Helper #323: [16 test verdi dopo main](guard-after-main.txt). Il controllo
   delle preferenze osserva i metadati dei file personali in Preferences e ByHost,
@@ -70,3 +70,8 @@ errore di lipo su un launcher non Mach-O non viene chiamato Intel.
 
 
 Aggiornamento dopo main `81134c8c`: [fmt/clippy, core 429+2, Python 48, helper 16, statici 4 e Node 11](check-after-final-main.txt) verdi sull’Air; un ignored Rust preesistente. Generatori catalogo edizione 22 e funzioni senza differenze. Censimento arm64 provvisorio: **155**, ancora in attesa degli ultimi lotti; **128** ricevute per app e **134** tentativi già conservati. Nessuna apertura. QGIS e Labplot avranno una sola seconda prova di download con budget esteso a 900 secondi; il timeout precedente non dà un esito sulla firma.
+
+
+## Correzione del filtro — #346
+
+La sola importazione CFPreferences/NSUserDefaults non prova una scrittura fuori profilo: non è più un motivo di esclusione. [Due regressioni rosse contro il vecchio filtro](static-cfprefs-red.txt), [quattro casi verdi dopo](static-cfprefs-green.txt). Restano i filtri Qt/QSettings nativo non isolato, sandbox/container personale, privilegi, firma/notarizzazione e permessi; la guardia #323 controlla le scritture vere. [Issue #346](https://github.com/pampa-stack/shiftanything/issues/346). Dalle ricevute già completate rientrano **Clipy 1.4.2, TigerVNC 1.16.0 e GRASS 8.5.0**. Il filtro complessivo e i cicli sono ancora in corso: nessuna apertura ancora, nessuna nuova qualifica.

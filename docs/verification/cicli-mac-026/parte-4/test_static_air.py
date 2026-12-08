@@ -25,7 +25,7 @@ class StaticFilterTests(unittest.TestCase):
         if 'spctl' in args[0]: return 0, 'source=Notarized Developer ID\n'
         return 0, ''
 
-    def test_preference_import_in_fat64_main_executable_blocks_opening(self):
+    def test_preference_import_in_fat64_main_is_recorded_without_rejecting_profile(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             bundle = self.bundle(root)
@@ -35,10 +35,10 @@ class StaticFilterTests(unittest.TestCase):
             checks = {}
             with patch.object(module, 'command', side_effect=commands):
                 failure = module.inspect_bundle(root, root, bundle, checks)
-            self.assertIn('CFPreferences', failure)
+            self.assertEqual('', failure)
             self.assertIn('_CFPreferencesSetAppValue', checks['preferences_imports'])
 
-    def test_swift_user_defaults_import_in_nested_executable_blocks_opening(self):
+    def test_swift_user_defaults_in_helper_is_not_proof_of_external_write(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             bundle = self.bundle(root)
@@ -52,7 +52,7 @@ class StaticFilterTests(unittest.TestCase):
             checks = {}
             with patch.object(module, 'command', side_effect=commands):
                 failure = module.inspect_bundle(root, root, bundle, checks)
-            self.assertIn('NSUserDefaults', failure)
+            self.assertEqual('', failure)
             self.assertTrue(any('UserDefaults' in x for x in checks['preferences_imports']))
 
     def test_sandbox_entitlement_in_nested_helper_blocks_opening(self):

@@ -1,9 +1,5 @@
-test_escaped_info_is_not_read_and_no_native_tool_is_run (__main__.StaticFilterTests.test_escaped_info_is_not_read_and_no_native_tool_is_run) ... ok
-test_preference_import_in_fat64_main_executable_blocks_opening (__main__.StaticFilterTests.test_preference_import_in_fat64_main_executable_blocks_opening) ... ok
-test_sandbox_entitlement_in_nested_helper_blocks_opening (__main__.StaticFilterTests.test_sandbox_entitlement_in_nested_helper_blocks_opening) ... ok
-test_swift_user_defaults_import_in_nested_executable_blocks_opening (__main__.StaticFilterTests.test_swift_user_defaults_import_in_nested_executable_blocks_opening) ... ok
-
+....
 ----------------------------------------------------------------------
-Ran 4 tests in 0.007s
+Ran 4 tests in 0.005s
 
 OK

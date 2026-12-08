@@ -79,14 +79,17 @@ def inspect_bundle(root, work, bundle, checks):
     if frameworks:
         return 'Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente'
     symbols = set()
+    unreadable = []
     for binary in binaries:
         code, names = command(['/usr/bin/nm', '-u', str(binary)], 30)
         if code:
-            return 'importazioni binarie non leggibili: isolamento preferenze non dimostrato'
+            unreadable.append(str(binary.relative_to(bundle)))
+            continue
         symbols.update(re.findall(r'_CFPreferences\w+|_OBJC_CLASS_\$_NSUserDefaults|_\$s\w*UserDefaults[\w$]*', names))
     checks['preferences_imports'] = sorted(symbols)
-    if symbols:
-        return 'accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente'
+    checks['preferences_imports_unreadable'] = unreadable
+    # Importing a preference API does not prove a write outside CFFIXED_USER_HOME.
+    # The runtime guard must stop the proof if a personal domain actually changes.
     return ''
 
 

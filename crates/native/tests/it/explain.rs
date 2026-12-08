@@ -493,6 +493,19 @@ fn a_released_run_lock_is_free_at_once_even_while_other_threads_start_processes(
     assert_eq!(refused, 0);
 }
 
+/// Launchers already released take the same lock with a plain `flock` on `run.lock`: one of them that is
+/// still explaining must stop a newer one from running or forgetting on the same data.
+#[test]
+fn a_run_of_an_older_launcher_holding_the_flock_blocks_this_one() {
+    let dir = tempfile::tempdir().unwrap();
+    let old = std::fs::OpenOptions::new().write(true).create(true).truncate(false).open(dir.path().join("run.lock")).unwrap();
+    old.try_lock().unwrap();
+    assert!(RunLock::acquire(dir.path()).is_err());
+    assert!(forget(dir.path()).is_err());
+    drop(old);
+    assert!(RunLock::acquire(dir.path()).is_ok());
+}
+
 #[test]
 fn a_key_the_engine_echoes_in_an_error_is_not_repeated_and_one_failed_answer_does_not_end_the_run() {
     let setup = setup("echo-error", &[]);

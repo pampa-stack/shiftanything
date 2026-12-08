@@ -17,11 +17,11 @@ Content-Length: 72
 
 {"Version":"2.45.3","InstanceID":"217db4a1-7fee-43c8-b504-fc920bc7d1d9"}
 ## listening
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*    users:(("portainer",pid=2914893,fd=10))  
-LISTEN 0      4096                                127.0.0.1:9443       0.0.0.0:*    users:(("portainer",pid=2914893,fd=9))   
-LISTEN 0      4096                                127.0.0.1:8000       0.0.0.0:*    users:(("portainer",pid=2914893,fd=7))   
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*    users:(("portainer",pid=2914893,fd=10))
+LISTEN 0      4096                                127.0.0.1:9443       0.0.0.0:*    users:(("portainer",pid=2914893,fd=9))
+LISTEN 0      4096                                127.0.0.1:8000       0.0.0.0:*    users:(("portainer",pid=2914893,fd=7))
 OPENED portainer-ce 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
 PASS portainer-ce open-old 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
 2026-12-08T15:57:26+00:00	STOPPED at close of the launcher (old): nothing listens on 9000, no process in the folder
@@ -54,11 +54,11 @@ Content-Length: 72
 
 {"Version":"2.45.4","InstanceID":"217db4a1-7fee-43c8-b504-fc920bc7d1d9"}
 ## listening
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*    users:(("portainer",pid=2929253,fd=8))   
-LISTEN 0      4096                                127.0.0.1:9443       0.0.0.0:*    users:(("portainer",pid=2929253,fd=10))  
-LISTEN 0      4096                                127.0.0.1:8000       0.0.0.0:*    users:(("portainer",pid=2929253,fd=7))   
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*    users:(("portainer",pid=2929253,fd=8))
+LISTEN 0      4096                                127.0.0.1:9443       0.0.0.0:*    users:(("portainer",pid=2929253,fd=10))
+LISTEN 0      4096                                127.0.0.1:8000       0.0.0.0:*    users:(("portainer",pid=2929253,fd=7))
 OPENED portainer-ce 280 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
 PASS portainer-ce open-new 280 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
 2026-12-08T15:57:47+00:00	STOPPED at close of the launcher (new): nothing listens on 9000, no process in the folder

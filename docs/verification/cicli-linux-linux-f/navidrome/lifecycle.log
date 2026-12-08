@@ -19,8 +19,8 @@ Date: Tue, 08 Dec 2026 15:56:20 GMT
 Content-Length: 1
 
 .
-LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*          
-LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*    users:(("navidrome",pid=2871166,fd=9))   
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*    users:(("navidrome",pid=2871166,fd=9))
 OPENED navidrome 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533
 PASS navidrome open-old 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533
 2026-12-08T15:56:21+00:00	STOPPED at close of the launcher (old): nothing listens on 4533, no process in the folder
@@ -53,8 +53,8 @@ Date: Tue, 08 Dec 2026 15:56:41 GMT
 Content-Length: 1
 
 .
-LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*          
-LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*    users:(("navidrome",pid=2885657,fd=11))  
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*    users:(("navidrome",pid=2885657,fd=11))
 OPENED navidrome 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
 PASS navidrome open-new 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
 2026-12-08T15:56:42+00:00	STOPPED at close of the launcher (new): nothing listens on 4533, no process in the folder

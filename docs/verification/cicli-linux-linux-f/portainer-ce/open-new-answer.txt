@@ -8,4 +8,4 @@ Content-Length: 72
 
 {"Version":"2.45.4","InstanceID":"217db4a1-7fee-43c8-b504-fc920bc7d1d9"}
 ## listening
-LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*

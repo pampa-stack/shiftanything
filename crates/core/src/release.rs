@@ -4014,7 +4014,7 @@ pub fn release_from_sums(repo: &str, tag: &str, sums: &[(String, String)]) -> Re
         .iter()
         .map(|(hash, name)| Asset { name: name.clone(), size: 0, url: format!("{prefix}{tag}/{name}"), sha256: Some(hash.clone()) })
         .collect();
-    for asset in reviewed_assets(repo, tag) {
+    for asset in reviewed_assets(repo, tag).into_iter().chain(crate::mac_consent::known_asset(repo, tag)) {
         if let Some(existing) = assets.iter_mut().find(|existing| existing.name == asset.name) {
             *existing = asset;
         } else {

@@ -31,21 +31,33 @@ pub struct Recipe {
     /// and no consent about them is asked.
     pub team: Option<&'static str>,
     pub min_macos: Option<(u16, u16)>,
+    /// Tag, size and published SHA-256 of one release read on 8 Dec 2026: what the check still
+    /// knows when it has only GitHub's release pages. A newer release comes with its own hash
+    /// from GitHub's API.
+    pub known: Option<(&'static str, u64, &'static str)>,
 }
 
 const fn dmg(id: &'static str, repo: &'static str, asset: &'static str, bundle: &'static str, bundle_id: &'static str) -> Recipe {
-    Recipe { id, repo, asset, kind: PackageKind::Dmg, inner: None, program: None, bundle, bundle_id, team: None, min_macos: None }
+    Recipe { id, repo, asset, kind: PackageKind::Dmg, inner: None, program: None, bundle, bundle_id, team: None, min_macos: None, known: None }
 }
 
 pub const RECIPES: &[Recipe] = &[
-    dmg("flameshot", "flameshot-org/flameshot", "Flameshot-{version}-macos-arm64.dmg", "Flameshot", "org.flameshot.Flameshot"),
-    dmg("peazip", "peazip/PeaZip", "peazip-{version}.DARWIN.aarch64.dmg", "peazip", "com.peazip.peazip"),
+    Recipe {
+        known: Some(("v15.0.0", 38_997_972, "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d")),
+        ..dmg("flameshot", "flameshot-org/flameshot", "Flameshot-{version}-macos-arm64.dmg", "Flameshot", "org.flameshot.Flameshot")
+    },
+    Recipe {
+        known: Some(("11.5.0", 25_047_241, "1c1bb33df03f4757bb7f15af1a3256e87183af5e141657e5b815bbf54babbc07")),
+        ..dmg("peazip", "peazip/PeaZip", "peazip-{version}.DARWIN.aarch64.dmg", "peazip", "com.peazip.peazip")
+    },
     Recipe {
         team: Some("8XM3GHX436"),
+        known: Some(("v6.0.11", 96_667_230, "2c8516290cf0d3fcbaa3f55db9e40667811178c7f5f83c2869e6d594ceb036f0")),
         ..dmg("pdfsam-basic", "torakiki/pdfsam", "pdfsam-basic-{version}-macos-arm64.dmg", "PDFsam Basic", "org.pdfsam.basic")
     },
     Recipe {
         team: Some("V4B3JXRRQS"),
+        known: Some(("5.14.1", 189_580_204, "9c0e722f2ee3d77ceca984b39f341cc62c7284ea3ffd8836776ffdd6f034f3c5")),
         ..dmg("ultimaker-cura", "Ultimaker/Cura", "UltiMaker-Cura-{version}-macos-ARM64.dmg", "UltiMaker Cura", "nl.ultimaker.cura_UltiMaker_Cura")
     },
     Recipe {
@@ -53,6 +65,7 @@ pub const RECIPES: &[Recipe] = &[
         inner: Some("RawTherapee_MacOS_26.0_Universal_{version}/RawTherapee_MacOS_26.0_Universal_{version}.dmg"),
         team: Some("5SJ86G6Q2R"),
         min_macos: Some((26, 0)),
+        known: Some(("5.13", 163_367_004, "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7")),
         ..dmg(
             "rawtherapee",
             "RawTherapee/RawTherapee",
@@ -64,6 +77,7 @@ pub const RECIPES: &[Recipe] = &[
     Recipe {
         kind: PackageKind::MacZip,
         program: Some("krokiet"),
+        known: Some(("12.0.2", 29_354_182, "b7514b5963b585bb6e103534ef4e2ec883b2f1a135a2c74323f413f3c7d260f5")),
         ..dmg("czkawka", "qarmin/czkawka", "mac_krokiet_all_backends_arm64.zip", "Krokiet", "com.github.qarmin.krokiet")
     },
 ];
@@ -74,6 +88,13 @@ pub fn recipe_of(id: &str, repo: &str) -> Option<&'static Recipe> {
 
 fn recipe_for(stems: &[&str]) -> Option<&'static Recipe> {
     RECIPES.iter().find(|recipe| stems.contains(&recipe.id))
+}
+
+/// The recipe's file of `tag`, when it is the one release the recipe knows.
+pub fn known_asset(repo: &str, tag: &str) -> Option<Asset> {
+    let (recipe, (_, size, sha256)) = RECIPES.iter().filter(|r| r.repo == repo).find_map(|r| r.known.filter(|k| k.0 == tag).map(|k| (r, k)))?;
+    let name = expand(recipe.asset, tag);
+    Some(Asset { url: format!("{}{tag}/{name}", download_prefix(repo)), name, size, sha256: Some(sha256.into()) })
 }
 
 /// The ids with a recipe on `platform`: these are offered «Installa» there.
@@ -300,6 +321,15 @@ mod tests {
         }
         let intel = Platform { os: Os::MacOs, arch: Arch::X64 };
         assert_eq!(pick(&good, &["flameshot"], intel, &kinds), None);
+    }
+
+    #[test]
+    fn a_release_read_from_pages_still_carries_the_known_file() {
+        for recipe in RECIPES {
+            let (tag, ..) = recipe.known.expect("every recipe knows one release");
+            let release = release_from_sums(recipe.repo, tag, &[]);
+            assert!(pick(&release, &[recipe.id], apple_silicon(), &[recipe.kind]).flatten().is_some(), "{}", recipe.id);
+        }
     }
 
     #[test]

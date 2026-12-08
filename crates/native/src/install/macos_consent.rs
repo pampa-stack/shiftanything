@@ -363,6 +363,7 @@ mod tests {
             bundle_id: "ai.storyteller.photocraft",
             team: None,
             min_macos: None,
+            known: None,
         }
     }
 

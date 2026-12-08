@@ -1,0 +1,24 @@
+    Finished `test` profile [optimized + debuginfo] target(s) in 10.38s
+     Running unittests src/lib.rs (.prova/target/debug/deps/artcraft_launcher_native-e107c58b92e6aaad)
+
+running 2 tests
+
+thread 'install::macos::mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature' (4586501) panicked at crates/native/src/install.rs:3710:92:
+called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test install::macos::mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature ... FAILED
+
+thread 'install::macos::mac_copy_preserves_nested_detached_signatures' (4586500) panicked at crates/native/src/install.rs:3685:13:
+<private-test-tmp>/.tmpQjGeru/Applications/PhotoCraft.app/Contents/MacOS/owned.dll: <private-test-tmp>/.tmpQjGeru/Applications/PhotoCraft.app/Contents/MacOS/owned.dll: code object is not signed at all
+
+test install::macos::mac_copy_preserves_nested_detached_signatures ... FAILED
+
+failures:
+
+failures:
+    install::macos::mac_copy_preserves_nested_detached_signatures
+    install::macos::mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 735 filtered out; finished in 0.16s
+
+error: test failed, to rerun pass `-p artcraft-launcher-native --lib`

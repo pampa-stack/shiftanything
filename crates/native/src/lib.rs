@@ -49,6 +49,8 @@ pub mod proxy;
 pub mod queue;
 pub mod screenshots;
 pub mod self_update;
+#[cfg(any(windows, test))]
+mod setup_exe;
 pub mod shift_catalog;
 pub mod single_instance;
 pub mod source;

@@ -1,0 +1,27 @@
+{
+ "id": "sigil",
+ "repo": "Sigil-Ebook/Sigil",
+ "proc": "Sigil",
+ "like": "igil",
+ "names": [
+  "Sigil"
+ ],
+ "exes": [
+  "C:\\Users\\W2Std\\AppData\\Local\\ShiftAnything\\apps\\sigil\\Sigil.exe"
+ ],
+ "build": 11,
+ "wait": 30,
+ "old": {
+  "tag": "2.8.1",
+  "name": "Sigil-2.8.1-Windows-x64-Setup.exe",
+  "size": 146876685,
+  "sha256": "9370ffd21c2c650201019ab6b8b8bc2c28e142689cb62cfe77344d82e62a03d7"
+ },
+ "new": {
+  "tag": "2.8.6",
+  "name": "Sigil-2.8.6-Windows-x64-Setup.exe",
+  "size": 150104398,
+  "sha256": "95cf12e2611f5cbf38ba079281f7806f696c6e7c81ba5c52112508be2a482d6b"
+ },
+ "leftovers": []
+}

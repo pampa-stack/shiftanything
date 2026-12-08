@@ -687,5 +687,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其版本没有任何软件源提供，而软件源里有它的其他版本。ArtCraft Launcher 无法判断它来自软件源还是手动安装，所以不会动它。请用 apt 更新或移除。
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} 是作为系统软件包安装的，但 apt 没有说明它的来源，所以 ArtCraft Launcher 不会动它。请重试，或用 apt 更新或移除。
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其确切版本没有任何软件源提供，但某个软件源列出了相同版本号的另一个修订版。ArtCraft Launcher 无法判断它是哪一个，所以不会动它。请用 apt 更新或移除。
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name} 的安装程序需要管理员权限才能为整台电脑安装。启动器只为你自己的账户安装，因此没有运行它。
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	启动器正以管理员权限运行，安装程序也会以同样权限运行并为整台电脑安装。请以普通用户身份运行启动器来安装或移除 {name}。
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	下载的安装程序属于 {found} 类型，而不是该应用经过审核的 {expected} 类型。没有运行它。
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	下载的安装程序不是启动器认识的 Inno Setup 或 NSIS 安装程序。没有运行它。
+@msg	{name} has no reviewed setup program.	{name} 没有经过审核的安装程序。
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} 不是用这种安装程序安装的，因此启动器不会在其上运行安装程序。
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} 已存在，且不是启动器放置的。请先删除它。
+@msg	{reason} The installation was rolled back.	{reason} 安装已回滚。
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} 原有的副本已更新；如果无法启动，请删除后重新安装。
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} 启动器无法撤销安装程序写入的内容（{why}）。请删除 {folder} 以及“Windows 设置”“应用”中该程序的条目。
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	启动器没有为此应用运行过安装程序的记录，因此不会移除任何内容。
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	{folder} 中缺少卸载程序 {file}。请在“Windows 设置”“应用”中移除该应用。
+@msg	The uninstaller stopped with code {code}. The app was not removed.	卸载程序以代码 {code} 停止。应用未被移除。
+@msg	The uninstaller finished but {exe} is still in {folder}.	卸载程序已结束，但 {exe} 仍在 {folder} 中。
+@msg	The installed program does not report the selected version.	已安装的程序没有报告所选版本。
+@msg	couldn't start the installer ({e})	无法启动安装程序（{e}）
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	安装程序运行需要管理员权限，而启动器不会给它。没有运行它。
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	安装程序半小时内没有结束，因此启动器将其停止。
+@msg	The installation folder cannot be used by a setup program: {path}	安装程序无法使用该安装文件夹：{path}
+@msg	couldn't read the downloaded installer ({e})	无法读取下载的安装程序（{e}）
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	{family} 安装程序以代码 {code} 停止。它不带管理员权限运行；如果需要，就无法在这里安装。
+@msg	The installer finished but {exe} is not in {folder}.	安装程序已结束，但 {exe} 不在 {folder} 中。
+@msg	{reason} Nothing was kept.	{reason} 没有保留任何内容。
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} 原有的副本可能已无法使用：请删除后重新安装。
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} 启动器无法保存遗留内容的记录（{e}）。
 	Start without a window	无窗口启动
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	无窗口运行，仅限本机（{address}），关闭启动器时会停止。

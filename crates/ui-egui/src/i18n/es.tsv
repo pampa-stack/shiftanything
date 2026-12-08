@@ -706,5 +706,30 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} está instalado como paquete del sistema cuya versión no ofrece ninguna fuente de software, mientras que las fuentes listan otras versiones. ArtCraft Launcher no puede saber si viene de ellas o se instaló a mano, así que no lo toca. Actualízalo o quítalo con apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} está instalado como paquete del sistema, pero apt no dijo de dónde viene, así que ArtCraft Launcher no lo toca. Inténtalo de nuevo, o actualízalo o quítalo con apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} está instalado como paquete del sistema cuya versión no ofrece exactamente ninguna fuente de software, pero una fuente lista el mismo número de versión con otra revisión. ArtCraft Launcher no puede saber cuál es y no lo toca. Actualízalo o quítalo con apt.
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	El instalador de {name} necesita derechos de administrador para instalar en todo el equipo. El lanzador instala solo para tu propia cuenta, así que no lo ejecutó.
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	El lanzador se ejecuta con derechos de administrador, así que un programa de instalación también lo haría e instalaría para todo el equipo. Abre el lanzador como usuario normal para instalar o quitar {name}.
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	El instalador descargado es del tipo {found}, no del tipo {expected} con el que se revisó esta app. No se ejecutó.
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	El instalador descargado no es un Inno Setup ni un NSIS que el lanzador conozca. No se ejecutó.
+@msg	{name} has no reviewed setup program.	{name} no tiene un programa de instalación revisado.
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} no se instaló con este tipo de instalador, así que el lanzador no ejecuta uno encima.
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} ya existe y el lanzador no lo puso ahí. Quítalo primero.
+@msg	{reason} The installation was rolled back.	{reason} Se deshizo la instalación.
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} Se actualizó la copia que había; quítala e instala de nuevo si no arranca.
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} El lanzador no pudo deshacer lo que escribió el instalador ({why}). Quita {folder} y la entrada del programa en Configuración de Windows, Aplicaciones.
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	El lanzador no tiene registro de un instalador que haya ejecutado para esta app, así que no quita nada.
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	Falta el desinstalador {file} en {folder}. Quita la app en Configuración de Windows, Aplicaciones.
+@msg	The uninstaller stopped with code {code}. The app was not removed.	El desinstalador se detuvo con el código {code}. No se quitó la app.
+@msg	The uninstaller finished but {exe} is still in {folder}.	El desinstalador terminó pero {exe} sigue en {folder}.
+@msg	The installed program does not report the selected version.	El programa instalado no indica la versión elegida.
+@msg	couldn't start the installer ({e})	no se pudo iniciar el instalador ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	El instalador necesita derechos de administrador para ejecutarse y el lanzador no se los da. No se ejecutó.
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	El instalador no terminó en media hora, así que el lanzador lo detuvo.
+@msg	The installation folder cannot be used by a setup program: {path}	Un programa de instalación no puede usar la carpeta de instalación: {path}
+@msg	couldn't read the downloaded installer ({e})	no se pudo leer el instalador descargado ({e})
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.	El instalador {family} se detuvo con el código {code}. Se ejecuta sin derechos de administrador; si los necesita, no se puede instalar aquí.
+@msg	The installer finished but {exe} is not in {folder}.	El instalador terminó pero {exe} no está en {folder}.
+@msg	{reason} Nothing was kept.	{reason} No se conservó nada.
+@msg	{reason} The copy that was there may be unusable: remove it and install again.	{reason} La copia que había puede no funcionar: quítala e instala de nuevo.
+@msg	{reason} The launcher could not save a record of what is left ({e}).	{reason} El lanzador no pudo guardar un registro de lo que queda ({e}).
 	Start without a window	Iniciar sin ventana
 	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Se ejecuta sin ventana, solo en este equipo ({address}), y se detiene cuando cierras el launcher.

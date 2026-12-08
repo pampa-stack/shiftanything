@@ -267,7 +267,11 @@ impl LauncherUi {
                         job: entry.job.map(|phase| format!("{phase:?}")),
                         can_open: None,
                         left_alone: None,
-                        verified_proof: None,
+                        verified_proof: verified_proof(
+                            self.platform,
+                            entry.app.id,
+                            entry.release().and_then(|release| release.version.as_ref().map(artcraft_launcher_core::version::label)).as_deref(),
+                        ),
                         can_remove: None,
                     };
                     inventory.note_left_alone(entry.installed.as_ref());
@@ -281,6 +285,18 @@ impl LauncherUi {
     }
 }
 
+/// The version this app's verified cycle ran on, against the one its release shows (#385, information only).
+/// `None` when the built-in list has no verified cycle for the app on this system.
+fn verified_proof(platform: Option<artcraft_launcher_core::Platform>, id: &str, current: Option<&str>) -> Option<artcraft_launcher_core::verified_versions::Proof> {
+    let platform = platform?;
+    artcraft_launcher_core::verified_versions::bundled_proof(
+        &platform.os.label().to_ascii_lowercase(),
+        &platform.arch.label().to_ascii_lowercase(),
+        id,
+        current,
+    )
+}
+
 fn ai_request_summary(request: &AiRequest) -> String {
     let mut parts = vec![request.entry.clone()];
     if !request.tools.is_empty() {
@@ -292,4 +308,22 @@ fn ai_request_summary(request: &AiRequest) -> String {
         (InstallScope::Project, None) => parts.push("project".into()),
     }
     parts.join(" · ")
+}
+
+#[cfg(test)]
+mod proof_tests {
+    use super::*;
+    use artcraft_launcher_core::verified_versions::{bundled, State, UNKNOWN};
+    use artcraft_launcher_core::{Arch, Os, Platform};
+
+    #[test]
+    fn the_inventory_carries_the_version_a_verified_app_was_proven_on() {
+        let platform = Platform { os: Os::Linux, arch: Arch::X64 };
+        let (id, version) = bundled()["linux"]["x64"].iter().find(|(_, v)| v.as_str() != UNKNOWN).map(|(i, v)| (i.clone(), v.clone())).unwrap();
+        assert_eq!(verified_proof(Some(platform), &id, Some(&version)).unwrap().state, State::Current);
+        let later = verified_proof(Some(platform), &id, Some("99.99.99")).unwrap();
+        assert_eq!((later.state, later.proven), (State::Earlier, Some(version)));
+        assert!(verified_proof(Some(platform), "not-a-verified-app", Some("1.0")).is_none());
+        assert!(verified_proof(None, &id, Some("1.0")).is_none());
+    }
 }

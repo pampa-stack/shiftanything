@@ -3,13 +3,14 @@
 
 `apps/shiftanything-tauri-proof/verified-platforms.json` dice quali app hanno un ciclo di pacchetto verificato per sistema;
 `verified-versions.json` (stessa forma, un id → una versione) dice su quale versione. Se la scheda passa a una versione mai
-provata, l'app non è più «verificata» su quella: le note di rilascio e l'app lo dicono (AGENTS 15).
+provata, l'app resta verificata e contata (decisione di Pampa, 8 dicembre 2026, #387): la versione provata è solo un'informazione
+(«verificata sulla 1.2») e nessuna app esce dal conteggio.
 
     versioni_provate.py check                              le due liste hanno le stesse app e le versioni non sono vuote
     versioni_provate.py set SISTEMA ARCH ID VERSIONE       scrive la versione provata di un'app (nello stesso commit del ciclo)
     versioni_provate.py show SISTEMA ARCH                  quante app: provate sulla versione attuale, su una precedente, sconosciute
 
-Una versione che i referti non dicono si scrive `sconosciuta`: la voce conta come non provata sulla versione attuale.
+Una versione che i referti non dicono si scrive `sconosciuta`: l'app resta verificata e non si dice nulla sulla versione.
 Si lancia dalla radice del repository."""
 import json
 import sys

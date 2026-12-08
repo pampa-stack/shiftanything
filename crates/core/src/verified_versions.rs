@@ -91,6 +91,13 @@ pub fn proofs(
     verified.iter().map(|id| (id.clone(), judge(rows.and_then(|rows| rows.get(id)).map(String::as_str), current(id).as_deref()))).collect()
 }
 
+/// The proof of one app on one system from the file built into the app, for a shell that has no signed list
+/// (the egui launcher): `None` when the built-in file has no row for the id, i.e. the app is not verified there.
+pub fn bundled_proof(system: &str, architecture: &str, id: &str, current: Option<&str>) -> Option<Proof> {
+    let proven = bundled().get(system)?.get(architecture)?.get(id)?;
+    Some(judge(Some(proven), current))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -129,6 +136,19 @@ mod tests {
         assert_eq!(linux["c"].state, State::Unknown);
         assert_eq!(proofs(&proven, "macos", "arm64", &verified, current)["a"].state, State::Earlier);
         assert_eq!(proofs(&proven, "windows", "x64", &verified, current)["a"].state, State::Unknown);
+    }
+
+    #[test]
+    fn a_bundled_proof_exists_only_for_a_verified_app_and_follows_the_card_version() {
+        let (system, architecture, id, version) = bundled()
+            .iter()
+            .flat_map(|(system, a)| a.iter().map(move |(architecture, rows)| (system, architecture, rows)))
+            .find_map(|(system, architecture, rows)| rows.iter().find(|(_, v)| *v != UNKNOWN).map(|(id, v)| (system, architecture, id, v)))
+            .expect("a row with a known version");
+        assert_eq!(bundled_proof(system, architecture, id, Some(version)).unwrap().state, State::Current);
+        let later = bundled_proof(system, architecture, id, Some("99.99.99")).unwrap();
+        assert_eq!((later.state, later.proven.as_deref()), (State::Earlier, Some(version.as_str())));
+        assert!(bundled_proof(system, architecture, "not-a-verified-app", Some(version)).is_none());
     }
 
     #[test]

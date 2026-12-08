@@ -7,6 +7,9 @@ la versione che la scheda aveva in quel commit (`crates/core/curated.json`) → 
   - `commit`  : una RIGA di un file di referto cambiato in quello stesso commit nomina l'app e la versione;
   - `referti` : una riga di un referto di oggi nomina l'app e la versione e parla di un ciclo (→, installa, aggiorna, verificat…);
     per i nomi comuni (nomi corti o parole di tutti i giorni: free, orca, element…) vale solo `commit`;
+  in tutti e due i casi la riga deve anche: valere per QUEL sistema (lo nomina la riga, oppure, se la riga non nomina
+  nessun sistema, la cartella o il nome del file del referto), non nominare un'altra architettura, dire un ESITO
+  positivo (pass, riuscito, ok, ✓… oppure un aggiornamento «A → B» che arriva alla versione) e nessun esito negativo (fail, ko, errore, fallit…);
   - altrimenti la voce è `sconosciuta` (non si indovina).
 Uso: derivazione.py [--tsv FILE] > verified-versions.json   (da lanciare nella radice del repo, con la storia completa)
 """
@@ -36,6 +39,36 @@ def first_commits():
             added.pop(key, None)
         previous = now
     return added
+
+
+SYSTEMS = {
+    "macos": re.compile(r"(?<![\w-])(macos|mac|darwin|dmg|apple)(?![\w-])"),
+    "linux": re.compile(r"(?<![\w-])(linux|appimage|deb|flatpak|snap|ubuntu)(?![\w-])"),
+    "windows": re.compile(r"(?<![\w-])(windows|win|msi|exe)(?![\w-])|c:\\"),
+}
+ARCHS = {
+    "arm64": re.compile(r"(?<![\w-])(arm64|aarch64)(?![\w-])"),
+    "x64": re.compile(r"(?<![\w-])(x64|x86_64|x86-64|amd64)(?![\w-])"),
+}
+PASSED = re.compile(r"(?<![\w-])(pass|passed|passato|passati|riuscit[oaie]|ok|verde|completat[oaie])(?![\w-])|✓|✅")
+FAILED = re.compile(r"(?<![\w-])(fail|failed|fallit[oaie]|ko|errore|errori|error|bloccat[oaie]|non riuscit[oaie])(?![\w-])|❌")
+
+
+ARROW = re.compile(r"\d\s*(→|->)\s*v?\d")  # «0.25.0 → 0.26.0»: la riga descrive un ciclo di aggiornamento che è arrivato alla versione
+
+
+def valid_for(line, path, system, arch):
+    """La riga vale per questo sistema e architettura, e dice un esito positivo."""
+    named = {name for name, found in SYSTEMS.items() if found.search(line)}
+    if named:
+        if system not in named:
+            return False
+    elif not SYSTEMS[system].search(path.lower()):
+        return False
+    archs = {name for name, found in ARCHS.items() if found.search(line)}
+    if archs and arch not in archs:
+        return False
+    return bool(PASSED.search(line) or ARROW.search(line)) and not FAILED.search(line)
 
 
 CYCLE = re.compile(r"→|->|install|aggiorn|update|ciclo|cycle|verific|verified|proven|prova")
@@ -71,7 +104,7 @@ def today_lines(cards):
                     continue
                 for found in set(word.findall(line)):
                     for app_id in names[found]:
-                        hits[app_id].append(line)
+                        hits[app_id].append((os.path.join(root, name), line))
     return hits
 
 
@@ -99,9 +132,16 @@ def main():
                 pattern = version_pattern(version)
                 name = card["name"].lower()
                 word = re.compile(r"(?<![\w-])(" + re.escape(app_id) + "|" + re.escape(name) + r")(?![\w-])")
-                if any(pattern.search(line) and word.search(line) for text in docs.values() for line in text.split("\n") if len(line) < 2000):
+                if any(
+                    pattern.search(line) and word.search(line) and valid_for(line, path, system, arch)
+                    for path, text in docs.items()
+                    for line in text.split("\n")
+                    if len(line) < 2000
+                ):
                     result, proof = version, "commit"
-                elif not generic(card) and any(pattern.search(line) and CYCLE.search(line) for line in hits.get(app_id, [])):
+                elif not generic(card) and any(
+                    pattern.search(line) and CYCLE.search(line) and valid_for(line, path, system, arch) for path, line in hits.get(app_id, [])
+                ):
                     result, proof = version, "referti"
             out.setdefault(system, {}).setdefault(arch, {})[app_id] = result
             how.append((system, arch, app_id, result, proof, commit[:8]))

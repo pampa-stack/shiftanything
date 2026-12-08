@@ -244,7 +244,7 @@ const KEPT_IN_ENGLISH: &[(&str, &str, &str, &str)] = &[
     ("de", "", "Updates", "German uses the same word"),
     ("de", "", "Name", "German uses the same word"),
     ("de", "", "Website", "German uses the same word"),
-    ("de,it", "", "Repository", "the language uses the same word for a code repository"),
+    ("de", "", "Repository", "the language uses the same word for a code repository"),
     ("de", "", "Community", "German uses the same word"),
     ("de", "", "App", "German uses the same word"),
     ("de", "column", "App", "German uses the same word"),

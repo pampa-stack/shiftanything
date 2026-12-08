@@ -1778,7 +1778,7 @@ mod tests {
                 ("Timeshift", if language == "it" { "Non supportato su questo dispositivo" } else { "Not supported on this device" }),
                 ("Handy", if language == "it" { "Ricetta da integrare" } else { "Recipe to integrate" }),
                 ("Meetily", if language == "it" { "Ricetta da integrare" } else { "Recipe to integrate" }),
-                ("Plane Community", "Self-hosted"),
+                ("Gatus", "Self-hosted"),
             ] {
                 let mut h = picker_harness(language, 1440.0);
                 h.run_steps(3);
@@ -1799,6 +1799,28 @@ mod tests {
                     h.render().unwrap().save(std::path::Path::new(&dir).join(format!("install-state-{query}-{language}.png"))).unwrap();
                 }
             }
+        }
+    }
+
+    #[test]
+    fn a_repo_card_opens_the_repository_and_never_offers_install() {
+        use egui_kittest::kittest::{NodeT, Queryable};
+        for (language, open, install) in
+            [("en", "Open repository · Syncthing", "Install · Syncthing"), ("it", "Apri il repository · Syncthing", "Installa · Syncthing")]
+        {
+            let mut h = picker_harness(language, 1440.0);
+            h.run_steps(3);
+            let search = if language == "it" { "Cerca app, categoria o alternativa" } else { "Search apps" };
+            h.get_by_label(search).focus();
+            h.run_steps(2);
+            h.get_by_label(search).type_text("Syncthing");
+            h.run_steps(3);
+            assert!(
+                h.query_all_by_label(open).any(|node| !node.accesskit_node().is_disabled()),
+                "a repo card must offer an enabled button to open the repository: {language}"
+            );
+            assert!(h.query_all_by_label_contains(install).next().is_none(), "a repo card must not offer install: {language}");
+            h.check_accessibility();
         }
     }
 

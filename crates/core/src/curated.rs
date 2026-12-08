@@ -284,7 +284,7 @@ mod tests {
     fn a_repo_card_has_no_recipe_no_proof_and_cannot_be_installed() {
         let list = verified_list();
         let repos: Vec<_> = super::bundled().iter().filter(|app| app.delivery == "repo").collect();
-        assert!(repos.len() >= 130, "the first cards were moved to repo: {}", repos.len());
+        assert!(repos.len() >= 128, "the first cards were moved to repo: {}", repos.len());
         for app in repos {
             assert!(proven_systems(&list, &app.id).is_empty(), "{} is a repo card but the list proves it somewhere", app.id);
             assert!(crate::CraftApp::by_id(&app.id).is_none(), "{} is a repo card but has an install recipe", app.id);

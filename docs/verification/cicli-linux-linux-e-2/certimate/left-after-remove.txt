@@ -1,0 +1,16 @@
+.
+./.archivi-ciclo-proof
+./data
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/apps/certimate
+./data/shiftanything/apps/certimate/pb_data
+./data/shiftanything/apps/certimate/pb_data/.notify
+./data/shiftanything/apps/certimate/pb_data/auxiliary.db
+./data/shiftanything/apps/certimate/pb_data/data.db
+./data/shiftanything/apps/certimate/pb_data/synthetic-user.txt
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/certimate.log
+./synthetic.txt

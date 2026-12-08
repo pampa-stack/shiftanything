@@ -1,0 +1,4 @@
+## inside the app folder, newer than the install
+./data/Duplicati-server.sqlite
+./data/installation.txt
+./data/machineid.txt

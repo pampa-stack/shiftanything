@@ -1,0 +1,28 @@
+## GET http://127.0.0.1:8200/
+HTTP/1.1 200 OK
+Content-Length: 1849
+Content-Type: text/html
+Date: Tue, 08 Dec 2026 15:59:34 GMT
+Server: Kestrel
+Accept-Ranges: bytes
+Cache-Control: no-store, must-revalidate, no-cache
+ETag: "1dd872d1bc29a39"
+Last-Modified: Tue, 08 Dec 2026 15:59:30 GMT
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=9" />
+<title>Backup</title>
+
+<script type="text/javascript">
+    function parseCookies(){
+
+        var cookiestrings = document.cookie.split('; ');
+        var cookies = {};
+
+        for(var i=cookiestrings.length
+## listening
+LISTEN 0      512        127.0.0.1:8200      0.0.0.0:*          
+LISTEN 0      512            [::1]:8200         [::]:*          

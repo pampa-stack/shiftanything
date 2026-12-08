@@ -180,7 +180,9 @@ for lingua in ('it', 'en'):
   if (generate.status !== 0) throw new Error('fixture AI attiva: ' + generate.stderr);
   debugPort = 9400 + Math.floor(Math.random() * 400);
   browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank'], {detached: true, stdio: 'ignore'});
-  for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
+  let pronto = false;
+  for (let i = 0; i < 240 && !pronto; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); pronto = true; } catch { await sleep(250); } }
+  if (!pronto) throw new Error('DevTools non parte entro 60 s');
 });
 test.after(async () => {
   server.close();

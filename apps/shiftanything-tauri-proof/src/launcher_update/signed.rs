@@ -21,7 +21,17 @@ const CONNECT_LIMIT: Duration = Duration::from_secs(15);
 const DOWNLOAD_TOTAL: Duration = Duration::from_secs(30 * 60);
 
 const ENDPOINT: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_ENDPOINT");
-const PUBLIC_KEY: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY");
+/// The update key of every build: `packaging/updater-public-key.txt`. `SHIFT_LAUNCHER_UPDATE_PUBKEY` only says that a build
+/// has an update channel (build.rs refuses a value other than this file), so no build can compile another key.
+const RECORDED_PUBLIC_KEY: &str = include_str!("../../../../packaging/updater-public-key.txt");
+const PUBLIC_KEY: Option<&str> = compiled_key(option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY"));
+
+const fn compiled_key(channel_key: Option<&str>) -> Option<&'static str> {
+    match channel_key {
+        Some(_) => Some(RECORDED_PUBLIC_KEY),
+        None => None,
+    }
+}
 #[cfg(target_os = "macos")]
 const TARGET: &str = "darwin-aarch64";
 #[cfg(target_os = "linux")]
@@ -462,6 +472,292 @@ mod tests {
         for (endpoint, key) in invalid {
             assert_eq!(channel(endpoint, key).err(), Some("channel_invalid"), "{endpoint:?} {key:?}");
         }
+    }
+
+    const RECORDED_KEY: &str = include_str!("../../../../packaging/updater-public-key.txt");
+    const RETIRED_KEY: &str = include_str!("../../../../packaging/updater-retired-public-key.txt");
+
+    /// Whatever value a build sets, the key it compiles is the recorded one; without the variable there is no key.
+    #[test]
+    fn a_build_compiles_exactly_the_recorded_update_key() {
+        assert_eq!(super::compiled_key(Some(RETIRED_KEY)), Some(RECORDED_KEY));
+        assert_eq!(super::compiled_key(Some("")), Some(RECORDED_KEY));
+        assert_eq!(super::compiled_key(None), None);
+    }
+
+    /// Only registered keys sign, and the retired key only the 0.26.0 bridge.
+    #[cfg(unix)]
+    #[test]
+    fn the_signing_script_accepts_only_registered_keys_and_the_retired_one_only_for_the_bridge() {
+        let policy = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/updater-signing-key.py");
+        // A key with the retired key's ID but other key bytes: not registered.
+        let mut record = b"Ed".to_vec();
+        record.extend(0x2507_AFA0_5790_C9FB_u64.to_le_bytes());
+        record.extend([0; 32]);
+        let impostor = STANDARD.encode(format!("untrusted comment: minisign public key: 2507AFA05790C9FB\n{}\n", STANDARD.encode(record)));
+        let accepts = |version: &str, key: &str| {
+            let output = std::process::Command::new("python3").args([policy, version, key]).output().unwrap();
+            output.status.success()
+        };
+        assert!(accepts("0.26.0", RETIRED_KEY));
+        assert!(!accepts("0.27.0", RETIRED_KEY));
+        assert!(!accepts("0.25.1", RETIRED_KEY));
+        assert!(accepts("0.27.0", RECORDED_KEY));
+        assert!(!accepts("0.26.0", &impostor));
+        assert!(!accepts("0.27.0", &real_key()));
+        assert!(!accepts("0.27.0", "bWluaXNpZ24="));
+    }
+
+    /// A signing key and password made up for this test: never a real key.
+    fn fake_secret(label: &str) -> String {
+        use std::hash::{BuildHasher, Hasher};
+        let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
+        hasher.write(label.as_bytes());
+        hasher.write_u128(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos());
+        let first = hasher.finish();
+        hasher.write_u64(first);
+        format!("fake{label}{first:016x}{:016x}", hasher.finish())
+    }
+
+    /// The signing script hands the key and password to the signer alone and shows nothing the signer prints, on success, on
+    /// failure and under `bash -x` with xtrace also inherited through SHELLOPTS. The stand-in signer prints both values on
+    /// stdout and stderr and records what it received, so the test fails if the values leak and also if they never reach the
+    /// signer. Only the CLI that SHIFT_TAURI_CLI names runs: a `tauri` found on PATH never gets the key.
+    #[cfg(unix)]
+    #[test]
+    fn the_signing_script_passes_the_key_only_to_the_signer_and_never_prints_it() {
+        use std::os::unix::fs::PermissionsExt;
+        let script = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/sign-updater-assets.sh");
+        let dir = tempfile::tempdir().unwrap();
+        let bin = dir.path().join("bin");
+        std::fs::create_dir(&bin).unwrap();
+        let signer = bin.join("tauri");
+        std::fs::write(
+            &signer,
+            "#!/bin/sh\n\
+             if [ \"$1\" = --version ]; then\n\
+             [ -n \"$TAURI_SIGNING_PRIVATE_KEY$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\" ] && echo leaked > \"$SIGNER_RECEIVED.version\"\n\
+             echo 'tauri-cli 2.12.6'; exit 0\n\
+             fi\n\
+             echo \"key=$TAURI_SIGNING_PRIVATE_KEY password=$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\"\n\
+             echo \"key=$TAURI_SIGNING_PRIVATE_KEY\" >&2\n\
+             for last; do :; done\n\
+             printf '%s\\n%s\\n' \"$TAURI_SIGNING_PRIVATE_KEY\" \"$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\" > \"$SIGNER_RECEIVED\"\n\
+             [ \"$SIGNER_FAILS\" = 1 ] && exit 1\n\
+             echo signature > \"$last.sig\"\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&signer, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let asset = dir.path().join("asset.bin");
+        std::fs::write(&asset, b"payload").unwrap();
+        let signature = asset.with_extension("bin.sig");
+        let received = dir.path().join("received.txt");
+        let (key, password) = (fake_secret("key"), fake_secret("password"));
+        // The stand-in is also first on PATH, so a script that looked the signer up there would find it.
+        let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap_or_default());
+        let run = |trace: bool, fails: &str, given_key: Option<&str>, cli: bool| {
+            let mut command = std::process::Command::new("bash");
+            if trace {
+                command.arg("-x").env("SHELLOPTS", "xtrace");
+            }
+            command.arg(script).arg("0.27.0").arg(&asset).env("PATH", &path).env("SIGNER_RECEIVED", &received).env("SIGNER_FAILS", fails);
+            command.env_remove("TAURI_SIGNING_PRIVATE_KEY_PATH").env("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", &password);
+            match given_key {
+                Some(value) => command.env("TAURI_SIGNING_PRIVATE_KEY", value),
+                None => command.env_remove("TAURI_SIGNING_PRIVATE_KEY"),
+            };
+            if cli {
+                command.env("SHIFT_TAURI_CLI", &signer);
+            } else {
+                command.env_remove("SHIFT_TAURI_CLI");
+            }
+            let output = command.output().unwrap();
+            let shown = format!("{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+            assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
+            (output.status.success(), shown)
+        };
+        let reset = || {
+            for file in [&received, &signature] {
+                if file.exists() {
+                    std::fs::remove_file(file).unwrap();
+                }
+            }
+        };
+
+        for trace in [false, true] {
+            reset();
+            let (signed, shown) = run(trace, "0", Some(&format!("{key}\n")), true);
+            assert!(signed, "{shown}");
+            assert_eq!(std::fs::read_to_string(&received).unwrap(), format!("{key}\n{password}\n"), "the signer received both values");
+            assert!(signature.exists());
+            assert!(!dir.path().join("received.txt.version").exists(), "the version question never carries the key");
+            if trace {
+                assert!(shown.contains("+ set +x"), "the run was traced until the script turned tracing off: {shown}");
+            }
+        }
+
+        reset();
+        let (signed, _) = run(false, "1", Some(&key), true);
+        assert!(!signed);
+        assert!(received.exists(), "the failing signer ran");
+        assert!(!signature.exists(), "a failed signing leaves no signature");
+
+        reset();
+        let (signed, shown) = run(false, "0", None, true);
+        assert!(!signed && shown.contains("TAURI_SIGNING_PRIVATE_KEY"), "{shown}");
+        assert!(!received.exists(), "without a key the signer never runs");
+
+        reset();
+        let (signed, shown) = run(false, "0", Some(&key), false);
+        assert!(!signed && shown.contains("SHIFT_TAURI_CLI"), "{shown}");
+        assert!(!received.exists(), "without SHIFT_TAURI_CLI the tauri on PATH never runs");
+    }
+
+    /// The release script turns tracing off before it reads the key: under `bash -x`, with xtrace also inherited through
+    /// SHELLOPTS, the made-up key and password never reach the output. The script stops at its first check that fails here (not a
+    /// Mac, or packages that do not exist), after it has read and set aside the key.
+    #[cfg(unix)]
+    #[test]
+    fn the_release_script_never_traces_the_key() {
+        let script = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/package-tauri-updater.sh");
+        let dir = tempfile::tempdir().unwrap();
+        let (key, password) = (fake_secret("key"), fake_secret("password"));
+        let missing = dir.path().join("missing");
+        let missing = missing.to_str().unwrap();
+        let out = dir.path().join("out");
+        let hash = "0".repeat(64);
+        let output = std::process::Command::new("bash")
+            .arg("-x")
+            .arg(script)
+            .args(["0.27.0", missing, &hash, missing, &hash, missing, &hash, "pampa-stack/shiftanything", out.to_str().unwrap()])
+            .env("SHELLOPTS", "xtrace")
+            .env("TAURI_SIGNING_PRIVATE_KEY", &key)
+            .env("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", &password)
+            .env_remove("TAURI_SIGNING_PRIVATE_KEY_PATH")
+            .output()
+            .unwrap();
+        let shown = format!("{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+        assert!(!output.status.success(), "{shown}");
+        assert!(shown.contains("+ set +x"), "the run was traced until the script turned tracing off: {shown}");
+        assert!(shown.contains("error: "), "the script stopped at one of its checks: {shown}");
+        assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
+    }
+
+    /// A launcher binary is tied to the commit whose catalog files it embeds: a stand-in binary with this commit's three files
+    /// passes, one that lacks a file or carries a changed copy fails.
+    #[cfg(unix)]
+    #[test]
+    fn the_release_ties_a_binary_to_the_catalog_of_its_commit() {
+        let checker = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/check-embedded-catalog.py");
+        let dir = tempfile::tempdir().unwrap();
+        let file = |name: &str| std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/").to_owned() + name).unwrap();
+        let (verified, edition, auto) = (file("verified-platforms.json"), file("catalog-edition.json"), file("auto-checked-platforms.json"));
+        let binary = dir.path().join("launcher");
+        let accepts = |parts: &[&[u8]]| {
+            std::fs::write(&binary, parts.concat()).unwrap();
+            let output = std::process::Command::new("python3").arg(checker).arg("HEAD").arg(&binary).output().unwrap();
+            output.status.success()
+        };
+        // The working copy is the commit under test, except when a test run sits on uncommitted catalog edits.
+        let committed = std::process::Command::new("git")
+            .args(["diff", "--quiet", "HEAD", "--", "verified-platforms.json", "catalog-edition.json", "auto-checked-platforms.json"])
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
+            .status()
+            .unwrap()
+            .success();
+        assert!(committed, "commit the catalog files before running this test");
+        assert!(accepts(&[b"\x7fELF code", &verified, b"\0", &edition, b"\0", &auto, b"\0 more code"]));
+        assert!(!accepts(&[b"\x7fELF code", &verified, b"\0", &auto]), "the edition is missing");
+        let mut changed = edition.clone();
+        let middle = changed.len() / 2;
+        changed[middle] = if changed[middle] == b'0' { b'1' } else { b'0' };
+        assert!(!accepts(&[&verified, &changed, &auto]), "the edition differs from the commit's");
+    }
+
+    /// A signature made here with OpenSSL in the Tauri format verifies with its key, and the check refuses a changed file, a
+    /// version the signature does not bind, another key and a changed trusted comment. Ubuntu, where CI runs the tests, has
+    /// OpenSSL 3; the test fails rather than skips when it is missing.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_signature_check_verifies_the_key_not_only_its_id() {
+        let checker = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/verify-updater-signature.py");
+        let dir = tempfile::tempdir().unwrap();
+        let make = |name: &str, id: u64| -> String {
+            let pem = dir.path().join(format!("{name}.pem"));
+            let ok = std::process::Command::new("openssl").args(["genpkey", "-algorithm", "ed25519", "-out"]).arg(&pem).status().unwrap();
+            assert!(ok.success(), "OpenSSL 3 is needed for this test");
+            let der = std::process::Command::new("openssl").args(["pkey", "-pubout", "-outform", "DER", "-in"]).arg(&pem).output().unwrap().stdout;
+            let mut record = b"Ed".to_vec();
+            record.extend(id.to_le_bytes());
+            record.extend(&der[der.len() - 32..]);
+            STANDARD.encode(format!("untrusted comment: minisign public key: {id:016X}\n{}\n", STANDARD.encode(record)))
+        };
+        let sign = |name: &str, message: &[u8]| -> Vec<u8> {
+            let input = dir.path().join("to-sign");
+            std::fs::write(&input, message).unwrap();
+            let pem = dir.path().join(format!("{name}.pem"));
+            let output = std::process::Command::new("openssl")
+                .args(["pkeyutl", "-sign", "-rawin", "-inkey"])
+                .arg(&pem)
+                .arg("-in")
+                .arg(&input)
+                .output()
+                .unwrap();
+            assert!(output.status.success() && output.stdout.len() == 64);
+            output.stdout
+        };
+        let blake = |data: &[u8]| -> Vec<u8> {
+            let input = dir.path().join("to-hash");
+            std::fs::write(&input, data).unwrap();
+            std::process::Command::new("openssl").args(["dgst", "-blake2b512", "-binary"]).arg(&input).output().unwrap().stdout
+        };
+        let (id, other_id) = (0x1122_3344_5566_7788_u64, 0x99AA_BBCC_DDEE_FF00_u64);
+        let key = make("signer", id);
+        let other_same_id = make("other", id);
+        let asset = dir.path().join("asset.bin");
+        std::fs::write(&asset, b"updater payload").unwrap();
+        let write_signature = |signer: &str, comment: &str| {
+            let signature = sign(signer, &blake(&std::fs::read(&asset).unwrap()));
+            let mut record = b"ED".to_vec();
+            record.extend(id.to_le_bytes());
+            record.extend(&signature);
+            let global = sign(signer, &[signature.as_slice(), comment.as_bytes()].concat());
+            let text = format!("untrusted comment: test\n{}\ntrusted comment: {comment}\n{}\n", STANDARD.encode(record), STANDARD.encode(global));
+            std::fs::write(dir.path().join("asset.bin.sig"), STANDARD.encode(text)).unwrap();
+        };
+        let accepts = |key: &str, version: &str| {
+            let output =
+                std::process::Command::new("python3").arg(checker).arg(key).arg(&asset).arg(version).env_remove("SHIFT_OPENSSL").output().unwrap();
+            output.status.success()
+        };
+        let comment = "timestamp:1\tfile:asset.bin\tversion:0.27.0";
+        write_signature("signer", comment);
+        assert!(accepts(&key, "0.27.0"));
+        assert!(!accepts(&key, "0.28.0"), "a version the signature does not bind");
+        assert!(!accepts(&other_same_id, "0.27.0"), "another key with the same ID");
+        assert!(!accepts(&make("third", other_id), "0.27.0"), "another key ID");
+        std::fs::write(&asset, b"changed payload").unwrap();
+        assert!(!accepts(&key, "0.27.0"), "a changed file");
+        std::fs::write(&asset, b"updater payload").unwrap();
+        write_signature("signer", comment);
+        let sig = dir.path().join("asset.bin.sig");
+        let text = String::from_utf8(STANDARD.decode(std::fs::read_to_string(&sig).unwrap()).unwrap()).unwrap();
+        std::fs::write(&sig, STANDARD.encode(text.replace("timestamp:1", "timestamp:2"))).unwrap();
+        assert!(!accepts(&key, "0.27.0"), "a changed trusted comment");
+    }
+
+    /// The key the builds compile (build.rs refuses any other) opens a channel, and it is not the key retired on 2026-12-08,
+    /// whose private half was exposed: from 0.26.0 on, launchers must trust only the new key.
+    #[test]
+    fn the_recorded_update_key_is_a_valid_channel_key_and_not_the_retired_one() {
+        let recorded = RECORDED_KEY;
+        let (_, accepted) = channel(Some(URL), Some(recorded)).unwrap();
+        let text = String::from_utf8(STANDARD.decode(accepted).unwrap()).unwrap();
+        let (comment, record) = text.split_once('\n').unwrap();
+        let record = STANDARD.decode(record.trim()).unwrap();
+        let key_id: String = record[2..10].iter().rev().map(|byte| format!("{byte:02X}")).collect();
+        assert!(comment.ends_with(&key_id), "the comment names the key's own ID: {comment}");
+        assert_ne!(key_id, "2507AFA05790C9FB");
     }
 
     #[test]

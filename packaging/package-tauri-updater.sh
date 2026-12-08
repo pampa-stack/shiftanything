@@ -1,15 +1,27 @@
 #!/usr/bin/env bash
+# Tracing would print the signing key: off before anything touches it, even when bash -x or SHELLOPTS turned it on.
+set +x
 # Create signed updater assets locally from the verified release DMG, DEB and Windows NSIS setup.
 set -euo pipefail
 umask 077
 export LC_ALL=C
-unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+# Key and password come only from the environment (op run). They leave it here, so the checks below never see
+# them, and reach only sign-updater-assets.sh, which hands them to the signer alone.
+signing_key="${TAURI_SIGNING_PRIVATE_KEY-}"
+signing_password="${TAURI_SIGNING_PRIVATE_KEY_PASSWORD-}"
+key_path_set="${TAURI_SIGNING_PRIVATE_KEY_PATH+set}"
+unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD TAURI_SIGNING_PRIVATE_KEY_PATH
 
 usage() {
   printf '%s\n' 'Usage: package-tauri-updater.sh VERSION DMG DMG_SHA256 DEB DEB_SHA256 WINDOWS_SETUP WINDOWS_SHA256 RELEASE_OWNER/REPO NEW_OUTPUT_DIRECTORY' \
-    'Requires APPLE_TEAM_ID and a preconfigured TAURI_SIGNING_PRIVATE_KEY_PATH.' \
+    'Requires APPLE_TEAM_ID and TAURI_SIGNING_PRIVATE_KEY (with TAURI_SIGNING_PRIVATE_KEY_PASSWORD for an encrypted key),' \
+    'set by op run from 1Password references: packaging/RELEASE.md.' \
+    'SHIFT_RELEASE_COMMIT is the full commit of the three packages; windows-receipt.json sits next to the setup.' \
+    'SHIFT_TAURI_CLI names the Tauri CLI by absolute path; SHIFT_OPENSSL an OpenSSL 3 binary (default: openssl) to verify the signatures.' \
     'WINDOWS_SETUP comes from packaging/windows/release-nsis.ps1, WINDOWS_SHA256 from its windows-receipt.json.' \
-    'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must match all updater signatures.'
+    'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must be packaging/updater-public-key.txt.' \
+    'All updater signatures must match SHIFT_UPDATER_SIGNING_PUBKEY, the key the previous launchers trust;' \
+    'it defaults to SHIFT_LAUNCHER_UPDATE_PUBKEY and differs only in a release that changes the key (packaging/RELEASE.md).'
 }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
 if [[ $# = 1 && ( "$1" = --help || "$1" = -h ) ]]; then usage; exit 0; fi
@@ -30,18 +42,42 @@ output=$9
   || fail 'Provide the approved GitHub release owner and repository as OWNER/REPO.'
 [[ "$(uname -s)" = Darwin && "$(uname -m)" = arm64 ]] || fail 'Run this tool on macOS Apple Silicon.'
 [[ -f "$input_dmg" && -f "$input_deb" && -f "$input_setup" ]] || fail 'All three packages must exist.'
+# The packages come from one commit: SHIFT_RELEASE_COMMIT. The Windows receipt, written by the build, must name it.
+[[ "${SHIFT_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]] || fail 'Set SHIFT_RELEASE_COMMIT to the full commit the three packages were built from.'
+# These tools run from that commit, with no local change, and the commit is already on main.
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+[[ "$(git -C "$repo_root" rev-parse HEAD)" = "$SHIFT_RELEASE_COMMIT" ]] || fail 'Check out SHIFT_RELEASE_COMMIT before signing its packages.'
+[[ -z "$(git -C "$repo_root" status --porcelain)" ]] || fail 'The checkout has local changes: sign from a clean checkout of SHIFT_RELEASE_COMMIT.'
+git -C "$repo_root" merge-base --is-ancestor "$SHIFT_RELEASE_COMMIT" refs/remotes/origin/main \
+  || fail 'SHIFT_RELEASE_COMMIT is not on origin/main: merge it, then git fetch.'
+receipt="$(dirname -- "$input_setup")/windows-receipt.json"
+[[ -f "$receipt" ]] || fail 'Keep windows-receipt.json from release-nsis.ps1 next to the Windows setup.'
+python3 - "$receipt" "$SHIFT_RELEASE_COMMIT" "$version" "$expected_setup_hash" <<'PY' || fail 'The Windows receipt does not match the release commit, version and setup hash.'
+import json, sys
+receipt = json.load(open(sys.argv[1], encoding="utf-8-sig"))
+sys.exit(0 if (receipt.get("commit"), receipt.get("version"), receipt.get("sha256")) == tuple(sys.argv[2:5]) else 1)
+PY
+# The catalog edition built into the packages is made only at release (#344): refuse to sign updates when the edition of the built
+# commit, not of this folder, is older than its lists (#369).
+python3 "$(dirname "${BASH_SOURCE[0]}")/../tools/catalogo_remoto.py" check --release --commit "$SHIFT_RELEASE_COMMIT" >&2 \
+  || fail 'The catalog edition of SHIFT_RELEASE_COMMIT is older than the lists: run tools/catalogo_remoto.py release and merge it first (packaging/RELEASE.md, step 1).'
 [[ "${APPLE_TEAM_ID:-}" =~ ^[A-Z0-9]{10}$ ]] || fail 'Configure the Apple Developer signing team.'
 [[ -n "${SHIFT_LAUNCHER_UPDATE_PUBKEY:-}" ]] || fail 'Set SHIFT_LAUNCHER_UPDATE_PUBKEY to the updater public key compiled into the launchers.'
-[[ "${TAURI_SIGNING_PRIVATE_KEY_PATH:-}" = /* && -f "$TAURI_SIGNING_PRIVATE_KEY_PATH" && -r "$TAURI_SIGNING_PRIVATE_KEY_PATH" ]] \
-  || fail 'Configure the existing Tauri signing key file by absolute path.'
+recorded_key="$(cd "$(dirname "${BASH_SOURCE[0]}")" && tr -d '[:space:]' < updater-public-key.txt)"
+[[ "$(tr -d '[:space:]' <<< "$SHIFT_LAUNCHER_UPDATE_PUBKEY")" = "$recorded_key" ]] \
+  || fail 'SHIFT_LAUNCHER_UPDATE_PUBKEY is not packaging/updater-public-key.txt, the key the launchers are built with.'
+export SHIFT_UPDATER_SIGNING_PUBKEY="${SHIFT_UPDATER_SIGNING_PUBKEY:-$SHIFT_LAUNCHER_UPDATE_PUBKEY}"
+python3 "$(dirname "${BASH_SOURCE[0]}")/updater-signing-key.py" "$version" "$SHIFT_UPDATER_SIGNING_PUBKEY" >/dev/null \
+  || fail 'SHIFT_UPDATER_SIGNING_PUBKEY may not sign this version.'
+[[ -z "$key_path_set" ]] || fail 'Pass the signing key in TAURI_SIGNING_PRIVATE_KEY with op run, not as a file.'
+[[ -n "$signing_key" ]] || fail 'Set TAURI_SIGNING_PRIVATE_KEY with op run.'
 [[ ! -e "$output" && ! -L "$output" ]] || fail 'Choose a fresh output directory.'
 [[ "$(/usr/sbin/spctl --status)" = 'assessments enabled' ]] || fail 'Gatekeeper assessments are required.'
-if command -v tauri >/dev/null; then
-  cli=(tauri)
-else
-  cli=(cargo tauri)
-fi
-sign_help="$("${cli[@]}" signer sign --help 2>/dev/null)" || fail 'Install the official Tauri CLI.'
+# The signer gets the key: it is the Tauri CLI named by absolute path, never one found on PATH.
+cli="${SHIFT_TAURI_CLI-}"
+[[ "$cli" = /* && -f "$cli" && -x "$cli" ]] || fail 'Set SHIFT_TAURI_CLI to the absolute path of the official Tauri CLI.'
+[[ "$("$cli" --version 2>/dev/null)" =~ ^tauri-cli\ 2\.[0-9]+\.[0-9]+ ]] || fail 'SHIFT_TAURI_CLI is not Tauri CLI 2.'
+sign_help="$("$cli" signer sign --help 2>/dev/null)" || fail 'SHIFT_TAURI_CLI is not a working Tauri CLI.'
 [[ "$sign_help" = *--app-version* ]] || fail 'Use a Tauri CLI that supports version-bound signatures.'
 
 app_name='Sh*ftAnything.app'
@@ -122,6 +158,9 @@ hdiutil verify -quiet "$dmg"
 hdiutil attach "$dmg" -readonly -nobrowse -noautoopen -mountpoint "$mount" -quiet
 mounted=1
 verify_app "$mount/$app_name"
+# The app embeds the catalog files of the commit it was built from: they must be those of SHIFT_RELEASE_COMMIT.
+python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$mount/$app_name/Contents/MacOS/ShiftAnything" \
+  || fail 'The macOS app was not built from SHIFT_RELEASE_COMMIT.'
 /usr/bin/tar --mac-metadata -czf "$assets/$mac_name" -C "$mount" "$app_name"
 /usr/bin/tar --mac-metadata -xzpf "$assets/$mac_name" -C "$work/extracted"
 verify_app "$work/extracted/$app_name"
@@ -129,17 +168,20 @@ hdiutil detach "$mount" -quiet
 mounted=0
 printf 'PASS notarized macOS installer and updater archive round-trip\n'
 
+ar -p "$deb" data.tar.zst | tar -xOf - ./usr/bin/shiftanything > "$work/linux-shiftanything" \
+  || fail 'Cannot read the launcher in the Debian package.'
+python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$work/linux-shiftanything" \
+  || fail 'The Debian package was not built from SHIFT_RELEASE_COMMIT.'
 bash "$here/linux/portable-tar.sh" "$version" "$deb" "$expected_deb_hash" "$assets"
 
-sign() {
-  local asset=$1
-  "${cli[@]}" signer sign --app-version "$version" "$asset" </dev/null >/dev/null 2>&1 \
-    || fail "Tauri signer could not sign ${asset##*/} with the configured key path."
-  [[ -s "$asset.sig" ]] || fail "Missing Tauri signature for ${asset##*/}."
-}
-sign "$assets/$mac_name"
-sign "$deb"
-sign "$setup"
+TAURI_SIGNING_PRIVATE_KEY="$signing_key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" \
+  /bin/bash "$here/sign-updater-assets.sh" "$version" "$assets/$mac_name" "$deb" "$setup"
+unset signing_key signing_password
+# Each signature must verify with the registered signing key, not only carry its ID.
+for asset in "$assets/$mac_name" "$deb" "$setup"; do
+  python3 "$here/verify-updater-signature.py" "$SHIFT_UPDATER_SIGNING_PUBKEY" "$asset" "$version" \
+    || fail "The signature of ${asset##*/} does not verify with SHIFT_UPDATER_SIGNING_PUBKEY."
+done
 python3 - "$assets" "$repo" "$version" "$mac_name" "$linux_name" "$windows_name" <<'PY'
 import base64
 import json
@@ -149,7 +191,7 @@ import sys
 
 assets = Path(sys.argv[1])
 repo, version, mac_name, linux_name, windows_name = sys.argv[2:]
-public = os.environ["SHIFT_LAUNCHER_UPDATE_PUBKEY"]
+public = os.environ["SHIFT_UPDATER_SIGNING_PUBKEY"]
 lines = base64.b64decode(public.strip(), validate=True).decode("utf-8").splitlines()
 if len(lines) != 2:
     sys.exit("Unexpected Tauri public key format.")
@@ -169,7 +211,7 @@ for target, name in [("darwin-aarch64", mac_name), ("linux-x86_64-deb", linux_na
     key_id = record[2:10]
     key_ids.add(key_id)
     if key_id != public_record[2:10]:
-        sys.exit(f"The Tauri signing key for {target} does not match the configured updater public key.")
+        sys.exit(f"The Tauri signing key for {target} does not match SHIFT_UPDATER_SIGNING_PUBKEY.")
     platforms[target] = {"signature": signature, "url": f"https://github.com/{repo}/releases/download/v{version}/{name}"}
 if len(key_ids) != 1:
     sys.exit("The updater assets were signed by different keys.")

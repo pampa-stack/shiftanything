@@ -1,0 +1,297 @@
+//! Windows x64 setup programs (`.exe`) whose cycle has passed (lot W2, 0.26): the recipe and the receipts.
+//!
+//! The same rule as the Windows MSIs and portable ZIPs ([`crate::windows_zips`]), written in
+//! `docs/install-sources.md`: a version is installed on Windows only with a receipt for its package (file name,
+//! size, SHA-256), added in the same change that records its cycle (install the previous version, open, update,
+//! open, remove, with the app's own data kept). The logs are in `docs/verification/cicli-windows-w2-026/<app>/`.
+//!
+//! A setup program is not a package the launcher can read: it runs it. So the recipe is narrow on purpose.
+//!
+//! - Only two installer families, [`Installer::Inno`] and [`Installer::Nsis`], each with its own silent
+//!   switches. The family is written in the table and checked against the downloaded file itself
+//!   ([`Installer::sniff`]): a setup of another family, or of an unknown one, is refused before it runs.
+//! - Only per-user installs ([`Scope::PerUser`]) run. A setup that needs administrator rights
+//!   ([`Scope::Administrator`]) is refused with a sentence that says so ([`Setup::refusal`]); the launcher never
+//!   installs per machine, and never lets a setup ask for elevation behind the user's back.
+//! - The setup installs into a folder the launcher chose (`<apps>/<id>`), so the launcher knows where the
+//!   program, and its uninstaller, are, and removes exactly that.
+
+use std::io::{self, Read};
+
+/// The family of a setup program, which decides its silent switches.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Installer {
+    /// Inno Setup: `/VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.
+    Inno,
+    /// Nullsoft Scriptable Install System: `/S`.
+    Nsis,
+}
+
+/// Who the install is for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Scope {
+    /// Installs into the user's own folders and registry, with no elevation: the only scope the launcher runs.
+    PerUser,
+    /// Needs administrator rights (per machine): refused, with a sentence that says so.
+    Administrator,
+}
+
+/// One app that installs on Windows x64 from a reviewed setup program.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Setup {
+    /// Catalog id.
+    pub id: &'static str,
+    /// Repository whose releases carry the setup.
+    pub repo: &'static str,
+    pub installer: Installer,
+    pub scope: Scope,
+    /// The program's executable, relative to the install folder.
+    pub exe: &'static str,
+    /// The uninstaller the setup writes, relative to the install folder.
+    pub uninstaller: &'static str,
+    /// The executable reports its version with a trailing `.0` (`2.0.0.0` for `2.0.0`).
+    pub zero_revision: bool,
+}
+
+/// One reviewed setup program: exact repository, release tag, file name, size and SHA-256.
+pub struct Receipt {
+    pub repo: &'static str,
+    pub tag: &'static str,
+    pub name: &'static str,
+    pub size: u64,
+    pub sha256: &'static str,
+}
+
+/// The apps that install on Windows x64 from a reviewed setup program.
+pub const APPS: &[Setup] = &[];
+
+pub const RECEIPTS: &[Receipt] = &[];
+
+/// The setup recipe of an app, if it has a reviewed one.
+pub fn recipe_of(id: &str) -> Option<&'static Setup> {
+    APPS.iter().find(|setup| setup.id == id)
+}
+
+/// The receipts of one release, as `(name, size, sha256)`.
+pub fn for_release(repo: &str, tag: &str) -> impl Iterator<Item = (&'static str, u64, &'static str)> {
+    let (repo, tag) = (repo.to_owned(), tag.to_owned());
+    RECEIPTS.iter().filter(move |receipt| receipt.repo == repo && receipt.tag == tag).map(|receipt| (receipt.name, receipt.size, receipt.sha256))
+}
+
+/// Why an install folder cannot be passed to a setup program on its command line, if it cannot. The folder goes
+/// into the command line as text the setup parses itself, so anything that could end the argument early or start
+/// another one is refused.
+pub fn folder_refusal(folder: &str) -> Option<&'static str> {
+    let drive = folder.as_bytes().get(..3).is_some_and(|head| head[0].is_ascii_alphabetic() && head[1] == b':' && head[2] == b'\\');
+    if !drive {
+        return Some("The installation folder must be a full path on a drive, like C:\\Apps\\Name.");
+    }
+    if folder.chars().any(|c| c.is_control() || matches!(c, '"' | '/' | '<' | '>' | '|' | '*' | '?')) {
+        return Some("The installation folder has a character a setup program cannot take on its command line.");
+    }
+    if folder.ends_with('\\') {
+        return Some("The installation folder must not end with a backslash.");
+    }
+    None
+}
+
+impl Installer {
+    /// The words of the setup's own name for the family, for messages.
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Inno => "Inno Setup",
+            Self::Nsis => "NSIS",
+        }
+    }
+
+    /// The command line (after the program) of a silent per-user install into `folder`. Each item is written to the
+    /// command line as it is, without further quoting: the setups parse their own folder switch.
+    pub fn install_args(self, folder: &str) -> Result<Vec<String>, &'static str> {
+        if let Some(refusal) = folder_refusal(folder) {
+            return Err(refusal);
+        }
+        Ok(match self {
+            Self::Inno => vec![
+                "/VERYSILENT".into(),
+                "/SUPPRESSMSGBOXES".into(),
+                "/NORESTART".into(),
+                "/SP-".into(),
+                "/CURRENTUSER".into(),
+                format!("/DIR=\"{folder}\""),
+            ],
+            // `/D=` must be the last switch and takes no quotes, even for a path with spaces.
+            Self::Nsis => vec!["/S".into(), format!("/D={folder}")],
+        })
+    }
+
+    /// The command line of a silent uninstall of the copy in `folder`.
+    pub fn uninstall_args(self, folder: &str) -> Result<Vec<String>, &'static str> {
+        if let Some(refusal) = folder_refusal(folder) {
+            return Err(refusal);
+        }
+        Ok(match self {
+            Self::Inno => vec!["/VERYSILENT".into(), "/SUPPRESSMSGBOXES".into(), "/NORESTART".into()],
+            // `_?=` makes the uninstaller run in place and wait; without it NSIS copies itself to a temporary
+            // folder and returns at once, before anything is removed.
+            Self::Nsis => vec!["/S".into(), format!("_?={folder}")],
+        })
+    }
+
+    /// The family a setup program belongs to, read from the file itself, or `None` for a file of no family the
+    /// launcher knows. Reads the whole stream once, in blocks.
+    pub fn sniff(mut file: impl Read) -> io::Result<Option<Installer>> {
+        // The Inno data header starts with its identifier, written uncompressed; the NSIS first header is the magic
+        // `EF BE AD DE` followed by `NullsoftInst`.
+        const INNO: &[u8] = b"Inno Setup Setup Data (";
+        const NSIS: &[u8] = b"\xef\xbe\xad\xdeNullsoftInst";
+        let keep = INNO.len().max(NSIS.len()) - 1;
+        let mut window: Vec<u8> = Vec::new();
+        let mut block = vec![0u8; 1 << 20];
+        let (mut inno, mut nsis) = (false, false);
+        loop {
+            let read = file.read(&mut block)?;
+            if read == 0 {
+                break;
+            }
+            window.extend_from_slice(&block[..read]);
+            inno |= contains(&window, INNO);
+            nsis |= contains(&window, NSIS);
+            if inno && nsis {
+                break;
+            }
+            let cut = window.len().saturating_sub(keep);
+            window.drain(..cut);
+        }
+        // A file that carries both marks is not one family: nothing is guessed.
+        Ok(match (inno, nsis) {
+            (true, false) => Some(Self::Inno),
+            (false, true) => Some(Self::Nsis),
+            _ => None,
+        })
+    }
+}
+
+fn contains(haystack: &[u8], needle: &[u8]) -> bool {
+    haystack.windows(needle.len()).any(|window| window == needle)
+}
+
+impl Setup {
+    /// A sentence for the user when this setup cannot be installed by the launcher, or `None` when it can.
+    pub fn refusal(&self, app_name: &str) -> Option<String> {
+        match self.scope {
+            Scope::PerUser => None,
+            Scope::Administrator => Some(format!(
+                "{app_name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it."
+            )),
+        }
+    }
+
+    /// Whether a file of family `found` (read by [`Installer::sniff`]) is the family this recipe expects. A file of no
+    /// known family, or of another one, is refused with a sentence for the user.
+    pub fn accepts(&self, found: Option<Installer>) -> Result<(), String> {
+        match found {
+            Some(family) if family == self.installer => Ok(()),
+            Some(family) => Err(format!(
+                "The downloaded installer is an {} setup, not the {} one this app was reviewed with. It was not run.",
+                family.label(),
+                self.installer.label()
+            )),
+            None => Err("The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.".into()),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const FOLDER: &str = r"C:\Users\Ada Lovelace\AppData\Local\ShiftAnything\apps\copyq";
+
+    fn setup(scope: Scope, installer: Installer) -> Setup {
+        Setup { id: "x", repo: "o/x", installer, scope, exe: "x.exe", uninstaller: "unins000.exe", zero_revision: false }
+    }
+
+    fn inno_file() -> Vec<u8> {
+        [&[0x4d, 0x5a][..], &[0; 3000], b"Inno Setup Setup Data (6.4.3) (u)", &[0; 100]].concat()
+    }
+
+    fn nsis_file() -> Vec<u8> {
+        [&[0x4d, 0x5a][..], &[0; 5000], b"\xef\xbe\xad\xdeNullsoftInst", &[0; 100]].concat()
+    }
+
+    #[test]
+    fn silent_switches_are_the_documented_ones_and_keep_a_folder_with_spaces_whole() {
+        let inno = Installer::Inno.install_args(FOLDER).unwrap();
+        assert_eq!(&inno[..3], ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"]);
+        assert!(inno.contains(&"/CURRENTUSER".to_string()), "per user, never per machine");
+        assert_eq!(inno.last().unwrap(), &format!("/DIR=\"{FOLDER}\""));
+        let nsis = Installer::Nsis.install_args(FOLDER).unwrap();
+        assert_eq!(nsis, ["/S".to_string(), format!("/D={FOLDER}")], "/D= is last and unquoted");
+        assert_eq!(Installer::Inno.uninstall_args(FOLDER).unwrap(), ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"]);
+        assert_eq!(Installer::Nsis.uninstall_args(FOLDER).unwrap(), ["/S".to_string(), format!("_?={FOLDER}")]);
+    }
+
+    #[test]
+    fn a_folder_that_could_end_the_argument_or_start_another_is_refused() {
+        for bad in ["C:\\a\"b", "C:\\a\nb", "C:\\a\\", "apps\\x", "\\\\server\\share\\x", "C:\\a /S", "C:\\a|b", "C:\\a*", "C:/a"] {
+            assert!(Installer::Inno.install_args(bad).is_err(), "{bad:?}");
+            assert!(Installer::Nsis.uninstall_args(bad).is_err(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn the_family_is_read_from_the_file_and_unknown_ones_are_not_run() {
+        assert_eq!(Installer::sniff(inno_file().as_slice()).unwrap(), Some(Installer::Inno));
+        assert_eq!(Installer::sniff(nsis_file().as_slice()).unwrap(), Some(Installer::Nsis));
+        assert_eq!(Installer::sniff(&b"MZ plain executable, no installer inside"[..]).unwrap(), None);
+        assert_eq!(Installer::sniff(&[][..]).unwrap(), None);
+        let both = [inno_file(), nsis_file()].concat();
+        assert_eq!(Installer::sniff(both.as_slice()).unwrap(), None, "a file with both marks is not guessed");
+        let wrong = setup(Scope::PerUser, Installer::Inno);
+        assert!(wrong.accepts(Some(Installer::Inno)).is_ok());
+        assert!(wrong.accepts(Some(Installer::Nsis)).unwrap_err().contains("not the Inno Setup one"));
+        assert!(wrong.accepts(None).unwrap_err().contains("not run"));
+    }
+
+    #[test]
+    fn a_mark_cut_by_the_end_of_a_block_is_still_found() {
+        let mut file = vec![0u8; (1 << 20) - 10];
+        file.extend_from_slice(b"Inno Setup Setup Data (5.6.1)");
+        assert_eq!(Installer::sniff(file.as_slice()).unwrap(), Some(Installer::Inno));
+    }
+
+    #[test]
+    fn a_setup_that_needs_administrator_rights_is_refused_and_says_so() {
+        assert_eq!(setup(Scope::PerUser, Installer::Nsis).refusal("Geany"), None);
+        let said = setup(Scope::Administrator, Installer::Nsis).refusal("Geany").unwrap();
+        assert!(said.contains("Geany") && said.contains("administrator"), "{said}");
+    }
+
+    /// Every app of the table is per user, has a receipt for each version it lists, and no receipt is repeated.
+    #[test]
+    fn the_table_is_per_user_and_every_receipt_is_a_full_digest_of_a_listed_repository() {
+        for setup in APPS {
+            assert_eq!(setup.scope, Scope::PerUser, "{}: the table lists only what the launcher installs", setup.id);
+            assert!(
+                !setup.exe.is_empty()
+                    && !setup.uninstaller.is_empty()
+                    && !setup.exe.contains(['/', '\\'])
+                    && !setup.uninstaller.contains(['/', '\\'])
+            );
+            assert!(RECEIPTS.iter().filter(|receipt| receipt.repo == setup.repo).count() >= 2, "{}: needs the old and the new version", setup.id);
+        }
+        for receipt in RECEIPTS {
+            assert!(receipt.name.ends_with(".exe") && receipt.size > 0, "{}", receipt.name);
+            assert!(
+                receipt.sha256.len() == 64 && receipt.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
+                "{}",
+                receipt.name
+            );
+            assert!(APPS.iter().any(|setup| setup.repo == receipt.repo), "{}: a receipt without an app", receipt.name);
+            assert_eq!(
+                RECEIPTS.iter().filter(|other| other.repo == receipt.repo && other.tag == receipt.tag && other.name == receipt.name).count(),
+                1
+            );
+        }
+    }
+}

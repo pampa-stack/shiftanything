@@ -2392,8 +2392,10 @@ fn planned_asset_on(
         && options.install_locations.folder(app.id).is_some()
         // An app that only comes as an app folder has no AppImage to put there: the choice doesn't apply to it.
         && artcraft_launcher_core::archivi_linux::recipe(&stems).is_none();
-    let kinds = if existing.is_none() && record.is_some_and(|r| r.kind == PackageKind::PortableZip) {
-        vec![PackageKind::PortableZip]
+    let kinds = if let Some(kept) =
+        record.map(|r| r.kind).filter(|kind| existing.is_none() && matches!(kind, PackageKind::PortableZip | PackageKind::SetupExe))
+    {
+        vec![kept]
     } else if custom_linux {
         vec![artcraft_launcher_core::PackageKind::AppImage]
     } else {

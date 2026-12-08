@@ -556,7 +556,7 @@ fn download_suffix_ok(rest: &str) -> bool {
     let (Some(tag), Some(name), None) = (parts.next(), parts.next(), parts.next()) else {
         return false;
     };
-    valid_tag(tag) && valid_file_name(name)
+    valid_tag(tag) && valid_file_name(&name.replace("%20", " "))
 }
 
 /// Any `.` or `..` path segment that could climb out of the repository.
@@ -855,7 +855,10 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
                     let name = a["name"].as_str().filter(|n| valid_file_name(n))?.to_string();
                     let url = a["browser_download_url"]
                         .as_str()
-                        .filter(|u| download_url_under(u, &prefix) && *u == format!("{prefix}{tag}/{name}"))?
+                        .filter(|u| {
+                            download_url_under(u, &prefix)
+                                && (*u == format!("{prefix}{tag}/{name}") || *u == format!("{prefix}{tag}/{}", name.replace(' ', "%20")))
+                        })?
                         .to_string();
                     let sha256 = a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).filter(|h| is_hex64(h)).map(str::to_ascii_lowercase);
                     // Reviewed package bytes, tied to this exact official repository/tag/name.
@@ -1395,6 +1398,7 @@ pub fn publisher_downloads_url(repo: &str) -> Option<&'static str> {
     match repo {
         "https://invent.kde.org/multimedia/kid3" => Some("https://sourceforge.net/projects/kid3/files/kid3/"),
         "https://invent.kde.org/education/labplot" => Some("https://download.kde.org/stable/labplot/"),
+        "https://gitlab.com/wireshark/wireshark" => Some("https://www.wireshark.org/download/osx/"),
         _ => None,
     }
 }
@@ -1404,6 +1408,10 @@ pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
     let bare = tag.strip_prefix('v')?;
     let version = crate::version::parse(bare)?;
     if version.to_string() != bare || !version.pre.is_empty() || !version.build.is_empty() {
+        return None;
+    }
+    // Official ReleaseNumbers: odd minors were development before major 5.
+    if repo == crate::curated::WIRESHARK.repo && version.major < 5 && version.minor % 2 != 0 {
         return None;
     }
     Some(Release {
@@ -1537,7 +1545,7 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 }
 
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
-    if app.uses_sourceforge_releases() || app.uses_labplot_releases() {
+    if app.uses_sourceforge_releases() || app.uses_labplot_releases() || app.uses_wireshark_releases() {
         return !release.prerelease
             && publisher_mac_release(app.repo, &release.tag).is_some_and(|expected| {
                 expected.version == release.version && expected.html_url == release.html_url && expected.assets.contains(asset)
@@ -2411,6 +2419,12 @@ pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("https://gitlab.com/wireshark/wireshark", "v4.6.10") => {
+            &[("Wireshark 4.6.10.dmg", 143_928_564, "1fa2b3cca5da747eedb83cb023f46b876edbf54dcc234b7d2a80863f417f036b")]
+        }
+        ("https://gitlab.com/wireshark/wireshark", "v5.0.0") => {
+            &[("Wireshark 5.0.0.dmg", 151_314_290, "a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a")]
+        }
         ("https://invent.kde.org/education/labplot", "v2.12.0") => {
             &[("labplot-2.12.0-arm64.dmg", 211_011_569, "b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403")]
         }
@@ -3923,6 +3937,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .chain(crate::windows_setups::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let archive_url = match (repo, tag, name) {
+            ("https://gitlab.com/wireshark/wireshark", "v4.6.10", "Wireshark 4.6.10.dmg") => {
+                Some("https://www.wireshark.org/download/osx/all-versions/Wireshark%204.6.10.dmg")
+            }
+            ("https://gitlab.com/wireshark/wireshark", "v5.0.0", "Wireshark 5.0.0.dmg") => {
+                Some("https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg")
+            }
             ("https://invent.kde.org/education/labplot", "v2.12.0", "labplot-2.12.0-arm64.dmg") => {
                 Some("https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg")
             }
@@ -4044,10 +4064,17 @@ pub fn parse_sha256sums(text: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-/// A bare file name we'd be willing to save: only `[A-Za-z0-9._+-]`, no leading or trailing dot,
-/// and not a name Windows reserves for a device (`CON`, `nul.txt`, `COM1.msi`).
+/// A bare file name we'd be willing to save: ASCII letters, digits, `._+-` and internal
+/// spaces; no traversal, leading option/space/dot, trailing space/dot or Windows device name.
+/// Native downloads additionally bind a spaced name to the release's exact asset receipt.
 pub fn valid_file_name(name: &str) -> bool {
-    name.len() <= 200 && !name.starts_with('.') && !name.ends_with('.') && plain_name(name) && !windows_device(name)
+    !name.is_empty()
+        && name.len() <= 200
+        && !name.starts_with(['.', '-', ' '])
+        && !name.ends_with(['.', ' '])
+        && !name.contains("..")
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-+ ".contains(&b))
+        && !windows_device(name)
 }
 
 fn windows_device(name: &str) -> bool {
@@ -4784,7 +4811,7 @@ mod tests {
             platform::pick_asset,
         };
         let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"])] {
+        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"]), (crate::curated::WIRESHARK, ["v4.6.10", "v5.0.0"])] {
             let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
             let matches_receipt = |rel: &Release| rel.assets.iter().any(|asset| qualified_mac_dmg_asset(&app, rel, asset));
             // LabPlot keeps its measured receipts, but the failed isolated cycle withdrew its Mac qualification (#427).
@@ -5131,6 +5158,33 @@ mod tests {
     }
 
     #[test]
+    fn github_spaced_asset_keeps_exact_official_name_and_encoded_url() {
+        let name = "Own official disk image.dmg";
+        let make = |suffix: &str| {
+            let mut value: serde_json::Value = serde_json::from_str(&api_json("unused")).unwrap();
+            value["assets"][0]["name"] = name.into();
+            value["assets"][0]["browser_download_url"] = format!("{}v0.5.0/{suffix}", download_prefix(REPO)).into();
+            parse_github_release(&value.to_string(), REPO).unwrap()
+        };
+        for suffix in [name, "Own%20official%20disk%20image.dmg"] {
+            let parsed = make(suffix);
+            assert_eq!(parsed.assets[0].name, name);
+            assert_eq!(parsed.assets[0].sha256.as_deref(), Some(HASH));
+            assert_eq!(parsed.assets[0].size, 123);
+        }
+        for suffix in [
+            "own%20official%20disk%20image.dmg",
+            "Own%2520official%2520disk%2520image.dmg",
+            "../Own%20official%20disk%20image.dmg",
+            "Own%20official%2fdisk%20image.dmg",
+            "Own%20official%5cdisk%20image.dmg",
+            "Own%20official%20disk%20image.dmg%20",
+        ] {
+            assert!(make(suffix).assets.is_empty(), "{suffix}");
+        }
+    }
+
+    #[test]
     fn drops_downloads_that_point_elsewhere() {
         for url in ["https://evil.example/photocraft.dmg", "https://github.com/storytold/other/releases/download/v1/x.dmg", "javascript:alert(1)"] {
             let r = parse_github_release(&api_json(url), REPO).unwrap();
@@ -5435,7 +5489,6 @@ mod tests {
             ".hidden",
             "c:x",
             "x\u{0}",
-            "a b.dmg",
             "a%2e.msi",
             "a#b",
             "evil\u{202e}gpj.exe",
@@ -5458,8 +5511,19 @@ mod tests {
             "COM10.txt",
             "COM0.msi",
             "lpt0",
+            "Own official disk image.dmg",
         ] {
             assert!(valid_file_name(good), "{good:?}");
+        }
+    }
+
+    #[test]
+    fn spaced_file_names_keep_path_and_shell_boundaries() {
+        assert!(valid_file_name("Wireshark 4.6.10.dmg"));
+        assert!(valid_file_name("Wireshark 5.0.0.dmg"));
+        for bad in ["a /b.dmg", "a \\b.dmg", "a ..b.dmg", "a\tb.dmg", "a\nb.dmg", "a\rb.dmg", "a\0b.dmg", "-a b.dmg", " a.dmg", "a.dmg ", "a b.dmg."]
+        {
+            assert!(!valid_file_name(bad), "{bad:?}");
         }
     }
 

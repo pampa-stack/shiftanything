@@ -72,6 +72,44 @@ class VerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'timeout after 300s'):
             self.run_gate(progress(), timeout=True)
 
+    def transient_gate(self, mode):
+        clock = [0.0]
+        sleeps = []
+        def result(code, text):
+            return subprocess.CompletedProcess([], code, text, '')
+        def run(args, **kwargs):
+            unreadable = clock[0] < 0.5 or mode != 'readable'
+            vanished = mode == 'vanished' and clock[0] >= 0.5
+            if args[0].endswith('/window-info'):
+                return (result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42') if vanished
+                        else result(0, 'CGWINDOW pid=42 width=400 height=70 onscreen=true'))
+            if args[0].endswith('/verification-window'):
+                observed = progress()
+                if unreadable:
+                    observed['windows'] = []
+                return result(0, json.dumps(observed))
+            return result(1, 'NO WINDOWS trusted=true') if unreadable else result(0, '0 AXWindow')
+        def sleep(seconds):
+            sleeps.append(seconds)
+            clock[0] += seconds
+        with patch.object(common.subprocess, 'run', side_effect=run), \
+             patch.object(common.time, 'monotonic', side_effect=lambda: clock[0]), \
+             patch.object(common.time, 'sleep', side_effect=sleep):
+            accepted = common.system_window(Path('/own'), 'CoreServicesUIAgent', '42', 'JASP')
+        self.assertTrue(accepted)
+        self.assertGreater(len(sleeps), 0)
+
+    def test_cg_window_with_empty_ax_is_pending_until_complete_read(self):
+        self.transient_gate('readable')
+
+    def test_unreadable_cg_window_cannot_allow_continuing(self):
+        with self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+            self.transient_gate('unreadable')
+
+    def test_window_vanished_before_identification_still_stops(self):
+        with self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+            self.transient_gate('vanished')
+
     def test_exact_owner_app_text_and_complete_single_window_are_required(self):
         invalid = []
         for field, value in [('owner', 'SecurityAgent'), ('incomplete', True)]:

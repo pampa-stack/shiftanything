@@ -8,7 +8,13 @@ use artcraft_launcher_core::{
 use crate::http::Http;
 
 pub(super) fn source(repo: &str) -> Source {
-    if repo == curated::LABPLOT.repo { Source::Kde } else { Source::SourceForge }
+    if repo == curated::WIRESHARK.repo {
+        Source::Wireshark
+    } else if repo == curated::LABPLOT.repo {
+        Source::Kde
+    } else {
+        Source::SourceForge
+    }
 }
 
 pub(super) fn releases(http: &Http, repo: &str, latest_only: bool) -> Result<Vec<Release>, String> {
@@ -19,7 +25,16 @@ pub(super) fn releases(http: &Http, repo: &str, latest_only: bool) -> Result<Vec
 
 fn parse(repo: &str, text: &str, latest_only: bool) -> Result<Vec<Release>, String> {
     let base = release::publisher_downloads_url(repo).ok_or("Unsupported release publisher")?;
-    let mut releases = if repo == curated::LABPLOT.repo {
+    let mut releases = if repo == curated::WIRESHARK.repo {
+        text.split("href=\"")
+            .skip(1)
+            .filter_map(|part| {
+                let (href, _) = part.split_once('"')?;
+                let version = href.strip_prefix("Wireshark%20")?.strip_suffix(".dmg")?;
+                release::publisher_mac_release(repo, &format!("v{version}"))
+            })
+            .collect::<Vec<_>>()
+    } else if repo == curated::LABPLOT.repo {
         text.split("href=\"")
             .skip(1)
             .filter_map(|part| {
@@ -65,6 +80,24 @@ fn parse(repo: &str, text: &str, latest_only: bool) -> Result<Vec<Release>, Stri
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn wireshark_current_index_rejects_foreign_intel_candidates_and_old_development_versions() {
+        let text = r#"<a href="Wireshark%204.6.10.dmg">old</a>
+            <a href="Wireshark%205.0.0.dmg">current</a>
+            <a href="Wireshark%205.1.0.dmg">future stable after major 5</a>
+            <a href="Wireshark%204.7.4.dmg">old development numbering</a>
+            <a href="Wireshark%209.0.0rc1.dmg">candidate</a>
+            <a href="Wireshark%209.0.0%20Intel%2064.dmg">Intel</a>
+            <a href="https://evil.test/Wireshark%209.0.0.dmg">foreign</a>
+            <a href="../Wireshark%209.0.0.dmg">escape</a>
+            <a href="Wireshark%209.0.0.dmg?query">query</a>
+            <a href="Stratoshark%209.0.0.dmg">different app</a>"#;
+        let parsed = parse(curated::WIRESHARK.repo, text, false).unwrap();
+        assert_eq!(parsed.iter().map(|rel| rel.tag.as_str()).collect::<Vec<_>>(), ["v5.1.0", "v5.0.0", "v4.6.10"]);
+        assert!(parsed[0].assets.is_empty());
+        assert!(parsed[1..].iter().all(|rel| !rel.assets.is_empty()));
+    }
+
     use artcraft_launcher_core::curated;
 
     #[test]

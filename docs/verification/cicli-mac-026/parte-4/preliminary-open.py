@@ -86,35 +86,58 @@ def system_windows(root, verifying_app=None):
 
 
 def system_window(root, agent, pid, verifying_app, deadline=None):
+    read_deadline = time.monotonic() + 3 if agent == 'CoreServicesUIAgent' and verifying_app else None
     def observe(args):
         timeout = 20 if deadline is None else min(20, deadline - time.monotonic())
+        if read_deadline is not None:
+            timeout = min(timeout, read_deadline - time.monotonic())
+            if timeout <= 0:
+                raise RuntimeError('STOP system window unreadable after 3s; never answered')
         if timeout <= 0:
             raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
-        return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
-    windows = observe([str(root / 'window-info'), pid])
-    window_state = windows.stdout + windows.stderr
-    visible = windows.returncode == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
-    if not visible and not (windows.returncode == 1 and window_state.strip() == 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + pid):
-        raise RuntimeError('STOP cannot read system CG windows: ' + agent)
-    tree = observe([str(root / 'ax'), pid, 'tree'])
-    state = tree.stdout + tree.stderr
-    if visible or 'AXWindow' in state:
+        try:
+            return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            raise RuntimeError('STOP system window read timed out; never answered') from error
+    pending = None
+    while True:
+        windows = observe([str(root / 'window-info'), pid])
+        window_state = windows.stdout + windows.stderr
+        visible = windows.returncode == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
+        if not visible and not (windows.returncode == 1 and window_state.strip() == 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + pid):
+            raise RuntimeError('STOP cannot read system CG windows: ' + agent)
+        tree = observe([str(root / 'ax'), pid, 'tree'])
+        state = tree.stdout + tree.stderr
+        if tree.returncode and not (tree.returncode == 1 and 'NO WINDOWS' in state and 'trusted=true' in state):
+            raise RuntimeError('STOP cannot read system windows: ' + agent)
+        if not visible and 'AXWindow' not in state:
+            if pending is not None:
+                raise RuntimeError('STOP system window disappeared before identification; never answered')
+            return False
+        retry = False
         if agent == 'CoreServicesUIAgent' and verifying_app:
             detail = observe([str(root / 'verification-window'), pid])
             try:
                 observation = json.loads(detail.stdout) if detail.returncode == 0 else {}
-                allowed = isinstance(observation, dict) and verification_only(observation, verifying_app)
+                allowed = visible and isinstance(observation, dict) and verification_only(observation, verifying_app)
+                # Retry only missing/incomplete evidence, never a complete foreign dialog.
+                retry = detail.returncode == 1 or (detail.returncode == 0 and isinstance(observation, dict)
+                         and observation.get('owner') == agent
+                         and (observation.get('incomplete') is True or not observation.get('windows')))
             except (ValueError, TypeError, AttributeError):
                 allowed = False
-            if allowed:
-                print('VERIFICATION OBSERVER\n' + detail.stdout, flush=True)
-                return True
             print('VERIFICATION OBSERVER\n' + detail.stdout + detail.stderr, flush=True)
+            if allowed:
+                return True
         print('SYSTEM WINDOW ' + agent + '\n' + window_state + '\nAX\n' + state, flush=True)
+        if retry:
+            if pending is None:
+                pending = time.monotonic()
+                print('STOP pending identification; read-only retries for at most 3s; no app action', flush=True)
+            if time.monotonic() - pending < 3:
+                time.sleep(0.25)
+                continue
         raise RuntimeError('STOP system window; never answered')
-    if tree.returncode and 'NO WINDOWS' not in state:
-        raise RuntimeError('STOP cannot read system windows: ' + agent)
-    return False
 
 def main():
     app_id, home, out = sys.argv[1:]

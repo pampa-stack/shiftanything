@@ -1,0 +1,13 @@
+Ritiro LabPlot: test esistente rosso sullo SHA 94e8a2cd57857e8a919ff49149670b231883c6a5.
+Esecuzione reale Air, CARGO_TARGET_DIR=<air-worktree>/.prova/target, CARGO_BUILD_JOBS=4.
+Comando: cargo test -p artcraft-launcher-core --no-fail-fast
+Nessuna app aperta. Nessun test nuovo o indebolito.
+
+platform::tests::no_card_offers_a_system_without_a_recipe_and_a_proof FAILED
+offered without a recipe and a proof: ["labplot on MacOs Arm64"]
+test result: FAILED. 453 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out
+Integration: 2 passed, 0 failed.
+
+Issue #429: togliere la qualifica JSON non bastava, il filtro offriva ancora la fonte KDE su Mac.
+Correzione: LabPlot nella tabella delle ricette parziali, solo Linux già verificato. Fonte KDE implementata ma non offerta su Mac; qualifica Linux intatta.
+La stessa suite esistente deve tornare verde nella verifica finale post-correzione.

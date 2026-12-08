@@ -1148,7 +1148,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 46] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 47] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -1158,6 +1158,7 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 46] = [
     ("qalculate", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfarranger", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("jasp", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("labplot", &[VERIFIED_ON_LINUX]),
     ("screentogif", &[VERIFIED_ON_WINDOWS]),
     ("locally-uncensored", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("solidcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),

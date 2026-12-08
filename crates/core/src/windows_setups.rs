@@ -76,13 +76,13 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
-        id: "jan",
-        repo: "janhq/jan",
-        installer: Installer::Nsis,
+        id: "sigil",
+        repo: "Sigil-Ebook/Sigil",
+        installer: Installer::Inno,
         scope: Scope::PerUser,
-        exe: "Jan-Desktop.exe",
-        uninstaller: "uninstall.exe",
-        zero_revision: false,
+        exe: "Sigil.exe",
+        uninstaller: "unins000.exe",
+        zero_revision: true,
         version_from: VersionFrom::Exe,
     },
     Setup {
@@ -189,18 +189,18 @@ pub const APPS: &[Setup] = &[
 
 pub const RECEIPTS: &[Receipt] = &[
     Receipt {
-        repo: "janhq/jan",
-        tag: "v0.8.7",
-        name: "Jan_0.8.7_x64-setup.exe",
-        size: 559_876_648,
-        sha256: "d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952",
+        repo: "Sigil-Ebook/Sigil",
+        tag: "2.8.1",
+        name: "Sigil-2.8.1-Windows-x64-Setup.exe",
+        size: 146_876_685,
+        sha256: "9370ffd21c2c650201019ab6b8b8bc2c28e142689cb62cfe77344d82e62a03d7",
     },
     Receipt {
-        repo: "janhq/jan",
-        tag: "v0.8.8",
-        name: "Jan_0.8.8_x64-setup.exe",
-        size: 571_697_752,
-        sha256: "08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b",
+        repo: "Sigil-Ebook/Sigil",
+        tag: "2.8.6",
+        name: "Sigil-2.8.6-Windows-x64-Setup.exe",
+        size: 150_104_398,
+        sha256: "95cf12e2611f5cbf38ba079281f7806f696c6e7c81ba5c52112508be2a482d6b",
     },
     Receipt {
         repo: "milind-soni/OpenMausBot",

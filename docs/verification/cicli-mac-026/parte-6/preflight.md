@@ -1,6 +1,6 @@
 # Filtro statico Air delle 64 coppie
 
-Aggiornamento UTC 2026-12-08T21:14:40Z; PARZIALE: 72/128 pacchetti, nessuna app aperta.
+Aggiornamento UTC 2026-12-08T21:22:03Z; PARZIALE: 104/128 pacchetti, nessuna app aperta.
 
 Fonte statica BUILT-FROM: `c5e725e8c80a98b6d370dd92260ff559e2e82b8b`, hash dei quattro sorgenti in [static-built-from.json](static-built-from.json). Helper parte4 riusato con strada A esplicita per Qt; importare CFPreferences non dimostra una scrittura fuori profilo. Filtro runtime ricorsivo ancora obbligatorio per chi passa. Nessun PKG o codice app eseguito.
 
@@ -11,27 +11,27 @@ Ogni pacchetto viene scaricato e ispezionato separatamente; ricevuta byte/SHA co
 | normcap | firma | [0.5.9](static-receipts/normcap-previous.json): firma Developer ID valida assente | [0.6.0](static-receipts/normcap-current.json): firma Developer ID valida assente |
 | mailcraft | firma | [0.15.0](static-receipts/mailcraft-previous.json): firma Developer ID valida assente | [0.16.0](static-receipts/mailcraft-current.json): firma Developer ID valida assente |
 | xournal | firma | [1.3.7](static-receipts/xournal-previous.json): firma Developer ID valida assente | [1.3.8](static-receipts/xournal-current.json): firma Developer ID valida assente |
-| czkawka | altro | da ispezionare | da ispezionare |
+| czkawka | altro | [12.0.1](static-receipts/czkawka-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [12.0.2](static-receipts/czkawka-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | darktable | firma | [5.6.1](static-receipts/darktable-previous.json): firma Developer ID valida assente | [5.6.2](static-receipts/darktable-current.json): firma Developer ID valida assente |
-| rawtherapee | altro | da ispezionare | da ispezionare |
+| rawtherapee | altro | [5.12](static-receipts/rawtherapee-previous.json): DMG non leggibile o con SLA: non montato, nessuna risposta | [5.13](static-receipts/rawtherapee-current.json): DMG non leggibile o con SLA: non montato, nessuna risposta |
 | librecad | firma | [2.2.1.5](static-receipts/librecad-previous.json): firma Developer ID valida assente | [2.2.1.6](static-receipts/librecad-current.json): firma Developer ID valida assente |
-| ultimaker-cura | altro | da ispezionare | da ispezionare |
+| ultimaker-cura | altro | [5.14.0](static-receipts/ultimaker-cura-previous.json): DMG non leggibile o con SLA: non montato, nessuna risposta | [5.14.1](static-receipts/ultimaker-cura-current.json): DMG non leggibile o con SLA: non montato, nessuna risposta |
 | nicotine | firma | [3.3.10](static-receipts/nicotine-previous.json): firma Developer ID valida assente | [3.3.11](static-receipts/nicotine-current.json): firma Developer ID valida assente |
 | dosbox-x | firma | [2026.10.01](static-receipts/dosbox-x-previous.json): firma Developer ID valida assente | [2026.12.01](static-receipts/dosbox-x-current.json): firma Developer ID valida assente |
-| scilab | altro | da ispezionare | da ispezionare |
+| scilab | altro | [2026.1.0](static-receipts/scilab-previous.json): architettura arm64 del main non verificabile: lipo rifiuta il file | [2027.0.0](static-receipts/scilab-current.json): architettura arm64 del main non verificabile: lipo rifiuta il file |
 | openrgb | firma | [1.0](static-receipts/openrgb-previous.json): firma Developer ID valida assente | [1.1](static-receipts/openrgb-current.json): firma Developer ID valida assente |
-| angryip | altro | da ispezionare | da ispezionare |
+| angryip | altro | [3.12.1](static-receipts/angryip-previous.json): architettura arm64 del main non verificabile: lipo rifiuta il file | [3.12.2](static-receipts/angryip-current.json): architettura arm64 del main non verificabile: lipo rifiuta il file |
 | logseq | TCC | da ispezionare | da ispezionare |
-| pdfsam-basic | altro | da ispezionare | da ispezionare |
+| pdfsam-basic | altro | [6.0.10](static-receipts/pdfsam-basic-previous.json): DMG non leggibile o con SLA: non montato, nessuna risposta | [6.0.11](static-receipts/pdfsam-basic-current.json): DMG non leggibile o con SLA: non montato, nessuna risposta |
 | rapidraw | firma | [1.7.2](static-receipts/rapidraw-previous.json): firma Developer ID valida assente | [1.7.3](static-receipts/rapidraw-current.json): firma Developer ID valida assente |
 | nomacs | firma | [3.22.4](static-receipts/nomacs-previous.json): firma Developer ID valida assente | [3.22.5](static-receipts/nomacs-current.json): firma Developer ID valida assente |
 | furnace | firma | [0.6.8.2](static-receipts/furnace-previous.json): firma Developer ID valida assente | [0.6.8.3](static-receipts/furnace-current.json): firma Developer ID valida assente |
 | peazip | firma | [11.4.0](static-receipts/peazip-previous.json): firma Developer ID valida assente | [11.5.0](static-receipts/peazip-current.json): firma Developer ID valida assente |
 | nimbalyst | TCC | da ispezionare | da ispezionare |
 | cloudcli | TCC | da ispezionare | da ispezionare |
-| vibe-kanban | altro | da ispezionare | da ispezionare |
+| vibe-kanban | altro | [0.1.47.1795936102](static-receipts/vibe-kanban-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [0.1.48.1796459290](static-receipts/vibe-kanban-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | vikunja | firma | [2.7.1](static-receipts/vikunja-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [2.8.0](static-receipts/vikunja-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
-| silverbullet | altro | da ispezionare | da ispezionare |
+| silverbullet | altro | [3.0.0](static-receipts/silverbullet-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [3.0.1](static-receipts/silverbullet-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | esearch | firma | [15.7.1](static-receipts/esearch-previous.json): firma Developer ID valida assente | [15.8.0](static-receipts/esearch-current.json): firma Developer ID valida assente |
 | chainner | firma | [0.26.0](static-receipts/chainner-previous.json): firma Developer ID valida assente | [0.26.1](static-receipts/chainner-current.json): firma Developer ID valida assente |
 | filee | firma | [2.4.1](static-receipts/filee-previous.json): firma Developer ID valida assente | [2.5.0](static-receipts/filee-current.json): firma Developer ID valida assente |
@@ -45,14 +45,14 @@ Ogni pacchetto viene scaricato e ispezionato separatamente; ricevuta byte/SHA co
 | flameshot | firma | [14.0.0](static-receipts/flameshot-previous.json): firma Developer ID valida assente | [15.0.0](static-receipts/flameshot-current.json): firma Developer ID valida assente |
 | nuclear | firma | [1.57.0](static-receipts/nuclear-previous.json): firma Developer ID valida assente | [1.58.0](static-receipts/nuclear-current.json): firma Developer ID valida assente |
 | openhands-canvas | firma | [1.50.0](static-receipts/openhands-canvas-previous.json): firma Developer ID valida assente | [1.51.0](static-receipts/openhands-canvas-current.json): firma Developer ID valida assente |
-| syncthing | altro | da ispezionare | da ispezionare |
+| syncthing | altro | [2.1.7](static-receipts/syncthing-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [2.2.0](static-receipts/syncthing-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | textgen | firma | [3.22](static-receipts/textgen-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [3.23](static-receipts/textgen-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
-| adguard-home | altro | da ispezionare | da ispezionare |
-| certimate | altro | da ispezionare | da ispezionare |
+| adguard-home | altro | [1.0.1](static-receipts/adguard-home-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [1.0.2](static-receipts/adguard-home-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
+| certimate | altro | [0.4.38](static-receipts/certimate-previous.json): nessun bundle app unico; eventuali pkg/helper non eseguiti | [0.4.39](static-receipts/certimate-current.json): nessun bundle app unico; eventuali pkg/helper non eseguiti |
 | easytier | firma | [2.4.5](static-receipts/easytier-previous.json): firma Developer ID valida assente | [2.6.4](static-receipts/easytier-current.json): firma Developer ID valida assente |
-| gui-for-singbox | altro | da ispezionare | da ispezionare |
-| sniffnet | altro | da ispezionare | da ispezionare |
-| deskflow | altro | da ispezionare | da ispezionare |
+| gui-for-singbox | altro | [1.28.1](static-receipts/gui-for-singbox-previous.json): InvalidFileException: Invalid file | [1.29.0](static-receipts/gui-for-singbox-current.json): InvalidFileException: Invalid file |
+| sniffnet | altro | [1.5.1](static-receipts/sniffnet-previous.json): architettura arm64 del main non verificabile: lipo rifiuta il file | [1.6.0](static-receipts/sniffnet-current.json): architettura arm64 del main non verificabile: lipo rifiuta il file |
+| deskflow | altro | [1.26.0](static-receipts/deskflow-previous.json): DMG non leggibile o con SLA: non montato, nessuna risposta | [1.27.0](static-receipts/deskflow-current.json): DMG non leggibile o con SLA: non montato, nessuna risposta |
 | parabolic | altro | da ispezionare | da ispezionare |
 | mattermost | TCC | da ispezionare | da ispezionare |
 | blinko | firma | [1.8.8](static-receipts/blinko-previous.json): firma Developer ID valida assente | [1.8.9](static-receipts/blinko-current.json): firma Developer ID valida assente |
@@ -69,10 +69,10 @@ Ogni pacchetto viene scaricato e ispezionato separatamente; ricevuta byte/SHA co
 | mimi | firma | [1.7.15](static-receipts/mimi-previous.json): firma Developer ID valida assente | [1.7.16](static-receipts/mimi-current.json): firma Developer ID valida assente |
 | readany | firma | [1.3.6](static-receipts/readany-previous.json): firma Developer ID valida assente | [1.3.7](static-receipts/readany-current.json): firma Developer ID valida assente |
 | open-dronelog | firma | [3.4.0](static-receipts/open-dronelog-previous.json): firma Developer ID valida assente | [4.0.0](static-receipts/open-dronelog-current.json): firma Developer ID valida assente |
-| ueli | firma | da ispezionare | da ispezionare |
+| ueli | firma | [9.29.1](static-receipts/ueli-previous.json): firma Developer ID valida assente | [9.29.2](static-receipts/ueli-current.json): firma Developer ID valida assente |
 | kensaku | altro | da ispezionare | da ispezionare |
-| frpc-desktop | firma | da ispezionare | da ispezionare |
+| frpc-desktop | firma | [2.1.0](static-receipts/frpc-desktop-previous.json): PASS statico | [2.1.1](static-receipts/frpc-desktop-current.json): PASS statico |
 
-Coppie con entrambe le versioni PASS statico: **0**. Nessuna al momento.
+Coppie con entrambe le versioni PASS statico: **1**. frpc-desktop
 
 PASS statico non equivale a ciclo verificato. 0 qualifiche aggiunte da questo referto.

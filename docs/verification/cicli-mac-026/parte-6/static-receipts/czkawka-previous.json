@@ -1,0 +1,42 @@
+{
+  "id": "czkawka-previous",
+  "url": "https://github.com/qarmin/czkawka/releases/download/12.0.1/mac_krokiet_all_backends_arm64.zip",
+  "filename": "mac_krokiet_all_backends_arm64.zip",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:15:42+0100",
+  "checks": {
+    "extractors": [
+      "ditto"
+    ],
+    "bundles": [],
+    "archive_entries": [
+      "krokiet",
+      "krokiet_femtovg_wgpu.sh",
+      "krokiet_winit_femtovg.sh",
+      "krokiet_winit_skia_opengl.sh",
+      "krokiet_winit_skia_vulkan.sh",
+      "krokiet_winit_software.sh"
+    ]
+  },
+  "bytes": 29355676,
+  "sha256": "71a14507fc3ba7738c8ebc134e8d48940b3a7251148b9452ca93adfa5767fcb8",
+  "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+  "published_receipt": {
+    "bytes": 29355676,
+    "sha256": "71a14507fc3ba7738c8ebc134e8d48940b3a7251148b9452ca93adfa5767fcb8"
+  },
+  "app_id": "czkawka",
+  "pair_index": 0,
+  "first_filter_group": "altro",
+  "official_package": {
+    "version": "12.0.1",
+    "tag": "12.0.1",
+    "name": "mac_krokiet_all_backends_arm64.zip",
+    "url": "https://github.com/qarmin/czkawka/releases/download/12.0.1/mac_krokiet_all_backends_arm64.zip",
+    "bytes": 29355676,
+    "sha256": "71a14507fc3ba7738c8ebc134e8d48940b3a7251148b9452ca93adfa5767fcb8",
+    "source": "https://github.com/qarmin/czkawka/releases/tag/12.0.1",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-07-29T16:35:31Z"
+  }
+}

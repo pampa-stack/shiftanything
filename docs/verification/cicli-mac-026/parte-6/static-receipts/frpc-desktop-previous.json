@@ -1,0 +1,59 @@
+{
+  "id": "frpc-desktop-previous",
+  "url": "https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.0/Frpc-Desktop_2.1.0_universal.dmg",
+  "filename": "Frpc-Desktop_2.1.0_universal.dmg",
+  "download_timeout": 300,
+  "at": "2026-12-08T22:15:27+0100",
+  "checks": {
+    "bundles": [
+      "Frpc-Desktop.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "Frpc-Desktop.app",
+        "identity": {
+          "CFBundleIdentifier": "priv.liujiawei.frpc.desktop",
+          "CFBundleShortVersionString": "2.1.0",
+          "CFBundleVersion": "2.1.0",
+          "CFBundleExecutable": "frpc-desktop"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=priv.liujiawei.frpc.desktop",
+          "TeamIdentifier=8ZBJUXQCR8"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Nanjing Qpace Technology Co., Ltd. (8ZBJUXQCR8)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [],
+        "preferences_imports": [],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 17517283,
+  "sha256": "3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2",
+  "stop": "",
+  "static_pass": true,
+  "published_receipt": {
+    "bytes": 17517283,
+    "sha256": "3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2"
+  },
+  "app_id": "frpc-desktop",
+  "pair_index": 0,
+  "first_filter_group": "firma",
+  "official_package": {
+    "version": "2.1.0",
+    "tag": "v2.1.0",
+    "name": "Frpc-Desktop_2.1.0_universal.dmg",
+    "url": "https://github.com/luckjiawei/frpc-desktop/releases/download/v2.1.0/Frpc-Desktop_2.1.0_universal.dmg",
+    "bytes": 17517283,
+    "sha256": "3c76bdb5fef543b60d999b7fce6e9680b0a8978f83d4d55fd45eac5d6bb61ce2",
+    "source": "https://github.com/luckjiawei/frpc-desktop/releases/tag/v2.1.0",
+    "architecture_evidence": "nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato",
+    "published_at": "2026-12-08T05:35:48Z"
+  }
+}

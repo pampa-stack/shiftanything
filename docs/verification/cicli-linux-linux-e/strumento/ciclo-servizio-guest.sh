@@ -55,7 +55,7 @@ say "GUEST $(uname -sr) $(. /etc/os-release; echo $PRETTY_NAME) probe=$(sha256su
 probe install
 cp "$root/old.entry.sha256" "$proof/entry-old.sha256"
 ls "$home"/data/applications/ 2>/dev/null | tee "$proof/desktop-entry.txt"; echo "(a service gets no menu entry)" >> "$proof/desktop-entry.txt"
-grep -q '^Exec=' "$home"/data/applications/*.desktop
+[ -z "$(ls "$home"/data/applications/*.desktop 2>/dev/null)" ]  # a service gets no menu entry: nothing may be written
 marker=$root/.after-install; : > "$marker"; sleep 1
 hold_open old
 { echo "## inside the app folder, newer than the install"; (cd "$folder" && find . -newer "$marker" -not -type d | sort); } > "$proof/scritture.txt"

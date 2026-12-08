@@ -133,6 +133,7 @@
   const permissions = [
     ['read', t('Leggere catalogo e stato', 'Read catalog and state')], ['install', t('Installare', 'Install')],
     ['update', t('Aggiornare', 'Update')], ['remove', t('Togliere', 'Remove')],
+    ['launcher_update', t('Aggiornare e riavviare il launcher', 'Update and restart the launcher')],
   ];
   const settings = dialog(t('Impostazioni', 'Settings'), `
     <section class="card"><h3>${t('Lingua', 'Language')}</h3>

@@ -4,7 +4,9 @@ Prove nella VM B Windows 11 x64 in Audit Mode come amministratore. Il runner ha 
 
 I [job](strumenti/) usano il verificatore ottenuto applicando la [patch](strumenti/verifier.patch) all’esempio del repository. Il primo job di ogni app scarica il verificatore dal relay locale della VM B; `pencil_move.ps1` definisce anche il ridimensionamento delle finestre usato da alcuni job successivi.
 
-## Notepad Next
+## Notepad Next (escluso dal conteggio Windows)
+
+Il runtime Visual C++ non è garantito: senza di esso l’app non parte (0xC0000135). La ricetta Windows è stata ritirata; il ciclo non viene conteggiato.
 
 Nella VM Windows 11 x64 il motore ha installato lo ZIP ufficiale [0.14](https://github.com/dail8859/NotepadNext/releases/tag/v0.14), aperto l’app, aggiornato a [0.15](https://github.com/dail8859/NotepadNext/releases/tag/v0.15), riaperto e rimosso l’app. Entrambe le finestre sono state lette ([prima](notepadnext/open-old.png), [dopo](notepadnext/open-new.png)); il [log](notepadnext/cycle.log) registra la rimozione dell’eseguibile e il medesimo SHA-256 prima e dopo del file sintetico, separato dal profilo reale. Non sono state provate altre funzioni dell’editor.
 
@@ -36,4 +38,4 @@ Il motore ha installato lo ZIP Windows x64 ufficiale [1.2.3](https://github.com/
 
 ## PeaZip
 
-Il motore ha installato lo ZIP Windows x64 ufficiale [11.4.0](https://github.com/peazip/PeaZip/releases/tag/11.4.0), aperto PeaZip, aggiornato a [11.5.0](https://github.com/peazip/PeaZip/releases/tag/11.5.0), riaperto e rimosso l’app. Entrambe le catture sono state lette ([prima](peazip/open-old.png), [dopo](peazip/open-new.png)); il [log](peazip/cycle.log) registra la rimozione dell’eseguibile e lo stesso SHA-256 prima e dopo del file sintetico, separato dal profilo reale. Non sono stati creati o estratti archivi. I due ZIP sono stati misurati indipendentemente su host e guest e verificati dal motore; il sorgente LGPL non è stato letto.
+Il motore ha installato lo ZIP Windows x64 ufficiale [11.4.0](https://github.com/peazip/PeaZip/releases/tag/11.4.0), aperto PeaZip, aggiornato a [11.5.0](https://github.com/peazip/PeaZip/releases/tag/11.5.0), riaperto e rimosso l’app. Le due catture ([prima](peazip/open-old.png), [dopo](peazip/open-new.png)) sono identiche e costituiscono una sola prova visiva; la riapertura della 11.5.0 è registrata soltanto nel log. Il [log](peazip/cycle.log) registra la rimozione dell’eseguibile e lo stesso SHA-256 prima e dopo del file sintetico, separato dal profilo reale. Non sono stati creati o estratti archivi. I due ZIP sono stati misurati indipendentemente su host e guest e verificati dal motore; il sorgente LGPL non è stato letto.

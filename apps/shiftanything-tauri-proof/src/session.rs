@@ -925,6 +925,16 @@ mod tests {
         assert!(verified_installs(Some(windows)).contains("photocraft"));
         // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
         let windows_zips = [
+            ("logseq-db", "2.0.4", "Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2"),
+            (
+                "appflowy",
+                "0.15.2",
+                "AppFlowy-0.15.2-windows-x86_64.zip",
+                138_611_932,
+                "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309",
+            ),
+            ("furnace", "v0.6.8.3", "furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87"),
+            ("kando", "v3.0.1", "Kando-win32-x64-3.0.1.zip", 188_045_333, "395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"),
             (
                 "localsend",
                 "v1.19.0",
@@ -947,7 +957,6 @@ mod tests {
                 30_106_368,
                 "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839",
             ),
-            ("notepadnext", "v0.15", "NotepadNext-v0.15-win64.zip", 14_671_502, "148aa88d706bb67a7c1f3727953ed686204be52876336971634b0223e6ed2148"),
             ("pencil2d", "v0.7.2", "pencil2d-win64-v0.7.2.zip", 72_220_430, "c8d3044a0ab42b39cb2ac29c84d7d83a511dfe71d96d89a45b9c3dd82910be7c"),
             ("shotcut", "v26.11.15", "shotcut-win64-26.11.15.zip", 196_097_953, "d704c12a8ce6d1fbe1a13155578ee5cf36b749a26503500cce38d8e68f900b0d"),
             ("pixelorama", "v1.2.4", "Pixelorama-Windows-64bit.zip", 41_983_957, "8ce63c264338b88fd36527f8edb3b7f6bba614d92451efc406ef7ce45b41da85"),

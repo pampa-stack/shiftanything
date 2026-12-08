@@ -97,6 +97,11 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "capptivo", repo: "SECHAK-AG/capptivo", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "blinko", repo: "blinkospace/blinko", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "frpc-desktop", repo: "luckjiawei/frpc-desktop", kind: PackageKind::Deb, package: "frpc-desktop", executable: "frpc-desktop" },
+    LotRecipe { id: "ueli", repo: "oliverschwendener/ueli", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "koharu", repo: "koharu-rs/koharu", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "beekeeper-studio", repo: "beekeeper-studio/beekeeper-studio", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "anythingllm", repo: "Mintplex-Labs/anything-llm", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -204,6 +209,28 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("blinko", "1.8.9", "Blinko_1.8.9_amd64.AppImage", 101_377_216, "f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e"),
     ("frpc-desktop", "v2.0.2", "Frpc-Desktop_2.0.2_amd64.deb", 9_006_454, "3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128"),
     ("frpc-desktop", "v2.0.3", "Frpc-Desktop_2.0.3_amd64.deb", 9_040_896, "3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a"),
+    ("ueli", "v9.29.1", "Ueli-9.29.1.AppImage", 217_256_937, "73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe"),
+    ("ueli", "v9.29.2", "Ueli-9.29.2.AppImage", 219_115_309, "6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2"),
+    ("wasabi-wallet", "v2.8.4", "Wasabi-2.8.4.AppImage", 80_587_256, "cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322"),
+    ("wasabi-wallet", "v2.8.5", "Wasabi-2.8.5.AppImage", 80_583_160, "a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824"),
+    ("koharu", "0.116.3", "Koharu_0.116.3_amd64.AppImage", 202_131_960, "92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c"),
+    ("koharu", "0.117.0", "Koharu_0.117.0_amd64.AppImage", 202_193_400, "fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80"),
+    (
+        "beekeeper-studio",
+        "v6.3.4",
+        "Beekeeper-Studio-6.3.4.AppImage",
+        364_281_357,
+        "1d98d91da631a1ac40c097351c941c70491487955530fd36a3d562b1ebe865bc",
+    ),
+    (
+        "beekeeper-studio",
+        "v6.3.5",
+        "Beekeeper-Studio-6.3.5.AppImage",
+        364_281_356,
+        "89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985",
+    ),
+    ("anythingllm", "v1.19.0", "AnythingLLMDesktop.AppImage", 905_441_828, "8b407abafa281e5f2b58af04399011784894a5a0414fb58eb32062dad6cc8ef2"),
+    ("anythingllm", "v1.20.0", "AnythingLLMDesktop.AppImage", 951_055_817, "bf101b602c590eae0a96e96c3fac609763565f4ad39f860434ed50ce2480daad"),
     // LOT-RECEIPTS-END
 ];
 

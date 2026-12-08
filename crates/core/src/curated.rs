@@ -1177,6 +1177,27 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const FURNACE: crate::CraftApp = crate::CraftApp {
+    id: "furnace",
+    name: "Furnace",
+    tagline: "Compose music with emulated sound chips",
+    repo: "tildearrow/furnace",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [106, 95, 140],
+    ink_light: [66, 55, 100],
+    ink_dark: [199, 186, 230],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "tildearrow",
+    msi_publisher: None,
+    bundle: None,
+    site: None,
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const CAESIUM: crate::CraftApp = crate::CraftApp {
     id: "caesium",
     name: "Caesium Image Compressor",
@@ -5008,6 +5029,7 @@ pub const PEAZIP: crate::CraftApp = crate::CraftApp {
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
     PEAZIP,
     PIXELORAMA,
+    FURNACE,
     CAESIUM,
     DUPLICATI,
     NORMCAP,
@@ -6029,7 +6051,7 @@ mod recipe_tests {
         let name = "LocalSend-1.19.0-windows-x86-64.zip";
         let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
             "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
-            "size": 26092132, "digest": format!("sha256:{}", "a".repeat(64))
+            "size": 26092132, "digest": "sha256:1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
         }]})
         .to_string();
         let mut release = release::parse_github_release(&body, app.repo).expect("release");
@@ -6038,6 +6060,35 @@ mod recipe_tests {
             platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
             Some(PackageKind::PortableZip)
         );
+        release.assets[0].sha256 = None;
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
+    }
+
+    #[test]
+    fn kando_windows_zip_requires_the_official_x64_release_and_digest() {
+        use crate::{Arch, CraftApp, Os, PackageKind, Platform, platform, release};
+        let app = CraftApp::by_id("kando").expect("Kando recipe");
+        let name = "Kando-win32-x64-3.0.1.zip";
+        let body = serde_json::json!({"tag_name":"v3.0.1", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v3.0.1/{name}", app.repo),
+            "size": 188045333, "digest": "sha256:395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"
+        }]})
+        .to_string();
+        let mut release = release::parse_github_release(&body, app.repo).expect("release");
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v3.0.0", "v3.0.1"] {
+            let known = release::release_from_sums(app.repo, tag, &[]);
+            let (asset, _) = platform::pick_asset(&known, &[app.id], windows, windows.download_kinds()).expect("proven ZIP");
+            assert_eq!(asset.name, format!("Kando-win32-x64-{}.zip", tag.trim_start_matches('v')));
+        }
+        assert_eq!(
+            platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
+            Some(PackageKind::PortableZip)
+        );
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        assert!(platform::pick_asset(&release, &[app.id], arm, arm.download_kinds()).is_none());
+        release.assets[0].sha256 = Some("b".repeat(64));
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
         release.assets[0].sha256 = None;
         assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
     }

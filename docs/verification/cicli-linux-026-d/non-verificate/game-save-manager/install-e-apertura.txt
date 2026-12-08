@@ -1,0 +1,21 @@
+2026-12-08T02:11:13+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=37668438016
+2026-12-08T02:11:13+00:00	PROBE commit bcdd4eb8 sha256 2471223df50dcb1d1180166a5ec6fcbf1800396c56ff9e3c1765b19bd30d257a
+2026-12-08T02:11:13+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github bf4587b1b477f30fa0f773a5cbdfc509c27cb5fc5cba2c95ec3d4be04620624f
+OFFICIAL v1.6.0 AppImage https://github.com/mcthesw/game-save-manager/releases/download/v1.6.0/RGSM_1.6.0_amd64.AppImage bytes=82844152 sha256=bf4587b1b477f30fa0f773a5cbdfc509c27cb5fc5cba2c95ec3d4be04620624f
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 6, patch: 0 }) Launcher "/home/qa/Applications/RGSM_1.6.0_amd64.AppImage"
+FILE /home/qa/Applications/RGSM_1.6.0_amd64.AppImage version=1.6.0 bytes=82844152 sha256=bf4587b1b477f30fa0f773a5cbdfc509c27cb5fc5cba2c95ec3d4be04620624f
+PASS game-save-manager install 2166 ms "Game Save Manager installed: 1.6.0"
+total 80912
+drwxr-xr-x  2 qa qa     4096 Dec  8 02:11 .
+drwxr-x--- 10 qa qa     4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 82844152 Dec  8 02:11 RGSM_1.6.0_amd64.AppImage
+DIGESTS launcher=sha256sum=github bf4587b1b477f30fa0f773a5cbdfc509c27cb5fc5cba2c95ec3d4be04620624f
+OFFICIAL v1.6.0 AppImage https://github.com/mcthesw/game-save-manager/releases/download/v1.6.0/RGSM_1.6.0_amd64.AppImage bytes=82844152 sha256=bf4587b1b477f30fa0f773a5cbdfc509c27cb5fc5cba2c95ec3d4be04620624f
+DETECTED before open-old: Some("1.6.0") Some((Launcher, "/home/qa/Applications/RGSM_1.6.0_amd64.AppImage"))
+Error: "Couldn't open Game Save Manager: it closed right after it started (exit code 1). It said:\n}\nCaused by:\nRead-only file system (os error 30)"
+FAIL probe open-old
+EXIT 40

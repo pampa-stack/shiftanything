@@ -48,15 +48,18 @@ hold_open() {  # $1 = old|new: open with the backend held, look at the service, 
 service_running() {
     for p in $(ls /proc | grep -E '^[0-9]+$'); do for l in exe cwd; do t=$(readlink "/proc/$p/$l" 2>/dev/null || true); case "$t" in "$folder"/*|"$folder") return 0;; esac; done; done; return 1
 }
-check_key() {  # while the service runs: the key exists, is mode 600, and is nowhere it must not be. The value is never printed.
+check_key() {  # while the service runs: the key exists, is mode 600, and is nowhere it must not be. The value is never printed and
+    # never put in an argument list (not even of the greps that look for it): the checks read it as patterns from its own file.
     [ -n "$keyfile" ] || return 0
-    local key; key=$(cat "$folder/$keyfile")
-    [ "$(stat -c %a "$folder/$keyfile")" = 600 ] || { say "the key file is not mode 600"; return 1; }
-    [ "${#key}" -ge 32 ] || { say "the key is too short"; return 1; }
-    ! grep -rqF -- "$key" "$proof" 2>/dev/null || { say "the key is in the reports"; return 1; }
-    ! grep -rqF -- "$key" "$home/data/shiftanything/logs" 2>/dev/null || { say "the key is in a log"; return 1; }
-    for p in $(ls /proc | grep -E '^[0-9]+$'); do ! tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | grep -qF -- "$key" || { say "the key is in an argument list"; return 1; }; done
-    say "KEY ok: mode 600, ${#key} characters, not in the reports, the logs or any argument list (value not printed)"
+    local keypath=$folder/$keyfile
+    [ "$(stat -c %a "$keypath")" = 600 ] || { say "the key file is not mode 600"; return 1; }
+    local length; length=$(wc -c < "$keypath")
+    [ "$length" -ge 32 ] || { say "the key is too short"; return 1; }
+    ! grep -rqF -f "$keypath" "$proof" 2>/dev/null || { say "the key is in the reports"; return 1; }
+    ! grep -rqF -f "$keypath" "$home/data/shiftanything/logs" 2>/dev/null || { say "the key is in a log"; return 1; }
+    local p
+    for p in $(ls /proc | grep -E '^[0-9]+$'); do ! tr '\0' '\n' < "/proc/$p/cmdline" 2>/dev/null | grep -qF -f "$keypath" || { say "the key is in an argument list"; return 1; }; done
+    say "KEY ok: mode 600, $length characters, not in the reports, the logs or any argument list (value not printed; the checks read it from its file)"
 }
 capture() {  # $1 = old|new. A long answer: head closes the pipe early, which must not end the script (pipefail).
     { echo "## GET http://127.0.0.1:$port$path"; { curl -s -i --max-time 10 "http://127.0.0.1:$port$path" || true; } | head -c 700 || true; echo; echo "## listening"; ss -ltn 2>/dev/null | grep ":$port" || true; } > "$proof/open-$1-answer.txt"

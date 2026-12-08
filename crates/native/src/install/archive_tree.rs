@@ -202,22 +202,41 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
 /// Gives the program of a flat archive, whose file name carries the version, the fixed name of the recipe's entry. Exactly one
 /// regular file at the top (not a link, not a folder) must match; none or several is not the reviewed archive.
 fn rename_entry(staged: &Path, from: artcraft_launcher_core::archivi_linux::EntryFrom, entry: &str) -> Result<(), String> {
-    let mut found = Vec::new();
-    for item in std::fs::read_dir(staged).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
-        let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
-        let name = item.file_name();
-        if name.to_str().is_some_and(|name| from.matches(name)) && item.file_type().is_ok_and(|kind| kind.is_file()) {
-            found.push(name);
+    // Every name in the tree that fits the rule counts, whatever it is and wherever it is: a link, a folder, or a file inside a
+    // folder next to the program is not the reviewed archive. Links are looked at, never followed.
+    fn scan(
+        dir: &Path,
+        top: bool,
+        from: artcraft_launcher_core::archivi_linux::EntryFrom,
+        depth: usize,
+        found: &mut Vec<(std::ffi::OsString, bool)>,
+    ) -> Result<(), String> {
+        if depth > MAX_CARRY_DEPTH {
+            return Err("the archive's folders are nested too deeply".into());
         }
+        for item in std::fs::read_dir(dir).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
+            let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+            let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+            let name = item.file_name();
+            if name.to_str().is_some_and(|name| from.matches(name)) {
+                found.push((name.clone(), top && kind.is_file()));
+            }
+            if kind.is_dir() {
+                scan(&item.path(), false, from, depth + 1, found)?;
+            }
+        }
+        Ok(())
     }
+    let mut found = Vec::new();
+    scan(staged, true, from, 0, &mut found)?;
     match found.as_slice() {
-        [only] if only != OsStr::new(entry) => {
+        [(only, true)] if only != OsStr::new(entry) => {
             if std::fs::symlink_metadata(staged.join(entry)).is_ok() {
                 return Err("the archive already has a file with the entry's name".into());
             }
             std::fs::rename(staged.join(only), staged.join(entry)).map_err(|e| format!("couldn't name the program ({e})"))
         }
-        [_] => Ok(()),
+        [(_, true)] => Ok(()),
         _ => Err("the download doesn't contain the app".into()),
     }
 }
@@ -1715,6 +1734,21 @@ mod tests {
             ("two", make("two.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux", b"b", 0o755)]), options),
             ("none", make("none.zip", &[("other", b"a", 0o755)]), options),
             ("folder", make("dir.zip", &[("server-v1-linux/", b"", 0o755), ("server-v1-linux/x", b"a", 0o755)]), options),
+            (
+                "a folder beside the program",
+                make("dir-beside.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux/", b"", 0o755), ("server-v2-linux/x", b"b", 0o755)]),
+                options,
+            ),
+            (
+                "a link beside the program",
+                make("link-beside.zip", &[("server-v1-linux", b"a", 0o755), ("server-v2-linux", b"/etc/passwd", 0o120777)]),
+                options,
+            ),
+            (
+                "a copy of the name inside a folder",
+                make("nested.zip", &[("server-v1-linux", b"a", 0o755), ("sub/", b"", 0o755), ("sub/server-v3-linux", b"b", 0o755)]),
+                options,
+            ),
             ("taken", make("taken.zip", &[("server-v1-linux", b"a", 0o755), ("server", b"b", 0o755)]), options),
             ("not flat", good.clone(), Options { flat: false, ..options }),
         ];

@@ -1,0 +1,32 @@
+2026-12-07T22:09:07+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58515947520
+DIGESTS launcher=sha256sum=github 286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+OFFICIAL v1.3.6 AppImage https://github.com/codedogQBY/ReadAny/releases/download/v1.3.6/ReadAny_1.3.6_amd64.AppImage bytes=100186616 sha256=286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 3, patch: 6 }) Launcher "/home/ubuntu/Applications/ReadAny_1.3.6_amd64.AppImage"
+FILE /home/ubuntu/Applications/ReadAny_1.3.6_amd64.AppImage version=1.3.6 bytes=100186616 sha256=286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+PASS readany install 1925 ms "ReadAny installed: 1.3.6"
+DIGESTS launcher=sha256sum=github 286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+OFFICIAL v1.3.6 AppImage https://github.com/codedogQBY/ReadAny/releases/download/v1.3.6/ReadAny_1.3.6_amd64.AppImage bytes=100186616 sha256=286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+DETECTED before open-old: Some("1.3.6") Some((Launcher, "/home/ubuntu/Applications/ReadAny_1.3.6_amd64.AppImage"))
+PASS readany open-old 5015 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=1024000 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=ReadAny
+DIGESTS launcher=sha256sum=github d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+OFFICIAL v1.3.7 AppImage https://github.com/codedogQBY/ReadAny/releases/download/v1.3.7/ReadAny_1.3.7_amd64.AppImage bytes=101374456 sha256=d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+DIGESTS launcher=sha256sum=github 286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+OFFICIAL v1.3.6 AppImage https://github.com/codedogQBY/ReadAny/releases/download/v1.3.6/ReadAny_1.3.6_amd64.AppImage bytes=100186616 sha256=286126f2b3af07218973c00575dc388cc379340e9681c197735432b41cb02640
+DETECTED before update: Some("1.3.6") Some((Launcher, "/home/ubuntu/Applications/ReadAny_1.3.6_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 3, patch: 7 }) Launcher "/home/ubuntu/Applications/ReadAny_1.3.7_amd64.AppImage"
+FILE /home/ubuntu/Applications/ReadAny_1.3.7_amd64.AppImage version=1.3.7 bytes=101374456 sha256=d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+PASS readany update 2007 ms "ReadAny updated to 1.3.7"
+DIGESTS launcher=sha256sum=github d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+OFFICIAL v1.3.7 AppImage https://github.com/codedogQBY/ReadAny/releases/download/v1.3.7/ReadAny_1.3.7_amd64.AppImage bytes=101374456 sha256=d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+DETECTED before open-new: Some("1.3.7") Some((Launcher, "/home/ubuntu/Applications/ReadAny_1.3.7_amd64.AppImage"))
+PASS readany open-new 5018 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=1024000 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=ReadAny
+DIGESTS launcher=sha256sum=github d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+OFFICIAL v1.3.7 AppImage https://github.com/codedogQBY/ReadAny/releases/download/v1.3.7/ReadAny_1.3.7_amd64.AppImage bytes=101374456 sha256=d3067cfb57f106f31f460794d7c2f5d8f10b90c9b25b33cb3a96b01f7a29218a
+DETECTED before remove: Some("1.3.7") Some((Launcher, "/home/ubuntu/Applications/ReadAny_1.3.7_amd64.AppImage"))
+PASS readany remove 160 ms "ReadAny was removed"
+2026-12-07T22:10:25+00:00	PASS NATIVE CYCLE readany; DATA KEPT

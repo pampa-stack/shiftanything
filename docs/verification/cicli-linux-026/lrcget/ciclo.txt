@@ -1,0 +1,32 @@
+2026-12-07T22:07:40+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58515628032
+DIGESTS launcher=sha256sum=github 57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+OFFICIAL 2.2.1 AppImage https://github.com/tranxuanthang/lrcget/releases/download/2.2.1/lrcget_2.2.1_amd64.AppImage bytes=148118008 sha256=57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 2, minor: 2, patch: 1 }) Launcher "/home/ubuntu/Applications/lrcget_2.2.1_amd64.AppImage"
+FILE /home/ubuntu/Applications/lrcget_2.2.1_amd64.AppImage version=2.2.1 bytes=148118008 sha256=57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+PASS lrcget install 2325 ms "LRCGET installed: 2.2.1"
+DIGESTS launcher=sha256sum=github 57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+OFFICIAL 2.2.1 AppImage https://github.com/tranxuanthang/lrcget/releases/download/2.2.1/lrcget_2.2.1_amd64.AppImage bytes=148118008 sha256=57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+DETECTED before open-old: Some("2.2.1") Some((Launcher, "/home/ubuntu/Applications/lrcget_2.2.1_amd64.AppImage"))
+PASS lrcget open-old 5056 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=786432 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=LRCGET
+DIGESTS launcher=sha256sum=github 3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+OFFICIAL 2.2.2 AppImage https://github.com/tranxuanthang/lrcget/releases/download/2.2.2/lrcget_2.2.2_amd64.AppImage bytes=148130296 sha256=3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+DIGESTS launcher=sha256sum=github 57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+OFFICIAL 2.2.1 AppImage https://github.com/tranxuanthang/lrcget/releases/download/2.2.1/lrcget_2.2.1_amd64.AppImage bytes=148118008 sha256=57664c9268fe49c0352b68c379269b78d2a091f1a0991fb845ee9681465623a1
+DETECTED before update: Some("2.2.1") Some((Launcher, "/home/ubuntu/Applications/lrcget_2.2.1_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 2, minor: 2, patch: 2 }) Launcher "/home/ubuntu/Applications/lrcget_2.2.2_amd64.AppImage"
+FILE /home/ubuntu/Applications/lrcget_2.2.2_amd64.AppImage version=2.2.2 bytes=148130296 sha256=3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+PASS lrcget update 2525 ms "LRCGET updated to 2.2.2"
+DIGESTS launcher=sha256sum=github 3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+OFFICIAL 2.2.2 AppImage https://github.com/tranxuanthang/lrcget/releases/download/2.2.2/lrcget_2.2.2_amd64.AppImage bytes=148130296 sha256=3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+DETECTED before open-new: Some("2.2.2") Some((Launcher, "/home/ubuntu/Applications/lrcget_2.2.2_amd64.AppImage"))
+PASS lrcget open-new 5051 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=786432 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=LRCGET
+DIGESTS launcher=sha256sum=github 3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+OFFICIAL 2.2.2 AppImage https://github.com/tranxuanthang/lrcget/releases/download/2.2.2/lrcget_2.2.2_amd64.AppImage bytes=148130296 sha256=3424720c2166789e27805a51dbe231567c64c87c309160c31d5931db98222452
+DETECTED before remove: Some("2.2.2") Some((Launcher, "/home/ubuntu/Applications/lrcget_2.2.2_amd64.AppImage"))
+PASS lrcget remove 161 ms "LRCGET was removed"
+2026-12-07T22:08:59+00:00	PASS NATIVE CYCLE lrcget; DATA KEPT

@@ -1,0 +1,5 @@
+net.mkiol.SpeechNote runtimeIsEol=True
+com.yubico.yubioath runtimeIsEol=False
+org.wireshark.Wireshark runtimeIsEol=False
+org.openrgb.OpenRGB runtimeIsEol=False
+org.kde.yakuake runtimeIsEol=False

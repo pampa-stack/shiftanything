@@ -1,0 +1,59 @@
+2026-12-08T13:05:36+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS flatpak Flatpak 1.14.6 disk-avail-bytes=35668328448
+2026-12-08T13:05:37+00:00	PROBE sha256 2ab46b5898c403c2e5f76a16d5f2257eb8349953e5684cf038f8f8ef71c8e3e5 commit a8169a73
+2026-12-08T13:05:37+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:05:37+00:00	STEP install (NativeBackend)
+openrgb before install: Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false }
+openrgb JobFinished: Ok("Flathub app installed")
+openrgb after install: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 1, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.1"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T13:06:13+00:00	CURRENT openrgb commit d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 1.1
+INFO      Runtime: org.kde.Platform/x86_64/6.10
+INFO       Commit: d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33
+2026-12-08T13:06:13+00:00	STEP prior (flatpak update --commit)
+PREVIOUS runtime org.kde.Platform/x86_64/6.10
+Updating app/org.openrgb.OpenRGB/x86_64/stable
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 1.0
+INFO      Runtime: org.kde.Platform/x86_64/6.10
+INFO       Commit: 047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99
+openrgb before external: Status { installable: false, installed: Some(Installed { version: Some(Version { major: 1, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99", package: Some("org.openrgb.OpenRGB"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.0"), update_available: false, can_remove: false, can_open: true }
+openrgb JobFinished: Err("Approved action rejected: native installation state changed")
+openrgb JobFinished: Err("This Flatpak is managed outside the launcher")
+openrgb after external: Some(Status { installable: false, installed: Some(Installed { version: Some(Version { major: 1, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99", package: Some("org.openrgb.OpenRGB"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.0"), update_available: false, can_remove: false, can_open: true })
+2026-12-08T13:06:16+00:00	STEP open previous
+openrgb before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.0"), update_available: true, can_remove: true, can_open: true }
+openrgb JobFinished: Ok("Launch request accepted")
+openrgb after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.0"), update_available: true, can_remove: true, can_open: true })
+2026-12-08T13:06:39+00:00	GUI previous window=0x200007 WM_NAME(STRING) = "OpenRGB" WM_CLASS(STRING) = "openrgb", "openrgb" 
+2026-12-08T13:06:41+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:06:41+00:00	STEP update (NativeBackend)
+openrgb before update: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 0, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/047348f191eacc14aa838fd20bfbf0f6afd4111b1057778d890060f9ffe7ac99", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.0"), update_available: true, can_remove: true, can_open: true }
+openrgb JobFinished: Ok("Flathub app updated")
+openrgb after update: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 1, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.1"), update_available: false, can_remove: true, can_open: true })
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+.var/app/org.openrgb.OpenRGB/shift-profile-marker: OK
+2026-12-08T13:06:44+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:06:44+00:00	STEP open current
+openrgb before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 1, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.1"), update_available: false, can_remove: true, can_open: true }
+openrgb JobFinished: Ok("Launch request accepted")
+openrgb after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 1, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.1"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T13:07:07+00:00	GUI current window=0x200007 WM_NAME(STRING) = "OpenRGB" WM_CLASS(STRING) = "openrgb", "openrgb" 
+2026-12-08T13:07:09+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:07:09+00:00	STEP remove (NativeBackend)
+openrgb before remove: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 1, minor: 1, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/openrgb/home/data/flatpak/app/org.openrgb.OpenRGB/x86_64/stable/d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33", package: Some("org.openrgb.OpenRGB"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("1.1"), update_available: false, can_remove: true, can_open: true }
+openrgb JobFinished: Ok("Flathub app removed")
+openrgb after remove: Some(Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false })
+.var/app/org.openrgb.OpenRGB/shift-profile-marker: OK
+2026-12-08T13:07:11+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:07:11+00:00	PASS NATIVE CYCLE openrgb; DATA KEPT

@@ -1,0 +1,19 @@
+commit 095b57ce34d1b16a451de176ccf45ea79665df4dafb8321cf4a9987ca3390afe
+Parent:  6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac
+ContentChecksum:  8f1cc4b5bad0de7e9ac200e6576d756cbcde136832d41139eb0796ba2f62f6b6
+Date:  2026-11-17 10:56:40 +0000
+
+    Merge pull request #65 from flathub/runtime-6.11 (1401abfa528c)
+
+    Name: org.kde.yakuake
+    Arch: x86_64
+    Branch: stable
+    Built with: Flatpak 1.18.1
+
+Found 1 signature:
+
+  Signature made Tue Nov 17 12:11:44 2026 using RSA key ID 562702E9E3ED7EE8
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+  Primary key ID 4184DD4D907A7CAE
+  Key expires Mon Jun 14 13:19:40 2027
+  Primary key expires Mon Jun 14 13:18:56 2027

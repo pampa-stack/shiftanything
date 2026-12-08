@@ -61351,6 +61351,17 @@
     "logo": "https://raw.githubusercontent.com/Yubico/yubioath-flutter/main/assets/graphics/app-icon.png",
     "screenshots": [],
     "media_source": "https://github.com/Yubico/yubioath-flutter/blob/main/README.adoc",
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "flatpak",
+        "id": "com.yubico.yubioath",
+        "source": "https://flathub.org/apps/com.yubico.yubioath",
+        "download_size": 59264442,
+        "download_size_source": "https://flathub.org/api/v2/summary/com.yubico.yubioath",
+        "download_size_checked": "2026-12-08"
+      }
+    ],
     "review": {
       "method": "fonti_ufficiali",
       "date": "2026-11-29",

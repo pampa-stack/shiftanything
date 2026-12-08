@@ -1,0 +1,37 @@
+2026-12-08T12:57:19+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS flatpak Flatpak 1.14.6 disk-avail-bytes=36294283264
+2026-12-08T12:57:19+00:00	PROBE sha256 1c06bab70ffefc1dd982a7282d5fb38e79ae203d84463f10f78d3ca0ec35fb10 commit c241a62d
+2026-12-08T12:57:19+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T12:57:19+00:00	STEP install (NativeBackend)
+yakuake before install: Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false }
+yakuake JobFinished: Ok("Flathub app installed")
+yakuake after install: Some(Status { installable: true, installed: Some(Installed { version: None, source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yakuake/home/data/flatpak/app/org.kde.yakuake/x86_64/stable/095b57ce34d1b16a451de176ccf45ea79665df4dafb8321cf4a9987ca3390afe", package: Some("org.kde.yakuake"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("26.08.3"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T12:58:25+00:00	CURRENT yakuake commit 095b57ce34d1b16a451de176ccf45ea79665df4dafb8321cf4a9987ca3390afe
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 26.08.3
+INFO      Runtime: org.kde.Platform/x86_64/6.11
+INFO       Commit: 095b57ce34d1b16a451de176ccf45ea79665df4dafb8321cf4a9987ca3390afe
+2026-12-08T12:58:25+00:00	STEP prior (flatpak update --commit)
+Installing runtime/org.kde.KStyle.Adwaita/x86_64/6.10
+Installing runtime/org.kde.Platform.Locale/x86_64/6.10
+Installing runtime/org.kde.Platform/x86_64/6.10
+PREVIOUS runtime org.kde.Platform/x86_64/6.10
+Updating app/org.kde.yakuake/x86_64/stable
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 26.08.3
+INFO      Runtime: org.kde.Platform/x86_64/6.10
+INFO       Commit: 6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac
+yakuake before external: Status { installable: false, installed: Some(Installed { version: None, source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yakuake/home/data/flatpak/app/org.kde.yakuake/x86_64/stable/6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac", package: Some("org.kde.yakuake"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("26.08.3"), update_available: false, can_remove: false, can_open: true }
+yakuake JobFinished: Err("Approved action rejected: native installation state changed")
+yakuake JobFinished: Err("This Flatpak is managed outside the launcher")
+yakuake after external: Some(Status { installable: false, installed: Some(Installed { version: None, source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yakuake/home/data/flatpak/app/org.kde.yakuake/x86_64/stable/6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac", package: Some("org.kde.yakuake"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("26.08.3"), update_available: false, can_remove: false, can_open: true })
+2026-12-08T12:58:55+00:00	STEP open previous
+yakuake before open: Status { installable: true, installed: Some(Installed { version: None, source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yakuake/home/data/flatpak/app/org.kde.yakuake/x86_64/stable/6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac", package: Some("org.kde.yakuake"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("26.08.3"), update_available: true, can_remove: true, can_open: true }
+yakuake JobFinished: Err("it closed right after it started (exit code 139). It said:\nCouldn't start kglobalaccel from org.kde.kglobalaccel.service: QDBusError(\"org.freedesktop.DBus.Error.ServiceUnknown\", \"The name org.kde.kglobalaccel was not provided by any .service files\")\nCall for getting org.freedesktop.portal.FileChooser version failed QDBusError(\"org.freedesktop.DBus.Error.InvalidArgs\", \"No such interface “org.freedesktop.portal.FileChooser”\")\nqt.dbus.integration: QDBusConnection: name 'org.freedesktop.portal.Desktop' had owner '' but we thought it was ':1.13'")
+
+thread 'main' (1970235) panicked at crates/native/src/bin/native-cycle.rs:23:17:
+assertion `left == right` failed
+  left: false
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,13 @@
+# SFTPGo Community — Linux x64, v2.7.5 → v2.7.6 (archivio `.tar.xz` piatto (nessuna cartella intorno ai file), letto con il programma `xz` di sistema, senza finestra)
+
+Ciclo nativo completo riuscito l'8 dicembre 2026 nel guest QEMU/KVM (Ubuntu 24.04.5 x64, utente normale, `uid=1000`), con il `NativeBackend` del launcher e un profilo usa e getta. La sonda è costruita dallo strumento dal commit scritto nella riga `BUILT-FROM` di [lifecycle.log](lifecycle.log), con lo SHA-256 del binario (uguale fuori e dentro il guest).
+
+«Apri» vuol dire che risponde: 8080 `/healthz` → 200 (e SFTP su `127.0.0.1:2022`) ([risposta vecchia](open-old-answer.txt), [nuova](open-new-answer.txt)). `ss` vede solo indirizzi `127.0.0.1` ([listen-old.txt](listen-old.txt), [listen-all-old.txt](listen-all-old.txt) per tutti i socket del processo, e i `-new`); chiuso il launcher nessuno ascolta più e nessun processo resta nella cartella.
+
+**Pacchetti.** `sftpgo_v2.7.5_linux_x86_64.tar.xz` (14,974,788 byte, SHA-256 `6bfecb99d17e0dc53c3b019100e3577d0e591876b3c593847ee4ab3b25952ffa`) e `sftpgo_v2.7.6_linux_x86_64.tar.xz` (16,285,680 byte, `71f5c9ae3284fc20bb606b2cf396db49645f9bdf4dba770cd76d6fd4720d5cb4`). Il digest è uguale in quattro fonti: `sha256sum` di un download separato, la ricevuta nel codice, quello del launcher e quello che GitHub riporta ([hashes.tsv](hashes.tsv), righe `DIGESTS` del log). Il programma installato è uguale, byte per byte, a quello dell'archivio (`entry-old.sha256`, `entry-new.sha256`; SHA-256 `fe9b7c96eec205e7ab43195de534b0f0ca231a9af5f9667cfe09bc83238d940a` e `c1b3ee4f7ff0baaf8424a3c0c33c5cc470ed4f72c920a3f7a705bdc60fd77124`).
+
+**Cosa si è visto** ([lifecycle.log](lifecycle.log)): installa la versione precedente, apri, aggiorna (i dati dell'utente in `data/` (database, chiavi dell'host) e il file e l'impostazione sintetici hanno lo stesso SHA-256: `DATA SAME after update`), riapri, un avvio con `--listen 0.0.0.0:…` è rifiutato e nessuno ascolta su `0.0.0.0`, rimozione a servizio fermo (`DATA SAME after removal`), reinstalla, apri e rimuovi con il servizio acceso (lo ferma, [open-remove.txt](open-remove.txt)). Nessuna voce di menu ([desktop-entry.txt](desktop-entry.txt)); le scritture nella cartella dopo l'installazione sono in [scritture.txt](scritture.txt). Nessuna immagine: non c'è una finestra.
+
+Dati dell'utente tenuti: `data/` (database, chiavi dell'host). Il launcher mette `serve --config-dir ./data` e le variabili `SFTPGO_HTTPD__…`/`SFTPGO_SFTPD__…` che tengono i due ascolti sul solo loopback; le pagine (`static/`, `templates/`, `openapi/`) si trovano da `data/` con `../`.
+
+Licenza AGPL-3.0: nessun sorgente letto; solo l'aiuto a riga di comando e ciò che si vede in esecuzione.

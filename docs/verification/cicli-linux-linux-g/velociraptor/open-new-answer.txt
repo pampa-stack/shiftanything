@@ -1,0 +1,18 @@
+## GET http://127.0.0.1:8003/metrics
+HTTP/1.1 200 OK
+Content-Type: text/plain; version=0.0.4; charset=utf-8; escaping=underscores
+Date: Tue, 08 Dec 2026 18:05:42 GMT
+Transfer-Encoding: chunked
+
+# HELP accessor_file_current_open Number of currently opened files with the file accessor.
+# TYPE accessor_file_current_open gauge
+accessor_file_current_open 0
+# HELP accessor_smb_current_mounts Total Number of times the SMB accessor mounted a remote share
+# TYPE accessor_smb_current_mounts gauge
+accessor_smb_current_mounts 0
+# HELP accessor_smb_current_open_files Number of currently opened files with the smb accessor.
+# TYPE accessor_smb_current_open_files gauge
+accessor_smb_current_open_files 0
+# HELP accessor_smb_total_mounts Tot
+## listening
+LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*          

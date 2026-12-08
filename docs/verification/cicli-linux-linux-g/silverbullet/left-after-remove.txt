@@ -1,0 +1,13 @@
+.
+./.archivi-ciclo-proof
+./data
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/apps/silverbullet
+./data/shiftanything/apps/silverbullet/space
+./data/shiftanything/apps/silverbullet/space/synthetic-user.txt
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/silverbullet.log
+./synthetic.txt

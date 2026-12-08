@@ -1,0 +1,70 @@
+2026-12-08T18:06:31+00:00	BUILT-FROM commit=49634b71336e6c766fcf9ecb7e23ff2408f9ea0c launcher-binary-sha256=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86 sha256-in-guest=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86
+2026-12-08T18:06:31+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=b33c8f9dc0865b15 uid=1000
+DIGESTS sha256sum=receipt=launcher=github 8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+OFFICIAL 3.0.0 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.0/silverbullet-server-linux-x86_64.zip bytes=21047921 sha256=8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+FOLDER /home/ubuntu/c/silverbullet/profile/data/shiftanything/apps/silverbullet version=3.0.0 archive=silverbullet-server-linux-x86_64.zip bytes=21047921 sha256=8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e identity-file-sha256=014dfcfe8cbea1ba9c44f24c102738fc306df8d4cdc27093b65ec8397f56aede
+PASS silverbullet install 1203 ms SilverBullet Server installed: 3.0.0
+DIGESTS sha256sum=receipt=launcher=github 8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+OFFICIAL 3.0.0 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.0/silverbullet-server-linux-x86_64.zip bytes=21047921 sha256=8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+## GET http://127.0.0.1:3000/
+HTTP/1.1 307 Temporary Redirect
+location: /.setup/
+content-length: 0
+date: Tue, 08 Dec 2026 18:06:34 GMT
+
+
+## listening
+LISTEN 0      128        127.0.0.1:3000      0.0.0.0:*          
+LISTEN 0      128        127.0.0.1:3000      0.0.0.0:*          
+LISTEN 0      128        127.0.0.1:3000      0.0.0.0:*    users:(("silverbullet",pid=7281,fd=9))
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+PASS silverbullet open-old 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+2026-12-08T18:06:35+00:00	STOPPED at close of the launcher (old): nothing listens on 3000, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  space/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+DIGESTS sha256sum=receipt=launcher=github 8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+OFFICIAL 3.0.0 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.0/silverbullet-server-linux-x86_64.zip bytes=21047921 sha256=8fd5f051a735be9bef2705fe5d4a743b654f0e9b4c970843f0798508d0e9510e
+FOLDER /home/ubuntu/c/silverbullet/profile/data/shiftanything/apps/silverbullet version=3.0.1 archive=silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14 identity-file-sha256=8e2def6c4f5a9e2718d690f65e19070524482ebbfb497051bfd2d42f504c4241
+PASS silverbullet update 922 ms SilverBullet Server updated to 3.0.1
+2026-12-08T18:06:36+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+## GET http://127.0.0.1:3000/
+HTTP/1.1 401 Unauthorized
+content-type: text/plain; charset=utf-8
+location: /.setup/migrate/
+content-length: 98
+date: Tue, 08 Dec 2026 18:06:37 GMT
+
+This SilverBullet server needs a one-time upgrade. Open /.setup/migrate/ in a browser to continue.
+## listening
+LISTEN 0      128        127.0.0.1:3000      0.0.0.0:*          
+LISTEN 0      128        127.0.0.1:3000      0.0.0.0:*          
+LISTEN 0      128        127.0.0.1:3000      0.0.0.0:*    users:(("silverbullet",pid=7855,fd=9))
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+PASS silverbullet open-new 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+2026-12-08T18:06:37+00:00	STOPPED at close of the launcher (new): nothing listens on 3000, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+PASS silverbullet open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T18:06:38+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+PASS silverbullet remove 40 ms SilverBullet Server was removed
+2026-12-08T18:06:38+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+FOLDER /home/ubuntu/c/silverbullet/profile/data/shiftanything/apps/silverbullet version=3.0.1 archive=silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14 identity-file-sha256=8e2def6c4f5a9e2718d690f65e19070524482ebbfb497051bfd2d42f504c4241
+PASS silverbullet install 762 ms SilverBullet Server installed: 3.0.1
+DIGESTS sha256sum=receipt=launcher=github daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OFFICIAL 3.0.1 https://github.com/silverbulletmd/silverbullet/releases/download/3.0.1/silverbullet-server-linux-x86_64.zip bytes=21077446 sha256=daf4455383dbb90176c0abc7d70095b15dc88e71cf411cd29f0bcc56a7f08f14
+OPENED silverbullet 280 ms SilverBullet Server is running without a window and answers on 127.0.0.1:3000
+PASS silverbullet open-remove 280 ms: running service stopped by the removal: SilverBullet Server was removed
+2026-12-08T18:06:39+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 3000
+2026-12-08T18:06:39+00:00	synthetic data SAME after the second removal
+2026-12-08T18:06:39+00:00	PASS NATIVE SERVICE CYCLE silverbullet; DATA KEPT

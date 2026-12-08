@@ -169,7 +169,10 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
         return Err(format!("couldn't clear {}, left by an earlier try", staged.display()));
     }
     std::fs::create_dir_all(staged).map_err(|e| format!("couldn't create {} ({e})", staged.display()))?;
-    unpack(file, staged, options)?;
+    // Explicitly the owner's only, whatever the umask: an archive with no folder around its files (`flat`) unpacks straight
+    // into it, and it becomes the app's folder.
+    std::fs::set_permissions(staged, std::fs::Permissions::from_mode(0o700)).map_err(|e| format!("couldn't prepare {} ({e})", staged.display()))?;
+    unpack(file, staged, layout.entry, options)?;
     let top = if options.flat {
         staged.to_path_buf()
     } else {
@@ -188,18 +191,46 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
     Ok(top)
 }
 
-/// Reads `file`, a `.tar.gz`, a `.zip` or a `.tar.xz`, into `staged`. The format comes from the first bytes:
-/// gzip starts with `1f 8b`, a ZIP with `PK\x03\x04`, and anything else goes to `xz`, which refuses what it can't read.
-fn unpack(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+/// Reads `file`, a `.tar.gz`, a `.zip`, a `.tar.xz`, a `.gz` of one program or one program, into `staged`. The format comes
+/// from the first bytes: an ELF program starts with `7f 45 4c 46`, gzip with `1f 8b` (its content decides between a tar
+/// and one program), a ZIP with `PK\x03\x04`, and anything else goes to `xz`, which refuses what it can't read.
+fn unpack(file: &Path, staged: &Path, entry: &str, options: Options) -> Result<(), String> {
     let mut magic = [0u8; 4];
     let read = std::fs::File::open(file).and_then(|mut f| f.read_exact(&mut magic)).is_ok();
-    if read && magic[..2] == [0x1f, 0x8b] {
-        unpack_gz(file, staged, options)
+    if read && magic == ELF_MAGIC {
+        let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
+        unpack_program(&mut std::io::BufReader::new(source), staged, entry, options)
+    } else if read && magic[..2] == [0x1f, 0x8b] {
+        unpack_gz(file, staged, entry, options)
     } else if read && magic == *b"PK\x03\x04" {
         unpack_zip(file, staged, options)
     } else {
         unpack_xz(file, staged, options)
     }
+}
+
+const ELF_MAGIC: [u8; 4] = [0x7f, b'E', b'L', b'F'];
+
+/// Writes one program, read from `stream`, as `entry` at the top of `staged`: the archive-less shape of a server written
+/// in Go or Rust (a bare file, or a `.gz` of one). It is the one entry; the size is counted from what is really read, not
+/// from what a header says, and the file is made runnable by its owner only (no setuid, setgid or sticky bit).
+fn unpack_program(stream: &mut impl Read, staged: &Path, entry: &str, options: Options) -> Result<(), String> {
+    if !options.flat || options.entries < 1 || entry.is_empty() || !plain_relative(Path::new(entry)) || Path::new(entry).components().count() != 1 {
+        return Err("the download isn't a single app folder".into());
+    }
+    let target = staged.join(entry);
+    let mut out = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o755)
+        .open(&target)
+        .map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+    let written =
+        std::io::copy(&mut stream.take(options.bytes.saturating_add(1)), &mut out).map_err(|e| format!("couldn't unpack an archive entry ({e})"))?;
+    if written > options.bytes {
+        return Err("the archive is larger than the reviewed limit".into());
+    }
+    Ok(())
 }
 
 /// Reads a `.zip` into `staged` with the rules of the tar readers: only files and folders (a link, or any entry with an
@@ -263,14 +294,22 @@ fn unpack_zip(file: &Path, staged: &Path, options: Options) -> Result<(), String
     Ok(())
 }
 
-fn unpack_gz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
+fn unpack_gz(file: &Path, staged: &Path, entry: &str, options: Options) -> Result<(), String> {
     let source = std::fs::File::open(file).map_err(|e| format!("couldn't open the download ({e})"))?;
     let mut reader = std::io::BufReader::new(source);
     {
         let mut decoder = flate2::bufread::GzDecoder::new(&mut reader);
-        unpack_entries(&mut decoder, staged, options)?;
+        // What the gzip holds decides: a program (ELF) or a tar stream. The four bytes are read back in front of the rest.
+        let mut head = [0u8; 4];
+        let have = read_up_to(&mut decoder, &mut head).map_err(|e| format!("the archive is damaged ({e})"))?;
+        let mut content = std::io::Cursor::new(head[..have].to_vec()).chain(&mut decoder);
+        if head[..have] == ELF_MAGIC {
+            unpack_program(&mut content, staged, entry, options)?;
+        } else {
+            unpack_entries(&mut content, staged, options)?;
+        }
         // Read to the end of the stream: a truncated or corrupt one fails its checksum even if tar saw a clean end.
-        drain_after_end(&mut decoder, MAX_TRAILING_BYTES)?;
+        drain_after_end(&mut content, MAX_TRAILING_BYTES)?;
     }
     // A second gzip member, or anything else after the first, is not the reviewed archive.
     let mut rest = [0u8; 1];
@@ -279,6 +318,18 @@ fn unpack_gz(file: &Path, staged: &Path, options: Options) -> Result<(), String>
         Ok(_) => Err("the archive has data after its end".into()),
         Err(e) => Err(format!("couldn't read the archive ({e})")),
     }
+}
+
+/// Fills `buf` from `stream` as far as it goes: fewer bytes only at the end of the stream.
+fn read_up_to(stream: &mut impl Read, buf: &mut [u8]) -> std::io::Result<usize> {
+    let mut have = 0;
+    while have < buf.len() {
+        match stream.read(&mut buf[have..])? {
+            0 => break,
+            n => have += n,
+        }
+    }
+    Ok(have)
 }
 
 fn unpack_xz(file: &Path, staged: &Path, options: Options) -> Result<(), String> {
@@ -1506,5 +1557,108 @@ mod tests {
         let big = zip_file(root.path(), "big.zip", &[("demo/", b"", 0o755), ("demo/run.sh", &[b'x'; 5000], 0o755)]);
         assert!(install_with(&app(), &big, &LAYOUT, &paths, Options { bytes: 1000, ..Options::DEFAULT }).unwrap_err().contains("larger than"));
         assert_eq!(std::fs::read(&entry).unwrap(), before);
+    }
+
+    const PROGRAM_LAYOUT: ArchiveLayout = ArchiveLayout { entry: "server", keep: &[], user_folders: &[], libraries: &[], plain_path_only: false };
+    const FLAT: Options = Options { flat: true, ..Options::DEFAULT };
+
+    /// A stand-in for a Go or Rust server: a shell script that starts with the ELF magic is not runnable, but the
+    /// installer only reads the first bytes, so the test needs no real binary.
+    fn program(tag: &str) -> Vec<u8> {
+        let mut bytes = b"\x7fELF".to_vec();
+        bytes.extend_from_slice(format!(" program {tag}").as_bytes());
+        bytes
+    }
+
+    #[test]
+    fn a_bare_program_and_a_gzip_of_one_install_update_and_stay_runnable_only_by_their_owner() {
+        let (root, paths) = setup();
+        let bare = root.path().join("server-1");
+        std::fs::write(&bare, program("1")).unwrap();
+        std::fs::set_permissions(&bare, std::fs::Permissions::from_mode(0o4777)).unwrap();
+        let entry = install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(std::fs::read(&entry).unwrap(), program("1"));
+        let mode = std::fs::metadata(&entry).unwrap().permissions().mode();
+        assert_ne!(mode & 0o100, 0, "the owner can run it");
+        assert_eq!(mode & 0o7022, 0, "no setuid, setgid, sticky, and nobody else can write it");
+        // The same program inside a gzip (a `.gz` of one file) replaces it, whatever the file is called.
+        let zipped = gzip(root.path(), "server-2.gz", &program("2"));
+        install_with(&app(), &zipped, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(std::fs::read(&entry).unwrap(), program("2"));
+        assert!(!paths.apps().join(".umi-ocr.new").exists(), "staging is cleaned up");
+        remove(&app(), &PROGRAM_LAYOUT, &paths).unwrap();
+        assert!(!paths.apps().join("umi-ocr").exists());
+    }
+
+    #[test]
+    fn a_hostile_program_file_is_refused_and_the_installed_copy_stays() {
+        let (root, paths) = setup();
+        let first = root.path().join("server-1");
+        std::fs::write(&first, program("1")).unwrap();
+        let entry = install_with(&app(), &first, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        let good = gzip(root.path(), "good.gz", &program("2"));
+        let good_bytes = std::fs::read(&good).unwrap();
+        let bomb = {
+            let mut big = program("big");
+            big.resize(5000, b'x');
+            gzip(root.path(), "bomb.gz", &big)
+        };
+        let mut cases: Vec<(&str, PathBuf, Options, &str)> = Vec::new();
+        // Over the limit, counted from what is read: a gzip of 5000 bytes against a limit of 1000, and a bare file too.
+        cases.push(("gzip over the limit", bomb, Options { bytes: 1000, ..FLAT }, "larger than the reviewed limit"));
+        let bare_big = root.path().join("bare-big");
+        std::fs::write(&bare_big, [program("big"), vec![b'x'; 5000]].concat()).unwrap();
+        cases.push(("bare file over the limit", bare_big, Options { bytes: 1000, ..FLAT }, "larger than the reviewed limit"));
+        // A program is no app folder: an archive recipe (with a folder around the files) refuses it.
+        cases.push(("not flat", good.clone(), Options::DEFAULT, "isn't a single app folder"));
+        let write = |name: &str, bytes: Vec<u8>| {
+            let file = root.path().join(name);
+            std::fs::write(&file, bytes).unwrap();
+            file
+        };
+        cases.push(("truncated gzip", write("cut.gz", good_bytes[..good_bytes.len() - 12].to_vec()), FLAT, ""));
+        let mut flipped = good_bytes.clone();
+        let middle = flipped.len() / 2;
+        flipped[middle] ^= 0xff;
+        cases.push(("corrupt gzip", write("flipped.gz", flipped), FLAT, ""));
+        cases.push(("gzip with bytes after its end", write("tail.gz", [good_bytes.clone(), b"extra".to_vec()].concat()), FLAT, "data after its end"));
+        cases.push(("two gzip members", write("two.gz", [good_bytes.clone(), good_bytes.clone()].concat()), FLAT, "data after its end"));
+        for (what, file, options, why) in cases {
+            let error = install_with(&app(), &file, &PROGRAM_LAYOUT, &paths, options).expect_err(what);
+            assert!(error.contains(why), "{what}: {error}");
+            assert_eq!(std::fs::read(&entry).unwrap(), program("1"), "{what}: the installed copy is untouched");
+            assert!(!paths.apps().join(".umi-ocr.new").exists(), "{what}: the staging folder is gone");
+        }
+        // A recipe whose entry is a path, not a name, can't place a program anywhere but the top.
+        let climbing = ArchiveLayout { entry: "../server", ..PROGRAM_LAYOUT };
+        assert!(install_with(&app(), &first, &climbing, &paths, FLAT).is_err());
+        assert!(!root.path().join("server").exists() && !paths.apps().join("server").exists());
+        assert_eq!(std::fs::read(&entry).unwrap(), program("1"));
+    }
+
+    #[test]
+    fn a_gzip_of_a_tar_is_still_read_as_a_tar_and_never_as_a_program() {
+        let (root, paths) = setup();
+        let tarred = gzip(root.path(), "demo.gz", &tar_bytes(&demo("1", "default")));
+        install(&app(), &tarred, &LAYOUT, &paths).unwrap();
+        assert!(std::fs::read_to_string(paths.apps().join("umi-ocr/run.sh")).unwrap().contains("echo 1"));
+        // A gzip of a plain text is neither: refused.
+        let text = gzip(root.path(), "text.gz", b"hello, not a program and not a tar");
+        assert!(install_with(&app(), &text, &PROGRAM_LAYOUT, &paths, FLAT).is_err());
+    }
+
+    #[test]
+    fn the_folder_of_a_flat_app_is_the_owners_only_not_left_to_the_umask() {
+        let (root, paths) = setup();
+        let bare = root.path().join("server");
+        std::fs::write(&bare, program("1")).unwrap();
+        // The usual umask (022) would give 0o755: the mode is set, not left to it. (The umask is the process's, so it isn't changed here.)
+        install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        let mode = |path: &Path| std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+        // No staging folder is left behind, and an update keeps the mode.
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
+        install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
+        assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
     }
 }

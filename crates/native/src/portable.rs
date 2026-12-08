@@ -230,35 +230,87 @@ fn is_real_folder(path: &Path) -> bool {
 
 /// Removes the folders in `folders` (relative to `root`) that are empty, deepest first, and
 /// returns those that are still there. `remove_dir` never takes a folder with anything in it,
-/// so a file that is not the launcher's keeps its folder and every folder above it. Every level
-/// from `root` down is looked at again, without following links, right before its removal: a
-/// folder swapped for a link since the record was checked is left alone.
+/// so a file that is not the launcher's keeps its folder and every folder above it.
 fn remove_empty_folders(root: &Path, folders: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf> {
+    remove_empty_folders_with(root, folders, &mut |_| {})
+}
+
+/// [`remove_empty_folders`], calling `step` with each level's path right before it is looked at,
+/// so a test can swap a folder for a link at the moment that matters.
+fn remove_empty_folders_with(root: &Path, folders: impl IntoIterator<Item = PathBuf>, step: &mut dyn FnMut(&Path)) -> Vec<PathBuf> {
     let mut folders: Vec<PathBuf> = folders.into_iter().collect();
     folders.sort_by_key(|folder| std::cmp::Reverse(folder.components().count()));
     let mut left = Vec::new();
     for folder in folders {
-        let mut here = root.to_path_buf();
-        let mut safe = is_real_folder(&here);
-        for part in folder.components() {
-            here.push(part);
-            safe = safe && is_real_folder(&here);
-        }
-        if safe && std::fs::remove_dir(&here).is_ok() {
+        if remove_one_folder(root, &folder, step) {
             continue;
         }
-        if std::fs::symlink_metadata(&here).is_ok() {
+        if std::fs::symlink_metadata(root.join(&folder)).is_ok() {
             left.push(folder);
         }
     }
     left
 }
 
+/// Takes one empty folder away without ever resolving a level by name (Unix): the root is opened
+/// without following a link, each level is opened from the one above it the same way, and the
+/// folder goes with `unlinkat` relative to its parent's descriptor. A level swapped for a link
+/// or another folder at any moment is either the one already held or refused, never followed.
+#[cfg(unix)]
+fn remove_one_folder(root: &Path, folder: &Path, step: &mut dyn FnMut(&Path)) -> bool {
+    use rustix::fs::{AtFlags, Mode, OFlags, openat, unlinkat};
+    let names: Vec<&OsStr> = folder.components().filter_map(|part| if let Component::Normal(name) = part { Some(name) } else { None }).collect();
+    if names.len() != folder.components().count() {
+        return false;
+    }
+    let Some((last, parents)) = names.split_last() else { return false };
+    let flags = OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
+    let Ok(mut dir) = rustix::fs::open(root, flags, Mode::empty()) else { return false };
+    let mut here = root.to_path_buf();
+    for name in parents {
+        here.push(name);
+        step(&here);
+        match openat(&dir, *name, flags, Mode::empty()) {
+            Ok(next) => dir = next,
+            Err(_) => return false,
+        }
+    }
+    here.push(last);
+    step(&here);
+    unlinkat(&dir, *last, AtFlags::REMOVEDIR).is_ok()
+}
+
+/// Windows: every level from `root` down is looked at again, for a link or a junction (a reparse
+/// point), right before the removal. `std` has no way to remove a folder relative to an open
+/// one without a new dependency, so a swap between that look and the `remove_dir` stays possible
+/// (a window of microseconds, by someone who can already write in the app's folder).
+#[cfg(not(unix))]
+fn remove_one_folder(root: &Path, folder: &Path, step: &mut dyn FnMut(&Path)) -> bool {
+    let mut here = root.to_path_buf();
+    if !is_real_folder(&here) {
+        return false;
+    }
+    for part in folder.components() {
+        here.push(part);
+        step(&here);
+        if !is_real_folder(&here) {
+            return false;
+        }
+    }
+    std::fs::remove_dir(&here).is_ok()
+}
+
 /// Creates the folders above `relative` inside `root` one at a time and adds to `made` only those
 /// this call made: a folder that was already there, whoever made it, is not the launcher's.
 fn make_folders(root: &Path, relative: &Path, made: &mut Vec<PathBuf>) -> Result<(), String> {
+    make_folders_with(root, relative, made, &mut |_| {})
+}
+
+/// [`make_folders`], calling `before` with each folder's path right before it is created.
+fn make_folders_with(root: &Path, relative: &Path, made: &mut Vec<PathBuf>, before: &mut dyn FnMut(&Path)) -> Result<(), String> {
     for folder in folders_above(relative) {
         let path = root.join(&folder);
+        before(&path);
         match std::fs::create_dir(&path) {
             Ok(()) => made.push(folder),
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
@@ -1405,6 +1457,21 @@ pub(crate) mod tests {
         assert!(left.contains(&PathBuf::from("lib/inner")));
     }
 
+    /// A folder someone else makes between two levels is theirs, not the launcher's (Codex 4).
+    #[test]
+    fn a_folder_made_by_someone_else_between_two_levels_is_not_recorded() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut made = Vec::new();
+        let mut other = |path: &Path| {
+            if path.ends_with("lib/deep") {
+                std::fs::create_dir(path).unwrap();
+            }
+        };
+        make_folders_with(dir.path(), Path::new("lib/deep/runtime.dll"), &mut made, &mut other).unwrap();
+        assert_eq!(made, [PathBuf::from("lib")], "`lib/deep` appeared under the launcher's feet: it is not its own");
+        assert!(dir.path().join("lib/deep").is_dir());
+    }
+
     /// Only a folder this call made is recorded as made; a folder that was there is not (Codex 4).
     #[test]
     fn a_folder_that_was_there_is_not_recorded_as_made() {
@@ -1415,6 +1482,50 @@ pub(crate) mod tests {
         assert_eq!(made, [PathBuf::from("lib/deep")]);
         std::fs::write(dir.path().join("plain"), b"a file").unwrap();
         assert!(make_folders(dir.path(), Path::new("plain/x.dll"), &mut made).is_err(), "a file where a folder belongs is refused");
+    }
+
+    /// A level swapped for a link after the checks and before the removal is not followed (Codex 3).
+    #[cfg(unix)]
+    #[test]
+    fn a_level_swapped_for_a_link_at_the_last_moment_is_not_followed() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("program");
+        let outside = dir.path().join("outside");
+        std::fs::create_dir_all(root.join("lib/inner")).unwrap();
+        std::fs::create_dir_all(outside.join("inner")).unwrap();
+        let mut swapped = false;
+        let mut swap = |path: &Path| {
+            if path.ends_with("lib") && !swapped {
+                swapped = true;
+                std::fs::remove_dir(root.join("lib/inner")).unwrap();
+                std::fs::remove_dir(root.join("lib")).unwrap();
+                std::os::unix::fs::symlink(&outside, root.join("lib")).unwrap();
+            }
+        };
+        remove_empty_folders_with(&root, [PathBuf::from("lib/inner")], &mut swap);
+        assert!(swapped);
+        assert!(outside.join("inner").is_dir(), "the removal followed the link out of the program folder");
+    }
+
+    /// The folder the descriptor already holds is the one emptied, whatever now has its name.
+    #[cfg(unix)]
+    #[test]
+    fn a_folder_renamed_away_while_held_does_not_take_its_replacement_with_it() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("program");
+        std::fs::create_dir_all(root.join("lib/inner")).unwrap();
+        let mut moved = false;
+        let mut swap = |path: &Path| {
+            if path.ends_with("lib/inner") && !moved {
+                moved = true;
+                // `lib` is already open: a new `lib` (with its own `inner`) takes its name.
+                std::fs::rename(root.join("lib"), root.join("lib-old")).unwrap();
+                std::fs::create_dir_all(root.join("lib/inner")).unwrap();
+            }
+        };
+        remove_empty_folders_with(&root, [PathBuf::from("lib/inner")], &mut swap);
+        assert!(root.join("lib/inner").is_dir(), "the replacement was removed by name");
+        assert!(!root.join("lib-old/inner").exists(), "the folder that was held is the one emptied");
     }
 
     /// A failed commit takes away the folders this install made, not only the files in them.

@@ -30,3 +30,10 @@ SHA-256 degli archivi: uguale in `sha256sum` di un download separato, ricevuta n
 Versione provata: la punta della #396 al momento dei referti, con la sonda compilata dallo stesso albero (codice finale del meccanismo della #395 incluso). Esclusi con motivo: AdGuard Home (la prima partenza chiede l'amministratore), Casdoor (MySQL), Authelia (serve un file di configurazione), Docmost (solo Docker), Listmonk (solo beta), Certimate (ZIP); vedi [non-verificate](non-verificate/README.md).
 
 Test: `servizio` (7 in native: UID 0, processo giusto, porta occupata, processo che prende la porta dopo, controllo fallito, arresto, chiusura), `command_line` e `Service::problem` (core), lettura dello stato HTTP.
+
+## Nota dopo la revisione della #395 (9 dic)
+
+Dopo i cicli la #395 ha tolto la voce di menu ai servizi (partirebbe fuori dal launcher), messo gli argomenti della ricetta
+prima di quelli dell'utente, rifiutato un «--» dell'utente e fatto arrestare l'intero gruppo di processi. I file
+`desktop-entry.txt` delle quattro app descrivono quindi il codice di prima: ora non c'è nessuna voce. I quattro cicli
+**non sono stati rifatti** su questa punta (l'ospite è stato cancellato); i test nativi coprono le tre modifiche.

@@ -632,6 +632,9 @@ fn newest_first(a: Option<&version::Version>, b: Option<&version::Version>) -> s
 
 #[cfg(any(windows, test))]
 fn msi_display_version(app: &CraftApp, text: &str) -> Option<version::Version> {
+    if app.id == artcraft_launcher_core::curated::DUPLICATI.id {
+        return version::parse_duplicati(text.trim());
+    }
     if app.uses_tdf_releases() {
         return libreoffice_msi_version(text);
     }
@@ -684,11 +687,16 @@ pub mod windows {
     /// Reads the ProductVersion string from a program's VERSIONINFO, in the first language that
     /// has one, without running the program or any other process.
     pub fn executable_version(path: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
+        executable_version_for("", path)
+    }
+
+    /// Applies a product-specific VERSIONINFO spelling only for the identified application.
+    pub fn executable_version_for(app: &str, path: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
         let path = dunce::canonicalize(path).ok()?;
         let info = winsafe::HVERSIONINFO::GetFileVersionInfo(path.to_str()?).ok()?;
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
-        version::parse(product.trim())
+        if app == "moonlight" { version::parse_moonlight_windows(&product) } else { version::parse(product.trim()) }
     }
 
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,
@@ -1468,6 +1476,16 @@ mod tests {
 
     /// Karing's records keep four version numbers; reading them back is what lets an update to
     /// the next revision be recognised as an update.
+    #[test]
+    fn duplicati_msi_version_preserves_the_update_revision() {
+        let app = artcraft_launcher_core::curated::DUPLICATI;
+        let old = msi_display_version(&app, "2.4.1.1").unwrap();
+        let new = msi_display_version(&app, "2.4.1.2").unwrap();
+        assert!(version::is_update(&new, &old));
+        assert!(!version::is_update(&old, &new));
+        assert!(msi_display_version(&app, "2.4.1.02").is_none());
+    }
+
     #[test]
     fn a_launcher_record_with_karing_four_numbers_reads_back_as_that_version() {
         let dir = std::env::temp_dir().join(format!("karing-record-{}", std::process::id()));

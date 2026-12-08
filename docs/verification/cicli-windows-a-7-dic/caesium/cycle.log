@@ -1,0 +1,83 @@
+### detect
+BEFORE none
+EXIT=0
+### install v2.8.4
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\caesium-v2.8.4.json
+OFFICIAL https://github.com/Lymphatus/caesium-image-compressor/releases/download/v2.8.4/caesium-image-compressor-2.8.4-win-portable.zip bytes=30031756 sha256=eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256
+PINNED v2.8.4 from GitHub
+AFTER version=2.8.4 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe package=
+VERIFIED caesium-image-compressor-2.8.4-win-portable.zip v2.8.4 bytes=30031756 sha256=eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256
+PASS install 19.7s: Caesium Image Compressor installed: 2.8.4
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-caesium.txt
+### launch
+BEFORE version=2.8.4 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name                       Id MainWindowTitle          FileVersion Path
+----                       -- ---------------          ----------- ----
+Caesium Image Compressor 2944 Caesium Image Compressor 1.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe
+
+
+
+### window
+WINDOW 7 0 1281 751 Caesium Image Compressor
+
+### close
+
+Name                       Id MainWindowTitle          FileVersion Path
+----                       -- ---------------          ----------- ----
+Caesium Image Compressor 2944 Caesium Image Compressor 1.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe
+
+
+
+CLOSED 1
+### update v2.8.5
+BEFORE version=2.8.4 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe package=
+RELEASE_JSON C:\sq\ct025\releases\caesium-v2.8.5.json
+OFFICIAL https://github.com/Lymphatus/caesium-image-compressor/releases/download/v2.8.5/caesium-image-compressor-2.8.5-win-portable.zip bytes=30106368 sha256=44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839
+AFTER version=2.8.5 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe package=
+VERIFIED caesium-image-compressor-2.8.5-win-portable.zip v2.8.5 bytes=30106368 sha256=44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839
+PASS update 2.1s: Caesium Image Compressor updated to 2.8.5
+EXIT=0
+### launch
+BEFORE version=2.8.5 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name                       Id MainWindowTitle          FileVersion Path
+----                       -- ---------------          ----------- ----
+Caesium Image Compressor 2576 Caesium Image Compressor 1.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe
+
+
+
+### window
+WINDOW 7 0 1281 751 Caesium Image Compressor
+
+### close
+
+Name                       Id MainWindowTitle          FileVersion Path
+----                       -- ---------------          ----------- ----
+Caesium Image Compressor 2576 Caesium Image Compressor 1.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=2.8.5 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\caesium\Caesium Image Compressor.exe package=
+AFTER none
+PASS uninstall 0.2s: Caesium Image Compressor was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-caesium.txt
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-caesium.txt
+
+FOLDER_PRESENT=False
+PROCESS_COUNT=0
+MARKER_PRESERVED=True

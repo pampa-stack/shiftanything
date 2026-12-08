@@ -20,7 +20,6 @@ use serde::de::{DeserializeOwned, Deserializer};
 use crate::catalog::{CraftApp, GITHUB_OWNER};
 use crate::release::{self, Asset, Release, truncate};
 use crate::time::parse_rfc3339;
-use crate::version;
 
 /// Where the feed lives.
 pub const FEED_URL: &str = "https://api.storyteller.ai/v1/craft_apps/release_info";
@@ -165,12 +164,9 @@ impl FeedRelease {
     /// The release with only the downloads that belong to `repo` (or sit under `mirror`). `None`
     /// when it doesn't hold up (no tag, a tag with odd characters, or not a version).
     fn to_release(&self, repo: &str, mirror: Option<&str>) -> Option<Release> {
-        let version = if [crate::curated::GANTTPROJECT.repo, crate::curated::DOOP.repo].contains(&repo) {
-            release::release_tag_version(repo, &self.tag)
-        } else {
-            version::parse(&self.tag)
-        }
-        .filter(|_| release::valid_tag(&self.tag))?;
+        // The same tag rules as the GitHub path: `release_tag_version` knows every repo with its own tag shape
+        // (prefixes, DBeaver's hotfix number, Karing's build number) and reads the rest as plain versions.
+        let version = release::release_tag_version(repo, &self.tag).filter(|_| release::valid_tag(&self.tag))?;
         let allowed = |name: &str, url: &str| {
             (release::download_url_under(url, &release::download_prefix(repo))
                 && url == format!("{}{}/{}", release::download_prefix(repo), self.tag, name))
@@ -376,6 +372,7 @@ impl RawRepoRename {
 mod tests {
     use super::*;
     use crate::catalog::{CraftApp, LAUNCHER};
+    use crate::version;
 
     const NOW: i64 = 1_791_500_000; // 2026-10-09T…
     const HASH: &str = "8a5edab282632443219e051e4ade2d1d5bbc671c781051bf1437897cbdfea0f1";
@@ -442,6 +439,27 @@ mod tests {
         assert_eq!(feed.answer(&LAUNCHER, NOW), FeedAnswer::AskGitHub);
         // An app the launcher doesn't know is simply carried along.
         assert!(feed.apps.contains_key("brandnewcraft"));
+    }
+
+    #[test]
+    fn the_feed_reads_tags_with_the_same_rules_as_github() {
+        // DBeaver (`26.2.5.2`) and Karing (`v1.2.3.4`) tag with a fourth number that a plain version refuses:
+        // the feed must accept them like the GitHub path does (#309), as it already does for GanttProject.
+        for (id, tag) in [("dbeaver-ce", "26.2.5.2"), ("karing", "v1.2.3.4")] {
+            let app = app(id);
+            let name = format!("{id}-{tag}.zip");
+            let json = format!(
+                r#"{{"release_info": {{"apps": {{"{id}": {{"repo": "{repo}", "app_last_fetched": "2026-10-09T13:00:00Z", "latest_release": {{"tag": "{tag}", "assets": [{{"name": "{name}", "size_bytes": 1, "download_url": "https://github.com/{repo}/releases/download/{tag}/{name}", "sha256": "{HASH}"}}]}}}}}}}}}}"#,
+                repo = app.repo
+            );
+            let FeedAnswer::Fresh(Some(r)) = Feed::parse(&json).unwrap().answer(app, NOW) else { panic!("{id}: {tag} refused") };
+            assert_eq!(r.version, release::release_tag_version(app.repo, tag), "{id}");
+            assert!(r.version.is_some(), "{id}");
+            assert_eq!(r.assets.len(), 1, "{id}");
+        }
+        // A tag that is not a version for that repo is still refused.
+        let json = r#"{"release_info": {"apps": {"karing": {"repo": "KaringX/karing", "app_last_fetched": "2026-10-09T13:00:00Z", "latest_release": {"tag": "nightly"}}}}}"#;
+        assert_eq!(Feed::parse(json).unwrap().answer(app("karing"), NOW), FeedAnswer::AskGitHub);
     }
 
     #[test]

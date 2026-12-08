@@ -123,6 +123,33 @@ class Explain(unittest.TestCase):
         ):
             self.assertIn(f"{token}:", design_css)
 
+    def test_ogni_token_e_usato_e_il_blocco_explain_non_ha_misure_fisse(self):
+        proof_css = (FRONT / "proof.css").read_text(encoding="utf-8")
+        inizio = proof_css.index("/* Explain section (#213, #271")
+        fine = proof_css.index("/* Creator (#212", inizio)
+        blocco = re.sub(r"/\*.*?\*/", "", proof_css[inizio:fine], flags=re.S)
+        altri_css = "".join(
+            (FRONT / nome).read_text(encoding="utf-8")
+            for nome in ("proof.css", "shifter.css", "settings.css", "discoveries.css")
+        )
+        design_css = (FRONT / "design.css").read_text(encoding="utf-8")
+        usi = design_css.replace(re.search(r":root\{--acc[^}]*\}", design_css)[0], "") + altri_css
+        for nome, _ in sezioni_tauri.DESIGN_TOKENS:
+            if nome == "--color-scrim":
+                continue
+            self.assertIn(f"var({nome})", usi, f"{nome} è definito ma nessuna regola lo usa")
+        for token in ("--color-star", "--space-1", "--space-3"):
+            self.assertIn(f"var({token})", blocco, token)
+        # Misure di spaziatura e testo: solo token (bordi, contorni e media query restano in px).
+        senza_media = re.sub(r"@media[^{]*\{", "{", blocco)
+        for regola in re.findall(r"\{([^{}]*)\}", senza_media):
+            for prop, valore in re.findall(r"(?:^|;)\s*((?:padding|margin|gap|row-gap|column-gap|font-size|font|height|min-height|width)[a-z-]*)\s*:([^;]*)", regola):
+                if prop.startswith("--"):
+                    continue
+                fisse = re.findall(r"(?<![\w.-])\d+(?:\.\d+)?px", valore)
+                self.assertEqual(fisse, [], f"{prop}:{valore} ha misure fisse")
+        self.assertNotIn("9.5px", blocco)
+
     def test_struttura_design_system_loghi_locali_e_nessun_id_duplicato(self):
         for lingua in ("it", "en"):
             pagina, dati = payload(lingua)

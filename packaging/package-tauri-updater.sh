@@ -3,8 +3,10 @@
 set -euo pipefail
 umask 077
 export LC_ALL=C
-# The key comes from a file; TAURI_SIGNING_PRIVATE_KEY_PASSWORD stays, because the key used since 0.27.0 is encrypted.
-unset TAURI_SIGNING_PRIVATE_KEY
+# The key comes from a file. The password of the encrypted key (used since 0.27.0) leaves the environment here
+# and reaches only the signing command.
+signing_password="${TAURI_SIGNING_PRIVATE_KEY_PASSWORD-}"
+unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD
 
 usage() {
   printf '%s\n' 'Usage: package-tauri-updater.sh VERSION DMG DMG_SHA256 DEB DEB_SHA256 WINDOWS_SETUP WINDOWS_SHA256 RELEASE_OWNER/REPO NEW_OUTPUT_DIRECTORY' \
@@ -39,6 +41,8 @@ recorded_key="$(cd "$(dirname "${BASH_SOURCE[0]}")" && tr -d '[:space:]' < updat
 [[ "$(tr -d '[:space:]' <<< "$SHIFT_LAUNCHER_UPDATE_PUBKEY")" = "$recorded_key" ]] \
   || fail 'SHIFT_LAUNCHER_UPDATE_PUBKEY is not packaging/updater-public-key.txt, the key the launchers are built with.'
 export SHIFT_UPDATER_SIGNING_PUBKEY="${SHIFT_UPDATER_SIGNING_PUBKEY:-$SHIFT_LAUNCHER_UPDATE_PUBKEY}"
+python3 "$(dirname "${BASH_SOURCE[0]}")/updater-signing-key.py" "$version" "$SHIFT_UPDATER_SIGNING_PUBKEY" >/dev/null \
+  || fail 'SHIFT_UPDATER_SIGNING_PUBKEY may not sign this version.'
 [[ "${TAURI_SIGNING_PRIVATE_KEY_PATH:-}" = /* && -f "$TAURI_SIGNING_PRIVATE_KEY_PATH" && -r "$TAURI_SIGNING_PRIVATE_KEY_PATH" ]] \
   || fail 'Configure the existing Tauri signing key file by absolute path.'
 # Tauri cannot open an encrypted key whose file ends with a newline: read it with op read --no-newline.
@@ -143,13 +147,19 @@ bash "$here/linux/portable-tar.sh" "$version" "$deb" "$expected_deb_hash" "$asse
 
 sign() {
   local asset=$1
-  "${cli[@]}" signer sign --app-version "$version" "$asset" </dev/null >/dev/null 2>&1 \
-    || fail "Tauri signer could not sign ${asset##*/} with the configured key path."
+  local signed=0
+  if [[ -n "$signing_password" ]]; then
+    TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" "${cli[@]}" signer sign --app-version "$version" "$asset" </dev/null >/dev/null 2>&1 || signed=1
+  else
+    "${cli[@]}" signer sign --app-version "$version" "$asset" </dev/null >/dev/null 2>&1 || signed=1
+  fi
+  [[ "$signed" = 0 ]] || fail "Tauri signer could not sign ${asset##*/} with the configured key path."
   [[ -s "$asset.sig" ]] || fail "Missing Tauri signature for ${asset##*/}."
 }
 sign "$assets/$mac_name"
 sign "$deb"
 sign "$setup"
+unset signing_password
 python3 - "$assets" "$repo" "$version" "$mac_name" "$linux_name" "$windows_name" <<'PY'
 import base64
 import json

@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Ricava la versione provata di ogni voce di verified-platforms.json (#385) dalla storia e dai referti.
+
+Per ogni (sistema, architettura, app): il commit che ha messo l'app nell'elenco (in modo continuo fino a oggi) →
+la versione che la scheda aveva in quel commit (`crates/core/curated.json`) → la conferma nei referti di
+`docs/verification/`:
+  - `commit`  : un file di referto cambiato in quello stesso commit nomina l'app e la versione;
+  - `referti` : una riga di un referto di oggi nomina l'app e la versione;
+  - altrimenti la voce è `sconosciuta` (non si indovina).
+Uso: derivazione.py [--tsv FILE] > verified-versions.json   (da lanciare nella radice del repo, con la storia completa)
+"""
+import argparse, collections, json, os, re, subprocess, sys
+
+VERIFIED = "apps/shiftanything-tauri-proof/verified-platforms.json"
+CARDS = "crates/core/curated.json"
+UNKNOWN = "sconosciuta"
+EXTS = (".md", ".txt", ".csv", ".tsv", ".log", ".json")
+
+
+def git(*args):
+    done = subprocess.run(["git", *args], capture_output=True, text=True)
+    return done.stdout if done.returncode == 0 else None
+
+
+def first_commits():
+    added, previous = {}, set()
+    for commit in git("log", "--reverse", "--format=%H", "--", VERIFIED).split():
+        text = git("show", f"{commit}:{VERIFIED}")
+        if text is None:
+            continue
+        now = {(s, a, i) for s, d in json.loads(text).items() for a, ids in d.items() for i in ids}
+        for key in now - previous:
+            added[key] = commit
+        for key in previous - now:
+            added.pop(key, None)
+        previous = now
+    return added
+
+
+def version_pattern(version):
+    return re.compile(r"(?<![\d.])v?" + re.escape(version.lstrip("vV").lower()) + r"(?![\d]|\.\d)")
+
+
+def today_lines(cards):
+    names = {}
+    for card in cards.values():
+        for name in {card["id"], card["name"].lower()}:
+            names.setdefault(name, set()).add(card["id"])
+    word = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + r")(?![\w-])")
+    hits = collections.defaultdict(list)
+    for root, _, files in os.walk("docs/verification"):
+        for name in files:
+            if not name.endswith(EXTS):
+                continue
+            try:
+                lines = open(os.path.join(root, name), encoding="utf-8", errors="ignore").read().lower().split("\n")
+            except OSError:
+                continue
+            for line in lines:
+                if len(line) > 2000 or not re.search(r"\d", line):
+                    continue
+                for found in set(word.findall(line)):
+                    for app_id in names[found]:
+                        hits[app_id].append(line)
+    return hits
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tsv", help="scrive qui come è stata ricavata ogni voce")
+    args = parser.parse_args()
+    added = first_commits()
+    now_cards = {c["id"]: c for c in json.loads(open(CARDS, encoding="utf-8").read())}
+    hits = today_lines(now_cards)
+    by_commit = collections.defaultdict(list)
+    for key, commit in added.items():
+        by_commit[commit].append(key)
+    out, how = {}, []
+    for commit, keys in by_commit.items():
+        text = git("show", f"{commit}:{CARDS}")
+        cards = {c["id"]: c for c in json.loads(text)} if text else {}
+        changed = (git("diff-tree", "--no-commit-id", "--name-only", "-r", "-m", "--first-parent", commit) or "").split("\n")
+        docs = {f: (git("show", f"{commit}:{f}") or "").lower() for f in changed if f.startswith("docs/verification/") and f.endswith(EXTS)}
+        for system, arch, app_id in keys:
+            card = cards.get(app_id)
+            version = ((card or {}).get("release") or {}).get("version")
+            result, proof = UNKNOWN, "nessuna"
+            if version:
+                pattern = version_pattern(version)
+                name = card["name"].lower()
+                if any(pattern.search(t) and (app_id in t or name in t) for t in docs.values()):
+                    result, proof = version, "commit"
+                elif any(pattern.search(line) for line in hits.get(app_id, [])):
+                    result, proof = version, "referti"
+            out.setdefault(system, {}).setdefault(arch, {})[app_id] = result
+            how.append((system, arch, app_id, result, proof, commit[:8]))
+    ordered = {s: {a: dict(sorted(ids.items())) for a, ids in sorted(archs.items())} for s, archs in sorted(out.items())}
+    json.dump(ordered, sys.stdout, indent=2, ensure_ascii=False)
+    print()
+    if args.tsv:
+        with open(args.tsv, "w", encoding="utf-8") as f:
+            f.write("sistema\tarchitettura\tapp\tversione provata\tconferma\tcommit dell'elenco\n")
+            for row in sorted(how):
+                f.write("\t".join(row) + "\n")
+    count = collections.Counter(r[4] for r in how)
+    print(dict(count), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

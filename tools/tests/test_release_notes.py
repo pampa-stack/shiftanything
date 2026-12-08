@@ -38,20 +38,27 @@ def edition_of(cards, verified, stale=False):
     return base
 
 
-def commit(root, version, windows, stale_edition=False):
+def commit(root, version, windows, stale_edition=False, proven=None):
+    """`proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
+    `False` lascia `verified-versions.json` fuori dal commit."""
     ids = [f"app-{n}" for n in range(30)]
-    cards = [{"id": app} for app in ids]
+    cards = [{"id": app, "release": {"version": "v1.0"}} for app in ids]
     verified = {
         "macos": {"arm64": ids[:2]},
         "linux": {"x64": ids[:2]},
         "windows": {"x64": ids[:windows]},
     }
+    versions = {s: {a: {i: "1.0" for i in listed} for a, listed in archs.items()} for s, archs in verified.items()}
+    for system, rows in (proven or {}).items():
+        versions[system]["arm64" if system == "macos" else "x64"].update(rows)
     files = {
         "crates/core/curated.json": cards,
         f"{TAURI}/verified-platforms.json": verified,
         f"{TAURI}/catalog-edition.json": edition_of(cards, verified, stale_edition),
         f"{TAURI}/tauri.conf.json": {"version": version},
     }
+    if proven is not False:
+        files[f"{TAURI}/verified-versions.json"] = versions
     for name, data in files.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +86,38 @@ class ReleaseNotesTests(unittest.TestCase):
                 except SystemExit as exit_:
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
         self.assertIn(f"**Windows x64** — {2 + notes.MIN_NEW_VERIFICATIONS} app", out.getvalue())
+
+    def test_only_apps_proven_on_the_cards_version_count_as_verified(self):
+        # #385: the same version (with or without the v) is verified; another version is «verified on an earlier version»,
+        # printed apart; a version the reports never told counts as not proven on the current one.
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=5, proven={"macos": {"app-1": "v0.9"}, "linux": {"app-1": "sconosciuta"}, "windows": {"app-2": "v0.9", "app-3": "sconosciuta", "app-4": "v1.0"}})
+            code, out, err = self.run_notes(notes, root, ref)
+        self.assertEqual(code, 0, err)
+        self.assertIn("**Mac con chip Apple** — 1 app con ciclo di pacchetto verificato sulla versione attuale", out)
+        self.assertIn("1 verificate su una versione precedente", out)
+        self.assertIn("**Linux x64** — 1 app", out)
+        self.assertIn("0 verificate su una versione precedente (la versione attuale non è ancora provata) e 1 con la versione provata non nota", out)
+        self.assertIn("**Windows x64** — 3 app", out)
+        self.assertIn("1 verificate su una versione precedente (la versione attuale non è ancora provata) e 1 con la versione provata non nota", out)
+
+    def test_a_release_without_the_proven_versions_or_with_other_apps_than_the_list_is_stopped(self):
+        notes = load_script()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            without = commit(root, "0.1.0", windows=2, proven=False)
+            code, out, err = self.run_notes(notes, root, without)
+            self.assertEqual(code, 2)
+            self.assertEqual(out, "")
+            self.assertIn("verified-versions.json", err)
+            extra = commit(root, "0.2.0", windows=2, proven={"windows": {"app-9": "1.0"}})
+            code, out, err = self.run_notes(notes, root, extra)
+            self.assertEqual(code, 2)
+            self.assertIn("app-9", err)
 
     def run_notes(self, notes, root, ref, *extra):
         out, err = io.StringIO(), io.StringIO()

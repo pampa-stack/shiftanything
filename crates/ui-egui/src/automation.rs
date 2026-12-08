@@ -267,6 +267,7 @@ impl LauncherUi {
                         job: entry.job.map(|phase| format!("{phase:?}")),
                         can_open: None,
                         left_alone: None,
+                        verified_proof: None,
                         can_remove: None,
                     };
                     inventory.note_left_alone(entry.installed.as_ref());

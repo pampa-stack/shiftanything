@@ -313,7 +313,17 @@
         : (it?'Installazione non ancora verificata su questo sistema.':'Installation not yet verified on this system.'),
     };
   }
-  function showInstallStatus(button, action, verified, platformReady, progress) {
+  // A verified app whose card moved to a version nobody proved (#385): said in plain words, on the badge and in the detail.
+  function proofNote(proof) {
+    if (!proof || proof.state === 'current') return undefined;
+    if (proof.state === 'earlier') {
+      return it ? `Verificata sulla versione ${proof.proven}, la versione attuale non è ancora provata.`
+        : `Verified on version ${proof.proven}; the current version is not proven yet.`;
+    }
+    return it ? 'Verificata, ma non si sa su quale versione: la versione attuale non è ancora provata.'
+      : 'Verified, but it is not known on which version: the current version is not proven yet.';
+  }
+  function showInstallStatus(button, action, verified, platformReady, progress, proof) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');
     const heart = surface?.querySelector('button[data-favorite-app]');
     if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop') {
@@ -323,12 +333,16 @@
         badge.className = 'install-indicator';
         heart.before(badge);
       }
-      const ready = verified && action.enabled === true && Boolean(action.operation);
+      const note = proofNote(proof);
+      const ready = verified && action.enabled === true && Boolean(action.operation) && !note;
       const label = ready ? (it?'Installazione verificata':'Installation verified')
+        : note ? note
         : verified ? (it?'Installazione provata. Controlla lo stato del pacchetto.':'Installation tested. Check package status.')
           : (it?'Installazione non ancora verificata':'Installation not yet verified');
       badge.dataset.verified = String(ready);
       badge.dataset.tested = String(verified);
+      if (note) badge.dataset.proof = proof.state;
+      else delete badge.dataset.proof;
       badge.title = label;
       badge.setAttribute('role','img');
       badge.setAttribute('aria-label',label);
@@ -336,7 +350,9 @@
     const actions = button.parentElement;
     const appId = button.dataset.nativeApp;
     const activity = appActivity(current, appId);
-    const message = cardMessage(activity, action.reason);
+    // The detail page says it in words; a card row keeps its badge (the words would crowd the list).
+    const note = verified && surface?.matches('[data-app-content]') ? proofNote(proof) : undefined;
+    const message = [cardMessage(activity, action.reason), note].filter(Boolean).join(' ') || undefined;
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
     if (!reason && (message || reserveSpace || progress)) {
@@ -418,7 +434,7 @@
         else button.removeAttribute('aria-busy');
         if (action.target) button.dataset.externalTarget = action.target;
         else delete button.dataset.externalTarget;
-        showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp]);
+        showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp], app?.verified_proof);
         continue;
       }
       button.textContent = labels[operation];

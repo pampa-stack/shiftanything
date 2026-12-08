@@ -7,3 +7,16 @@
 - **The launcher doesn't take over a system package it didn't install (#161).** A Debian package whose name is an app's (`flameshot`, `input-remapper`…) may be the distribution's own: Ubuntu 24.04 has `input-remapper` 2.0.1-1, and `apt-get install --allow-downgrades` of the publisher's file would replace it. The launcher decides from what apt says (`apt-cache madison`, `crates/native/src/packages.rs::decide_origin`): its own record of what it installed first (package name and the exact dpkg version, `Manifest::system_packages`), then whether a configured source offers the installed version (the distribution's package), then whether apt's lists can be trusted at all (`madison dpkg` must list something) and whether any source knows the name. A package of a source, or one whose origin can't be told, gets no update, no install over it and no removal, and the window, the control channel and the inventory for agents say why (`Installed::left_alone`); a package no source knows is the launcher's as before, and one whose version is a published release with a `.deb` the launcher installs is adopted at the next check. Before `apt-get` runs, the file's own package name (`dpkg-deb -f`) is asked about the same way. RPM is not covered (rpm keeps no origin; dnf's and zypper's are not read yet); Arch packages other than the release's own were already left to pacman. Proof: `docs/verification/pacchetto-di-sistema-161`.
 - The details drawer's pictures are JPEGs from a pinned tag of `https://raw.githubusercontent.com/storytold/craft-launcher-assets/` (`core::details`). Each is capped at 2 MB, cached and never run. They are not bundled in this repository.
 - Requests send the User-Agent `ArtCraft-Launcher/<version>` and no personal details.
+
+## Programs without a window (Linux x86_64)
+
+A reviewed `.tar.gz` recipe (`crates/core/src/archivi_linux.rs`) may declare a `Service` for a server or a daemon. The launcher
+starts it with the recipe's arguments first, then the user's (a lone `--`, every option with a single dash and every option that speaks of an address, a host, a port, a socket, a URL or the data folder are refused, in any spelling), and the recipe's environment, always bound to `127.0.0.1`, with its data in a folder of the app that an
+update keeps. "Open" succeeds only when `GET http://127.0.0.1:<port><path>` answers with one of the recipe's statuses within
+90 seconds ([#358](https://github.com/pampa-stack/shiftanything/issues/358)); until then the job ends as an error, with the reason.
+The same rules as any archive apply: a receipt for each version (name, size, SHA-256 equal to the published digest) and a
+recorded install, open, update, open, removal.
+A program without a window gets no menu entry: an entry would start it outside the launcher, with no stop and none of these
+checks. Only the launcher starts it, and it stops the whole process group (what the program started too) on close, on a failed
+check, when the program ends before it answers, and before an update or a removal. A stop that does not succeed is an error,
+and the service stays in the launcher's record.

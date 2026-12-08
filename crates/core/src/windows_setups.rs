@@ -76,6 +76,16 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
+        id: "super-productivity",
+        repo: "super-productivity/super-productivity",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "Super Productivity.exe",
+        uninstaller: "Uninstall Super Productivity.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
         id: "paseo",
         repo: "getpaseo/paseo",
         installer: Installer::Nsis,
@@ -126,16 +136,6 @@ pub const APPS: &[Setup] = &[
         version_from: VersionFrom::Exe,
     },
     Setup {
-        id: "activitywatch",
-        repo: "ActivityWatch/activitywatch",
-        installer: Installer::Inno,
-        scope: Scope::PerUser,
-        exe: "aw-tauri.exe",
-        uninstaller: "unins000.exe",
-        zero_revision: false,
-        version_from: VersionFrom::Exe,
-    },
-    Setup {
         id: "vibe-transcribe",
         repo: "thewh1teagle/vibe",
         installer: Installer::Nsis,
@@ -148,6 +148,20 @@ pub const APPS: &[Setup] = &[
 ];
 
 pub const RECEIPTS: &[Receipt] = &[
+    Receipt {
+        repo: "super-productivity/super-productivity",
+        tag: "v20.2.0",
+        name: "Super-Productivity-Setup-x64.exe",
+        size: 261_884_016,
+        sha256: "bc6e4dda0aa10be93ad7014f49beb5673a29a2b42ad25e2341ec6c08e6c2b123",
+    },
+    Receipt {
+        repo: "super-productivity/super-productivity",
+        tag: "v20.3.2",
+        name: "Super-Productivity-Setup-x64.exe",
+        size: 262_305_432,
+        sha256: "e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9",
+    },
     Receipt {
         repo: "getpaseo/paseo",
         tag: "v0.20.1",
@@ -217,20 +231,6 @@ pub const RECEIPTS: &[Receipt] = &[
         name: "Openscreen.Setup.2.4.0-x64.exe",
         size: 179_442_222,
         sha256: "0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562",
-    },
-    Receipt {
-        repo: "ActivityWatch/activitywatch",
-        tag: "v0.14.2",
-        name: "activitywatch-tauri-v0.14.2-windows-x86_64-setup.exe",
-        size: 44_239_210,
-        sha256: "b8666a2ce290c982fdb46bd9099885f4b9097ea54dfec4aec822dfbf9f0bb70e",
-    },
-    Receipt {
-        repo: "ActivityWatch/activitywatch",
-        tag: "v0.14.3",
-        name: "activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
-        size: 44_261_204,
-        sha256: "8b805abf933f1a57b8944f8af8515667cee61ffb82daac8f19e1740a363a5e88",
     },
     Receipt {
         repo: "thewh1teagle/vibe",

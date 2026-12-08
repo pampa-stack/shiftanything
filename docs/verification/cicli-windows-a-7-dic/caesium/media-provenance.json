@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "22ad53c5009f7957c4ee4000589f010280c3891ac2fb6d34da4a451144d02246",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Caesium"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "d2b48883d153d1f70dbf9006e4dc976156e1c83c4fa7dca111283852df7cb182",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, parte superiore della finestra About Caesium"
+    }
+  ]
+}

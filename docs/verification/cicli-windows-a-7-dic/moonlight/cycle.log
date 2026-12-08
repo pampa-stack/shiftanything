@@ -1,0 +1,83 @@
+### detect
+BEFORE none
+EXIT=0
+### install v6.1.0
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\moonlight-v6.1.0.json
+OFFICIAL https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.1.0/MoonlightPortable-x64-6.1.0.zip bytes=29502440 sha256=95f4d0853a31c7fced4b6d233ddf55ee41720963f2e2620a9cb49a21d112aed1
+PINNED v6.1.0 from GitHub
+AFTER version=6.1.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe package=
+VERIFIED MoonlightPortable-x64-6.1.0.zip v6.1.0 bytes=29502440 sha256=95f4d0853a31c7fced4b6d233ddf55ee41720963f2e2620a9cb49a21d112aed1
+PASS install 20.1s: Moonlight installed: 6.1.0
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-moonlight.txt
+### launch
+BEFORE version=6.1.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle FileVersion Path
+----        -- --------------- ----------- ----
+Moonlight 8376 Moonlight       6.1.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe
+
+
+
+### window
+WINDOW 7 0 1289 632 Moonlight
+
+### close
+
+Name        Id MainWindowTitle FileVersion Path
+----        -- --------------- ----------- ----
+Moonlight 8376 Moonlight       6.1.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe
+
+
+
+CLOSED 1
+### update v6.2.0
+BEFORE version=6.1.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe package=
+RELEASE_JSON C:\sq\ct025\releases\moonlight-v6.2.0.json
+OFFICIAL https://github.com/moonlight-stream/moonlight-qt/releases/download/v6.2.0/MoonlightPortable-x64-6.2.0.zip bytes=37242232 sha256=6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf
+AFTER version=6.2.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe package=
+VERIFIED MoonlightPortable-x64-6.2.0.zip v6.2.0 bytes=37242232 sha256=6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf
+PASS update 4.3s: Moonlight updated to 6.2.0
+EXIT=0
+### launch
+BEFORE version=6.2.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe package=
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+
+Name        Id MainWindowTitle FileVersion Path
+----        -- --------------- ----------- ----
+Moonlight 3428 Moonlight       6.2.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe
+
+
+
+### window
+WINDOW 7 0 1289 632 Moonlight
+
+### close
+
+Name        Id MainWindowTitle FileVersion Path
+----        -- --------------- ----------- ----
+Moonlight 3428 Moonlight       6.2.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=6.2.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\moonlight\Moonlight.exe package=
+AFTER none
+PASS uninstall 1.2s: Moonlight was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-moonlight.txt
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-moonlight.txt
+
+FOLDER_PRESENT=False
+PROCESS_COUNT=0
+MARKER_PRESERVED=True

@@ -1,0 +1,85 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+26.6.2
+assessments enabled
+PASS OFFICIAL v4.0.5 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg 360702708 9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771
+PASS OFFICIAL v4.0.7 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg 367117641 fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb
+NATIVE ORIGIN frescobaldi GitHub
+PASS OFFICIAL v4.0.5 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg 360702708 9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771
+BUNDLE <profile>/Applications/Frescobaldi.app
+PASS NATIVE frescobaldi install: Frescobaldi installed: 4.0.5; package_bytes=360702708; elapsed=142.549s
+APPLICATIONS Frescobaldi.app
+ARCHS x86_64 arm64
+Identifier=org.frescobaldi.frescobaldi
+TeamIdentifier=BHA4S4TC77
+<profile>/Applications/Frescobaldi.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: <publisher> (BHA4S4TC77)
+BUNDLE VERSION 4.0.5
+PASS ARCHITECTURE SIGNATURE GATEKEEPER install
+PERMISSION none
+NATIVE ORIGIN frescobaldi GitHub
+OFFERED v4.0.7 newer_without_package=None
+PASS OFFICIAL v4.0.7 Dmg https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg 367117641 fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb
+BUNDLE <profile>/Applications/Frescobaldi.app
+PASS NATIVE frescobaldi update: Frescobaldi updated to 4.0.7; package_bytes=367117641; elapsed=139.826s
+APPLICATIONS Frescobaldi.app
+ARCHS x86_64 arm64
+Identifier=org.frescobaldi.frescobaldi
+TeamIdentifier=TB8M9U92AJ
+<profile>/Applications/Frescobaldi.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: <publisher> (TB8M9U92AJ)
+BUNDLE VERSION 4.0.7
+PASS ARCHITECTURE SIGNATURE GATEKEEPER update
+PERMISSION none
+PASS NATIVE frescobaldi open: Launch request accepted; bundle=<profile>/Applications/Frescobaldi.app
+PROCESSES 84514 <profile>/Applications/Frescobaldi.app/Contents/MacOS/Frescobaldi;
+A11Y 0 AXWindow | Senza nome – Frescobaldi
+A11Y 1  AXTabGroup | Senza nome
+A11Y 2   AXRadioButton | Senza nome
+A11Y 3  AXSplitGroup
+A11Y 4   AXGroup
+A11Y 5    AXTextArea
+A11Y 6   AXStaticText | Riga: 1, Colonna: 1
+A11Y 7   AXStaticText
+A11Y 8   AXStaticText | Senza nome
+A11Y 9  AXButton | Chiudi | Chiude il pannello agganciabile
+A11Y 10  AXButton | Fluttua | Sgancia e riaggancia il pannello agganciabile
+A11Y 11  AXTabGroup | Anteprima spartito
+A11Y 12   AXRadioButton | Anteprima spartito | Anteprima spartito
+A11Y 13  AXButton | Nuovo | Nuovo documento
+A11Y 14  AXPopUpButton | Apri | Apri
+A11Y 15  AXButton | Salva | Salva documento
+A11Y 16  AXButton | Chiudi | Chiudi documento
+A11Y 17  AXButton | Indietro | Vai alla posizione precedente
+A11Y 18  AXButton | Avanti | Vai alla posizione successiva
+A11Y 19  AXButton | Annulla | Annulla
+A11Y 20  AXButton | Ripeti | Ripeti
+A11Y 21  AXButton | Configurazione assistita di un nuovo spartito | Configurazione assistita di un nuovo spartito
+A11Y 22  AXButton | Compila | Compila (anteprima; premere Maiusc per modificare le opzioni)
+A11Y 23  AXCheckBox | 0
+A11Y 24  AXButton | Stampa la musica | Stampa la musica
+A11Y 25  AXButton | Aumenta zoom | Aumenta zoom
+A11Y 26  AXComboBox | 100%
+A11Y 27   AXTextField | 100%
+A11Y 28  AXButton | Diminuisci zoom | Diminuisci zoom
+A11Y 29  AXCheckBox | Lente d'ingrandimento | Lente d'ingrandimento | 0
+A11Y 30  AXButton | Indietro | Pagina precedente
+A11Y 31  AXIncrementor | 0
+A11Y 32  AXButton | Avanti | Pagina successiva
+A11Y 33  AXButton
+A11Y 34  AXButton
+A11Y 35   AXGroup
+A11Y 36  AXButton
+A11Y 37  AXStaticText | Senza nome – Frescobaldi
+TCC requests=['Accessibility:preflight', 'AudioCapture:preflight', 'DeveloperTool:preflight', 'ListenEvent:preflight', 'Microphone:preflight', 'ScreenCapture:preflight'] prompted=none
+VERSION WHILE OPEN 4.0.7
+PASS APP PROCESSES ABSENT BEFORE REMOVE
+PASS NATIVE frescobaldi remove: Frescobaldi was removed; package_bytes=0; elapsed=0.124s
+PASS personal default/search preferences unchanged at exit
+LEFT OUTSIDE THE PROFILE > ~/Library/Preferences/org.frescobaldi.frescobaldi.plist
+PASS PROFILE REMOVED

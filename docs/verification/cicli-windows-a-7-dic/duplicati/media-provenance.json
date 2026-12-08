@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "57315063a48986747bcf52e5e5e36fd16ae9576e5e862ce4270655cfbfdc71b3",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows 11, finestra Edge massimizzata senza barra delle applicazioni"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "cd78315ef2d8b4df3ff17cb979eb1c8bb886415d6e682cf48946fd6690ccbd9b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows 11, parte superiore della finestra Edge, ritagliata prima dei crediti"
+    }
+  ]
+}

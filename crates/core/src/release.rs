@@ -886,10 +886,19 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
     })
 }
 
+fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
+    if repo == crate::curated::DOOP.repo {
+        return version::parse(tag.strip_prefix("desktop-v")?);
+    }
+    let (number, date) = tag.strip_prefix('v')?.split_once("_stable_")?;
+    let parsed = date.parse::<jiff::civil::Date>().ok()?;
+    (parsed.to_string() == date).then(|| version::parse_duplicati(number)).flatten()
+}
+
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::DOOP.repo {
-        version::parse(tag.strip_prefix("desktop-v")?)
+    if [crate::curated::DUPLICATI.repo, crate::curated::DOOP.repo].contains(&repo) {
+        special_stable_tag_version(repo, tag)
     } else if repo == crate::curated::GANTTPROJECT.repo {
         version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
@@ -1851,6 +1860,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "duplicati" => WindowsMsiRecipe {
+            display_names: &["Duplicati"],
+            folders: &["Duplicati 2"],
+            exes: &["Duplicati.GUI.TrayIcon.exe"],
+            ..publisher(c::DUPLICATI.repo, &["Duplicati Team"])
+        },
         "normcap" => WindowsMsiRecipe {
             display_names: &["NormCap"],
             folders: &["NormCap"],
@@ -2113,8 +2128,63 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 }
 
 // Official package receipts apply only to the original repository, tag and exact asset.
+/// A fre:ac Windows ZIP is admitted only at the independently measured bytes of the proven releases.
+pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::FREAC.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("freac-{version}-windows-x64.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Moonlight's Windows ZIP is admitted only at the bytes of the proven releases.
+pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::MOONLIGHT.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("MoonlightPortable-x64-{version}.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Caesium's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::CAESIUM.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("caesium-image-compressor-{version}-win-portable.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("Lymphatus/caesium-image-compressor", "v2.8.4") => {
+            &[("caesium-image-compressor-2.8.4-win-portable.zip", 30_031_756, "eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256")]
+        }
+        ("Lymphatus/caesium-image-compressor", "v2.8.5") => {
+            &[("caesium-image-compressor-2.8.5-win-portable.zip", 30_106_368, "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839")]
+        }
+        ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
+            "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
+            110_167_552,
+            "11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a",
+        )],
+        ("duplicati/duplicati", "v2.4.1.2_stable_2026-11-30") => &[(
+            "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+            110_197_248,
+            "37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3",
+        )],
         ("dynobo/normcap", "v0.5.9") => {
             &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
         }
@@ -2623,12 +2693,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
-        ("enzo1982/freac", "v1.1.6") => {
-            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
-        }
-        ("enzo1982/freac", "v1.1.7") => {
-            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
-        }
+        ("enzo1982/freac", "v1.1.6") => &[
+            ("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918"),
+            ("freac-1.1.6-windows-x64.zip", 21_421_405, "1b9af77be45efbbefa6f97e7d38e76a46f0eab66e98754b6b49de75d28dcfd2f"),
+        ],
+        ("enzo1982/freac", "v1.1.7") => &[
+            ("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12"),
+            ("freac-1.1.7-windows-x64.zip", 22_135_545, "ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110"),
+        ],
         ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
             &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
         }
@@ -2856,12 +2928,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("SubtitleEdit/subtitleedit", "v5.4.0") => {
             &[("SubtitleEdit-macOS-ARM64.dmg", 138_297_144, "23ff6eb5afd79c4448cced84979b3c428bbab6f2de0de9c01a5f3370f91042e6")]
         }
-        ("moonlight-stream/moonlight-qt", "v6.1.0") => {
-            &[("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2")]
-        }
-        ("moonlight-stream/moonlight-qt", "v6.2.0") => {
-            &[("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc")]
-        }
+        ("moonlight-stream/moonlight-qt", "v6.1.0") => &[
+            ("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2"),
+            ("MoonlightPortable-x64-6.1.0.zip", 29_502_440, "95f4d0853a31c7fced4b6d233ddf55ee41720963f2e2620a9cb49a21d112aed1"),
+        ],
+        ("moonlight-stream/moonlight-qt", "v6.2.0") => &[
+            ("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc"),
+            ("MoonlightPortable-x64-6.2.0.zip", 37_242_232, "6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf"),
+        ],
         ("open-pencil/open-pencil", "v0.16.0") => &[
             ("OpenPencil_0.16.0_amd64.AppImage", 96_438_776, "a7d893ac35367c8ea000b00890136ce5861a13bf2574b44760f77849cfdf77a2"),
             ("OpenPencil_0.16.0_aarch64.dmg", 16_213_804, "000976fa54233d324f38842203d87976331733f5de68480c66d7fbcf0a877d09"),
@@ -3653,6 +3727,19 @@ mod tests {
 
     /// The year-and-month reading is for Cardinal's tags only: every other repository reads a tag as it did before
     /// (`v1.2.3`, `2024.10.1`, `0.5`, a pre-release), and a leading zero in the month is still no version there.
+    #[test]
+    fn duplicati_stable_tag_keeps_its_fourth_version_number() {
+        let repo = crate::curated::DUPLICATI.repo;
+        let old = release_tag_version(repo, "v2.4.1.1_stable_2026-11-25").unwrap();
+        let new = release_tag_version(repo, "v2.4.1.2_stable_2026-11-30").unwrap();
+        assert!(crate::version::is_update(&new, &old));
+        assert_eq!(crate::version::label(&new), "2.4.1.2");
+        for bad in ["v2.4.1.2_beta_2026-11-30", "v2.4.1.2_stable_2026-02-30", "v2.4.1_stable_2026-11-30"] {
+            assert!(release_tag_version(repo, bad).is_none(), "{bad}");
+        }
+        assert!(release_tag_version("other/duplicati", "v2.4.1.2_stable_2026-11-30").is_none());
+    }
+
     #[test]
     fn only_cardinals_tags_are_read_as_year_and_month() {
         for repo in ["someone/else", "oobabooga/textgen", "xushengfeng/eSearch"] {

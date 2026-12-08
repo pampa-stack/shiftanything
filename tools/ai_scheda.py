@@ -47,7 +47,7 @@ def come_app(voce, lingua, programmi):
         "license": licenza(voce, lingua),
         "repo": voce["repo"],
         "website": voce["repo"],
-        "logo": "",
+        "logo": f'media/ai-icons/{voce["id"]}.png',
         "screenshots": [],
         "license_url": voce["repo"],
         "media_source": None,

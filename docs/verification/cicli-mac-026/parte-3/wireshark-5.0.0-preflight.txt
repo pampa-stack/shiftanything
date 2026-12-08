@@ -1,0 +1,15 @@
+2026-12-07T23:51:13+01:00
+ARTIFACT a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a 151314290 https://www.wireshark.org/download/osx/all-versions/Wireshark%205.0.0.dmg
+BUNDLE Wireshark.app
+CFBundleIdentifier=org.wireshark.Wireshark
+CFBundleShortVersionString=5.0.0
+CFBundleVersion=5.0.0
+CFBundleExecutable=Wireshark
+x86_64 arm64
+Identifier=org.wireshark.Wireshark
+TeamIdentifier=7Z6EMTD2C6
+<proof>/preflight/wireshark/5.0.0/mount/Wireshark.app: accepted
+source=Notarized Developer ID
+origin=Developer ID Application: Wireshark Foundation (7Z6EMTD2C6)
+PERMISSION none
+PASS STATIC PREFLIGHT wireshark 5.0.0; app never opened

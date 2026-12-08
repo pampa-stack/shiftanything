@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "72d18ff3354cd4ee0e7f282d67d074c3bf4985b270e8527c727016956ca7c6cd",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, parte superiore della finestra fre:ac"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "734e47ba78ed87d3dc8828a37d21a98c1ed1910f1e84af21aa9c26bbe3062e59",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "Windows PrintWindow, parte superiore della finestra fre:ac"
+    }
+  ]
+}

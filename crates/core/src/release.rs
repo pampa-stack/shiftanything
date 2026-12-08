@@ -2081,11 +2081,16 @@ pub fn reviewed_windows_zip_repo(id: &str) -> Option<&'static str> {
 
 /// Admit only the exact official ZIP whose cycle was reviewed, of a stable release whose tag names its version.
 pub fn reviewed_windows_zip_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    windows_zip_admitted(repo, release, asset, &reviewed_assets(repo, &release.tag).collect::<Vec<_>>())
+}
+
+/// The rule of [`reviewed_windows_zip_asset`] against the given receipts (`reviewed`), so a test can use receipts of its own.
+pub fn windows_zip_admitted(repo: &str, release: &Release, asset: &Asset, reviewed: &[Asset]) -> bool {
     !release.prerelease
         && release.version.is_some()
         && release_tag_version(repo, &release.tag) == release.version
         && asset.name.ends_with(".zip")
-        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+        && reviewed.iter().any(|receipt| receipt == asset)
 }
 
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
@@ -2337,6 +2342,11 @@ pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
                 && asset.name == format!("caesium-image-compressor-{version}-win-portable.zip")
         })
         && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// The reviewed assets of a release, for the callers outside this module.
+pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
+    reviewed_assets(repo, tag).collect()
 }
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {

@@ -96,6 +96,55 @@ pub struct CatalogMedia {
     paths: Paths,
 }
 
+/// A creator's official channel picture (#433). The URL comes from `creator.json`, where it is
+/// checked to be YouTube's own image host; here the host is verified again before anything is
+/// fetched, the bytes are kept in a cache folder, and only a JPEG or PNG within the avatar budget
+/// is served. When a picture cannot be had, the panel keeps the entry's initials.
+#[derive(Clone)]
+pub struct CreatorMedia {
+    http: Option<Http>,
+    paths: Paths,
+}
+
+/// Avatars are small squares: a much tighter cap than catalog screenshots.
+const MAX_AVATAR_BYTES: usize = 512 * 1024;
+
+impl CreatorMedia {
+    pub(crate) fn new(http: Option<Http>, paths: Paths) -> Self {
+        Self { http, paths }
+    }
+
+    /// The webview sends the creator's id, never a URL: the address is read from the catalog.
+    pub fn fetch(&self, creator_id: &str) -> Result<Vec<u8>, String> {
+        let entry = artcraft_launcher_core::creator::entry(creator_id).ok_or_else(|| "Unknown creator".to_string())?;
+        let image = entry.image.as_ref().ok_or_else(|| "This creator has no channel picture".to_string())?;
+        const HOSTS: [&str; 2] = ["https://yt3.googleusercontent.com/", "https://yt3.ggpht.com/"];
+        if !HOSTS.iter().any(|host| image.url.starts_with(host)) {
+            return Err("Unapproved creator media origin".into());
+        }
+        use sha2::{Digest, Sha256};
+        let saved = self.paths.cache.join("creator-media").join(format!("{:x}", Sha256::digest(image.url.as_bytes())));
+        let valid = |bytes: &[u8]| bytes.len() <= MAX_AVATAR_BYTES && artcraft_launcher_core::curated::media_within_budget(bytes);
+        if std::fs::metadata(&saved).is_ok_and(|metadata| metadata.is_file() && metadata.len() <= MAX_AVATAR_BYTES as u64)
+            && let Ok(bytes) = std::fs::read(&saved)
+            && valid(&bytes)
+        {
+            return Ok(bytes);
+        }
+        let bytes = self
+            .http
+            .as_ref()
+            .ok_or_else(|| "HTTPS isn't available".to_string())?
+            .get_bytes(&image.url, MAX_AVATAR_BYTES)?
+            .ok_or_else(|| "Creator picture unavailable".to_string())?;
+        if !valid(&bytes) {
+            return Err("Unsupported creator picture or picture exceeds the budget".into());
+        }
+        let _ = write_atomic(&saved, &bytes);
+        Ok(bytes)
+    }
+}
+
 impl CatalogMedia {
     pub(crate) fn new(http: Option<Http>, paths: Paths) -> Self {
         Self { http, paths }
@@ -288,6 +337,26 @@ mod tests {
         assert_eq!(saved_copy(&saved), None, "too big");
         std::fs::write(&saved, jpeg()).unwrap();
         assert_eq!(saved_copy(&saved), Some(jpeg()));
+    }
+
+    #[test]
+    fn creator_pictures_are_asked_by_id_and_served_from_the_cache() {
+        use sha2::{Digest, Sha256};
+        let profile = tempfile::tempdir().unwrap();
+        let paths = Paths::under(profile.path());
+        let media = CreatorMedia::new(None, paths.clone());
+        // A URL or an unknown id is never fetched.
+        assert!(media.fetch("https://example.test/a.png").is_err());
+        assert!(media.fetch("creator-does-not-exist").is_err());
+        let entry = artcraft_launcher_core::creator::catalog().unwrap().entries.iter().find(|entry| entry.image.is_some()).unwrap();
+        // Without a cached copy and without HTTPS nothing is served; a valid cached copy is.
+        assert!(media.fetch(&entry.id).is_err());
+        let url = &entry.image.as_ref().unwrap().url;
+        let saved = paths.cache.join("creator-media").join(format!("{:x}", Sha256::digest(url.as_bytes())));
+        write_atomic(&saved, &jpeg()).unwrap();
+        assert_eq!(media.fetch(&entry.id).unwrap(), jpeg());
+        write_atomic(&saved, &vec![0xff; MAX_AVATAR_BYTES + 1]).unwrap();
+        assert!(media.fetch(&entry.id).is_err());
     }
 
     #[test]

@@ -108,17 +108,26 @@ PER_NOME: dict[str, list[str]] = {"IT": ["Simone Rizzo"]}
 ARGOMENTI_PAROLE: dict[str, list[str]] = {
     "programmazione-ai": [
         "coding", "code", "program", "developer", "svilupp", "software", "programmier",
-        "программир", "编程", "プログラミング",
+        "программир", "програмуван", "编程", "プログラミング", "programación", "programação",
+        "programozás", "programiranje", "kodowani",
     ],
-    "agenti": ["agent", "agente", "agentic", "mcp", "crewai", "langchain", "n8n", "make.com", "zapier"],
+    "agenti": [
+        "agent", "agente", "agentic", "mcp", "crewai", "langchain", "n8n", "make.com", "zapier",
+        "automação", "automatización", "automatisierung", "automatisation", "автоматизац",
+        "automatyzacj", "automatizac", "automatizál", "automatizacija", "自動化", "自动化",
+    ],
     "business": [
         "business", "marketing", "seo", "money", "income", "startup", "imprend", "freelanc",
-        "passive", "entrepreneuriat", "бизнес", "ビジネス", "创业",
+        "passive", "entrepreneuriat", "бизнес", "ビジネス", "创业", "emprend", "empreendedor",
+        "negocios", "argent", "деньги",
     ],
-    "ricerca": ["research", "paper", "arxiv", "ricerca", "forschung", "investigaci", "исследован", "研究"],
+    "ricerca": ["research", "paper", "arxiv", "ricerca", "forschung", "investigaci", "исследован", "研究", "recherche"],
     "strumenti-notizie": [
         "news", "notiz", "weekly", "review", "recension", "tool", "strumenti", "werkzeug",
-        "herramientas", "outils", "новости", "ツール", "工具", "aggiornament",
+        "herramientas", "outils", "новости", "ツール", "工具", "aggiornament", "chatgpt",
+        "claude", "llm", "openai", "noticias", "notícias", "wiadomości", "hírek", "zprávy",
+        "ニュース", "新闻", "новини", "intelligenza", "intelligence", "inteligencia",
+        "inteligence", "kunstliche", "artificial",
     ],
     "immagini-video": [
         "midjourney", "stable diffusion", "sora", "flux", "dall-e", "immagin", "video",
@@ -127,9 +136,28 @@ ARGOMENTI_PAROLE: dict[str, list[str]] = {
     "formazione-ml": [
         "machine learning", "deep learning", "data scien", "pytorch", "tensorflow", "statist",
         "scikit", "corso", "course", "tutorial", "learn", "impar", "lernen", "formation",
-        "учеб", "курс", "教育", "academy", "school", "scuola",
+        "учеб", "курс", "教育", "academy", "school", "scuola", "neural", "机器学习", "機械学習",
+        "машинное обучение", "uczenie maszynowe", "strojové učení", "gépi tanulás",
+        "машинне навчання", "aprendizado de máquina", "apprentissage automatique",
+        "aprendizaje automático",
     ],
 }
+
+# Le sigle di «intelligenza artificiale» non si possono cercare come sottostringa («available»
+# contiene «ai»): si cercano come parole intere. Un canale che le dichiara è nel tema, con
+# argomento di default «strumenti-notizie» quando le parole degli altri argomenti non dicono di più.
+SIGLE_AI = re.compile(r"(?:^|[^a-z0-9])(ai|ia|ii|ии|ші)(?:[^a-z0-9]|$)", re.IGNORECASE)
+
+# La sezione raccoglie persone e piccoli studi che insegnano o raccontano AI (creator.rs): un
+# canale dove l'azienda è il soggetto resta fuori, con il motivo scritto nel report. Le formule
+# sono presentazioni d'azienda; i suffissi legali (GmbH, Inc.) non bastano, perché capitano anche
+# nelle bio delle persone (Nate Herk: «featured in Forbes and Inc.»).
+AZIENDE_PAROLE = [
+    "maintained by", "official youtube channel of", "official youtube page of",
+    "the official channel of", "welcome to the official", "global leader", "world's leading",
+    "world leader in", " kgaa", "se & co", "manufacturer", "supplier of", "our products",
+    "our solutions", "our company", "is a company", "is a corporation", "we are a company",
+]
 
 # Convenzione del livello (nostra, scritta, ripetibile): le parole del canale decidono.
 LIVELLI_PAROLE: dict[str, list[str]] = {
@@ -284,7 +312,13 @@ class Api:
         return None
 
     def ultimo_contenuto(self, playlist_uploads: str) -> str | None:
-        risposta = self._get("playlistItems", {"part": "snippet", "playlistId": playlist_uploads, "maxResults": "1"})
+        try:
+            risposta = self._get("playlistItems", {"part": "snippet", "playlistId": playlist_uploads, "maxResults": "1"})
+        except ErroreApi as errore:
+            # Un canale senza upload visibili (404) non è un errore del giro: l'attività non è verificabile.
+            if str(errore).startswith("404"):
+                return None
+            raise
         voci = risposta.get("items", [])
         if not voci:
             return None
@@ -301,10 +335,22 @@ def immagine_da(canale: dict) -> dict | None:
     return None
 
 
-def argomenti_del(canale: dict) -> list[str]:
+def argomenti_del(canale: dict) -> tuple[list[str], bool]:
+    """Gli argomenti del canale, e se l'unico indizio è la sigla «AI/IA/ИИ/…» del nome."""
     snippet = canale.get("snippet", {})
     testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
-    return [argomento for argomento in ARGOMENTI_PAROLE if match_parole(testo, ARGOMENTI_PAROLE[argomento])]
+    trovati = [argomento for argomento in ARGOMENTI_PAROLE if match_parole(testo, ARGOMENTI_PAROLE[argomento])]
+    if trovati:
+        return trovati, False
+    if SIGLE_AI.search(testo):
+        return ["strumenti-notizie"], True
+    return [], False
+
+
+def e_azienda(canale: dict) -> bool:
+    snippet = canale.get("snippet", {})
+    testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
+    return bool(match_parole(testo, AZIENDE_PAROLE))
 
 
 def livello_del(canale: dict) -> str:
@@ -317,22 +363,62 @@ def livello_del(canale: dict) -> str:
     return "intermedio"
 
 
-def lingua_del(canale: dict, lingua_ricerca: str) -> list[str]:
+# Parole frequenti per lingua (alfabeto latino): la lingua di un canale che non la dichiara si
+# legge dal suo stesso testo (titolo e descrizione), mai dalla lingua della ricerca che l'ha
+# trovato (una ricerca in georgiano restituisce anche canali inglesi).
+PAROLE_LINGUA: dict[str, set[str]] = {
+    "en": {"the", "and", "of", "to", "in", "for", "with", "you", "your", "is", "are", "on", "this", "how", "about", "new", "videos", "channel"},
+    "it": {"il", "lo", "la", "gli", "le", "di", "che", "per", "con", "una", "un", "del", "della", "nel", "sono", "come", "non", "su", "più", "tutto"},
+    "es": {"el", "los", "las", "de", "que", "para", "con", "una", "un", "del", "en", "y", "por", "como", "es", "tu", "más", "canal"},
+    "fr": {"le", "les", "des", "du", "de", "et", "pour", "avec", "une", "un", "dans", "sur", "est", "vous", "chaîne", "nous", "qui"},
+    "pt": {"o", "os", "as", "de", "que", "para", "com", "uma", "um", "do", "da", "em", "e", "você", "não", "canal", "mais", "são"},
+    "de": {"der", "die", "das", "und", "für", "mit", "ein", "eine", "den", "von", "ist", "auf", "im", "zu", "dem", "nicht", "kanal"},
+    "pl": {"i", "w", "na", "z", "do", "się", "nie", "jest", "dla", "jak", "to", "oraz", "kanał", "ai", "że", "co"},
+    "cs": {"a", "v", "na", "se", "je", "pro", "to", "s", "do", "jak", "že", "kanál", "nebo", "které", "ale", "od"},
+    "hu": {"a", "az", "és", "egy", "hogy", "nem", "is", "van", "csatorna", "meg", "vagy", "mint", "ez", "videók", "ha"},
+}
+
+
+def lingua_dal_testo(testo: str) -> str | None:
+    """Lingua del testo: alfabeto (cirillico, cinese, giapponese) o parole frequenti; None se non
+    c'è un vincitore netto (almeno 3 parole e il doppio della seconda)."""
+    if re.search(r"[\u3040-\u30ff]", testo):
+        return "ja"
+    if re.search(r"[\u4e00-\u9fff]", testo):
+        return "zh"
+    if re.search(r"[\u0400-\u04ff]", testo):
+        return "uk" if re.search(r"[іїєґ]", testo.lower()) else "ru"
+    parole = re.findall(r"[^\W\d_]+", testo.lower())
+    punti = sorted(((sum(1 for p in parole if p in lessico), lingua) for lingua, lessico in PAROLE_LINGUA.items()), reverse=True)
+    (migliore, lingua), (secondo, _) = punti[0], punti[1]
+    return lingua if migliore >= 3 and migliore >= 2 * secondo else None
+
+
+def lingua_del(canale: dict, lingua_ricerca: str) -> tuple[list[str], bool]:
+    """La lingua del canale: quella dichiarata (snippet.defaultAudioLanguage/defaultLanguage) o,
+    in mancanza, quella del suo testo. Se nessuna delle due è leggibile resta la lingua della
+    ricerca come indizio di scoperta, che la descrizione non afferma (secondo valore False)."""
     snippet = canale.get("snippet", {})
     for campo in ("defaultAudioLanguage", "defaultLanguage"):
         codice = (snippet.get(campo) or "")[:2].lower()
         if codice and codice.isalpha() and len(codice) == 2:
-            return [codice]
-    return [lingua_ricerca]
+            return [codice], True
+    letta = lingua_dal_testo(f"{snippet.get('title', '')} {snippet.get('description', '')}")
+    if letta:
+        return [letta], True
+    return [lingua_ricerca], False
 
 
-def descrizione_da(nome: str, argomenti: list[str], lingua: str) -> dict:
-    etichette_it = " e ".join(ARGOMENTI_TESTO[a][0] for a in argomenti[:2])
-    etichette_en = " & ".join(ARGOMENTI_TESTO[a][1] for a in argomenti[:2])
-    come = LINGUE_TESTO.get(lingua, (lingua, lingua))
+def descrizione_da(nome: str, argomenti: list[str], da_sigla: bool, lingua: str, lingua_dichiarata: bool) -> dict:
+    """Una frase per lingua costruita solo dai dati letti: il tema e, solo se il canale la
+    dichiara, la lingua. Il tema per un canale la cui unica firma è la sigla «AI» è l'AI stessa."""
+    tema_it = "intelligenza artificiale" if da_sigla else " e ".join(ARGOMENTI_TESTO[a][0] for a in argomenti[:2])
+    tema_en = "artificial intelligence" if da_sigla else " & ".join(ARGOMENTI_TESTO[a][1] for a in argomenti[:2])
+    coda = f", in {LINGUE_TESTO[lingua][0]}" if (lingua_dichiarata and lingua in LINGUE_TESTO) else ""
+    coda_en = f", in {LINGUE_TESTO[lingua][1]}" if (lingua_dichiarata and lingua in LINGUE_TESTO) else ""
     return {
-        "it": f"{nome}: canale YouTube su {etichette_it}, in {come[0]}.",
-        "en": f"{nome}: YouTube channel about {etichette_en}, in {come[1]}.",
+        "it": f"{nome}: canale YouTube su {tema_it}{coda}.",
+        "en": f"{nome}: YouTube channel about {tema_en}{coda_en}.",
     }
 
 
@@ -407,6 +493,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
                 break
     motivo_fuori: list[dict] = []
     passati: set[str] = set()
+    rimuovere: list[str] = []
     riletti_ok = 0
     per_url: dict[str, dict] = {}
     for voce in voci:
@@ -440,10 +527,27 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             if ultimo:
                 canale_voce["last_content_on"] = ultimo
         snippet = canale.get("snippet", {})
+        if e_azienda(canale):
+            rimuovere.append(voce["id"])
+            motivo_fuori.append({"id": voce["id"], "motivo": "canale aziendale (non un creator)"})
+            continue
         if snippet.get("country"):
             voce["country"] = snippet["country"]
             voce["country_source"] = fonte_api(canale["id"])
         voce["name"] = snippet.get("title", voce["name"])
+        # Le descrizioni assemblate dal giro precedente seguono il template di questo script:
+        # si riscrivono con le regole attuali; quelle verificate a mano (#212) non si toccano.
+        argomenti_attuali, da_sigla = argomenti_del(canale)
+        lingue_attuali, dichiarata = lingua_del(canale, (voce.get("languages") or ["en"])[0])
+        if (voce["description"]["it"].startswith(f"{voce['name']}: canale YouTube su ")
+                and voce["description"]["en"].startswith(f"{voce['name']}: YouTube channel about ")):
+            # Una scheda generata senza una lingua dichiarata o leggibile dal testo esce: la ricerca che l'ha trovata non la afferma.
+            if not dichiarata:
+                rimuovere.append(voce["id"])
+                motivo_fuori.append({"id": voce["id"], "motivo": "lingua non dichiarata né leggibile dal testo"})
+                continue
+            voce["languages"] = lingue_attuali
+            voce["description"] = descrizione_da(voce["name"], argomenti_attuali, da_sigla, voce["languages"][0], dichiarata)
         immagine = immagine_da(canale)
         if immagine:
             immagine["checked_on"] = oggi.isoformat()
@@ -499,24 +603,32 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         elif iscritti <= MIN_SEGUACI:
             se_non_passa = {"motivo": f"sotto la soglia ({iscritti})"}
         else:
-            argomenti = argomenti_del(canale)
+            argomenti, da_sigla = argomenti_del(canale)
             if not argomenti:
                 se_non_passa = {"motivo": "fuori argomento"}
+        if not se_non_passa and e_azienda(canale):
+            se_non_passa = {"motivo": "canale aziendale (non un creator)"}
         playlist = canale.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads", "")
         ultimo = api.ultimo_contenuto(playlist) if playlist and not se_non_passa else None
-        if not se_non_passa and (ultimo is None or dt.date.fromisoformat(ultimo) < limite_attivita):
+        if not se_non_passa and ultimo is None:
+            se_non_passa = {"motivo": "ultimo contenuto non leggibile (playlist assente)"}
+        elif not se_non_passa and dt.date.fromisoformat(ultimo) < limite_attivita:
             se_non_passa = {"motivo": f"non attivo da 6 mesi (ultimo {ultimo})"}
+        if not se_non_passa and not lingua_del(canale, "en")[1]:
+            se_non_passa = {"motivo": "lingua non dichiarata né leggibile dal testo"}
         if se_non_passa:
             motivo_fuori.append({"canale": snippet.get("title", canale["id"]), **se_non_passa})
             continue
         lingua_ricerca = candidati[canale["id"]]
-        lingua_codice = lingua_del(canale, "zh" if lingua_ricerca.startswith("zh") else lingua_ricerca[:2].lower())
-        argomenti = argomenti_del(canale)
+        lingua_codice, lingua_dichiarata = lingua_del(canale, "zh" if lingua_ricerca.startswith("zh") else lingua_ricerca[:2].lower())
+        argomenti, da_sigla = argomenti_del(canale)
         nome = snippet.get("title", "")
         base = slug(nome)
         if not re.findall(r"[a-z0-9]+", togli_accenti(nome).lower()):
-            # Nome senza parole ascii (per es. tutto cirillico): la coda dell'id canale lo distingue.
-            base = f"canale-{canale['id'][-8:].lower()}"
+            # Nome senza parole ascii (per es. tutto cirillico): la coda dell'id canale lo distingue,
+            # ripulita dei caratteri che l'id della scheda non ammette (l'id YouTube ha - e _).
+            coda = re.sub(r"[^a-z0-9]+", "-", canale["id"][-8:].lower()).strip("-")
+            base = f"canale-{coda}" if coda else "canale"
         identificativo = f"creator-{base}"
         contatore = 2
         while identificativo in per_id:
@@ -539,7 +651,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             "content_types": ["youtube"],
             "topics": argomenti,
             "level": livello_del(canale),
-            "description": descrizione_da(nome, argomenti, lingua_codice[0]),
+            "description": descrizione_da(nome, argomenti, da_sigla, lingua_codice[0], lingua_dichiarata),
             "image": None,
         }
         immagine = immagine_da(canale)
@@ -552,6 +664,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         per_paese_passati[voce_nuova["country"]] = per_paese_passati.get(voce_nuova["country"], 0) + 1
 
     # 4) Scrittura: stesso ordine sempre (iscritti decrescente, poi nome) e stesso formato.
+    voci[:] = [voce for voce in voci if voce["id"] not in set(rimuovere)]
     doc["entries"] = ordina(voci)
     doc["checked_on"] = oggi.isoformat()
     DATI.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

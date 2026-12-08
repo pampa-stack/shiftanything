@@ -180,6 +180,10 @@ impl NativeState {
         self.backend.catalog_media()
     }
 
+    pub fn creator_media(&self) -> artcraft_launcher_native::screenshots::CreatorMedia {
+        self.backend.creator_media()
+    }
+
     pub fn lifecycle_enabled(&self) -> bool {
         self.enabled
     }

@@ -272,7 +272,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let api_at_start = api.clone();
     let api_at_exit = api.clone();
     let api_for_updates = api.clone();
-    let catalog_media = media::Media::new(state.catalog_media());
+    let catalog_media = media::Media::new(state.catalog_media(), state.creator_media());
     let project_stats = github_stats::Store::new(&launch.root);
     println!("DESKTOP_PID={}", std::process::id());
     let page = format!("{}.html", launch.language);
@@ -299,6 +299,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ai_install::ai_choose_folder,
             ai_install::ai_open_folder,
             media::fetch_catalog_media,
+            media::fetch_creator_image,
             discovery_data,
             github_stats::project_stats,
             open_social_link,

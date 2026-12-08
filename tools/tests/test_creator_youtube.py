@@ -58,6 +58,14 @@ CANALI = [
            paese="US", descrizione="AI agents and business", lingua_audio="en"),
     canale("UCnasconde", "Nasconde", "Nasconde", iscritti=99_999, attivo_giorni_fa=1,
            paese="IT", nascosto=True, descrizione="ai news"),
+    canale("UCkuka", "Robot Group", "RobotGroup", iscritti=201_000, attivo_giorni_fa=5,
+           paese="DE",
+           descrizione="The Robot Group YouTube Channel is maintained by Robot SE & Co. KGaA. "
+                       "As a global leader in intelligent automation we offer robots and AI-driven systems."),
+    canale("UCsenzaulingua", "Foglia News", "FogliaNews", iscritti=30_000, attivo_giorni_fa=10,
+           paese=None, descrizione="weekly news about tools and software"),
+    canale("UCitaliano", "Voce Nuova", "VoceNuova", iscritti=25_000, attivo_giorni_fa=10,
+           paese=None, descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità"),
 ]
 PER_ID = {c["id"]: c for c in CANALI}
 PER_HANDLE = {c["snippet"]["customUrl"].lstrip("@"): c for c in CANALI}
@@ -72,7 +80,8 @@ def trasporto(url: str) -> bytes:
         if parametri.get("q") == "Simone Rizzo":
             trovati = [PER_HANDLE["SimoneRizzoAI"]]
         else:
-            trovati = [PER_HANDLE["Piccolo"], PER_HANDLE["Lento"], PER_HANDLE["FuoriTema"], PER_HANDLE["AdamTest"]]
+            trovati = [PER_HANDLE["Piccolo"], PER_HANDLE["Lento"], PER_HANDLE["FuoriTema"],
+                       PER_HANDLE["AdamTest"], PER_HANDLE["RobotGroup"], PER_HANDLE["FogliaNews"], PER_HANDLE["VoceNuova"]]
         return json.dumps({"items": [{"id": {"channelId": c["id"]}, "snippet": {"title": c["snippet"]["title"]}} for c in trovati]}).encode()
     if metodo == "channels":
         if "forHandle" in parametri:
@@ -236,10 +245,18 @@ class TestCreatorYoutube(unittest.TestCase):
         self.assertNotIn("creator-canale-lento", voci)
         self.assertNotIn("creator-piccolo", voci)
         self.assertNotIn("creator-fuori-tema", voci)
+        self.assertNotIn("creator-robot-group", voci)
         motivi = json.dumps(report["fuori"], ensure_ascii=False)
         self.assertIn("sotto la soglia", motivi)
         self.assertIn("non attivo da 6 mesi", motivi)
         self.assertIn("fuori argomento", motivi)
+        self.assertIn("canale aziendale", motivi)
+        # La lingua non dichiarata si legge dal testo del canale; se non si legge, il canale esce (#433).
+        self.assertNotIn("creator-foglia-news", voci)
+        self.assertIn("lingua non dichiarata", motivi)
+        nuova = voci["creator-voce-nuova"]
+        self.assertEqual(nuova["languages"], ["it"])
+        self.assertIn(", in italiano", nuova["description"]["it"])
         # Nessuna scheda doppia per un canale già in catalogo.
         self.assertEqual([i for i in voci if voci[i]["name"] == "Adam Test"], ["creator-adam-test"])
         # Ordine del file: iscritti decrescente, poi nome.

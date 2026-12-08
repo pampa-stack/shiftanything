@@ -141,7 +141,7 @@
       "country": "GB",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWstLaT61QUc-TvfxOjNpFw",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -152,8 +152,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Bernard Marr: canale YouTube su business e strumenti e notizie, in italiano.",
-        "en": "Bernard Marr: YouTube channel about business & tools & news, in Italian."
+        "it": "Bernard Marr: canale YouTube su business e strumenti e notizie, in inglese.",
+        "en": "Bernard Marr: YouTube channel about business & tools & news, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/ytc/AIdro_kxkyIbUxeUDaWe8226pKjELqiRmllxn1liQx7SD6b3WyA=s800-c-k-c0x00ffffff-no-rj",
@@ -427,6 +427,7 @@
         }
       ],
       "country": null,
+      "country_source": null,
       "languages": [
         "en"
       ],
@@ -442,7 +443,6 @@
         "it": "Nate Herk: automazioni e agenti per piccole aziende.",
         "en": "Nate Herk: automations and agents for small businesses."
       },
-      "country_source": null,
       "image": {
         "url": "https://yt3.ggpht.com/rjiskq1h4EjTgsqvP_BOsnpwCdHUHKvSo00RmUraoWqDuHQN6RAUMdo1ircHs0ZcKQrrWNvukEs=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC2ojq-nuP8ceeHqiroeKhBA",
@@ -465,7 +465,7 @@
       "country": null,
       "country_source": null,
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -478,8 +478,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Augmented U: canale YouTube su agenti e business, in italiano.",
-        "en": "Augmented U: YouTube channel about agents & business, in Italian."
+        "it": "Augmented U: canale YouTube su agenti e business, in inglese.",
+        "en": "Augmented U: YouTube channel about agents & business, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/qqbdRPv58cnS3DgkH5UqsOoOZqvs1YOx_03c4wypOIW_RJdW2yJSVlZgriWm3DgVeGetid73WAE=s800-c-k-c0x00ffffff-no-rj",
@@ -754,7 +754,7 @@
       "country": "IN",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC46vj6mN-6kZm5RYWWqebsg",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -766,8 +766,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "SDET- QA: canale YouTube su programmazione AI e strumenti e notizie, in italiano.",
-        "en": "SDET- QA: YouTube channel about AI coding & tools & news, in Italian."
+        "it": "SDET- QA: canale YouTube su programmazione AI e strumenti e notizie, in inglese.",
+        "en": "SDET- QA: YouTube channel about AI coding & tools & news, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/oszpiP2IfE1XadFGRFSIMfK0N3RAG_xSkc0XA6F_PQnTlgkQjRyuNCKn5QJGbJfP-x19GmPkGg=s800-c-k-c0x00ffffff-no-rj",
@@ -883,6 +883,41 @@
       }
     },
     {
+      "id": "creator-the-ai-guys",
+      "name": "The AI Guys",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@theaiguyspodcast",
+          "followers": 689000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCYILLv3cmqwngszWWpNv_Sw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCYILLv3cmqwngszWWpNv_Sw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "The AI Guys: canale YouTube su business, in inglese.",
+        "en": "The AI Guys: YouTube channel about business, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/8-1jWmMbygDBXOOQzn0VsRsoqTCvPt0Gw5iqT0CIHm5rosH7sLlWu_NmvgTbqepF99LxHv0hfg=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCYILLv3cmqwngszWWpNv_Sw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-nick-saraev",
       "name": "Nick Saraev",
       "channels": [
@@ -915,6 +950,43 @@
       "image": {
         "url": "https://yt3.ggpht.com/molHXVKVHeiHHsYtXrxCZNrwfKitFmAoXZ03CNngHmQSRiW9DAjiOYBxQTYiGuXbnLSQnoRa=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCbo-KbSjJDG6JWQ_MTZ_rNA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-zeno-ai",
+      "name": "ZENO AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@zenoai11",
+          "followers": 669000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCp2IQlpGh0qFJdu5-DKHQ5g",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCp2IQlpGh0qFJdu5-DKHQ5g",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "ZENO AI: canale YouTube su business e strumenti e notizie, in inglese.",
+        "en": "ZENO AI: YouTube channel about business & tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/zLDQ9eIphL2kYgyq5KJJS8oW_G6Qa1o73oEXgDqMEimwFFDWXgsyOQYpwchj_bCcag5xJcqkjg=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCp2IQlpGh0qFJdu5-DKHQ5g",
         "checked_on": "2026-12-08"
       }
     },
@@ -1023,6 +1095,41 @@
       "image": {
         "url": "https://yt3.ggpht.com/ytc/AIdro_lk8CpK_3d2ifgo-MgkwUaGbZIG9XtHKtxipqx8pIW1fyY=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCf_kacKyoRRUP0nM3obzFbg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ai-revolution",
+      "name": "AI Revolution",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@airevolutionx",
+          "followers": 584000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5l7RouTQ60oUjLjt1Nh-UQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5l7RouTQ60oUjLjt1Nh-UQ",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "AI Revolution: canale YouTube su strumenti e notizie, in inglese.",
+        "en": "AI Revolution: YouTube channel about tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/XRZC_XqZoSUtB_Zo9R0w2vDRqGqVv0lKZTRYI6b-7DPKi32MtByVhxgIokLAguhf7fw__K8o3g=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5l7RouTQ60oUjLjt1Nh-UQ",
         "checked_on": "2026-12-08"
       }
     },
@@ -1202,6 +1309,41 @@
       "image": {
         "url": "https://yt3.ggpht.com/DvaUGxvtI8_VHscLePaF-JO0kMrzluLkGQWDIOtbHvAkmlRaX_gh3YATlFu8046lrNjBQ0cmIw=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCHhYXsLBEVVnbvsq57n1MTQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-simeia-avellar-ia-e-automacao",
+      "name": "Siméia Avellar - IA e Automação",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@simeiaavellar",
+          "followers": 491000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCllDnY1juj1Z1JihdfpPN4A",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "BR",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCllDnY1juj1Z1JihdfpPN4A",
+      "languages": [
+        "pt"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Siméia Avellar - IA e Automação: canale YouTube su programmazione AI e strumenti e notizie, in portoghese.",
+        "en": "Siméia Avellar - IA e Automação: YouTube channel about AI coding & tools & news, in Portuguese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/pg-t7TxOI331V0J-K8odM5gQ7MUoMXo56NwrpHypKvlMGk7dIOAI5MNgj1CFIxrN0rs3yDqpoA=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCllDnY1juj1Z1JihdfpPN4A",
         "checked_on": "2026-12-08"
       }
     },
@@ -1386,6 +1528,43 @@
       }
     },
     {
+      "id": "creator-ai-dotha",
+      "name": "AI DOTHA",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aidotha115",
+          "followers": 411000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC3JizzWBByz7-IpN5wm70gg",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-04"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC3JizzWBByz7-IpN5wm70gg",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "AI DOTHA: canale YouTube su business e strumenti e notizie, in inglese.",
+        "en": "AI DOTHA: YouTube channel about business & tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/0UnZBB-2qOXPrAhJul7vMhqrhQZ7BE-j5SjsrRaFSdag3i6YNrLTkGtBzJFzGp2zqgvkz4CXuw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC3JizzWBByz7-IpN5wm70gg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-xavier-mitjana",
       "name": "Xavier Mitjana",
       "channels": [
@@ -1490,6 +1669,78 @@
       "image": {
         "url": "https://yt3.ggpht.com/T6VX2AMTq3WCNFJ5vvFOUW1dBY3gPcOIhP_QM_cd9Lc49lzD0jMIFtMomiUv8tO2TlG8aLElgw=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWZwfV3ICOt3uEPpW6hYK4g",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-learn-ai-with-ritika",
+      "name": "Learn AI with Ritika",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@learnaiwithritika",
+          "followers": 364000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC4zyMdFPl2uOPQLfY2p3xrQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-06"
+        }
+      ],
+      "country": "IN",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC4zyMdFPl2uOPQLfY2p3xrQ",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Learn AI with Ritika: canale YouTube su strumenti e notizie e formazione ML, in inglese.",
+        "en": "Learn AI with Ritika: YouTube channel about tools & news & ML education, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/BxblqgCaLDdhRPi9XaH0LEeQ5gPffhgyAlj4xcghs67WbP8_43hKZrb6K56Dh57MPao-1d5p=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC4zyMdFPl2uOPQLfY2p3xrQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-canale-ywlkkzw",
+      "name": "Амсад Лабазанов | ИИ и автоматизация",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@amsad_labazanov",
+          "followers": 364000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC1w8671bcDqkTLb-ywLKkzw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-10-09"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Амсад Лабазанов | ИИ и автоматизация: canale YouTube su agenti e immagini e video, in inglese.",
+        "en": "Амсад Лабазанов | ИИ и автоматизация: YouTube channel about agents & images & video, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/uJsOhZigEFAqJOIKL5X6bD9G2-FpZU7LhtypH5yJu6H9XVQ8EdjPlRAtr5yMJapKPtEIRQRBwQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC1w8671bcDqkTLb-ywLKkzw",
         "checked_on": "2026-12-08"
       }
     },
@@ -1670,6 +1921,44 @@
       "image": {
         "url": "https://yt3.ggpht.com/ZSLf5xrM_VEcshgKYQ-UA8sWOpK1YB1R99_Rdqoln7fVcFW_HfyFCRI1R175YS0M1WGUbmmYvs8=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC0C-17n9iuUQPylguM1d-lQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-athena-ai",
+      "name": "Athena Ai",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@athenatechandai",
+          "followers": 326000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC4B26mZXbpYW9eNrWvs4kzQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC4B26mZXbpYW9eNrWvs4kzQ",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "business",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Athena Ai: canale YouTube su programmazione AI e business, in inglese.",
+        "en": "Athena Ai: YouTube channel about AI coding & business, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/8vihkWwzuFLbiYIGXzZGUuA4AyB-uBaM5v00sHISmqdfhBZAr9eIQdaepIRAFwwsbRYwvKFGidI=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC4B26mZXbpYW9eNrWvs4kzQ",
         "checked_on": "2026-12-08"
       }
     },
@@ -1885,6 +2174,43 @@
       "image": {
         "url": "https://yt3.ggpht.com/5NNfqG72CaaDSjWSR-0dzpEsTmHBNcTQTdwIP8mSyJ0qGCfDfvpD5tqiD3J3CN3KPZDZLPajGmU=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCsrVDPJBYeXItETFHG0qzyw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-nova-toolbox",
+      "name": "Nova Toolbox",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@novatoolbox",
+          "followers": 267000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWUKI209FxzvCbyWeoDheTw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWUKI209FxzvCbyWeoDheTw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Nova Toolbox: canale YouTube su business e strumenti e notizie, in inglese.",
+        "en": "Nova Toolbox: YouTube channel about business & tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/-D3qVlVozo0JxRRwgO3XdJzgeaJyb26nDWH3pTLB7hoppL2_DUDt0uno36N11zB3xOWWzlV3Ww=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWUKI209FxzvCbyWeoDheTw",
         "checked_on": "2026-12-08"
       }
     },
@@ -2604,6 +2930,44 @@
       }
     },
     {
+      "id": "creator-zubair-trabzada-ai-workshop",
+      "name": "Zubair Trabzada | AI Workshop",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ai-gptworkshop",
+          "followers": 183000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC2b2wgxm0vFjQfJJ0iRcFRw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC2b2wgxm0vFjQfJJ0iRcFRw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Zubair Trabzada | AI Workshop: canale YouTube su programmazione AI e agenti, in inglese.",
+        "en": "Zubair Trabzada | AI Workshop: YouTube channel about AI coding & agents, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/brQnGHaQqSlR6HNPOndLqLDZQS8BZL-xiPWkYdusZ2LObSIf3iQSAS0vh2NahvZnOrkjZTalgA=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC2b2wgxm0vFjQfJJ0iRcFRw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-sebastian-kamph",
       "name": "Sebastian Kamph",
       "channels": [
@@ -2925,6 +3289,42 @@
       }
     },
     {
+      "id": "creator-artificial-intelligence-ai-videos",
+      "name": "Artificial intelligence - AI Videos",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aivideos-w7p",
+          "followers": 143000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC3hBXfGjs0Y2pLfzro3kz6A",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-06"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Artificial intelligence - AI Videos: canale YouTube su strumenti e notizie e immagini e video, in inglese.",
+        "en": "Artificial intelligence - AI Videos: YouTube channel about tools & news & images & video, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/N4j4VAoc3fhtC8LNM894VJ9tXRkKYsDSfTwfBgmxifb5Qduk0LcmhMZ9RfHHnfoyFbVYPfj7O54=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC3hBXfGjs0Y2pLfzro3kz6A",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-ai-code-king",
       "name": "AICodeKing",
       "channels": [
@@ -2976,7 +3376,7 @@
       "country": "IN",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCO1aucBAJgFR8odzfXOZ5uw",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -2988,8 +3388,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Execute Automation: canale YouTube su programmazione AI e immagini e video, in italiano.",
-        "en": "Execute Automation: YouTube channel about AI coding & images & video, in Italian."
+        "it": "Execute Automation: canale YouTube su programmazione AI e immagini e video, in inglese.",
+        "en": "Execute Automation: YouTube channel about AI coding & images & video, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/ytc/AIdro_ll1G6DqIY5yo_5oqdpdAUh37VrAuSS2bwmMSH9Mar4KpU=s800-c-k-c0x00ffffff-no-rj",
@@ -3066,6 +3466,41 @@
       }
     },
     {
+      "id": "creator-dou",
+      "name": "DOU",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@dou_youtube",
+          "followers": 104000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC6If-LcFxUDJhgL9dmB8oMA",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "UA",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC6If-LcFxUDJhgL9dmB8oMA",
+      "languages": [
+        "uk"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "DOU: canale YouTube su programmazione AI e strumenti e notizie, in ucraino.",
+        "en": "DOU: YouTube channel about AI coding & tools & news, in Ukrainian."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/ytc/AIdro_kVgppRLwZ9lBjeXJGj9PdX1uu6PjPNOVkpeKbThuRIZw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC6If-LcFxUDJhgL9dmB8oMA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-sebastian-raschka",
       "name": "Sebastian Raschka",
       "channels": [
@@ -3098,6 +3533,41 @@
       "image": {
         "url": "https://yt3.ggpht.com/WDMhk87M1UCdfKbYeOwXaYeUg5_8d7kuMOPKVI8f2schrd1L8M8Si3POxWtbZEZSqlDjX6BQxg=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC_CzsS7UTjcxJ-xXp1ftxtA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ed-hill-ai-automation",
+      "name": "Ed Hill | AI Automation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@edhillai",
+          "followers": 87600,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5_2We-HeVdEeHcIyfmMHOg",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-05"
+        }
+      ],
+      "country": "DE",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5_2We-HeVdEeHcIyfmMHOg",
+      "languages": [
+        "pl"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Ed Hill | AI Automation: canale YouTube su formazione ML, in polacco.",
+        "en": "Ed Hill | AI Automation: YouTube channel about ML education, in Polish."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/t6qZbQzxVCFpAyp-TJlJN5L_-eBV3bHjoEd-IT_HG99pIp8mH9ciAuBactOuq8bdtOQRCmQ1x3w=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5_2We-HeVdEeHcIyfmMHOg",
         "checked_on": "2026-12-08"
       }
     },
@@ -3283,39 +3753,76 @@
       }
     },
     {
-      "id": "creator-tim-harris-ai",
-      "name": "Tim Harris AI",
+      "id": "creator-zapier",
+      "name": "Zapier",
       "channels": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/@timharrisai",
+          "url": "https://www.youtube.com/@zapier",
           "followers": 78400,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCy3gmZkH_SA2H49rWQrpquQ",
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCEvsxF4Z12vwpwDUaU02yiA",
           "followers_checked_on": "2026-12-08",
-          "last_content_on": "2026-11-27"
+          "last_content_on": "2026-12-04"
         }
       ],
-      "country": "AU",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCy3gmZkH_SA2H49rWQrpquQ",
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCEvsxF4Z12vwpwDUaU02yiA",
       "languages": [
-        "it"
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Zapier: canale YouTube su agenti e business, in inglese.",
+        "en": "Zapier: YouTube channel about agents & business, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/ytc/AIdro_kmxr4Gm2zB3Fj45CMBgTKlmavwj7vAQaja9g5dBws_kQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCEvsxF4Z12vwpwDUaU02yiA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-deep-verse",
+      "name": "Deep Verse",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@deep-verseai",
+          "followers": 78100,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCZsMfwBCUCQztZ_SyRGN87A",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-07-19"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "en"
       ],
       "content_types": [
         "youtube"
       ],
       "topics": [
         "strumenti-notizie",
-        "immagini-video",
         "formazione-ml"
       ],
       "level": "principiante",
       "description": {
-        "it": "Tim Harris AI: canale YouTube su strumenti e notizie e immagini e video, in italiano.",
-        "en": "Tim Harris AI: YouTube channel about tools & news & images & video, in Italian."
+        "it": "Deep Verse: canale YouTube su strumenti e notizie e formazione ML, in inglese.",
+        "en": "Deep Verse: YouTube channel about tools & news & ML education, in English."
       },
       "image": {
-        "url": "https://yt3.ggpht.com/hMWGar_AAECgN820XOXnGyuu-cCRztxEOpfbSkc0mJ0vrgYQw3cqWZHAsWgS877bNgfClcSTH-Y=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCy3gmZkH_SA2H49rWQrpquQ",
+        "url": "https://yt3.ggpht.com/0_YWHPsPPsCcuvViYAI-71ugQVJww8G62ph1_ycBFB3JDwo8QQp-l3SDLIURvCv7CfeqPmAHkw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCZsMfwBCUCQztZ_SyRGN87A",
         "checked_on": "2026-12-08"
       }
     },
@@ -3345,8 +3852,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Simone Rizzo: canale YouTube su formazione ML, in italiano.",
-        "en": "Simone Rizzo: YouTube channel about ML education, in Italian."
+        "it": "Simone Rizzo: canale YouTube su strumenti e notizie e formazione ML, in italiano.",
+        "en": "Simone Rizzo: YouTube channel about tools & news & ML education, in Italian."
       },
       "image": {
         "url": "https://yt3.ggpht.com/r_WLEWHwEO1RHZNcMc0Vkpgq9_DAPt1YISuHdG-2oM8j5zlo0dfmSXXMkldF1l3Id5yCx4E4ug=s800-c-k-c0x00ffffff-no-rj",
@@ -3390,22 +3897,22 @@
       }
     },
     {
-      "id": "creator-kuys-rj",
-      "name": "Kuys RJ",
+      "id": "creator-24",
+      "name": "Код бизнеса | Битрикс24 про ИИ и вайбкодинг",
       "channels": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/@aiautomation-ph",
-          "followers": 71800,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCwyuO13lj4xsyjFwRSZoULA",
+          "url": "https://www.youtube.com/@bitrix24_ru",
+          "followers": 71500,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCCaFbhrkxpOvVbgewxfjoRg",
           "followers_checked_on": "2026-12-08",
           "last_content_on": "2026-12-08"
         }
       ],
-      "country": "PH",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCwyuO13lj4xsyjFwRSZoULA",
+      "country": "RU",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCCaFbhrkxpOvVbgewxfjoRg",
       "languages": [
-        "it"
+        "ru"
       ],
       "content_types": [
         "youtube"
@@ -3415,12 +3922,47 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Kuys RJ: canale YouTube su business, in italiano.",
-        "en": "Kuys RJ: YouTube channel about business, in Italian."
+        "it": "Код бизнеса | Битрикс24 про ИИ и вайбкодинг: canale YouTube su agenti e business, in russo.",
+        "en": "Код бизнеса | Битрикс24 про ИИ и вайбкодинг: YouTube channel about agents & business, in Russian."
       },
       "image": {
-        "url": "https://yt3.ggpht.com/4QvL_QCAlnHPYfHZYso3zEyuHtYmwlJnxsPx5Lt4bv3DwQ9vaXutZGfsq7Mm0uCMcwueosyTnQ=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCwyuO13lj4xsyjFwRSZoULA",
+        "url": "https://yt3.ggpht.com/y49wPDwz-ni5I55wQcH_lbDuNP7bN-V1JVjQ_VcJMX7GgDcRW576KBaHUoQozx0yFUbVLdVYUA=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCCaFbhrkxpOvVbgewxfjoRg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-canale-izpwx71q",
+      "name": "テック速報",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@techsokuhou",
+          "followers": 65600,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCi6NmdbB1PzLK1GiZPwX71Q",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "JP",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCi6NmdbB1PzLK1GiZPwX71Q",
+      "languages": [
+        "ja"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "テック速報: canale YouTube su strumenti e notizie, in giapponese.",
+        "en": "テック速報: YouTube channel about tools & news, in Japanese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/q-9bt3_Sl3d3C7Y5-g1BsCsNEJ5wCqJqIvZ7mZtcXCGYMa7wciwo2OYB48pZXzRNxcT3X5fB=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCi6NmdbB1PzLK1GiZPwX71Q",
         "checked_on": "2026-12-08"
       }
     },
@@ -3461,38 +4003,40 @@
       }
     },
     {
-      "id": "creator-rockwell-automation",
-      "name": "Rockwell Automation",
+      "id": "creator-mr-kaiser",
+      "name": "Mr. Kaiser",
       "channels": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/@rockwellautomationinc",
-          "followers": 58100,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC0q6j_EisHf1o_olWCvUHdA",
+          "url": "https://www.youtube.com/@kurtkaiserus",
+          "followers": 57500,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCQxRnFeZxsNscOL-D6x9-YQ",
           "followers_checked_on": "2026-12-08",
-          "last_content_on": "2026-11-19"
+          "last_content_on": "2026-10-18"
         }
       ],
       "country": "US",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC0q6j_EisHf1o_olWCvUHdA",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCQxRnFeZxsNscOL-D6x9-YQ",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
       ],
       "topics": [
+        "programmazione-ai",
+        "strumenti-notizie",
         "immagini-video",
         "formazione-ml"
       ],
-      "level": "intermedio",
+      "level": "principiante",
       "description": {
-        "it": "Rockwell Automation: canale YouTube su immagini e video e formazione ML, in italiano.",
-        "en": "Rockwell Automation: YouTube channel about images & video & ML education, in Italian."
+        "it": "Mr. Kaiser: canale YouTube su programmazione AI e strumenti e notizie, in inglese.",
+        "en": "Mr. Kaiser: YouTube channel about AI coding & tools & news, in English."
       },
       "image": {
-        "url": "https://yt3.ggpht.com/ytc/AIdro_nvMNXIV4a0cWlpMoDCRuEhvwSSxtPuON6LKfK_aIsz2F8=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC0q6j_EisHf1o_olWCvUHdA",
+        "url": "https://yt3.ggpht.com/ytc/AIdro_k0mf1LgNL6jB6_v_A8EcjcJh_dWKNRLrRPxyBSUuPKK3E=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCQxRnFeZxsNscOL-D6x9-YQ",
         "checked_on": "2026-12-08"
       }
     },
@@ -3531,6 +4075,116 @@
       "image": {
         "url": "https://yt3.ggpht.com/pUqM1Srj2j3zPXzQIaWxGWfAQYlSy2PxoGWGRQx2TM1q55RDJHKniJqqVN6j-qfvlYkQkT5i=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWFZzWfxOTRRhpddbtZC0ZQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-german-research-center-for-artificial-intelligence",
+      "name": "German Research Center for Artificial Intelligence",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@dfkivideo",
+          "followers": 52200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCvY5Q4sIRXThuJf6uqRE7-Q",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-11-13"
+        }
+      ],
+      "country": "DE",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCvY5Q4sIRXThuJf6uqRE7-Q",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "ricerca",
+        "immagini-video"
+      ],
+      "level": "esperto",
+      "description": {
+        "it": "German Research Center for Artificial Intelligence: canale YouTube su ricerca e strumenti e notizie, in inglese.",
+        "en": "German Research Center for Artificial Intelligence: YouTube channel about research & tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/ytc/AIdro_ly4iPTfj0CrVFY14itCDKY1QNfz4YmCSuvPvgVAOzqTbw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCvY5Q4sIRXThuJf6uqRE7-Q",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-toms-zeitreisen",
+      "name": "Toms Zeitreisen",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@tomszeitreisen",
+          "followers": 49000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUISyHN1WROY_CQbamH3ooA",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-04"
+        }
+      ],
+      "country": "CH",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUISyHN1WROY_CQbamH3ooA",
+      "languages": [
+        "de"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Toms Zeitreisen: canale YouTube su strumenti e notizie, in tedesco.",
+        "en": "Toms Zeitreisen: YouTube channel about tools & news, in German."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/lg6_nuo2LVjqh1KZOq1b_1V9pZH4R1rRGmrh0p4YSMq2fc6IGbB1ukBykFcIbmMtOWa3tsDz-dQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUISyHN1WROY_CQbamH3ooA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ryan-matt-data-science",
+      "name": "Ryan & Matt Data Science",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ryanandmattdatascience",
+          "followers": 48200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCKq-lHnyradGRmFClX_ACMw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-11-24"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCKq-lHnyradGRmFClX_ACMw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti",
+        "business",
+        "immagini-video",
+        "formazione-ml"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Ryan & Matt Data Science: canale YouTube su programmazione AI e agenti, in inglese.",
+        "en": "Ryan & Matt Data Science: YouTube channel about AI coding & agents, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/pcxizEDLPN4ONUXC0vffYgauSmnnuUPwS2ZqqxzL2790GMChNzFW0w6G3mCQe4aicMQYO-WtIYI=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCKq-lHnyradGRmFClX_ACMw",
         "checked_on": "2026-12-08"
       }
     },
@@ -3586,7 +4240,7 @@
       "country": "IN",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCfZQ29wQNgBYX39w-D45dqg",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -3597,8 +4251,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "MasterQAAutomation: canale YouTube su programmazione AI e business, in italiano.",
-        "en": "MasterQAAutomation: YouTube channel about AI coding & business, in Italian."
+        "it": "MasterQAAutomation: canale YouTube su programmazione AI e business, in inglese.",
+        "en": "MasterQAAutomation: YouTube channel about AI coding & business, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/w-vbwzksmmq2VIOn0Jh5D0CVDpSyMT8MRNMCBZEg_KDHCa9f9DaItvQJqYnn2HO8dM05st8RK1E=s800-c-k-c0x00ffffff-no-rj",
@@ -3622,7 +4276,7 @@
       "country": "IN",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCkG6ceRNvcPVJ3wrAPCoDWg",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -3632,8 +4286,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "AI ETL Automation with Yogesh Tyagi: canale YouTube su formazione ML, in italiano.",
-        "en": "AI ETL Automation with Yogesh Tyagi: YouTube channel about ML education, in Italian."
+        "it": "AI ETL Automation with Yogesh Tyagi: canale YouTube su formazione ML, in inglese.",
+        "en": "AI ETL Automation with Yogesh Tyagi: YouTube channel about ML education, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/Ir76CXgjnRyp3VBEeEw9c_uC4crb9PTZRw_heRxBlIO66QFtFfh3847SKnUCrxXEX46xOf2uRA=s800-c-k-c0x00ffffff-no-rj",
@@ -3713,6 +4367,76 @@
       }
     },
     {
+      "id": "creator-zaujaloma-ai",
+      "name": "Zaujaloma AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@zaujalo-ma",
+          "followers": 40300,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCRWWaB8nvceITlEt1cjceFA",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "SK",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCRWWaB8nvceITlEt1cjceFA",
+      "languages": [
+        "pl"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Zaujaloma AI: canale YouTube su strumenti e notizie, in polacco.",
+        "en": "Zaujaloma AI: YouTube channel about tools & news, in Polish."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/VvxSZdkvkBoZpZv9wFMMreP5CS19Kfz1gQ5FxUMwEybcs5dzx8RSCJb4hF6kY7sKx-DQE4nI-g=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCRWWaB8nvceITlEt1cjceFA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-guy-wasseu-ia-entrepreunariat",
+      "name": "Guy Wasseu - IA & Entrepreunariat",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@guywasseu",
+          "followers": 40100,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCeJASNtoxSDjDc-38pZAOBw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "fr"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Guy Wasseu - IA & Entrepreunariat: canale YouTube su business e strumenti e notizie, in francese.",
+        "en": "Guy Wasseu - IA & Entrepreunariat: YouTube channel about business & tools & news, in French."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/DNiAsoreLaoOmeQWSzWhMabhAvw2qo9gk2iwDvmx1lPXHedo_9ocyewexFIqzDaRZ-u1HxkR=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCeJASNtoxSDjDc-38pZAOBw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-ficusroot-agentic-ai-qa-test-automation",
       "name": "FicusRoot – Agentic AI, QA & Test Automation",
       "channels": [
@@ -3728,7 +4452,7 @@
       "country": "US",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCIv9ZspVA7JIKfAZYZzzHwQ",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -3743,12 +4467,156 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "FicusRoot – Agentic AI, QA & Test Automation: canale YouTube su programmazione AI e agenti, in italiano.",
-        "en": "FicusRoot – Agentic AI, QA & Test Automation: YouTube channel about AI coding & agents, in Italian."
+        "it": "FicusRoot – Agentic AI, QA & Test Automation: canale YouTube su programmazione AI e agenti, in inglese.",
+        "en": "FicusRoot – Agentic AI, QA & Test Automation: YouTube channel about AI coding & agents, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/gXNB8JltGKZ-CqLqFYI8w-HMM-5VGhsJ5sx5iyC8TY2jHHa0mo9953VZz0E5AA7Ks4vNrYF6=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCIv9ZspVA7JIKfAZYZzzHwQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ai-2",
+      "name": "AI追光",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aizhuiguang",
+          "followers": 39200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCoKb_3ceiATK6aNZUrv77RQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCoKb_3ceiATK6aNZUrv77RQ",
+      "languages": [
+        "zh"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "AI追光: canale YouTube su intelligenza artificiale, in cinese.",
+        "en": "AI追光: YouTube channel about artificial intelligence, in Chinese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/kH8a97yd-Ikdlqq3g1_LZfaukfCoX8zfAYx5ABCCU3NwG4YKH9xLaentVcaDCXi1rkIBIGRRyxw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCoKb_3ceiATK6aNZUrv77RQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-alex-dew-automatisation-ia",
+      "name": "Alex DEW - Automatisation & IA",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@dew-automatisation",
+          "followers": 36800,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCNFED93Cb1U6-QnrVXZlBkw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "FR",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCNFED93Cb1U6-QnrVXZlBkw",
+      "languages": [
+        "fr"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti",
+        "business",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Alex DEW - Automatisation & IA: canale YouTube su programmazione AI e agenti, in francese.",
+        "en": "Alex DEW - Automatisation & IA: YouTube channel about AI coding & agents, in French."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/riHIbNRP-QW6MJS40eGESwieuSZB7Br7fsD4e4RMiIwNg91JznEDVAyD9gOjIS5ZmaBTNMhqCQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCNFED93Cb1U6-QnrVXZlBkw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-the-artificial-intelligence-show-podcast",
+      "name": "The Artificial Intelligence Show Podcast",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aishowpod",
+          "followers": 36500,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCdHpbfqjELZmhqY3k0ELGcQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCdHpbfqjELZmhqY3k0ELGcQ",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "The Artificial Intelligence Show Podcast: canale YouTube su business e strumenti e notizie, in inglese.",
+        "en": "The Artificial Intelligence Show Podcast: YouTube channel about business & tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/UTdtR6p_eCJTNc6_6kseh8h1aE_GetxWY6S0QmqflgjPhZkab8YfNDzuLCB_kCzgnKRr0YQy=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCdHpbfqjELZmhqY3k0ELGcQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-canale-utaijc4q",
+      "name": "人工知能とんすけえええええええええええええ",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@tonnsuke",
+          "followers": 36400,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCbKIELKyWWIoKRFutAiJc4Q",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-06"
+        }
+      ],
+      "country": "JP",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCbKIELKyWWIoKRFutAiJc4Q",
+      "languages": [
+        "ja"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "人工知能とんすけえええええええええええええ: canale YouTube su strumenti e notizie, in giapponese.",
+        "en": "人工知能とんすけえええええええええええええ: YouTube channel about tools & news, in Japanese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/tZslFuhKfIIpTx5BWFwZToXazAPY9TVn8oWuHdnLClxBpejIsdutPt95g4PVWE3dY5vxIMkh=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCbKIELKyWWIoKRFutAiJc4Q",
         "checked_on": "2026-12-08"
       }
     },
@@ -3789,6 +4657,77 @@
       }
     },
     {
+      "id": "creator-ppt-nao-compila-tecnologia-inteligencia-artificial",
+      "name": "PPT Não Compila Tecnologia Inteligência Artificial",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@pptnaocompila",
+          "followers": 33900,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCOvTsuQyJq-fpydse7BY2PQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "BR",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCOvTsuQyJq-fpydse7BY2PQ",
+      "languages": [
+        "pt"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "PPT Não Compila Tecnologia Inteligência Artificial: canale YouTube su strumenti e notizie, in portoghese.",
+        "en": "PPT Não Compila Tecnologia Inteligência Artificial: YouTube channel about tools & news, in Portuguese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/dE7EziKFOBQFLFDZeouOQVRWMLgQ55HCxlXsMdBXLUjGPX81jEh7BrdxYBEUGgMgzy0SKsF8=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCOvTsuQyJq-fpydse7BY2PQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-conciencia-artificial",
+      "name": "Conciencia Artificial",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@conciencia_artificial",
+          "followers": 33500,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC41pcs5R3kQuwxNgd70zeow",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "MX",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC41pcs5R3kQuwxNgd70zeow",
+      "languages": [
+        "es"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Conciencia Artificial: canale YouTube su strumenti e notizie e formazione ML, in spagnolo.",
+        "en": "Conciencia Artificial: YouTube channel about tools & news & ML education, in Spanish."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/pVtua2qnT1UCKR7NVu2t_k4UzVitgVo4tBtmMzC2uBmhpLeKM-Elb8MA26qy1e8iwjX-hh9B=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC41pcs5R3kQuwxNgd70zeow",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-tutorials-by-mukesh-kala",
       "name": "Tutorials by Mukesh Kala",
       "channels": [
@@ -3804,7 +4743,7 @@
       "country": "GB",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCtZTZt9fI91Xp-PVTPBESQQ",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -3816,12 +4755,47 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Tutorials by Mukesh Kala: canale YouTube su programmazione AI e agenti, in italiano.",
-        "en": "Tutorials by Mukesh Kala: YouTube channel about AI coding & agents, in Italian."
+        "it": "Tutorials by Mukesh Kala: canale YouTube su programmazione AI e agenti, in inglese.",
+        "en": "Tutorials by Mukesh Kala: YouTube channel about AI coding & agents, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/6udEr3YiL0KlpgidHOuuDo3IUQBW7aly64rWEmoJwb-qzyihQo4sUxgYbM8povP4H84RC9l6cA=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCtZTZt9fI91Xp-PVTPBESQQ",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-marek-bartos",
+      "name": "Marek Bartoš",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@bartosmarek",
+          "followers": 28300,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjVnUOKE1CZflKf5uX-HRsQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "CZ",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjVnUOKE1CZflKf5uX-HRsQ",
+      "languages": [
+        "pl"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Marek Bartoš: canale YouTube su intelligenza artificiale, in polacco.",
+        "en": "Marek Bartoš: YouTube channel about artificial intelligence, in Polish."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/BVhG4N7xbgvVxiLmBp1IeHYZtZ0giip-yF-Uy32t8XZY6JvEspdw1AH3GL7koPTNUWwtJuXn=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjVnUOKE1CZflKf5uX-HRsQ",
         "checked_on": "2026-12-08"
       }
     },
@@ -3944,7 +4918,7 @@
       "country": "US",
       "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCZP7bD2cUzaBp_bEgHidoPw",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -3954,12 +4928,49 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Automation Anywhere: canale YouTube su agenti, in italiano.",
-        "en": "Automation Anywhere: YouTube channel about agents, in Italian."
+        "it": "Automation Anywhere: canale YouTube su agenti, in inglese.",
+        "en": "Automation Anywhere: YouTube channel about agents, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/HTaR85IU3AoI0Wfu4WKOgigI1orYXNjbGi34fVFo20jxOCd_RNjB8yvJBA5CM2MdQXILfBV33Q=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCZP7bD2cUzaBp_bEgHidoPw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-qi-hoc-ai-automation",
+      "name": "QI Học AI & Automation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@qihocai",
+          "followers": 24000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCV3HtVdss5w58lzUgp1iyVQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-10-12"
+        }
+      ],
+      "country": "VN",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCV3HtVdss5w58lzUgp1iyVQ",
+      "languages": [
+        "pl"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "QI Học AI & Automation: canale YouTube su programmazione AI e agenti, in polacco.",
+        "en": "QI Học AI & Automation: YouTube channel about AI coding & agents, in Polish."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/hD-MMgrzw_HAr82UgZdzvQp70EVd3xyE1dApSql2wkfb2yGnmOJpetYtGxh0HRqpzEQ6aX4xyg=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCV3HtVdss5w58lzUgp1iyVQ",
         "checked_on": "2026-12-08"
       }
     },
@@ -4000,6 +5011,79 @@
       }
     },
     {
+      "id": "creator-domine-a-inteligencia-artificial-thiago-caliman",
+      "name": "Domine a Inteligência Artificial  | Thiago Caliman",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@thiagocalimania",
+          "followers": 21200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCr_eDGlG3aKK1fJHBE312Ww",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-03"
+        }
+      ],
+      "country": "BR",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCr_eDGlG3aKK1fJHBE312Ww",
+      "languages": [
+        "pt"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Domine a Inteligência Artificial  | Thiago Caliman: canale YouTube su agenti e business, in portoghese.",
+        "en": "Domine a Inteligência Artificial  | Thiago Caliman: YouTube channel about agents & business, in Portuguese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/TatDZhMdEc0xmehOrdpOMgD6p91zX1pEMddU-larEtO0qlXkjwkJj1mORof92kViNe78SxUW=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCr_eDGlG3aKK1fJHBE312Ww",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-lucas-walter-ai-automation",
+      "name": "Lucas Walter | AI Automation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@lucaswalterai",
+          "followers": 21200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCuU3oDzMkwAD8gCLjgnF-Xw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-07-27"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCuU3oDzMkwAD8gCLjgnF-Xw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Lucas Walter | AI Automation: canale YouTube su business e strumenti e notizie, in inglese.",
+        "en": "Lucas Walter | AI Automation: YouTube channel about business & tools & news, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/v9sRJqZkctWBZNzaTDYdrSEdLEqs9tIz-spLQF73blaeW_7ST4UAaHFGRWDr10ppkiOhwSL8Rw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCuU3oDzMkwAD8gCLjgnF-Xw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
       "id": "creator-sos-automazioni",
       "name": "SOS Automazioni",
       "channels": [
@@ -4031,6 +5115,44 @@
       "image": {
         "url": "https://yt3.ggpht.com/Hrq-NfEyHrNuUgBD4c32gUzqWOozrz4DQtWM-LCkz_HNK5_IXGOKPLntYAatt0FaOharGMp9Vkw=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCl65oY5kHyvr0tWWlols7Dw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ki-wissen-mit-harald-frey",
+      "name": "KI-Wissen mit Harald Frey",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ki-wissen",
+          "followers": 20900,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCgI3_6MZgQSCiSccDCCAJiA",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-04"
+        }
+      ],
+      "country": "DE",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCgI3_6MZgQSCiSccDCCAJiA",
+      "languages": [
+        "de"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "business",
+        "strumenti-notizie",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "KI-Wissen mit Harald Frey: canale YouTube su programmazione AI e agenti, in tedesco.",
+        "en": "KI-Wissen mit Harald Frey: YouTube channel about AI coding & agents, in German."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/IA0ILs-1e2E5qKFlA1GVYY0SOXPh4Qq4Jst54R1PdZn14PnVeSNoZ2Qd3X6WDRv10_Kqy1iPsQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCgI3_6MZgQSCiSccDCCAJiA",
         "checked_on": "2026-12-08"
       }
     },
@@ -4072,59 +5194,95 @@
       }
     },
     {
-      "id": "creator-iff-solution-academy-playwright-framework-ai",
-      "name": "iff Solution Academy | Playwright Framework • AI",
+      "id": "creator-modev",
+      "name": "Modev",
       "channels": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/@iffsolutionacademy",
-          "followers": 19800,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCSWoL2MROYBEC7sxVr14XEQ",
+          "url": "https://www.youtube.com/@modev",
+          "followers": 18300,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCF4RJcx97onztr9p5zoyBdQ",
           "followers_checked_on": "2026-12-08",
-          "last_content_on": "2026-10-05"
+          "last_content_on": "2026-11-30"
         }
       ],
       "country": "US",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCSWoL2MROYBEC7sxVr14XEQ",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCF4RJcx97onztr9p5zoyBdQ",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
       ],
       "topics": [
-        "programmazione-ai",
         "agenti",
-        "formazione-ml"
+        "business"
       ],
-      "level": "principiante",
+      "level": "esperto",
       "description": {
-        "it": "iff Solution Academy | Playwright Framework • AI: canale YouTube su programmazione AI e agenti, in italiano.",
-        "en": "iff Solution Academy | Playwright Framework • AI: YouTube channel about AI coding & agents, in Italian."
+        "it": "Modev: canale YouTube su agenti e business, in inglese.",
+        "en": "Modev: YouTube channel about agents & business, in English."
       },
       "image": {
-        "url": "https://yt3.ggpht.com/i3iaSWS7cTMoNrL_NtSvN0XYWd2xF-QNCD12NjlGgR7xw1SiViJ9SIRmZ_T2WZ2WEbUwnUPBG_Y=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCSWoL2MROYBEC7sxVr14XEQ",
+        "url": "https://yt3.ggpht.com/Ms9LX56Mdb5Zz6YhDIhneQyxA66a0Phufaq8dzO0FvkMveW7YiyVDHupe5DIVr_aJl-BVt9aVw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCF4RJcx97onztr9p5zoyBdQ",
         "checked_on": "2026-12-08"
       }
     },
     {
-      "id": "creator-lakshit-ukani-ai-automation",
-      "name": "Lakshit Ukani | AI Automation",
+      "id": "creator-donut-ai",
+      "name": "Donut AI ",
       "channels": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/@lakshit-ukani",
-          "followers": 19000,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCpuKtSx_Cu8_ikyhlKAWBYA",
+          "url": "https://www.youtube.com/@donutai-y4g",
+          "followers": 18100,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjtJVCqla8NhWW_CFKKH_0Q",
           "followers_checked_on": "2026-12-08",
-          "last_content_on": "2026-12-07"
+          "last_content_on": "2026-12-08"
         }
       ],
-      "country": "IN",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCpuKtSx_Cu8_ikyhlKAWBYA",
+      "country": "HK",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjtJVCqla8NhWW_CFKKH_0Q",
       "languages": [
-        "it"
+        "zh"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie",
+        "immagini-video",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Donut AI : canale YouTube su strumenti e notizie e immagini e video, in cinese.",
+        "en": "Donut AI : YouTube channel about tools & news & images & video, in Chinese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/bEcBhzg9beKuKA0sKeog9XnO9sFaJs2EGzHtSLMP8O1qkuXMGfPxFuNK3x2SxnpB3Ah6UxeDQw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjtJVCqla8NhWW_CFKKH_0Q",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ai-agent-by-ming-jen-ai",
+      "name": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@ecomplanner",
+          "followers": 17200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCb-hwD_2X2PIpl2Y7YIRT3Q",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-09-11"
+        }
+      ],
+      "country": "HK",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCb-hwD_2X2PIpl2Y7YIRT3Q",
+      "languages": [
+        "ja"
       ],
       "content_types": [
         "youtube"
@@ -4132,16 +5290,18 @@
       "topics": [
         "programmazione-ai",
         "agenti",
-        "business"
+        "business",
+        "ricerca",
+        "strumenti-notizie"
       ],
-      "level": "intermedio",
+      "level": "esperto",
       "description": {
-        "it": "Lakshit Ukani | AI Automation: canale YouTube su programmazione AI e agenti, in italiano.",
-        "en": "Lakshit Ukani | AI Automation: YouTube channel about AI coding & agents, in Italian."
+        "it": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學: canale YouTube su programmazione AI e agenti, in giapponese.",
+        "en": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學: YouTube channel about AI coding & agents, in Japanese."
       },
       "image": {
-        "url": "https://yt3.ggpht.com/MjEbf3EH0Yh9mRBy3H6X-xjD2bqTKC9FbO4L9ThJZWXLPHZo5gEAdn5hLcOTpYF3xkS9uUnAUNs=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCpuKtSx_Cu8_ikyhlKAWBYA",
+        "url": "https://yt3.ggpht.com/CbaBJzoyeTIKnlmrrwwZ15qgmWPK4Kfke1j-G3gkcAowhKtOPWZlyGrE0gCmOWsAjIkOfxdj=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCb-hwD_2X2PIpl2Y7YIRT3Q",
         "checked_on": "2026-12-08"
       }
     },
@@ -4182,22 +5342,22 @@
       }
     },
     {
-      "id": "creator-aitube-master-intelligenza-artificiale",
-      "name": "AiTube Master - Intelligenza Artificiale",
+      "id": "creator-ai-agents-a-z",
+      "name": "AI Agents A-Z",
       "channels": [
         {
           "type": "youtube",
-          "url": "https://www.youtube.com/@aitubemasterema",
-          "followers": 13000,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCR_msrcF-mYcu7XikiPsx_g",
+          "url": "https://www.youtube.com/@aiagentsaz",
+          "followers": 16200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCloXqLhp_KGhHBe1kwaL2Tg",
           "followers_checked_on": "2026-12-08",
-          "last_content_on": "2026-12-07"
+          "last_content_on": "2026-11-12"
         }
       ],
-      "country": "IT",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCR_msrcF-mYcu7XikiPsx_g",
+      "country": "HU",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCloXqLhp_KGhHBe1kwaL2Tg",
       "languages": [
-        "it"
+        "en"
       ],
       "content_types": [
         "youtube"
@@ -4205,17 +5365,232 @@
       "topics": [
         "agenti",
         "business",
-        "immagini-video",
         "formazione-ml"
       ],
       "level": "principiante",
       "description": {
-        "it": "AiTube Master - Intelligenza Artificiale: canale YouTube su agenti e business, in italiano.",
-        "en": "AiTube Master - Intelligenza Artificiale: YouTube channel about agents & business, in Italian."
+        "it": "AI Agents A-Z: canale YouTube su agenti e business, in inglese.",
+        "en": "AI Agents A-Z: YouTube channel about agents & business, in English."
       },
       "image": {
-        "url": "https://yt3.ggpht.com/Tr9ZT9pfXBOER8zCkLo3pn5BkjBAX7v6Fio4YMoHoq2Y3JPR4esv6v1ZCWcphav__EO7SbCvSoY=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCR_msrcF-mYcu7XikiPsx_g",
+        "url": "https://yt3.ggpht.com/m930-ow707Zoddc5XVNZL3LKts6IaGUIXrQpjEqDTF5em-Yina-hc3TvLs6d7BuMHtHRpYiWZA=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCloXqLhp_KGhHBe1kwaL2Tg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-c-w-c-ai",
+      "name": "C w C AI & 程式設計",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@cwcai",
+          "followers": 16200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCRYfAp2eNu5L35etTHQeV5w",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-06-23"
+        }
+      ],
+      "country": "TW",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCRYfAp2eNu5L35etTHQeV5w",
+      "languages": [
+        "zh"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "C w C AI & 程式設計: canale YouTube su agenti e strumenti e notizie, in cinese.",
+        "en": "C w C AI & 程式設計: YouTube channel about agents & tools & news, in Chinese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/yFF80L-w7Iu1EB9E7yJ8Z7dHo7vQAKoUpYhnhLTpLCgXyit2vUuVJ54ufPPxs736ufHUgQi2Ng=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCRYfAp2eNu5L35etTHQeV5w",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ahmad-ai-automation",
+      "name": "Ahmad | AI Automation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@aiautomationkit",
+          "followers": 16100,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCndJsCumRxIZJ2W_i8y9dxw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCndJsCumRxIZJ2W_i8y9dxw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti",
+        "business",
+        "strumenti-notizie",
+        "immagini-video"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Ahmad | AI Automation: canale YouTube su programmazione AI e agenti, in inglese.",
+        "en": "Ahmad | AI Automation: YouTube channel about AI coding & agents, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/pCxfsIdjB47tIYGtMCwGj5VQIv0wjXy5hUpNfuDBShaWon6Wg0s5OVTkom5OPX4fUIFFQM_Nfw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCndJsCumRxIZJ2W_i8y9dxw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-promptgefluster",
+      "name": "Promptgeflüster",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@promptgefluster",
+          "followers": 14700,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCfb8Rzk25eJ73VC0mJsNm5A",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-08"
+        }
+      ],
+      "country": "DE",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCfb8Rzk25eJ73VC0mJsNm5A",
+      "languages": [
+        "de"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Promptgeflüster: canale YouTube su programmazione AI e strumenti e notizie, in tedesco.",
+        "en": "Promptgeflüster: YouTube channel about AI coding & tools & news, in German."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/LbUTD5WxzGesXuJqjXo9qzE2ByvRXKygqeBesb-POU1RursB9JXE6xJ4ZnutglQcLeFS2duksw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCfb8Rzk25eJ73VC0mJsNm5A",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-canale-t-c3m4eg",
+      "name": "自动化探索",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@自动化探索",
+          "followers": 13700,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUfkQVhVriEaHcfT_c3m4eg",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-08-17"
+        }
+      ],
+      "country": "CA",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUfkQVhVriEaHcfT_c3m4eg",
+      "languages": [
+        "zh"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "自动化探索: canale YouTube su agenti, in cinese.",
+        "en": "自动化探索: YouTube channel about agents, in Chinese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/rqO7muQlrO2aStwrGPH5U1oHDzLIMmgrkzfltLPhXAo2ZKLjM-4-4RC43_C_EWkFt2mhRVFp=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUfkQVhVriEaHcfT_c3m4eg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-chytra-a-umela",
+      "name": "Chytrá a umělá",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@chytraumela",
+          "followers": 12200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5TQcrlXcyO0QlDv7a73_Bg",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "CZ",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5TQcrlXcyO0QlDv7a73_Bg",
+      "languages": [
+        "cs"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Chytrá a umělá: canale YouTube su strumenti e notizie, in ceco.",
+        "en": "Chytrá a umělá: YouTube channel about tools & news, in Czech."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/4XvuNW0p1WPoyIPNpAn-fP4XrkG0qCw5EicKO5cJJdbYLIRu5X8rHmKSKUl_7jrlu2VTCwISTQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC5TQcrlXcyO0QlDv7a73_Bg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-der-ki-roboterkanal",
+      "name": "Der KI & Roboterkanal",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@roboterkanal",
+          "followers": 12200,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCC-CEvgbLW4gDcrFAtQfdCQ",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-09-11"
+        }
+      ],
+      "country": "DE",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCC-CEvgbLW4gDcrFAtQfdCQ",
+      "languages": [
+        "de"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "strumenti-notizie",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Der KI & Roboterkanal: canale YouTube su programmazione AI e strumenti e notizie, in tedesco.",
+        "en": "Der KI & Roboterkanal: YouTube channel about AI coding & tools & news, in German."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/Jy01vIzejM6fIbamiusRukzlKIoZ_df6RTwHyPnCiIHkxr6sfHNDKTyBe9lDbVwOd5OKqdKjRQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCC-CEvgbLW4gDcrFAtQfdCQ",
         "checked_on": "2026-12-08"
       }
     },
@@ -4252,6 +5627,225 @@
       "image": {
         "url": "https://yt3.ggpht.com/6LXgBoQwtynm_KhrlcW4hClnDn4N-egmzMoToAxfeooE_d5uQBRhobuncyI-iG2XC-T7Q1Oy91g=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCGQ2e-iocKJn9tVEnO_OQbg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-accelq-ai-powered-codeless-test-automation",
+      "name": "ACCELQ - AI-Powered Codeless Test Automation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@accelq",
+          "followers": 11900,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCW8CbXDMJ7nHW8pFDDuPkVA",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-04"
+        }
+      ],
+      "country": "US",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCW8CbXDMJ7nHW8pFDDuPkVA",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "ACCELQ - AI-Powered Codeless Test Automation: canale YouTube su programmazione AI e business, in inglese.",
+        "en": "ACCELQ - AI-Powered Codeless Test Automation: YouTube channel about AI coding & business, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/QwLNVIDP4Y7VRnb9rCXWLyQj3OhLQGhDDR4kCk51dQiS3X15ytwMejiMQS0lbKK8T8NkgIZF9Q=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCW8CbXDMJ7nHW8pFDDuPkVA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-jan-gulczynski-sprytne-automatyzacje-ai",
+      "name": "Jan Gulczyński | Sprytne AUTOMATYZACJE AI",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@jangulczynski",
+          "followers": 11800,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC-CUqCC64OLyDgDwZ9YWv6Q",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-12-05"
+        }
+      ],
+      "country": "PL",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC-CUqCC64OLyDgDwZ9YWv6Q",
+      "languages": [
+        "pl"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Jan Gulczyński | Sprytne AUTOMATYZACJE AI: canale YouTube su agenti e strumenti e notizie, in polacco.",
+        "en": "Jan Gulczyński | Sprytne AUTOMATYZACJE AI: YouTube channel about agents & tools & news, in Polish."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/BjXMkrh6LGs5BDrnpB4sLtjUx4OKw_mfNmUH-ck29cQRL5EVlDa11Rr-ycUb2fhEW6VOwpWSNQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC-CUqCC64OLyDgDwZ9YWv6Q",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-automate-with-marc-ai-automation",
+      "name": "Automate with Marc | AI Automation ",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@automatewithmarc",
+          "followers": 11700,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC9ayeuN4-0rtFYIrf-xUDLw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-11-23"
+        }
+      ],
+      "country": "SG",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC9ayeuN4-0rtFYIrf-xUDLw",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "agenti",
+        "business",
+        "strumenti-notizie",
+        "immagini-video",
+        "formazione-ml"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Automate with Marc | AI Automation : canale YouTube su programmazione AI e agenti, in inglese.",
+        "en": "Automate with Marc | AI Automation : YouTube channel about AI coding & agents, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/g4Q-f6cPEc3o0tOwZYBHV7rfmov2C-D5VmXzmHHIrNm3zwf0BTxT0ySRE0VSjfv_RWxCvJtG9ko=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC9ayeuN4-0rtFYIrf-xUDLw",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-claude",
+      "name": "Claude使えば苦労しない | フィアナ",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@fiana-ai",
+          "followers": 11500,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCzJ_RT-7telhN3m4vOGn8lg",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-10-27"
+        }
+      ],
+      "country": "JP",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCzJ_RT-7telhN3m4vOGn8lg",
+      "languages": [
+        "ja"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "strumenti-notizie"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Claude使えば苦労しない | フィアナ: canale YouTube su strumenti e notizie, in giapponese.",
+        "en": "Claude使えば苦労しない | フィアナ: YouTube channel about tools & news, in Japanese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/h9zGj8XMAtxkS7qR6f1XbD6sB1nF-M9ZigIZSQicly7zUajNakrtqvUGNhGHv5sCrXqd2etf9Cw=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCzJ_RT-7telhN3m4vOGn8lg",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-saketh-ai-automation",
+      "name": "Saketh | AI Automation",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@sakethai.automation",
+          "followers": 11300,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCpA8Z1ahuxDTlgX8mumsmvA",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-10-22"
+        }
+      ],
+      "country": "IN",
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCpA8Z1ahuxDTlgX8mumsmvA",
+      "languages": [
+        "en"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "programmazione-ai",
+        "business"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "Saketh | AI Automation: canale YouTube su programmazione AI e business, in inglese.",
+        "en": "Saketh | AI Automation: YouTube channel about AI coding & business, in English."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/TOacho8T7v0eLiWioK0ivLlvnrrQnBoMH4hz_jjBueE0X_rRxeuyyKJtvFc6nBee1ojb68g0ZQ=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCpA8Z1ahuxDTlgX8mumsmvA",
+        "checked_on": "2026-12-08"
+      }
+    },
+    {
+      "id": "creator-ai",
+      "name": "傑克自動化AI教學",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@傑克自動化ai教學",
+          "followers": 11000,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCEzHT3B9Z1eD0-yPq4Nt0Mw",
+          "followers_checked_on": "2026-12-08",
+          "last_content_on": "2026-10-30"
+        }
+      ],
+      "country": null,
+      "country_source": null,
+      "languages": [
+        "zh"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "agenti",
+        "strumenti-notizie"
+      ],
+      "level": "intermedio",
+      "description": {
+        "it": "傑克自動化AI教學: canale YouTube su agenti e strumenti e notizie, in cinese.",
+        "en": "傑克自動化AI教學: YouTube channel about agents & tools & news, in Chinese."
+      },
+      "image": {
+        "url": "https://yt3.ggpht.com/fnpsg975-DSHMGo568W5flEQ6gyipxxiIopm-m2iqlgDAIfwMxMqgtvrbfxavVq9l6GMauN7Pg=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCEzHT3B9Z1eD0-yPq4Nt0Mw",
         "checked_on": "2026-12-08"
       }
     }

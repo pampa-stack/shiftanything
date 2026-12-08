@@ -24,6 +24,7 @@ EXTS = (".md", ".txt", ".csv", ".tsv", ".log", ".json")
 # Righe scritte a mano da chi ha aggiunto l'app (tools/versioni_provate.py set), dal referto: la versione a cui il ciclo è arrivato
 # non è quella della scheda in quel commit. La derivazione le tiene, non le indovina.
 MANUALI = {
+    ("linux", "x64", "yubico-authenticator"): "7.4.1",  # cicli-linux-linux-f/README.md: «7.4.0 → 7.4.1» (Flatpak)
     ("linux", "x64", "duplicati"): "v2.4.1.2_stable_2026-11-30",  # cicli-linux-linux-e-2/duplicati/lifecycle.log: «updated to 2.4.1.2»
 }
 
@@ -54,11 +55,14 @@ SYSTEMS = {
     "windows": re.compile(r"(?<![\w-])(windows|win|msi|exe)(?![\w-])|c:\\"),
 }
 ARCHS = {
-    "arm64": re.compile(r"(?<![\w-])(arm64|aarch64)(?![\w-])"),
+    "arm64": re.compile(r"(?<![\w-])(arm64|aarch64|apple silicon)(?![\w-])"),
     "x64": re.compile(r"(?<![\w-])(x64|x86_64|x86-64|amd64)(?![\w-])"),
 }
 PASSED = re.compile(r"(?<![\w-])(pass|passed|passato|passati|riuscit[oaie]|ok|verde|completat[oaie])(?![\w-])|✓|✅")
 FAILED = re.compile(r"(?<![\w-])(fail|failed|fallit[oaie]|ko|errore|errori|error|bloccat[oaie]|non riuscit[oaie])(?![\w-])|❌")
+
+
+ARROW_ANY = re.compile(r"(→|->)")
 
 
 def spaced(path):
@@ -79,14 +83,21 @@ def valid_for(line, path, system, arch, version):
             return False
     elif not SYSTEMS[system].search(spaced(path)):
         return False
-    # L'architettura: la riga, o se la riga tace il nome del file/cartella del referto, deve nominare questa e non un'altra.
+    # L'architettura va nominata, dalla riga o (se la riga tace) dal nome del file/cartella del referto, e deve essere questa:
+    # senza nome non vale (la voce resta sconosciuta).
     for text in (line, spaced(path)):
         archs = {name for name, found in ARCHS.items() if found.search(text)}
         if archs:
             if arch not in archs:
                 return False
             break
-    positive = PASSED.search(line) or arrow_to(version).search(line)
+    else:
+        return False
+    # «A → B» prova solo B: se la riga è un aggiornamento, la versione cercata dev'essere quella a cui arriva.
+    if ARROW_ANY.search(line):
+        positive = arrow_to(version).search(line)
+    else:
+        positive = PASSED.search(line)
     return bool(positive) and not FAILED.search(line)
 
 

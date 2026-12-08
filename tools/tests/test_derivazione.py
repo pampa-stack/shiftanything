@@ -10,8 +10,8 @@ derivazione = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(derivazione)
 valid = derivazione.valid_for
 
-LINUX = "docs/verification/pro-371-linux-x/readme.md"
-MAC = "docs/verification/pro-371-macos-overnight/readme.md"
+LINUX = "docs/verification/pro-371-linux-x64/readme.md"
+MAC = "docs/verification/pro-371-macos-arm64/readme.md"
 
 
 class ConfirmationTests(unittest.TestCase):
@@ -27,10 +27,19 @@ class ConfirmationTests(unittest.TestCase):
         self.assertFalse(valid("pass install aionui v2.2.2, fail remove", MAC, "macos", "arm64", "2.2.2"))
         self.assertFalse(valid("aionui v2.2.2 sha256 abc", MAC, "macos", "arm64", "2.2.2"))
 
+    def test_an_update_proves_only_the_version_it_arrives_at_even_with_a_pass_on_the_line(self):
+        self.assertTrue(valid("pass update gimp 3.2.6 → 3.2.8", LINUX, "linux", "x64", "3.2.8"))
+        self.assertFalse(valid("pass update gimp 3.2.6 → 3.2.8", LINUX, "linux", "x64", "3.2.6"))
+
+    def test_an_architecture_nobody_names_proves_nothing(self):
+        silent = "docs/verification/pro-371-linux/readme.md"
+        self.assertFalse(valid("pass install app 1.0 linux", silent, "linux", "x64", "1.0"))
+        self.assertTrue(valid("pass install app 1.0 linux x64", silent, "linux", "x64", "1.0"))
+
     def test_the_line_or_the_report_must_be_about_the_system(self):
         self.assertFalse(valid("pass install aionui v2.2.2", LINUX, "macos", "arm64", "2.2.2"))
         self.assertFalse(valid("pass install aionui v2.2.2 on linux", MAC, "macos", "arm64", "2.2.2"))
-        self.assertTrue(valid("pass install aionui v2.2.2 on macos", LINUX, "macos", "arm64", "2.2.2"))
+        self.assertTrue(valid("pass install aionui v2.2.2 on macos arm64", LINUX, "macos", "arm64", "2.2.2"))
 
     def test_another_architecture_on_the_line_or_in_the_report_name_is_refused(self):
         self.assertFalse(valid("pass install app 1.0 linux arm64", LINUX, "linux", "x64", "1.0"))

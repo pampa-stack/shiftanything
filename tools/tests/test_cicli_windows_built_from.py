@@ -188,6 +188,30 @@ class BuildScript(unittest.TestCase):
         self.assertFalse((self.lot / "built-from-4.txt").exists())
 
 
+class ForceClose(unittest.TestCase):
+    """An app that updates itself when it quits is stopped at once (config `force_close`), the others are closed the ordinary way first."""
+
+    def test_the_job_carries_the_choice_and_the_close_honours_it(self):
+        record = f"commit={COMMIT} launcher-binary-sha256={SHA}"
+        for lot in LOTS:
+            for forced in (False, True):
+                config = dict(CONFIG, **({"force_close": True} if forced else {}))
+                with tempfile.TemporaryDirectory() as tmp:
+                    tmp = Path(tmp)
+                    (tmp / "lot/strumenti").mkdir(parents=True)
+                    (tmp / "lot/strumenti/make-jobs.py").write_text((lot / "strumenti/make-jobs.py").read_text())
+                    (tmp / "lot/built-from-9.txt").write_text(record + "\n")
+                    (tmp / "config.json").write_text(json.dumps(config))
+                    run = subprocess.run([sys.executable, "-I", str(tmp / "lot/strumenti/make-jobs.py"), str(tmp / "config.json"), str(tmp / "jobs")], capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    job = (tmp / "jobs/demo-a.ps1").read_text()
+                self.assertIn("$ForceClose=$" + ("true" if forced else "false") + ";", job, lot.name)
+            common = next((lot / "strumenti").glob("w*common.ps1")).read_text()
+            close = common[common.index("function Close-App"):]
+            self.assertIn("if (-not $ForceClose) { $p | Where-Object { $_.MainWindowHandle -ne 0 }", close)
+            self.assertIn("-not $ForceClose -and @(Get-Process", close)
+
+
 class CycleCheck(unittest.TestCase):
     """The check in cycle.sh run on logs as the relay brings them (the guest ends its lines with CR LF) and on logs that lack the line."""
 

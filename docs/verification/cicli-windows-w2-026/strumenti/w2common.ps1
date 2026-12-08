@@ -1,6 +1,7 @@
 # Shared steps of one W2 cycle in the disposable VM A. The job sets $App, $Proc, $Exes, $Names, $Prefix and $Exe first.
 $ProgressPreference = 'SilentlyContinue'
 if ($null -eq $Extra) { $Extra = @() }
+if ($null -eq $ForceClose) { $ForceClose = $false }
 $env:SHIFT_WINDOWS_MSI_QA = 'disposable-vm'
 $env:SHIFT_WINDOWS_MSI_RELEASES = 'C:\sq\w2\releases'
 $env:SHIFT_WINDOWS_MSI_JOB_SECS = '3600'
@@ -151,8 +152,10 @@ function Close-App {
   "### close"; Procs
   # An ordinary close first (some apps write their data when they quit); a forced stop only for what is still there after 10 s.
   $p = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue)
-  $p | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { $null = $_.CloseMainWindow() }
-  for ($i = 0; $i -lt 10 -and @(Get-Process -Name $Proc -ErrorAction SilentlyContinue).Count; $i++) { Start-Sleep 1 }
+  # An app that updates itself when it quits (electron-updater, with a newer release out) would start its own setup at the moment it is closed and collide
+  # with the launcher's update (the NSIS setup then stops with code 2): such an app is stopped at once, without the quit that would start it ($ForceClose).
+  if (-not $ForceClose) { $p | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { $null = $_.CloseMainWindow() } }
+  for ($i = 0; $i -lt 10 -and -not $ForceClose -and @(Get-Process -Name $Proc -ErrorAction SilentlyContinue).Count; $i++) { Start-Sleep 1 }
   $left = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if ($left.Count) { $left | Stop-Process -Force }
   # Helper processes the app starts (a server, watchers) are stopped too, or they keep its files open.
   foreach ($n in $Extra) { Get-Process -Name $n -ErrorAction SilentlyContinue | Stop-Process -Force }

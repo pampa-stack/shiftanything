@@ -1,7 +1,7 @@
-##### step r 2026-12-08T19:36:40Z
+##### step r 2026-12-08T20:09:08Z
 REMOVED C:\sq\w3\data-actual
-##### step a 2026-12-08T19:37:58Z
-BUILT-FROM commit=ab2f5709b520a63e6750f0421c1e195df21bd7b2 launcher-binary-sha256=03db1583447abd21876e91618642b634d1bc90c41ec3e546657bbb1b5e067d2b
+##### step a 2026-12-08T20:10:26Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
 RELEASE_FILES=2
 ### detect
 BEFORE none
@@ -9,7 +9,7 @@ EXIT=0
 ### standard user
 STD_USER=W3Std IN_ADMINISTRATORS=False
 STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
-SNAP before-install 502
+SNAP before-install 504
 ### install v26.11.0
 BEFORE none
 RELEASE_JSON C:\sq\w3\releases\actual-v26.11.0.json
@@ -17,9 +17,9 @@ OFFICIAL https://github.com/actualbudget/actual/releases/download/v26.11.0/Actua
 PINNED v26.11.0 from GitHub
 AFTER version=26.11.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe package=
 VERIFIED Actual-windows-x64.exe v26.11.0 bytes=128140481 sha256=57fec4fd4484fa4fb9ac2dd015b9af581b60a00cd798679921b418bfee118cc2
-PASS install 29.6s: Actual Budget installed: 26.11.0
+PASS install 35.2s: Actual Budget installed: 26.11.0
 EXIT=0
-SNAP after-install 503
+SNAP after-install 505
 SCOPE_NEW HKCU-UNINSTALL e6e1087f-f337-5317-baca-a0b5350655fc
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
 INSTALL_FOLDER=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual
@@ -55,55 +55,55 @@ EXIT=0
 
 Name      Id MainWindowTitle FileVersion Path                                                             
 ----      -- --------------- ----------- ----                                                             
-Actual  3532                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  5972                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  7808 Actual          26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  9764                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual 11008                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  2472                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  8284                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  9356                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  9968                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual 11168 Actual          26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
 
 
 
 ### window
 WINDOW 107 50 1093 743 Actual
-SHOT actual-open-old.png 986 x 693 sha256=976af48abdb1259a3696d5cb9cf36bc816ba2c6d2589fa937f3c1dc990ab8ad3
+SHOT actual-open-old.png 986 x 693 sha256=6f783f6d165733239d10b7b45e46fb45f00a659c5f1982f2dd519a0a2f52d2a1
 ### close
 
 Name      Id MainWindowTitle FileVersion Path                                                             
 ----      -- --------------- ----------- ----                                                             
-Actual  3532                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  5972                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  7808 Actual          26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  9764                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual 11008                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  2472                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  8284                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  9356                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  9968                 26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual 11168 Actual          26.11.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
 
 
 
 CLOSED 5 forced=0
 APP_DATA_FILES_1=39
-C:\Users\W3Std\AppData\Roaming\Actual\DIPS 36864 f0491651d582d6be854d9bec3662cf8cba1c309279435981baed05db42906c16
+C:\Users\W3Std\AppData\Roaming\Actual\DIPS 36864 71145361dcf4274dcda47374b41c2e72a44961e97a9fec1a269246c98b2579f8
 C:\Users\W3Std\AppData\Roaming\Actual\global-store.json 2 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
-C:\Users\W3Std\AppData\Roaming\Actual\Local State 490 14d4aed783e5dd4de8ceb6bfde9926d0835fd6471e734008efa7f97396058bd5
+C:\Users\W3Std\AppData\Roaming\Actual\Local State 490 97f2850902bbacff99a4b38d6ff42e452a64eb9c388f0394d103959e3dc1f14e
 C:\Users\W3Std\AppData\Roaming\Actual\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
 C:\Users\W3Std\AppData\Roaming\Actual\window.json 139 30daba9b73b058210b6e9f6eb9a3687831c23a9eb9cbb0b72cea59fb1d99fdd4
 C:\Users\W3Std\AppData\Roaming\Actual\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
 C:\Users\W3Std\AppData\Roaming\Actual\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
 C:\Users\W3Std\AppData\Roaming\Actual\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
 C:\Users\W3Std\AppData\Roaming\Actual\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\W3Std\AppData\Roaming\Actual\DawnGraphiteCache\index 262512 cb2d0a6f00d8748eca991e7f4116f2cfe70baff4f412cc5e3b6c30ac0f3f0117
+C:\Users\W3Std\AppData\Roaming\Actual\DawnGraphiteCache\index 262512 59fe9c39904867a4d37e43111c99bfd43e4fd1340cbfb0d05c4ffe3c08439403
 C:\Users\W3Std\AppData\Roaming\Actual\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
 C:\Users\W3Std\AppData\Roaming\Actual\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
 C:\Users\W3Std\AppData\Roaming\Actual\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
 C:\Users\W3Std\AppData\Roaming\Actual\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
-C:\Users\W3Std\AppData\Roaming\Actual\DawnWebGPUCache\index 262512 1c3db39da782f82b5c541c4f07baa58a3a4276095d996816518cbc338dc7fa08
+C:\Users\W3Std\AppData\Roaming\Actual\DawnWebGPUCache\index 262512 84bab2ef961761339187ba037b9df18ad8aa79c39123b5a3abae05c34d243980
 C:\Users\W3Std\AppData\Roaming\Actual\IndexedDB\app_actual_0.indexeddb.leveldb\000003.log 1635 b1d2a4e2d4646c06bddb8d96a0312e159ac5480f023151bbf29cb61535617cc4
 C:\Users\W3Std\AppData\Roaming\Actual\IndexedDB\app_actual_0.indexeddb.leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\W3Std\AppData\Roaming\Actual\IndexedDB\app_actual_0.indexeddb.leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\Actual\IndexedDB\app_actual_0.indexeddb.leveldb\LOG 283 0b05d4872f28789849e437aa877c6191710662a7c15fb331a51821c5a4d15e7c
+C:\Users\W3Std\AppData\Roaming\Actual\IndexedDB\app_actual_0.indexeddb.leveldb\LOG 283 669e915f0013799a850f39f3ba45dfd6db784520d4a50db2f3f0b9858aeefd5b
 C:\Users\W3Std\AppData\Roaming\Actual\IndexedDB\app_actual_0.indexeddb.leveldb\MANIFEST-000001 23 720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed
 C:\Users\W3Std\AppData\Roaming\Actual\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
 C:\Users\W3Std\AppData\Roaming\Actual\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\W3Std\AppData\Roaming\Actual\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\Actual\Local Storage\leveldb\LOG 243 3a95dfd80e256b02f069d242a63dad02f010d7bf0e694109b526de004066956a
+C:\Users\W3Std\AppData\Roaming\Actual\Local Storage\leveldb\LOG 243 c2edb9c2a51b9d3f6c9d38225eaedd0aca5f69567bb8563040cb20793b9b3d74
 C:\Users\W3Std\AppData\Roaming\Actual\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
 C:\Users\W3Std\AppData\Roaming\Actual\Network\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
 C:\Users\W3Std\AppData\Roaming\Actual\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -112,24 +112,24 @@ C:\Users\W3Std\AppData\Roaming\Actual\Network\Trust Tokens-journal 0 e3b0c44298f
 C:\Users\W3Std\AppData\Roaming\Actual\Session Storage\000003.log 49 ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae
 C:\Users\W3Std\AppData\Roaming\Actual\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
 C:\Users\W3Std\AppData\Roaming\Actual\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\Actual\Session Storage\LOG 233 bcce8b20b364498e445ecd9c587f6477b5d13214bf1c1e420a8839b3e572ed15
+C:\Users\W3Std\AppData\Roaming\Actual\Session Storage\LOG 233 cf9ba6dec9c3056282ad3253188140e084331e76a84437654e82a07334dbfa98
 C:\Users\W3Std\AppData\Roaming\Actual\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
 C:\Users\W3Std\AppData\Roaming\Actual\Shared Dictionary\db 45056 fbb86c665b2fed35c372ce8996eb1c4e31082aedd6ad5fc6086cfac889c3471b
 C:\Users\W3Std\AppData\Roaming\Actual\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\Actual\WebStorage\QuotaManager 40960 33ab1c28c476b3b08dbe9de87a8193dce53192a8b720c6104206d4a83ae439f4
+C:\Users\W3Std\AppData\Roaming\Actual\WebStorage\QuotaManager 40960 a17d131a7ba738af5224a568577ee57377b7c24972baed617db5d8ace9e9fe4b
 C:\Users\W3Std\AppData\Roaming\Actual\WebStorage\QuotaManager-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Actual.lnk 2487 e47cbb9455e0886c4e4d290ae2b68f5eba0cdd45188a029fa6f329eb17fc46b5
-##### step b 2026-12-08T19:39:01Z
-BUILT-FROM commit=ab2f5709b520a63e6750f0421c1e195df21bd7b2 launcher-binary-sha256=03db1583447abd21876e91618642b634d1bc90c41ec3e546657bbb1b5e067d2b
+C:\Users\W3Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Actual.lnk 2487 2209f76df7e38a607c0f7238ef12fd66bda9273ba9cfdcf4be5da13f970b7bdd
+##### step b 2026-12-08T20:11:33Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
 ### update v26.12.0
 BEFORE version=26.11.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe package=
 RELEASE_JSON C:\sq\w3\releases\actual-v26.12.0.json
 OFFICIAL https://github.com/actualbudget/actual/releases/download/v26.12.0/Actual-windows-x64.exe bytes=135022442 sha256=d87ecfbf23f592065759a1e87ac148fad8b42fdbb0afc3375c179acdc2fd037c
 AFTER version=26.12.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe package=
 VERIFIED Actual-windows-x64.exe v26.12.0 bytes=135022442 sha256=d87ecfbf23f592065759a1e87ac148fad8b42fdbb0afc3375c179acdc2fd037c
-PASS update 23.5s: Actual Budget updated to 26.12.0
+PASS update 24.6s: Actual Budget updated to 26.12.0
 EXIT=0
-SNAP after-update 503
+SNAP after-update 505
 SCOPE_NEW HKCU-UNINSTALL e6e1087f-f337-5317-baca-a0b5350655fc
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
 DATA_AFTER_UPDATE_SAME=True
@@ -140,33 +140,33 @@ EXIT=0
 
 Name      Id MainWindowTitle FileVersion Path                                                             
 ----      -- --------------- ----------- ----                                                             
-Actual  4080                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  4796                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  6236                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  9276                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual 10996 Actual          26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  2500                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  5940                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  8284                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual 10176                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual 11012 Actual          26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
 
 
 
 ### window
 WINDOW 107 50 1093 743 Actual
-SHOT actual-open-new.png 986 x 693 sha256=d54b9a3b8498de1db32999c965756b893e1cda755eb543e7ccb4c3d50ebdf215
+SHOT actual-open-new.png 986 x 693 sha256=874a475e2bbcdd0f7ed8ad047d31736a7cf1feb7eb5fdb738c0620dcb8043a36
 ### close
 
 Name      Id MainWindowTitle FileVersion Path                                                             
 ----      -- --------------- ----------- ----                                                             
-Actual  4080                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  4796                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  6236                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual  9276                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
-Actual 10996 Actual          26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  2500                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  5940                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual  8284                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual 10176                 26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
+Actual 11012 Actual          26.12.0     C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe
 
 
 
 CLOSED 5 forced=0
 DATA_AFTER_REOPEN_SAME=False
-##### step c 2026-12-08T19:39:13Z
-BUILT-FROM commit=ab2f5709b520a63e6750f0421c1e195df21bd7b2 launcher-binary-sha256=03db1583447abd21876e91618642b634d1bc90c41ec3e546657bbb1b5e067d2b
+##### step c 2026-12-08T20:11:42Z
+BUILT-FROM commit=c347a9517b4fbde0f8b00fb884dcf78e78a8c62a launcher-binary-sha256=48bb296add876fd5c30e5b41a6bd16e8241a18cd5aa82ccb1607a3f49ffd3a87
 ### uninstall
 BEFORE version=26.12.0 source=Launcher location=C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe package=
 AFTER none
@@ -178,9 +178,9 @@ EXIT=0
 ### check
 EXE_PRESENT C:\Users\W3Std\AppData\Local\ShiftAnything\apps\actual\Actual.exe = False
 UNINSTALL_ENTRIES_LEFT=0
-SNAP after-remove 502
+SNAP after-remove 504
 SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
 INSTALL_FOLDER_LEFT=False
 DATA_AFTER_REMOVE_SAME=False
 PROCESSES_LEFT=0
-CYCLE_REFUSED actual: the log has no BUILT-FROM line in each of the three steps
+CYCLE_DONE actual

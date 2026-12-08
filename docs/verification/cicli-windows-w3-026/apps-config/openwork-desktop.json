@@ -9,7 +9,7 @@
  "exes": [
   "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\openwork-desktop\\OpenWork.exe"
  ],
- "build": 3,
+ "build": 4,
  "wait": 30,
  "old": {
   "tag": "v0.18.75",
@@ -23,5 +23,6 @@
   "size": 350438024,
   "sha256": "0035996ee89a70f1ab81db5b34a8bd5d2785c1cd615b0ee58ece283bf36991cb"
  },
- "leftovers": []
+ "leftovers": [],
+ "force_close": true
 }

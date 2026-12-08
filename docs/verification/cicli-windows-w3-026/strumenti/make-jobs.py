@@ -19,7 +19,7 @@ for r in (old, new):
 exes = ','.join("'" + e + "'" for e in cfg.get('exes', []))
 names = ','.join("'" + n + "'" for n in cfg['names'])
 head = f"""$ErrorActionPreference='Stop'
-$App='{a}'; $Proc='{cfg['proc']}'; $Exes=@({exes}); $Names=@({names}); $Prefix=$null; $Extra=@({','.join(repr(x) for x in cfg.get('extra', []))}); $Like='{cfg['like']}'; $Also=@({','.join(repr(x) for x in cfg.get('also', []))})
+$App='{a}'; $Proc='{cfg['proc']}'; $Exes=@({exes}); $Names=@({names}); $Prefix=$null; $Extra=@({','.join(repr(x) for x in cfg.get('extra', []))}); $Like='{cfg['like']}'; $ForceClose=${str(bool(cfg.get('force_close', False))).lower()}; $Also=@({','.join(repr(x) for x in cfg.get('also', []))})
 $Exe='C:\\sq\\w3\\verify{cfg['build']}.exe'; $ExpectBuilt='{built_line}'
 . ([scriptblock]::Create([IO.File]::ReadAllText('C:\\sq\\w3\\w3common.ps1')))
 Built-From

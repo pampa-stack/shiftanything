@@ -1676,6 +1676,18 @@ mod tests {
         }
     }
 
+    /// AnythingLLM has a reviewed Linux AppImage cycle next to its Mac one: Windows and the other targets are not marked verified.
+    #[test]
+    fn anythingllm_is_verified_on_linux_x64_and_mac_only() {
+        for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+            for arch in [Arch::X64, Arch::Arm64] {
+                let platform = Platform { os, arch };
+                let verified = (os == Os::Linux && arch == Arch::X64) || (os == Os::MacOs && arch == Arch::Arm64);
+                assert_eq!(recipe_platform_verified(&["anythingllm"], platform), verified, "anythingllm on {platform:?}");
+            }
+        }
+    }
+
     #[test]
     fn jasp_is_offered_only_where_the_catalog_verified_it() {
         // The relation: the GitHub recipe gate says yes exactly on the systems whose verified list names JASP.

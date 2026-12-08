@@ -36,7 +36,9 @@ def entry_description(value):
     if value is None:
         return 'type=absent; size=0; stat=None; errno=absent'
     kind = ('directory' if stat.S_ISDIR(value[2]) else
-            'regular' if stat.S_ISREG(value[2]) else 'other')
+            'regular' if stat.S_ISREG(value[2]) else
+            'socket' if stat.S_ISSOCK(value[2]) else
+            'pipe' if stat.S_ISFIFO(value[2]) else 'other')
     return f'type={kind}; size={value[3]}; stat={value[:6]}; errno=' + ('EPERM' if opaque_tcc(value) else 'none')
 
 
@@ -108,7 +110,8 @@ class IdentityEntryGuard:
             anchor = root / relative.parts[0] if relative.parts else root
             original_anchor = self.initial.get(str(anchor))
             first_level = len(relative.parts) <= 1
-            unsafe = any(value is not None and not (stat.S_ISDIR(value[2]) or stat.S_ISREG(value[2]))
+            unsafe = any(value is not None and not (stat.S_ISDIR(value[2]) or stat.S_ISREG(value[2])
+                                                   or stat.S_ISSOCK(value[2]) or stat.S_ISFIFO(value[2]))
                          for value in (old, new))
             type_changed = old is not None and new is not None and stat.S_IFMT(old[2]) != stat.S_IFMT(new[2])
             opaque_state_changed = opaque_tcc(old) != opaque_tcc(new)

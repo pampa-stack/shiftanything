@@ -2,6 +2,7 @@
 import errno
 import io
 import os
+import stat
 from pathlib import Path
 import tempfile
 import unittest
@@ -54,6 +55,49 @@ class IdentityEntryGuardTests(unittest.TestCase):
             with self.assertRaises(RuntimeError): guard.check()
             with self.assertRaises(RuntimeError): guard.finish({}, wait=lambda _seconds: None)
         self.assertTrue(new.is_dir()); self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_recreated_deep_socket_and_pipe_are_metadata_notice_without_cleanup(self):
+        file = self.folder / 'other-service'; file.touch()
+        original = m.entry_snapshot
+        for kind in (stat.S_IFSOCK, stat.S_IFIFO):
+            with self.subTest(kind=kind):
+                self.home = self.root / ('private-special-' + str(kind))
+                self.home.mkdir(); (self.home / '.shift280-profile').touch()
+                before = original(self.login)
+                value = before[str(file)]
+                before[str(file)] = (value[0], value[1], kind | 0o600, *value[3:])
+                after = dict(before)
+                after[str(file)] = (value[0], value[1] + 1, kind | 0o600, *value[3:])
+                with patch.object(m, 'entry_snapshot', side_effect=[before, after]), patch('sys.stdout', io.StringIO()) as output:
+                    guard = self.guard()
+                    with patch.object(Path, 'open', side_effect=AssertionError('no personal contents')):
+                        guard.check()
+                self.assertIn('NOTICE unrelated metadata', output.getvalue())
+                self.assertIn(str(file), output.getvalue())
+                self.assertTrue(file.is_file()); self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_new_socket_or_pipe_at_first_level_or_with_app_name_stops(self):
+        original = m.entry_snapshot
+        for kind in (stat.S_IFSOCK, stat.S_IFIFO):
+            for index, path in enumerate((self.login / 'Library/Application Support/other-service', self.folder / 'ORG.OWN.APPLICATION-service')):
+                with self.subTest(kind=kind, path=path):
+                    self.home = self.root / ('private-blocked-' + str(kind) + '-' + str(index))
+                    self.home.mkdir(); (self.home / '.shift280-profile').touch()
+                    before = original(self.login); after = dict(before)
+                    after[str(path)] = (1, 2, kind | 0o600, 0, 3, 4)
+                    with patch.object(m, 'entry_snapshot', side_effect=[before, after]):
+                        guard = self.guard()
+                        with self.assertRaises(RuntimeError) as error: guard.check()
+                    self.assertIn(str(path), str(error.exception))
+
+    def test_new_or_retargeted_deep_symlink_stays_stop(self):
+        link = self.folder / 'other-link'; guard = self.guard()
+        link.symlink_to(self.root / 'one')
+        with self.assertRaises(RuntimeError): guard.check()
+        self.home = self.root / 'private-second-link'
+        self.home.mkdir(); (self.home / '.shift280-profile').touch()
+        guard = self.guard(); link.unlink(); link.symlink_to(self.root / 'two')
+        with self.assertRaises(RuntimeError): guard.check()
 
     def test_existing_identified_entry_is_stop_before_any_app(self):
         file = self.folder / 'ORG.OWN.APPLICATION-cache'; file.touch()

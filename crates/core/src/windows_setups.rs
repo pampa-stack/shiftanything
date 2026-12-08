@@ -76,22 +76,32 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
+        id: "openwhispr",
+        repo: "OpenWhispr/openwhispr",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "OpenWhispr.exe",
+        uninstaller: "Uninstall OpenWhispr.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
+        id: "aiderdesk",
+        repo: "magiksoft/aider-desk",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "aider-desk.exe",
+        uninstaller: "Uninstall aider-desk.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
         id: "super-productivity",
         repo: "super-productivity/super-productivity",
         installer: Installer::Nsis,
         scope: Scope::PerUser,
         exe: "Super Productivity.exe",
         uninstaller: "Uninstall Super Productivity.exe",
-        zero_revision: true,
-        version_from: VersionFrom::Exe,
-    },
-    Setup {
-        id: "paseo",
-        repo: "getpaseo/paseo",
-        installer: Installer::Nsis,
-        scope: Scope::PerUser,
-        exe: "Paseo.exe",
-        uninstaller: "Uninstall Paseo.exe",
         zero_revision: true,
         version_from: VersionFrom::Exe,
     },
@@ -149,6 +159,34 @@ pub const APPS: &[Setup] = &[
 
 pub const RECEIPTS: &[Receipt] = &[
     Receipt {
+        repo: "OpenWhispr/openwhispr",
+        tag: "v1.12.2",
+        name: "OpenWhispr-Setup-1.12.2.exe",
+        size: 281_395_800,
+        sha256: "f21ddbacbdfed618d9982b6c98bd849195711ad8f2d25336ec8aa3a7f3f33f6e",
+    },
+    Receipt {
+        repo: "OpenWhispr/openwhispr",
+        tag: "v1.12.5",
+        name: "OpenWhispr-Setup-1.12.5.exe",
+        size: 281_872_280,
+        sha256: "6867dd707d24d960be383db2487166bfdfada5e6893c8555b635517f84bc8a89",
+    },
+    Receipt {
+        repo: "magiksoft/aider-desk",
+        tag: "v0.94.0",
+        name: "aider-desk-0.94.0-setup.exe",
+        size: 286_171_561,
+        sha256: "61558e1f953cbc6d1cedf3ec033b2ff2113a17582c6d666feabccdaa0e475df8",
+    },
+    Receipt {
+        repo: "magiksoft/aider-desk",
+        tag: "v0.95.0",
+        name: "aider-desk-0.95.0-setup.exe",
+        size: 286_276_195,
+        sha256: "66dacbc1c7fd2184a746729f3ab42fb330032859aad0eaa5a9278d72055de8f7",
+    },
+    Receipt {
         repo: "super-productivity/super-productivity",
         tag: "v20.2.0",
         name: "Super-Productivity-Setup-x64.exe",
@@ -161,20 +199,6 @@ pub const RECEIPTS: &[Receipt] = &[
         name: "Super-Productivity-Setup-x64.exe",
         size: 262_305_432,
         sha256: "e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9",
-    },
-    Receipt {
-        repo: "getpaseo/paseo",
-        tag: "v0.20.1",
-        name: "Paseo-Setup-0.20.1-x64.exe",
-        size: 165_316_389,
-        sha256: "d052c0c3007be35f327c8647cb8b54f0781168df126f8b500ca2be3c3cf8e5ed",
-    },
-    Receipt {
-        repo: "getpaseo/paseo",
-        tag: "v0.20.2",
-        name: "Paseo-Setup-0.20.2-x64.exe",
-        size: 165_321_476,
-        sha256: "3d18b9c3d56dda1d2f7c7cb119468d19bdd2356559563c04390294ef1e178c28",
     },
     Receipt {
         repo: "OpenHands/OpenHands",

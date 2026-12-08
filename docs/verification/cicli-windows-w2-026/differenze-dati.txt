@@ -1,0 +1,34 @@
+##### openscreen 1vs2
+=> C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Openscreen.lnk 2589 c3aa878e9dbcc2eb3fc898db15c25ebec9454e0f8d58256bd8d6fbfdeb6ba231
+=> C:\Users\Administrator\AppData\Local\openscreen-updater\installer.exe 179442222 0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562
+<= C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Openscreen.lnk 2589 7a1b3ca5aaee1f61e1670135631589823044fd5248152a7ee12a57539b2e65e0
+<= C:\Users\Administrator\AppData\Local\openscreen-updater\installer.exe 179379629 3a27a687587a509e53c25fddb4fc67ce28ad8c8a48d65479f7c27d24cfc3becc
+##### openscreen 3vs4
+<= C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Openscreen.lnk 2589 c3aa878e9dbcc2eb3fc898db15c25ebec9454e0f8d58256bd8d6fbfdeb6ba231
+##### orca 1vs2
+=> C:\Users\Administrator\AppData\Local\orca-updater\installer.exe 226701376 b6b8459472aef6c32e4f28f42998cb9c22134f5fe044d52133ff5dcb7eb395f0
+<= C:\Users\Administrator\AppData\Local\orca-updater\installer.exe 226592640 41258ca16a26ef832a4d00b09d791facb202bf424bc49d537aa994a868130fd9
+##### orca 3vs4
+<= C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Orca.lnk 2475 bfc23f03d0d82157986bf3f6618550cc6c33f3eff4bd216f8c8ed7cda3f709fc
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\.materialized.json 6679 1a5df60423fad740fe6df5382f99c95b2ceac33a94d5b325c7bdde2b9b100cf5
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\package.json 158 ab9733b430b63174ae55bb87bcb0739d8c1f0dfec7fc205ffa74757368d03f3a
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\daemon-entry.js 188031 bc6830a18afde472faf302c7635829e71b7e72a58b7ada55f12a68e054f3ef23
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-daemon-BbHBmXhW.js 125570 74b3a8c7acde5ee4e5920fc031ae2c22d768cabbc5b362618c5599a44bc2a37d
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-daemon-startup-B8Tw4LFF.js 1104999 ef843d900d997fe0c648e78a1b6d74e38b25620d0e4a61e22200be30f972ce6c
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-rolldown-runtime-CPphcqRB.js 1302 7bab974d852905fed9cb4b7ff3a555f1e4e4567c89b2c7c925679ec1d3dc0189
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-scanner-startup-ChukyFDN.js 353943 cbfe7abefcc9bf2bcb3532a96517e4cebd5e1ad0eaed7e6d019c747f8ada7a8d
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-worker-core-Cagdxi5S.js 13370 445e56ce83ad01bf5e81b95610e786adf24c46ed12f86ef96903355d21cb2b3c
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-worker-daemon-XcUD0SCc.js 87802 79091311b5a7df489dc81fdc8bb0b4fdc36c882ce9e994ff2014997bf1e46679
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\app.asar.unpacked\out\main\chunks\node-worker-shared-D5A6Gwwx.js 119591 2e7a8a9875a4f778abbdcb0b331ddad70bafebd9a38b86e9e7c68919c5108e76
+<= C:\Users\Administrator\AppData\Local\Orca\daemon-host-profiles\be10a02d6d7302de\1.4.297\build-e3377773a214\resources\bin\orca-terminal-host.exe 618792 5015f9c39a1fbd609184ffbc556b4f9043d36d66a1760aa7bd8eb0117d74ba0e
+##### mister-download-manager 1vs2
+##### mister-download-manager 3vs4
+##### openhands-canvas 1vs2
+=> C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenHands Agent Canvas.lnk 2645 35dadea7612f5f53900c2bb7dcc8b216849d0b8ce565412fcca8971e1fdc8d5d
+<= C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenHands Agent Canvas.lnk 2645 10ca59b468e56fe342a43649f803c47cc04b18d63d61944210c69201d5f18e84
+##### openhands-canvas 3vs4
+<= C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenHands Agent Canvas.lnk 2645 35dadea7612f5f53900c2bb7dcc8b216849d0b8ce565412fcca8971e1fdc8d5d
+##### paseo 1vs2
+##### paseo 3vs4
+##### paseo procs
+

@@ -1,0 +1,192 @@
+##### step r 2026-12-08T12:46:17Z
+##### step a 2026-12-08T12:47:35Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v20.2.0
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\super-productivity-v20.2.0.json
+OFFICIAL https://github.com/super-productivity/super-productivity/releases/download/v20.2.0/Super-Productivity-Setup-x64.exe bytes=261884016 sha256=bc6e4dda0aa10be93ad7014f49beb5673a29a2b42ad25e2341ec6c08e6c2b123
+PINNED v20.2.0 from GitHub
+AFTER version=20.2.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe package=
+VERIFIED Super-Productivity-Setup-x64.exe v20.2.0 bytes=261884016 sha256=bc6e4dda0aa10be93ad7014f49beb5673a29a2b42ad25e2341ec6c08e6c2b123
+PASS install 34.6s: Super Productivity installed: 20.2.0
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL 50dcac04-ae56-5b20-97aa-2c97dcd03d4b
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity
+
+Name                                Length
+----                                ------
+chrome_100_percent.pak              719654
+chrome_200_percent.pak             1269017
+d3dcompiler_47.dll                 4741488
+dxcompiler.dll                    25744384
+dxil.dll                           1509760
+ffmpeg.dll                         3113472
+icudtl.dat                        10824576
+LICENSE.electron.txt                  1096
+LICENSES.chromium.html            20477229
+resources.pak                     12436164
+snapshot_blob.bin                   369024
+Super Productivity.exe           245775872
+Uninstall Super Productivity.exe    190556
+v8_context_snapshot.bin             742456
+vk_swiftshader.dll                 5520384
+vk_swiftshader_icd.json                106
+vulkan-1.dll                        939520
+
+
+
+### launch
+BEFORE version=20.2.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name                  Id MainWindowTitle    FileVersion Path                                                                                             
+----                  -- ---------------    ----------- ----                                                                                             
+Super Productivity  3008                    20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity  8804                    20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10560                    20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 11024 Super Productivity 20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+
+
+
+### window
+WINDOW 239 0 1041 753 Super Productivity
+SHOT super-productivity-open-old.png 802 x 752 sha256=171a47bdd7dc76db5b30826384b54ca8dbcca8a17af90c686ffe5680653baa30
+### close
+
+Name                  Id MainWindowTitle    FileVersion Path                                                                                             
+----                  -- ---------------    ----------- ----                                                                                             
+Super Productivity  3008                    20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity  8804                    20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10560                    20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 11024 Super Productivity 20.2.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+
+
+
+CLOSED 4 forced=0
+APP_DATA_FILES_1=58
+C:\Users\Administrator\AppData\Roaming\superProductivity\declarative_performance_observer.db 32768 6b77b54313df8d759334819fdad7d879f15dce045017bd11bb557dd94ce52f66
+C:\Users\Administrator\AppData\Roaming\superProductivity\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\DIPS 36864 51d1a1759e0c627ad1843e9465d293a143bbe35a1874336b53cbc7882d2f6417
+C:\Users\Administrator\AppData\Roaming\superProductivity\Local State 490 625fd9ccf1435ee0d3988526e5a87984716bed62de690929a4e37578a4afde7b
+C:\Users\Administrator\AppData\Roaming\superProductivity\Preferences 127 19a26cb65c7b7677432f5f910de5aef26a5664b803f7dc23ad9595d45d565802
+C:\Users\Administrator\AppData\Roaming\superProductivity\simpleSettings 92 1ab2ca570fbbce0cc559ed40804c1f50d323661d481398df313159fbf3b6d5c5
+C:\Users\Administrator\AppData\Roaming\superProductivity\window-state.json 138 3f097c3407c285076869b292fbc06b6fb915a7d0bf15ac1c87fac7886c46bc58
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnGraphiteCache\index 262512 c1a973a4567dc05017ea4ce561631b079ff25321fd5ec56726f62aef03dab2a0
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\superProductivity\DawnWebGPUCache\index 262512 95eca873a35f8f52bb73d70c14372f0320398f059742781386d1db869f4cc011
+C:\Users\Administrator\AppData\Roaming\superProductivity\GPUPersistentCache\DawnGraphiteCache\JZAX3DPHYELKORDPZS6FBPXR2A6W4MFV\cache.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\GPUPersistentCache\DawnGraphiteCache\JZAX3DPHYELKORDPZS6FBPXR2A6W4MFV\cache.db-wal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\GPUPersistentCache\DawnGraphiteCache\JZAX3DPHYELKORDPZS6FBPXR2A6W4MFV\cache.journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\superProductivity\GrShaderCache\data_1 270336 daa9e99495d37cd2ce5808b4df327254701bc29e948d3ac7576b98f3a3efc6ef
+C:\Users\Administrator\AppData\Roaming\superProductivity\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\superProductivity\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\superProductivity\GrShaderCache\index 262512 ce9663af168e9529b3fcc546fcdee92fc3f3a59e9399e56855716a50785cff25
+C:\Users\Administrator\AppData\Roaming\superProductivity\IndexedDB\file__0.indexeddb.leveldb\000003.log 15547 22757f0263c3b3a660c3178bc2c96246cf5e6f56002658ef4236298398f04ff2
+C:\Users\Administrator\AppData\Roaming\superProductivity\IndexedDB\file__0.indexeddb.leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\superProductivity\IndexedDB\file__0.indexeddb.leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\IndexedDB\file__0.indexeddb.leveldb\LOG 311 721f915fc03c1a51b5a4e22bfc4702f377e3bfe4fbe8f03b217758fd864445a2
+C:\Users\Administrator\AppData\Roaming\superProductivity\IndexedDB\file__0.indexeddb.leveldb\MANIFEST-000001 23 720a78803b84cbcc8eb204d5cf8ea6ee2f693be0ab2124ddf2b81455de02a3ed
+C:\Users\Administrator\AppData\Roaming\superProductivity\Local Storage\leveldb\000003.log 975 143172cdb887591f3381eb46158789412c1e09e1809119a3bafdb52837401bef
+C:\Users\Administrator\AppData\Roaming\superProductivity\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\superProductivity\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\Local Storage\leveldb\LOG 283 a69fa5e37b36a0c3f80233238f33071cc08beced6e272a987c4b6292da53f94d
+C:\Users\Administrator\AppData\Roaming\superProductivity\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\superProductivity\logs\main.log 2298 297fb344438fe83bd4d1c266ce44f551b861789bd1aa60c3ebcb411b928d1ec6
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\Cookies 20480 02e91e428250a649611888b6a2512df9e5bd7c9fa31830b9b3a9fcc4420d58aa
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\Network Persistent State 186 4e06e2fb7634aaf7d0566b028e7e3bf08e8c8fe7b6d8219efa3833bf07f89f16
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\TransportSecurity 188 922f92176cc53cfcdf14545f124d81f7881806a731ce4141a084f51039e8b55e
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\Trust Tokens 36864 48dc8b9acbedb0b7de6579f89e873e9434ca389b8c6ed986f705c86fd2819599
+C:\Users\Administrator\AppData\Roaming\superProductivity\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\Session Storage\000003.log 49 ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae
+C:\Users\Administrator\AppData\Roaming\superProductivity\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Roaming\superProductivity\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\Session Storage\LOG 271 ac7d0d540d33330a9fb5466dffc509148862acd74dde28c8e256b162a48f40b0
+C:\Users\Administrator\AppData\Roaming\superProductivity\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Roaming\superProductivity\ShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Roaming\superProductivity\ShaderCache\data_1 270336 a79d9bc56829b4143f717516070f77d9d0f3b6bb7bdc5fe705a2460130e1e32a
+C:\Users\Administrator\AppData\Roaming\superProductivity\ShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Roaming\superProductivity\ShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Roaming\superProductivity\ShaderCache\index 262512 978edcccb265688943acc32375d3939c4ed6bfaa053293cf6eac8f802d86ad22
+C:\Users\Administrator\AppData\Roaming\superProductivity\Shared Dictionary\db 45056 db9734c1e3001f7abd08bcc472a7b4f5daf8076eaee708f04ba98b11bd70131d
+C:\Users\Administrator\AppData\Roaming\superProductivity\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Roaming\superProductivity\WebStorage\QuotaManager 40960 38f445596d96f29686ad3787e253417930e7727e45041b2ea3c29f68f53fccb2
+C:\Users\Administrator\AppData\Roaming\superProductivity\WebStorage\QuotaManager-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\superproductivity-updater\installer.exe 261884016 bc6e4dda0aa10be93ad7014f49beb5673a29a2b42ad25e2341ec6c08e6c2b123
+##### step b 2026-12-08T12:48:56Z
+### update v20.3.2
+BEFORE version=20.2.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe package=
+RELEASE_JSON C:\sq\w2\releases\super-productivity-v20.3.2.json
+OFFICIAL https://github.com/super-productivity/super-productivity/releases/download/v20.3.2/Super-Productivity-Setup-x64.exe bytes=262305432 sha256=e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9
+AFTER version=20.3.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe package=
+VERIFIED Super-Productivity-Setup-x64.exe v20.3.2 bytes=262305432 sha256=e79cef55e563a16479b5c38b92e5e61d1a354b083ef5d4d8407567cdb63d0fc9
+PASS update 33.7s: Super Productivity updated to 20.3.2
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL 50dcac04-ae56-5b20-97aa-2c97dcd03d4b
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=20.3.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe package=
+PASS launch 0.5s: Launch request accepted
+EXIT=0
+
+Name                  Id MainWindowTitle    FileVersion Path                                                                                             
+----                  -- ---------------    ----------- ----                                                                                             
+Super Productivity  5512                    20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10012 Super Productivity 20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10400                    20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10716                    20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+
+
+
+### window
+WINDOW 239 0 1041 753 Super Productivity
+SHOT super-productivity-open-new.png 802 x 752 sha256=69dfc89ca3274e3b7e8e5af3b81681888ab4cc8bcb31d05e9e2578f56dba6b9c
+### close
+
+Name                  Id MainWindowTitle    FileVersion Path                                                                                             
+----                  -- ---------------    ----------- ----                                                                                             
+Super Productivity  5512                    20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10012 Super Productivity 20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10400                    20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+Super Productivity 10716                    20.3.2      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe
+
+
+
+CLOSED 4 forced=0
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T12:49:14Z
+### uninstall
+BEFORE version=20.3.2 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe package=
+AFTER none
+PASS uninstall 8.1s: Super Productivity was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\super-productivity\Super Productivity.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=True
+PROCESSES_LEFT=0
+CYCLE_DONE super-productivity

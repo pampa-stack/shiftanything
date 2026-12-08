@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "8270103f630d9ac83096674d0896b6e301b75861bbedc7b1406b75e335f84afe",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "1c6e0ed810de8da22c87548023273937fcc9f54b200a28816662a6a35b5e7ea6",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura"
+    }
+  ]
+}

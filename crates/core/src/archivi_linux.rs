@@ -413,6 +413,28 @@ pub const BACKREST: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Certimate (a server without a window, shipped as a `.zip`).
+pub const CERTIMATE: crate::CraftApp = crate::CraftApp {
+    id: "certimate",
+    name: "Certimate",
+    tagline: "Manage TLS certificate issuance and renewal with visual ACME workflows",
+    repo: "certimate-go/certimate",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [40, 120, 110],
+    ink_light: [20, 84, 76],
+    ink_dark: [150, 220, 210],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Certimate",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://docs.certimate.me/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
     // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
@@ -761,6 +783,87 @@ pub static RECIPES: &[ArchiveRecipe] = &[
             },
         ],
     },
+    // Certimate is a PocketBase program: `serve --http` sets the loopback address and `--dir` keeps its database in
+    // `pb_data/` of its folder. Its archive is a `.zip` with the program at the top.
+    ArchiveRecipe {
+        id: "certimate",
+        repo: "certimate-go/certimate",
+        layout: ArchiveLayout {
+            entry: "certimate",
+            keep: &[],
+            user_folders: &[UserFolder { path: "pb_data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Network;Security;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 140_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["serve", "--http", "127.0.0.1:8090", "--dir", "./pb_data"],
+            env: &[],
+            port: 8090,
+            path: "/api/health",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v0.4.38",
+                name: "certimate_v0.4.38_linux_amd64.zip",
+                size: 36_510_991,
+                sha256: "951a9e9cef99473dc78eea96d5b8ab763c24b3baf47814ea83721a307ed0d1d5",
+            },
+            Receipt {
+                tag: "v0.4.39",
+                name: "certimate_v0.4.39_linux_amd64.zip",
+                size: 36_509_130,
+                sha256: "b24ca22c5df7d30f58b4846e90fe4246f90e1aab9543edc0bbea7e2cc516caf8",
+            },
+        ],
+    },
+    // Duplicati's `.zip` for the command line holds `duplicati-server`, the program that serves the dashboard. It is
+    // told to listen on the loopback only, to keep its database in `data/` and not to update itself (the launcher
+    // updates it). The archive has one folder around its files, named after the version.
+    ArchiveRecipe {
+        id: "duplicati",
+        repo: "duplicati/duplicati",
+        layout: ArchiveLayout {
+            entry: "duplicati-server",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Archiving;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 1_700, bytes: 230_000_000 },
+        flat: false,
+        service: Some(Service {
+            args: &["--webservice-interface=loopback", "--webservice-port=8200", "--server-datafolder=./data", "--disable-update-check"],
+            env: &[],
+            port: 8200,
+            path: "/",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v2.4.1.1_stable_2026-11-25",
+                name: "duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip",
+                size: 90_018_765,
+                sha256: "c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597",
+            },
+            Receipt {
+                tag: "v2.4.1.2_stable_2026-11-30",
+                name: "duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip",
+                size: 90_019_470,
+                sha256: "5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488",
+            },
+        ],
+    },
     // ARCHIVE-RECIPES-END
 ];
 
@@ -797,13 +900,19 @@ pub fn asset_matches(recipe: &ArchiveRecipe, release: &Release, asset: &Asset) -
     };
     !release.prerelease
         && version.pre.is_empty()
-        && version.build.is_empty()
+        && (version.build.is_empty() || keeps_publisher_revision(recipe.repo))
         && release_tag_version(recipe.repo, &release.tag).as_ref() == Some(version)
         && asset.name == receipt.name
         && asset.url == format!("{}{}/{}", download_prefix(recipe.repo), release.tag, receipt.name)
         && asset.size == receipt.size
         && is_hex64(receipt.sha256)
         && asset.sha256.as_deref() == Some(receipt.sha256)
+}
+
+/// Duplicati's stable versions carry a fourth, update-significant number that the version rules keep as the build part
+/// (`2.4.1.2` is 2.4.1 with revision 2): it is the stable number, not a pre-release marker.
+fn keeps_publisher_revision(repo: &str) -> bool {
+    repo == crate::curated::DUPLICATI.repo
 }
 
 /// Gives each asset of `repo`'s release `tag` that has a receipt the receipt's SHA-256 when the
@@ -864,9 +973,13 @@ mod tests {
             assert_eq!((tags.len(), sums.len()), (recipe.receipts.len(), recipe.receipts.len()), "{}", recipe.id);
             for receipt in recipe.receipts {
                 assert!(is_hex64(receipt.sha256) && receipt.sha256 == receipt.sha256.to_ascii_lowercase(), "{}", receipt.name);
-                assert!(receipt.name.ends_with(".tar.gz") && receipt.size > 1_000_000, "{}", receipt.name);
+                assert!((receipt.name.ends_with(".tar.gz") || receipt.name.ends_with(".zip")) && receipt.size > 1_000_000, "{}", receipt.name);
                 let version = release_tag_version(recipe.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
-                assert!(version.pre.is_empty() && version.build.is_empty(), "{} is not a stable release", receipt.tag);
+                assert!(
+                    version.pre.is_empty() && (version.build.is_empty() || keeps_publisher_revision(recipe.repo)),
+                    "{} is not a stable release",
+                    receipt.tag
+                );
             }
         }
     }
@@ -1035,7 +1148,8 @@ mod tests {
                 }
             }
             assert!(crate::platform::reviewed_recipe_on(&[recipe.id], linux));
-            assert!(!crate::platform::reviewed_recipe_on(&[recipe.id], Platform { os: Os::Windows, arch: Arch::X64 }));
+            // Duplicati's own Windows MSI is a separate route that the recipe neither adds nor removes.
+            assert!(recipe.id == "duplicati" || !crate::platform::reviewed_recipe_on(&[recipe.id], Platform { os: Os::Windows, arch: Arch::X64 }));
         }
     }
 

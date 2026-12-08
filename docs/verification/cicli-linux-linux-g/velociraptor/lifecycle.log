@@ -1,16 +1,16 @@
-2026-12-08T17:46:47+00:00	BUILT-FROM commit=77d90a42c5c65cbe53efcc0fc5947d0837acbde4 launcher-binary-sha256=4171dfbba11e9e252fb8629ffbb73a6710a0cec1141d7c8c7d19748fd27c4c05 sha256-in-guest=4171dfbba11e9e252fb8629ffbb73a6710a0cec1141d7c8c7d19748fd27c4c05
-2026-12-08T17:46:47+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=4171dfbba11e9e25 uid=1000
+2026-12-08T18:05:34+00:00	BUILT-FROM commit=49634b71336e6c766fcf9ecb7e23ff2408f9ea0c launcher-binary-sha256=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86 sha256-in-guest=b33c8f9dc0865b156f3089e92d7fdc85f08c1441f9444820110ce7d86523db86
+2026-12-08T18:05:34+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=b33c8f9dc0865b15 uid=1000
 DIGESTS sha256sum=receipt=launcher=github c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
 OFFICIAL v0.77.3 https://github.com/Velocidex/velociraptor/releases/download/v0.77.3/velociraptor-v0.77.3-linux-amd64.gz bytes=30350671 sha256=c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
 FOLDER /home/ubuntu/c/velociraptor/profile/data/shiftanything/apps/velociraptor version=0.77.3 archive=velociraptor-v0.77.3-linux-amd64.gz bytes=30350671 sha256=c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8 identity-file-sha256=c216b7be6f104da551c302d707a7e5a7126e97db33d3f1fc9d2c3b76cfa00093
-PASS velociraptor install 1563 ms Velociraptor installed: 0.77.3
+PASS velociraptor install 801 ms Velociraptor installed: 0.77.3
 DIGESTS sha256sum=receipt=launcher=github c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
 OFFICIAL v0.77.3 https://github.com/Velocidex/velociraptor/releases/download/v0.77.3/velociraptor-v0.77.3-linux-amd64.gz bytes=30350671 sha256=c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
-OPENED velociraptor 1523 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+OPENED velociraptor 1285 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
 ## GET http://127.0.0.1:8003/metrics
 HTTP/1.1 200 OK
 Content-Type: text/plain; version=0.0.4; charset=utf-8; escaping=underscores
-Date: Tue, 08 Dec 2026 17:46:51 GMT
+Date: Tue, 08 Dec 2026 18:05:38 GMT
 Transfer-Encoding: chunked
 
 # HELP accessor_file_current_open Number of currently opened files with the file accessor.
@@ -20,64 +20,64 @@ accessor_file_current_open 0
 # TYPE accessor_smb_current_mounts gauge
 accessor_smb_current_mounts 0
 LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*          
-LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=7)) 
-LISTEN 0      4096       127.0.0.1:8000      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=12))
-LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=8)) 
-LISTEN 0      4096       127.0.0.1:8889      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=11))
-OPENED velociraptor 1523 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
-PASS velociraptor open-old 1523 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
-2026-12-08T17:46:52+00:00	STOPPED at close of the launcher (old): nothing listens on 8003, no process in the folder
+LISTEN 0      4096       127.0.0.1:8889      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=11))
+LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=8)) 
+LISTEN 0      4096       127.0.0.1:8000      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=12))
+LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=4)) 
+OPENED velociraptor 1285 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+PASS velociraptor open-old 1285 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+2026-12-08T18:05:38+00:00	STOPPED at close of the launcher (old): nothing listens on 8003, no process in the folder
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
 f775d97f4656134ef51c991516a9e6a3243f525fc45ef91ad7a366475f1a8f8a  data/acl/VelociraptorServer.json.db
 d5fe72e5dda81209202f37514b7f022ccdaa91d30bc89c8ac198909d7763beaa  data/acl/admin.json.db
-be7c0f18feff123b583abb3a7b701d0b31a67b92686464f9bb6c8f4de6ad8c74  data/client.config.yaml
+85d5f973b09bb3679b7cca6d20c8039fe439905c5995f2f71b219447bfd48af0  data/client.config.yaml
 9403a00316b6e5a6248e141882918e34539bc21808c8eb0cb84d6a7b3995e502  data/clients/server/metadata.json.db
-7d2af8a1cda05dbba4b44b5e52cfee7347e891696d3f8fe46a94fe51502dea3b  data/config/client_monitoring.json.db
-02997366f801616925c8e7770332ee4bf5c93b6b179d00d1d0319af6c0db8d66  data/config/install_time.json.db
-d62e52d1ca4696b5ee15d1950759171cdde96709a828165e05f50490b78e5c56  data/config/inventory.json.db
+c51bdf71786b7232bd4a11cb279705fde95ba235d3261df162c391c6864fca6d  data/config/client_monitoring.json.db
+fe99bea45c4bd9508e5a61f6dc46d78f1304817f9565968218615f18b734bf19  data/config/install_time.json.db
+f3fa30ffe55ca0ef9f894b6a0cad8dfd7f64b469c5b4f7ae52e8bfb5ac026482  data/config/inventory.json.db
 ddd191c343c5ef1db044b460ef970c04f0e4198e033060265029aa8b13b61039  data/config/server_monitoring.json.db
 6196511813c23d41b7e944ce890b5c71fbf8916f6cb1e40a5cabecbd62f18349  data/config/server_state.json.db
 a8e88876fbf0bff24dbfb516bc8c5074c55707e496892ebe997548764f82e6c8  data/orgs/O123.json.db
 d5fe72e5dda81209202f37514b7f022ccdaa91d30bc89c8ac198909d7763beaa  data/orgs/O123/acl/admin.json.db
 9403a00316b6e5a6248e141882918e34539bc21808c8eb0cb84d6a7b3995e502  data/orgs/O123/clients/server/metadata.json.db
-998e378b553c45bcfe32e919ae4a65707f2e77cc8122776e8f111fa3fcc29bfa  data/orgs/O123/config/client_monitoring.json.db
-b369ca9c7571d2c09027d00a60302ad1f63ddf6022a43b41812eb57cff23bcbc  data/orgs/O123/config/inventory.json.db
+39efc0d66d9505766d191d2e023ac1c31fba6727d1da40515e9101636d3489f0  data/orgs/O123/config/client_monitoring.json.db
+07d9cae65de5dacaa1dd95a0f941a4217391b43400a71530d8e40ee684fec150  data/orgs/O123/config/inventory.json.db
 ddd191c343c5ef1db044b460ef970c04f0e4198e033060265029aa8b13b61039  data/orgs/O123/config/server_monitoring.json.db
 6196511813c23d41b7e944ce890b5c71fbf8916f6cb1e40a5cabecbd62f18349  data/orgs/O123/config/server_state.json.db
-2405e2c0077b5048c37fc062eede413f28292590941bf23698abadba0d6d94f1  data/orgs/O123/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json
-b6dedfedfea9c1748fab807c8bed40ba90c8f7333b8a0d70f426fbd18acb63f2  data/orgs/O123/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json.tidx
-44cf1f057e86bc588cb08f7867f1cf4bb7a4a17b847b71cab8ac0750b56b00e1  data/orgs/O123/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json
-bb393fc0baa10c00fd749ca431d73f4f68c85362368e1bacc7b5b170a7a5b918  data/orgs/O123/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json.tidx
-4a9d57726e8fd91d4507bddbe3798915fabd7e7604bb72d1938ae2a9b511f4d9  data/orgs/O123/server_artifacts/Server.Audit.Logs/2026-12-08.json
-8f011dc047af4ec367884f935c8c1b89c48bd62f8cfa74fd9e17babafbfd0949  data/orgs/O123/server_artifacts/Server.Audit.Logs/2026-12-08.json.tidx
-028d986a9e4f2a4e9ecdb0170723078b6ccfaf93bf0e57608d8da4dc77a1c0c2  data/orgs/O123/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json
-d37958b4e7f61b31a33dbf1c3946758280f2c1e8e7df153c5630cec2ec99c67b  data/orgs/O123/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json.tidx
-2f50bb5e496ed06b70a6fa103753e437b9aec9653cb9f1e77cde2bc0704b29f9  data/server.config.yaml
-c77fefc90886f25b98daa5f6abbf824cc6b97aa87a40d936a7ff38eeb44e1e4f  data/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json
-936dff303295a077b29dfe52bbbc7c3c0dce2fa96b4b5d370c7e983d82f8e873  data/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json.tidx
-8d921bc67c10511ee1a4476df838fc465edb90b60ca0a1ddc101c0f202c55681  data/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json
-bf9a797260a3d881e55a82552faf8702e16a3388ab9b372fd8e3e112d5613af6  data/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json.tidx
-b99ba58e5ce11c002e41902c06bc2c0e3c28fc40e9add863551efc8cb8d6b339  data/server_artifacts/Server.Audit.Logs/2026-12-08.json
-ed39f04647c7611a143377b8e3758529d633c919dc0af127b801f5246919e8fd  data/server_artifacts/Server.Audit.Logs/2026-12-08.json.tidx
-34db2d4009b0103cedc7b886726079ec0f6bd918ddd50281afa4d944fca2d2ec  data/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json
-56e342e57b513c4fa1cfc4b57b16b13add597355a129e664ff8e8887df880c3f  data/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json.tidx
+aa84dc730a71546db94707e24a227321c79ac3ef75c9c118de5f68cffc7c8132  data/orgs/O123/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json
+af3e1da07550591e4e2739ff467a6d2c6a8d36e704588b1a82d5c831fc804e8b  data/orgs/O123/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json.tidx
+9c9c4a90adf727f235ac9efb48b261d1471d6706cd2918153b6fc33a55b31525  data/orgs/O123/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json
+0b7da501444deb29278b273a6ab4144f7650dff67e67a3451201a618366b4ae6  data/orgs/O123/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json.tidx
+e1a7a7a3d959ef6e6c481b83ee1abf925420bca27e1c5a42e7e138326ec3bad2  data/orgs/O123/server_artifacts/Server.Audit.Logs/2026-12-08.json
+6731106d2586fae0792fc3b044537ab6bae71d7b0aae4738d1fae8124d73e511  data/orgs/O123/server_artifacts/Server.Audit.Logs/2026-12-08.json.tidx
+81672ac8356be5a51e70d99dd6aacb75b47427d089ec9113388dc342dbd17bb1  data/orgs/O123/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json
+e0fb70e42d73a1527874d852df13963e61d004a0c1c48dc30568d328713f5e1e  data/orgs/O123/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json.tidx
+c2dde4b99fc241afc0cb7e5f2a33578ac52a567bf911b5e129461b7e0cb88511  data/server.config.yaml
+a72707774353690323045dec6dab990ae4fc77a5eb60ded16d5745a5be675557  data/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json
+01f96e57a0a953aec9964d15ade5ef9f546a9636096da8ca91c88b17dcf7ac5b  data/server_artifact_logs/Server.Monitor.Health/Prometheus/2026-12-08.json.tidx
+81319bf56ae46f44aba43ec18d56129f663e13ce51bc3bda251aa8762b59e296  data/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json
+c922541d202dd4b723a0eb46dfaa98b4129e44c0b2d70b6980027335cb0fead6  data/server_artifact_logs/Server.Monitoring.RSSFeeds/2026-12-08.json.tidx
+14808be64996b7e16fbe0a28804fcc103d235488ab56a8f40d05eaf018fb32e1  data/server_artifacts/Server.Audit.Logs/2026-12-08.json
+fdf76d536bcf17f199d41458197fa821c7028b97db8b2c5ebca9e2f5c65bdfe0  data/server_artifacts/Server.Audit.Logs/2026-12-08.json.tidx
+40782ceecf80d5bf3fce925da5844fbe53a52222e68e566914dbe3359e351db4  data/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json
+82b0c4904e46538238c2050b4c79a87b4d4eabc93f82be99de684e5d3a391dd7  data/server_artifacts/Server.Internal.ArtifactModification/2026-12-08.json.tidx
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
-6127453e70187ad40007cc9b4fe738bf5b66f485358cb855549834e017354545  data/users/admin.db
+8b872384470a3b2978dc8addaeb969f84e773289a4bb99681b54763b4fb1a382  data/users/admin.db
 DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 DIGESTS sha256sum=receipt=launcher=github c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
 OFFICIAL v0.77.3 https://github.com/Velocidex/velociraptor/releases/download/v0.77.3/velociraptor-v0.77.3-linux-amd64.gz bytes=30350671 sha256=c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
 FOLDER /home/ubuntu/c/velociraptor/profile/data/shiftanything/apps/velociraptor version=0.77.4 archive=velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157 identity-file-sha256=38adab21db7cd5850770ad9123061bd94375e1af85fbe826837ceb831e2ce01a
-PASS velociraptor update 1082 ms Velociraptor updated to 0.77.4
-2026-12-08T17:46:53+00:00	DATA SAME after update
+PASS velociraptor update 1283 ms Velociraptor updated to 0.77.4
+2026-12-08T18:05:40+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
-OPENED velociraptor 1524 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+OPENED velociraptor 1284 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
 ## GET http://127.0.0.1:8003/metrics
 HTTP/1.1 200 OK
 Content-Type: text/plain; version=0.0.4; charset=utf-8; escaping=underscores
-Date: Tue, 08 Dec 2026 17:46:55 GMT
+Date: Tue, 08 Dec 2026 18:05:42 GMT
 Transfer-Encoding: chunked
 
 # HELP accessor_file_current_open Number of currently opened files with the file accessor.
@@ -87,29 +87,29 @@ accessor_file_current_open 0
 # TYPE accessor_smb_current_mounts gauge
 accessor_smb_current_mounts 0
 LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*          
-LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*    users:(("velociraptor",pid=15120,fd=7)) 
-LISTEN 0      4096       127.0.0.1:8000      0.0.0.0:*    users:(("velociraptor",pid=15120,fd=12))
-LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*    users:(("velociraptor",pid=15120,fd=8)) 
-LISTEN 0      4096       127.0.0.1:8889      0.0.0.0:*    users:(("velociraptor",pid=15120,fd=11))
-OPENED velociraptor 1524 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
-PASS velociraptor open-new 1524 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
-2026-12-08T17:46:55+00:00	STOPPED at close of the launcher (new): nothing listens on 8003, no process in the folder
+LISTEN 0      4096       127.0.0.1:8889      0.0.0.0:*    users:(("velociraptor",pid=2017,fd=11))
+LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*    users:(("velociraptor",pid=2017,fd=8)) 
+LISTEN 0      4096       127.0.0.1:8000      0.0.0.0:*    users:(("velociraptor",pid=2017,fd=12))
+LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*    users:(("velociraptor",pid=2017,fd=7)) 
+OPENED velociraptor 1284 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+PASS velociraptor open-new 1284 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+2026-12-08T18:05:42+00:00	STOPPED at close of the launcher (new): nothing listens on 8003, no process in the folder
 DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 PASS velociraptor open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
-2026-12-08T17:46:56+00:00	NO listener on 0.0.0.0 after the refused launch
+2026-12-08T18:05:43+00:00	NO listener on 0.0.0.0 after the refused launch
 DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 PASS velociraptor remove 40 ms Velociraptor was removed
-2026-12-08T17:46:56+00:00	DATA SAME after removal
+2026-12-08T18:05:43+00:00	DATA SAME after removal
 DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 FOLDER /home/ubuntu/c/velociraptor/profile/data/shiftanything/apps/velociraptor version=0.77.4 archive=velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157 identity-file-sha256=38adab21db7cd5850770ad9123061bd94375e1af85fbe826837ceb831e2ce01a
-PASS velociraptor install 842 ms Velociraptor installed: 0.77.4
+PASS velociraptor install 2205 ms Velociraptor installed: 0.77.4
 DIGESTS sha256sum=receipt=launcher=github 890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OFFICIAL v0.77.4 https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-linux-amd64.gz bytes=30819627 sha256=890c1b8458276909cfbbfb2edad2e0b9c31672b95532e41516c39d2537925157
 OPENED velociraptor 282 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
 PASS velociraptor open-remove 282 ms: running service stopped by the removal: Velociraptor was removed
-2026-12-08T17:46:58+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8003
-2026-12-08T17:46:58+00:00	synthetic data SAME after the second removal
-2026-12-08T17:46:58+00:00	PASS NATIVE SERVICE CYCLE velociraptor; DATA KEPT
+2026-12-08T18:05:46+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8003
+2026-12-08T18:05:46+00:00	synthetic data SAME after the second removal
+2026-12-08T18:05:46+00:00	PASS NATIVE SERVICE CYCLE velociraptor; DATA KEPT

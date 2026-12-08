@@ -1,4 +1,4 @@
-LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=7)) 
-LISTEN 0      4096       127.0.0.1:8000      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=12))
-LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=8)) 
-LISTEN 0      4096       127.0.0.1:8889      0.0.0.0:*    users:(("velociraptor",pid=14588,fd=11))
+LISTEN 0      4096       127.0.0.1:8889      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=11))
+LISTEN 0      4096       127.0.0.1:8003      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=8)) 
+LISTEN 0      4096       127.0.0.1:8000      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=12))
+LISTEN 0      4096       127.0.0.1:8001      0.0.0.0:*    users:(("velociraptor",pid=1430,fd=4)) 

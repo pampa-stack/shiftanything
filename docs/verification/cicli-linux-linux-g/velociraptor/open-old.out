@@ -1,4 +1,4 @@
 DIGESTS sha256sum=receipt=launcher=github c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
 OFFICIAL v0.77.3 https://github.com/Velocidex/velociraptor/releases/download/v0.77.3/velociraptor-v0.77.3-linux-amd64.gz bytes=30350671 sha256=c2c4eb585f16b622cd57de04995a7a13c076ee455bc2a828fd9243cec2ccfed8
-OPENED velociraptor 1523 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
-PASS velociraptor open-old 1523 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+OPENED velociraptor 1285 ms Velociraptor is running without a window and answers on 127.0.0.1:8003
+PASS velociraptor open-old 1285 ms Velociraptor is running without a window and answers on 127.0.0.1:8003

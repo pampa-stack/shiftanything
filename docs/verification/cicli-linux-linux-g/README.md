@@ -9,7 +9,7 @@ Ordine: sforzi sulle app mai verificate su Linux x64, con i formati che mancavan
 | WireGuard Portal | programma nudo | v2.3.0 → v2.3.1 | 8888 `/api/v0/config/settings` → 200 | [wg-portal](wg-portal/README.md) |
 | SilverBullet Server | `.zip` con un programma | 3.0.0 → 3.0.1 | 3000 `/` → 307 / 401 | [silverbullet](silverbullet/README.md) |
 
-Tutte senza finestra: «apri» = risponde su `127.0.0.1`, con la regola di [programmi-senza-finestra.md](../cicli-linux-linux-e/programmi-senza-finestra.md). Ogni ciclo gira nel guest QEMU/KVM Ubuntu 24.04.5 con la sonda costruita dallo strumento ([strumento](strumento/)) dal commit della riga `BUILT-FROM` di `lifecycle.log` (`77d90a42`), con lo SHA-256 del binario. Per ognuna: `ss` vede solo `127.0.0.1` (anche per tutti i socket del processo), nessuna voce di menu, il servizio è fermo alla chiusura del launcher e prima della rimozione, `--listen 0.0.0.0:…` è rifiutato, i dati dell'utente hanno lo stesso SHA-256 dopo l'aggiornamento e dopo la rimozione. Le release e i digest si sono letti dalle pagine web (`releases/expanded_assets/<tag>`); l'API GitHub si è usata solo per il JSON di ogni release del ciclo (8 chiamate).
+Tutte senza finestra: «apri» = risponde su `127.0.0.1`, con la regola di [programmi-senza-finestra.md](../cicli-linux-linux-e/programmi-senza-finestra.md). Ogni ciclo gira nel guest QEMU/KVM Ubuntu 24.04.5 con la sonda costruita dallo strumento ([strumento](strumento/)) dal commit della riga `BUILT-FROM` di `lifecycle.log` (`49634b71`), con lo SHA-256 del binario. Per ognuna: `ss` vede solo `127.0.0.1` (anche per tutti i socket del processo), nessuna voce di menu, il servizio è fermo alla chiusura del launcher e prima della rimozione, `--listen 0.0.0.0:…` è rifiutato, i dati dell'utente hanno lo stesso SHA-256 dopo l'aggiornamento e dopo la rimozione. Le release e i digest si sono letti dalle pagine web (`releases/expanded_assets/<tag>`); l'API GitHub si è usata solo per il JSON di ogni release del ciclo (8 chiamate).
 
 ## Formati
 
@@ -42,4 +42,4 @@ Nessuna immagine fatta sui Mac; nessuna immagine in assoluto (nessuna ha finestr
 
 ## Sul commit dei cicli
 
-`BUILT-FROM` dice `77d90a42`, la punta con il codice finale dei crate; dopo c'è solo il commit dei referti e dei documenti.
+`BUILT-FROM` dice `49634b71`, la punta con il codice finale dei crate; dopo c'è solo il commit dei referti e dei documenti.

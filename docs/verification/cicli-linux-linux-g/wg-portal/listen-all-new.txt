@@ -1,2 +1,2 @@
-LISTEN 0      4096       127.0.0.1:8888      0.0.0.0:*    users:(("wg-portal",pid=16918,fd=8))
-LISTEN 0      4096       127.0.0.1:8787      0.0.0.0:*    users:(("wg-portal",pid=16918,fd=9))
+LISTEN 0      4096       127.0.0.1:8787      0.0.0.0:*    users:(("wg-portal",pid=5920,fd=9))
+LISTEN 0      4096       127.0.0.1:8888      0.0.0.0:*    users:(("wg-portal",pid=5920,fd=8))

@@ -4,8 +4,8 @@ Content-Type: application/json
 Vary: Origin
 Vary: Cookie
 Vary: Origin
-X-Request-Id: VCQP7DBH
-Date: Tue, 08 Dec 2026 17:47:04 GMT
+X-Request-Id: AU8IML5Z
+Date: Tue, 08 Dec 2026 18:06:08 GMT
 Content-Length: 221
 
 {"MailLinkOnly":false,"PersistentConfigSupported":false,"SelfProvisioning":false,"ApiAdminOnly":false,"WebAuthnEnabled":true,"MinPasswordLength":0,"AvailableBackends":[],"LoginFormVisible":true,"CreateDefaultPeer":false}

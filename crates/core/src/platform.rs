@@ -520,6 +520,10 @@ fn pick_asset_inner<'a>(
     for_update: bool,
     auto: &crate::auto_check::AutoChecked,
 ) -> Option<(&'a Asset, PackageKind)> {
+    // An app installed with the person's consent takes only its recipe's file, new or installed.
+    if let Some(picked) = crate::mac_consent::pick(release, stems, platform, kinds) {
+        return picked;
+    }
     if for_update || recipe_platform_verified(stems, platform) {
         return select_asset(release, stems, platform, kinds);
     }

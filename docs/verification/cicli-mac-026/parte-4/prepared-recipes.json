@@ -1,5 +1,5 @@
 {
-  "purpose": "Preparatory recipe metadata only; does not enable a product recipe or qualify an app.",
+  "purpose": "Prepared metadata; only recipes with qualified=true and enabled_in_product=true have completed a native cycle and are enabled.",
   "gate": "MAIN gave VIA at12:35UTC after updater finished; every cycle must still check system windows and fresh extended baseline.",
   "recipes": [
     {
@@ -370,8 +370,8 @@
       "mac_team": "TB8M9U92AJ",
       "mac_bundle_name": "Frescobaldi",
       "former_bundle_names": [],
-      "qualified": false,
-      "enabled_in_product": false,
+      "qualified": true,
+      "enabled_in_product": true,
       "packages": [
         {
           "role": "previous",
@@ -419,7 +419,9 @@
           "permissions": "PERMISSION none",
           "static_receipt": "../parte-3/frescobaldi-v4.0.7-preflight.txt"
         }
-      ]
+      ],
+      "native_cycle": "PASS: 4.0.5 install/open AX, plain CheckForUpdates4.0.7/update/open AX/remove, Acleanup10s, profile removed and personal Keychain settings unchanged; product change pending batch commit",
+      "native_receipt": "frescobaldi-native-pass.txt"
     },
     {
       "id": "librepcb",

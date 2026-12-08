@@ -1,5 +1,7 @@
 # Cicli Mac 0.26 — parte 4
 
+**Aggiornamento dopo i cicli:** Frescobaldi4.0.5→4.0.7 completa installa/apri/aggiorna normalmente/riapri/rimuovi e controlli metodoA: [ricevuta](frescobaldi-native-pass.txt). Prima nuova qualifica di questa parte, Mac179→180. I numeri e gli STOP sotto conservano la storia del filtro iniziale. Jellyfin si ferma prima apertura per perdita della firma nella copia (#394), non è qualificata.
+
 **Ripresa autorizzata dal MAIN alle12:35UTC dell’08/12:** prova updater finita e Air libera; controllo AX iniziale senza finestre di sistema. Metodo A con inventario esteso anche a `~/.config`, STOP su voci preesistenti. Clipy rimane esclusa per richiesta Accessibilità. SumatraPDF esclusa dal ciclo perché manca una seconda release Mac ufficiale. Le quattro candidate iniziali e Frescobaldi, Scribus, Kid3, MeshLab, JASP, Glaxnimate, LibrePCB e LabPlot sono ammesse al filtro/prova A dal MAIN. Nessuna nuova qualifica finché il ciclo completo non passa.
 
 Storico completo aggiornato:372revisioni del file qualifiche fra i riferimenti git,181app Mac verificate almeno una volta (main179); airi/cherry-studio sono già state verificate ed escluse. Tutte le12candidate di questo lotto risultano mai verificate.

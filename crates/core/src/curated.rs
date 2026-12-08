@@ -1910,10 +1910,10 @@ pub const FRESCOBALDI: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Frescobaldi project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("org.frescobaldi.frescobaldi"),
     site: Some("https://www.frescobaldi.org/"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("Frescobaldi"),
+    mac_team: Some("TB8M9U92AJ"),
 };
 
 pub const PDF4QT: crate::CraftApp = crate::CraftApp {

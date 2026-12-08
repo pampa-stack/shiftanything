@@ -1377,6 +1377,7 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::FRESCOBALDI,
         crate::curated::OPENCLAW,
         crate::curated::SYNCTHING_MACOS,
         crate::curated::MEETINGBAR,
@@ -3413,8 +3414,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("stackblitz-labs/bolt.diy", "v1.0.3") => {
             &[("bolt-1.0.3-linux-x86_64.AppImage", 263_971_763, "0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb")]
         }
-        ("frescobaldi/frescobaldi", "v4.0.7") => {
-            &[("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889")]
+        ("frescobaldi/frescobaldi", "v4.0.7") => &[
+            ("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889"),
+            ("Frescobaldi-4.0.7.dmg", 367117641, "fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb"),
+        ],
+        ("frescobaldi/frescobaldi", "v4.0.5") => {
+            &[("Frescobaldi-4.0.5.dmg", 360702708, "9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771")]
         }
         ("frescobaldi/frescobaldi", "v4.0.6") => {
             &[("Frescobaldi-4.0.6.msi", 208_830_656, "173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917")]
@@ -4412,6 +4417,27 @@ mod tests {
             let found = found.unwrap_or_else(|| panic!("{repo} {tag} lost {name}"));
             assert_eq!((found.size, found.sha256.as_deref()), (size, Some(sha256)), "{repo} {tag} {name}");
         }
+    }
+
+    #[test]
+    fn frescobaldi_mac_pair_preserves_windows_and_rejects_unreviewed_packages() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::FRESCOBALDI, platform::pick_asset};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v4.0.5", "v4.0.7"] {
+            let release = release_from_sums(FRESCOBALDI.repo, tag, &[]);
+            let selected = pick_asset(&release, &[FRESCOBALDI.id], mac, mac.default_kinds()).unwrap();
+            assert_eq!(selected.1, PackageKind::Dmg);
+            let mut changed = release.clone();
+            changed.assets.iter_mut().filter(|asset| asset.name.ends_with(".dmg")).for_each(|asset| asset.size += 1);
+            assert!(pick_asset(&changed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
+            let intel = Platform { arch: Arch::X64, ..mac };
+            assert!(pick_asset(&release, &[FRESCOBALDI.id], intel, intel.default_kinds()).is_none());
+        }
+        let current = release_from_sums(FRESCOBALDI.repo, "v4.0.7", &[]);
+        assert_eq!(pick_asset(&current, &[FRESCOBALDI.id], windows, windows.default_kinds()).unwrap().1, PackageKind::Msi);
+        let unreviewed = release_from_sums(FRESCOBALDI.repo, "v4.0.8", &[]);
+        assert!(pick_asset(&unreviewed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
     }
 
     #[test]

@@ -2662,6 +2662,18 @@ pub mod macos {
                 && release.assets.iter().any(|asset| artcraft_launcher_core::release::qualified_mac_dmg_asset(&macshot, release, asset))
             {
                 Some("BR52ZWX528")
+            } else if (app.id, app.repo, app.bundle, app.mac_team)
+                == (
+                    artcraft_launcher_core::curated::FRESCOBALDI.id,
+                    artcraft_launcher_core::curated::FRESCOBALDI.repo,
+                    artcraft_launcher_core::curated::FRESCOBALDI.bundle,
+                    artcraft_launcher_core::curated::FRESCOBALDI.mac_team,
+                )
+                && release.tag == "v4.0.5"
+                && release.assets.iter().any(|asset| artcraft_launcher_core::release::qualified_mac_dmg_asset(app, release, asset))
+            {
+                // The exact reviewed previous package predates the publisher's team change.
+                Some("BHA4S4TC77")
             } else {
                 app.mac_team
             };
@@ -2682,6 +2694,19 @@ pub mod macos {
 
         previous.assets[0].sha256 = Some("a".repeat(64));
         assert_eq!(Expect::release(&MACSHOT, &previous).team, MACSHOT.mac_team);
+    }
+
+    #[test]
+    fn frescobaldi_previous_team_is_limited_to_its_reviewed_package() {
+        use artcraft_launcher_core::{curated::FRESCOBALDI, release::release_from_sums};
+        let mut previous = release_from_sums(FRESCOBALDI.repo, "v4.0.5", &[]);
+        let current = release_from_sums(FRESCOBALDI.repo, "v4.0.7", &[]);
+        assert_eq!(Expect::release(&FRESCOBALDI, &previous).team, Some("BHA4S4TC77"));
+        assert_eq!(Expect::release(&FRESCOBALDI, &current).team, FRESCOBALDI.mac_team);
+        let foreign = CraftApp { repo: "other/publisher", ..FRESCOBALDI };
+        assert_eq!(Expect::release(&foreign, &previous).team, FRESCOBALDI.mac_team);
+        previous.assets[0].sha256 = Some("a".repeat(64));
+        assert_eq!(Expect::release(&FRESCOBALDI, &previous).team, FRESCOBALDI.mac_team);
     }
 
     #[test]

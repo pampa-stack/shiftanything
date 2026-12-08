@@ -1137,6 +1137,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if platform == mac_arm64 && stems.contains(&crate::curated::SOLOMD.id) {
         return true;
     }
+    if platform == mac_arm64 && stems.contains(&crate::curated::FRESCOBALDI.id) {
+        return true;
+    }
     // Known to the launcher only for their reviewed Windows x64 MSI (#103): elsewhere they keep
     // the route they had before, Flathub on Linux and none on macOS.
     if [
@@ -1531,7 +1534,7 @@ mod tests {
                 for arch in [Arch::X64, Arch::Arm64] {
                     let platform = Platform { os, arch };
                     let windows = os == Os::Windows && arch == Arch::X64;
-                    let mac = ["koharu", "dashbeam", "wasabi-wallet"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
+                    let mac = ["koharu", "dashbeam", "wasabi-wallet", "frescobaldi"].contains(&id) && os == Os::MacOs && arch == Arch::Arm64;
                     let linux = [
                         "linux-command-library",
                         "lrcget",
@@ -1794,11 +1797,12 @@ mod tests {
     fn a_flathub_route_makes_the_card_offerable_where_the_github_recipe_is_not() {
         let linux = Platform { os: Os::Linux, arch: Arch::X64 };
         for id in ["ksnip", "frescobaldi", "pdf4qt", "mumble", "logseq"] {
-            assert!(!recipe_platform_verified(&[id], linux), "{id}: the GitHub recipe is Windows only");
+            assert!(!recipe_platform_verified(&[id], linux), "{id}: the GitHub recipe has no verified Linux package");
             assert!(offered_on(id, &[id], linux), "{id} has a Flathub route on Linux x64");
             for other in EVERY_SYSTEM.into_iter().filter(|platform| *platform != linux && !(platform.os == Os::Windows && platform.arch == Arch::X64))
             {
-                assert!(!offered_on(id, &[id], other), "{id} on {other:?}");
+                let reviewed_mac = id == "frescobaldi" && other == (Platform { os: Os::MacOs, arch: Arch::Arm64 });
+                assert_eq!(offered_on(id, &[id], other), reviewed_mac, "{id} on {other:?}");
             }
         }
     }

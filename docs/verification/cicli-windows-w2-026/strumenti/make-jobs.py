@@ -33,17 +33,17 @@ Snap after-install; Scope before-install after-install
 "INSTALL_FOLDER=$env:LOCALAPPDATA\\ShiftAnything\\apps\\{a}"; Get-ChildItem "$env:LOCALAPPDATA\\ShiftAnything\\apps\\{a}" -File -Force | Select-Object Name, Length | Format-Table -Auto | Out-String
 """ + launch + f"""Shot '{a}-open-old.png'
 Close-App
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-1.txt"; "APP_DATA_FILES_1=$(@($f).Count)"; $f
+$f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-1.txt" -Value (@($f) -join "`n"); "APP_DATA_FILES_1=$(@($f).Count)"; $f
 """)
 (out / f'{a}-b.ps1').write_text(head + f"""$since=[datetime]::Parse((Get-Content "$D\\since.txt"))
 $own=@(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if($own.Count){{ $own | Stop-Process -Force; Start-Sleep 3 }}
 V update, '{new['tag']}'
 Snap after-update; Scope before-install after-update
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-2.txt"
+$f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-2.txt" -Value (@($f) -join "`n")
 "DATA_AFTER_UPDATE_SAME=$(@(Compare-Object (Get-Content "$D\\files-1.txt") (Get-Content "$D\\files-2.txt")).Count -eq 0)"
 """ + (launch.replace("Win\n", "Win\nClickIn " + cfg['keys_new'] + "\nAdd-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 4\nWin\n") if cfg.get('keys_new') else launch) + f"""Shot '{a}-open-new.png'
 Close-App
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-3.txt"
+$f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-3.txt" -Value (@($f) -join "`n")
 "DATA_AFTER_REOPEN_SAME=$(@(Compare-Object (Get-Content "$D\\files-2.txt") (Get-Content "$D\\files-3.txt")).Count -eq 0)"
 """)
 (out / f'{a}-c.ps1').write_text(head + f"""$since=[datetime]::Parse((Get-Content "$D\\since.txt"))
@@ -53,7 +53,7 @@ V detect
 Check
 Snap after-remove; Scope before-install after-remove
 "INSTALL_FOLDER_LEFT=$(Test-Path "$env:LOCALAPPDATA\\ShiftAnything\\apps\\{a}")"
-$f = AppFiles $since $Like $Also; $f | Set-Content "$D\\files-4.txt"
+$f = AppFiles $since $Like $Also; Set-Content -Path "$D\\files-4.txt" -Value (@($f) -join "`n")
 "DATA_AFTER_REMOVE_SAME=$(@(Compare-Object (Get-Content "$D\\files-3.txt") (Get-Content "$D\\files-4.txt")).Count -eq 0)"
 "PROCESSES_LEFT=$(@(Get-Process -Name $Proc -ErrorAction SilentlyContinue).Count)"
 """)

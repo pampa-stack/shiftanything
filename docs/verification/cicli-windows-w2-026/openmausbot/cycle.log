@@ -1,0 +1,174 @@
+##### step r 2026-12-08T13:41:44Z
+REMOVED C:\sq\w2\data-openmausbot
+##### step a 2026-12-08T13:43:17Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v0.1.197
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\openmausbot-v0.1.197.json
+OFFICIAL https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.197/OpenMausBot-0.1.197-setup.exe bytes=276282912 sha256=dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f
+PINNED v0.1.197 from GitHub
+AFTER version=0.1.197 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+VERIFIED OpenMausBot-0.1.197-setup.exe v0.1.197 bytes=276282912 sha256=dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f
+PASS install 37.9s: OpenMausBot installed: 0.1.197
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL 900d443d-e5ca-503b-acd1-193a402ade45
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot
+
+Name                         Length
+----                         ------
+chrome_100_percent.pak       119968
+chrome_200_percent.pak       197152
+d3dcompiler_47.dll          4741488
+dxcompiler.dll             25610240
+dxil.dll                    1509760
+ffmpeg.dll                  3061248
+icudtl.dat                 10824576
+libEGL.dll                   467968
+libGLESv2.dll               8080384
+LICENSE.electron.txt           1096
+LICENSES.chromium.html     20313960
+OpenMausBot.exe           239246336
+resources.pak               7237414
+snapshot_blob.bin            366200
+Uninstall OpenMausBot.exe    496312
+v8_context_snapshot.bin      740752
+vk_swiftshader.dll          5505536
+vk_swiftshader_icd.json         106
+vulkan-1.dll                 924160
+
+
+
+### launch
+BEFORE version=0.1.197 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name           Id MainWindowTitle FileVersion Path                                                                               
+----           -- --------------- ----------- ----                                                                               
+OpenMausBot  4204                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  8964                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10372                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10492                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10616                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10988 MausBot         0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+### window
+WINDOW 119 0 1161 753 MausBot
+SHOT openmausbot-open-old.png 1042 x 752 sha256=3dd4141b1790b03340ca9f9e23ec488c8e561889088463b5ff7d3432b98cc281
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                                                               
+----           -- --------------- ----------- ----                                                                               
+OpenMausBot  4204                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  8964                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10372                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10492                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10616                 0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10988 MausBot         0.1.197     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+CLOSED 6 forced=6
+APP_DATA_FILES_1=29
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenMausBot.lnk 1632 007274c95be8605709eddf5ba5f6002c2066584af88b99e5bcc1a2581ca42da7
+C:\Users\Administrator\AppData\Roaming\openmausbot\credentials.bin 609 00b81c0d5449bad841e927efbb8a20811991a4253310ae7dbe74652f5de7b9dd
+C:\Users\Administrator\AppData\Roaming\openmausbot\cua-connection.json 487 0b30c4d6050010b63fde96d53a76e3f30eb268edbfdd4ea24fcf53fc709d739a
+C:\Users\Administrator\AppData\Roaming\openmausbot\last-run-version.json 26 057ee3560da901dce49ba8c18cf40d8e4e6a8b4b76cbe08faa8d76b014f0d92e
+C:\Users\Administrator\AppData\Roaming\openmausbot\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\Administrator\AppData\Roaming\openmausbot\window-state.json 70 78457e93921731b0ae79e8070017ceb6c84fd2d064c90b1546b1b65d69b3955f
+C:\Users\Administrator\AppData\Roaming\openmausbot\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Roaming\openmausbot\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Roaming\openmausbot\Local Storage\leveldb\000003.log 1037 d945bff193da932c715f8cef2a0a78c3bf2987276aac055bbc405cc9e20333d9
+C:\Users\Administrator\AppData\Roaming\openmausbot\Local Storage\leveldb\LOG 309 e660dba52cc49d8b22e999802fe1672d7b6ac4626fce52489a9aaa80d799a939
+C:\Users\Administrator\AppData\Roaming\openmausbot\logs\server.log 2987 bba52f87541c2b2b9fd20b2cc59930c608e304fd83ad3d6233d275950c0839d8
+C:\Users\Administrator\AppData\Roaming\openmausbot\logs\updater.log 82327 5f45d92747b28ab214161559e47b78b0d0d22a227ac44027499039368786f7b1
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\00657949 1060 dd2636f0d4e1ff7813c72767491affefd771766d9afc027b19468837f38b6167
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\413a52db 3628 f61e01540fbf34bf4591b9debfc824bf07f38080c34037359152656df9bd504d
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4ed1555c 1916 d989e3d45ee74e6c69a65058a286bc5e9c7c881e77977cf2f30af6d802762c57
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5cace62f 136812 9b5059c696684b259d3d224e74c4ff4cd9cd89e8f150e3701e37e92a6e8c75f2
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\96f61169 684 a8ba1c0058fc4ec997b5264e6e5b4170997d792eecebe218044a3d1490f829b9
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9d2aec5e 1484 16c52508e8a0386b8a79b10f8b05c7188e2db371d6b4db017d647dff3df0db82
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9f0e9ffe 4140 8f7a58ad66ad547166be5d6c73eb979dc77b9051aac87e3ece139c13a3c52c22
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a7e72ffa 2452 57efe036787ff6e248a0e159f3cefaecc11f20ae43cd428cc04c3b2d6d8fc900
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cc9ab4f0 900 a4ee573abd34b3c7b7166a4bff771fd3fc275913d7c98ceae838c8aba88e70b5
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d5071857 8532 88375a7d8a1f11e0cfe98f6dd773b05a70ab80cf4f1100b3571b1638e7608a2e
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\edfd7342 2668 bb1e792a751d032990151dc5b1546f2b664d9c68832430101712808c3cdd9cc6
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f9e6ef2a 1348 8ee1c22ec744f3df640266e30e60fa19ba0d0d2753a91a14a0d6053c965b883c
+C:\Users\Administrator\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\fb329de9 5860 51825bd5cf18131726193e85e313a4f93183405776d6c4fbabe8d6cee69ee627
+C:\Users\Administrator\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\fe664dd2 2940244 67048b3b0c1110cb12de3a8245357e9fb6f42952dfb546ae7e1f2979c1ae9f36
+C:\Users\Administrator\AppData\Roaming\openmausbot\Session Storage\000003.log 672 0074dc91bb8f18287c49042739618408fa7247d132cd4a24de261f690041bc48
+C:\Users\Administrator\AppData\Roaming\openmausbot\Session Storage\LOG 300 fe706a14663689e68a678af6dbb2d98e61e4051ec993298ef6b07f1b15a69e50
+C:\Users\Administrator\AppData\Local\openmausbot-updater\installer.exe 276282912 dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f
+##### step b 2026-12-08T13:44:59Z
+### update v0.1.198
+BEFORE version=0.1.197 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+RELEASE_JSON C:\sq\w2\releases\openmausbot-v0.1.198.json
+OFFICIAL https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.198/OpenMausBot-0.1.198-setup.exe bytes=276853186 sha256=a1675d44387cd4767a51c5ee8b598ce9e3187e1ca70ac356496ec7cab9b240bd
+AFTER version=0.1.198 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+VERIFIED OpenMausBot-0.1.198-setup.exe v0.1.198 bytes=276853186 sha256=a1675d44387cd4767a51c5ee8b598ce9e3187e1ca70ac356496ec7cab9b240bd
+PASS update 42.7s: OpenMausBot updated to 0.1.198
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL 900d443d-e5ca-503b-acd1-193a402ade45
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=0.1.198 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name           Id MainWindowTitle FileVersion Path                                                                               
+----           -- --------------- ----------- ----                                                                               
+OpenMausBot   720                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  1552                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  5052                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10224                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10304                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10544 MausBot         0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+### window
+WINDOW 119 0 1161 753 MausBot
+SHOT openmausbot-open-new.png 1042 x 752 sha256=87518092c82ee9d62f24dcf1407b5b5f48c05d776dd677be1f0f1311a7bfbfe5
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                                                               
+----           -- --------------- ----------- ----                                                                               
+OpenMausBot   720                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  1552                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  5052                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10224                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10304                 0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 10544 MausBot         0.1.198     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+CLOSED 6 forced=6
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T13:45:14Z
+### uninstall
+BEFORE version=0.1.198 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+AFTER none
+PASS uninstall 7.4s: OpenMausBot was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE openmausbot

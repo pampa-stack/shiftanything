@@ -1,0 +1,154 @@
+##### step r 2026-12-08T13:38:40Z
+REMOVED C:\sq\w2\data-joplin
+##### step a 2026-12-08T13:39:56Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v3.7.22
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\joplin-v3.7.22.json
+OFFICIAL https://github.com/laurent22/joplin/releases/download/v3.7.22/Joplin-Setup-3.7.22.exe bytes=368820432 sha256=ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
+PINNED v3.7.22 from GitHub
+AFTER version=3.7.22 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+VERIFIED Joplin-Setup-3.7.22.exe v3.7.22 bytes=368820432 sha256=ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
+PASS install 21.8s: Joplin installed: 3.7.22
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL 499c114e-8890-5040-9c02-24abe7d3ebe9
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin
+
+Name                                 Length
+----                                 ------
+chrome_100_percent.pak               119889
+chrome_200_percent.pak               197073
+d3dcompiler_47.dll                  4741488
+dxcompiler.dll                     25637888
+dxil.dll                            1509760
+ffmpeg.dll                          3057152
+icudtl.dat                         10876560
+Joplin.exe                        235429160
+Joplin.VisualElementsManifest.xml       340
+libEGL.dll                           478208
+libGLESv2.dll                       8049664
+LICENSE.electron.txt                   1096
+LICENSES.chromium.html             20367775
+resources.pak                       6875967
+snapshot_blob.bin                    346664
+Uninstall Joplin.exe                 204104
+v8_context_snapshot.bin              721416
+vk_swiftshader.dll                  5529088
+vk_swiftshader_icd.json                 106
+vulkan-1.dll                         925696
+
+
+
+### launch
+BEFORE version=3.7.22 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion Path                                                                     
+----      -- --------------- ----------- ----                                                                     
+Joplin  1712                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  1796                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  2804                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  4748                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  8948                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  9816 Joplin          3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 11016                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+
+
+
+### window
+WINDOW 135 75 1145 670 Joplin
+SHOT joplin-open-old.png 1010 x 595 sha256=659039bbae5a977a6036f8bffddc2c992afca2923ed993ec3d5053e22255e56f
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                                                     
+----      -- --------------- ----------- ----                                                                     
+Joplin  1712                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  1796                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  2804                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  4748                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  8948                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  9816 Joplin          3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 11016                 3.7.22      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+
+
+
+CLOSED 7 forced=7
+APP_DATA_FILES_1=4
+C:\Users\Administrator\AppData\Roaming\Joplin\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\Administrator\AppData\Roaming\Joplin\Local Storage\leveldb\LOG 302 9f1ad112daa5e53a2b5681d0f1c996b72e0c7828a88d3aa36e42ad687b6278cb
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Joplin.lnk 2473 126a292dae66b0a4c890248f497add2edb66426814a07efa71c8c00dac6016e2
+C:\Users\Administrator\AppData\Local\@joplinapp-desktop-updater\installer.exe 368820432 ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d
+##### step b 2026-12-08T13:41:23Z
+### update v3.7.24
+BEFORE version=3.7.22 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+RELEASE_JSON C:\sq\w2\releases\joplin-v3.7.24.json
+OFFICIAL https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-Setup-3.7.24.exe bytes=368947560 sha256=9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9
+AFTER version=3.7.24 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+VERIFIED Joplin-Setup-3.7.24.exe v3.7.24 bytes=368947560 sha256=9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9
+PASS update 28.4s: Joplin updated to 3.7.24
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL 499c114e-8890-5040-9c02-24abe7d3ebe9
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=3.7.24 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion Path                                                                     
+----      -- --------------- ----------- ----                                                                     
+Joplin   340 Joplin          3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  1344                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  2916                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3688                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10460                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10828                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10940                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+
+
+
+### window
+WINDOW 135 75 1145 670 Joplin
+SHOT joplin-open-new.png 1010 x 595 sha256=659039bbae5a977a6036f8bffddc2c992afca2923ed993ec3d5053e22255e56f
+### close
+
+Name      Id MainWindowTitle FileVersion Path                                                                     
+----      -- --------------- ----------- ----                                                                     
+Joplin   340 Joplin          3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  1344                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  2916                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin  3688                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10460                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10828                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+Joplin 10940                 3.7.24      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe
+
+
+
+CLOSED 7 forced=7
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T13:41:38Z
+### uninstall
+BEFORE version=3.7.24 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe package=
+AFTER none
+PASS uninstall 5.9s: Joplin was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\joplin\Joplin.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE joplin

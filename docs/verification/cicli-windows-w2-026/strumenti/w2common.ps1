@@ -51,6 +51,8 @@ function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-
 # The app's main window, brought to the front; returns its rectangle so Shot can capture only that.
 function Win {
   "### window"
+  # A Windows Security prompt (the firewall asking about an app's server) belongs to the system, not to the app: it is closed without answering, so it does not cover the capture.
+  $prompts = @(Get-Process -Name PickerHost -ErrorAction SilentlyContinue); if ($prompts.Count) { $prompts | Stop-Process -Force; "SYSTEM_PROMPT_CLOSED=$($prompts.Count)"; Start-Sleep 2 }
   $w = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and [WAX]::IsWindowVisible($_.MainWindowHandle) })
   if (-not $w.Count) { 'NO_WINDOW'; $script:Rect = $null; return }
   $h = $w[0].MainWindowHandle

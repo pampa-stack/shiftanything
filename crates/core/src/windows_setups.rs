@@ -76,6 +76,16 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
+        id: "jan",
+        repo: "janhq/jan",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "Jan-Desktop.exe",
+        uninstaller: "uninstall.exe",
+        zero_revision: false,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
         id: "openmausbot",
         repo: "milind-soni/OpenMausBot",
         installer: Installer::Nsis,
@@ -178,6 +188,20 @@ pub const APPS: &[Setup] = &[
 ];
 
 pub const RECEIPTS: &[Receipt] = &[
+    Receipt {
+        repo: "janhq/jan",
+        tag: "v0.8.7",
+        name: "Jan_0.8.7_x64-setup.exe",
+        size: 559_876_648,
+        sha256: "d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952",
+    },
+    Receipt {
+        repo: "janhq/jan",
+        tag: "v0.8.8",
+        name: "Jan_0.8.8_x64-setup.exe",
+        size: 571_697_752,
+        sha256: "08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b",
+    },
     Receipt {
         repo: "milind-soni/OpenMausBot",
         tag: "v0.1.197",

@@ -10,7 +10,7 @@
   "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\openwhispr\\OpenWhispr.exe"
  ],
  "build": 5,
- "wait": 30,
+ "wait": 50,
  "old": {
   "tag": "v1.12.2",
   "name": "OpenWhispr-Setup-1.12.2.exe",

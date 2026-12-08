@@ -273,6 +273,26 @@ fn check(app: &AppHandle) -> Result<Snapshot, String> {
 
 #[tauri::command]
 pub(crate) fn launcher_update_install(app: AppHandle) -> Result<Snapshot, String> {
+    install(&app)
+}
+
+/// What the local API runs: the very functions the window's buttons run, so the signed check and the signed install are one path.
+pub(crate) struct ForAgents(pub(crate) AppHandle);
+
+impl crate::local_api::UpdateControl for ForAgents {
+    fn state(&self) -> Result<artcraft_launcher_core::automation::LauncherUpdate, String> {
+        Ok(self.0.state::<LauncherUpdater>().inner.lock().map_err(|e| e.to_string())?.snapshot.for_agents())
+    }
+    fn check(&self) -> Result<artcraft_launcher_core::automation::LauncherUpdate, String> {
+        check(&self.0).map(|snapshot| snapshot.for_agents())
+    }
+    fn install(&self) -> Result<artcraft_launcher_core::automation::LauncherUpdate, String> {
+        install(&self.0).map(|snapshot| snapshot.for_agents())
+    }
+}
+
+fn install(app: &AppHandle) -> Result<Snapshot, String> {
+    let app = app.clone();
     let state = app.state::<LauncherUpdater>();
     let mut inner = state.inner.lock().map_err(|e| e.to_string())?;
     if inner.snapshot.status.is_busy() {

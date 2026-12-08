@@ -276,6 +276,46 @@ def check_edition(release=False):
     check_edition_data(read_json(CARDS), read_json(VERIFIED), load_edition(), load_auto_checked(), release)
 
 
+def check_edition_at(commit, root=ROOT):
+    """Il controllo `release` sui file di `commit`, non della cartella: i pacchetti vengono da un commit, e una cartella aggiornata
+    dopo la compilazione non deve far passare un'edizione vecchia (#369)."""
+    resolved = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--end-of-options", f"{commit}^{{commit}}"],
+                              capture_output=True, text=True, timeout=30)
+    if resolved.returncode != 0:
+        raise Refused(f"il commit {commit} non c'è in questa repo")
+    sha = resolved.stdout.strip()
+
+    def data(path, default=None):
+        relative = None
+        for base in (Path(root).resolve(), ROOT.resolve()):  # the repo given, else this repo's own layout
+            try:
+                relative = Path(path).resolve().relative_to(base).as_posix()
+                break
+            except ValueError:
+                continue
+        if relative is None:
+            raise Refused(f"{path} non è dentro la repo")
+        shown = subprocess.run(["git", "-C", str(root), "show", f"{sha}:{relative}"], capture_output=True, timeout=30)
+        if shown.returncode != 0:
+            if default is None:
+                raise Refused(f"{relative} manca nel commit {sha}")
+            return default
+        return json.loads(shown.stdout.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
+
+    check_edition_data(data(CARDS), data(VERIFIED), data(EDITION), data(AUTO_CHECKED, {}), release=True)
+    return sha
+
+
+def fetch_main(root=ROOT, hidden=()):
+    """Aggiorna `origin/main` prima di confrontarci l'edizione: senza `fetch` il confronto userebbe una main vecchia. `fetch` lancia ssh,
+    helper delle credenziali e hook: le variabili in `hidden` (la chiave privata del catalogo) non arrivano a nessuno di loro."""
+    env = {name: value for name, value in os.environ.items() if name not in hidden}
+    try:
+        return subprocess.run(["git", "-C", str(root), "fetch", "--quiet", "origin", "main"], capture_output=True, timeout=120, env=env).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def git_text(*args):
     return subprocess.run(["git", "-C", str(EDITION.parent), *args], capture_output=True, text=True, timeout=30)
 
@@ -403,6 +443,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     check_cmd = commands.add_parser("check")
     check_cmd.add_argument("--release", action="store_true", help="chiede anche che l'edizione v2 coincida con le schede (all'uscita)")
+    check_cmd.add_argument("--commit", help="con --release: controlla i file di questo commit, non quelli della cartella")
     build_cmd = commands.add_parser("build")
     build_cmd.add_argument("--out", required=True)
     build_cmd.add_argument("--release", action="store_true", help="scrive anche `catalog-edition.json` (solo al rilascio: una PR di dati non lo tocca)")
@@ -418,7 +459,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == "check":
-            check_edition(args.release)
+            if args.commit:
+                if not args.release:
+                    raise Refused("--commit vale solo con --release")
+                print(f"edizione pronta per il rilascio nel commit {check_edition_at(args.commit)}")
+            else:
+                check_edition(args.release)
         elif args.command == "build":
             edition = build(args.out, write_edition=args.release)
             print(f"edizione {edition['sequence']} del {edition['date']} scritta in {args.out}")
@@ -435,6 +481,8 @@ def main(argv=None):
             check_edition(release=True)
             if edition_committed() is False:
                 raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")
+            if edition_on_main() is not None and not fetch_main(hidden=(args.key_env,)):
+                raise Refused("`git fetch origin main` non è riuscito: senza la main aggiornata non si può sapere se l'edizione è già su main")
             if edition_on_main() is False:
                 raise Refused("catalog-edition.json non è quello di origin/main (fai `git fetch`): unisci prima l'edizione in main con una PR, poi firma")
             data = Path(args.source).read_bytes()

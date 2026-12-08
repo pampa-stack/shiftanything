@@ -38,29 +38,12 @@ def resolve_commit(ref):
 def check_catalog_edition(commit):
     """A release carries the catalog edition built into the app, and the edition is made only at release (#344): a data PR leaves it
     older than the lists. Stop here, before any package is built, when the edition of `commit` is older than its lists; the same check as
-    `python3 tools/catalogo_remoto.py check --release`, run on the files of the commit."""
+    `python3 tools/catalogo_remoto.py check --release --commit COMMIT`."""
     sys.path.insert(0, str(ROOT / "tools"))
     import catalogo_remoto
 
-    def text(filename):
-        return subprocess.check_output(["git", "show", f"{commit}:{filename}"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
-
-    def data(filename, default=None):
-        try:
-            return json.loads(text(filename), object_pairs_hook=catalogo_remoto.no_duplicate_keys)
-        except subprocess.CalledProcessError:
-            if default is None:
-                raise
-            return default
-
     try:
-        catalogo_remoto.check_edition_data(
-            data("crates/core/curated.json"),
-            data(f"{TAURI}/verified-platforms.json"),
-            data(f"{TAURI}/catalog-edition.json"),
-            data(f"{TAURI}/auto-checked-platforms.json", {}),
-            release=True,
-        )
+        catalogo_remoto.check_edition_at(commit, ROOT)
     except catalogo_remoto.Refused as why:
         raise ValueError(f"catalog edition is not ready for a release: {why} (docs/catalogo-remoto.md, \"Pubblicare un nuovo elenco\")") from why
     finally:

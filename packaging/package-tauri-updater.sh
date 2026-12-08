@@ -16,6 +16,7 @@ usage() {
   printf '%s\n' 'Usage: package-tauri-updater.sh VERSION DMG DMG_SHA256 DEB DEB_SHA256 WINDOWS_SETUP WINDOWS_SHA256 RELEASE_OWNER/REPO NEW_OUTPUT_DIRECTORY' \
     'Requires APPLE_TEAM_ID and TAURI_SIGNING_PRIVATE_KEY (with TAURI_SIGNING_PRIVATE_KEY_PASSWORD for an encrypted key),' \
     'set by op run from 1Password references: packaging/RELEASE.md.' \
+    'SHIFT_RELEASE_COMMIT is the full commit of the three packages; windows-receipt.json sits next to the setup.' \
     'SHIFT_TAURI_CLI names the Tauri CLI by absolute path; SHIFT_OPENSSL an OpenSSL 3 binary (default: openssl) to verify the signatures.' \
     'WINDOWS_SETUP comes from packaging/windows/release-nsis.ps1, WINDOWS_SHA256 from its windows-receipt.json.' \
     'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must be packaging/updater-public-key.txt.' \
@@ -41,9 +42,25 @@ output=$9
   || fail 'Provide the approved GitHub release owner and repository as OWNER/REPO.'
 [[ "$(uname -s)" = Darwin && "$(uname -m)" = arm64 ]] || fail 'Run this tool on macOS Apple Silicon.'
 [[ -f "$input_dmg" && -f "$input_deb" && -f "$input_setup" ]] || fail 'All three packages must exist.'
-# The catalog edition built into the packages is made only at release (#344): refuse to sign updates when it is older than the lists.
-python3 "$(dirname "${BASH_SOURCE[0]}")/../tools/catalogo_remoto.py" check --release >&2 \
-  || fail 'The catalog edition is older than the lists: run tools/catalogo_remoto.py release and merge it first (packaging/RELEASE.md, step 1).'
+# The packages come from one commit: SHIFT_RELEASE_COMMIT. The Windows receipt, written by the build, must name it.
+[[ "${SHIFT_RELEASE_COMMIT:-}" =~ ^[0-9a-f]{40}$ ]] || fail 'Set SHIFT_RELEASE_COMMIT to the full commit the three packages were built from.'
+# These tools run from that commit, with no local change, and the commit is already on main.
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+[[ "$(git -C "$repo_root" rev-parse HEAD)" = "$SHIFT_RELEASE_COMMIT" ]] || fail 'Check out SHIFT_RELEASE_COMMIT before signing its packages.'
+[[ -z "$(git -C "$repo_root" status --porcelain)" ]] || fail 'The checkout has local changes: sign from a clean checkout of SHIFT_RELEASE_COMMIT.'
+git -C "$repo_root" merge-base --is-ancestor "$SHIFT_RELEASE_COMMIT" refs/remotes/origin/main \
+  || fail 'SHIFT_RELEASE_COMMIT is not on origin/main: merge it, then git fetch.'
+receipt="$(dirname -- "$input_setup")/windows-receipt.json"
+[[ -f "$receipt" ]] || fail 'Keep windows-receipt.json from release-nsis.ps1 next to the Windows setup.'
+python3 - "$receipt" "$SHIFT_RELEASE_COMMIT" "$version" "$expected_setup_hash" <<'PY' || fail 'The Windows receipt does not match the release commit, version and setup hash.'
+import json, sys
+receipt = json.load(open(sys.argv[1], encoding="utf-8-sig"))
+sys.exit(0 if (receipt.get("commit"), receipt.get("version"), receipt.get("sha256")) == tuple(sys.argv[2:5]) else 1)
+PY
+# The catalog edition built into the packages is made only at release (#344): refuse to sign updates when the edition of the built
+# commit, not of this folder, is older than its lists (#369).
+python3 "$(dirname "${BASH_SOURCE[0]}")/../tools/catalogo_remoto.py" check --release --commit "$SHIFT_RELEASE_COMMIT" >&2 \
+  || fail 'The catalog edition of SHIFT_RELEASE_COMMIT is older than the lists: run tools/catalogo_remoto.py release and merge it first (packaging/RELEASE.md, step 1).'
 [[ "${APPLE_TEAM_ID:-}" =~ ^[A-Z0-9]{10}$ ]] || fail 'Configure the Apple Developer signing team.'
 [[ -n "${SHIFT_LAUNCHER_UPDATE_PUBKEY:-}" ]] || fail 'Set SHIFT_LAUNCHER_UPDATE_PUBKEY to the updater public key compiled into the launchers.'
 recorded_key="$(cd "$(dirname "${BASH_SOURCE[0]}")" && tr -d '[:space:]' < updater-public-key.txt)"
@@ -59,6 +76,7 @@ python3 "$(dirname "${BASH_SOURCE[0]}")/updater-signing-key.py" "$version" "$SHI
 # The signer gets the key: it is the Tauri CLI named by absolute path, never one found on PATH.
 cli="${SHIFT_TAURI_CLI-}"
 [[ "$cli" = /* && -f "$cli" && -x "$cli" ]] || fail 'Set SHIFT_TAURI_CLI to the absolute path of the official Tauri CLI.'
+[[ "$("$cli" --version 2>/dev/null)" =~ ^tauri-cli\ 2\.[0-9]+\.[0-9]+ ]] || fail 'SHIFT_TAURI_CLI is not Tauri CLI 2.'
 sign_help="$("$cli" signer sign --help 2>/dev/null)" || fail 'SHIFT_TAURI_CLI is not a working Tauri CLI.'
 [[ "$sign_help" = *--app-version* ]] || fail 'Use a Tauri CLI that supports version-bound signatures.'
 
@@ -140,6 +158,9 @@ hdiutil verify -quiet "$dmg"
 hdiutil attach "$dmg" -readonly -nobrowse -noautoopen -mountpoint "$mount" -quiet
 mounted=1
 verify_app "$mount/$app_name"
+# The app embeds the catalog files of the commit it was built from: they must be those of SHIFT_RELEASE_COMMIT.
+python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$mount/$app_name/Contents/MacOS/ShiftAnything" \
+  || fail 'The macOS app was not built from SHIFT_RELEASE_COMMIT.'
 /usr/bin/tar --mac-metadata -czf "$assets/$mac_name" -C "$mount" "$app_name"
 /usr/bin/tar --mac-metadata -xzpf "$assets/$mac_name" -C "$work/extracted"
 verify_app "$work/extracted/$app_name"
@@ -147,10 +168,14 @@ hdiutil detach "$mount" -quiet
 mounted=0
 printf 'PASS notarized macOS installer and updater archive round-trip\n'
 
+ar -p "$deb" data.tar.zst | tar -xOf - ./usr/bin/shiftanything > "$work/linux-shiftanything" \
+  || fail 'Cannot read the launcher in the Debian package.'
+python3 "$here/check-embedded-catalog.py" "$SHIFT_RELEASE_COMMIT" "$work/linux-shiftanything" \
+  || fail 'The Debian package was not built from SHIFT_RELEASE_COMMIT.'
 bash "$here/linux/portable-tar.sh" "$version" "$deb" "$expected_deb_hash" "$assets"
 
 TAURI_SIGNING_PRIVATE_KEY="$signing_key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" \
-  bash "$here/sign-updater-assets.sh" "$version" "$assets/$mac_name" "$deb" "$setup"
+  /bin/bash "$here/sign-updater-assets.sh" "$version" "$assets/$mac_name" "$deb" "$setup"
 unset signing_key signing_password
 # Each signature must verify with the registered signing key, not only carry its ID.
 for asset in "$assets/$mac_name" "$deb" "$setup"; do

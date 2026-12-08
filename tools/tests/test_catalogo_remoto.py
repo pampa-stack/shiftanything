@@ -166,6 +166,46 @@ class EditionCommittedTests(Workspace):
         with mock.patch.object(tool, "edition_committed", return_value=None), mock.patch.dict("os.environ", {}, clear=True):
             self.assertEqual(tool.main(argv), 1)
 
+    def sign_argv(self):
+        _, data = self.build()
+        source, signed = Path(self.dir.name) / "v1.json", Path(self.dir.name) / "v1.signed"
+        source.write_bytes(data)
+        return ["sign", "--in", str(source), "--out", str(signed), "--key-env", "SHIFT_TEST_KEY"], signed
+
+    def test_signing_is_refused_when_the_edition_is_older_than_the_data(self):
+        argv, signed = self.sign_argv()
+        self.verified.write_text(json.dumps({**VERIFIED, "windows": {"x64": ["gamma"]}}))
+        with mock.patch.object(tool, "edition_committed", return_value=True), mock.patch.object(tool, "edition_on_main", return_value=True):
+            self.assertEqual(tool.main(argv), 1)
+        self.assertFalse(signed.exists())
+
+    def test_signing_is_refused_when_the_edition_is_not_yet_on_main(self):
+        argv, signed = self.sign_argv()
+        with mock.patch.object(tool, "edition_committed", return_value=True), mock.patch.object(tool, "edition_on_main", return_value=False):
+            self.assertEqual(tool.main(argv), 1)
+        self.assertFalse(signed.exists())
+
+    def test_the_edition_on_main_is_the_one_in_origin_main(self):
+        def git(shown, found=True):
+            def run(command, **kwargs):
+                if "--is-inside-work-tree" in command:
+                    return mock.Mock(returncode=0, stdout="true\n")
+                if "--show-toplevel" in command:
+                    return mock.Mock(returncode=0, stdout=str(self.edition.parent) + "\n")
+                return mock.Mock(returncode=0 if found else 128, stdout=shown)
+
+            return mock.patch.object(tool.subprocess, "run", side_effect=run)
+
+        self.edition.write_bytes(b'{"sequence": 3}\n')
+        with git(b'{"sequence": 3}\n'):
+            self.assertIs(tool.edition_on_main(), True)
+        with git(b'{"sequence": 2}\n'):
+            self.assertIs(tool.edition_on_main(), False)
+        with git(b"", found=False):  # no origin/main: not known to be on main
+            self.assertIs(tool.edition_on_main(), False)
+        with mock.patch.object(tool.subprocess, "run", return_value=mock.Mock(returncode=128, stdout="")):
+            self.assertIsNone(tool.edition_on_main())
+
     def test_a_modified_or_untracked_edition_is_not_committed(self):
         def git(modified, tracked=True):
             def run(command, **kwargs):

@@ -252,14 +252,13 @@ def check_edition_shape(edition):
         raise Refused("l'hash dell'edizione v2 non è uno sha256")
 
 
-def check_edition(release=False):
-    """Senza `release` (ogni PR): dati e schede validi, edizione ben fatta; l'edizione può essere più vecchia dei dati, perché si rigenera
-    solo al rilascio. Con `release`: l'edizione v1 e v2 deve essere quella dei dati e delle schede di adesso."""
-    cards, verified, edition = read_json(CARDS), read_json(VERIFIED), load_edition()
+def check_edition_data(cards, verified, edition, auto, release=False):
+    """Il controllo, su dati già letti (dal disco o da un commit). Senza `release` (ogni PR): dati e schede validi, edizione ben fatta;
+    l'edizione può essere più vecchia dei dati, perché si rigenera solo al rilascio. Con `release`: l'edizione v1 e v2 deve essere
+    quella dei dati e delle schede di adesso."""
     check_inputs(cards, verified)
     views = [card_view(card) for card in cards]
     check_cards(views)
-    auto = load_auto_checked()
     check_auto_checked(auto, cards, verified)
     render_v2({"sequence": 1, "date": "1970-01-01"}, verified, views, auto)  # il tetto di 4 MiB
     check_edition_shape(edition)
@@ -271,6 +270,28 @@ def check_edition(release=False):
         raise Refused("l'hash del file registrato nell'edizione non coincide: lancia `release --out DIR`")
     if content_digest_v2(verified, views, auto) != edition["v2"]["content_sha256"]:
         raise Refused("le schede sono cambiate dopo l'ultima edizione v2: lancia `release --out DIR` e committa l'edizione")
+
+
+def check_edition(release=False):
+    check_edition_data(read_json(CARDS), read_json(VERIFIED), load_edition(), load_auto_checked(), release)
+
+
+def git_text(*args):
+    return subprocess.run(["git", "-C", str(EDITION.parent), *args], capture_output=True, text=True, timeout=30)
+
+
+def edition_on_main(main_ref="refs/remotes/origin/main"):
+    """Vero se `catalog-edition.json` è uguale a quello di `origin/main` (come l'ultima `fetch` l'ha lasciato), falso se è diverso o se
+    `origin/main` non c'è, None se non siamo in una repo git. La firma pretende «già su main»: l'edizione firmata è quella che esce."""
+    try:
+        if git_text("rev-parse", "--is-inside-work-tree").returncode != 0:
+            return None
+        top = git_text("rev-parse", "--show-toplevel").stdout.strip()
+        relative = EDITION.resolve().relative_to(Path(top).resolve()).as_posix()
+        shown = subprocess.run(["git", "-C", top, "show", f"{main_ref}:{relative}"], capture_output=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return None
+    return shown.returncode == 0 and shown.stdout == EDITION.read_bytes()
 
 
 def edition_committed():
@@ -410,8 +431,12 @@ def main(argv=None):
             if edition_committed() is False:
                 print("catalog-edition.json è cambiato: committalo (e fallo entrare in main) PRIMA di firmare", file=sys.stderr)
         elif args.command == "sign":
+            # Firmare è il rilascio: l'edizione deve essere fresca rispetto ai dati e alle schede, committata e già su main.
+            check_edition(release=True)
             if edition_committed() is False:
                 raise Refused("catalog-edition.json ha modifiche non committate: committa l'edizione prima di firmare")
+            if edition_on_main() is False:
+                raise Refused("catalog-edition.json non è quello di origin/main (fai `git fetch`): unisci prima l'edizione in main con una PR, poi firma")
             data = Path(args.source).read_bytes()
             Path(args.out).write_bytes(sign(data, private_key(args.key_env), PUBLIC_KEY.read_bytes()))
             print(f"firmato: {args.out}")

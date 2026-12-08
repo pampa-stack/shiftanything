@@ -169,8 +169,11 @@ gh release upload catalogo /tmp/catalogo/shift-catalog-v1.signed /tmp/catalogo/s
 ```
 
 - `release` fa `build --release` (che scrive `catalog-edition.json`) e subito `check --release`; se l'edizione è cambiata dice di committarla.
-  La firma resta qui, al rilascio, e **non firma** un'edizione con modifiche non committate (`sign` guarda `git status` del file;
-  se non c'è git o il file è fuori da una repo non può saperlo e lo dice la documentazione, non lo script).
+  La firma resta qui, al rilascio, e `sign` **non firma** se l'edizione è vecchia rispetto ai dati e alle schede (`check --release`), se
+  `catalog-edition.json` ha modifiche non committate, o se non è uguale a quello di `origin/main` (fai `git fetch`: l'edizione si unisce
+  prima in main con una PR, poi si firma). Fuori da una repo git i due controlli su git non si possono fare e tacciono.
+  Non è solo un comando da ricordare: `packaging/RELEASE.md` ha il passo 1, e `packaging/release-notes.py` (passo 2) e
+  `packaging/package-tauri-updater.sh` (passo 4) fermano la release se l'edizione è vecchia.
 - `build` rilegge `verified-platforms.json` e le schede, rifiuta id senza scheda, doppioni, chiavi doppie nei JSON e
   oltre i tetti. Se i dati non sono cambiati non alza le `sequence` e produce gli stessi file. Il v1 cambia solo
   quando cambia l'elenco delle verificate: le schede non lo toccano (la 0.22.0 non scarica niente di più). La

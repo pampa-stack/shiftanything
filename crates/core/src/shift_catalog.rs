@@ -727,6 +727,13 @@ mod tests {
             date: String,
             content_sha256: String,
             file_sha256: String,
+            v2: EditionV2,
+        }
+        #[derive(Deserialize)]
+        struct EditionV2 {
+            sequence: u64,
+            date: String,
+            content_sha256: String,
         }
         let list = include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json");
         let edition = include_str!("../../../apps/shiftanything-tauri-proof/catalog-edition.json");
@@ -735,6 +742,9 @@ mod tests {
         assert!(edition.sequence >= 1);
         assert!(edition.content_sha256.len() == 64 && edition.file_sha256.len() == 64, "the edition's hashes are sha256");
         assert!(parse_date(&edition.date).is_ok(), "the edition has a valid date");
+        assert!(edition.v2.content_sha256.len() == 64 && parse_date(&edition.v2.date).is_ok(), "the v2 block is well formed");
+        let digits = edition.v2.sequence.to_string();
+        assert_eq!(format!("{}-{}-{}", &digits[..4], &digits[4..6], &digits[6..8]), edition.v2.date, "the v2 sequence says its date");
         if std::env::var("SHIFT_CATALOG_RELEASE").as_deref() != Ok("1") {
             return;
         }
@@ -756,7 +766,6 @@ mod tests {
             edition.file_sha256,
             "the edition is older than the list: run `python3 tools/catalogo_remoto.py release --out DIR` and commit catalog-edition.json"
         );
-        assert!(edition.sequence >= 1);
     }
 
     fn body_v2(sequence: u64, date: &str, cards: &str, card_count: usize) -> String {

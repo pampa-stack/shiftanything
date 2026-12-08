@@ -1,0 +1,743 @@
+##### step r 2026-12-08T17:59:35Z
+##### step a 2026-12-08T18:01:47Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### standard user
+STD_USER=W2Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before-install 502
+### install v0.1.197
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\openmausbot-v0.1.197.json
+OFFICIAL https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.197/OpenMausBot-0.1.197-setup.exe bytes=276282912 sha256=dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f
+PINNED v0.1.197 from GitHub
+AFTER version=0.1.197 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+VERIFIED OpenMausBot-0.1.197-setup.exe v0.1.197 bytes=276282912 sha256=dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f
+PASS install 77.1s: OpenMausBot installed: 0.1.197
+EXIT=0
+SNAP after-install 503
+SCOPE_NEW HKCU-UNINSTALL 900d443d-e5ca-503b-acd1-193a402ade45
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot
+
+Name                         Length
+----                         ------
+chrome_100_percent.pak       119968
+chrome_200_percent.pak       197152
+d3dcompiler_47.dll          4741488
+dxcompiler.dll             25610240
+dxil.dll                    1509760
+ffmpeg.dll                  3061248
+icudtl.dat                 10824576
+libEGL.dll                   467968
+libGLESv2.dll               8080384
+LICENSE.electron.txt           1096
+LICENSES.chromium.html     20313960
+OpenMausBot.exe           239246336
+resources.pak               7237414
+snapshot_blob.bin            366200
+Uninstall OpenMausBot.exe    496312
+v8_context_snapshot.bin      740752
+vk_swiftshader.dll          5505536
+vk_swiftshader_icd.json         106
+vulkan-1.dll                 924160
+
+
+
+### launch
+BEFORE version=0.1.197 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+
+Name           Id MainWindowTitle FileVersion Path                                                                       
+----           -- --------------- ----------- ----                                                                       
+OpenMausBot  1640                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  5552                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  7588                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  9260                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  9628                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 11212 MausBot         0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+### window
+WINDOW 119 0 1161 753 MausBot
+SHOT openmausbot-open-old.png 1042 x 752 sha256=609b5aa0339c2bd70285280d7782197fa54cdb73db81c569cebbde87c84da37f
+### close
+
+Name           Id MainWindowTitle FileVersion Path                                                                       
+----           -- --------------- ----------- ----                                                                       
+OpenMausBot  1640                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  5552                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  7588                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  9260                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot  9628                 0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 11212 MausBot         0.1.197     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+CLOSED 6 forced=6
+APP_DATA_FILES_1=596
+C:\Users\W2Std\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\OpenMausBot.lnk 1612 27a6d34f336dcd3a6e0cd31364b88ac89b895bb6011da2d697e0f96fe56d1f30
+C:\Users\W2Std\AppData\Roaming\openmausbot\credentials.bin 609 68070511a65439d69dadb379bd5deec6409d41d37be3bf264198bad79fc170a1
+C:\Users\W2Std\AppData\Roaming\openmausbot\cua-connection.json 479 2deca64d4f0408c6306ccd37ded38aafb1366e95c5375d127c991b2def78ecca
+C:\Users\W2Std\AppData\Roaming\openmausbot\desktop-prefs.json 83 94a0093c6d9428e167ba583e92d48179ef6fb845711b3c2ffb2a4f2d070156c3
+C:\Users\W2Std\AppData\Roaming\openmausbot\DIPS 4096 0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977
+C:\Users\W2Std\AppData\Roaming\openmausbot\DIPS-wal 45352 ba99c989f311aca2fd21a1f26c9bf675ba9dd8a82d17b2d4a9e9d4435c57f69e
+C:\Users\W2Std\AppData\Roaming\openmausbot\last-run-version.json 26 057ee3560da901dce49ba8c18cf40d8e4e6a8b4b76cbe08faa8d76b014f0d92e
+C:\Users\W2Std\AppData\Roaming\openmausbot\Local State 490 92bdcb51cd4aac62766db373dce64273fb5bf51a39c9cb9a059428edb35b041a
+C:\Users\W2Std\AppData\Roaming\openmausbot\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
+C:\Users\W2Std\AppData\Roaming\openmausbot\window-state.json 70 78457e93921731b0ae79e8070017ceb6c84fd2d064c90b1546b1b65d69b3955f
+C:\Users\W2Std\AppData\Roaming\openmausbot\cloud-sync\settings.json 126 73e6b036a94cd6d51265695b6ca4d7fffa40618a20aabfadbc7c895b352a1bc5
+C:\Users\W2Std\AppData\Roaming\openmausbot\cloud-sync\state.db 36864 bc05709b9f992cbe2a9d60b4f6c4e92a0a0de6343ce56fe73e7924b6fbec1cac
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnGraphiteCache\index 262512 ec95af6b52f8f8f895e2e047541476608eacbf4abe8f7cf3fe2be6a9e7ecb7c4
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\W2Std\AppData\Roaming\openmausbot\DawnWebGPUCache\index 262512 fdeb0752f6808091335ecf732cd8bac34310b7440a1237d9772b204289716c17
+C:\Users\W2Std\AppData\Roaming\openmausbot\Local Storage\leveldb\000003.log 669 83bb541f0d0d47b3b5c2734eaccd5d1f0904d028b66d52f9fde57fcda25269a4
+C:\Users\W2Std\AppData\Roaming\openmausbot\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\openmausbot\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\openmausbot\Local Storage\leveldb\LOG 255 83eccd938d1ad0f57068425a9f110d75e9355cbd8602f53560637449a44ae812
+C:\Users\W2Std\AppData\Roaming\openmausbot\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\openmausbot\logs\server.log 1035 eb0ee473355ebee019b3ea06ddefb23efd261ddc4e5b32652da051cd582a7a9a
+C:\Users\W2Std\AppData\Roaming\openmausbot\logs\updater.log 78231 c54a97f0c58d293addcdef57e8859d7052e2c6868e3819566690a278bea39e6f
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\011d04b6 4356 b64d4e743dc9dfbb3ca5b3340f65ee22c279767c0b3d23e7790496f8f3bd7235
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\018c8647 780 0764ee15e117bd3af99d08dd8de6bc6d539b3fd379f691894beb9c641a4e6040
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\02205845 2252 ab53cd09c568502ddf67209f181eb223692d3ae4cb66d89fe43c7d948ef72361
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0236f5ee 2476 6dc44275dd74be285b4f139f0a1350db55b7544638bb1d46737afc815f3d3b70
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\03937396 1972 e6efc7bf50d86696d13f16e51cdf44a6e79cebd46e067da641b2e82357719b2b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\039b93f5 5588 47a7a4ae59d2ea8383fa09d0835c6e59fb9b479c2a42215a869042d369241c24
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\05cc17ee 1276 4696b2de85a7e213c1347cd93d10c2d5076c4c9ff5db3e54627e7a84446cd514
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\07c0d9fe 4196 2d78df4fc3d13f46d16dcc52609d58b012eb5a9e6e44ae616ae977bab84314d4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\07efca7d 1532 846b360507d089790943376bb8c08cbc60f645e37d8fe29ce3c42cc72901a9b0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\09729994 3420 b6d3e8f25b9c5d18fd85ccad220641e67d5027670f87237f918e45da2e6ea1ff
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0bda071d 1444 0735d8276c7bc470e815d38fef21b9762bd8cc7298ac33b39951f6f97385b09d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0caf7f1a 1092 ad6e3d5e68070ad987e99da75d6c1e96a3b7f396718b4e3ce91dd6126b8cac7d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0df55641 3204 7e2f630be1d9060b67c73f8526a1ab11492ebce27322c7252b60d740cff1c22c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0dfdac82 5580 d40f628c8586a10bc305da7a3f33046d64b4b35ccca0bc13bf5edb3caa1843de
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0e0feac3 852 8411ebd61001b268e6cbd8e070aeda7d7d159e1db85253f6d8577e8e13980357
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\0ee0f7d9 2076 cf31696f21997898397befcca2a8360522a8b13b66a69444bc3351e0de0db541
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\10086b79 940 fb9e0b4d8d04d9626b8436907510c06c2962f475cfa5c5ce8deac6187e904e19
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\102c7424 438604 03a15d2810d4e539135b4788ec5630001739c549628c9d3c82639d1d04ce5dab
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\10912ac6 5284 1d29c96bcd659740fd15680faad3044d085a6bb39762532c886281149be00061
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\10cf8be4 2868 a8390c48f58cb43b88dc0d1985a28a9af109a23396793f2fc80c89acc95e6e5e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\11b57e83 1684 b67197a0978961850052ee03a691df38ee174801cfc06687f87112bd5911ae67
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\157e2c80 1484 4769f95e7a1f710ff871674bfb470b06863347abe79093a8e989087d042f8303
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\176aee55 2452 8ab51c81957396cd1b491356a8f9267438c68d28dd3dfbf0d0f9f9fecd2ba71e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\18881bff 2228 11db85c3be93e29af0338f1966de90438e43ace0546abf9b861965b99d2642b7
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1a4129ed 2492 2972aefa9b6d5dfbb478aceb10bc127f0245ecea83638cdc8edb610f1b36e31a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1a4c98e3 1180 f6c66e2371f4b485e4044fca713f824501d52a69c3bd3fb7111006f0c341ecd5
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1abfa70e 996 13c18a92461bc81c764f775f24913dd6e89ddf0cd7fed89ffc8571f69e5ee084
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1d2bc032 5852 e17d51daa910f291d45aa78e9a191602b4a55fa68c435a8ae4b890808094b165
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1d2e954f 1324 f9602ae08e201097229127e23aa06a17e79f34dba5c40a2ae4164a689317030c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1dc3577c 972 dc63d0bf48070f64c5a52691883e916854df835365df249e8858c4ed072eeb22
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1e192deb 2492 57d51d5aa98f56d2dddd2cb106c4de52c42985f46ca2223ee9b475190abb3eca
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1f29a2a3 1412 72f60627ce774b73bae7ee395c5c828360f7f2d1f2ab3fc0f6e8949b5d1910ac
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\1ffc34fb 1628 e0a3e2b40b844182e67c25015cead3dfc0cf0875d7a27d99e7d3135cc49036af
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\20d7887b 2444 e97f1a6201dbe73f9ee8aaf7a55bb6f5ea6795b70e9d865420de90b76cb48d56
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\2136e883 5380 b25673ade6e6f6083bdae98c42da571b08867d86062c20ac0608a6f4c531738d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\238e24c7 1604 fbe708fd158c91b1f7c4057d54d015ee1ee9957a3b08b59ff53024ed5120674c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\264a8e45 1052 b115aac9da882c306f2200b3558d56bb5eacff02d86f101e60b0991ae2f2bc40
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\276ea363 724 f3841ec0c42b2c349336b7725f310fa8feb7a7e0fd4711971ac9c7920a8c4b66
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\2925b7ec 1156 407450ca307362cd917b4869f5dccbf53149e1db6b683473ee07e9f4e9f8159d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\29f0679b 716 09664a1b314a470dd876dff67834471d0fe66d3cb2b493de39a5837b439bb4ff
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\2d8966f3 2188 6ca65eb542c582109edfcd0a74839cf593b9ea97bc8b61586fe941a2406feabf
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\2dfdb73e 908 7de4317160ea09a0c0e334d737f1ad7c5e5d36a6175a0ae728ce5829983f8c0b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\2e21619e 2444 541da64554952938604471a3b7b0c2c5f3449f35d32406a4448a2af7095d6dbe
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\2f529783 1572 d3783c22db5e14ce81e6bfda761f0df7c43286ba1c42ae5442059ad09f57ae6e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\31c97dda 4204 60939b09c10a81ec75ce8528a145a05e8228fca484ee1f93a8a9cc96b4e37726
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\326d3182 3532 9accf890cf2114a32ebf466b45337d3d4bdaed80085aa5b59e413b0e911a5615
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\3390ef39 772 4946e29dfb00492d60a1601505f4f2d60d1fc77e1b1859b71fb601b5170ecafa
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\33de8c3d 2852 2b7c6dc1e39f7e3e728280d829f24e9a74bce647c08bc744564ba90f542958aa
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\3491f1fe 4724 696f08b17677a69ba7cf665aee4e0d011ce69d2e83d0772a4044e719294e3a14
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\358ad87b 6388 bcea28db33c89c512063c6cb86f72d961f728988f5b0bc4e994997df929d7091
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\37c07780 5140 11cac67c2a6e7ed2cb007a1639944f5ea3a1699f5f1a416895a870a10815ce59
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\385934e7 756 192925290c0afa0d3e6d29d74fb3b70b06fda9d158dd53b216f36894ae4b4f21
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\3a86e47c 1540 5482eedeb9c35c1b1abca1f782ea24daefb4e6c6a64f4cea8cdea63427b2bd96
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\3b6601be 1484 b92451dd9885b296bdd01b0e22ff66a28ee58163362faf43867b6f24e37de622
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4044dcfc 884 b622fbabefb63fc317cdda8f48c89327cc6d8948884994be0ad252e504e9bc02
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\422a96f3 1996 69a8724c43af16fcc24e89bc06bca8427939f71a06af1b1a252e364877a38496
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\426a5506 956 8ef5b56327a84a3fbd671944ac314f17b193a348c46e3a3af8c5ca3d07bd4146
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\42a25ad1 2580 9620f654f204fb4f9282be1138bfe5a035ef062e30898efb545565e8dcdef23c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4384c7b3 972 e3a8c664a38e11b33cdf42c83ab214495d4fa0705ddebf56d2e61b2aa2c8c722
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\44df31f5 836 b09bf1742ff8a5df90316476557f9e8c6f9946677b0d0decc5bb53c64e5101dd
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\46971693 780 d7c656b162834bd2927871bce0e2d00ad947ec2a1b428722ab724ba4ed6c74c9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\46c55dc7 1860 f1251bf660b5ea2e822566ba580516fe67f8f0614a9792d776fed4077a6eb07a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\46eaea9e 1116 42eca866b2b75bd166de409feecac76d78ed468be5ad8a32dfb8782d6e07a330
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\470e831d 1756 0328124e763667f9e6c8d9b1eb1180d90c52aa4772ed5746cf4d9582eba7014d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\478dcfde 1860 bff32ce2c6a7b378fecbfaa554aa7cd987921026d252e286c6c647afc888f3d5
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\47aa8c56 1244 4d72da366a435487e590b7e9860ae746c5d09987e75862296077531a20b2e3b1
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\485c2593 1844 17d823ebe3f7efc4095010f864cdf37b42ea6679f4ec73b28b8e7d524325cc3e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\48aebc03 1180 a2f0668f80ffb1469f55ab54d5ea0ed6be8412fb7a217b62078a4e237428508c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\48f61fff 1140 e474e090d43c9352e5d95ae80bb86e37c748eae8e44a6fb336a02d42d3bfcaeb
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\49602b47 1124 99e2cd189e2733ae25e862d8f056a9a36b1cae136fede8028df318f5ba0d7b75
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4a15122c 972 95da8dcb8e438df06f1c1690009ec0bd06b920dc9f78992197432e9c8fa39082
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4b1502f4 2100 27ec3216c89da3b639aa7b99922dbe6ee1c477751c4efabd24fba9972d2d5320
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4b20c42e 2596 7e2666b88642a60a56e32ee9b04cde57eaa3a9259b5963b34268da5af42368b8
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4d60d308 5380 6a70dd15e367871944b6ab047a24a9ea79f0b819aa5cdaa9f348a7aca6e84222
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4e7bbd74 1740 707c9ed22220c53c5dd3efa84e527e7f3fd149ad79d8a7711f21089f8710ce6e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4eea238f 1588 efb36fbda5863db98e9e42d15091c493e40d4901b6025e6aa70aa6475078df5e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4f3f0741 940 0850634ee800cd398e10c2bd73729178563afcd3530363fd988399b0e2272452
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4f4d08ce 948 4f74f7b79eafcdffe15eb05dc2bf542f9c7a851267671d33f89c89a35ae8acfe
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4f74e4ea 1836 d8d993364991e5fa72d50ae6f0cd3b05343dd25c77fdd6e3dccee56ace6d51ee
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\4fb8320e 2660 de8c1ee5fbca2695dfb65c6110fa79b32e18445b62ba3167fdb87e31aa4211b0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\50722013 1636 5e25950b9b4beef73338869fc8c1e7f905914591ae346df521ec56da128cdb52
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\512eaf34 1332 6c35c8a4fdf52684a67ce34ded8cec4d7f80c0a177d7f16f7da4e51ad20c1c05
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5238b67a 1388 21d7ea7d4d51d4e28fc4c979e0953d1c254eacb7759cd6556e6567c798f76d5b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\539df73b 1508 2528f97b4788d223cb1ec9b8b237f21b65f2b61b00c813321784f91165702555
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\55c2b491 1484 ff5021229c99a9491606bffcc9bb311596321f22bf5648e07e1be8d7dd6c107b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\55e218dc 1100 3d48dd8a3fe5557872fcc2855a6ccbb962c50ba10caed6bd0d2a8f97586cc047
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\56a720f4 1060 0156019ff816432d37d9f8606bf9161f99fa2228102a942d5eec73592d2c5d0d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\56c7fc89 1708 c1470a0fbb972807dac36bca7410633f46e8fdaaf5bbab217b56d47bdca64a5f
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\56f0ea0d 1092 a3151d2da56fea479c5c4bbf614ee8d86f771612f775a46577c56e566f5bfaa9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\586c3225 1636 1b5596ebb9329bf9665ad2380f0b5ef1966bf997b73ecaf0674df833d5ec007e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5a47fe7f 2204 7677b3253f48d8af2634a63ed31ca5b3ecf23c2ff9cb9a077df813d81cb38d62
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5b262e44 5836 310e7ae1e6d7e3c6cdf5de6b6d3ab85b0e08d0f68c064063212bfeab84060937
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5b589ccf 4020 00bf55e92272f47e94194ed74a79ef2e9c24b90d17453c400ec1c753ab455218
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5b8670f0 2140 83a7eb15702cc82c052a0877d6acea288ccf892ae7746c54f1683dca13aad25b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5d11ea50 3324 5b785ef761897077e8a719963056db3f4222597631539cc8de9a7c92e9b8c402
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5d8fc23d 2452 69dcc694de1333d39e8d2c22dc134cb9eac866742b20e30f34b92eeaedc3c529
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\5ea8ff31 1828 bcfabcc1b55f393b7854665513e0084417d3b81de46f883044f0990b3fe45d37
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\61209208 15100 e12f5b92948629563b4fe667cea96c282904d811875266899c473949b8a0af99
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\65343300 852 64326b070d397f068ca54c7b31afebcbd6f90a6e89120bc9278cb15a7654102a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\682cd566 2060 f9add3703dbbd310202965ab68624c6a58fdb37a0e7b56d150402c194c4badeb
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\69b93eee 1900 219d51a965733d0a898fbbf42de3801a7cb519be68801e4331e80dcce8f65949
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6a553316 796 0349e1862258acc51f056fe1b3aebaa36f9530e10dc0542d38b515ebe401d332
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6b2536c2 1652 34ca894404ff67e289d1d0833ee8a8cba56b77e4d81b45863bc693b41a2bc84c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6b5fd5e9 1876 7880ec72e2aad26e35434f9d3fd1a2e065b2753a8c045b64f2c3752d67d34ce5
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6b6dc8b7 1564 98faa835fb4b6285deb7c053d7ca4bbb30c8c29bd8f84080c4d189727e36c370
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6b8628e5 1620 48d65c2241cfb05f90932b26617887d4453c2fd644b63e226c3357e00e16b80d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6d63ec64 1204 14f6a44269e02435c50f869df7e0fdf8dd4a11883437a41830186f449b6dc81d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6e84384d 5588 d0ff0129eeec115a874738b2384e24db67fc6d5d31bf04b1cf4b783988ca1106
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6f5e7ec5 1524 a1878ed36fd288c2753b53fbe03c043b22c5970b634cf994e2b08e41591ab9df
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\6ff1ea39 3484 e8dc0dd661bca39eb6735e0d52566fce7b347ecd58d900aafa39ad4a4b3f7e64
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\70dcf59b 2380 470aa85227696bd5ded133b4331e69d8a3a8c42e9cb6d90a3dd596ca1aef6dff
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\73f36f34 1292 03328f5ca4d0598e4dc49722ac754fd8310cae3ac4ae08563fec73436c7cf98e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\74e30bae 5748 d0447bb7552df62140142e51769ae57a5da5c217e5ad38b7ff006d20dc014bf6
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\7644e9da 884 136c9ce396aa2033aeadbd7f31ebaaae56096926ecfaee5f933aaf5bcef3a460
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\76bd4ad7 1780 18ad8e29a259788049b4bb29a362f841a181304dcadebbf78b98219041647b18
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\77b8835a 9468 8b8d06ef9d8d75fb0506a1261b55727d43887d8fb5f31c1850b391c1abeebfbd
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\782f7f1b 2348 4c0c716d3d809d55874f9e499de2ac8ce9b69005684b1243223d98d299eeed59
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\796c5a51 2412 0068bd133df4ae96a2a9f37630212b6d410e8ca8fec4032bf91a69b11f688b2d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\7986da65 1084 725db2878f24dae704a884ea5d826d9ac9dc8b6419396fc28949fbfc6244caa5
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\7c1b47dc 4196 97f6b4faec7ab4023f79ef63e009e4ec999f1059337473af5c67db2039a15ad6
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\7d9e41b7 3036 38a7e1e34143aed19a0b017fb1a96da9ad3938507731f0867be737572ab88a03
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\7fcfce61 916 8055fa62195df5808c334d3694cc5f848e9e676ceb696bb5e900c4871aa0c2ae
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\805d75ec 9212 044f3c3ab49af34c272f9dacff39a0f66d21a6597b714d003a0cb0e283fa797c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\80e6d08c 2676 5ec7062102268b253fc4fe2ff02f3e430170bf0fbe69c9235ed7b41ba85440df
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\80f54a6f 1068 217ac3e339b22610eaf857e11b0dc0b1e18c6ea10fc3befacd6350da653acff0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\82714c56 2268 7f06a9cbcb20585a6c9e185279d90a80cb6bdb6e553b9325f25dfaa813b185d4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\84c9bc6a 5964 4d91a3eba18e22cb14fbc7080fe9a31ed04679759f60bfd9d3b124e48390b870
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\86901c5a 3356 2aae9325e3270aa99c29b9518bd5895764e2763defe145a14f90d6c15dacd8fb
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\87082d45 1548 40fddccf16207ad3d4d3c2a791b8d9f415920d66146c6e8a85e237bd3e0aa51a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8793610f 3180 601ed880c85ff5e306473d2b96331bd6f8b89944b4bb56f6823ef1e5b8791458
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8885c760 1316 cdb09c678976a472cc196bdcd1250c92bf00b70e46210f297920006f191b0587
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\892a6d87 9716 49df1c16bfa52a1c4fc02552b090ed5f7068be64e7a43cf5c38b652e57e676fd
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\89e184ce 1812 27e8d9723a68362da24b93c0ed77957a3f37b30442962167a23de41ac8bc562f
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8a0858fb 1500 bdfff49d68571a6e12e6ede8113716447be869895f941440baf1325b988e7826
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8b291d66 1532 9bcc34e21ddf7e8fb3dd8326f0f10897547595a4dac5fc724248ed863579e517
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8c33cb19 1500 d85dff5b71767f579c79debf769449280050759400cffdf11908c67ba3f5cefb
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8c897540 1748 18a1f5177a3a30be728bf7114093dea220a61e8694d0c88f5e22a87304074a96
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8d71e44a 1012 d0c2546f4bf44686fef688a2f5b8feee2c473244f60cdcfe16f5d6730c55b270
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8d765390 620 9372e5b920a1307da24f2ffc41523fc23d5a62a1c8980ea3165ba71ac5381aca
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\8f148b8a 884 05af8876466f37bfbbebc129c887de427ea1fc44289cda29233463e0ab231c28
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\90e55555 1396 1a1d37c135c6da05ba6f62a3a21064f86246badc0e93e62f2a1595d2fd2bc011
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\90eb694d 812 565c34f2f36416839d47501c06ca82dd7907218d9994cfd4a3db5b00d04d4e28
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\92451199 8132 d05fa62625d0ed260afd3856998e6db7deab744e6b64f99dccf69a9adcb2ff11
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\963bba01 3524 3b5c92972bf2de358a5819fd563b555115104610efceefcfe7eef081d9720f7d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\97704b81 1388 cd08b1486db6ff9775f4a4dfb330aae1915fd707320e3cdc32f2ef785ccfecec
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\982f3999 3988 ca40a0c02e1e4c57fc444d01db269f035d9cbe423dc1fa63b89c359fb8e82815
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9915343f 1484 6117b8f6ebfa0bbf8dd111b77840e0908ee39f5cb6a93be67b2239c62de78bdb
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\993cec42 732 26e37b9988a0d82c101679f7af026020134e9558d93ca92024ec26b8fd1385d4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9aeba4c6 2660 fb6e0951e46adb22f70b092f487d8cce3afa0842067dbeb4209e077b0c2881f4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9bafdb55 2436 ca0fed434ee6909b87e9aab1f0a9a0f62eb2a052fa0dbb877103e75df37b3db0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9c0e2a70 3116 6fbb4132fcd7f0b2042aa31b170f86f240629206aa49d968e234bbf6a92ef5d2
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9cd11904 1108 3d1f2dc513b95487d4e37b8cd8e79fe9629956a4cd58b437ffb29fb62d7eb65e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9d5479bf 636 ec80b1174586217b4e39075fe5b11951cef605847f0a8362cd7713334ebfc464
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9d82a0a2 940 7b99019f0f8e0a4f528b476c94d171f830c7bdae869089c5b36a169db68ee7ab
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9dd90490 1988 eb177577e6aadfe1b76204de34d6a794bdbc9f28f5d977562497d21b5e6e3b1d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9f2acb1d 636 58d6b95f2f6d4a1c696a152f7caff4030d42a2c7d46b92fac5ec9ff9987df483
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9f85cf87 1300 9154e0cfa3fc059e48974e8bfc9e6ab7d2b1bcbbdb9ee98934c39e5283d21317
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\9f8c1b8c 676 a0e61c791d2002562a3cc0e0b018fd6eabe512bcb36be8f905a297806bb86777
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a199a3d3 1500 b6f5dc52a4e5081187cb5b59c4b28886b2fcbaaaf1813dbb129cae386ed1e6d1
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a3b61a1f 3620 61fd45e42e79273c9fbeae354e628c9fd02895095d97aa5e9bd2d18910aabd35
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a4760e55 828 e84d3bb5cd55ad7c1e2a74d42ac9b4210fe16ffed9712d43aeff0ac764f1c885
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a49a8985 1284 9ce0305a7097492e1bf008a7a510af75c57bd258879680ad8d28ec1cf812367a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a52ebfcf 1468 8f3fbb525adc177f3dee222ef63c63e2858183a8501a798f19fda9125ce04f7b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a55e9ade 2588 44d93a75a27385c4e8590fb3e65d0f9fbbcf5721f7de7e06e9476d8c0cbe32bf
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a6e6e1c5 3124 3a4dab2dc94a2f348333917fb8c2614d3e01137b990e5e62d2b8d251e5f28989
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a707cc82 2308 9d8650b2509286cff5e5ad8fc53ee49fda894508c355adcef41ae213d9ada589
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a70acc6f 4124 532a7f0b5cef8f3d8e6950a97ad449a8daf18845ee9d3df813dbb04cc0e7d448
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a8fafeac 836 7ca6c530f803f9277634df7ff6388af0c7114a8329e91d854c4a35638f3b4131
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a950fbdc 860 6d59ce7ee72340e56813fea0bcb4a1d29bfcd6a7df2740c42a0f5e9ecbd1b364
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\a9794a57 5996 659f398c408fc2e14e83a772b791d7fe00daeceeea719a5f04b4798bf5ab98c7
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\aa3b3016 1404 ad010e3dca2938c74da9ad8fe20f068154c186f4baa1d46f764e4818a179c26d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ab980335 3620 bc36de8c2b8f56cbf2d4a1cd5150c6b8c8efe93d967ca897e71e211dd4810acf
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ac56766b 4084 4f148f55dd21c93a4bacc8abc03a4036d0b1afde338b1d23900b340fd35b8d4a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ac8ccb63 1844 efbbfbdd7733f7f4b4815d3089b67d0dcbd28dc32d198e12785983d2dae95faf
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\adc342e9 2972 140aa78f40b9d34c0c49da3ad33c797584b20d6dd35a676aab16a1909afe72da
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\af1460fc 860 6a8da0b33c21b50d38fbb3fecdaa990df96559949210ab3a4b53aedbe7340db9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\afd69ad3 788 6dba0d3261e3264046706edc8148180cfefb2c7f5e167afa5de54d9cf835f218
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b177d22f 2124 a0e5ed74e29ec658630dd8dac953120f9d6b70d2f3a202ffd2446571ec856c53
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b1c6ca93 2996 08bd1bb06854f0d3551d19f0e2eb55eaa85469ed99eff866dbfe94db726a8316
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b2948901 940 898eae870194ea735a97851ae3d66336aa23ad264568e922a489feba8a64136d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b2ef41c8 7228 a8aecf964ae14a7feda705cf1941f860d418bb38fa81e7ab7744a8a19920d708
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b3beaba2 676 817c0b78dab74f989e2ea7896cbc47d7b8740d369a14789302f921b7e034f177
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b4a02e17 3044 5b28843f5af8afbc10aa1507a7574215ce609df7350f5288f7e58f6fc57f81fe
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b5fcf594 1204 3fc47c0e0e3de690c664a519e6e6808a1dc9dc54b33cbb2f45ce2bd459a725f0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b6cab8d4 2172 c9e0c3de7eca4022cc87ef67c381a6d5a25dfd18f6853d667530d2caa533f59a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b71a997f 136804 67e96a4c8fa1379ef3b298be93e75e5c57efe7befd766bf36af902263e34489f
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b741c46e 3012 af834070c5634c8c16a0204485dbb03907c95d16f86905b730746624feea27cd
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b76b6305 668 5757c1d99d6f2d42dd7add20b0ee1f5d087d89c06531ed0963b17b31bdeff8c4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\b924976f 1348 cabc05b497de7561428e0b9fe495e982922fd219d907ef49180901f916ddbeed
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ba0d36fa 748 34037b1f0c9dc8d4ed46236fb5eb7c5a898cb44dcd3c58b926cb68e9ca1bcc2a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bb353428 892 d241eaa75ac186585f393079ff147c88828f6ee63ab6ab9c00d19447fc9623d9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bb78d5d1 916 8d4e07b6ff762e7d55973380b86cfb7ebb7567c52f96aea5bf75f8c13ef949f6
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bbf32ca6 9948 5e1bc8dea5276ab2c37071e9d0b01a6b72c1d2655d0e8d2f22c7d5946bc5ac88
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bc7f6169 2540 bbe3d3d191f26eeb323c435ff38e0c303aa4b1cb668222348c21af37b10d4d70
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bd0b09e0 1244 592b4fb6a465535c483e311937be1efd9e26643ad147d4f5084b15be45503f21
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bd196d38 1220 e3c95ce1a0686c391737806dd1e6f58d5a2eb3e43dcf96ae4f5cbc121a4d1ed4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bd55eef9 2428 628b94dcc6d9f309207326d3e1683847050677c0781d7079ae06affb40be01a4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bdd851d6 6652 4abba7dd282ad2726643ace23d1618d532d1ce377c817ef1eeff705427b9dee2
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bddb99f7 636 e12777340eb1a096df2363f1ebd618d4a40fd6cd9b4f2ffabf8d9435ad1d3ddc
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\be085cc1 7044 b39e241019a25080eda0e80360aa430faa4d0c0a2dabc2ac2640483652d984a0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\be898e25 57228 106bf493678975bbde5d1d06589a394288741a2479fca3f24c991ef83b4b7c6c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\beb2ccfa 1908 d944d41ce6e70b7644bf4dbdda2b18fb2de3c98827ee88589902f74ed6c25d7d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bebe8204 1340 287de087210ebf522a03bfc67323dbcf3e47dc73697b00b5be17f242da3eeb4d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bf2d0026 8524 c8b5c1cad0f3bc65e90322533ec78fbbfaef0d80c85439fa088cd02482b0285c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\bfbcaf12 796 edac19c1026576238223173d4affba4e71086b2fb3f360da6d6ec78118c369b3
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\c14d8d81 932 7dbc80df74659817155984b18f4b5cbec71c1e5e76df7098da08565ca7fc71bc
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\c213a03d 1356 3c3efba2f6cd539ac69e56f76980d75cbb45fd8c4eab1184837b81bc83310a97
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\c4eb9f39 708 cf03af6d5dd61fa0a05bd8449c36aa4e0fd9dae73d20969acbb7abbe806de1dd
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\c66c50d0 1036 94d58d6d83a5eed068a61c0626bf839e0cedbef407a46b907b8f758f87004463
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cce8a8d6 988 8e4e33d99b53f5321679c0c31da1182d6722eb1e20417f1d427cbfcdd5d1e6ce
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cd4db8ff 908 3788256e315cdb04fba55bc4e52653c84172da2bec96cb72b49d5ce9c81a5da6
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ce623d65 1532 92adc50f2377a62250b8726d073e7c66f2202ae691325bebed23aba6f909846d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cefa2e28 2204 105bfa957d2c6e29849ebc5a118553a6123af19e3bbd9fc58e9a420695b91b3b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cf03ddc2 988 5bd40f51718cfcaca3d929f06d72ec6e24cbc62c33328bf5173215846f5a3798
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cf4163e8 4636 104b06e6dd4340c254791888845f5f52f406bf7f44c06b78180a95fb40372593
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cf4879c1 2004 6152414b7ec204bfcda89fd0d9cc141e313abb0fda429505948a2bb41446e90d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cf766920 7388 526ea33c1bd6536a4364ebaa6434b2f77421cb3d3a3d3ea87bfeabbf40ba4a60
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cf8526b2 628 a92157241d7b48de41c563b21e064cdf7006dd551cff837316c5e9737ecda18e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\cfe59071 1404 1896b7c59f0ceac40d67501335c1bed31e58094c8eb21f7f60cd01cf2ebd6071
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d0b726ac 636 74c4d536441cf8832c147a8570417071caba62e1e2debcd22e011f7394300e19
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d1dcdf02 2220 16dfafe1b3ed917a778587bc7e47431cff36198e865b62498379f5daa7dced99
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d24c8ccb 4316 75019a8ba3fd34201c805b2835873bf9a2fe22f461db42e7a0d81224b6712e57
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d25cc73c 748 cfb178ffa3cf64bf19a8fa681a35dc48b00525ea42df4e1f28ebfc0004b84346
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d3ad8ea0 1476 20b87525cd0b4e15fa3ec990171ef3de2ddcad475a447484135d84d194b6e1aa
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d5139cd6 1236 183921295a27fe9737f0a62c258f362200479e19e3acb2a05d049f23ccc12fab
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d60542af 628 65787dffc8a78d93a1f9304713c212b1b12abdf94f7c4d38b7f70ea44e47e3e9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d65d4335 964 805f95bc744cde156985fb68f3faf0634df7ba581663b29fddaccb56720bdf35
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d6bbb77b 892 16f37e6ef5198c1a65436a2d0332dd07c265655251198f7f5d33aa97537079a6
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d8f24f37 1180 c77bc9fa003ef6d2673252c99a7687472b81ff2a6ecfeb55ef865bbd5f4970e8
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d96aeaca 1068 0fb4a875113e0a58700356dc8e2b231953a8b068b5542f3835282094b00f43b9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\d9a7a7ba 4644 703775cc77e0a7c9eb7910811be8c29f7091fbde3b508f44f7335a0ee61d2793
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\dc63e4dc 876 e8caea368d8c85c8fb291e66a0bbc3b4c3f0072fd02a06f12638520ae15ffcb9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\dfc67940 740 7f11c128b099e4bd59dee0ae6f8fab53b8a0bd0868f65374f93f0476dd3d5962
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e060f86a 852 94afcfda088ddfcaba46487edbb09bcd16cdf47d6624b1ed13e178433ad6178b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e13cb0f2 628 c4afb2031508dc22fe696f23d89472a693d352315c4905ad21262ad74597be9d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e310aad0 1772 d3fe87afa4e0ee51732cb3fe80709942034955af2be1849e83da6c6fb8a54a46
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e52e4cdd 1596 ad97fecf454b32f65ff5dcf4ad752d32ba0032f375709770b517fde33ac28859
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e66f495b 2668 1530d77b2fd5a62d82541db80dee5d1e982c703c63b5753e9c089ff27acc85b0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e712d432 7532 c6875507319f2a3b6ba37d8b3742672a2bb93fd138e8fe9e91b7720cda8b763d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e8741e14 932 794e74e8411c801bc20d8a9b0bc500bad4cc8b8f2368c3e3de848566a889419f
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e88ada75 996 8d2d8377fba2ef5ad5b32aef33384cb596066f4c8941bc33c40fc112cbf91d4c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e944a4bb 1036 95d439af71cdd3697533e8973050d28b9a33e6def6f31c0f75aa1ee128a80c6d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e9aa1200 1060 47f52643b674e155c3a54d815d50e4da442a5916de6cfe3261396a8c7f84a784
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\e9be35f5 668 79b951bac06a0f2af0f0958af740ea88b19c72a2e5b0ab4acc33836213326c9e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\eaae18f6 628 17128bbfc4cbc0a496cb6258a8de76726cc4b0cc1e0a80a777e8c76e2a726f81
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\eac728a7 1052 2ba2e384edd582e15693c451a18ba021f39a22f87285e7f7b5f72ded77dcb038
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\eae595d8 4004 30f6e1e0405b890c24e30b9d26611c92efd54769b34f769c45d05a51ca4cf3e9
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\eb270376 1524 b8a656d18121df7461e3ae16960a72a7c14e5149c33891a9826d23f8456e00e4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ec7300cc 3292 08a8d0c2d06c7a2c5a690fad7ccafd8affb48defbcdd7bad4e9e68f4fcff04c5
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\eccd443e 1828 ff30163b5cb9f92f97673c3c8d51c976535a2fe9cf70c4e4bb4e27c3686a8131
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ed008003 2804 902be5020864984ee7e6143ea60d5c49f8ecd4dbcc7859536d3cbf8ebcf82ca8
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\ef65022b 1708 abaace9db6372d1bd45d4f33bb84ec0e35261baf6f60b35d15443bcc992d854a
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f03f78ca 1692 a2b2e9283e7a6cab5acdbc80a5c27b4b7f08aa75061384199b816f434b8ae2fe
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f04d537c 636 f7cae0180f89a72b06ba8eadf7589ed877b4180bce4d8d624e770d75d5ab17cc
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f1270201 1388 9b2345efd64edfa454e51222ef62a8ce418d7579f626de1a615ce9c119cff69d
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f19cdd17 3764 fc2e1a8946e6a2cbd3984662e5b8b5dd36cba11d355dd1f08a36336bfc4e8af0
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f243078b 2804 e9520786070e1f56c096f6dfbeca02e2b3ac9f8dd687e04b11c6003e65edcbc4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f2ebaa2e 4468 8be39f1284adf1b8cd9e46c97eeb42abdf0908aa633cc3d31c515894191b4b2c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f3527577 860 4775d247b5998672004efc1859879d38abf2781c045e1032786816560b3ab59b
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f6d9c4cb 2516 b493014754beaab9421f1adecf39337b04015032476b1ec713b06c6dc7fe59d7
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f7a1796f 2532 acec1932c93ded73e68d08a84b00a62a66d6f62b45ba48cadab31818448647c4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f7d3fc80 1708 921314be618fcf46c0aaefc823901fbbd14f8ba2bf4c3d5cbc1aab9328ff278c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f8a2ade4 3468 afb525f181b19aa03d904e754a5244c0ca026f9daadb7a1f3b4f39f38981aacf
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f8dd5564 1428 08c321f6b655b54d4438dbc6c7bd9edc5b13a940df9914a1c8cee96ef8a5c501
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f97a26aa 1068 8a01242b2b4d5c1ffa2eedaa52398e6494f285bd8b62d0b6243dfbbd717ca02e
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\f9d16285 1516 4bced00137b15d63be49190dbe7e4a2c83e18be00a243f6877d2ddef7b8fe43c
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\faa4f034 2276 4dc8a2d5f60998f3744b7a42bd90685755fa32119ec77ac57dbfeb83c84ae2d4
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\facc1024 1748 3d2e2ced67caf20fffb9e495772adfabd2d1b93a1e6976539be5c084bd773ea5
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\fce5a52b 1484 d5f2dda83eaf8d1ae8b9207cc5e21b20a5197d05b4a870dbd46cb47d176ef3b7
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\fda631bc 644 4e8f2c6285f8227b932023a2435180e3aea91443ffeda21e83906885f017e311
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\fe9f6b4f 1020 2eb67e152b653b954528f5587598c3cb0baf037b0b73c71e2e7a4faa9e7226ba
+C:\Users\W2Std\AppData\Roaming\openmausbot\main-compile-cache\v24.22.3-x64-c7cbf323\fea718d5 876 890e028a62c3b927a3daeeab9b14f5ae3538b297fe6d6c5e8382d38a303991ea
+C:\Users\W2Std\AppData\Roaming\openmausbot\Network\Cookies 20480 40cfaef080aad157b7f8e0fade5b8a83ca8eb2a84fcea586458803c1e4d32e5b
+C:\Users\W2Std\AppData\Roaming\openmausbot\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\openmausbot\Network\Network Persistent State 59 226eec4486509917aa336afebd6ff65777b75b65f1fb06891d2a857a9421a974
+C:\Users\W2Std\AppData\Roaming\openmausbot\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\openmausbot\Network\Trust Tokens 36864 8b5a62a399e316009e0c0ee1727ede327893d7f82f38a136e795422b3f9c333c
+C:\Users\W2Std\AppData\Roaming\openmausbot\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\002640ee 780 d97085587f4ab4ea5947b445c2da149018e3e38ca306aa67959f28b87016f81f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\002b8f07 6124 fc8bab3acd7dab95889bc27e9eb01ae80864ec0b4d5b4c38c16ff686b7de5993
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\00d4dc98 2476 1a6e7ff7fda309f122c381c7e84b38fb0247aa48a170c55e4af7221c30d0048a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\01bb543e 2540 5df5ed757d6211b302a585dd0e255469aac3ae27665f0e2d10afde71114e4acf
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\025c9754 698588 3417d5c7f1a64b16cb1f43ed695d71dc597f50f5a2c6286d0116a17d51721d68
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\02dd671e 2492 9e60adcb1d7d56fe394549c961d65ab50e7d255be736b24d4a39807cb0a96971
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\03cb33e5 2524 cf2a7f3351b93cacd5956f2aa854f519e2757bc9aa7c2313960c626517b13212
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\05249d8c 2524 9a369c92b16dff89f84a72c291c7606facb121ee20837aa659d0267f46c12c82
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\062dba51 4580 efba1eead957e4ee80c3ab7b9a9338175f1b81e90481d89431c5250b615f82cd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\06c8ee82 2196 51282bcc9dcf4ee90a0f94ae101d2aeb4c09690ad9e06bee9166d3eb5a69b79d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\07a722d9 2484 14260248ac693d71247ce1ad85b0756b27950493f578d1c2b3f335e152b1b60a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\07d19aeb 1740 d822d54b13a51a998f1dffd53531fab60709b0200758045e57a55868e4fb3581
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\084fad90 2700 0ed4b6d25ef813acd6827048e848b38df653dfc8640f851099647caf944305a1
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0852d2b0 948 bcf1d249134897ec819bb07eb484ad60c6f91ea5c81a415a05966633b692deaf
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0895038a 1812 08e91281715b92d22229c828ec4c4ee885cf4b734cc0b46b85a8c3efb1d6b819
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0906c157 612 0b36bc37852ca474e9a8d5acb5f91e6e5997c997984968369846f0d939b1477f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\093620ba 1484 c07104edeaf22492a87439c3b076e31a9db52e75f4aac29ab65c316d392adffb
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0bd7fd1b 1996 2e758362738f26b085d780489bdabe2746c19b517b016f571cd48d3ab0642997
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0d933015 11468 9018a311b9ed2238002065f9de682d110b4bdb38d840c1dd4704814f1d457d43
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0e7e50c4 844 fac6ce4eee95ba01f1fc1698ddea71aa3c4eb646f2392200c63c5fd34ce6b55e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0e8f8047 4452 899c870aad1b3d553d1a0eabeaeb2172709a2a09ec10944c59352323e8e163c7
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\0eafa631 4124 344aea32e503f4db1681885057266652263874ce3cc5fa0872240f891c16b4a2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\128ace15 1844 4f10ec1ace2728e2b2244a7d5a4dd380cb8eb7dfd846b159e8a5496503754f12
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\13e7f776 18772 289f6c53ebe0b710bfd4c5cfc29ff1a046699891653418391e8fd957d19f066c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\16f557ac 71316 d5a11d2bd95e6452047b63cc4e60ab33cbe0c8e886d14e628dd8b33f836a71ac
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\174e143b 1460 a3a0587e4e2eff2017ed5605a8ca57b61cfef781f33fd08ca31b6c5e54517b6a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1925d552 6188 a53b2c3e0450bdccf35b0adefdb8d25cda9156b1c695bc2f0515b4e10b7c0793
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\194ae96f 2644 e98b7f16651ec77a153292f62938f50814614a544fd4c81365121618335b1f2f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1a750c1b 822276 96605890a2a28e701e105e45039d00278f3930fe70ef717c9535e1eeae40aecd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1c958eff 1444 b330ff933ab4b6151615ca10fa907ccfc0b92cebaff43103c6b6cdbb96ea03ed
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1cda7388 5276 aa901d503cbc72d981199d3223614de385a7285f683bcbfbfc43912c126c6d16
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1df0d831 2428 9fa11515cde35d0b42a98f016568069e4be1c1cf97d76145f6d590dfc08808e4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1e1b9b49 5124 705d635636633b436a9a97b1c378cc5794ecee90934f7c22e129c3382392909b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1e264156 2348 219b60e889c6cadf03aa582e8e61fee99f3a5692b419589fb2b39a096f153f3a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1e7408e0 860 526e8ddafd26c99f5e2d3d5dd97f4d4eddd5eaca5e4f9479a4b93dde53c00625
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1edd24ef 1180 6b46c80ec0d05a1dcc8f851b7105053f71d606fb3f2b1c9199ff25789eefe925
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1f0d53f9 1740 d5b4635e153be2e444a82b6da7ee17e46808aa9902b77de550911c08cd88cf5f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1f6d2846 2780 6f8c69f4797a65bd08895202ea1f832e6417d93947a949a9682106abc99d541b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1f8e4517 2428 17d513060d661fb558863026ed9652ec3e27b4365e9fe371b8fbae7dfeabb31a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\1fdc30db 6948 80eca4d50d00c0de0ab1e5bd1de096a59d3f2ec969f508a3ea04c66130864351
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\227dd12f 2428 8939c585d03f64665e864d4f2d0f6dabc746891279ffdb5fc789e7499338021d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\234455cc 110852 9f25545cac3a89354e20ceb3d6467c3ed19556ce72834b50aa22ebf99af4784e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2355e150 2516 fc29a0b19a20a0efe0e64e7a831d6c70927d0698b311c730e75abdd080e9c522
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\23d1137a 32596 449b427ed48ba1c5db905f5ad09ef6a8bb0c412f01856ec011cb6069cbfd4420
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\23d1a454 4044 90dc7ab1613d9824fe9e02eced7535636a753e4816c0ca311e17e9d48a549a3c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\24f4a57a 2268 e60decab5f6398a3dc3cf884942913b813e27274c6523877de3db4e0cdee71e1
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\257074e2 2060 84cb8b3dd4acc09cf90f02b0949665b203a4d4790e13a9499ec3e3d4ea8c265c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\26476bcd 93660 2b25315ade595b37f0eea01847afabf3215fb8e6c0d0724f19adf92c8cf7dd2c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\284644e8 1500 c34a90e91bfd6099e9cef06ae1ffdc629260a5d6800a688fa8ab0984e83afa3c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2a747be8 1748 077d8057e8ff1f359e48dead9995a4f9354a9eb4acd9fb33ee96361323381db6
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2b5b44ae 756 7fc93220772e555a2a81582bddb028ef2cc84005bfb18b33922a397c7873c6b4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2b8456a0 3556 f147b13c169e15993702b838288691c0304ad26d0753e795d479e6d21671f46a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2c759180 2540 b6d4365c3f088f723b310e967d34676a507d3a831714490d8071200bf397611d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2c9baddf 2428 afe326ae36414e83121d141aeca3fc3d4e7ddbbd0e4b141daf91e3778ca7eaaf
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2e62a367 884 c061468f5c8e47db7b2038cd29578eeefdafea403e0133840cc060c44253d4d8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2ee530f9 2428 e3572d7bd695e43813c5fb6963e1282d9f8bdc4041991b4ba5db72396f56e84a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2f4369dd 4612 0b73f831b7e2b3e2301e7347755be50d635759e28b4b0a6c458c0c65e89804c8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2fb05c33 2420 fda1a1b7fd7805a9a70915125ab178c6f8a1bbafcdd88383804d6e907b231a23
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\2ff421b5 63468 826fe443ba6b358ebdc00163eacb71840835f192b8ff59e567c9e5fc95fab0a3
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\31568e76 2740 f56c8c93a62b1be8771961fd07750e37dda77377b4be099e2d1d38925400fca8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\32adbcbb 892 843782f969e0595bf78016b45f1cdde9df9c1855836d739c71762d2ed9854bd1
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3448e0c9 1628 4f7caf7eba489e3c7a1515155058434e6c86cf741c3a99a788232d95e7ca86c7
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3474bb2e 1916 47e21da00e0de83e519ec9f581400e6cacf3ed772f31c2202f831fe99761c974
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\39ac803d 1820 2c4b07b045113a90a85125fb57137166fe219a39c2f6c7135d467edd59e45692
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\39baf9b6 18804 49ea6825334ea0410620f6ebb8b4f0bb0d956a1ad9f73dc8abf9ea8483e80ac8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\39ca048b 2580 0f147efbfa1609e4caef43fe87312f3a2b7e59a7f791f5de7d7731b9460639a0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3a1d793b 2916 4a2cf70e8160209fff0c67b783fc9f27882ac1451351b973fd297bc27115609a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3a86be4a 1332 1421c657c82f98642cf626ce1fc2493a72283e7a663245b8295043f9d2ec3549
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3b478eb5 5036 3dfb3b55d4c27efd9b7527dae0726da8666f15a309bb9095b3cf8a32495d33db
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3b76d5dc 4932 8071d3ab8981895197f7946c010489f997c135081b545b34b846933445c713a9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3da1942f 988 aa167ed86b9be98e8b96cc1236c1932eaeaa8bb8455d66d75d582f25a00acf3f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\3e33aa40 1564 00d2d9f6aff5ede3db45c69843c821135e76d31f5b838f09c627c698b3947f7a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\42a1358c 2172 143d1acb4c651251277cb408b71101d4323a9c94e3e9158462bb58265732b34d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\42d1de14 5196 ef9deffe10e8787fc0f85aae4d614f209c75ad9ce59567fa42350fef42dbea41
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\444e7912 676 caf927b20ac7f3e3c73c8bf3d4f271e7508cbc747642269ff14773968d035081
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\44e4cba3 2164 51c039481a8100de05a8a528c4510af44d8b762a56e0d9eb01b3c9180992a34e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\47f8732e 17548 2cbcf764795ae9972f29cd9b81b53c35a8313f5f322674c06f9767407079ce78
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\493510e8 1732 85838a066d6925bb2535de257585eddf9d20e1713baf3c1ca200c83ae7740ed0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\499403e1 2420 ca6ea2cdf359d1f4b140562cfda083a2a40f1ced9973ff2943c8a71f402c869a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\49da43ee 1068 890af1a30562c0de85faaecabe05f8731d1db529ab95b6bfc20a9835365324e2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4ad9b8df 5484 4ff4cecfb45a00e89430fe4103742a353f4f36bd70a89c101a2233158a239414
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4b0d8670 772 3b59e5e273bc35c61a5bf6526727d0edfd7d5c6253c9efb5a3bd8571768e9d4f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4c22de4a 964 08bf7f973b0913800fafc021fd33ad2a048754a09e08ff839045c75836a5b333
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4cbcfc87 13244 cddbb3a4aeb960c57be80cd46fb5fe80213aa07fc68087bf9f6a98583ec90ef2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4d22e239 1436 a23efabd8a14644b3635c4fd06adedebf07a84c2ecb8a585295d52caa80f4dc8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4e1d0584 2044 8ef1072b0f06fa7b5b32135e33751c44ef101a31127df357a90a6623b57faa96
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4e4bff71 2292 277f7a9f4f4bc845391f17321be359741d7396019cd0f123583c8683911b349b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4e886145 2380 4986b55b1750f7585fc46033e9d7a93204e6ea7d56d06786672978dd64fb4140
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\4f1188b3 1620 997f3e50f5223ae19871f632db72c3dc9ab4e77ea91474baefc79a0711bdd6ff
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\52572b9a 2420 aefdde14fec1189eb053f59d04bf1be1f83d6412ea35c147fd0d7f51d02dd2e3
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\52b3fd6f 3308 3d51b33d2eb234bf114643d7a7e03e2991def9fdcb207b2786190cc887b6fcd0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\54079d65 1484 c56aecc87e558fb33af6b6e1b614f011df75735fcd121983ef87a4e399137678
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\54af6675 1668 54bfb63500113e1c87ea447840678ed2fed568e0ba6dad203833f5b92aab818f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5b9006f6 7316 44b7c9bc5fa460883cdc03067324375f5db8389df61f65371471c960ec2cd97f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5cc1c882 1804 02cb908413503240b95c5657b4c17df4c0a88463604a0cc7fc0864d8fdbbb64b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5d6442b2 1780 a01960fa20ce977a251600719676a82b8c1367d3478fd7314f47f227bff477ec
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5d7b9eeb 1756 05fd0f7aad16201e7e5661f25ea8e010a32f3f7576da1ac91ea95af68523d0ac
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5dc4bc2d 772 2545c1d9b4b4744c3262297a26d0149ad0c063cc4f423be8b16174c0388f0697
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5dc81462 2540 86c172944704cef178a61aa0b08eef00609e254e99cfe5e80c3ad8431841294b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5e5196fa 1740 574dec71668cec9fad061598c95056d5c586b0963b7c329fb4f60d07ec55c525
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\5fa74ba0 1052 3cd2a13613b128992b15c050ad7dfc185fee7980df48d7854eedd5f7e1a26d40
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\601708b3 2484 6089043f14cfcebcb1df68d9b10853b424196f6bc73667a41c4fb4614e4837ed
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\61db20ca 1148 5985e1f89be86c2c5aeb1ce5dfdc18446f13713792515e74cc11fa0bce2a2124
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\620c6814 2284 4a2023d3071c287ddfc28979384c7b67f9a4fde38404507c581e4a6b6a117d66
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\62de951d 2012 a8dc274160071004f091c59656d75d3b48da1c641cbade421fd7afaa354538ba
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\62dee4ac 4116 f73b4b2b75390e2030eb8e8079e85b9071f5d2d9ba28ce5463040d07271c5c24
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\63f19e7f 6268 df78f9f461f5934cf03258d320b215129a4649a5f476f3961e28a1707bb35436
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\64138be8 15748 f8f168cac3b329dd39b9c0abb81832b3ea687091771033d016e4079afdca6b54
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\64aec5c6 1508 7dc0082d19cb9c159880a71dbff0e399a9867ff8a9c654680255766d916a84f1
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\6598d71b 724 86c65d42c35d29e893761449ab214811d5049c2ec5654a96c12f586784546f5c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\66b114c9 8852 0bb291c2dd9948480a1c0609df959013864de27dfd4c3581904e28d6025719d5
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\66eeb45e 2540 0400cb4c75fc8694cbb5be67aec5cf3092d07bb2209780dd17379b8a0b4c53c8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\673f7749 4068 05d069c7ed5ce00d5da3248a576d409c5b803b264b03a71ed7e52500b9e0cfe8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\679ee382 1908 a44e7055545a91a8ce1a4e78fd2796fa7ae7c1f9e0e8439eb3d9830a29152c99
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\67a993a3 1796 c8347f0afa09dd89cacdafd3080619f557b60c205732a5505a190babc750fcce
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\67ac6be2 2140 9f63d41f59e80e07cfd5f9d597857bd235cbd1692df2b3ac2614ffcbd202529f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\67c165f5 1492 ae018555a616b37024b65886769cf55c5cc168f3e72497b8c6bc71edf869bbe4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\68079980 255972 e5a37a6c82197e8c305abed7ef1efff86b3dc96ffc418b6c0f825421517bc5c2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\695b71ac 1396 679a66cad57c19f0f4d9ff512f8c6494c802251b0721e4a62d16f2080b4dfd29
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\6a6406ed 2220 c3b0901afb0dac83dbb5c6ad45953911a7bc8a4cb79d3f79551f64fb28d45bd9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\6a711802 2980 4f35588d6a31442be9761bd38aef7b6fc68f114167d5f0c71cff727a58e5a372
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\6cb9b2be 1652 9b28b97d037a77d62546e9d2d2cddb76060efe130c6c55a37ce7d56d23a226e0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\6db56bc9 4188 ca8a3367b0d043115a22cc8df6af5929118f8dbc96e8302fb6d1de0794c95cae
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\6ec496f3 732 30a21fffc579f4c871ef38bd11b2f0c5b54836a7d11deafda0202c8201d9e230
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\708e1be1 5300 b26db2439442b9bd8ae77ac8015224836db6508184ba7625e8c84e82e1ea81a8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\71748ee5 2212 bbecb947583bda373a93b852cac1a1ecc34bf9f0d7ec2905c1a74512c4058d31
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\717cc68d 3068 9b5c423f1d7192787821d916ca9f70d61e125c9e5ac98bc20f5186dbb3480a21
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\71c0180a 1252 9845b96905ee996fb6318a71a366ecbf9e9da3a1729492181f378954a918aaf9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\73ecebd5 3100 71430c9d1758f1dce2503e6446e22139ee8a0ff3fcaa4339290710220f07e546
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\77beff3c 1484 3e5219774ad432d935db6ad74308ce1c7a8c0cfc39d8be1577ddc49debe78218
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\77f2477c 788 9fc147a174ff5cd0b5cffd93208becc778b5fd01f3e7be8f5521d7edc749b47f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\78a6cbb8 2548 b44029d235b5b8bf529cc591631085382c0089c2a90ef85acb6d7b0db334198a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\796eeb5c 2476 f9ed0643c097a9905a3142fba278670d61b32dba474977f4b35f077d2d86a580
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\79ed0498 2940236 d841e8e86bde75c44a2d10df0536b95e192b0d090f4098d0e218da9950b5cdee
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\7c940a18 1980 6534920fcff57b513e5f995434d92b2bd81db1cf9476fbc55cffafe2684419fc
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\7d81f20a 97692 049e9285279752edcca217ff3e15ff9f6adc715be79bdebd650fdf1d1f4b6667
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\7dc8ff75 2292 af6b36b618b0d317fdf02d9bff4091f4d264d0a20f2c641492bf4ebcb905914f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\7df2883b 2540 68c8219489c77d70c7042c0f039d355b6aac7358a4770e83dd1ac3e76ec78107
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\7e0c98cf 716 cc47eec968832cfe5456ce2befc490cea7a17aa8302747ce15a200bb2269e9c9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\7fbe172a 1068 0dc0dbde4f29f250b789849520761f7bb98cb98748e99ebf236d142630ce025d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\809081e2 1884 33868d0b2bdc5cfcdec59987b3b3899384574bb01cfaefa4df82aae5ed704be5
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\83428f3c 1916 0672246448409ce5992a197aec9b08ba3f9398be2b4ffac5fdd3466a29300896
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\83887eb8 1476 6d67784a690df6e41a8274e2423be8220f78eb4604768fd927937766d6ae2bbd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\84640a97 796 df8ac31204fd893e74684d937a13fff6203acd73fc604321fc2c5cb010dae52d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\863cbdde 2420 50fe9ffdb43be83b9a60241fbc3d573b4a95f190ebde74e22060fb74621ad1a7
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\873ed7dc 2860 c28bd148e77245f18b3e21b50fcb724d4ed67b2507401495088fc19d27deedc9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\87a84bf8 1788 e6ba9598ce004605d3d2c89a0de8cd033da31242c32fc337268485fd06603484
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\88123002 716 2b6afd8f800adb29bc6c64eb72fc00e43567b8c1cd70d2311f0273b5736c7e9c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\88c61a75 1484 af8207daec101a71363602b650531c5f55771f143e8d040f7e33fc63a202dc3a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\8917bf49 2500 51bb93dba2326300cfb403c962b4accd81b6382b4337067f01cee2c2b95e79bc
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\89e6fcfe 7644 0d5947eaaf19f27f402cd9c333f2b750667a37a78ebd78876aeb8f79e12380c4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\8a1cbc7b 2148 f53fc5d865c77034111dc5c8bce621439a8b9af918ac9ead75fc8a631c6b96c1
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\8a9d18d2 1812 72c38cddc5dfdb62ebaa5f8772b092f2e50afa01283b51dde6acfbc1a8540b43
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\8c9c5a15 36324 ee577187bf90eb737ee6dfb42e498eeb56870f8774cdbd196b5808a3aabcc6cd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\8f84cc4f 1972 841902a6dbe103d08d9a00a3629aa0c01fbcef5e3bd28794acb7ba85f3433e5a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9245b374 59476 0473b9900fa2ab8535243f45f0aed4b2beaca4e4ba362107203453640accd94a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\929af209 3532 c52db51496462682fc2a2c46f1ca48e6290113f059298f51ee368494653df047
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\93aac4b0 6964 778a266494632950809cbd5ee92439ed4bf96ec4371df4d3ecc86becebfeb02a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\93b30480 796 22e0ec7bdc53b416a85bdff2c4b9b3b3ca61801be3d2f28b497e832f88f31981
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\94e569a1 2684 6a653515aaad436b9998b08cbb548e2131e1b5fe0b02af73b5d331f2d631ce85
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\97645b82 2236 873e109ebf054b9e2e1e0481e49ed236cf60d7024260f197ad5912e122895f76
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\97c412cc 28036 e76252c4b4635b1e7a81ac20c605392ae4af4a5d2e3c53604ce46fe8fd27a775
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\98792198 876 a1897d5ba8bd7261169f93671aa80a13f6a52a769e35005ab2853d51e47de67a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\98d954b4 2380 e4adc82cbf8df030703d3a1cf0aee33413e4c4a8524a0f0b2a84fb001bd36657
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\999bad49 3956 490ccdfe75cc046a8aadfab30e8e507f1acbb57bfba28c6d8494f3ccecbe62f9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\99ed3214 1452 a688e523be93df2346d01b0277f3e311aea75bb499458fd30854369539859c5e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9a599b57 796 fd7241a69675da6a0eb6e3f870e727845be172e29ea54a687b76583a0f877249
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9a59cc97 1740 49bbe094307cbc2f4cf45f3496c0b8438779a2c70a7aad3a49674fedfbb012e0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9b548ae0 660 8f85811f3009cda335d2c41acdd27e11c95e704470b388f92cb2960a27a2d4b8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9b86f553 2324 6177ccec01e0251ca38936828aa15c5b246acc3bfa81af1de4ef3a1d787be6b2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9bf20e75 932 d11a73831c34e457c2a314871c73f5c540eb128e150b55b8166c7592e1db920e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9c295b79 1804 9e7233163b1ab0539c966063279c007d014c72bc4127dc95700d4f8524e9e4e6
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9e2ddf92 804 3d1745e5c545ef996a61c341b280ecd87789a716c68c01ea5c03c009769b2108
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\9fc18c52 1740 9b6572a055fccc0cf1370f0682f4eb060a754e593eae8917545b9a03473c5e59
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a1310f1a 14348 c8aba178971591390de9a5603f8234696b0589bdadb3782ab44b18b6ee86bbe0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a206697d 1492 b124d21ba14aa52af81e536e666efec9eea1fbd3a537e44efaf9dd3e29d10ade
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a28fb408 980 0656256be47ed4397061d80d570bc3701abe45a4ca0d118877715ed5f3c1f309
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a5fe9bab 1796 852e5f271d0cddae7fe337cc780fad177bf4d9d3893b28213e4f1d684e87ef08
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a7eddba2 7140 ba344c19f7cb6553e249dfcc9e5cf6c9939e746d908cce83b7feae86be9f3ff8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a7f5d912 940 2c1be0f1742829eb2f68e6675175cc66497fab846403213f4796f06ac605fd9a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a848cf3c 1396 57b3400134a52c998566764d45d5aee235276f10db3582da9773b07bdb0ae02e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a8801577 2836 f072c432d1737dc34f272713cf4ecbbe0280771891f9b4bbbaa7269c2e4e4911
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a8f3e07e 9268 7539a6f3bc63544ae1518f7159809ffd2c3fa5756402c8cf2f6bbb235007b3f5
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a93064cc 1476 41a417e4a1fdffd037f9ff028b48897437d8dcd94fa77e9aa0fbf05bfdc1db31
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a98b16c6 796 15bfd307ca2feabcf459f8c5ac94d45e7761ca1250a7e2a78413a27b4895ce6b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\a9abeb4e 1268 d684dce41092296b6feb8601d9df27b76ad7d4bc43a58d3ce172ebdb284a1f3a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\aa3bdee9 1148 ce80aa158d8db91606e5dbe3d0b8139914290c425dbc839d4b2e742c213e1dd5
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ac3cd911 1444 763a30e0c45f1b4226f1c901698eb9deb0cb897b1e6b7eabce41ac589f441b95
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ac6c3fac 2148 26b7d255cf0b5ab45fac5a21c2e0439ea33e67360cd108000979ee962ff4bde8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ade10581 77164 a0abfacc3222f10a00e0b02dc71eb1310aaaff44469343f84233fe1fa0b4a965
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\aed77b39 740 119c48548843b27a1caf455d64e59ef43f8aa49c18b41fd23b831cf5ef21b867
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\af052b4e 9668 a06b3a07c957e983d495727eba64862198d9b0fe93964ed2a877faf60b745580
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b0b7ce5d 2756 4f3205a6d10aa965921e63f58f7c71c7ccc0eccb61c2e22d9a65cfa23d243c93
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b0c9c934 2380 16664e29c37971ce58f7fe9d694758e6ad5f7ac4ef398769c18e7ad405cdcf79
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b1992786 796 30fe5c8eeb65cf800eaa2c37d4c47d48db8b7272f6c72e251b38ec12a72df076
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b263ad2f 1756 874d94efacfc4d363e2f142024e70568c5ba10b42a45b8bad87e41df84ecb9c9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b291d09b 2492 b97907454206ac59e9ccb1c994ab8b9a94fe43cb1a9e2b98b18b71c999851811
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b33516bf 2036 a49483620afbbd6133bd9512bd408dd414c4316d068adc671cd112cef0b4e1ce
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b362a05a 2484 72364ac14b07007d0b2aae2d482db688c0344aa9f6022b828f320ad3b3bb4096
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b3a49748 5644 d197e2a373eac2a9b22f3ff0f2902a9c7b4134e2691f81d90779b1948c38e1a6
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b6c2ff59 4028 9e428164bd35608a3a56529082d309719814f8d9f76aecc64f2b24eeae33c991
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b6ee1a3f 780 356275aff6b9d71e518d9c8fb5c1012f8b61c5bf265e71b1abd4d55721491bfe
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b7f18e45 2428 38aaa00997bb454de46947aaf477e4bffced691cc3029dad3947cb24124b15d0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b80c11da 2620 e5eeae4db8226b3342c75ea8a7aef87c7541b9d6712bbf3ec3da616e455882ce
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b82cf7b7 2412 63533863cdd5b7bf9f9f9e449504323152446e14e7d62a70e99957a648b6fddf
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b8a60417 3068 dbfe5e9130895f0798b62598547758822685a0c3ea2ba14e0ce340e1d1479e22
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b96b909a 2132 fc5eeb0315117691162149100e343121ec0053ccc13f209c5a71922dbf9b189b
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\b9b5fb9f 2924 f5f2fcd09ffd3dffc006ccee8a38d8e731dda6d1fc924e355b9d4253b8028133
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ba93eafe 2092 8d1cad2cf4cd3d1defa5474962e3797ff2f0109255a906148e31bbcc557b27dd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bbab37a3 6276 4cc42225c00792d2ef6feab839e34e9191f9b9b8ebc6721c1954b356c123f308
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bbcc2528 2508 4ca69c6c0e394e1ca7c1245fa2c84a0f14a4556d48dbc67c5cd737a23eba99e4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bc74213b 2636 fc24202eee711c3bfcbf27100f1846a6ab023a9161147069144a3e9209e845fb
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bc83d265 1868 d6c55dc784386c0793cae3b30523887c343d240d5137b811a7e781250113a20f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bd63a7d7 1460 ff8f8cde76be67d14a9ac964133a0899b924241a7308382af4f56c6a0dc1eb65
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bd64ab4d 1228 7419924d8aa693dbf4bb4701e38a28266df803a4eebb827f1ec25c8207f02b73
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\bfcf8d2a 1436 b090a3546ad8b46338156f7535bc5125d95bc60a768b3554728e735b1f1b26fd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c162967d 17892 cbad571d0f463694693bd19cc1ab6fffbd12166bca41f213045d22993225064c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c1ee37d7 9548 0829826074bffad382b9f804d5c04bb5646f6bd28a52b89420a1305facae080f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c32ba16c 1508 67f88ed702d5276e85e88509e306793a31c4ab8aa3dcc9579ec019cb9159dcbd
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c37706c3 1380 46d8cb35bf6d82ce53087503e193b8bc9f5b3c9e0932b9bb16646523db325801
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c448176d 5492 aef60e66b19f40660ddddcea2d976cc2596f584aecd2e4a2d9facfb6c0edaa08
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c4a1d073 12612 e7a9a36313c233c53d55ad265bdc455cc6262e4ba76316dd8b8fb7f6355bc019
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c4a6a2c7 171332 787e12467e59deb3679e1f12e2e9b57177bc4cef892798c7ad96512f26faf842
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c7f71733 1764 1954c108971face5d9819e64f7486e41f067a99fbb191ab611ecb1b741cc8a9a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c7ffef45 44412 4662b5668f17ad1d2e3962728f7a96cea7ce6cfa60d3fb92a819edf9c2db2b0c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c8a14d22 1028 37c6b9f106d5fab440d9d93f1ac32e9cc135cc4a358c9a2b7a33056bdc5e9fd0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c95e4d0f 2380 6786fcc09b08bb8f576fd815fa0d077ffea533ec7c111b31475ea52140936fb2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c9756b5d 2548 c8458257553158612a54819a439d27bc24505b4803351084d9d925f62398197c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\c9bee4ac 1476 f8571afe494dfb0d457c88451f3d55c8fac5501c0a58bd919fa628cab1181b04
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ca59dad6 2612 7c281cecab738698a22cb776c5c91b76ef392e78dcc2ba1c3ecaab02dea788c0
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ca5ce616 804 89b89341ef0eac183ff18e1ca86b6620043bb9a97bf0b0aa54ffdcf8ef0c8da4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\cc9d9d05 4780 63290993857ac501d86547e649813ea6cdbeb099df35293c862d204d27bf2c2e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\cd6378c8 1836 1e50a29609fcbbbbc76db45ba46412f4cba53c39754753035d4c136473ac197f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\cdededa9 668 d98b69fb11ed0b91317cf665efcd4d48d47153d8cba2edcc3cd1ef008bca3f44
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ce85d16a 2428 64dd7d49600aa6aa15f192cb2768efac8245f1b3b7639869bd5f8aede1fd53d3
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\cf789a7f 684 2a278815cca5062ea9e911661f24acc4c498ed03f95c76f571196b9ed886ed59
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d122c62f 1740 a1b59c76dd151fe49a699e7833a2d1aa704769483f1c0bc882852738054044fe
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d3d904bd 1860 db95486286bf58945932943b81909c0ba8c9de50ce5e6a459295aae30d91065c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d4d4cd4f 2180 6781ed033ea2efd738eec5b552857ba75e44c4eb052dd20735e444a890d46863
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d612fcd0 1636 7731efcb726fac6d387688306e8098346ba6dddef630a33518628981cb31cc98
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d615884b 28796 e850372d6c377259b3c953399a6f54348e92eeb80e9667a9eab6803b59e913fb
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d7038a56 1044 25a334ab28403497c8c99151d938161a74320de499182ac1ee9b9f081c63e487
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d7a5790f 748 946362fd7c65b0c57f4a94085e9817c186dede750259ba51e010321e0ef59b6d
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d80c9380 3828 1f9792d5a47f12f2498801dfce80a03858428190c30b5c475f5b62a20a04d170
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d870fc07 2420 36b27c07f557f295d34d04f60b25171c46e8d1fafe1a989dcc0645e7396feea8
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\d998e2f0 6052 f94f3fe80534f8f0f0da280d1fb97a50caf0040cfa325dbc4ee84a6b92e9ad48
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\da9c434b 4108 cb759f9a60470e2f5dec2c69afa0dc04c8d0a1a977b20a58d8406d1c788b9bb3
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\dadbbcb9 2436 852a8fe7f5e895836214ff0e30020df9dd94c64056cc50728c3fba15fd409d81
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\daecf33a 2828 fbf49df23ce1a91b6fc98feba0dcb2d44b7d2586ee59edd6e0be10fdc4f0394e
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\dd012dd6 1500 218dba01e90f8657d0063bdddc00bba588b45196170ebbac9aaaa0b0f8473bac
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\dd4f5275 3100 418959b0b244ff0f83e43f0757d225128bad9e1573f4877dd4f01e75ce41f655
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\dd89e3ad 2580 9cadc537972fa1dc0f700c1a3169e5b974f7f5b84947f8b14e130346c4c2db3f
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\dfe3fe82 8092 d63f93f26b99a2e04439e8a8b4d2e875bd7a02878c61819b2f8ff694a36d53ee
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\e0b6e49a 1340 f97d70d9785279e91c032f73150312405854faae599b44fd6703dc9a837e8e46
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\e0ce632e 780 4c25f4384034aa65025c0e07f8f04ff5c53b6b1863b6c44987d0d48c834b2e29
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\e10fe35f 868 8479f42ef8f1c92e856b093a43800c7ea6bf5b193457d4a2c4e0b50d4ba45f43
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\e1d3b7bf 1484 bc5b2c5bee1493430635ec1ed7f882fb9fc2ff041a9dd0e5dba981701e67ed58
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\e206d367 21724 224d4147b8e153c6224970912ca6b1f260ef3e6ef8925e27441c6cfa2b67a7f4
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\e21c154d 56724 be9ffb33c875f55a0337697ed9974510e66d743af6ea5fc4a60fe5bed9af9011
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ea155d02 171836 4b04675685cc6ed83ac3c8507e6628f1081a562c14075a91cacff45b1e27e0cb
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ea998d3e 11340 9635c9c87e713b649a5d290db846fa2052c32a703d54c9311d086851a79865de
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\eb64b660 1484 50b4c4ae94d86c50e0ee5dec1570d985adfbd7bb9e9b9d724eacdf46ec1e43fe
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ec478bd8 107252 c8cc36d95b421c3b9f707945c7561cb954ec9ace17ae57faa7d38bf8559869c5
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ed0d8b95 772 d7e18cbb01ae10dae83fcf235eb04b7d3c34f1d55bd8f0e26549497a5a497c85
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ee9c0b65 2580 d96504445ffd4d24da29d38e279b2eb801d66c903b8d47a29c676b3478fecd84
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\ef56744d 2516 530383fbfe918e48432babfe7f68c25a8605ff3eff6d28d7db625cefc5ebb962
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f07df116 45356 f3aaab4c64213428e25d0523d25b16e4632df3b73aaf295d13178cede315c0a9
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f2b25d3a 2380 fad60100fe2295a496fcc67c0f54b335c29f794e3eaf9260a3bd7c6855cf9f21
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f329805b 692 6c1365a63f04d93e83a1119137c10c07340c7d2a27bf90c0f7cf5cca0466fec1
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f467090e 216444 3af5b0383aa1c066d3bf34033f7a72f2ef05c81ab9baea82c9cad293546d8ee6
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f5aca81e 8412 2df23580521ff5405fda4543f66c9486f3e316164f12d91d37fabc5c7628793c
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f6bf4691 1524 65d110c5ae8f6981c155620fa23a397363a19771faea0e9d24b43308769dea91
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\f6e35985 676 f0e3a2cebe1f4a33520a8838b9c060060297d7a19ea11f4ce75080c1ee83b675
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\fa30c057 1028 93ca80cfcc3216d32b0e665cec66baaf96735656b0fb450cbb429601eab6f76a
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\fa84fc25 2572 510171a31111a524a28a77fb4aa248b5484b701f6b42fc14562b744669fc66f2
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\fa9c66ab 2140 466a62ae99567486ca17ddf1ca14e726401cbb737412f54dde5327de4ccc6faa
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\fd228c4d 2500 0cb33e9d1f35426c1348a5dee7b9b9b342e0946c189b1d9820523d8e082cf175
+C:\Users\W2Std\AppData\Roaming\openmausbot\server-compile-cache\v24.22.3-x64-c7cbf323\fe654f4a 860 dadaa030763a565d8394c9b725a9e1bec15c6348fa1c21a7ff084dcb24c6feea
+C:\Users\W2Std\AppData\Roaming\openmausbot\Session Storage\000003.log 244 4d3388a75c9297a3aa9cd725a45126bfe64abbea0adef6a1c3840de5c269d867
+C:\Users\W2Std\AppData\Roaming\openmausbot\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\W2Std\AppData\Roaming\openmausbot\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Roaming\openmausbot\Session Storage\LOG 243 e24c6d5f13ab1ce5a83a2c3c7960ab61d70c5d2d449d0fbeb8dfea20bc383613
+C:\Users\W2Std\AppData\Roaming\openmausbot\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\W2Std\AppData\Roaming\openmausbot\Shared Dictionary\db 45056 fbb86c665b2fed35c372ce8996eb1c4e31082aedd6ad5fc6086cfac889c3471b
+C:\Users\W2Std\AppData\Roaming\openmausbot\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\W2Std\AppData\Local\openmausbot-updater\current.blockmap 283771 195f4de37aa567976221e444ad05f65577257e400fb87aba565a39fbe3596dc2
+C:\Users\W2Std\AppData\Local\openmausbot-updater\pending\current.blockmap 283771 195f4de37aa567976221e444ad05f65577257e400fb87aba565a39fbe3596dc2
+C:\Users\W2Std\AppData\Local\openmausbot-updater\pending\OpenMausBot-0.1.199-setup.exe 279610980 e1cef4b40d627b10a138dc0c0fa88c97f3df74fafb8c5a28d33eab058f487b8a
+C:\Users\W2Std\AppData\Local\openmausbot-updater\pending\update-info.json 175 522cc8557e74a41b727987103b9979794946b30dc9aacec52fbebe57f1b84ccc
+##### step b 2026-12-08T18:05:20Z
+### update v0.1.198
+BEFORE version=0.1.197 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+RELEASE_JSON C:\sq\w2\releases\openmausbot-v0.1.198.json
+OFFICIAL https://github.com/milind-soni/OpenMausBot/releases/download/v0.1.198/OpenMausBot-0.1.198-setup.exe bytes=276853186 sha256=a1675d44387cd4767a51c5ee8b598ce9e3187e1ca70ac356496ec7cab9b240bd
+AFTER version=0.1.198 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+VERIFIED OpenMausBot-0.1.198-setup.exe v0.1.198 bytes=276853186 sha256=a1675d44387cd4767a51c5ee8b598ce9e3187e1ca70ac356496ec7cab9b240bd
+PASS update 158.4s: OpenMausBot updated to 0.1.198
+EXIT=0
+SNAP after-update 503
+SCOPE_NEW HKCU-UNINSTALL 900d443d-e5ca-503b-acd1-193a402ade45
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=False
+### launch
+BEFORE version=0.1.198 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                                       
+----          -- --------------- ----------- ----                                                                       
+OpenMausBot 2316 MausBot         0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 3316                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 3608                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 3788                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 7992                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 9688                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+### window
+WINDOW 119 0 1161 753 MausBot
+SHOT openmausbot-open-new.png 1042 x 752 sha256=f694c28b496faaf4f417758fbc8ac3da9fe93e89279b6b54df6d05a28deebd43
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                                       
+----          -- --------------- ----------- ----                                                                       
+OpenMausBot 2316 MausBot         0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 3316                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 3608                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 3788                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 7992                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+OpenMausBot 9688                 0.1.198     C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe
+
+
+
+CLOSED 6 forced=6
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T18:05:44Z
+### uninstall
+BEFORE version=0.1.198 source=Launcher location=C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe package=
+AFTER none
+PASS uninstall 18.6s: OpenMausBot was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\W2Std\AppData\Local\ShiftAnything\apps\openmausbot\OpenMausBot.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE openmausbot

@@ -1,0 +1,109 @@
+{
+  "catture": [
+    {
+      "file": "vibe-transcribe/open-old.png",
+      "sha256": "18cd65b1c4cf53be2ba8316ae8d9a07744bc8042a291bb336b37405afd53c755",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "vibe-transcribe/open-new.png",
+      "sha256": "18cd65b1c4cf53be2ba8316ae8d9a07744bc8042a291bb336b37405afd53c755",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "orca/open-old.png",
+      "sha256": "251d9072c1172fa48347edd388b74099a6aad420850c13945a3a43cf69bf7262",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "orca/open-new.png",
+      "sha256": "cae009f97eb4ff97d6a204b3f393710e597c0e525cef32bae58274043acb5732",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "mister-download-manager/open-old.png",
+      "sha256": "e5d30d52057ff96289dfd57198e9112f7bee7efb259bf1f469cb402f7ab986f4",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "mister-download-manager/open-new.png",
+      "sha256": "e2b6862e5ad457649b2366027c74faaa871cf8749a2778d8565e0f8f3d35f326",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "super-productivity/open-old.png",
+      "sha256": "d463c318b36c81937e51de7e85ed754231b74e9b051165e90507fb604170f67e",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "super-productivity/open-new.png",
+      "sha256": "a4792eca0dd12a935ccde3fd0a131c6debd79307709dfdceceaedcd19e894c6b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "joplin/open-old.png",
+      "sha256": "f8d1b6cb578a27e9da64afd9cbd8a950c33322213db65af26b78d868e7308dbf",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "joplin/open-new.png",
+      "sha256": "f8d1b6cb578a27e9da64afd9cbd8a950c33322213db65af26b78d868e7308dbf",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "openmausbot/open-old.png",
+      "sha256": "609b5aa0339c2bd70285280d7782197fa54cdb73db81c569cebbde87c84da37f",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "openmausbot/open-new.png",
+      "sha256": "f694c28b496faaf4f417758fbc8ac3da9fe93e89279b6b54df6d05a28deebd43",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "sigil/open-old.png",
+      "sha256": "fbb231d25581b27b22818f3584ef5e8441cf5e65739a697f65141b1c87a91f97",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "sigil/open-new.png",
+      "sha256": "55a8ef0cfba226cfc4da5b8919a03e935732aa9726cce189a5b69f3621fda44f",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen nel guest Windows 11 x64 (VM A), ritaglio sui bordi DWM della sola finestra dell'app, portata in primo piano per la cattura; l'app gira come utente standard"
+    },
+    {
+      "file": "incidenti/relay-agente-crash.png",
+      "sha256": "c4f612c624d49990b0f12ce5ec3526f9de01d3438585b717c48b9b9475d7eea2",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "Cattura QMP della VM A ritagliata sulla sola finestra di errore di sistema (powershell.exe - Application Error), letta prima del commit"
+    }
+  ]
+}

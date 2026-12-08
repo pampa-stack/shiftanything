@@ -55,6 +55,9 @@ pub enum PackageKind {
     Msi,
     /// Windows zip with the exe at the top level.
     PortableZip,
+    /// Windows setup program (`.exe`, Inno Setup or NSIS) with a reviewed receipt, run silently for the user's
+    /// own account into a folder the launcher chose: see [`crate::windows_setups`].
+    SetupExe,
     /// macOS disk image with the `.app` bundle.
     Dmg,
     /// A signed macOS .app bundle in a ZIP from an approved release source.
@@ -88,6 +91,7 @@ impl PackageKind {
         match self {
             Self::Msi => "Installer (.msi)",
             Self::PortableZip => "Portable (.zip)",
+            Self::SetupExe => "Setup program (.exe)",
             Self::Dmg => "Disk image (.dmg)",
             Self::MacZip => "App archive (.zip)",
             Self::MacPkg => "Application package (.pkg)",
@@ -109,6 +113,7 @@ impl PackageKind {
         match self {
             Self::Msi => ".msi",
             Self::PortableZip => "-portable.zip",
+            Self::SetupExe => "-setup.exe",
             Self::Dmg => ".dmg",
             Self::MacZip => ".zip",
             Self::MacPkg => ".pkg",
@@ -198,7 +203,7 @@ impl Platform {
     /// Every format offered as a manual download on this OS (the web build's download menu).
     pub fn download_kinds(self) -> &'static [PackageKind] {
         match self.os {
-            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip],
+            Os::Windows => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe],
             Os::MacOs => &[PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacPkg, PackageKind::MacTarGz, PackageKind::MacTarXz],
             Os::Linux => &[PackageKind::AppImage, PackageKind::Deb, PackageKind::Rpm, PackageKind::ArchPkg, PackageKind::Flatpak, PackageKind::TarGz],
             Os::FreeBsd => &[PackageKind::TarGz],
@@ -555,6 +560,42 @@ fn table_zip_package<'a>(
         .map(|asset| (asset, PackageKind::PortableZip))
 }
 
+/// The setup program of a table app ([`crate::windows_setups`]) in `release`: only on Windows x64, only when setup
+/// programs are wanted, and only the asset that matches one of the receipts exactly. `None` when `stems` has no
+/// setup recipe, so the other Windows rules go on.
+fn reviewed_windows_setup<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+) -> Option<Option<(&'a Asset, PackageKind)>> {
+    if platform.os != Os::Windows {
+        return None;
+    }
+    let repo = stems.iter().find_map(|id| crate::release::reviewed_windows_setup_repo(id))?;
+    let reviewed: Vec<Asset> = crate::release::reviewed_assets_of(repo, &release.tag);
+    Some(table_setup_package(release, repo, platform, kinds, &reviewed))
+}
+
+/// The setup program in `release` that matches one of the `reviewed` receipts exactly, on Windows x64 and only when
+/// setup programs are wanted.
+fn table_setup_package<'a>(
+    release: &'a Release,
+    repo: &str,
+    platform: Platform,
+    kinds: &[PackageKind],
+    reviewed: &[Asset],
+) -> Option<(&'a Asset, PackageKind)> {
+    if platform != (Platform { os: Os::Windows, arch: Arch::X64 }) || !kinds.contains(&PackageKind::SetupExe) {
+        return None;
+    }
+    release
+        .assets
+        .iter()
+        .find(|asset| crate::release::windows_setup_admitted(repo, release, asset, reviewed))
+        .map(|asset| (asset, PackageKind::SetupExe))
+}
+
 fn reviewed_windows_zip<'a>(
     release: &'a Release,
     stems: &[&str],
@@ -716,7 +757,7 @@ pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform
 
     use crate::curated::NEXTCLOUD_DESKTOP;
 
-    if let Some(picked) = reviewed_windows_zip(release, stems, platform, kinds) {
+    if let Some(picked) = reviewed_windows_setup(release, stems, platform, kinds).or_else(|| reviewed_windows_zip(release, stems, platform, kinds)) {
         return picked;
     }
 
@@ -1067,7 +1108,9 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
                 || reviewed_mac_archive(stems).is_some()
                 || stems.iter().any(|id| crate::release::mac_receipt_repo(id).is_some())
         }
-        Os::Windows => stems.iter().any(|id| crate::release::reviewed_windows_msi_repo(id).is_some()),
+        Os::Windows => stems
+            .iter()
+            .any(|id| crate::release::reviewed_windows_msi_repo(id).is_some() || crate::release::reviewed_windows_setup_repo(id).is_some()),
         Os::Linux => {
             crate::release::qualified_linux_appimage_recipe(stems).is_some()
                 || (platform.arch == Arch::X64 && crate::linux_lot::recipe(stems).is_some())
@@ -1216,7 +1259,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
-    if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_zip_repo(id).is_some()) {
+    if platform.os == Os::Windows
+        && stems.iter().any(|id| crate::release::reviewed_windows_zip_repo(id).is_some() || crate::release::reviewed_windows_setup_repo(id).is_some())
+    {
         return platform.arch == Arch::X64;
     }
     if stems.contains(&crate::curated::KOPIA.id) && platform.os == Os::Windows {
@@ -1665,6 +1710,81 @@ mod tests {
             [Platform { arch: Arch::Arm64, ..windows }, Platform { os: Os::Linux, ..windows }, Platform { os: Os::MacOs, arch: Arch::Arm64 }]
         {
             assert!(table_zip_package(&release, repo, platform, &zip, &reviewed).is_none(), "{platform:?}");
+        }
+    }
+
+    /// The setup rule against receipts built here, so it is checked while the real table is still short: a setup program
+    /// is taken only when it is the exact receipt, on Windows x64, from a stable release whose tag names the version.
+    #[test]
+    fn a_setup_program_without_its_receipt_or_with_other_bytes_or_off_x64_is_refused() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let repo = "someone/app";
+        let name = "app-1.2.3-setup.exe";
+        let receipt = Asset {
+            name: name.into(),
+            size: 1000,
+            url: format!("https://github.com/{repo}/releases/download/v1.2.3/{name}"),
+            sha256: Some("a".repeat(64)),
+        };
+        let release_with = |asset: Asset, tag: &str, prerelease: bool| {
+            let mut release = crate::release::release_from_sums(repo, tag, &[]);
+            release.assets = vec![asset];
+            release.prerelease = prerelease;
+            release
+        };
+        let reviewed = [receipt.clone()];
+        let setup = [PackageKind::SetupExe];
+        let release = release_with(receipt.clone(), "v1.2.3", false);
+        assert_eq!(
+            table_setup_package(&release, repo, windows, &setup, &reviewed).map(|(asset, kind)| (asset.name.as_str(), kind)),
+            Some((name, PackageKind::SetupExe))
+        );
+        assert!(table_setup_package(&release, repo, windows, &setup, &[]).is_none(), "a setup without a receipt");
+        let changed_digest = Asset { sha256: Some("b".repeat(64)), ..receipt.clone() };
+        assert!(table_setup_package(&release_with(changed_digest, "v1.2.3", false), repo, windows, &setup, &reviewed).is_none(), "other digest");
+        let no_digest = Asset { sha256: None, ..receipt.clone() };
+        assert!(table_setup_package(&release_with(no_digest, "v1.2.3", false), repo, windows, &setup, &reviewed).is_none(), "no published digest");
+        let changed_size = Asset { size: 1001, ..receipt.clone() };
+        assert!(table_setup_package(&release_with(changed_size, "v1.2.3", false), repo, windows, &setup, &reviewed).is_none(), "other size");
+        let other_name = Asset { name: "app-1.2.3-other-setup.exe".into(), ..receipt.clone() };
+        assert!(table_setup_package(&release_with(other_name, "v1.2.3", false), repo, windows, &setup, &reviewed).is_none(), "other file");
+        assert!(table_setup_package(&release_with(receipt.clone(), "v1.2.3", true), repo, windows, &setup, &reviewed).is_none(), "a pre-release");
+        assert!(
+            table_setup_package(&release_with(receipt.clone(), "nightly", false), repo, windows, &setup, &reviewed).is_none(),
+            "a tag with no version"
+        );
+        assert!(
+            table_setup_package(&release, repo, windows, &[PackageKind::Msi, PackageKind::PortableZip], &reviewed).is_none(),
+            "setups not wanted"
+        );
+        for platform in
+            [Platform { arch: Arch::Arm64, ..windows }, Platform { os: Os::Linux, ..windows }, Platform { os: Os::MacOs, arch: Arch::Arm64 }]
+        {
+            assert!(table_setup_package(&release, repo, platform, &setup, &reviewed).is_none(), "{platform:?}");
+        }
+    }
+
+    /// Every app of the setup table is offered on Windows x64 only, at the exact reviewed bytes of each receipt.
+    #[test]
+    fn table_windows_setups_require_the_reviewed_bytes_and_x64() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for setup in crate::windows_setups::APPS {
+            for receipt in crate::windows_setups::RECEIPTS.iter().filter(|receipt| receipt.repo == setup.repo) {
+                let mut release = crate::release::release_from_sums(setup.repo, receipt.tag, &[]);
+                let (asset, kind) = pick_asset(&release, &[setup.id], windows, &[PackageKind::SetupExe]).expect("reviewed setup");
+                assert_eq!((kind, asset.name.as_str()), (PackageKind::SetupExe, receipt.name));
+                assert!(pick_asset(&release, &[setup.id], arm, &[PackageKind::SetupExe]).is_none());
+                assert!(pick_asset(&release, &[setup.id], windows, &[PackageKind::Msi, PackageKind::PortableZip]).is_none());
+                assert!(recipe_platform_verified(&[setup.id], windows) && !recipe_platform_verified(&[setup.id], arm));
+                release.assets.iter_mut().find(|asset| asset.name == receipt.name).unwrap().sha256 = Some("0".repeat(64));
+                assert!(
+                    pick_asset(&release, &[setup.id], windows, &[PackageKind::SetupExe]).is_none(),
+                    "changed bytes of {} {}",
+                    setup.id,
+                    receipt.tag
+                );
+            }
         }
     }
 

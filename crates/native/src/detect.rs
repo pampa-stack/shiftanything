@@ -1544,6 +1544,7 @@ mod tests {
             installed_at: 0,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let karing = artcraft_launcher_core::curated::KARING;
         let read = |version: &str| {

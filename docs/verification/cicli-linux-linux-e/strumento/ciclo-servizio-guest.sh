@@ -54,7 +54,7 @@ snapshot() {
 say "GUEST $(uname -sr) $(. /etc/os-release; echo $PRETTY_NAME) probe=$(sha256sum "$root/archivi-ciclo" | cut -c1-16) uid=$(id -u)"
 probe install
 cp "$root/old.entry.sha256" "$proof/entry-old.sha256"
-ls "$home"/data/applications/ 2>/dev/null | tee "$proof/desktop-entry.txt"; echo "(a service gets no menu entry)" >> "$proof/desktop-entry.txt"
+{ ls "$home"/data/applications/ 2>/dev/null || true; } | tee "$proof/desktop-entry.txt"; echo "(a service gets no menu entry)" >> "$proof/desktop-entry.txt"
 [ -z "$(ls "$home"/data/applications/*.desktop 2>/dev/null)" ]  # a service gets no menu entry: nothing may be written
 marker=$root/.after-install; : > "$marker"; sleep 1
 hold_open old

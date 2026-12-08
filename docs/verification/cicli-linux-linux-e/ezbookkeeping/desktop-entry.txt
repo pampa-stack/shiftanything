@@ -1,9 +1,1 @@
-[Desktop Entry]
-Type=Application
-Name=ezBookkeeping
-Comment=Personal dashboard for income, expenses, budgets and reports
-Exec=env EBK_SERVER_HTTP_ADDR=127.0.0.1 EBK_SERVER_HTTP_PORT=8080 "/home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping/ezbookkeeping" server run %F
-Terminal=false
-Categories=Office;Finance;
-StartupWMClass=ai.storyteller.ezbookkeeping
-X-ArtCraft-Launcher=true
+(a service gets no menu entry)

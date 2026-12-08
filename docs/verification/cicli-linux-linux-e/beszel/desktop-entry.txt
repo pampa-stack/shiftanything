@@ -1,9 +1,1 @@
-[Desktop Entry]
-Type=Application
-Name=Beszel
-Comment=Lightweight server and container monitoring dashboard
-Exec="/home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel/beszel" serve --http 127.0.0.1:8090 %F
-Terminal=false
-Categories=System;Monitor;
-StartupWMClass=ai.storyteller.beszel
-X-ArtCraft-Launcher=true
+(a service gets no menu entry)

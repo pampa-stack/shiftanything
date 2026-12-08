@@ -31,9 +31,14 @@ Versione provata: la punta della #396 al momento dei referti, con la sonda compi
 
 Test: `servizio` (7 in native: UID 0, processo giusto, porta occupata, processo che prende la porta dopo, controllo fallito, arresto, chiusura), `command_line` e `Service::problem` (core), lettura dello stato HTTP.
 
-## Nota dopo la revisione della #395 (9 dic)
+## Cicli rifatti sul codice finale (9 dic, dopo le revisioni della #395)
 
-Dopo i cicli la #395 ha tolto la voce di menu ai servizi (partirebbe fuori dal launcher), messo gli argomenti della ricetta
-prima di quelli dell'utente, rifiutato un «--» dell'utente e fatto arrestare l'intero gruppo di processi. I file
-`desktop-entry.txt` delle quattro app descrivono quindi il codice di prima: ora non c'è nessuna voce. I quattro cicli
-**non sono stati rifatti** su questa punta (l'ospite è stato cancellato); i test nativi coprono le tre modifiche.
+Il codice finale non scrive nessuna voce di menu per i servizi, mette gli argomenti della ricetta prima di quelli
+dell'utente, rifiuta ogni opzione dell'utente che parli di indirizzo, host, porta, socket, URL o cartella dei dati (in
+qualunque grafia, anche con un trattino solo) e arresta l'intero gruppo di processi, con errore se non si ferma.
+I quattro cicli (Memos, Beszel, ezBookkeeping, Backrest) sono stati rifatti in un ospite nuovo con la sonda costruita da
+questa punta, con `main` unito (Linux x64 verificate: 341). In ognuno: `ss` vede solo `127.0.0.1:<porta>`
+(`listen-*.txt`); `desktop-entry.txt` mostra che nessuna voce è stata scritta; alla chiusura del launcher il servizio è
+fermo e non resta nessun processo nella cartella; l'avvio con `--listen 0.0.0.0:…` è rifiutato e nessuno ascolta su
+`0.0.0.0`; la rimozione a servizio acceso lo ferma prima e riesce; i dati dell'utente hanno lo stesso SHA-256 dopo
+l'aggiornamento e dopo la rimozione.

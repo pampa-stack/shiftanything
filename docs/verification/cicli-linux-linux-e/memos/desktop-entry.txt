@@ -1,9 +1,1 @@
-[Desktop Entry]
-Type=Application
-Name=Memos
-Comment=Self-hosted dashboard for quick notes, search, tags and attachments
-Exec="/home/ubuntu/c/memos/profile/data/shiftanything/apps/memos/memos" --addr 127.0.0.1 --port 5230 --data ./data %F
-Terminal=false
-Categories=Office;Utility;
-StartupWMClass=ai.storyteller.memos
-X-ArtCraft-Launcher=true
+(a service gets no menu entry)

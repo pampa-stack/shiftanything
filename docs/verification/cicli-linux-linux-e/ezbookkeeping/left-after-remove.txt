@@ -1,7 +1,6 @@
 .
 ./.archivi-ciclo-proof
 ./data
-./data/applications
 ./data/shiftanything
 ./data/shiftanything/apps
 ./data/shiftanything/apps/ezbookkeeping

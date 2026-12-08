@@ -1,39 +1,30 @@
-2026-12-08T13:14:29+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=d6fc187f1bc5dbc2 uid=1000
+2026-12-08T15:09:54+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=56c71d5d84d5b886 uid=1000
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 FOLDER /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping version=2.1.1 archive=ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c identity-file-sha256=da5ba8dcf48dcac10b439d27b617ab27aa2a2952a99a2a82651a69c3cdaa9863
-PASS ezbookkeeping install 922 ms ezBookkeeping installed: 2.1.1
-[Desktop Entry]
-Type=Application
-Name=ezBookkeeping
-Comment=Personal dashboard for income, expenses, budgets and reports
-Exec=env EBK_SERVER_HTTP_ADDR=127.0.0.1 EBK_SERVER_HTTP_PORT=8080 "/home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping/ezbookkeeping" server run %F
-Terminal=false
-Categories=Office;Finance;
-StartupWMClass=ai.storyteller.ezbookkeeping
-X-ArtCraft-Launcher=true
+PASS ezbookkeeping install 721 ms ezBookkeeping installed: 2.1.1
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
-OPENED ezbookkeeping 4774 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
+OPENED ezbookkeeping 1282 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
 ## GET http://127.0.0.1:8080/
 HTTP/1.1 200 OK
 Accept-Ranges: bytes
 Content-Length: 12434
 Content-Type: text/html; charset=utf-8
 Last-Modified: Fri, 23 Oct 2026 15:54:46 GMT
-Date: Tue, 08 Dec 2026 13:14:36 GMT
+Date: Tue, 08 Dec 2026 15:09:58 GMT
 
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
 LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
-OPENED ezbookkeeping 4774 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
-PASS ezbookkeeping open-old 4774 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
-2026-12-08T13:14:36+00:00	STOPPED at close of the launcher (old): nothing listens on 8080, no process in the folder
+OPENED ezbookkeeping 1282 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
+PASS ezbookkeeping open-old 1282 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
+2026-12-08T15:09:58+00:00	STOPPED at close of the launcher (old): nothing listens on 8080, no process in the folder
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
-03b5dfbbe0ffff581b14f13d043f3f87ceeac78e2629f01a1e147bcf2aa3ea9f  data/ezbookkeeping.db
+94b5468571464e7362a87d39404eeff2fd6dbbd7152aede3b93fd3049c4f7e8b  data/ezbookkeeping.db
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  storage/synthetic-user.txt
 ff27235ab05fa526425766127ab784ddbffd9ed27c8fd5570a2346e61b968c5f  conf/ezbookkeeping.ini
@@ -42,8 +33,8 @@ OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 FOLDER /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping version=2.2.0 archive=ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1 identity-file-sha256=bac8955f7e3ee0f56c8284aa313f212a3effe8b445b3a9107996a9087f1758a2
-PASS ezbookkeeping update 1002 ms ezBookkeeping updated to 2.2.0
-2026-12-08T13:14:38+00:00	DATA SAME after update
+PASS ezbookkeeping update 962 ms ezBookkeeping updated to 2.2.0
+2026-12-08T15:09:59+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 OPENED ezbookkeeping 280 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
@@ -53,7 +44,7 @@ Accept-Ranges: bytes
 Content-Length: 12354
 Content-Type: text/html; charset=utf-8
 Last-Modified: Sat, 21 Nov 2026 12:29:43 GMT
-Date: Tue, 08 Dec 2026 13:14:39 GMT
+Date: Tue, 08 Dec 2026 15:10:00 GMT
 
 <!DOCTYPE html>
 <html>
@@ -62,23 +53,23 @@ Date: Tue, 08 Dec 2026 13:14:39 GMT
 LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          
 OPENED ezbookkeeping 280 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
 PASS ezbookkeeping open-new 280 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
-2026-12-08T13:14:39+00:00	STOPPED at close of the launcher (new): nothing listens on 8080, no process in the folder
+2026-12-08T15:10:00+00:00	STOPPED at close of the launcher (new): nothing listens on 8080, no process in the folder
 DIGESTS sha256sum=receipt=launcher=github fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
-PASS ezbookkeeping open-refused 40 ms: `0.0.0.0:8081` opens the service to the network
-2026-12-08T13:14:39+00:00	NO listener on 0.0.0.0 after the refused launch
+PASS ezbookkeeping open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T15:10:01+00:00	NO listener on 0.0.0.0 after the refused launch
 DIGESTS sha256sum=receipt=launcher=github fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 PASS ezbookkeeping remove 40 ms ezBookkeeping was removed
-2026-12-08T13:14:40+00:00	DATA SAME after removal
+2026-12-08T15:10:01+00:00	DATA SAME after removal
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 FOLDER /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping version=2.1.1 archive=ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c identity-file-sha256=da5ba8dcf48dcac10b439d27b617ab27aa2a2952a99a2a82651a69c3cdaa9863
-PASS ezbookkeeping install 1002 ms ezBookkeeping installed: 2.1.1
+PASS ezbookkeeping install 721 ms ezBookkeeping installed: 2.1.1
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OPENED ezbookkeeping 280 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
 PASS ezbookkeeping open-remove 280 ms: running service stopped by the removal: ezBookkeeping was removed
-2026-12-08T13:14:42+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8080
-2026-12-08T13:14:42+00:00	synthetic data SAME after the second removal
-2026-12-08T13:14:42+00:00	PASS NATIVE SERVICE CYCLE ezbookkeeping; DATA KEPT
+2026-12-08T15:10:02+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8080
+2026-12-08T15:10:02+00:00	synthetic data SAME after the second removal
+2026-12-08T15:10:02+00:00	PASS NATIVE SERVICE CYCLE ezbookkeeping; DATA KEPT

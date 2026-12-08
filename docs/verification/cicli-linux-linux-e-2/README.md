@@ -37,3 +37,8 @@ Motivi dalla documentazione di ciascuna app e dalle pagine delle release; non so
 | AmneziaVPN | installatore `.run` con privilegi e rete: il launcher non lo installa |
 | Firmware (GNOME) | Flatpak con revisione storica: serve un banco nuovo, non fatto |
 | EasyTier, DeepTutor, Meetily, Everywhere, Input Remapper, GitHub Desktop | già escluse: [censimento](../cicli-linux-linux-e/README.md) |
+
+## Sul commit dei cicli
+
+`BUILT-FROM` dice `78fb1c05`. Rispetto alla punta della PR cambia solo il codice dei test di `archive_tree.rs` (un alias di
+tipo chiesto da clippy), più i dati del manifesto e i documenti: nessuna riga di codice di produzione.

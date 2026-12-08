@@ -202,33 +202,20 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
 /// Gives the program of a flat archive, whose file name carries the version, the fixed name of the recipe's entry. Exactly one
 /// regular file at the top (not a link, not a folder) must match; none or several is not the reviewed archive.
 fn rename_entry(staged: &Path, from: artcraft_launcher_core::archivi_linux::EntryFrom, entry: &str) -> Result<(), String> {
-    // Every name in the tree that fits the rule counts, whatever it is and wherever it is: a link, a folder, or a file inside a
-    // folder next to the program is not the reviewed archive. Links are looked at, never followed.
-    fn scan(
-        dir: &Path,
-        top: bool,
-        from: artcraft_launcher_core::archivi_linux::EntryFrom,
-        depth: usize,
-        found: &mut Vec<(std::ffi::OsString, bool)>,
-    ) -> Result<(), String> {
-        if depth > MAX_CARRY_DEPTH {
-            return Err("the archive's folders are nested too deeply".into());
-        }
-        for item in std::fs::read_dir(dir).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
-            let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
-            let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
-            let name = item.file_name();
-            if name.to_str().is_some_and(|name| from.matches(name)) {
-                found.push((name.clone(), top && kind.is_file()));
-            }
-            if kind.is_dir() {
-                scan(&item.path(), false, from, depth + 1, found)?;
-            }
-        }
-        Ok(())
-    }
+    // The archive is flat: no folder at all (a folder beside the program, with files or not, is not the reviewed archive), and
+    // exactly one name that fits the rule, which is a regular file. Links are looked at, never followed.
     let mut found = Vec::new();
-    scan(staged, true, from, 0, &mut found)?;
+    for item in std::fs::read_dir(staged).map_err(|e| format!("couldn't read the unpacked archive ({e})"))? {
+        let item = item.map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+        let kind = item.file_type().map_err(|e| format!("couldn't read the unpacked archive ({e})"))?;
+        if kind.is_dir() {
+            return Err("the download isn't a flat archive: it has a folder".into());
+        }
+        let name = item.file_name();
+        if name.to_str().is_some_and(|name| from.matches(name)) {
+            found.push((name, kind.is_file()));
+        }
+    }
     match found.as_slice() {
         [(only, true)] if only != OsStr::new(entry) => {
             if std::fs::symlink_metadata(staged.join(entry)).is_ok() {

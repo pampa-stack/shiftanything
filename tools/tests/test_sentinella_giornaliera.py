@@ -89,7 +89,7 @@ class DailyCommandTests(unittest.TestCase):
         inherited = {key: value for key, value in os.environ.items() if key != "PYTHONDONTWRITEBYTECODE"}
         env = {**inherited, "PATH": f"{self.root / 'bin'}:{os.environ['PATH']}", "FAKE_LOG": str(self.root / "gh.log"), "FAKE_RELEASE": str(FIXTURE),
                "FAKE_BODY": str(self.root / "body.md"), "SENTINELLA_COPIA": str(self.copy),
-               "SENTINELLA_RAMO": BRANCH, **flags}
+               "SENTINELLA_RAMO": BRANCH, "SENTINELLA_PROVA": "1", **flags}
         env = {key: value for key, value in env.items() if value is not None}  # SENTINELLA_RAMO=None: variabile non impostata
         result = subprocess.run(
             [str(COMMAND), "--catalog", str(self.root / "catalog.json"), "--shifter", str(self.root / "shifter.json"),
@@ -177,11 +177,24 @@ class DailyCommandTests(unittest.TestCase):
         self.git(self.seed, "add", "-A")
         self.git(self.seed, "commit", "-q", "-m", "avanza main")
         old_tip = self.git(self.seed, "rev-parse", BRANCH)
-        result, _ = self.run_command(self.observed, SENTINELLA_RAMO=None)
+        result, _ = self.run_command(self.observed, SENTINELLA_RAMO=None, SENTINELLA_PROVA=None)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git(self.copy, "rev-parse", "HEAD"), self.git(self.seed, "rev-parse", "main"))
         self.assertNotEqual(self.git(self.copy, "rev-parse", "HEAD"), old_tip)
         self.assertTrue((self.copy / "solo-main.txt").exists())
+
+    def test_an_old_branch_in_the_environment_is_refused_without_the_explicit_trial_flag(self):
+        # Il ramo vecchio nell'ambiente del timer (SENTINELLA_RAMO) non deve riportare la sentinella indietro (#375).
+        result, log = self.run_command(self.observed, SENTINELLA_PROVA=None)
+        self.assertEqual(result.returncode, 6, result.stderr)
+        self.assertIn("legge solo main", result.stderr)
+        self.assertNotIn("issue create", log)
+        self.assertNotEqual(self.git(self.copy, "rev-parse", "--abbrev-ref", "HEAD"), "HEAD")  # la copia non è stata mossa
+
+    def test_main_is_accepted_without_the_trial_flag(self):
+        self.git(self.seed, "checkout", "-q", "-b", "main")
+        result, _ = self.run_command(self.observed, SENTINELLA_RAMO="main", SENTINELLA_PROVA=None)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_the_default_branch_is_main_and_the_fetch_comes_before_the_checkout(self):
         text = COMMAND.read_text(encoding="utf-8")

@@ -10,8 +10,8 @@ SHIFT_MM_OLD=<material_maker_1_7_windows.zip> SHIFT_MM_NEW=<material_maker_1_8_w
 ```
 
 - `material-maker-senza-correzione.txt`: com'era. Dopo la rimozione restano 3 cartelle (`material-maker`, `doc`, `doc/_sources`), come nel ticket.
-- `material-maker-con-correzione.txt`: con la correzione. Restano 0 cartelle, 0 file; il referto nomina l'app, la versione, 1466 file e 16 cartelle.
-- `test-rossi-portable.txt`, `test-rosso-linux.txt`: i test nuovi che falliscono senza la correzione.
+- `material-maker-con-correzione.txt`: con la correzione. Restano 0 cartelle, 0 file; il referto nomina l'app, la versione, 1466 file e 17 cartelle (radice compresa).
+- `test-rossi-portable.txt`, `test-rosso-linux.txt`: i test del primo giro. `test-rossi-revisione.txt`: 7 test del giro di revisione (cancella solo cartelle registrate, radice solo se creata dal launcher, nessun link seguito, cartelle già esistenti mai registrate) che falliscono con le correzioni tolte.
 
 Il codice dei pacchetti portatili gira solo su Windows nel launcher: qui è compilato anche nei test su Linux
 (`cfg(any(windows, test))`), così i test del ciclo corrono su ogni piattaforma.

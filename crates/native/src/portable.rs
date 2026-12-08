@@ -202,13 +202,17 @@ fn folders_above(relative: &Path) -> Vec<PathBuf> {
 }
 
 /// The folders the launcher made for `record`, relative to `root` and checked like its files
-/// (#354). A record from before folders were recorded owns the folders of its files.
-fn recorded_folders(root: &Path, record: &Record, files: &[PathBuf]) -> Result<std::collections::BTreeSet<PathBuf>, String> {
-    if record.dirs.is_empty() {
-        return Ok(files.iter().flat_map(|relative| folders_above(relative)).collect());
-    }
+/// (#354), and whether it made `root` itself. Only what the record names is the launcher's: a
+/// record from before folders were recorded, or from an install that made none, names nothing,
+/// and then no folder is ever taken away.
+fn recorded_folders(root: &Path, record: &Record) -> Result<(std::collections::BTreeSet<PathBuf>, bool), String> {
     let mut folders = std::collections::BTreeSet::new();
+    let mut owns_root = false;
     for dir in &record.dirs {
+        if same_windows_path(dir, root) {
+            owns_root = true;
+            continue;
+        }
         let relative = dir.strip_prefix(root).map_err(|_| "An installation record points outside its folder.")?;
         if relative.as_os_str().is_empty() || relative.components().any(|c| !matches!(c, Component::Normal(_))) {
             return Err("The installation record contains an unsafe path.".into());
@@ -216,16 +220,56 @@ fn recorded_folders(root: &Path, record: &Record, files: &[PathBuf]) -> Result<s
         validate_owned_directory(root, dir)?;
         folders.insert(relative.to_path_buf());
     }
-    Ok(folders)
+    Ok((folders, owns_root))
+}
+
+/// A folder that is a real folder right now: not a link, junction or file in its place.
+fn is_real_folder(path: &Path) -> bool {
+    std::fs::symlink_metadata(path).is_ok_and(|meta| meta.is_dir() && !linked(&meta))
 }
 
 /// Removes the folders in `folders` (relative to `root`) that are empty, deepest first, and
 /// returns those that are still there. `remove_dir` never takes a folder with anything in it,
-/// so a file that is not the launcher's keeps its folder and every folder above it.
+/// so a file that is not the launcher's keeps its folder and every folder above it. Every level
+/// from `root` down is looked at again, without following links, right before its removal: a
+/// folder swapped for a link since the record was checked is left alone.
 fn remove_empty_folders(root: &Path, folders: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf> {
     let mut folders: Vec<PathBuf> = folders.into_iter().collect();
     folders.sort_by_key(|folder| std::cmp::Reverse(folder.components().count()));
-    folders.into_iter().filter(|folder| std::fs::remove_dir(root.join(folder)).is_err() && root.join(folder).is_dir()).collect()
+    let mut left = Vec::new();
+    for folder in folders {
+        let mut here = root.to_path_buf();
+        let mut safe = is_real_folder(&here);
+        for part in folder.components() {
+            here.push(part);
+            safe = safe && is_real_folder(&here);
+        }
+        if safe && std::fs::remove_dir(&here).is_ok() {
+            continue;
+        }
+        if std::fs::symlink_metadata(&here).is_ok() {
+            left.push(folder);
+        }
+    }
+    left
+}
+
+/// Creates the folders above `relative` inside `root` one at a time and adds to `made` only those
+/// this call made: a folder that was already there, whoever made it, is not the launcher's.
+fn make_folders(root: &Path, relative: &Path, made: &mut Vec<PathBuf>) -> Result<(), String> {
+    for folder in folders_above(relative) {
+        let path = root.join(&folder);
+        match std::fs::create_dir(&path) {
+            Ok(()) => made.push(folder),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
+                if !is_real_folder(&path) {
+                    return Err("The installation folder contains a link or a non-directory component.".into());
+                }
+            }
+            Err(error) => return Err(error.to_string()),
+        }
+    }
+    Ok(())
 }
 
 /// Keeps existing portable installations at their location and preserves unrecorded user files,
@@ -300,17 +344,17 @@ fn install_with_authentication(
     commit: &mut dyn FnMut(&Record) -> Result<(), String>,
 ) -> Result<Record, String> {
     let Package { app, file, version, previous, paths, directory, replace } = package;
-    let (destination, mut old_files, owned_before) = match previous {
+    let (destination, mut old_files, owned_before, owned_root_before) = match previous {
         Some(record) => {
             let (root, files) = recorded_files(app, record)?;
-            let folders = recorded_folders(root, record, &files)?;
-            (root.to_path_buf(), files, folders)
+            let (folders, owns_root) = recorded_folders(root, record)?;
+            (root.to_path_buf(), files, folders, owns_root)
         }
         None => {
             let parent = directory.map(Path::to_path_buf).unwrap_or_else(|| paths.apps());
             validate_directory(&parent)?;
             let parent = resolve_missing(&parent)?;
-            (parent.join(app.id), Vec::new(), std::collections::BTreeSet::new())
+            (parent.join(app.id), Vec::new(), std::collections::BTreeSet::new(), false)
         }
     };
     validate_owned_directory(&destination, &destination)?;
@@ -359,13 +403,11 @@ fn install_with_authentication(
         Err(error) => return Err(error.to_string()),
     };
     let backup = staging.0.join("backup");
-    // The folders this install needs. Those the launcher already owned, and those that are not
-    // there yet, are the launcher's; a folder that was there before the install is not.
+    // The folders this install needs. The launcher's are those it owned already and those it
+    // makes now; a folder that was there before the install is not, whoever made it.
     let needed: std::collections::BTreeSet<PathBuf> = files.iter().flat_map(|relative| folders_above(relative)).collect();
-    let fresh: Vec<PathBuf> = needed.iter().filter(|folder| !owned_before.contains(*folder) && !destination.join(folder).exists()).cloned().collect();
     // What the old version alone used is taken away below, when it is empty.
     let stale: Vec<PathBuf> = owned_before.iter().filter(|folder| !needed.contains(*folder)).cloned().collect();
-    let owned_now = needed.iter().filter(|folder| owned_before.contains(*folder) || fresh.contains(*folder)).chain(stale.iter());
     let mut record = Record {
         version: version.to_string(),
         kind: PackageKind::PortableZip,
@@ -373,8 +415,9 @@ fn install_with_authentication(
         installed_at: crate::now(),
         files: files.iter().map(|relative| destination.join(relative)).collect(),
         needs_root: false,
-        dirs: owned_now.map(|folder| destination.join(folder)).collect(),
+        dirs: Vec::new(),
     };
+    let mut made: Vec<PathBuf> = Vec::new();
     let mut moved = Vec::new();
     let mut copied = Vec::new();
     let transaction = (|| {
@@ -392,12 +435,20 @@ fn install_with_authentication(
         }
         for relative in &files {
             let target = destination.join(relative);
-            std::fs::create_dir_all(target.parent().ok_or("no destination folder")?).map_err(|e| e.to_string())?;
+            make_folders(&destination, relative, &mut made)?;
             let mut input = std::fs::File::open(unpacked.join(relative)).map_err(|e| e.to_string())?;
             let mut output = std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map_err(|e| e.to_string())?;
             copied.push(relative.clone());
             std::io::copy(&mut input, &mut output).map_err(|e| e.to_string())?;
         }
+        let mut owned: std::collections::BTreeSet<PathBuf> = made.iter().cloned().collect();
+        owned.extend(needed.iter().filter(|folder| owned_before.contains(*folder)).cloned());
+        owned.extend(stale.iter().cloned());
+        record.dirs = (created_destination || owned_root_before)
+            .then(|| destination.clone())
+            .into_iter()
+            .chain(owned.iter().map(|f| destination.join(f)))
+            .collect();
         commit(&record)?;
         Ok::<(), String>(())
     })();
@@ -406,7 +457,7 @@ fn install_with_authentication(
             let _ = std::fs::remove_file(destination.join(relative));
         }
         // The folders this install made go with its files; the old version's stay as they were.
-        remove_empty_folders(&destination, fresh);
+        remove_empty_folders(&destination, made);
         for relative in moved {
             if let Err(restore) = std::fs::copy(backup.join(&relative), destination.join(&relative)) {
                 // Preserve backups for manual recovery if the disk won't accept a rollback.
@@ -415,6 +466,7 @@ fn install_with_authentication(
             }
         }
         if created_destination
+            && is_real_folder(&destination)
             && let Err(cleanup) = std::fs::remove_dir(&destination)
             && cleanup.kind() != std::io::ErrorKind::NotFound
         {
@@ -427,7 +479,9 @@ fn install_with_authentication(
     // holds something of the user's stays, and stays recorded, so the removal tries it again.
     let kept: std::collections::BTreeSet<PathBuf> =
         remove_empty_folders(&destination, stale).into_iter().map(|folder| destination.join(folder)).collect();
-    record.dirs.retain(|dir| dir.strip_prefix(&destination).is_ok_and(|relative| needed.contains(relative)) || kept.contains(dir));
+    record
+        .dirs
+        .retain(|dir| *dir == destination || dir.strip_prefix(&destination).is_ok_and(|relative| needed.contains(relative)) || kept.contains(dir));
     Ok(record)
 }
 
@@ -488,11 +542,12 @@ pub(crate) fn validate_record_at(app: &CraftApp, record: &Record, expected: &Pat
     Ok(())
 }
 
-/// Removes only recorded program files and the folders the launcher made, when they are empty.
+/// Removes only recorded program files and the folders the launcher made (the record names them),
+/// when they are empty.
 /// Personal settings and documents remain, and so does any folder that holds them.
 pub fn remove(app: &CraftApp, record: &Record) -> Result<(), String> {
     let (root, files) = recorded_files(app, record)?;
-    let folders = recorded_folders(root, record, &files)?;
+    let (folders, owns_root) = recorded_folders(root, record)?;
     for relative in &files {
         let file = root.join(relative);
         if file.exists() {
@@ -500,8 +555,10 @@ pub fn remove(app: &CraftApp, record: &Record) -> Result<(), String> {
         }
     }
     remove_empty_folders(root, folders);
-    // The app's own folder goes last, and only when nothing is left in it.
-    let _ = std::fs::remove_dir(root);
+    // The app's own folder goes last, only when the launcher made it and nothing is left in it.
+    if owns_root && is_real_folder(root) {
+        let _ = std::fs::remove_dir(root);
+    }
     Ok(())
 }
 
@@ -1285,9 +1342,9 @@ pub(crate) mod tests {
         assert_eq!(folders(&root), ["lib"], "`lib` was the user's before the install");
     }
 
-    /// Records written before folders were recorded still remove the folders of their files.
+    /// A record from before folders were recorded names none, so none is taken away (Codex 1).
     #[test]
-    fn an_older_record_without_folders_still_removes_the_parents_of_its_files() {
+    fn an_older_record_without_folders_removes_no_folder() {
         let dir = tempfile::tempdir().unwrap();
         let app = CraftApp::by_id("photocraft").unwrap();
         let paths = Paths::under(dir.path());
@@ -1295,7 +1352,69 @@ pub(crate) mod tests {
         let mut record = install(app, &zip, "1.0.0", None, &paths, Some(&dir.path().join("Tools")), false, &mut |_| Ok(())).unwrap();
         record.dirs.clear();
         remove(app, &record).unwrap();
-        assert!(!dir.path().join("Tools/photocraft").exists());
+        assert!(record.files.iter().all(|file| !file.exists()));
+        assert_eq!(folders(&dir.path().join("Tools/photocraft")), ["lib", "lib/deep"], "no folder is the launcher's by this record");
+    }
+
+    /// An install that made no folder (all of them were the user's) records none, so the removal
+    /// takes the files and nothing else (Codex 1).
+    #[test]
+    fn an_install_into_folders_that_were_there_records_and_removes_none() {
+        let dir = tempfile::tempdir().unwrap();
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let paths = Paths::under(dir.path());
+        let parent = dir.path().join("My Tools");
+        let root = parent.join("photocraft");
+        std::fs::create_dir_all(root.join("lib")).unwrap();
+        let zip = archive(dir.path(), "app.zip", &[("photocraft.exe", b"1"), ("lib/runtime.dll", b"dll")]);
+        let record = install(app, &zip, "1.0.0", None, &paths, Some(&parent), false, &mut |_| Ok(())).unwrap();
+        assert!(record.dirs.is_empty(), "{:?}", record.dirs);
+        remove(app, &record).unwrap();
+        assert!(root.join("lib").is_dir() && record.files.iter().all(|file| !file.exists()));
+    }
+
+    /// The app's own folder is taken away only when the install made it (Codex 2).
+    #[test]
+    fn a_program_folder_that_was_there_before_the_install_is_not_removed() {
+        let dir = tempfile::tempdir().unwrap();
+        let app = CraftApp::by_id("photocraft").unwrap();
+        let paths = Paths::under(dir.path());
+        let parent = dir.path().join("My Tools");
+        std::fs::create_dir_all(parent.join("photocraft")).unwrap();
+        let zip = archive(dir.path(), "app.zip", &[("photocraft.exe", b"1")]);
+        let record = install(app, &zip, "1.0.0", None, &paths, Some(&parent), false, &mut |_| Ok(())).unwrap();
+        let record = install(app, &zip, "1.0.1", Some(&record), &paths, None, true, &mut |_| Ok(())).unwrap();
+        remove(app, &record).unwrap();
+        assert!(parent.join("photocraft").is_dir(), "the user's empty folder was removed");
+    }
+
+    /// A folder swapped for a link after the record was checked is not followed (Codex 3).
+    #[cfg(unix)]
+    #[test]
+    fn a_link_in_the_place_of_a_folder_is_never_followed_by_the_removal() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("program");
+        let outside = dir.path().join("outside");
+        std::fs::create_dir_all(root.join("real")).unwrap();
+        std::fs::create_dir_all(outside.join("inner")).unwrap();
+        std::os::unix::fs::symlink(&outside, root.join("lib")).unwrap();
+        let left = remove_empty_folders(&root, [PathBuf::from("lib/inner"), PathBuf::from("lib"), PathBuf::from("real")]);
+        assert!(outside.join("inner").is_dir(), "the removal went through a link");
+        assert!(std::fs::symlink_metadata(root.join("lib")).is_ok(), "the link itself is not the launcher's folder");
+        assert!(!root.join("real").exists(), "a real empty folder still goes");
+        assert!(left.contains(&PathBuf::from("lib/inner")));
+    }
+
+    /// Only a folder this call made is recorded as made; a folder that was there is not (Codex 4).
+    #[test]
+    fn a_folder_that_was_there_is_not_recorded_as_made() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(dir.path().join("lib")).unwrap();
+        let mut made = Vec::new();
+        make_folders(dir.path(), Path::new("lib/deep/runtime.dll"), &mut made).unwrap();
+        assert_eq!(made, [PathBuf::from("lib/deep")]);
+        std::fs::write(dir.path().join("plain"), b"a file").unwrap();
+        assert!(make_folders(dir.path(), Path::new("plain/x.dll"), &mut made).is_err(), "a file where a folder belongs is refused");
     }
 
     /// A failed commit takes away the folders this install made, not only the files in them.

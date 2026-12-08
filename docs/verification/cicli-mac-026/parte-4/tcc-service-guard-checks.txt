@@ -1,0 +1,24 @@
+Issue431; decisione MAIN1ca. Verifica solo Air, Python Apple -B, nessuna app aperta.
+Sorgenti Rust del lotto testati a331a89b706e35b7fc7bb8e60007ed0211cb5ec0f.
+ROSSO su guardia331a: test_changed_opaque_directory_stops_without_confirmed_zero_tcc_grants_and_prompts
+AssertionError: RuntimeError not raised; Ran1test, FAILED(failures=1).
+VERDE nuova guardia e parser: Ran102tests in0.591s, OK. Helperparte4: Ran27tests in0.064s, OK.
+Fixture nostre: nessun database personale letto. Test: mancanza prova/risultato/servizio, soggetto ambiguo, prompt, authValue ignoto, query fallita/diagnostica/budget, grant2/3, observer AX, helper con app responsabile, corrispondenza componenti cartella, servizio e cartella ignoti, dominio app in genitore opaco.
+Replay storico successivo con parser nuovo, query bounded start/end originali e tutti gli identificativi bundle finali. Nessun identificativo app nei percorsi EPERM cambiati; interni non coperti.
+frescobaldi interval_CET 2026-12-08 18:40:01 2026-12-08 18:46:28 attributed 30 complete True own_requests 28 own_grants 4 prompts 0
+directory <login-home>/Library/Application Support/CloudDocs notice_allowed True
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened
+tigervnc interval_CET 2026-12-08 18:52:32 2026-12-08 19:02:17 attributed 20 complete True own_requests 18 own_grants 2 prompts 0
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened
+librepcb interval_CET 2026-12-08 19:03:56 2026-12-08 19:07:23 attributed 14 complete True own_requests 12 own_grants 0 prompts 0
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened
+kid3 interval_CET 2026-12-08 19:11:21 2026-12-08 19:14:32 attributed 22 complete True own_requests 20 own_grants 0 prompts 0
+directory <login-home>/Library/Application Support/com.apple.sharedfilelist notice_allowed True
+directory <login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps notice_allowed True
+PASS historical policy replay; opaque interiors not covered; no app opened

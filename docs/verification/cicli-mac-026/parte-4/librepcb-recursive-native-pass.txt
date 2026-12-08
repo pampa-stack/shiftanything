@@ -917,3 +917,41 @@ PASS NO NEW NAME OUTSIDE THE PROFILE
 PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
 PASS PROFILE REMOVED
 PASS NATIVE CYCLE librepcb, private Trash and synthetic data preserved
+
+
+RIESAME TCC SUCCESSIVO — MAIN1ca, nessuna nuova apertura. La prova zero identificativi non copre gli interni TCC opachi. Quattro app mantenute dal MAIN dopo confronto fra cartelle cambiate e concessioni; nessuna cartella Contatti cambiata. Le righe originali sopra restano invariate.
+
+Intervallo TCC CET: `2026-12-08 19:03:56` → `2026-12-08 19:07:23`. Identità `org.librepcb.LibrePCB`.
+
+Cartelle EPERM cambiate (stesso stato opaco; contenuti non letti):
+
+- [librepcb-recursive-native-pass.txt:459](librepcb-recursive-native-pass.txt#L459) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T18:05:37.136+00:00`, ctime `2026-12-08T18:05:37.136+00:00`.
+- [librepcb-recursive-native-pass.txt:460](librepcb-recursive-native-pass.txt#L460) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:05:40.587+00:00`, ctime `2026-12-08T18:05:40.587+00:00`.
+- [librepcb-recursive-native-pass.txt:478](librepcb-recursive-native-pass.txt#L478) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:05:52.104+00:00`, ctime `2026-12-08T18:05:52.104+00:00`.
+- [librepcb-recursive-native-pass.txt:507](librepcb-recursive-native-pass.txt#L507) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T18:06:01.323+00:00`, ctime `2026-12-08T18:06:01.323+00:00`.
+- [librepcb-recursive-native-pass.txt:510](librepcb-recursive-native-pass.txt#L510) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:06:15.913+00:00`, ctime `2026-12-08T18:06:15.913+00:00`.
+
+Variazioni EPERM nominate: 5.
+
+Concessioni con app come soggetto/responsabile/accesso:
+
+- Nessuna concessione osservata con queste attribuzioni.
+
+Esiti app/helper recuperati, riga per richiesta (nessun percorso personale):
+
+| Ora CET | msgID | Servizio | authValue | authReason | Soggetto o responsabile |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-08 19:05:33.541 | 553.1606 | kTCCServiceDeveloperTool | 0 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:34.916 | 72115.1 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:34.920 | 450.2597 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:45.461 | 450.2688 | kTCCServiceScreenCapture | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:45.498 | 72317.1 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:45.503 | 450.2689 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:57.503 | 553.1608 | kTCCServiceDeveloperTool | 0 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:58.916 | 72788.1 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:05:58.928 | 450.2711 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:06:09.356 | 450.2799 | kTCCServiceScreenCapture | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:06:09.393 | 73113.1 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+| 2026-12-08 19:06:09.397 | 450.2800 | kTCCServiceListenEvent | 1 | 5 | org.librepcb.LibrePCB |
+
+Prompt nei 14 msgID attribuiti: 0. Esiti app/helper: 12, concessioni: 0. Gli altri msgID, inclusa AX del nostro osservatore, non sono conteggiati come concessioni della app.

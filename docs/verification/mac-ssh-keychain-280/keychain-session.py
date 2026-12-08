@@ -244,9 +244,11 @@ class IdentityPreferenceGuard(CleanupPreferenceGuard):
     """Explicit MAIN identifier policy; default strict/cleanup modes stay intact."""
     def __init__(self, login_home, home, seed):
         from identity_entry_guard import IdentityEntryGuard, read_identity_seed
+        from tcc_permissions import TccPermissions
         cache = {}
         self.cleanup = IdentityEntryGuard(login_home, home, read_identity_seed(seed, home),
-                                          lambda profile: profile_app_identifiers(profile, cache))
+                                          lambda profile: profile_app_identifiers(profile, cache),
+                                          tcc_clear=TccPermissions(login_home))
 
 
 def private_environment(home):

@@ -1161,3 +1161,62 @@ PASS NO NEW NAME OUTSIDE THE PROFILE
 PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
 PASS PROFILE REMOVED
 PASS NATIVE CYCLE frescobaldi, private Trash and synthetic data preserved
+
+
+RIESAME TCC SUCCESSIVO — MAIN1ca, nessuna nuova apertura. La prova zero identificativi non copre gli interni TCC opachi. Quattro app mantenute dal MAIN dopo confronto fra cartelle cambiate e concessioni; nessuna cartella Contatti cambiata. Le righe originali sopra restano invariate.
+
+Intervallo TCC CET: `2026-12-08 18:40:01` → `2026-12-08 18:46:28`. Identità `org.frescobaldi.frescobaldi`.
+
+Cartelle EPERM cambiate (stesso stato opaco; contenuti non letti):
+
+- [frescobaldi-recursive-native-pass.txt:573](frescobaldi-recursive-native-pass.txt#L573) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T17:43:08.416+00:00`, ctime `2026-12-08T17:43:08.416+00:00`.
+- [frescobaldi-recursive-native-pass.txt:579](frescobaldi-recursive-native-pass.txt#L579) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T17:43:07.478+00:00`, ctime `2026-12-08T17:43:07.478+00:00`.
+- [frescobaldi-recursive-native-pass.txt:585](frescobaldi-recursive-native-pass.txt#L585) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T17:43:22.619+00:00`, ctime `2026-12-08T17:43:22.619+00:00`.
+- [frescobaldi-recursive-native-pass.txt:676](frescobaldi-recursive-native-pass.txt#L676) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T17:44:54.165+00:00`, ctime `2026-12-08T17:44:54.165+00:00`.
+- [frescobaldi-recursive-native-pass.txt:680](frescobaldi-recursive-native-pass.txt#L680) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T17:44:53.206+00:00`, ctime `2026-12-08T17:44:53.206+00:00`.
+- [frescobaldi-recursive-native-pass.txt:687](frescobaldi-recursive-native-pass.txt#L687) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T17:45:08.077+00:00`, ctime `2026-12-08T17:45:08.077+00:00`.
+- [frescobaldi-recursive-native-pass.txt:726](frescobaldi-recursive-native-pass.txt#L726) — `<login-home>/Library/Application Support/CloudDocs`; dopo: mtime `2026-12-08T17:45:17.358+00:00`, ctime `2026-12-08T17:45:17.358+00:00`.
+
+Variazioni EPERM nominate: 7.
+
+Concessioni con app come soggetto/responsabile/accesso:
+
+- `2026-12-08 18:43:17.582` CET — `kTCCServiceAddressBook`, msgID `42977.2`, authValue `2`, authReason `11`. Responsabile `org.frescobaldi.frescobaldi`; usata/richiesta da `com.apple.SafariPlatformSupport.Helper`; soggetto esplicito `None`. Motivo registrato: 11; nessun prompt né consenso dato durante la prova.
+- `2026-12-08 18:43:17.588` CET — `kTCCServiceAddressBook`, msgID `42977.3`, authValue `2`, authReason `11`. Responsabile `org.frescobaldi.frescobaldi`; usata/richiesta da `com.apple.SafariPlatformSupport.Helper`; soggetto esplicito `None`. Motivo registrato: 11; nessun prompt né consenso dato durante la prova.
+- `2026-12-08 18:45:03.032` CET — `kTCCServiceAddressBook`, msgID `50229.2`, authValue `2`, authReason `11`. Responsabile `org.frescobaldi.frescobaldi`; usata/richiesta da `com.apple.SafariPlatformSupport.Helper`; soggetto esplicito `None`. Motivo registrato: 11; nessun prompt né consenso dato durante la prova.
+- `2026-12-08 18:45:03.035` CET — `kTCCServiceAddressBook`, msgID `50229.3`, authValue `2`, authReason `11`. Responsabile `org.frescobaldi.frescobaldi`; usata/richiesta da `com.apple.SafariPlatformSupport.Helper`; soggetto esplicito `None`. Motivo registrato: 11; nessun prompt né consenso dato durante la prova.
+
+Esiti app/helper recuperati, riga per richiesta (nessun percorso personale):
+
+| Ora CET | msgID | Servizio | authValue | authReason | Soggetto o responsabile |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-08 18:43:04.751 | 553.1523 | kTCCServiceDeveloperTool | 0 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:09.756 | 42059.1 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:09.769 | 450.2109 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:12.928 | 42059.2 | kTCCServiceMicrophone | 1 | 0 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:12.933 | 460.184 | kTCCServiceMicrophone | 1 | 0 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:12.940 | 460.185 | kTCCServiceScreenCapture | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:12.944 | 460.186 | kTCCServiceAudioCapture | 1 | 0 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:13.050 | 42977.1 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:13.054 | 450.2136 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:15.895 | 450.2161 | kTCCServiceScreenCapture | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:15.931 | 43726.1 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:15.935 | 450.2162 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:17.582 | 42977.2 | kTCCServiceAddressBook | 2 | 11 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:43:17.588 | 42977.3 | kTCCServiceAddressBook | 2 | 11 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:50.534 | 553.1532 | kTCCServiceDeveloperTool | 0 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:55.545 | 50064.1 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:55.548 | 450.2223 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:58.264 | 50064.2 | kTCCServiceMicrophone | 1 | 0 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:58.268 | 460.187 | kTCCServiceMicrophone | 1 | 0 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:58.275 | 460.188 | kTCCServiceScreenCapture | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:58.278 | 460.189 | kTCCServiceAudioCapture | 1 | 0 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:58.358 | 50229.1 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:44:58.366 | 450.2246 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:45:01.378 | 450.2273 | kTCCServiceScreenCapture | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:45:01.412 | 50311.1 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:45:01.416 | 450.2274 | kTCCServiceListenEvent | 1 | 5 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:45:03.032 | 50229.2 | kTCCServiceAddressBook | 2 | 11 | org.frescobaldi.frescobaldi |
+| 2026-12-08 18:45:03.035 | 50229.3 | kTCCServiceAddressBook | 2 | 11 | org.frescobaldi.frescobaldi |
+
+Prompt nei 30 msgID attribuiti: 0. Esiti app/helper: 28, concessioni: 4. Gli altri msgID, inclusa AX del nostro osservatore, non sono conteggiati come concessioni della app.

@@ -64,8 +64,9 @@ def reviewed_identifiers(recipe):
 
 
 class IdentityEntryGuard:
-    def __init__(self, login_home, home, identifiers, collect):
+    def __init__(self, login_home, home, identifiers, collect, tcc_clear=None):
         self.login_home, self.home, self.collect = login_home, home, collect
+        self.tcc_clear = tcc_clear
         if not (home / '.shift280-profile').is_file():
             raise RuntimeError('STOP private cleanup profile marker missing')
         self.identifiers = identifier_set(identifiers)
@@ -98,6 +99,7 @@ class IdentityEntryGuard:
         after = entry_snapshot(self.login_home)
         self.assert_no_owned(after)
         blocked = []
+        opaque_clear = {}
         for name in sorted(self.before.keys() | after.keys()):
             old, new = self.before.get(name), after.get(name)
             if old == new:
@@ -115,12 +117,23 @@ class IdentityEntryGuard:
                          for value in (old, new))
             type_changed = old is not None and new is not None and stat.S_IFMT(old[2]) != stat.S_IFMT(new[2])
             opaque_state_changed = opaque_tcc(old) != opaque_tcc(new)
+            opaque_changed = opaque_tcc(old) and opaque_tcc(new)
+            if opaque_changed:
+                try:
+                    opaque_clear[name] = self.tcc_clear is not None and self.tcc_clear(self.identifiers, path) is True
+                except Exception:
+                    raise RuntimeError('STOP TCC evidence unavailable for changed opaque directory: ' + name) from None
+            opaque_without_evidence = opaque_changed and not opaque_clear[name]
             if (unsafe or type_changed or opaque_state_changed
+                    or opaque_without_evidence
                     or (first_level and (old is None or new is None))
                     or (not first_level and (original_anchor is None or not stat.S_ISDIR(original_anchor[2])))):
                 blocked.append(name)
                 print(f'STOP METADATA {name}; before_stat={old}; after_stat={new}', flush=True)
                 continue
+            if opaque_changed:
+                print(f'NOTICE TCC opaque directory without app identifiers: {name}; '
+                      'no observed TCC grant covering this directory; prompts=0 over whole cycle; contents not covered', flush=True)
             print(f'NOTICE unrelated metadata, never touched: {name}; {entry_description(new)}; '
                   f'before_stat={old}; after_stat={new}', flush=True)
         if blocked:
@@ -138,4 +151,5 @@ class IdentityEntryGuard:
             if opaque_tcc(value):
                 print(f'FINAL opaque: {name}; {entry_description(value)}; '
                       f'baseline_stat={self.initial.get(name)}', flush=True)
-        print('PASS no app identifiers outside profile after 10s; no personal entries copied or removed', flush=True)
+        print('PASS no app identifiers in readable paths outside profile after 10s; '
+              'TCC opaque contents not covered; no personal entries copied or removed', flush=True)

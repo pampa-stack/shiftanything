@@ -1150,3 +1150,50 @@ PASS NO NEW NAME OUTSIDE THE PROFILE
 PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
 PASS PROFILE REMOVED
 PASS NATIVE CYCLE kid3, private Trash and synthetic data preserved
+
+
+RIESAME TCC SUCCESSIVO — MAIN1ca, nessuna nuova apertura. La prova zero identificativi non copre gli interni TCC opachi. Quattro app mantenute dal MAIN dopo confronto fra cartelle cambiate e concessioni; nessuna cartella Contatti cambiata. Le righe originali sopra restano invariate.
+
+Intervallo TCC CET: `2026-12-08 19:11:21` → `2026-12-08 19:14:32`. Identità `org.kde.kid3`.
+
+Cartelle EPERM cambiate (stesso stato opaco; contenuti non letti):
+
+- [kid3-recursive-native-pass.txt:574](kid3-recursive-native-pass.txt#L574) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:12:54.160+00:00`, ctime `2026-12-08T18:12:54.160+00:00`.
+- [kid3-recursive-native-pass.txt:590](kid3-recursive-native-pass.txt#L590) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T18:12:52.046+00:00`, ctime `2026-12-08T18:12:52.046+00:00`.
+- [kid3-recursive-native-pass.txt:593](kid3-recursive-native-pass.txt#L593) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:13:06.628+00:00`, ctime `2026-12-08T18:13:06.628+00:00`.
+- [kid3-recursive-native-pass.txt:748](kid3-recursive-native-pass.txt#L748) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:13:21.145+00:00`, ctime `2026-12-08T18:13:21.145+00:00`.
+- [kid3-recursive-native-pass.txt:752](kid3-recursive-native-pass.txt#L752) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T18:13:18.818+00:00`, ctime `2026-12-08T18:13:18.818+00:00`.
+- [kid3-recursive-native-pass.txt:755](kid3-recursive-native-pass.txt#L755) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:13:33.871+00:00`, ctime `2026-12-08T18:13:33.871+00:00`.
+
+Variazioni EPERM nominate: 6.
+
+Concessioni con app come soggetto/responsabile/accesso:
+
+- Nessuna concessione osservata con queste attribuzioni.
+
+Esiti app/helper recuperati, riga per richiesta (nessun percorso personale):
+
+| Ora CET | msgID | Servizio | authValue | authReason | Soggetto o responsabile |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-08 19:12:48.059 | 553.1628 | kTCCServiceDeveloperTool | 0 | 5 | org.kde.kid3 |
+| 2026-12-08 19:12:48.433 | 79849.1 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:12:48.436 | 450.2837 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:12:49.003 | 79849.2 | kTCCServiceMicrophone | 1 | 0 | org.kde.kid3 |
+| 2026-12-08 19:12:49.006 | 460.190 | kTCCServiceMicrophone | 1 | 0 | org.kde.kid3 |
+| 2026-12-08 19:12:49.011 | 460.191 | kTCCServiceScreenCapture | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:12:49.014 | 460.192 | kTCCServiceAudioCapture | 1 | 0 | org.kde.kid3 |
+| 2026-12-08 19:12:59.983 | 450.2934 | kTCCServiceScreenCapture | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:00.028 | 80043.1 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:00.031 | 450.2935 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:15.015 | 553.1630 | kTCCServiceDeveloperTool | 0 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:15.403 | 81721.1 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:15.410 | 450.2948 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:16.002 | 81721.2 | kTCCServiceMicrophone | 1 | 0 | org.kde.kid3 |
+| 2026-12-08 19:13:16.005 | 460.193 | kTCCServiceMicrophone | 1 | 0 | org.kde.kid3 |
+| 2026-12-08 19:13:16.009 | 460.194 | kTCCServiceScreenCapture | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:16.012 | 460.195 | kTCCServiceAudioCapture | 1 | 0 | org.kde.kid3 |
+| 2026-12-08 19:13:27.097 | 450.3045 | kTCCServiceScreenCapture | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:27.142 | 83545.1 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+| 2026-12-08 19:13:27.146 | 450.3046 | kTCCServiceListenEvent | 1 | 5 | org.kde.kid3 |
+
+Prompt nei 22 msgID attribuiti: 0. Esiti app/helper: 20, concessioni: 0. Gli altri msgID, inclusa AX del nostro osservatore, non sono conteggiati come concessioni della app.

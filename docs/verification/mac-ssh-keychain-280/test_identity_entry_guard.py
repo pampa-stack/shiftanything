@@ -21,9 +21,9 @@ class IdentityEntryGuardTests(unittest.TestCase):
         self.folder = self.login / 'Library/Application Support/Existing/deeper'
         self.folder.mkdir(parents=True)
 
-    def guard(self, identifiers=None, collect=lambda _home: set()):
+    def guard(self, identifiers=None, collect=lambda _home: set(), **options):
         return m.IdentityEntryGuard(self.login, self.home,
-                                    identifiers or {'org.own.application', 'Own App', 'OwnExe', 'OWNTEAM42', 'Own Publisher'}, collect)
+                                    identifiers or {'org.own.application', 'Own App', 'OwnExe', 'OWNTEAM42', 'Own Publisher'}, collect, **options)
 
     def test_identifiers_stop_at_any_depth_case_insensitive_without_reading(self):
         guard = self.guard()
@@ -126,10 +126,35 @@ class IdentityEntryGuardTests(unittest.TestCase):
             if Path(path) == directory: raise PermissionError(errno.EPERM, 'own protected fixture', str(path))
             return real_scan(path)
         with patch.object(m, 'entry_snapshot', side_effect=snapshot), patch('sys.stdout', io.StringIO()) as output:
-            guard = self.guard(); (directory / 'own-change').touch()
+            guard = self.guard(tcc_clear=lambda _identifiers, _directory: True); (directory / 'own-change').touch()
             guard.check(); guard.finish({}, wait=lambda _seconds: None)
         self.assertIn(str(directory), output.getvalue()); self.assertIn('before_stat=', output.getvalue())
         self.assertIn('after_stat=', output.getvalue()); self.assertIn('errno=EPERM', output.getvalue())
+
+    def test_changed_opaque_directory_stops_without_confirmed_zero_tcc_grants_and_prompts(self):
+        directory = self.login / 'Library/Containers/protected.other/Data'
+        directory.mkdir(parents=True)
+        before = m.entry_snapshot(self.login)
+        value = before[str(directory)]
+        before[str(directory)] = (*value[:6], 'unreadable:TCC:EPERM')
+        after = dict(before)
+        after[str(directory)] = (value[0], value[1], value[2], value[3] + 1, *value[4:6], 'unreadable:TCC:EPERM')
+        with patch.object(m, 'entry_snapshot', side_effect=[before, after]):
+            guard = self.guard()
+            with self.assertRaises(RuntimeError) as error: guard.check()
+        self.assertIn(str(directory), str(error.exception))
+        self.assertTrue(directory.is_dir()); self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_owned_opaque_path_stops_even_with_confirmed_zero_tcc(self):
+        directory = self.folder / 'org.own.application' / 'Data'
+        directory.mkdir(parents=True)
+        before = m.entry_snapshot(self.login)
+        value = before[str(directory)]
+        before[str(directory)] = (*value[:6], 'unreadable:TCC:EPERM')
+        with patch.object(m, 'entry_snapshot', return_value=before):
+            with self.assertRaises(RuntimeError) as error:
+                self.guard(tcc_clear=lambda _identifiers, _directory: True)
+        self.assertIn(str(directory.parent), str(error.exception))
 
     def test_symlink_swap_and_unreadable_error_stay_stop(self):
         file = self.folder / 'system-state'; file.touch(); guard = self.guard()

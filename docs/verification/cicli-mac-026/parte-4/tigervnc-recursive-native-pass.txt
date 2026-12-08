@@ -916,3 +916,48 @@ PASS NO NEW NAME OUTSIDE THE PROFILE
 PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
 PASS PROFILE REMOVED
 PASS NATIVE CYCLE tigervnc, private Trash and synthetic data preserved
+
+
+RIESAME TCC SUCCESSIVO — MAIN1ca, nessuna nuova apertura. La prova zero identificativi non copre gli interni TCC opachi. Quattro app mantenute dal MAIN dopo confronto fra cartelle cambiate e concessioni; nessuna cartella Contatti cambiata. Le righe originali sopra restano invariate.
+
+Intervallo TCC CET: `2026-12-08 18:52:32` → `2026-12-08 19:02:17`. Identità `com.tigervnc.tigervnc`.
+
+Cartelle EPERM cambiate (stesso stato opaco; contenuti non letti):
+
+- [tigervnc-recursive-native-pass.txt:458](tigervnc-recursive-native-pass.txt#L458) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T18:00:19.282+00:00`, ctime `2026-12-08T18:00:19.282+00:00`.
+- [tigervnc-recursive-native-pass.txt:483](tigervnc-recursive-native-pass.txt#L483) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:00:20.703+00:00`, ctime `2026-12-08T18:00:20.703+00:00`.
+- [tigervnc-recursive-native-pass.txt:505](tigervnc-recursive-native-pass.txt#L505) — `<login-home>/Library/Application Support/com.apple.sharedfilelist`; dopo: mtime `2026-12-08T18:00:41.785+00:00`, ctime `2026-12-08T18:00:41.785+00:00`.
+- [tigervnc-recursive-native-pass.txt:508](tigervnc-recursive-native-pass.txt#L508) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:00:43.123+00:00`, ctime `2026-12-08T18:00:43.123+00:00`.
+- [tigervnc-recursive-native-pass.txt:519](tigervnc-recursive-native-pass.txt#L519) — `<login-home>/Library/Group Containers/group.com.apple.loginwindow.persistent-apps`; dopo: mtime `2026-12-08T18:00:56.410+00:00`, ctime `2026-12-08T18:00:56.410+00:00`.
+
+Variazioni EPERM nominate: 5.
+
+Concessioni con app come soggetto/responsabile/accesso:
+
+- `2026-12-08 19:00:28.894` CET — `kTCCServiceAddressBook`, msgID `66563.2`, authValue `2`, authReason `11`. Responsabile `com.tigervnc.tigervnc`; usata/richiesta da `com.apple.SafariPlatformSupport.Helper`; soggetto esplicito `None`. Motivo registrato: 11; nessun prompt né consenso dato durante la prova.
+- `2026-12-08 19:00:51.366` CET — `kTCCServiceAddressBook`, msgID `67053.2`, authValue `2`, authReason `11`. Responsabile `com.tigervnc.tigervnc`; usata/richiesta da `com.apple.SafariPlatformSupport.Helper`; soggetto esplicito `None`. Motivo registrato: 11; nessun prompt né consenso dato durante la prova.
+
+Esiti app/helper recuperati, riga per richiesta (nessun percorso personale):
+
+| Ora CET | msgID | Servizio | authValue | authReason | Soggetto o responsabile |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-08 19:00:15.462 | 553.1583 | kTCCServiceDeveloperTool | 0 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:15.591 | 66545.1 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:15.595 | 450.2342 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:15.902 | 66563.1 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:15.906 | 450.2343 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:27.294 | 450.2440 | kTCCServiceScreenCapture | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:27.327 | 66851.1 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:27.330 | 450.2441 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:28.894 | 66563.2 | kTCCServiceAddressBook | 2 | 11 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:37.886 | 553.1586 | kTCCServiceDeveloperTool | 0 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:38.010 | 67035.1 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:38.013 | 450.2452 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:38.302 | 67053.1 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:38.306 | 450.2455 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:49.821 | 450.2552 | kTCCServiceScreenCapture | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:49.857 | 67313.1 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:49.861 | 450.2553 | kTCCServiceListenEvent | 1 | 5 | com.tigervnc.tigervnc |
+| 2026-12-08 19:00:51.366 | 67053.2 | kTCCServiceAddressBook | 2 | 11 | com.tigervnc.tigervnc |
+
+Prompt nei 20 msgID attribuiti: 0. Esiti app/helper: 18, concessioni: 2. Gli altri msgID, inclusa AX del nostro osservatore, non sono conteggiati come concessioni della app.

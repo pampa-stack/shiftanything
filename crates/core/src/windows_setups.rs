@@ -76,6 +76,26 @@ pub struct Receipt {
 /// The apps that install on Windows x64 from a reviewed setup program.
 pub const APPS: &[Setup] = &[
     Setup {
+        id: "openmausbot",
+        repo: "milind-soni/OpenMausBot",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "OpenMausBot.exe",
+        uninstaller: "Uninstall OpenMausBot.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
+        id: "joplin",
+        repo: "laurent22/joplin",
+        installer: Installer::Nsis,
+        scope: Scope::PerUser,
+        exe: "Joplin.exe",
+        uninstaller: "Uninstall Joplin.exe",
+        zero_revision: true,
+        version_from: VersionFrom::Exe,
+    },
+    Setup {
         id: "openwhispr",
         repo: "OpenWhispr/openwhispr",
         installer: Installer::Nsis,
@@ -158,6 +178,34 @@ pub const APPS: &[Setup] = &[
 ];
 
 pub const RECEIPTS: &[Receipt] = &[
+    Receipt {
+        repo: "milind-soni/OpenMausBot",
+        tag: "v0.1.197",
+        name: "OpenMausBot-0.1.197-setup.exe",
+        size: 276_282_912,
+        sha256: "dcf6dacdd5460f09e9fdb6991b85d0ec88d7347c0b5f2865df0134102a9ddb1f",
+    },
+    Receipt {
+        repo: "milind-soni/OpenMausBot",
+        tag: "v0.1.198",
+        name: "OpenMausBot-0.1.198-setup.exe",
+        size: 276_853_186,
+        sha256: "a1675d44387cd4767a51c5ee8b598ce9e3187e1ca70ac356496ec7cab9b240bd",
+    },
+    Receipt {
+        repo: "laurent22/joplin",
+        tag: "v3.7.22",
+        name: "Joplin-Setup-3.7.22.exe",
+        size: 368_820_432,
+        sha256: "ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d",
+    },
+    Receipt {
+        repo: "laurent22/joplin",
+        tag: "v3.7.24",
+        name: "Joplin-Setup-3.7.24.exe",
+        size: 368_947_560,
+        sha256: "9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9",
+    },
     Receipt {
         repo: "OpenWhispr/openwhispr",
         tag: "v1.12.2",

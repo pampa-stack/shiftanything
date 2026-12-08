@@ -1,0 +1,27 @@
+{
+ "id": "joplin",
+ "repo": "laurent22/joplin",
+ "proc": "Joplin",
+ "like": "oplin",
+ "names": [
+  "Joplin"
+ ],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\joplin\\Joplin.exe"
+ ],
+ "build": 6,
+ "wait": 30,
+ "old": {
+  "tag": "v3.7.22",
+  "name": "Joplin-Setup-3.7.22.exe",
+  "size": 368820432,
+  "sha256": "ee11551239e7d680f76c6a4ddbc2362dda850981904fdb365298e4d43bf1df4d"
+ },
+ "new": {
+  "tag": "v3.7.24",
+  "name": "Joplin-Setup-3.7.24.exe",
+  "size": 368947560,
+  "sha256": "9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9"
+ },
+ "leftovers": []
+}

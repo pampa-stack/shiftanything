@@ -551,6 +551,14 @@ fn reviewed_windows_zip<'a>(
     if stems.contains(&crate::curated::KANDO.id) {
         return Some(kando_windows_package(release, platform, kinds));
     }
+    if stems.contains(&crate::curated::APPFLOWY.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::appflowy_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     if stems.contains(&crate::curated::FREAC.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1099,6 +1107,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if stems.contains(&crate::curated::APPFLOWY.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
     if stems.contains(&crate::curated::FURNACE.id) {
         return platform == linux_x64 || platform == Platform { os: Os::Windows, arch: Arch::X64 };
     }
@@ -1346,6 +1357,23 @@ mod tests {
         let other = body.replace("1.19.0", "1.20.0");
         let other = crate::release::parse_github_release(&other, app.repo).expect("other release");
         assert!(pick_asset(&other, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+    }
+
+    #[test]
+    fn appflowy_windows_zip_requires_the_proven_release_and_architecture() {
+        let app = crate::curated::APPFLOWY;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for tag in ["0.15.1", "0.15.2"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Windows ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("AppFlowy-{tag}-windows-x86_64.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            let asset = release.assets.iter_mut().find(|asset| asset.name.ends_with("windows-x86_64.zip")).expect("ZIP");
+            asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
     }
 
     #[test]

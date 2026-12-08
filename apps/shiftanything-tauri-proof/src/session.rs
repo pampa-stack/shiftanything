@@ -925,6 +925,13 @@ mod tests {
         assert!(verified_installs(Some(windows)).contains("photocraft"));
         // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
         let windows_zips = [
+            (
+                "appflowy",
+                "0.15.2",
+                "AppFlowy-0.15.2-windows-x86_64.zip",
+                138_611_932,
+                "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309",
+            ),
             ("furnace", "v0.6.8.3", "furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87"),
             ("kando", "v3.0.1", "Kando-win32-x64-3.0.1.zip", 188_045_333, "395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"),
             (

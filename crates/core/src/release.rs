@@ -2169,6 +2169,18 @@ pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// AppFlowy's Windows ZIP is admitted only at the independently verified bytes.
+pub fn appflowy_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == version.to_string()
+                && asset.name == format!("AppFlowy-{version}-windows-x86_64.zip")
+        })
+        && reviewed_assets(crate::curated::APPFLOWY.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Kando's Windows ZIP is admitted only at the independently verified bytes.
 pub fn kando_windows_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -2552,8 +2564,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("AppFlowy-IO/AppFlowy", "0.15.0") => {
             &[("AppFlowy-0.15.0-macos-arm64.dmg", 119_452_957, "f431bf8fb995cb9b8fb2dd7701ace55707793ef8ae9a8024e820802ad5fe8ef0")]
         }
-        ("AppFlowy-IO/AppFlowy", "0.15.1") => {
-            &[("AppFlowy-0.15.1-macos-arm64.dmg", 119_286_434, "132641eb6c28c0399137b058e93cdc748f4416a7b1e012f6a3073850a8786070")]
+        ("AppFlowy-IO/AppFlowy", "0.15.1") => &[
+            ("AppFlowy-0.15.1-macos-arm64.dmg", 119_286_434, "132641eb6c28c0399137b058e93cdc748f4416a7b1e012f6a3073850a8786070"),
+            ("AppFlowy-0.15.1-windows-x86_64.zip", 140_087_644, "a039f88bdb191572a3c79053fcbda9d56b5b959873b0bc009384b20fdee11f58"),
+        ],
+        ("AppFlowy-IO/AppFlowy", "0.15.2") => {
+            &[("AppFlowy-0.15.2-windows-x86_64.zip", 138_611_932, "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309")]
         }
         ("actualbudget/actual", "v26.10.0") => {
             &[("Actual-mac-arm64.dmg", 143_479_378, "db3df92ab6febc0c4c682df7dd2c8b74dd4f47cc7035ca154d98ff883b318cfe")]

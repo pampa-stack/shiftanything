@@ -14,4 +14,4 @@ Ciclo nativo (`NativeBackend`, profilo usa e getta, guest QEMU/KVM Ubuntu 24.04 
 
 Non entrano in questa parte: AdGuard Home (la prima partenza chiede l'amministratore, [prova](non-verificate/README.md)), Casdoor (richiede un database MySQL; con SQLite da variabili non parte), Authelia (nessun file di configurazione d'esempio nell'archivio), Docmost (solo immagine Docker), Listmonk (solo beta), Certimate (ZIP).
 
-Strumento: [strumento/](strumento/) (`ciclo-servizio.sh` sull'host, `ciclo-servizio-guest.sh` nel guest). La sonda è `archivi-ciclo.rs` del [lotto archivi](../cicli-linux-archivi/strumento/archivi-ciclo.rs), non modificata.
+Versione provata: il codice del commit `7a438da2` (ricette, meccanismo e voce nel manifest di questa PR), con la sonda compilata da quell'albero; i referti qui sotto sono della seconda esecuzione, fatta sul codice finale (la prima, identica nell'esito, è stata scartata). Strumento: [strumento/](strumento/) (`ciclo-servizio.sh` sull'host, `ciclo-servizio-guest.sh` nel guest). La sonda è `archivi-ciclo.rs` del [lotto archivi](../cicli-linux-archivi/strumento/archivi-ciclo.rs), non modificata.

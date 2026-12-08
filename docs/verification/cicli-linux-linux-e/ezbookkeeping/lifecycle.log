@@ -1,8 +1,8 @@
-2026-12-08T12:33:47+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
+2026-12-08T12:40:03+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 FOLDER /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping version=2.1.1 archive=ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c identity-file-sha256=da5ba8dcf48dcac10b439d27b617ab27aa2a2952a99a2a82651a69c3cdaa9863
-PASS ezbookkeeping install 1243 ms ezBookkeeping installed: 2.1.1
+PASS ezbookkeeping install 1685 ms ezBookkeeping installed: 2.1.1
 [Desktop Entry]
 Type=Application
 Name=ezBookkeeping
@@ -14,23 +14,23 @@ StartupWMClass=ai.storyteller.ezbookkeeping
 X-ArtCraft-Launcher=true
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
-PASS ezbookkeeping open-old 5053 ms Launch request accepted
+PASS ezbookkeeping open-old 5534 ms Launch request accepted
 ## GET http://127.0.0.1:8080/
 HTTP/1.1 200 OK
 Accept-Ranges: bytes
 Content-Length: 12434
 Content-Type: text/html; charset=utf-8
 Last-Modified: Fri, 23 Oct 2026 15:54:46 GMT
-Date: Tue, 08 Dec 2026 12:33:54 GMT
+Date: Tue, 08 Dec 2026 12:40:11 GMT
 
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-2026-12-08T12:33:54+00:00	STOP pid 12285 (exe /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping/ezbookkeeping)
+2026-12-08T12:40:11+00:00	STOP pid 23236 (exe /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping/ezbookkeeping)
 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
-ad66c653f85742cf06355e6f876f07dd7ebed678bfa618d1b13a5f3b1d1523ff  data/ezbookkeeping.db
+bbe0d485250df029475b16d155c666865b9af59b031c29b6072b26b8e0dfe397  data/ezbookkeeping.db
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
 db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  storage/synthetic-user.txt
 ff27235ab05fa526425766127ab784ddbffd9ed27c8fd5570a2346e61b968c5f  conf/ezbookkeeping.ini
@@ -39,8 +39,8 @@ OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2
 DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
 FOLDER /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping version=2.2.0 archive=ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1 identity-file-sha256=bac8955f7e3ee0f56c8284aa313f212a3effe8b445b3a9107996a9087f1758a2
-PASS ezbookkeeping update 2888 ms ezBookkeeping updated to 2.2.0
-2026-12-08T12:33:58+00:00	DATA SAME after update
+PASS ezbookkeeping update 1403 ms ezBookkeeping updated to 2.2.0
+2026-12-08T12:40:13+00:00	DATA SAME after update
 DIGESTS sha256sum=receipt=launcher=github fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 PASS ezbookkeeping open-new 5054 ms Launch request accepted
@@ -50,15 +50,15 @@ Accept-Ranges: bytes
 Content-Length: 12354
 Content-Type: text/html; charset=utf-8
 Last-Modified: Sat, 21 Nov 2026 12:29:43 GMT
-Date: Tue, 08 Dec 2026 12:34:03 GMT
+Date: Tue, 08 Dec 2026 12:40:18 GMT
 
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
-2026-12-08T12:34:03+00:00	STOP pid 13540 (exe /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping/ezbookkeeping)
+2026-12-08T12:40:18+00:00	STOP pid 24355 (exe /home/ubuntu/c/ezbookkeeping/profile/data/shiftanything/apps/ezbookkeeping/ezbookkeeping)
 DIGESTS sha256sum=receipt=launcher=github fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 OFFICIAL v2.2.0 https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-linux-amd64.tar.gz bytes=24626599 sha256=fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1
 PASS ezbookkeeping remove 40 ms ezBookkeeping was removed
-2026-12-08T12:34:04+00:00	DATA SAME after removal
-2026-12-08T12:34:04+00:00	PASS NATIVE SERVICE CYCLE ezbookkeeping; DATA KEPT
+2026-12-08T12:40:19+00:00	DATA SAME after removal
+2026-12-08T12:40:19+00:00	PASS NATIVE SERVICE CYCLE ezbookkeeping; DATA KEPT

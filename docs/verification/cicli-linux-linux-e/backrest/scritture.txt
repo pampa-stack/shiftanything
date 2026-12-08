@@ -3,7 +3,7 @@
 ./data/jwt-secret
 ./data/kvdb.sqlite
 ./data/oplog.sqlite
-./data/oplog.sqlite-20261208.123408.753-s06m06.backup
+./data/oplog.sqlite-20261208.124024.111-s06m06.backup
 ./data/oplog.sqlite.lock
 ./data/processlogs/backrest.log
 ./data/restic

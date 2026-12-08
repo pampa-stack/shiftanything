@@ -10,7 +10,7 @@
 ./data/shiftanything/apps/backrest/data/jwt-secret
 ./data/shiftanything/apps/backrest/data/kvdb.sqlite
 ./data/shiftanything/apps/backrest/data/oplog.sqlite
-./data/shiftanything/apps/backrest/data/oplog.sqlite-20261208.123408.753-s06m06.backup
+./data/shiftanything/apps/backrest/data/oplog.sqlite-20261208.124024.111-s06m06.backup
 ./data/shiftanything/apps/backrest/data/oplog.sqlite.lock
 ./data/shiftanything/apps/backrest/data/processlogs
 ./data/shiftanything/apps/backrest/data/processlogs/backrest.log

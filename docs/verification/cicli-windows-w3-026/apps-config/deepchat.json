@@ -1,0 +1,27 @@
+{
+ "id": "deepchat",
+ "repo": "ThinkInAIXYZ/deepchat",
+ "proc": "DeepChat",
+ "like": "eepchat",
+ "names": [
+  "DeepChat"
+ ],
+ "exes": [
+  "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\deepchat\\DeepChat.exe"
+ ],
+ "build": 3,
+ "wait": 30,
+ "old": {
+  "tag": "v1.1.4",
+  "name": "DeepChat-1.1.4-windows-x64.exe",
+  "size": 327209695,
+  "sha256": "b14fc715e8c496a78fde22b2b3520b0935681ef124f43a4346a6716812d8ab59"
+ },
+ "new": {
+  "tag": "v1.1.5",
+  "name": "DeepChat-1.1.5-windows-x64.exe",
+  "size": 409787078,
+  "sha256": "05b516d273cad3975e03fc005e53ef020748ea0adb852130d8c104e1c091838e"
+ },
+ "leftovers": []
+}

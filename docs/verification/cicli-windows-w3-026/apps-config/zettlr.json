@@ -9,7 +9,7 @@
  "exes": [
   "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\zettlr\\Zettlr.exe"
  ],
- "build": 2,
+ "build": 3,
  "wait": 30,
  "old": {
   "tag": "v4.10.0",

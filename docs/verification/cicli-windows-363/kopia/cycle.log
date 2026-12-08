@@ -1,6 +1,6 @@
-##### step r 2026-12-08T10:12:05Z
+##### step r 2026-12-08T11:22:35Z
 R_DONE
-##### step a 2026-12-08T10:13:23Z
+##### step a 2026-12-08T11:23:59Z
 PROFILE_BEFORE_FILES=60
 PROFILE_BEFORE: Adobe, ai.storyteller.cadcraft, ai.storyteller.craft-anything, AniCraft, Anki2, Atomic Chat, atomic-managed-runtimes, Audacity, bruno, CADCraft, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.teymz.wealthfolio, craft-anything, Cryptomator, cura, DeckCraft, DesignCraft, Deskflow, deskreen-ce, drawpile, EffectCraft, eSearch, FigCraft, FilmCraft, furnace, GridCraft, io.appflowy, io.github.CyberTimon.RapidRAW, JASP, kando, kopia, kopia-ui, lapce, LightCraft, Locally Uncensored, locally-uncensored, Logseq, MailCraft, MaterialCraft, meetily, Microsoft, MuseScore, NAPS2, Nextcloud, nomacs, OnionShare, org.geolibre.desktop, ownCloud, PBE, pdfarranger, PdfCraft, Photocraft, pooi.moe, Prism, Qarmin, rizin, RustDesk, SaeraSoft, ScreenToGif, ShiftQa50, SimpleX, SolidCraft, sonic-visualiser, termix, VectorCraft, Visual Studio Setup, VSCodium, Zulip, Application Data, ArtCraft, ASP.NET, Audacity, AWSToolkit, BarD Software, bruno-updater, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.purpledoubled.locally-uncensored, com.rzru.client, com.teymz.wealthfolio, ConnectedDevicesPlatform, Cryptomator, cura, D3DSCache, Damien Elmes, DOSBox, Duplicati, EffectCraft, frescobaldi, gtk-4.0, History, io.github.CyberTimon.RapidRAW, JASP, lapce, LizardByte, Logseq, lu-labs, MarkFlowy, materialcraft, MelkaJ, Microsoft, Microsoft SDKs, Moonlight Game Streaming Project, MuseScore, net.dannote.open-pencil, Nextcloud, nvim-data, ONLYOFFICE, org.geolibre.desktop, ownCloud, Packages, PdfCraft, PeerDistRepub, pip, Programs, Publishers, Qarmin, ShiftAnything, Snowflake, SolidCraft, speech, State, tauri, Temp, Temporary Internet Files, ToastNotificationManagerCompat, transmission, upscayl-updater, Wilbert Berendsen, zulip-updater
 RELEASE_FILES=2
@@ -14,19 +14,19 @@ OFFICIAL https://github.com/kopia/kopia/releases/download/v0.23.0/KopiaUI-0.23.0
 PINNED v0.23.0 from GitHub
 AFTER version=0.23.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
 VERIFIED KopiaUI-0.23.0-win.zip v0.23.0 bytes=154549140 sha256=748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a
-PASS install 14.2s: Kopia installed: 0.23.0
+PASS install 20.7s: Kopia installed: 0.23.0
 EXIT=0
 ### launch
 BEFORE version=0.23.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
 PASS launch 0.2s: Launch request accepted
 EXIT=0
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-KopiaUI 3776 KopiaUI v0.23.0 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 4392                 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 6152                 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 9148                 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 1332                 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 5948                 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 7512 KopiaUI v0.23.0 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 7952                 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
 
 
 
@@ -35,16 +35,17 @@ WINDOW 147 50 1133 743 KopiaUI v0.23.0
 SHOT kopia-open-old.png 986 x 693 sha256=75b4c1856bee236bb3d2836626273aae3a3fa0d39e8628ff37d9922b9765ac14
 ### close
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-KopiaUI 3776 KopiaUI v0.23.0 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 4392                 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 6152                 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 9148                 0.23.0      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 1332                 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 5948                 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 7512 KopiaUI v0.23.0 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 7952                 0.23.0      0.23.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
 
 
 
-CLOSED 4 forced=3
+KOPIA_SERVER_PROCESSES=1
+CLOSED 4 forced=3 kopia_server_stopped=1
 APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia
 KOPIA_CLI=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\resources\server\kopia.exe
 ### kopia.exe repository create filesystem --path C:\sq\ct363\data-kopia\work\repo
@@ -84,7 +85,7 @@ See https://kopia.io/docs/advanced/maintenance/ for more information.
 EXIT=0
 ### kopia.exe snapshot create C:\sq\ct363\data-kopia\work\src
 Snapshotting Administrator@desktop-36vk9r3:C:\sq\ct363\data-kopia\work\src ...
-Created snapshot with root k3e8b65ba07fd7ddd59f88bfe26787dcc and ID 7fe489240158ec882fe1322eac9e088b in 0s
+Created snapshot with root kb5e444daadfba470ff4eef94d2d2047c and ID 5dcacccc77b72a61ef97374cde4d8a60 in 0s
 Running full maintenance...
 GC found 0 unused contents (0 B)
 GC found 0 unused contents that are too recent to delete (0 B)
@@ -101,77 +102,89 @@ Finished full maintenance.
 EXIT=0
 ### kopia.exe snapshot list
 Administrator@desktop-36vk9r3:C:\sq\ct363\data-kopia\work\src
-  2026-12-08 11:13:18 PST k3e8b65ba07fd7ddd59f88bfe26787dcc 25 B drwxrwxrwx files:1 dirs:1 (latest-1,hourly-1,daily-1,weekly-1,monthly-1,annual-1)
+  2026-12-08 12:23:56 PST kb5e444daadfba470ff4eef94d2d2047c 25 B drwxrwxrwx files:1 dirs:1 (latest-1,hourly-1,daily-1,weekly-1,monthly-1,annual-1)
 EXIT=0
 APP_PROFILE_FILES_1=44
-C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 db8131e16e049c2287ba1bbdc996bbdfd27fdd0776dcf4e2a620c836b2684828
+C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 c7d7c1a0f4d1a9e1708aebbbd6a76ab9ac2a54e737e2789d51658896539f8f4e
 C:\Users\Administrator\AppData\Roaming\kopia\repository.config.mlock 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-C:\Users\Administrator\AppData\Roaming\kopia\repository.config.update-info.json 139 56af67232cb5700c9ffdfbd0aa9da03b392829ea7e1745907795d4e4eeca926a
+C:\Users\Administrator\AppData\Roaming\kopia\repository.config.update-info.json 139 5d335d887a475ef6d60eb1d7f4071936670b0fcc37210d2a6adf2614838010b9
 C:\Users\Administrator\AppData\Roaming\kopia\ui-preferences.json 131 7eba5613ac1d4e0391de5db8aaf08021e0a269ec695e007861dbd5d5ca1e496e
 C:\Users\Administrator\AppData\Roaming\kopia-ui\config.json 154 36ea03519e87b137b0c06ef193e6eb9a4615b14d90c2067fccf6e60ee0176803
 C:\Users\Administrator\AppData\Roaming\kopia-ui\Preferences 57 be4b8924ab38e8acf350e6e3b9f1f63a1a94952d8002759acd6946c4d5d0b5de
-C:\Users\Administrator\AppData\Roaming\kopia-ui\DawnGraphiteCache\data_1 270336 a94546c56c37975ef749b21d04b076484200c2defd3522f306b34cdc6cdcc986
-C:\Users\Administrator\AppData\Roaming\kopia-ui\DawnWebGPUCache\data_1 270336 a94546c56c37975ef749b21d04b076484200c2defd3522f306b34cdc6cdcc986
-C:\Users\Administrator\AppData\Roaming\kopia-ui\Local Storage\leveldb\LOG 306 a45ee79db7b95fe5ae734d64652ecd5ca3c19799017ce3771bff55db83560f57
-C:\Users\Administrator\AppData\Roaming\kopia-ui\logs\main.log 21769 83d0e7ef752c62269bc562b187d528dc08304c54d7124751fbfbc6d58a0faad7
-C:\Users\Administrator\AppData\Roaming\kopia-ui\Network\Cookies 20480 ddf62f7fca1ed4418054466c3dea282d721b11d40fbe2ca8b321a456014b5bbb
+C:\Users\Administrator\AppData\Roaming\kopia-ui\DawnGraphiteCache\data_1 270336 80d7458edd697ecb939f9722ea8050c3130385ef8573c352f1ef03a9a76e4eb7
+C:\Users\Administrator\AppData\Roaming\kopia-ui\DawnWebGPUCache\data_1 270336 80d7458edd697ecb939f9722ea8050c3130385ef8573c352f1ef03a9a76e4eb7
+C:\Users\Administrator\AppData\Roaming\kopia-ui\Local Storage\leveldb\LOG 303 a3c3075f62647d72e0356dd2c915d2fa93931b6db7c0e921f21049afd27f15d7
+C:\Users\Administrator\AppData\Roaming\kopia-ui\logs\main.log 86034 9993f7bf8db24d58f1e3b4388e85ce48906f8c5c4c72a854f78b81402760c058
+C:\Users\Administrator\AppData\Roaming\kopia-ui\Network\Cookies 20480 af5918a68f4ae1a9d6f807612c27e8290ba7ca4c955413a5f106414534e4c53f
 C:\Users\Administrator\AppData\Roaming\kopia-ui\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 C:\Users\Administrator\AppData\Roaming\kopia-ui\Network\Network Persistent State 341 18cd99a500a6c323b2419e212e9df10a520c08cab7905789cd0746a2e45456d6
-C:\Users\Administrator\AppData\Roaming\kopia-ui\Session Storage\000003.log 759 0d3387f07a02fa8b1eb2c6a49438592fb795530cd47dbcab5ae37fb30c06e363
-C:\Users\Administrator\AppData\Roaming\kopia-ui\Session Storage\LOG 294 ec50b152f09ab4e880bf60bfc18fc716f33420de6492d663dd146d76706fcaa4
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\CACHEDIR.TAG 291 1127d992c0bb08f1667f8b12c12318b6e9670c6ffd8aca6e1cc775a802240291
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\kopia.blobcfg 30 05af85eddcfbe289581c4ea1bb842e21bf79917de0781ae7eefdde2130e9d86a
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\kopia.repository 1101 8047fcba1ba3cf846d06f34b2e99dc3e5c630c79544b533106af0c3082dc1a59
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\blob-list\.shards 40 4a67cecf773bdd1f6c040cb7b30e2cec00b13d9cced79bcf455c89d50032de77
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\blob-list\xe.f 96 355eca95301c895708649822aba55391a3ba20022e5337e116818d855bc0a044
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\blob-list\xn.f 355 a00d92a7b34c084c6957a3a016d1d6f54825ee973199e1ab5426062b49ad9501
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\blob-list\xr.f 96 355eca95301c895708649822aba55391a3ba20022e5337e116818d855bc0a044
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\blob-list\xs.f 96 355eca95301c895708649822aba55391a3ba20022e5337e116818d855bc0a044
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\contents\.shards 41 0022a81306162b3ab359aa2647519f17fdf305c0e961b54669043de7a318766d
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\index-blobs\.shards 41 0022a81306162b3ab359aa2647519f17fdf305c0e961b54669043de7a318766d
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\indexes\xn0_072682bf67193fa8658ea6a05ff74447-sa10346079e1f7275147-c1.sndx 115 d7fae1512cca102bf9f8e037212422642fae058bbc16644c5668255fc096b402
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\indexes\xn0_23715cfdac2cebcb32fff43af879db6c-sbeba73b67e8b70e5147-c1.sndx 249 e2117e37787f0b3cdeeef59a49119955f1ccbd2cf4de35fa376085d01980e478
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\metadata\.shards 41 0022a81306162b3ab359aa2647519f17fdf305c0e961b54669043de7a318766d
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\metadata\16\8d2d1fba53880f7ee79d835c8d7c1f-sbeba73b67e8b70e5147q.f 4371 9717f56c23faa34e9c140d0eafa495cb5d6c64add49673d06e662e269fc71de2
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\metadata\55\65ccaa1b28d05a44f75ee8fafc60fb-sa10346079e1f7275147q.f 4330 0997bf683d721a9169c0bf223b1e61eee8c5b92ed4c9bbdf8dafdbf276bbe59d
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\own-writes\.shards 40 4a67cecf773bdd1f6c040cb7b30e2cec00b13d9cced79bcf455c89d50032de77
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\own-writes\addxn0_072682bf67193fa8658ea6a05ff74447-sa10346079e1f7275147-c1.f 6 ed5b8120601641c516d02ed9dc643a59648524248d5e2af877da39ea253c723e
-C:\Users\Administrator\AppData\Local\kopia\c02553feaaecb3ad\own-writes\addxn0_23715cfdac2cebcb32fff43af879db6c-sbeba73b67e8b70e5147-c1.f 6 ed5b8120601641c516d02ed9dc643a59648524248d5e2af877da39ea253c723e
+C:\Users\Administrator\AppData\Roaming\kopia-ui\Session Storage\000003.log 1968 35c9bee8aa8780498ce4b6281d9ec992c185443adf497aba62b2db4dc1c0dc7b
+C:\Users\Administrator\AppData\Roaming\kopia-ui\Session Storage\LOG 294 b253c51c1c25b1835fe7a961e34aaf44d93c93e694f7759222a452350a53fe96
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\CACHEDIR.TAG 291 1127d992c0bb08f1667f8b12c12318b6e9670c6ffd8aca6e1cc775a802240291
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\kopia.blobcfg 30 14c003b63cac7835e47054d2f0b386de8b29c806d51aa68df472ae79f4d74da2
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\kopia.repository 1101 10780d32caa8963d066e17679ab65bc5ffe26e0a436d0d8022126c474914a04d
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\blob-list\.shards 40 4a67cecf773bdd1f6c040cb7b30e2cec00b13d9cced79bcf455c89d50032de77
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\blob-list\xe.f 96 2adb6e277532c17d2ba4c855251a45e195e6c41bbbbc0af243c5d9c5555eeb02
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\blob-list\xn.f 355 5609e4b1deb89bd8a17be3c7d81ab45182d2bb9ca3d325ee6473253c2e6b3d3b
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\blob-list\xr.f 96 2adb6e277532c17d2ba4c855251a45e195e6c41bbbbc0af243c5d9c5555eeb02
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\blob-list\xs.f 96 2adb6e277532c17d2ba4c855251a45e195e6c41bbbbc0af243c5d9c5555eeb02
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\contents\.shards 41 0022a81306162b3ab359aa2647519f17fdf305c0e961b54669043de7a318766d
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\index-blobs\.shards 41 0022a81306162b3ab359aa2647519f17fdf305c0e961b54669043de7a318766d
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\indexes\xn0_7101bcf244be3ce72464e6f7dd7cf44a-s2e7327dcce3b4581147-c1.sndx 115 f613206b5909c8b8f35e7f00c6e50e4d8c2b601a797b180899af47c2314f626f
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\indexes\xn0_fc17f999a7c813e3335901bcc627be70-s728c41862c7ea7df147-c1.sndx 249 dbb802ae73ff659be4619c48da9d7c1ce373085f08985b1f1fdcb2cf5565d42f
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\metadata\.shards 41 0022a81306162b3ab359aa2647519f17fdf305c0e961b54669043de7a318766d
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\metadata\0a\c15af9c92f93a2964f46e5aa97ff83-s728c41862c7ea7df147q.f 4371 03dd1654f3e559d776d509ecba230e0c860318b70d86c60da996908975fb9670
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\metadata\51\35241e01f2328f96e2c937de56e0a9-s2e7327dcce3b4581147q.f 4330 6a780368a457a45251e4077f3b53641d9404c4e845179a20f21ecad8b4ea4fc1
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\own-writes\.shards 40 4a67cecf773bdd1f6c040cb7b30e2cec00b13d9cced79bcf455c89d50032de77
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\own-writes\addxn0_7101bcf244be3ce72464e6f7dd7cf44a-s2e7327dcce3b4581147-c1.f 6 ed5b8120601641c516d02ed9dc643a59648524248d5e2af877da39ea253c723e
+C:\Users\Administrator\AppData\Local\kopia\111b7adf2333c425\own-writes\addxn0_fc17f999a7c813e3335901bcc627be70-s728c41862c7ea7df147-c1.f 6 ed5b8120601641c516d02ed9dc643a59648524248d5e2af877da39ea253c723e
 C:\Users\Administrator\AppData\Local\kopia\cli-logs\CACHEDIR.TAG 291 1127d992c0bb08f1667f8b12c12318b6e9670c6ffd8aca6e1cc775a802240291
-C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-191221-2680-server-start.0.log 673 f763910c63be2724b041c8e0143bb51a4a469c3f1882dc7b3e74c62494f35bbe
-C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-191317-5044-repository-create-filesystem.0.log 4870 f1760402b7a73066707bc525588100b7fc65f25ce703e2a915086d9041cb8b20
-C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-191317-9288-snapshot-create.0.log 8569 a8d5d2f03978b3196c311dd16d2577bd253dea77e2f359707124fdb30f06d9a1
-C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-191318-8136-snapshot-list.0.log 1504 33adf5ac079ef00700ff1925fd827cb5cd7116208f92d76f9eb0698eec18b569
-C:\Users\Administrator\AppData\Local\kopia\cli-logs\latest.log 0 33adf5ac079ef00700ff1925fd827cb5cd7116208f92d76f9eb0698eec18b569
+C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-202259-4468-server-start.0.log 600 8063cfc0d52a32791c772dea8417e0f57e1b9e3372ce5ffedfba940a1af9a7b4
+C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-202355-3424-repository-create-filesystem.0.log 4865 c573c77bd378b41d3339c609895daa7fe027c8e9be56e68a82456f0375d07874
+C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-202356-6232-snapshot-create.0.log 8570 d04ac04478eaec77e3c30b90d07e3448a8cd4da8f2c5245068a2ff26da2d74e9
+C:\Users\Administrator\AppData\Local\kopia\cli-logs\kopia-20261208-202356-9024-snapshot-list.0.log 1606 c3f3b53b6991b2a1e9b923f6805e5e7e60f056553f75c6753b3f41770a1878aa
+C:\Users\Administrator\AppData\Local\kopia\cli-logs\latest.log 0 c3f3b53b6991b2a1e9b923f6805e5e7e60f056553f75c6753b3f41770a1878aa
 C:\Users\Administrator\AppData\Local\kopia\content-logs\CACHEDIR.TAG 291 1127d992c0bb08f1667f8b12c12318b6e9670c6ffd8aca6e1cc775a802240291
-C:\Users\Administrator\AppData\Local\kopia\content-logs\kopia-20261208-191317-5044-repository-create-filesystem.0.log 7745 21b94f6214eb5bde0a5afa3bb5b9232222b9daa4af82c8c2271fd92450f33b64
-C:\Users\Administrator\AppData\Local\kopia\content-logs\kopia-20261208-191317-9288-snapshot-create.0.log 22100 889028513b0d18136dff3d23fdc7c3f8785df4a60173bc831fe54c59b318a678
-C:\Users\Administrator\AppData\Local\kopia\content-logs\kopia-20261208-191318-8136-snapshot-list.0.log 4092 dc8ab0f5f8484652ab6111aad9d8ac33a1281190cec02ddc69d95e811b43010a
-C:\Users\Administrator\AppData\Local\kopia\content-logs\latest.log 0 dc8ab0f5f8484652ab6111aad9d8ac33a1281190cec02ddc69d95e811b43010a
+C:\Users\Administrator\AppData\Local\kopia\content-logs\kopia-20261208-202355-3424-repository-create-filesystem.0.log 7768 a6ef6b96a8c1c0ea2ab376f6cb2e676d768560765fcf38c2babd89b9c2b19185
+C:\Users\Administrator\AppData\Local\kopia\content-logs\kopia-20261208-202356-6232-snapshot-create.0.log 22097 f825dff5672d25279d0fe664103999352158c92e409abf0bb5f47d8605939c3c
+C:\Users\Administrator\AppData\Local\kopia\content-logs\kopia-20261208-202356-9024-snapshot-list.0.log 4315 13e9fdfedff47db80f9df3f4f20ce179af40670d7536e558094edac469ec9436
+C:\Users\Administrator\AppData\Local\kopia\content-logs\latest.log 0 13e9fdfedff47db80f9df3f4f20ce179af40670d7536e558094edac469ec9436
 PROOF_FILES_1=12
 C:\sq\ct363\data-kopia\work\repo\.shards 43 884172434bf5bda39168991560c4228e492d1c0db344f58e4ec18d1233900d10
-C:\sq\ct363\data-kopia\work\repo\_\log\_20261208111317_0650_1796757197_1796757197_1_2bb060330b39bb4b768aa12469a2177b.f 869 cbd53ff61669bfa7f0120d4d768e7ef5d6df7b6d80ba165e6a8c6791e18b9f0d
-C:\sq\ct363\data-kopia\work\repo\_\log\_20261208111317_43bb_1796757198_1796757198_1_5206dad2d2bfda679a5f538a2a23550c.f 2318 24c82bf52ad772ab41dcc3944c0e0e86883f1c8da93bdbbeb6f887ed34ea4110
-C:\sq\ct363\data-kopia\work\repo\kopia.blobcfg.f 30 05af85eddcfbe289581c4ea1bb842e21bf79917de0781ae7eefdde2130e9d86a
-C:\sq\ct363\data-kopia\work\repo\kopia.maintenance.f 2402 4143cb9b6872083567fea5767f7a907dc4a18a3c9deb58401c47a75f4b83f5de
-C:\sq\ct363\data-kopia\work\repo\kopia.repository.f 1101 8047fcba1ba3cf846d06f34b2e99dc3e5c630c79544b533106af0c3082dc1a59
-C:\sq\ct363\data-kopia\work\repo\p\e46\325b528cf81147b9af480ab6e53ee-sbeba73b67e8b70e5147.f 4298 62b9abf75ac4cd225310e2faccc186d6a0de52d02f5bd9ca47c96e0459610aee
-C:\sq\ct363\data-kopia\work\repo\q\168\d2d1fba53880f7ee79d835c8d7c1f-sbeba73b67e8b70e5147.f 4339 7deb58a36e12eef2fd9a5c562ef201f30c9976774536fec2194b550be93da355
-C:\sq\ct363\data-kopia\work\repo\q\556\5ccaa1b28d05a44f75ee8fafc60fb-sa10346079e1f7275147.f 4298 87a5d231559ee6569965b33b7813c2fe00a51e7a7e0a8bb86258de10121a3210
-C:\sq\ct363\data-kopia\work\repo\x\n0_\072682bf67193fa8658ea6a05ff74447-sa10346079e1f7275147-c1.f 143 9fec22b1e1f2d542e9a1e61383938689da84476c269faec4ce9113eda51c5555
-C:\sq\ct363\data-kopia\work\repo\x\n0_\23715cfdac2cebcb32fff43af879db6c-sbeba73b67e8b70e5147-c1.f 277 9c8049c6207d1718c7290e7363c32a88b4e5e8f149f2d86fd23f71f48e9b767d
-C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 db8131e16e049c2287ba1bbdc996bbdfd27fdd0776dcf4e2a620c836b2684828
-##### step b 2026-12-08T10:14:35Z
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_7d77_1796761436_1796761436_1_3c5e7fbe892409808546d59af06cf1c0.f 841 5ad1fa720ec7ad948baf0cfb2b8c5870b1af8a0ecccdced4fe55acef5e062961
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_e390_1796761436_1796761436_1_e4b0b2c96c83923d45e20eb328bc924d.f 2278 20dbcf8e90a13663c6e7ef162961c80448453276b79fa0ce15c3179fea6584cc
+C:\sq\ct363\data-kopia\work\repo\kopia.blobcfg.f 30 14c003b63cac7835e47054d2f0b386de8b29c806d51aa68df472ae79f4d74da2
+C:\sq\ct363\data-kopia\work\repo\kopia.maintenance.f 2402 e2029ddf6406d076debdc0174a3daba766ad6f3c72a9779d8038ed507b85de7a
+C:\sq\ct363\data-kopia\work\repo\kopia.repository.f 1101 10780d32caa8963d066e17679ab65bc5ffe26e0a436d0d8022126c474914a04d
+C:\sq\ct363\data-kopia\work\repo\p\0b7\6c36eef9bf4042a1c9ebe5d1b39f3-s728c41862c7ea7df147.f 4298 012ab06dd1dea050c0dde9f99c9bb3b21c47730b6bef04368c8c0b92cc85b14e
+C:\sq\ct363\data-kopia\work\repo\q\0ac\15af9c92f93a2964f46e5aa97ff83-s728c41862c7ea7df147.f 4339 f09420bc925afebfc14acc6cac3a5e1e34c18e788ef1cbe68d0afcbef9d9717f
+C:\sq\ct363\data-kopia\work\repo\q\513\5241e01f2328f96e2c937de56e0a9-s2e7327dcce3b4581147.f 4298 e39dc4b491f1a58ed8e1d852960e6e5e220bac1fa3d675dff8361f1bd961d0ca
+C:\sq\ct363\data-kopia\work\repo\x\n0_\7101bcf244be3ce72464e6f7dd7cf44a-s2e7327dcce3b4581147-c1.f 143 dd17828dcd302816371e5d7ec1c4fb69bd75e35f82adffb04a9571b8990a7c52
+C:\sq\ct363\data-kopia\work\repo\x\n0_\fc17f999a7c813e3335901bcc627be70-s728c41862c7ea7df147-c1.f 277 61b212d63d9589716ae859172a20e2ffb191405fff3353fc2b4cb0cc550860aa
+C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 c7d7c1a0f4d1a9e1708aebbbd6a76ab9ac2a54e737e2789d51658896539f8f4e
+##### step b 2026-12-08T11:26:35Z
 ### update v0.23.1
 BEFORE version=0.23.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
 RELEASE_JSON C:\sq\ct363\releases\kopia-v0.23.1.json
 OFFICIAL https://github.com/kopia/kopia/releases/download/v0.23.1/KopiaUI-0.23.1-win.zip bytes=156437031 sha256=66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602
 AFTER version=0.23.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
 VERIFIED KopiaUI-0.23.1-win.zip v0.23.1 bytes=156437031 sha256=66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602
-PASS update 10.9s: Kopia updated to 0.23.1
+PASS update 12.2s: Kopia updated to 0.23.1
 EXIT=0
 APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia
 PROOF_FILES_2=12
+C:\sq\ct363\data-kopia\work\repo\.shards 43 884172434bf5bda39168991560c4228e492d1c0db344f58e4ec18d1233900d10
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_7d77_1796761436_1796761436_1_3c5e7fbe892409808546d59af06cf1c0.f 841 5ad1fa720ec7ad948baf0cfb2b8c5870b1af8a0ecccdced4fe55acef5e062961
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_e390_1796761436_1796761436_1_e4b0b2c96c83923d45e20eb328bc924d.f 2278 20dbcf8e90a13663c6e7ef162961c80448453276b79fa0ce15c3179fea6584cc
+C:\sq\ct363\data-kopia\work\repo\kopia.blobcfg.f 30 14c003b63cac7835e47054d2f0b386de8b29c806d51aa68df472ae79f4d74da2
+C:\sq\ct363\data-kopia\work\repo\kopia.maintenance.f 2402 e2029ddf6406d076debdc0174a3daba766ad6f3c72a9779d8038ed507b85de7a
+C:\sq\ct363\data-kopia\work\repo\kopia.repository.f 1101 10780d32caa8963d066e17679ab65bc5ffe26e0a436d0d8022126c474914a04d
+C:\sq\ct363\data-kopia\work\repo\p\0b7\6c36eef9bf4042a1c9ebe5d1b39f3-s728c41862c7ea7df147.f 4298 012ab06dd1dea050c0dde9f99c9bb3b21c47730b6bef04368c8c0b92cc85b14e
+C:\sq\ct363\data-kopia\work\repo\q\0ac\15af9c92f93a2964f46e5aa97ff83-s728c41862c7ea7df147.f 4339 f09420bc925afebfc14acc6cac3a5e1e34c18e788ef1cbe68d0afcbef9d9717f
+C:\sq\ct363\data-kopia\work\repo\q\513\5241e01f2328f96e2c937de56e0a9-s2e7327dcce3b4581147.f 4298 e39dc4b491f1a58ed8e1d852960e6e5e220bac1fa3d675dff8361f1bd961d0ca
+C:\sq\ct363\data-kopia\work\repo\x\n0_\7101bcf244be3ce72464e6f7dd7cf44a-s2e7327dcce3b4581147-c1.f 143 dd17828dcd302816371e5d7ec1c4fb69bd75e35f82adffb04a9571b8990a7c52
+C:\sq\ct363\data-kopia\work\repo\x\n0_\fc17f999a7c813e3335901bcc627be70-s728c41862c7ea7df147-c1.f 277 61b212d63d9589716ae859172a20e2ffb191405fff3353fc2b4cb0cc550860aa
+C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 c7d7c1a0f4d1a9e1708aebbbd6a76ab9ac2a54e737e2789d51658896539f8f4e
 PROOF_AFTER_UPDATE_SAME=True (files 12 vs 12)
 PROFILE_AFTER_UPDATE_SAME=True
 ### kopia.exe repository status
@@ -193,7 +206,7 @@ Storage config:      {
                        "dirShards": null
                      }
 
-Unique ID:           4d69395de9be96854ede994cdb102f5e375626ef9808fbef4a6b6e0efe4cc30d
+Unique ID:           4fc9c357be287bbb46e82262db2050d5dc44bb80dd76e43d5e83e25856c8d43e
 Hash:                BLAKE2B-256-128
 Encryption:          AES256-GCM-HMAC-SHA256
 Splitter:            DYNAMIC-4M-BUZHASH
@@ -213,10 +226,10 @@ Epoch range-compaction every: 7 epochs
 EXIT=0
 ### kopia.exe snapshot list C:\sq\ct363\data-kopia\work\src
 Administrator@desktop-36vk9r3:C:\sq\ct363\data-kopia\work\src
-  2026-12-08 11:13:18 PST k3e8b65ba07fd7ddd59f88bfe26787dcc 25 B drwxrwxrwx files:1 dirs:1 (latest-1,hourly-1,daily-1,weekly-1,monthly-1,annual-1)
+  2026-12-08 12:23:56 PST kb5e444daadfba470ff4eef94d2d2047c 25 B drwxrwxrwx files:1 dirs:1 (latest-1,hourly-1,daily-1,weekly-1,monthly-1,annual-1)
 EXIT=0
-SNAPSHOT_ID=7fe489240158ec882fe1322eac9e088b
-### kopia.exe restore 7fe489240158ec882fe1322eac9e088b C:\sq\ct363\data-kopia\work\restore
+SNAPSHOT_ID=5dcacccc77b72a61ef97374cde4d8a60
+### kopia.exe restore 5dcacccc77b72a61ef97374cde4d8a60 C:\sq\ct363\data-kopia\work\restore
 Restoring to local filesystem (C:\sq\ct363\data-kopia\work\restore) with parallelism=8...
 Restored 1 files, 1 directories and 0 symbolic links (25 B).
 
@@ -227,11 +240,27 @@ BEFORE version=0.23.1 source=Launcher location=\\?\C:\Users\Administrator\AppDat
 PASS launch 0.2s: Launch request accepted
 EXIT=0
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-KopiaUI 1052                 0.23.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 1976                 0.23.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 5768                 0.23.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 3968                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 5672                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 9064                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+
+
+
+### window
+NO_WINDOW
+NO_WINDOW_LAUNCH_AGAIN
+### launch
+BEFORE version=0.23.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 3968                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 5672                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 9064                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
 
 
 
@@ -240,30 +269,83 @@ NO_WINDOW
 NO_CAPTURE kopia-open-new.png
 ### close
 
-Name      Id MainWindowTitle FileVersion Path                                                                     
-----      -- --------------- ----------- ----                                                                     
-KopiaUI 1052                 0.23.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 1976                 0.23.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
-KopiaUI 5768                 0.23.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 3968                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 5672                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 9064                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
 
 
 
-CLOSED 3 forced=3
+KOPIA_SERVER_PROCESSES=1
+CLOSED 3 forced=3 kopia_server_stopped=1
+### launch
+BEFORE version=0.23.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 8372                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 8592                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 8792                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+
+
+
+### window
+NO_WINDOW
+### close
+
+Name      Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----      -- --------------- ----------- -------------- ----                                                                     
+KopiaUI 8372                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 8592                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+KopiaUI 8792                 0.23.1      0.23.1.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe
+
+
+
+KOPIA_SERVER_PROCESSES=1
+CLOSED 3 forced=3 kopia_server_stopped=1
 PROOF_FILES_3=12
+C:\sq\ct363\data-kopia\work\repo\.shards 43 884172434bf5bda39168991560c4228e492d1c0db344f58e4ec18d1233900d10
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_7d77_1796761436_1796761436_1_3c5e7fbe892409808546d59af06cf1c0.f 841 5ad1fa720ec7ad948baf0cfb2b8c5870b1af8a0ecccdced4fe55acef5e062961
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_e390_1796761436_1796761436_1_e4b0b2c96c83923d45e20eb328bc924d.f 2278 20dbcf8e90a13663c6e7ef162961c80448453276b79fa0ce15c3179fea6584cc
+C:\sq\ct363\data-kopia\work\repo\kopia.blobcfg.f 30 14c003b63cac7835e47054d2f0b386de8b29c806d51aa68df472ae79f4d74da2
+C:\sq\ct363\data-kopia\work\repo\kopia.maintenance.f 2402 e2029ddf6406d076debdc0174a3daba766ad6f3c72a9779d8038ed507b85de7a
+C:\sq\ct363\data-kopia\work\repo\kopia.repository.f 1101 10780d32caa8963d066e17679ab65bc5ffe26e0a436d0d8022126c474914a04d
+C:\sq\ct363\data-kopia\work\repo\p\0b7\6c36eef9bf4042a1c9ebe5d1b39f3-s728c41862c7ea7df147.f 4298 012ab06dd1dea050c0dde9f99c9bb3b21c47730b6bef04368c8c0b92cc85b14e
+C:\sq\ct363\data-kopia\work\repo\q\0ac\15af9c92f93a2964f46e5aa97ff83-s728c41862c7ea7df147.f 4339 f09420bc925afebfc14acc6cac3a5e1e34c18e788ef1cbe68d0afcbef9d9717f
+C:\sq\ct363\data-kopia\work\repo\q\513\5241e01f2328f96e2c937de56e0a9-s2e7327dcce3b4581147.f 4298 e39dc4b491f1a58ed8e1d852960e6e5e220bac1fa3d675dff8361f1bd961d0ca
+C:\sq\ct363\data-kopia\work\repo\x\n0_\7101bcf244be3ce72464e6f7dd7cf44a-s2e7327dcce3b4581147-c1.f 143 dd17828dcd302816371e5d7ec1c4fb69bd75e35f82adffb04a9571b8990a7c52
+C:\sq\ct363\data-kopia\work\repo\x\n0_\fc17f999a7c813e3335901bcc627be70-s728c41862c7ea7df147-c1.f 277 61b212d63d9589716ae859172a20e2ffb191405fff3353fc2b4cb0cc550860aa
+C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 c7d7c1a0f4d1a9e1708aebbbd6a76ab9ac2a54e737e2789d51658896539f8f4e
 PROOF_AFTER_REOPEN_SAME=True (files 12 vs 12)
 PROOF_AFTER_REOPEN_VS_FIRST=True (files 12 vs 12)
-##### step c 2026-12-08T10:14:38Z
+##### step c 2026-12-08T11:26:39Z
 ### uninstall
 BEFORE version=0.23.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kopia\KopiaUI.exe package=
 AFTER none
-PASS uninstall 0.3s: Kopia was removed
+PASS uninstall 0.4s: Kopia was removed
 EXIT=0
 ### detect
 BEFORE none
 EXIT=0
 ### check
 UNINSTALL_ENTRIES_LEFT=0
+APP_DIR_PRESENT=False
 PROOF_FILES_4=12
+C:\sq\ct363\data-kopia\work\repo\.shards 43 884172434bf5bda39168991560c4228e492d1c0db344f58e4ec18d1233900d10
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_7d77_1796761436_1796761436_1_3c5e7fbe892409808546d59af06cf1c0.f 841 5ad1fa720ec7ad948baf0cfb2b8c5870b1af8a0ecccdced4fe55acef5e062961
+C:\sq\ct363\data-kopia\work\repo\_\log\_20261208122356_e390_1796761436_1796761436_1_e4b0b2c96c83923d45e20eb328bc924d.f 2278 20dbcf8e90a13663c6e7ef162961c80448453276b79fa0ce15c3179fea6584cc
+C:\sq\ct363\data-kopia\work\repo\kopia.blobcfg.f 30 14c003b63cac7835e47054d2f0b386de8b29c806d51aa68df472ae79f4d74da2
+C:\sq\ct363\data-kopia\work\repo\kopia.maintenance.f 2402 e2029ddf6406d076debdc0174a3daba766ad6f3c72a9779d8038ed507b85de7a
+C:\sq\ct363\data-kopia\work\repo\kopia.repository.f 1101 10780d32caa8963d066e17679ab65bc5ffe26e0a436d0d8022126c474914a04d
+C:\sq\ct363\data-kopia\work\repo\p\0b7\6c36eef9bf4042a1c9ebe5d1b39f3-s728c41862c7ea7df147.f 4298 012ab06dd1dea050c0dde9f99c9bb3b21c47730b6bef04368c8c0b92cc85b14e
+C:\sq\ct363\data-kopia\work\repo\q\0ac\15af9c92f93a2964f46e5aa97ff83-s728c41862c7ea7df147.f 4339 f09420bc925afebfc14acc6cac3a5e1e34c18e788ef1cbe68d0afcbef9d9717f
+C:\sq\ct363\data-kopia\work\repo\q\513\5241e01f2328f96e2c937de56e0a9-s2e7327dcce3b4581147.f 4298 e39dc4b491f1a58ed8e1d852960e6e5e220bac1fa3d675dff8361f1bd961d0ca
+C:\sq\ct363\data-kopia\work\repo\x\n0_\7101bcf244be3ce72464e6f7dd7cf44a-s2e7327dcce3b4581147-c1.f 143 dd17828dcd302816371e5d7ec1c4fb69bd75e35f82adffb04a9571b8990a7c52
+C:\sq\ct363\data-kopia\work\repo\x\n0_\fc17f999a7c813e3335901bcc627be70-s728c41862c7ea7df147-c1.f 277 61b212d63d9589716ae859172a20e2ffb191405fff3353fc2b4cb0cc550860aa
+C:\Users\Administrator\AppData\Roaming\kopia\repository.config 598 c7d7c1a0f4d1a9e1708aebbbd6a76ab9ac2a54e737e2789d51658896539f8f4e
 PROOF_AFTER_REMOVE_SAME=True (files 12 vs 12)
 PROCESSES_LEFT=0
 CYCLE_DONE kopia

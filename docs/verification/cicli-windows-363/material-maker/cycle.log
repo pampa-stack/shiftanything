@@ -1,0 +1,257 @@
+##### step r 2026-12-08T10:52:18Z
+R_DONE
+##### step a 2026-12-08T10:55:51Z
+PROFILE_BEFORE_FILES=0
+PROFILE_BEFORE: Adobe, ai.storyteller.cadcraft, ai.storyteller.craft-anything, AniCraft, Anki2, Atomic Chat, atomic-managed-runtimes, Audacity, bruno, CADCraft, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.teymz.wealthfolio, craft-anything, Cryptomator, cura, DeckCraft, DesignCraft, Deskflow, deskreen-ce, drawpile, EffectCraft, eSearch, FigCraft, FilmCraft, furnace, GridCraft, io.appflowy, io.github.CyberTimon.RapidRAW, JASP, kando, kopia, kopia-ui, lapce, LightCraft, Locally Uncensored, locally-uncensored, Logseq, MailCraft, MaterialCraft, meetily, Microsoft, MuseScore, NAPS2, Nextcloud, nomacs, OnionShare, org.geolibre.desktop, ownCloud, PBE, pdfarranger, PdfCraft, Photocraft, pooi.moe, Prism, Qarmin, rizin, RustDesk, SaeraSoft, ScreenToGif, ShiftQa50, SimpleX, SolidCraft, sonic-visualiser, termix, VectorCraft, Visual Studio Setup, VSCodium, Zulip, Application Data, ArtCraft, ASP.NET, Audacity, AWSToolkit, BarD Software, bruno-updater, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.purpledoubled.locally-uncensored, com.rzru.client, com.teymz.wealthfolio, ConnectedDevicesPlatform, Cryptomator, cura, D3DSCache, Damien Elmes, DOSBox, Duplicati, EffectCraft, frescobaldi, gtk-4.0, History, io.github.CyberTimon.RapidRAW, JASP, lapce, LizardByte, Logseq, lu-labs, MarkFlowy, materialcraft, MelkaJ, Microsoft, Microsoft SDKs, Moonlight Game Streaming Project, MuseScore, net.dannote.open-pencil, Nextcloud, nvim-data, ONLYOFFICE, org.geolibre.desktop, ownCloud, Packages, PdfCraft, PeerDistRepub, pip, Programs, Publishers, Qarmin, ShiftAnything, Snowflake, SolidCraft, speech, State, tauri, Temp, Temporary Internet Files, ToastNotificationManagerCompat, transmission, upscayl-updater, Wilbert Berendsen, zulip-updater
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install 1.7
+BEFORE none
+RELEASE_JSON C:\sq\ct363\releases\material-maker-1.7.json
+OFFICIAL https://github.com/RodZill4/material-maker/releases/download/1.7/material_maker_1_7_windows.zip bytes=109821136 sha256=deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808
+PINNED 1.7 from GitHub
+AFTER version=1.7.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+VERIFIED material_maker_1_7_windows.zip 1.7 bytes=109821136 sha256=deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808
+PASS install 23.2s: Material Maker installed: 1.7.0
+EXIT=0
+### launch
+BEFORE version=1.7.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 6572 Material Maker v1.7 1.7.0.0     1.7.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+### window
+WINDOW 127 69 1153 701 Material Maker v1.7
+SHOT material-maker-open-old.png 1026 x 632 sha256=6cfc2e45c315affc92516d8f6349b29452b02a31f97546b287f22c8fd1c1da09
+### close
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 6572 Material Maker v1.7 1.7.0.0     1.7.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+CLOSED 1 forced=0
+APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker
+PTEX_COPIED_SHA256=5fb5f02f579584dc8d98297ed02c42be4c33c813b8a09d0e13de08d7687e9ab2
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 9656 Material Maker v1.7 1.7.0.0     1.7.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+### window
+WINDOW 127 69 1153 701 Material Maker v1.7
+PTEX_SAVED_BY_APP_SHA256=fbced894f2359cce59895f297ff75f8c10ef960f70211b1a16b9e51bb3d43462 bytes=8623
+SHOT material-maker-data-old.png 1026 x 632 sha256=a2c0b55ec15cbfd3b662a696174f2357c33ef85e1cb948260966dd069c8602cd
+### close
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 9656 Material Maker v1.7 1.7.0.0     1.7.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+CLOSED 1 forced=0
+APP_PROFILE_FILES_1=99
+C:\Users\Administrator\AppData\Roaming\material_maker_2\environments.json 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\Administrator\AppData\Roaming\material_maker_2\expanded_items.bin 81 a3764d5b3a16c074ee830884aa63d348c824ed0b0e273ed90ec4710f661c125c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3452 861dc79800282884e7d3d80404e44ff831afa4708cefd2539edf36268a876c9e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\recent_files.bin 51 6082de679703e78e0b03905bc93aa77d6f3f055d8c2817c128f3068b51404ee3
+C:\Users\Administrator\AppData\Roaming\material_maker_2\library\item_usage.json 2 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+C:\Users\Administrator\AppData\Roaming\material_maker_2\logs\godot.log 2159 235c54e6f7cd6aa1d2e71feff21c60d2bace7423f95896c224bc54e194ea042f
+C:\Users\Administrator\AppData\Roaming\material_maker_2\logs\godot2026-12-08T11.54.10.log 2099 c6fc3721c3d27143a578b223823aaa3b747dd92e545d28f8220ea39c1ca01ecd
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\BestFitNormalShaderRD\be7b506fb0d08c29b4041710889c21056b8092619f3689131a6dd641e054ad29\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 1780 38787985bf3f812c448b5308c35321997c967e087ef3dd01bba0f4c8b3794985
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\BlitShaderRD\60730ff5d181828d793048b679aedf660ec932db990c939f300e8875dc43b3cf\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 18844 cfc1c86319945fc388e305dc491c42a836897dd9c928e7ff03477a635f99828e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\BokehDofShaderRD\9eecad1b8d87d91c2928400706561caf4a8a604a0ce721538bb779a2bc51f876\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 14044 a6019a3d0eda38a911de62c995ecaba5858058af485cbb0ab4e8a079e1fb4d5f
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasOcclusionShaderRD\c5cf7e62fd49f618cfdba96629de618a1b26be203d90def17606a90a4e91cf73\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 10252 3b99e270c38e015990b5a7a82ccb4ad54030bae7cf453ad0df0299534d539f08
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasSdfShaderRD\cf39877e178c34ede4db342bbf1779a27125701d45df76cb3d07ef7c626416f2\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 13768 ff56ff2ddc5ca481a7fc591bb667a24a70ca31eb6c3e501f4fedaa4620a27ce0
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\0a7e44f62d4c96f7872bb4c95b90bb1778f562ab.d3d12.cache 48288 f34740b8dbe165a8a7074e5bd3779f56d6abe219c804502e1c199ad7bdc9a55d
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\11cfe1410e99f441721a39bd36eb3d1fe25f641a.d3d12.cache 95024 a26e66e9de4ecd9f492cf1c3d91dee672c72c2eb1cd47f854a6bf3177770b74c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\2023d7cfac0e5dbcfd04ccb7f1241c7e71505be9.d3d12.cache 100588 9d78da497f6ed3e5b985b16bbf1cdd66ebe48ab0b34d1497cfc21fcfc0c10a3a
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\21362f4cbf22ff587f1ca15a1e8c9a09a223e036.d3d12.cache 97608 6baf93c285c767f68c1154c4f31860f28498afce7275dd528fabf3be49da33ce
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\28df1b3cd37466c52df3b1908813c86b8ae794ce.d3d12.cache 206244 b43b21602b244f2e391305bc200599e2a839bf88778aa33f45ef39398204e0de
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\35178837758ea1079ef786910e68c0750cbee25c.d3d12.cache 96244 9445f36f4013c7bf9c6b47303e96059a95d93a9b63b1567024dbcd8f06e2e128
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\36c8f8d1a1c198727930fcd179d9e922baf3ab7f.d3d12.cache 67768 2ca122e301ca19597800e8a782278343e4ebcd1654e29cc0573c8124d8bbed3a
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\4053bf9a27e15328b622dda26f516a9786bf69b9.d3d12.cache 98500 3bbba637f52f2bd93328c87133edda42a8aaf91d39af11b868c114c039ce45ea
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\5d8a364299c29e69f38fcbce75d2b15f318c1995.d3d12.cache 95360 829c9d6c8695dcb05a92278041eec9c7596fc5314b7fe489949bc02a9e36976b
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\5e04666c296ddecbf6aaf899579afe6bc3c24692.d3d12.cache 102500 1511531f477ded036a84abe2185a78dd9c141e6dc7675fe1daa00367e506c92d
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\722314e1b767f25335769179595406fdce913345.d3d12.cache 95540 19c3d2fa54b1781b84a411f6b61cc961a84311533de6b5b4a1081110c848d2bb
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 96056 d5ed839c12e62d4c48b532b0c9fdea0d882508fe79ccf5cf4b6d0b4b4ee7e36c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\87ac424bb15636af69e5aac9813e37e388c68133.d3d12.cache 94192 53c3af28b8e2842866e80855041c0980559873439452671e35b8dcb669a63a52
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\87d0cf29592140eefbf295ab2f08d9adf1676c44.d3d12.cache 94260 21ae5216b9cc07c6349e1baffde8f33c4bcbae897a693d9c090d4fedccdfac84
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\89e0c5a264d1558e7bc2ca0dc3d0afd834fbe7b6.d3d12.cache 51056 97f5a57f5fa56e1ba0f26ed50ff9d03a00db8577c42a9ee4aeaade0804d3e5fb
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\8f9335de72e837eeead40640cc01fddc5baf5a7c.d3d12.cache 50392 ab5a70bbef8c2467a71c5f11c90b91dd5536ecb8680e183772bd6d02a6f35293
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\a3addfc668d77f6a3bb1866e4b3882f18c553f23.d3d12.cache 90124 10ea2a6e06050ede92be20f3f2b8cb67230da13c38839c45c5d4a3d09ef8548f
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\a5e2b21394a73611be2cec12e4c6d88a67e3c616.d3d12.cache 96400 6eb5073c134826befdd5c2c79753586475755a7771379e007333122ad3287e0c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\daf751cc51a96cc8da1ae284ce9e110662c28993.d3d12.cache 99784 66fd843ffea6af53d4d0b69002f29488c28c141a6b196dd7dcdb4f4f0bc2a61c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\de2d693c9c141304077184e27b6d1c805df24a10.d3d12.cache 94264 945d49284dc71530054d13ef6c000375d68f67e38a503c2376867e791a63a010
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\f71bf29e303699a79e94b62151457eadcb354942.d3d12.cache 94584 6b010f33743b7c011f306ded6eaf7b9787c5552e400b8853600599297f060acf
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\fe20a2e96b6dd050341fd71a0572b7c7f8e5892e.d3d12.cache 90496 704a2a6e9c021a1ddc4e6475692b9dce9806f19fd3d41460c7aeba9f15de0e03
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CanvasShaderRD\9bdc1125c86af67021aafde8760184618f2961034b221ad5dbe673034858b1f3\ffbd7bb5de0c5c68926b65477a492ac11109292b.d3d12.cache 93032 b7aa141f20920e33b9d72a34c379ddb6206758c2d6e5b855842f4f8d20b486a6
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ClusterDebugShaderRD\d789d0a9a9c2a2b0b6fd18239e92cf44cf6a09f2b3a70fd374d173d50a4be406\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 4120 381ba737b7fe807ce99379689fcc7e52dab4a3ebd5879615c045380ea6d4be39
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ClusterRenderShaderRD\1e2e9d959bf97d9428c9bb1d0d014213ffbef36cd795e288cb779c418d8f8370\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 10424 fa8522daa3672abe2f73699a2de5d99684f76ef7ce680ee2db86e7acae68f5ef
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ClusterStoreShaderRD\b1853594c81af4c5dfa70c4136296237d07308f5349bba4d05aaa78ab1522328\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 2564 fd3e353487675c13f1eaf2a3d2ee0534b74912d8c2009ad21b410a00794b9f4b
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CopyShaderRD\06416dbb331f92a2c651ac0fcedf5ba066aafc28e591c899ee8a8f8d9167a537\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 39800 bd49f415a26f19a964ae2d1f2c9837bd6b2997ba3fa83492af8fbb8e83567ba2
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CopyToFbShaderRD\516ca1db49f0c89dd5ba5b5f4bb3c26316beafa783d4ea24b25e254d8fc1c428\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 17708 42a91a62c014955d7deb98c182ab85e5fd27acd8e4012d49f9d7193e67baac06
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CubeToDpShaderRD\e83b3bb7481a3ffcfdeab999671e26d0ae4d08e0fd57c3368f137e22ad78a1e9\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 3744 8a7430dc93b1adbaa3ffd673d2b8c15db18de1c082d74c475cbf72fb4b90002b
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\CubeToOctmapShaderRD\0a8d46601d323eeb200276345183d0f1446febb4d2b0a580f23bde0fe45e85fa\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 3668 872823b387ceb6a715a1fb08aa8bb63a3b5ada7ad0128a9c862f33989f3437b7
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\FsrUpscaleShaderRD\9cc3728a0cf1dd7347aee49fe0cbe3009047f904f8dfbbe122c3ae35395cd1a6\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 30656 dd4381e92d14d92c24e85cbed50c95af307ae424d2d63c7f353a8e25ad66c58c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\GiShaderRD\d0db97061545374c4aad77fca934cb9bd70afea09ec5692aab7313678fd68fca\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 57920 35073923559367ca2b184fae4a4a7cb26830a2331fc268af5d932f051935e4a6
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\IntegrateDfgShaderRD\03e8c42f8cb7dde55d058fc79333416ad18fb6bd87bd1fb5d9a6ad14651ddaed\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 2240 49cba5f3214bc2eaecf2a96f6b423222af2c386e60365182c468ba3b1e554985
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\LuminanceReduceShaderRD\9f184666cb5c22b85364514685d89dda5bb3f1b85537ad6d60d04e41af01af01\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 8256 009e940ad91a0d82a5cdb0fbc25d007163e913fc1a6f0669bfdd351f424799c9
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\MotionVectorsShaderRD\50b078842febfa35329120080e7954028fe9c0f19ee8582e6d69667cc29f6f8c\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 4300 077a557bde1dfb345bb8372e7871a8087ffbe978fe4faeb78f84f8c11eddd456
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\OctmapDownsamplerShaderRD\2232c0d2bbd0444161f6eedf2e402237f04e43c0b0a4182ae60f382701c9e84e\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7044 02dd7287c719862ac2e88bee94b1cc661f2c0b8d5d584f8ec80bd0f8019bd9db
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\OctmapFilterShaderRD\69e12a24310984e7449782cf761a5e21046453235d7d53c5f7ea355f7e0b333e\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 42564 b81b395075521bbfc59813f4d118ad98a741b0635b9179ba67e6a2a660c0fb11
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\OctmapRoughnessShaderRD\8132261fb0413e611623bf6a3742240101d2f040003a5dee889bbfbb21633b8f\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7868 889ae69ef8f624577e60ed325a87ca2b26bc8c1b23bd0298220d3eea457359ba
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ParticlesCopyShaderRD\24d89099f97b1cf1fc7cbbc8f348e37b3ecfeff2344b41cb9355bb1701693999\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 103532 f089a84d48c180efd37a4be471ea00623aa789beb1f6c25ef08e903ff447490e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ParticlesShaderRD\b6c7d969adc2c9522906fb5ed230ec231f2f6f4ef9270fc1c37bfe95bf5330bc\07b5904b662900d90454c39c46885098de79aa4c.d3d12.cache 7672 882800fceb25ad3c75b7f8ddc2a72075aa0cf17f94f60ce8474e0f2a0167deda
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ResolveShaderRD\cfd5775dd543f5734172100a77ad23587b240dead09ab7049fc1180f7b408828\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 9712 216296c1f85367fbbcdc382a4ca1f80987a787ce8a35b7bcbfd96415aa59a308
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\148062fdfe66eec88dd95eb1283d9ca8e7035685.d3d12.cache 228484 7a42857d83b5ee6bd87204541f35efab860e2731524d0814f81766f01ecf944b
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\23fbc8df47de374543254fb4e01e58e6a03351e8.d3d12.cache 209804 fa66427381bd8cf97458a0d88ea5194781ed299a8e659419706aa3038d7e9311
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\347259af253e6bbec7ad5c69332af5ca731015aa.d3d12.cache 96876 3d276bd2f799e2d546bbb0821e4b1a8dd8843b538cb05940285af06b6513be16
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\59a8cea74d070d388d4b813901c797ca7a367d27.d3d12.cache 231676 dea6058a901559ed61ac659ff1b1ced0c1f6a613b703c167f5eb200784b871ac
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\9ae935cd107ff04dc4904f4d9a48208144d11fe5.d3d12.cache 211668 572dd4c6b34baa06ea69a28df151b38de416694c370b0175564ed17cc64b08d0
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\a784797763b72ce058effad41b273eb697df9814.d3d12.cache 201316 f8cfc826f19bbc53ae1e83c343e7ac0208f75fcff66fb52e3f0cfcf2344e4bbe
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\b600e18e20b53d8932999d48838b29553c586934.d3d12.cache 205172 f96478ac300b44d2b853ec4682bf6db33300d21aae7c82ca4a333ea197e7b252
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SceneForwardClusteredShaderRD\c2ccf1fba03bf988835dba74b33ff9f9690ef985335908c22dcdd30d4d0def59\f0f5c64fb2480cfd0d86caf080b4d94477dd8abd.d3d12.cache 104376 54478311be6a3445f0303892fdf2c4d99da863fb238fd56607e1e38260cabe20
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ScreenSpaceReflectionDownsampleShaderRD\e6325ac8b9fb9bcd737992e4214427dca872259a117a5e216101674446c7bbc7\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 10244 582b4742aa6281b82fd9c94690e22f849327d56447201c509e52277d8f2a206f
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ScreenSpaceReflectionFilterShaderRD\da59a83906e0f2e8a22548f117fe20cbea5b3be2e12acbd6b042d77f4eb1c457\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 4440 6d6f0d59365bc92e53f0878b9b142de0b5369e261c398a5493419be41b061c1c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ScreenSpaceReflectionHizShaderRD\efca221c673612faabbf11b6edf63ce1a9edff2e2832af6582fb7e1effb897fd\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 8664 9a3e7da966d40cf3a15e21bbd910b67adba4cbb129d6635c82d1c2e69c512bdb
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ScreenSpaceReflectionResolveShaderRD\1fbb748efceb36664d4b25ed0b8b4a1e2f16fe2c8515897b284aafc846e99d5a\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 4476 d4a953084f42de55bf728515c2635ed09fa6e89a1b6afe54dea9ea01e205b58e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ScreenSpaceReflectionShaderRD\3bd4227a42d4611084beddc1ec0cc27e071626bd471c96b27001ca3b5be9a5fd\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 6564 6883c3d0dd5adc3ceca129dc8d4c0de1e242a43c6d908baa2279adb6bd5d863c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SdfgiDebugProbesShaderRD\467fda70c797000ff6af05a8cb526e04218662a9be183aa2a7b46ad2f93cce77\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 19508 ccf734d86360ec910add9ccae6e5b7701a09e32f5f3400d8b064d512f537662e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SdfgiDebugShaderRD\12dbfdf4517d9a7b37b4faeb432309599b5267d4cc29abaa587181dd5ddcdbc9\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 4352 e7bea5f6ce95e393fbc00e4b7dcb48af92420e86bbe9af2cbab636421c6e6417
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SdfgiDirectLightShaderRD\0401a0195f37d9da13221e9bb1ca84b6f25642d117306f2939cf9b06d7c187e1\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 31668 cb2a0fb60525fc271ee7a4cedc92fea8fccdeb8af79c5ae6b3aa7fadafeb4d3e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SdfgiIntegrateShaderRD\38020518c3928864755a430bbea0312bdfdb8c51075dc2ace5bcddaae36070ad\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 23888 2fb666e4a9f3aa4b45c30e2cba07d49ef8d52e1b580306a24fee6bea727466be
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SdfgiPreprocessShaderRD\cd5f8b2fdd3632531a4f732ea1bbb7e2f7ecc333fe8b90b7f7c26d12ee02c55a\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 34544 a9002828f96b192a5aa101fd901c9e8d2dc802688739bf4869c66d4b77e92d5e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\ShadowFrustumShaderRD\ac0cd9c7a7b5adc08e5e0770aac36764b5ca298a1a412b5d5256e978ac014583\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 2932 374d736c56df1d1686018ac37c13b06d54c17e06568961d4cad894404f7f1d5f
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SkeletonShaderRD\96ae677d2af41a57b62fdce29c60aed1f841a9f298c7b5dc8c21c330ee4bfbd0\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 9964 ad380ea077f19221e007227a7ed41b0c550955c07e2c3a0072b591a920da5500
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SkyShaderRD\5090ce1739a75f47b8eba781fdd25da47220dbf3e500e5864faf5b69a441ea65\0fa1946a11e1cca806ebfe4b3b4ac7f723d8b701.d3d12.cache 31512 087092a7e5e414f4bb96c7cf0c7c40f2b030e97d6d36715b9bea444164ee46a3
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SkyShaderRD\5090ce1739a75f47b8eba781fdd25da47220dbf3e500e5864faf5b69a441ea65\723f70cebee6f2532406e527b1568d3412439290.d3d12.cache 38064 42633a0bacb25c5533d54bb78295b2a471de0c273c7e3e11f5779165416b331c
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SkyShaderRD\5090ce1739a75f47b8eba781fdd25da47220dbf3e500e5864faf5b69a441ea65\9247dd7bf98483a15ebb05f8c580a398614a07d8.d3d12.cache 53280 f39aee1c8a9792e4954a6072c7eba36f060a1a9e770c92627b8d0221a3e51d45
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SkyShaderRD\5090ce1739a75f47b8eba781fdd25da47220dbf3e500e5864faf5b69a441ea65\ff1961ca0c4c55a79eb12f819a7b6345801bbbaf.d3d12.cache 33300 d6ce1153a1b901b312081a31b853dc8dcdc6d3048e8f54a4f845e3369f0c1d0e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SmaaBlendingShaderRD\28d6881ae8e064e7bb573261202e530fa9cd61edce48d444d046e61ab449ac36\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 5176 d32231168a3451be7618a142ee06d984a2a48fbad903d81ba21e2c6c3cdf9a67
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SmaaEdgeDetectionShaderRD\87693d8136d46b4b64459dbec139c5405b1cabacb2c3894415b131e8782efb2a\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 4692 d2af6ba1db3b0185b79e4e73d9376935487685c41f1fb8ca53f2e2f44834b9e9
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SmaaWeightCalculationShaderRD\e920add2247a504ee41de41046b3e7179eb4952232110cb2db89172c537039b8\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7852 c3b38c3e07af531016c2b9abdceedbc6368e2082c17fa6cce015a4c04cd43974
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SortShaderRD\a48873e523f14e04dd6158a6a01c5a4e4feb0c7d6714a8c6246ab619a144fa67\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 6504 db1eea275198299fcad26ffcf9fecd5cc8ee907c71cf9eb43d79ad9fdb93c424
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SpecularMergeShaderRD\2ac072fb5419de33ce27c9014825f16cc6d4060426f4ba73059bc68094b6bfa8\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 13748 86c72999f2f6cca6849e15ec51208da61c266391e1c13772e6618e25c68f56fb
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsaoBlurShaderRD\3ff5d62ff4747c7e9e9f6b8205a4437dc39f10b33be8fa73e629fa75fc0e0911\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7392 4b83146ba9b0c16e2ecd16ad873d2ab8a309218df8ce16cf7c341ee54624dbb4
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsaoImportanceMapShaderRD\a82018925d702b86595d2166661e310d060917d4e9ba15e44f761060c7b2de83\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7256 308360120c695cd477f6361e5900e9aa7dadc426ae95a66e96166e77e1584c88
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsaoInterleaveShaderRD\a9a9b2ffc2e8e2f1bd8faf3bef8e282ac615e84e8207b3a6d749db7b41115a81\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7148 8b2bd1f1face6e95a9600f8c7230e843d9e8f3b9c5d69204aed3a442716644ad
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsaoShaderRD\dbe49ee25c27dfab06f4ceafdc245136a29423ac963551cb1ae3ac2d8a958d4b\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 24996 91fd14e7f2fa4642d4848b9cc2e450e0e513e1f5ae413c20fb242b0cddd53900
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsEffectsDownsampleShaderRD\97de52c4017d44cc8bc9cac07ec50ee0d950c87823a123bfe72d66c85e3b3575\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 20632 bf4fecda034f88fcd3bfd7731b2c6067a930aaea92c8a135bf128bfa165d0e63
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsilBlurShaderRD\bc994cf24b385408b444f6309b8b8cc0c300e2add223d358ebac27a5cebd9b2b\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 8472 d2a30ace149b2458f5d77927bad4780748b1e5f442935cd18052e8372f765d76
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsilImportanceMapShaderRD\a3a76b3fc50d25382d0ad7affa6f8aba064612da0acba818798f0d75df747359\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7228 47d1bc76b7ad84ab1c83b9ea670dc1abd74bb7eb49107bada1c53b6a1139fe06
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsilInterleaveShaderRD\80a9244bd75179adf2d1606cc8a1f6c47b8ac606f9864a1846783007a5847725\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 7944 28bc5fc57884b764b8c62256a0b222c1646cf809362a4e6c2c942cf6d35f8e2a
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SsilShaderRD\f18f9d51995393e98ec76d65866e22e4264679600294eff5d76fb86a4d578a4d\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 28696 18cadd084b9e1da0a5dd589b55b99567d2f3b0dda786fab8157ae0ec44187269
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\SubsurfaceScatteringShaderRD\67c90b70b25c773d8dba7dfab0941a884816dc2fc76ea6aab8ab19b0c93d28d4\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 14560 de61ac95e9190ddbb6b873112c65c1a8255d5df237ce9ee3a736f0ba6c28d493
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\TaaResolveShaderRD\b72c9f24259db22023774f099c134ba5eb5e27abd84e9df475a2ab05404d0abb\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 6344 2d89e63b23f92e20d379f18412f629f631eb4293ab17203afe69fb850bdaf7aa
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\TexBlitShaderRD\d6c74a83a7053c8f0db4205307d734eb7e49dad4cffc40fefc1c098a20f56c9e\1e8995c9eb0e9b0b053035999de68595c521a33e.d3d12.cache 21804 0d456b0c01347fcaa0bea9ebe74a8b667e54974f870470be0bd15a9728f4159e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\TonemapShaderRD\eb9c653c5c11c28b3c78b4b6d2fb70ca4f70e114fea55281aaa38a313893ac6c\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 61828 2d54552acf5f28370bfa57f53dae251c1fc7539dfaa7d5668ab62eebda4e3ebd
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\VolumetricFogProcessShaderRD\88861d94108be6765a4f5a12bf3d2c020518bf6cea2d75339515d8bfcfa33cf0\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 55776 a4a28e47c4d6c4e7d55a8e9d152acd43467ace52ec07ba6f6040d4c970b670e4
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\VolumetricFogShaderRD\1e2a055ad4b80929a577ea9e61f3c272034f521a8e1d3663211a5bf3696e28e8\3377d4ca9d0fc2e16f62596ee37d619e8e7e3f54.d3d12.cache 5844 9aa3a42e5df961672059dada6eab7e6bc01c1b131cf98df6b9d9d9bb2e6e4ab3
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\VoxelGiDebugShaderRD\e4f59199ebe30ae358ac4d800f8e12818a876bb4b13d27a7a08ff26dc58c4ac8\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 19560 528c7a7715a7cc90779351e21722c7a83169a929b5ac50ac875dca0d63529fd9
+C:\Users\Administrator\AppData\Roaming\material_maker_2\shader_cache\VoxelGiShaderRD\6c4634e4f17397a23696bbc6304a53cc281b742527f6f1883d9548d226e90453\8305c75c1294a9f00656f0f14344bb8bedcfe4e7.d3d12.cache 45708 79ce227f0cf3134189506eda70e3bf8f00b875749d23e80a5d3e327609c0ef2f
+PROOF_FILES_1=3
+C:\sq\ct363\data-material-maker\work\prova.ptex 8623 fbced894f2359cce59895f297ff75f8c10ef960f70211b1a16b9e51bb3d43462
+C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3452 861dc79800282884e7d3d80404e44ff831afa4708cefd2539edf36268a876c9e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\recent_files.bin 51 6082de679703e78e0b03905bc93aa77d6f3f055d8c2817c128f3068b51404ee3
+##### step b 2026-12-08T10:59:06Z
+### update 1.8
+BEFORE version=1.7.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+RELEASE_JSON C:\sq\ct363\releases\material-maker-1.8.json
+OFFICIAL https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip bytes=109622143 sha256=4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff
+AFTER version=1.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+VERIFIED material_maker_1_8_windows.zip 1.8 bytes=109622143 sha256=4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff
+PASS update 11.3s: Material Maker updated to 1.8.0
+EXIT=0
+APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker
+PROOF_FILES_2=3
+C:\sq\ct363\data-material-maker\work\prova.ptex 8623 fbced894f2359cce59895f297ff75f8c10ef960f70211b1a16b9e51bb3d43462
+C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3452 861dc79800282884e7d3d80404e44ff831afa4708cefd2539edf36268a876c9e
+C:\Users\Administrator\AppData\Roaming\material_maker_2\recent_files.bin 51 6082de679703e78e0b03905bc93aa77d6f3f055d8c2817c128f3068b51404ee3
+PROOF_AFTER_UPDATE_SAME=True (files 3 vs 3)
+PROFILE_AFTER_UPDATE_SAME=True
+MATERIAL_OPENED_BY_OpenData
+### launch
+BEFORE version=1.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 9304 Material Maker v1.8 1.8.0.0     1.8.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+### window
+WINDOW 127 69 1153 701 Material Maker v1.8
+SHOT material-maker-open-new.png 1026 x 632 sha256=313e8ad50f2bf4ae55a7cdd3aedb34e53874f175c59adaf18908ed43c8addf50
+### close
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 9304 Material Maker v1.8 1.8.0.0     1.8.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+CLOSED 1 forced=0
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 8556 Material Maker v1.8 1.8.0.0     1.8.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+### window
+WINDOW 127 69 1153 701 Material Maker v1.8
+SHOT material-maker-data-new.png 1026 x 632 sha256=dd9027cb099b2d7eeede723115a20ecf948b5e7fd160676ec0e6b61272e53be6
+### close
+
+Name             Id MainWindowTitle     FileVersion ProductVersion Path                                                                                     
+----             -- ---------------     ----------- -------------- ----                                                                                     
+material_maker 8556 Material Maker v1.8 1.8.0.0     1.8.0.0        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+CLOSED 1 forced=0
+PROOF_FILES_3=3
+C:\sq\ct363\data-material-maker\work\prova.ptex 8623 fbced894f2359cce59895f297ff75f8c10ef960f70211b1a16b9e51bb3d43462
+C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3666 a6768819d99c7170ea5877ae1fef337d86e742f049d52500bd77df456e762e28
+C:\Users\Administrator\AppData\Roaming\material_maker_2\recent_files.bin 51 6082de679703e78e0b03905bc93aa77d6f3f055d8c2817c128f3068b51404ee3
+PROOF_AFTER_REOPEN_SAME=False (files 3 vs 3)
+  DIFF <= C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3452 861dc79800282884e7d3d80404e44ff831afa4708cefd2539edf36268a876c9e
+  DIFF => C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3666 a6768819d99c7170ea5877ae1fef337d86e742f049d52500bd77df456e762e28
+PROOF_AFTER_REOPEN_VS_FIRST=False (files 3 vs 3)
+  DIFF <= C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3452 861dc79800282884e7d3d80404e44ff831afa4708cefd2539edf36268a876c9e
+  DIFF => C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3666 a6768819d99c7170ea5877ae1fef337d86e742f049d52500bd77df456e762e28
+##### step c 2026-12-08T10:59:12Z
+### uninstall
+BEFORE version=1.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+AFTER none
+PASS uninstall 0.8s: Material Maker was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+UNINSTALL_ENTRIES_LEFT=0
+APP_DIR_PRESENT=True
+  LEFT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\doc dir=True
+  LEFT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\doc\_sources dir=True
+PROOF_FILES_4=3
+C:\sq\ct363\data-material-maker\work\prova.ptex 8623 fbced894f2359cce59895f297ff75f8c10ef960f70211b1a16b9e51bb3d43462
+C:\Users\Administrator\AppData\Roaming\material_maker_2\mm_config.ini 3666 a6768819d99c7170ea5877ae1fef337d86e742f049d52500bd77df456e762e28
+C:\Users\Administrator\AppData\Roaming\material_maker_2\recent_files.bin 51 6082de679703e78e0b03905bc93aa77d6f3f055d8c2817c128f3068b51404ee3
+PROOF_AFTER_REMOVE_SAME=True (files 3 vs 3)
+PROCESSES_LEFT=0
+CYCLE_DONE material-maker

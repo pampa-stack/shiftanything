@@ -1,0 +1,81 @@
+{
+  "catture": [
+    {
+      "file": "cutter/open-new.png",
+      "sha256": "0b4e38ab3135744ef97dc2dfdc0d2359d27eb383659d7da591d821ebbb6ea76b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "cutter/open-old.png",
+      "sha256": "c28ff6eadd778fba98ce9b7467e2507ce8025723bfc297571377e43c084609ed",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "godot-engine/data-new.png",
+      "sha256": "d96ee19886bb2e6bb890ddd31c84657347b5cea190586e836383f2bcd0c3ca9e",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "godot-engine/data-old.png",
+      "sha256": "eef5121ca2ab0aa7d83837d00a3c70560145a2937aa8e4dfc5d72b520ba81c9d",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "godot-engine/open-new.png",
+      "sha256": "473d3ab95f1be267108b7c98f80350e5e2b2c48b26e112d0066778fc990038f6",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "godot-engine/open-old.png",
+      "sha256": "473d3ab95f1be267108b7c98f80350e5e2b2c48b26e112d0066778fc990038f6",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "kopia/open-old.png",
+      "sha256": "75b4c1856bee236bb3d2836626273aae3a3fa0d39e8628ff37d9922b9765ac14",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "material-maker/data-new.png",
+      "sha256": "dd9027cb099b2d7eeede723115a20ecf948b5e7fd160676ec0e6b61272e53be6",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "material-maker/data-old.png",
+      "sha256": "a2c0b55ec15cbfd3b662a696174f2357c33ef85e1cb948260966dd069c8602cd",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "material-maker/open-new.png",
+      "sha256": "313e8ad50f2bf4ae55a7cdd3aedb34e53874f175c59adaf18908ed43c8addf50",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    },
+    {
+      "file": "material-maker/open-old.png",
+      "sha256": "6cfc2e45c315affc92516d8f6349b29452b02a31f97546b287f22c8fd1c1da09",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."
+    }
+  ]
+}

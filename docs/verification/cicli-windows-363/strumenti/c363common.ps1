@@ -35,6 +35,23 @@ public static class WAX3 {
 }
 "@
 }
+if (-not ([System.Management.Automation.PSTypeName]'WAX4').Type) {
+  Add-Type @"
+using System; using System.Text; using System.Collections.Generic; using System.Runtime.InteropServices;
+public static class WAX4 {
+  public delegate bool EnumProc(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc p, IntPtr l);
+  [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  // Top-level windows of the given processes that have a title, shown or not (a tray app keeps its window hidden).
+  public static List<IntPtr> Titled(uint[] pids) {
+    var r = new List<IntPtr>();
+    EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p); if (Array.IndexOf(pids, p) >= 0) { var s = new StringBuilder(256); GetWindowText(h, s, 256); var t = s.ToString(); if (t.Length > 0 && t != "Default IME" && !t.StartsWith("MSCTFIME")) r.Add(h); } return true; }, IntPtr.Zero);
+    return r;
+  }
+}
+"@
+}
 function V {
   param([string[]]$a)
   "### $($a -join ' ')"
@@ -46,13 +63,19 @@ function V {
   "EXIT=$($p.ExitCode)"
   if ($p.ExitCode -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n" + ((Get-Content $o, $e) -join "`n")) }
 }
-function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-Object Name, Id, MainWindowTitle, @{n='FileVersion';e={$_.MainModule.FileVersionInfo.FileVersion}}, @{n='Path';e={$_.Path}} | Format-Table -AutoSize | Out-String -Width 250 }
+function Procs { Get-Process -Name $Proc -ErrorAction SilentlyContinue | Select-Object Name, Id, MainWindowTitle, @{n='FileVersion';e={$_.MainModule.FileVersionInfo.FileVersion}}, @{n='ProductVersion';e={$_.MainModule.FileVersionInfo.ProductVersion}}, @{n='Path';e={$_.Path}} | Format-Table -AutoSize | Out-String -Width 250 }
 # The app's main window, brought to the front; returns its rectangle so Shot can capture only that.
 function Win {
   "### window"
   $w = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 -and [WAX]::IsWindowVisible($_.MainWindowHandle) })
-  if (-not $w.Count) { 'NO_WINDOW'; $script:Rect = $null; return }
-  $h = $w[0].MainWindowHandle
+  $h = $null
+  if ($w.Count) { $h = $w[0].MainWindowHandle } else {
+    # An app that lives in the tray keeps its main window hidden: show that window (the app's own, with its own content) for the capture.
+    $ids = [uint32[]]@(Get-Process -Name $Proc -ErrorAction SilentlyContinue | ForEach-Object Id)
+    $hs = @(if ($ids.Count) { [WAX4]::Titled($ids) })
+    if (-not $hs.Count) { 'NO_WINDOW'; $script:Rect = $null; return }
+    "HIDDEN_WINDOW_SHOWN handle=$($hs[0])"; $h = $hs[0]; [WAX]::ShowWindow($h, 9) | Out-Null; Start-Sleep 5
+  }
   # The launcher's own window can cover the app: put the app on top for the capture only (topmost, then back to normal), leaving the launcher as it is.
   [WAX]::ShowWindow($h, 9) | Out-Null; [WAX2]::SetWindowPos($h, [IntPtr](-1), 0, 0, 0, 0, 0x43) | Out-Null; [WAX]::SetForegroundWindow($h) | Out-Null; $script:Top = $h; Start-Sleep 3
   $r = New-Object WAX+RECT

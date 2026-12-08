@@ -8,7 +8,7 @@ set -u
 CFG=$1; OUT=$2; TAG=$3
 R=/var/tmp/shift-win-ax42.QUvioO8u/relay; D=$(cd "$(dirname "$0")" && pwd)
 ID=$(python3 -c "import json,sys;print(json.load(open('$CFG'))['id'])")
-J=$(mktemp -d); mkdir -p "$OUT"; python3 "$D/make-jobs.py" "$CFG" "$J"
+J=$(mktemp -d); MARK="$J/.start"; : > "$MARK"; mkdir -p "$OUT"; python3 "$D/make-jobs.py" "$CFG" "$J"
 # the release JSON files go to the guest first
 for f in "$J"/*.json; do cp "$f" "$R/files/c363-rel-$(basename "$f" | tr -c 'A-Za-z0-9.\n-' '_')"; done
 { echo '$ProgressPreference="SilentlyContinue"; $ErrorActionPreference="Stop"; New-Item -ItemType Directory -Force C:\sq\ct363\releases | Out-Null'; for f in "$J"/*.json; do b=$(basename "$f"); u=c363-rel-$(echo "$b" | tr -c 'A-Za-z0-9.\n-' '_'); echo "Invoke-WebRequest http://10.0.2.2:8765/f/$u -OutFile 'C:\\sq\\ct363\\releases\\$b' -UseBasicParsing"; done; } > "$R/jobs/c363-$TAG-0.ps1"
@@ -21,5 +21,5 @@ for step in ${STEPS:-r a b c}; do
   echo "##### step $step $(date -u +%FT%TZ)" >> "$OUT/cycle.log"; cat "$R/out/c363-$TAG-$step" >> "$OUT/cycle.log"
   if grep -q '^ERROR\|STEP_FAILED\|FullyQualifiedErrorId' "$R/out/c363-$TAG-$step"; then echo "CYCLE_STOPPED $ID at $step" | tee -a "$OUT/cycle.log"; exit 1; fi
 done
-for f in open-old open-new data-old data-new; do [ -f "$R/up/$ID-$f.png" ] && cp "$R/up/$ID-$f.png" "$OUT/$f.png"; done
+for f in "$R/up/$ID"-*.png; do [ -f "$f" ] && [ "$f" -nt "$MARK" ] && cp "$f" "$OUT/$(basename "$f" | sed "s/^$ID-//")"; done
 echo "CYCLE_DONE $ID" | tee -a "$OUT/cycle.log"

@@ -1,5 +1,7 @@
 # Cicli Windows A per la 0.26: terzo lotto
 
+> **Aggiornamento (#363):** questi quattro cicli provavano la conservazione dei dati solo con un marker sintetico e giravano su codice precedente alla punta. Sono rifatti con dati scritti dall'app stessa sul codice di `main` in [cicli-windows-363](../cicli-windows-363/README.md). Esito: Material Maker, Godot e Kopia restano verificate; **Cutter torna non verificata per Windows** (la 2.4.1 non ha digest pubblicato). Il testo qui sotto resta come registro di allora.
+
 ## Material Maker: ciclo completato
 
 Su Windows 11 x64 nella VM AX42, il backend ha installato lo ZIP [1.7](https://github.com/RodZill4/material-maker/releases/tag/1.7), aperto l'editor, aggiornato allo ZIP [1.8](https://github.com/RodZill4/material-maker/releases/tag/1.8), riaperto l'editor e disinstallato l'app. Le due finestre sono state lette: [prima](material-maker/open-old.png) · [dopo](material-maker/open-new.png) · [log](material-maker/cycle.log). L'editor mostrava circa 3 FPS; non è stato salvato alcun progetto.

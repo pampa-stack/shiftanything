@@ -52,7 +52,7 @@ Il giro usa una **copia dedicata** del repo, `/mnt/dati/lavori/shiftanything-sen
 gh repo clone pampa-stack/shiftanything /mnt/dati/lavori/shiftanything-sentinella
 ```
 
-Il comando unico, prima di tutto, prende un blocco (un solo giro alla volta), poi fa `git fetch` e `git checkout --detach` del ramo principale (`f/pro-371-next-verification`) in quella copia, così catalogo e `tools/doc-hashes.json` sono sempre quelli del ramo. Poi legge release e pagine e apre o aggiorna la issue. Il timer si abilita **dopo** l'unione della PR della sentinella: finché il ramo non contiene `deploy/`, `tools/apri_issue_aggiornamenti.py` e `tools/doc-hashes.json` il comando si ferma con un errore chiaro.
+Il comando unico, prima di tutto, prende un blocco (un solo giro alla volta), poi fa `git fetch` e `git checkout --detach` del ramo principale (`main`) in quella copia, così catalogo e `tools/doc-hashes.json` sono sempre quelli del ramo. Poi legge release e pagine e apre o aggiorna la issue. Il timer si abilita **dopo** l'unione della PR della sentinella: finché il ramo non contiene `deploy/`, `tools/apri_issue_aggiornamenti.py` e `tools/doc-hashes.json` il comando si ferma con un errore chiaro.
 
 Con `--app` l'elenco è parziale, quindi è una **prova** e non tocca la issue: stampa il testo che avrebbe scritto.
 
@@ -60,7 +60,7 @@ Con `--app` l'elenco è parziale, quindi è una **prova** e non tocca la issue: 
 /mnt/dati/lavori/shiftanything-sentinella/deploy/sentinella-giornaliera.sh --app meetily
 ```
 
-Uscite diverse da 0, solo per errori veri: 2 copia mancante, 3 un altro giro in corso, 4 file della sentinella assenti nel ramo, 5 copia con modifiche a mano; poi gli errori di `git` (fetch non riuscito), `gh` senza login o GitHub irraggiungibile, nessuna release letta, issue non scritta. Pagine e app saltate non sono errori: l'uscita le elenca per motivo e restano nel journal. Variabili facoltative (solo nomi): `GITHUB_REPOSITORY` (proprietario/nome), `SENTINELLA_COPIA` (percorso della copia, solo per prove), `SENTINELLA_RAMO` (ramo da leggere). Gli argomenti extra vanno a `tools/aggiorna_release.py`.
+Uscite diverse da 0, solo per errori veri: 2 copia mancante, 3 un altro giro in corso, 4 file della sentinella assenti nel ramo, 5 copia con modifiche a mano, 6 ramo diverso da main senza `SENTINELLA_PROVA=1`; poi gli errori di `git` (fetch non riuscito), `gh` senza login o GitHub irraggiungibile, nessuna release letta, issue non scritta. Pagine e app saltate non sono errori: l'uscita le elenca per motivo e restano nel journal. Variabili facoltative (solo nomi): `GITHUB_REPOSITORY` (proprietario/nome), `SENTINELLA_COPIA` (percorso della copia, solo per prove), `SENTINELLA_RAMO` (ramo da leggere, predefinito `main`; ogni altro ramo esce con 6 se non c’è anche `SENTINELLA_PROVA=1`). Gli argomenti extra vanno a `tools/aggiorna_release.py`.
 
 La issue la scrive il login di `gh` della macchina, non il bot dei workflow: il Manager deve fidarsi di quel login.
 

@@ -386,6 +386,8 @@ fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
                 || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
                 || (app.id == "logseq-db" && name.eq_ignore_ascii_case("Logseq.exe"))
                 || (app.id == "material-maker" && name.eq_ignore_ascii_case("material_maker.exe"))
+                || (app.id == "godot-engine"
+                    && ["Godot_v4.7.1-stable_win64.exe", "Godot_v4.7.2-stable_win64.exe"].iter().any(|allowed| name.eq_ignore_ascii_case(allowed)))
         })
 }
 
@@ -589,6 +591,16 @@ pub(crate) mod tests {
         assert!(is_root_executable(Path::new("Logseq.exe"), db));
         assert!(!is_root_executable(Path::new("nested/Logseq.exe"), db));
         assert!(!is_root_executable(Path::new("Logseq.exe"), other));
+    }
+
+    #[test]
+    fn godot_zip_selects_only_reviewed_editors_at_the_root() {
+        let app = CraftApp::by_id("godot-engine").unwrap();
+        let other = CraftApp::by_id("photocraft").unwrap();
+        assert!(is_root_executable(Path::new("Godot_v4.7.2-stable_win64.exe"), app));
+        assert!(!is_root_executable(Path::new("Godot_v4.7.2-stable_win64_console.exe"), app));
+        assert!(!is_root_executable(Path::new("nested/Godot_v4.7.2-stable_win64.exe"), app));
+        assert!(!is_root_executable(Path::new("Godot_v4.7.2-stable_win64.exe"), other));
     }
 
     #[test]

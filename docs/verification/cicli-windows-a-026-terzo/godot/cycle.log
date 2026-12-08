@@ -1,0 +1,67 @@
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### detect
+BEFORE none
+EXIT=0
+### install 4.7.1-stable
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\godot-engine-4.7.1-stable.json
+OFFICIAL https://github.com/godotengine/godot-builds/releases/download/4.7.1-stable/Godot_v4.7.1-stable_win64.exe.zip bytes=84198557 sha256=c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1
+PINNED 4.7.1-stable from GitHub
+AFTER version=4.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe package=
+VERIFIED Godot_v4.7.1-stable_win64.exe.zip 4.7.1-stable bytes=84198557 sha256=c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1
+PASS install 7.3s: Godot Engine installed: 4.7.1
+EXIT=0
+### launch
+BEFORE version=4.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name                        Id MainWindowTitle                FileVersion Path
+----                        -- ---------------                ----------- ----
+Godot_v4.7.1-stable_win64 4176 Godot Engine - Project Manager 4.7.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe
+
+
+
+### window
+WINDOW 63 -45 1217 768 Godot Engine - Project Manager
+CLOSED_OWN=1
+### update 4.7.2-stable
+BEFORE version=4.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.1-stable_win64.exe package=
+RELEASE_JSON C:\sq\ct026-third\releases\godot-engine-4.7.2-stable.json
+OFFICIAL https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip bytes=86013866 sha256=731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+AFTER version=4.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe package=
+VERIFIED Godot_v4.7.2-stable_win64.exe.zip 4.7.2-stable bytes=86013866 sha256=731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+PASS update 9.4s: Godot Engine updated to 4.7.2
+EXIT=0
+### launch
+BEFORE version=4.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name                         Id MainWindowTitle                FileVersion Path
+----                         -- ---------------                ----------- ----
+Godot_v4.7.2-stable_win64 10028 Godot Engine - Project Manager 4.7.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe
+
+
+
+### window
+WINDOW 63 -45 1217 768 Godot Engine - Project Manager
+CLOSED_OWN=1
+### uninstall
+BEFORE version=4.7.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe package=
+AFTER none
+PASS uninstall 0.4s: Godot Engine was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-third\data-godot-engine\synthetic.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\godot-engine\Godot_v4.7.2-stable_win64.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-third\data-godot-engine\synthetic.txt
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_AFTER=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_MATCH=True
+APP_DIR_PRESENT=False
+PROCESSES_LEFT=0

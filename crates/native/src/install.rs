@@ -866,7 +866,12 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         return artcraft_launcher_core::release::libreoffice_arm64_asset(release, asset).then_some(()).ok_or_else(mismatch);
     }
     if app.release_repository() == artcraft_launcher_core::curated::GODOT_RELEASES_REPO {
-        return artcraft_launcher_core::release::godot_mac_asset(release, asset).then_some(()).ok_or_else(mismatch);
+        let valid = if cfg!(all(windows, target_arch = "x86_64")) {
+            release::godot_windows_asset(release, asset)
+        } else {
+            release::godot_mac_asset(release, asset)
+        };
+        return valid.then_some(()).ok_or_else(mismatch);
     }
     // Termix's Linux AppImage is bound below, with the other reviewed Linux AppImages.
     if app.release_repository() == artcraft_launcher_core::curated::TERMIX.repo && !asset.name.ends_with(".AppImage") {

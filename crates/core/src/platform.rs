@@ -551,6 +551,14 @@ fn reviewed_windows_zip<'a>(
     if stems.contains(&crate::curated::KANDO.id) {
         return Some(kando_windows_package(release, platform, kinds));
     }
+    if stems.contains(&crate::curated::GODOT.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::godot_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     if stems.contains(&crate::curated::MATERIAL_MAKER.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1131,6 +1139,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if stems.contains(&crate::curated::GODOT.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
     if stems.contains(&crate::curated::MATERIAL_MAKER.id) && platform.os == Os::Windows {
         return platform.arch == Arch::X64;
     }
@@ -1436,6 +1447,22 @@ mod tests {
             assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
             let asset = release.assets.iter_mut().find(|asset| asset.name.ends_with("windows-x86_64.zip")).expect("ZIP");
             asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    #[test]
+    fn godot_windows_zip_requires_the_reviewed_editor_and_bytes() {
+        let app = crate::curated::GODOT;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for tag in ["4.7.1-stable", "4.7.2-stable"] {
+            let mut release = crate::release::release_from_sums(app.release_repository(), tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed editor");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("Godot_v{tag}_win64.exe.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets.iter_mut().find(|asset| asset.name.ends_with("win64.exe.zip")).unwrap().sha256 = Some("0".repeat(64));
             assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
         }
     }

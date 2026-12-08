@@ -926,6 +926,13 @@ mod tests {
         // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
         let windows_zips = [
             (
+                "godot-engine",
+                "4.7.2-stable",
+                "Godot_v4.7.2-stable_win64.exe.zip",
+                86_013_866,
+                "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+            ),
+            (
                 "material-maker",
                 "1.8",
                 "material_maker_1_8_windows.zip",
@@ -973,9 +980,10 @@ mod tests {
             let (_, tag, name, size, digest) =
                 windows_zips.iter().find(|(zip_id, ..)| id == zip_id).unwrap_or_else(|| panic!("{id} has no reviewed Windows package"));
             let app = CraftApp::by_id(id).expect("ZIP app in the catalog");
-            let url = format!("https://github.com/{}/releases/download/{tag}/{name}", app.repo);
+            let url = format!("https://github.com/{}/releases/download/{tag}/{name}", app.release_repository());
             let json = serde_json::json!({"tag_name": tag, "assets": [{"name": name, "size": size, "digest": format!("sha256:{digest}"), "browser_download_url": url}]});
-            let release = artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.repo).expect("reviewed release");
+            let release =
+                artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.release_repository()).expect("reviewed release");
             assert_eq!(compatible_asset(app, windows, &release).map(|asset| asset.name.as_str()), Some(*name), "{id} ZIP is not selectable");
             assert!(compatible_asset(app, Platform { arch: Arch::Arm64, ..windows }, &release).is_none(), "{id} ZIP offered on ARM64");
         }

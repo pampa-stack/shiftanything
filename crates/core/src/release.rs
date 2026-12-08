@@ -2173,6 +2173,15 @@ pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Admit only the independently measured standard Godot Windows editors.
+pub fn godot_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && godot_stable_version(&release.tag).as_ref() == release.version.as_ref()
+        && release.version.is_some()
+        && asset.name == format!("Godot_v{}_win64.exe.zip", release.tag)
+        && reviewed_assets(crate::curated::GODOT_RELEASES_REPO, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Material Maker's Windows ZIP is admitted only at the independently verified bytes.
 pub fn material_maker_windows_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -3207,12 +3216,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             (TERMIX_MAC_DMG, 263_900_889, "a509ba2eebd74b7562f38d5adca342c137e431fab1744af34bdbd07eb9a96f3c"),
             ("termix_windows_x64_msi.msi", 237_563_904, "b90174cae24c3936a0066c7f922865e979fd921a0a6d37ffc6982341418981a5"),
         ],
-        (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => {
-            &[("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9")]
-        }
-        (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => {
-            &[("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e")]
-        }
+        (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => &[
+            ("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9"),
+            ("Godot_v4.7.1-stable_win64.exe.zip", 84_198_557, "c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1"),
+        ],
+        (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => &[
+            ("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e"),
+            ("Godot_v4.7.2-stable_win64.exe.zip", 86_013_866, "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953"),
+        ],
         ("pencil2d/pencil", "v0.7.1") => {
             &[("pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800, "02416a6777f3b5aca826285b85d66476c1352d0d8252b55714cc7bc55ba463f6")]
         }

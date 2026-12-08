@@ -1,7 +1,7 @@
 // Run: CHROME_BIN=<chromium> REQUIRE_CHROME=1 node --test tools/tests/test_sezioni_prompticraft.mjs
 // The Prompticraft section (#214, board 08) in a real browser: opens from the bar (keeping «In arrivo»),
 // shows ExplainCraft card with Tasto E icon, attribution/license links, disabled one-click install and
-// disabled Discord/Reddit with no URLs, working tabs + keyboard navigation, Info dialog + focus return,
+// disabled Discord with no URL, working tabs + keyboard navigation, Info dialog + focus return,
 // desktop 1440 and narrow 900 layouts without horizontal scroll, and resilience with the update banner.
 import {readFileSync} from 'node:fs';
 import {createServer} from 'node:http';
@@ -135,6 +135,7 @@ for (const language of ['it', 'en']) {
           updatesAriaDisabled: updatesBtn.getAttribute('aria-disabled') === 'true' && !updatesBtn.disabled,
           updatesReason: document.getElementById(updatesBtn.getAttribute('aria-describedby'))?.textContent || '',
           offCount: offBtns.length,
+          redditInPanel: /reddit/i.test(panel.textContent),
           offAllAriaDisabled: offBtns.every(b => !b.disabled && b.getAttribute('aria-disabled') === 'true' && !b.hasAttribute('href') && !!document.getElementById(b.getAttribute('aria-describedby'))?.textContent),
           hasUpstreamLink: links.includes('https://github.com/AsyncFuncAI/deepwiki-open'),
           hasLicenseLink: links.includes('https://github.com/AsyncFuncAI/deepwiki-open/blob/main/LICENSE'),
@@ -157,15 +158,16 @@ for (const language of ['it', 'en']) {
       assert.ok(opened.installReason.includes('SHA256SUMS.txt'), 'motivo di Installa leggibile in aria-describedby');
       assert.equal(opened.updatesAriaDisabled, true, 'Aggiornamenti usa aria-disabled="true" senza disabled');
       assert.ok(opened.updatesReason.length > 0, 'motivo di Aggiornamenti leggibile in aria-describedby');
-      assert.equal(opened.offCount, 2, 'Discord e Reddit presenti nella colonna');
-      assert.equal(opened.offAllAriaDisabled, true, 'Discord e Reddit con aria-disabled="true", motivo e senza indirizzo');
+      assert.equal(opened.offCount, 1, 'solo Discord presente nella colonna');
+      assert.equal(opened.redditInPanel, false, 'Reddit non compare nella sezione (PRO-437)');
+      assert.equal(opened.offAllAriaDisabled, true, 'Discord con aria-disabled="true", motivo e senza indirizzo');
       assert.equal(opened.hasUpstreamLink, true, 'link al repo deepwiki-open');
       assert.equal(opened.hasLicenseLink, true, 'link alla licenza MIT');
       assert.equal(opened.desktopOrder, true, 'a 1440 px: scheda, Prossima app, colonna di destra');
       assert.equal(opened.noHorizontalScroll, true, 'nessuno scorrimento orizzontale a 1440 px');
       assert.equal(opened.topBarOneRow, true, 'barra delle sezioni su una riga a 1440 px');
 
-      // Tastiera (Tab reale): raggiunge Aggiornamenti, Installa con un clic e Discord/Reddit con motivo e anello di fuoco visibile; clic/Invio non fa nulla
+      // Tastiera (Tab reale): raggiunge Aggiornamenti, Installa con un clic e Discord con motivo e anello di fuoco visibile; clic/Invio non fa nulla
       await run("document.querySelector('[data-pc-tab=\"apps\"]').focus()");
       let reachedInstall = null;
       let reachedUpdates = null;
@@ -202,7 +204,7 @@ for (const language of ['it', 'en']) {
       assert.ok(reachedInstall.reason.includes('SHA256SUMS.txt'), 'da Tab si legge il motivo di Installa');
       assert.equal(reachedInstall.focusVisible, true);
       assert.ok(reachedInstall.outlineStyle !== 'none' && reachedInstall.outlineWidth >= 2, 'anello di fuoco visibile su Installa');
-      assert.ok(reachedOff, 'Tab raggiunge Discord/Reddit spenti');
+      assert.ok(reachedOff, 'Tab raggiunge Discord spento');
       assert.equal(reachedOff.ariaDisabled, 'true');
       assert.ok(reachedOff.reason.length > 0);
       assert.equal(reachedOff.focusVisible, true);

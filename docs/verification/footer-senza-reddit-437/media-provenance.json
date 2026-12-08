@@ -1,0 +1,11 @@
+{
+  "catture": [
+    {
+      "file": "it-1440-footer.png",
+      "sha256": "e8db12412ffbe8615d6d6efd639e9c9ec79d7b0d68e8339f4f490440b2cd746a",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, ritaglio della finestra"
+    }
+  ]
+}

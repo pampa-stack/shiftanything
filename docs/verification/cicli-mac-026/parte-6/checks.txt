@@ -37,3 +37,7 @@ lo snapshot è successivo all’avvio delle prime ispezioni, prima di ogni apert
 Main674c3801 (nuove verifiche Windows) unita in4b076797: solo fonte Windows/qualifiche altrui nella main;
 nessuna immagine Mac aggiunta dalla parte6. Mac183/Linux351/Windows124 dopo aggiornamento main.
 La prova Frpc sarà separata da questa PR dello script/fix442; 0 qualifiche parte6.
+
+Chiusura: Frpc ciclo reale PASS separato nella PR446; parte6 resta0qualifiche.
+STOP MAIN3d50 rispettato: nessun altro ciclo/filtro. Cargo clean Air 32904file/11.3GiB; scratch proprio parte6/frpc rimosso da elenco esatto dopo archivio privato sul Pro. Helper/backup storici proof e stash conservati. CG/AX finale22:04:29UTC PASS.
+release-notes.py origin/main674 e HEAD: exit2 edizione congelata non allineata, mai riportato PASS.

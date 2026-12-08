@@ -1,6 +1,6 @@
 # Cicli Windows A per la 0.26: terzo lotto
 
-> **Aggiornamento (#363):** questi quattro cicli provavano la conservazione dei dati solo con un marker sintetico e giravano su codice precedente alla punta. Sono rifatti con dati scritti dall'app stessa sul codice di `main` in [cicli-windows-363](../cicli-windows-363/README.md). Esito: Material Maker, Godot e Kopia restano verificate; **Cutter torna non verificata per Windows** (la 2.4.1 non ha digest pubblicato). Il testo qui sotto resta come registro di allora.
+> **Aggiornamento (#363):** questi quattro cicli provavano la conservazione dei dati solo con un marker sintetico e giravano su codice precedente alla punta. Sono rifatti con dati scritti dall'app stessa sul codice di `main` in [cicli-windows-363](../cicli-windows-363/README.md). Esito: le quattro restano verificate; per Cutter il referto nuovo segnala che lo ZIP 2.4.1 non ha digest pubblicato. Il testo qui sotto resta come registro di allora.
 
 ## Material Maker: ciclo completato
 

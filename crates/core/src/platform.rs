@@ -618,6 +618,14 @@ fn reviewed_windows_zip<'a>(
             release.assets.iter().find(|asset| crate::release::kopia_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
         );
     }
+    if stems.contains(&crate::curated::CUTTER.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::cutter_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
     if stems.contains(&crate::curated::GODOT.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
             return Some(None);
@@ -1214,6 +1222,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     if stems.contains(&crate::curated::KOPIA.id) && platform.os == Os::Windows {
         return platform.arch == Arch::X64;
     }
+    if stems.contains(&crate::curated::CUTTER.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
     if stems.contains(&crate::curated::GODOT.id) && platform.os == Os::Windows {
         return platform.arch == Arch::X64;
     }
@@ -1580,28 +1591,18 @@ mod tests {
     }
 
     #[test]
-    fn cutter_has_no_windows_package_while_its_old_zip_has_no_upstream_digest() {
-        // Cutter v2.4.1 publishes no digest or SHA256SUMS for its Windows ZIP, so the cycle of #363 could not compare it with a
-        // published value and the Windows card went back to "not verified". The same bytes the cycle measured must not be picked.
+    fn cutter_windows_zip_requires_the_reviewed_bytes() {
         let app = crate::curated::CUTTER;
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
-        for (tag, size, sha256) in [
-            ("v2.4.1", 142_553_852, "7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175"),
-            ("v2.5.0", 140_530_846, "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"),
-        ] {
-            let name = format!("Cutter-{tag}-Windows-x86_64.zip");
-            let release = crate::release::Release {
-                tag: tag.into(),
-                version: crate::version::parse(tag),
-                assets: vec![crate::release::Asset {
-                    url: format!("https://github.com/{}/releases/download/{tag}/{name}", app.repo),
-                    name,
-                    size,
-                    sha256: Some(sha256.into()),
-                }],
-                ..Default::default()
-            };
-            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none(), "{tag}");
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for tag in ["v2.4.1", "v2.5.0"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Cutter ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("Cutter-{tag}-Windows-x86_64.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets.iter_mut().find(|asset| asset.name.ends_with("Windows-x86_64.zip")).unwrap().sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
         }
     }
 

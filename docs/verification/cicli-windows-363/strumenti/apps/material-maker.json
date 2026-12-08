@@ -1,5 +1,5 @@
 {
- "id": "material-maker", "repo": "RodZill4/material-maker", "proc": "material_maker", "like": "material_maker", "names": [], "exes": [], "build": 365, "wait": 70,
+ "id": "material-maker", "repo": "RodZill4/material-maker", "proc": "material_maker", "like": "material_maker", "names": [], "exes": [], "build": 365, "wait": 100,
  "old": {"tag": "1.7", "name": "material_maker_1_7_windows.zip", "size": 109821136, "sha256": "deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808"},
  "new": {"tag": "1.8", "name": "material_maker_1_8_windows.zip", "size": 109622143, "sha256": "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"}
 }

@@ -58,7 +58,7 @@
     },
     {
       "file": "material-maker/data-old.png",
-      "sha256": "a2c0b55ec15cbfd3b662a696174f2357c33ef85e1cb948260966dd069c8602cd",
+      "sha256": "28e2a6776e357a911fbe775d1f1dfe1a0c6a47286a07bfb3e726e893635dbffc",
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "CopyFromScreen in the Windows 11 x64 guest (VM A of AX42), cropped to the DWM bounds of the app's own window, which was brought to the front for the capture; read before the commit."

@@ -12,8 +12,13 @@ use artcraft_launcher_core::explain::voce::{self, Scope, Voce};
 /// One run at a time per data folder: two engines would double the memory and write the same files.
 /// An exclusive lock on a file, held open for the whole run: it is released when the run ends, when
 /// the process dies, and never taken over from a run that is still going (a time limit would).
+///
+/// The lock stays a `flock`, as in the versions already released: a newer and an older launcher must
+/// exclude each other. A `flock` belongs to the open file, and a process being started (between `fork`
+/// and `exec`) holds a copy of it, so closing the file is not enough to free it: `drop` unlocks
+/// explicitly, which frees it for every copy (#331).
 pub struct RunLock {
-    _file: fs::File,
+    file: fs::File,
 }
 
 impl RunLock {
@@ -27,10 +32,16 @@ impl RunLock {
             .open(&path)
             .map_err(|why| format!("couldn't open the run lock ({why})"))?;
         match file.try_lock() {
-            Ok(()) => Ok(RunLock { _file: file }),
+            Ok(()) => Ok(RunLock { file }),
             Err(fs::TryLockError::WouldBlock) => Err("another explanation is running".into()),
             Err(fs::TryLockError::Error(why)) => Err(format!("couldn't take the run lock ({why})")),
         }
+    }
+}
+
+impl Drop for RunLock {
+    fn drop(&mut self) {
+        let _ = self.file.unlock();
     }
 }
 

@@ -1,0 +1,24 @@
+{
+  "identity": {
+    "CFBundleIdentifier": "net.openra.mod.ra",
+    "CFBundleShortVersionString": "release-20250303",
+    "CFBundleVersion": "release-20250303",
+    "CFBundleExecutable": "Launcher"
+  },
+  "archs": "x86_64 arm64",
+  "signature_identity": [
+    "Identifier=net.openra.mod.ra",
+    "TeamIdentifier=XT33TSN4G6"
+  ],
+  "codesign": "PASS",
+  "gatekeeper": [
+    "source=Notarized Developer ID",
+    "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
+  ],
+  "permissions": "PERMISSION none",
+  "qt_frameworks": [],
+  "preferences_imports": [
+    "_OBJC_CLASS_$_NSUserDefaults"
+  ],
+  "preferences_imports_unreadable": []
+}

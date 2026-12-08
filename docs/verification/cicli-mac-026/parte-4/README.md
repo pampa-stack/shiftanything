@@ -30,6 +30,8 @@ Il MAIN (`msg_d8b8cb8a7150`) autorizza soltanto i discendenti di una cartella pr
 
 [Test rossi/verdi e prova a vuoto](sentry-guard-checks.txt):79guardie e27helper PASS sul solo Air; lettura reale con268directory EPERM invariati e soli AVVISO, nessuna app o portachiavi avviato. Prima di altre candidate resta obbligatorio ripetere da zero tutte e cinque le app; nessuna qualifica aggiunta.
 
+La [seconda riprova Frescobaldi](frescobaldi-recursive-metadata-stop.txt) apre e chiude4.0.5 con una finestra AX38nodi e nessun prompt, poi si ferma durante l’aggiornamento: sharedfilelist opaca con stat variato, WAL networkserviceproxy, container SafariPlatformSupport.Helper, WAL HTTPStorages akd e directory Preferences/ByHost preesistenti cambiati. Portachiavi invariato, profilo rimosso, processi privati assenti e gateCG/AX finale PASS; nessun contenuto personale letto/toccato. Il log non contiene lo stat successivo della directory opaca: si conserva questo limite, senza dichiararla invariata. Aperture ferme,MAIN avvisato; zero ripetizioni complete su cinque.
+
 ## Eccezione precisa per gli elementi recenti di macOS
 
 Dopo lo STOP OpenRA, il MAIN (`msg_8d058d3f73c2`) autorizza **soltanto** la cartella reale `~/Library/Application Support/com.apple.sharedfilelist` e i suoi file: `sharedfilelistd` aggiorna gli elementi recenti quando LaunchServices apre una app. Una modifica osservata a questa voce già esistente viene registrata come **«modificata dal sistema, non toccata»**. Il helper non ne legge i valori, non cancella e non ripristina nulla. Non si attribuisce la scrittura alla app provata.

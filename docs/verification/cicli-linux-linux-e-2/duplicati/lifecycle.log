@@ -1,0 +1,78 @@
+2026-12-08T15:59:28+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=971b38381804fd99 uid=1000
+2026-12-08T15:59:28+00:00	BUILT-FROM commit=78fb1c0585921c3a4638308ad049ab6963dd0817 launcher-binary-sha256=971b38381804fd997cb365452a3f83e3e879c91ae61311c0763361de0907ad8f sha256-in-guest=971b38381804fd997cb365452a3f83e3e879c91ae61311c0763361de0907ad8f
+DIGESTS sha256sum=receipt=launcher=github c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OFFICIAL v2.4.1.1_stable_2026-11-25 https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+FOLDER /home/ubuntu/c/duplicati/profile/data/shiftanything/apps/duplicati version=2.4.1.1 archive=duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597 identity-file-sha256=1967d5acc2d74afa8bd86ba3d2d4c10e3683b97a35755ad2b753401f96a017da
+PASS duplicati install 1924 ms Duplicati installed: 2.4.1.1
+DIGESTS sha256sum=receipt=launcher=github c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OFFICIAL v2.4.1.1_stable_2026-11-25 https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OPENED duplicati 2004 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+## GET http://127.0.0.1:8200/
+HTTP/1.1 200 OK
+Content-Length: 1849
+Content-Type: text/html
+Date: Tue, 08 Dec 2026 15:59:34 GMT
+Server: Kestrel
+Accept-Ranges: bytes
+Cache-Control: no-store, must-revalidate, no-cache
+ETag: "1dd872d1bc29a39"
+Last-Modified: Tue, 08 Dec 2026 15:59:30 GMT
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+LISTEN 0      512        127.0.0.1:8200      0.0.0.0:*          
+LISTEN 0      512            [::1]:8200         [::]:*          
+OPENED duplicati 2004 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+PASS duplicati open-old 2004 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+2026-12-08T15:59:35+00:00	STOPPED at close of the launcher (old): nothing listens on 8200, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+b7b1916c77ad2fe031ac0390501d12e9584b30a2636d020817faa5d5405caa1d  data/Duplicati-server.sqlite
+69cca098d77ca3413413f79162e2944c6d04bd9693494ec23669eac65431b02d  data/installation.txt
+3248b8c854ee15841fa3d61a940ddfe006ce18fa438fbc33bf48d334e99d0f08  data/machineid.txt
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github 5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OFFICIAL v2.4.1.2_stable_2026-11-30 https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip bytes=90019470 sha256=5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+DIGESTS sha256sum=receipt=launcher=github c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OFFICIAL v2.4.1.1_stable_2026-11-25 https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+FOLDER /home/ubuntu/c/duplicati/profile/data/shiftanything/apps/duplicati version=2.4.1.2 archive=duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip bytes=90019470 sha256=5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488 identity-file-sha256=f83326d85d5b768bed026f4dd679bd6743efeb4459ac38bc857f9dbe165162cc
+PASS duplicati update 2165 ms Duplicati updated to 2.4.1.2
+2026-12-08T15:59:37+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github 5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OFFICIAL v2.4.1.2_stable_2026-11-30 https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip bytes=90019470 sha256=5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OPENED duplicati 1283 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+## GET http://127.0.0.1:8200/
+HTTP/1.1 200 OK
+Content-Length: 1849
+Content-Type: text/html
+Date: Tue, 08 Dec 2026 15:59:39 GMT
+Server: Kestrel
+Accept-Ranges: bytes
+Cache-Control: no-store, must-revalidate, no-cache
+ETag: "1dd872d1feebdb9"
+Last-Modified: Tue, 08 Dec 2026 15:59:37 GMT
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+LISTEN 0      512        127.0.0.1:8200      0.0.0.0:*          
+LISTEN 0      512            [::1]:8200         [::]:*          
+OPENED duplicati 1283 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+PASS duplicati open-new 1283 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+2026-12-08T15:59:40+00:00	STOPPED at close of the launcher (new): nothing listens on 8200, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OFFICIAL v2.4.1.2_stable_2026-11-30 https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip bytes=90019470 sha256=5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+PASS duplicati open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T15:59:40+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github 5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+OFFICIAL v2.4.1.2_stable_2026-11-30 https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-linux-x64-cli.zip bytes=90019470 sha256=5480981a3244af06b3d08aca0694a5099d56c7bd13cd066938302bd0c5097488
+PASS duplicati remove 80 ms Duplicati was removed
+2026-12-08T15:59:40+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OFFICIAL v2.4.1.1_stable_2026-11-25 https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+FOLDER /home/ubuntu/c/duplicati/profile/data/shiftanything/apps/duplicati version=2.4.1.1 archive=duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597 identity-file-sha256=1967d5acc2d74afa8bd86ba3d2d4c10e3683b97a35755ad2b753401f96a017da
+PASS duplicati install 2526 ms Duplicati installed: 2.4.1.1
+DIGESTS sha256sum=receipt=launcher=github c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OFFICIAL v2.4.1.1_stable_2026-11-25 https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-linux-x64-cli.zip bytes=90018765 sha256=c5c6a40dd2be05bc49e33a38d15558f3611aff79ec0e1df6bf7837924acae597
+OPENED duplicati 1283 ms Duplicati is running without a window and answers on 127.0.0.1:8200
+PASS duplicati open-remove 1283 ms: running service stopped by the removal: Duplicati was removed
+2026-12-08T15:59:45+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 8200
+2026-12-08T15:59:45+00:00	synthetic data SAME after the second removal
+2026-12-08T15:59:45+00:00	PASS NATIVE SERVICE CYCLE duplicati; DATA KEPT

@@ -1486,7 +1486,8 @@ mod tests {
             items.push(extra);
             items
         };
-        let hostile: Vec<(&str, Vec<(&str, &[u8], u32)>, &str)> = vec![
+        type ZipItem<'a> = (&'a str, &'a [u8], u32);
+        let hostile: Vec<(&str, Vec<ZipItem>, &str)> = vec![
             ("parent path", with(("demo/../escape", b"x", 0o644)), "outside its folder"),
             ("absolute path", with(("/tmp/escape", b"x", 0o644)), "outside its folder"),
             ("backslash path", with(("demo\\evil", b"x", 0o644)), "outside its folder"),

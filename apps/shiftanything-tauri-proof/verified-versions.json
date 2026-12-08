@@ -544,6 +544,7 @@
   "windows": {
     "x64": {
       "actual": "v26.12.0",
+      "aiderdesk": "v0.95.0",
       "anicraft": "v0.2.1",
       "anki": "26.09.4",
       "appflowy": "0.15.2",
@@ -584,6 +585,7 @@
       "handy": "v0.10.2",
       "headlamp": "0.46.0",
       "hula": "v3.0.9",
+      "jan": "v0.8.8",
       "jasp": "0.99.0",
       "jitsi-meet": "v2026.10.0",
       "joplin": "v3.7.24",
@@ -628,6 +630,7 @@
       "openpencil": "0.17.0",
       "openwork-desktop": "v0.18.76",
       "orca": "1.4.297",
+      "paseo": "v0.20.2",
       "pdf4qt": "v1.7.1.0",
       "pdfarranger": "1.14.0",
       "pdfcraft": "v0.22.0",

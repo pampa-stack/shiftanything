@@ -544,6 +544,7 @@
   "windows": {
     "x64": [
       "actual",
+      "aiderdesk",
       "anicraft",
       "anki",
       "appflowy",
@@ -584,6 +585,7 @@
       "handy",
       "headlamp",
       "hula",
+      "jan",
       "jasp",
       "jitsi-meet",
       "joplin",
@@ -628,6 +630,7 @@
       "openpencil",
       "openwork-desktop",
       "orca",
+      "paseo",
       "pdf4qt",
       "pdfarranger",
       "pdfcraft",

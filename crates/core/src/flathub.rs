@@ -1,7 +1,7 @@
 //! Reviewed Flathub identity and target scope for the launcher.
 use crate::{Arch, Os, Platform, curated::App};
 
-pub const RECIPES: [(&str, &str); 222] = [
+pub const RECIPES: [(&str, &str); 226] = [
     ("kopia", "io.kopia.KopiaUI"),
     ("parabolic", "org.nickvision.tubeconverter"),
     ("siyuan", "org.b3log.siyuan"),
@@ -224,6 +224,10 @@ pub const RECIPES: [(&str, &str); 222] = [
     ("trayscale", "dev.deedles.Trayscale"),
     ("opentabletdriver", "net.opentabletdriver.OpenTabletDriver"),
     ("angryip", "org.angryip.ipscan"),
+    ("wireshark", "org.wireshark.Wireshark"),
+    ("openrgb", "org.openrgb.OpenRGB"),
+    ("yakuake", "org.kde.yakuake"),
+    ("yubico-authenticator", "com.yubico.yubioath"),
 ];
 
 pub const IDS: [&str; RECIPES.len()] = {
@@ -467,6 +471,10 @@ pub fn approved_catalog_identity(app: &App) -> bool {
         "trayscale" => "https://github.com/DeedleFake/trayscale",
         "opentabletdriver" => "https://github.com/OpenTabletDriver/OpenTabletDriver",
         "angryip" => "https://github.com/angryip/ipscan",
+        "wireshark" => "https://gitlab.com/wireshark/wireshark",
+        "openrgb" => "https://gitlab.com/CalcProgrammer1/OpenRGB",
+        "yakuake" => "https://invent.kde.org/utilities/yakuake",
+        "yubico-authenticator" => "https://github.com/Yubico/yubioath-flutter",
         _ => return false,
     };
     RECIPES.iter().any(|(id, flatpak_id)| {

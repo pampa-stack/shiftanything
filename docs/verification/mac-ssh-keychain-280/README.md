@@ -186,3 +186,8 @@ conservati per tutta la sessione: Rimuovi non deve trasformarli in rumore di sis
 solo perché il bundle privato non esiste più (#355). Due regressioni rosse e39test
 verdi sono conservati nel referto parte4. Il periodo di0,1s è l'attesa fra controlli,
 alla quale si aggiunge il tempo delle letture dei soli metadati e dei bundle privati.
+
+
+## Elementi recenti macOS, decisione MAIN 8 dicembre
+
+La prova OpenRA si è fermata correttamente sulla directory preesistente `~/Library/Application Support/com.apple.sharedfilelist`. Il MAIN autorizza ora una NOTICE limitata a quel percorso reale e ai suoi file: «modificata dal sistema, non toccata». Nessuna lettura dei valori, nessuna cancellazione o ripristino; nomi simili, altre radici, symlink, rimozioni e altre voci preesistenti restano STOP. Una directory degli elementi recenti nuova non viene rimossa automaticamente. Motivazione, limiti dello snapshot e regressioni nel [README del lotto](../cicli-mac-026/parte-4/README.md).

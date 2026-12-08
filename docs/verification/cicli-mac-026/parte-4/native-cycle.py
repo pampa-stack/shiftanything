@@ -29,13 +29,17 @@ def main():
     assert (home / '.shift280-profile').is_file()
     common = load('preliminary', root / 'preliminary-open.py')
     static = load('static_air', root / 'static-air.py')
-    job = next(x for x in json.loads((root / 'preliminary-jobs.json').read_text()) if x['id'] == app_id)
     repo = dict(line.split('\t') for line in (root / 'repos.tsv').read_text().splitlines())[app_id]
     packages = [line.split('\t') for line in (root / (app_id + '.tsv')).read_text().splitlines()]
     assert len(packages) == 2
+    prepared = json.loads((root / 'prepared-recipes.json').read_text())['recipes']
+    recipe = next(item for item in prepared if item['id'] == app_id)
+    reviewed = {item['tag']: item for item in recipe['packages']}
+    allow_qt = app_id in {'frescobaldi', 'scribus', 'kid3', 'mesh-lab', 'jasp',
+                         'glaxnimate', 'librepcb', 'labplot', 'grass-gis'}
     releases = []
     for tag, name, size, digest, url in packages:
-        releases.append(dict(tag=tag, version=tag.removeprefix('v'), name=tag, published_at=None,
+        releases.append(dict(tag=tag, version=reviewed[tag]['normalized_version'], name=tag, published_at=None,
                              html_url=f'https://github.com/{repo}/releases/tag/{tag}', notes='',
                              prerelease=False, assets=[dict(name=name, size=int(size), sha256=digest, url=url)]))
     (home / 'Library/Caches/ShiftAnything/releases.json').write_text(json.dumps({
@@ -61,14 +65,13 @@ def main():
         assert len(bundles) == 1
         bundle = bundles[0]
         checks = {}
-        failure = static.inspect_bundle(root, home, bundle, checks)
+        failure = static.inspect_bundle(root, home, bundle, checks, allow_qt=allow_qt)
         (out / ('native-static-' + tag + '.json')).write_text(json.dumps(checks, indent=2) + '\n')
         if failure:
             raise RuntimeError('STOP installed bundle: ' + failure)
         identity = checks['identity']
-        assert identity['CFBundleIdentifier'] == job['identity']['CFBundleIdentifier']
-        assert identity['CFBundleShortVersionString'] == tag.removeprefix('v')
-        assert checks['signature_identity'] == job['signature_identity']
+        assert identity == reviewed[tag]['identity']
+        assert checks['signature_identity'] == reviewed[tag]['signature_identity']
         print('PASS copied native bundle static gate', tag, identity, checks['signature_identity'], flush=True)
         return bundle, identity
     def open_check(phase_name, bundle, identity):

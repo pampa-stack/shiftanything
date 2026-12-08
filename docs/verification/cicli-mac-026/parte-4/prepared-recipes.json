@@ -1,6 +1,6 @@
 {
   "purpose": "Preparatory recipe metadata only; does not enable a product recipe or qualify an app.",
-  "gate": "No native app launch until MAIN confirms the system window is closed; read-only system-window check still required.",
+  "gate": "MAIN gave VIA at12:35UTC after updater finished; every cycle must still check system windows and fresh extended baseline.",
   "recipes": [
     {
       "id": "openra",
@@ -38,7 +38,8 @@
             "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/previous-openra.json"
+          "static_receipt": "receipts/previous-openra.json",
+          "normalized_version": "2025.3.3"
         },
         {
           "role": "current",
@@ -64,12 +65,13 @@
             "origin=Developer ID Application: Matthias Mailander (XT33TSN4G6)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/openra.json"
+          "static_receipt": "receipts/openra.json",
+          "normalized_version": "2025.3.30"
         }
       ],
       "qualified": false,
       "enabled_in_product": false,
-      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "native_cycle": "PENDING: native backend build and gates",
       "preparation": "two official versions statically filtered",
       "implementation_requirements": [
         "Tag e CFBundleVersion release-AAAAMMGG: parser ristretto al repo, validazione data con jiff e confronto/versione manifest coerenti.",
@@ -112,7 +114,8 @@
             "origin=Developer ID Application: Anthony Lavado (6YC6EAV7ES)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/previous-jellyfin.json"
+          "static_receipt": "receipts/previous-jellyfin.json",
+          "normalized_version": "12.3.0"
         },
         {
           "role": "current",
@@ -138,12 +141,13 @@
             "origin=Developer ID Application: Anthony Lavado (6YC6EAV7ES)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/jellyfin.json"
+          "static_receipt": "receipts/jellyfin.json",
+          "normalized_version": "12.4.0"
         }
       ],
       "qualified": false,
       "enabled_in_product": false,
-      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "native_cycle": "PENDING: native backend build and gates",
       "preparation": "two official versions statically filtered",
       "implementation_requirements": [
         "Aggiungere soltanto i due DMG ufficiali esterni alle release GH v12.3/v12.4 usando il modello reviewed_assets esistente.",
@@ -188,7 +192,8 @@
             "origin=Developer ID Application: Brian Hinz (S5LX88A9BW)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/previous-tigervnc.json"
+          "static_receipt": "receipts/previous-tigervnc.json",
+          "normalized_version": "1.15.0"
         },
         {
           "role": "current",
@@ -214,12 +219,13 @@
             "origin=Developer ID Application: Brian Hinz (S5LX88A9BW)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/tigervnc.json"
+          "static_receipt": "receipts/tigervnc.json",
+          "normalized_version": "1.16.0"
         }
       ],
       "qualified": false,
       "enabled_in_product": false,
-      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "native_cycle": "PENDING: native backend build and gates",
       "preparation": "two official versions statically filtered",
       "implementation_requirements": [
         "Aggiungere i due DMG SourceForge esterni alle release GH v1.15.0/v1.16.0 e controllare redirect soloHTTPS.",
@@ -265,7 +271,8 @@
             "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/previous-grass-gis.json"
+          "static_receipt": "receipts/previous-grass-gis.json",
+          "normalized_version": "8.4.2"
         },
         {
           "role": "current",
@@ -291,12 +298,13 @@
             "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/grass-gis.json"
+          "static_receipt": "receipts/grass-gis.json",
+          "normalized_version": "8.5.0"
         }
       ],
       "qualified": false,
       "enabled_in_product": false,
-      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "native_cycle": "PENDING: native backend build and gates",
       "preparation": "two official versions statically filtered",
       "implementation_requirements": [
         "Aggiungere i due DMG OSGeo esterni alle release GH8.4.2/8.5.0, tag senza prefisso.",
@@ -339,17 +347,78 @@
             "origin=Developer ID Application: Krzysztof Kowalczyk (2LGSCEWRR9)"
           ],
           "permissions": "PERMISSION none",
-          "static_receipt": "receipts/sumatrapdf.json"
+          "static_receipt": "receipts/sumatrapdf.json",
+          "normalized_version": "26.12.07.1"
         }
       ],
       "qualified": false,
       "enabled_in_product": false,
-      "native_cycle": "NOT RUN: system-window gate pending MAIN",
+      "native_cycle": "EXCLUDED: second official Mac version missing; MAIN confirmed replacement",
       "preparation": "current version only; previous missing",
       "implementation_requirements": [
         "Nessuna versione Mac precedente identificata nelle fonti pubbliche lette; non inventare un URL storico.",
         "Il feed Mac26.12.07.1 è indipendente dai tag Windows3.6.1rel. Servono due versioni Mac ufficiali e un parser esatto delle quattro componenti con ordine numerico dell ultima.",
         "Info.plist della release corrente non espone SUFeedURL né SUUpdateFeedURL. La pagina previous/prerelease letta espone solo Windows."
+      ]
+    },
+    {
+      "id": "frescobaldi",
+      "repo": "frescobaldi/frescobaldi",
+      "name": "Frescobaldi",
+      "kind": "Dmg",
+      "bundle_id": "org.frescobaldi.frescobaldi",
+      "mac_team": "TB8M9U92AJ",
+      "mac_bundle_name": "Frescobaldi",
+      "former_bundle_names": [],
+      "qualified": false,
+      "enabled_in_product": false,
+      "packages": [
+        {
+          "role": "previous",
+          "tag": "v4.0.5",
+          "normalized_version": "4.0.5",
+          "name": "Frescobaldi-4.0.5.dmg",
+          "url": "https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.5/Frescobaldi-4.0.5.dmg",
+          "source": "https://github.com/frescobaldi/frescobaldi/releases/tag/v4.0.5",
+          "bytes": 360702708,
+          "sha256": "9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771",
+          "bundle": "Frescobaldi.app",
+          "identity": {
+            "CFBundleIdentifier": "org.frescobaldi.frescobaldi",
+            "CFBundleShortVersionString": "4.0.5",
+            "CFBundleVersion": "1",
+            "CFBundleExecutable": "Frescobaldi"
+          },
+          "signature_identity": [
+            "Identifier=org.frescobaldi.frescobaldi",
+            "TeamIdentifier=BHA4S4TC77"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "../parte-3/frescobaldi-v4.0.5-preflight.txt"
+        },
+        {
+          "role": "current",
+          "tag": "v4.0.7",
+          "normalized_version": "4.0.7",
+          "name": "Frescobaldi-4.0.7.dmg",
+          "url": "https://github.com/frescobaldi/frescobaldi/releases/download/v4.0.7/Frescobaldi-4.0.7.dmg",
+          "source": "https://github.com/frescobaldi/frescobaldi/releases/tag/v4.0.7",
+          "bytes": 367117641,
+          "sha256": "fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb",
+          "bundle": "Frescobaldi.app",
+          "identity": {
+            "CFBundleIdentifier": "org.frescobaldi.frescobaldi",
+            "CFBundleShortVersionString": "4.0.7",
+            "CFBundleVersion": "1",
+            "CFBundleExecutable": "Frescobaldi"
+          },
+          "signature_identity": [
+            "Identifier=org.frescobaldi.frescobaldi",
+            "TeamIdentifier=TB8M9U92AJ"
+          ],
+          "permissions": "PERMISSION none",
+          "static_receipt": "../parte-3/frescobaldi-v4.0.7-preflight.txt"
+        }
       ]
     }
   ]

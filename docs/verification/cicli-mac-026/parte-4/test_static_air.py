@@ -25,6 +25,21 @@ class StaticFilterTests(unittest.TestCase):
         if 'spctl' in args[0]: return 0, 'source=Notarized Developer ID\n'
         return 0, ''
 
+    def test_qt_requires_explicit_method_a_permission_and_keeps_other_gates(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bundle = self.bundle(root)
+            framework = bundle / 'Contents/Frameworks/QtCore.framework'
+            framework.mkdir(parents=True)
+            with patch.object(module, 'command', side_effect=self.verdict):
+                self.assertIn('Qt', module.inspect_bundle(root, root, bundle, {}))
+                self.assertEqual('', module.inspect_bundle(root, root, bundle, {}, allow_qt=True))
+            def blocked(args, timeout=120):
+                if 'bash' in args[0]: return 1, 'PERMISSION App Sandbox'
+                return self.verdict(args, timeout)
+            with patch.object(module, 'command', side_effect=blocked):
+                self.assertIn('permessi', module.inspect_bundle(root, root, bundle, {}, allow_qt=True))
+
     def test_preference_import_in_fat64_main_is_recorded_without_rejecting_profile(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

@@ -18,7 +18,7 @@ def command(args, timeout=120):
     return result.returncode, (result.stdout + result.stderr).decode('utf-8', 'replace')
 
 
-def inspect_bundle(root, work, bundle, checks):
+def inspect_bundle(root, work, bundle, checks, *, allow_qt=False):
     info_path = bundle / 'Contents/Info.plist'
     if not info_path.resolve().is_relative_to(bundle.resolve()):
         return 'Info.plist esterno al bundle: non letto'
@@ -76,7 +76,7 @@ def inspect_bundle(root, work, bundle, checks):
                     if stream.read(4) in (b'\xcf\xfa\xed\xfe', b'\xfe\xed\xfa\xcf', b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca', b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'):
                         binaries.append(path)
     checks['qt_frameworks'] = sorted(set(frameworks))
-    if frameworks:
+    if frameworks and not allow_qt:
         return 'Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente'
     symbols = set()
     unreadable = []
@@ -93,7 +93,7 @@ def inspect_bundle(root, work, bundle, checks):
     return ''
 
 
-def inspect(root, item):
+def inspect(root, item, *, allow_qt=False):
     app_id, url = item['id'], item['url']
     assert re.fullmatch(r'[a-z0-9-]+', app_id)
     assert url.startswith('https://')
@@ -184,7 +184,7 @@ def inspect(root, item):
         for bundle in bundles:
             record = {'bundle': str(bundle.relative_to(directory))}
             checks.setdefault('bundle_checks', []).append(record)
-            failure = inspect_bundle(root, work, bundle, record)
+            failure = inspect_bundle(root, work, bundle, record, allow_qt=allow_qt)
             if failure:
                 result['stop'] = failure
                 return result

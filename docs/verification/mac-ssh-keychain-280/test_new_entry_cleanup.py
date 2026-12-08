@@ -28,6 +28,62 @@ class CleanupTests(unittest.TestCase):
     def guard(self, domains=()):
         return module.NewEntryCleanup(self.login, self.home, lambda _home: set(domains))
 
+    def test_existing_macos_recent_items_directory_is_notice_and_never_touched(self):
+        recent = self.login / 'Library/Application Support/com.apple.sharedfilelist'
+        recent.mkdir(parents=True)
+        guard = self.guard()
+        child = recent / 'synthetic.sfl3'
+        child.write_bytes(b'own fixture')
+        with patch.object(Path, 'open', side_effect=AssertionError('no personal values read')):
+            with patch('sys.stdout', io.StringIO()) as output:
+                guard.check()
+        self.assertIn('modificata dal sistema, non toccata', output.getvalue())
+        guard.finish({}, wait=lambda _seconds: None)
+        self.assertEqual(child.read_bytes(), b'own fixture')
+        self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_recent_items_exception_is_exact_and_rejects_links_and_other_roots(self):
+        recent = self.login / 'Library/Application Support/com.apple.sharedfilelist'
+        recent.mkdir(parents=True)
+        child = recent / 'synthetic.sfl3'
+        child.touch()
+        self.assertTrue(module.system_shared_file_list(recent, self.login))
+        self.assertTrue(module.system_shared_file_list(child, self.login))
+        for path in [recent.with_name(recent.name + '.extra'),
+                     self.login / 'Library/Caches/com.apple.sharedfilelist']:
+            path.mkdir(parents=True)
+            self.assertFalse(module.system_shared_file_list(path, self.login))
+        linked = recent / 'linked.sfl3'
+        linked.symlink_to(child)
+        self.assertFalse(module.system_shared_file_list(linked, self.login))
+        escaped = recent / 'escaped'
+        escaped.symlink_to(self.root, target_is_directory=True)
+        (self.root / 'outside-synthetic').touch()
+        self.assertFalse(module.system_shared_file_list(escaped / 'outside-synthetic', self.login))
+
+    def test_new_recent_items_directory_is_never_backed_up_or_removed(self):
+        guard = self.guard()
+        recent = self.login / 'Library/Application Support/com.apple.sharedfilelist'
+        recent.mkdir(parents=True)
+        with self.assertRaisesRegex(RuntimeError, 'never copied or removed'):
+            guard.finish({}, wait=lambda _seconds: None)
+        self.assertTrue(recent.is_dir())
+        self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_other_existing_support_directory_and_deleted_recent_items_still_stop(self):
+        support = self.login / 'Library/Application Support'
+        recent = support / 'com.apple.sharedfilelist'
+        recent.mkdir(parents=True)
+        other = support / 'com.apple.sharedfilelist.extra'
+        other.mkdir()
+        guard = self.guard()
+        (other / 'synthetic').touch()
+        with self.assertRaisesRegex(RuntimeError, r'com\.apple\.sharedfilelist\.extra'):
+            guard.check()
+        recent.rmdir()
+        with self.assertRaisesRegex(RuntimeError, 'existing entries changed'):
+            guard.check()
+
     def test_new_config_folder_is_backed_up_before_exact_removal(self):
         config = self.login / '.config'
         config.mkdir()

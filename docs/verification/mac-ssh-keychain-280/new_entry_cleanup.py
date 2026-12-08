@@ -12,7 +12,7 @@ import shutil
 import stat
 import subprocess
 import time
-from system_preferences import system_preference_name
+from system_preferences import system_preference_name, system_shared_file_list
 
 
 WATCHED = ('Preferences', 'Application Support', 'Caches',
@@ -111,7 +111,10 @@ class NewEntryCleanup:
             path = Path(name)
             owned = any(path.name == domain + '.plist' or path.name.startswith(domain + '.')
                         for domain in domains)
-            if (name in after and system_preference_name(path.name) and not owned):
+            if name in after and not owned and system_shared_file_list(path, self.login_home):
+                print('NOTICE modificata dal sistema, non toccata: ' + name, flush=True)
+                self.before[name] = after[name]
+            elif (name in after and system_preference_name(path.name) and not owned):
                 print('NOTICE existing system preference metadata: ' + name, flush=True)
                 self.before[name] = after[name]
             else:
@@ -131,6 +134,8 @@ class NewEntryCleanup:
             prior_failure = error
         current = entry_snapshot(self.login_home)
         paths = sorted(current.keys() - self.before.keys())
+        if any(system_shared_file_list(Path(name), self.login_home) for name in paths):
+            raise RuntimeError('STOP new macOS recent-items entry: never copied or removed')
         cleanup_env = dict(real_env, HOME=str(self.login_home))
         cleanup_env['LC_ALL'] = 'C'
         for key in ('CFFIXED_USER_HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',

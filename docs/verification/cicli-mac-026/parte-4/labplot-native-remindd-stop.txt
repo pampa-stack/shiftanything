@@ -1,0 +1,489 @@
+NON PROVATA: interruzione per modifica metadata di cache remindd preesistente. Nessuna attribuzione a LabPlot.
+Vecchia versione: finestra AX Project, 414 nodi, zero prompt. Aggiornamento interrotto: nessun PASS.
+Profilo rimosso; portachiavi personale invariato; zero nuovi nomi. Controllo modifiche esterne NON PASS.
+Nuovo plist UserFeedback salvato e rimosso per percorso esatto; backup privato conservato.
+Percorsi personali anonimizzati; nessuna immagine.
+
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE labplot install
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+PASS OFFICIAL v2.12.0 Dmg https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg 211011569 b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403
+PASS OFFICIAL v2.12.1 Dmg https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg 211231456 6f6f8675189059d08a6a6cfe33b14ff8b864ce18ea2987d412f120a31e32aa56
+NATIVE ORIGIN labplot Kde
+PASS OFFICIAL v2.12.0 Dmg https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg 211011569 b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403
+BUNDLE <air-worktree>/.prova/proof/profile-labplot.F7atRx0y/Applications/LabPlot.app
+PASS NATIVE labplot install: LabPlot installed: 2.12.0; package_bytes=211011569; elapsed=131.672s
+PASS copied native bundle static gate v2.12.0 {'CFBundleIdentifier': 'org.kde.labplot', 'CFBundleShortVersionString': '2.12.0', 'CFBundleVersion': '', 'CFBundleExecutable': 'labplot'} ['Identifier=org.kde.labplot', 'TeamIdentifier=5433B4KXM8']
+BEGIN NATIVE labplot open-before
+PASS NATIVE labplot open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-labplot.F7atRx0y/Applications/LabPlot.app
+PRIVATE APP PIDS ['14998']
+NOTICE macOS verification only; never touched: LabPlot
+PASS macOS verification disappeared after 0.729s: LabPlot
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+CREATED outside profile: <login-home>/Library/Preferences/org.kde.UserFeedback.org.kde.labplot.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+APP OPEN EVIDENCE AX window
+0 AXWindow | Project
+1  AXStaticText
+2   AXStaticText | Memory used 322 MB, peak 336 MB
+3  AXCheckBox | 0
+4  AXButton | New | Create new document
+5  AXButton | Open… | Open an existing document
+6  AXButton | Save | Save document
+7  AXButton | Print… | Print document
+8  AXButton | Print Preview | Show a print preview of document
+9  AXButton | Undo | Undo last action
+10  AXButton | Redo | Redo last undone action
+11  AXButton | Open Menu | Open Menu
+12  AXCheckBox | Project Explorer | Project Explorer | 1
+13  AXCheckBox | Properties Explorer | Properties Explorer | 1
+14  AXCheckBox | Worksheet Preview | Worksheet Preview | 0
+15  AXButton | Folder | Folder
+16  AXButton | Workbook | Workbook
+17  AXButton | Spreadsheet | Spreadsheet
+18  AXButton | Matrix | Matrix
+19  AXButton | Worksheet | Worksheet
+20  AXButton | Note | Note
+21  AXButton | Data Extractor | Data Extractor
+22  AXButton | Live Data Source | Live Data Source
+23  AXButton | Export | Export
+24  AXMenuButton | KAlgebra | KAlgebra
+25  AXMenuButton | From File | From File
+26  AXButton | Insert Row Above | Insert Row Above
+27  AXButton | Insert Row Below | Insert Row Below
+28  AXButton | Remove Selected Row(s) | Remove Selected Row(s)
+29  AXButton | Insert Column Left | Insert Column Left
+30  AXButton | Insert Column Right | Insert Column Right
+31  AXButton | Delete Selected Column(s) | Delete Selected Column(s)
+32  AXButton | Sort | Sort multiple columns together
+33  AXButton | Sort Ascending | Sort the selected columns separately in ascending order
+34  AXButton | Sort Descending | Sort the selected columns separately in descending order
+35  AXSplitGroup
+36   AXStaticText | Properties: Spreadsheet | Properti…
+37   AXButton | Close Tab
+38   AXMenuButton | List All Tabs
+39   AXButton | Detach Group
+40   AXButton | Pin Active Tab (Press Ctrl to Pin Group)
+41   AXButton | Close Group
+42   AXGroup
+43    AXStaticText | Enable linking to synchronize the number of rows with another spreadsheet | Enabled
+44    AXTextArea
+45    AXCheckBox | 0
+46    AXIncrementor | 2
+47    AXCheckBox | Enable linking to synchronize the number of rows with another spreadsheet | 0
+48    AXStaticText | Name:
+49    AXTextField | Spreadsheet
+50    AXStaticText | Columns:
+51    AXStaticText | Dimensions
+52    AXIncrementor | 100
+53    AXStaticText | Sparklines:
+54    AXStaticText | Comment:
+55    AXStaticText | Column Header
+56    AXCheckBox | 0
+57    AXStaticText | Rows:
+58    AXStaticText | Comments:
+59    AXStaticText | Linking
+60    AXButton | Load | Load properties from a template
+61    AXButton | Save | Save current properties as a template
+62    AXButton | Save Default | Save current properties as default
+63   AXScrollBar | 0
+64   AXStaticText | Project Explorer | Project Explorer
+65   AXButton | Close Tab
+66   AXMenuButton | List All Tabs
+67   AXButton | Detach Group
+68   AXButton | Pin Active Tab (Press Ctrl to Pin Group)
+69   AXButton | Close Group
+70   AXTextField | Search/Filter
+71   AXCheckBox | 0
+72   AXOutline
+73    AXRow
+74     AXCell | Project
+75     AXCell | Project
+76     AXCell | 08/12/2026 16:55
+77     AXCell
+78    AXRow
+79     AXCell | Spreadsheet
+80     AXCell | Spreadsheet
+81     AXCell | 08/12/2026 16:55
+82     AXCell
+83    AXRow
+84     AXCell | 1
+85     AXCell | Column
+86     AXCell | 08/12/2026 16:55
+87     AXCell
+88    AXRow
+89     AXCell | 2
+90     AXCell | Column
+91     AXCell | 08/12/2026 16:55
+92     AXCell
+93    AXColumn
+94    AXColumn
+95    AXColumn
+96    AXColumn
+97   AXSplitGroup
+98    AXStaticText | Spreadsheet | Spreadsheet
+99    AXButton | Close Tab
+100    AXMenuButton | List All Tabs
+101    AXButton | Detach Group
+102    AXButton | Pin Active Tab (Press Ctrl to Pin Group)
+103    AXButton | Close Group
+104    AXTable
+105     AXRow
+106      AXCell | -
+107      AXCell | -
+108     AXRow
+109      AXCell | -
+110      AXCell | -
+111     AXRow
+112      AXCell | -
+113      AXCell | -
+114     AXRow
+115      AXCell | -
+116      AXCell | -
+117     AXRow
+118      AXCell | -
+119      AXCell | -
+120     AXRow
+121      AXCell | -
+122      AXCell | -
+123     AXRow
+124      AXCell | -
+125      AXCell | -
+126     AXRow
+127      AXCell | -
+128      AXCell | -
+129     AXRow
+130      AXCell | -
+131      AXCell | -
+132     AXRow
+133      AXCell | -
+134      AXCell | -
+135     AXRow
+136      AXCell | -
+137      AXCell | -
+138     AXRow
+139      AXCell | -
+140      AXCell | -
+141     AXRow
+142      AXCell | -
+143      AXCell | -
+144     AXRow
+145      AXCell | -
+146      AXCell | -
+147     AXRow
+148      AXCell | -
+149      AXCell | -
+150     AXRow
+151      AXCell | -
+152      AXCell | -
+153     AXRow
+154      AXCell | -
+155      AXCell | -
+156     AXRow
+157      AXCell | -
+158      AXCell | -
+159     AXRow
+160      AXCell | -
+161      AXCell | -
+162     AXRow
+163      AXCell | -
+164      AXCell | -
+165     AXRow
+166      AXCell | -
+167      AXCell | -
+168     AXRow
+169      AXCell | -
+170      AXCell | -
+171     AXRow
+172      AXCell | -
+173      AXCell | -
+174     AXRow
+175      AXCell | -
+176      AXCell | -
+177     AXRow
+178      AXCell | -
+179      AXCell | -
+180     AXRow
+181      AXCell | -
+182      AXCell | -
+183     AXRow
+184      AXCell | -
+185      AXCell | -
+186     AXRow
+187      AXCell | -
+188      AXCell | -
+189     AXRow
+190      AXCell | -
+191      AXCell | -
+192     AXRow
+193      AXCell | -
+194      AXCell | -
+195     AXRow
+196      AXCell | -
+197      AXCell | -
+198     AXRow
+199      AXCell | -
+200      AXCell | -
+201     AXRow
+202      AXCell | -
+203      AXCell | -
+204     AXRow
+205      AXCell | -
+206      AXCell | -
+207     AXRow
+208      AXCell | -
+209      AXCell | -
+210     AXRow
+211      AXCell | -
+212      AXCell | -
+213     AXRow
+214      AXCell | -
+215      AXCell | -
+216     AXRow
+217      AXCell | -
+218      AXCell | -
+219     AXRow
+220      AXCell | -
+221      AXCell | -
+222     AXRow
+223      AXCell | -
+224      AXCell | -
+225     AXRow
+226      AXCell | -
+227      AXCell | -
+228     AXRow
+229      AXCell | -
+230      AXCell | -
+231     AXRow
+232      AXCell | -
+233      AXCell | -
+234     AXRow
+235      AXCell | -
+236      AXCell | -
+237     AXRow
+238      AXCell | -
+239      AXCell | -
+240     AXRow
+241      AXCell | -
+242      AXCell | -
+243     AXRow
+244      AXCell | -
+245      AXCell | -
+246     AXRow
+247      AXCell | -
+248      AXCell | -
+249     AXRow
+250      AXCell | -
+251      AXCell | -
+252     AXRow
+253      AXCell | -
+254      AXCell | -
+255     AXRow
+256      AXCell | -
+257      AXCell | -
+258     AXRow
+259      AXCell | -
+260      AXCell | -
+261     AXRow
+262      AXCell | -
+263      AXCell | -
+264     AXRow
+265      AXCell | -
+266      AXCell | -
+267     AXRow
+268      AXCell | -
+269      AXCell | -
+270     AXRow
+271      AXCell | -
+272      AXCell | -
+273     AXRow
+274      AXCell | -
+275      AXCell | -
+276     AXRow
+277      AXCell | -
+278      AXCell | -
+279     AXRow
+280      AXCell | -
+281      AXCell | -
+282     AXRow
+283      AXCell | -
+284      AXCell | -
+285     AXRow
+286      AXCell | -
+287      AXCell | -
+288     AXRow
+289      AXCell | -
+290      AXCell | -
+291     AXRow
+292      AXCell | -
+293      AXCell | -
+294     AXRow
+295      AXCell | -
+296      AXCell | -
+297     AXRow
+298      AXCell | -
+299      AXCell | -
+300     AXRow
+301      AXCell | -
+302      AXCell | -
+303     AXRow
+304      AXCell | -
+305      AXCell | -
+306     AXRow
+307      AXCell | -
+308      AXCell | -
+309     AXRow
+310      AXCell | -
+311      AXCell | -
+312     AXRow
+313      AXCell | -
+314      AXCell | -
+315     AXRow
+316      AXCell | -
+317      AXCell | -
+318     AXRow
+319      AXCell | -
+320      AXCell | -
+321     AXRow
+322      AXCell | -
+323      AXCell | -
+324     AXRow
+325      AXCell | -
+326      AXCell | -
+327     AXRow
+328      AXCell | -
+329      AXCell | -
+330     AXRow
+331      AXCell | -
+332      AXCell | -
+333     AXRow
+334      AXCell | -
+335      AXCell | -
+336     AXRow
+337      AXCell | -
+338      AXCell | -
+339     AXRow
+340      AXCell | -
+341      AXCell | -
+342     AXRow
+343      AXCell | -
+344      AXCell | -
+345     AXRow
+346      AXCell | -
+347      AXCell | -
+348     AXRow
+349      AXCell | -
+350      AXCell | -
+351     AXRow
+352      AXCell | -
+353      AXCell | -
+354     AXRow
+355      AXCell | -
+356      AXCell | -
+357     AXRow
+358      AXCell | -
+359      AXCell | -
+360     AXRow
+361      AXCell | -
+362      AXCell | -
+363     AXRow
+364      AXCell | -
+365      AXCell | -
+366     AXRow
+367      AXCell | -
+368      AXCell | -
+369     AXRow
+370      AXCell | -
+371      AXCell | -
+372     AXRow
+373      AXCell | -
+374      AXCell | -
+375     AXRow
+376      AXCell | -
+377      AXCell | -
+378     AXRow
+379      AXCell | -
+380      AXCell | -
+381     AXRow
+382      AXCell | -
+383      AXCell | -
+384     AXRow
+385      AXCell | -
+386      AXCell | -
+387     AXRow
+388      AXCell | -
+389      AXCell | -
+390     AXRow
+391      AXCell | -
+392      AXCell | -
+393     AXRow
+394      AXCell | -
+395      AXCell | -
+396     AXRow
+397      AXCell | -
+398      AXCell | -
+399     AXRow
+400      AXCell | -
+401      AXCell | -
+402     AXRow
+403      AXCell | -
+404      AXCell | -
+405     AXColumn
+406     AXColumn
+407   AXGrowArea
+408   AXGrowArea
+409  AXButton
+410  AXButton
+411   AXGroup
+412  AXButton
+413  AXStaticText | Project
+
+TCC open-before services ['Accessibility', 'DeveloperTool', 'ListenEvent', 'ScreenCapture'] prompted []
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+PASS private app processes absent after open-before
+BEGIN NATIVE labplot update
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spotlightknowledge.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.chronod.plist
+BACKUP <login-home>/Library/Preferences/org.kde.UserFeedback.org.kde.labplot.plist -> <air-worktree>/.prova/proof/profile-labplot.F7atRx0y/.outside-backup/Library/Preferences/org.kde.UserFeedback.org.kde.labplot.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: <login-home>/Library/Preferences/org.kde.UserFeedback.org.kde.labplot.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.chronod.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spotlightknowledge.plist
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/Caches/com.apple.remindd
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+BACKUP RETAINED PRIVATE <air-worktree>/.prova/proof/out/labplot/outside-backup-profile-labplot.F7atRx0y
+PASS PROFILE REMOVED

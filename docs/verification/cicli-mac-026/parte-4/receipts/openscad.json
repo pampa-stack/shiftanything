@@ -1,0 +1,28 @@
+{
+  "id": "openscad",
+  "attempts": [
+    {
+      "id": "openscad",
+      "tag": "openscad-2021.01",
+      "url": "https://github.com/openscad/openscad/releases/download/openscad-2021.01/OpenSCAD-2021.01.dmg",
+      "source": "https://github.com/openscad/openscad/releases/tag/openscad-2021.01",
+      "at": "2026-12-08T00:38:55+0100",
+      "checks": {
+        "bundles": [
+          "OpenSCAD-2021.01.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "org.openscad.OpenSCAD",
+          "CFBundleShortVersionString": "2021.01",
+          "CFBundleVersion": "2021.01.31",
+          "CFBundleExecutable": "OpenSCAD"
+        },
+        "archs": "x86_64"
+      },
+      "bytes": 28770738,
+      "sha256": "4e4568e19992636ba497c04bc2238399c92314fcb7bf75dc3632aa623ca3635e",
+      "stop": "main senza arm64",
+      "filter_version": "V1"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjv4ebasp/login/Library/Preferences/org.example.empty.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjv4ebasp/login/Library/Preferences/org.example.empty.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjv4ebasp/private/.outside-backup/Library/Preferences/org.example.empty.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+NOTICE new domain absent from defaults cache: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjv4ebasp/login/Library/Preferences/org.example.empty.plist
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjv4ebasp/login/Library/Preferences/org.example.empty.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+...NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/TokenBucketRateLimiter.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/diagnostics_agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/familycircled.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/knowledge-agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/loginwindow.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/mbuseragent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/sharedfilelistd.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/siriknowledged.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_jr9hey0/login/Library/Preferences/systemgroup.com.apple.synthetic.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpbc2sv9rl/login/Library/Preferences/org.example.new.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpw_jusjsd/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpw_jusjsd/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpw_jusjsd/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+....ECREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmppt2f7n97/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmppt2f7n97/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmppt2f7n97/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+..CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpqphhat1e/login/Library/Preferences/ByHost/org.example.old.12345678-1234-1234-1234-123456789abc.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpavcoyw6k/login/.config/new-app
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpavcoyw6k/login/.config/new-app -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpavcoyw6k/private/.outside-backup/.config/new-app
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpavcoyw6k/login/.config/new-app
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6_ynxhv8/login/Library/Application Support/new-app
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6_ynxhv8/login/Library/Application Support/new-app -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6_ynxhv8/private/.outside-backup/Library/Application Support/new-app
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6_ynxhv8/login/Library/Application Support/new-app
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxde5hny2/login/Library/Preferences/NSGlobalDomain.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmph7zxsayo/login/Library/Caches/new-mount
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpexzqiaw4/login/Library/Preferences/org.example.new.plist
+..CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmphas4byh3/login/Library/Preferences/com.apple.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmphas4byh3/login/Library/Preferences/com.apple.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmphas4byh3/private/.outside-backup/Library/Preferences/com.apple.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmphas4byh3/login/Library/Preferences/com.apple.new.plist
+.ECREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7vsa4e3a/login/Library/Preferences/org.example.a.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7vsa4e3a/login/Library/Preferences/org.example.b.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7vsa4e3a/login/Library/Preferences/org.example.a.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7vsa4e3a/private/.outside-backup/Library/Preferences/org.example.a.plist
+..
+======================================================================
+ERROR: test_existing_macos_recent_items_directory_is_notice_and_never_touched (__main__.CleanupTests.test_existing_macos_recent_items_directory_is_notice_and_never_touched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<air-worktree>/docs/verification/mac-ssh-keychain-280/test_new_entry_cleanup.py", line 39, in test_existing_macos_recent_items_directory_is_notice_and_never_touched
+    guard.check()
+    ~~~~~~~~~~~^^
+  File "<air-worktree>/docs/verification/mac-ssh-keychain-280/new_entry_cleanup.py", line 123, in check
+    raise RuntimeError('STOP existing entries changed outside profile:\n' + '\n'.join(blocked))
+RuntimeError: STOP existing entries changed outside profile:
+/var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpmethy4ow/login/Library/Application Support/com.apple.sharedfilelist
+
+======================================================================
+ERROR: test_recent_items_exception_is_exact_and_rejects_links_and_other_roots (__main__.CleanupTests.test_recent_items_exception_is_exact_and_rejects_links_and_other_roots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<air-worktree>/docs/verification/mac-ssh-keychain-280/test_new_entry_cleanup.py", line 50, in test_recent_items_exception_is_exact_and_rejects_links_and_other_roots
+    self.assertTrue(module.system_shared_file_list(recent, self.login))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'new_entry_cleanup' has no attribute 'system_shared_file_list'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.046s
+
+FAILED (errors=2)

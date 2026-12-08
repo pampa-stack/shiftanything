@@ -1,0 +1,38 @@
+{
+  "id": "freetube",
+  "attempts": [
+    {
+      "id": "freetube",
+      "tag": "v0.26.0-beta",
+      "url": "https://github.com/FreeTubeApp/FreeTube/releases/download/v0.26.0-beta/freetube-0.26.0-beta-mac-arm64.dmg",
+      "source": "https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.26.0-beta",
+      "at": "2026-12-08T01:32:23+0100",
+      "checks": {
+        "bundles": [
+          "FreeTube.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "FreeTube.app",
+            "identity": {
+              "CFBundleIdentifier": "io.freetubeapp.freetube",
+              "CFBundleShortVersionString": "0.26.0",
+              "CFBundleVersion": "0.26.0",
+              "CFBundleExecutable": "FreeTube"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=io.freetubeapp.freetube",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 131556841,
+      "sha256": "16b49e40297e35806aec173d2f2a9f2bf85e1e377207d40ac365c59e7a73a8b2",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "mailcraft",
+  "attempts": [
+    {
+      "id": "mailcraft",
+      "tag": "v0.16.0",
+      "url": "https://github.com/UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-0.16.0-macos-universal.dmg",
+      "source": "https://github.com/UCSLabs/mailcraft/releases/tag/v0.16.0",
+      "at": "2026-12-08T00:36:38+0100",
+      "checks": {
+        "bundles": [
+          "MailCraft.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "io.github.billsecond.mailcraft",
+          "CFBundleShortVersionString": "0.16.0",
+          "CFBundleVersion": "0.16.0",
+          "CFBundleExecutable": "MailCraft"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=io.github.billsecond.mailcraft",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 58331811,
+      "sha256": "2aefe8440d8b3400969a9b58fbf5156dab99dd69d0e301e804c08d4312d4650c",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

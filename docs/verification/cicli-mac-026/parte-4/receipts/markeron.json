@@ -1,0 +1,38 @@
+{
+  "id": "markeron",
+  "attempts": [
+    {
+      "id": "markeron",
+      "tag": "v2.42.0",
+      "url": "https://github.com/ifer47/markeron/releases/download/v2.42.0/MarkerOn_2.42.0_aarch64.dmg",
+      "source": "https://github.com/ifer47/markeron/releases/tag/v2.42.0",
+      "at": "2026-12-08T01:26:56+0100",
+      "checks": {
+        "bundles": [
+          "MarkerOn.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "MarkerOn.app",
+            "identity": {
+              "CFBundleIdentifier": "com.markeron.app",
+              "CFBundleShortVersionString": "2.42.0",
+              "CFBundleVersion": "2.42.0",
+              "CFBundleExecutable": "markeron"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.markeron.app",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 4307897,
+      "sha256": "bdffe675ff9c1f90d38f5c332724711da4eabc05760598462f3615ab72e8272f",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

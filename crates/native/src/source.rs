@@ -36,6 +36,7 @@ mod itsycal;
 mod kdenlive;
 mod krita;
 mod libreoffice;
+mod publisher_indexes;
 mod signal;
 mod videolan;
 
@@ -96,6 +97,7 @@ pub trait ReleaseSource: Send + Sync {
             repo if repo == KRITA.repo => Source::Krita,
             repo if repo == VLC.repo => Source::VideoLan,
             repo if repo == INKSCAPE.repo => Source::Inkscape,
+            repo if release::publisher_downloads_url(repo).is_some() => publisher_indexes::source(repo),
             repo if repo == KDENLIVE.repo => Source::Kdenlive,
             repo if repo == ITERM2.repo => Source::ITerm2,
             repo if repo == ITSYCAL.repo => Source::Itsycal,
@@ -654,7 +656,9 @@ impl GitHubSource {
         {
             return Ok(list.clone());
         }
-        let list = if query.repo == LIBREOFFICE.repo {
+        let list = if release::publisher_downloads_url(&query.repo).is_some() {
+            publisher_indexes::releases(&self.http, &query.repo, false)?
+        } else if query.repo == LIBREOFFICE.repo {
             libreoffice::releases(&self.http, false)?
         } else if query.repo == ZOTERO.repo {
             release::zotero_release_history(self.latest_zotero()?)
@@ -763,6 +767,9 @@ impl ReleaseSource for GitHubSource {
             return Answer { latest, source: Source::TheDocumentFoundation };
         }
         let publisher = match query.repo.as_str() {
+            repo if release::publisher_downloads_url(repo).is_some() => {
+                Some((publisher_indexes::source(repo), publisher_indexes::releases(&self.http, repo, true)))
+            }
             repo if repo == BLENDER.repo => Some((Source::Blender, blender::releases(&self.http, true))),
             repo if repo == GIMP.repo => Some((Source::Gimp, gimp::releases(&self.http, true))),
             repo if repo == KRITA.repo => Some((Source::Krita, krita::releases(&self.http, true))),

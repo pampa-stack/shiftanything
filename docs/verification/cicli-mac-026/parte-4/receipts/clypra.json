@@ -1,0 +1,43 @@
+{
+  "id": "clypra",
+  "attempts": [
+    {
+      "id": "clypra",
+      "tag": "v1.9.1",
+      "url": "https://github.com/AIEraDev/Clypra/releases/download/v1.9.1/Clypra_1.9.1_aarch64.dmg",
+      "source": "https://github.com/AIEraDev/Clypra/releases/tag/v1.9.1",
+      "at": "2026-12-08T01:25:00+0100",
+      "checks": {
+        "bundles": [
+          "Clypra.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Clypra.app",
+            "identity": {
+              "CFBundleIdentifier": "com.deenminder.clypra",
+              "CFBundleShortVersionString": "1.9.1",
+              "CFBundleVersion": "1.9.1",
+              "CFBundleExecutable": "clypra"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.deenminder.clypra",
+              "TeamIdentifier=H7CDJ2LYJX"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Deen Minder Ltd (H7CDJ2LYJX)"
+            ],
+            "permissions": "PERMISSION NSCameraUsageDescription NSMicrophoneUsageDescription NSScreenCaptureUsageDescription com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone"
+          }
+        ]
+      },
+      "bytes": 81555339,
+      "sha256": "bf0c80683391beb46ea1ad6b418b8c555d13cc33e94454e2ae14e9e2377a0a8d",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

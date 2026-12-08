@@ -1,0 +1,5 @@
+Air,8 dicembre2026. #405: stdout/stderr parziali conservati anche quando la fase supera920s; l’esito rimaneSTOP,nessuna ripetizione automatica. Test con TimeoutExpired sintetica,output nostro sia byte sia stringa,diagnostico stderr,una sola chiamata. Nessuna app e nessuna attesa reale.
+
+La prima prova sul helper precedente fallisce perché native_phase non era esposta separatamente (AttributeError): non è dichiarata come regressione comportamentale del vecchio codice. Il test nuovo controlla i contenuti conservati e l’eccezioneSTOP.
+
+Suite prova aperture:Ran11tests in0.014s;OK. La riga SYSTEMWINDOW/CGPID42 è soltanto fixture sintetica; nessuna finestra reale letta o cliccata da questi test. Il referto GRASS già fermato conserva onestamente l’assenza del precedente stdout; nessuna ricostruzione retroattiva.

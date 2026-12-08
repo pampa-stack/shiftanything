@@ -1,0 +1,21 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE openra install
+NOTICE existing system preference metadata: <real-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <real-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS OFFICIAL release-20250303 Dmg https://github.com/OpenRA/OpenRA/releases/download/release-20250303/OpenRA-release-20250303.dmg 159440118 3e2239d9776e660d49ce509cf318a305eed086feccaa799c0f7c3b0c0b1d0d1b
+PASS OFFICIAL release-20250330 Dmg https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg 159559841 2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab
+NATIVE ORIGIN openra GitHub
+PASS OFFICIAL release-20250303 Dmg https://github.com/OpenRA/OpenRA/releases/download/release-20250303/OpenRA-release-20250303.dmg 159440118 3e2239d9776e660d49ce509cf318a305eed086feccaa799c0f7c3b0c0b1d0d1b
+FAIL STOP native phase install: Error: "macOS verification did not succeed (signature integrity: <air-worktree>/.prova/proof/profile-openra.jMcYs52z/Applications/.artcraft-launcher-L0blzH/OpenRA - Red Alert.app: code object is not signed at all\nIn subcomponent: <air-worktree>/.prova/proof/profile-openra.jMcYs52z/Applications/.artcraft-launcher-L0blzH/OpenRA - Red Alert.app/Contents/MacOS/mono/System.Security.Principal.Windows.dll), so the app wasn't installed"
+
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

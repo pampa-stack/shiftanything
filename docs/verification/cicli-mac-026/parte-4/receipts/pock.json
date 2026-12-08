@@ -1,0 +1,16 @@
+{
+  "id": "pock",
+  "attempts": [
+    {
+      "id": "pock",
+      "url": "https://pock.app/download?file=pock_0_9_0__22.zip",
+      "source": "https://pock.app/",
+      "tag": "official-download-page",
+      "filename": "pock_0_9_0__22.zip",
+      "at": "2026-12-08T02:03:09+0100",
+      "checks": {},
+      "stop": "download: curl: (1) Protocol \"http\" disabled (in redirect)\n",
+      "filter_version": "V2"
+    }
+  ]
+}

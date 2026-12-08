@@ -1,0 +1,11 @@
+Wireshark DMG — ricevute del publisher
+Lettura HTTPS 2026-12-08T00:47:04.640624+01:00
+Solo righe byte/SHA256, firma OpenPGP NON verificata.
+
+Fonte: https://www.wireshark.org/download/src/all-versions/SIGNATURES-5.0.0.txt
+Wireshark 5.0.0.dmg: 151314290 bytes
+SHA256(Wireshark 5.0.0.dmg)=a4545aa5d53239ffe5ade902ccb016fe178bd7f80bf917e60482b0c23168bb4a
+
+Fonte: https://www.wireshark.org/download/src/all-versions/SIGNATURES-4.6.10.txt
+Wireshark 4.6.10.dmg: 143928564 bytes
+SHA256(Wireshark 4.6.10.dmg)=1fa2b3cca5da747eedb83cb023f46b876edbf54dcc234b7d2a80863f417f036b

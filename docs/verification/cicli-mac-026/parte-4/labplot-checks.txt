@@ -1,0 +1,42 @@
+LabPlot: codice isolato e cinque app qualificate, Mac184/Linux341/Windows108.
+Data UTC: 2026-12-08T16:27:35.732843+00:00
+Solo Air; CARGO_TARGET_DIR=<air-worktree>/.prova/target, CARGO_BUILD_JOBS=4. Nessuna app aperta dai test.
+Base0348a1fc include mainb71ef263 (#413); i9file sorgente/qualifiche Pro/Air e la sonda pubblica coincidono byte per byte con quelli compilati/testati.
+PASS cargo fmt --all --check
+PASS cargo clippy core/native/ui-egui --all-targets -- -D warnings
+core:
+test result: ok. 454 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.44s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+native:
+test result: ok. 731 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 52.69s
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.62s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+ui:
+test result: ok. 170 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.80s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.82s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.21s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+PASS cargo xtask wasm:core e web; UI ricompilata wasm.
+PASS Python tools63 senza skip, HomebrewPython3.15 con cryptography già presente.
+PASS Node11, zero fallimenti.
+PASS guardia/keychain/cleanup63 e helperparte4 27, PythonApple.
+PASS generatori catalogo build scratch/check e funzioni genera/verifica Pro; edizione33 pubblicata conservata.
+Primo runner Python aveva usato interprete Paseo senza cryptography:1ERROR/19skip, non PASS. Selezionato Homebrew esistente e ripetuti tutti63 senza skip; nessun test o ambiente di sistema modificato.
+Ignorati preesistenti1core/8native; nessuno aggiunto o indebolito.
+Sonda del ciclo SHA2567233891af5bdbb7c587d89ff12a4880c9bc868c0091ffe07d55fac224f5d8239, costruita dopo main413 e prima del ciclo LabPlot, dalla sonda pubblica native-cycle.rs.

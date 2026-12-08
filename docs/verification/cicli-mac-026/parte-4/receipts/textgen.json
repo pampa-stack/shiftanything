@@ -1,0 +1,33 @@
+{
+  "id": "textgen",
+  "attempts": [
+    {
+      "id": "textgen",
+      "tag": "v4.9",
+      "url": "https://github.com/oobabooga/textgen/releases/download/v4.9/textgen-portable-4.9-macos-arm64.tar.gz",
+      "source": "https://github.com/oobabooga/textgen/releases/tag/v4.9",
+      "at": "2026-12-08T01:13:34+0100",
+      "checks": {
+        "bundles": [
+          "textgen-4.9/app/electron/Electron.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.github.Electron",
+          "CFBundleShortVersionString": "41.5.0",
+          "CFBundleVersion": "41.5.0",
+          "CFBundleExecutable": "Electron"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/extracted/textgen-4.9/app/electron/Electron.app: code has no resources but signature indicates they must be present\n"
+      },
+      "bytes": 284958802,
+      "sha256": "2944ff2c33f7449e9d7d20aae73cb9ce5f6a7d71c5b4da0da6860ffd93cdb19a",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

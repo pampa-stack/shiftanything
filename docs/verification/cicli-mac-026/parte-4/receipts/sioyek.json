@@ -1,0 +1,53 @@
+{
+  "id": "sioyek",
+  "attempts": [
+    {
+      "id": "sioyek",
+      "tag": "v2.0.0",
+      "url": "https://github.com/ahrm/sioyek/releases/download/v2.0.0/sioyek-release-mac.zip",
+      "source": "https://github.com/ahrm/sioyek/releases/tag/v2.0.0",
+      "at": "2026-12-08T00:56:21+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 42202030,
+      "sha256": "0f81831d4fa0d57e7e7e56a40ab6fa6488950b7d6a944aa29918be42cfc46b8a",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    },
+    {
+      "id": "sioyek",
+      "tag": "v2.0.0",
+      "url": "https://github.com/ahrm/sioyek/releases/download/v2.0.0/sioyek-release-mac.zip",
+      "source": "https://github.com/ahrm/sioyek/releases/tag/v2.0.0",
+      "at": "2026-12-08T02:18:28+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "nested_archives": [
+          "build/sioyek.dmg"
+        ],
+        "bundles": [
+          "sioyek.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "sioyek.app",
+            "identity": {
+              "CFBundleIdentifier": "info.sioyek.sioyek",
+              "CFBundleShortVersionString": "2.0",
+              "CFBundleVersion": null,
+              "CFBundleExecutable": "sioyek"
+            },
+            "archs": "x86_64"
+          }
+        ]
+      },
+      "bytes": 42202030,
+      "sha256": "0f81831d4fa0d57e7e7e56a40ab6fa6488950b7d6a944aa29918be42cfc46b8a",
+      "stop": "main senza arm64",
+      "filter_version": "V2"
+    }
+  ]
+}

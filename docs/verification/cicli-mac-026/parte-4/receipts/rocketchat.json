@@ -1,0 +1,43 @@
+{
+  "id": "rocketchat",
+  "attempts": [
+    {
+      "id": "rocketchat",
+      "tag": "4.19.5",
+      "url": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/4.19.5/rocketchat-4.19.5-mac.dmg",
+      "source": "https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.19.5",
+      "at": "2026-12-08T01:20:24+0100",
+      "checks": {
+        "bundles": [
+          "Rocket.Chat.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Rocket.Chat.app",
+            "identity": {
+              "CFBundleIdentifier": "chat.rocket",
+              "CFBundleShortVersionString": "4.19.5",
+              "CFBundleVersion": "261200",
+              "CFBundleExecutable": "Rocket.Chat"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=chat.rocket",
+              "TeamIdentifier=S6UPZG7ZR3"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Rocket.Chat Technologies Corp. (S6UPZG7ZR3)"
+            ],
+            "permissions": "PERMISSION NSAudioCaptureUsageDescription NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription com.apple.security.automation.apple-events com.apple.security.device.audio-input com.apple.security.device.camera com.apple.security.device.microphone"
+          }
+        ]
+      },
+      "bytes": 242661881,
+      "sha256": "c09ef76d952017a2230c11cdcbbf72acd09025ccf810a6b9155a239e8af4fb6f",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

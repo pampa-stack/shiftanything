@@ -1,0 +1,20 @@
+CREATED outside profile: <temporary-air>
+BACKUP <temporary-air> -> <temporary-air>
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+test_absent_cached_domain_still_removes_only_the_backed_new_file (test_new_entry_cleanup.CleanupTests) ... ERROR
+
+======================================================================
+ERROR: test_absent_cached_domain_still_removes_only_the_backed_new_file (test_new_entry_cleanup.CleanupTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/parte-4/guard-current/test_new_entry_cleanup.py", line 195, in test_absent_cached_domain_still_removes_only_the_backed_new_file
+    guard.finish({}, wait=lambda _seconds: None, run=absent)
+  File "<login-home>/lavori/shift-025/.prova/parte-4/guard-current/new_entry_cleanup.py", line 187, in finish
+    raise RuntimeError(f'STOP defaults delete failed for NEW domain: {path}')
+RuntimeError: STOP defaults delete failed for NEW domain: <temporary-air>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

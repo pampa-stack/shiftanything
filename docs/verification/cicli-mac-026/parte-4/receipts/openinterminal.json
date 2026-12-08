@@ -1,0 +1,46 @@
+{
+  "id": "openinterminal",
+  "attempts": [
+    {
+      "id": "openinterminal",
+      "tag": "v2.3.9",
+      "url": "https://github.com/Ji4n1ng/OpenInTerminal/releases/download/v2.3.9/OpenInTerminal.zip",
+      "source": "https://github.com/Ji4n1ng/OpenInTerminal/releases/tag/v2.3.9",
+      "at": "2026-12-08T02:02:29+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "OpenInTerminal.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "OpenInTerminal.app",
+            "identity": {
+              "CFBundleIdentifier": "wang.jianing.app.OpenInTerminal",
+              "CFBundleShortVersionString": "2.3.9",
+              "CFBundleVersion": "1",
+              "CFBundleExecutable": "OpenInTerminal"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=wang.jianing.app.OpenInTerminal",
+              "TeamIdentifier=C8VX3ZLX5U"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Jianing Wang (C8VX3ZLX5U)"
+            ],
+            "permissions": "PERMISSION Contents/Library/LoginItems NSAppleEventsUsageDescription com.apple.security.automation.apple-events"
+          }
+        ]
+      },
+      "bytes": 24842104,
+      "sha256": "14df8720783492fb430237e221604ac332f1025b1d51019e230b796daa387765",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

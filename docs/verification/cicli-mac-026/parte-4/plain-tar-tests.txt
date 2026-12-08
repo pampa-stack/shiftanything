@@ -1,0 +1,8 @@
+Air, 8 dicembre 2026. Helper statico, issue #403. Nessuna apertura app.
+
+Fixture interamente nostra: ZIP contenente TAR semplice con Own.app/Contents/Info.plist. I veri tool Apple estraggono i contenitori; solo inspect_bundle è sostituito per separare questa prova dai controlli firma. La variante con ../escaped deve essere rifiutata prima del controllo bundle. Entrambi i casi verificano la rimozione della sola cartella temporanea pianificata.
+
+Vecchio helper: 1 test eseguito, due sottocasi falliti (1 error, 1 failure): bundle non raggiunto; percorso malevolo fermato genericamente prima del TAR.
+Helper aggiornato: Ran 6 tests in 0.039s; OK.
+
+Il filtro riconosce .tar al primo livello e negli archivi annidati, mantenendo limite di tre livelli, controllo percorsi e filtro finale del bundle. Questo risultato non verifica firma, notarizzazione, architettura o comportamento di Restic Browser; serve ancora il filtro reale prima di ammetterla alle candidate. Nessuna nuova app contata.

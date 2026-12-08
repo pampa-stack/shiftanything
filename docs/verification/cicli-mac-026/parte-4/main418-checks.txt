@@ -1,0 +1,56 @@
+Controlli completi Air dopo main #418.
+Data UTC: 2026-12-08T16:36:46.807633+00:00
+HEAD esatto: c0c53b676e41fe3a05c530dd9ba1d3c8b5306560; tracked clean prima e dopo.
+Mac184/Linux343/Windows108; cinque nuove app Mac in #330.
+CARGO_TARGET_DIR=<air-worktree>/.prova/target; CARGO_BUILD_JOBS=4. Nessuna app aperta dai test.
+PASS cargo fmt --all --check
+PASS cargo clippy core/native/ui-egui --all-targets -- -D warnings
+core:
+test result: ok. 454 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.43s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+native:
+test result: ok. 731 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 51.41s
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.68s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+ui:
+test result: ok. 170 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.82s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.21s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+python:
+Ran 63 tests in 3.857s
+OK
+node:
+# tests 11
+# pass 11
+# fail 0
+# skipped 0
+guard:
+Ran 63 tests in 0.464s
+OK
+helper:
+Ran 27 tests in 0.065s
+OK
+PASS cargo xtask wasm: core e web; UI ricompilata wasm.
+Python tools: Homebrew3.15 già presente con cryptography; nessuno skip. Guardie/helper: Python Apple.
+PASS generatori catalogo build scratch/check e funzioni genera/verifica sul Pro. Edizione pubblicata33 conservata.
+release-notes.py HEAD eseguita dopo LabPlot: exit2 per qualifiche cambiate dopo edizione congelata; conteggi sopra dal JSON delle qualifiche, nessuna release.
+Ignorati preesistenti1core/8native; nessuno nuovo, nessun test indebolito.
+Source sync: nove copie di lavoro proprie identiche a b9fc059b salvate nello stash locale Air e8a5c95a233f131db9b32063c4d18ece5e8c4a66 prima del fast-forward allo SHA40. Piano privato source-sync-main418-paths.txt.
+Questa ricevuta aggiunge soltanto documentazione ai sorgenti esatti testati.

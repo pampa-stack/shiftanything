@@ -1,0 +1,287 @@
+Ricevuta AX testuale:percorsi personali anonimizzati e4 tooltip HTML omessi;ruoli/nodi e risultati conservati.
+
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE kid3 install
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.AddressBook.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.AddressBook.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.TelephonyUtilities.sharePlayAppPolicies.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.calaccessd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.sharingd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.TelephonyUtilities.sharePlayAppPolicies.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.calaccessd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.sharingd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+PASS OFFICIAL v3.10.1 Dmg https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download 32617885 b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950
+PASS OFFICIAL v3.10.2 Dmg https://prdownloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg?download 33712917 851181d89f68f70a198153a0091fb40f6d0282a358db38268dfb00bf31279a95
+NATIVE ORIGIN kid3 SourceForge
+PASS OFFICIAL v3.10.1 Dmg https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download 32617885 b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950
+BUNDLE <air-worktree>/.prova/proof/profile-kid3.MNICCB46/Applications/kid3.app
+PASS NATIVE kid3 install: Kid3 installed: 3.10.1; package_bytes=32617885; elapsed=222.410s
+PASS copied native bundle static gate v3.10.1 {'CFBundleIdentifier': 'org.kde.kid3', 'CFBundleShortVersionString': '3.10.1', 'CFBundleVersion': '', 'CFBundleExecutable': 'kid3'} ['Identifier=org.kde.kid3', 'TeamIdentifier=5433B4KXM8']
+BEGIN NATIVE kid3 open-before
+PASS NATIVE kid3 open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-kid3.MNICCB46/Applications/kid3.app
+PRIVATE APP PIDS ['63117']
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+APP OPEN EVIDENCE AX window
+0 AXWindow | Kid3
+1  AXStaticText
+2   AXGrowArea
+3   AXStaticText | Pronto.
+4  AXSplitGroup
+5   AXButton
+6   AXStaticText | File
+7   AXStaticText | Nome:
+8   AXTextField
+9   AXStaticText | Formato:↑
+10   AXComboBox | %{track} %{title} | [tooltip HTML omesso]
+
+11    AXTextField | %{track} %{title}
+12   AXComboBox | %{artist} - %{album}/%{track} %{title} | [tooltip HTML omesso]
+
+13    AXTextField | %{artist} - %{album}/%{track} %{title}
+14   AXStaticText | Da:
+15   AXButton | Tag 1 | Nome file da tag 1
+16   AXButton | Tag 2 | Nome file da tag 2
+17   AXStaticText | Formato:↓
+18   AXStaticText | A:
+19   AXButton | Tag 1 | Tag 1 dal nome file
+20   AXButton | Tag 2 | Tag 2 dal nome file
+21   AXButton
+22   AXStaticText | Tag 1
+23   AXTable
+24    AXColumn
+25    AXColumn
+26   AXButton | Da tag 2
+27   AXButton | Copia
+28   AXButton | Incolla
+29   AXButton | Rimuovi
+30   AXButton
+31   AXStaticText | Tag 2
+32   AXTable
+33    AXColumn
+34    AXColumn
+35   AXButton | Da tag 1
+36   AXButton | Copia
+37   AXButton | Incolla
+38   AXButton | Rimuovi
+39   AXButton | Modifica...
+40   AXButton | Aggiungi...
+41   AXButton | Elimina
+42   AXStaticText | Trascina qui
+la copertina
+dell'album
+43   AXStaticText
+44   AXButton
+45   AXStaticText | Tag 3
+46   AXTable
+47    AXColumn
+48    AXColumn
+49   AXMenuButton | Da
+50   AXMenuButton | A
+51   AXButton | Rimuovi
+52   AXButton | Modifica...
+53   AXButton | Aggiungi...
+54   AXButton | Elimina
+55   AXGroup
+56    AXSplitGroup
+57     AXOutline
+58      AXColumn
+59      AXColumn
+60      AXColumn
+61      AXColumn
+62      AXColumn
+63      AXColumn
+64      AXColumn
+65      AXColumn
+66      AXColumn
+67      AXColumn
+68      AXColumn
+69     AXOutline
+70      AXColumn
+71      AXColumn
+72      AXColumn
+73      AXColumn
+74      AXColumn
+75      AXColumn
+76      AXColumn
+77      AXColumn
+78      AXColumn
+79      AXColumn
+80      AXColumn
+81     AXGrowArea
+82   AXGrowArea
+83  AXButton | Apri | Apri
+84  AXButton | Salva | Salva
+85  AXButton | Annulla | Annulla
+86  AXButton | Crea scaletta | Crea scaletta
+87  AXButton | File precedente | File precedente
+88  AXButton | File successivo | File successivo
+89  AXButton | Riproduci | Riproduci
+90  AXButton | Configura Kid3 | Configura Kid3
+91  AXButton
+92  AXButton
+93   AXGroup
+94  AXButton
+95  AXStaticText | Kid3
+
+TCC open-before services ['Accessibility', 'AudioCapture', 'DeveloperTool', 'ListenEvent', 'Microphone', 'ScreenCapture'] prompted []
+PASS private app processes absent after open-before
+BEGIN NATIVE kid3 update
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NATIVE ORIGIN kid3 SourceForge
+OFFERED v3.10.2 newer_without_package=None
+PASS OFFICIAL v3.10.2 Dmg https://prdownloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg?download 33712917 851181d89f68f70a198153a0091fb40f6d0282a358db38268dfb00bf31279a95
+BUNDLE <air-worktree>/.prova/proof/profile-kid3.MNICCB46/Applications/kid3.app
+PASS NATIVE kid3 update: Kid3 updated to 3.10.2; package_bytes=33712917; elapsed=37.720s
+PASS copied native bundle static gate v3.10.2 {'CFBundleIdentifier': 'org.kde.kid3', 'CFBundleShortVersionString': '3.10.2', 'CFBundleVersion': '', 'CFBundleExecutable': 'kid3'} ['Identifier=org.kde.kid3', 'TeamIdentifier=5433B4KXM8']
+BEGIN NATIVE kid3 open
+PASS NATIVE kid3 open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-kid3.MNICCB46/Applications/kid3.app
+PRIVATE APP PIDS ['64003']
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+APP OPEN EVIDENCE AX window
+0 AXWindow | Kid3
+1  AXStaticText
+2   AXGrowArea
+3   AXStaticText | Pronto.
+4  AXSplitGroup
+5   AXButton
+6   AXStaticText | File
+7   AXStaticText | Nome:
+8   AXTextField
+9   AXStaticText | Formato:↑
+10   AXComboBox | %{track} %{title} | [tooltip HTML omesso]
+
+11    AXTextField | %{track} %{title}
+12   AXComboBox | %{artist} - %{album}/%{track} %{title} | [tooltip HTML omesso]
+
+13    AXTextField | %{artist} - %{album}/%{track} %{title}
+14   AXStaticText | Da:
+15   AXButton | Tag 1 | Nome file da tag 1
+16   AXButton | Tag 2 | Nome file da tag 2
+17   AXStaticText | Formato:↓
+18   AXStaticText | A:
+19   AXButton | Tag 1 | Tag 1 dal nome file
+20   AXButton | Tag 2 | Tag 2 dal nome file
+21   AXButton
+22   AXStaticText | Tag 1
+23   AXTable
+24    AXColumn
+25    AXColumn
+26   AXButton | Da tag 2
+27   AXButton | Copia
+28   AXButton | Incolla
+29   AXButton | Rimuovi
+30   AXButton
+31   AXStaticText | Tag 2
+32   AXTable
+33    AXColumn
+34    AXColumn
+35   AXButton | Da tag 1
+36   AXButton | Copia
+37   AXButton | Incolla
+38   AXButton | Rimuovi
+39   AXButton | Modifica...
+40   AXButton | Aggiungi...
+41   AXButton | Elimina
+42   AXStaticText | Trascina qui
+la copertina
+dell'album
+43   AXStaticText
+44   AXButton
+45   AXStaticText | Tag 3
+46   AXTable
+47    AXColumn
+48    AXColumn
+49   AXMenuButton | Da
+50   AXMenuButton | A
+51   AXButton | Rimuovi
+52   AXButton | Modifica...
+53   AXButton | Aggiungi...
+54   AXButton | Elimina
+55   AXGroup
+56    AXSplitGroup
+57     AXOutline
+58      AXColumn
+59      AXColumn
+60      AXColumn
+61      AXColumn
+62      AXColumn
+63      AXColumn
+64      AXColumn
+65      AXColumn
+66      AXColumn
+67      AXColumn
+68      AXColumn
+69     AXOutline
+70      AXColumn
+71      AXColumn
+72      AXColumn
+73      AXColumn
+74      AXColumn
+75      AXColumn
+76      AXColumn
+77      AXColumn
+78      AXColumn
+79      AXColumn
+80      AXColumn
+81     AXGrowArea
+82   AXGrowArea
+83  AXButton | Apri | Apri
+84  AXButton | Salva | Salva
+85  AXButton | Annulla | Annulla
+86  AXButton | Crea scaletta | Crea scaletta
+87  AXButton | File precedente | File precedente
+88  AXButton | File successivo | File successivo
+89  AXButton | Riproduci | Riproduci
+90  AXButton | Configura Kid3 | Configura Kid3
+91  AXButton
+92  AXButton
+93   AXGroup
+94  AXButton
+95  AXStaticText | Kid3
+
+TCC open services ['Accessibility', 'AudioCapture', 'DeveloperTool', 'ListenEvent', 'Microphone', 'ScreenCapture'] prompted []
+PASS private app processes absent after open
+BEGIN NATIVE kid3 remove
+PASS NATIVE kid3 remove: Kid3 was removed; package_bytes=0; elapsed=0.111s
+PASS NATIVE LIFECYCLE kid3 await outside cleanup and personal Keychain final checks
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+PASS NATIVE CYCLE kid3, private Trash and synthetic data preserved

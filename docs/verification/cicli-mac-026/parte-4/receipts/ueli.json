@@ -1,0 +1,38 @@
+{
+  "id": "ueli",
+  "attempts": [
+    {
+      "id": "ueli",
+      "tag": "v9.29.2",
+      "url": "https://github.com/oliverschwendener/ueli/releases/download/v9.29.2/Ueli-9.29.2-arm64.dmg",
+      "source": "https://github.com/oliverschwendener/ueli/releases/tag/v9.29.2",
+      "at": "2026-12-08T01:28:04+0100",
+      "checks": {
+        "bundles": [
+          "Ueli.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Ueli.app",
+            "identity": {
+              "CFBundleIdentifier": "OliverSchwendener.Ueli",
+              "CFBundleShortVersionString": "9.29.2",
+              "CFBundleVersion": "9.29.2",
+              "CFBundleExecutable": "Ueli"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=OliverSchwendener.Ueli",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 211548915,
+      "sha256": "907ab7ecc6cf6e38766c3ac9d7012a499eae07869273a1953942ff7071a1c98e",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

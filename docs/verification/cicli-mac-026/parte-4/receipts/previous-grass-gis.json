@@ -1,0 +1,44 @@
+{
+  "id": "grass-gis",
+  "tag": "8.4.2",
+  "source": "https://download.osgeo.org/grass/mac/",
+  "url": "https://download.osgeo.org/grass/mac/grass-8.4.2-arm64.dmg",
+  "at": "2026-12-08T02:53:58+0100",
+  "checks": {
+    "bundles": [
+      "GRASS-8.4.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "GRASS-8.4.app",
+        "identity": {
+          "CFBundleIdentifier": "org.osgeo.grass",
+          "CFBundleShortVersionString": "8.4.2",
+          "CFBundleVersion": "8.4.2",
+          "CFBundleExecutable": "GRASS"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.osgeo.grass",
+          "TeamIdentifier=4F7N4UDA22"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [],
+        "preferences_imports": [
+          "_CFPreferencesCopyAppValue",
+          "_OBJC_CLASS_$_NSUserDefaults"
+        ],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 684857655,
+  "sha256": "c425e9bde0a9930bf1a8a0215bfdd9899d4091aade79fc65774fcefcbee929e0",
+  "stop": "",
+  "static_pass": true
+}

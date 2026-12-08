@@ -1,0 +1,59 @@
+{
+  "id": "mpv",
+  "attempts": [
+    {
+      "id": "mpv",
+      "tag": "v0.42.0",
+      "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-macos-15-arm.zip",
+      "source": "https://github.com/mpv-player/mpv/releases/tag/v0.42.0",
+      "at": "2026-12-08T00:40:10+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 48835385,
+      "sha256": "be1b8d2445e6880860869c080b8710dee189721f1fa4689840db6a2c10d7be69",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    },
+    {
+      "id": "mpv",
+      "tag": "v0.42.0",
+      "url": "https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-macos-15-arm.zip",
+      "source": "https://github.com/mpv-player/mpv/releases/tag/v0.42.0",
+      "at": "2026-12-08T02:15:46+0100",
+      "checks": {
+        "extractors": [
+          "ditto",
+          "tar"
+        ],
+        "nested_archives": [
+          "mpv.tar.gz"
+        ],
+        "bundles": [
+          "mpv.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "mpv.app",
+            "identity": {
+              "CFBundleIdentifier": "io.mpv",
+              "CFBundleShortVersionString": "0.42.0",
+              "CFBundleVersion": null,
+              "CFBundleExecutable": "mpv"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=io.mpv",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 48835385,
+      "sha256": "be1b8d2445e6880860869c080b8710dee189721f1fa4689840db6a2c10d7be69",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+Fixture nostre, nessuna app aperta dai test, nessun valore personale letto.
+Regola autorizzata MAIN msg_a1a2bc347122; estensione #412.
+ROSSO prima: nuovo caso daemon non riconosciuto.
+...F
+======================================================================
+FAIL: test_running_daemon_uses_exact_label_kernel_path_and_start (test_running_application.RunningApplicationTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<air-worktree>/docs/verification/mac-ssh-keychain-280/test_running_application.py", line 87, in test_running_daemon_uses_exact_label_kernel_path_and_start
+    self.assertIn(label, baseline)
+AssertionError: 'com.apple.remindd' not found in {}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=1)
+
+VERDE finale su Air:63 test, exit0.
+......
+----------------------------------------------------------------------
+Ran 63 tests in 0.396s
+
+OK
+
+Metadata reale: com.apple.remindd, PID15622, /usr/libexec/remindd, Tue Dec 8 16:57:42 2026. Due letture PID/percorso/start/label uguali. Nessun contenuto cache letto.
+Questa ora non rende PASS il vecchio ciclo: nuova baseline soltanto nel nuovo tentativo autorizzato.

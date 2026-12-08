@@ -1,0 +1,46 @@
+{
+  "id": "filezilla",
+  "attempts": [
+    {
+      "id": "filezilla",
+      "url": "https://dl2.cdn.filezilla-project.org/client/FileZilla_3.72.1_macos-arm64.app.tar.bz2?h=kIuOjkIYn3DLnIebmKR4HA&x=1796690323",
+      "source": "https://filezilla-project.org/download.php?platform=macos-arm64",
+      "tag": "3.72.1",
+      "at": "2026-12-08T01:14:50+0100",
+      "checks": {
+        "extractors": [
+          "tar"
+        ],
+        "bundles": [
+          "FileZilla.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "FileZilla.app",
+            "identity": {
+              "CFBundleIdentifier": "org.filezilla-project.filezilla",
+              "CFBundleShortVersionString": "3.72.1",
+              "CFBundleVersion": "3.72.1",
+              "CFBundleExecutable": "filezilla"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.filezilla-project.filezilla",
+              "TeamIdentifier=5VPGKXL75N"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Tim Kosse (5VPGKXL75N)"
+            ],
+            "permissions": "PERMISSION NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSNetworkVolumesUsageDescription"
+          }
+        ]
+      },
+      "bytes": 13804907,
+      "sha256": "d2830c8c5167faf3d5f94f9eadb558bc589c6015b2febcdc4514736561f6363e",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

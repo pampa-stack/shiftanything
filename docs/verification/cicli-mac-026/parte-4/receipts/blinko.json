@@ -1,0 +1,38 @@
+{
+  "id": "blinko",
+  "attempts": [
+    {
+      "id": "blinko",
+      "tag": "1.8.9",
+      "url": "https://github.com/blinkospace/blinko/releases/download/1.8.9/Blinko_1.8.9_aarch64.dmg",
+      "source": "https://github.com/blinkospace/blinko/releases/tag/1.8.9",
+      "at": "2026-12-08T01:21:22+0100",
+      "checks": {
+        "bundles": [
+          "Blinko.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Blinko.app",
+            "identity": {
+              "CFBundleIdentifier": "com.blinko.app",
+              "CFBundleShortVersionString": "1.8.9",
+              "CFBundleVersion": "1.8.9",
+              "CFBundleExecutable": "Blinko"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=Blinko-6ea1203ab81e1ccb",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/Blinko.app: code has no resources but signature indicates they must be present\n"
+          }
+        ]
+      },
+      "bytes": 14244446,
+      "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

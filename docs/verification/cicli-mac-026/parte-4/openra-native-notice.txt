@@ -1,0 +1,45 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE openra install
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ByHost/com.apple.sharingd.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ByHost/com.apple.sharingd.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.jetpackassetd.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+PASS OFFICIAL release-20250303 Dmg https://github.com/OpenRA/OpenRA/releases/download/release-20250303/OpenRA-release-20250303.dmg 159440118 3e2239d9776e660d49ce509cf318a305eed086feccaa799c0f7c3b0c0b1d0d1b
+PASS OFFICIAL release-20250330 Dmg https://github.com/OpenRA/OpenRA/releases/download/release-20250330/OpenRA-release-20250330.dmg 159559841 2a78cd58603fd06ed6006ae5916065455a7ac7c1290dba1d06c0292bad4238ab
+NATIVE ORIGIN openra GitHub
+PASS OFFICIAL release-20250303 Dmg https://github.com/OpenRA/OpenRA/releases/download/release-20250303/OpenRA-release-20250303.dmg 159440118 3e2239d9776e660d49ce509cf318a305eed086feccaa799c0f7c3b0c0b1d0d1b
+BUNDLE ~/lavori/shift-025/.prova/proof/profile-openra.pQGFyazL/Applications/OpenRA - Red Alert.app
+PASS NATIVE openra install: OpenRA installed: 2025.3.3; package_bytes=159440118; elapsed=61.470s
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.jetpackassetd.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+PASS copied native bundle static gate release-20250303 {'CFBundleIdentifier': 'net.openra.mod.ra', 'CFBundleShortVersionString': 'release-20250303', 'CFBundleVersion': 'release-20250303', 'CFBundleExecutable': 'Launcher'} ['Identifier=net.openra.mod.ra', 'TeamIdentifier=XT33TSN4G6']
+BEGIN NATIVE openra open-before
+PASS NATIVE openra open: Launch request accepted; bundle=~/lavori/shift-025/.prova/proof/profile-openra.pQGFyazL/Applications/OpenRA - Red Alert.app
+PRIVATE APP PIDS ['78859']
+NOTICE modificata dal sistema, non toccata: ~/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: ~/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+FAIL STOP command ax:
+NOTICE existing system preference metadata: ~/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ByHost/com.apple.controlcenter.displayablemenuextras.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.knowledge-agent.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: ~/Library/Preferences/com.apple.xpc.activity2.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

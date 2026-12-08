@@ -1,0 +1,33 @@
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+FFF
+======================================================================
+FAIL: test_new_config_folder_is_backed_up_before_exact_removal (test_new_entry_cleanup.CleanupTests.test_new_config_folder_is_backed_up_before_exact_removal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_new_entry_cleanup.py", line 42, in test_new_config_folder_is_backed_up_before_exact_removal
+    self.assertFalse(new.exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_existing_config_entry_change_stops_and_preserves_it (test_new_entry_cleanup.CleanupTests.test_existing_config_entry_change_stops_and_preserves_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_new_entry_cleanup.py", line 55, in test_existing_config_entry_change_stops_and_preserves_it
+    with self.assertRaisesRegex(RuntimeError, r'\.config/com.apple.synthetic'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_symlinked_config_root_stops_before_baseline (test_new_entry_cleanup.CleanupTests.test_symlinked_config_root_stops_before_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_new_entry_cleanup.py", line 61, in test_symlinked_config_root_stops_before_baseline
+    with self.assertRaisesRegex(RuntimeError, 'symlinked watched directory'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=3)

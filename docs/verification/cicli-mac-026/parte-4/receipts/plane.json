@@ -1,0 +1,18 @@
+{
+  "id": "plane",
+  "attempts": [
+    {
+      "id": "plane",
+      "tag": "desktop-2.0.0-current",
+      "source": "https://plane.so/download",
+      "url": "https://go.plane.so/macos",
+      "filename": "Plane-current-universal.dmg",
+      "at": "2026-12-08T02:28:40+0100",
+      "checks": {},
+      "bytes": 261122,
+      "sha256": "5ae87f7bd70667900f54197a9b849016f4a829c39e5f5285e40894d15ad26a01",
+      "stop": "DMG non leggibile o con SLA: non montato, nessuna risposta",
+      "filter_version": "V3"
+    }
+  ]
+}

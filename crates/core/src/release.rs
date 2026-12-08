@@ -866,7 +866,16 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         })
         .unwrap_or_default();
     // These publishers keep the reviewed macOS images in their own release archives.
-    if [crate::curated::CALIBRE.repo, crate::curated::OPENTTD.repo, crate::curated::AIONUI.repo, crate::curated::SCUMMVM.repo].contains(&repo) {
+    if [
+        crate::curated::CALIBRE.repo,
+        crate::curated::OPENTTD.repo,
+        crate::curated::AIONUI.repo,
+        crate::curated::SCUMMVM.repo,
+        crate::curated::TIGERVNC.repo,
+        crate::curated::LIBREPCB.repo,
+    ]
+    .contains(&repo)
+    {
         for asset in reviewed_assets(repo, &tag) {
             assets.retain(|other| other.name != asset.name);
             assets.push(asset);
@@ -1381,9 +1390,39 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
             .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
 }
 
+/// Official release index and measured packages for the qualified publisher.
+pub fn publisher_downloads_url(repo: &str) -> Option<&'static str> {
+    match repo {
+        "https://invent.kde.org/multimedia/kid3" => Some("https://sourceforge.net/projects/kid3/files/kid3/"),
+        "https://invent.kde.org/education/labplot" => Some("https://download.kde.org/stable/labplot/"),
+        _ => None,
+    }
+}
+
+pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
+    let html_url = publisher_downloads_url(repo)?;
+    let bare = tag.strip_prefix('v')?;
+    let version = crate::version::parse(bare)?;
+    if version.to_string() != bare || !version.pre.is_empty() || !version.build.is_empty() {
+        return None;
+    }
+    Some(Release {
+        tag: tag.into(),
+        version: Some(version),
+        name: tag.into(),
+        html_url: html_url.into(),
+        assets: reviewed_assets(repo, tag).collect(),
+        ..Release::default()
+    })
+}
+
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::KID3,
+        crate::curated::LIBREPCB,
+        crate::curated::FRESCOBALDI,
+        crate::curated::TIGERVNC,
         crate::curated::OPENCLAW,
         crate::curated::SYNCTHING_MACOS,
         crate::curated::MEETINGBAR,
@@ -1498,6 +1537,12 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 }
 
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
+    if app.uses_sourceforge_releases() || app.uses_labplot_releases() {
+        return !release.prerelease
+            && publisher_mac_release(app.repo, &release.tag).is_some_and(|expected| {
+                expected.version == release.version && expected.html_url == release.html_url && expected.assets.contains(asset)
+            });
+    }
     if app.uses_signal_releases() {
         return signal_mac_asset(release, asset);
     }
@@ -1536,6 +1581,7 @@ pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: 
             } else if (app.id, app.repo) == (crate::curated::MIST.id, crate::curated::MIST.repo) {
                 version.patch == 0 && release.tag == format!("v{}.{}", version.major, version.minor)
             } else if [
+                crate::curated::LIBREPCB,
                 crate::curated::PIKA_COLOR,
                 crate::curated::KOHARU,
                 crate::curated::GEANY,
@@ -2365,6 +2411,18 @@ pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("https://invent.kde.org/education/labplot", "v2.12.0") => {
+            &[("labplot-2.12.0-arm64.dmg", 211_011_569, "b4ccf38806584755174c34ace9574261c96d1d6d19003296c6a9414bae046403")]
+        }
+        ("https://invent.kde.org/education/labplot", "v2.12.1") => {
+            &[("labplot-2.12.1-arm64.dmg", 211_231_456, "6f6f8675189059d08a6a6cfe33b14ff8b864ce18ea2987d412f120a31e32aa56")]
+        }
+        ("https://invent.kde.org/multimedia/kid3", "v3.10.1") => {
+            &[("kid3-3.10.1-Darwin-arm64.dmg", 32_617_885, "b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950")]
+        }
+        ("https://invent.kde.org/multimedia/kid3", "v3.10.2") => {
+            &[("kid3-3.10.2-Darwin-arm64.dmg", 33_712_917, "851181d89f68f70a198153a0091fb40f6d0282a358db38268dfb00bf31279a95")]
+        }
         ("tildearrow/furnace", "v0.6.8.2") => {
             &[("furnace-0.6.8.2-win64.zip", 37_142_931, "fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681")]
         }
@@ -3655,8 +3713,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("stackblitz-labs/bolt.diy", "v1.0.3") => {
             &[("bolt-1.0.3-linux-x86_64.AppImage", 263_971_763, "0531f7ad1a6ed2d04f2d7975a9a4ae0ee8ae9c5b2d13c2272f740c30602b03bb")]
         }
-        ("frescobaldi/frescobaldi", "v4.0.7") => {
-            &[("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889")]
+        ("frescobaldi/frescobaldi", "v4.0.7") => &[
+            ("Frescobaldi-4.0.7.msi", 208_878_135, "600257774c74671539cd61b4388d98bd24c5e0c8b6effc520d17699ed17e9889"),
+            ("Frescobaldi-4.0.7.dmg", 367117641, "fb872fae88b651f4e61cdad72c802d67f39735effbf34f5f0966ad6888b2b0eb"),
+        ],
+        ("frescobaldi/frescobaldi", "v4.0.5") => {
+            &[("Frescobaldi-4.0.5.dmg", 360702708, "9ddd7e2b13484a7e40ea488c58cca29b437b458925765e885ca3f5cc4c15a771")]
         }
         ("frescobaldi/frescobaldi", "v4.0.6") => {
             &[("Frescobaldi-4.0.6.msi", 208_830_656, "173cde101d801a098e16840f7cfb182102158569f17a3d1383249b1b71f47917")]
@@ -3842,6 +3904,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("luckjiawei/frpc-desktop", "v2.0.3") => {
             &[("Frpc-Desktop_2.0.3_x64_en-US.msi", 7_000_064, "52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b")]
         }
+        ("TigerVNC/tigervnc", "v1.15.0") => &[("TigerVNC-1.15.0.dmg", 6751177, "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c")],
+        ("TigerVNC/tigervnc", "v1.16.0") => &[("TigerVNC-1.16.0.dmg", 6844016, "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d")],
+        ("LibrePCB/LibrePCB", "2.1.0") => {
+            &[("librepcb-2.1.0-mac-arm64.dmg", 53353250, "c7dfd88604d62b88c93229a092f0f16816e6051d702005d7c5e7c2b31516efe7")]
+        }
+        ("LibrePCB/LibrePCB", "2.1.1") => {
+            &[("librepcb-2.1.1-mac-arm64.dmg", 53368611, "d3050399256c0d15cf7e561ca52e09b59facc25801d5bdf56d2df643236e3206")]
+        }
         _ => &[],
     };
     let receipts = receipts
@@ -3852,7 +3922,37 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .chain(crate::windows_zips::for_release(repo, tag))
         .chain(crate::windows_setups::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
-        let url = if repo == crate::curated::CALIBRE.repo {
+        let archive_url = match (repo, tag, name) {
+            ("https://invent.kde.org/education/labplot", "v2.12.0", "labplot-2.12.0-arm64.dmg") => {
+                Some("https://download.kde.org/Attic/labplot/labplot-2.12.0-arm64.dmg")
+            }
+            ("https://invent.kde.org/education/labplot", "v2.12.1", "labplot-2.12.1-arm64.dmg") => {
+                Some("https://download.kde.org/stable/labplot/labplot-2.12.1-arm64.dmg")
+            }
+            ("https://invent.kde.org/multimedia/kid3", "v3.10.1", "kid3-3.10.1-Darwin-arm64.dmg") => {
+                Some("https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download")
+            }
+            ("https://invent.kde.org/multimedia/kid3", "v3.10.2", "kid3-3.10.2-Darwin-arm64.dmg") => {
+                Some("https://prdownloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg?download")
+            }
+            ("LibrePCB/LibrePCB", "2.1.0", "librepcb-2.1.0-mac-arm64.dmg") => {
+                Some("https://download.librepcb.org/releases/2.1.0/librepcb-2.1.0-mac-arm64.dmg")
+            }
+            ("LibrePCB/LibrePCB", "2.1.1", "librepcb-2.1.1-mac-arm64.dmg") => {
+                Some("https://download.librepcb.org/releases/2.1.1/librepcb-2.1.1-mac-arm64.dmg")
+            }
+
+            ("TigerVNC/tigervnc", "v1.15.0", "TigerVNC-1.15.0.dmg") => {
+                Some("https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download")
+            }
+            ("TigerVNC/tigervnc", "v1.16.0", "TigerVNC-1.16.0.dmg") => {
+                Some("https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download")
+            }
+            _ => None,
+        };
+        let url = if let Some(url) = archive_url {
+            url.to_string()
+        } else if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {
             let base = if repo == crate::curated::AIONUI.repo { AIONUI_DMG_URL } else { SCUMMVM_DMG_URL };
@@ -4673,6 +4773,127 @@ mod tests {
             let found = reviewed_assets(repo, tag).find(|asset| asset.name == name);
             let found = found.unwrap_or_else(|| panic!("{repo} {tag} lost {name}"));
             assert_eq!((found.size, found.sha256.as_deref()), (size, Some(sha256)), "{repo} {tag} {name}");
+        }
+    }
+
+    #[test]
+    fn publisher_pairs_require_the_measured_package_and_official_release_page() {
+        use crate::{
+            Arch, Os, Platform,
+            curated::{KID3, LABPLOT},
+            platform::pick_asset,
+        };
+        let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"]), (LABPLOT, ["v2.12.0", "v2.12.1"])] {
+            let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
+            let matches_receipt = |rel: &Release| rel.assets.iter().any(|asset| qualified_mac_dmg_asset(&app, rel, asset));
+            // LabPlot keeps its measured receipts, but the failed isolated cycle withdrew its Mac qualification (#427).
+            assert_eq!(qualified_mac_dmg_recipe(&[app.id]).is_some(), app.id == KID3.id);
+            for tag in tags {
+                let expected = publisher_mac_release(app.repo, tag).unwrap();
+                assert!(matches_receipt(&expected));
+                assert_eq!(select(&expected).is_some(), app.id == KID3.id);
+                assert!(!expected.html_url.contains("github.com"));
+                for field in 0..5 {
+                    let mut changed = expected.clone();
+                    match field {
+                        0 => changed.assets[0].size += 1,
+                        1 => changed.assets[0].sha256 = Some("0".repeat(64)),
+                        2 => changed.assets[0].url.push_str("?foreign=1"),
+                        3 => changed.html_url.push_str("foreign"),
+                        _ => changed.version = crate::version::parse("99.0.0"),
+                    }
+                    assert!(!matches_receipt(&changed), "{} {tag} {field}", app.id);
+                    assert!(select(&changed).is_none(), "{} {tag} {field}", app.id);
+                }
+                let intel = Platform { arch: Arch::X64, ..host };
+                assert!(pick_asset(&expected, &[app.id], intel, intel.default_kinds()).is_none());
+            }
+            for bad in ["1.6", "v1.6", "1.6.7-rc.1", "v1.6.7-rc.1", "v01.6.7", "1.6.7.0"] {
+                assert!(publisher_mac_release(app.repo, bad).is_none());
+            }
+        }
+        assert!(publisher_mac_release("own/foreign", "v1.6.7").is_none());
+    }
+
+    #[test]
+    fn frescobaldi_mac_pair_preserves_windows_and_rejects_unreviewed_packages() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::FRESCOBALDI, platform::pick_asset};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v4.0.5", "v4.0.7"] {
+            let release = release_from_sums(FRESCOBALDI.repo, tag, &[]);
+            let selected = pick_asset(&release, &[FRESCOBALDI.id], mac, mac.default_kinds()).unwrap();
+            assert_eq!(selected.1, PackageKind::Dmg);
+            let mut changed = release.clone();
+            changed.assets.iter_mut().filter(|asset| asset.name.ends_with(".dmg")).for_each(|asset| asset.size += 1);
+            assert!(pick_asset(&changed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
+            let intel = Platform { arch: Arch::X64, ..mac };
+            assert!(pick_asset(&release, &[FRESCOBALDI.id], intel, intel.default_kinds()).is_none());
+        }
+        let current = release_from_sums(FRESCOBALDI.repo, "v4.0.7", &[]);
+        assert_eq!(pick_asset(&current, &[FRESCOBALDI.id], windows, windows.default_kinds()).unwrap().1, PackageKind::Msi);
+        let unreviewed = release_from_sums(FRESCOBALDI.repo, "v4.0.8", &[]);
+        assert!(pick_asset(&unreviewed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
+    }
+
+    #[test]
+    fn tigervnc_mac_pair_rejects_changed_bytes_or_locations() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::TIGERVNC};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let (app, before, current, next) = (TIGERVNC, "v1.15.0", "v1.16.0", "v1.16.2");
+        assert!(release_tag_version(app.repo, before) < release_tag_version(app.repo, current));
+        let pick = |release: &Release| crate::platform::pick_asset(release, &[app.id], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
+        for tag in [before, current] {
+            let expected = reviewed_assets(app.repo, tag).next().unwrap();
+            let api =
+                serde_json::json!({"tag_name": tag, "assets": [{"name":expected.name, "size":expected.size, "browser_download_url":expected.url}]});
+            let parsed = parse_github_release(&api.to_string(), app.repo).unwrap();
+            assert_eq!(pick(&parsed), Some(expected.clone()));
+            let release = release_from_sums(app.repo, tag, &[]);
+            assert_eq!(pick(&release), Some(expected));
+            for field in [0, 1, 2] {
+                let mut changed = release.clone();
+                for asset in &mut changed.assets {
+                    match field {
+                        0 => asset.size += 1,
+                        1 => asset.url.push_str("?unreviewed"),
+                        _ => asset.sha256 = Some("f".repeat(64)),
+                    }
+                }
+                assert!(pick(&changed).is_none());
+            }
+        }
+        assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
+    }
+
+    #[test]
+    fn librepcb_mac_pair_rejects_changed_bytes_or_locations() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::LIBREPCB};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, before, current, next) in [(LIBREPCB, "2.1.0", "2.1.1", "2.1.2")] {
+            assert!(release_tag_version(app.repo, before) < release_tag_version(app.repo, current));
+            let pick = |release: &Release| crate::platform::pick_asset(release, &[app.id], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
+            for tag in [before, current] {
+                let expected = reviewed_assets(app.repo, tag).next().unwrap();
+                let api = serde_json::json!({"tag_name": tag, "assets": [{"name":expected.name, "size":expected.size, "browser_download_url":expected.url}]});
+                let parsed = parse_github_release(&api.to_string(), app.repo).unwrap();
+                assert_eq!(pick(&parsed), Some(expected.clone()));
+                let release = release_from_sums(app.repo, tag, &[]);
+                assert_eq!(pick(&release), Some(expected));
+                for field in [0, 1, 2] {
+                    let mut changed = release.clone();
+                    for asset in &mut changed.assets {
+                        match field {
+                            0 => asset.size += 1,
+                            1 => asset.url.push_str("?unreviewed"),
+                            _ => asset.sha256 = Some("f".repeat(64)),
+                        }
+                    }
+                    assert!(pick(&changed).is_none());
+                }
+            }
+            assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
         }
     }
 

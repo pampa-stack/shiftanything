@@ -1,0 +1,91 @@
+test_app_and_login_helper_domains_stop_even_with_an_apple_prefix (test_keychain_session.KeychainSessionTests.test_app_and_login_helper_domains_stop_even_with_an_apple_prefix) ... ok
+test_app_system_identity_stays_protected_after_bundle_is_removed (test_keychain_session.KeychainSessionTests.test_app_system_identity_stays_protected_after_bundle_is_removed) ... ok
+test_budget_accepts_both_boundaries_without_consuming_command_arguments (test_keychain_session.KeychainSessionTests.test_budget_accepts_both_boundaries_without_consuming_command_arguments) ... ok
+PASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+test_existing_apple_system_change_is_recorded_without_reading_values (test_keychain_session.KeychainSessionTests.test_existing_apple_system_change_is_recorded_without_reading_values) ... ok
+test_failed_independent_probe_prevents_child_launch (test_keychain_session.KeychainSessionTests.test_failed_independent_probe_prevents_child_launch) ... ok
+test_interactive_error_never_exposes_password (test_keychain_session.KeychainSessionTests.test_interactive_error_never_exposes_password) ... NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpuygclynm/ContextStoreAgent.plist
+ok
+test_invalid_budget_stops_before_reading_or_writing_keychains (test_keychain_session.KeychainSessionTests.test_invalid_budget_stops_before_reading_or_writing_keychains) ... ok
+test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops (test_keychain_session.KeychainSessionTests.test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops) ... ok
+test_longer_budget_keeps_the_command_and_its_arguments (test_keychain_session.KeychainSessionTests.test_longer_budget_keeps_the_command_and_its_arguments) ... ok
+test_new_apple_plist_still_stops_after_an_existing_one_was_recorded (test_keychain_session.KeychainSessionTests.test_new_apple_plist_still_stops_after_an_existing_one_was_recorded) ... ok
+test_new_external_plist_makes_the_cli_fail_even_when_child_exits_successfully (test_keychain_session.KeychainSessionTests.test_new_external_plist_makes_the_cli_fail_even_when_child_exits_successfully) ... ok
+test_outside_domain_changes_include_existing_and_byhost_without_reading_contents (test_keychain_session.KeychainSessionTests.test_outside_domain_changes_include_existing_and_byhost_without_reading_contents) ... ok
+test_outside_write_stops_the_running_proof_and_preserves_the_residue (test_keychain_session.KeychainSessionTests.test_outside_write_stops_the_running_proof_and_preserves_the_residue) ... ok
+test_password_is_only_in_stdin_not_arguments_or_environment (test_keychain_session.KeychainSessionTests.test_password_is_only_in_stdin_not_arguments_or_environment) ... ok
+test_personal_change_restores_both_values_before_stopping (test_keychain_session.KeychainSessionTests.test_personal_change_restores_both_values_before_stopping) ... ok
+test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure (test_keychain_session.KeychainSessionTests.test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure) ... ok
+test_refuses_reuse_of_existing_keychain (test_keychain_session.KeychainSessionTests.test_refuses_reuse_of_existing_keychain) ... ok
+test_refuses_unmarked_or_symlinked_profile (test_keychain_session.KeychainSessionTests.test_refuses_unmarked_or_symlinked_profile) ... ok
+test_restoration_is_checked_and_failure_stays_a_failure (test_keychain_session.KeychainSessionTests.test_restoration_is_checked_and_failure_stays_a_failure) ... ok
+test_unreadable_or_symlinked_preferences_stop_before_starting_a_child (test_keychain_session.KeychainSessionTests.test_unreadable_or_symlinked_preferences_stop_before_starting_a_child) ... ok
+test_unrestorable_baseline_prevents_any_keychain_write (test_keychain_session.KeychainSessionTests.test_unrestorable_baseline_prevents_any_keychain_write) ... ok
+test_wrong_private_search_list_stops_before_success (test_keychain_session.KeychainSessionTests.test_wrong_private_search_list_stops_before_success) ... ok
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpus_bdk6j/login/Library/Preferences/org.example.empty.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpus_bdk6j/login/Library/Preferences/org.example.empty.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpus_bdk6j/private/.outside-backup/Library/Preferences/org.example.empty.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+NOTICE new domain absent from defaults cache: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpus_bdk6j/login/Library/Preferences/org.example.empty.plist
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpus_bdk6j/login/Library/Preferences/org.example.empty.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+test_absent_cached_domain_still_removes_only_the_backed_new_file (test_new_entry_cleanup.CleanupTests.test_absent_cached_domain_still_removes_only_the_backed_new_file) ... ok
+test_app_identity_remains_protected_after_native_uninstall (test_new_entry_cleanup.CleanupTests.test_app_identity_remains_protected_after_native_uninstall) ... ok
+test_backup_precedes_defaults_delete_and_old_entries_are_preserved (test_new_entry_cleanup.CleanupTests.test_backup_precedes_defaults_delete_and_old_entries_are_preserved) ... NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/TokenBucketRateLimiter.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/diagnostics_agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/familycircled.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/knowledge-agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/loginwindow.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/mbuseragent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/sharedfilelistd.plist
+ok
+test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned (test_new_entry_cleanup.CleanupTests.test_closed_apple_agent_names_are_notice_only_when_existing_and_not_owned) ... NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/siriknowledged.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpxu8zg78o/login/Library/Preferences/systemgroup.com.apple.synthetic.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpkqqymkow/login/Library/Preferences/org.example.new.plist
+ok
+test_copy_failure_never_deletes_the_new_entry (test_new_entry_cleanup.CleanupTests.test_copy_failure_never_deletes_the_new_entry) ... ok
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpz49uklhy/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpz49uklhy/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpz49uklhy/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+test_defaults_permission_error_preserves_backup_and_entry (test_new_entry_cleanup.CleanupTests.test_defaults_permission_error_preserves_backup_and_entry) ... ok
+test_existing_apple_noise_is_recorded_but_owned_helper_is_blocked (test_new_entry_cleanup.CleanupTests.test_existing_apple_noise_is_recorded_but_owned_helper_is_blocked) ... CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6t9qg33j/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6t9qg33j/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp6t9qg33j/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+ok
+test_existing_change_and_removal_stop_without_reading_or_deleting_the_entry (test_new_entry_cleanup.CleanupTests.test_existing_change_and_removal_stop_without_reading_or_deleting_the_entry) ... ok
+test_missing_other_domain_cannot_authorize_removal (test_new_entry_cleanup.CleanupTests.test_missing_other_domain_cannot_authorize_removal) ... ok
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpglwnjd6_/login/Library/Preferences/ByHost/org.example.old.12345678-1234-1234-1234-123456789abc.plist
+test_nearby_names_and_deleted_system_agent_still_stop (test_new_entry_cleanup.CleanupTests.test_nearby_names_and_deleted_system_agent_still_stop) ... ok
+test_new_byhost_file_cannot_delete_a_preexisting_domain (test_new_entry_cleanup.CleanupTests.test_new_byhost_file_cannot_delete_a_preexisting_domain) ... ok
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjcqevjy7/login/Library/Application Support/new-app
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjcqevjy7/login/Library/Application Support/new-app -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjcqevjy7/private/.outside-backup/Library/Application Support/new-app
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpjcqevjy7/login/Library/Application Support/new-app
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp495w_k_i/login/Library/Preferences/NSGlobalDomain.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpulsv54m_/login/Library/Caches/new-mount
+test_new_folder_backup_does_not_follow_links_and_preserves_old_folder (test_new_entry_cleanup.CleanupTests.test_new_folder_backup_does_not_follow_links_and_preserves_old_folder) ... ok
+test_new_global_alias_cannot_delete_personal_global_preferences (test_new_entry_cleanup.CleanupTests.test_new_global_alias_cannot_delete_personal_global_preferences) ... ok
+test_new_mounted_entry_is_never_copied_or_removed (test_new_entry_cleanup.CleanupTests.test_new_mounted_entry_is_never_copied_or_removed) ... CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpy3x88n9b/login/Library/Preferences/org.example.new.plist
+ok
+test_new_top_level_symlink_is_never_followed_or_removed (test_new_entry_cleanup.CleanupTests.test_new_top_level_symlink_is_never_followed_or_removed) ... ok
+test_reappearance_after_wait_fails_and_keeps_backup (test_new_entry_cleanup.CleanupTests.test_reappearance_after_wait_fails_and_keeps_backup) ... CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpqrxie1mm/login/Library/Preferences/com.apple.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpqrxie1mm/login/Library/Preferences/com.apple.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpqrxie1mm/private/.outside-backup/Library/Preferences/com.apple.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpqrxie1mm/login/Library/Preferences/com.apple.new.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp69f_h5fw/login/Library/Preferences/org.example.a.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp69f_h5fw/login/Library/Preferences/org.example.b.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp69f_h5fw/login/Library/Preferences/org.example.a.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp69f_h5fw/private/.outside-backup/Library/Preferences/org.example.a.plist
+ok
+test_second_backup_failure_leaves_both_new_entries_in_place (test_new_entry_cleanup.CleanupTests.test_second_backup_failure_leaves_both_new_entries_in_place) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.280s
+
+OK

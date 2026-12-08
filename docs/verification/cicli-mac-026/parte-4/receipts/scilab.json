@@ -1,0 +1,33 @@
+{
+  "id": "scilab",
+  "attempts": [
+    {
+      "id": "scilab",
+      "url": "https://www.scilab.org/download/2026.1.0/scilab-2026.1.0-arm64.dmg",
+      "source": "https://www.scilab.org/download/scilab-2026.1.0",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:56:32+0100",
+      "checks": {
+        "bundles": [
+          "scilab-2026.1.0.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "scilab-2026.1.0.app",
+            "identity": {
+              "CFBundleIdentifier": "org.scilab.modules.jvm.Scilab",
+              "CFBundleShortVersionString": "2026.1.0",
+              "CFBundleVersion": "2026.1.0",
+              "CFBundleExecutable": "scilab"
+            },
+            "archs": "fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: can't figure out the architecture type of: <clone-air>/.prova/parte-4/packages/scilab/content-0/scilab-2026.1.0.app/Contents/MacOS/scilab"
+          }
+        ]
+      },
+      "bytes": 451668466,
+      "sha256": "a86e68b1a79488f124507bbcab896bfb3864c61a5b1ce97155ad5d49844638b7",
+      "stop": "architettura del main non verificabile con lipo",
+      "filter_version": "V2"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+"""Synthetic AX/CG output only: never opens or answers a window."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import unittest
+from unittest.mock import patch
+
+spec = importlib.util.spec_from_file_location('common', Path(__file__).with_name('preliminary-open.py'))
+common = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(common)
+
+
+def progress():
+    return {'owner': 'CoreServicesUIAgent', 'incomplete': False, 'windows': [[
+        {'role': 'AXWindow', 'text': '', 'subrole': 'AXDialog'},
+        {'role': 'AXStaticText', 'text': 'Verifico “JASP”…', 'subrole': ''},
+        {'role': 'AXProgressIndicator', 'text': '', 'subrole': ''},
+        {'role': 'AXButton', 'text': 'interrompi progresso', 'subrole': ''},
+        {'role': 'AXButton', 'text': '', 'subrole': 'AXCloseButton'},
+        {'role': 'AXButton', 'text': '', 'subrole': 'AXMinimizeButton'},
+        {'role': 'AXButton', 'text': '', 'subrole': 'AXZoomButton'},
+    ]]}
+
+
+class VerificationTests(unittest.TestCase):
+    def run_gate(self, observation, timeout=False, observer_code=0, app_name='JASP'):
+        clock = [0.0]
+        visible = [True]
+        def result(code, text):
+            return subprocess.CompletedProcess([], code, text, '')
+        def run(args, **kwargs):
+            if args[0].endswith('/window-info'):
+                return (result(0, 'CGWINDOW pid=42 width=400 height=70 onscreen=true') if visible[0]
+                        else result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42'))
+            if args[0].endswith('/verification-window'):
+                return result(observer_code, json.dumps(observation))
+            return result(0, '0 AXWindow') if visible[0] else result(1, 'NO WINDOWS trusted=true')
+        def sleep(_):
+            clock[0] = 300.0 if timeout else 1.0
+            visible[0] = timeout
+        with patch.object(common, 'pids', side_effect=lambda args: ['42'] if args[-1] == 'CoreServicesUIAgent' else []), \
+             patch.object(common.subprocess, 'run', side_effect=run), \
+             patch.object(common.time, 'monotonic', side_effect=lambda: clock[0]), \
+             patch.object(common.time, 'sleep', side_effect=sleep):
+            common.system_windows(Path('/own'), verifying_app=app_name)
+
+    def test_unavailable_or_wrong_owner_observer_stops_even_with_valid_text(self):
+        for code in (1, 77):
+            with self.subTest(code=code), self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+                self.run_gate(progress(), observer_code=code)
+
+    def test_exception_uses_the_exact_current_app_name_for_other_apps(self):
+        observed = progress()
+        observed['windows'][0][1]['text'] = 'Verifico “kid3”…'
+        self.run_gate(observed, app_name='kid3')
+        with self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+            self.run_gate(observed, app_name='Scribus')
+
+    def test_only_progress_is_a_notice_then_disappearance_allows_continuing(self):
+        self.run_gate(progress())
+
+    def test_any_other_button_stops_without_waiting(self):
+        for label in ['Apri', 'Open', 'Sposta nel Cestino', 'Consenti', '']:
+            with self.subTest(label=label):
+                observed = progress()
+                observed['windows'][0].append({'role': 'AXButton', 'text': label, 'subrole': ''})
+                with self.assertRaisesRegex(RuntimeError, 'STOP system window'):
+                    self.run_gate(observed)
+
+    def test_progress_at_the_deadline_still_stops(self):
+        with self.assertRaisesRegex(RuntimeError, 'timeout after 300s'):
+            self.run_gate(progress(), timeout=True)
+
+    def test_exact_owner_app_text_and_complete_single_window_are_required(self):
+        invalid = []
+        for field, value in [('owner', 'SecurityAgent'), ('incomplete', True)]:
+            observed = progress(); observed[field] = value; invalid.append(observed)
+        for label in ['Verifico “Other”…', 'Verifico “JASP”… Consenti', 'JASP']:
+            observed = progress(); observed['windows'][0][1]['text'] = label; invalid.append(observed)
+        observed = progress(); observed['windows'] *= 2; invalid.append(observed)
+        observed = progress(); del observed['windows'][0][2]; invalid.append(observed)
+        for observed in invalid:
+            with self.subTest(observed=observed):
+                self.assertFalse(common.verification_only(observed, 'JASP'))
+        self.assertTrue(common.verification_only(progress(), 'JASP'))
+
+
+if __name__ == '__main__':
+    unittest.main()

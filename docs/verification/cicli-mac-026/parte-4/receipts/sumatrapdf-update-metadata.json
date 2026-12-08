@@ -1,0 +1,44 @@
+{
+  "id": "sumatrapdf",
+  "tag": "26.12.07.1",
+  "source": "https://www.sumatrapdfreader.org/mac/download-free-pdf-viewer",
+  "url": "https://www.sumatrapdfreader.org/dlng/mac/26.12.07.1/SumatraPDF-mac-arm64.dmg",
+  "at": "2026-12-08T03:20:22+0100",
+  "checks": {
+    "bundles": [
+      "SumatraPDF.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "SumatraPDF.app",
+        "update_feeds": {},
+        "identity": {
+          "CFBundleIdentifier": "org.sumatrapdfreader.SumatraPDF",
+          "CFBundleShortVersionString": "26.12.07.1",
+          "CFBundleVersion": "26.12.07.1",
+          "CFBundleExecutable": "SumatraPDF"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.sumatrapdfreader.SumatraPDF",
+          "TeamIdentifier=2LGSCEWRR9"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Krzysztof Kowalczyk (2LGSCEWRR9)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [],
+        "preferences_imports": [
+          "_OBJC_CLASS_$_NSUserDefaults"
+        ],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 19173496,
+  "sha256": "269962853f7ffc4da3ae73af40cae4f9cd5a1169e08c192e499a5e43c9423718",
+  "stop": "",
+  "static_pass": true
+}

@@ -1,0 +1,65 @@
+Seconda riprova ricorsiva #421: STOP dopo la prima apertura/chiusura, durante aggiornamento. Nessun ciclo completo, nessuna nuova qualifica. Estratto fasi/AX/STOP; log integrale privato frescobaldi-recursive-native.log. Le altre righe baseline/AVVISO delle268directory EPERM sono omesse.
+La directory sharedfilelist era EPERM alla baseline; un cambio di metadati resta STOP anche se il percorso ha altre eccezioni. Il log registra il percorso dello STOP, non la tupla dopo il cambio: non si dichiara invariata. Le altre quattro voci sono preesistenti; nessuna attribuzione dell’autore, nessun contenuto letto o toccato.
+Dopo uscita: profili privati assenti, processi app private assenti, gate CG/AX finale PASS; i DMG restano conservati.
+
+BASELINE non leggibile per TCC: <login-home>/Library/Application Support/com.apple.sharedfilelist; stat=(16777231, 257342, 16877, 352, 1796746839118688120, 1796746839118688120); errno=EPERM
+PASS predownload copied and SHA-256 checked Frescobaldi-4.0.5.dmg
+PASS predownload copied and SHA-256 checked Frescobaldi-4.0.7.dmg
+BEGIN NATIVE frescobaldi install
+PASS NATIVE frescobaldi install: Frescobaldi installed: 4.0.5; package_bytes=360702708; elapsed=95.915s
+PASS copied native bundle static gate v4.0.5 {'CFBundleIdentifier': 'org.frescobaldi.frescobaldi', 'CFBundleShortVersionString': '4.0.5', 'CFBundleVersion': '1', 'CFBundleExecutable': 'Frescobaldi'} ['Identifier=org.frescobaldi.frescobaldi', 'TeamIdentifier=BHA4S4TC77']
+BEGIN NATIVE frescobaldi open-before
+PASS NATIVE frescobaldi open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-frescobaldi.1ZozwtPb/Applications/Frescobaldi.app
+APP OPEN EVIDENCE AX window 
+0 AXWindow | Senza nome – Frescobaldi
+1  AXTabGroup | Senza nome
+2   AXRadioButton | Senza nome
+3  AXSplitGroup
+4   AXGroup
+5    AXTextArea
+6   AXStaticText | Riga: 1, Colonna: 1
+7   AXStaticText
+8   AXStaticText | Senza nome
+9  AXButton | Chiudi | Chiude il pannello agganciabile
+10  AXButton | Fluttua | Sgancia e riaggancia il pannello agganciabile
+11  AXTabGroup | Anteprima spartito
+12   AXRadioButton | Anteprima spartito | Anteprima spartito
+13  AXButton | Nuovo | Nuovo documento
+14  AXPopUpButton | Apri | Apri
+15  AXButton | Salva | Salva documento
+16  AXButton | Chiudi | Chiudi documento
+17  AXButton | Indietro | Vai alla posizione precedente
+18  AXButton | Avanti | Vai alla posizione successiva
+19  AXButton | Annulla | Annulla
+20  AXButton | Ripeti | Ripeti
+21  AXButton | Configurazione assistita di un nuovo spartito | Configurazione assistita di un nuovo spartito
+22  AXButton | Compila | Compila (anteprima; premere Maiusc per modificare le opzioni)
+23  AXCheckBox | 0
+24  AXButton | Stampa la musica | Stampa la musica
+25  AXButton | Aumenta zoom | Aumenta zoom
+26  AXComboBox | 100%
+27   AXTextField | 100%
+28  AXButton | Diminuisci zoom | Diminuisci zoom
+29  AXCheckBox | Lente d'ingrandimento | Lente d'ingrandimento | 0
+30  AXButton | Indietro | Pagina precedente
+31  AXIncrementor | 0
+32  AXButton | Avanti | Pagina successiva
+33  AXButton
+34  AXButton
+35   AXGroup
+36  AXButton
+37  AXStaticText | Senza nome – Frescobaldi
+
+TCC open-before services ['Accessibility', 'AudioCapture', 'DeveloperTool', 'ListenEvent', 'Microphone', 'ScreenCapture'] prompted []
+PASS private app processes absent after open-before
+BEGIN NATIVE frescobaldi update
+PASS personal default/search preferences unchanged at exit
+FAIL STOP existing entries changed outside profile:
+<login-home>/Library/Application Support/com.apple.sharedfilelist
+<login-home>/Library/Application Support/networkserviceproxy/NSPCoreDataModel.sqlite-wal
+<login-home>/Library/Containers/com.apple.SafariPlatformSupport.Helper
+<login-home>/Library/HTTPStorages/com.apple.akd/httpstorages.sqlite-wal
+<login-home>/Library/Preferences/ByHost
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED

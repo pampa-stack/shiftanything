@@ -1,0 +1,14 @@
+Guardia ricorsiva #421: prove Python Apple sul solo Air.
+Data UTC: 2026-12-08T16:56:22.656235+00:00
+Prima della correzione:6nuovi test falliscono in8sottocasi (file profondo nuovo/modificato/rimosso, scansione completa, errore e nomi AVVISO). Log privato recursive-red.log.
+Dopo snapshot e regola EPERM:72test guardie verdi,27helper verdi.
+Regola MAIN9658 sui nomi delle app attive:3nuovi test fanno fallire3assert/10sottocasi con la versione precedente. Log privato recursive-alias-red.log.
+Dopo correzione e protezione aggiuntiva contro plist Apple sostituito da symlink:76test guardie e27helper verdi; nessun test rimosso o indebolito.
+La lettura controlla solo nomi e stat, senza seguire link; include ora Containers oltre alle radici precedenti.
+La prima scansione reale integrale senza Containers:191725voci,7.129s,23directory EPERM (prima bloccava CallHistoryDB).
+Prova a vuoto prima della regola app attive:STOP su ~/Library/Application Support/Stats/lldb/000057.log; nessun contenuto letto o toccato.
+Prova a vuoto con regola MAIN9658 e Containers:223812voci,268directory EPERM; baseline10.657s,baseline+check19.298s; solo AVVISO, nessun STOP. Nomi/stat delle268directory in recursive-readonly-pass.txt.
+Stats:PID900,eseguibile /Applications/Stats.app/Contents/MacOS/Stats, avvio Mon Dec 7 18:41:16 2026; identità continua ricontrollata, file profondo elencato. Nessuna attribuzione generale di autore; è il criterio autorizzato dal MAIN.
+Le cartelle EPERM dentro Library restano opache: stat e stesso errore invariati, altrimenti STOP; altri errori e EPERM fuori Library sempre STOP. Nessun cambio permessi.
+Le cinque riprove delle app non sono ancora state eseguite con questa guardia. Le ricevute native precedenti restano storiche con il limite del primo livello.
+Frescobaldi: i due pacchetti sono stati scaricati di nuovo dopo autorizzazione MAINba60; byte e SHA256 identici alle ricevute, cache fuori profilo conservata. Nessuna qualifica aggiunta.

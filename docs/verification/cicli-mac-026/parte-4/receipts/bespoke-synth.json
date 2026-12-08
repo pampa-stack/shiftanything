@@ -1,0 +1,38 @@
+{
+  "id": "bespoke-synth",
+  "attempts": [
+    {
+      "id": "bespoke-synth",
+      "tag": "v1.3.0",
+      "url": "https://github.com/BespokeSynth/BespokeSynth/releases/download/v1.3.0/BespokeSynth-Mac-1_3_0.dmg",
+      "source": "https://github.com/BespokeSynth/BespokeSynth/releases/tag/v1.3.0",
+      "at": "2026-12-08T01:02:13+0100",
+      "checks": {
+        "bundles": [
+          "BespokeSynth.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.ryanchallinor.bespokesynth",
+          "CFBundleShortVersionString": "1.3.0",
+          "CFBundleVersion": "1.3.0",
+          "CFBundleExecutable": "BespokeSynth"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.ryanchallinor.bespokesynth",
+          "TeamIdentifier=J5RJ562GN5"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Ryan Challinor (J5RJ562GN5)"
+        ],
+        "permissions": "PERMISSION NSBluetoothAlwaysUsageDescription NSCameraUsageDescription NSMicrophoneUsageDescription com.apple.security.device.audio-input"
+      },
+      "bytes": 74662940,
+      "sha256": "f31f37593fb4e1981701775be8bc1b700608d1ce3ddbdc4da336615d5eff79b6",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    }
+  ]
+}

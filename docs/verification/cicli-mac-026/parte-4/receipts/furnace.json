@@ -1,0 +1,33 @@
+{
+  "id": "furnace",
+  "attempts": [
+    {
+      "id": "furnace",
+      "tag": "v0.6.8.3",
+      "url": "https://github.com/tildearrow/furnace/releases/download/v0.6.8.3/furnace-0.6.8.3-mac-arm64.dmg",
+      "source": "https://github.com/tildearrow/furnace/releases/tag/v0.6.8.3",
+      "at": "2026-12-08T00:54:01+0100",
+      "checks": {
+        "bundles": [
+          "Furnace.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "org.tildearrow.furnace",
+          "CFBundleShortVersionString": "0.6.8.3",
+          "CFBundleVersion": "0.6.8.3",
+          "CFBundleExecutable": "Furnace"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.tildearrow.furnace",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 37097874,
+      "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

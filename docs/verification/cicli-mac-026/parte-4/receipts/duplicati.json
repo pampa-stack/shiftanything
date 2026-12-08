@@ -1,0 +1,76 @@
+{
+  "id": "duplicati",
+  "attempts": [
+    {
+      "id": "duplicati",
+      "tag": "v2.4.1.1_stable_2026-11-25",
+      "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.1_stable_2026-11-25/duplicati-2.4.1.1_stable_2026-11-25-osx-arm64-gui.dmg",
+      "source": "https://github.com/duplicati/duplicati/releases/tag/v2.4.1.1_stable_2026-11-25",
+      "at": "2026-12-08T01:05:14+0100",
+      "checks": {
+        "bundles": [
+          "Duplicati.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.duplicati.app",
+          "CFBundleShortVersionString": "2.4.1.1_stable_2026-11-25",
+          "CFBundleVersion": "2.4.1.1_stable_2026-11-25",
+          "CFBundleExecutable": "duplicati"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.duplicati.app",
+          "TeamIdentifier=K5M7VR369R"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Duplicati Inc (K5M7VR369R)"
+        ],
+        "permissions": "PERMISSION NSAppleEventsUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSNetworkVolumesUsageDescription NSPhotoLibraryUsageDescription NSRemovableVolumesUsageDescription com.apple.security.automation.apple-events com.apple.security.personal-information."
+      },
+      "bytes": 100922588,
+      "sha256": "c976df9fa9fc912e120e5ee444cd49806e4d413c9397762f6ccc4b028f06c162",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    },
+    {
+      "id": "duplicati",
+      "tag": "v2.4.1.2_stable_2026-11-30",
+      "url": "https://github.com/duplicati/duplicati/releases/download/v2.4.1.2_stable_2026-11-30/duplicati-2.4.1.2_stable_2026-11-30-osx-arm64-gui.dmg",
+      "source": "https://github.com/duplicati/duplicati/releases/tag/v2.4.1.2_stable_2026-11-30",
+      "at": "2026-12-08T01:31:30+0100",
+      "checks": {
+        "bundles": [
+          "Duplicati.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Duplicati.app",
+            "identity": {
+              "CFBundleIdentifier": "com.duplicati.app",
+              "CFBundleShortVersionString": "2.4.1.2_stable_2026-11-30",
+              "CFBundleVersion": "2.4.1.2_stable_2026-11-30",
+              "CFBundleExecutable": "duplicati"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=com.duplicati.app",
+              "TeamIdentifier=K5M7VR369R"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Duplicati Inc (K5M7VR369R)"
+            ],
+            "permissions": "PERMISSION NSAppleEventsUsageDescription NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription NSNetworkVolumesUsageDescription NSPhotoLibraryUsageDescription NSRemovableVolumesUsageDescription com.apple.security.automation.apple-events com.apple.security.personal-information."
+          }
+        ]
+      },
+      "bytes": 100827135,
+      "sha256": "e3fcc3dbbc1899d65d42eb01219ed97a2d8515108d9b038a7ab7c6fcb84896f5",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

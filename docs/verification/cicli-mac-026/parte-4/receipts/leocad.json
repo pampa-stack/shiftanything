@@ -1,0 +1,33 @@
+{
+  "id": "leocad",
+  "attempts": [
+    {
+      "id": "leocad",
+      "tag": "v26.09",
+      "url": "https://github.com/leozide/leocad/releases/download/v26.09/LeoCAD-macOS-26.09.dmg",
+      "source": "https://github.com/leozide/leocad/releases/tag/v26.09",
+      "at": "2026-12-08T00:54:30+0100",
+      "checks": {
+        "bundles": [
+          "LeoCAD.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.leozide.leocad",
+          "CFBundleShortVersionString": null,
+          "CFBundleVersion": "26.09.0",
+          "CFBundleExecutable": "LeoCAD"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=LeoCAD",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/LeoCAD.app: code object is not signed at all\n"
+      },
+      "bytes": 195171960,
+      "sha256": "ff11940f01ed171165927dbe69c3e38fe04a8a7127c7176fd25e7e76303cae97",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

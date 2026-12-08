@@ -1,0 +1,38 @@
+{
+  "id": "open-brush",
+  "attempts": [
+    {
+      "id": "open-brush",
+      "tag": "2.32.0",
+      "url": "https://github.com/icosa-foundation/open-brush/releases/download/2.32.0/OpenBrush_Mac_2.32.0.dmg",
+      "source": "https://github.com/icosa-foundation/open-brush/releases/tag/2.32.0",
+      "at": "2026-12-08T01:09:11+0100",
+      "checks": {
+        "bundles": [
+          "OpenBrush.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "foundation.icosa.openbrush",
+          "CFBundleShortVersionString": "2.32.0",
+          "CFBundleVersion": "0",
+          "CFBundleExecutable": "Open Brush"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=foundation.icosa.openbrush",
+          "TeamIdentifier=8TT966BAN7"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Icosa Gallery Ltd (8TT966BAN7)"
+        ],
+        "permissions": "PERMISSION NSCameraUsageDescription NSMicrophoneUsageDescription"
+      },
+      "bytes": 307540297,
+      "sha256": "f57e973e276b9487b8ab5847869ee2840748ce9c41afadd7124a6e252fca8043",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    }
+  ]
+}

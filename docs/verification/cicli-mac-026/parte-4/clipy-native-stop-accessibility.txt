@@ -1,0 +1,56 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE clipy install
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS OFFICIAL 1.4.1 Dmg https://github.com/Clipy/Clipy/releases/download/1.4.1/Clipy_1.4.1.dmg 14789947 14c067482ab1eb4f207e5b22ca276ce3fb19968e02142238e4d8e197c594bce3
+PASS OFFICIAL 1.4.2 Dmg https://github.com/Clipy/Clipy/releases/download/1.4.2/Clipy_1.4.2.dmg 14790546 1eaa6076c11d31e3427f775c12b7afdbdd14dedf96828390cf365376adc225a2
+NATIVE ORIGIN clipy GitHub
+PASS OFFICIAL 1.4.1 Dmg https://github.com/Clipy/Clipy/releases/download/1.4.1/Clipy_1.4.1.dmg 14789947 14c067482ab1eb4f207e5b22ca276ce3fb19968e02142238e4d8e197c594bce3
+BUNDLE <login-home>/lavori/shift-025/.prova/proof/profile-clipy.pO12aslD/Applications/Clipy.app
+PASS NATIVE clipy install: Clipy installed: 1.4.1; package_bytes=14789947; elapsed=110.660s
+PASS copied native bundle static gate 1.4.1 {'CFBundleIdentifier': 'com.clipy-app.Clipy', 'CFBundleShortVersionString': '1.4.1', 'CFBundleVersion': '1.4.1', 'CFBundleExecutable': 'Clipy'} ['Identifier=com.clipy-app.Clipy', 'TeamIdentifier=BBCHAJ584H']
+BEGIN NATIVE clipy open-before
+PASS NATIVE clipy open: Launch request accepted; bundle=<login-home>/lavori/shift-025/.prova/proof/profile-clipy.pO12aslD/Applications/Clipy.app
+PRIVATE APP PIDS ['9244']
+CREATED outside profile: <login-home>/Library/Preferences/com.clipy-app.Clipy.plist
+CREATED outside profile: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist
+CREATED outside profile: <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist
+SYSTEM A11Y universalAccessAuthWarn
+0 AXWindow | Accesso alle funzioni Accessibilità
+1  AXImage | sicurezza
+2  AXImage
+3  AXStaticText | “Clipy” vorrebbe controllare questo computer utilizzando le funzionalità di accessibilità.
+4  AXStaticText | Consenti l’accesso a questa applicazione tramite le impostazioni “Privacy e sicurezza” in Impostazioni di Sistema.
+5  AXButton | Apri Impostazioni di Sistema
+6  AXButton | Non consentire
+7  AXButton | Aiuto
+8  AXStaticText | Accesso alle funzioni Accessibilità
+
+FAIL STOP system window; never answered
+BACKUP <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.pO12aslD/.outside-backup/Library/Preferences/APMAnalyticsSuiteName.plist
+BACKUP <login-home>/Library/Preferences/com.clipy-app.Clipy.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.pO12aslD/.outside-backup/Library/Preferences/com.clipy-app.Clipy.plist
+BACKUP <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.pO12aslD/.outside-backup/Library/Preferences/com.firebase.FIRInstallations.plist
+BACKUP <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist -> <login-home>/lavori/shift-025/.prova/proof/profile-clipy.pO12aslD/.outside-backup/Library/Preferences/com.google.gmp.measurement.monitor.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+NOTICE new domain absent from defaults cache: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+REMOVED exact new path: <login-home>/Library/Preferences/APMAnalyticsSuiteName.plist
+REMOVED exact new path: <login-home>/Library/Preferences/com.clipy-app.Clipy.plist
+REMOVED exact new path: <login-home>/Library/Preferences/com.firebase.FIRInstallations.plist
+REMOVED exact new path: <login-home>/Library/Preferences/com.google.gmp.measurement.monitor.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ByHost/com.apple.controlcenter.displayablemenuextras.<host-id>.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.universalaccessAuthWarning.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+BACKUP RETAINED PRIVATE <login-home>/lavori/shift-025/.prova/proof/out/clipy/outside-backup-profile-clipy.pO12aslD
+PASS PROFILE REMOVED

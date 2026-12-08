@@ -1,0 +1,48 @@
+{
+  "id": "grass-gis",
+  "attempts": [
+    {
+      "id": "grass-gis",
+      "url": "https://download.osgeo.org/grass/mac/grass-8.5.0-arm64.dmg",
+      "source": "https://cmbarton.github.io/grass-mac/download/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:05:45+0100",
+      "checks": {
+        "bundles": [
+          "GRASS-8.5.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "GRASS-8.5.app",
+            "identity": {
+              "CFBundleIdentifier": "org.osgeo.grass",
+              "CFBundleShortVersionString": "8.5.0",
+              "CFBundleVersion": "8.5.0",
+              "CFBundleExecutable": "GRASS"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=org.osgeo.grass",
+              "TeamIdentifier=4F7N4UDA22"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Open Source Geospatial Foundation (4F7N4UDA22)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [],
+            "preferences_imports": [
+              "_CFPreferencesCopyAppValue",
+              "_OBJC_CLASS_$_NSUserDefaults"
+            ]
+          }
+        ]
+      },
+      "bytes": 741976224,
+      "sha256": "847329fa67b3a51e8319dbce2f9fbacf5dada276c2aa74dfaecd99451b3a9c8f",
+      "stop": "accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    }
+  ]
+}

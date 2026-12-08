@@ -1,0 +1,29 @@
+{
+  "id": "gui-for-singbox",
+  "attempts": [
+    {
+      "id": "gui-for-singbox",
+      "tag": "v1.29.0",
+      "url": "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-darwin-arm64.zip",
+      "source": "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/tag/v1.29.0",
+      "at": "2026-12-08T01:16:59+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "GUI.for.SingBox.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "GUI.for.SingBox.app"
+          }
+        ]
+      },
+      "bytes": 5568133,
+      "sha256": "c1656182b1ea8014946305ceab3c91f729ee6ca288bef686c97e4e0c558be4c2",
+      "stop": "InvalidFileException: Invalid file",
+      "filter_version": "V2"
+    }
+  ]
+}

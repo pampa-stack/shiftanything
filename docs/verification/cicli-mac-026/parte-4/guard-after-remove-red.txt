@@ -1,0 +1,27 @@
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpunx3834s/pbs.plist
+test_app_system_identity_stays_protected_after_bundle_is_removed (test_keychain_session.KeychainSessionTests.test_app_system_identity_stays_protected_after_bundle_is_removed) ... NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpabhwij_7/login/Library/Preferences/pbs.plist
+FAIL
+test_app_identity_remains_protected_after_native_uninstall (test_new_entry_cleanup.CleanupTests.test_app_identity_remains_protected_after_native_uninstall) ... FAIL
+
+======================================================================
+FAIL: test_app_system_identity_stays_protected_after_bundle_is_removed (test_keychain_session.KeychainSessionTests.test_app_system_identity_stays_protected_after_bundle_is_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_keychain_session.py", line 61, in test_app_system_identity_stays_protected_after_bundle_is_removed
+    with self.assertRaisesRegex(RuntimeError, 'pbs.plist'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_app_identity_remains_protected_after_native_uninstall (test_new_entry_cleanup.CleanupTests.test_app_identity_remains_protected_after_native_uninstall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<login-home>/lavori/shift-025/.prova/proof/test_new_entry_cleanup.py", line 126, in test_app_identity_remains_protected_after_native_uninstall
+    with self.assertRaisesRegex(RuntimeError, 'pbs.plist'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)

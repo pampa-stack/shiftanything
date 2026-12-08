@@ -1,0 +1,38 @@
+{
+  "id": "sonic-visualiser",
+  "attempts": [
+    {
+      "id": "sonic-visualiser",
+      "tag": "sv_v5.2.1",
+      "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/download/sv_v5.2.1/Sonic.Visualiser.5.2.1.dmg",
+      "source": "https://github.com/sonic-visualiser/sonic-visualiser/releases/tag/sv_v5.2.1",
+      "at": "2026-12-08T01:11:50+0100",
+      "checks": {
+        "bundles": [
+          "Sonic Visualiser.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "org.sonicvisualiser.SonicVisualiser",
+          "CFBundleShortVersionString": "5.2.1",
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "Sonic Visualiser"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=org.sonicvisualiser.SonicVisualiser",
+          "TeamIdentifier=73F996B92S"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Particular Programs Ltd (73F996B92S)"
+        ],
+        "permissions": "PERMISSION NSMicrophoneUsageDescription com.apple.security.app-sandbox com.apple.security.device.audio-input"
+      },
+      "bytes": 41332999,
+      "sha256": "bb86819411875cc8128fc49c3899a3c419fba6ff8286ad145bdec02c4bd212f0",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    }
+  ]
+}

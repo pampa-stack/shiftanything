@@ -1,6 +1,11 @@
 import importlib.util
+import io
 from pathlib import Path
 import tempfile
+import os
+import plistlib
+import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
@@ -11,6 +16,249 @@ spec.loader.exec_module(module)
 
 
 class KeychainSessionTests(unittest.TestCase):
+    def setUp(self):
+        labels = patch.object(module, 'loaded_launchd_labels', return_value=frozenset())
+        labels.start()
+        self.addCleanup(labels.stop)
+
+    def test_identity_collector_keeps_bundle_names_helpers_team_and_signer(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            bundle = home / 'Applications/Own.app'
+            child = bundle / 'Contents/Helpers/Child.app'
+            for app, domain in [(bundle, 'org.own.application'), (child, 'org.own.helper')]:
+                (app / 'Contents').mkdir(parents=True)
+                (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+                    'CFBundleIdentifier': domain, 'CFBundleName': 'Own Name', 'CFBundleExecutable': 'OwnExe'}))
+            result = SimpleNamespace(returncode=0, stdout='', stderr='TeamIdentifier=OWNTEAM42\nAuthority=Developer ID Application: Own Publisher (OWNTEAM42)\n')
+            cache = {}
+            with patch.object(module.subprocess, 'run', return_value=result) as command:
+                identities = module.profile_app_identifiers(home, cache)
+                self.assertTrue({'org.own.application', 'org.own.helper', 'Own Name', 'OwnExe', 'OWNTEAM42', 'Own Publisher'} <= identities)
+                calls = command.call_count
+                self.assertEqual(identities, module.profile_app_identifiers(home, cache))
+                self.assertEqual(command.call_count, calls)
+                self.assertTrue(all(call.args[0][:3] == ['/usr/bin/codesign', '-dv', '--verbose=4'] for call in command.call_args_list))
+
+    def test_labplot_excludes_shared_python_framework_but_keeps_own_domain_helper(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary); main = home / 'Applications/LabPlot.app'
+            fixtures = [
+                (main, 'org.kde.labplot', 'LabPlot'),
+                (main / 'Contents/Helpers/Own.app', 'org.kde.labplot.helper', 'OwnHelper'),
+                (main / 'Contents/Frameworks/Python.app', 'org.python.python', 'Python'),
+                (main / 'Contents/Helpers/Qt.app', 'org.qt-project.QtWebEngineProcess', 'QtWebEngineProcess'),
+                (main / 'Contents/Helpers/Sparkle.app', 'com.sparkle-project.Updater', 'SparkleUpdater'),
+                (main / 'Contents/Helpers/Lookalike.app', 'org.kdeevil.helper', 'Lookalike')]
+            for app, domain, name in fixtures:
+                (app / 'Contents').mkdir(parents=True, exist_ok=True)
+                (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+                    'CFBundleIdentifier': domain, 'CFBundleName': name, 'CFBundleExecutable': name}))
+            signed = SimpleNamespace(returncode=0, stdout='', stderr='TeamIdentifier=OWNTEAM42\nAuthority=Developer ID Application: Own Publisher (OWNTEAM42)\n')
+            with patch.object(module.subprocess, 'run', return_value=signed) as command, patch('sys.stdout', io.StringIO()) as output:
+                identities = module.profile_app_identifiers(home, {})
+            self.assertTrue({'org.kde.labplot', 'LabPlot', 'org.kde.labplot.helper', 'OwnHelper', 'OWNTEAM42', 'Own Publisher'} <= identities)
+            for _, domain, name in fixtures[2:]:
+                self.assertNotIn(domain, identities); self.assertNotIn(name, identities)
+                self.assertIn(domain, output.getvalue()); self.assertIn('third-party domain', output.getvalue())
+            self.assertEqual({call.args[0][-1] for call in command.call_args_list}, {str(main), str(fixtures[1][0])})
+
+    def test_preexisting_other_application_requires_continuous_process(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        prefs = Path(temporary.name) / 'Preferences'; prefs.mkdir()
+        path = prefs / 'org.own.synthetic.plist'; path.write_bytes(b'own old')
+        make_guard = lambda: module.PreferenceGuard(prefs)
+        label = 'application.org.own.synthetic.1.2'
+        record = ('42', '/own/Synthetic.app/Contents/MacOS/Own', 'own start', label)
+        apps = {'org.own.synthetic': (record,)}
+        with patch.object(module, 'loaded_launchd_labels', return_value={label}), patch.object(module, 'running_launchd_apps', return_value=apps) as running:
+            guard = make_guard()
+            path.write_bytes(b'own changed')
+            with patch('sys.stdout', io.StringIO()) as output:
+                guard.check()
+            self.assertIn('pid=42', output.getvalue())
+            self.assertEqual(path.read_bytes(), b'own changed')
+            running.return_value = {}
+            path.write_bytes(b'own changed again')
+            with self.assertRaises(RuntimeError): guard.check()
+            self.assertEqual(path.read_bytes(), b'own changed again')
+
+    def test_loaded_other_agent_notice_does_not_exempt_the_tested_app(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / 'us.synthetic.updater.plist'
+            path.touch()
+            with patch.object(module, 'loaded_launchd_labels', return_value={'us.synthetic.updater'}):
+                guard = module.PreferenceGuard(root)
+                path.write_bytes(b'own fixture changed')
+                with patch('sys.stdout', io.StringIO()) as output:
+                    guard.check()
+                self.assertIn('label=us.synthetic.updater', output.getvalue())
+                with patch.object(module, 'profile_app_domains', return_value={'us.synthetic'}):
+                    guard.check()
+                path.write_bytes(b'own fixture changed again')
+                with self.assertRaises(RuntimeError): guard.check()
+                self.assertEqual(path.read_bytes(), b'own fixture changed again')
+
+    def test_new_external_plist_makes_the_cli_fail_even_when_child_exits_successfully(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'personal-preferences'
+            prefs.mkdir()
+            home = root / 'profile'
+            home.mkdir()
+            residue = prefs / 'org.example.new-domain.plist'
+            guard = module.PreferenceGuard(prefs)
+            command = [sys.executable, '-c', 'from pathlib import Path; import sys; Path(sys.argv[1]).touch()', str(residue)]
+            def proof(_argv):
+                return guard.run(command, dict(os.environ), 5, home).returncode
+            diagnostic = io.StringIO()
+            with patch.object(module, 'main', side_effect=proof), patch.object(sys, 'stderr', diagnostic):
+                status = module.cli([])
+            self.assertNotEqual(status, 0)
+            self.assertIn('FAIL STOP:', diagnostic.getvalue())
+            self.assertIn(str(residue), diagnostic.getvalue())
+            self.assertTrue(residue.is_file())
+
+    def test_known_unprefixed_system_agent_is_notice_but_new_agent_still_stops(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            known = root / 'ContextStoreAgent.plist'
+            known.touch()
+            guard = module.PreferenceGuard(root)
+            known.write_bytes(b'synthetic change')
+            guard.check()
+            new = root / 'loginwindow.plist'
+            new.touch()
+            with self.assertRaisesRegex(RuntimeError, 'loginwindow.plist'):
+                guard.check()
+
+    def test_app_system_identity_stays_protected_after_bundle_is_removed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            owned = root / 'pbs.plist'
+            owned.touch()
+            guard = module.PreferenceGuard(root)
+            with patch.object(module, 'profile_app_domains', return_value={'pbs'}):
+                guard.check()
+            owned.write_bytes(b'changed after uninstall')
+            with self.assertRaisesRegex(RuntimeError, 'pbs.plist'):
+                guard.check()
+
+    def test_existing_apple_system_change_is_recorded_without_reading_values(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            system = root / 'com.apple.xpc.activity2.plist'
+            system.write_bytes(b'old')
+            guard = module.PreferenceGuard(root)
+            system.write_bytes(b'changed')
+            with patch.object(Path, 'read_bytes', side_effect=AssertionError('no personal values')), patch('builtins.print') as receipt:
+                guard.check()
+                guard.check()
+            self.assertEqual(len(receipt.call_args_list), 1)
+            self.assertIn(str(system), str(receipt.call_args))
+            self.assertNotIn('changed', str(receipt.call_args))
+
+    def test_new_apple_plist_still_stops_after_an_existing_one_was_recorded(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            system = root / 'com.apple.xpc.activity2.plist'
+            system.touch()
+            guard = module.PreferenceGuard(root)
+            system.write_bytes(b'updated')
+            with patch('builtins.print'):
+                guard.check()
+            new = root / 'com.apple.new-domain.plist'
+            new.touch()
+            with self.assertRaises(RuntimeError) as error:
+                guard.check()
+            self.assertIn(str(new), str(error.exception))
+
+    def test_app_and_login_helper_domains_stop_even_with_an_apple_prefix(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'preferences'
+            (prefs / 'ByHost').mkdir(parents=True)
+            home = root / 'private-profile'
+            app = home / 'Applications/Synthetic.app/Contents'
+            helper = app / 'Library/LoginItems/Helper.app/Contents'
+            helper.mkdir(parents=True)
+            for bundle, domain in [(app, 'com.apple.synthetic'), (helper, 'com.apple.separate-helper')]:
+                (bundle / 'Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': domain}))
+            existing = prefs / 'com.apple.synthetic.plist'
+            nested = prefs / 'ByHost/com.apple.separate-helper.host-id.plist'
+            existing.touch()
+            nested.touch()
+            guard = module.PreferenceGuard(prefs, home)
+            existing.write_bytes(b'main')
+            nested.write_bytes(b'helper')
+            with self.assertRaises(RuntimeError) as error:
+                guard.check()
+            self.assertIn(str(existing), str(error.exception))
+            self.assertIn(str(nested), str(error.exception))
+
+    def test_outside_domain_changes_include_existing_and_byhost_without_reading_contents(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'ByHost').mkdir()
+            existing = root / 'org.example.existing.plist'
+            existing.write_bytes(b'old')
+            guard = module.PreferenceGuard(root)
+            old_time = existing.stat().st_mtime_ns
+            existing.write_bytes(b'new')
+            os.utime(existing, ns=(old_time, old_time))
+            new = root / 'ByHost/org.example.new.synthetic.plist'
+            new.touch()
+            with patch.object(Path, 'read_bytes', side_effect=AssertionError('must not read preferences')):
+                with self.assertRaises(RuntimeError) as error:
+                    guard.check()
+            self.assertIn(str(existing), str(error.exception))
+            self.assertIn(str(new), str(error.exception))
+
+    def test_outside_write_stops_the_running_proof_and_preserves_the_residue(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'personal-preferences'
+            prefs.mkdir()
+            home = root / 'profile'
+            home.mkdir()
+            residue = prefs / 'org.example.escape.plist'
+            later = home / 'should-not-run'
+            guard = module.PreferenceGuard(prefs)
+            code = 'from pathlib import Path; import sys,time; Path(sys.argv[1]).touch(); time.sleep(60); Path(sys.argv[2]).touch()'
+            with self.assertRaisesRegex(RuntimeError, 'STOP: preference domains outside profile'):
+                guard.run([sys.executable, '-c', code, str(residue), str(later)], dict(os.environ), 5, home)
+            self.assertTrue(residue.is_file())
+            self.assertFalse(later.exists())
+
+    def test_private_preferences_do_not_trip_the_guard_and_child_failure_stays_failure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prefs = root / 'personal-preferences'
+            prefs.mkdir()
+            home = root / 'profile'
+            home.mkdir()
+            private = home / 'private.plist'
+            code = 'from pathlib import Path; import sys; Path(sys.argv[1]).touch(); sys.exit(7)'
+            outcome = module.PreferenceGuard(prefs).run([sys.executable, '-c', code, str(private)], dict(os.environ), 5, home)
+            self.assertEqual(outcome.returncode, 7)
+            self.assertTrue(private.exists())
+
+    def test_unreadable_or_symlinked_preferences_stop_before_starting_a_child(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            alias = root / 'ByHost'
+            alias.symlink_to(root, target_is_directory=True)
+            with self.assertRaises(RuntimeError):
+                module.PreferenceGuard(root)
+            alias.unlink()
+            guard = module.PreferenceGuard(root)
+            with patch.object(module, 'preference_domain_snapshot', side_effect=PermissionError('synthetic')), patch.object(module.subprocess, 'Popen') as child:
+                with self.assertRaises(RuntimeError):
+                    guard.run(['/child'], {}, 5, root)
+                child.assert_not_called()
+
     def test_longer_budget_keeps_the_command_and_its_arguments(self):
         argv = ['/proof', '--', '/child', '--timeout', 'a-command-argument']
         home, command, default = module.command_options(argv)
@@ -23,10 +271,18 @@ class KeychainSessionTests(unittest.TestCase):
     def test_invalid_budget_stops_before_reading_or_writing_keychains(self):
         for value in ['0', '-1', '1801', 'forever', 'inf']:
             with self.subTest(value=value), patch.object(module, 'private_environment') as environment, patch.object(module, 'configure') as configure:
-                with self.assertRaises(ValueError):
+                with self.assertRaisesRegex(ValueError, 'command timeout'):
                     module.main(['/proof', '--timeout', value, '--', '/child'])
                 environment.assert_not_called()
                 configure.assert_not_called()
+
+    def test_budget_accepts_both_boundaries_without_consuming_command_arguments(self):
+        for boundary in (1, 1800):
+            with self.subTest(boundary=boundary):
+                home, command, timeout = module.command_options(['/proof', '--timeout', str(boundary), '--', '/child', '--timeout', 'child-value'])
+                self.assertEqual(home, Path('/proof'))
+                self.assertEqual(command, ['/child', '--timeout', 'child-value'])
+                self.assertEqual(timeout, boundary)
 
     def test_refuses_unmarked_or_symlinked_profile(self):
         with tempfile.TemporaryDirectory() as folder:

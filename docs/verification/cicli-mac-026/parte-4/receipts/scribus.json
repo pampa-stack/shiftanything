@@ -1,0 +1,54 @@
+{
+  "id": "scribus",
+  "attempts": [
+    {
+      "id": "scribus",
+      "url": "https://sourceforge.net/projects/scribus/files/scribus/1.6.7/scribus-1.6.7-arm64.dmg/download",
+      "source": "https://sourceforge.net/projects/scribus/files/scribus/1.6.4/",
+      "tag": "official-download-page",
+      "at": "2026-12-08T01:34:22+0100",
+      "checks": {
+        "bundles": [
+          "Scribus.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Scribus.app",
+            "identity": {
+              "CFBundleIdentifier": "net.scribus",
+              "CFBundleShortVersionString": "1.6.7",
+              "CFBundleVersion": null,
+              "CFBundleExecutable": "Scribus"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=net.scribus",
+              "TeamIdentifier=627FV4LMG7"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Craig Bradney (627FV4LMG7)"
+            ],
+            "permissions": "PERMISSION none",
+            "qt_frameworks": [
+              "QtCore.framework",
+              "QtDBus.framework",
+              "QtGui.framework",
+              "QtNetwork.framework",
+              "QtOpenGL.framework",
+              "QtPrintSupport.framework",
+              "QtSvg.framework",
+              "QtWidgets.framework",
+              "QtXml.framework"
+            ]
+          }
+        ]
+      },
+      "bytes": 186093678,
+      "sha256": "46729a3bdc0e432bd3cfbae508da401aeb9f7a0159a7a03f3fef1de631557ac6",
+      "stop": "Qt rilevato: destinazione CFPreferences privata non dimostrata, esclusione prudente",
+      "filter_version": "V2"
+    }
+  ]
+}

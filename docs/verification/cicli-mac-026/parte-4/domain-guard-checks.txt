@@ -1,0 +1,5 @@
+Air,Python Apple -B/PYTHONDONTWRITEBYTECODE=1. MAINc30d/#426:bundle principale e solihelper con stesso dominio,prime2componenti+punto. Runtime terzi scartati con nomi/ID/eseguibili e motivo,nessuna raccolta della firma terza.
+
+Nuovo test LabPlot/Python/Qt/Sparkle/org.kdeevil ROSSO con collector precedente:26test,1FAIL,org.python.python incluso indebitamente. Helper org.kde atteso incluso.
+
+Collector aggiornato:93guardtestPASS0.581s;27helperPASS0.063s. Nessun test precedente tolto/indebolito. Prova vuota reale attesa10s,total68.645s,PASS;testo completo in domain-readonly-pass.txt. Nessuna app,keychain o cleanup avviato. Ciclo LabPlot ancora da ripetere da zero.

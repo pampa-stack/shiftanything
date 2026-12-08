@@ -1,0 +1,46 @@
+{
+  "id": "imageoptim",
+  "attempts": [
+    {
+      "id": "imageoptim",
+      "url": "https://imageoptim.com/ImageOptim.tbz2",
+      "source": "https://imageoptim.com/mac",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:03:20+0100",
+      "checks": {
+        "extractors": [
+          "tar"
+        ],
+        "bundles": [
+          "ImageOptim.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "ImageOptim.app",
+            "identity": {
+              "CFBundleIdentifier": "net.pornel.ImageOptim",
+              "CFBundleShortVersionString": "1.9.3",
+              "CFBundleVersion": "1.9.3",
+              "CFBundleExecutable": "ImageOptim"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=net.pornel.ImageOptim",
+              "TeamIdentifier=59KZTZA4XR"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Kornel Lesinski (59KZTZA4XR)"
+            ],
+            "permissions": "PERMISSION none"
+          }
+        ]
+      },
+      "bytes": 5797614,
+      "sha256": "2979a58349e39f37dd9e58c2484f7d8c5c1f1ab0bfba95ecd341f24828cd5a01",
+      "stop": "App Sandbox nel helper: container personale non escluso",
+      "filter_version": "V2"
+    }
+  ]
+}

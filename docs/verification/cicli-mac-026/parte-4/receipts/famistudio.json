@@ -1,0 +1,28 @@
+{
+  "id": "famistudio",
+  "attempts": [
+    {
+      "id": "famistudio",
+      "tag": "4.5.4",
+      "url": "https://github.com/BleuBleu/FamiStudio/releases/download/4.5.4/FamiStudio454-MacOS.zip",
+      "source": "https://github.com/BleuBleu/FamiStudio/releases/tag/4.5.4",
+      "at": "2026-12-08T00:44:32+0100",
+      "checks": {
+        "bundles": [
+          "FamiStudio.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.BleuBleu.FamiStudio",
+          "CFBundleShortVersionString": "4.5.4",
+          "CFBundleVersion": "4.5.4",
+          "CFBundleExecutable": "main.command"
+        },
+        "archs": "fatal error: /Library/Developer/CommandLineTools/usr/bin/lipo: can't figure out the architecture type of: <clone-air>/.prova/parte-4/packages/famistudio/extracted/FamiStudio.app/Contents/MacOS/main.command"
+      },
+      "bytes": 32879568,
+      "sha256": "b4e61459115592b926a3b21cdef1e978d2c928e68dcdc33943144de2d451bfee",
+      "stop": "architettura del main non verificabile con lipo",
+      "filter_version": "V1"
+    }
+  ]
+}

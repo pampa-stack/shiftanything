@@ -1,0 +1,38 @@
+{
+  "id": "celestia",
+  "attempts": [
+    {
+      "id": "celestia",
+      "tag": "1.6.4",
+      "url": "https://github.com/CelestiaProject/Celestia/releases/download/1.6.4/celestia-1.6.4-macOS.zip",
+      "source": "https://github.com/CelestiaProject/Celestia/releases/tag/1.6.4",
+      "at": "2026-12-08T00:59:09+0100",
+      "checks": {
+        "bundles": [
+          "Celestia.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "space.celestia.Celestia",
+          "CFBundleShortVersionString": "1.6.4",
+          "CFBundleVersion": "5",
+          "CFBundleExecutable": "Celestia"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=space.celestia.Celestia",
+          "TeamIdentifier=22NR5428TD"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: Linfeng Li (22NR5428TD)"
+        ],
+        "permissions": "PERMISSION com.apple.security.app-sandbox"
+      },
+      "bytes": 43447609,
+      "sha256": "bfb0d0070be9a240a9e3df39495a43223a18dc7757f523ba71dbe8f0bdcaf9e3",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V1"
+    }
+  ]
+}

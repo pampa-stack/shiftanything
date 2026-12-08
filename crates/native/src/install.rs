@@ -1788,6 +1788,7 @@ pub fn uninstall(
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
+                // A program's key is part of its data (`data/`): the removal leaves it with the data.
                 Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
                 None => Err("the launcher has no recipe for this archive".into()),
             }
@@ -1897,6 +1898,10 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 (Some(service), Some(folder)) => {
                     if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
                         archivi_gz::make_user_folders(folder, &recipe.layout)?;
+                        // A key of this installation goes to the program through its environment, not its arguments.
+                        for (name, value) in archivi_gz::secret_values(folder, recipe)? {
+                            cmd.env(name, value);
+                        }
                     }
                     servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90))
                 }
@@ -2864,6 +2869,18 @@ pub mod macos {
                 && release.assets.iter().any(|asset| artcraft_launcher_core::release::qualified_mac_dmg_asset(&macshot, release, asset))
             {
                 Some("BR52ZWX528")
+            } else if (app.id, app.repo, app.bundle, app.mac_team)
+                == (
+                    artcraft_launcher_core::curated::FRESCOBALDI.id,
+                    artcraft_launcher_core::curated::FRESCOBALDI.repo,
+                    artcraft_launcher_core::curated::FRESCOBALDI.bundle,
+                    artcraft_launcher_core::curated::FRESCOBALDI.mac_team,
+                )
+                && release.tag == "v4.0.5"
+                && release.assets.iter().any(|asset| artcraft_launcher_core::release::qualified_mac_dmg_asset(app, release, asset))
+            {
+                // The exact reviewed previous package predates the publisher's team change.
+                Some("BHA4S4TC77")
             } else {
                 app.mac_team
             };
@@ -2884,6 +2901,19 @@ pub mod macos {
 
         previous.assets[0].sha256 = Some("a".repeat(64));
         assert_eq!(Expect::release(&MACSHOT, &previous).team, MACSHOT.mac_team);
+    }
+
+    #[test]
+    fn frescobaldi_previous_team_is_limited_to_its_reviewed_package() {
+        use artcraft_launcher_core::{curated::FRESCOBALDI, release::release_from_sums};
+        let mut previous = release_from_sums(FRESCOBALDI.repo, "v4.0.5", &[]);
+        let current = release_from_sums(FRESCOBALDI.repo, "v4.0.7", &[]);
+        assert_eq!(Expect::release(&FRESCOBALDI, &previous).team, Some("BHA4S4TC77"));
+        assert_eq!(Expect::release(&FRESCOBALDI, &current).team, FRESCOBALDI.mac_team);
+        let foreign = CraftApp { repo: "other/publisher", ..FRESCOBALDI };
+        assert_eq!(Expect::release(&foreign, &previous).team, FRESCOBALDI.mac_team);
+        previous.assets[0].sha256 = Some("a".repeat(64));
+        assert_eq!(Expect::release(&FRESCOBALDI, &previous).team, FRESCOBALDI.mac_team);
     }
 
     #[test]

@@ -1,0 +1,46 @@
+{
+  "id": "aerial",
+  "attempts": [
+    {
+      "id": "aerial",
+      "tag": "v4.2.0",
+      "url": "https://github.com/AerialScreensaver/Aerial/releases/download/v4.2.0/Aerial-4.2.0.zip",
+      "source": "https://github.com/AerialScreensaver/Aerial/releases/tag/v4.2.0",
+      "at": "2026-12-08T02:02:02+0100",
+      "checks": {
+        "extractors": [
+          "ditto"
+        ],
+        "bundles": [
+          "Aerial.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Aerial.app",
+            "identity": {
+              "CFBundleIdentifier": "com.glouel.Aerial-App",
+              "CFBundleShortVersionString": "4.2.0",
+              "CFBundleVersion": "261207.1938",
+              "CFBundleExecutable": "Aerial"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.glouel.Aerial-App",
+              "TeamIdentifier=3L54M5L5KK"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Guillaume Louel (3L54M5L5KK)"
+            ],
+            "permissions": "PERMISSION NSAppleEventsUsageDescription NSLocationUsageDescription com.apple.security.app-sandbox"
+          }
+        ]
+      },
+      "bytes": 12090522,
+      "sha256": "fed8598012d14cdc042984c73bf1ba6dbd1d7024cf880251b12648883a4f6f7b",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

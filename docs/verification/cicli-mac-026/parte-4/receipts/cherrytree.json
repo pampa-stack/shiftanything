@@ -1,0 +1,43 @@
+{
+  "id": "cherrytree",
+  "attempts": [
+    {
+      "id": "cherrytree",
+      "url": "https://gitlab.com/api/v4/projects/40236162/packages/generic/cherrytree_macos/1.7.1%2B88/CherryTree-1.7.1+88_arm64.dmg",
+      "source": "https://gitlab.com/dehesselle/cherrytree_macos/-/releases/v1.7.1+88",
+      "tag": "official-download-page",
+      "at": "2026-12-08T02:05:27+0100",
+      "checks": {
+        "bundles": [
+          "CherryTree.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "CherryTree.app",
+            "identity": {
+              "CFBundleIdentifier": "net.giuspen.CherryTree",
+              "CFBundleShortVersionString": "1.7.1",
+              "CFBundleVersion": "88",
+              "CFBundleExecutable": "CherryTree"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=net.giuspen.CherryTree",
+              "TeamIdentifier=SW3D6BB6A6"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Rene de Hesselle (SW3D6BB6A6)"
+            ],
+            "permissions": "PERMISSION NSDesktopFolderUsageDescription NSDocumentsFolderUsageDescription NSDownloadsFolderUsageDescription"
+          }
+        ]
+      },
+      "bytes": 47327130,
+      "sha256": "f22bec64ad383ec93836a92744e679e9289ed9e2ca9995c93ea9f7a58a8ff742",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

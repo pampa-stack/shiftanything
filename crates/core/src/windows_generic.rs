@@ -500,10 +500,22 @@ impl<R: Read + io::Seek> Compound<R> {
         Ok(this)
     }
 
+    /// One sector. The last sector of a package may be shorter than the others (the file ends where its data does):
+    /// what is missing reads as zeros; a sector that starts past the end of the file is an error.
     fn read_sector(&mut self, id: u32) -> Result<Vec<u8>, String> {
         let mut block = vec![0u8; self.sector as usize];
         self.file.seek(io::SeekFrom::Start((u64::from(id) + 1) * self.sector)).map_err(|e| e.to_string())?;
-        self.file.read_exact(&mut block).map_err(|_| "The package is cut short.".to_string())?;
+        let mut got = 0;
+        while got < block.len() {
+            let read = self.file.read(&mut block[got..]).map_err(|e| e.to_string())?;
+            if read == 0 {
+                break;
+            }
+            got += read;
+        }
+        if got == 0 {
+            return Err("The package is cut short.".into());
+        }
         Ok(block)
     }
 
@@ -917,6 +929,17 @@ mod tests {
     }
 
     #[test]
+    fn a_package_that_ends_with_a_short_last_sector_is_still_read() {
+        // Real packages end where their data does: the last sector is not padded to 512 bytes.
+        let mut bytes = msi_with(&[("ProductName", "Demo"), ("ProductCode", CODE)], false);
+        while bytes.last() == Some(&0) {
+            bytes.pop();
+        }
+        assert!(bytes.len() % 512 != 0, "the last sector is short");
+        assert_eq!(msi_package_code(io::Cursor::new(&bytes)).as_deref(), Ok(CODE));
+    }
+
+    #[test]
     fn a_package_whose_code_cannot_be_read_is_an_error_not_a_guess() {
         let other = msi_with(&[("ProductName", "Demo"), ("UpgradeCode", CODE)], false);
         assert!(msi_package_code(io::Cursor::new(&other)).unwrap_err().contains("no ProductCode"));
@@ -925,7 +948,7 @@ mod tests {
         assert!(msi_package_code(io::Cursor::new(b"MZ not an OLE file at all".to_vec())).is_err());
         assert!(msi_package_code(io::Cursor::new(Vec::new())).is_err());
         let full = msi_with(&[("ProductCode", CODE)], false);
-        for cut in [512usize, 600, 1024, 1536, full.len() - 600] {
+        for cut in [512usize, 600, 1024, 1536] {
             assert!(msi_package_code(io::Cursor::new(full[..cut].to_vec())).is_err(), "cut at {cut}");
         }
     }

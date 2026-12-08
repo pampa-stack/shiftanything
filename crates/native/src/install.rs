@@ -1789,7 +1789,16 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if path.starts_with(paths.apps()) => {
             let mut cmd = process::command(path);
-            cmd.args(args);
+            // A program without a window starts with the reviewed arguments when the user gave none: they bind it to the
+            // loopback address and keep its data in the app folder.
+            let service = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.service.as_ref());
+            match service {
+                Some(service) if args.is_empty() => cmd.args(service.args),
+                _ => cmd.args(args),
+            };
+            if let Some(service) = service {
+                cmd.envs(service.env.iter().copied());
+            }
             // An app folder from a reviewed archive keeps its settings inside itself and runs with
             // the user's home, as its menu entry does: a home inside the folder would be replaced
             // by the next update, with whatever the app saved there.
@@ -1806,7 +1815,12 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
             }
-            process::start_desktop_app(cmd, &log)
+            process::start_desktop_app(cmd, &log)?;
+            // "Open" of a program without a window means it answers on its port (#358); the answer is the success.
+            match service {
+                Some(service) => archivi_gz::wait_for_service(service, std::time::Duration::from_secs(90)).map(|_| ()),
+                None => Ok(()),
+            }
         }
         _ if cfg!(target_os = "macos") && path.extension().is_some_and(|e| e == "app") => process::open_app(path, args),
         _ => {

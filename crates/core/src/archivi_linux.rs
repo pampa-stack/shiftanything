@@ -35,6 +35,46 @@ pub struct Limits {
     pub bytes: u64,
 }
 
+/// A program that has no window: it is "open" when it answers on its own port (#358). The launcher starts it with
+/// `args` (every address in them is the loopback one, never `0.0.0.0`) and asks `GET http://127.0.0.1:<port><path>`
+/// until the status is one of `status`. The data it writes stays in a folder of the app (`user_folders`).
+pub struct Service {
+    /// Command-line arguments of the start, used when the user gave none.
+    pub args: &'static [&'static str],
+    /// Environment variables of the start (the program takes its address or data folder from them), always set.
+    pub env: &'static [(&'static str, &'static str)],
+    /// TCP port on `127.0.0.1` that answers.
+    pub port: u16,
+    /// Path (with its query) the check asks for: a health endpoint the program documents, or its start page.
+    pub path: &'static str,
+    /// The HTTP statuses that mean "answers": 200 for a health page, 302 for a start page that redirects.
+    pub status: &'static [u16],
+}
+
+impl Service {
+    /// What is wrong with the way this service is started, if anything: it must be reachable only from this computer,
+    /// on an unprivileged port, and be asked for an absolute path.
+    pub fn problem(&self) -> Option<String> {
+        let words = self.args.iter().copied().chain(self.env.iter().map(|(_, value)| *value));
+        for word in words {
+            let everywhere = word.contains("0.0.0.0") || word.contains("[::]") || word.contains("::") || {
+                let host_port = word.rsplit('=').next().unwrap_or(word);
+                host_port.starts_with(':') && host_port[1..].bytes().all(|b| b.is_ascii_digit())
+            };
+            if everywhere {
+                return Some(format!("`{word}` opens the service to the network"));
+            }
+        }
+        if self.port < 1024 {
+            return Some(format!("port {} needs privileges", self.port));
+        }
+        if !self.path.starts_with('/') || self.status.is_empty() {
+            return Some("the check needs an absolute path and a status".into());
+        }
+        None
+    }
+}
+
 /// One reviewed `.tar.gz` app folder.
 pub struct ArchiveRecipe {
     /// The catalog id.
@@ -55,6 +95,8 @@ pub struct ArchiveRecipe {
     pub limits: Limits,
     /// The archive has no folder around its files: the files go straight into the app folder.
     pub flat: bool,
+    /// Set for a program without a window: how it starts and what counts as "it opens".
+    pub service: Option<Service>,
     /// The files that completed the cycle, one per release.
     pub receipts: &'static [Receipt],
 }
@@ -247,6 +289,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 720, bytes: 400_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v2.4.1",
@@ -275,6 +318,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 100, bytes: 120_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v2.0.1",
@@ -304,6 +348,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "java", debian_package: "default-jre" }, SystemProgram { name: "curl|wget", debian_package: "curl" }],
         limits: Limits { entries: 1000, bytes: 220_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "3.10.0",
@@ -340,6 +385,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 26_000, bytes: 1_150_000_000 },
         flat: false,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v4.8",
@@ -368,6 +414,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[],
         limits: Limits { entries: 58_000, bytes: 3_300_000_000 },
         flat: true,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "26.01",
@@ -399,6 +446,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         programs: &[SystemProgram { name: "ffmpeg", debian_package: "ffmpeg" }],
         limits: Limits { entries: 16, bytes: 180_000_000 },
         flat: true,
+        service: None,
         receipts: &[
             Receipt {
                 tag: "v5.3.0",
@@ -540,6 +588,28 @@ mod tests {
                 assert!(!layout.user_folders.iter().any(|folder| folder.path == *kept), "{} keeps the folder {kept}", recipe.id);
             }
         }
+    }
+
+    #[test]
+    fn a_service_is_never_opened_to_the_network_and_keeps_its_data_in_the_folder() {
+        for recipe in RECIPES {
+            if let Some(service) = &recipe.service {
+                assert_eq!(service.problem(), None, "{}", recipe.id);
+                assert!(
+                    !recipe.layout.user_folders.is_empty() || !recipe.layout.keep.is_empty(),
+                    "{} writes data that must survive an update",
+                    recipe.id
+                );
+            }
+        }
+        let open = |args: &'static [&'static str], env: &'static [(&'static str, &'static str)], port| {
+            Service { args, env, port, path: "/", status: &[200] }.problem()
+        };
+        assert_eq!(open(&["--addr", "127.0.0.1"], &[("X_PORT", "127.0.0.1:9898")], 9898), None);
+        assert!(open(&["--addr=0.0.0.0"], &[], 9898).is_some());
+        assert!(open(&["--listen", ":8080"], &[], 8080).is_some());
+        assert!(open(&[], &[("BIND", "[::]:80")], 8080).is_some());
+        assert!(open(&[], &[], 80).is_some());
     }
 
     #[test]

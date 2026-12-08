@@ -3,7 +3,7 @@
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 
-use artcraft_launcher_core::archivi_linux::{ArchiveRecipe, SystemProgram};
+use artcraft_launcher_core::archivi_linux::{ArchiveRecipe, Service, SystemProgram};
 
 use super::archive_tree::{self, Options};
 use super::{CraftApp, Paths, SYSTEM_BIN_DIRS};
@@ -51,6 +51,43 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
 
+/// Waits until the service of a recipe without a window answers on the loopback port: one `GET` per half second
+/// until `limit`, the answer's status being one of the recipe's. The address is always `127.0.0.1`; nothing the
+/// service says is read beyond its status line.
+pub fn wait_for_service(service: &Service, limit: std::time::Duration) -> Result<u16, String> {
+    use std::io::{Read, Write};
+    let end = std::time::Instant::now() + limit;
+    let mut last = format!("nothing listens on port {}", service.port);
+    loop {
+        let addr = std::net::SocketAddr::from(([127, 0, 0, 1], service.port));
+        if let Ok(mut stream) = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_secs(2)) {
+            let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(5)));
+            let request = format!("GET {} HTTP/1.0\r\nHost: 127.0.0.1:{}\r\nConnection: close\r\n\r\n", service.path, service.port);
+            let mut head = [0u8; 64];
+            if stream.write_all(request.as_bytes()).is_ok() {
+                let read = stream.read(&mut head).unwrap_or(0);
+                match status_of(&head[..read]) {
+                    Some(status) if service.status.contains(&status) => return Ok(status),
+                    Some(status) => last = format!("port {} answers {status}, not one of {:?}", service.port, service.status),
+                    None => last = format!("port {} does not answer with HTTP", service.port),
+                }
+            }
+        }
+        if std::time::Instant::now() >= end {
+            return Err(last);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(500));
+    }
+}
+
+/// The status code of an HTTP response's first line (`HTTP/1.1 200 OK`).
+fn status_of(head: &[u8]) -> Option<u16> {
+    let line = std::str::from_utf8(head).ok()?.lines().next()?;
+    let mut parts = line.split(' ');
+    parts.next().filter(|version| version.starts_with("HTTP/"))?;
+    parts.next()?.parse().ok()
+}
+
 /// The folder of an installed app of this module, from the entry it starts from; `None` for any other app, and for
 /// a copy of the same app that isn't this module's (an AppImage, whose file is not the recipe's start file and sits
 /// in a folder shared with other apps).
@@ -96,6 +133,7 @@ mod tests {
         ],
         limits: Limits { entries: 10, bytes: 10 },
         flat: false,
+        service: None,
         receipts: &[Receipt { tag: "v1.0.0", name: "demo.tar.gz", size: 1, sha256: "" }],
     };
 
@@ -155,5 +193,35 @@ mod tests {
         assert!(!folder_in_use(&folder));
         other.kill().unwrap();
         other.wait().unwrap();
+    }
+
+    #[test]
+    fn a_service_is_open_only_when_it_answers_with_one_of_its_statuses() {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            for stream in listener.incoming().flatten().take(3) {
+                let mut stream = stream;
+                let mut buffer = [0u8; 512];
+                let n = stream.read(&mut buffer).unwrap_or(0);
+                let wanted = String::from_utf8_lossy(&buffer[..n]).contains("GET /healthz ");
+                let _ = stream.write_all(if wanted { b"HTTP/1.1 200 OK\r\n\r\nok" } else { b"HTTP/1.1 503 Down\r\n\r\n" });
+            }
+        });
+        let healthy = Service { args: &[], env: &[], port, path: "/healthz", status: &[200] };
+        let wrong_status = Service { args: &[], env: &[], port, path: "/other", status: &[200, 302] };
+        let limit = std::time::Duration::from_secs(5);
+        assert_eq!(wait_for_service(&healthy, limit), Ok(200));
+        assert!(wait_for_service(&wrong_status, std::time::Duration::from_millis(600)).unwrap_err().contains("503"));
+        let closed = Service { args: &[], env: &[], port: 1, path: "/", status: &[200] };
+        assert!(wait_for_service(&closed, std::time::Duration::from_millis(100)).is_err());
+    }
+
+    #[test]
+    fn a_status_line_is_read_only_from_an_http_answer() {
+        assert_eq!(status_of(b"HTTP/1.1 302 Found\r\n"), Some(302));
+        assert_eq!(status_of(b"SSH-2.0-OpenSSH\r\n"), None);
+        assert_eq!(status_of(b""), None);
     }
 }

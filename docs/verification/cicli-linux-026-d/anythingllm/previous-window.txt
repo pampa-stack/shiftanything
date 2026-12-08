@@ -1,0 +1,6 @@
+title=AnythingLLM | Stop Renting Intelligence. Own It.
+WM_CLASS(STRING) = "anythingllm-desktop", "anythingllm-desktop"
+WM_NAME(UTF8_STRING) = "AnythingLLM | Stop Renting Intelligence. Own It."
+_NET_WM_PID(CARDINAL) = 2644
+  Width: 1920
+  Height: 1056

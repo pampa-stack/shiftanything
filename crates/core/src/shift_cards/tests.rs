@@ -8,7 +8,7 @@ fn embedded() -> Vec<Value> {
 }
 
 fn context() -> Context {
-    Context::runtime(Some(date(2026, 11, 29)))
+    Context::runtime(Some(date(2027, 6, 30)))
 }
 
 fn card(id: &str) -> Value {
@@ -122,16 +122,16 @@ fn a_field_the_built_in_card_does_not_have_cannot_be_added() {
 fn a_dated_figure_older_than_the_built_in_one_does_not_replace_it() {
     let old = with(with(card("handy"), "stars.count", json!(5)), "stars.date", json!("2020-01-01"));
     assert_eq!(merged(&[old]).changed.len(), 0);
-    let newer = with(with(card("handy"), "stars.count", json!(5)), "stars.date", json!("2026-11-29"));
+    let newer = with(with(card("handy"), "stars.count", json!(5)), "stars.date", json!("2027-06-30"));
     assert_eq!(merged(&[newer]).changed[0]["stars"]["count"], 5, "the date decides, a lower count still applies");
 }
 
 #[test]
 fn a_figure_dated_after_tomorrow_or_too_large_drops_the_card() {
-    assert_eq!(discarded(with(card("handy"), "stars.date", json!("2026-12-05")))[0].1, "bad_number");
+    assert_eq!(discarded(with(card("handy"), "stars.date", json!("2027-07-05")))[0].1, "bad_number");
     assert_eq!(discarded(with(card("handy"), "stars.count", json!(10_000_000_001u64)))[0].1, "bad_number");
     assert_eq!(discarded(with(card("handy"), "release.date", json!("not a date")))[0].1, "bad_value");
-    assert_eq!(merged(&[with(card("handy"), "stars.date", json!("2026-11-30"))]).discarded, vec![], "tomorrow is allowed");
+    assert_eq!(merged(&[with(card("handy"), "stars.date", json!("2027-07-01"))]).discarded, vec![], "tomorrow is allowed");
 }
 
 #[test]

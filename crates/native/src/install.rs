@@ -693,7 +693,8 @@ fn install_at_with_profile(
         PackageKind::PortableZip => {
             let mut accept = |record: &Record| {
                 let executable_version = crate::detect::windows::executable_version_for(app.id, &record.path);
-                if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) {
+                let reviewed_cutter = cutter_receipt_without_version(app, executable_version.as_ref(), release, asset);
+                if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) && !reviewed_cutter {
                     return Err("The portable executable does not match the selected version. The installation was rolled back.".into());
                 }
                 if let Some(profile) = profile {
@@ -767,7 +768,17 @@ fn install_at_with_profile(
         #[cfg(target_os = "freebsd")]
         PackageKind::TarGz => freebsd::install_tree(app, &file, job.paths).map(|(bin, files, root)| Some(record(&version, kind, bin, files, root))),
         #[cfg(target_os = "linux")]
-        PackageKind::TarGz => linux::install_tree(app, &file, job.paths).map(|path| Some(record(&version, kind, path, Vec::new(), false))),
+        PackageKind::TarGz => {
+            let root = job.paths.apps().join(app.id);
+            let owned = previous.is_some_and(|r| r.dirs.contains(&root));
+            linux::install_tree_owning(app, &file, job.paths, owned).map(|(path, ours)| {
+                let mut made = record(&version, kind, path, Vec::new(), false);
+                if ours {
+                    made.dirs = vec![root];
+                }
+                Some(made)
+            })
+        }
         #[cfg(target_os = "linux")]
         PackageKind::TarGzFolder => match artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
             Some(recipe) => archivi_gz::install(app, &file, recipe, job.paths).map(|path| {
@@ -833,21 +844,92 @@ fn reviewed_windows_msi_bound(app: &CraftApp, repo: &str, release: &Release, ass
     app.release_repository() == repo && release::reviewed_windows_msi_asset(repo, release, asset)
 }
 
+#[cfg(any(windows, test))]
+fn cutter_receipt_without_version(app: &CraftApp, found: Option<&version::Version>, release: &Release, asset: &Asset) -> bool {
+    app.id == artcraft_launcher_core::curated::CUTTER.id
+        && app.repo == artcraft_launcher_core::curated::CUTTER.repo
+        && found.is_none()
+        && release::cutter_windows_asset(release, asset)
+}
+
+fn material_maker_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    windows_x64 && app.repo == artcraft_launcher_core::curated::MATERIAL_MAKER.repo && release::material_maker_windows_asset(release, asset)
+}
+
+fn logseq_db_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    windows_x64 && app.repo == artcraft_launcher_core::curated::LOGSEQ_DB.repo && release::logseq_db_windows_asset(release, asset)
+}
+
+fn appflowy_artifact_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    app.repo == artcraft_launcher_core::curated::APPFLOWY.repo
+        && (release::appflowy_mac_asset(release, asset) || (windows_x64 && release::appflowy_windows_asset(release, asset)))
+}
+
+#[cfg(any(windows, test))]
+fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> Option<bool> {
+    if !asset.name.ends_with(".zip") {
+        return None;
+    }
+    let predicate: fn(&Release, &Asset) -> bool = match app.id {
+        "peazip" => release::peazip_windows_asset,
+        "pixelorama" => release::pixelorama_windows_asset,
+        "shotcut" => release::shotcut_windows_asset,
+        "pencil2d" => release::pencil2d_windows_asset,
+        _ => return None,
+    };
+    Some(windows_x64 && predicate(release, asset))
+}
+
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
     }
+    #[cfg(windows)]
+    if let Some(repo) = release::reviewed_windows_zip_repo(app.id).filter(|_| asset.name.ends_with(".zip")) {
+        return (cfg!(target_arch = "x86_64") && app.release_repository() == repo && release::reviewed_windows_zip_asset(repo, release, asset))
+            .then_some(())
+            .ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
+    if let Some(bound) = reviewed_windows_zip_bound(app, release, asset, cfg!(target_arch = "x86_64")) {
+        return bound.then_some(()).ok_or_else(mismatch);
+    }
     // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
         return Err(mismatch());
+    }
+    if app.id == artcraft_launcher_core::curated::KOPIA.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return (cfg!(all(windows, target_arch = "x86_64"))
+            && app.repo == artcraft_launcher_core::curated::KOPIA.repo
+            && release::kopia_windows_asset(release, asset))
+        .then_some(())
+        .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::CUTTER.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return (cfg!(all(windows, target_arch = "x86_64"))
+            && app.repo == artcraft_launcher_core::curated::CUTTER.repo
+            && release::cutter_windows_asset(release, asset))
+        .then_some(())
+        .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::MATERIAL_MAKER.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return material_maker_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::LOGSEQ_DB.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return logseq_db_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
     }
     if app.uses_tdf_releases() {
         return artcraft_launcher_core::release::libreoffice_arm64_asset(release, asset).then_some(()).ok_or_else(mismatch);
     }
     if app.release_repository() == artcraft_launcher_core::curated::GODOT_RELEASES_REPO {
-        return artcraft_launcher_core::release::godot_mac_asset(release, asset).then_some(()).ok_or_else(mismatch);
+        let valid = if cfg!(all(windows, target_arch = "x86_64")) {
+            release::godot_windows_asset(release, asset)
+        } else {
+            release::godot_mac_asset(release, asset)
+        };
+        return valid.then_some(()).ok_or_else(mismatch);
     }
     // Termix's Linux AppImage is bound below, with the other reviewed Linux AppImages.
     if app.release_repository() == artcraft_launcher_core::curated::TERMIX.repo && !asset.name.ends_with(".AppImage") {
@@ -946,9 +1028,7 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::APPFLOWY.id {
-        return (app.repo == artcraft_launcher_core::curated::APPFLOWY.repo && release::appflowy_mac_asset(release, asset))
-            .then_some(())
-            .ok_or_else(mismatch);
+        return appflowy_artifact_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::ACTUAL_BUDGET.id {
         return (app.repo == artcraft_launcher_core::curated::ACTUAL_BUDGET.repo && release::actual_budget_mac_asset(release, asset))
@@ -1276,7 +1356,7 @@ pub fn download_path(paths: &Paths, asset: &Asset) -> PathBuf {
 
 #[allow(dead_code)]
 fn record(version: &str, kind: PackageKind, path: PathBuf, files: Vec<PathBuf>, needs_root: bool) -> Record {
-    Record { version: version.to_string(), kind, path, installed_at: crate::now(), files, needs_root }
+    Record { version: version.to_string(), kind, path, installed_at: crate::now(), files, needs_root, dirs: Vec::new() }
 }
 
 /// The package format to install `app` with: the format of the copy that's there (an update
@@ -1627,7 +1707,7 @@ pub fn uninstall(
         // A tarball the launcher unpacked into its own folder: take the tree out and leave the
         // app's settings (`home/`) alone, so a reinstall finds its projects where they were.
         #[cfg(target_os = "linux")]
-        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths),
+        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::TarGz) => linux::remove_tree(app, paths, record),
         // A folder unpacked from a reviewed .tar.xz: everything goes except the settings files.
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
@@ -2412,14 +2492,22 @@ pub(crate) mod linux {
     /// Flatpak launcher when the host has no usable Flatpak: the app then runs inside the
     /// sandbox instead of on the host. `bin` and `share` are swapped in one at a time, so an
     /// update leaves the app's own `home/` beside them untouched.
+    #[cfg(test)]
     pub fn install_tree(app: &CraftApp, file: &Path, paths: &Paths) -> Result<PathBuf, String> {
+        install_tree_owning(app, file, paths, false).map(|(bin, _)| bin)
+    }
+
+    /// [`install_tree`], also saying whether the app's folder is the launcher's: it made the
+    /// folder now, or `owned` says an earlier install of this app did (#354). Only then does a
+    /// removal take the folder itself away.
+    pub fn install_tree_owning(app: &CraftApp, file: &Path, paths: &Paths, owned: bool) -> Result<(PathBuf, bool), String> {
         let staged = paths.cache.join(format!("{}.new", app.id));
-        let result = unpack_tree(app, file, &staged, paths);
+        let result = unpack_tree(app, file, &staged, paths, owned);
         let _ = std::fs::remove_dir_all(&staged);
         result
     }
 
-    fn unpack_tree(app: &CraftApp, file: &Path, staged: &Path, paths: &Paths) -> Result<PathBuf, String> {
+    fn unpack_tree(app: &CraftApp, file: &Path, staged: &Path, paths: &Paths, owned: bool) -> Result<(PathBuf, bool), String> {
         let tree = tree::unpack(app, file, staged)?;
         // Verify tree root is strictly within staged and is not a symlink (CWE-59).
         let rel_tree = tree.strip_prefix(staged).map_err(|_| "staging layout escapes staging".to_string())?;
@@ -2436,13 +2524,19 @@ pub(crate) mod linux {
         let staged_bin = tree.join("bin").join(app.id);
         make_runnable_within(&tree, &staged_bin)?;
         let root = paths.apps().join(app.id);
-        std::fs::create_dir_all(&root).map_err(|e| format!("couldn't create {} ({e})", root.display()))?;
+        std::fs::create_dir_all(paths.apps()).map_err(|e| format!("couldn't create {} ({e})", paths.apps().display()))?;
+        // Only a folder made by this very call is the launcher's; one that was there is not.
+        let made = match std::fs::create_dir(&root) {
+            Ok(()) => true,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => false,
+            Err(e) => return Err(format!("couldn't create {} ({e})", root.display())),
+        };
         for dir in ["bin", "share"] {
             if tree.join(dir).is_dir() {
                 swap_into_place(&tree.join(dir), &root.join(dir))?;
             }
         }
-        Ok(root.join("bin").join(app.id))
+        Ok((root.join("bin").join(app.id), made || owned))
     }
 
     /// Makes `bin` executable (0755) without ever following an archive-controlled symlink out of
@@ -2481,7 +2575,7 @@ pub(crate) mod linux {
     /// Removes a tree the launcher unpacked in [`install_tree`], keeping the app's `home/`: the
     /// settings and projects in it are the user's, not the installer's. Only the two folders the
     /// launcher put there are removed, and only inside the launcher's own apps folder.
-    pub fn remove_tree(app: &CraftApp, paths: &Paths) -> Result<(), String> {
+    pub fn remove_tree(app: &CraftApp, paths: &Paths, record: Option<&Record>) -> Result<(), String> {
         let root = paths.apps().join(app.id);
         let mut removed = false;
         for dir in ["bin", "share"] {
@@ -2490,6 +2584,11 @@ pub(crate) mod linux {
                 std::fs::remove_dir_all(&path).map_err(|e| format!("couldn't remove {} ({e})", path.display()))?;
                 removed = true;
             }
+        }
+        // The app's own folder goes when the record says the launcher made it and nothing is
+        // left in it; a folder that was there before, a `home/`, or anything of the user's stays.
+        if record.is_some_and(|r| r.dirs.contains(&root)) && std::fs::symlink_metadata(&root).is_ok_and(|meta| meta.is_dir()) {
+            let _ = std::fs::remove_dir(&root);
         }
         if removed { Ok(()) } else { Err(format!("{} isn't installed in this folder", app.name)) }
     }
@@ -4356,6 +4455,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn reviewed_windows_zip_binding_rejects_changed_artifacts_and_architectures() {
+        for (app, tag) in [
+            (artcraft_launcher_core::curated::PEAZIP, "11.5.0"),
+            (artcraft_launcher_core::curated::PIXELORAMA, "v1.2.4"),
+            (artcraft_launcher_core::curated::SHOTCUT, "v26.11.15"),
+            (artcraft_launcher_core::curated::PENCIL2D, "v0.7.2"),
+        ] {
+            let release = release::release_from_sums(app.repo, tag, &[]);
+            let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).unwrap();
+            assert_eq!(super::reviewed_windows_zip_bound(&app, &release, asset, true), Some(true));
+            assert_eq!(super::reviewed_windows_zip_bound(&app, &release, asset, false), Some(false));
+            let mut changed = asset.clone();
+            changed.sha256 = Some("0".repeat(64));
+            assert_eq!(super::reviewed_windows_zip_bound(&app, &release, &changed, true), Some(false));
+        }
+    }
+
+    #[test]
     fn localsend_numeric_build_metadata_matches_only_its_release_version() {
         use artcraft_launcher_core::version::parse;
         let expected = parse("1.18.2");
@@ -4475,6 +4592,58 @@ mod tests {
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }
         }
+    }
+
+    #[test]
+    fn cutter_without_executable_version_requires_its_exact_receipt() {
+        let app = artcraft_launcher_core::curated::CUTTER;
+        let release = release::release_from_sums(app.repo, "v2.5.0", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with("Windows-x86_64.zip")).unwrap();
+        assert!(cutter_receipt_without_version(&app, None, &release, asset));
+        assert!(!cutter_receipt_without_version(&app, version::parse("2.4.1").as_ref(), &release, asset));
+        let mut modified = asset.clone();
+        modified.sha256 = Some("0".repeat(64));
+        assert!(!cutter_receipt_without_version(&app, None, &release, &modified));
+        assert!(!cutter_receipt_without_version(&artcraft_launcher_core::curated::MATERIAL_MAKER, None, &release, asset));
+    }
+
+    #[test]
+    fn material_maker_accepts_only_its_reviewed_windows_zip() {
+        let app = artcraft_launcher_core::curated::MATERIAL_MAKER;
+        let release = release::release_from_sums(app.repo, "1.7", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).expect("reviewed Windows ZIP");
+        assert!(material_maker_windows_bound(&app, &release, asset, true));
+        assert!(!material_maker_windows_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!material_maker_windows_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "1.8", &[]);
+        assert!(!material_maker_windows_bound(&app, &other, asset, true));
+    }
+
+    #[test]
+    fn logseq_db_accepts_only_the_reviewed_database_windows_zip() {
+        let app = artcraft_launcher_core::curated::LOGSEQ_DB;
+        let release = release::release_from_sums(app.repo, "2.0.4", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).expect("reviewed Windows ZIP");
+        assert!(logseq_db_windows_bound(&app, &release, asset, true));
+        assert!(!logseq_db_windows_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!logseq_db_windows_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "0.10.15", &[]);
+        assert!(!logseq_db_windows_bound(&app, &other, asset, true));
+    }
+
+    #[test]
+    fn appflowy_accepts_only_the_reviewed_windows_zip_on_windows_x64() {
+        let app = artcraft_launcher_core::curated::APPFLOWY;
+        let release = release::release_from_sums(app.repo, "0.15.1", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with("windows-x86_64.zip")).expect("reviewed Windows ZIP");
+        assert!(appflowy_artifact_bound(&app, &release, asset, true));
+        assert!(!appflowy_artifact_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!appflowy_artifact_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "0.15.2", &[]);
+        assert!(!appflowy_artifact_bound(&app, &other, asset, true));
     }
 
     #[test]
@@ -5165,7 +5334,15 @@ mod tests {
         let (release, asset) = (Release::default(), Asset::default());
         let reinstall = Some(Downgrade::Reinstall { previous: &release, asset: &asset });
         let keep = Some(Downgrade::KeepOldCopy);
-        let record = |kind| Record { version: "0.5.0".into(), kind, path: PathBuf::new(), installed_at: 0, files: Vec::new(), needs_root: false };
+        let record = |kind| Record {
+            version: "0.5.0".into(),
+            kind,
+            path: PathBuf::new(),
+            installed_at: 0,
+            files: Vec::new(),
+            needs_root: false,
+            dirs: Vec::new(),
+        };
         let (appimage, tarball) = (record(PackageKind::AppImage), record(PackageKind::TarGz));
         // A macOS bundle over a Mac app, or an AppImage over one the launcher installed, keeps its
         // old copy until the new one is in place.
@@ -5215,6 +5392,7 @@ mod tests {
             installed_at: 0,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let cases = [
             (
@@ -5508,10 +5686,88 @@ mod tests {
         assert_eq!(std::fs::read_to_string(home.join(".config/wordcraft/settings.toml")).unwrap(), "keep me");
 
         // Removing the install takes the tree and nothing else.
-        linux::remove_tree(app, &paths).unwrap();
+        linux::remove_tree(app, &paths, None).unwrap();
         assert!(!bin.exists() && !root.join("share").exists());
         assert!(home.join(".config/wordcraft/settings.toml").is_file(), "the app's settings were removed with it");
-        assert!(linux::remove_tree(app, &paths).is_err(), "a second removal says there is nothing there");
+        assert!(linux::remove_tree(app, &paths, None).is_err(), "a second removal says there is nothing there");
+    }
+
+    /// The record a tarball install leaves: the app's folder is listed when the launcher made it.
+    #[cfg(target_os = "linux")]
+    fn tarball_record(paths: &Paths, bin: PathBuf, ours: bool) -> Record {
+        let dirs = if ours { vec![paths.apps().join("wordcraft")] } else { Vec::new() };
+        Record { version: "0.3.0".into(), kind: PackageKind::TarGz, path: bin, installed_at: 0, files: Vec::new(), needs_root: false, dirs }
+    }
+
+    #[cfg(target_os = "linux")]
+    fn wordcraft_tarball(dir: &Path, entries: &[&str]) -> PathBuf {
+        let file = dir.join("wordcraft-0.3.0-linux-x86_64.tar.gz");
+        tarball(&file, entries);
+        file
+    }
+
+    /// #354: with no settings of the app to keep, the folder the launcher made for it goes too.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_without_settings_leaves_no_empty_folder() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file =
+            wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft", "wordcraft-0.3.0-linux-x86_64/share/doc/wordcraft/README"]);
+        let (bin, ours) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        assert!(ours, "the launcher made the app's folder");
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, ours))).unwrap();
+        assert!(!paths.apps().join("wordcraft").exists(), "the app's folder was left empty");
+        assert!(paths.apps().exists(), "the folder of all the apps is shared and stays");
+    }
+
+    /// A folder that was there before the install is the user's: the removal takes the launcher's
+    /// two folders and leaves it, empty as it is.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_keeps_a_folder_it_did_not_make() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        std::fs::create_dir_all(paths.apps().join("wordcraft")).unwrap();
+        let file = wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        let (bin, ours) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        assert!(!ours, "the folder was there before");
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, ours))).unwrap();
+        assert!(paths.apps().join("wordcraft").is_dir(), "a folder the launcher did not make was removed");
+        // The same when the record is gone or never listed folders.
+        assert!(linux::remove_tree(app, &paths, None).is_err());
+    }
+
+    /// An update keeps the ownership the first install recorded.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn an_update_of_a_tarball_app_keeps_the_ownership_of_its_folder() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file = wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        let (_, first) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        let (bin, second) = linux::install_tree_owning(app, &file, &paths, first).unwrap();
+        assert!(first && second);
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, second))).unwrap();
+        assert!(!paths.apps().join("wordcraft").exists());
+    }
+
+    /// A file of the user in the app's folder keeps the folder; the launcher takes only its own two.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_keeps_its_folder_when_it_holds_something_of_the_user() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file = wordcraft_tarball(dir.path(), &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        let (bin, ours) = linux::install_tree_owning(app, &file, &paths, false).unwrap();
+        let mine = paths.apps().join("wordcraft/notes.txt");
+        std::fs::write(&mine, "mine").unwrap();
+        linux::remove_tree(app, &paths, Some(&tarball_record(&paths, bin, ours))).unwrap();
+        assert_eq!(std::fs::read_to_string(mine).unwrap(), "mine");
     }
 
     #[cfg(target_os = "linux")]
@@ -6529,6 +6785,7 @@ mod shared_selection_cleanup_tests {
             installed_at: 1,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let result = complete_nightly_install(&download, Some(&snapshot), |selected| {
             assert_eq!(selected, snapshot);

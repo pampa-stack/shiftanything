@@ -1,0 +1,99 @@
+### notepad_a
+### detect
+BEFORE none
+EXIT=0
+### install v0.14
+BEFORE none
+RELEASE_JSON C:\sq\w103\releases\notepadnext-v0.14.json
+OFFICIAL https://github.com/dail8859/NotepadNext/releases/download/v0.14/NotepadNext-v0.14-win64.zip bytes=14608545 sha256=1dfd6013245668489ba60ee37a283a03f32533110c764c6a658ea3f8726b2b04
+PINNED v0.14 from GitHub
+AFTER version=0.14.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+VERIFIED NotepadNext-v0.14-win64.zip v0.14 bytes=14608545 sha256=1dfd6013245668489ba60ee37a283a03f32533110c764c6a658ea3f8726b2b04
+PASS install 4.6s: Notepad Next installed: 0.14.0
+EXIT=0
+MARKER_SHA256_BEFORE 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### launch
+BEFORE version=0.14.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+### window
+NO_WINDOW
+
+### notepad_diag
+EXIT=-1073741515
+VCRUNTIME=False
+MSVCP=False
+
+### runtime_setup
+FILE BYTES=18863624 SHA256=9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9 VERSION=14.52.37029.0
+SIGNATURE=Valid
+INSTALL_EXIT=0 VCRUNTIME=True MSVCP=True
+
+### notepad_launch
+### launch
+BEFORE version=0.14.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
+NotepadNext 6600 New 1 - [Administrator] - Notepad Next 0.14        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
+
+
+
+### window
+WINDOW 211 22 1068 700 New 1 - [Administrator] - Notepad Next
+
+### notepad_b
+### close
+
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
+NotepadNext 6600 New 1 - [Administrator] - Notepad Next 0.14        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
+
+
+
+CLOSED 1
+### update v0.15
+BEFORE version=0.14.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+RELEASE_JSON C:\sq\w103\releases\notepadnext-v0.15.json
+OFFICIAL https://github.com/dail8859/NotepadNext/releases/download/v0.15/NotepadNext-v0.15-win64.zip bytes=14671502 sha256=148aa88d706bb67a7c1f3727953ed686204be52876336971634b0223e6ed2148
+AFTER version=0.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+VERIFIED NotepadNext-v0.15-win64.zip v0.15 bytes=14671502 sha256=148aa88d706bb67a7c1f3727953ed686204be52876336971634b0223e6ed2148
+PASS update 1.6s: Notepad Next updated to 0.15.0
+EXIT=0
+### launch
+BEFORE version=0.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
+NotepadNext 6052 New 1 - [Administrator] - Notepad Next 0.15        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
+
+
+
+### window
+WINDOW 211 22 1068 700 New 1 - [Administrator] - Notepad Next
+
+### notepad_c
+### close
+
+Name          Id MainWindowTitle                        FileVersion Path
+----          -- ---------------                        ----------- ----
+NotepadNext 6052 New 1 - [Administrator] - Notepad Next 0.15        C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=0.15.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe package=
+AFTER none
+PASS uninstall 0.2s: Notepad Next was removed
+EXIT=0
+### check
+MARKER_PRESERVED C:\Users\Administrator\AppData\Roaming\ShiftQa103\notepadnext.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\notepadnext\NotepadNext.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_SHA256_AFTER 72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370

@@ -3926,6 +3926,7 @@ mod tests {
                 installed_at: 0,
                 files: vec![],
                 needs_root: false,
+                dirs: Vec::new(),
             },
         );
         assert!(host.detect(app, &manifest, &host.snapshot()).is_none());

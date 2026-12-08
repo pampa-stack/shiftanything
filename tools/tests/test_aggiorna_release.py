@@ -384,6 +384,156 @@ class ReleaseWatchTests(unittest.TestCase):
             {"platform": "windows", "size_min": 147284606, "size_max": 368947560},
         ])
 
+    def test_companion_tools_do_not_widen_the_download_intervals(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied.
+        repo = "example/editor"
+        base = f"https://github.com/{repo}/releases"
+        version = "v2.1"
+        release = {
+            "tag_name": version,
+            "html_url": f"{base}/tag/{version}",
+            "published_at": "2026-12-07T00:00:00Z",
+            "assets": [
+                {"name": name, "size": size, "browser_download_url": f"{base}/download/{version}/{name}"}
+                for name, size in {
+                    "editor-2.1-macos-universal.dmg": 200000000,
+                    "editor-2.1-x64.msi": 90000000,
+                    "editor-2.1-x86_64.AppImage": 80000000,
+                    # Companion downloads of the same release (#299): a command-line client,
+                    # an MCP bridge and the standalone server.
+                    "editor-cli-2.1-macos-universal.zip": 50000000,
+                    "editor-cli-2.1-windows-x64.zip": 30000000,
+                    "editor-server-2.1-linux-x64.tar.gz": 40000000,
+                    "editor-mcp-2.1-linux-x64.tar.gz": 10000000,
+                }.items()
+            ],
+        }
+        result, _ = updater.github_release(repo, release)
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 80000000, "size_max": 80000000},
+            {"platform": "macos", "size_min": 200000000, "size_max": 200000000},
+            {"platform": "windows", "size_min": 90000000, "size_max": 90000000},
+        ])
+
+    def test_excluded_files_never_count_even_with_platform_markers(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied.
+        repo = "example/editor"
+        base = f"https://github.com/{repo}/releases"
+        version = "v2.1"
+        release = {
+            "tag_name": version,
+            "html_url": f"{base}/tag/{version}",
+            "published_at": "2026-12-07T00:00:00Z",
+            "assets": [
+                {"name": name, "size": size, "browser_download_url": f"{base}/download/{version}/{name}"}
+                for name, size in {
+                    "editor-2.1-macos-universal.dmg": 200000000,
+                    "editor-2.1-x64.msi": 90000000,
+                    "editor-2.1-x86_64.AppImage": 80000000,
+                    "editor-2.1-windows-x64-portable.zip": 70000000,
+                    "editor-2.1-macos-universal-symbols.zip": 6000000,
+                    "editor-2.1-macos-universal-dsym.zip": 500000,
+                    "editor-src-2.1-linux-x64.tar.gz": 4000000,
+                }.items()
+            ],
+        }
+        result, _ = updater.github_release(repo, release)
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 80000000, "size_max": 80000000},
+            {"platform": "macos", "size_min": 200000000, "size_max": 200000000},
+            {"platform": "windows", "size_min": 90000000, "size_max": 90000000},
+        ])
+
+    def test_a_platform_reached_only_by_a_companion_keeps_it(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied.
+        # A card whose only download for a platform is the server is not the desktop app
+        # of #299: the server is what its users download, so the platform stays.
+        repo = "example/serverboard"
+        base = f"https://github.com/{repo}/releases"
+        version = "v1.0"
+        release = {
+            "tag_name": version,
+            "html_url": f"{base}/tag/{version}",
+            "published_at": "2026-12-07T00:00:00Z",
+            "assets": [
+                {"name": name, "size": size, "browser_download_url": f"{base}/download/{version}/{name}"}
+                for name, size in {
+                    "serverboard-1.0.dmg": 200000000,
+                    "serverboard-server-linux-x86_64.tar.gz": 40000000,
+                    "serverboard-server-windows-x64.zip": 30000000,
+                }.items()
+            ],
+        }
+        result, _ = updater.github_release(repo, release)
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 40000000, "size_max": 40000000},
+            {"platform": "macos", "size_min": 200000000, "size_max": 200000000},
+            {"platform": "windows", "size_min": 30000000, "size_max": 30000000},
+        ])
+
+    def test_an_app_that_is_itself_a_server_keeps_its_own_packages(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied.
+        # The repository name already says what the app is: its archives are the download, while a
+        # command-line client published beside them stays out of the interval.
+        repo = "example/dns-server"
+        base = f"https://github.com/{repo}/releases"
+        version = "v1.0"
+        release = {
+            "tag_name": version,
+            "html_url": f"{base}/tag/{version}",
+            "published_at": "2026-12-07T00:00:00Z",
+            "assets": [
+                {"name": name, "size": size, "browser_download_url": f"{base}/download/{version}/{name}"}
+                for name, size in {
+                    "dns-server-1.0-linux-x86_64.tar.gz": 40000000,
+                    "dns-server-1.0-linux-arm64.tar.gz": 39000000,
+                    "dns-server-cli-1.0-linux-x86_64.tar.gz": 5000000,
+                }.items()
+            ],
+        }
+        result, _ = updater.github_release(repo, release)
+        self.assertEqual(result["packages"], [
+            {"platform": "linux", "size_min": 39000000, "size_max": 40000000},
+        ])
+
+    def test_debug_symbols_policy_templates_and_seconv_stay_out_of_the_interval(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied (#377, #378).
+        for repo, names in {
+            "example/solidish": {
+                "solidish-1.0-windows-x64.msi": 90000000,
+                "solidish-1.0-windows-arm64.msi": 80000000,
+                "solidish-1.0-windows-x64.pdb.zip": 400000000,
+                "solidish-1.0-windows-policy-templates.zip": 9000,
+            },
+            "example/subtitler": {
+                "SubtitlerApp-1.0-Windows-x64.zip": 110000000,
+                "SubtitlerApp-1.0-Windows-ARM64.zip": 100000000,
+                "SeConv-Windows-x64.zip": 41000000,
+                "SeConv-Windows-ARM64.zip": 40000000,
+            },
+        }.items():
+            base = f"https://github.com/{repo}/releases"
+            release = {
+                "tag_name": "v1.0", "html_url": f"{base}/tag/v1.0", "published_at": "2026-12-07T00:00:00Z",
+                "assets": [{"name": n, "size": z, "browser_download_url": f"{base}/download/v1.0/{n}"}
+                           for n, z in names.items()],
+            }
+            result, _ = updater.github_release(repo, release)
+            real = [z for n, z in names.items() if n.startswith(("solidish-1.0-windows-x64.msi", "solidish-1.0-windows-arm64.msi", "SubtitlerApp"))]
+            self.assertEqual(result["packages"], [
+                {"platform": "windows", "size_min": min(real), "size_max": max(real)}])
+
+    def test_flathub_fallback_keeps_the_curated_source_link(self):
+        # The card links the official downloads page; Flathub only supplies version and date (#379).
+        curated = "https://example.org/downloads/"
+        self.catalog[1]["release"]["source"] = curated
+        self.catalog[1]["release"]["version"] = "3.0.0"
+        report, _, _ = self.refresh()
+        self.assertEqual(self.catalog[1]["release"]["source"], curated)
+        gimp = next(change for change in report["changes"] if change["id"] == "gimp")
+        self.assertEqual(gimp["release"]["source"], curated)
+        self.assertNotEqual(self.catalog[1]["release"]["version"], "3.0.0")
+
     def test_openrefine_recognizes_only_the_official_linux_archive(self):
         repo = "OpenRefine/OpenRefine"
         tag = "3.10.1"

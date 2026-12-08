@@ -29,7 +29,6 @@ enum SocialLink {
     Website,
     Linkedin,
     Instagram,
-    Reddit,
     X,
     Discord,
     Github,
@@ -41,7 +40,6 @@ impl SocialLink {
             Self::Website => "https://promptica.it/",
             Self::Linkedin => "https://www.linkedin.com/company/promptica/",
             Self::Instagram => "https://www.instagram.com/promptica_ai",
-            Self::Reddit => "https://www.reddit.com/user/Comfortable_Ice_4281/",
             Self::X => "https://x.com/Pampaeyes",
             Self::Discord => "https://discord.gg/Xrg2kksz2m",
             Self::Github => "https://github.com/pampa-stack/shiftanything",
@@ -370,7 +368,6 @@ mod tests {
             ("website", "https://promptica.it/"),
             ("linkedin", "https://www.linkedin.com/company/promptica/"),
             ("instagram", "https://www.instagram.com/promptica_ai"),
-            ("reddit", "https://www.reddit.com/user/Comfortable_Ice_4281/"),
             ("x", "https://x.com/Pampaeyes"),
             ("discord", "https://discord.gg/Xrg2kksz2m"),
         ] {
@@ -383,7 +380,7 @@ mod tests {
             .unwrap();
             assert_eq!(opened.as_deref(), Some(std::ffi::OsStr::new(url)));
         }
-        for value in ["https://example.com/", "file:///tmp/private", "--args", "unknown", "Discord"] {
+        for value in ["https://example.com/", "file:///tmp/private", "--args", "unknown", "Discord", "reddit"] {
             assert!(serde_json::from_value::<super::SocialLink>(serde_json::json!(value)).is_err());
         }
         let error = super::dispatch_social_link(super::SocialLink::Discord, |_| Err("opener unavailable".into())).unwrap_err();

@@ -1,0 +1,10 @@
+2026-12-08T05:22:28Z
+kill 6805
+kill 5464
+kill 5460
+regola polkit rimossa
+profilo rimosso
+nessun processo shiftanything
+nessun Xvfb
+0
+shiftanything 0.26.0

@@ -1,0 +1,5 @@
+{
+ "id": "cutter", "repo": "rizinorg/cutter", "proc": "cutter", "like": "rizin", "names": [], "exes": [], "build": 366, "wait": 40,
+ "old": {"tag": "v2.4.1", "name": "Cutter-v2.4.1-Windows-x86_64.zip", "size": 142553852, "sha256": "7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175"},
+ "new": {"tag": "v2.5.0", "name": "Cutter-v2.5.0-Windows-x86_64.zip", "size": 140530846, "sha256": "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"}
+}

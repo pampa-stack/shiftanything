@@ -523,19 +523,35 @@ fn pick_asset_inner<'a>(
 }
 
 fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
-    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) || release.prerelease {
+    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
         return None;
     }
-    let version = release.version.as_ref().filter(|v| v.pre.is_empty() && v.build.is_empty())?;
-    if release.tag != format!("v{version}") {
+    release.assets.iter().find(|asset| crate::release::localsend_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip))
+}
+
+fn kando_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
         return None;
     }
-    let name = format!("LocalSend-{version}-windows-x86-64.zip");
-    let url = format!("{}{}/{}", crate::release::download_prefix(crate::curated::LOCALSEND.repo), release.tag, name);
+    release.assets.iter().find(|asset| crate::release::kando_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip))
+}
+
+/// The portable ZIP of a table app (`windows_zip_recipe`) in `release`: only on Windows x64, only when portable ZIPs are
+/// wanted, and only the asset that matches one of the `reviewed` receipts exactly.
+fn table_zip_package<'a>(
+    release: &'a Release,
+    repo: &str,
+    platform: Platform,
+    kinds: &[PackageKind],
+    reviewed: &[Asset],
+) -> Option<(&'a Asset, PackageKind)> {
+    if platform != (Platform { os: Os::Windows, arch: Arch::X64 }) || !kinds.contains(&PackageKind::PortableZip) {
+        return None;
+    }
     release
         .assets
         .iter()
-        .find(|asset| asset.name == name && asset.url == url && asset.size > 0 && asset.sha256.as_deref().is_some_and(crate::release::is_hex64))
+        .find(|asset| crate::release::windows_zip_admitted(repo, release, asset, reviewed))
         .map(|asset| (asset, PackageKind::PortableZip))
 }
 
@@ -548,8 +564,107 @@ fn reviewed_windows_zip<'a>(
     if platform.os != Os::Windows {
         return None;
     }
+    if let Some(repo) = stems.iter().find_map(|id| crate::release::reviewed_windows_zip_repo(id)) {
+        let reviewed: Vec<Asset> = crate::release::reviewed_assets_of(repo, &release.tag);
+        return Some(table_zip_package(release, repo, platform, kinds, &reviewed));
+    }
     if stems.contains(&crate::curated::LOCALSEND.id) {
         return Some(localsend_windows_package(release, platform, kinds));
+    }
+    if stems.contains(&crate::curated::PEAZIP.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::peazip_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::PIXELORAMA.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release
+                .assets
+                .iter()
+                .find(|asset| crate::release::pixelorama_windows_asset(release, asset))
+                .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::SHOTCUT.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::shotcut_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::PENCIL2D.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::pencil2d_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::KANDO.id) {
+        return Some(kando_windows_package(release, platform, kinds));
+    }
+    if stems.contains(&crate::curated::KOPIA.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::kopia_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::CUTTER.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::cutter_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::GODOT.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::godot_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::MATERIAL_MAKER.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release
+                .assets
+                .iter()
+                .find(|asset| crate::release::material_maker_windows_asset(release, asset))
+                .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::LOGSEQ_DB.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release
+                .assets
+                .iter()
+                .find(|asset| crate::release::logseq_db_windows_asset(release, asset))
+                .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::APPFLOWY.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::appflowy_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
+        );
     }
     if stems.contains(&crate::curated::FREAC.id) {
         if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
@@ -569,6 +684,14 @@ fn reviewed_windows_zip<'a>(
                 .iter()
                 .find(|asset| crate::release::moonlight_windows_asset(release, asset))
                 .map(|asset| (asset, PackageKind::PortableZip)),
+        );
+    }
+    if stems.contains(&crate::curated::FURNACE.id) {
+        if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
+            return Some(None);
+        }
+        return Some(
+            release.assets.iter().find(|asset| crate::release::furnace_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip)),
         );
     }
     if stems.contains(&crate::curated::CAESIUM.id) {
@@ -1025,7 +1148,7 @@ pub fn official_craft_suite(stems: &[&str]) -> bool {
 
 /// The systems an app with a partial recipe was verified on: the same systems as `verified-platforms.json`, which a test
 /// compares (#149). Windows x64 is the reviewed MSI; Linux x64 an AppImage, a DEB or the Flathub route; Mac arm64 a DMG.
-pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 44] = [
+pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 46] = [
     ("atomic-chat", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("pdfsam-basic", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("qownnotes", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
@@ -1041,6 +1164,8 @@ pub(crate) const VERIFIED_SYSTEMS: [(&str, &[Platform]); 44] = [
     ("mailcraft", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("nextcloud-desktop", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("ruffle", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
+    ("pixelorama", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
+    ("peazip", &[VERIFIED_ON_WINDOWS, VERIFIED_ON_LINUX]),
     ("sigil", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("karing", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
     ("aiderdesk", &[VERIFIED_ON_MAC, VERIFIED_ON_LINUX]),
@@ -1091,10 +1216,36 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_zip_repo(id).is_some()) {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::KOPIA.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::CUTTER.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::GODOT.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::MATERIAL_MAKER.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::LOGSEQ_DB.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::APPFLOWY.id) && platform.os == Os::Windows {
+        return platform.arch == Arch::X64;
+    }
+    if stems.contains(&crate::curated::FURNACE.id) {
+        return platform == linux_x64 || platform == Platform { os: Os::Windows, arch: Arch::X64 };
+    }
     if stems.contains(&crate::curated::CAESIUM.id) {
         return platform == Platform { os: Os::Windows, arch: Arch::X64 };
     }
-    if [crate::curated::FREAC.id, crate::curated::MOONLIGHT.id].iter().any(|id| stems.contains(id)) && platform.os == Os::Windows {
+    if [crate::curated::FREAC.id, crate::curated::MOONLIGHT.id, crate::curated::KANDO.id].iter().any(|id| stems.contains(id))
+        && platform.os == Os::Windows
+    {
         return platform.arch == Arch::X64;
     }
     // A reviewed `.tar.gz` app folder is verified on Linux x86_64 and on no other system: these apps have no other route.
@@ -1182,6 +1333,14 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
     .iter()
     .any(|id| stems.contains(id))
     {
+        return false;
+    }
+    if [crate::curated::PENCIL2D.id, crate::curated::SHOTCUT.id].iter().any(|id| stems.contains(id))
+        && platform == (Platform { os: Os::Windows, arch: Arch::X64 })
+    {
+        return true;
+    }
+    if stems.contains(&crate::curated::NOTEPAD_NEXT.id) && platform.os == Os::Windows {
         return false;
     }
     // Apps whose recipe covers some systems only are offered exactly where the catalog verified them (#149).
@@ -1309,6 +1468,243 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn notepadnext_without_runtime_is_not_offered_on_windows() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        assert!(!recipe_platform_verified(&[crate::curated::NOTEPAD_NEXT.id], windows));
+    }
+
+    #[test]
+    fn reviewed_windows_zips_reject_changed_bytes_and_other_architectures() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let other_arch = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for (app, tags) in [
+            (crate::curated::PENCIL2D, ["v0.7.1", "v0.7.2"]),
+            (crate::curated::SHOTCUT, ["v26.9.27", "v26.11.15"]),
+            (crate::curated::PIXELORAMA, ["v1.2.3", "v1.2.4"]),
+            (crate::curated::PEAZIP, ["11.4.0", "11.5.0"]),
+        ] {
+            for tag in tags {
+                let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+                let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed ZIP");
+                assert_eq!(kind, PackageKind::PortableZip);
+                let name = asset.name.clone();
+                assert!(pick_asset(&release, &[app.id], other_arch, &[PackageKind::PortableZip]).is_none());
+                let asset = release.assets.iter_mut().find(|asset| asset.name == name).expect("ZIP");
+                asset.sha256 = Some("0".repeat(64));
+                assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+            }
+        }
+    }
+
+    #[test]
+    fn localsend_windows_zip_rejects_unproven_bytes_and_versions() {
+        let app = crate::curated::LOCALSEND;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v1.18.2", "v1.19.0"] {
+            let known = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, _) = pick_asset(&known, &[app.id], windows, &[PackageKind::PortableZip]).expect("proven ZIP");
+            assert_eq!(asset.name, format!("LocalSend-{}-windows-x86-64.zip", tag.trim_start_matches('v')));
+        }
+        let name = "LocalSend-1.19.0-windows-x86-64.zip";
+        let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
+            "size": 26092132, "digest": "sha256:1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
+        }]})
+        .to_string();
+        let release = crate::release::parse_github_release(&body, app.repo).expect("release");
+        assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_some());
+        let mut changed = release.clone();
+        changed.assets[0].sha256 = Some("a".repeat(64));
+        assert!(pick_asset(&changed, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        let mut changed = release.clone();
+        changed.assets[0].size += 1;
+        assert!(pick_asset(&changed, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        let other = body.replace("1.19.0", "1.20.0");
+        let other = crate::release::parse_github_release(&other, app.repo).expect("other release");
+        assert!(pick_asset(&other, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+    }
+
+    #[test]
+    fn material_maker_windows_zip_requires_the_proven_release_and_architecture() {
+        let app = crate::curated::MATERIAL_MAKER;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for tag in ["1.7", "1.8"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Windows ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("material_maker_{}_windows.zip", tag.replace('.', "_")));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            let asset = release.assets.iter_mut().find(|asset| asset.name.ends_with(".zip")).expect("ZIP");
+            asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    #[test]
+    fn logseq_db_windows_zip_requires_the_proven_release_and_architecture() {
+        let app = crate::curated::LOGSEQ_DB;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for tag in ["2.0.3", "2.0.4"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Windows ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("Logseq-win-x64-{tag}.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            let asset = release.assets.iter_mut().find(|asset| asset.name.ends_with(".zip")).expect("ZIP");
+            asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    #[test]
+    fn appflowy_windows_zip_requires_the_proven_release_and_architecture() {
+        let app = crate::curated::APPFLOWY;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for tag in ["0.15.1", "0.15.2"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Windows ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("AppFlowy-{tag}-windows-x86_64.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            let asset = release.assets.iter_mut().find(|asset| asset.name.ends_with("windows-x86_64.zip")).expect("ZIP");
+            asset.sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    #[test]
+    fn kopia_windows_zip_requires_the_reviewed_bytes() {
+        let app = crate::curated::KOPIA;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for tag in ["v0.23.0", "v0.23.1"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed KopiaUI ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("KopiaUI-{}-win.zip", tag.trim_start_matches('v')));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets.iter_mut().find(|asset| asset.name.ends_with("-win.zip")).unwrap().sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    #[test]
+    fn cutter_windows_zip_requires_the_reviewed_bytes() {
+        let app = crate::curated::CUTTER;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for tag in ["v2.4.1", "v2.5.0"] {
+            let mut release = crate::release::release_from_sums(app.repo, tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed Cutter ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("Cutter-{tag}-Windows-x86_64.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets.iter_mut().find(|asset| asset.name.ends_with("Windows-x86_64.zip")).unwrap().sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    #[test]
+    fn godot_windows_zip_requires_the_reviewed_editor_and_bytes() {
+        let app = crate::curated::GODOT;
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
+        for tag in ["4.7.1-stable", "4.7.2-stable"] {
+            let mut release = crate::release::release_from_sums(app.release_repository(), tag, &[]);
+            let (asset, kind) = pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).expect("reviewed editor");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("Godot_v{tag}_win64.exe.zip"));
+            assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets.iter_mut().find(|asset| asset.name.ends_with("win64.exe.zip")).unwrap().sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    /// The table rule against a table built here, so it is checked even while the real table is empty: a ZIP is taken only
+    /// when it is the exact receipt, on Windows x64, from a stable release whose tag names the version.
+    #[test]
+    fn a_table_zip_without_its_receipt_or_with_other_bytes_or_off_x64_is_refused() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let repo = "someone/app";
+        let name = "app-1.2.3-win.zip";
+        let receipt = Asset {
+            name: name.into(),
+            size: 1000,
+            url: format!("https://github.com/{repo}/releases/download/v1.2.3/{name}"),
+            sha256: Some("a".repeat(64)),
+        };
+        let release_with = |asset: Asset, prerelease: bool| {
+            let mut release = crate::release::release_from_sums(repo, "v1.2.3", &[]);
+            release.assets = vec![asset];
+            release.prerelease = prerelease;
+            release
+        };
+        let reviewed = [receipt.clone()];
+        let zip = [PackageKind::PortableZip];
+        // The exact receipt is taken.
+        let release = release_with(receipt.clone(), false);
+        assert_eq!(
+            table_zip_package(&release, repo, windows, &zip, &reviewed).map(|(asset, kind)| (asset.name.as_str(), kind)),
+            Some((name, PackageKind::PortableZip))
+        );
+        // No receipt for it, other bytes (digest or size), or a different file name: refused.
+        assert!(table_zip_package(&release, repo, windows, &zip, &[]).is_none(), "a ZIP without a receipt");
+        let changed_digest = Asset { sha256: Some("b".repeat(64)), ..receipt.clone() };
+        assert!(table_zip_package(&release_with(changed_digest, false), repo, windows, &zip, &reviewed).is_none(), "other digest");
+        let changed_size = Asset { size: 1001, ..receipt.clone() };
+        assert!(table_zip_package(&release_with(changed_size, false), repo, windows, &zip, &reviewed).is_none(), "other size");
+        let other_name = Asset { name: "app-1.2.3-win-other.zip".into(), ..receipt.clone() };
+        assert!(table_zip_package(&release_with(other_name, false), repo, windows, &zip, &reviewed).is_none(), "other file");
+        // Not a stable release, not the right kind, not x64, not Windows: refused.
+        assert!(table_zip_package(&release_with(receipt.clone(), true), repo, windows, &zip, &reviewed).is_none(), "a pre-release");
+        assert!(table_zip_package(&release, repo, windows, &[PackageKind::Msi], &reviewed).is_none(), "an MSI request");
+        for platform in
+            [Platform { arch: Arch::Arm64, ..windows }, Platform { os: Os::Linux, ..windows }, Platform { os: Os::MacOs, arch: Arch::Arm64 }]
+        {
+            assert!(table_zip_package(&release, repo, platform, &zip, &reviewed).is_none(), "{platform:?}");
+        }
+    }
+
+    /// Every app of the portable-ZIP table (`windows_zip_recipe`) is offered on Windows x64 only, at the exact reviewed bytes of each receipt.
+    #[test]
+    fn table_windows_zips_require_the_reviewed_bytes_and_x64() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for (id, repo, ..) in crate::windows_zips::APPS {
+            let receipts: Vec<_> = crate::windows_zips::RECEIPTS.iter().filter(|receipt| receipt.repo == *repo).collect();
+            assert!(receipts.len() >= 2, "{id} needs the receipts of two versions");
+            for receipt in receipts {
+                let mut release = crate::release::release_from_sums(repo, receipt.tag, &[]);
+                let (asset, kind) = pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).expect("reviewed ZIP");
+                assert_eq!((kind, asset.name.as_str()), (PackageKind::PortableZip, receipt.name));
+                assert!(pick_asset(&release, &[id], arm, &[PackageKind::PortableZip]).is_none());
+                assert!(pick_asset(&release, &[id], windows, &[PackageKind::Msi]).is_none());
+                assert!(recipe_platform_verified(&[id], windows) && !recipe_platform_verified(&[id], arm));
+                release.assets.iter_mut().find(|asset| asset.name == receipt.name).unwrap().sha256 = Some("0".repeat(64));
+                assert!(pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).is_none(), "changed bytes of {id} {}", receipt.tag);
+            }
+        }
+    }
+
+    #[test]
+    fn furnace_windows_zip_requires_the_proven_release_and_architecture() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for tag in ["v0.6.8.2", "v0.6.8.3"] {
+            let mut release = crate::release::release_from_sums("tildearrow/furnace", tag, &[]);
+            let (asset, kind) = pick_asset(&release, &["furnace"], windows, &[PackageKind::PortableZip]).expect("reviewed Furnace ZIP");
+            assert_eq!(kind, PackageKind::PortableZip);
+            assert_eq!(asset.name, format!("furnace-{}-win64.zip", tag.trim_start_matches('v')));
+            assert!(pick_asset(&release, &["furnace"], arm, &[PackageKind::PortableZip]).is_none());
+            release.assets[0].sha256 = Some("0".repeat(64));
+            assert!(pick_asset(&release, &["furnace"], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
 
     #[test]
     fn caesium_windows_zip_requires_the_exact_proven_release_bytes() {
@@ -1552,12 +1948,25 @@ mod tests {
                         "koharu",
                         "ueli",
                         "wasabi-wallet",
+                        "beekeeper-studio",
                     ]
                     .contains(&id)
                         && os == Os::Linux
                         && arch == Arch::X64;
                     assert_eq!(recipe_platform_verified(&[id], platform), windows || mac || linux, "{id} on {platform:?}");
                 }
+            }
+        }
+    }
+
+    /// AnythingLLM has a reviewed Linux AppImage cycle next to its Mac one: Windows and the other targets are not marked verified.
+    #[test]
+    fn anythingllm_is_verified_on_linux_x64_and_mac_only() {
+        for os in [Os::Windows, Os::MacOs, Os::Linux, Os::FreeBsd] {
+            for arch in [Arch::X64, Arch::Arm64] {
+                let platform = Platform { os, arch };
+                let verified = (os == Os::Linux && arch == Arch::X64) || (os == Os::MacOs && arch == Arch::Arm64);
+                assert_eq!(recipe_platform_verified(&["anythingllm"], platform), verified, "anythingllm on {platform:?}");
             }
         }
     }
@@ -1791,6 +2200,15 @@ mod tests {
             }
         }
         assert!(checked > 0);
+    }
+
+    #[test]
+    fn furnace_keeps_its_linux_recipe_and_flathub_route() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let id = crate::curated::FURNACE.id;
+        assert!(recipe_platform_verified(&[id], linux));
+        assert!(crate::flathub::supported(id, linux));
+        assert!(offered_on(id, &[id], linux));
     }
 
     #[test]

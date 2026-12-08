@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,21 @@ def resolve_commit(ref):
     ).strip()
 
 
+def check_catalog_edition(commit):
+    """A release carries the catalog edition built into the app, and the edition is made only at release (#344): a data PR leaves it
+    older than the lists. Stop here, before any package is built, when the edition of `commit` is older than its lists; the same check as
+    `python3 tools/catalogo_remoto.py check --release --commit COMMIT`."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import catalogo_remoto
+
+    try:
+        catalogo_remoto.check_edition_at(commit, ROOT)
+    except catalogo_remoto.Refused as why:
+        raise ValueError(f"catalog edition is not ready for a release: {why} (docs/catalogo-remoto.md, \"Pubblicare un nuovo elenco\")") from why
+    finally:
+        sys.path.remove(str(ROOT / "tools"))
+
+
 def catalog_counts(commit):
     catalog = read_json(commit, "crates/core/curated.json")
     ids = {app["id"] for app in catalog}
@@ -60,6 +76,7 @@ def main():
 
     try:
         commit = resolve_commit(args.ref)
+        check_catalog_edition(commit)
         catalog_size, counts = catalog_counts(commit)
         if args.previous:
             previous = resolve_commit(args.previous)

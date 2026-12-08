@@ -5,6 +5,12 @@ The version lives only in `[workspace.package] version` in the root `Cargo.toml`
 `.github/workflows/release.yml`, which builds every platform and creates the draft GitHub Release
 **ArtCraft Launcher v<version>** with `SHA256SUMS.txt`.
 
+**Before the release: the catalog edition.** `apps/shiftanything-tauri-proof/catalog-edition.json` (sequence, date and hashes of the
+verified-apps list built into the app) is regenerated **only here**, never in a data PR (#344). Run
+`python3 tools/catalogo_remoto.py release --out /tmp/catalogo`, merge the changed `catalog-edition.json` into `main` by PR, then check it:
+`python3 tools/catalogo_remoto.py check --release` must pass (it fails when the edition is older than the lists). Signing and publishing
+the catalog files are in [catalogo-remoto.md](catalogo-remoto.md). The `release` branch is pushed only after that.
+
 Release asset names are fixed; the launcher's own self-update and the README rely on them:
 
 | Platform | Files |

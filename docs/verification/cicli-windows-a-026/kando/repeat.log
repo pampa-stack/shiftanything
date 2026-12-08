@@ -1,0 +1,74 @@
+### Ripetizione con SHA-256 dei dati sintetici, codice fa8a90d2
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### detect
+BEFORE none
+EXIT=0
+### install v3.0.0
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\kando-v3.0.0.json
+OFFICIAL https://github.com/kando-menu/kando/releases/download/v3.0.0/Kando-win32-x64-3.0.0.zip bytes=188043026 sha256=8f97689ce88fb79499a23d0c39689149c4d6f68dc30dcbf736e3608b8432b6e2
+PINNED v3.0.0 from GitHub
+AFTER version=3.0.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe package=
+VERIFIED Kando-win32-x64-3.0.0.zip v3.0.0 bytes=188043026 sha256=8f97689ce88fb79499a23d0c39689149c4d6f68dc30dcbf736e3608b8432b6e2
+PASS install 16.4s: Kando installed: 3.0.0
+EXIT=0
+### launch
+BEFORE version=3.0.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe package=
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+
+Name    Id MainWindowTitle FileVersion Path
+----    -- --------------- ----------- ----
+kando 2880                 3.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+kando 6968                 3.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+kando 8228                 3.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+kando 9304                 3.0.0       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+
+
+
+### window
+NO_WINDOW
+CLOSED_OWN=5
+### update v3.0.1
+BEFORE version=3.0.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe package=
+RELEASE_JSON C:\sq\ct026-third\releases\kando-v3.0.1.json
+OFFICIAL https://github.com/kando-menu/kando/releases/download/v3.0.1/Kando-win32-x64-3.0.1.zip bytes=188045333 sha256=395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23
+AFTER version=3.0.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe package=
+VERIFIED Kando-win32-x64-3.0.1.zip v3.0.1 bytes=188045333 sha256=395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23
+PASS update 12.0s: Kando updated to 3.0.1
+EXIT=0
+### launch
+BEFORE version=3.0.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name    Id MainWindowTitle FileVersion Path
+----    -- --------------- ----------- ----
+kando 4944                 3.0.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+kando 9512                 3.0.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+kando 9632                 3.0.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+kando 9680                 3.0.1       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe
+
+
+
+### window
+NO_WINDOW
+CLOSED_OWN=5
+### uninstall
+BEFORE version=3.0.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe package=
+AFTER none
+PASS uninstall 0.6s: Kando was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-third\data-kando\synthetic.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\kando\kando.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-third\data-kando\synthetic.txt
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_AFTER=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_MATCH=True
+APP_DIR_PRESENT=False
+PROCESSES_LEFT=0

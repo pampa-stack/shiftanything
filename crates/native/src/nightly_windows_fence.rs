@@ -253,6 +253,7 @@ mod tests {
                 installed_at: 1,
                 files: vec![install.join("photocraft.exe")],
                 needs_root: false,
+                dirs: Vec::new(),
             },
         );
         manifest.save(&stable.manifest()).unwrap();

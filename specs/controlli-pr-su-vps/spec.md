@@ -18,7 +18,7 @@ Letti il 29 novembre 2026 (stelle e ultimo commit dalla API di GitHub).
 | Compilare per Windows da Linux | [cross-rs/cross](https://github.com/cross-rs/cross) | 8.367 | 31 ott 2026 | Apache-2.0 | Non adottato: lancia a sua volta Docker dentro Docker e non serve a un `cargo check`. |
 | Cache di compilazione | [mozilla/sccache](https://github.com/mozilla/sccache) | 8.023 | 28 nov 2026 | Apache-2.0 | Non adottato: un `target` con tetto di spazio basta e ha meno parti. |
 | Il modello dei controlli | `ci.yml` e `gate.yml` (`storytold/craft-common-actions`, 103 stelle, pubblica) | n/d | n/d | n/d | Non è una dipendenza: si leggono i comandi e si rifanno nello script. |
-| Giro con timer e blocco | `deploy/sentinella-giornaliera.sh` e le sue unità (questa repo) | n/d | in `f/pro-371-next-verification` | MIT/Apache-2.0 | Stesso stile: `flock`, copia dedicata del ramo, uscite con codici. |
+| Giro con timer e blocco | `deploy/sentinella-giornaliera.sh` e le sue unità (questa repo) | n/d | in `main` | MIT/Apache-2.0 | Stesso stile: `flock`, copia dedicata del ramo, uscite con codici. |
 
 Nessun sorgente GPL, LGPL o AGPL è stato letto.
 

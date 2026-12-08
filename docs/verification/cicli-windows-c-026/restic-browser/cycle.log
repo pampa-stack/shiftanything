@@ -1,0 +1,236 @@
+##### step r 2026-12-08T07:40:07Z
+##### step a 2026-12-08T07:40:58Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install v0.3.2
+BEFORE none
+RELEASE_JSON C:\sq\ct026-c\releases\restic-browser-v0.3.2.json
+OFFICIAL https://github.com/emuell/restic-browser/releases/download/v0.3.2/Restic-Browser-v0.3.2-windows.zip bytes=2623106 sha256=62603e4629895591caec57310a14ee1eaadd641bae08fde5de332062046d253d
+PINNED v0.3.2 from GitHub
+AFTER version=0.3.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+VERIFIED Restic-Browser-v0.3.2-windows.zip v0.3.2 bytes=2623106 sha256=62603e4629895591caec57310a14ee1eaadd641bae08fde5de332062046d253d
+PASS install 18.0s: Restic Browser installed: 0.3.2
+EXIT=0
+### launch
+BEFORE version=0.3.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name             Id MainWindowTitle FileVersion Path                                                                                     
+----             -- --------------- ----------- ----                                                                                     
+Restic-Browser 2428 Restic Browser  0.3.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe
+
+
+
+### window
+WINDOW 111 104 913 736 Restic Browser
+SHOT restic-browser-open-old.png 802 x 632 sha256=1298e6f1ccad1891c273eed19c9fcd1049ea0a7bea355808500072b638e6b4dc
+### close
+
+Name             Id MainWindowTitle FileVersion Path                                                                                     
+----             -- --------------- ----------- ----                                                                                     
+Restic-Browser 2428 Restic Browser  0.3.2       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe
+
+
+
+CLOSED 1 forced=0
+APP_DATA_FILES_1=145
+C:\Users\Administrator\AppData\Roaming\org.restic.browser\.window-state 56 fa5e438a7acd980fb4e932d5d2e47819274599a49f8efe1162052a5d7a3c651a
+C:\Users\Administrator\AppData\Roaming\org.restic.browser\logs\App.log 127 74c58e795384a91d3d19747364840bd2ff1c2d4b42c1f513b21ecff6d662ebde
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Last Version 13 e920c1dd0aa61b578a8b0281445c36665d291b37e655abc389ff39cc79bac92d
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Local State 8705 f9f5a7b0e53ac4832484068496ab3b35017f880c108772f4f8ad95c8cddc5b99
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Variations 85 b26da4f8c7e283aa74386da0229d66af14a37986b8ca828e054fc932f68dd557
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\VariationsRuntimeSeedV2 334 79071fd5ca7b2f2fa637db9daa1d5446e9dbd9b7c04dcc8e68d49bb7cdcc6586
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\VariationsSafeSeedV2 11 b4cc4174735c28360b9081be3c3d0552d8a4b3cdb54431ac00ed0d622bab6296
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\VariationsSeedV2 1300 efb3786704fe05ca08ad0925afab654cfe3f730fa1314adc777524ed0aa7301f
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\component_crx_cache\metadata.json 13 2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\BookmarkMergedSurfaceOrdering 6 4489f9e3e454748b3521eb214e0a5694d562cff3d9ff511cb456953c8f534c00
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\declarative_performance_observer.db 32768 6b77b54313df8d759334819fdad7d879f15dce045017bd11bb557dd94ce52f66
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\declarative_performance_observer.db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DIPS 36864 1b5fa676688bf3c7ab719cea69f73e397b8c379512bab200817b0e8afc242ea5
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ExtensionActivityComp 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ExtensionActivityEdge 32768 ef51ca2cb2b029ea18a7a79d035aaaf74536fe4cd9abf2dd78591b0c1b645798
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ExtensionActivityEdge-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Favicons 20480 80c585dc2536081a8bc8859ac0f5a282e00ab45a4be7f01d8ed4eaa04a7d0f23
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Favicons-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\favorites_diagnostic.log 885 929aaf004b298a73fa4813ba258c78eeaa71f8262e696f625c99c29dc6a6fa19
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\History 212992 026ab3cdf618be694e08b7c1f39111f1d912f6dd10548511109a7618f9b9ffd5
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\History-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Login Data 43008 5f8daa34697a8009be01cbfc9790e9c673c940e087bf50e4ce847b4ac8dbc66e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Login Data For Account 43008 5f8daa34697a8009be01cbfc9790e9c673c940e087bf50e4ce847b4ac8dbc66e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Login Data For Account-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Login Data-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network Action Predictor 53248 f80e317042bc1ae1487064021897a16af9c7c5b22f969388adf50603de0dd089
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network Action Predictor-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Preferences 8002 4c54d2752c416b4be828e1634744754e80c3a49b2c911fd3c5a2ed31a78b930d
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\README 182 a0c9abae18599f0a65fc654ad36251f6330794bea66b718a09d8b297f3e38e87
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Secure Preferences 9856 3035a89cc8e6c7608827766ba08920e719f3b9eb1f993b3f268d65e817975a6e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ServerCertificate 20480 6760d3a8e5f41f831b2edc09c45002a910c01011f899ef0dbe201d9e8b1ecb02
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ServerCertificate-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Vpn Tokens 28672 092030060a38d40c8611a7fd375835a54594879094f2134baf252b32721b2047
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Vpn Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Web Data 235520 229b9b8e3536e5bd9f8c1b74e8cf58f0458066d463f83f22ac2e9c171fed0655
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Web Data-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\AutofillAiModelCache\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\AutofillAiModelCache\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\AutofillStrikeDatabase\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\AutofillStrikeDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\BudgetDatabase\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\BudgetDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ClientCertificates\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\ClientCertificates\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\commerce_subscription_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\commerce_subscription_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnGraphiteCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnGraphiteCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnGraphiteCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnGraphiteCache\index 262512 15566159ea3971f4e454797a726c2421d61aab430f116363388f5a2533b37878
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnWebGPUCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnWebGPUCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnWebGPUCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\DawnWebGPUCache\index 262512 0f48cbbac028a131a708f93a49c088f96c2230c7c724adf83d94c0f21bd726f6
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\discounts_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\discounts_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\discount_infos_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\discount_infos_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\EdgeSessions\SessionRestoreLog 333 8e1f546b79abf7969c62bec7feb5c6c70950267749523674e2612ba748fb0cc6
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Rules\000003.log 38 1c43a1bda1e458863c46dfae7fb43bfb3e27802169f37320399b1dd799a819ac
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Rules\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Rules\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Rules\LOG 305 e7dd75216649116d6ec8e0ac884994f877733d7fa9eaa0338c37e4921c9fbb92
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Rules\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Scripts\000003.log 38 1c43a1bda1e458863c46dfae7fb43bfb3e27802169f37320399b1dd799a819ac
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Scripts\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Scripts\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Scripts\LOG 309 58c4e95eaedbf99aadec8df86ed4e3aca7c177e5962cad6ec3fab28d79acc1f8
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension Scripts\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension State\000003.log 114 e2610960c3757d1757f206c7b84378efa22d86dcf161a98096a5f0e56e1a367e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension State\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension State\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension State\LOG 305 f5ef90505418576cc70342b5d63bd6753ad998c0d12cfd78590a1dc943cf957e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Extension State\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Feature Engagement Tracker\EventDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Feature Engagement Tracker\EventDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Local Storage\leveldb\000003.log 30 8bd2ea70a0b70c91de138a5b87c7936c6a6fa7c4275c54b97f4ef0ccc5b79bb4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Local Storage\leveldb\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Local Storage\leveldb\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Local Storage\leveldb\LOG 317 d55aaca7a70fdbdf4aa8c6493a37ec153eea17ee3de6f3867556c647bbe157d7
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Local Storage\leveldb\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Cookies 20480 0144a78028fc96e7d6b17868b8df03e0ebeabd70c61700af3f09f68f77c10cf3
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Cookies-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Device Bound Sessions 20480 5dea582961aea120ccfd668da5da2b09bacfa18d7d8adc3c1b741d2434ed4760
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Device Bound Sessions-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Network Persistent State 111 5dfc321417fc31359f23320ea68014ebfd793c5bbed55f77dab4180bbd4a2026
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\NetworkDataMigrated 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Reporting and NEL 36864 bb4b94c440df5c493a205aabc4d44cd7a9059a1424db1641a7c9022a2c1fa259
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Reporting and NEL-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\SCT Auditing Pending Reports 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Sdch Dictionaries 40 6028bd681dbf11a0a58dde8a0cd884115c04caa59d080ba51bde1b086ce0079d
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Trust Tokens 36864 48dc8b9acbedb0b7de6579f89e873e9434ca389b8c6ed986f705c86fd2819599
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Network\Trust Tokens-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\optimization_guide_hint_cache_store\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\optimization_guide_hint_cache_store\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\parcel_tracking_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\parcel_tracking_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\PersistentOriginTrials\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\PersistentOriginTrials\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Session Storage\000003.log 49 ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Session Storage\LOG 305 e7019cf04184dbfa7030519ce0d0e67472df6f9217ab3116f09f0ed185944402
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Shared Dictionary\db 45056 db9734c1e3001f7abd08bcc472a7b4f5daf8076eaee708f04ba98b11bd70131d
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Shared Dictionary\db-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\000003.log 69 6dafd996f6c08312d852ed4efa7e41fc21dd15d75469df29030d8e712fcd3928
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\LOG 305 2516baf02140cc9dd5eb087707f5e35eeca31291f67e3fad923aef22b643544e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\metadata\000003.log 762 61462c9666ca854e34475fba7abe31e8e78e05caa4cfca283f78769a87b8a4e1
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\metadata\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\metadata\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\metadata\LOG 323 b3dc7b82fbef3cef5b426e025549828412c0e9a7165a3b0a8ecc2f27a7e4f0c5
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\shared_proto_db\metadata\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Site Characteristics Database\000003.log 112 9093ec7b09adbb420d5140554fdc77b0bc02d7ab5f6e6967d0492e066c4846ea
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Site Characteristics Database\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Site Characteristics Database\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Site Characteristics Database\LOG 333 6dad14747f3023409ceac2ff8dcf9b6b9ed7f3dc485cd703a6e4437292107bda
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Site Characteristics Database\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Sync Data\LevelDB\000003.log 65 8ff00d859349a3ea206706cdd3fa2762ae7c8efe2fdd33a95a72fee45aac6bc4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Sync Data\LevelDB\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Sync Data\LevelDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Sync Data\LevelDB\LOG 307 13624f4c6edbaaf8553fcc7cc51acdd137e70fa97274842b77b083dbd7aa0980
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\Default\Sync Data\LevelDB\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GPUPersistentCache\DawnGraphiteCache\3VTFBHJDFNU2V4IGSN4IATDSGV2NT3ME\cache.db 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GPUPersistentCache\DawnGraphiteCache\3VTFBHJDFNU2V4IGSN4IATDSGV2NT3ME\cache.db-wal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GPUPersistentCache\DawnGraphiteCache\3VTFBHJDFNU2V4IGSN4IATDSGV2NT3ME\cache.journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GrShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GrShaderCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GrShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GrShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\GrShaderCache\index 262512 a982ac7d5127cc1ccc81b0fcf970a5eb3e1811469abe7112b3537cc0aa346e6d
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\ShaderCache\data_0 8192 d6a5fe39cd672781b256e0e3102f7022635f1d4bb7cfcc90a80fffe4d0f3877e
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\ShaderCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\ShaderCache\data_2 8192 ec1702806f4cc7c42a82fc2b38e89835fde7c64bb32060e0823c9077ca92efb7
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\ShaderCache\data_3 8192 e09f42c398d688dce168570291f1f92d079987deda3099a34adb9e8c0522b30c
+C:\Users\Administrator\AppData\Local\org.restic.browser\EBWebView\ShaderCache\index 262512 72c61a59c269e1803e8d9d41b9f9e8324d7c5f5280fa67aabd353733e6917c2e
+##### step b 2026-12-08T07:41:43Z
+### update v0.3.3
+BEFORE version=0.3.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+RELEASE_JSON C:\sq\ct026-c\releases\restic-browser-v0.3.3.json
+OFFICIAL https://github.com/emuell/restic-browser/releases/download/v0.3.3/Restic-Browser-v0.3.3-windows.zip bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+AFTER version=0.3.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+VERIFIED Restic-Browser-v0.3.3-windows.zip v0.3.3 bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+PASS update 1.6s: Restic Browser updated to 0.3.3
+EXIT=0
+DATA_AFTER_UPDATE_SAME=True
+### launch
+BEFORE version=0.3.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name              Id MainWindowTitle FileVersion Path                                                                                     
+----              -- --------------- ----------- ----                                                                                     
+Restic-Browser 10136 Restic-Browser  0.3.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe
+
+
+
+### window
+WINDOW 403 267 861 415 Restic-Browser
+CLICK 818 390
+### window
+WINDOW 33 26 835 658 Restic Browser
+SHOT restic-browser-open-new.png 802 x 632 sha256=d2e0a9cc3095b9a16c63d320fa254bb83213fcae5a280b1a0d5fd66767d72d75
+### close
+
+Name              Id MainWindowTitle FileVersion Path                                                                                     
+----              -- --------------- ----------- ----                                                                                     
+Restic-Browser 10136 Restic Browser  0.3.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe
+
+
+
+CLOSED 1 forced=0
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T07:41:49Z
+### uninstall
+BEFORE version=0.3.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+AFTER none
+PASS uninstall 0.2s: Restic Browser was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+DATA_AFTER_REMOVE_SAME=True
+PROCESSES_LEFT=0
+CYCLE_DONE restic-browser

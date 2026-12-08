@@ -1574,7 +1574,7 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
 /// refused before anything is fetched: a file nothing vouches for is never installed (#90).
 /// Returns the file and the checksum it was checked against.
 pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> Result<(PathBuf, String), String> {
-    if !release::valid_file_name(&asset.name) {
+    if !release::valid_file_name(&asset.name) || (asset.name.contains(' ') && !release.assets.contains(asset)) {
         return Err("the release has an unexpected file name".into());
     }
     let sha = match &asset.sha256 {
@@ -1587,6 +1587,9 @@ pub(crate) fn download(release: &Release, asset: &Asset, job: &mut Job<'_>) -> R
             asset.name
         ));
     };
+    if asset.name.contains(' ') && (asset.size == 0 || sha.len() != 64 || !sha.bytes().all(|byte| byte.is_ascii_hexdigit())) {
+        return Err("the release has an incomplete size or checksum receipt".into());
+    }
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
     job.http.download(&asset.url, &dest, asset.size, &sha, job.stop, &mut |t| match t {
@@ -5633,6 +5636,61 @@ mod tests {
         assert!(requests.lock().unwrap().is_empty());
         assert!(phases.is_empty());
         assert!(!missing.exists());
+    }
+
+    #[test]
+    fn official_spaced_download_names_require_exact_asset_and_receipt() {
+        use crate::http::tests::body;
+        let (body, sha) = body();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let http = Http::new().unwrap();
+        let mut phase = |_| ();
+        let mut job = Job {
+            http: &http,
+            paths: &paths,
+            stop: &Stop::default(),
+            phase: &mut phase,
+            install_locations: &InstallLocations::default(),
+            replace: false,
+            approved_path: None,
+            downgrade: None,
+            batch: None,
+            place: None,
+            put_back: None,
+        };
+        for name in ["Wireshark 4.6.10.dmg", "Wireshark 5.0.0.dmg", "Own official disk image.dmg"] {
+            let asset =
+                Asset { name: name.into(), size: body.len() as u64, url: "https://example.test/official.dmg".into(), sha256: Some(sha.clone()) };
+            let release = Release { assets: vec![asset.clone()], ..Release::default() };
+            let dest = download_path(&paths, &asset);
+            std::fs::create_dir_all(dest.parent().unwrap()).unwrap();
+            std::fs::write(&dest, &body).unwrap();
+            assert_eq!(download(&release, &asset, &mut job).unwrap().0, dest);
+            for changed in [
+                Asset { name: name.to_ascii_lowercase(), ..asset.clone() },
+                Asset { url: "https://example.test/other.dmg".into(), ..asset.clone() },
+                Asset { size: asset.size + 1, ..asset.clone() },
+                Asset { sha256: Some("f".repeat(64)), ..asset.clone() },
+            ] {
+                assert!(download(&release, &changed, &mut job).unwrap_err().contains("unexpected file name"));
+            }
+            assert!(download(&Release::default(), &asset, &mut job).unwrap_err().contains("unexpected file name"));
+            for bad in ["../a b.dmg", "a /b.dmg", "a \\b.dmg", "a ..b.dmg", "a\tb.dmg", "a\nb.dmg", "a\0b.dmg", "-a b.dmg", "a b.dmg ", "a b.dmg."] {
+                let changed = Asset { name: bad.into(), ..asset.clone() };
+                let official = Release { assets: vec![changed.clone()], ..Release::default() };
+                assert!(download(&official, &changed, &mut job).unwrap_err().contains("unexpected file name"));
+            }
+            for incomplete in [
+                Asset { size: 0, ..asset.clone() },
+                Asset { sha256: None, ..asset.clone() },
+                Asset { sha256: Some("broken".into()), ..asset.clone() },
+            ] {
+                let official = Release { assets: vec![incomplete.clone()], ..Release::default() };
+                assert!(download(&official, &incomplete, &mut job).is_err());
+            }
+            assert_eq!(std::fs::read(dest).unwrap(), body);
+        }
     }
 
     #[test]

@@ -556,7 +556,7 @@ fn download_suffix_ok(rest: &str) -> bool {
     let (Some(tag), Some(name), None) = (parts.next(), parts.next(), parts.next()) else {
         return false;
     };
-    valid_tag(tag) && valid_file_name(name)
+    valid_tag(tag) && valid_file_name(&name.replace("%20", " "))
 }
 
 /// Any `.` or `..` path segment that could climb out of the repository.
@@ -855,7 +855,10 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
                     let name = a["name"].as_str().filter(|n| valid_file_name(n))?.to_string();
                     let url = a["browser_download_url"]
                         .as_str()
-                        .filter(|u| download_url_under(u, &prefix) && *u == format!("{prefix}{tag}/{name}"))?
+                        .filter(|u| {
+                            download_url_under(u, &prefix)
+                                && (*u == format!("{prefix}{tag}/{name}") || *u == format!("{prefix}{tag}/{}", name.replace(' ', "%20")))
+                        })?
                         .to_string();
                     let sha256 = a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).filter(|h| is_hex64(h)).map(str::to_ascii_lowercase);
                     // Reviewed package bytes, tied to this exact official repository/tag/name.
@@ -4044,10 +4047,17 @@ pub fn parse_sha256sums(text: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-/// A bare file name we'd be willing to save: only `[A-Za-z0-9._+-]`, no leading or trailing dot,
-/// and not a name Windows reserves for a device (`CON`, `nul.txt`, `COM1.msi`).
+/// A bare file name we'd be willing to save: ASCII letters, digits, `._+-` and internal
+/// spaces; no traversal, leading option/space/dot, trailing space/dot or Windows device name.
+/// Native downloads additionally bind a spaced name to the release's exact asset receipt.
 pub fn valid_file_name(name: &str) -> bool {
-    name.len() <= 200 && !name.starts_with('.') && !name.ends_with('.') && plain_name(name) && !windows_device(name)
+    !name.is_empty()
+        && name.len() <= 200
+        && !name.starts_with(['.', '-', ' '])
+        && !name.ends_with(['.', ' '])
+        && !name.contains("..")
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-+ ".contains(&b))
+        && !windows_device(name)
 }
 
 fn windows_device(name: &str) -> bool {
@@ -5131,6 +5141,33 @@ mod tests {
     }
 
     #[test]
+    fn github_spaced_asset_keeps_exact_official_name_and_encoded_url() {
+        let name = "Own official disk image.dmg";
+        let make = |suffix: &str| {
+            let mut value: serde_json::Value = serde_json::from_str(&api_json("unused")).unwrap();
+            value["assets"][0]["name"] = name.into();
+            value["assets"][0]["browser_download_url"] = format!("{}v0.5.0/{suffix}", download_prefix(REPO)).into();
+            parse_github_release(&value.to_string(), REPO).unwrap()
+        };
+        for suffix in [name, "Own%20official%20disk%20image.dmg"] {
+            let parsed = make(suffix);
+            assert_eq!(parsed.assets[0].name, name);
+            assert_eq!(parsed.assets[0].sha256.as_deref(), Some(HASH));
+            assert_eq!(parsed.assets[0].size, 123);
+        }
+        for suffix in [
+            "own%20official%20disk%20image.dmg",
+            "Own%2520official%2520disk%2520image.dmg",
+            "../Own%20official%20disk%20image.dmg",
+            "Own%20official%2fdisk%20image.dmg",
+            "Own%20official%5cdisk%20image.dmg",
+            "Own%20official%20disk%20image.dmg%20",
+        ] {
+            assert!(make(suffix).assets.is_empty(), "{suffix}");
+        }
+    }
+
+    #[test]
     fn drops_downloads_that_point_elsewhere() {
         for url in ["https://evil.example/photocraft.dmg", "https://github.com/storytold/other/releases/download/v1/x.dmg", "javascript:alert(1)"] {
             let r = parse_github_release(&api_json(url), REPO).unwrap();
@@ -5435,7 +5472,6 @@ mod tests {
             ".hidden",
             "c:x",
             "x\u{0}",
-            "a b.dmg",
             "a%2e.msi",
             "a#b",
             "evil\u{202e}gpj.exe",
@@ -5458,8 +5494,19 @@ mod tests {
             "COM10.txt",
             "COM0.msi",
             "lpt0",
+            "Own official disk image.dmg",
         ] {
             assert!(valid_file_name(good), "{good:?}");
+        }
+    }
+
+    #[test]
+    fn spaced_file_names_keep_path_and_shell_boundaries() {
+        assert!(valid_file_name("Wireshark 4.6.10.dmg"));
+        assert!(valid_file_name("Wireshark 5.0.0.dmg"));
+        for bad in ["a /b.dmg", "a \\b.dmg", "a ..b.dmg", "a\tb.dmg", "a\nb.dmg", "a\rb.dmg", "a\0b.dmg", "-a b.dmg", " a.dmg", "a.dmg ", "a b.dmg."]
+        {
+            assert!(!valid_file_name(bad), "{bad:?}");
         }
     }
 

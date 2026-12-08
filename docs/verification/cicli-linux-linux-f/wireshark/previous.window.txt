@@ -1,0 +1,24 @@
+
+xwininfo: Window id: 0x200007 "The Wireshark Network Analyzer"
+
+  Absolute upper-left X:  20
+  Absolute upper-left Y:  20
+  Relative upper-left X:  20
+  Relative upper-left Y:  20
+  Width: 985
+  Height: 623
+  Depth: 24
+  Visual: 0x21
+  Visual Class: TrueColor
+  Border width: 0
+  Class: InputOutput
+  Colormap: 0x200006 (not installed)
+  Bit Gravity State: NorthWestGravity
+  Window Gravity State: NorthWestGravity
+  Backing Store State: NotUseful
+  Save Under State: no
+  Map State: IsViewable
+  Override Redirect State: no
+  Corners:  +20+20  -435+20  -435-437  +20-437
+  -geometry 985x623+20+20
+

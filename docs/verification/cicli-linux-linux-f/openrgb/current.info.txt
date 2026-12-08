@@ -1,0 +1,21 @@
+INFO 
+INFO OpenRGB - Open source RGB lighting control that doesn't depend on manufacturer
+INFO software
+INFO 
+INFO           ID: org.openrgb.OpenRGB
+INFO          Ref: app/org.openrgb.OpenRGB/x86_64/stable
+INFO         Arch: x86_64
+INFO       Branch: stable
+INFO      Version: 1.1
+INFO      License: GPL-2.0-or-later
+INFO       Origin: flathub
+INFO   Collection: org.flathub.Stable
+INFO Installation: user
+INFO    Installed: 16.5 MB
+INFO      Runtime: org.kde.Platform/x86_64/6.10
+INFO          Sdk: org.kde.Sdk/x86_64/6.10
+INFO 
+INFO       Commit: d31fbdcf941d13968283725f010b0517f450c1a9025319deb45ec7e8a4698e33
+INFO       Parent: 44f0615c7220f77a82fa0bc85016e043481f6f82dd731a31b958478a8c40c656
+INFO      Subject: Update to OpenRGB 1.1 (9de864efd653)
+INFO         Date: 2026-10-17 00:54:47 +0000

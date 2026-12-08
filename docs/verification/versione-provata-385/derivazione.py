@@ -4,8 +4,9 @@
 Per ogni (sistema, architettura, app): il commit che ha messo l'app nell'elenco (in modo continuo fino a oggi) →
 la versione che la scheda aveva in quel commit (`crates/core/curated.json`) → la conferma nei referti di
 `docs/verification/`:
-  - `commit`  : un file di referto cambiato in quello stesso commit nomina l'app e la versione;
-  - `referti` : una riga di un referto di oggi nomina l'app e la versione;
+  - `commit`  : una RIGA di un file di referto cambiato in quello stesso commit nomina l'app e la versione;
+  - `referti` : una riga di un referto di oggi nomina l'app e la versione e parla di un ciclo (→, installa, aggiorna, verificat…);
+    per i nomi comuni (nomi corti o parole di tutti i giorni: free, orca, element…) vale solo `commit`;
   - altrimenti la voce è `sconosciuta` (non si indovina).
 Uso: derivazione.py [--tsv FILE] > verified-versions.json   (da lanciare nella radice del repo, con la storia completa)
 """
@@ -35,6 +36,15 @@ def first_commits():
             added.pop(key, None)
         previous = now
     return added
+
+
+CYCLE = re.compile(r"→|->|install|aggiorn|update|ciclo|cycle|verific|verified|proven|prova")
+GENERIC = {"free", "builder", "drawing", "element", "orca", "paseo", "zen", "kate", "ice", "stats", "ark", "koko", "workbench",
+           "fragments", "bazaar", "evolution", "apostrophe", "alpaca", "actual", "cutter", "doop", "handy", "kap", "kando"}
+
+
+def generic(card):
+    return card["id"] in GENERIC or len(card["id"]) <= 4
 
 
 def version_pattern(version):
@@ -88,9 +98,10 @@ def main():
             if version:
                 pattern = version_pattern(version)
                 name = card["name"].lower()
-                if any(pattern.search(t) and (app_id in t or name in t) for t in docs.values()):
+                word = re.compile(r"(?<![\w-])(" + re.escape(app_id) + "|" + re.escape(name) + r")(?![\w-])")
+                if any(pattern.search(line) and word.search(line) for text in docs.values() for line in text.split("\n") if len(line) < 2000):
                     result, proof = version, "commit"
-                elif any(pattern.search(line) for line in hits.get(app_id, [])):
+                elif not generic(card) and any(pattern.search(line) and CYCLE.search(line) for line in hits.get(app_id, [])):
                     result, proof = version, "referti"
             out.setdefault(system, {}).setdefault(arch, {})[app_id] = result
             how.append((system, arch, app_id, result, proof, commit[:8]))

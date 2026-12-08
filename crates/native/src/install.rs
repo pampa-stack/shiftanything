@@ -308,6 +308,21 @@ fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
     process::is_running(entry)
 }
 
+/// Stops every program without a window this launcher started from under `apps` (it is closing).
+#[cfg(target_os = "linux")]
+pub fn stop_services_under(apps: &Path) {
+    servizio::stop_under(apps);
+}
+
+/// Stops the program without a window that this launcher started from the app's folder (before an update or a
+/// removal, which refuse a running app). A copy that somebody else started is left alone and still blocks them.
+#[cfg(target_os = "linux")]
+fn stop_own_service(app: &CraftApp, entry: &Path) {
+    if let Some(folder) = archivi_gz::app_folder(app, entry) {
+        servizio::stop_in(&folder);
+    }
+}
+
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
 /// way an update does. A macOS bundle is moved aside and moved back if the swap fails. An
 /// AppImage the launcher installed (`previous` records it) is renamed in whole, and the old file
@@ -497,6 +512,10 @@ fn install_at_with_profile(
     let destination = destination(app, kind, existing, previous, job.install_locations)?;
     #[cfg(windows)]
     let destination = msi_update_folder(app, kind, existing, destination);
+    #[cfg(target_os = "linux")]
+    if let Some(inst) = existing {
+        stop_own_service(app, Path::new(&inst.location));
+    }
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
         && is_app_running(app, Path::new(&inst.location))
@@ -1679,6 +1698,8 @@ pub fn uninstall(
     if let Some(msg) = managed_elsewhere(app, installed, true) {
         return Err(msg);
     }
+    #[cfg(target_os = "linux")]
+    stop_own_service(app, &path);
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
         && is_app_running(app, &path)
     {
@@ -1789,15 +1810,17 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if path.starts_with(paths.apps()) => {
             let mut cmd = process::command(path);
-            // A program without a window starts with the reviewed arguments when the user gave none: they bind it to the
-            // loopback address and keep its data in the app folder.
+            // A program without a window: the recipe's arguments always stay (after the user's, who can't change the address
+            // or the data folder), it only starts as the user and on a free port, and it is stopped when the check fails.
             let service = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.service.as_ref());
             match service {
-                Some(service) if args.is_empty() => cmd.args(service.args),
-                _ => cmd.args(args),
-            };
-            if let Some(service) = service {
-                cmd.envs(service.env.iter().copied());
+                Some(service) => {
+                    cmd.args(service.command_line(args)?);
+                    cmd.envs(service.env.iter().copied());
+                }
+                None => {
+                    cmd.args(args);
+                }
             }
             // An app folder from a reviewed archive keeps its settings inside itself and runs with
             // the user's home, as its menu entry does: a home inside the folder would be replaced
@@ -1815,11 +1838,9 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
             if let Some(dir) = path.parent() {
                 cmd.current_dir(dir);
             }
-            process::start_desktop_app(cmd, &log)?;
-            // "Open" of a program without a window means it answers on its port (#358); the answer is the success.
-            match service {
-                Some(service) => archivi_gz::wait_for_service(service, std::time::Duration::from_secs(90)).map(|_| ()),
-                None => Ok(()),
+            match (service, path.parent()) {
+                (Some(service), Some(folder)) => servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90)),
+                _ => process::start_desktop_app(cmd, &log),
             }
         }
         _ if cfg!(target_os = "macos") && path.extension().is_some_and(|e| e == "app") => process::open_app(path, args),
@@ -2717,6 +2738,8 @@ pub(crate) mod linux {
 mod archive_tree;
 #[cfg(target_os = "linux")]
 mod archivi_gz;
+#[cfg(target_os = "linux")]
+pub(crate) mod servizio;
 
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;

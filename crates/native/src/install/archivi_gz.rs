@@ -51,32 +51,22 @@ pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Path
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
 
-/// Waits until the service of a recipe without a window answers on the loopback port: one `GET` per half second
-/// until `limit`, the answer's status being one of the recipe's. The address is always `127.0.0.1`; nothing the
-/// service says is read beyond its status line.
-pub fn wait_for_service(service: &Service, limit: std::time::Duration) -> Result<u16, String> {
+/// One `GET` of the service's check path on the loopback port: the status when it is one of the recipe's.
+pub fn answers_once(service: &Service) -> Result<u16, String> {
     use std::io::{Read, Write};
-    let end = std::time::Instant::now() + limit;
-    let mut last = format!("nothing listens on port {}", service.port);
-    loop {
-        let addr = std::net::SocketAddr::from(([127, 0, 0, 1], service.port));
-        if let Ok(mut stream) = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_secs(2)) {
-            let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(5)));
-            let request = format!("GET {} HTTP/1.0\r\nHost: 127.0.0.1:{}\r\nConnection: close\r\n\r\n", service.path, service.port);
-            let mut head = [0u8; 64];
-            if stream.write_all(request.as_bytes()).is_ok() {
-                let read = stream.read(&mut head).unwrap_or(0);
-                match status_of(&head[..read]) {
-                    Some(status) if service.status.contains(&status) => return Ok(status),
-                    Some(status) => last = format!("port {} answers {status}, not one of {:?}", service.port, service.status),
-                    None => last = format!("port {} does not answer with HTTP", service.port),
-                }
-            }
-        }
-        if std::time::Instant::now() >= end {
-            return Err(last);
-        }
-        std::thread::sleep(std::time::Duration::from_millis(500));
+    let addr = std::net::SocketAddr::from(([127, 0, 0, 1], service.port));
+    let Ok(mut stream) = std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_secs(2)) else {
+        return Err(format!("nothing listens on port {}", service.port));
+    };
+    let _ = stream.set_read_timeout(Some(std::time::Duration::from_secs(5)));
+    let request = format!("GET {} HTTP/1.0\r\nHost: 127.0.0.1:{}\r\nConnection: close\r\n\r\n", service.path, service.port);
+    let mut head = [0u8; 64];
+    stream.write_all(request.as_bytes()).map_err(|error| format!("port {} doesn't take the request ({error})", service.port))?;
+    let read = stream.read(&mut head).unwrap_or(0);
+    match status_of(&head[..read]) {
+        Some(status) if service.status.contains(&status) => Ok(status),
+        Some(status) => Err(format!("port {} answers {status}, not one of {:?}", service.port, service.status)),
+        None => Err(format!("port {} does not answer with HTTP", service.port)),
     }
 }
 
@@ -211,11 +201,10 @@ mod tests {
         });
         let healthy = Service { args: &[], env: &[], port, path: "/healthz", status: &[200] };
         let wrong_status = Service { args: &[], env: &[], port, path: "/other", status: &[200, 302] };
-        let limit = std::time::Duration::from_secs(5);
-        assert_eq!(wait_for_service(&healthy, limit), Ok(200));
-        assert!(wait_for_service(&wrong_status, std::time::Duration::from_millis(600)).unwrap_err().contains("503"));
+        assert_eq!(answers_once(&healthy), Ok(200));
+        assert!(answers_once(&wrong_status).unwrap_err().contains("503"));
         let closed = Service { args: &[], env: &[], port: 1, path: "/", status: &[200] };
-        assert!(wait_for_service(&closed, std::time::Duration::from_millis(100)).is_err());
+        assert!(answers_once(&closed).is_err());
     }
 
     #[test]

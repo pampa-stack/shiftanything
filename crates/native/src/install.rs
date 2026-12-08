@@ -311,16 +311,19 @@ fn is_app_running(app: &CraftApp, entry: &Path) -> bool {
 /// Stops every program without a window this launcher started from under `apps` (it is closing).
 #[cfg(target_os = "linux")]
 pub fn stop_services_under(apps: &Path) {
-    servizio::stop_under(apps);
+    if let Err(error) = servizio::stop_under(apps) {
+        log::error!("a program without a window is still running after the launcher closed: {error}");
+    }
 }
 
 /// Stops the program without a window that this launcher started from the app's folder (before an update or a
 /// removal, which refuse a running app). A copy that somebody else started is left alone and still blocks them.
 #[cfg(target_os = "linux")]
-fn stop_own_service(app: &CraftApp, entry: &Path) {
+fn stop_own_service(app: &CraftApp, entry: &Path) -> Result<(), String> {
     if let Some(folder) = archivi_gz::app_folder(app, entry) {
-        servizio::stop_in(&folder);
+        servizio::stop_in(&folder).map_err(|error| format!("{} is still running and could not be stopped: {error}", app.name))?;
     }
+    Ok(())
 }
 
 /// Whether going back over `existing` keeps the old copy until the new one is in place, the same
@@ -514,7 +517,7 @@ fn install_at_with_profile(
     let destination = msi_update_folder(app, kind, existing, destination);
     #[cfg(target_os = "linux")]
     if let Some(inst) = existing {
-        stop_own_service(app, Path::new(&inst.location));
+        stop_own_service(app, Path::new(&inst.location))?;
     }
     if let Some(inst) = existing
         && inst.source.launcher_can_update()
@@ -1699,7 +1702,7 @@ pub fn uninstall(
         return Err(msg);
     }
     #[cfg(target_os = "linux")]
-    stop_own_service(app, &path);
+    stop_own_service(app, &path)?;
     if matches!(installed.source, InstallSource::MacApp | InstallSource::Msi | InstallSource::AppImage | InstallSource::Launcher)
         && is_app_running(app, &path)
     {

@@ -3535,31 +3535,11 @@ pub mod macos {
         let staging = super::staging_dir(&dir)?;
         let staged = staging.path().join(&bundle);
         let (Some(src_s), Some(staged_s)) = (src.to_str(), staged.to_str()) else { return Err("unusual characters in a path".into()) };
-        // Pinta's .NET libraries and SQLite Browser 3.12.2's Qt translations store
-        // detached signatures in extended attributes. The staged copy still goes
-        // through the same signature and notarization checks.
-        let sqlite = artcraft_launcher_core::curated::DB_BROWSER_SQLITE;
-        let sqlite_legacy =
-            (app.id, app.repo) == (sqlite.id, sqlite.repo) && expect.version == Some(&artcraft_launcher_core::version::Version::new(3, 12, 2));
-        // Calibre's frozen Python library carries a detached Developer ID signature.
-        let calibre = artcraft_launcher_core::curated::CALIBRE;
-        let calibre_detached_signature = (app.id, app.repo, app.bundle, expect.team) == (calibre.id, calibre.repo, calibre.bundle, calibre.mac_team);
-        // Sigil's Python bundle also uses detached code signatures in extended attributes.
-        // MacTarXz has already authenticated the archive's exact bytes before extraction.
-        let sigil = artcraft_launcher_core::curated::SIGIL;
-        let sigil_detached_signature = (app.id, app.repo, app.bundle, expect.team) == (sigil.id, sigil.repo, sigil.bundle, sigil.mac_team);
-        let args = if app.id == artcraft_launcher_core::curated::PINTA.id
-            || sigil_detached_signature
-            || sqlite_legacy
-            || calibre_detached_signature
-            || freecad_detached_signature(app, expect)
-            || reviewed_dmg_detached_signature(app, expect)
-        {
-            ["--rsrc", "--extattr", "--noacl", src_s, staged_s]
-        } else {
-            ["--norsrc", "--noextattr", "--noacl", src_s, staged_s]
-        };
-        process::run(DITTO, &args, Duration::from_secs(600)).map_err(|reason| format!("couldn't copy the app: {reason}"))?;
+        // A non-Mach-O library may carry its code signature in extended attributes.
+        // ditto(1): --rsrc preserves forks, --extattr preserves attributes; --noacl
+        // still excludes source ACLs. Verification below remains mandatory before swap.
+        process::run(DITTO, &["--rsrc", "--extattr", "--noacl", src_s, staged_s], Duration::from_secs(600))
+            .map_err(|reason| format!("couldn't copy the app: {reason}"))?;
         if !std::fs::symlink_metadata(&staged).is_ok_and(|m| m.is_dir()) {
             return Err("the copied app is not an app directory".into());
         }
@@ -3568,67 +3548,91 @@ pub mod macos {
         Ok(dest)
     }
 
-    // The reviewed FreeCAD builds sign Contents/packages.txt through extended attributes.
-    fn freecad_detached_signature(app: &CraftApp, expect: &Expect<'_>) -> bool {
-        let freecad = artcraft_launcher_core::curated::FREECAD;
-        (app.id, app.repo, app.bundle, expect.team) == (freecad.id, freecad.repo, freecad.bundle, freecad.mac_team)
-            && expect.version.is_some_and(|version| [Version::new(1, 1, 3), Version::new(1, 1, 4)].contains(version))
+    // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess
+    // setup can exceed 0.1s; no fixture executable or third-party app is launched.
+    #[cfg(test)]
+    fn detached_fixture(root: &Path) -> (&'static CraftApp, PathBuf) {
+        let app = CraftApp::by_id("photocraft").unwrap();
+        std::fs::create_dir(root.join("Applications")).unwrap();
+        let bundle = root.join("mount/PhotoCraft.app");
+        let contents = bundle.join("Contents");
+        std::fs::create_dir_all(contents.join("MacOS")).unwrap();
+        let plist = plist::Dictionary::from_iter([
+            ("CFBundleIdentifier", plist::Value::String(app.bundle_id())),
+            ("CFBundleExecutable", plist::Value::String("PhotoCraft".into())),
+            ("CFBundleShortVersionString", plist::Value::String("1.0.0".into())),
+        ]);
+        plist::Value::Dictionary(plist).to_file_xml(contents.join("Info.plist")).unwrap();
+        let source = root.join("owned.c");
+        std::fs::write(&source, "int main(void) { return 0; }\n").unwrap();
+        let output = std::process::Command::new("/usr/bin/clang").arg(&source).arg("-o").arg(contents.join("MacOS/PhotoCraft")).output().unwrap();
+        assert!(output.status.success(), "clang: {}", String::from_utf8_lossy(&output.stderr));
+        let nested = contents.join("MacOS/owned.dll");
+        std::fs::write(&nested, "our detached-signature regression fixture\n").unwrap();
+        let output = std::process::Command::new(CODESIGN)
+            .args(["--force", "--sign", "-", "--identifier", "org.shiftanything.fixture.nested"])
+            .arg(&nested)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "sign nested: {}", String::from_utf8_lossy(&output.stderr));
+        let output = std::process::Command::new(CODESIGN).args(["--force", "--sign", "-"]).arg(&bundle).output().unwrap();
+        assert!(output.status.success(), "sign bundle: {}", String::from_utf8_lossy(&output.stderr));
+        (app, bundle)
     }
 
     #[test]
-    fn freecad_only_preserves_detached_signatures_for_reviewed_builds() {
-        use artcraft_launcher_core::curated::FREECAD;
-
-        for version in [Version::new(1, 1, 3), Version::new(1, 1, 4)] {
-            let expect = Expect { team: FREECAD.mac_team, version: Some(&version) };
-            assert!(freecad_detached_signature(&FREECAD, &expect));
-            assert!(!freecad_detached_signature(&CraftApp { repo: "example/freecad", ..FREECAD }, &expect));
-            assert!(!freecad_detached_signature(&CraftApp { bundle: Some("org.example.freecad"), ..FREECAD }, &expect));
-            assert!(!freecad_detached_signature(&FREECAD, &Expect { team: Some("0000000000"), version: Some(&version) }));
-        }
-        assert!(!freecad_detached_signature(&FREECAD, &Expect { team: FREECAD.mac_team, version: Some(&Version::new(1, 1, 5)) }));
-        assert!(!freecad_detached_signature(&FREECAD, &Expect { team: FREECAD.mac_team, version: None }));
-    }
-
-    // VideoLAN, Material Maker and Wasabi store some nested signatures
-    // in extended attributes. The staged bundles still undergo strict verification.
-    fn reviewed_dmg_detached_signature(app: &CraftApp, expect: &Expect<'_>) -> bool {
-        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC, WASABI_WALLET};
-
-        cfg!(target_arch = "aarch64")
-            && [
-                (VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)]),
-                (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)]),
-                (WASABI_WALLET, [Version::new(2, 8, 4), Version::new(2, 8, 5)]),
-            ]
-            .into_iter()
-            .any(|(recipe, versions)| {
-                (app.id, app.repo, app.bundle, app.mac_bundle_name(), expect.team)
-                    == (recipe.id, recipe.repo, recipe.bundle, recipe.mac_bundle_name(), recipe.mac_team)
-                    && expect.version.is_some_and(|version| versions.contains(version))
-            })
+    fn mac_copy_preserves_nested_detached_signatures() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let source_nested = source.join("Contents/MacOS/owned.dll");
+        let check = |path: &Path| {
+            let output = std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(path).output().unwrap();
+            assert!(output.status.success(), "{}: {}", path.display(), String::from_utf8_lossy(&output.stderr));
+        };
+        check(&source_nested);
+        check(&source);
+        let copied = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&root.path().join("Applications")),
+            None,
+            &Expect { team: None, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap();
+        let copied_nested = copied.join("Contents/MacOS/owned.dll");
+        check(&copied_nested);
+        check(&copied);
+        // A preserved signature must still detect a changed nested payload.
+        std::fs::write(&copied_nested, "changed fixture\n").unwrap();
+        assert!(
+            !std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(&copied_nested).output().unwrap().status.success()
+        );
     }
 
     #[test]
-    fn dmg_copy_only_preserves_detached_signatures_for_reviewed_builds() {
-        use artcraft_launcher_core::curated::{MATERIAL_MAKER, VLC, WASABI_WALLET};
-
-        for (app, versions, unreviewed) in [
-            (VLC, [Version::new(3, 0, 23), Version::new(3, 0, 24)], Version::new(3, 0, 25)),
-            (MATERIAL_MAKER, [Version::new(1, 7, 0), Version::new(1, 8, 0)], Version::new(1, 9, 0)),
-            (WASABI_WALLET, [Version::new(2, 8, 4), Version::new(2, 8, 5)], Version::new(2, 8, 6)),
-        ] {
-            for version in versions {
-                let expect = Expect { team: app.mac_team, version: Some(&version) };
-                assert_eq!(reviewed_dmg_detached_signature(&app, &expect), cfg!(target_arch = "aarch64"));
-                assert!(!reviewed_dmg_detached_signature(&CraftApp { mac_bundle_name: Some("Renamed"), ..app }, &expect));
-                assert!(!reviewed_dmg_detached_signature(&CraftApp { repo: "example/foreign", ..app }, &expect));
-                assert!(!reviewed_dmg_detached_signature(&CraftApp { bundle: Some("org.example.foreign"), ..app }, &expect));
-                assert!(!reviewed_dmg_detached_signature(&app, &Expect { team: None, version: Some(&version) }));
-            }
-            assert!(!reviewed_dmg_detached_signature(&app, &Expect { team: app.mac_team, version: Some(&unreviewed) }));
-            assert!(!reviewed_dmg_detached_signature(&app, &Expect { team: app.mac_team, version: None }));
-        }
+    fn mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let nested = source.join("Contents/MacOS/owned.dll");
+        std::fs::write(nested.join("..namedfork/rsrc"), "our resource fork\n").unwrap();
+        // The test-only unsigned-fixture route lets us inspect what was copied. The
+        // production signature gate must still reject this deliberately invalid bundle.
+        let copied = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&root.path().join("Applications")),
+            None,
+            &Expect { team: None, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap();
+        assert_eq!(
+            std::fs::read(copied.join("Contents/MacOS/owned.dll/..namedfork/rsrc")).unwrap(),
+            std::fs::read(nested.join("..namedfork/rsrc")).unwrap()
+        );
+        assert!(!signed_by(&copied, app.mac_team.unwrap()));
+        assert!(!std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(&copied).output().unwrap().status.success());
     }
 
     /// Unsigned fixtures are allowed only in test builds, never in production installs.

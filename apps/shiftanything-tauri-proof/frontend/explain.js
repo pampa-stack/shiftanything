@@ -276,8 +276,9 @@
     empty.hidden = visibleExplained.length > 0;
     if (readyBadge) readyBadge.textContent = String(visibleExplained.length);
 
+    // Le app non ancora spiegate non hanno FAQ: con «Con FAQ» l'elenco resta vuoto, come il contatore.
     const visiblePending = data.pending.filter(entry =>
-      matchesQuery(entry, query) && (!category || entry.category === category)
+      scope === 'all' && matchesQuery(entry, query) && (!category || entry.category === category)
     );
     pendingList.replaceChildren();
     for (const entry of visiblePending) {

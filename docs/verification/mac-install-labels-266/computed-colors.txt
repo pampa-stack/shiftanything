@@ -1,0 +1,8 @@
+Solo stringhe CSS della diagnostica temporanea. Nessuna immagine, nessuna prova del frame disegnato.
+started=true
+photocraft:disabled=false:text=Installa
+color=rgb(8, 9, 10):bg=rgb(255, 255, 255)
+fill=rgb(8, 9, 10):opacity=1
+meetily:disabled=false:text=Installa
+color=rgb(8, 9, 10):bg=rgb(255, 255, 255)
+fill=rgb(8, 9, 10):opacity=1

@@ -1,0 +1,83 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.1.6
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\freac-v1.1.6.json
+OFFICIAL https://github.com/enzo1982/freac/releases/download/v1.1.6/freac-1.1.6-windows-x64.zip bytes=21421405 sha256=1b9af77be45efbbefa6f97e7d38e76a46f0eab66e98754b6b49de75d28dcfd2f
+PINNED v1.1.6 from GitHub
+AFTER version=1.1.6 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe package=
+VERIFIED freac-1.1.6-windows-x64.zip v1.1.6 bytes=21421405 sha256=1b9af77be45efbbefa6f97e7d38e76a46f0eab66e98754b6b49de75d28dcfd2f
+PASS install 9.8s: fre:ac installed: 1.1.6
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-freac.txt
+### launch
+BEFORE version=1.1.6 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name    Id MainWindowTitle FileVersion Path
+----    -- --------------- ----------- ----
+freac 8964 Tip of the day  1.1.6.5637  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe
+
+
+
+### window
+WINDOW 442 206 838 546 Tip of the day
+
+### close
+
+Name    Id MainWindowTitle                      FileVersion Path
+----    -- ---------------                      ----------- ----
+freac 8964 fre:ac - free audio converter v1.1.6 1.1.6.5637  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe
+
+
+
+CLOSED 1
+### update v1.1.7
+BEFORE version=1.1.6 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe package=
+RELEASE_JSON C:\sq\ct025\releases\freac-v1.1.7.json
+OFFICIAL https://github.com/enzo1982/freac/releases/download/v1.1.7/freac-1.1.7-windows-x64.zip bytes=22135545 sha256=ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110
+AFTER version=1.1.7 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe package=
+VERIFIED freac-1.1.7-windows-x64.zip v1.1.7 bytes=22135545 sha256=ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110
+PASS update 2.8s: fre:ac updated to 1.1.7
+EXIT=0
+### launch
+BEFORE version=1.1.7 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name    Id MainWindowTitle FileVersion Path
+----    -- --------------- ----------- ----
+freac 9432 Tip of the day  1.1.7.5891  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe
+
+
+
+### window
+WINDOW 442 206 838 546 Tip of the day
+
+### close
+
+Name    Id MainWindowTitle                      FileVersion Path
+----    -- ---------------                      ----------- ----
+freac 9432 fre:ac - free audio converter v1.1.7 1.1.7.5891  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=1.1.7 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\freac\freac.exe package=
+AFTER none
+PASS uninstall 0.6s: fre:ac was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-freac.txt
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-freac.txt
+
+FOLDER_PRESENT=False
+PROCESS_COUNT=0
+MARKER_PRESERVED=True

@@ -1,0 +1,83 @@
+### detect
+BEFORE none
+EXIT=0
+### install v1.18.2
+BEFORE none
+RELEASE_JSON C:\sq\ct025\releases\localsend-v1.18.2.json
+OFFICIAL https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-windows-x86-64.zip bytes=26113764 sha256=737aab1829d901e1d798cddd1e5fdc06ba9dfcc9ea50cfe3805e047005d5e71a
+PINNED v1.18.2 from GitHub
+AFTER version=1.18.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe package=
+VERIFIED LocalSend-1.18.2-windows-x86-64.zip v1.18.2 bytes=26113764 sha256=737aab1829d901e1d798cddd1e5fdc06ba9dfcc9ea50cfe3805e047005d5e71a
+PASS install 4.9s: LocalSend installed: 1.18.2
+EXIT=0
+MARKER_WRITTEN C:\sq\ct025\marker-localsend.txt
+### launch
+BEFORE version=1.18.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name            Id MainWindowTitle FileVersion Path
+----            -- --------------- ----------- ----
+localsend_app 2636 LocalSend       1.18.2+64   C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe
+
+
+
+### window
+WINDOW 197 76 1083 669 LocalSend
+
+### close
+
+Name            Id MainWindowTitle FileVersion Path
+----            -- --------------- ----------- ----
+localsend_app 2636 LocalSend       1.18.2+64   C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe
+
+
+
+CLOSED 1
+### update v1.19.0
+BEFORE version=1.18.2 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe package=
+RELEASE_JSON C:\sq\ct025\releases\localsend-v1.19.0.json
+OFFICIAL https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.zip bytes=26092132 sha256=1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc
+AFTER version=1.19.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe package=
+VERIFIED LocalSend-1.19.0-windows-x86-64.zip v1.19.0 bytes=26092132 sha256=1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc
+PASS update 1.9s: LocalSend updated to 1.19.0
+EXIT=0
+### launch
+BEFORE version=1.19.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name            Id MainWindowTitle FileVersion Path
+----            -- --------------- ----------- ----
+localsend_app 2864 LocalSend       1.19.0+65   C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe
+
+
+
+### window
+WINDOW 197 76 1083 669 LocalSend
+
+### close
+
+Name            Id MainWindowTitle FileVersion Path
+----            -- --------------- ----------- ----
+localsend_app 2864 LocalSend       1.19.0+65   C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe
+
+
+
+CLOSED 1
+### uninstall
+BEFORE version=1.19.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\localsend\localsend_app.exe package=
+AFTER none
+PASS uninstall 0.3s: LocalSend was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct025\marker-localsend.txt
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct025\marker-localsend.txt
+
+FOLDER_PRESENT=False
+PROCESS_COUNT=0
+MARKER_PRESERVED=True

@@ -352,7 +352,7 @@ già ma scritto a mano, quindi va aggiunta la variabile; **no** = va aggiunto.
 | `--color-acc-line` | `#1E598C` | valore (`.bdg.acc`) |
 | `--color-acc-tint` | `#102335` | valore (`.rail button.cat.on`) |
 | `--color-link` | `#8EC7FF` | valore (`.source-link`) |
-| `--color-star` | `#DFBC73` | valore (`.star-count`) |
+| `--color-star` | `#DFBC73` | valore (`.star-count`, anche nel blocco Explain) |
 | `--color-brand-star` | `#E9FF74` | valore (`.word-star`, anello di focus) |
 | `--color-ok` | `#3ED598` | sì, `--ok` |
 | `--color-warn` | `#E8B93B` | sì, `--warn` |
@@ -372,6 +372,11 @@ già ma scritto a mano, quindi va aggiunta la variabile; **no** = va aggiunto.
 | `--radius-md` | 5 px | valore |
 | `--radius-lg` | 9 px | valore (`.icoapp`) |
 | `--spacing-cell` | 15 px | valore (margine di `.cell`) |
+| `--space-1` | 4 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-2` | 8 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-3` | 12 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-4` | 18 px | valore (padding, margini e gap del blocco Explain) |
+| `--space-5` | 24 px | valore (padding, margini e gap del blocco Explain) |
 
 In sintesi: 15 esistono già come variabili, 22 hanno il valore già in uso ma senza variabile, 1 è
 nuovo (`--color-control-line`). Nei file di design (`design.css` qui e i sorgenti su VPS2) vanno

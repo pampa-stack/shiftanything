@@ -1,0 +1,39 @@
+2026-12-07T23:50:29+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58459410432
+PROBE_SOURCE_COMMIT da3b44e52a07044948e035c911f28bc7075eb35a (sonda; ricette provvisorie del lotto)
+DATA_SHA256_BEFORE 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA_SHA256_BEFORE 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+OFFICIAL 1.8.8 AppImage https://github.com/blinkospace/blinko/releases/download/1.8.8/Blinko_1.8.8_amd64.AppImage bytes=100865216 sha256=8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 8, patch: 8 }) Launcher "/home/ubuntu/Applications/Blinko_1.8.8_amd64.AppImage"
+FILE /home/ubuntu/Applications/Blinko_1.8.8_amd64.AppImage version=1.8.8 bytes=100865216 sha256=8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+PASS blinko install 1811 ms "Blinko installed: 1.8.8"
+DIGESTS launcher=sha256sum=github 8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+OFFICIAL 1.8.8 AppImage https://github.com/blinkospace/blinko/releases/download/1.8.8/Blinko_1.8.8_amd64.AppImage bytes=100865216 sha256=8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+DETECTED before open-old: Some("1.8.8") Some((Launcher, "/home/ubuntu/Applications/Blinko_1.8.8_amd64.AppImage"))
+PASS blinko open-old 5046 ms "Launch request accepted"
+CAPTURE open-old attempts=13 area=2027520 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Blinko
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+OFFICIAL 1.8.9 AppImage https://github.com/blinkospace/blinko/releases/download/1.8.9/Blinko_1.8.9_amd64.AppImage bytes=101377216 sha256=f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+DIGESTS launcher=sha256sum=github 8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+OFFICIAL 1.8.8 AppImage https://github.com/blinkospace/blinko/releases/download/1.8.8/Blinko_1.8.8_amd64.AppImage bytes=100865216 sha256=8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94
+DETECTED before update: Some("1.8.8") Some((Launcher, "/home/ubuntu/Applications/Blinko_1.8.8_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 8, patch: 9 }) Launcher "/home/ubuntu/Applications/Blinko_1.8.9_amd64.AppImage"
+FILE /home/ubuntu/Applications/Blinko_1.8.9_amd64.AppImage version=1.8.9 bytes=101377216 sha256=f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+PASS blinko update 1884 ms "Blinko updated to 1.8.9"
+DIGESTS launcher=sha256sum=github f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+OFFICIAL 1.8.9 AppImage https://github.com/blinkospace/blinko/releases/download/1.8.9/Blinko_1.8.9_amd64.AppImage bytes=101377216 sha256=f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+DETECTED before open-new: Some("1.8.9") Some((Launcher, "/home/ubuntu/Applications/Blinko_1.8.9_amd64.AppImage"))
+PASS blinko open-new 5030 ms "Launch request accepted"
+CAPTURE open-new attempts=13 area=2027520 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=Blinko
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+OFFICIAL 1.8.9 AppImage https://github.com/blinkospace/blinko/releases/download/1.8.9/Blinko_1.8.9_amd64.AppImage bytes=101377216 sha256=f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e
+DETECTED before remove: Some("1.8.9") Some((Launcher, "/home/ubuntu/Applications/Blinko_1.8.9_amd64.AppImage"))
+PASS blinko remove 162 ms "Blinko was removed"
+DATA_SHA256_AFTER 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA_SHA256_AFTER 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-07T23:53:01+00:00	PASS NATIVE CYCLE blinko; DATA KEPT

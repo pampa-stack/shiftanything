@@ -5,7 +5,7 @@ Tre app con ciclo di pacchetto verificato su Ubuntu 24.04 x64: il backend nativo
 | App | Ciclo | Referto |
 |---|---|---|
 | Wasabi Wallet | 2.8.4 → 2.8.5 | [referto](wasabi-wallet/README.md) |
-| Koharu | 0.116.3 → 0.117.0 | [referto](koharu/README.md) (causa di #313) |
+| Koharu | 0.116.3 → 0.117.0 | [referto](koharu/README.md) (ipotesi sulla causa di #313) |
 | ueli | 9.29.1 → 9.29.2 | [referto](ueli/README.md) (con scorciatoia) |
 
-Non verificate: [Open DroneLog](non-verificate/open-dronelog/README.md) (build che chiede glibc 2.43), [Outline](non-verificate/outline-vpn/README.md) (solo build del 2023). Già documentate altrove e non riprovate: Sioyek, Restic Browser, Open Brush, Nimbalyst, v2rayA, Zoraxy, Magpie. Il resto delle schede «n–z» è server, app Windows/Mac o ha formati che il launcher non installa. [Strumento](strumento/README.md).
+Non verificate: [Open DroneLog](non-verificate/open-dronelog/README.md) (build che chiede glibc 2.43), [Outline](non-verificate/outline-vpn/README.md) (solo build del 2023). Già documentate altrove, non riprovate e non contate come verificate: Sioyek, Restic Browser, Open Brush, Nimbalyst, v2rayA, Zoraxy, Magpie (vedi [cicli Linux B](../cicli-linux-B-7dic/README.md)). Il resto delle schede «n–z» è server, app Windows/Mac o ha formati che il launcher non installa. [Strumento](strumento/README.md).

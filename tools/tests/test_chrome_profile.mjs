@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
-import {avviaFinto, fermaTutti, gruppoVivo, LIMITE_FILE} from './finto_chrome.mjs';
+import {avviaFinto, fermaTutti, gruppoVivo, LIMITE_FILE} from './aiuti/finto_chrome.mjs';
 
 function waitUntil(check) {
   return new Promise((resolve, reject) => {
@@ -54,7 +54,7 @@ for (const [scenario, senzaGancio] of [['fallisce', true], ['scade', true], ['es
     const env = {...process.env, NODE_TEST_CONTEXT: undefined, SCENARIO: scenario};
     if (senzaGancio) env.FINTO_SENZA_GANCIO = '1';
     else delete env.FINTO_SENZA_GANCIO;
-    const out = spawnSync(process.execPath, [fileURLToPath(new URL('./scenario_finto_chrome.mjs', import.meta.url))], {
+    const out = spawnSync(process.execPath, [fileURLToPath(new URL('./aiuti/scenario_finto_chrome.mjs', import.meta.url))], {
       env, encoding: 'utf8', timeout: 30000,
     });
     const trovato = out.stdout.match(/FINTO (\d+) (\S+)/);

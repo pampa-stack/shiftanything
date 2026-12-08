@@ -56,13 +56,13 @@ async function withPage(language, width, height, fn) {
         const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
         if (m) {
           debugPort = m[1];
-          resolve();
+          clearTimeout(limite); resolve();
         }
       });
-      setTimeout(() => reject(new Error('DevTools non parte')), 15000);
+      const limite = setTimeout(() => reject(new Error('DevTools non parte')), 15000);
     });
   } catch (error) {
-    await closeChromeProfile(browser, profile);  // Chrome che non parte non deve restare vivo (#350)
+    await closeChromeProfile(browser, profile).catch(() => {});  // Chrome che non parte non deve restare vivo (#350); non copre l'errore originale
     await new Promise(resolve => server.close(resolve));
     throw error;
   }

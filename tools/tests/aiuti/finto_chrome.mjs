@@ -7,7 +7,7 @@ import {spawn} from 'node:child_process';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {closeChromeProfile} from './chrome_profile.mjs';
+import {closeChromeProfile} from '../chrome_profile.mjs';
 
 // Il limite di tempo supera di poco l'attesa di SIGTERM di closeChromeProfile (8 s),
 // così il test del SIGKILL vede ancora il finto vivo; i file sono al massimo LIMITE_FILE.

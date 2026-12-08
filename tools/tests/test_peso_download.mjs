@@ -81,11 +81,11 @@ test.before(async () => {
   test.browser = browser;
   try {
     await new Promise((resolve, reject) => {
-      browser.stderr.on('data', chunk => { const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/); if (m) { test.debugPort = m[1]; resolve(); } });
-      setTimeout(() => reject(new Error('DevTools non parte')), 20000);
+      browser.stderr.on('data', chunk => { const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/); if (m) { test.debugPort = m[1]; clearTimeout(limite); resolve(); } });
+      const limite = setTimeout(() => reject(new Error('DevTools non parte')), 20000);
     });
   } catch (error) {
-    await closeChromeProfile(browser, profile);  // Chrome che non parte non deve restare vivo (#350)
+    await closeChromeProfile(browser, profile).catch(() => {});  // Chrome che non parte non deve restare vivo (#350); non copre l'errore originale
     throw error;
   }
 });

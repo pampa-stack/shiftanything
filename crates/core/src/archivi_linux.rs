@@ -413,6 +413,50 @@ pub const BACKREST: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Navidrome (a music server without a window).
+pub const NAVIDROME: crate::CraftApp = crate::CraftApp {
+    id: "navidrome",
+    name: "Navidrome",
+    tagline: "Music server with a web player and library",
+    repo: "navidrome/navidrome",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [70, 130, 180],
+    ink_light: [30, 76, 112],
+    ink_dark: [170, 208, 238],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Navidrome contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.navidrome.org"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Portainer Community Edition (a dashboard served without a window).
+pub const PORTAINER_CE: crate::CraftApp = crate::CraftApp {
+    id: "portainer-ce",
+    name: "Portainer Community Edition",
+    tagline: "Dashboard for administering containers and Docker environments",
+    repo: "portainer/portainer",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [19, 163, 203],
+    ink_light: [8, 92, 120],
+    ink_dark: [150, 220, 240],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Portainer.io",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://www.portainer.io/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
     // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
@@ -758,6 +802,112 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "backrest_Linux_x86_64.tar.gz",
                 size: 12_224_740,
                 sha256: "acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c",
+            },
+        ],
+    },
+    // Navidrome is one program (a Go server with its web pages inside) next to a LICENSE and a README. `--address` keeps it on
+    // the loopback address, and its database, cache and plugins go to `data/` of its folder (the music folder is
+    // `data/music`, which the user creates). "Open" is `/ping` answering 200 (`docs/verification/cicli-linux-linux-f/navidrome`).
+    ArchiveRecipe {
+        id: "navidrome",
+        repo: "navidrome/navidrome",
+        layout: ArchiveLayout {
+            entry: "navidrome",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "AudioVideo;Audio;Music;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &[
+                "--address",
+                "127.0.0.1",
+                "--port",
+                "4533",
+                "--datafolder",
+                "./data",
+                "--cachefolder",
+                "./data/cache",
+                "--musicfolder",
+                "./data/music",
+                "--nobanner",
+            ],
+            env: &[],
+            port: 4533,
+            path: "/ping",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v0.64.2",
+                name: "navidrome_0.64.2_linux_amd64.tar.gz",
+                size: 24_712_357,
+                sha256: "fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e",
+            },
+            Receipt {
+                tag: "v0.65.0",
+                name: "navidrome_0.65.0_linux_amd64.tar.gz",
+                size: 26_428_854,
+                sha256: "27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8",
+            },
+        ],
+    },
+    // Portainer's archive has one folder around a program (`portainer`) and its `public/` pages. Its three listeners
+    // (web `--bind`, HTTPS `--bind-https`, and the edge tunnel `--tunnel-addr`/port 8000) are all put on the loopback address;
+    // the database and the keys it makes go to `data/`. "Open" is `/api/system/status` answering 200
+    // (`docs/verification/cicli-linux-linux-f/portainer-ce`).
+    ArchiveRecipe {
+        id: "portainer-ce",
+        repo: "portainer/portainer",
+        layout: ArchiveLayout {
+            entry: "portainer",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Network;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 120, bytes: 220_000_000 },
+        flat: false,
+        service: Some(Service {
+            args: &[
+                "--bind",
+                "127.0.0.1:9000",
+                "--bind-https",
+                "127.0.0.1:9443",
+                "--tunnel-addr",
+                "127.0.0.1",
+                "--data",
+                "./data",
+                "--assets",
+                "./",
+            ],
+            env: &[],
+            port: 9000,
+            path: "/api/system/status",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "2.45.3",
+                name: "portainer-2.45.3-linux-amd64.tar.gz",
+                size: 44_172_112,
+                sha256: "ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1",
+            },
+            Receipt {
+                tag: "2.45.4",
+                name: "portainer-2.45.4-linux-amd64.tar.gz",
+                size: 44_210_087,
+                sha256: "785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc",
             },
         ],
     },

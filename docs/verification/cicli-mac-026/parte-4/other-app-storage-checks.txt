@@ -4,3 +4,4 @@ Policy aggiornata:61 test guardia/cleanup/processi PASS.
 Coperti HTTPStorages e Caches, processo invariato; STOP per proprio dominio, riavvio/processo nuovo/rimozione/link/altra radice/suffisso cache. Cache preesistente mai letta; nuovi storage di altra app attiva mai copiati o rimossi.
 BASELINE PROCESS METADATA com.macpaw.CleanMyMac4.Menu ('863', '<login-home>/Applicazioni-levate/CleanMyMac X.app/Contents/Library/LoginItems/CleanMyMac X Menu.app/Contents/MacOS/CleanMyMac X Menu', 'Mon Dec  7 18:41:15 2026', 'com.macpaw.CleanMyMac4.Menu')
 PASS SAME PID / EXECUTABLE / START / LABEL before and after; metadata only, no storage contents read or touched
+STOP su nuovo storage di altra appbaseline verificato anche al primo controllo;61testguardie ripetutiPASS.

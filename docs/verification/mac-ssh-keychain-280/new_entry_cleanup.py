@@ -142,6 +142,8 @@ class NewEntryCleanup:
             else:
                 blocked.append(name)
         for name in sorted(after.keys() - self.before.keys() - self.observed):
+            if running_app_storage_record(Path(name), self.login_home, domains, self.launchd_apps):
+                raise RuntimeError('STOP new storage of another baseline app: never copied or removed:\n' + name)
             print('CREATED outside profile: ' + name, flush=True)
             self.observed.add(name)
         if blocked:

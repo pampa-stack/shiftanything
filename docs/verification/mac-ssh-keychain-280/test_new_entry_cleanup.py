@@ -100,6 +100,7 @@ class CleanupTests(unittest.TestCase):
                 guard.check()
             created=self.login/'Library/HTTPStorages'/(domain+'.binarycookies'); created.parent.mkdir(); created.write_bytes(b'own fixture')
             with patch.object(Path,'open',side_effect=AssertionError('no personal values read')):
+                with self.assertRaisesRegex(RuntimeError,'never copied or removed'): guard.check()
                 with self.assertRaisesRegex(RuntimeError,'never copied or removed'): guard.finish({},wait=lambda _seconds:None)
             self.assertTrue(created.is_file())
             self.assertFalse((self.home/'.outside-backup').exists())

@@ -106,6 +106,8 @@
   const platformLabels = {MacOs:'macOS', Windows:'Windows', Linux:'Linux'};
   const unavailableSize = it ? 'Dimensione non disponibile' : 'Size unavailable';
   const https = url => typeof url === 'string' && url.startsWith('https://');
+  // A card with nothing to install on this system: `delivery: "repo"`, or this system listed in `repo_on`. Its main button opens the repository.
+  const repoOnly = (entry, platform) => entry?.delivery === 'repo' || Boolean(platform && Array.isArray(entry?.repo_on) && entry.repo_on.includes(platform));
   // A card that came from the signed file (`remote`) never sends the main button to its `website`: only to its repository
   // or to a source inside it. Its website is a secondary link in the detail page.
   const projectGuide = entry => [entry?.review?.source, entry?.remote ? undefined : entry?.website, entry?.repo].find(https);
@@ -244,7 +246,7 @@
   window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
-    if (delivery === 'web') return it?'Nessun download':'No download';
+    if (delivery === 'web' || repoOnly(catalogById.get(appId), snapshot.platform?.os?.toLowerCase())) return it?'Nessun download':'No download';
     if (delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
     const system = platformLabels[snapshot.platform?.os];
     return !system ? unavailableSize : it?`Dimensione non rilevata · ${system}`:`Size unavailable · ${system}`;
@@ -261,6 +263,8 @@
         }
         applyReleaseDate(node.querySelector('.release-meta > div:first-child > div:last-child'), release);
       }
+      const entry = catalogById.get(node.dataset.app);
+      if (repoOnly(entry, snapshot.platform?.os?.toLowerCase())) setText(node.querySelector('.badges > .bdg:not(a)'), 'Repository');
       const documented = !release || release.sameRelease ? documentedPackage(node.dataset.app, snapshot.platform?.os) : undefined;
       const size = release && release.size !== unavailableSize ? release.size
         : documented?.size ?? missingDownloadSize(snapshot, node.dataset.app);
@@ -286,6 +290,9 @@
       const available = app.detected && snapshot.lifecycle_enabled;
       if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update', reason:standIn};
       return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open', reason:standIn};
+    }
+    if (repoOnly(entry, platform) && https(entry.repo)) {
+      return {label:it?'Apri il repository':'Open repository', reason:it?'Qui non c’è un’app da installare: si apre il repository del progetto.':'There is no app to install here: this opens the project repository.', target:entry.repo};
     }
     if (platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
       && !entry.release?.packages?.some(pkg => pkg.platform === platform)
@@ -316,7 +323,7 @@
   function showInstallStatus(button, action, verified, platformReady, progress, proof) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');
     const heart = surface?.querySelector('button[data-favorite-app]');
-    if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop') {
+    if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop' && !repoOnly(catalogById.get(button.dataset.nativeApp), current?.platform?.os?.toLowerCase())) {
       let badge = heart.previousElementSibling;
       if (!badge?.classList.contains('install-indicator')) {
         badge = document.createElement('span');

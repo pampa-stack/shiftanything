@@ -2659,7 +2659,7 @@
     "license_url": "https://github.com/wazuh/wazuh/blob/main/LICENSE",
     "website": "https://wazuh.com/",
     "releases": "https://github.com/wazuh/wazuh/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -2716,7 +2716,7 @@
     "license_url": "https://github.com/louislam/uptime-kuma#license",
     "website": "https://uptime.kuma.pet",
     "releases": "https://github.com/louislam/uptime-kuma/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -21432,7 +21432,7 @@
     "license_url": "https://github.com/usekaneo/kaneo/blob/main/LICENSE",
     "website": "https://kaneo.app/",
     "releases": "https://github.com/usekaneo/kaneo/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -21594,7 +21594,7 @@
     "license_url": "https://github.com/makeplane/plane/blob/preview/LICENSE.txt",
     "website": "http://plane.so",
     "releases": "https://github.com/makeplane/plane/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -21782,7 +21782,7 @@
     "license_url": "https://github.com/paperless-ngx/paperless-ngx/blob/dev/LICENSE",
     "website": "http://docs.paperless-ngx.com/",
     "releases": "https://github.com/paperless-ngx/paperless-ngx/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -21878,7 +21878,7 @@
     "license_url": "https://github.com/penpot/penpot/blob/develop/LICENSE",
     "website": "https://penpot.app",
     "releases": "https://github.com/penpot/penpot/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -22176,7 +22176,7 @@
     "license_url": "https://github.com/immich-app/immich/blob/main/LICENSE",
     "website": "https://immich.app",
     "releases": "https://github.com/immich-app/immich/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -27816,7 +27816,7 @@
     "license_url": "https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE",
     "website": "https://librechat.ai/",
     "releases": "https://www.librechat.ai/docs/quick_start",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -27912,7 +27912,7 @@
     "license_url": "https://github.com/arc53/DocsGPT/blob/main/LICENSE",
     "website": "https://app.docsgpt.cloud/",
     "releases": "https://github.com/arc53/DocsGPT/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -28312,7 +28312,7 @@
     "license_url": "https://github.com/siteboon/claudecodeui/blob/main/LICENSE",
     "website": "https://github.com/siteboon/claudecodeui#deployment-options",
     "releases": "https://cloudcli.ai/download",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -28452,7 +28452,7 @@
     "license_url": "https://github.com/BloopAI/vibe-kanban/blob/main/LICENSE",
     "website": "https://github.com/BloopAI/vibe-kanban",
     "releases": "https://vibekanban.com/docs/self-hosting/deploy-docker",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -29530,7 +29530,7 @@
     "license_url": "https://github.com/docmost/docmost/blob/main/LICENSE",
     "website": "https://docmost.com",
     "releases": "https://github.com/docmost/docmost/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -29647,7 +29647,7 @@
     "license_url": "https://github.com/Leantime/leantime/blob/master/LICENSE",
     "website": "https://leantime.io",
     "releases": "https://github.com/Leantime/leantime/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -29780,7 +29780,7 @@
     "license_url": "https://github.com/opf/openproject/blob/dev/LICENSE",
     "website": "https://www.openproject.org",
     "releases": "https://github.com/opf/openproject/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -30496,7 +30496,7 @@
     "license_url": "https://github.com/InvoiceShelf/InvoiceShelf/blob/2.4.8/LICENSE",
     "website": "https://invoiceshelf.com/",
     "releases": "https://invoiceshelf.com/download",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -30592,7 +30592,7 @@
     "license_url": "https://github.com/InvoicePlane/InvoicePlane/blob/develop/LICENSE.txt",
     "website": "https://www.invoiceplane.com/",
     "releases": "https://www.invoiceplane.com/downloads",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -30705,7 +30705,7 @@
     "license_url": "https://github.com/firefly-iii/firefly-iii/blob/main/LICENSE",
     "website": "https://github.com/firefly-iii/firefly-iii",
     "releases": "https://github.com/firefly-iii/firefly-iii/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -30850,7 +30850,7 @@
     "license_url": "https://github.com/frappe/erpnext/blob/develop/license.txt",
     "website": "https://frappe.io/erpnext",
     "releases": "https://github.com/frappe/erpnext/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -30908,7 +30908,7 @@
     "license_url": "https://github.com/Dolibarr/dolibarr/blob/develop/COPYING",
     "website": "https://www.dolibarr.org/",
     "releases": "https://www.dolibarr.org/download.php",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -30966,7 +30966,7 @@
     "license_url": "https://github.com/espocrm/espocrm/blob/master/LICENSE.txt",
     "website": "https://www.espocrm.com/",
     "releases": "https://www.espocrm.com/download/",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -31061,7 +31061,7 @@
     "license_url": "https://github.com/frappe/crm/blob/develop/LICENSE",
     "website": "https://frappe.io/crm",
     "releases": "https://github.com/frappe/crm/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -31157,7 +31157,7 @@
     "license_url": "https://github.com/krayin/laravel-crm/blob/2.2/LICENSE",
     "website": "https://krayincrm.com/",
     "releases": "https://github.com/krayin/laravel-crm/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -31251,7 +31251,7 @@
     "license_url": "https://github.com/PrestaShop/PrestaShop/blob/develop/LICENSE.md",
     "website": "https://www.prestashop-project.org/",
     "releases": "https://github.com/PrestaShop/PrestaShop/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -31308,7 +31308,7 @@
     "license_url": "https://github.com/woocommerce/woocommerce/blob/trunk/license.txt",
     "website": "https://woocommerce.com/",
     "releases": "https://wordpress.org/plugins/woocommerce/",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -31366,7 +31366,7 @@
     "license_url": "https://github.com/bagisto/bagisto/blob/2.5/LICENSE",
     "website": "https://bagisto.com/",
     "releases": "https://github.com/bagisto/bagisto/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -31574,7 +31574,7 @@
     "license_url": "https://github.com/kanboard/kanboard/blob/main/LICENSE",
     "website": "https://kanboard.org/",
     "releases": "https://github.com/kanboard/kanboard/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -32062,7 +32062,7 @@
     "license_url": "https://github.com/requarks/wiki/blob/scarlett/LICENSE",
     "website": "https://js.wiki/",
     "releases": "https://github.com/requarks/wiki/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -32167,6 +32167,10 @@
     "website": "https://silverbullet.md/server",
     "releases": "https://github.com/silverbulletmd/silverbullet/releases",
     "delivery": "self-hosted",
+    "repo_on": [
+      "macos",
+      "windows"
+    ],
     "agent": [
       {
         "kind": "api",
@@ -36177,7 +36181,7 @@
     "license_url": "https://github.com/LibreTranslate/LibreTranslate/blob/main/LICENSE",
     "website": "https://libretranslate.com",
     "releases": "https://github.com/LibreTranslate/LibreTranslate/releases/tag/v1.10.0",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -36230,7 +36234,7 @@
     "license_url": "https://github.com/DrewThomasson/ebook2audiobook/blob/main/LICENSE",
     "website": "https://github.com/DrewThomasson/ebook2audiobook",
     "releases": "https://github.com/DrewThomasson/ebook2audiobook/releases/tag/v26.11.25",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "cli",
@@ -36285,7 +36289,7 @@
     "license_url": "https://github.com/Huanshere/VideoLingo/blob/main/LICENSE",
     "website": "https://docs.videolingo.io",
     "releases": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.2.0",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -36344,7 +36348,7 @@
     "license_url": "https://github.com/karakeep-app/karakeep/blob/main/LICENSE",
     "website": "https://karakeep.com",
     "releases": "https://github.com/karakeep-app/karakeep/releases/tag/v0.35.0",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "cli",
@@ -36412,7 +36416,7 @@
     "license_url": "https://github.com/lfnovo/open-notebook/blob/main/LICENSE",
     "website": "https://www.open-notebook.ai",
     "releases": "https://github.com/lfnovo/open-notebook/releases/tag/v1.15.1",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -36604,7 +36608,7 @@
     "license_url": "https://github.com/THU-MAIC/OpenMAIC/blob/main/LICENSE",
     "website": "https://github.com/THU-MAIC/OpenMAIC",
     "releases": "https://github.com/THU-MAIC/OpenMAIC/releases/tag/v1.5.0",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -36659,7 +36663,7 @@
     "license_url": "https://github.com/Tencent/WeKnora/blob/main/LICENSE",
     "website": "https://weknora.weixin.qq.com",
     "releases": "https://github.com/Tencent/WeKnora/releases/tag/v0.9.1",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -36859,7 +36863,7 @@
     "license_url": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE",
     "website": "https://www.comfy.org/",
     "releases": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.46.0",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -37009,7 +37013,7 @@
     "license_url": "https://github.com/heygen-com/hyperframes/blob/main/LICENSE",
     "website": "https://hyperframes.heygen.com",
     "releases": "https://github.com/heygen-com/hyperframes/releases/tag/v0.9.100",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "cli",
@@ -37395,7 +37399,7 @@
     "license_url": "https://github.com/apache/superset/license",
     "website": "https://superset.apache.org/",
     "releases": "https://github.com/apache/superset/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -37741,7 +37745,7 @@
     "license_url": "https://github.com/advplyr/audiobookshelf/license",
     "website": "https://audiobookshelf.org",
     "releases": "https://github.com/advplyr/audiobookshelf/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -38158,7 +38162,7 @@
     "license_url": "https://github.com/janeczku/calibre-web/license",
     "website": "https://github.com/janeczku/calibre-web",
     "releases": "https://github.com/janeczku/calibre-web/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -38406,7 +38410,7 @@
     "license_url": "https://github.com/chartdb/chartdb/blob/main/LICENSE",
     "website": "https://chartdb.io",
     "releases": "https://github.com/chartdb/chartdb/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -38658,7 +38662,7 @@
     "license_url": "https://github.com/coollabsio/coolify/license",
     "website": "https://coolify.io",
     "releases": "https://github.com/coollabsio/coolify/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -38817,7 +38821,7 @@
     "license_url": "https://github.com/cryptpad/cryptpad/license",
     "website": "https://cryptpad.org",
     "releases": "https://github.com/cryptpad/cryptpad/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -38871,7 +38875,7 @@
     "license_url": "https://github.com/documenso/documenso/license",
     "website": "https://documenso.com",
     "releases": "https://github.com/documenso/documenso/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -38944,7 +38948,7 @@
     "license_url": "https://github.com/docusealco/docuseal/license",
     "website": "https://www.docuseal.com",
     "releases": "https://github.com/docusealco/docuseal/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -39018,7 +39022,7 @@
     "license_url": "https://github.com/amir20/dozzle/license",
     "website": "https://dozzle.dev/",
     "releases": "https://github.com/amir20/dozzle/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -39112,7 +39116,7 @@
     "license_url": "https://github.com/drawdb-io/drawdb/blob/main/LICENSE",
     "website": "https://drawdb.app",
     "releases": "https://github.com/drawdb-io/drawdb/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -39857,7 +39861,7 @@
     "license_url": "https://github.com/excalidraw/excalidraw/license",
     "website": "https://excalidraw.com",
     "releases": "https://github.com/excalidraw/excalidraw/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -40430,7 +40434,7 @@
     "license_url": "https://github.com/FreshRSS/FreshRSS/license",
     "website": "https://freshrss.org",
     "releases": "https://github.com/FreshRSS/FreshRSS/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -40742,7 +40746,7 @@
     "license_url": "https://github.com/grafana/grafana/license",
     "website": "https://grafana.com/oss/grafana/",
     "releases": "https://github.com/grafana/grafana/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -40949,7 +40953,7 @@
     "license_url": "https://github.com/home-assistant/core/license",
     "website": "https://www.home-assistant.io",
     "releases": "https://github.com/home-assistant/core/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -41005,7 +41009,7 @@
     "license_url": "https://github.com/jellyfin/jellyfin/license",
     "website": "https://jellyfin.org",
     "releases": "https://github.com/jellyfin/jellyfin/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -41272,7 +41276,7 @@
     "license_url": "https://github.com/keycloak/keycloak/license",
     "website": "https://www.keycloak.org",
     "releases": "https://github.com/keycloak/keycloak/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -41575,7 +41579,7 @@
     "license_url": "https://github.com/langflow-ai/langflow/blob/main/LICENSE",
     "website": "https://www.langflow.org/",
     "releases": "https://github.com/langflow-ai/langflow/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -41766,7 +41770,7 @@
     "license_url": "https://github.com/mailcow/mailcow-dockerized/license",
     "website": "https://mailcow.email",
     "releases": "https://github.com/mailcow/mailcow-dockerized/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -42266,7 +42270,7 @@
     "license_url": "https://github.com/netbox-community/netbox/license",
     "website": "https://netboxlabs.com/products/netbox/",
     "releases": "https://github.com/netbox-community/netbox/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -42392,7 +42396,7 @@
     "license_url": "https://github.com/nextcloud/server/license",
     "website": "https://nextcloud.com",
     "releases": "https://github.com/nextcloud/server/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -42561,7 +42565,7 @@
     "license_url": "https://github.com/nextcloud/calendar/blob/main/LICENSE",
     "website": "https://apps.nextcloud.com/apps/calendar",
     "releases": "https://github.com/nextcloud-releases/calendar/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -42636,7 +42640,7 @@
     "license_url": "https://github.com/node-red/node-red/license",
     "website": "https://nodered.org/",
     "releases": "https://github.com/node-red/node-red/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -44219,7 +44223,7 @@
     "license_url": "https://github.com/vladmandic/sdnext/blob/master/LICENSE.txt",
     "website": "https://vladmandic.github.io/sdnext/",
     "releases": "https://github.com/vladmandic/sdnext/tags",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -44406,7 +44410,7 @@
     "license_url": "https://github.com/SillyTavern/SillyTavern/blob/release/LICENSE",
     "website": "https://sillytavern.app",
     "releases": "https://github.com/SillyTavern/SillyTavern/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -44884,7 +44888,7 @@
     "license_url": "https://github.com/mcmonkeyprojects/SwarmUI/blob/master/LICENSE.txt",
     "website": "https://github.com/mcmonkeyprojects/SwarmUI",
     "releases": "https://github.com/mcmonkeyprojects/SwarmUI/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -44945,7 +44949,7 @@
     "license_url": "https://github.com/syncthing/syncthing/license",
     "website": "https://syncthing.net/",
     "releases": "https://github.com/syncthing/syncthing/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -45066,7 +45070,7 @@
     "license_url": "https://github.com/sismics/docs/license",
     "website": "https://teedy.io",
     "releases": "https://github.com/sismics/docs/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -45307,7 +45311,7 @@
     "license_url": "https://github.com/dani-garcia/vaultwarden/license",
     "website": "https://github.com/dani-garcia/vaultwarden",
     "releases": "https://github.com/dani-garcia/vaultwarden/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -45514,7 +45518,7 @@
     "license_url": "https://github.com/jhj0517/Whisper-WebUI/blob/master/LICENSE",
     "website": "https://github.com/jhj0517/Whisper-WebUI",
     "releases": "https://github.com/jhj0517/Whisper-WebUI/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -45900,7 +45904,7 @@
     "license_url": "https://github.com/gitroomhq/postiz-app/blob/main/LICENSE",
     "website": "https://postiz.com",
     "releases": "https://github.com/gitroomhq/postiz-app/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -46053,7 +46057,7 @@
     "license_url": "https://github.com/inovector/mixpost/blob/main/LICENSE.md",
     "website": "https://mixpost.app",
     "releases": "https://github.com/inovector/mixpost/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -46191,7 +46195,7 @@
     "license_url": "https://github.com/mautic/mautic/blob/7.x/LICENSE.txt",
     "website": "https://mautic.org",
     "releases": "https://github.com/mautic/mautic/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46298,7 +46302,7 @@
     "license_url": "https://github.com/knadh/listmonk/blob/master/LICENSE",
     "website": "https://listmonk.app",
     "releases": "https://github.com/knadh/listmonk/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46415,7 +46419,7 @@
     "license_url": "https://github.com/pentacent/keila/blob/main/LICENSE.md",
     "website": "https://www.keila.io",
     "releases": "https://github.com/pentacent/keila/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46521,7 +46525,7 @@
     "license_url": "https://github.com/formbricks/formbricks/blob/main/LICENSE",
     "website": "https://formbricks.com",
     "releases": "https://github.com/formbricks/formbricks/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46637,7 +46641,7 @@
     "license_url": "https://github.com/heyform/heyform/blob/next/LICENSE",
     "website": "https://heyform.net",
     "releases": "https://github.com/heyform/heyform/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46743,7 +46747,7 @@
     "license_url": "https://github.com/dittofeed/dittofeed/blob/main/LICENSE",
     "website": "https://dittofeed.com",
     "releases": "https://github.com/dittofeed/dittofeed/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46801,7 +46805,7 @@
     "license_url": "https://github.com/OpnForm/OpnForm/blob/main/LICENSE",
     "website": "https://opnform.com",
     "releases": "https://github.com/OpnForm/OpnForm/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -46913,7 +46917,7 @@
     "license_url": "https://github.com/mettle/sendportal/blob/master/LICENSE",
     "website": "https://sendportal.io",
     "releases": "https://github.com/mettle/sendportal/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47018,7 +47022,7 @@
     "repo": "https://github.com/umami-software/umami",
     "website": "https://umami.is",
     "releases": "https://github.com/umami-software/umami/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -47075,7 +47079,7 @@
     "repo": "https://github.com/matomo-org/matomo",
     "website": "https://matomo.org",
     "releases": "https://github.com/matomo-org/matomo/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47190,7 +47194,7 @@
     "repo": "https://github.com/plausible/community-edition",
     "website": "https://plausible.io/self-hosted-web-analytics",
     "releases": "https://github.com/plausible/community-edition/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47314,7 +47318,7 @@
     "repo": "https://github.com/YOURLS/YOURLS",
     "website": "https://yourls.org",
     "releases": "https://github.com/YOURLS/YOURLS/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47370,7 +47374,7 @@
     "repo": "https://github.com/shlinkio/shlink",
     "website": "https://shlink.io",
     "releases": "https://github.com/shlinkio/shlink/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47425,7 +47429,7 @@
     "repo": "https://github.com/alextselegidis/easyappointments",
     "website": "https://easyappointments.org",
     "releases": "https://github.com/alextselegidis/easyappointments/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47482,7 +47486,7 @@
     "repo": "https://github.com/LiveHelperChat/livehelperchat",
     "website": "https://livehelperchat.com",
     "releases": "https://github.com/LiveHelperChat/livehelperchat/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -47537,7 +47541,7 @@
     "repo": "https://github.com/SuiteCRM/SuiteCRM",
     "website": "https://suitecrm.com",
     "releases": "https://github.com/SuiteCRM/SuiteCRM/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47631,7 +47635,7 @@
     "repo": "https://github.com/twentyhq/twenty",
     "website": "https://twenty.com",
     "releases": "https://github.com/twentyhq/twenty/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47748,7 +47752,7 @@
     "repo": "https://github.com/saleor/saleor",
     "website": "https://saleor.io",
     "releases": "https://github.com/saleor/saleor/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -47803,7 +47807,7 @@
     "license_url": "https://github.com/neuregex/freefield/blob/main/LICENSE",
     "website": "https://github.com/neuregex/freefield",
     "releases": "https://github.com/neuregex/freefield/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "cli",
@@ -48041,7 +48045,7 @@
     "license_url": "https://github.com/wg-easy/wg-easy/blob/master/LICENSE",
     "website": "https://wg-easy.github.io/wg-easy/latest/",
     "releases": "https://github.com/wg-easy/wg-easy/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48106,7 +48110,7 @@
     "license_url": "https://github.com/WGDashboard/WGDashboard/blob/main/LICENSE",
     "website": "https://wgdashboard.dev",
     "releases": "https://github.com/WGDashboard/WGDashboard/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48171,7 +48175,7 @@
     "license_url": "https://github.com/gurucomputing/headscale-ui/blob/master/LICENSE.md",
     "website": "https://github.com/gurucomputing/headscale-ui",
     "releases": "https://github.com/gurucomputing/headscale-ui/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -48408,7 +48412,7 @@
     "license_url": "https://github.com/opnsense/core/blob/master/LICENSE",
     "website": "https://opnsense.org",
     "releases": "https://github.com/opnsense/core/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48670,7 +48674,7 @@
     "license_url": "https://github.com/AdguardTeam/AdGuardHome/blob/master/LICENSE.txt",
     "website": "https://adguard.com/en/adguard-home/overview.html",
     "releases": "https://github.com/AdguardTeam/AdGuardHome/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48743,7 +48747,7 @@
     "license_url": "https://github.com/pi-hole/pi-hole/blob/master/LICENSE",
     "website": "https://pi-hole.net",
     "releases": "https://github.com/pi-hole/pi-hole/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48800,7 +48804,7 @@
     "license_url": "https://github.com/TechnitiumSoftware/DnsServer/blob/master/LICENSE",
     "website": "https://technitium.com/dns/",
     "releases": "https://github.com/TechnitiumSoftware/DnsServer/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48857,7 +48861,7 @@
     "license_url": "https://github.com/netalertx/NetAlertX/blob/main/LICENSE.txt",
     "website": "https://netalertx.com",
     "releases": "https://github.com/netalertx/NetAlertX/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48920,7 +48924,7 @@
     "license_url": "https://github.com/librenms/librenms/blob/master/LICENSE.txt",
     "website": "https://www.librenms.org",
     "releases": "https://github.com/librenms/librenms/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -48976,7 +48980,7 @@
     "license_url": "https://github.com/ntop/ntopng/blob/dev/LICENSE",
     "website": "https://www.ntop.org/products/traffic-analysis/ntopng/",
     "releases": "https://github.com/ntop/ntopng/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49037,7 +49041,7 @@
     "license_url": "https://github.com/cisagov/Malcolm/blob/main/LICENSE.txt",
     "website": "https://malcolm.fyi/",
     "releases": "https://github.com/cisagov/Malcolm/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49093,7 +49097,7 @@
     "license_url": "https://github.com/arkime/arkime/blob/main/LICENSE",
     "website": "https://arkime.com",
     "releases": "https://github.com/arkime/arkime/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49348,7 +49352,7 @@
     "license_url": "https://github.com/fleetdm/fleet/blob/main/LICENSE",
     "website": "https://fleetdm.com/",
     "releases": "https://github.com/fleetdm/fleet/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49404,7 +49408,7 @@
     "license_url": "https://github.com/opensearch-project/OpenSearch-Dashboards/blob/main/LICENSE.txt",
     "website": "https://opensearch.org/",
     "releases": "https://github.com/opensearch-project/OpenSearch-Dashboards/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49469,7 +49473,7 @@
     "license_url": "https://github.com/bluewave-labs/Checkmate/blob/develop/LICENSE",
     "website": "https://checkmate.so/",
     "releases": "https://github.com/bluewave-labs/Checkmate/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49524,7 +49528,7 @@
     "license_url": "https://github.com/openobserve/openobserve/blob/main/LICENSE",
     "website": "https://openobserve.ai/",
     "releases": "https://github.com/openobserve/openobserve/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49628,7 +49632,7 @@
     "license_url": "https://github.com/Checkmk/checkmk/blob/master/COPYING",
     "website": "https://checkmk.com/",
     "releases": "https://checkmk.com/download",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49682,7 +49686,7 @@
     "license_url": "https://github.com/zabbix/zabbix/blob/master/COPYING",
     "website": "https://www.zabbix.com/",
     "releases": "https://www.zabbix.com/download",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -49742,7 +49746,7 @@
     "license_url": "https://github.com/nicolargo/glances/blob/develop/COPYING",
     "website": "https://glances.readthedocs.io/en/latest/",
     "releases": "https://github.com/nicolargo/glances/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -49798,7 +49802,7 @@
     "license_url": "https://github.com/goauthentik/authentik/blob/main/LICENSE",
     "website": "https://goauthentik.io/",
     "releases": "https://github.com/goauthentik/authentik/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50167,7 +50171,7 @@
     "license_url": "https://github.com/MISP/MISP/blob/2.5/LICENSE",
     "website": "https://www.misp-project.org/",
     "releases": "https://github.com/MISP/MISP/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50229,7 +50233,7 @@
     "license_url": "https://github.com/dfir-iris/iris-web/blob/v2.4.29/LICENSE.txt",
     "website": "https://docs.dfir-iris.org/",
     "releases": "https://github.com/dfir-iris/iris-web/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50294,7 +50298,7 @@
     "license_url": "https://github.com/google/timesketch/blob/master/LICENSE",
     "website": "https://timesketch.org/",
     "releases": "https://github.com/google/timesketch/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50361,7 +50365,7 @@
     "license_url": "https://github.com/NginxProxyManager/nginx-proxy-manager/blob/develop/LICENSE",
     "website": "https://nginxproxymanager.com/",
     "releases": "https://github.com/NginxProxyManager/nginx-proxy-manager/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50485,7 +50489,7 @@
     "license_url": "https://github.com/passbolt/passbolt_api/blob/master/LICENSE.txt",
     "website": "https://www.passbolt.com/docs/hosting/install/",
     "releases": "https://github.com/passbolt/passbolt_api/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50557,7 +50561,7 @@
     "license_url": "https://github.com/PlakarKorp/plakar/blob/main/LICENSE",
     "website": "https://plakar.io/",
     "releases": "https://github.com/PlakarKorp/plakar/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "cli",
@@ -50768,7 +50772,7 @@
     "license_url": "https://github.com/iv-org/invidious/blob/master/LICENSE",
     "website": "https://invidious.io/",
     "releases": "https://github.com/iv-org/invidious/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -50813,7 +50817,7 @@
     "author": "DefectDojo",
     "category": "sic",
     "level": "avanz",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "description": {
       "it": "Raccoglie segnalazioni di sicurezza, raggruppa i duplicati e mostra lo stato delle correzioni.",
       "en": "Consolidate security findings, group duplicates and track remediation."
@@ -50878,7 +50882,7 @@
     "author": "OWASP",
     "category": "sic",
     "level": "avanz",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "description": {
       "it": "Importa SBOM CycloneDX e mostra inventario dei componenti, licenze e aggiornamenti di sicurezza.",
       "en": "Import CycloneDX SBOMs and track components, licenses and security updates."
@@ -50947,6 +50951,10 @@
     "category": "sic",
     "level": "avanz",
     "delivery": "self-hosted",
+    "repo_on": [
+      "macos",
+      "windows"
+    ],
     "description": {
       "it": "Gestisci il rilascio e il rinnovo dei certificati TLS con flussi ACME visuali.",
       "en": "Manage TLS certificate issuance and renewal with visual ACME workflows."
@@ -52047,7 +52055,7 @@
     "author": "AzuraCast",
     "category": "video",
     "level": "avanz",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "description": {
       "it": "Gestisci una web radio autogestita con playlist, AutoDJ, dirette e statistiche d’ascolto.",
       "en": "Run a self-hosted internet radio station with playlists, AutoDJ, live shows and listener statistics."
@@ -52107,7 +52115,7 @@
     "author": "Kevin Papst",
     "category": "progetti",
     "level": "avanz",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "description": {
       "it": "Registra le ore per cliente e progetto, controlla i budget ed esporta le rendicontazioni.",
       "en": "Track time by client and project, check budgets and export timesheets."
@@ -52165,7 +52173,7 @@
     "author": "Corteza Project",
     "category": "crm",
     "level": "avanz",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "description": {
       "it": "Crea flussi di lavoro CRM, dashboard e moduli per contatti, opportunità e dati aziendali.",
       "en": "Build CRM workflows, dashboards and forms to manage contacts, deals and business data."
@@ -52243,7 +52251,7 @@
     "license_url": "https://github.com/zammad/zammad/blob/develop/LICENSE",
     "website": "https://zammad.org/",
     "releases": "https://github.com/zammad/zammad/tags",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -52300,7 +52308,7 @@
     "license_url": "https://github.com/frappe/helpdesk/blob/develop/LICENSE",
     "website": "https://frappe.io/helpdesk",
     "releases": "https://github.com/frappe/helpdesk/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "mcp",
@@ -52364,7 +52372,7 @@
     "license_url": "https://github.com/glpi-project/glpi/blob/12.0/bugfixes/LICENSE",
     "website": "https://www.glpi-project.org/",
     "releases": "https://github.com/glpi-project/glpi/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -52617,7 +52625,7 @@
     "license_url": "https://github.com/aliasvault/aliasvault/blob/main/LICENSE.md",
     "website": "https://www.aliasvault.com/",
     "releases": "https://github.com/aliasvault/aliasvault/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "none",
@@ -52719,7 +52727,7 @@
     "license_url": "https://github.com/goharbor/harbor/blob/main/LICENSE",
     "website": "https://goharbor.io/",
     "releases": "https://github.com/goharbor/harbor/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -52777,7 +52785,7 @@
     "license_url": "https://github.com/healthchecks/healthchecks/blob/master/LICENSE",
     "website": "https://healthchecks.io/",
     "releases": "https://github.com/healthchecks/healthchecks/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -52931,7 +52939,7 @@
     "license_url": "https://github.com/TryGhost/Ghost/blob/main/LICENSE",
     "website": "https://ghost.org/",
     "releases": "https://github.com/TryGhost/Ghost/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -52988,7 +52996,7 @@
     "license_url": "https://github.com/electerious/Ackee/blob/master/LICENSE",
     "website": "https://ackee.electerious.com/",
     "releases": "https://github.com/electerious/Ackee/releases",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",
@@ -56014,7 +56022,7 @@
     "license": "AGPL-3.0",
     "license_url": "https://github.com/Euro-Office/DocumentServer/blob/main/LICENSE",
     "website": "https://euro-office.github.io/documentation/",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "cli",
@@ -56068,7 +56076,7 @@
     "license": "MPL-2.0",
     "license_url": "https://github.com/novnc/noVNC/blob/v1.7.0/LICENSE.txt",
     "website": "https://novnc.com/",
-    "delivery": "self-hosted",
+    "delivery": "repo",
     "agent": [
       {
         "kind": "api",

@@ -282,6 +282,7 @@ impl LauncherUi {
         let mut label_below = false;
         ui.horizontal(|ui| {
             ui.label(match app.delivery.as_str() {
+                _ if self.repo_only(app) => tl!("Repository"),
                 "self-hosted" => tl!("Self-hosted"),
                 "web" => tl!("Browser app"),
                 _ => tl!("Desktop app"),
@@ -352,7 +353,21 @@ impl LauncherUi {
         });
     }
 
+    /// A card that is only a repository on this system (`delivery: "repo"`, or this system in `repo_on`).
+    fn repo_only(&self, app: &curated::App) -> bool {
+        app.delivery == "repo" || self.platform.is_some_and(|platform| app.is_repo_on(platform.os))
+    }
+
     fn curated_action(&mut self, ui: &mut egui::Ui, app: &curated::App, width: f32) {
+        if self.repo_only(app) && app.repo.starts_with("https://") {
+            // Nothing to install here: the card opens the repository, never "Install".
+            let label = tl!("Open repository");
+            if ui.add_sized([width, crate::theme::CONTROL_H], egui::Button::new(label)).accessible_name(format!("{label} · {}", app.name)).clicked()
+            {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(&app.repo));
+            }
+            return;
+        }
         if app.delivery == "web" && app.website.starts_with("https://") {
             let label = tl!("Open in browser");
             if ui.add_sized([width, crate::theme::CONTROL_H], egui::Button::new(label)).accessible_name(format!("{label} · {}", app.name)).clicked()

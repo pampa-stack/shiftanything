@@ -8,7 +8,15 @@ pub struct App {
     pub name: String,
     pub author: String,
     pub level: String,
+    /// `desktop`, `self-hosted`, `web`, or `repo`: a card with nothing to install on any system (a server without a
+    /// package, a command-line program, a library): it shows the repository link, the stars and the description, and
+    /// never "Install".
     pub delivery: String,
+    /// Systems (`macos`, `windows`, `linux`) where this card is shown as a repository because the project ships no app
+    /// there, while the card stays what `delivery` says elsewhere (a server the launcher starts on Linux is only a
+    /// repository on a Mac). Never lists a system where the card is verified.
+    #[serde(default)]
+    pub repo_on: Vec<String>,
     pub category: String,
     pub description: Description,
     pub alternatives: Vec<String>,
@@ -63,6 +71,16 @@ pub struct DownloadSize<'a> {
     pub source: &'a str,
 }
 impl App {
+    /// Whether this card is only a repository on `os`: no "Install", no install through the automation interface.
+    pub fn is_repo_on(&self, os: crate::Os) -> bool {
+        let key = match os {
+            crate::Os::MacOs => "macos",
+            crate::Os::Windows => "windows",
+            crate::Os::Linux => "linux",
+            crate::Os::FreeBsd => "freebsd",
+        };
+        self.delivery == "repo" || self.repo_on.iter().any(|system| system == key)
+    }
     pub fn agent_control(&self) -> AgentControl<'_> {
         control(&self.agent)
     }
@@ -250,6 +268,57 @@ mod tests {
         for app in apps {
             assert!(ids.insert(app.id.clone()), "duplicate catalog identity");
             assert!(!["prompticraft", "eyecraft", "oneshotanything", "airi"].contains(&app.id.as_str()));
+        }
+    }
+
+    fn verified_list() -> std::collections::BTreeMap<String, std::collections::BTreeMap<String, Vec<String>>> {
+        serde_json::from_str(include_str!("../../../apps/shiftanything-tauri-proof/verified-platforms.json")).expect("valid list")
+    }
+
+    /// The verified systems (`macos`, `windows`, `linux`) of a card id, from the signed list.
+    fn proven_systems(list: &std::collections::BTreeMap<String, std::collections::BTreeMap<String, Vec<String>>>, id: &str) -> Vec<String> {
+        list.iter().filter(|(_, archs)| archs.values().any(|ids| ids.iter().any(|found| found == id))).map(|(system, _)| system.clone()).collect()
+    }
+
+    #[test]
+    fn a_repo_card_has_no_recipe_no_proof_and_cannot_be_installed() {
+        let list = verified_list();
+        let repos: Vec<_> = super::bundled().iter().filter(|app| app.delivery == "repo").collect();
+        assert!(repos.len() >= 130, "the first cards were moved to repo: {}", repos.len());
+        for app in repos {
+            assert!(proven_systems(&list, &app.id).is_empty(), "{} is a repo card but the list proves it somewhere", app.id);
+            assert!(crate::CraftApp::by_id(&app.id).is_none(), "{} is a repo card but has an install recipe", app.id);
+            assert!(!crate::flathub::approved_catalog_identity(app), "{} is a repo card but has a Flathub route", app.id);
+            assert!(app.repo.starts_with("https://"), "{} has no repository to open", app.id);
+            for os in [crate::Os::MacOs, crate::Os::Windows, crate::Os::Linux, crate::Os::FreeBsd] {
+                assert!(app.is_repo_on(os), "{} on {os:?}", app.id);
+            }
+            let request =
+                crate::automation::Request { id: "repo-card".into(), operation: crate::automation::Operation::Install, apps: vec![app.id.clone()] };
+            assert!(request.validate().is_err(), "{} can be installed through the automation interface", app.id);
+        }
+    }
+
+    #[test]
+    fn repo_on_names_only_systems_where_the_card_has_no_proof_and_keeps_the_linux_service_proofs() {
+        let list = verified_list();
+        let mut seen = 0;
+        for app in super::bundled().iter().filter(|app| !app.repo_on.is_empty()) {
+            seen += 1;
+            assert_ne!(app.delivery, "repo", "{} is already a repository everywhere", app.id);
+            let proven = proven_systems(&list, &app.id);
+            for system in &app.repo_on {
+                assert!(["macos", "windows", "linux"].contains(&system.as_str()), "{}: unknown system {system}", app.id);
+                assert!(!proven.contains(system), "{} is a repository on {system} but the list proves it there", app.id);
+            }
+        }
+        assert!(seen >= 2);
+        // The two servers the launcher starts on 127.0.0.1 on Linux: that proof stays, and only the other systems become a repository.
+        for id in ["certimate", "silverbullet"] {
+            let app = super::bundled().iter().find(|app| app.id == id).expect("card");
+            assert!(proven_systems(&list, id).contains(&"linux".to_string()), "{id} lost its Linux proof");
+            assert!(!app.is_repo_on(crate::Os::Linux), "{id} is a repository on Linux");
+            assert!(app.is_repo_on(crate::Os::MacOs) && app.is_repo_on(crate::Os::Windows), "{id}");
         }
     }
 

@@ -17,7 +17,7 @@
   if (!grid || !rows || !firstTemplate) return;
 
   const T = it ? {
-    desktop: 'App desktop', selfHosted: 'Self-hosted', alternative: 'Alternativa a', updated: 'Ultimo aggiornamento', size: 'Dimensione download',
+    desktop: 'App desktop', selfHosted: 'Self-hosted', repository: 'Repository', alternative: 'Alternativa a', updated: 'Ultimo aggiornamento', size: 'Dimensione download',
     notStated: 'Non indicata', version: 'Versione', license: 'Licenza', platforms: 'Piattaforme documentate', site: 'Sito ufficiale',
     images: 'Fonte delle immagini', review: 'Verifica da fonti pubbliche', save: 'Salva nei preferiti', view: 'Vedi scheda', install: 'Installa',
     readOnly: 'Prova di sola lettura', noPreview: 'Anteprima non disponibile', stars: 'Stelle GitHub', flathub: 'Installazioni Flathub',
@@ -26,7 +26,7 @@
     mcp: 'MCP disponibile', community: 'MCP della community', communityShort: 'MCP community', cli: 'Controllo CLI', api: 'Controllo API',
     none: 'Nessuna API, CLI o MCP trovata', licenseMissing: 'licenza non indicata',
   } : {
-    desktop: 'Desktop app', selfHosted: 'Self-hosted', alternative: 'Alternative to', updated: 'Last updated', size: 'Download size',
+    desktop: 'Desktop app', selfHosted: 'Self-hosted', repository: 'Repository', alternative: 'Alternative to', updated: 'Last updated', size: 'Download size',
     notStated: 'Not stated', version: 'Version', license: 'License', platforms: 'Documented platforms', site: 'Official site',
     images: 'Image source', review: 'Checked against public sources', save: 'Save to favorites', view: 'View app', install: 'Install',
     readOnly: 'Read-only proof', noPreview: 'Preview unavailable', stars: 'GitHub stars', flathub: 'Flathub installs',
@@ -127,7 +127,7 @@
     const label = agentLabel(card.agent);
     const platforms = platformsOf(card);
     const badges = el('div', {class: 'badges'},
-      el('span', {class: 'bdg'}, card.delivery === 'self-hosted' ? T.selfHosted : T.desktop),
+      el('span', {class: 'bdg'}, card.delivery === 'repo' ? T.repository : card.delivery === 'self-hosted' ? T.selfHosted : T.desktop),
       el('span', {class: 'bdg acc remote-badge', title: T.addedTip}, T.added),
       agentBadge(label, false),
       platforms.length ? el('span', {class: 'platform-badges', role: 'group', 'aria-label': T.platforms}, ...platforms.map(([key, name, icon]) =>

@@ -181,6 +181,9 @@
       const description = node('p', label(app.description), 'find-description');
       const reason = node('p', label(result.reason), 'find-reason');
       summary.append(node('h2', app.name), byline, description);
+      if (app.delivery === 'repo') {
+        summary.append(node('p', it ? 'Nessuna app da installare: si apre il repository' : 'No app to install: opens the repository'));
+      }
       if (app.delivery === 'self-hosted') {
         summary.append(node('p', it ? 'Da configurare sul proprio computer o server' : 'Set up on your own computer or server'));
       }
@@ -241,7 +244,7 @@
         const app = catalog.get(result.id);
         const os = system.value;
         if (!app || seen.has(app.id)) continue;
-        const browser = app.delivery === 'self-hosted' || app.delivery === 'web';
+        const browser = app.delivery === 'self-hosted' || app.delivery === 'web' || app.delivery === 'repo';
         if (!browser && os !== 'all' && !supportsPlatform(app, os)) continue;
         seen.add(app.id);
         (browser ? browserRows : rows).push(resultRow(app, result, browser));
@@ -325,6 +328,7 @@
         else if (native?.installed) status.textContent = it ? 'Installata' : 'Installed';
         else if (available) status.textContent = it ? 'Installabile' : 'Ready to install';
         else if (app.delivery === 'self-hosted') status.textContent = 'Self-hosted';
+        else if (app.delivery === 'repo') status.textContent = 'Repository';
         else if (app.delivery === 'web') status.textContent = it ? 'Via browser' : 'In browser';
         else if (platform && app.platform_scope_complete && !supportsPlatform(app, platform)) status.textContent = it ? '🔒 Non supportata' : '🔒 Unsupported';
         else if (snapshot?.install_checks_pending?.includes(app.id)) status.textContent = it ? 'Controllo pacchetto' : 'Checking package';

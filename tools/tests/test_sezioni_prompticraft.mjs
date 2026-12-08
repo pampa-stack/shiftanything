@@ -50,16 +50,22 @@ async function withPage(language, width, height, fn) {
     {stdio: ['ignore', 'ignore', 'pipe'], detached: true},
   );
   let debugPort;
-  await new Promise((resolve, reject) => {
-    browser.stderr.on('data', chunk => {
-      const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
-      if (m) {
-        debugPort = m[1];
-        resolve();
-      }
+  try {
+    await new Promise((resolve, reject) => {
+      browser.stderr.on('data', chunk => {
+        const m = String(chunk).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
+        if (m) {
+          debugPort = m[1];
+          resolve();
+        }
+      });
+      setTimeout(() => reject(new Error('DevTools non parte')), 15000);
     });
-    setTimeout(() => reject(new Error('DevTools non parte')), 15000);
-  });
+  } catch (error) {
+    await closeChromeProfile(browser, profile);  // Chrome che non parte non deve restare vivo (#350)
+    await new Promise(resolve => server.close(resolve));
+    throw error;
+  }
   let ws;
   try {
     const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();

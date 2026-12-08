@@ -1,0 +1,73 @@
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### detect
+BEFORE none
+EXIT=0
+### install v0.23.0
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\kopia-v0.23.0.json
+OFFICIAL https://github.com/kopia/kopia/releases/download/v0.23.0/KopiaUI-0.23.0-win.zip bytes=154549140 sha256=748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a
+PINNED v0.23.0 from GitHub
+AFTER version=0.23.0 source=Launcher location=\\?\C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe package=
+VERIFIED KopiaUI-0.23.0-win.zip v0.23.0 bytes=154549140 sha256=748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a
+PASS install 18.0s: Kopia installed: 0.23.0
+EXIT=0
+### launch
+BEFORE version=0.23.0 source=Launcher location=\\?\C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion Path
+----      -- --------------- ----------- ----
+KopiaUI 6376 KopiaUI v0.23.0 0.23.0      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+KopiaUI 9184                 0.23.0      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+KopiaUI 9504                 0.23.0      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+KopiaUI 9556                 0.23.0      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+
+
+
+### window
+WINDOW 147 50 1133 743 KopiaUI v0.23.0
+CLOSED_OWN=5
+### update v0.23.1
+BEFORE version=0.23.0 source=Launcher location=\\?\C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe package=
+RELEASE_JSON C:\sq\ct026-third\releases\kopia-v0.23.1.json
+OFFICIAL https://github.com/kopia/kopia/releases/download/v0.23.1/KopiaUI-0.23.1-win.zip bytes=156437031 sha256=66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602
+AFTER version=0.23.1 source=Launcher location=\\?\C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe package=
+VERIFIED KopiaUI-0.23.1-win.zip v0.23.1 bytes=156437031 sha256=66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602
+PASS update 7.9s: Kopia updated to 0.23.1
+EXIT=0
+### launch
+BEFORE version=0.23.1 source=Launcher location=\\?\C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name      Id MainWindowTitle FileVersion Path
+----      -- --------------- ----------- ----
+KopiaUI 1460                 0.23.1      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+KopiaUI 5532                 0.23.1      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+KopiaUI 8628 KopiaUI v0.23.1 0.23.1      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+KopiaUI 9540                 0.23.1      C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe
+
+
+
+### window
+WINDOW 147 50 1133 743 KopiaUI v0.23.1
+CLOSED_OWN=5
+### uninstall
+BEFORE version=0.23.1 source=Launcher location=\\?\C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe package=
+AFTER none
+PASS uninstall 0.4s: Kopia was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-third\data-kopia\synthetic.txt
+EXE_PRESENT C:\sq\ct026-third\kopia-runner\ShiftAnythingData\data\apps\kopia\KopiaUI.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-third\data-kopia\synthetic.txt
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_AFTER=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_MATCH=True
+APP_DIR_PRESENT=False
+PROCESSES_LEFT=0

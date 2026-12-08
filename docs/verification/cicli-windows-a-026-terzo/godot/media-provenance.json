@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "a91ffe24b4e20567638750f3da0e73bdc059c8521317b8b1acc5fb7692b3eceb",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Godot ridimensionata, letta"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "6e6bf3e9b5d826cde0597e05141ddc37dfd855dee0b5eb995aa8f1c08694af23",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Godot ridimensionata, letta"
+    }
+  ]
+}

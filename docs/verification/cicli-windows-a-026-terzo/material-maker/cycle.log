@@ -1,0 +1,71 @@
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+### detect
+BEFORE none
+EXIT=0
+### install 1.7
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\material-maker-1.7.json
+OFFICIAL https://github.com/RodZill4/material-maker/releases/download/1.7/material_maker_1_7_windows.zip bytes=109821136 sha256=deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808
+PINNED 1.7 from GitHub
+AFTER version=1.7.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+VERIFIED material_maker_1_7_windows.zip 1.7 bytes=109821136 sha256=deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808
+PASS install 23.5s: Material Maker installed: 1.7.0
+EXIT=0
+### launch
+BEFORE version=1.7.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name             Id MainWindowTitle     FileVersion Path
+----             -- ---------------     ----------- ----
+material_maker 8304 Material Maker v1.7 1.7.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+### window
+WINDOW 127 69 1153 701 Material Maker v1.7
+CLOSED_OWN=1
+### update 1.8
+BEFORE version=1.7.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+RELEASE_JSON C:\sq\ct026-third\releases\material-maker-1.8.json
+OFFICIAL https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip bytes=109622143 sha256=4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff
+AFTER version=1.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+VERIFIED material_maker_1_8_windows.zip 1.8 bytes=109622143 sha256=4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff
+PASS update 13.5s: Material Maker updated to 1.8.0
+EXIT=0
+### launch
+BEFORE version=1.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name             Id MainWindowTitle     FileVersion Path
+----             -- ---------------     ----------- ----
+material_maker 9600 Material Maker v1.8 1.8.0.0     C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe
+
+
+
+### window
+WINDOW 127 69 1153 701 Material Maker v1.8
+CLOSED_OWN=1
+### uninstall
+BEFORE version=1.8.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe package=
+AFTER none
+PASS uninstall 1.2s: Material Maker was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-third\data-material-maker\synthetic.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\material_maker.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-third\data-material-maker\synthetic.txt
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_AFTER=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_MATCH=True
+APP_DIR_PRESENT=True
+PROCESSES_LEFT=0
+
+FullName                                                                            Length Attributes
+--------                                                                            ------ ----------
+C:\Users\Administrator\AppData\Local\ShiftAnything\apps\material-maker\doc\_sources         Directory

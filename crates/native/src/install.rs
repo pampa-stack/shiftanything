@@ -693,7 +693,8 @@ fn install_at_with_profile(
         PackageKind::PortableZip => {
             let mut accept = |record: &Record| {
                 let executable_version = crate::detect::windows::executable_version_for(app.id, &record.path);
-                if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) {
+                let reviewed_cutter = cutter_receipt_without_version(app, executable_version.as_ref(), release, asset);
+                if release.version.is_some() && !portable_version_matches(app.id, executable_version, release.version.as_ref()) && !reviewed_cutter {
                     return Err("The portable executable does not match the selected version. The installation was rolled back.".into());
                 }
                 if let Some(profile) = profile {
@@ -833,6 +834,18 @@ fn reviewed_windows_msi_bound(app: &CraftApp, repo: &str, release: &Release, ass
     app.release_repository() == repo && release::reviewed_windows_msi_asset(repo, release, asset)
 }
 
+#[cfg(any(windows, test))]
+fn cutter_receipt_without_version(app: &CraftApp, found: Option<&version::Version>, release: &Release, asset: &Asset) -> bool {
+    app.id == artcraft_launcher_core::curated::CUTTER.id
+        && app.repo == artcraft_launcher_core::curated::CUTTER.repo
+        && found.is_none()
+        && release::cutter_windows_asset(release, asset)
+}
+
+fn material_maker_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    windows_x64 && app.repo == artcraft_launcher_core::curated::MATERIAL_MAKER.repo && release::material_maker_windows_asset(release, asset)
+}
+
 fn logseq_db_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
     windows_x64 && app.repo == artcraft_launcher_core::curated::LOGSEQ_DB.repo && release::logseq_db_windows_asset(release, asset)
 }
@@ -871,6 +884,23 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
         return Err(mismatch());
     }
+    if app.id == artcraft_launcher_core::curated::KOPIA.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return (cfg!(all(windows, target_arch = "x86_64"))
+            && app.repo == artcraft_launcher_core::curated::KOPIA.repo
+            && release::kopia_windows_asset(release, asset))
+        .then_some(())
+        .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::CUTTER.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return (cfg!(all(windows, target_arch = "x86_64"))
+            && app.repo == artcraft_launcher_core::curated::CUTTER.repo
+            && release::cutter_windows_asset(release, asset))
+        .then_some(())
+        .ok_or_else(mismatch);
+    }
+    if app.id == artcraft_launcher_core::curated::MATERIAL_MAKER.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return material_maker_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
+    }
     if app.id == artcraft_launcher_core::curated::LOGSEQ_DB.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
         return logseq_db_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
     }
@@ -878,7 +908,12 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
         return artcraft_launcher_core::release::libreoffice_arm64_asset(release, asset).then_some(()).ok_or_else(mismatch);
     }
     if app.release_repository() == artcraft_launcher_core::curated::GODOT_RELEASES_REPO {
-        return artcraft_launcher_core::release::godot_mac_asset(release, asset).then_some(()).ok_or_else(mismatch);
+        let valid = if cfg!(all(windows, target_arch = "x86_64")) {
+            release::godot_windows_asset(release, asset)
+        } else {
+            release::godot_mac_asset(release, asset)
+        };
+        return valid.then_some(()).ok_or_else(mismatch);
     }
     // Termix's Linux AppImage is bound below, with the other reviewed Linux AppImages.
     if app.release_repository() == artcraft_launcher_core::curated::TERMIX.repo && !asset.name.ends_with(".AppImage") {
@@ -4493,6 +4528,32 @@ mod tests {
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }
         }
+    }
+
+    #[test]
+    fn cutter_without_executable_version_requires_its_exact_receipt() {
+        let app = artcraft_launcher_core::curated::CUTTER;
+        let release = release::release_from_sums(app.repo, "v2.5.0", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with("Windows-x86_64.zip")).unwrap();
+        assert!(cutter_receipt_without_version(&app, None, &release, asset));
+        assert!(!cutter_receipt_without_version(&app, version::parse("2.4.1").as_ref(), &release, asset));
+        let mut modified = asset.clone();
+        modified.sha256 = Some("0".repeat(64));
+        assert!(!cutter_receipt_without_version(&app, None, &release, &modified));
+        assert!(!cutter_receipt_without_version(&artcraft_launcher_core::curated::MATERIAL_MAKER, None, &release, asset));
+    }
+
+    #[test]
+    fn material_maker_accepts_only_its_reviewed_windows_zip() {
+        let app = artcraft_launcher_core::curated::MATERIAL_MAKER;
+        let release = release::release_from_sums(app.repo, "1.7", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).expect("reviewed Windows ZIP");
+        assert!(material_maker_windows_bound(&app, &release, asset, true));
+        assert!(!material_maker_windows_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!material_maker_windows_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "1.8", &[]);
+        assert!(!material_maker_windows_bound(&app, &other, asset, true));
     }
 
     #[test]

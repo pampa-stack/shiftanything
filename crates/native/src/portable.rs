@@ -381,10 +381,16 @@ fn install_with_authentication(
 fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
     relative.parent().is_some_and(|parent| parent.as_os_str().is_empty())
         && relative.file_name().and_then(OsStr::to_str).is_some_and(|name| {
+            if app.id == "kopia" {
+                return name.eq_ignore_ascii_case("KopiaUI.exe");
+            }
             app.stems().any(|stem| name.eq_ignore_ascii_case(&format!("{stem}.exe")))
                 || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
                 || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
                 || (app.id == "logseq-db" && name.eq_ignore_ascii_case("Logseq.exe"))
+                || (app.id == "material-maker" && name.eq_ignore_ascii_case("material_maker.exe"))
+                || (app.id == "godot-engine"
+                    && ["Godot_v4.7.1-stable_win64.exe", "Godot_v4.7.2-stable_win64.exe"].iter().any(|allowed| name.eq_ignore_ascii_case(allowed)))
         })
 }
 
@@ -573,12 +579,41 @@ pub(crate) mod tests {
     use std::io::Write;
 
     #[test]
+    fn material_maker_zip_accepts_its_executable_only_at_the_root() {
+        let app = CraftApp::by_id("material-maker").unwrap();
+        let other = CraftApp::by_id("appflowy").unwrap();
+        assert!(is_root_executable(Path::new("material_maker.exe"), app));
+        assert!(!is_root_executable(Path::new("nested/material_maker.exe"), app));
+        assert!(!is_root_executable(Path::new("material_maker.exe"), other));
+    }
+
+    #[test]
     fn logseq_db_zip_accepts_its_executable_only_at_the_root() {
         let db = CraftApp::by_id("logseq-db").unwrap();
         let other = CraftApp::by_id("appflowy").unwrap();
         assert!(is_root_executable(Path::new("Logseq.exe"), db));
         assert!(!is_root_executable(Path::new("nested/Logseq.exe"), db));
         assert!(!is_root_executable(Path::new("Logseq.exe"), other));
+    }
+
+    #[test]
+    fn kopia_zip_accepts_only_its_root_ui_executable() {
+        let app = CraftApp::by_id("kopia").unwrap();
+        let other = CraftApp::by_id("photocraft").unwrap();
+        assert!(is_root_executable(Path::new("KopiaUI.exe"), app));
+        assert!(!is_root_executable(Path::new("nested/KopiaUI.exe"), app));
+        assert!(!is_root_executable(Path::new("kopia.exe"), app));
+        assert!(!is_root_executable(Path::new("KopiaUI.exe"), other));
+    }
+
+    #[test]
+    fn godot_zip_selects_only_reviewed_editors_at_the_root() {
+        let app = CraftApp::by_id("godot-engine").unwrap();
+        let other = CraftApp::by_id("photocraft").unwrap();
+        assert!(is_root_executable(Path::new("Godot_v4.7.2-stable_win64.exe"), app));
+        assert!(!is_root_executable(Path::new("Godot_v4.7.2-stable_win64_console.exe"), app));
+        assert!(!is_root_executable(Path::new("nested/Godot_v4.7.2-stable_win64.exe"), app));
+        assert!(!is_root_executable(Path::new("Godot_v4.7.2-stable_win64.exe"), other));
     }
 
     #[test]

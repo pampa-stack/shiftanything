@@ -674,8 +674,12 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
 
 #[cfg(any(windows, test))]
 fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
-    if ["moonlight", "logseq-db", "pixelorama"].contains(&app) {
+    if ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"].contains(&app) {
         version::parse_zero_revision_windows(product)
+    } else if app == "godot-engine" {
+        let label = product.trim().strip_suffix(".stable.official")?;
+        let parsed = version::Version::parse(label).ok()?;
+        (parsed.pre.is_empty() && parsed.build.is_empty() && parsed.to_string() == label).then_some(parsed)
     } else if app == "furnace" {
         version::parse_furnace(product.trim())
     } else {
@@ -1489,12 +1493,19 @@ mod tests {
 
     #[test]
     fn windows_product_versions_accept_zero_revision_only_for_reviewed_apps() {
-        for app in ["moonlight", "logseq-db", "pixelorama"] {
+        for app in ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"] {
             assert_eq!(windows_product_version(app, "2.0.4.0"), version::parse("2.0.4"));
             assert_eq!(windows_product_version(app, "2.0.4.1"), None);
         }
         assert_eq!(windows_product_version("pixelorama", "1.2.3.0"), version::parse("1.2.3"));
         assert_eq!(windows_product_version("other", "2.0.4.0"), None);
+    }
+
+    #[test]
+    fn godot_windows_product_version_accepts_the_stable_official_spelling() {
+        assert_eq!(windows_product_version("godot-engine", "4.7.2.stable.official"), version::parse("4.7.2"));
+        assert_eq!(windows_product_version("godot-engine", "4.7.2.dev.official"), None);
+        assert_eq!(windows_product_version("other", "4.7.2.stable.official"), None);
     }
 
     #[test]

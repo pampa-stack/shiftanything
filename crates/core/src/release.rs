@@ -889,7 +889,10 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
     if repo == crate::curated::FURNACE.repo {
         let number = tag.strip_prefix('v').unwrap_or(tag);
-        return version::parse_furnace(number).or_else(|| version::parse(tag));
+        return version::parse_furnace(number).or_else(|| {
+            let parsed = Version::parse(number).ok()?;
+            (parsed.pre.is_empty() && parsed.build.is_empty()).then_some(parsed)
+        });
     }
     if repo == crate::curated::DOOP.repo {
         return version::parse(tag.strip_prefix("desktop-v")?);
@@ -2206,6 +2209,51 @@ pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Admit only the measured KopiaUI Windows packages.
+pub fn kopia_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("KopiaUI-{}-win.zip", release.tag.trim_start_matches('v'))
+        })
+        && reviewed_assets(crate::curated::KOPIA.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Admit only the measured Cutter Windows packages.
+pub fn cutter_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("Cutter-{}-Windows-x86_64.zip", release.tag)
+        })
+        && reviewed_assets(crate::curated::CUTTER.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Admit only the independently measured standard Godot Windows editors.
+pub fn godot_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && godot_stable_version(&release.tag).as_ref() == release.version.as_ref()
+        && release.version.is_some()
+        && asset.name == format!("Godot_v{}_win64.exe.zip", release.tag)
+        && reviewed_assets(crate::curated::GODOT_RELEASES_REPO, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Material Maker's Windows ZIP is admitted only at the independently verified bytes.
+pub fn material_maker_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("material_maker_{}_windows.zip", release.tag.replace('.', "_"))
+        })
+        && reviewed_assets(crate::curated::MATERIAL_MAKER.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Logseq DB's Windows ZIP is admitted only at the independently verified database-edition bytes.
 pub fn logseq_db_windows_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -2348,12 +2396,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("mullvad/mullvad-browser", "16.0.3") => {
             &[("mullvad-browser-macos-16.0.3.dmg", 163_035_356, "28d7053a27eead62a8e551d2dbf460745508571c561f6226d00c867ef1e6c9b4")]
         }
-        ("RodZill4/material-maker", "1.7") => {
-            &[("material_maker_1_7.dmg", 138_206_490, "af07244151d890f2ee4863c0cb8cdc526b7ca226b8dfcfe14bb8ae6acbc98550")]
-        }
-        ("RodZill4/material-maker", "1.8") => {
-            &[("material_maker_1_8.dmg", 137_711_855, "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8")]
-        }
+        ("RodZill4/material-maker", "1.7") => &[
+            ("material_maker_1_7.dmg", 138_206_490, "af07244151d890f2ee4863c0cb8cdc526b7ca226b8dfcfe14bb8ae6acbc98550"),
+            ("material_maker_1_7_windows.zip", 109_821_136, "deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808"),
+        ],
+        ("RodZill4/material-maker", "1.8") => &[
+            ("material_maker_1_8.dmg", 137_711_855, "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8"),
+            ("material_maker_1_8_windows.zip", 109_622_143, "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"),
+        ],
         ("PlayCover/PlayCover", "3.0.0") => &[("PlayCover_3.0.0.dmg", 5_564_506, "c25deeedbe4806d4c5c486e05e7696e3479c1294a7c51f0baf1715ed53371e26")],
         ("PlayCover/PlayCover", "3.1.0") => &[("PlayCover_3.1.0.dmg", 5_563_083, "5c3a291827f4802f665daf5c33a6bfe6ef0df2c6dff3f9e554db6514176196e7")],
         ("KaringX/karing", "v1.2.26.2932") => {
@@ -2457,12 +2507,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("obsproject/obs-studio", "33.0.3") => {
             &[("OBS-Studio-33.0.3-macOS-Apple.dmg", 209_590_030, "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8")]
         }
-        ("kopia/kopia", "v0.23.0") => {
-            &[("KopiaUI-0.23.0-arm64.dmg", 147_215_056, "387ca1530829fc95667b23e88b644f9f0cf9f49a2abfeffeed22e3fc261f6e29")]
-        }
-        ("kopia/kopia", "v0.23.1") => {
-            &[("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c")]
-        }
+        ("kopia/kopia", "v0.23.0") => &[
+            ("KopiaUI-0.23.0-arm64.dmg", 147_215_056, "387ca1530829fc95667b23e88b644f9f0cf9f49a2abfeffeed22e3fc261f6e29"),
+            ("KopiaUI-0.23.0-win.zip", 154_549_140, "748e9135e5ac1c5b485b6078914347bab442532798adba6638495af9895bf99a"),
+        ],
+        ("kopia/kopia", "v0.23.1") => &[
+            ("KopiaUI-0.23.1-arm64.dmg", 149_169_871, "f2adb1869c603c66aaeabd846affd21df426c614cc8285230f5465f9389a003c"),
+            ("KopiaUI-0.23.1-win.zip", 156_437_031, "66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602"),
+        ],
         ("transmission/transmission", "4.1.3") => &[
             ("Transmission-4.1.3.dmg", 11_186_296, "d622736c19990262f2ab12183e1acaa5b0dad5777ddc7db0a187c06e035a7e1a"),
             ("transmission-4.1.3-x64.msi", 23_326_720, "c8ea492d8f46fadac26e0c05b244cabba556201d5fe348dfcf1cf036621741f8"),
@@ -2784,12 +2836,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("tonyantony300/dashbeam", "v0.7.3") => {
             &[("DashBeam_0.7.3_aarch64.dmg", 16_889_010, "3941b4b97ebafc05aefad4b16c905d3bf5da409f23c5e60bf8538535062f797f")]
         }
-        ("rizinorg/cutter", "v2.4.1") => {
-            &[("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9")]
-        }
-        ("rizinorg/cutter", "v2.5.0") => {
-            &[("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452")]
-        }
+        ("rizinorg/cutter", "v2.4.1") => &[
+            ("Cutter-v2.4.1-macOS-arm64.dmg", 132_421_093, "172d364bb4d3bdbd7cedc12f32721003b3630536a96d1e6c382d9a453f483ea9"),
+            ("Cutter-v2.4.1-Windows-x86_64.zip", 142_553_852, "7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175"),
+        ],
+        ("rizinorg/cutter", "v2.5.0") => &[
+            ("Cutter-v2.5.0-macOS-arm64.dmg", 120_445_928, "ec08477489cb7f769d4121e5084b09131b02b6a801ac7a2d5896a67e87193452"),
+            ("Cutter-v2.5.0-Windows-x86_64.zip", 140_530_846, "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"),
+        ],
         ("koharu-rs/koharu", "0.116.3") => {
             &[("Koharu_0.116.3_aarch64.dmg", 208_934_305, "d37262d204e869fb25a6089781f5e61b2bf3e5d4c0dea1d1a98e9118e6b610ff")]
         }
@@ -3240,12 +3294,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             (TERMIX_MAC_DMG, 263_900_889, "a509ba2eebd74b7562f38d5adca342c137e431fab1744af34bdbd07eb9a96f3c"),
             ("termix_windows_x64_msi.msi", 237_563_904, "b90174cae24c3936a0066c7f922865e979fd921a0a6d37ffc6982341418981a5"),
         ],
-        (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => {
-            &[("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9")]
-        }
-        (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => {
-            &[("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e")]
-        }
+        (crate::curated::GODOT_RELEASES_REPO, "4.7.1-stable") => &[
+            ("Godot_v4.7.1-stable_macos.universal.zip", 166_939_858, "897cb7f9799796c717ae75f31446aed883dc92b1d6c3b33d893cc7843fff2fa9"),
+            ("Godot_v4.7.1-stable_win64.exe.zip", 84_198_557, "c7a289051eaefb460b0106b60e9cd5bee0ef55fd102dcb2bed1eb356cf3d90a1"),
+        ],
+        (crate::curated::GODOT_RELEASES_REPO, "4.7.2-stable") => &[
+            ("Godot_v4.7.2-stable_macos.universal.zip", 170_622_178, "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e"),
+            ("Godot_v4.7.2-stable_win64.exe.zip", 86_013_866, "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953"),
+        ],
         ("pencil2d/pencil", "v0.7.1") => &[
             ("pencil2d-linux-amd64-v0.7.1.AppImage", 60_471_800, "02416a6777f3b5aca826285b85d66476c1352d0d8252b55714cc7bc55ba463f6"),
             ("pencil2d-win64-v0.7.1.zip", 72_212_368, "0e4177b05c4139fd8bae432c6baae146e41cd241090c6599f44bc56f78082c60"),
@@ -3894,6 +3950,9 @@ mod tests {
         assert_eq!(release_tag_version(repo, "0.6.8"), Some(stable.clone()));
         assert!(version::is_update(&revision, &stable));
         assert_eq!(version::label(&revision), "0.6.8.3");
+        for invalid in ["v0.6", "v0.6.8-beta", "v0.6.8+build", "v0.6.8.0"] {
+            assert_eq!(release_tag_version(repo, invalid), None, "{invalid}");
+        }
     }
 
     #[test]

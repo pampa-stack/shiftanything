@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "98a01407b076d9869e229e50a967f4886a316ce8e2a09a1c4079757c35e4f04e",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Material Maker, letta"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "4fc620b0015f96739008f81ec007a2727b3e79f2b54f894d5f9f0e4272587c8b",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Material Maker, letta"
+    }
+  ]
+}

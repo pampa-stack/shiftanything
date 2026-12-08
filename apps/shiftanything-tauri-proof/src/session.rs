@@ -925,6 +925,22 @@ mod tests {
         assert!(verified_installs(Some(windows)).contains("photocraft"));
         // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
         let windows_zips = [
+            ("kopia", "v0.23.1", "KopiaUI-0.23.1-win.zip", 156_437_031, "66e1075a036e1b2446269c2a0d4d852e791a6ca0753d348cb85889f07ee04602"),
+            ("cutter", "v2.5.0", "Cutter-v2.5.0-Windows-x86_64.zip", 140_530_846, "a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69"),
+            (
+                "godot-engine",
+                "4.7.2-stable",
+                "Godot_v4.7.2-stable_win64.exe.zip",
+                86_013_866,
+                "731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953",
+            ),
+            (
+                "material-maker",
+                "1.8",
+                "material_maker_1_8_windows.zip",
+                109_622_143,
+                "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff",
+            ),
             ("logseq-db", "2.0.4", "Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2"),
             (
                 "appflowy",
@@ -970,9 +986,10 @@ mod tests {
             let (_, tag, name, size, digest) =
                 windows_zips.iter().find(|(zip_id, ..)| id == zip_id).unwrap_or_else(|| panic!("{id} has no reviewed Windows package"));
             let app = CraftApp::by_id(id).expect("ZIP app in the catalog");
-            let url = format!("https://github.com/{}/releases/download/{tag}/{name}", app.repo);
+            let url = format!("https://github.com/{}/releases/download/{tag}/{name}", app.release_repository());
             let json = serde_json::json!({"tag_name": tag, "assets": [{"name": name, "size": size, "digest": format!("sha256:{digest}"), "browser_download_url": url}]});
-            let release = artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.repo).expect("reviewed release");
+            let release =
+                artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.release_repository()).expect("reviewed release");
             assert_eq!(compatible_asset(app, windows, &release).map(|asset| asset.name.as_str()), Some(*name), "{id} ZIP is not selectable");
             assert!(compatible_asset(app, Platform { arch: Arch::Arm64, ..windows }, &release).is_none(), "{id} ZIP offered on ARM64");
         }

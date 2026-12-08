@@ -367,6 +367,7 @@ fn review_probe_preexisting_backend_reloads_new_record_and_preserves_other_apps(
         kind: artcraft_launcher_core::PackageKind::AppImage,
         installed_at: 1,
         needs_root: false,
+        dirs: Vec::new(),
     };
     let mut persisted = Manifest::load(&paths.manifest());
     persisted.apps.insert("other-app".into(), other.clone());
@@ -560,6 +561,7 @@ fn nested_install_with_action(
         kind: artcraft_launcher_core::PackageKind::PortableZip,
         installed_at: 1,
         needs_root: false,
+        dirs: Vec::new(),
     };
     let mut preparation = lease.prepare()?;
     for (path, bytes) in payload {

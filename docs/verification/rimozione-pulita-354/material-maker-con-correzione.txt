@@ -1,0 +1,51 @@
+   Compiling artcraft-launcher-native v0.26.0 (/mnt/dati/orca/workspaces/shiftanything/rimozione-pulita-354/crates/native)
+    Finished `test` profile [optimized + debuginfo] target(s) in 41.45s
+     Running unittests src/lib.rs (target/debug/deps/artcraft_launcher_native-6549ce5e60ab2d4c)
+
+running 1 test
+--- before the install: 0 folders under apps/
+--- Material Maker 1.7.0 installed: 18 folders under apps/
+    material-maker
+    material-maker/doc
+    material-maker/doc/_images
+    material-maker/doc/_sources
+    material-maker/doc/_static
+    material-maker/doc/_static/css
+    material-maker/doc/_static/css/fonts
+    material-maker/doc/_static/fonts
+    material-maker/doc/_static/fonts/Lato
+    material-maker/doc/_static/fonts/RobotoSlab
+    material-maker/doc/_static/js
+    material-maker/environments
+    material-maker/environments/hdris
+    material-maker/examples
+    material-maker/export
+    material-maker/library
+    material-maker/meshes
+    material-maker/nodes
+--- updated to 1.8.0: 17 folders under apps/
+    material-maker
+    material-maker/doc
+    material-maker/doc/_images
+    material-maker/doc/_static
+    material-maker/doc/_static/css
+    material-maker/doc/_static/css/fonts
+    material-maker/doc/_static/fonts
+    material-maker/doc/_static/fonts/Lato
+    material-maker/doc/_static/fonts/RobotoSlab
+    material-maker/doc/_static/js
+    material-maker/environments
+    material-maker/environments/hdris
+    material-maker/examples
+    material-maker/export
+    material-maker/library
+    material-maker/meshes
+    material-maker/nodes
+--- after the removal: 0 folders under apps/
+REPORT removed Material Maker (material-maker) 1.8.0: 1466 files and 16 folders recorded, 0 files left
+EXE_PRESENT=false
+SYNTHETIC_DATA_UNCHANGED=true
+test portable::tests::material_maker_cycle_leaves_no_folder ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 814 filtered out; finished in 5.86s
+

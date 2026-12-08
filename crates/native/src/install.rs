@@ -1340,7 +1340,7 @@ pub fn download_path(paths: &Paths, asset: &Asset) -> PathBuf {
 
 #[allow(dead_code)]
 fn record(version: &str, kind: PackageKind, path: PathBuf, files: Vec<PathBuf>, needs_root: bool) -> Record {
-    Record { version: version.to_string(), kind, path, installed_at: crate::now(), files, needs_root }
+    Record { version: version.to_string(), kind, path, installed_at: crate::now(), files, needs_root, dirs: Vec::new() }
 }
 
 /// The package format to install `app` with: the format of the copy that's there (an update
@@ -2555,6 +2555,9 @@ pub(crate) mod linux {
                 removed = true;
             }
         }
+        // The app's own folder was made for the install: it goes when nothing is left in it, and
+        // stays with its `home/` or anything else of the user's.
+        let _ = std::fs::remove_dir(&root);
         if removed { Ok(()) } else { Err(format!("{} isn't installed in this folder", app.name)) }
     }
 
@@ -5270,7 +5273,15 @@ mod tests {
         let (release, asset) = (Release::default(), Asset::default());
         let reinstall = Some(Downgrade::Reinstall { previous: &release, asset: &asset });
         let keep = Some(Downgrade::KeepOldCopy);
-        let record = |kind| Record { version: "0.5.0".into(), kind, path: PathBuf::new(), installed_at: 0, files: Vec::new(), needs_root: false };
+        let record = |kind| Record {
+            version: "0.5.0".into(),
+            kind,
+            path: PathBuf::new(),
+            installed_at: 0,
+            files: Vec::new(),
+            needs_root: false,
+            dirs: Vec::new(),
+        };
         let (appimage, tarball) = (record(PackageKind::AppImage), record(PackageKind::TarGz));
         // A macOS bundle over a Mac app, or an AppImage over one the launcher installed, keeps its
         // old copy until the new one is in place.
@@ -5320,6 +5331,7 @@ mod tests {
             installed_at: 0,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let cases = [
             (
@@ -5617,6 +5629,37 @@ mod tests {
         assert!(!bin.exists() && !root.join("share").exists());
         assert!(home.join(".config/wordcraft/settings.toml").is_file(), "the app's settings were removed with it");
         assert!(linux::remove_tree(app, &paths).is_err(), "a second removal says there is nothing there");
+    }
+
+    /// #354: with no settings of the app to keep, the folder the launcher made for it goes too.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_without_settings_leaves_no_empty_folder() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file = dir.path().join("wordcraft-0.3.0-linux-x86_64.tar.gz");
+        tarball(&file, &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft", "wordcraft-0.3.0-linux-x86_64/share/doc/wordcraft/README"]);
+        linux::install_tree(app, &file, &paths).unwrap();
+        linux::remove_tree(app, &paths).unwrap();
+        assert!(!paths.apps().join("wordcraft").exists(), "the app's folder was left empty");
+        assert!(paths.apps().exists(), "the folder of all the apps is shared and stays");
+    }
+
+    /// A file of the user in the app's folder keeps the folder; the launcher takes only its own two.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn removing_a_tarball_app_keeps_its_folder_when_it_holds_something_of_the_user() {
+        let app = CraftApp::by_id("wordcraft").unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let paths = Paths::under(dir.path());
+        let file = dir.path().join("wordcraft-0.3.0-linux-x86_64.tar.gz");
+        tarball(&file, &["wordcraft-0.3.0-linux-x86_64/bin/wordcraft"]);
+        linux::install_tree(app, &file, &paths).unwrap();
+        let mine = paths.apps().join("wordcraft/notes.txt");
+        std::fs::write(&mine, "mine").unwrap();
+        linux::remove_tree(app, &paths).unwrap();
+        assert_eq!(std::fs::read_to_string(mine).unwrap(), "mine");
     }
 
     #[cfg(target_os = "linux")]
@@ -6634,6 +6677,7 @@ mod shared_selection_cleanup_tests {
             installed_at: 1,
             files: Vec::new(),
             needs_root: false,
+            dirs: Vec::new(),
         };
         let result = complete_nightly_install(&download, Some(&snapshot), |selected| {
             assert_eq!(selected, snapshot);

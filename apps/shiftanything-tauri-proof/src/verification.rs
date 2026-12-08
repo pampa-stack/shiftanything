@@ -59,6 +59,7 @@ fn seed_previous(root: &Path, previous: &Path, app: &CraftApp, version_text: &st
             installed_at: artcraft_launcher_native::now(),
             files: vec![],
             needs_root: false,
+            dirs: Vec::new(),
         },
     );
     manifest.save(&paths.manifest())?;

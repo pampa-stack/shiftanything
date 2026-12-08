@@ -1,0 +1,68 @@
+Air8dic2026,primo tentativo JASP con guardia precedente all’eccezione Gatekeeper.
+
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE jasp install
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.bird.containers.notifications.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ByHost/com.apple.sharingd.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ByHost/com.apple.sharingd.B438581D-5DC0-5505-B2D6-34EB513638C3.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.jetpackassetd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.identityservicesd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.identityservicesd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.jetpackassetd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.mmcs.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.mmcs.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.tipsd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.tipsd.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+PASS OFFICIAL v0.98.8 Dmg https://github.com/jasp-stats/jasp-desktop/releases/download/v0.98.8/JASP-0.98.8.0-MacOS-arm64.dmg 1656189843 402a56bf0e3a50194197e6ee6f47e925f830043c1a94464d8aca243c14d11b98
+PASS OFFICIAL v0.99.0 Dmg https://github.com/jasp-stats/jasp-desktop/releases/download/v0.99.0/JASP-0.99.0.0-MacOS-arm64.dmg 1577432460 f67c1279c40440ee94860382866fc5681756d08c3338d95f52d87faff3a0afec
+NATIVE ORIGIN jasp GitHub
+PASS OFFICIAL v0.98.8 Dmg https://github.com/jasp-stats/jasp-desktop/releases/download/v0.98.8/JASP-0.98.8.0-MacOS-arm64.dmg 1656189843 402a56bf0e3a50194197e6ee6f47e925f830043c1a94464d8aca243c14d11b98
+BUNDLE <air-worktree>/.prova/proof/profile-jasp.noKvsnp0/Applications/JASP.app
+PASS NATIVE jasp install: JASP installed: 0.98.8; package_bytes=1656189843; elapsed=401.403s
+PASS copied native bundle static gate v0.98.8 {'CFBundleIdentifier': 'org.jaspstats.jasp', 'CFBundleShortVersionString': '0.98', 'CFBundleVersion': '0.98.8.0', 'CFBundleExecutable': 'JASP'} ['Identifier=org.jaspstats.jasp', 'TeamIdentifier=AWJJ3YVK9B']
+BEGIN NATIVE jasp open-before
+PASS NATIVE jasp open: Launch request accepted; bundle=<air-worktree>/.prova/proof/profile-jasp.noKvsnp0/Applications/JASP.app
+PRIVATE APP PIDS ['30512']
+SYSTEM WINDOW CoreServicesUIAgent
+CGWINDOW pid=645 width=400.0 height=70.0 onscreen=true
+
+AX
+0 AXWindow
+1  AXImage
+2  AXStaticText | Verifico “JASP”…
+3  AXProgressIndicator | 0.1555483030976595
+4  AXButton | interrompi progresso
+5  AXButton
+6  AXButton
+7   AXGroup
+8  AXButton
+9  AXStaticText
+
+FAIL STOP system window; never answered
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+
+Esito:NONqualificata. Installazione vecchia401.403sPASS,copia firmata/notarizzata/permessiPASS;apriprimafermato per finestraSISTEMA“Verifico JASP…”. Nessun clic/risposta. AppPID30512assente,profilorimosso,0nuovevoci10s,keychainpersonaleinvariato;22GiBfree dopo cleanup. Update e rimozione nativa non raggiunti.
+Il MAIN autorizza successivamente una sola nuova prova con eccezione stretta di sola attesa300s;vediREADME. Questo tentativo resta STOP,nessuna qualifica retroattiva.

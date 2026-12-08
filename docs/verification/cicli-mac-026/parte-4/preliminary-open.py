@@ -29,22 +29,91 @@ def pids(args):
     return result.stdout.split()
 
 
-def system_windows(root):
-    for agent in ('UserNotificationCenter', 'SecurityAgent', 'universalAccessAuthWarn', 'CoreServicesUIAgent'):
-        for pid in pids(['-x', agent]):
-            windows = subprocess.run([str(root / 'window-info'), pid], capture_output=True, text=True, timeout=20)
-            window_state = windows.stdout + windows.stderr
-            visible = windows.returncode == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
-            if not visible and not (windows.returncode == 1 and window_state.strip() == 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + pid):
-                raise RuntimeError('STOP cannot read system CG windows: ' + agent)
-            tree = subprocess.run([str(root / 'ax'), pid, 'tree'], capture_output=True, text=True, timeout=20)
-            state = tree.stdout + tree.stderr
-            if visible or 'AXWindow' in state:
-                print('SYSTEM WINDOW ' + agent + '\n' + window_state + '\nAX\n' + state, flush=True)
-                raise RuntimeError('STOP system window; never answered')
-            if tree.returncode and 'NO WINDOWS' not in state:
-                raise RuntimeError('STOP cannot read system windows: ' + agent)
+def verification_only(observation, app_name):
+    if (not app_name or observation.get('owner') != 'CoreServicesUIAgent'
+            or observation.get('incomplete') is not False):
+        return False
+    windows = observation.get('windows')
+    if not isinstance(windows, list) or len(windows) != 1 or not windows[0]:
+        return False
+    labels = {prefix + name + suffix for prefix in ('Verifico ', 'Verifying ')
+              for name in (app_name, '“' + app_name + '”', '"' + app_name + '"')
+              for suffix in ('…', '...')}
+    progress = cancel = title = 0
+    for node in windows[0]:
+        role, text = node.get('role'), node.get('text')
+        if not isinstance(text, str):
+            return False
+        if role in {'AXWindow', 'AXStaticText'}:
+            if text:
+                if text not in labels:
+                    return False
+                title += 1
+        elif role == 'AXProgressIndicator':
+            progress += 1
+        elif role == 'AXButton':
+            if text in {'Annulla', 'Cancel', 'interrompi progresso'}:
+                cancel += 1
+            elif text or node.get('subrole') not in {'AXCloseButton', 'AXMinimizeButton', 'AXZoomButton'}:
+                return False
+        elif role not in {'AXGroup', 'AXImage'}:
+            return False
+    return title > 0 and progress == 1 and cancel == 1
 
+
+def system_windows(root, verifying_app=None):
+    started = None
+    while True:
+        if started is not None and time.monotonic() - started >= 300:
+            raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
+        verification_seen = False
+        for agent in ('UserNotificationCenter', 'SecurityAgent', 'universalAccessAuthWarn', 'CoreServicesUIAgent'):
+            for pid in pids(['-x', agent]):
+                if system_window(root, agent, pid, verifying_app, None if started is None else started + 300):
+                    if started is None:
+                        started = time.monotonic()
+                        print('NOTICE macOS verification only; never touched: ' + verifying_app, flush=True)
+                    if time.monotonic() - started >= 300:
+                        raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
+                    verification_seen = True
+        if not verification_seen:
+            if started is not None:
+                if time.monotonic() - started >= 300:
+                    raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
+                print(f'PASS macOS verification disappeared after {time.monotonic() - started:.3f}s: {verifying_app}', flush=True)
+            return
+        time.sleep(0.5)
+
+
+def system_window(root, agent, pid, verifying_app, deadline=None):
+    def observe(args):
+        timeout = 20 if deadline is None else min(20, deadline - time.monotonic())
+        if timeout <= 0:
+            raise RuntimeError('STOP macOS verification timeout after 300s; never answered')
+        return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    windows = observe([str(root / 'window-info'), pid])
+    window_state = windows.stdout + windows.stderr
+    visible = windows.returncode == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
+    if not visible and not (windows.returncode == 1 and window_state.strip() == 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + pid):
+        raise RuntimeError('STOP cannot read system CG windows: ' + agent)
+    tree = observe([str(root / 'ax'), pid, 'tree'])
+    state = tree.stdout + tree.stderr
+    if visible or 'AXWindow' in state:
+        if agent == 'CoreServicesUIAgent' and verifying_app:
+            detail = observe([str(root / 'verification-window'), pid])
+            try:
+                observation = json.loads(detail.stdout) if detail.returncode == 0 else {}
+                allowed = isinstance(observation, dict) and verification_only(observation, verifying_app)
+            except (ValueError, TypeError, AttributeError):
+                allowed = False
+            if allowed:
+                return True
+            print('VERIFICATION OBSERVER\n' + detail.stdout + detail.stderr, flush=True)
+        print('SYSTEM WINDOW ' + agent + '\n' + window_state + '\nAX\n' + state, flush=True)
+        raise RuntimeError('STOP system window; never answered')
+    if tree.returncode and 'NO WINDOWS' not in state:
+        raise RuntimeError('STOP cannot read system windows: ' + agent)
+    return False
 
 def main():
     app_id, home, out = sys.argv[1:]

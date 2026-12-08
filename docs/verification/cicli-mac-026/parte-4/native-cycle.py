@@ -142,7 +142,7 @@ def main():
         main_pattern = '^' + re.escape(str(bundle / 'Contents/MacOS')) + '/'
         ids = []
         for _ in range(40):
-            common.system_windows(root)
+            common.system_windows(root, verifying_app=recipe['name'] if app_id == 'jasp' else None)
             ids = common.pids(['-f', main_pattern])
             if ids:
                 break
@@ -152,7 +152,7 @@ def main():
         print('PRIVATE APP PIDS', ids, flush=True)
         for _ in range(16):
             time.sleep(0.5)
-            common.system_windows(root)
+            common.system_windows(root, verifying_app=recipe['name'] if app_id == 'jasp' else None)
         if app_id == 'clipy':
             raise RuntimeError('STOP Clipy excluded for system permission request')
         kind, state = opening.evidence(root, ids[0])

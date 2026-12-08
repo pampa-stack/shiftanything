@@ -376,6 +376,11 @@ figcraft	Interface design and prototyping	界面设计与原型制作
 @msg	Desktop shortcut created for {name}	已为 {name} 创建桌面快捷方式
 @msg	Couldn't create the desktop shortcut: {e}	无法创建桌面快捷方式：{e}
 @msg	A desktop shortcut named {name} already exists	名为 {name} 的桌面快捷方式已存在
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` 会把已审核配方设定的内容变成普通词语，因此被拒绝
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	已拒绝 `{word}`：无窗口程序只能添加长选项（`--名称`）
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	已拒绝 `{word}`：已审核的配方会设定地址、端口和数据文件夹
+@msg	`{word}` is refused: it could name an address	已拒绝 `{word}`：它可能指定一个地址
+@msg	`{word}` opens the service to the network	`{word}` 会把服务开放给网络
 	Apps are placed inside this folder.	应用会放置在此文件夹内。
 	Replace what's there?	替换现有内容？
 	{path} already exists. Installing {name} will overwrite it.	{path} 已存在。安装 {name} 将覆盖它。
@@ -682,3 +687,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其版本没有任何软件源提供，而软件源里有它的其他版本。ArtCraft Launcher 无法判断它来自软件源还是手动安装，所以不会动它。请用 apt 更新或移除。
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} 是作为系统软件包安装的，但 apt 没有说明它的来源，所以 ArtCraft Launcher 不会动它。请重试，或用 apt 更新或移除。
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} 是作为系统软件包安装的，其确切版本没有任何软件源提供，但某个软件源列出了相同版本号的另一个修订版。ArtCraft Launcher 无法判断它是哪一个，所以不会动它。请用 apt 更新或移除。
+	Start without a window	无窗口启动
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	无窗口运行，仅限本机（{address}），关闭启动器时会停止。

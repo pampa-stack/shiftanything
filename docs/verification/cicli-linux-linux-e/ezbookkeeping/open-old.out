@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
+OFFICIAL v2.1.1 https://github.com/mayswind/ezbookkeeping/releases/download/v2.1.1/ezbookkeeping-v2.1.1-linux-amd64.tar.gz bytes=24212813 sha256=3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c
+OPENED ezbookkeeping 1282 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080
+PASS ezbookkeeping open-old 1282 ms ezBookkeeping is running without a window and answers on 127.0.0.1:8080

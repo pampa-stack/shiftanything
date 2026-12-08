@@ -1,0 +1,6 @@
+commit 6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac version  Version: 26.08.3
+permessi: predefiniti dell'app (override azzerato)
+alberi finestre dopo 15 s:
+finestre yakuake o konsole: 0
+exit=139
+Couldn't start kglobalaccel from org.kde.kglobalaccel.service: QDBusError("org.freedesktop.DBus.Error.ServiceUnknown", "The name org.kde.kglobalaccel was not provided by any .service files")

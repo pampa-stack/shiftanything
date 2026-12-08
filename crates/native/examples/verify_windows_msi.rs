@@ -170,9 +170,15 @@ mod windows {
 
     const PLATFORM: Platform = Platform { os: Os::Windows, arch: Arch::X64 };
 
-    /// The repository of the app's reviewed Windows MSI, or else of its reviewed portable ZIP.
+    /// The repository of the app's reviewed Windows MSI, or else of its reviewed portable ZIP (the table, or one of the four
+    /// apps whose ZIP rule is its own function: Kopia, Cutter, Material Maker and Godot).
     fn reviewed_repo(id: &str) -> Option<&'static str> {
-        reviewed_windows_msi_repo(id).or_else(|| reviewed_windows_zip_repo(id))
+        use artcraft_launcher_core::curated::{CUTTER, GODOT, GODOT_RELEASES_REPO, KOPIA, MATERIAL_MAKER};
+        reviewed_windows_msi_repo(id).or_else(|| reviewed_windows_zip_repo(id)).or_else(|| match id {
+            id if id == GODOT.id => Some(GODOT_RELEASES_REPO),
+            id if [KOPIA.id, CUTTER.id, MATERIAL_MAKER.id].contains(&id) => CraftApp::by_id(id).map(|app| app.repo),
+            _ => None,
+        })
     }
 
     fn app_by_id(id: &str) -> Result<&'static CraftApp, String> {

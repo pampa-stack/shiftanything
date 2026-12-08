@@ -1,0 +1,59 @@
+2026-12-08T13:07:13+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS flatpak Flatpak 1.14.6 disk-avail-bytes=35130667008
+2026-12-08T13:07:13+00:00	PROBE sha256 2ab46b5898c403c2e5f76a16d5f2257eb8349953e5684cf038f8f8ef71c8e3e5 commit a8169a73
+2026-12-08T13:07:13+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:07:13+00:00	STEP install (NativeBackend)
+yubico-authenticator before install: Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false }
+yubico-authenticator JobFinished: Ok("Flathub app installed")
+yubico-authenticator after install: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 1 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.1"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T13:07:43+00:00	CURRENT yubico-authenticator commit a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 7.4.1
+INFO      Runtime: org.freedesktop.Platform/x86_64/25.08
+INFO       Commit: a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1
+2026-12-08T13:07:43+00:00	STEP prior (flatpak update --commit)
+PREVIOUS runtime org.freedesktop.Platform/x86_64/25.08
+Updating app/com.yubico.yubioath/x86_64/stable
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+INFO      Version: 7.4.0
+INFO      Runtime: org.freedesktop.Platform/x86_64/25.08
+INFO       Commit: cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7
+yubico-authenticator before external: Status { installable: false, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7", package: Some("com.yubico.yubioath"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.0"), update_available: false, can_remove: false, can_open: true }
+yubico-authenticator JobFinished: Err("Approved action rejected: native installation state changed")
+yubico-authenticator JobFinished: Err("This Flatpak is managed outside the launcher")
+yubico-authenticator after external: Some(Status { installable: false, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7", package: Some("com.yubico.yubioath"), externally_managed: true, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.0"), update_available: false, can_remove: false, can_open: true })
+2026-12-08T13:07:46+00:00	STEP open previous
+yubico-authenticator before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.0"), update_available: true, can_remove: true, can_open: true }
+yubico-authenticator JobFinished: Ok("Launch request accepted")
+yubico-authenticator after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.0"), update_available: true, can_remove: true, can_open: true })
+2026-12-08T13:08:09+00:00	GUI previous window=0x200005 WM_NAME(STRING) = "Yubico Authenticator" WM_CLASS(STRING) = "com.yubico.yubioath", "Com.yubico.yubioath"
+2026-12-08T13:08:11+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:08:11+00:00	STEP update (NativeBackend)
+yubico-authenticator before update: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 0 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/cd52959783a456c9f5e6cc6b7d6e42f7b0d65d8bc970227f7f16a5d3a27f8ea7", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.0"), update_available: true, can_remove: true, can_open: true }
+yubico-authenticator JobFinished: Ok("Flathub app updated")
+yubico-authenticator after update: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 1 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.1"), update_available: false, can_remove: true, can_open: true })
+  Good signature from "Flathub Repo Signing Key <flathub@flathub.org>"
+.var/app/com.yubico.yubioath/shift-profile-marker: OK
+2026-12-08T13:08:15+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:08:15+00:00	STEP open current
+yubico-authenticator before open: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 1 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.1"), update_available: false, can_remove: true, can_open: true }
+yubico-authenticator JobFinished: Ok("Launch request accepted")
+yubico-authenticator after open: Some(Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 1 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.1"), update_available: false, can_remove: true, can_open: true })
+2026-12-08T13:08:38+00:00	GUI current window=0x200005 WM_NAME(STRING) = "Yubico Authenticator" WM_CLASS(STRING) = "com.yubico.yubioath", "Com.yubico.yubioath"
+2026-12-08T13:08:40+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:08:40+00:00	STEP remove (NativeBackend)
+yubico-authenticator before remove: Status { installable: true, installed: Some(Installed { version: Some(Version { major: 7, minor: 4, patch: 1 }), source: Flatpak, location: "/var/tmp/shift-linux-f.cafa342e/run/yubico-authenticator/home/data/flatpak/app/com.yubico.yubioath/x86_64/stable/a33fab93a4c6978da2585286890af3cdc71c3047685a680093622e0b22a36ff1", package: Some("com.yubico.yubioath"), externally_managed: false, origin: Some("flathub"), installation: Some("user"), left_alone: None }), installed_version_label: Some("7.4.1"), update_available: false, can_remove: true, can_open: true }
+yubico-authenticator JobFinished: Ok("Flathub app removed")
+yubico-authenticator after remove: Some(Status { installable: true, installed: None, installed_version_label: None, update_available: false, can_remove: false, can_open: false })
+.var/app/com.yubico.yubioath/shift-profile-marker: OK
+2026-12-08T13:08:41+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T13:08:41+00:00	PASS NATIVE CYCLE yubico-authenticator; DATA KEPT

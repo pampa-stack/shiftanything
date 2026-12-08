@@ -36,6 +36,8 @@ fn backend(root: &Path, channel: InstallChannel) -> NativeBackend {
     let paths = Paths::under(root).for_channel(channel);
     shared.manifest.lock().unwrap().apps.insert(APP.into(), record(&paths));
     NativeBackend {
+        #[cfg(target_os = "linux")]
+        _services: Default::default(),
         shared: Arc::new(shared),
         paths,
         http: None,

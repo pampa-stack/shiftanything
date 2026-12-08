@@ -410,6 +410,11 @@ filter	Installed	Zainstalowane
 @msg	Desktop shortcut created for {name}	Utworzono skrót na pulpicie dla {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nie można utworzyć skrótu na pulpicie: {e}
 @msg	A desktop shortcut named {name} already exists	Skrót na pulpicie o nazwie {name} już istnieje
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` zamieniłby to, co ustala zweryfikowany przepis, w zwykłe słowa, dlatego jest odrzucony
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` odrzucono: do programu bez okna można dodać tylko długie opcje (`--nazwa`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` odrzucono: zweryfikowany przepis sam ustala adres, port i folder z danymi
+@msg	`{word}` is refused: it could name an address	`{word}` odrzucono: może wskazywać adres
+@msg	`{word}` opens the service to the network	`{word}` otwiera usługę na sieć
 	Apps are placed inside this folder.	Aplikacje są umieszczane w tym folderze.
 	Replace what's there?	Zastąpić to, co tam jest?
 	{path} already exists. Installing {name} will overwrite it.	{path} już istnieje. Instalacja {name} go nadpisze.
@@ -722,3 +727,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego wersji nie oferuje żadne źródło oprogramowania, choć źródła zawierają inne jego wersje. ArtCraft Launcher nie wie, czy pochodzi z nich, czy został zainstalowany ręcznie, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, ale apt nie powiedział, skąd pochodzi, więc ArtCraft Launcher go nie rusza. Spróbuj ponownie albo zaktualizuj lub usuń go za pomocą apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} jest zainstalowany jako pakiet systemowy, którego dokładnej wersji nie oferuje żadne źródło oprogramowania, ale jedno ze źródeł zawiera ten sam numer wersji z inną rewizją. ArtCraft Launcher nie wie, który to pakiet, i go nie rusza. Zaktualizuj go lub usuń za pomocą apt.
+	Start without a window	Uruchom bez okna
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Działa bez okna, tylko na tym komputerze ({address}) i zatrzymuje się po zamknięciu launchera.

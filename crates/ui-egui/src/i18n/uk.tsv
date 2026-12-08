@@ -404,6 +404,11 @@ filter	Installed	Встановлені
 @msg	Desktop shortcut created for {name}	Ярлик на робочому столі для {name} створено
 @msg	Couldn't create the desktop shortcut: {e}	Не вдалося створити ярлик на робочому столі: {e}
 @msg	A desktop shortcut named {name} already exists	Ярлик на робочому столі з назвою {name} уже існує
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` перетворив би те, що задає перевірений рецепт, на звичайні слова, тому його відхилено
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` відхилено: до програми без вікна можна додавати лише довгі параметри (`--назва`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` відхилено: перевірений рецепт сам задає адресу, порт і теку з даними
+@msg	`{word}` is refused: it could name an address	`{word}` відхилено: воно може вказувати адресу
+@msg	`{word}` opens the service to the network	`{word}` відкриває службу для мережі
 	Apps are placed inside this folder.	Застосунки розміщуються всередині цієї папки.
 	Replace what's there?	Замінити наявне?
 	{path} already exists. Installing {name} will overwrite it.	{path} уже існує. Встановлення {name} перезапише його.
@@ -712,3 +717,5 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} встановлено як системний пакет, версії якого не пропонує жодне програмне джерело, хоча джерела містять інші його версії. ArtCraft Launcher не може визначити, чи він звідти, чи встановлений вручну, і не чіпає його. Оновіть або видаліть його через apt.
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} встановлено як системний пакет, але apt не повідомив, звідки він, тому ArtCraft Launcher не чіпає його. Спробуйте ще раз або оновіть чи видаліть його через apt.
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} встановлено як системний пакет, точної версії якого не пропонує жодне програмне джерело, але одне з джерел містить той самий номер версії з іншою ревізією. ArtCraft Launcher не може визначити, який це пакет, і не чіпає його. Оновіть або видаліть його через apt.
+	Start without a window	Запустити без вікна
+	Runs without a window, only on this computer ({address}), and stops when you close the launcher.	Працює без вікна, лише на цьому комп'ютері ({address}) і зупиняється, коли ви закриваєте лаунчер.

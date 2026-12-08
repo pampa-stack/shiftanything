@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
+# Tracing would print the signing key: off before anything touches it, even when bash -x or SHELLOPTS turned it on.
+set +x
 # Create signed updater assets locally from the verified release DMG, DEB and Windows NSIS setup.
 set -euo pipefail
 umask 077
 export LC_ALL=C
-# The key comes from a file. The password of the encrypted key (used since 0.27.0) leaves the environment here
-# and reaches only the signing command.
+# Key and password come only from the environment (op run). They leave it here, so the checks below never see
+# them, and reach only sign-updater-assets.sh, which hands them to the signer alone.
+signing_key="${TAURI_SIGNING_PRIVATE_KEY-}"
 signing_password="${TAURI_SIGNING_PRIVATE_KEY_PASSWORD-}"
-unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD
+key_path_set="${TAURI_SIGNING_PRIVATE_KEY_PATH+set}"
+unset TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD TAURI_SIGNING_PRIVATE_KEY_PATH
 
 usage() {
   printf '%s\n' 'Usage: package-tauri-updater.sh VERSION DMG DMG_SHA256 DEB DEB_SHA256 WINDOWS_SETUP WINDOWS_SHA256 RELEASE_OWNER/REPO NEW_OUTPUT_DIRECTORY' \
-    'Requires APPLE_TEAM_ID and a preconfigured TAURI_SIGNING_PRIVATE_KEY_PATH.' \
+    'Requires APPLE_TEAM_ID and TAURI_SIGNING_PRIVATE_KEY (with TAURI_SIGNING_PRIVATE_KEY_PASSWORD for an encrypted key),' \
+    'set by op run from 1Password references: packaging/RELEASE.md.' \
+    'SHIFT_TAURI_CLI names the Tauri CLI by absolute path; SHIFT_OPENSSL an OpenSSL 3 binary (default: openssl) to verify the signatures.' \
     'WINDOWS_SETUP comes from packaging/windows/release-nsis.ps1, WINDOWS_SHA256 from its windows-receipt.json.' \
     'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must be packaging/updater-public-key.txt.' \
     'All updater signatures must match SHIFT_UPDATER_SIGNING_PUBKEY, the key the previous launchers trust;' \
@@ -46,19 +52,14 @@ recorded_key="$(cd "$(dirname "${BASH_SOURCE[0]}")" && tr -d '[:space:]' < updat
 export SHIFT_UPDATER_SIGNING_PUBKEY="${SHIFT_UPDATER_SIGNING_PUBKEY:-$SHIFT_LAUNCHER_UPDATE_PUBKEY}"
 python3 "$(dirname "${BASH_SOURCE[0]}")/updater-signing-key.py" "$version" "$SHIFT_UPDATER_SIGNING_PUBKEY" >/dev/null \
   || fail 'SHIFT_UPDATER_SIGNING_PUBKEY may not sign this version.'
-[[ "${TAURI_SIGNING_PRIVATE_KEY_PATH:-}" = /* && -f "$TAURI_SIGNING_PRIVATE_KEY_PATH" && -r "$TAURI_SIGNING_PRIVATE_KEY_PATH" ]] \
-  || fail 'Configure the existing Tauri signing key file by absolute path.'
-# Tauri cannot open an encrypted key whose file ends with a newline: read it with op read --no-newline.
-[[ "$(tail -c 1 "$TAURI_SIGNING_PRIVATE_KEY_PATH" | od -An -tx1 | tr -d ' ')" != 0a ]] \
-  || fail 'The Tauri signing key file ends with a newline; write it without one (op read --no-newline).'
+[[ -z "$key_path_set" ]] || fail 'Pass the signing key in TAURI_SIGNING_PRIVATE_KEY with op run, not as a file.'
+[[ -n "$signing_key" ]] || fail 'Set TAURI_SIGNING_PRIVATE_KEY with op run.'
 [[ ! -e "$output" && ! -L "$output" ]] || fail 'Choose a fresh output directory.'
 [[ "$(/usr/sbin/spctl --status)" = 'assessments enabled' ]] || fail 'Gatekeeper assessments are required.'
-if command -v tauri >/dev/null; then
-  cli=(tauri)
-else
-  cli=(cargo tauri)
-fi
-sign_help="$("${cli[@]}" signer sign --help 2>/dev/null)" || fail 'Install the official Tauri CLI.'
+# The signer gets the key: it is the Tauri CLI named by absolute path, never one found on PATH.
+cli="${SHIFT_TAURI_CLI-}"
+[[ "$cli" = /* && -f "$cli" && -x "$cli" ]] || fail 'Set SHIFT_TAURI_CLI to the absolute path of the official Tauri CLI.'
+sign_help="$("$cli" signer sign --help 2>/dev/null)" || fail 'SHIFT_TAURI_CLI is not a working Tauri CLI.'
 [[ "$sign_help" = *--app-version* ]] || fail 'Use a Tauri CLI that supports version-bound signatures.'
 
 app_name='Sh*ftAnything.app'
@@ -148,21 +149,14 @@ printf 'PASS notarized macOS installer and updater archive round-trip\n'
 
 bash "$here/linux/portable-tar.sh" "$version" "$deb" "$expected_deb_hash" "$assets"
 
-sign() {
-  local asset=$1
-  local signed=0
-  if [[ -n "$signing_password" ]]; then
-    TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" "${cli[@]}" signer sign --app-version "$version" "$asset" </dev/null >/dev/null 2>&1 || signed=1
-  else
-    "${cli[@]}" signer sign --app-version "$version" "$asset" </dev/null >/dev/null 2>&1 || signed=1
-  fi
-  [[ "$signed" = 0 ]] || fail "Tauri signer could not sign ${asset##*/} with the configured key path."
-  [[ -s "$asset.sig" ]] || fail "Missing Tauri signature for ${asset##*/}."
-}
-sign "$assets/$mac_name"
-sign "$deb"
-sign "$setup"
-unset signing_password
+TAURI_SIGNING_PRIVATE_KEY="$signing_key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$signing_password" \
+  bash "$here/sign-updater-assets.sh" "$version" "$assets/$mac_name" "$deb" "$setup"
+unset signing_key signing_password
+# Each signature must verify with the registered signing key, not only carry its ID.
+for asset in "$assets/$mac_name" "$deb" "$setup"; do
+  python3 "$here/verify-updater-signature.py" "$SHIFT_UPDATER_SIGNING_PUBKEY" "$asset" "$version" \
+    || fail "The signature of ${asset##*/} does not verify with SHIFT_UPDATER_SIGNING_PUBKEY."
+done
 python3 - "$assets" "$repo" "$version" "$mac_name" "$linux_name" "$windows_name" <<'PY'
 import base64
 import json

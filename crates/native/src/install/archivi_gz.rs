@@ -91,6 +91,23 @@ pub fn app_folder(app: &CraftApp, entry: &Path) -> Option<PathBuf> {
     (folder.file_name()? == app.id).then(|| folder.to_path_buf())
 }
 
+/// Makes the recipe's user folders that don't exist yet, inside `folder`, before a program without a window starts: some
+/// programs (Velociraptor) refuse a data folder that isn't there. A path that already exists (a folder, or a link the user
+/// put there to keep the data elsewhere) is left as it is, and the recipe's paths are plain names inside the folder.
+pub fn make_user_folders(folder: &Path, layout: &artcraft_launcher_core::pending::ArchiveLayout) -> Result<(), String> {
+    for user in layout.user_folders {
+        let relative = Path::new(user.path);
+        if !relative.components().all(|part| matches!(part, std::path::Component::Normal(_))) {
+            return Err("the recipe names a path outside the app folder".into());
+        }
+        let target = folder.join(relative);
+        if std::fs::symlink_metadata(&target).is_err() {
+            std::fs::create_dir_all(&target).map_err(|e| format!("couldn't create {} ({e})", target.display()))?;
+        }
+    }
+    Ok(())
+}
+
 /// Whether a process of this machine runs from `folder`: its program is inside it, or its working
 /// folder is (a `java` or `python` started by the app's script has neither the entry nor the folder
 /// in its command line). Read from `/proc`; a process that can't be read counts as not running.
@@ -212,5 +229,36 @@ mod tests {
         assert_eq!(status_of(b"HTTP/1.1 302 Found\r\n"), Some(302));
         assert_eq!(status_of(b"SSH-2.0-OpenSSH\r\n"), None);
         assert_eq!(status_of(b""), None);
+    }
+
+    #[test]
+    fn the_users_folders_are_made_when_missing_and_never_replaced_or_followed() {
+        use artcraft_launcher_core::pending::UserFolder;
+        let root = tempfile::tempdir().unwrap();
+        let folder = root.path().join("app");
+        std::fs::create_dir(&folder).unwrap();
+        let layout = ArchiveLayout {
+            entry: "run",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }, UserFolder { path: "kept", shipped: &[] }],
+            libraries: &[],
+            plain_path_only: false,
+        };
+        // `kept` is a link the user made to keep the data on another disk: it stays a link, and its target is not touched.
+        let elsewhere = root.path().join("elsewhere");
+        std::fs::create_dir(&elsewhere).unwrap();
+        std::os::unix::fs::symlink(&elsewhere, folder.join("kept")).unwrap();
+        make_user_folders(&folder, &layout).unwrap();
+        assert!(folder.join("data").is_dir());
+        assert!(std::fs::symlink_metadata(folder.join("kept")).unwrap().file_type().is_symlink());
+        assert_eq!(std::fs::read_dir(&elsewhere).unwrap().count(), 0);
+        // Run again over what the user put in: nothing is lost.
+        std::fs::write(folder.join("data/mine"), "x").unwrap();
+        make_user_folders(&folder, &layout).unwrap();
+        assert_eq!(std::fs::read_to_string(folder.join("data/mine")).unwrap(), "x");
+        // A recipe that climbs out of the folder is refused, and nothing is made.
+        let climbing = ArchiveLayout { user_folders: &[UserFolder { path: "../outside", shipped: &[] }], ..layout };
+        assert!(make_user_folders(&folder, &climbing).is_err());
+        assert!(!root.path().join("outside").exists());
     }
 }

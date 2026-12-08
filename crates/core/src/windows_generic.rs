@@ -935,7 +935,7 @@ mod tests {
         while bytes.last() == Some(&0) {
             bytes.pop();
         }
-        assert!(bytes.len() % 512 != 0, "the last sector is short");
+        assert!(!bytes.len().is_multiple_of(512), "the last sector is short");
         assert_eq!(msi_package_code(io::Cursor::new(&bytes)).as_deref(), Ok(CODE));
     }
 

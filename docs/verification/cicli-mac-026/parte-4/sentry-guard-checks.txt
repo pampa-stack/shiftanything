@@ -1,0 +1,9 @@
+Regola MAIN msg_d8b8cb8a7150, 8 dicembre 2026. Test sul solo Python Apple Air.
+Vecchia versione: nuovi casi ROSSI (1errore su progetto esistente e1fallimento su cache interamente nuova).
+Versione aggiornata:79test guardie e27helper PASS, nessun test rimosso o indebolito.
+Solo cartella progetto con nome40cifre esadecimali già esistente nella baseline sotto ~/Library/Caches/io.sentry; device/inode/tipo originali conservati per root/progetto. File o cartelle esistenti cambiati e nuovi discendenti: AVVISO nominativo, mai letti o toccati. Rimozioni, symlink, sostituzione progetto, radici diverse e nomi simili: STOP.
+Nuova cache, nuova sottocartella hash o nuovo file direttamente in io.sentry: STOP, senza backup/rimozione.
+Prova a vuoto reale successiva: soli AVVISO, gateCG/AX iniziale/finale PASS;268directory EPERM con stat/errore invariati alla baseline/check. Nessuna app, keychain o cleanup avviato. Log completo privato sentry-readonly.log, fixture sentry-red.log/sentry-green.log/sentry-helper.log.
+BASELINE entries 223817 seconds 11.269
+PASS read-only recursive baseline/check; no app/keychain/cleanup launched; seconds 19.801
+Nessuna ripetizione delle cinque app ancora conclusa.

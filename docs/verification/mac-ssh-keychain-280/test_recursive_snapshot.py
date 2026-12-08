@@ -31,6 +31,65 @@ class RecursiveSnapshotTests(unittest.TestCase):
     def guard(self, domains=()):
         return m.NewEntryCleanup(self.login, self.home, lambda _home: set(domains))
 
+    def test_existing_sentry_project_changes_are_named_without_reading_or_cleanup(self):
+        project = self.login / 'Library/Caches/io.sentry' / ('a' * 40)
+        deep = project / 'envelopes'
+        deep.mkdir(parents=True)
+        old = project / 'session.current'; old.write_bytes(b'own old fixture')
+        guard = self.guard()
+        old.write_bytes(b'own changed fixture')
+        new = deep / 'own-envelope'; new.touch()
+        with patch.object(Path, 'open', side_effect=AssertionError('no personal contents')), patch('sys.stdout', io.StringIO()) as output:
+            guard.check()
+            guard.finish({}, wait=lambda _seconds: None)
+        self.assertIn('NOTICE existing Sentry project', output.getvalue())
+        self.assertIn(str(old), output.getvalue())
+        self.assertIn(str(new), output.getvalue())
+        self.assertNotIn('own changed fixture', output.getvalue())
+        self.assertEqual(old.read_bytes(), b'own changed fixture')
+        self.assertTrue(new.is_file())
+        self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_new_sentry_project_or_direct_file_is_stop_and_never_cleaned(self):
+        for case in ['project', 'direct_file', 'whole_cache']:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                login = Path(temporary) / 'login'; home = Path(temporary) / 'private'
+                home.mkdir(); (home / '.shift280-profile').touch()
+                cache = login / 'Library/Caches/io.sentry'
+                if case != 'whole_cache':
+                    (cache / ('a' * 40)).mkdir(parents=True)
+                guard = m.NewEntryCleanup(login, home, lambda _home: set())
+                new = cache / ('direct-file' if case == 'direct_file' else 'b' * 40 + '/envelopes/own-file')
+                new.parent.mkdir(parents=True, exist_ok=True); new.touch()
+                with patch.object(Path, 'open', side_effect=AssertionError('no personal contents')):
+                    with self.assertRaises(RuntimeError):
+                        guard.check()
+                    with self.assertRaises(RuntimeError):
+                        guard.finish({}, wait=lambda _seconds: None)
+                self.assertTrue(new.is_file())
+                self.assertFalse((home / '.outside-backup').exists())
+
+    def test_sentry_exception_rejects_links_removal_other_roots_and_near_names(self):
+        for case in ['link', 'removal', 'other_root', 'near_name', 'not_hash', 'replacement']:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                login = Path(temporary) / 'login'; home = Path(temporary) / 'private'
+                home.mkdir(); (home / '.shift280-profile').touch()
+                folder = 'WebKit' if case == 'other_root' else 'Caches'
+                cache = login / 'Library' / folder / ('io.sentry.extra' if case == 'near_name' else 'io.sentry')
+                project = cache / ('not-a-hash' if case == 'not_hash' else 'a' * 40)
+                project.mkdir(parents=True); file = project / 'session.current'; file.touch()
+                guard = m.NewEntryCleanup(login, home, lambda _home: set())
+                if case == 'removal': file.unlink()
+                elif case == 'link':
+                    target = Path(temporary) / 'own-target'; target.touch()
+                    file.unlink(); file.symlink_to(target)
+                elif case == 'replacement':
+                    project.rename(cache / 'own-moved-project')
+                    project.mkdir(); file.touch()
+                else: file.write_bytes(b'own changed fixture')
+                with patch.object(Path, 'open', side_effect=AssertionError('no personal contents')):
+                    with self.assertRaises(RuntimeError): guard.check()
+
     def test_system_preference_replaced_by_symlink_is_never_a_notice(self):
         file = self.login / 'Library/Preferences/com.apple.own-fixture.plist'
         file.parent.mkdir(parents=True)

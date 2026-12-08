@@ -125,6 +125,12 @@ class NewEntryCleanup:
         self.launchd_labels = loaded_launchd_labels()
         self.launchd_apps = running_launchd_apps(self.launchd_labels)
         self.before = entry_snapshot(login_home)
+        self.sentry_root = login_home / 'Library/Caches/io.sentry'
+        self.sentry_root_metadata = self.before.get(str(self.sentry_root))
+        self.sentry_projects = {name: value for name, value in self.before.items()
+                                if Path(name).parent == self.sentry_root
+                                and re.fullmatch(r'[a-fA-F0-9]{40}', Path(name).name)
+                                and stat.S_ISDIR(value[2]) and not opaque_tcc(value)}
         self.observed = set()
         self.opaque_reported = set()
         for name, value in sorted(self.before.items()):
@@ -164,6 +170,23 @@ class NewEntryCleanup:
                        self.login_home / 'Library/Caches/com.apple.helpd')
             return (any(str(anchor) in self.before and path.is_relative_to(anchor) for anchor in anchors)
                     and (system_shared_file_list(path, self.login_home) or system_help_cache(path, self.login_home)))
+        def existing_sentry_project(path):
+            # MAIN's shared SDK cache exception: an original project directory,
+            # never a new hash/root, a linked entry or a replaced directory.
+            if not path.is_relative_to(self.sentry_root) or path == self.sentry_root:
+                return False
+            anchor = self.sentry_root / path.relative_to(self.sentry_root).parts[0]
+            original = self.sentry_projects.get(str(anchor))
+            root_now, anchor_now = after.get(str(self.sentry_root)), after.get(str(anchor))
+            return (original is not None and self.sentry_root_metadata is not None
+                    and root_now is not None and anchor_now is not None
+                    and self.sentry_root_metadata[:3] == root_now[:3]
+                    and stat.S_ISDIR(root_now[2])
+                    and original[:3] == anchor_now[:3]
+                    and not opaque_tcc(anchor_now) and not path.is_symlink()
+                    and (path.is_file() or path.is_dir())
+                    and path.resolve().is_relative_to(anchor.resolve())
+                    and anchor.resolve().parent == self.sentry_root.resolve())
         for name in changed:
             path = Path(name)
             owned = owned_path(path)
@@ -171,6 +194,9 @@ class NewEntryCleanup:
                 continue  # Opaque-state/stat changes are already unconditional STOPs.
             if name in after and not owned and system_tree(path):
                 print('NOTICE modificata dal sistema, non toccata: ' + name, flush=True)
+                self.before[name] = after[name]
+            elif name in after and not owned and existing_sentry_project(path):
+                print('NOTICE existing Sentry project, never touched: ' + name, flush=True)
                 self.before[name] = after[name]
             elif (name in after and path.parent in {self.login_home / 'Library/Preferences',
                                                     self.login_home / 'Library/Preferences/ByHost',
@@ -208,6 +234,13 @@ class NewEntryCleanup:
                 print('NOTICE new file in existing system tree, never touched: ' + name, flush=True)
                 self.before[name] = after[name]
                 continue
+            if path.is_relative_to(self.sentry_root):
+                if not owned_path(path) and existing_sentry_project(path):
+                    print('NOTICE existing Sentry project, new descendant never touched: ' + name, flush=True)
+                    self.before[name] = after[name]
+                    continue
+                blocked.append(name)
+                continue
             record = (None if owned_path(path) else running_app_storage_record(
                 path, self.login_home, domains, self.launchd_apps, self.home))
             if record:
@@ -239,6 +272,9 @@ class NewEntryCleanup:
             prior_failure = error
         current = entry_snapshot(self.login_home)
         paths = sorted(current.keys() - self.before.keys())
+        new_sentry = [name for name in paths if Path(name).is_relative_to(self.sentry_root)]
+        if new_sentry:
+            raise RuntimeError('STOP new Sentry cache/project/direct entry: never copied or removed:\n' + '\n'.join(new_sentry))
         # A new descendant of a personal baseline directory is a STOP, not a
         # newly attributable app tree. Never inspect, back up or delete it.
         nested = [name for name in paths if any(str(parent) in self.before for parent in Path(name).parents)]

@@ -1665,6 +1665,7 @@ mod tests {
                         "koharu",
                         "ueli",
                         "wasabi-wallet",
+                        "beekeeper-studio",
                     ]
                     .contains(&id)
                         && os == Os::Linux

@@ -519,9 +519,10 @@ mod tests {
         format!("fake{label}{first:016x}{:016x}", hasher.finish())
     }
 
-    /// The signing script hands the key and password to the signer alone and shows nothing the signer prints, on success and
-    /// on failure. The stand-in signer prints both values on stdout and stderr and records what it received, so the test fails
-    /// if the values leak and also if they never reach the signer.
+    /// The signing script hands the key and password to the signer alone and shows nothing the signer prints, on success, on
+    /// failure and under `bash -x` with xtrace also inherited through SHELLOPTS. The stand-in signer prints both values on
+    /// stdout and stderr and records what it received, so the test fails if the values leak and also if they never reach the
+    /// signer. Only the CLI that SHIFT_TAURI_CLI names runs: a `tauri` found on PATH never gets the key.
     #[cfg(unix)]
     #[test]
     fn the_signing_script_passes_the_key_only_to_the_signer_and_never_prints_it() {
@@ -545,39 +546,138 @@ mod tests {
         std::fs::set_permissions(&signer, std::fs::Permissions::from_mode(0o755)).unwrap();
         let asset = dir.path().join("asset.bin");
         std::fs::write(&asset, b"payload").unwrap();
+        let signature = asset.with_extension("bin.sig");
         let received = dir.path().join("received.txt");
         let (key, password) = (fake_secret("key"), fake_secret("password"));
+        // The stand-in is also first on PATH, so a script that looked the signer up there would find it.
         let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap_or_default());
-        let run = |fails: &str, key: Option<&str>| {
+        let run = |trace: bool, fails: &str, key: Option<&str>, cli: bool| {
             let mut command = std::process::Command::new("bash");
+            if trace {
+                command.arg("-x").env("SHELLOPTS", "xtrace");
+            }
             command.arg(script).arg("0.27.0").arg(&asset).env("PATH", &path).env("SIGNER_RECEIVED", &received).env("SIGNER_FAILS", fails);
             command.env_remove("TAURI_SIGNING_PRIVATE_KEY_PATH").env("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", &password);
             match key {
                 Some(key) => command.env("TAURI_SIGNING_PRIVATE_KEY", key),
                 None => command.env_remove("TAURI_SIGNING_PRIVATE_KEY"),
             };
+            if cli {
+                command.env("SHIFT_TAURI_CLI", &signer);
+            } else {
+                command.env_remove("SHIFT_TAURI_CLI");
+            }
             let output = command.output().unwrap();
             let shown = format!("{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+            assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
             (output.status.success(), shown)
         };
+        let reset = || {
+            for file in [&received, &signature] {
+                if file.exists() {
+                    std::fs::remove_file(file).unwrap();
+                }
+            }
+        };
 
-        let (signed, shown) = run("0", Some(&format!("{key}\n")));
-        assert!(signed, "{shown}");
-        assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
-        assert_eq!(std::fs::read_to_string(&received).unwrap(), format!("{key}\n{password}\n"), "the signer received both values");
-        assert!(asset.with_extension("bin.sig").exists());
+        for trace in [false, true] {
+            reset();
+            let (signed, shown) = run(trace, "0", Some(&format!("{key}\n")), true);
+            assert!(signed, "{shown}");
+            assert_eq!(std::fs::read_to_string(&received).unwrap(), format!("{key}\n{password}\n"), "the signer received both values");
+            assert!(signature.exists());
+            if trace {
+                assert!(shown.contains("+ set +x"), "the run was traced until the script turned tracing off: {shown}");
+            }
+        }
 
-        std::fs::remove_file(&received).unwrap();
-        let (signed, shown) = run("1", Some(&key));
+        reset();
+        let (signed, _) = run(false, "1", Some(&key), true);
         assert!(!signed);
-        assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
         assert!(received.exists(), "the failing signer ran");
-        assert!(!asset.with_extension("bin.sig").exists(), "a failed signing leaves no signature");
+        assert!(!signature.exists(), "a failed signing leaves no signature");
 
-        std::fs::remove_file(&received).unwrap();
-        let (signed, shown) = run("0", None);
+        reset();
+        let (signed, shown) = run(false, "0", None, true);
         assert!(!signed && shown.contains("TAURI_SIGNING_PRIVATE_KEY"), "{shown}");
         assert!(!received.exists(), "without a key the signer never runs");
+
+        reset();
+        let (signed, shown) = run(false, "0", Some(&key), false);
+        assert!(!signed && shown.contains("SHIFT_TAURI_CLI"), "{shown}");
+        assert!(!received.exists(), "without SHIFT_TAURI_CLI the tauri on PATH never runs");
+    }
+
+    /// A signature made here with OpenSSL in the Tauri format verifies with its key, and the check refuses a changed file, a
+    /// version the signature does not bind, another key and a changed trusted comment. Ubuntu, where CI runs the tests, has
+    /// OpenSSL 3; the test fails rather than skips when it is missing.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_signature_check_verifies_the_key_not_only_its_id() {
+        let checker = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/verify-updater-signature.py");
+        let dir = tempfile::tempdir().unwrap();
+        let make = |name: &str, id: u64| -> String {
+            let pem = dir.path().join(format!("{name}.pem"));
+            let ok = std::process::Command::new("openssl").args(["genpkey", "-algorithm", "ed25519", "-out"]).arg(&pem).status().unwrap();
+            assert!(ok.success(), "OpenSSL 3 is needed for this test");
+            let der = std::process::Command::new("openssl").args(["pkey", "-pubout", "-outform", "DER", "-in"]).arg(&pem).output().unwrap().stdout;
+            let mut record = b"Ed".to_vec();
+            record.extend(id.to_le_bytes());
+            record.extend(&der[der.len() - 32..]);
+            STANDARD.encode(format!("untrusted comment: minisign public key: {id:016X}\n{}\n", STANDARD.encode(record)))
+        };
+        let sign = |name: &str, message: &[u8]| -> Vec<u8> {
+            let input = dir.path().join("to-sign");
+            std::fs::write(&input, message).unwrap();
+            let pem = dir.path().join(format!("{name}.pem"));
+            let output = std::process::Command::new("openssl")
+                .args(["pkeyutl", "-sign", "-rawin", "-inkey"])
+                .arg(&pem)
+                .arg("-in")
+                .arg(&input)
+                .output()
+                .unwrap();
+            assert!(output.status.success() && output.stdout.len() == 64);
+            output.stdout
+        };
+        let blake = |data: &[u8]| -> Vec<u8> {
+            let input = dir.path().join("to-hash");
+            std::fs::write(&input, data).unwrap();
+            std::process::Command::new("openssl").args(["dgst", "-blake2b512", "-binary"]).arg(&input).output().unwrap().stdout
+        };
+        let (id, other_id) = (0x1122_3344_5566_7788_u64, 0x99AA_BBCC_DDEE_FF00_u64);
+        let key = make("signer", id);
+        let other_same_id = make("other", id);
+        let asset = dir.path().join("asset.bin");
+        std::fs::write(&asset, b"updater payload").unwrap();
+        let write_signature = |signer: &str, comment: &str| {
+            let signature = sign(signer, &blake(&std::fs::read(&asset).unwrap()));
+            let mut record = b"ED".to_vec();
+            record.extend(id.to_le_bytes());
+            record.extend(&signature);
+            let global = sign(signer, &[signature.as_slice(), comment.as_bytes()].concat());
+            let text = format!("untrusted comment: test\n{}\ntrusted comment: {comment}\n{}\n", STANDARD.encode(record), STANDARD.encode(global));
+            std::fs::write(dir.path().join("asset.bin.sig"), STANDARD.encode(text)).unwrap();
+        };
+        let accepts = |key: &str, version: &str| {
+            let output =
+                std::process::Command::new("python3").arg(checker).arg(key).arg(&asset).arg(version).env_remove("SHIFT_OPENSSL").output().unwrap();
+            output.status.success()
+        };
+        let comment = "timestamp:1\tfile:asset.bin\tversion:0.27.0";
+        write_signature("signer", comment);
+        assert!(accepts(&key, "0.27.0"));
+        assert!(!accepts(&key, "0.28.0"), "a version the signature does not bind");
+        assert!(!accepts(&other_same_id, "0.27.0"), "another key with the same ID");
+        assert!(!accepts(&make("third", other_id), "0.27.0"), "another key ID");
+        std::fs::write(&asset, b"changed payload").unwrap();
+        assert!(!accepts(&key, "0.27.0"), "a changed file");
+        std::fs::write(&asset, b"updater payload").unwrap();
+        write_signature("signer", comment);
+        let sig = dir.path().join("asset.bin.sig");
+        let text = String::from_utf8(STANDARD.decode(std::fs::read_to_string(&sig).unwrap()).unwrap()).unwrap();
+        std::fs::write(&sig, STANDARD.encode(text.replace("timestamp:1", "timestamp:2"))).unwrap();
+        assert!(!accepts(&key, "0.27.0"), "a changed trusted comment");
     }
 
     /// The key the builds compile (build.rs refuses any other) opens a channel, and it is not the key retired on 2026-12-08,

@@ -72,6 +72,35 @@ class RunningApplicationTests(unittest.TestCase):
                 kernel.side_effect=None; kernel.return_value=''
                 self.assertFalse(m.running_launchd_apps({domain}))
 
+    def test_bundle_storage_aliases_come_only_from_exact_app_metadata(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            app = Path(temporary) / 'Own.app'
+            executable = app / 'Contents/MacOS/OwnExe'
+            executable.parent.mkdir(parents=True)
+            executable.write_bytes(b'own fixture never executed')
+            domain = 'org.own.synthetic'
+            (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+                'CFBundleIdentifier': domain, 'CFBundleName': 'Own Stats',
+                'CFBundleExecutable': 'OwnExe'}))
+            label = 'application.' + domain + '.1.2'
+            def run(args, **_kwargs):
+                if args[0] == '/bin/launchctl': text = 'PID Status Label\n42 0 ' + label + '\n'
+                elif args[0] == '/usr/bin/pgrep': text = '42\n'
+                elif args[-1] == 'comm=': text = str(executable)
+                else: text = 'own start'
+                return subprocess.CompletedProcess(args, 0, text, '')
+            with patch.object(subprocess, 'run', side_effect=run):
+                records = m.running_launchd_apps({label})
+            self.assertEqual(set(records), {domain})
+            record = records[domain][0]
+            self.assertIn('Own Stats', record[4])
+            self.assertIn('OwnExe', record[4])
+            prefs = Path(temporary) / 'Preferences'
+            prefs.mkdir()
+            alias_preference = prefs / 'OwnExe.plist'
+            alias_preference.touch()
+            self.assertIsNone(m.loaded_preference_label(alias_preference, prefs, {label}, (), records))
+
     def test_running_daemon_uses_exact_label_kernel_path_and_start(self):
         with tempfile.TemporaryDirectory() as temporary:
             executable = Path(temporary)/'remindd'

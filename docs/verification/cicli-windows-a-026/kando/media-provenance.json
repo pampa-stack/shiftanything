@@ -13,6 +13,20 @@
       "macchina": "vm-windows",
       "cattura": "finestra",
       "come": "QMP screendump, ritaglio sui bordi visibili della finestra Kando"
+    },
+    {
+      "file": "repeat-old.png",
+      "sha256": "22d2b9886d2f7182ed9bdf1d98203b92083a31c38f439459e7d55717fbf42845",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra kando nella ripetizione con hash dei dati"
+    },
+    {
+      "file": "repeat-new.png",
+      "sha256": "63e6f6bcab6531c9a35f703717f899e6c5c8fb131e7f622156c8f6fc314dab6a",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra kando nella ripetizione con hash dei dati"
     }
   ]
 }

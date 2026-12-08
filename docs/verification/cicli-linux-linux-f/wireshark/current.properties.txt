@@ -1,0 +1,2 @@
+WM_NAME(STRING) = "The Wireshark Network Analyzer"
+WM_CLASS(STRING) = "wireshark", "Wireshark"

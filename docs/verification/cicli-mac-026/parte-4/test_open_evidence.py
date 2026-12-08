@@ -33,6 +33,28 @@ class EvidenceTests(unittest.TestCase):
         cycle.reject_known_startup_failure('jellyfin', 'AXWindow | Own server is not running; ready to configure')
         cycle.reject_known_startup_failure('other', 'AXWindow | not running from Applications. Exiting.')
 
+    def test_system_process_without_window_is_allowed_but_cg_dialog_stops(self):
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location('preliminary', Path(__file__).with_name('preliminary-open.py'))
+        common = importlib.util.module_from_spec(spec); spec.loader.exec_module(common)
+        for visible in [False, True]:
+            def run(args, **_kwargs):
+                if args[0].endswith('/window-info'):
+                    return result(0, 'CGWINDOW pid=42 width=300 height=200 onscreen=true') if visible else result(1, 'NO ONSCREEN WINDOW FOR PRIVATE PID 42')
+                return result(1, 'NO WINDOWS trusted=true')
+            with patch.object(common, 'pids', side_effect=lambda args: ['42'] if args[-1] == 'universalAccessAuthWarn' else []), patch.object(common.subprocess, 'run', side_effect=run):
+                if visible:
+                    with self.assertRaisesRegex(RuntimeError, 'system window'): common.system_windows(Path('/own'))
+                else:
+                    common.system_windows(Path('/own'))
+
+    def test_unreadable_cg_system_observer_stops(self):
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location('preliminary', Path(__file__).with_name('preliminary-open.py'))
+        common = importlib.util.module_from_spec(spec); spec.loader.exec_module(common)
+        with patch.object(common, 'pids', return_value=['42']), patch.object(common.subprocess, 'run', return_value=result(1, 'unexpected observer failure')):
+            with self.assertRaises(RuntimeError): common.system_windows(Path('/own'))
+
     def test_ax_window_needs_no_fallback(self):
         run = Mock(return_value=result(0, '0 AXWindow | Own synthetic window\n'))
         self.assertEqual(m.evidence(Path('/own'), '42', run)[0], 'AX window')

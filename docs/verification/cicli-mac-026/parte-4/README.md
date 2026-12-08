@@ -37,3 +37,23 @@ Verifica della regola launchd sull’Air:26 test cleanup e23 guardia/keychain ve
 [Ciclo completo](frescobaldi-native-pass.txt): installa4.0.5 in137,207s, apre con AX38nodi, chiude; il controllo normale senza scelta della versione offre4.0.7, aggiorna in136,401s, riapre con AX e chiude; Rimuovi nativo in0,131s. Entrambe le copie hanno firma, notarizzazione e permessi nuovamente controllati prima dell’apertura ([4.0.5](receipts/frescobaldi-native-v4.0.5.json), [4.0.7](receipts/frescobaldi-native-v4.0.7.json)). Nessun prompt TCC o finestra di sistema. Cestino privato e sentinella conservati, zero nuove voci fuori dopo10s, portachiavi personale invariato e profilo rimosso. **Questo commit porta le app Mac verificate da179 a180**. La ricetta conserva le versioni MSI già verificate su Windows; il vecchio Team ID Mac è ammesso solo per il pacchetto4.0.5 misurato.
 
 Verifiche della ricetta isolata sul solo Air: fmt, clippy core/native con `-D warnings`, core432+2 (1ignored preesistente), native684+18 (7ignored preesistenti), core wasm, tools Python47 senza skip e Node11 verdi. Le prime aspettative dei test Windows-only sono aggiornate per l’avvenuta qualifica Mac, mantenendo i controlli su tutti gli altri sistemi; edizione catalogo rigenerata26 e verifica release/funzioni valide.
+
+## TigerVNC: secondo ciclo completo della parte 4
+
+[Prova nativa](tigervnc-native-pass.txt): 1.15.0→controllo normale che offre
+1.16.0, segnalando1.16.2 senza pacchetto Mac→apertura nuova→rimozione.
+Install95.672s, update62.852s, rimuovi0.131s. Entrambe le copie superano firma
+stretta/notarizzazione/filtro permessi; entrambe le finestre AX lette. Nessun
+prompt TCC o clic; zero nuovi nomi dopo10s, preferenze personali del portachiavi
+invariate e profilo rimosso. Ricetta, conteggio181 e ricevute vengono conservati
+subito, senza attendere le altre tre app del lotto.
+
+Il controllo di sistema ora interroga anche CGWindowList sui PID dei quattro
+agenti già monitorati: conta la finestra a schermo con dimensioni positive,
+non la presenza del processo. AX resta la prova testuale complementare. Nessun
+titolo di altre app, nessun pixel o cattura. Errore CG inatteso resta STOP.
+[Regressione sintetica](system-cg-tests.txt): dialogo CG con AX vuoto arresta;
+processo presente senza finestre consentito. Prima di ogni nuovo ciclo gate
+CG+AX, e lo stesso controllo durante le aperture. TigerVNC era già in corso
+quando è arrivata questa direttiva, quindi la sua ricevuta conserva il solo
+gate AX effettivamente eseguito; non viene dichiarato CG retroattivamente.

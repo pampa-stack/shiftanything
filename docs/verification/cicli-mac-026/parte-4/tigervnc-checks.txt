@@ -1,0 +1,17 @@
+Air, clone ~/lavori/shift-025, target .prova/target, CARGO_BUILD_JOBS=4.
+Ricetta isolata: soltanto TigerVNC oltre Frescobaldi già qualificata.
+cargo fmt --all --check PASS
+cargo clippy -p artcraft-launcher-core -p artcraft-launcher-native --all-targets -- -D warnings PASS
+cargo test -p artcraft-launcher-core -p artcraft-launcher-native --no-fail-fast PASS
+core450 unitari +1 doc;1 ignored preesistente.
+native728 unitari +18 integrazione +3 esempio;8 ignored preesistenti.
+cargo check -p artcraft-launcher-core --target wasm32-unknown-unknown PASS
+/opt/homebrew/bin/python3 -m unittest tools.tests.test_catalogo_remoto tools.tests.test_funzioni_catalogo tools.tests.test_release_notes
+Ran63 tests in3.855s,OK,nessuno skip.
+node --test tools/tests/test_numeri.mjs:11PASS,0fail,0skip.
+Helper/finestre sistema:63PASS,vedi system-cg-tests.txt.
+Pro coordinamento/generatori:catalogo_remoto.py build/check,funzioni_catalogo.py genera/verifica PASS.
+Nessuna nuova edizione pubblicata: catalog-edition.json resta33 da main.
+release-notes.py HEAD non passa il vincolo release sull'edizione congelata;
+conteggio verificato direttamente in verified-platforms.json:Mac181/Linux334/Windows108.
+Nessun check remoto GitHub dichiarato passato.

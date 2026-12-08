@@ -5026,7 +5026,29 @@ pub const PEAZIP: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+pub const TIGERVNC: crate::CraftApp = crate::CraftApp {
+    id: "tigervnc",
+    name: "TigerVNC Viewer",
+    tagline: "Connect to remote desktops",
+    repo: "TigerVNC/tigervnc",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &["TigerVNC viewer 1.15.0"],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "TigerVNC Viewer project",
+    msi_publisher: None,
+    bundle: Some("com.tigervnc.tigervnc"),
+    site: Some("https://tigervnc.org"),
+    mac_bundle_name: Some("TigerVNC"),
+    mac_team: Some("S5LX88A9BW"),
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    TIGERVNC,
     PEAZIP,
     PIXELORAMA,
     FURNACE,

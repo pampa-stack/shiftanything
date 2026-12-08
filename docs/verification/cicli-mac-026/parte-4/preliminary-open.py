@@ -32,10 +32,15 @@ def pids(args):
 def system_windows(root):
     for agent in ('UserNotificationCenter', 'SecurityAgent', 'universalAccessAuthWarn', 'CoreServicesUIAgent'):
         for pid in pids(['-x', agent]):
+            windows = subprocess.run([str(root / 'window-info'), pid], capture_output=True, text=True, timeout=20)
+            window_state = windows.stdout + windows.stderr
+            visible = windows.returncode == 0 and any(line.startswith('CGWINDOW pid=' + pid + ' ') for line in window_state.splitlines())
+            if not visible and not (windows.returncode == 1 and window_state.strip() == 'NO ONSCREEN WINDOW FOR PRIVATE PID ' + pid):
+                raise RuntimeError('STOP cannot read system CG windows: ' + agent)
             tree = subprocess.run([str(root / 'ax'), pid, 'tree'], capture_output=True, text=True, timeout=20)
             state = tree.stdout + tree.stderr
-            if 'AXWindow' in state:
-                print('SYSTEM A11Y ' + agent + '\n' + state, flush=True)
+            if visible or 'AXWindow' in state:
+                print('SYSTEM WINDOW ' + agent + '\n' + window_state + '\nAX\n' + state, flush=True)
                 raise RuntimeError('STOP system window; never answered')
             if tree.returncode and 'NO WINDOWS' not in state:
                 raise RuntimeError('STOP cannot read system windows: ' + agent)

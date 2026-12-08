@@ -223,9 +223,9 @@
           "normalized_version": "1.16.0"
         }
       ],
-      "qualified": false,
-      "enabled_in_product": false,
-      "native_cycle": "PENDING: native backend build and gates",
+      "qualified": true,
+      "enabled_in_product": true,
+      "native_cycle": "PASS install1.15.0/open/normalupdate1.16.0/open/remove/A10s/keychain/profile; tigervnc-native-pass.txt",
       "preparation": "two official versions statically filtered",
       "implementation_requirements": [
         "Aggiungere i due DMG SourceForge esterni alle release GH v1.15.0/v1.16.0 e controllare redirect soloHTTPS.",
@@ -308,7 +308,7 @@
       "preparation": "two official versions statically filtered",
       "implementation_requirements": [
         "Aggiungere i due DMG OSGeo esterni alle release GH8.4.2/8.5.0, tag senza prefisso.",
-        "Il bundle cambia GRASS-8.4.app→GRASS-8.5.app: usare mac_bundle_name/former_names e provare che aggiorna la copia gestita mantenendo percorso/manifest corretti."
+        "Il bundle cambia GRASS-8.4.app\u2192GRASS-8.5.app: usare mac_bundle_name/former_names e provare che aggiorna la copia gestita mantenendo percorso/manifest corretti."
       ]
     },
     {
@@ -357,8 +357,8 @@
       "preparation": "current version only; previous missing",
       "implementation_requirements": [
         "Nessuna versione Mac precedente identificata nelle fonti pubbliche lette; non inventare un URL storico.",
-        "Il feed Mac26.12.07.1 è indipendente dai tag Windows3.6.1rel. Servono due versioni Mac ufficiali e un parser esatto delle quattro componenti con ordine numerico dell ultima.",
-        "Info.plist della release corrente non espone SUFeedURL né SUUpdateFeedURL. La pagina previous/prerelease letta espone solo Windows."
+        "Il feed Mac26.12.07.1 \u00e8 indipendente dai tag Windows3.6.1rel. Servono due versioni Mac ufficiali e un parser esatto delle quattro componenti con ordine numerico dell ultima.",
+        "Info.plist della release corrente non espone SUFeedURL n\u00e9 SUUpdateFeedURL. La pagina previous/prerelease letta espone solo Windows."
       ]
     },
     {

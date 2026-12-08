@@ -1,0 +1,84 @@
+AIR assigned by MAIN; no personal-input idle wait
+PASS private default/search list; personal preferences unchanged
+PASS Security.framework: private default; private/system search list; unlocked
+PASS GUI private Keychain unlocked
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+PASS Security.framework: private default; private/system search list; unlocked
+PASS own AX observer trusted; no permission requested
+NATIVE CYCLE: install/open previous, normal update/open current, remove; method A throughout
+BEGIN NATIVE tigervnc install
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.icloud.searchpartyuseragent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.xpc.activity2.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+PASS OFFICIAL v1.15.0 Dmg https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download 6751177 e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c
+PASS OFFICIAL v1.16.0 Dmg https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download 6844016 40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d
+NATIVE ORIGIN tigervnc GitHub
+PASS OFFICIAL v1.15.0 Dmg https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download 6751177 e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c
+BUNDLE <private-profile>/Applications/TigerVNC viewer 1.15.0.app
+PASS NATIVE tigervnc install: TigerVNC Viewer installed: 1.15.0; package_bytes=6751177; elapsed=95.672s
+PASS copied native bundle static gate v1.15.0 {'CFBundleIdentifier': 'com.tigervnc.tigervnc', 'CFBundleShortVersionString': '1.15.0', 'CFBundleVersion': '1.15.0f', 'CFBundleExecutable': 'TigerVNC viewer'} ['Identifier=com.tigervnc.tigervnc', 'TeamIdentifier=S5LX88A9BW']
+BEGIN NATIVE tigervnc open-before
+PASS NATIVE tigervnc open: Launch request accepted; bundle=<private-profile>/Applications/TigerVNC viewer 1.15.0.app
+PRIVATE APP PIDS ['59594']
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+APP OPEN EVIDENCE AX window
+0 AXWindow | VNC viewer: Connection details
+1  AXButton
+2  AXButton
+3   AXGroup
+4  AXButton
+5  AXStaticText | VNC viewer: Connection details
+
+TCC open-before services ['Accessibility', 'DeveloperTool', 'ListenEvent', 'ScreenCapture'] prompted []
+PASS private app processes absent after open-before
+BEGIN NATIVE tigervnc update
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.corespotlightui.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.DuetExpertCenter.AppPredictionExpert.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+NATIVE ORIGIN tigervnc GitHub
+OFFERED v1.16.0 newer_without_package=Some("1.16.2")
+PASS OFFICIAL v1.16.0 Dmg https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download 6844016 40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d
+BUNDLE <private-profile>/Applications/TigerVNC viewer 1.15.0.app
+PASS NATIVE tigervnc update: TigerVNC Viewer updated to 1.16.0; package_bytes=6844016; elapsed=62.852s
+PASS copied native bundle static gate v1.16.0 {'CFBundleIdentifier': 'com.tigervnc.tigervnc', 'CFBundleShortVersionString': '1.16.0', 'CFBundleVersion': '1.16.0f', 'CFBundleExecutable': 'vncviewer'} ['Identifier=com.tigervnc.tigervnc', 'TeamIdentifier=S5LX88A9BW']
+BEGIN NATIVE tigervnc open
+PASS NATIVE tigervnc open: Launch request accepted; bundle=<private-profile>/Applications/TigerVNC viewer 1.15.0.app
+PRIVATE APP PIDS ['59963']
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE modificata dal sistema, non toccata: <login-home>/Library/Application Support/com.apple.sharedfilelist
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+APP OPEN EVIDENCE AX window
+0 AXWindow | TigerVNC
+1  AXButton
+2  AXButton
+3   AXGroup
+4  AXButton
+5  AXStaticText | TigerVNC
+
+TCC open services ['Accessibility', 'DeveloperTool', 'ListenEvent', 'ScreenCapture'] prompted []
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+PASS private app processes absent after open
+BEGIN NATIVE tigervnc remove
+PASS NATIVE tigervnc remove: TigerVNC Viewer was removed; package_bytes=0; elapsed=0.131s
+PASS NATIVE LIFECYCLE tigervnc await outside cleanup and personal Keychain final checks
+NOTICE existing system preference metadata: <login-home>/Library/Caches/com.apple.nsservicescache.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: <login-home>/Library/Preferences/com.apple.spaces.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+PASS personal default/search preferences unchanged at exit
+PASS NO NEW NAME OUTSIDE THE PROFILE
+PRIVATE PREFERENCE PATH Library/Preferences/com.apple.security.plist
+PASS PROFILE REMOVED
+PASS NATIVE CYCLE tigervnc, private Trash and synthetic data preserved

@@ -576,3 +576,9 @@ Aggiunti due ulteriori controlli statici (precedente Jellyfin e metadati Sumatra
 Merge in ba57dcae pushato; [ricevuta Air](check-ba57.txt): fmt, clippy core all-targets -D warnings, core431+2 PASS/1ignored preesistente, clippy native --lib -D warnings, native683 PASS/7ignored preesistenti, helper37, filtro4 e Node11 PASS. Il primo interprete Python saltava19casi cryptography: [ripetizione48PASS senza skip](python-ba57-noskip.txt) con l'interprete Homebrew già disponibile. Generatori catalogo edizione25/checkrelease e funzioni genera/verifica senza differenze. Conteggio della base unita: Mac179/Linux332/Windows96/618schede.
 
 La revisione del helper trova un ulteriore caso (#355): dopo Rimuovi i bundle privati non sono più presenti, ma i loro domini devono rimanere protetti dalle eccezioni Apple. Ora conserva i domini osservati per tutta la sessione. Due regressioni [rosse contro ba57dcae](guard-after-remove-red.txt) e [39 test verdi dopo il fix](guard-after-remove-green.txt); soltanto fixture sintetiche nostre, nessuna app terza con quel comportamento dichiarata. Il campionamento include il tempo della lettura dei metadati dei bundle privati e non garantisce una latenza massima assoluta di0,1s.
+
+TigerVNC: [ciclo nativo completo PASS](tigervnc-native-pass.txt), 1.15.0→1.16.0
+con controllo aggiornamenti normale (1.16.2 senza pacchetto Mac), doppia AX,
+rimozione e metodo A finali PASS. Seconda nuova app di questa parte, Mac181.
+OpenRA esclusa dopo la prova di copia corretta senza finestra AX/CG;
+Jellyfin esclusa per errore sulla cartella Applications privata (#399).

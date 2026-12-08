@@ -737,6 +737,7 @@ impl Http {
             artcraft_launcher_core::release::LIBREOFFICE_STABLE_URL,
             artcraft_launcher_core::release::GIMP_DMG_URL,
             artcraft_launcher_core::release::KRITA_DMG_URL,
+            "https://sourceforge.net/projects/tigervnc/files/stable/",
         ]
         .iter()
         .any(|prefix| url.starts_with(prefix))

@@ -866,7 +866,15 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
         })
         .unwrap_or_default();
     // These publishers keep the reviewed macOS images in their own release archives.
-    if [crate::curated::CALIBRE.repo, crate::curated::OPENTTD.repo, crate::curated::AIONUI.repo, crate::curated::SCUMMVM.repo].contains(&repo) {
+    if [
+        crate::curated::CALIBRE.repo,
+        crate::curated::OPENTTD.repo,
+        crate::curated::AIONUI.repo,
+        crate::curated::SCUMMVM.repo,
+        crate::curated::TIGERVNC.repo,
+    ]
+    .contains(&repo)
+    {
         for asset in reviewed_assets(repo, &tag) {
             assets.retain(|other| other.name != asset.name);
             assets.push(asset);
@@ -1385,6 +1393,7 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
         crate::curated::FRESCOBALDI,
+        crate::curated::TIGERVNC,
         crate::curated::OPENCLAW,
         crate::curated::SYNCTHING_MACOS,
         crate::curated::MEETINGBAR,
@@ -3833,6 +3842,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("luckjiawei/frpc-desktop", "v2.0.3") => {
             &[("Frpc-Desktop_2.0.3_x64_en-US.msi", 7_000_064, "52ac66cf41c98df84b9791bd89609fd2ef0709849e136cbfac81e433c652997b")]
         }
+        ("TigerVNC/tigervnc", "v1.15.0") => &[("TigerVNC-1.15.0.dmg", 6751177, "e43877091f694558f003c2b0e686585c80ed19dd8c8280f0e9817a48b269176c")],
+        ("TigerVNC/tigervnc", "v1.16.0") => &[("TigerVNC-1.16.0.dmg", 6844016, "40b67a1478b798eed07df54e23bd3975c91b7abb07497044f93fe9b20f63ed5d")],
         _ => &[],
     };
     let receipts = receipts
@@ -3842,7 +3853,18 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .chain(crate::mac_receipts::for_release(repo, tag))
         .chain(crate::windows_zips::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
-        let url = if repo == crate::curated::CALIBRE.repo {
+        let archive_url = match (repo, tag, name) {
+            ("TigerVNC/tigervnc", "v1.15.0", "TigerVNC-1.15.0.dmg") => {
+                Some("https://sourceforge.net/projects/tigervnc/files/stable/1.15.0/TigerVNC-1.15.0.dmg/download")
+            }
+            ("TigerVNC/tigervnc", "v1.16.0", "TigerVNC-1.16.0.dmg") => {
+                Some("https://sourceforge.net/projects/tigervnc/files/stable/1.16.0/TigerVNC-1.16.0.dmg/download")
+            }
+            _ => None,
+        };
+        let url = if let Some(url) = archive_url {
+            url.to_string()
+        } else if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))
         } else if repo == crate::curated::AIONUI.repo || repo == crate::curated::SCUMMVM.repo {
             let base = if repo == crate::curated::AIONUI.repo { AIONUI_DMG_URL } else { SCUMMVM_DMG_URL };
@@ -4685,6 +4707,36 @@ mod tests {
         assert_eq!(pick_asset(&current, &[FRESCOBALDI.id], windows, windows.default_kinds()).unwrap().1, PackageKind::Msi);
         let unreviewed = release_from_sums(FRESCOBALDI.repo, "v4.0.8", &[]);
         assert!(pick_asset(&unreviewed, &[FRESCOBALDI.id], mac, mac.default_kinds()).is_none());
+    }
+
+    #[test]
+    fn tigervnc_mac_pair_rejects_changed_bytes_or_locations() {
+        use crate::{Arch, Os, PackageKind, Platform, curated::TIGERVNC};
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let (app, before, current, next) = (TIGERVNC, "v1.15.0", "v1.16.0", "v1.16.2");
+        assert!(release_tag_version(app.repo, before) < release_tag_version(app.repo, current));
+        let pick = |release: &Release| crate::platform::pick_asset(release, &[app.id], mac, &[PackageKind::Dmg]).map(|(asset, _)| asset.clone());
+        for tag in [before, current] {
+            let expected = reviewed_assets(app.repo, tag).next().unwrap();
+            let api =
+                serde_json::json!({"tag_name": tag, "assets": [{"name":expected.name, "size":expected.size, "browser_download_url":expected.url}]});
+            let parsed = parse_github_release(&api.to_string(), app.repo).unwrap();
+            assert_eq!(pick(&parsed), Some(expected.clone()));
+            let release = release_from_sums(app.repo, tag, &[]);
+            assert_eq!(pick(&release), Some(expected));
+            for field in [0, 1, 2] {
+                let mut changed = release.clone();
+                for asset in &mut changed.assets {
+                    match field {
+                        0 => asset.size += 1,
+                        1 => asset.url.push_str("?unreviewed"),
+                        _ => asset.sha256 = Some("f".repeat(64)),
+                    }
+                }
+                assert!(pick(&changed).is_none());
+            }
+        }
+        assert!(pick(&release_from_sums(app.repo, next, &[])).is_none());
     }
 
     #[test]

@@ -502,6 +502,8 @@ fn a_run_of_an_older_launcher_holding_the_flock_blocks_this_one() {
     old.try_lock().unwrap();
     assert!(RunLock::acquire(dir.path()).is_err());
     assert!(forget(dir.path()).is_err());
+    // Closing the file is not enough: a process being started in another test holds a copy of it until `exec`.
+    old.unlock().unwrap();
     drop(old);
     assert!(RunLock::acquire(dir.path()).is_ok());
 }

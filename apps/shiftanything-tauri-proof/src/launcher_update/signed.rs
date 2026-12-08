@@ -551,15 +551,15 @@ mod tests {
         let (key, password) = (fake_secret("key"), fake_secret("password"));
         // The stand-in is also first on PATH, so a script that looked the signer up there would find it.
         let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap_or_default());
-        let run = |trace: bool, fails: &str, key: Option<&str>, cli: bool| {
+        let run = |trace: bool, fails: &str, given_key: Option<&str>, cli: bool| {
             let mut command = std::process::Command::new("bash");
             if trace {
                 command.arg("-x").env("SHELLOPTS", "xtrace");
             }
             command.arg(script).arg("0.27.0").arg(&asset).env("PATH", &path).env("SIGNER_RECEIVED", &received).env("SIGNER_FAILS", fails);
             command.env_remove("TAURI_SIGNING_PRIVATE_KEY_PATH").env("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", &password);
-            match key {
-                Some(key) => command.env("TAURI_SIGNING_PRIVATE_KEY", key),
+            match given_key {
+                Some(value) => command.env("TAURI_SIGNING_PRIVATE_KEY", value),
                 None => command.env_remove("TAURI_SIGNING_PRIVATE_KEY"),
             };
             if cli {

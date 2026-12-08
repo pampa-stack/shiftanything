@@ -1,0 +1,37 @@
+2026-12-07T23:48:19+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58459873280
+PROBE_SOURCE_COMMIT da3b44e52a07044948e035c911f28bc7075eb35a (sonda; ricette provvisorie del lotto)
+DATA_SHA256_BEFORE 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA_SHA256_BEFORE 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+OFFICIAL v1.0.3 AppImage https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.3/Capptivo_1.0.3_amd64.AppImage bytes=191093240 sha256=3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 0, patch: 3 }) Launcher "/home/ubuntu/Applications/Capptivo_1.0.3_amd64.AppImage"
+FILE /home/ubuntu/Applications/Capptivo_1.0.3_amd64.AppImage version=1.0.3 bytes=191093240 sha256=3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+PASS capptivo install 3191 ms "Capptivo installed: 1.0.3"
+DIGESTS launcher=sha256sum=github 3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+OFFICIAL v1.0.3 AppImage https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.3/Capptivo_1.0.3_amd64.AppImage bytes=191093240 sha256=3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+DETECTED before open-old: Some("1.0.3") Some((Launcher, "/home/ubuntu/Applications/Capptivo_1.0.3_amd64.AppImage"))
+PASS capptivo open-old 5021 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=2073600 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Capptivo
+DIGESTS launcher=sha256sum=github 5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+OFFICIAL v1.0.4 AppImage https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.4/Capptivo_1.0.4_amd64.AppImage bytes=169228792 sha256=5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+DIGESTS launcher=sha256sum=github 3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+OFFICIAL v1.0.3 AppImage https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.3/Capptivo_1.0.3_amd64.AppImage bytes=191093240 sha256=3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e
+DETECTED before update: Some("1.0.3") Some((Launcher, "/home/ubuntu/Applications/Capptivo_1.0.3_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 0, patch: 4 }) Launcher "/home/ubuntu/Applications/Capptivo_1.0.4_amd64.AppImage"
+FILE /home/ubuntu/Applications/Capptivo_1.0.4_amd64.AppImage version=1.0.4 bytes=169228792 sha256=5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+PASS capptivo update 2735 ms "Capptivo updated to 1.0.4"
+DIGESTS launcher=sha256sum=github 5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+OFFICIAL v1.0.4 AppImage https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.4/Capptivo_1.0.4_amd64.AppImage bytes=169228792 sha256=5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+DETECTED before open-new: Some("1.0.4") Some((Launcher, "/home/ubuntu/Applications/Capptivo_1.0.4_amd64.AppImage"))
+PASS capptivo open-new 5022 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=2073600 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Capptivo
+DIGESTS launcher=sha256sum=github 5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+OFFICIAL v1.0.4 AppImage https://github.com/SECHAK-AG/capptivo/releases/download/v1.0.4/Capptivo_1.0.4_amd64.AppImage bytes=169228792 sha256=5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86
+DETECTED before remove: Some("1.0.4") Some((Launcher, "/home/ubuntu/Applications/Capptivo_1.0.4_amd64.AppImage"))
+PASS capptivo remove 161 ms "Capptivo was removed"
+DATA_SHA256_AFTER 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA_SHA256_AFTER 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-07T23:49:40+00:00	PASS NATIVE CYCLE capptivo; DATA KEPT

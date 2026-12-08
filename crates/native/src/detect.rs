@@ -672,6 +672,17 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
     artcraft_launcher_core::release::libreoffice_stable_version(stable)
 }
 
+#[cfg(any(windows, test))]
+fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
+    if ["moonlight", "logseq-db"].contains(&app) {
+        version::parse_zero_revision_windows(product)
+    } else if app == "furnace" {
+        version::parse_furnace(product.trim())
+    } else {
+        version::parse(product.trim())
+    }
+}
+
 #[cfg(windows)]
 pub mod windows {
     use std::path::PathBuf;
@@ -681,6 +692,7 @@ pub mod windows {
 
     use super::{
         CraftApp, InstallSource, Installed, exe_candidates, install_dir_keys, is_installer_entry, msi_display_version, suite_folders, version,
+        windows_product_version,
     };
 
     const UNINSTALL: &str = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall";
@@ -697,13 +709,7 @@ pub mod windows {
         let info = winsafe::HVERSIONINFO::GetFileVersionInfo(path.to_str()?).ok()?;
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
-        if ["moonlight", "logseq-db"].contains(&app) {
-            version::parse_zero_revision_windows(&product)
-        } else if app == "furnace" {
-            version::parse_furnace(product.trim())
-        } else {
-            version::parse(product.trim())
-        }
+        windows_product_version(app, &product)
     }
 
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,
@@ -1480,6 +1486,24 @@ mod tests {
     use artcraft_launcher_core::SUITE;
 
     use super::*;
+
+    #[test]
+    fn windows_product_versions_accept_zero_revision_only_for_reviewed_apps() {
+        for app in ["moonlight", "logseq-db"] {
+            assert_eq!(windows_product_version(app, "2.0.4.0"), version::parse("2.0.4"));
+            assert_eq!(windows_product_version(app, "2.0.4.1"), None);
+        }
+        assert_eq!(windows_product_version("other", "2.0.4.0"), None);
+    }
+
+    #[test]
+    fn windows_product_version_preserves_furnace_revision_only_for_furnace() {
+        let old = windows_product_version("furnace", "0.6.8.2").unwrap();
+        let new = windows_product_version("furnace", "0.6.8.3").unwrap();
+        assert!(version::is_update(&new, &old));
+        assert_eq!(version::label(&new), "0.6.8.3");
+        assert_eq!(windows_product_version("other", "0.6.8.3"), None);
+    }
 
     /// Karing's records keep four version numbers; reading them back is what lets an update to
     /// the next revision be recognised as an update.

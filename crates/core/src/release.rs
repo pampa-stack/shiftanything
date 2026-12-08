@@ -888,7 +888,8 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 
 fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
     if repo == crate::curated::FURNACE.repo {
-        return version::parse_furnace(tag.strip_prefix("v")?);
+        let number = tag.strip_prefix('v').unwrap_or(tag);
+        return version::parse_furnace(number).or_else(|| version::parse(tag));
     }
     if repo == crate::curated::DOOP.repo {
         return version::parse(tag.strip_prefix("desktop-v")?);
@@ -3830,6 +3831,17 @@ mod tests {
         }
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.02"), Some(Version::new(26, 2, 0)));
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
+    }
+
+    #[test]
+    fn furnace_tags_accept_three_components_and_keep_a_fourth_revision() {
+        let repo = crate::curated::FURNACE.repo;
+        let stable = release_tag_version(repo, "v0.6.8").unwrap();
+        let revision = release_tag_version(repo, "v0.6.8.3").unwrap();
+        assert_eq!(stable, Version::new(0, 6, 8));
+        assert_eq!(release_tag_version(repo, "0.6.8"), Some(stable.clone()));
+        assert!(version::is_update(&revision, &stable));
+        assert_eq!(version::label(&revision), "0.6.8.3");
     }
 
     #[test]

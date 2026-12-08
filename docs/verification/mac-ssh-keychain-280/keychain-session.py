@@ -98,8 +98,9 @@ def profile_app_domains(home):
 
 def profile_app_identifiers(home, signature_cache):
     """Private bundle metadata/signing identity only; never third-party source."""
-    identities = profile_app_domains(home)
+    identities = set()
     applications = home / 'Applications'
+    bundles = {}
     for parent, dirs, files in os.walk(applications, followlinks=False):
         dirs[:] = [name for name in dirs if not (Path(parent) / name).is_symlink()]
         if Path(parent).name != 'Contents' or 'Info.plist' not in files:
@@ -113,12 +114,29 @@ def profile_app_identifiers(home, signature_cache):
             value = plistlib.loads(info.read_bytes())
         except plistlib.InvalidFileException:
             continue  # Still copying; the static gate remains mandatory before open.
-        for key in ('CFBundleIdentifier', 'CFBundleName', 'CFBundleExecutable'):
-            name = value.get(key)
-            if isinstance(name, str) and name.strip():
-                identities.add(name)
         bundle = Path(parent).parent
         stamp = (str(info), info.stat().st_ino, info.stat().st_mtime_ns)
+        bundles[bundle] = (value, stamp)
+    for bundle, (value, stamp) in bundles.items():
+        main = applications / bundle.relative_to(applications).parts[0]
+        if main not in bundles:
+            continue  # Main metadata still copying; seed already guards both versions.
+        main_id = bundles[main][0].get('CFBundleIdentifier')
+        if not isinstance(main_id, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+){2,}', main_id):
+            raise RuntimeError('STOP invalid main bundle domain metadata')
+        domain = '.'.join(main_id.split('.')[:2]).casefold() + '.'
+        bundle_id = value.get('CFBundleIdentifier')
+        names = {value[key] for key in ('CFBundleIdentifier', 'CFBundleName', 'CFBundleExecutable')
+                 if isinstance(value.get(key), str) and value[key].strip()}
+        if bundle != main and (not isinstance(bundle_id, str) or not bundle_id.casefold().startswith(domain)):
+            report = ('excluded', *stamp, main_id)
+            if report not in signature_cache:
+                print('APP IDENTIFIERS DISCARDED', sorted(names),
+                      'bundle=' + str(bundle.relative_to(applications)),
+                      'reason=third-party domain outside ' + domain, flush=True)
+                signature_cache[report] = set()
+            continue
+        identities.update(names)
         if stamp not in signature_cache:
             result = subprocess.run(['/usr/bin/codesign', '-dv', '--verbose=4', str(bundle)],
                                     capture_output=True, text=True, timeout=15)

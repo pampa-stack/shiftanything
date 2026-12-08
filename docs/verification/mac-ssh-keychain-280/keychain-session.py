@@ -15,7 +15,8 @@ import subprocess
 import sys
 import time
 from system_preferences import (system_preference_name, loaded_launchd_labels,
-                                loaded_preference_label, launchd_notice)
+                                loaded_preference_label, launchd_notice,
+                                running_launchd_apps, application_still_running)
 
 
 def preference_domain_snapshot(root):
@@ -101,6 +102,7 @@ class PreferenceGuard:
         self.home = home
         self.known_app_domains = set()
         self.launchd_labels = loaded_launchd_labels()
+        self.launchd_apps = running_launchd_apps(self.launchd_labels)
         self.before = self.snapshot()
 
     def snapshot(self):
@@ -125,8 +127,11 @@ class PreferenceGuard:
                 print('NOTICE existing system preference metadata: ' + path, flush=True)
                 self.before[path] = after[path]
             elif path in self.before and path in after and (label := loaded_preference_label(
-                    Path(path), self.root, self.launchd_labels, domains)):
-                if label in loaded_launchd_labels():
+                    Path(path), self.root, self.launchd_labels, domains, self.launchd_apps)):
+                current_labels = loaded_launchd_labels()
+                if ((isinstance(label, str) and label in current_labels) or
+                        (isinstance(label, tuple) and application_still_running(
+                            label, running_launchd_apps(current_labels)))):
                     launchd_notice(Path(path), label)
                     self.before[path] = after[path]
                 else:

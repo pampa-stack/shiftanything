@@ -195,3 +195,29 @@ La prova OpenRA si è fermata correttamente sulla directory preesistente `~/Libr
 ## Domini di altri agenti launchd caricati
 
 Dopo lo STOP Frescobaldi su `us.zoom.updater.plist`, il MAIN autorizza una NOTICE per il dominio esatto di un altro agente launchd caricato: etichetta presente alla baseline e ancora caricata durante il controllo, mai dominio della app o dei suoi helper. Il file preesistente deve essere una preferenza regolare in Preferences/ByHost; non viene letto nei valori, cancellato o ripristinato. Il referto include etichetta, mtime e osservazione UTC. Rimozioni, nomi simili, domini propri, label scaricate e altre directory restano STOP. La regola vale per entrambe le guardie; non esenta le nuove voci. [Decisione, caso Zoom e ricevute dei49 test](../cicli-mac-026/parte-4/README.md).
+
+## App estranee già attive — autorizzazione MAIN 8 dicembre, 14:36 CET
+
+Una preferenza **preesistente**, regolare, modificata può essere NOTICE anche
+quando il dominio coincide esattamente con il CFBundleIdentifier pubblico di
+un’altra app già in esecuzione prima della baseline. Il helper legge solo i
+metadati del bundle del processo caricato da launchd: label
+`application.<bundle-id>.*`, PID, percorso eseguibile e ora di avvio (`ps comm`,
+`ps lstart`). `pgrep` sul percorso ancorato deve confermare quel PID. Al momento
+della modifica ripete questi controlli: PID, percorso, avvio e label devono
+coincidere con la baseline. Registra percorso della preferenza, mtime e ora UTC,
+PID e percorso eseguibile; non legge valori né rimuove o ripristina il file.
+
+Restano STOP domini della app/helper in prova, nomi simili, nuove preferenze,
+rimozioni, symlink, processi terminati o sostituiti, label assenti e percorsi non
+riconoscibili. L’associazione non prova chi abbia scritto il file. Non amplia
+le altre eccezioni Apple già documentate. La regia ha identificato Tailscale
+attivo dal boot come scrittore del plist che aveva fermato Jellyfin; nessun
+riavvio della prova per ignorare quella modifica.
+
+Verifica Air: 61 test PASS (53 helper e 8 apertura), soltanto fixture proprie.
+I nuovi casi coprono PID/percorso/avvio/label diversi, processo assente, dominio
+simile o della prova e la continuità in entrambe le guardie. Nessuna app avviata
+per questi test. Jellyfin resta esclusa (#399): il ciclo ora interrompe anche
+l’errore AX noto sulla cartella Applications privata prima dell’aggiornamento;
+una finestra presente da sola non dimostra l’avvio riuscito dell’applicazione.

@@ -45,7 +45,7 @@ def loaded_launchd_labels():
     return frozenset(labels)
 
 
-def loaded_preference_label(path, prefs, labels, app_domains):
+def loaded_preference_label(path, prefs, labels, app_domains, applications=None):
     """Only a regular existing preference whose exact domain is a loaded other job."""
     import re
     if path.is_symlink() or not path.is_file() or not path.name.endswith('.plist'):
@@ -61,7 +61,10 @@ def loaded_preference_label(path, prefs, labels, app_domains):
         return None
     if any(domain == owned or domain.startswith(owned + '.') for owned in app_domains):
         return None
-    return domain if domain in labels else None
+    if domain in labels:
+        return domain
+    records = (applications or {}).get(domain, ())
+    return records[0] if records else None
 
 
 def launchd_notice(path, label):
@@ -69,5 +72,52 @@ def launchd_notice(path, label):
     utc = datetime.timezone.utc
     mtime = datetime.datetime.fromtimestamp(path.stat().st_mtime, utc).isoformat()
     observed = datetime.datetime.now(utc).isoformat()
+    if isinstance(label, tuple):
+        pid, executable, start, job = label
+        label = f'{job}; pid={pid}; executable={executable}; process_start={start}'
     print(f'NOTICE loaded other launchd agent; label={label}; mtime_utc={mtime}; '
           f'observed_utc={observed}; never touched: {path}', flush=True)
+
+
+def running_launchd_apps(labels):
+    """Only loaded application jobs: PID, executable, start time, public bundle ID."""
+    import plistlib
+    import re
+    import subprocess
+    from pathlib import Path
+    if not any(label.startswith('application.') for label in labels):
+        return {}
+    result = subprocess.run(['/bin/launchctl', 'list'], capture_output=True, text=True, timeout=5)
+    if result.returncode or not result.stdout.splitlines() or result.stdout.splitlines()[0].split() != ['PID', 'Status', 'Label']:
+        raise RuntimeError('STOP cannot inspect loaded application jobs')
+    apps = {}
+    for line in result.stdout.splitlines()[1:]:
+        parts = line.split(maxsplit=2)
+        if len(parts) != 3 or not parts[0].isdigit() or parts[2] not in labels or not parts[2].startswith('application.'):
+            continue
+        pid, _, label = parts
+        process = subprocess.run(['/bin/ps', '-p', pid, '-o', 'comm='], capture_output=True, text=True, timeout=5)
+        executable = process.stdout.strip()
+        marker = '.app/Contents/MacOS/'
+        if process.returncode or not executable.startswith('/') or marker not in executable:
+            continue
+        app = Path(executable.split(marker, 1)[0] + '.app')
+        if app.is_symlink() or not app.is_dir() or not Path(executable).is_file():
+            continue
+        try:
+            with (app / 'Contents/Info.plist').open('rb') as stream:
+                domain = plistlib.load(stream).get('CFBundleIdentifier')
+        except (OSError, ValueError, plistlib.InvalidFileException):
+            continue
+        if not isinstance(domain, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,254}', domain) or not label.startswith('application.' + domain + '.'):
+            continue
+        running = subprocess.run(['/usr/bin/pgrep', '-f', '^' + re.escape(executable) + r'($| )'], capture_output=True, text=True, timeout=5)
+        start = subprocess.run(['/bin/ps', '-p', pid, '-o', 'lstart='], capture_output=True, text=True, timeout=5)
+        if running.returncode or pid not in running.stdout.splitlines() or start.returncode or not start.stdout.strip():
+            continue
+        apps.setdefault(domain, []).append((pid, executable, start.stdout.strip(), label))
+    return {domain: tuple(records) for domain, records in apps.items()}
+
+
+def application_still_running(record, apps):
+    return any(record in records for records in apps.values())

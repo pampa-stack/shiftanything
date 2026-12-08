@@ -1,0 +1,55 @@
+"""Own synthetic process and app metadata, never real login preferences."""
+import plistlib
+import subprocess
+import tempfile
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+import system_preferences as m
+
+
+class RunningApplicationTests(unittest.TestCase):
+    def test_running_application_requires_same_pid_path_start_and_label(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            app = Path(temporary) / 'Own Synthetic.app'
+            executable = app / 'Contents/MacOS/Own'
+            executable.parent.mkdir(parents=True)
+            executable.write_bytes(b'own fixture, never executed')
+            (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({'CFBundleIdentifier': 'org.own.synthetic'}))
+            label = 'application.org.own.synthetic.1.2'
+            def run(args, **_kwargs):
+                value = {'/bin/launchctl': 'PID Status Label\n42 0 ' + label + '\n',
+                         '/usr/bin/pgrep': '42\n'}
+                text = (str(executable) if args[-1] == 'comm=' else 'Own synthetic process start') if args[0] == '/bin/ps' else value[args[0]]
+                return subprocess.CompletedProcess(args, 0, text, '')
+            with patch.object(subprocess, 'run', side_effect=run):
+                baseline = m.running_launchd_apps({label})
+            self.assertEqual(len(baseline), 1)
+            prefs = Path(temporary) / 'Preferences'
+            prefs.mkdir()
+            path = prefs / 'org.own.synthetic.plist'
+            path.write_bytes(b'own fixture')
+            record = m.loaded_preference_label(path, prefs, {label}, (), baseline)
+            self.assertIsNotNone(record)
+            self.assertTrue(m.application_still_running(record, baseline))
+            for field, value in [(0, '43'), (1, '/other.app/Contents/MacOS/Own'), (2, 'different start'), (3, label + '.other')]:
+                changed = list(record); changed[field] = value
+                self.assertFalse(m.application_still_running(record, {'org.own.synthetic': (tuple(changed),)}))
+            self.assertFalse(m.application_still_running(record, {}))
+            self.assertIsNone(m.loaded_preference_label(path, prefs, {label}, {'org.own'}, baseline))
+            sibling = prefs / 'org.own.synthetic.extra.plist'; sibling.write_bytes(b'own')
+            self.assertIsNone(m.loaded_preference_label(sibling, prefs, {label}, (), baseline))
+            with patch('sys.stdout') as output:
+                m.launchd_notice(path, record)
+            notice = output.write.call_args_list
+            self.assertIn('pid=42', str(notice)); self.assertIn(str(executable), str(notice))
+
+    def test_label_without_matching_running_process_never_authorizes_notice(self):
+        label = 'application.org.own.synthetic.1.2'
+        with patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, 'PID Status Label\n- 0 ' + label + '\n', '')):
+            self.assertFalse(m.running_launchd_apps({label}))
+        with patch.object(subprocess, 'run') as run:
+            self.assertFalse(m.running_launchd_apps({'other.agent'}))
+            run.assert_not_called()
+
+if __name__ == '__main__': unittest.main()

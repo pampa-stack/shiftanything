@@ -31,6 +31,25 @@ class CleanupTests(unittest.TestCase):
     def guard(self, domains=()):
         return module.NewEntryCleanup(self.login, self.home, lambda _home: set(domains))
 
+    def test_preexisting_other_application_requires_continuous_process(self):
+        path = self.prefs / 'org.own.synthetic.plist'
+        path.write_bytes(b'own old')
+        make_guard = self.guard
+        label = 'application.org.own.synthetic.1.2'
+        record = ('42', '/own/Synthetic.app/Contents/MacOS/Own', 'own start', label)
+        apps = {'org.own.synthetic': (record,)}
+        with patch.object(module, 'loaded_launchd_labels', return_value={label}), patch.object(module, 'running_launchd_apps', return_value=apps) as running:
+            guard = make_guard()
+            path.write_bytes(b'own changed')
+            with patch('sys.stdout', io.StringIO()) as output:
+                guard.check()
+            self.assertIn('pid=42', output.getvalue())
+            self.assertEqual(path.read_bytes(), b'own changed')
+            running.return_value = {}
+            path.write_bytes(b'own changed again')
+            with self.assertRaises(RuntimeError): guard.check()
+            self.assertEqual(path.read_bytes(), b'own changed again')
+
     def test_loaded_other_agent_exact_preexisting_domain_is_notice_without_touching(self):
         path = self.prefs / 'us.synthetic.updater.plist'
         path.write_bytes(b'own fixture old')

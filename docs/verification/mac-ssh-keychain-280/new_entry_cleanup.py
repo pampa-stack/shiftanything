@@ -13,7 +13,8 @@ import stat
 import subprocess
 import time
 from system_preferences import (system_preference_name, system_shared_file_list,
-                                loaded_launchd_labels, loaded_preference_label, launchd_notice)
+                                loaded_launchd_labels, loaded_preference_label, launchd_notice,
+                                running_launchd_apps, application_still_running)
 
 
 WATCHED = ('Preferences', 'Application Support', 'Caches',
@@ -97,6 +98,7 @@ class NewEntryCleanup:
         if not (home / '.shift280-profile').is_file():
             raise RuntimeError('STOP private cleanup profile marker missing')
         self.launchd_labels = loaded_launchd_labels()
+        self.launchd_apps = running_launchd_apps(self.launchd_labels)
         self.before = entry_snapshot(login_home)
         self.observed = set()
         with (home / 'outside-baseline.json').open('x') as stream:
@@ -120,8 +122,11 @@ class NewEntryCleanup:
                 print('NOTICE existing system preference metadata: ' + name, flush=True)
                 self.before[name] = after[name]
             elif name in after and (label := loaded_preference_label(
-                    path, self.login_home / 'Library/Preferences', self.launchd_labels, domains)):
-                if label in loaded_launchd_labels():
+                    path, self.login_home / 'Library/Preferences', self.launchd_labels, domains, self.launchd_apps)):
+                current_labels = loaded_launchd_labels()
+                if ((isinstance(label, str) and label in current_labels) or
+                        (isinstance(label, tuple) and application_still_running(
+                            label, running_launchd_apps(current_labels)))):
                     launchd_notice(path, label)
                     self.before[name] = after[name]
                 else:

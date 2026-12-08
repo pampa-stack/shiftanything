@@ -25,6 +25,14 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn('NO WINDOWS trusted=true', str(error.exception))
         self.assertIn('exit=1', str(error.exception))
 
+    def test_known_jellyfin_startup_failure_stops_before_update(self):
+        spec = importlib.util.spec_from_file_location('native_cycle', Path(__file__).with_name('native-cycle.py'))
+        cycle = importlib.util.module_from_spec(spec); spec.loader.exec_module(cycle)
+        with self.assertRaisesRegex(RuntimeError, 'startup failed'):
+            cycle.reject_known_startup_failure('jellyfin', 'AXWindow | Own server is not running from Applications. Exiting.')
+        cycle.reject_known_startup_failure('jellyfin', 'AXWindow | Own server is not running; ready to configure')
+        cycle.reject_known_startup_failure('other', 'AXWindow | not running from Applications. Exiting.')
+
     def test_ax_window_needs_no_fallback(self):
         run = Mock(return_value=result(0, '0 AXWindow | Own synthetic window\n'))
         self.assertEqual(m.evidence(Path('/own'), '42', run)[0], 'AX window')

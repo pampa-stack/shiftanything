@@ -19,6 +19,14 @@ def load(name, path):
     return module
 
 
+def reject_known_startup_failure(app_id, state):
+    """A visible window alone does not prove a running application."""
+    text = state.casefold()
+    if (app_id == 'jellyfin' and 'not running from' in text
+            and 'applications' in text and 'exiting' in text):
+        raise RuntimeError('STOP Jellyfin cannot run from private Applications; startup failed')
+
+
 def main():
     app_id, home, out = sys.argv[1:]
     home, out = Path(home), Path(out)
@@ -98,6 +106,7 @@ def main():
             raise RuntimeError('STOP Clipy excluded for system permission request')
         kind, state = opening.evidence(root, ids[0])
         print('APP OPEN EVIDENCE', kind, '\n' + state, flush=True)
+        reject_known_startup_failure(app_id, state)
         bid = identity['CFBundleIdentifier']
         log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
                           '--predicate', 'subsystem == "com.apple.TCC"'], 90)

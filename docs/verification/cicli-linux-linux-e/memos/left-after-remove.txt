@@ -1,0 +1,16 @@
+.
+./.archivi-ciclo-proof
+./data
+./data/applications
+./data/shiftanything
+./data/shiftanything/apps
+./data/shiftanything/apps/memos
+./data/shiftanything/apps/memos/data
+./data/shiftanything/apps/memos/data/memos_prod.db
+./data/shiftanything/apps/memos/data/synthetic-user.txt
+./data/shiftanything/installed.json
+./data/shiftanything/logs
+./data/shiftanything/logs/apps
+./data/shiftanything/logs/apps/memos.end.log
+./data/shiftanything/logs/apps/memos.log
+./synthetic.txt

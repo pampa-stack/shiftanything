@@ -268,6 +268,94 @@ static TEXTGEN_USER_FOLDERS: [UserFolder; 14] = [
     UserFolder { path: "user_data/users", shipped: &["Default.yaml"] },
 ];
 
+/// The install identity of Memos (a server: it has no window, the recipe's `service` says how it opens).
+pub const MEMOS: crate::CraftApp = crate::CraftApp {
+    id: "memos",
+    name: "Memos",
+    tagline: "Self-hosted dashboard for quick notes, search, tags and attachments",
+    repo: "usememos/memos",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [84, 140, 100],
+    ink_light: [38, 82, 54],
+    ink_dark: [170, 226, 188],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Memos contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://usememos.com"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Beszel (the hub; a server without a window).
+pub const BESZEL: crate::CraftApp = crate::CraftApp {
+    id: "beszel",
+    name: "Beszel",
+    tagline: "Lightweight server and container monitoring dashboard",
+    repo: "henrygd/beszel",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 120, 170],
+    ink_light: [28, 70, 108],
+    ink_dark: [160, 205, 238],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "henrygd",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://beszel.dev"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of ezBookkeeping (a server without a window).
+pub const EZBOOKKEEPING: crate::CraftApp = crate::CraftApp {
+    id: "ezbookkeeping",
+    name: "ezBookkeeping",
+    tagline: "Personal dashboard for income, expenses, budgets and reports",
+    repo: "mayswind/ezbookkeeping",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [190, 120, 60],
+    ink_light: [120, 66, 24],
+    ink_dark: [240, 200, 160],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "mayswind",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://ezbookkeeping.mayswind.net"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Backrest (a server without a window).
+pub const BACKREST: crate::CraftApp = crate::CraftApp {
+    id: "backrest",
+    name: "Backrest",
+    tagline: "Schedule encrypted backups and restore files through a local dashboard built on restic",
+    repo: "garethgeorge/backrest",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [110, 90, 160],
+    ink_light: [64, 48, 112],
+    ink_dark: [200, 188, 242],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Gareth George",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://garethgeorge.github.io/backrest/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// Apps whose archive completed install, launch, update, launch and removal on Linux x86_64.
 pub static RECIPES: &[ArchiveRecipe] = &[
     // Filee keeps its settings, presets, history, logs and downloaded engines in `data/` beside the
@@ -459,6 +547,160 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "SubtitleEdit-Linux-x64.tar.gz",
                 size: 64_318_489,
                 sha256: "e41ed6cc8b3d8b2ca69fdc6d573320900f0555a1ea5d2767d6ecc47353967548",
+            },
+        ],
+    },
+    // Memos is one program (`memos`, a Go server with its web pages inside) that serves on `--port` and keeps a SQLite
+    // database in `--data`. The recipe binds it to the loopback address and puts the data in `data/` of its folder, which
+    // an update carries and a removal leaves. "Open" is `/healthz` answering 200 (`docs/verification/cicli-linux-linux-e/memos`).
+    ArchiveRecipe {
+        id: "memos",
+        repo: "usememos/memos",
+        layout: ArchiveLayout {
+            entry: "memos",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Utility;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
+            env: &[],
+            port: 5230,
+            path: "/healthz",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "26.11.2",
+                name: "memos_26.11.2_linux_amd64.tar.gz",
+                size: 21_417_059,
+                sha256: "2ad926ccd237e516f61097316c44f856a0b667f3e0de9b388982f39900c2e7ab",
+            },
+            Receipt {
+                tag: "26.11.3",
+                name: "memos_26.11.3_linux_amd64.tar.gz",
+                size: 26_098_183,
+                sha256: "971f68a2ecd5ab97a42d058deec8b2e91a52eb43de7d3128b16b7b04fa5b5590",
+            },
+        ],
+    },
+    // Beszel's hub is one program (a PocketBase server) that keeps its database in `beszel_data/` beside itself.
+    ArchiveRecipe {
+        id: "beszel",
+        repo: "henrygd/beszel",
+        layout: ArchiveLayout {
+            entry: "beszel",
+            keep: &[],
+            user_folders: &[UserFolder { path: "beszel_data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Monitor;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 8, bytes: 50_000_000 },
+        flat: true,
+        service: Some(Service { args: &["serve", "--http", "127.0.0.1:8090"], env: &[], port: 8090, path: "/api/health", status: &[200] }),
+        receipts: &[
+            Receipt {
+                tag: "v0.21.1",
+                name: "beszel_linux_amd64.tar.gz",
+                size: 13_268_504,
+                sha256: "70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a",
+            },
+            Receipt {
+                tag: "v0.21.2",
+                name: "beszel_linux_amd64.tar.gz",
+                size: 13_400_633,
+                sha256: "7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045",
+            },
+        ],
+    },
+    // ezBookkeeping reads its address and port from `EBK_SERVER_HTTP_ADDR` and `EBK_SERVER_HTTP_PORT` (its ini says 0.0.0.0),
+    // keeps its SQLite database in `data/`, uploads in `storage/`, and its settings in `conf/ezbookkeeping.ini`.
+    ArchiveRecipe {
+        id: "ezbookkeeping",
+        repo: "mayswind/ezbookkeeping",
+        layout: ArchiveLayout {
+            entry: "ezbookkeeping",
+            keep: &["conf/ezbookkeeping.ini"],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }, UserFolder { path: "storage", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Finance;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 300, bytes: 120_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["server", "run"],
+            env: &[("EBK_SERVER_HTTP_ADDR", "127.0.0.1"), ("EBK_SERVER_HTTP_PORT", "8080")],
+            port: 8080,
+            path: "/",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v2.1.1",
+                name: "ezbookkeeping-v2.1.1-linux-amd64.tar.gz",
+                size: 24_212_813,
+                sha256: "3941d6734726a7b2efceb5866d2988398863ac0fa304235883d8a6946d01e39c",
+            },
+            Receipt {
+                tag: "v2.2.0",
+                name: "ezbookkeeping-v2.2.0-linux-amd64.tar.gz",
+                size: 24_626_599,
+                sha256: "fd47536a4a368b784ae9f8506ba99706da8524c78e7f0a88cffa6ff14ea12eb1",
+            },
+        ],
+    },
+    // Backrest listens on `-bind-address` (loopback by default), keeps its settings in `-config-file` and its
+    // databases and logs in `-data-dir`; both are put in `data/` of its folder. It fetches `restic` on its own.
+    ArchiveRecipe {
+        id: "backrest",
+        repo: "garethgeorge/backrest",
+        layout: ArchiveLayout {
+            entry: "backrest",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "System;Archiving;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 12, bytes: 40_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["-bind-address", "127.0.0.1:9898", "-config-file", "./data/config.json", "-data-dir", "./data"],
+            env: &[],
+            port: 9898,
+            path: "/",
+            status: &[200],
+        }),
+        receipts: &[
+            Receipt {
+                tag: "v1.14.0",
+                name: "backrest_Linux_x86_64.tar.gz",
+                size: 12_225_066,
+                sha256: "948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424",
+            },
+            Receipt {
+                tag: "v1.14.1",
+                name: "backrest_Linux_x86_64.tar.gz",
+                size: 12_224_740,
+                sha256: "acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c",
             },
         ],
     },

@@ -1,0 +1,64 @@
+2026-12-08T12:33:30+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
+DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+FOLDER /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel version=0.21.1 archive=beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a identity-file-sha256=1299f21cb32b82437858f1431e84c09375c7086c15357135a1c0c7546782bf8a
+PASS beszel install 922 ms Beszel installed: 0.21.1
+[Desktop Entry]
+Type=Application
+Name=Beszel
+Comment=Lightweight server and container monitoring dashboard
+Exec="/home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel/beszel" serve --http 127.0.0.1:8090 %F
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=ai.storyteller.beszel
+X-ArtCraft-Launcher=true
+DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+PASS beszel open-old 5054 ms Launch request accepted
+## GET http://127.0.0.1:8090/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+Date: Tue, 08 Dec 2026 12:33:37 GMT
+Content-Length: 50
+
+{"message":"API is healthy.","code":200,"data":{}}
+2026-12-08T12:33:37+00:00	STOP pid 8952 (exe /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel/beszel)
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+dc8939a83b4aa6c6bf5d5cee1dfa255151c1939ce05688ba56f20329eecbc993  beszel_data/auxiliary.db
+6298bc54581815def6bdc89db37d400675f877333bca7f087ecf7d90aa468edc  beszel_data/data.db
+87a251b561978741552601d17c7d3152ec9270c280938283c4e72104512e0fe3  beszel_data/id_ed25519
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  beszel_data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+DIGESTS sha256sum=receipt=launcher=github 70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+OFFICIAL v0.21.1 https://github.com/henrygd/beszel/releases/download/v0.21.1/beszel_linux_amd64.tar.gz bytes=13268504 sha256=70857d0489cf790224167815c82f8807cc28134d27f209b58b1cd36e4082931a
+FOLDER /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel version=0.21.2 archive=beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045 identity-file-sha256=5d0c3c337045d8d7f013191f9283c88589cf883d0fdfafedf08c28fcd1f56016
+PASS beszel update 842 ms Beszel updated to 0.21.2
+2026-12-08T12:33:40+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+PASS beszel open-new 5055 ms Launch request accepted
+## GET http://127.0.0.1:8090/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 1; mode=block
+Date: Tue, 08 Dec 2026 12:33:45 GMT
+Content-Length: 50
+
+{"message":"API is healthy.","code":200,"data":{}}
+2026-12-08T12:33:45+00:00	STOP pid 10808 (exe /home/ubuntu/c/beszel/profile/data/shiftanything/apps/beszel/beszel)
+DIGESTS sha256sum=receipt=launcher=github 7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+OFFICIAL v0.21.2 https://github.com/henrygd/beszel/releases/download/v0.21.2/beszel_linux_amd64.tar.gz bytes=13400633 sha256=7d0b8d9547e36aa05230763fed3d9b75fb5a72e37b9d813712ba1c0c21fed045
+PASS beszel remove 40 ms Beszel was removed
+2026-12-08T12:33:46+00:00	DATA SAME after removal
+2026-12-08T12:33:46+00:00	PASS NATIVE SERVICE CYCLE beszel; DATA KEPT

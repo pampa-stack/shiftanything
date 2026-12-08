@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Backrest
+Comment=Schedule encrypted backups and restore files through a local dashboard built on restic
+Exec="/home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest/backrest" -bind-address 127.0.0.1:9898 -config-file ./data/config.json -data-dir ./data %F
+Terminal=false
+Categories=System;Archiving;
+StartupWMClass=ai.storyteller.backrest
+X-ArtCraft-Launcher=true

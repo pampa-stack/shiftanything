@@ -1,0 +1,70 @@
+2026-12-08T12:34:05+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=1bf474d74d419c48
+DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+FOLDER /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest version=1.14.0 archive=backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424 identity-file-sha256=8515367bc661716ba4093f26628bb5617ea2da5d1e1e690a8665eed01fbb5b1e
+PASS backrest install 601 ms Backrest installed: 1.14.0
+[Desktop Entry]
+Type=Application
+Name=Backrest
+Comment=Schedule encrypted backups and restore files through a local dashboard built on restic
+Exec="/home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest/backrest" -bind-address 127.0.0.1:9898 -config-file ./data/config.json -data-dir ./data %F
+Terminal=false
+Categories=System;Archiving;
+StartupWMClass=ai.storyteller.backrest
+X-ArtCraft-Launcher=true
+DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+PASS backrest open-old 5053 ms Launch request accepted
+## GET http://127.0.0.1:9898/
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Length: 851
+Content-Type: text/html; charset=utf-8
+Etag: 1v5x8g029yfz9
+Vary: Accept-Encoding
+Date: Tue, 08 Dec 2026 12:34:12 GMT
+
+<!doctype html>
+<html>
+  <head>
+2026-12-08T12:34:12+00:00	STOP pid 15024 (exe /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest/backrest)
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/install.lock
+70b91554bd12a8081ea1e3135caadbe345ba6ab84c54f73a8189a784ea013f65  data/jwt-secret
+c82fe6b58bf293d324c6fdca85584854e4e41ebad8332c299979d4628a38a155  data/kvdb.sqlite
+1f92f74fb84ae54dd9314dede7ed89cdeb52b49c78d71bea5f73130e5c5d68bf  data/oplog.sqlite
+11f7fa33abeb087d88079cc2f57559c4962f6bda989a606ab30b8e0e28372051  data/oplog.sqlite-20261208.123408.753-s06m06.backup
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/oplog.sqlite.lock
+f3f058b6c65a7c10baa685998c4f39f032c01c1f7d47db26ae39efaeb331c968  data/processlogs/backrest.log
+20d4142678d0d95ec11a4759def1b73fd9190abc9ca19e4b62d067c0b387e639  data/restic
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+56709359f7af29a70a6fd7dfd223c0eb3e241109711bad1a07181c3521d3946c  data/tasklogs/logs.sqlite
+DIGESTS sha256sum=receipt=launcher=github acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+DIGESTS sha256sum=receipt=launcher=github 948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+OFFICIAL v1.14.0 https://github.com/garethgeorge/backrest/releases/download/v1.14.0/backrest_Linux_x86_64.tar.gz bytes=12225066 sha256=948382090771a03efa5ece68bcac3fcc245952ea169d61657e7b1552db518424
+FOLDER /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest version=1.14.1 archive=backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c identity-file-sha256=de243216fd65f3533c08516cc26c252f84b5808259f541a667f65e5e8249bba8
+PASS backrest update 441 ms Backrest updated to 1.14.1
+2026-12-08T12:34:13+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+PASS backrest open-new 5053 ms Launch request accepted
+## GET http://127.0.0.1:9898/
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Length: 851
+Content-Type: text/html; charset=utf-8
+Etag: 39756n8k381v1
+Vary: Accept-Encoding
+Date: Tue, 08 Dec 2026 12:34:18 GMT
+
+<!doctype html>
+<html>
+  <head>
+2026-12-08T12:34:18+00:00	STOP pid 16269 (exe /home/ubuntu/c/backrest/profile/data/shiftanything/apps/backrest/backrest)
+DIGESTS sha256sum=receipt=launcher=github acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+OFFICIAL v1.14.1 https://github.com/garethgeorge/backrest/releases/download/v1.14.1/backrest_Linux_x86_64.tar.gz bytes=12224740 sha256=acc7835a9c55b3d254f0fa285cacbe87ac912cb7e069d0211924838020e6921c
+PASS backrest remove 40 ms Backrest was removed
+2026-12-08T12:34:19+00:00	DATA SAME after removal
+2026-12-08T12:34:19+00:00	PASS NATIVE SERVICE CYCLE backrest; DATA KEPT

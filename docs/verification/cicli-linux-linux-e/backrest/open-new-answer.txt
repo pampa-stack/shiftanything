@@ -1,0 +1,21 @@
+## GET http://127.0.0.1:9898/
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Length: 851
+Content-Type: text/html; charset=utf-8
+Etag: 39756n8k381v1
+Vary: Accept-Encoding
+Date: Tue, 08 Dec 2026 12:34:18 GMT
+
+<!doctype html>
+<html>
+  <head>
+    <title>Backrest</title>
+    <link rel="icon" type="image/png" href="./assets/favicon-KELWFrrG.png" />
+    <script type="module" crossorigin src="./assets/index-DK-T_ocC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-W-g5d7YK.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-recharts-DRwEgz36.js">
+    <link rel="modulepreload" crossorigin href="./assets/runtime-CVErVf_o.js">
+    <link rel="modulepreload" crossorigin hr
+## listening
+LISTEN 0      4096       127.0.0.1:9898      0.0.0.0:*          

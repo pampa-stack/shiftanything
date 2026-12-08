@@ -1,0 +1,20 @@
+## GET http://127.0.0.1:8080/
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Length: 12354
+Content-Type: text/html; charset=utf-8
+Last-Modified: Sat, 21 Nov 2026 12:29:43 GMT
+Date: Tue, 08 Dec 2026 12:34:03 GMT
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-title" content="ezBookkeeping"/>
+## listening
+LISTEN 0      4096       127.0.0.1:8080      0.0.0.0:*          

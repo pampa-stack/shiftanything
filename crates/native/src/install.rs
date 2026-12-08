@@ -663,7 +663,8 @@ fn install_at_with_profile(
             Err("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here".into())
         }
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg => macos::install_dmg(
+        PackageKind::Dmg => macos::install_dmg_noting(
+            Some(&job.paths.cache),
             app,
             &file,
             existing,
@@ -2841,6 +2842,9 @@ pub(crate) mod macos_verify;
 mod macos_consent;
 
 #[cfg(target_os = "macos")]
+pub(crate) mod macos_images;
+
+#[cfg(target_os = "macos")]
 pub mod macos {
     use std::time::Duration;
 
@@ -2982,6 +2986,20 @@ pub mod macos {
         approved_replace: Option<&Path>,
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
+        install_dmg_noting(None, app, dmg, existing, destination, approved_replace, expect)
+    }
+
+    /// [`install_dmg`], noting the mounted image under `cache` so a killed run's can be closed.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn install_dmg_noting(
+        cache: Option<&Path>,
+        app: &CraftApp,
+        dmg: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        approved_replace: Option<&Path>,
+        expect: &Expect<'_>,
+    ) -> Result<PathBuf, String> {
         // DiskImages can read a DMG from an external cache, but may reject a mount point on
         // that volume. Create a private, empty directory on the system volume for each attempt.
         let mount_dir = tempfile::Builder::new()
@@ -2997,6 +3015,8 @@ pub mod macos {
         // once), and wait a little and try again when something outside the launcher holds it.
         // The download's SHA-256 is already checked, so hdiutil's own checksum pass (-noverify)
         // would only add minutes on a large image.
+        // Declared after the folder, so it is dropped while the folder is still there.
+        let mut opened = cache.map(super::macos_images::Opened::begin).transpose()?;
         let attached = {
             let _one_at_a_time = DISK_IMAGES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
             let attach = || {
@@ -3009,7 +3029,12 @@ pub mod macos {
             attach_with_retry(attach, || close_leftover(mount), |wait| std::thread::sleep(Duration::from_secs(wait)))
         };
         attached?;
-        with_open_image(mount, close_image, |close| copy_app_then(app, mount, existing, destination, approved_replace, expect, close))
+        with_open_image(mount, close_image, |close| {
+            if let Some(opened) = opened.as_mut() {
+                opened.note(mount, dmg)?;
+            }
+            copy_app_then(app, mount, existing, destination, approved_replace, expect, close)
+        })
     }
 
     /// Tries an attach up to five times. A failed attempt can leave the image half open: it is
@@ -3030,56 +3055,17 @@ pub mod macos {
     }
 
     /// Closes what a failed attach may have left at `mount`; nothing to do when nothing is there.
+    /// Not being able to look is an error, never taken for "nothing there".
     pub(super) fn close_leftover(mount: &Path) -> Result<(), String> {
-        if is_mounted(mount) { close_image(mount) } else { Ok(()) }
+        let mounted = is_mounted(mount).map_err(|e| format!("couldn't check whether the disk image is still open at {} ({e})", mount.display()))?;
+        if mounted { close_image(mount) } else { Ok(()) }
     }
 
     /// A folder with a volume on it lives on another device than its parent.
-    fn is_mounted(mount: &Path) -> bool {
+    pub(super) fn is_mounted(mount: &Path) -> std::io::Result<bool> {
         use std::os::unix::fs::MetadataExt;
-        let device = |path: &Path| std::fs::metadata(path).map(|m| m.dev()).ok();
-        mount.parent().and_then(device).zip(device(mount)).is_some_and(|(parent, own)| parent != own)
-    }
-
-    /// The mount points an earlier run left open (closed or killed during an install), from
-    /// `hdiutil info -plist`: the launcher's own folders, holding an image from `cache` or one
-    /// whose file is gone. An install in progress elsewhere keeps its image file, in its own cache.
-    fn left_open(info: &plist::Value, cache: &Path) -> Vec<PathBuf> {
-        let images = info.as_dictionary().and_then(|d| d.get("images")).and_then(plist::Value::as_array);
-        let mut found = Vec::new();
-        for image in images.into_iter().flatten().filter_map(plist::Value::as_dictionary) {
-            let Some(file) = image.get("image-path").and_then(plist::Value::as_string).map(Path::new) else { continue };
-            if !file.starts_with(cache) && file.try_exists().unwrap_or(true) {
-                continue;
-            }
-            let entities = image.get("system-entities").and_then(plist::Value::as_array);
-            for entity in entities.into_iter().flatten().filter_map(plist::Value::as_dictionary) {
-                let Some(mount) = entity.get("mount-point").and_then(plist::Value::as_string).map(Path::new) else { continue };
-                let ours = mount.parent() == Some(Path::new("/private/tmp"))
-                    && mount.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.starts_with("shiftanything-dmg-"));
-                if ours {
-                    found.push(mount.to_path_buf());
-                }
-            }
-        }
-        found
-    }
-
-    /// Closes the disk images an earlier run left open. Never by force: one in use stays.
-    pub(crate) fn close_images_left_open(cache: &Path) {
-        let _one_at_a_time = DISK_IMAGES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let Ok(info) = process::run(HDIUTIL, &["info", "-plist"], Duration::from_secs(60)) else { return };
-        let Ok(info) = plist::Value::from_reader_xml(info.as_bytes()) else { return };
-        for mount in left_open(&info, cache) {
-            let Some(path) = mount.to_str() else { continue };
-            match process::run(HDIUTIL, &["detach", path, "-quiet"], Duration::from_secs(60)) {
-                Ok(_) => {
-                    log::info!("closed a disk image left open at {path}");
-                    let _ = std::fs::remove_dir(&mount);
-                }
-                Err(reason) => log::warn!("a disk image left open at {path} couldn't be closed: {reason}"),
-            }
-        }
+        let parent = mount.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
+        Ok(std::fs::metadata(mount)?.dev() != std::fs::metadata(parent)?.dev())
     }
 
     /// Closes a disk image, by force when a normal detach fails. `Err` when it stays open.
@@ -3954,36 +3940,6 @@ pub mod macos {
             Err("busy".into())
         };
         assert_eq!(attach_with_retry(attach, || Ok(()), |_| {}), Ok(()));
-        // An ordinary folder holds no volume.
-        assert!(close_leftover(tempfile::tempdir().unwrap().path()).is_ok());
-    }
-
-    #[test]
-    fn only_the_launchers_own_abandoned_images_are_closed() {
-        let root = tempfile::tempdir().unwrap();
-        let cache = root.path().join("cache");
-        let elsewhere = root.path().join("someone.dmg");
-        std::fs::write(&elsewhere, "x").unwrap();
-        let image = |file: &Path, mount: &str| {
-            let text = |value: &str| plist::Value::String(value.into());
-            let entity = plist::Value::Dictionary(plist::Dictionary::from_iter([("mount-point", text(mount))]));
-            plist::Value::Dictionary(plist::Dictionary::from_iter([
-                ("image-path", text(&file.display().to_string())),
-                ("system-entities", plist::Value::Array(vec![entity])),
-            ]))
-        };
-        let images = vec![
-            image(&cache.join("downloads/a.dmg"), "/private/tmp/shiftanything-dmg-own"),
-            image(&root.path().join("deleted.dmg"), "/private/tmp/shiftanything-dmg-gone"),
-            // Another launcher's install in progress, and volumes that are not the launcher's.
-            image(&elsewhere, "/private/tmp/shiftanything-dmg-busy"),
-            image(&cache.join("downloads/b.dmg"), "/Volumes/Mine"),
-            image(&root.path().join("deleted.dmg"), "/Volumes/shiftanything-dmg-x"),
-        ];
-        let info = plist::Value::Dictionary(plist::Dictionary::from_iter([("images", plist::Value::Array(images))]));
-        let found = left_open(&info, &cache);
-        assert_eq!(found, ["own", "gone"].map(|n| PathBuf::from(format!("/private/tmp/shiftanything-dmg-{n}"))));
-        assert!(left_open(&plist::Value::Boolean(true), &cache).is_empty());
     }
 
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess

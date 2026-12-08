@@ -496,7 +496,7 @@ impl NativeBackend {
         #[cfg(target_os = "macos")]
         {
             let cache = crate::paths::resolve_existing(&self.paths.cache);
-            std::thread::spawn(move || install::macos::close_images_left_open(&cache));
+            std::thread::spawn(move || install::macos_images::close_images_left_open(&cache));
         }
     }
 

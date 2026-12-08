@@ -9,9 +9,9 @@ use std::time::Duration;
 
 use artcraft_launcher_core::mac_consent::{self, MachO, Question, Recipe};
 use artcraft_launcher_core::{Asset, Release};
-use sha2::{Digest, Sha256};
 
 use super::macos::{DISK_IMAGES, applications_dir, close_leftover, copy_bundle, destination_for, same_release, with_open_image};
+use super::macos_images::{Opened, sha256_of};
 use super::{CraftApp, Installed, Paths, process, staging_dir, swap_into_place};
 use crate::mac_consent::CONSENT_REQUIRED;
 
@@ -81,9 +81,14 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
         .prefix("shiftanything-dmg-")
         .tempdir_in("/private/tmp")
         .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
+    // Declared after the folder, so it is dropped while the folder is still there.
+    let mut opened = Opened::begin(&place.paths.cache)?;
     attach(&image, mount.path(), accepts, work.path())?;
     let source = mount.path().join(format!("{}.app", recipe.bundle));
-    with_open_image(mount.path(), place.close, |close| place_bundle(package, place, &source, close))
+    with_open_image(mount.path(), place.close, |close| {
+        opened.note(mount.path(), &image)?;
+        place_bundle(package, place, &source, close)
+    })
 }
 
 /// Records the question and stops: the caller places nothing.
@@ -211,18 +216,6 @@ fn check_architecture(bundle: &Path) -> Result<(), String> {
         }
     }
     mac_consent::runs_on_apple_silicon(main, bundled).map_err(str::to_string)
-}
-
-fn sha256_of(path: &Path) -> Result<String, String> {
-    let mut file = std::fs::File::open(path).map_err(|e| format!("couldn't read the download ({e})"))?;
-    let mut hash = Sha256::new();
-    let mut block = vec![0; 1 << 16];
-    loop {
-        match file.read(&mut block).map_err(|e| format!("couldn't read the download ({e})"))? {
-            0 => return Ok(format!("{:x}", hash.finalize())),
-            read => hash.update(block.get(..read).unwrap_or_default()),
-        }
-    }
 }
 
 /// Writes the one file `name` of a ZIP to `to`. Nothing else in the archive is unpacked.

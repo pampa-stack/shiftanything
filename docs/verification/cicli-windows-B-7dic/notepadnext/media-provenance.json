@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "4239db7d0b20e45bd3a6b2d903152abc3ad241f3a558c092f9df3909dea5138d",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Notepad Next"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "a3b46cabcb0c54e49ccd1e5ab1829150df2df6f3a7cb0a4e2fac1513ad028318",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi DWM della finestra Notepad Next"
+    }
+  ]
+}

@@ -855,11 +855,30 @@ fn appflowy_artifact_bound(app: &CraftApp, release: &Release, asset: &Asset, win
         && (release::appflowy_mac_asset(release, asset) || (windows_x64 && release::appflowy_windows_asset(release, asset)))
 }
 
+#[cfg(any(windows, test))]
+fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> Option<bool> {
+    if !asset.name.ends_with(".zip") {
+        return None;
+    }
+    let predicate: fn(&Release, &Asset) -> bool = match app.id {
+        "peazip" => release::peazip_windows_asset,
+        "pixelorama" => release::pixelorama_windows_asset,
+        "shotcut" => release::shotcut_windows_asset,
+        "pencil2d" => release::pencil2d_windows_asset,
+        _ => return None,
+    };
+    Some(windows_x64 && predicate(release, asset))
+}
+
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
+    }
+    #[cfg(windows)]
+    if let Some(bound) = reviewed_windows_zip_bound(app, release, asset, cfg!(target_arch = "x86_64")) {
+        return bound.then_some(()).ok_or_else(mismatch);
     }
     // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
@@ -4370,6 +4389,24 @@ fn complete_nightly_install(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reviewed_windows_zip_binding_rejects_changed_artifacts_and_architectures() {
+        for (app, tag) in [
+            (artcraft_launcher_core::curated::PEAZIP, "11.5.0"),
+            (artcraft_launcher_core::curated::PIXELORAMA, "v1.2.4"),
+            (artcraft_launcher_core::curated::SHOTCUT, "v26.11.15"),
+            (artcraft_launcher_core::curated::PENCIL2D, "v0.7.2"),
+        ] {
+            let release = release::release_from_sums(app.repo, tag, &[]);
+            let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).unwrap();
+            assert_eq!(super::reviewed_windows_zip_bound(&app, &release, asset, true), Some(true));
+            assert_eq!(super::reviewed_windows_zip_bound(&app, &release, asset, false), Some(false));
+            let mut changed = asset.clone();
+            changed.sha256 = Some("0".repeat(64));
+            assert_eq!(super::reviewed_windows_zip_bound(&app, &release, &changed, true), Some(false));
+        }
+    }
 
     #[test]
     fn localsend_numeric_build_metadata_matches_only_its_release_version() {

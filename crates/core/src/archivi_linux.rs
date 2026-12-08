@@ -212,6 +212,10 @@ pub struct ArchiveRecipe {
     /// For an archive whose program has the version in its file name (`vikunja-v2.8.0-linux-amd64`): which file, at the
     /// top of the archive, is the program. It is installed under `layout.entry`, so the entry stays one fixed name.
     pub entry_from: Option<EntryFrom>,
+    /// For a Debian package (`.deb`): the folder of its `data.tar` (for example `usr/share/grafana`) that becomes the app
+    /// folder. The package is opened without root, only that folder is unpacked, and nothing of the package is installed in
+    /// the system; the app must start from it with no file of the system. A recipe with it is `flat` and every receipt is a `.deb`.
+    pub deb_root: Option<&'static str>,
     /// The files that completed the cycle, one per release.
     pub receipts: &'static [Receipt],
 }
@@ -625,6 +629,50 @@ pub const VIKUNJA: crate::CraftApp = crate::CraftApp {
     mac_team: None,
 };
 
+/// The install identity of Grafana OSS (a server without a window, from a `.deb` opened without root).
+pub const GRAFANA: crate::CraftApp = crate::CraftApp {
+    id: "grafana",
+    name: "Grafana OSS",
+    tagline: "Dashboards for your metrics and logs, served from your own computer",
+    repo: "grafana/grafana",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [244, 104, 0],
+    ink_light: [150, 60, 0],
+    ink_dark: [255, 190, 130],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Grafana Labs",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://grafana.com/oss/grafana/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+/// The install identity of Calibre-Web (a server without a window, from a `.deb` opened without root).
+pub const CALIBRE_WEB: crate::CraftApp = crate::CraftApp {
+    id: "calibre-web",
+    name: "Calibre-Web",
+    tagline: "Browse and read your Calibre library in a browser, served from your own computer",
+    repo: "janeczku/calibre-web",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [60, 130, 90],
+    ink_light: [30, 80, 55],
+    ink_dark: [170, 225, 195],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Calibre-Web contributors",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://github.com/janeczku/calibre-web"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 /// The install identity of Navidrome (a music server without a window).
 pub const NAVIDROME: crate::CraftApp = crate::CraftApp {
     id: "navidrome",
@@ -692,6 +740,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -723,6 +772,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -755,6 +805,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -794,6 +845,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -825,6 +877,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -859,6 +912,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: None,
         receipts: &[
             Receipt {
@@ -896,6 +950,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--addr", "127.0.0.1", "--port", "5230", "--data", "./data"],
             env: &[],
@@ -937,6 +992,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service { args: &["serve", "--http", "127.0.0.1:8090"], env: &[], port: 8090, path: "/api/health", status: &[200] }),
         receipts: &[
             Receipt {
@@ -973,6 +1029,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["server", "run"],
             env: &[("EBK_SERVER_HTTP_ADDR", "127.0.0.1"), ("EBK_SERVER_HTTP_PORT", "8080")],
@@ -1015,6 +1072,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["-bind-address", "127.0.0.1:9898", "-config-file", "./data/config.json", "-data-dir", "./data"],
             env: &[],
@@ -1057,6 +1115,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["serve", "--http", "127.0.0.1:8090", "--dir", "./pb_data"],
             env: &[],
@@ -1100,6 +1159,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--webservice-interface=loopback", "--webservice-port=8200", "--server-datafolder=./data", "--disable-update-check"],
             env: &[],
@@ -1143,6 +1203,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &[
                 "--address",
@@ -1199,6 +1260,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: false,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--bind", "127.0.0.1:9000", "--bind-https", "127.0.0.1:9443", "--tunnel-addr", "127.0.0.1", "--data", "./data", "--assets", "./"],
             env: &[],
@@ -1243,6 +1305,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["serve", "--config-dir", "./data"],
             env: &[
@@ -1297,6 +1360,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["gui", "--datastore", "./data", "--nobrowser", "--noclient", "--nobanner"],
             env: &[],
@@ -1341,6 +1405,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &[],
             env: &[
@@ -1388,6 +1453,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         flat: true,
         secrets: &[],
         entry_from: None,
+        deb_root: None,
         service: Some(Service {
             args: &["--hostname", "127.0.0.1", "--port", "3000", "./space"],
             env: &[],
@@ -1439,6 +1505,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         }),
         secrets: &[Secret { env: "ENCRYPTION_KEY", file: "data/.encryption-key", bytes: 32 }],
         entry_from: None,
+        deb_root: None,
         receipts: &[
             Receipt {
                 tag: "v2.19.2",
@@ -1491,6 +1558,7 @@ pub static RECIPES: &[ArchiveRecipe] = &[
         }),
         secrets: &[Secret { env: "VIKUNJA_SERVICE_SECRET", file: "data/.secret", bytes: 32 }],
         entry_from: Some(EntryFrom { prefix: "vikunja-v", suffix: "-linux-amd64" }),
+        deb_root: None,
         receipts: &[
             Receipt {
                 tag: "v2.7.1",
@@ -1503,6 +1571,107 @@ pub static RECIPES: &[ArchiveRecipe] = &[
                 name: "vikunja-v2.8.0-linux-amd64-full.zip",
                 size: 48_797_521,
                 sha256: "0b6ba2934bd432eefaa4209b0f96d20b7f7cd7f7be0269dd79071979c4363423",
+            },
+        ],
+    },
+    // Grafana's `.deb` is opened without root: only `usr/share/grafana` of it (the program, `conf/`, `public/`, the bundled plugins)
+    // becomes the app folder, and nothing of `/etc`, `/usr/sbin` or its systemd unit is used. The program is started from
+    // `bin/`, finds its home folder from there, and keeps its database, logs and plugins in `data/` (paths in `GF_PATHS_*` are
+    // relative to that home). It listens on `127.0.0.1:3000` only, sends no usage report and installs no plugin from the network.
+    // "Open" is `/api/health` answering 200 (`docs/verification/cicli-linux-linux-h/grafana`).
+    ArchiveRecipe {
+        id: "grafana",
+        repo: "grafana/grafana",
+        layout: ArchiveLayout {
+            entry: "bin/grafana",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Development;Monitor;",
+        wm_class: None,
+        programs: &[SystemProgram { name: "xz", debian_package: "xz-utils" }],
+        limits: Limits { entries: 15_000, bytes: 2_000_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["server"],
+            env: &[
+                ("GF_SERVER_HTTP_ADDR", "127.0.0.1"),
+                ("GF_SERVER_HTTP_PORT", "3000"),
+                ("GF_PATHS_DATA", "data"),
+                ("GF_PATHS_LOGS", "data/log"),
+                ("GF_PATHS_PLUGINS", "data/plugins"),
+                ("GF_PLUGINS_PREINSTALL_DISABLED", "true"),
+                ("GF_ANALYTICS_REPORTING_ENABLED", "false"),
+                ("GF_ANALYTICS_CHECK_FOR_UPDATES", "false"),
+                ("GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES", "false"),
+            ],
+            port: 3000,
+            path: "/api/health",
+            status: &[200],
+        }),
+        secrets: &[],
+        entry_from: None,
+        deb_root: Some("usr/share/grafana"),
+        receipts: &[
+            Receipt {
+                tag: "v13.3.2",
+                name: "grafana_13.3.2_44555861735_linux_amd64.deb",
+                size: 401_742_676,
+                sha256: "ab62d8122404cc7510778d4f1c8cd7e8414b95f781a7a3d13f89f07ebb9382a6",
+            },
+            Receipt {
+                tag: "v13.4.0",
+                name: "grafana_13.4.0_47910217634_linux_amd64.deb",
+                size: 410_781_540,
+                sha256: "9166bed5a2579e2f03d21b346b39aca4a5ea9ff622427f47f2442b6d751d887d",
+            },
+        ],
+    },
+    // Calibre-Web's `.deb` holds one PyInstaller folder in `/opt/calibre-web` and needs only libc and zlib: it is opened without
+    // root and that folder becomes the app folder. Its settings database, its log and its Google Drive database go to `data/`,
+    // and it listens on `127.0.0.1:8083` only. "Open" is the start page answering 302 or 200
+    // (`docs/verification/cicli-linux-linux-h/calibre-web`).
+    ArchiveRecipe {
+        id: "calibre-web",
+        repo: "janeczku/calibre-web",
+        layout: ArchiveLayout {
+            entry: "calibreweb",
+            keep: &[],
+            user_folders: &[UserFolder { path: "data", shipped: &[] }],
+            libraries: &NO_LIBRARIES,
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Office;Literature;",
+        wm_class: None,
+        programs: &[SystemProgram { name: "zstd", debian_package: "zstd" }],
+        limits: Limits { entries: 10_000, bytes: 700_000_000 },
+        flat: true,
+        service: Some(Service {
+            args: &["-p", "data/app.db", "-g", "data/gdrive.db", "-o", "data/calibre-web.log", "-i", "127.0.0.1"],
+            env: &[("CALIBRE_PORT", "8083")],
+            port: 8083,
+            path: "/",
+            status: &[200, 302],
+        }),
+        secrets: &[],
+        entry_from: None,
+        deb_root: Some("opt/calibre-web"),
+        receipts: &[
+            Receipt {
+                tag: "0.6.26",
+                name: "calibre-web_0.6.26_amd64.deb",
+                size: 75_644_040,
+                sha256: "cd33fc8eabef455ba649daaabbd3e5411683adab9ac39e8ed605447d1b5efc42",
+            },
+            Receipt {
+                tag: "0.6.27",
+                name: "calibre-web_0.6.27_amd64.deb",
+                size: 73_113_812,
+                sha256: "4c586f53bca0584f9f76b808cbead70350d1813274b425be6ba480d4668efe93",
             },
         ],
     },
@@ -1616,7 +1785,7 @@ mod tests {
             for receipt in recipe.receipts {
                 assert!(is_hex64(receipt.sha256) && receipt.sha256 == receipt.sha256.to_ascii_lowercase(), "{}", receipt.name);
                 // An archive (`.tar.gz`, `.tar.xz`, `.zip`), a `.gz` of one program, or one program with no extension at all.
-                let known = [".tar.gz", ".tar.xz", ".zip", ".gz"].iter().any(|suffix| receipt.name.ends_with(suffix));
+                let known = [".tar.gz", ".tar.xz", ".zip", ".gz", ".deb"].iter().any(|suffix| receipt.name.ends_with(suffix));
                 assert!((known || !receipt.name.contains('.')) && receipt.size > 1_000_000, "{}", receipt.name);
                 let version = release_tag_version(recipe.repo, receipt.tag).unwrap_or_else(|| panic!("{} is not a version tag", receipt.tag));
                 assert!(
@@ -1703,6 +1872,27 @@ mod tests {
             Secret { env: "", ..ok },
         ] {
             assert!(bad.problem(recipe).is_some(), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn a_package_recipe_names_a_folder_of_the_package_and_every_receipt_is_a_package() {
+        for recipe in RECIPES {
+            let is_deb = |receipt: &Receipt| receipt.name.ends_with(".deb");
+            match recipe.deb_root {
+                Some(root) => {
+                    let path = std::path::Path::new(root);
+                    assert!(
+                        !root.is_empty() && path.components().all(|part| matches!(part, std::path::Component::Normal(_))),
+                        "{}: the folder of the package stays inside it",
+                        recipe.id
+                    );
+                    assert!(recipe.flat && recipe.entry_from.is_none(), "{}: a package's folder becomes the app folder as it is", recipe.id);
+                    assert!(recipe.receipts.iter().all(is_deb), "{}: every receipt is a package", recipe.id);
+                    assert!(recipe.service.is_some(), "{}: a package is only for programs without a window, whose start the recipe sets", recipe.id);
+                }
+                None => assert!(!recipe.receipts.iter().any(is_deb), "{}: a package needs the folder to open", recipe.id),
+            }
         }
     }
 

@@ -1,0 +1,58 @@
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp0pmnpftx/login/Library/Preferences/org.example.empty.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp0pmnpftx/login/Library/Preferences/org.example.empty.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp0pmnpftx/private/.outside-backup/Library/Preferences/org.example.empty.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+NOTICE new domain absent from defaults cache: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp0pmnpftx/login/Library/Preferences/org.example.empty.plist
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp0pmnpftx/login/Library/Preferences/org.example.empty.plist
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+...NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/ContextStoreAgent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/TokenBucketRateLimiter.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/diagnostics_agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/familycircled.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/knowledge-agent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/loginwindow.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/mbuseragent.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/sharedfilelistd.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/siriknowledged.plist
+NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmptzphivzw/login/Library/Preferences/systemgroup.com.apple.synthetic.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpeay100rx/login/Library/Preferences/org.example.new.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpdxr7vd9w/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpdxr7vd9w/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpdxr7vd9w/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+....PASS no new outside entries after 10s; cleanup never removed baseline entries
+..PASS no new outside entries after 10s; cleanup never removed baseline entries
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpfm91gxfp/login/Library/Preferences/org.example.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpfm91gxfp/login/Library/Preferences/org.example.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpfm91gxfp/private/.outside-backup/Library/Preferences/org.example.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+..CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpc0ir1tpf/login/Library/Preferences/ByHost/org.example.old.12345678-1234-1234-1234-123456789abc.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp2ofoc70_/login/.config/new-app
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp2ofoc70_/login/.config/new-app -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp2ofoc70_/private/.outside-backup/.config/new-app
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp2ofoc70_/login/.config/new-app
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7c3c2oxr/login/Library/Application Support/new-app
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7c3c2oxr/login/Library/Application Support/new-app -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7c3c2oxr/private/.outside-backup/Library/Application Support/new-app
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7c3c2oxr/login/Library/Application Support/new-app
+PASS no new outside entries after 10s; cleanup never removed baseline entries
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpgqp_wue0/login/Library/Preferences/NSGlobalDomain.plist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp7qjh8kex/login/Library/Caches/new-mount
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp90eqtalc/login/Library/Application Support/com.apple.sharedfilelist
+.CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmppa08ei3b/login/Library/Preferences/org.example.new.plist
+..CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwp9cgu8u/login/Library/Preferences/com.apple.new.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwp9cgu8u/login/Library/Preferences/com.apple.new.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwp9cgu8u/private/.outside-backup/Library/Preferences/com.apple.new.plist
+PASS all new entries backed up before removal
+CLEANUP ENV HOME=login-home; CFFIXED_USER_HOME absent
+REMOVED exact new path: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpwp9cgu8u/login/Library/Preferences/com.apple.new.plist
+..CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpttd9tdj_/login/Library/Preferences/org.example.a.plist
+CREATED outside profile: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpttd9tdj_/login/Library/Preferences/org.example.b.plist
+BACKUP /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpttd9tdj_/login/Library/Preferences/org.example.a.plist -> /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmpttd9tdj_/private/.outside-backup/Library/Preferences/org.example.a.plist
+..
+----------------------------------------------------------------------
+Ran 26 tests in 0.053s
+
+OK

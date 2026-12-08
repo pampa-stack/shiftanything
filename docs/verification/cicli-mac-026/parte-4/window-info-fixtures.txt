@@ -1,0 +1,1 @@
+PASS own synthetic windows: exact PID, positive finite sizes, missing PID rejected

@@ -1,0 +1,8 @@
+....PASS private default/search list; personal preferences unchanged
+PASS personal default/search preferences unchanged at exit
+...NOTICE existing system preference metadata: /var/folders/tm/x9d12gj57wn_v99n66fnlygr0000gn/T/tmp_h0ayvz7/ContextStoreAgent.plist
+................
+----------------------------------------------------------------------
+Ran 23 tests in 0.315s
+
+OK

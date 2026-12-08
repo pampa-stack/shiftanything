@@ -17,7 +17,8 @@ import time
 def run(args, timeout=120):
     result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
     if result.returncode:
-        raise RuntimeError(f'STOP command {Path(args[0]).name}: {result.stderr[-700:]}')
+        raise RuntimeError(f'STOP command {Path(args[0]).name} exit={result.returncode}: '
+                           + (result.stdout + result.stderr)[-1400:])
     return result.stdout
 
 

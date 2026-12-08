@@ -29,6 +29,7 @@ def main():
     assert (home / '.shift280-profile').is_file()
     common = load('preliminary', root / 'preliminary-open.py')
     static = load('static_air', root / 'static-air.py')
+    opening = load('open_evidence', root / 'open-evidence.py')
     repo = dict(line.split('\t') for line in (root / 'repos.tsv').read_text().splitlines())[app_id]
     packages = [line.split('\t') for line in (root / (app_id + '.tsv')).read_text().splitlines()]
     assert len(packages) == 2
@@ -93,11 +94,10 @@ def main():
         for _ in range(16):
             time.sleep(0.5)
             common.system_windows(root)
-        state = common.run(([str(root / 'ax-roles'), ids[0]] if app_id == 'clipy'
-                            else [str(root / 'ax'), ids[0], 'tree']), 20)
-        print('APP A11Y\n' + state, flush=True)
-        if 'AXWindow' not in state and 'AXMenuBar' not in state:
-            raise RuntimeError('STOP no accessible window or menu bar')
+        if app_id == 'clipy':
+            raise RuntimeError('STOP Clipy excluded for system permission request')
+        kind, state = opening.evidence(root, ids[0])
+        print('APP OPEN EVIDENCE', kind, '\n' + state, flush=True)
         bid = identity['CFBundleIdentifier']
         log = common.run(['/usr/bin/log', 'show', '--start', opened, '--style', 'compact',
                           '--predicate', 'subsystem == "com.apple.TCC"'], 90)

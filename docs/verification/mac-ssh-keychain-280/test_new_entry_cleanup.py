@@ -15,6 +15,9 @@ spec.loader.exec_module(module)
 
 class CleanupTests(unittest.TestCase):
     def setUp(self):
+        labels = patch.object(module, 'loaded_launchd_labels', return_value=frozenset())
+        labels.start()
+        self.addCleanup(labels.stop)
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
@@ -27,6 +30,34 @@ class CleanupTests(unittest.TestCase):
 
     def guard(self, domains=()):
         return module.NewEntryCleanup(self.login, self.home, lambda _home: set(domains))
+
+    def test_loaded_other_agent_exact_preexisting_domain_is_notice_without_touching(self):
+        path = self.prefs / 'us.synthetic.updater.plist'
+        path.write_bytes(b'own fixture old')
+        with patch.object(module, 'loaded_launchd_labels', return_value={'us.synthetic.updater'}, create=True):
+            guard = self.guard()
+            path.write_bytes(b'own fixture changed')
+            with patch('sys.stdout', io.StringIO()) as output:
+                guard.check()
+            self.assertIn('label=us.synthetic.updater', output.getvalue())
+            self.assertIn('mtime_utc=', output.getvalue())
+            guard.finish({}, wait=lambda _seconds: None)
+        self.assertEqual(path.read_bytes(), b'own fixture changed')
+        self.assertFalse((self.home / '.outside-backup').exists())
+
+    def test_loaded_label_never_exempts_owned_deleted_or_similarly_named_domain(self):
+        for case in ['owned', 'deleted', 'similar', 'unloaded']:
+            with self.subTest(case=case):
+                path = self.prefs / ('us.synthetic.updater.extra.plist' if case == 'similar' else 'us.synthetic.updater.plist')
+                path.write_bytes(b'own fixture old')
+                with patch.object(module, 'loaded_launchd_labels', return_value={'us.synthetic.updater'}, create=True) as labels:
+                    guard = self.guard({'us.synthetic'} if case == 'owned' else ())
+                    if case == 'deleted': path.unlink()
+                    else: path.write_bytes(b'own fixture changed')
+                    if case == 'unloaded': labels.return_value = set()
+                    with self.assertRaises(RuntimeError): guard.check()
+                if path.exists(): path.unlink()
+                (self.home / 'outside-baseline.json').unlink()
 
     def test_existing_macos_recent_items_directory_is_notice_and_never_touched(self):
         recent = self.login / 'Library/Application Support/com.apple.sharedfilelist'
@@ -65,8 +96,9 @@ class CleanupTests(unittest.TestCase):
         guard = self.guard()
         recent = self.login / 'Library/Application Support/com.apple.sharedfilelist'
         recent.mkdir(parents=True)
-        with self.assertRaisesRegex(RuntimeError, 'never copied or removed'):
+        with self.assertRaisesRegex(RuntimeError, 'never copied or removed') as error:
             guard.finish({}, wait=lambda _seconds: None)
+        self.assertIn(str(recent), str(error.exception))
         self.assertTrue(recent.is_dir())
         self.assertFalse((self.home / '.outside-backup').exists())
 

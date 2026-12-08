@@ -1,0 +1,67 @@
+{
+  "id": "qt-previous-kid3",
+  "app_id": "kid3",
+  "tag": "v3.10.1",
+  "url": "https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download",
+  "source": "https://sourceforge.net/projects/kid3/files/kid3/3.10.1/",
+  "download_timeout": 900,
+  "at": "2026-12-08T13:28:23+0100",
+  "checks": {
+    "bundles": [
+      "kid3.app"
+    ],
+    "bundle_checks": [
+      {
+        "bundle": "kid3.app",
+        "identity": {
+          "CFBundleIdentifier": "org.kde.kid3",
+          "CFBundleShortVersionString": "3.10.1",
+          "CFBundleVersion": "",
+          "CFBundleExecutable": "kid3"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=org.kde.kid3",
+          "TeamIdentifier=5433B4KXM8"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Notarized Developer ID",
+          "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+        ],
+        "permissions": "PERMISSION none",
+        "qt_frameworks": [
+          "QtConcurrent.framework",
+          "QtCore.framework",
+          "QtDBus.framework",
+          "QtGui.framework",
+          "QtMultimedia.framework",
+          "QtNetwork.framework",
+          "QtOpenGL.framework",
+          "QtQml.framework",
+          "QtQmlMeta.framework",
+          "QtQmlModels.framework",
+          "QtQmlWorkerScript.framework",
+          "QtQuick.framework",
+          "QtQuickLayouts.framework",
+          "QtSvg.framework",
+          "QtWidgets.framework",
+          "QtXml.framework"
+        ],
+        "preferences_imports": [
+          "_CFPreferencesCopyKeyList",
+          "_CFPreferencesCopyValue",
+          "_CFPreferencesSetMultiple",
+          "_CFPreferencesSetValue",
+          "_CFPreferencesSynchronize",
+          "_OBJC_CLASS_$_NSUserDefaults"
+        ],
+        "preferences_imports_unreadable": []
+      }
+    ]
+  },
+  "bytes": 32617885,
+  "sha256": "b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950",
+  "stop": "",
+  "static_pass": true
+}

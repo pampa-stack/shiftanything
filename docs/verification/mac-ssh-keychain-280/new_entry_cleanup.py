@@ -12,7 +12,8 @@ import shutil
 import stat
 import subprocess
 import time
-from system_preferences import system_preference_name, system_shared_file_list
+from system_preferences import (system_preference_name, system_shared_file_list,
+                                loaded_launchd_labels, loaded_preference_label, launchd_notice)
 
 
 WATCHED = ('Preferences', 'Application Support', 'Caches',
@@ -95,6 +96,7 @@ class NewEntryCleanup:
         self.known_app_domains = set()
         if not (home / '.shift280-profile').is_file():
             raise RuntimeError('STOP private cleanup profile marker missing')
+        self.launchd_labels = loaded_launchd_labels()
         self.before = entry_snapshot(login_home)
         self.observed = set()
         with (home / 'outside-baseline.json').open('x') as stream:
@@ -117,6 +119,13 @@ class NewEntryCleanup:
             elif (name in after and system_preference_name(path.name) and not owned):
                 print('NOTICE existing system preference metadata: ' + name, flush=True)
                 self.before[name] = after[name]
+            elif name in after and (label := loaded_preference_label(
+                    path, self.login_home / 'Library/Preferences', self.launchd_labels, domains)):
+                if label in loaded_launchd_labels():
+                    launchd_notice(path, label)
+                    self.before[name] = after[name]
+                else:
+                    blocked.append(name)
             else:
                 blocked.append(name)
         for name in sorted(after.keys() - self.before.keys() - self.observed):
@@ -134,8 +143,9 @@ class NewEntryCleanup:
             prior_failure = error
         current = entry_snapshot(self.login_home)
         paths = sorted(current.keys() - self.before.keys())
-        if any(system_shared_file_list(Path(name), self.login_home) for name in paths):
-            raise RuntimeError('STOP new macOS recent-items entry: never copied or removed')
+        new_recent = [name for name in paths if system_shared_file_list(Path(name), self.login_home)]
+        if new_recent:
+            raise RuntimeError('STOP new macOS recent-items entry: never copied or removed:\n' + '\n'.join(new_recent))
         cleanup_env = dict(real_env, HOME=str(self.login_home))
         cleanup_env['LC_ALL'] = 'C'
         for key in ('CFFIXED_USER_HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME',

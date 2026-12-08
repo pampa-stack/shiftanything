@@ -14,7 +14,8 @@ import shlex
 import subprocess
 import sys
 import time
-from system_preferences import system_preference_name
+from system_preferences import (system_preference_name, loaded_launchd_labels,
+                                loaded_preference_label, launchd_notice)
 
 
 def preference_domain_snapshot(root):
@@ -99,6 +100,7 @@ class PreferenceGuard:
         self.root = root
         self.home = home
         self.known_app_domains = set()
+        self.launchd_labels = loaded_launchd_labels()
         self.before = self.snapshot()
 
     def snapshot(self):
@@ -122,6 +124,13 @@ class PreferenceGuard:
             if path in existing_system and not owned:
                 print('NOTICE existing system preference metadata: ' + path, flush=True)
                 self.before[path] = after[path]
+            elif path in self.before and path in after and (label := loaded_preference_label(
+                    Path(path), self.root, self.launchd_labels, domains)):
+                if label in loaded_launchd_labels():
+                    launchd_notice(Path(path), label)
+                    self.before[path] = after[path]
+                else:
+                    blocked.append(path)
             else:
                 blocked.append(path)
         if blocked:

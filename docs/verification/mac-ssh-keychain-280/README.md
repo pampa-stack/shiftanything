@@ -191,3 +191,7 @@ alla quale si aggiunge il tempo delle letture dei soli metadati e dei bundle pri
 ## Elementi recenti macOS, decisione MAIN 8 dicembre
 
 La prova OpenRA si è fermata correttamente sulla directory preesistente `~/Library/Application Support/com.apple.sharedfilelist`. Il MAIN autorizza ora una NOTICE limitata a quel percorso reale e ai suoi file: «modificata dal sistema, non toccata». Nessuna lettura dei valori, nessuna cancellazione o ripristino; nomi simili, altre radici, symlink, rimozioni e altre voci preesistenti restano STOP. Una directory degli elementi recenti nuova non viene rimossa automaticamente. Motivazione, limiti dello snapshot e regressioni nel [README del lotto](../cicli-mac-026/parte-4/README.md).
+
+## Domini di altri agenti launchd caricati
+
+Dopo lo STOP Frescobaldi su `us.zoom.updater.plist`, il MAIN autorizza una NOTICE per il dominio esatto di un altro agente launchd caricato: etichetta presente alla baseline e ancora caricata durante il controllo, mai dominio della app o dei suoi helper. Il file preesistente deve essere una preferenza regolare in Preferences/ByHost; non viene letto nei valori, cancellato o ripristinato. Il referto include etichetta, mtime e osservazione UTC. Rimozioni, nomi simili, domini propri, label scaricate e altre directory restano STOP. La regola vale per entrambe le guardie; non esenta le nuove voci. [Decisione, caso Zoom e ricevute dei49 test](../cicli-mac-026/parte-4/README.md).

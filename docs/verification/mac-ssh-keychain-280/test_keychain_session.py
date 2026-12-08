@@ -16,6 +16,28 @@ spec.loader.exec_module(module)
 
 
 class KeychainSessionTests(unittest.TestCase):
+    def setUp(self):
+        labels = patch.object(module, 'loaded_launchd_labels', return_value=frozenset())
+        labels.start()
+        self.addCleanup(labels.stop)
+
+    def test_loaded_other_agent_notice_does_not_exempt_the_tested_app(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / 'us.synthetic.updater.plist'
+            path.touch()
+            with patch.object(module, 'loaded_launchd_labels', return_value={'us.synthetic.updater'}):
+                guard = module.PreferenceGuard(root)
+                path.write_bytes(b'own fixture changed')
+                with patch('sys.stdout', io.StringIO()) as output:
+                    guard.check()
+                self.assertIn('label=us.synthetic.updater', output.getvalue())
+                with patch.object(module, 'profile_app_domains', return_value={'us.synthetic'}):
+                    guard.check()
+                path.write_bytes(b'own fixture changed again')
+                with self.assertRaises(RuntimeError): guard.check()
+                self.assertEqual(path.read_bytes(), b'own fixture changed again')
+
     def test_new_external_plist_makes_the_cli_fail_even_when_child_exits_successfully(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

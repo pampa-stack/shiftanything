@@ -18,6 +18,32 @@ La prima prova si ferma prima dell’apertura per perdita della firma di una DLL
 
 La app privata è chiusa, il profilo rimosso, zero nuovi nomi fuori dal profilo e default/lista personali del portachiavi invariati. Nessuna finestra di sistema rilevata, nessun clic o risposta. **Al momento dello STOP le aperture sono state sospese e il MAIN informato; nessun nuovo avvio con baseline azzerata per aggirarlo. Nessun aggiornamento o rimozione nativa raggiunti, OpenRA non qualificata.** Il MAIN autorizza successivamente la sola NOTICE per la voce degli elementi recenti macOS: [regola e motivazione](README.md), senza cancellarla né ripristinarla. Ripresa dall’inizio dopo test, finito il filtro statico Qt in corso. [Storico completo](ever-verified.json):181 app verificate almeno una volta; tutte le12candidate restano nuove.
 
+## Riserve Qt dopo l’autorizzazione del MAIN
+
+L’eccezione Qt è esplicita solo per le candidate assegnate e richiede metodo A per tutto il ciclo. Non rende valido un pacchetto con permessi TCC, App Sandbox, firma o notarizzazione non valide. Cinque versioni precedenti hanno superato il filtro completo sull’Air senza essere aperte; i DMG sono stati smontati e rimossi dopo ogni esame.
+
+| App | Precedente statica | Attuale già misurata | Ciclo |
+| --- | --- | --- | --- |
+| Scribus | [1.6.6 PASS](receipts/qt-previous-scribus.json) | [1.6.7](receipts/scribus.json) | Da eseguire; serve fonte aggiornamenti ufficiale SourceForge |
+| Kid3 | [3.10.1 PASS](receipts/qt-previous-kid3.json) | [3.10.2](receipts/kid3.json) | Da eseguire; serve fonte aggiornamenti ufficiale SourceForge |
+| LibrePCB | [2.1.0 PASS](receipts/qt-previous-librepcb.json) | [2.1.1](receipts/librepcb.json) | Da eseguire; release ufficiali GitHub con pacchetti sul sito editore |
+| LabPlot | [2.12.0 PASS](receipts/qt-previous-labplot.json) | [2.12.1](receipts/labplot.json) | Da eseguire; serve fonte aggiornamenti ufficiale KDE |
+| JASP | [0.98.8 PASS](receipts/qt-previous-jasp.json) | [0.99.0](receipts/jasp.json) | Da eseguire; CFBundleVersion completa, short version troncata |
+
+Le ricevute attuali conservano il vecchio STOP prudenziale Qt come storia del filtro. Ogni copia installata deve ripassare firma, notarizzazione e permessi prima dell’apertura. Frescobaldi4.0.5→4.0.7 è preparata con i due TeamIdentifier misurati; la qualifica richiede un ciclo nuovo completo. Per MeshLab e Glaxnimate non è ancora identificata una seconda release stabile ufficiale arm64; nessuna qualifica viene dedotta da varianti della stessa versione o prerelease.
+
+## Terzo tentativo OpenRA: esclusa
+
+[Ricevuta](openra-native-notice.txt): installazione precedente61,470s, firma/notarizzazione/permessi della copia superati. Avvio accettato, PID privato78859. Nessuna finestra di sistema rilevata; la sonda AX fallisce prima dell’aggiornamento. Il wrapper non conservava stdout ([#397](https://github.com/pampa-stack/shiftanything/issues/397)), ora incluso nei successivi errori senza cambiare l’esito. Non si può ricostruire il testo AX perduto.
+
+App chiusa, profilo rimosso, zero nuove voci fuori dopo10s, portachiavi personale invariato. La modifica agli elementi recenti macOS è registrata come NOTICE autorizzata, mai cancellata o ripristinata. Il MAIN chiede di lasciare OpenRA fuori dopo tre tentativi e passare alle altre. **Non qualificata.**
+
+## Frescobaldi: STOP per preferenza preesistente, ripresa autorizzata
+
+[Prova fermata](frescobaldi-native-zoom-stop.txt): precedente4.0.5 installata in149,549s e aperta (AX38nodi), sei servizi TCC controllati senza prompt, processo chiuso. L’aggiornamento normale si ferma perché cambia `~/Library/Preferences/us.zoom.updater.plist`, già presente alla baseline. Il file non viene letto nei valori, rimosso o ripristinato. Profilo rimosso, zero nuovi nomi e portachiavi personale invariato. Nessuna qualifica.
+
+Il MAIN identifica la scrittura programmata Zoom e autorizza l’eccezione precisa per domini di altri agenti launchd caricati: [regola](README.md), [regressione rossa](launchd-policy-red.txt), [26 test cleanup verdi](launchd-policy-green.txt), [23 test guardia/keychain verdi](launchd-keychain-green.txt). La nuova esecuzione riparte da zero solo dopo questi test e controllo AX sistema libero.
+
 ## Fonti e limiti del censimento
 
 [discovery.json](discovery.json) contiene tutte le 439 schede residue, le release in catalogo e `/latest` delle 370 repository GitHub, i link Mac e le pagine di download ufficiali. Sono state lette anche 436 home page HTTPS non-sorgente, seguendo i download Mac individuati; 8 home page hanno dato errore dichiarato, 2 indirizzi HTTP sono stati convertiti in HTTPS e un URL `blob` non è stato letto. Release e asset sono stati letti via pagine pubbliche/cache, senza polling dell’API GitHub. Incluse le distribuzioni in repository separate (Nextcloud, Surge XT, Etherpad) e il GitLab delegato da Zim.

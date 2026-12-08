@@ -120,7 +120,10 @@ def first_group(row, root=ROOT):
             attempts = data.get('attempts', [])
             permissions = permissions_in(attempts[-1] if attempts else data)
     # Specific evidence beats the old generic "TCC/AppleEvents/App Sandbox" label.
-    if 'firma' in text or 'notarizz' in text or 'teamidentifier' in text:
+    signature_failed = (('firma' in text and any(w in text for w in ('assente', 'invalida', 'non valida')))
+                        or 'nessun developer id' in text or 'teamidentifier non impostato' in text
+                        or 'notarizzazione developer id non accettata' in text)
+    if signature_failed:
         # A page requiring consent did not reach a signature check.
         if not any(w in text for w in ('non lette', 'consenso', 'richieste tcc')):
             return 'firma'
@@ -153,16 +156,19 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Reader:
-    def __init__(self, cache, api_budget=400):
+    def __init__(self, cache, api_budget=400, offline=False):
         self.cache = Path(cache)
         self.cache.mkdir(parents=True, exist_ok=True)
         self.calls = 0
         self.budget = api_budget
+        self.offline = offline
 
     def cached(self, key, get):
         path = self.cache / (hashlib.sha256(key.encode()).hexdigest() + '.json')
         if path.is_file():
             return json.loads(path.read_text())
+        if self.offline:
+            raise Refused('Cache incompleta per replay offline; nessuna richiesta eseguita')
         value = get()
         path.write_text(json.dumps(value, ensure_ascii=False) + '\n')
         return value
@@ -281,6 +287,19 @@ def write_report(rows, out, *, complete, api_calls):
                 'pairs_by_first_filter_group': pair_groups, 'github_api_calls_this_run': api_calls,
                 'scope': 'Solo metadati/fonti ufficiali; nessun binario scaricato/aperto. Coppia non significa installabile o qualificata; architettura dichiarata nel nome. Le versioni non trovate non sono dichiarate inesistenti. Firme/TCC/sandbox richiedono comunque nuovo filtro Air.', 'rows': rows}
     (out / 'coppie.json').write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
+    lines = ['# Coppie Mac: risultato dello script', '',
+             f"Stato: {'completo' if complete else 'PARZIALE'}, {len(rows)}/142 schede elaborate; {document['candidate_pairs']} coppie candidate, 0 app qualificate.", '',
+             '| Primo filtro | Schede | Coppie candidate |', '| --- | ---: | ---: |']
+    for group in GROUPS:
+        lines.append(f'| {group} | {groups[group]} | {pair_groups[group]} |')
+    lines.extend(['', 'I gruppi descrivono il primo filtro già documentato. Coppia candidata non significa installabile: filtro Air ancora obbligatorio per entrambe le versioni. Byte/SHA vuoti nel TSV significano non pubblicati, non verifica riuscita.', '',
+                  '[Tabella di tutte le 142 schede](coppie.tsv) · [Dati e fonti per scheda](coppie.json)', '', 'Coppie candidate:'])
+    for group in GROUPS:
+        picked = [r for r in rows if r['first_filter_group'] == group and r['pair']]
+        for r in picked:
+            old, new = r['pair']
+            lines.append(f"- **{r['id']}**, {old['version']}→{new['version']}, gruppo {group}: {r['current_obstacle']}")
+    (out / 'coppie.md').write_text('\n'.join(lines) + '\n')
     with (out / 'coppie.tsv').open('w', newline='') as f:
         writer = csv.writer(f, delimiter='\t', lineterminator='\n')
         writer.writerow(['id', 'gruppo primo filtro', 'motivo primo filtro', 'versione precedente', 'versione corrente', 'byte precedente', 'byte corrente', 'sha256 precedente', 'sha256 corrente', 'url precedente', 'url corrente', 'esito ricerca', 'errori ricerca'])
@@ -296,6 +315,7 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--api-budget', type=int, default=400, choices=range(1, 501), metavar='1..500')
+    parser.add_argument('--offline', action='store_true', help='Ricalcola solo dalla cache; cache mancante è STOP, mai richiesta nuova')
     args = parser.parse_args(argv)
     rows = json.loads(args.input.read_text())['cards']
     if len(rows) != 142 or len({r['id'] for r in rows}) != 142:
@@ -303,7 +323,7 @@ def main(argv=None):
     verified = json.loads((ROOT / 'apps/shiftanything-tauri-proof/verified-platforms.json').read_text())['macos']['arm64']
     if any(r['id'] in verified for r in rows):
         raise Refused('Input contiene app già verificate su Mac')
-    reader, results = Reader(args.cache, args.api_budget), []
+    reader, results = Reader(args.cache, args.api_budget, offline=args.offline), []
     try:
         for row in rows:
             results.append(scan(row, reader))

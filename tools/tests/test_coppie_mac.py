@@ -77,6 +77,10 @@ class Grouping(unittest.TestCase):
         self.assertEqual(cm.first_group({'current_obstacle': 'firma Developer ID valida assente'}), 'firma')
         self.assertEqual(cm.first_group({'current_obstacle': 'download richiede consenso; firma/notarizzazione non lette'}), 'altro')
 
+    def test_notarized_success_is_not_a_signature_failure_when_sandbox_blocks(self):
+        self.assertEqual(cm.first_group({'current_obstacle': '7.5.0: Developer ID notarizzato; App Sandbox, container personale'}), 'sandbox')
+        self.assertEqual(cm.first_group({'current_obstacle': '2.5.0: nessun Developer ID; AppleEvents/input monitoring'}), 'firma')
+
 
 class Readers(unittest.TestCase):
     def test_github_cache_drops_body_and_prevents_repeated_requests(self):
@@ -97,6 +101,12 @@ class Readers(unittest.TestCase):
                 with self.assertRaisesRegex(cm.Refused, 'Limite API'):
                     cm.Reader(temp).api('own/app', 1)
                 self.assertEqual(run.call_count, 1)
+
+    def test_offline_missing_cache_cannot_trigger_a_network_request(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(cm.subprocess, 'run', side_effect=AssertionError('no network')):
+                with self.assertRaisesRegex(cm.Refused, 'Cache incompleta'):
+                    cm.Reader(temp, offline=True).api('own/app', 1)
 
     def test_non_html_response_is_not_read_as_application_bytes(self):
         class Binary:

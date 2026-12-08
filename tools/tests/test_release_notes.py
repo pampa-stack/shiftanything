@@ -87,9 +87,8 @@ class ReleaseNotesTests(unittest.TestCase):
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
         self.assertIn(f"**Windows x64** — {2 + notes.MIN_NEW_VERIFICATIONS} app", out.getvalue())
 
-    def test_only_apps_proven_on_the_cards_version_count_as_verified(self):
-        # #385: the same version (with or without the v) is verified; another version is «verified on an earlier version»,
-        # printed apart; a version the reports never told counts as not proven on the current one.
+    def test_an_app_verified_once_stays_counted_and_the_proven_version_is_only_information(self):
+        # #387: every listed app is counted, whatever version it was tested on; the notes say apart how many were tested on the current one.
         notes = load_script()
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -97,12 +96,11 @@ class ReleaseNotesTests(unittest.TestCase):
             ref = commit(root, "0.1.0", windows=5, proven={"macos": {"app-1": "v0.9"}, "linux": {"app-1": "sconosciuta"}, "windows": {"app-2": "v0.9", "app-3": "sconosciuta", "app-4": "v1.0"}})
             code, out, err = self.run_notes(notes, root, ref)
         self.assertEqual(code, 0, err)
-        self.assertIn("**Mac con chip Apple** — 1 app con ciclo di pacchetto verificato sulla versione attuale", out)
-        self.assertIn("1 verificate su una versione precedente", out)
-        self.assertIn("**Linux x64** — 1 app", out)
-        self.assertIn("0 verificate su una versione precedente (la versione attuale non è ancora provata) e 1 con la versione provata non nota", out)
-        self.assertIn("**Windows x64** — 3 app", out)
-        self.assertIn("1 verificate su una versione precedente (la versione attuale non è ancora provata) e 1 con la versione provata non nota", out)
+        self.assertIn("**Mac con chip Apple** — 2 app con ciclo di pacchetto verificato.\n  Di cui 1 provate sulla versione attuale", out)
+        self.assertIn("**Linux x64** — 2 app con ciclo di pacchetto verificato.\n  Di cui 1 provate", out)
+        self.assertIn("**Windows x64** — 5 app con ciclo di pacchetto verificato.\n  Di cui 3 provate", out)
+        for dropped in ("precedente", "non nota", "non ancora provata"):
+            self.assertNotIn(dropped, out)
 
     def test_a_release_without_the_proven_versions_or_with_other_apps_than_the_list_is_stopped(self):
         notes = load_script()

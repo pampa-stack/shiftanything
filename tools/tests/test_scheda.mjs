@@ -85,28 +85,24 @@ test('every page loads activity.js before native.js, which needs it to start', (
   assert.match(readFileSync(new URL('../../../tools/export_tauri_proof.py', frontend), 'utf8'), /<script src="activity\.js"><\/script>/);
 });
 
-// #385: an app verified on another version than its card shows says so, in the page language (the card and the detail).
+// #385/#387: what a verified app was tested on is information, never a «not verified»: nothing when it was tested on the version
+// its card shows, «verified on X» when the card moved on.
 const proofNote = (language, proof) => window.shiftActivity.create({it: language === 'it', progressLabel}).proofNote(proof);
 
-test('an app proven on the version its card shows, or with no proof, says nothing', () => {
+test('an app tested on the version its card shows, or with no proof, says nothing', () => {
   for (const language of ['it', 'en']) {
     assert.equal(proofNote(language, {state: 'current', proven: 'v1.0'}), undefined);
     assert.equal(proofNote(language, undefined), undefined);
   }
 });
 
-test('an app proven on an earlier version names it and says the current one is not proven', () => {
+test('an app tested on an earlier version says which, and never that it is unverified', () => {
   const proof = {state: 'earlier', proven: 'v0.10.2'};
-  const en = proofNote('en', proof);
-  assert.ok(en.includes('v0.10.2') && en.includes('not proven yet'), en);
-  const it = proofNote('it', proof);
-  assert.ok(it.includes('v0.10.2') && it.includes('non è ancora provata'), it);
+  assert.equal(proofNote('en', proof), 'Verified on version v0.10.2.');
+  assert.equal(proofNote('it', proof), 'Verificata sulla versione v0.10.2.');
+  for (const language of ['it', 'en']) assert.ok(!/non\b.*provata|not (yet )?(proven|verified)/i.test(proofNote(language, proof)));
 });
 
-test('an app whose proven version is not known says that, never that it is verified on the current one', () => {
-  for (const language of ['it', 'en']) {
-    const note = proofNote(language, {state: 'unknown'});
-    assert.ok(note && !note.includes('undefined'), note);
-    assert.notEqual(note, proofNote(language, {state: 'earlier', proven: 'v1'}));
-  }
+test('an app whose tested version is not known says nothing about versions', () => {
+  for (const language of ['it', 'en']) assert.equal(proofNote(language, {state: 'unknown'}), undefined);
 });

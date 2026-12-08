@@ -71,8 +71,8 @@ pub struct InventoryEntry {
     /// source offers that version) or `origin_unknown`. Such a copy is never updated, replaced or removed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub left_alone: Option<String>,
-    /// What the verified package cycle of this app proves on this system, against the version its card shows now (#385):
-    /// `current` (proven on this version), `earlier` (proven on `proven`, the current version is not proven yet) or `unknown`.
+    /// The version the verified package cycle of this app ran on, against the version its card shows now (#385, #387; information only,
+    /// the app stays verified): `current`, `earlier` (tested on `proven`) or `unknown`.
     /// Absent when the app has no verified cycle here.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub verified_proof: Option<crate::verified_versions::Proof>,

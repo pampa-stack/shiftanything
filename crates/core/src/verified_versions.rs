@@ -1,15 +1,14 @@
 //! The version each verified app was proven on (#385).
 //!
 //! `verified-platforms.json` says which apps have a verified package cycle on a system; this file
-//! (`verified-versions.json`, same shape with a version per id) says on which version. When a card moves to
-//! a version that was never proven, the app stays «verified» only for the version it was proven on, and
-//! the interface, the automation answer and the release notes say so (AGENTS 15) instead of repeating a
-//! claim nobody tested.
+//! (`verified-versions.json`, same shape with a version per id) says on which version. It is **information
+//! only** (decision of Pampa, 8 December 2026, #387): an app verified once on a system stays counted as
+//! verified when its card moves to a newer version; the interface, the automation answer and the release notes
+//! say «verified on 1.2» and never «not verified», and nothing leaves the count.
 //!
-//! A version that cannot be told from the cycle reports is written `sconosciuta`: such an entry counts
-//! as not proven on the current version. The file is built into the app; the signed catalog file
-//! (`shift-catalog-v1/v2`) carries only the ids, so an id that only a signed file verifies has no row here
-//! and is also «unknown».
+//! A version that cannot be told from the cycle reports is written `sconosciuta`: nothing is said about
+//! versions for it. The file is built into the app; the signed catalog file (`shift-catalog-v1/v2`) carries
+//! only the ids, so an id that only a signed file verifies has no row here and is also «unknown».
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -24,15 +23,15 @@ pub type Proven = BTreeMap<String, BTreeMap<String, BTreeMap<String, String>>>;
 /// The file built into the app.
 pub const BUNDLED_JSON: &str = include_str!("../../../apps/shiftanything-tauri-proof/verified-versions.json");
 
-/// How an app's proof compares with the version its card shows now.
+/// How the version an app was tested on compares with the one its card shows now (information only).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum State {
     /// The card's version is the one that was proven.
     Current,
-    /// Proven on another version: the current one is not proven yet.
+    /// Tested on another version (`proven`): the card has moved on.
     Earlier,
-    /// The proven version is not known (or the card shows none), so nothing says the current one was proven.
+    /// The tested version is not known (or the card shows none).
     Unknown,
 }
 

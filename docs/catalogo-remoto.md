@@ -105,12 +105,14 @@ Lo dice `apps/shiftanything-tauri-proof/verified-versions.json`: stessa forma (s
 come l'elenco; il file firmato scaricato porta solo gli id, quindi un id che solo il file firmato verifica non ha riga ed è
 «sconosciuto» (non si inventa una versione).
 
-- **Regola**: versione provata = versione della scheda → l'app è verificata; diversa → «verificata sulla versione X, la versione
-  attuale non è ancora provata»; sconosciuta (o scheda senza versione) → «la versione provata non è nota», e conta come non
-  provata sulla versione attuale. La stessa regola è in `crates/core/src/verified_versions.rs` (app) e in `tools/versioni_provate.py`.
+- **Regola (decisione di Pampa, 8 dic 2026, #387)**: la verifica è una progressione, non si ripete a ogni aggiornamento. Un'app verificata
+  una volta su un sistema resta contata come verificata, anche quando la scheda passa a una versione più nuova; la versione provata è
+  solo un'informazione («verificata sulla 1.2»), mai un «non verificata». Il confronto con la versione della scheda è in
+  `crates/core/src/verified_versions.rs` e in `tools/versioni_provate.py`.
 - **Dove si vede**: nell'inventario dell'automazione (`verified_proof`: `state` = `current`, `earlier` o `unknown`, e `proven`), nel
-  segno accanto all'app (titolo e testo per gli screen reader) e, nella pagina di dettaglio, in una riga sotto il bottone;
-  `packaging/release-notes.py` conta come verificate solo le app `current` e stampa a parte quante sono `earlier` e `unknown`.
+  titolo del segno accanto all'app e, nella pagina di dettaglio, in una riga sotto il bottone («Verificata sulla versione X», solo
+  quando la scheda ne mostra un'altra). `packaging/release-notes.py` conta tutte le app dell'elenco e aggiunge una riga informativa
+  «di cui N provate sulla versione attuale».
 - **Chi la scrive**: chi aggiunge un'app a `verified-platforms.json` scrive nello stesso commit la versione su cui il ciclo è
   passato (quella a cui ha aggiornato): `python3 tools/versioni_provate.py set SISTEMA ARCH ID VERSIONE`; `add-zip-app.py` lo fa da sé.
   Se un'app già verificata ripete il ciclo su una versione nuova, lo stesso comando aggiorna la riga. `python3 tools/versioni_provate.py check`

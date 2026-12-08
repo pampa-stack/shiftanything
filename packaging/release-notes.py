@@ -53,9 +53,9 @@ def check_catalog_edition(commit):
 def catalog_counts(commit, with_versions=True):
     """(schede, {sistema: app nell'elenco delle verificate}, {sistema: {current, earlier, unknown}}) al commit.
 
-    Un'app conta come verificata solo se la versione su cui fu provata (`verified-versions.json`, #385) è quella che la scheda
-    mostra ora (`current`); provata su un'altra è «verificata su una versione precedente» (`earlier`), con versione non nota
-    `unknown`. `with_versions=False` per un commit di confronto che l'elenco delle versioni non ha ancora."""
+    Un'app verificata una volta resta verificata (decisione di Pampa, 8 dic 2026, #387): il conteggio è l'elenco. La versione su cui
+    fu provata (`verified-versions.json`, #385) è solo un'informazione: `current` = uguale a quella della scheda, `earlier` = un'altra,
+    `unknown` = non nota. `with_versions=False` per un commit di confronto che l'elenco delle versioni non ha ancora."""
     catalog = read_json(commit, "crates/core/curated.json")
     ids = {app["id"] for app in catalog}
     if not ids or len(ids) != len(catalog):
@@ -117,13 +117,10 @@ def main():
     if args.changes:
         print(args.changes.read_text(encoding="utf-8").strip(), end="\n\n")
     print(f"### Catalogo · {catalog_size} schede\n")
-    for label in counts:
-        current, earlier, unknown = (len(proof[label][name]) for name in ("current", "earlier", "unknown"))
-        print(f"- **{label}** — {current} app con ciclo di pacchetto verificato sulla versione attuale della scheda.")
-        print(
-            f"  A parte: {earlier} verificate su una versione precedente (la versione attuale non è ancora provata)"
-            f" e {unknown} con la versione provata non nota."
-        )
+    for label, ids in counts.items():
+        print(f"- **{label}** — {len(ids)} app con ciclo di pacchetto verificato.")
+        # Information only (#387): an app verified once stays counted; this says how many were tested on the version the card shows.
+        print(f"  Di cui {len(proof[label]['current'])} provate sulla versione attuale della scheda.")
     print("\nUsa **Installabili qui** per vedere quali app puoi scaricare sul tuo computer.")
     print(f"\nCodice usato per la build: `{commit}`.")
 

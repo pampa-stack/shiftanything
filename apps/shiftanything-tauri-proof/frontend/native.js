@@ -324,15 +324,12 @@
         heart.before(badge);
       }
       const note = proofNote(proof);
-      const ready = verified && action.enabled === true && Boolean(action.operation) && !note;
-      const label = ready ? (it?'Installazione verificata':'Installation verified')
-        : note ? note
+      const ready = verified && action.enabled === true && Boolean(action.operation);
+      const label = ready ? (note ? `${it?'Installazione verificata':'Installation verified'}. ${note}` : (it?'Installazione verificata':'Installation verified'))
         : verified ? (it?'Installazione provata. Controlla lo stato del pacchetto.':'Installation tested. Check package status.')
           : (it?'Installazione non ancora verificata':'Installation not yet verified');
       badge.dataset.verified = String(ready);
       badge.dataset.tested = String(verified);
-      if (note) badge.dataset.proof = proof.state;
-      else delete badge.dataset.proof;
       badge.title = label;
       badge.setAttribute('role','img');
       badge.setAttribute('aria-label',label);

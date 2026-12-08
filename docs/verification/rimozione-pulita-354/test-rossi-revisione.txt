@@ -1,0 +1,8 @@
+test install::tests::removing_a_tarball_app_keeps_a_folder_it_did_not_make ... FAILED
+test portable::tests::a_folder_that_existed_before_the_install_is_not_removed ... FAILED
+test portable::tests::a_folder_that_was_there_is_not_recorded_as_made ... FAILED
+test portable::tests::a_link_in_the_place_of_a_folder_is_never_followed_by_the_removal ... FAILED
+test portable::tests::a_program_folder_that_was_there_before_the_install_is_not_removed ... FAILED
+test portable::tests::an_older_record_without_folders_removes_no_folder ... FAILED
+test portable::tests::an_install_into_folders_that_were_there_records_and_removes_none ... FAILED
+test result: FAILED. 34 passed; 7 failed; 1 ignored; 0 measured; 779 filtered out; finished in 1.42s

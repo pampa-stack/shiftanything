@@ -42,7 +42,7 @@ pub mod notices;
 pub mod packages;
 pub mod paths;
 pub mod pins;
-#[cfg(windows)]
+#[cfg(any(windows, test))]
 pub mod portable;
 pub mod process;
 pub mod proxy;

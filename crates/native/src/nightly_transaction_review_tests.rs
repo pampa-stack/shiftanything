@@ -117,6 +117,7 @@ fn fixture(root: &Path) -> (Paths, Record) {
         kind: adapter.kind(),
         installed_at: 1,
         needs_root: false,
+        dirs: Vec::new(),
     };
     let mut manifest = Manifest::default();
     manifest.apps.insert(adapter.app().into(), record.clone());
@@ -731,6 +732,7 @@ fn record_paths_are_made_relative_to_the_records_own_proven_root() {
         kind: PackageKind::TarGz,
         installed_at: 1,
         needs_root: false,
+        dirs: Vec::new(),
     };
     let same = |left: &Path, right: &Path| Ok(left.to_string_lossy().to_lowercase() == right.to_string_lossy().to_lowercase());
     assert!(record.files[0].strip_prefix(owned).is_err(), "the fixture reproduces the reported spelling mismatch");

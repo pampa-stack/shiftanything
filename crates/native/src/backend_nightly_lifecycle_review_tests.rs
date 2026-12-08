@@ -27,6 +27,7 @@ fn record(paths: &Paths) -> crate::manifest::Record {
         kind: PackageKind::PortableZip,
         installed_at: 1,
         needs_root: false,
+        dirs: Vec::new(),
     }
 }
 fn backend(root: &Path, channel: InstallChannel) -> NativeBackend {

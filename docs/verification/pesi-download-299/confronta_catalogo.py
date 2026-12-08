@@ -24,16 +24,21 @@ def load(ref):
 
 
 def packages(app):
-    return {entry["platform"]: (entry["size_min"], entry["size_max"])
+    return {entry["platform"]: (entry.get("size_min"), entry.get("size_max"))
             for entry in (app.get("release") or {}).get("packages") or []}
 
 
 def megabytes(value):
-    return f"{value / 1_000_000:.1f}"
+    return "?" if value is None else f"{value / 1_000_000:.1f}"
 
 
 def interval(pair):
+    """Intervallo in MB; size_min o size_max assenti (null) restano un «?» invece di fermare il confronto."""
     low, high = pair
+    if high is None:
+        high = low
+    if low is None:
+        low = high
     return megabytes(low) if low == high else f"{megabytes(low)}–{megabytes(high)}"
 
 

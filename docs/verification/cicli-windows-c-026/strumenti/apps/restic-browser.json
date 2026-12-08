@@ -1,0 +1,34 @@
+{
+ "id": "restic-browser",
+ "name": "Restic Browser",
+ "tagline": "Browse and restore restic backups",
+ "publisher": "emuell",
+ "repo": "emuell/restic-browser",
+ "zero": false,
+ "exe": "",
+ "proc": "Restic-Browser",
+ "like": "estic",
+ "names": [],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\restic-browser\\Restic-Browser.exe"
+ ],
+ "build":11,
+ "wait": 20,
+ "leftovers": [
+  "C:\\Users\\Administrator\\AppData\\Roaming\\org.restic.browser",
+  "C:\\Users\\Administrator\\AppData\\Local\\org.restic.browser"
+ ],
+ "old": {
+  "tag": "v0.3.2",
+  "name": "Restic-Browser-v0.3.2-windows.zip",
+  "size": 2623106,
+  "sha256": "62603e4629895591caec57310a14ee1eaadd641bae08fde5de332062046d253d"
+ },
+ "new": {
+  "tag": "v0.3.3",
+  "name": "Restic-Browser-v0.3.3-windows.zip",
+  "size": 4137452,
+  "sha256": "1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef"
+ },
+ "keys_new": "415 25"
+}

@@ -35,6 +35,7 @@ pub mod shift_catalog;
 pub mod status;
 pub mod time;
 pub mod version;
+pub mod windows_zips;
 
 pub use catalog::{CraftApp, SUITE};
 pub use platform::{Arch, Os, PackageKind, Platform};

@@ -1,0 +1,57 @@
+##### step r 2026-12-08T06:59:26Z
+##### step a 2026-12-08T07:00:32Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install 15.7.1
+BEFORE none
+RELEASE_JSON C:\sq\ct026-c\releases\esearch-15.7.1.json
+OFFICIAL https://github.com/xushengfeng/eSearch/releases/download/15.7.1/eSearch-15.7.1-win32-x64.zip bytes=209646122 sha256=00475573c43245ab22dcc39496b2f5ffca37f6e7b682866aa0f49c4901ac6d73
+PINNED 15.7.1 from GitHub
+AFTER version=15.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe package=
+VERIFIED eSearch-15.7.1-win32-x64.zip 15.7.1 bytes=209646122 sha256=00475573c43245ab22dcc39496b2f5ffca37f6e7b682866aa0f49c4901ac6d73
+PASS install 20.3s: eSearch installed: 15.7.1
+EXIT=0
+### launch
+BEFORE version=15.7.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe package=
+PASS launch 0.1s: Launch request accepted
+EXIT=0
+
+Name       Id MainWindowTitle FileVersion Path                                                                        
+----       -- --------------- ----------- ----                                                                        
+e-search 1312                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 2984                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 3908                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 5264                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 6516                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+
+
+
+### window
+NO_WINDOW
+NO_CAPTURE esearch-open-old.png
+### close
+
+Name       Id MainWindowTitle FileVersion Path                                                                        
+----       -- --------------- ----------- ----                                                                        
+e-search 1312                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 2984                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 3908                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 5264                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+e-search 6516                 15.7.1      C:\Users\Administrator\AppData\Local\ShiftAnything\apps\esearch\e-search.exe
+
+
+
+CLOSED 5 forced=5
+APP_DATA_FILES_1=0
+##### step b 2026-12-08T07:00:50Z
+
+ERROR: Get-Content : Cannot find path 'C:\sq\ct026-c\data-esearch\files-1.txt' because it does not exist.
+At line:10 char:45
++ ... _UPDATE_SAME=$(@(Compare-Object (Get-Content "$D\files-1.txt") (Get-C ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\sq\ct026-c\data-esearch\files-1.txt:String) [Get-Content], ItemNotFo    undException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+CYCLE_STOPPED esearch at b

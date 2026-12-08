@@ -10,7 +10,8 @@
 # Variabili d'ambiente, tutte facoltative:
 #   GITHUB_REPOSITORY  proprietario/nome (predefinita: pampa-stack/shiftanything)
 #   SENTINELLA_COPIA   copia dedicata (predefinita: /mnt/dati/lavori/shiftanything-sentinella)
-#   SENTINELLA_RAMO    ramo da leggere (predefinito: f/pro-371-next-verification)
+#   SENTINELLA_RAMO    ramo da leggere (predefinito: main, scaricato da origin a ogni giro prima di leggere);
+#                      ogni ramo diverso da main è rifiutato (uscita 6) se non c'è anche SENTINELLA_PROVA=1
 set -euo pipefail
 
 work=""
@@ -19,8 +20,14 @@ trap 'if [ -n "$work" ]; then rm -r "$work"; fi' EXIT
 main() {
   local repo="${GITHUB_REPOSITORY:-pampa-stack/shiftanything}"
   local copy="${SENTINELLA_COPIA:-/mnt/dati/lavori/shiftanything-sentinella}"
-  local branch="${SENTINELLA_RAMO:-f/pro-371-next-verification}"
+  local branch="${SENTINELLA_RAMO:-main}"
   export PYTHONDONTWRITEBYTECODE=1
+
+  # Il timer legge sempre main (#375): un ramo diverso, anche scritto per errore nell'ambiente dell'unità, è una prova e va dichiarata.
+  if [ "$branch" != "main" ] && [ "${SENTINELLA_PROVA:-}" != "1" ]; then
+    echo "SENTINELLA_RAMO=$branch non è main: la sentinella legge solo main. Per una prova imposta anche SENTINELLA_PROVA=1" >&2
+    exit 6
+  fi
 
   if [ ! -e "$copy/.git" ]; then
     echo "Copia dedicata mancante: $copy. Si crea con: gh repo clone $repo $copy" >&2

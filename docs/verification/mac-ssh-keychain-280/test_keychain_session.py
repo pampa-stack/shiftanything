@@ -11,6 +11,23 @@ spec.loader.exec_module(module)
 
 
 class KeychainSessionTests(unittest.TestCase):
+    def test_longer_budget_keeps_the_command_and_its_arguments(self):
+        argv = ['/proof', '--', '/child', '--timeout', 'a-command-argument']
+        home, command, default = module.command_options(argv)
+        changed_home, changed_command, longer = module.command_options(['/proof', '--timeout', '900', *argv[1:]])
+        self.assertEqual(changed_home, home)
+        self.assertEqual(changed_command, command)
+        self.assertGreater(longer, default)
+        self.assertIn('a-command-argument', changed_command)
+
+    def test_invalid_budget_stops_before_reading_or_writing_keychains(self):
+        for value in ['0', '-1', '1801', 'forever', 'inf']:
+            with self.subTest(value=value), patch.object(module, 'private_environment') as environment, patch.object(module, 'configure') as configure:
+                with self.assertRaises(ValueError):
+                    module.main(['/proof', '--timeout', value, '--', '/child'])
+                environment.assert_not_called()
+                configure.assert_not_called()
+
     def test_refuses_unmarked_or_symlinked_profile(self):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder).resolve()

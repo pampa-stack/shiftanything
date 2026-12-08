@@ -4,7 +4,8 @@
 Usage: check-embedded-catalog.py COMMIT BINARY...
 
 The launcher compiles in, with include_str!, the verified-apps list, the catalog edition and the
-auto-checked list of apps/shiftanything-tauri-proof. Each BINARY must contain the three files exactly as
+auto-checked list of apps/shiftanything-tauri-proof, and the version each verified app was proven on (#385).
+Each BINARY must contain the four files exactly as
 COMMIT has them. This ties a package to the catalog of COMMIT (#369): a build from a commit with another
 list or edition fails. It is not a full proof of provenance: two commits with the same catalog files pass.
 """
@@ -17,6 +18,7 @@ FILES = (
     "apps/shiftanything-tauri-proof/verified-platforms.json",
     "apps/shiftanything-tauri-proof/catalog-edition.json",
     "apps/shiftanything-tauri-proof/auto-checked-platforms.json",
+    "apps/shiftanything-tauri-proof/verified-versions.json",
 )
 
 

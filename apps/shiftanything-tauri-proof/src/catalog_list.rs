@@ -4,9 +4,13 @@ use artcraft_launcher_core::{
     Platform, curated,
     shift_cards::{self, Context, Merged},
     shift_catalog::{Active, Catalog, CatalogInfo, Format, Reject, Source},
+    verified_versions::{self, Proof},
 };
 use artcraft_launcher_native::{paths::Paths, shift_catalog};
-use std::{collections::BTreeSet, sync::OnceLock};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::OnceLock,
+};
 
 #[cfg(all(feature = "catalog-test-endpoint", not(debug_assertions)))]
 compile_error!("catalog-test-endpoint is for test builds only: it must not be enabled in a release build");
@@ -147,6 +151,30 @@ pub fn verified(platform: Option<Platform>) -> &'static BTreeSet<String> {
     active().ids(&system, &architecture).unwrap_or(&NONE)
 }
 
+/// What each verified app of this system proves against the version its card shows now (#385).
+/// Computed once, after the cards of this run are chosen (`init`).
+pub fn proofs(platform: Option<Platform>) -> &'static BTreeMap<String, Proof> {
+    static EMPTY: BTreeMap<String, Proof> = BTreeMap::new();
+    static PROOFS: OnceLock<BTreeMap<(String, String), BTreeMap<String, Proof>>> = OnceLock::new();
+    let Some(key) = platform_names(platform) else { return &EMPTY };
+    let all = PROOFS.get_or_init(|| {
+        let current = |id: &str| {
+            curated::apps().iter().find(|card| card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.clone())
+        };
+        let mut map = BTreeMap::new();
+        for (system, architectures) in &active().verified {
+            for (architecture, ids) in architectures {
+                map.insert(
+                    (system.clone(), architecture.clone()),
+                    verified_versions::proofs(verified_versions::bundled(), system, architecture, ids, current),
+                );
+            }
+        }
+        map
+    });
+    all.get(&key).unwrap_or(&EMPTY)
+}
+
 /// App ids offered «Installa» on this system (#208): proven, or passed the
 /// automatic check. Internal only: the page shows the same button for both.
 pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
@@ -219,6 +247,39 @@ mod tests {
                     assert!(has_recipe(id), "{id} is verified for {system}/{architecture} but this version has no recipe for it");
                 }
             }
+        }
+    }
+
+    #[test]
+    fn every_verified_app_has_a_proof_that_follows_the_version_of_its_card() {
+        use artcraft_launcher_core::verified_versions::{State, same_version};
+        for platform in [
+            Platform { os: Os::Linux, arch: Arch::X64 },
+            Platform { os: Os::MacOs, arch: Arch::Arm64 },
+            Platform { os: Os::Windows, arch: Arch::X64 },
+        ] {
+            let (system, architecture) = platform_names(Some(platform)).unwrap();
+            let listed = proofs(Some(platform));
+            assert_eq!(
+                listed.keys().collect::<BTreeSet<_>>(),
+                verified(Some(platform)).iter().collect::<BTreeSet<_>>(),
+                "{system}: one proof per verified app"
+            );
+            for (id, proof) in listed {
+                let proven = verified_versions::bundled()[&system][&architecture].get(id).map(String::as_str);
+                let card =
+                    curated::apps().iter().find(|card| &card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.as_str());
+                match proof.state {
+                    State::Current => {
+                        assert!(same_version(proven.unwrap(), card.unwrap()), "{id}: current but proven on {proven:?} and the card shows {card:?}");
+                    }
+                    State::Earlier => {
+                        assert!(!same_version(proven.unwrap(), card.unwrap()) && proof.proven.as_deref() == proven, "{id}");
+                    }
+                    State::Unknown => assert!(proof.proven.is_none() && (proven == Some(verified_versions::UNKNOWN) || card.is_none()), "{id}"),
+                }
+            }
+            assert!(!listed.is_empty(), "{system}: no verified app");
         }
     }
 

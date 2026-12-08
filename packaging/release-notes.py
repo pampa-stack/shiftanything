@@ -50,21 +50,41 @@ def check_catalog_edition(commit):
         sys.path.remove(str(ROOT / "tools"))
 
 
-def catalog_counts(commit):
+def catalog_counts(commit, with_versions=True):
+    """(schede, {sistema: app nell'elenco delle verificate}, {sistema: {current, earlier, unknown}}) al commit.
+
+    Un'app verificata una volta resta verificata (decisione di Pampa, 8 dic 2026, #387): il conteggio è l'elenco. La versione su cui
+    fu provata (`verified-versions.json`, #385) è solo un'informazione: `current` = uguale a quella della scheda, `earlier` = un'altra,
+    `unknown` = non nota. `with_versions=False` per un commit di confronto che l'elenco delle versioni non ha ancora."""
     catalog = read_json(commit, "crates/core/curated.json")
     ids = {app["id"] for app in catalog}
     if not ids or len(ids) != len(catalog):
         raise ValueError("expected a nonempty catalog with unique app IDs")
 
     verified = read_json(commit, f"{TAURI}/verified-platforms.json")
-    counts = {}
+    listed, proof = {}, {}
     for label, platform, arch in TARGETS:
         entries = verified[platform][arch]
         unique_ids = set(entries)
         if len(unique_ids) != len(entries) or not unique_ids <= ids:
             raise ValueError(f"{label}: duplicate or unknown app IDs in verification evidence")
-        counts[label] = unique_ids
-    return len(ids), counts
+        listed[label] = unique_ids
+    if with_versions:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import versioni_provate
+
+        try:
+            versions = read_json(commit, f"{TAURI}/verified-versions.json")
+            versioni_provate.check(verified, versions)
+        except (versioni_provate.Refused, subprocess.CalledProcessError) as why:
+            raise ValueError(f"verified-versions.json does not match verified-platforms.json: {why} (tools/versioni_provate.py check)") from why
+        finally:
+            sys.path.remove(str(ROOT / "tools"))
+            sys.modules.pop("versioni_provate", None)
+        sets = versioni_provate.summarize(verified, versions, catalog)
+        for label, platform, arch in TARGETS:
+            proof[label] = sets[(platform, arch)]
+    return len(ids), listed, proof
 
 
 def main():
@@ -77,10 +97,10 @@ def main():
     try:
         commit = resolve_commit(args.ref)
         check_catalog_edition(commit)
-        catalog_size, counts = catalog_counts(commit)
+        catalog_size, counts, proof = catalog_counts(commit)
         if args.previous:
             previous = resolve_commit(args.previous)
-            _, baseline = catalog_counts(previous)
+            _, baseline, _ = catalog_counts(previous, with_versions=False)
             deltas = {label: len(ids - baseline[label]) for label, ids in counts.items()}
             total = sum(deltas.values())
             if total < MIN_NEW_VERIFICATIONS:
@@ -99,6 +119,8 @@ def main():
     print(f"### Catalogo · {catalog_size} schede\n")
     for label, ids in counts.items():
         print(f"- **{label}** — {len(ids)} app con ciclo di pacchetto verificato.")
+        # Information only (#387): an app verified once stays counted; this says how many were tested on the version the card shows.
+        print(f"  Di cui {len(proof[label]['current'])} provate sulla versione attuale della scheda.")
     print("\nUsa **Installabili qui** per vedere quali app puoi scaricare sul tuo computer.")
     print(f"\nCodice usato per la build: `{commit}`.")
 

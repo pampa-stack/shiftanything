@@ -84,3 +84,25 @@ test('every page loads activity.js before native.js, which needs it to start', (
   }
   assert.match(readFileSync(new URL('../../../tools/export_tauri_proof.py', frontend), 'utf8'), /<script src="activity\.js"><\/script>/);
 });
+
+// #385/#387: what a verified app was tested on is information, never a «not verified»: nothing when it was tested on the version
+// its card shows, «verified on X» when the card moved on.
+const proofNote = (language, proof) => window.shiftActivity.create({it: language === 'it', progressLabel}).proofNote(proof);
+
+test('an app tested on the version its card shows, or with no proof, says nothing', () => {
+  for (const language of ['it', 'en']) {
+    assert.equal(proofNote(language, {state: 'current', proven: 'v1.0'}), undefined);
+    assert.equal(proofNote(language, undefined), undefined);
+  }
+});
+
+test('an app tested on an earlier version says which, and never that it is unverified', () => {
+  const proof = {state: 'earlier', proven: 'v0.10.2'};
+  assert.equal(proofNote('en', proof), 'Verified on version v0.10.2.');
+  assert.equal(proofNote('it', proof), 'Verificata sulla versione v0.10.2.');
+  for (const language of ['it', 'en']) assert.ok(!/non\b.*provata|not (yet )?(proven|verified)/i.test(proofNote(language, proof)));
+});
+
+test('an app whose tested version is not known says nothing about versions', () => {
+  for (const language of ['it', 'en']) assert.equal(proofNote(language, {state: 'unknown'}), undefined);
+});

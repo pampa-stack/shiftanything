@@ -410,6 +410,11 @@ filter	Installed	Zainstalowane
 @msg	Desktop shortcut created for {name}	Utworzono skrót na pulpicie dla {name}
 @msg	Couldn't create the desktop shortcut: {e}	Nie można utworzyć skrótu na pulpicie: {e}
 @msg	A desktop shortcut named {name} already exists	Skrót na pulpicie o nazwie {name} już istnieje
+@msg	`--` would turn what the reviewed recipe sets into plain words, so it is refused	`--` zamieniłby to, co ustala zweryfikowany przepis, w zwykłe słowa, dlatego jest odrzucony
+@msg	`{word}` is refused: only long options (`--name`) can be added to a program without a window	`{word}` odrzucono: do programu bez okna można dodać tylko długie opcje (`--nazwa`)
+@msg	`{word}` is refused: the reviewed recipe sets the address, the port and the data folder	`{word}` odrzucono: zweryfikowany przepis sam ustala adres, port i folder z danymi
+@msg	`{word}` is refused: it could name an address	`{word}` odrzucono: może wskazywać adres
+@msg	`{word}` opens the service to the network	`{word}` otwiera usługę na sieć
 	Apps are placed inside this folder.	Aplikacje są umieszczane w tym folderze.
 	Replace what's there?	Zastąpić to, co tam jest?
 	{path} already exists. Installing {name} will overwrite it.	{path} już istnieje. Instalacja {name} go nadpisze.

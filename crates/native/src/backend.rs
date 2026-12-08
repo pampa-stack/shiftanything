@@ -362,6 +362,7 @@ impl Shared {
 
 /// Dropped with the backend: the programs without a window that this launcher started stop with it.
 /// It holds the folder the backend unpacks apps into: only the programs started from there stop.
+#[cfg(target_os = "linux")]
 #[derive(Default)]
 struct ServicesGuard(Option<std::path::PathBuf>);
 
@@ -375,6 +376,7 @@ impl Drop for ServicesGuard {
 }
 
 pub struct NativeBackend {
+    #[cfg(target_os = "linux")]
     _services: ServicesGuard,
     shared: Arc<Shared>,
     paths: Paths,
@@ -667,7 +669,17 @@ impl NativeBackend {
         let spawn: Spawn = Arc::new(|work| {
             std::thread::spawn(work);
         });
-        let backend = Self { _services: ServicesGuard(Some(paths.apps())), shared, paths, http, source, platform: native_platform(), pins, spawn };
+        let backend = Self {
+            #[cfg(target_os = "linux")]
+            _services: ServicesGuard(Some(paths.apps())),
+            shared,
+            paths,
+            http,
+            source,
+            platform: native_platform(),
+            pins,
+            spawn,
+        };
         backend.replay_cache();
         if channel == artcraft_launcher_core::nightly::InstallChannel::Nightly {
             backend.replay_nightly_status();
@@ -5264,6 +5276,7 @@ mod tests {
         shared.latest.lock().unwrap().insert(app.id.to_string(), release_of(app.id, "0.5.0"));
         let shared = Arc::new(shared);
         NativeBackend {
+            #[cfg(target_os = "linux")]
             _services: Default::default(),
             shared,
             paths: Paths::under(root),

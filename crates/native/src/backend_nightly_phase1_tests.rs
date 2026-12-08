@@ -83,6 +83,7 @@ fn actual_backend_fresh_off_schedules_nothing_and_later_off_cancels_queued_sweep
     let queued: Arc<Mutex<Vec<Task>>> = Arc::new(Mutex::new(Vec::new()));
     let target = queued.clone();
     let mut backend = NativeBackend {
+        #[cfg(target_os = "linux")]
         _services: Default::default(),
         shared: shared.clone(),
         paths: paths.clone(),
@@ -133,6 +134,7 @@ fn failed_attempt_metadata_write_refreshes_stale_ui_state_without_spawning_or_ch
     let spawned = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let counted = spawned.clone();
     let backend = NativeBackend {
+        #[cfg(target_os = "linux")]
         _services: Default::default(),
         shared: shared.clone(),
         paths: paths.clone(),
@@ -199,6 +201,7 @@ fn failed_result_save_retains_maximum_known_retry_and_flushes_it_before_admissio
     let spawned = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let counted = spawned.clone();
     let backend = NativeBackend {
+        #[cfg(target_os = "linux")]
         _services: Default::default(),
         shared: shared.clone(),
         paths: paths.clone(),
@@ -251,6 +254,7 @@ fn unreadable_existing_metadata_blocks_restart_without_replacement_until_valid_r
     let spawned = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let counted = spawned.clone();
     let backend = NativeBackend {
+        #[cfg(target_os = "linux")]
         _services: Default::default(),
         shared: restarted.clone(),
         paths: paths.clone(),

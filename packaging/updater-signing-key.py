@@ -3,14 +3,19 @@
 
 Usage: updater-signing-key.py VERSION SIGNING_PUBLIC_KEY
 
-The key retired on 2026-12-08 (its private half was exposed) signs only the 0.26.0 bridge, the release that
-moves launchers 0.22-0.25 to the new key. Any other version signed with it is refused.
+Only registered keys sign: the current key in packaging/updater-public-key.txt, and the key retired on
+2026-12-08 in packaging/updater-retired-public-key.txt (its private half was exposed), which signs only
+the 0.26.0 bridge, the release that moves launchers 0.22-0.25 to the new key. Any other key, or the
+retired key for another version, is refused.
 """
 import base64
 import binascii
 import sys
+from pathlib import Path
 
 RETIRED_KEY_ID = "2507AFA05790C9FB"
+RETIRED_KEY_FILE = Path(__file__).resolve().parent / "updater-retired-public-key.txt"
+CURRENT_KEY_FILE = Path(__file__).resolve().parent / "updater-public-key.txt"
 BRIDGE_VERSION = "0.26.0"
 
 
@@ -33,6 +38,10 @@ def main(argv: list[str]) -> int:
         signing = key_id(public_key)
     except (ValueError, binascii.Error, UnicodeDecodeError) as error:
         print(f"error: the updater signing key is not a Tauri public key ({error}).", file=sys.stderr)
+        return 1
+    registered = {CURRENT_KEY_FILE.read_text().strip(), RETIRED_KEY_FILE.read_text().strip()}
+    if public_key.strip() not in registered:
+        print(f"error: the updater signing key {signing} is not registered (packaging/updater-public-key.txt).", file=sys.stderr)
         return 1
     if signing == RETIRED_KEY_ID and version != BRIDGE_VERSION:
         print(f"error: the retired key {RETIRED_KEY_ID} signs only the {BRIDGE_VERSION} bridge, not {version}.", file=sys.stderr)

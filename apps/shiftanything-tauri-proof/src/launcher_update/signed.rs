@@ -21,7 +21,17 @@ const CONNECT_LIMIT: Duration = Duration::from_secs(15);
 const DOWNLOAD_TOTAL: Duration = Duration::from_secs(30 * 60);
 
 const ENDPOINT: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_ENDPOINT");
-const PUBLIC_KEY: Option<&str> = option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY");
+/// The update key of every build: `packaging/updater-public-key.txt`. `SHIFT_LAUNCHER_UPDATE_PUBKEY` only says that a build
+/// has an update channel (build.rs refuses a value other than this file), so no build can compile another key.
+const RECORDED_PUBLIC_KEY: &str = include_str!("../../../../packaging/updater-public-key.txt");
+const PUBLIC_KEY: Option<&str> = compiled_key(option_env!("SHIFT_LAUNCHER_UPDATE_PUBKEY"));
+
+const fn compiled_key(channel_key: Option<&str>) -> Option<&'static str> {
+    match channel_key {
+        Some(_) => Some(RECORDED_PUBLIC_KEY),
+        None => None,
+    }
+}
 #[cfg(target_os = "macos")]
 const TARGET: &str = "darwin-aarch64";
 #[cfg(target_os = "linux")]
@@ -465,35 +475,109 @@ mod tests {
     }
 
     const RECORDED_KEY: &str = include_str!("../../../../packaging/updater-public-key.txt");
+    const RETIRED_KEY: &str = include_str!("../../../../packaging/updater-retired-public-key.txt");
 
-    /// A build that compiles an update key compiles exactly the recorded one. Package builds set the key, so running the
-    /// tests with `SHIFT_LAUNCHER_UPDATE_PUBKEY` set checks the key that ships; build.rs refuses any other before this.
+    /// Whatever value a build sets, the key it compiles is the recorded one; without the variable there is no key.
     #[test]
-    fn the_compiled_update_key_is_exactly_the_recorded_one() {
-        if let Some(compiled) = super::PUBLIC_KEY {
-            assert_eq!(compiled.trim(), RECORDED_KEY.trim());
-        }
+    fn a_build_compiles_exactly_the_recorded_update_key() {
+        assert_eq!(super::compiled_key(Some(RETIRED_KEY)), Some(RECORDED_KEY));
+        assert_eq!(super::compiled_key(Some("")), Some(RECORDED_KEY));
+        assert_eq!(super::compiled_key(None), None);
     }
 
-    /// The retired key signs only the 0.26.0 bridge; the recorded key signs any version.
+    /// Only registered keys sign, and the retired key only the 0.26.0 bridge.
     #[cfg(unix)]
     #[test]
-    fn the_signing_script_lets_the_retired_key_sign_only_the_bridge() {
+    fn the_signing_script_accepts_only_registered_keys_and_the_retired_one_only_for_the_bridge() {
         let policy = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/updater-signing-key.py");
-        // A public key record: algorithm, key ID (little-endian), then the 32 bytes of the key, here zeros.
+        // A key with the retired key's ID but other key bytes: not registered.
         let mut record = b"Ed".to_vec();
         record.extend(0x2507_AFA0_5790_C9FB_u64.to_le_bytes());
         record.extend([0; 32]);
-        let retired = STANDARD.encode(format!("untrusted comment: minisign public key: 2507AFA05790C9FB\n{}\n", STANDARD.encode(record)));
+        let impostor = STANDARD.encode(format!("untrusted comment: minisign public key: 2507AFA05790C9FB\n{}\n", STANDARD.encode(record)));
         let accepts = |version: &str, key: &str| {
             let output = std::process::Command::new("python3").args([policy, version, key]).output().unwrap();
             output.status.success()
         };
-        assert!(accepts("0.26.0", &retired));
-        assert!(!accepts("0.27.0", &retired));
-        assert!(!accepts("0.25.1", &retired));
+        assert!(accepts("0.26.0", RETIRED_KEY));
+        assert!(!accepts("0.27.0", RETIRED_KEY));
+        assert!(!accepts("0.25.1", RETIRED_KEY));
         assert!(accepts("0.27.0", RECORDED_KEY));
+        assert!(!accepts("0.26.0", &impostor));
+        assert!(!accepts("0.27.0", &real_key()));
         assert!(!accepts("0.27.0", "bWluaXNpZ24="));
+    }
+
+    /// A signing key and password made up for this test: never a real key.
+    fn fake_secret(label: &str) -> String {
+        use std::hash::{BuildHasher, Hasher};
+        let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
+        hasher.write(label.as_bytes());
+        hasher.write_u128(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos());
+        let first = hasher.finish();
+        hasher.write_u64(first);
+        format!("fake{label}{first:016x}{:016x}", hasher.finish())
+    }
+
+    /// The signing script hands the key and password to the signer alone and shows nothing the signer prints, on success and
+    /// on failure. The stand-in signer prints both values on stdout and stderr and records what it received, so the test fails
+    /// if the values leak and also if they never reach the signer.
+    #[cfg(unix)]
+    #[test]
+    fn the_signing_script_passes_the_key_only_to_the_signer_and_never_prints_it() {
+        use std::os::unix::fs::PermissionsExt;
+        let script = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packaging/sign-updater-assets.sh");
+        let dir = tempfile::tempdir().unwrap();
+        let bin = dir.path().join("bin");
+        std::fs::create_dir(&bin).unwrap();
+        let signer = bin.join("tauri");
+        std::fs::write(
+            &signer,
+            "#!/bin/sh\n\
+             echo \"key=$TAURI_SIGNING_PRIVATE_KEY password=$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\"\n\
+             echo \"key=$TAURI_SIGNING_PRIVATE_KEY\" >&2\n\
+             for last; do :; done\n\
+             printf '%s\\n%s\\n' \"$TAURI_SIGNING_PRIVATE_KEY\" \"$TAURI_SIGNING_PRIVATE_KEY_PASSWORD\" > \"$SIGNER_RECEIVED\"\n\
+             [ \"$SIGNER_FAILS\" = 1 ] && exit 1\n\
+             echo signature > \"$last.sig\"\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&signer, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let asset = dir.path().join("asset.bin");
+        std::fs::write(&asset, b"payload").unwrap();
+        let received = dir.path().join("received.txt");
+        let (key, password) = (fake_secret("key"), fake_secret("password"));
+        let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap_or_default());
+        let run = |fails: &str, key: Option<&str>| {
+            let mut command = std::process::Command::new("bash");
+            command.arg(script).arg("0.27.0").arg(&asset).env("PATH", &path).env("SIGNER_RECEIVED", &received).env("SIGNER_FAILS", fails);
+            command.env_remove("TAURI_SIGNING_PRIVATE_KEY_PATH").env("TAURI_SIGNING_PRIVATE_KEY_PASSWORD", &password);
+            match key {
+                Some(key) => command.env("TAURI_SIGNING_PRIVATE_KEY", key),
+                None => command.env_remove("TAURI_SIGNING_PRIVATE_KEY"),
+            };
+            let output = command.output().unwrap();
+            let shown = format!("{}{}", String::from_utf8_lossy(&output.stdout), String::from_utf8_lossy(&output.stderr));
+            (output.status.success(), shown)
+        };
+
+        let (signed, shown) = run("0", Some(&format!("{key}\n")));
+        assert!(signed, "{shown}");
+        assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
+        assert_eq!(std::fs::read_to_string(&received).unwrap(), format!("{key}\n{password}\n"), "the signer received both values");
+        assert!(asset.with_extension("bin.sig").exists());
+
+        std::fs::remove_file(&received).unwrap();
+        let (signed, shown) = run("1", Some(&key));
+        assert!(!signed);
+        assert!(!shown.contains(&key) && !shown.contains(&password), "a secret reached the output: {shown}");
+        assert!(received.exists(), "the failing signer ran");
+        assert!(!asset.with_extension("bin.sig").exists(), "a failed signing leaves no signature");
+
+        std::fs::remove_file(&received).unwrap();
+        let (signed, shown) = run("0", None);
+        assert!(!signed && shown.contains("TAURI_SIGNING_PRIVATE_KEY"), "{shown}");
+        assert!(!received.exists(), "without a key the signer never runs");
     }
 
     /// The key the builds compile (build.rs refuses any other) opens a channel, and it is not the key retired on 2026-12-08,

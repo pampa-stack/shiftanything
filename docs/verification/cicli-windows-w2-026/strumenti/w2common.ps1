@@ -1,5 +1,6 @@
 # Shared steps of one W2 cycle in the disposable VM A. The job sets $App, $Proc, $Exes, $Names, $Prefix and $Exe first.
 $ProgressPreference = 'SilentlyContinue'
+if ($null -eq $Extra) { $Extra = @() }
 $env:SHIFT_WINDOWS_MSI_QA = 'disposable-vm'
 $env:SHIFT_WINDOWS_MSI_RELEASES = 'C:\sq\w2\releases'
 $env:SHIFT_WINDOWS_MSI_JOB_SECS = '3600'
@@ -83,6 +84,8 @@ function Close-App {
   $p | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { $null = $_.CloseMainWindow() }
   for ($i = 0; $i -lt 10 -and @(Get-Process -Name $Proc -ErrorAction SilentlyContinue).Count; $i++) { Start-Sleep 1 }
   $left = @(Get-Process -Name $Proc -ErrorAction SilentlyContinue); if ($left.Count) { $left | Stop-Process -Force }
+  # Helper processes the app starts (a server, watchers) are stopped too, or they keep its files open.
+  foreach ($n in $Extra) { Get-Process -Name $n -ErrorAction SilentlyContinue | Stop-Process -Force }
   "CLOSED $($p.Count) forced=$($left.Count)"
   Start-Sleep 3
 }

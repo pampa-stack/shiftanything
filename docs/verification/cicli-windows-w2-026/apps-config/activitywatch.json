@@ -1,0 +1,34 @@
+{
+ "id": "activitywatch",
+ "repo": "ActivityWatch/activitywatch",
+ "proc": "aw-tauri",
+ "like": "ctivity",
+ "names": [
+  "ActivityWatch (Tauri)"
+ ],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\activitywatch\\aw-tauri.exe"
+ ],
+ "build": 2,
+ "wait": 30,
+ "old": {
+  "tag": "v0.14.2",
+  "name": "activitywatch-tauri-v0.14.2-windows-x86_64-setup.exe",
+  "size": 44239210,
+  "sha256": "b8666a2ce290c982fdb46bd9099885f4b9097ea54dfec4aec822dfbf9f0bb70e"
+ },
+ "new": {
+  "tag": "v0.14.3",
+  "name": "activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
+  "size": 44261204,
+  "sha256": "8b805abf933f1a57b8944f8af8515667cee61ffb82daac8f19e1740a363a5e88"
+ },
+ "leftovers": [],
+ "extra": [
+  "aw-server",
+  "aw-watcher-afk",
+  "aw-watcher-window",
+  "aw-notify",
+  "aw-watcher-input"
+ ]
+}

@@ -12,7 +12,7 @@ for r in (old, new):
 exes = ','.join("'" + e + "'" for e in cfg.get('exes', []))
 names = ','.join("'" + n + "'" for n in cfg['names'])
 head = f"""$ErrorActionPreference='Stop'
-$App='{a}'; $Proc='{cfg['proc']}'; $Exes=@({exes}); $Names=@({names}); $Prefix=$null; $Like='{cfg['like']}'; $Also=@({','.join(repr(x) for x in cfg.get('also', []))})
+$App='{a}'; $Proc='{cfg['proc']}'; $Exes=@({exes}); $Names=@({names}); $Prefix=$null; $Extra=@({','.join(repr(x) for x in cfg.get('extra', []))}); $Like='{cfg['like']}'; $Also=@({','.join(repr(x) for x in cfg.get('also', []))})
 $Exe='C:\\sq\\w2\\verify{cfg['build']}.exe'
 . ([scriptblock]::Create([IO.File]::ReadAllText('C:\\sq\\w2\\w2common.ps1')))
 $D="$W\\data-{a}"; New-Item -ItemType Directory -Force $D | Out-Null

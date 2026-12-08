@@ -397,7 +397,7 @@ impl Setup {
         match found {
             Some(family) if family == self.installer => Ok(()),
             Some(family) => Err(format!(
-                "The downloaded installer is an {} setup, not the {} one this app was reviewed with. It was not run.",
+                "The downloaded installer is of the {} kind, not the {} kind this app was reviewed with. It was not run.",
                 family.label(),
                 self.installer.label()
             )),
@@ -463,7 +463,7 @@ mod tests {
         assert_eq!(Installer::sniff(both.as_slice()).unwrap(), None, "a file with both marks is not guessed");
         let wrong = setup(Scope::PerUser, Installer::Inno);
         assert!(wrong.accepts(Some(Installer::Inno)).is_ok());
-        assert!(wrong.accepts(Some(Installer::Nsis)).unwrap_err().contains("not the Inno Setup one"));
+        assert!(wrong.accepts(Some(Installer::Nsis)).unwrap_err().contains("not the Inno Setup kind"));
         assert!(wrong.accepts(None).unwrap_err().contains("not run"));
     }
 

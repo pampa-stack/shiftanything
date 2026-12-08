@@ -37,11 +37,41 @@ pub(crate) fn folder_of(app: &CraftApp, paths: &Paths) -> PathBuf {
     paths.apps().join(app.id)
 }
 
+/// Why [`install`] shows a record to its `accept` callback.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Stage {
+    /// The copy is in place: check it is the version asked for, then keep it.
+    Verify,
+    /// The setup wrote files the launcher could not take back: the record is kept so the copy can still be seen and removed.
+    Leftover,
+}
+
 /// What is installed: the downloaded setup, the release version it stands for, and the record of the copy it replaces.
+/// `elevated` says whether the launcher itself runs with administrator rights.
 pub(crate) struct Package<'a> {
     pub file: &'a Path,
     pub version: &'a str,
     pub previous: Option<&'a Record>,
+    pub elevated: bool,
+}
+
+/// The sentence for a launcher that runs elevated: a setup it starts would be elevated too (`RunAsInvoker` keeps the
+/// launcher's own rights), and the launcher installs only for the user's own account.
+fn elevated_refusal(app: &CraftApp) -> String {
+    format!(
+        "The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {}.",
+        app.name
+    )
+}
+
+/// Whether this process has an elevated token. When Windows cannot say, the answer is yes: the safe one.
+#[cfg(windows)]
+pub(crate) fn launcher_is_elevated() -> bool {
+    use winsafe::prelude::*;
+    match winsafe::HACCESSTOKEN::GetCurrentProcessToken().GetTokenInformation(winsafe::co::TOKEN_INFORMATION_CLASS::Elevation) {
+        Ok(winsafe::TokenInfo::Elevation(elevation)) => elevation.TokenIsElevated(),
+        _ => true,
+    }
 }
 
 /// Installs or updates `app` from `file`, a setup program whose receipt the caller has already matched, and returns
@@ -52,7 +82,7 @@ pub(crate) fn install(
     package: Package<'_>,
     paths: &Paths,
     run: Runner<'_>,
-    accept: &mut dyn FnMut(&Record) -> Result<(), String>,
+    accept: &mut dyn FnMut(&Record, Stage) -> Result<(), String>,
 ) -> Result<Record, String> {
     let setup = windows_setups::recipe_of(app.id).ok_or_else(|| format!("{} has no reviewed setup program.", app.name))?;
     install_with(app, setup, package, paths, run, accept)
@@ -65,11 +95,14 @@ fn install_with(
     package: Package<'_>,
     paths: &Paths,
     run: Runner<'_>,
-    accept: &mut dyn FnMut(&Record) -> Result<(), String>,
+    accept: &mut dyn FnMut(&Record, Stage) -> Result<(), String>,
 ) -> Result<Record, String> {
-    let Package { file, version, previous } = package;
+    let Package { file, version, previous, elevated } = package;
     if let Some(refusal) = setup.refusal(app.name) {
         return Err(refusal);
+    }
+    if elevated {
+        return Err(elevated_refusal(app));
     }
     let found = std::fs::File::open(file).and_then(Installer::sniff).map_err(|e| format!("couldn't read the downloaded installer ({e})"))?;
     setup.accepts(found)?;
@@ -85,17 +118,6 @@ fn install_with(
     std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
     let code = run(file, setup.installer, &folder, Mode::Install)?;
     let exe = folder.join(setup.exe);
-    let installed = code == 0 && exe.is_file();
-    if !installed {
-        // Whatever a half-finished setup wrote, its own uninstaller takes back, when it got far enough to write one.
-        if previous.is_none() {
-            let _ = take_out(&folder, setup, run);
-        }
-        return Err(match code {
-            0 => format!("The installer finished but {} is not in {}. Nothing was kept.", setup.exe, folder.display()),
-            code => format!("The {} installer stopped with code {code}. {}", setup.installer.label(), unfinished(previous)),
-        });
-    }
     let dirs = match previous {
         Some(record) => record.dirs.clone(),
         None => vec![folder.clone()],
@@ -103,16 +125,43 @@ fn install_with(
     let record = Record {
         version: version.to_string(),
         kind: PackageKind::SetupExe,
-        path: exe,
+        path: exe.clone(),
         installed_at: crate::now(),
         files: Vec::new(),
         needs_root: false,
         dirs,
     };
-    if let Err(refused) = accept(&record) {
+    // What the user is told when the copy cannot be put back as it was: the files stay, and so does a record of them.
+    let stuck = |why: String, reason: String, accept: &mut dyn FnMut(&Record, Stage) -> Result<(), String>| {
+        let _ = accept(&record, Stage::Leftover);
+        format!(
+            "{reason} The launcher could not take back what the installer wrote ({why}). Remove {} and the program's entry in Windows Settings, Apps.",
+            folder.display()
+        )
+    };
+    if code != 0 || !exe.is_file() {
+        let reason = match code {
+            0 => format!("The installer finished but {} is not in {}.", setup.exe, folder.display()),
+            code => format!(
+                "The {} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here.",
+                setup.installer.label()
+            ),
+        };
+        // Whatever a half-finished setup wrote, its own uninstaller takes back, when it got far enough to write one.
+        if previous.is_none()
+            && std::fs::symlink_metadata(&folder).is_ok()
+            && let Err(why) = take_out(&folder, setup, run)
+        {
+            return Err(stuck(why, reason, accept));
+        }
+        return Err(format!("{reason} {}", unfinished(previous)));
+    }
+    if let Err(refused) = accept(&record, Stage::Verify) {
         if previous.is_none() {
-            let _ = take_out(&folder, setup, run);
-            return Err(format!("{refused} The installation was rolled back."));
+            return Err(match take_out(&folder, setup, run) {
+                Ok(()) => format!("{refused} The installation was rolled back."),
+                Err(why) => stuck(why, refused, accept),
+            });
         }
         return Err(format!("{refused} The copy that was there was updated; remove it and install again if it does not start."));
     }
@@ -124,8 +173,11 @@ fn unfinished(previous: Option<&Record>) -> String {
 }
 
 /// Removes the copy `record` describes by running its uninstaller, then checks the program is gone.
-pub(crate) fn remove(app: &CraftApp, record: &Record, paths: &Paths, run: Runner<'_>) -> Result<(), String> {
+pub(crate) fn remove(app: &CraftApp, record: &Record, paths: &Paths, elevated: bool, run: Runner<'_>) -> Result<(), String> {
     let setup = windows_setups::recipe_of(app.id).ok_or_else(|| format!("{} has no reviewed setup program.", app.name))?;
+    if elevated {
+        return Err(elevated_refusal(app));
+    }
     remove_with(app, setup, record, paths, run)
 }
 
@@ -177,19 +229,24 @@ fn take_out(folder: &Path, setup: &windows_setups::Setup, run: Runner<'_>) -> Re
 #[cfg(windows)]
 pub(crate) fn run_program(program: &Path, family: Installer, folder: &Path, mode: Mode) -> Result<i32, String> {
     use std::os::windows::process::CommandExt;
-    let folder = folder.to_str().ok_or("The installation folder has characters a setup program cannot take.")?;
+    let folder_error = || format!("The installation folder cannot be used by a setup program: {}", folder.display());
+    let text = folder.to_str().ok_or_else(folder_error)?;
     let args = match mode {
-        Mode::Install => family.install_args(folder),
-        Mode::Uninstall => family.uninstall_args(folder),
+        Mode::Install => family.install_args(text),
+        Mode::Uninstall => family.uninstall_args(text),
     }
-    .map_err(str::to_string)?;
+    .map_err(|_| folder_error())?;
     let mut command = crate::process::command(program);
     // The setup stays as privileged as the launcher: a setup that needs more fails instead of asking Windows.
     command.env("__COMPAT_LAYER", "RunAsInvoker");
     for argument in &args {
         command.raw_arg(argument);
     }
-    let mut child = command.spawn().map_err(|e| format!("couldn't start the installer ({e})"))?;
+    // 740 is ERROR_ELEVATION_REQUIRED: the program insists on administrator rights, which the launcher does not give it.
+    let mut child = command.spawn().map_err(|e| match e.raw_os_error() {
+        Some(740) => "The installer needs administrator rights to run, which the launcher does not give it. It was not run.".to_string(),
+        _ => format!("couldn't start the installer ({e})"),
+    })?;
     let started = Instant::now();
     loop {
         match child.try_wait().map_err(|e| e.to_string())? {
@@ -275,10 +332,10 @@ mod tests {
         let file = inno_file(dir.path());
         let error = install(
             &APP,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths(dir.path()),
             &|a, b, c, d| fake.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap_err();
         assert!(error.contains("no reviewed setup"), "{error}");
@@ -291,7 +348,7 @@ mod tests {
             needs_root: false,
             dirs: vec![],
         };
-        assert!(remove(&APP, &record, &paths(dir.path()), &|a, b, c, d| fake.run(a, b, c, d)).unwrap_err().contains("no reviewed setup"));
+        assert!(remove(&APP, &record, &paths(dir.path()), false, &|a, b, c, d| fake.run(a, b, c, d)).unwrap_err().contains("no reviewed setup"));
         assert!(fake.calls.borrow().is_empty());
     }
 
@@ -304,10 +361,10 @@ mod tests {
         let error = install_with(
             &APP,
             &admin,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths(dir.path()),
             &|a, b, c, d| fake.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap_err();
         assert!(error.contains("administrator"), "{error}");
@@ -323,21 +380,21 @@ mod tests {
         let error = install_with(
             &APP,
             &nsis_recipe,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths(dir.path()),
             &|a, b, c, d| fake.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap_err();
-        assert!(error.contains("not the NSIS one"), "{error}");
+        assert!(error.contains("not the NSIS kind"), "{error}");
         std::fs::write(&file, b"MZ just a program").unwrap();
         let error = install_with(
             &APP,
             &nsis_recipe,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths(dir.path()),
             &|a, b, c, d| fake.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap_err();
         assert!(error.contains("not run"), "{error}");
@@ -352,7 +409,9 @@ mod tests {
         let recipe = setup(Installer::Inno, Scope::PerUser);
         let file = inno_file(dir.path());
         let run = |a: &Path, b, c: &Path, d| fake.run(a, b, c, d);
-        let record = install_with(&APP, &recipe, Package { file: &file, version: "1.2.3", previous: None }, &paths, &run, &mut |_| Ok(())).unwrap();
+        let record =
+            install_with(&APP, &recipe, Package { file: &file, version: "1.2.3", previous: None, elevated: false }, &paths, &run, &mut |_, _| Ok(()))
+                .unwrap();
         let folder = paths.apps().join(APP.id);
         assert_eq!(
             (record.kind, record.path.as_path(), record.dirs.as_slice()),
@@ -373,10 +432,10 @@ mod tests {
         let error = install_with(
             &APP,
             &recipe,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths,
             &|a, b, c, d| failing.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap_err();
         assert!(error.contains("code 5") && error.contains("Nothing was kept"), "{error}");
@@ -384,10 +443,10 @@ mod tests {
         let error = install_with(
             &APP,
             &recipe,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths,
             &|a, b, c, d| empty.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap_err();
         assert!(error.contains("is not in"), "{error}");
@@ -403,10 +462,10 @@ mod tests {
         let error = install_with(
             &APP,
             &recipe,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths,
             &|a, b, c, d| fake.run(a, b, c, d),
-            &mut |_| Err("Wrong version.".into()),
+            &mut |_, _| Err("Wrong version.".into()),
         )
         .unwrap_err();
         assert!(error.contains("Wrong version") && error.contains("rolled back"), "{error}");
@@ -426,7 +485,8 @@ mod tests {
         std::fs::write(folder.join("mine.txt"), b"mine").unwrap();
         let run = |a: &Path, b, c: &Path, d| fake.run(a, b, c, d);
         let error =
-            install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None }, &paths, &run, &mut |_| Ok(())).unwrap_err();
+            install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None, elevated: false }, &paths, &run, &mut |_, _| Ok(()))
+                .unwrap_err();
         assert!(error.contains("did not put it there"), "{error}");
         // An empty folder is not in the way.
         let empty = tempfile::tempdir().unwrap();
@@ -436,10 +496,10 @@ mod tests {
         install_with(
             &APP,
             &recipe,
-            Package { file: &file, version: "1.0.0", previous: None },
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
             &paths_empty,
             &|a, b, c, d| other.run(a, b, c, d),
-            &mut |_| Ok(()),
+            &mut |_, _| Ok(()),
         )
         .unwrap();
         // A record for another place, or of another kind, is no licence to run an uninstaller.
@@ -457,5 +517,75 @@ mod tests {
         assert!(remove_with(&APP, &recipe, &portable, &paths, &run).is_err());
         assert!(fake.calls.borrow().is_empty());
         assert!(folder.join("mine.txt").exists());
+    }
+
+    /// A launcher that runs elevated gives a setup its own elevation (`RunAsInvoker` keeps the caller's rights): nothing runs, and the user is told why.
+    #[test]
+    fn an_elevated_launcher_runs_no_setup_and_removes_nothing() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = paths(dir.path());
+        let fake = Fake::new(0, true);
+        let recipe = setup(Installer::Inno, Scope::PerUser);
+        let file = inno_file(dir.path());
+        let run = |a: &Path, b, c: &Path, d| fake.run(a, b, c, d);
+        let error =
+            install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None, elevated: true }, &paths, &run, &mut |_, _| Ok(()))
+                .unwrap_err();
+        assert!(error.contains("administrator rights") && error.contains("normal user"), "{error}");
+        let folder = paths.apps().join(APP.id);
+        let record = Record {
+            version: "1".into(),
+            kind: PackageKind::SetupExe,
+            path: folder.join("app.exe"),
+            installed_at: 0,
+            files: vec![],
+            needs_root: false,
+            dirs: vec![folder],
+        };
+        assert!(remove_elevated(&record, &paths).contains("normal user"));
+        assert!(fake.calls.borrow().is_empty());
+    }
+
+    /// `remove` resolves the recipe from the table, which is still short here: the elevated refusal is the same sentence.
+    fn remove_elevated(record: &Record, paths: &Paths) -> String {
+        let app = artcraft_launcher_core::curated::VIBE;
+        remove(&app, record, paths, true, &|_, _, _, _| Ok(0)).unwrap_err()
+    }
+
+    /// A setup that failed and whose uninstaller fails too leaves files: the user is told which, and a record keeps them visible.
+    #[test]
+    fn a_failed_setup_that_cannot_be_taken_back_says_so_and_leaves_a_record() {
+        let dir = tempfile::tempdir().unwrap();
+        let paths = paths(dir.path());
+        let recipe = setup(Installer::Inno, Scope::PerUser);
+        let file = inno_file(dir.path());
+        let folder = paths.apps().join(APP.id);
+        // The setup writes the program and its uninstaller, then stops with a code; the uninstaller stops too.
+        let run = |_: &Path, _: Installer, f: &Path, mode: Mode| {
+            if mode == Mode::Install {
+                std::fs::create_dir_all(f).unwrap();
+                std::fs::write(f.join("app.exe"), b"app").unwrap();
+                std::fs::write(f.join("unins000.exe"), b"unins").unwrap();
+                return Ok(2);
+            }
+            Ok(1)
+        };
+        let kept = RefCell::new(Vec::new());
+        let error = install_with(
+            &APP,
+            &recipe,
+            Package { file: &file, version: "1.0.0", previous: None, elevated: false },
+            &paths,
+            &run,
+            &mut |record, stage| {
+                kept.borrow_mut().push((record.path.clone(), stage));
+                Ok(())
+            },
+        )
+        .unwrap_err();
+        assert!(error.contains("code 2") && error.contains("could not take back") && error.contains(&folder.display().to_string()), "{error}");
+        assert!(!error.contains("Nothing was kept"), "{error}");
+        assert!(error.contains("administrator rights"), "the failure explains what a setup that needs them runs into: {error}");
+        assert_eq!(kept.into_inner(), [(folder.join("app.exe"), Stage::Leftover)]);
     }
 }

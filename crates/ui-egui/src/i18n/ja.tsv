@@ -723,3 +723,26 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	{app} is installed as a system package whose version no software source offers, while the sources list other versions of it. ArtCraft Launcher can't tell whether it came from them or was installed by hand, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにもこのバージョンがないシステムパッケージとしてインストールされています（ソースには別のバージョンがあります）。ArtCraft Launcher はソース由来か手動インストールかを特定できないため、手を加えません。更新や削除は apt で行ってください。
 	{app} is installed as a system package, but apt didn't say where it came from, so ArtCraft Launcher leaves it alone. Try again, or update or remove it with apt.	{app} はシステムパッケージとしてインストールされていますが、apt が入手元を返さなかったため、ArtCraft Launcher は手を加えません。もう一度試すか、apt で更新または削除してください。
 	{app} is installed as a system package whose version no software source offers exactly, but a source lists the same version number with another revision. ArtCraft Launcher can't tell which one it is, so it leaves it alone. Update or remove it with apt.	{app} は、どのソフトウェアソースにも正確なバージョンがないシステムパッケージとしてインストールされていますが、あるソースに同じバージョン番号で別のリビジョンがあります。ArtCraft Launcher はどちらか特定できないため、手を加えません。更新や削除は apt で行ってください。
+@msg	{name}'s installer needs administrator rights to install for the whole computer. The launcher installs only for your own account, so it did not run it.	{name} のインストーラーは、コンピューター全体にインストールするために管理者権限を必要とします。ランチャーは自分のアカウントにだけインストールするため、実行しませんでした。
+@msg	The launcher is running with administrator rights, so a setup program would too and install for the whole computer. Run the launcher as a normal user to install or remove {name}.	ランチャーが管理者権限で動いているため、セットアップも同じ権限で動き、コンピューター全体にインストールしてしまいます。{name} をインストールまたは削除するには、ランチャーを通常のユーザーで起動してください。
+@msg	The downloaded installer is of the {found} kind, not the {expected} kind this app was reviewed with. It was not run.	ダウンロードしたインストーラーは {found} 形式で、このアプリを確認した {expected} 形式ではありません。実行しませんでした。
+@msg	The downloaded installer is not an Inno Setup or NSIS setup the launcher knows. It was not run.	ダウンロードしたインストーラーは、ランチャーが知っている Inno Setup でも NSIS でもありません。実行しませんでした。
+@msg	{name} has no reviewed setup program.	{name} には確認済みのセットアップがありません。
+@msg	{name} was not installed by this kind of setup, so the launcher does not run one over it.	{name} はこの種のセットアップでインストールされていないため、ランチャーはその上でセットアップを実行しません。
+@msg	{path} is already there and the launcher did not put it there. Remove it first.	{path} はすでに存在し、ランチャーが置いたものではありません。先に削除してください。
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept.	{family} インストーラーがコード {code} で停止しました。管理者権限なしで実行されるため、権限が必要な場合はここではインストールできません。何も残していません。
+@msg	The {family} installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here. The copy that was there may be unusable: remove it and install again.	{family} インストーラーがコード {code} で停止しました。管理者権限なしで実行されるため、権限が必要な場合はここではインストールできません。以前のコピーは使えなくなっている可能性があります。削除して、もう一度インストールしてください。
+@msg	The installer finished but {exe} is not in {folder}. Nothing was kept.	インストーラーは終了しましたが、{exe} が {folder} にありません。何も残していません。
+@msg	{reason} The installation was rolled back.	{reason} インストールを取り消しました。
+@msg	{reason} The copy that was there was updated; remove it and install again if it does not start.	{reason} 以前のコピーは更新されました。起動しない場合は、削除してもう一度インストールしてください。
+@msg	{reason} The launcher could not take back what the installer wrote ({why}). Remove {folder} and the program's entry in Windows Settings, Apps.	{reason} ランチャーは、インストーラーが書き込んだものを元に戻せませんでした ({why})。{folder} と、Windows の設定、アプリにあるこのプログラムの項目を削除してください。
+@msg	The launcher has no record of a setup it ran for this app, so it does not remove anything.	このアプリのために実行したセットアップの記録がないため、ランチャーは何も削除しません。
+@msg	The uninstaller {file} is missing from {folder}. Remove the app from Windows Settings, Apps.	アンインストーラー {file} が {folder} にありません。Windows の設定、アプリからアプリを削除してください。
+@msg	The uninstaller stopped with code {code}. The app was not removed.	アンインストーラーがコード {code} で停止しました。アプリは削除されていません。
+@msg	The uninstaller finished but {exe} is still in {folder}.	アンインストーラーは終了しましたが、{exe} がまだ {folder} にあります。
+@msg	The installed program does not report the selected version.	インストールされたプログラムが、選んだバージョンを報告しません。
+@msg	couldn't start the installer ({e})	インストーラーを起動できませんでした ({e})
+@msg	The installer needs administrator rights to run, which the launcher does not give it. It was not run.	インストーラーは実行に管理者権限を必要としますが、ランチャーは与えません。実行しませんでした。
+@msg	The installer did not finish in half an hour, so the launcher stopped it.	インストーラーが 30 分で終わらなかったため、ランチャーが停止しました。
+@msg	The installation folder cannot be used by a setup program: {path}	セットアップはインストール先フォルダーを使用できません: {path}
+@msg	couldn't read the downloaded installer ({e})	ダウンロードしたインストーラーを読み込めませんでした ({e})

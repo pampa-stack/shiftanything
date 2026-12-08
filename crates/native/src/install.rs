@@ -725,7 +725,13 @@ fn install_at_with_profile(
         }
         #[cfg(windows)]
         PackageKind::SetupExe => {
-            let mut accept = |record: &Record| {
+            let mut accept = |record: &Record, stage: crate::setup_exe::Stage| {
+                if stage == crate::setup_exe::Stage::Leftover {
+                    return match commit.as_deref_mut() {
+                        Some(commit) => commit(record),
+                        None => Ok(()),
+                    };
+                }
                 let found = match artcraft_launcher_core::windows_setups::recipe_of(app.id).map(|setup| setup.version_from) {
                     Some(artcraft_launcher_core::windows_setups::VersionFrom::Registry) => {
                         crate::detect::windows::registered_version(app.id, &crate::setup_exe::folder_of(app, job.paths))
@@ -742,7 +748,7 @@ fn install_at_with_profile(
             };
             crate::setup_exe::install(
                 app,
-                crate::setup_exe::Package { file: &file, version: &version, previous },
+                crate::setup_exe::Package { file: &file, version: &version, previous, elevated: crate::setup_exe::launcher_is_elevated() },
                 job.paths,
                 &crate::setup_exe::run_program,
                 &mut accept,
@@ -1728,9 +1734,13 @@ pub fn uninstall(
             crate::portable::remove(app, record.ok_or("the launcher has no record of these files")?)
         }
         #[cfg(windows)]
-        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::SetupExe) => {
-            crate::setup_exe::remove(app, record.ok_or("the launcher has no record of these files")?, paths, &crate::setup_exe::run_program)
-        }
+        InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::SetupExe) => crate::setup_exe::remove(
+            app,
+            record.ok_or("the launcher has no record of these files")?,
+            paths,
+            crate::setup_exe::launcher_is_elevated(),
+            &crate::setup_exe::run_program,
+        ),
         #[cfg(windows)]
         InstallSource::Msi => windows::uninstall_msi(app, stop, phase),
         #[cfg(target_os = "macos")]

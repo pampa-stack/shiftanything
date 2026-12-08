@@ -27,6 +27,23 @@ def reject_known_startup_failure(app_id, state):
         raise RuntimeError('STOP Jellyfin cannot run from private Applications; startup failed')
 
 
+def native_phase(root, app_id, name, env):
+    print('BEGIN NATIVE', app_id, name, flush=True)
+    try:
+        result = subprocess.run([str(root / 'lotto-cycle'), app_id, name], env=env,
+                                capture_output=True, text=True, timeout=920)
+    except subprocess.TimeoutExpired as error:
+        # TimeoutExpired can carry bytes even when run(text=True) was requested.
+        for value in (error.output, error.stderr):
+            if value:
+                print(value.decode('utf-8', 'replace') if isinstance(value, bytes) else value,
+                      end='', flush=True)
+        raise RuntimeError('STOP native phase ' + name + ': timeout after 920s') from error
+    print(result.stdout, end='', flush=True)
+    if result.returncode:
+        raise RuntimeError('STOP native phase ' + name + ': ' + result.stderr[-1500:])
+
+
 def main():
     app_id, home, out = sys.argv[1:]
     home, out = Path(home), Path(out)
@@ -63,12 +80,7 @@ def main():
                       'XDG_CACHE_HOME', 'CRAFT_VERSIONS_FILE'}}
     env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
     def phase(name):
-        print('BEGIN NATIVE', app_id, name, flush=True)
-        result = subprocess.run([str(root / 'lotto-cycle'), app_id, name], env=env,
-                                capture_output=True, text=True, timeout=920)
-        print(result.stdout, end='', flush=True)
-        if result.returncode:
-            raise RuntimeError('STOP native phase ' + name + ': ' + result.stderr[-1500:])
+        native_phase(root, app_id, name, env)
     def bundle_gate(tag):
         bundles = list((home / 'Applications').glob('*.app'))
         assert len(bundles) == 1

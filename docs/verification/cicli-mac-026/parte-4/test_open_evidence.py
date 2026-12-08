@@ -15,6 +15,22 @@ def result(code, text):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_native_timeout_keeps_partial_stdout_and_stderr_and_stops(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location('native_cycle', Path(__file__).with_name('native-cycle.py'))
+        cycle = importlib.util.module_from_spec(spec); spec.loader.exec_module(cycle)
+        for partial in [b'OWN PARTIAL PROGRESS\n', 'OWN PARTIAL PROGRESS\n']:
+            error = subprocess.TimeoutExpired(['own-probe'], 920, output=partial, stderr=b'OWN DIAGNOSTIC\n')
+            output = io.StringIO()
+            with patch.object(cycle.subprocess, 'run', side_effect=error) as run, contextlib.redirect_stdout(output):
+                with self.assertRaisesRegex(RuntimeError, 'STOP native phase install: timeout'):
+                    cycle.native_phase(Path('/own'), 'synthetic', 'install', {})
+            self.assertIn('OWN PARTIAL PROGRESS', output.getvalue())
+            self.assertIn('OWN DIAGNOSTIC', output.getvalue())
+            run.assert_called_once()
+
     def test_failed_ax_diagnostic_preserves_stdout_and_exit_status(self):
         from unittest.mock import patch
         spec = importlib.util.spec_from_file_location('preliminary', Path(__file__).with_name('preliminary-open.py'))

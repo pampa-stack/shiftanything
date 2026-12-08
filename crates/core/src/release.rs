@@ -2139,6 +2139,20 @@ pub fn windows_zip_admitted(repo: &str, release: &Release, asset: &Asset, review
         && reviewed.iter().any(|receipt| receipt == asset)
 }
 
+/// Repository of an app with a reviewed Windows x64 setup program ([`crate::windows_setups`]).
+pub fn reviewed_windows_setup_repo(id: &str) -> Option<&'static str> {
+    crate::windows_setups::recipe_of(id).map(|setup| setup.repo)
+}
+
+/// Admit only the exact official setup program whose cycle was reviewed, of a stable release whose tag names its version.
+pub fn windows_setup_admitted(repo: &str, release: &Release, asset: &Asset, reviewed: &[Asset]) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".exe")
+        && reviewed.iter().any(|receipt| receipt == asset)
+}
+
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
     #[cfg(feature = "test-support")]
@@ -3905,7 +3919,8 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .copied()
         .chain(crate::linux_receipts::for_release(repo, tag))
         .chain(crate::mac_receipts::for_release(repo, tag))
-        .chain(crate::windows_zips::for_release(repo, tag));
+        .chain(crate::windows_zips::for_release(repo, tag))
+        .chain(crate::windows_setups::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let archive_url = match (repo, tag, name) {
             ("https://invent.kde.org/education/labplot", "v2.12.0", "labplot-2.12.0-arm64.dmg") => {

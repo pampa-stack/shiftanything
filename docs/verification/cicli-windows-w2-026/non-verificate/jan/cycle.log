@@ -1,0 +1,147 @@
+##### step r 2026-12-08T13:53:28Z
+##### step a 2026-12-08T13:55:16Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v0.8.7
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\jan-v0.8.7.json
+OFFICIAL https://github.com/janhq/jan/releases/download/v0.8.7/Jan_0.8.7_x64-setup.exe bytes=559876648 sha256=d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952
+PINNED v0.8.7 from GitHub
+AFTER version=0.8.7 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+VERIFIED Jan_0.8.7_x64-setup.exe v0.8.7 bytes=559876648 sha256=d44c587c53e6eff8c00a01c171d23eff31d3a4ecaa88936c0d253b0bd5248952
+PASS install 51.7s: Jan installed: 0.8.7
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL Jan
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan
+
+Name              Length
+----              ------
+bun.exe         96390232
+Jan-Desktop.exe 55973208
+LICENSE              746
+uninstall.exe     113865
+uv.exe          32095024
+
+
+
+### launch
+BEFORE version=0.8.7 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name          Id MainWindowTitle FileVersion Path                                                                       
+----          -- --------------- ----------- ----                                                                       
+Jan-Desktop 5552 Jan             0.8.7       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe
+
+
+
+### window
+WINDOW 71 0 1273 802 Jan
+SHOT jan-open-old.png 1202 x 752 sha256=9b82e113b4eee293587c7f9e435d2622a45ee59cb032d828448e3c088585e53a
+### close
+
+Name          Id MainWindowTitle FileVersion Path                                                                       
+----          -- --------------- ----------- ----                                                                       
+Jan-Desktop 5552 Jan             0.8.7       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe
+
+
+
+CLOSED 1 forced=0
+APP_DATA_FILES_1=74
+C:\Users\Administrator\AppData\Roaming\Jan\data\mcp_config.json 1408 27dc8f4a109a7384dc10593befe98a172154e2ca99b5dc7699306e5e9fc34a1d
+C:\Users\Administrator\AppData\Roaming\Jan\data\settings.json 38721 df9eadd24d5ae796977b5c207d8ab4bc36998ad30b5e5b1b3ad771983532e25c
+C:\Users\Administrator\AppData\Roaming\Jan\data\store.json 44 0e17e22379a49dc0ec699e8a8cb692f9a5817419f040505b3a0604754ee93ee7
+C:\Users\Administrator\AppData\Roaming\Jan\data\llamacpp\router.preset.ini 389 02b75e6b4dcfae9b08f80da0b70538bd45d45beca9d5acb85baa90031a8a3535
+C:\Users\Administrator\AppData\Roaming\Jan\data\llamacpp\settings.json 18573 642e2d1bf1289c61e2fb89c4da53324bb8458b9d019a2c810751700ce039016a
+C:\Users\Administrator\AppData\Roaming\Jan\data\llamacpp\models\sentence-transformer-mini\model.gguf 45949216 797b70c4edf85907fe0a49eb85811256f65fa0f7bf52166b147fd16be2be4662
+C:\Users\Administrator\AppData\Roaming\Jan\data\llamacpp\models\sentence-transformer-mini\model.yml 271 9a697f2a4a748713ee217bb91ca5b313bac28c19871141320f498255af5656ec
+C:\Users\Administrator\AppData\Roaming\Jan\data\logs\app.log 25914 519a6e764a942d53a057aa3ffcd56fd895aef17b8e13307b5a93145bcb3fe02d
+C:\Users\Administrator\AppData\Roaming\jan.ai.app\updater.json 58 5d0174c1e45b7d707e30d8643e02f6fa62bd8b45ca4b971af9ea54c4c5af14f9
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Jan.lnk 1473 db16dfe19c32793c650479e903211853ac4b62af9462a5d3a1e8e16255001a2a
+C:\Users\Administrator\AppData\Local\jan.ai.app\.cookies 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Last Version 13 e920c1dd0aa61b578a8b0281445c36665d291b37e655abc389ff39cc79bac92d
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Local State 8880 d6fb8b32048ebf6ad884637d006d3ebb971080a2c7d082c8e5b453fb3d7d6802
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Variations 85 b26da4f8c7e283aa74386da0229d66af14a37986b8ca828e054fc932f68dd557
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\VariationsRuntimeSeedV2 333 e6105e30a7e7640c8f6cb9e62a6af84c48dbf905cabe15e5ad213b51e62febd2
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\VariationsSafeSeedV2 11 b4cc4174735c28360b9081be3c3d0552d8a4b3cdb54431ac00ed0d622bab6296
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\VariationsSeedV2 1301 08b6e684faca5700c6035715a37b6256309c9ebd379500392de71c5950f195cd
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\component_crx_cache\metadata.json 13 2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\BookmarkMergedSurfaceOrdering 6 4489f9e3e454748b3521eb214e0a5694d562cff3d9ff511cb456953c8f534c00
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\DIPS 36864 28af8de6cfec2093dd8f13d652f00cbf8d21d7b1d68c128773103cb9b139f40d
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\ExtensionActivityComp 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\ExtensionActivityEdge 32768 ef51ca2cb2b029ea18a7a79d035aaaf74536fe4cd9abf2dd78591b0c1b645798
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\ExtensionActivityEdge-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\favorites_diagnostic.log 1062 9b26e75d6c1b69c0e438f8e14f94f817209e1b7c99ab2ef1a0e7d9297403276f
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\History 212992 a399d836e4b5334b665047099737aa3f8835c92e5ed18b57dc259d0f447be1b1
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\History-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Network Action Predictor 53248 f80e317042bc1ae1487064021897a16af9c7c5b22f969388adf50603de0dd089
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Network Action Predictor-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Preferences 8429 80b5f8af23d7d4c7d4a830710358e2c9cee446b9e0da92bfc6a1c13d14983a1c
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Secure Preferences 9856 a08f24da0aabccedffa76092fd9e29cb162dd12c3b352c3b2d7489b87d7504f7
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\AutofillAiModelCache\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\AutofillAiModelCache\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\AutofillStrikeDatabase\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\AutofillStrikeDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\BudgetDatabase\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\BudgetDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\ClientCertificates\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\commerce_subscription_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\DawnGraphiteCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\DawnWebGPUCache\data_1 270336 b1e963d702392fb7224786e7d56d43973e9b9efd1b89c17814d7c558ffc0cdec
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\discounts_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\discount_infos_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\EdgeSessions\SessionRestoreLog 333 a3cc9d3b597e42373f93ef69e0dc9cfc468f5cd9bc52f002db2499d17a584ec4
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Extension State\LOG 330 72f9bbb12a61ff98a69be6807daddec55a654f18fa9d3171a98354be5313fa00
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\EventDB\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Feature Engagement Tracker\EventDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\000003.log 3816 f535d97aefed49cc36b477eaa9369560d3e2abfea04ae9ba6f7d89b927bdf15c
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Local Storage\leveldb\LOG 342 214cbc754a7ab4aafc56f6915578492d2a49eff8b077eb7905b8ad680c6c5c0c
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Network\Network Persistent State 381 4a9da06bbe645a0e61904d751dd245cc0614bfeb186b9433fef8f8c3b40ea167
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Network\SCT Auditing Pending Reports 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Network\Sdch Dictionaries 40 6028bd681dbf11a0a58dde8a0cd884115c04caa59d080ba51bde1b086ce0079d
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Network\TransportSecurity 352 1c53ada56081a4e341be261cc119f8ce0365b44337a193b2e191fcfbbfa0aa27
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\optimization_guide_hint_cache_store\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\optimization_guide_hint_cache_store\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\parcel_tracking_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\PersistentOriginTrials\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\000003.log 49 ffd700cf04be6fe8d51e2ffb8a2e37bc3fa95a6679a4102fa35e8494c2350eae
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\LOG 289 7dc4fa597781ee6d6ad7d7d4f2c9a59bf985559a8350eb9268c7f55f97a87a55
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\000003.log 69 da3c7230ca604d0706336b030febcecbc60cbe85628d73ed9f8c264a827043c7
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\LOG 327 215c92f7ad8acd7227fed5d127adc9098d30139f361df3c61d37819d6b623a85
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\000003.log 740 a26da579dd14703aa4beaf25599638380fbf74e0ebc87482f217fed1191e29b6
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\shared_proto_db\metadata\LOG 348 5a7eafe07b3e05c58a2eddc539487ab3057bec0eaf9bea9e47c746405a7747cf
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\000003.log 112 baae08bc2819827a9d08125bf97862efaf57e24dfff247d5b6bd9ab4a687d2db
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Site Characteristics Database\LOG 358 b9008d84bff9ae20289fa58a45750fa0c9d3632f499d463a9c107fd6e8df24db
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\Default\Sync Data\LevelDB\LOG 334 16d1075199c1891809b202b94e36a449452261a12d5c472b90163e2107c88986
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\extensions_crx_cache\metadata.json 13 2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\GrShaderCache\data_1 270336 76de752f5478d0b5489ebe5c7e8d3897f18e433cef83ef1656f44a909fe6edf3
+C:\Users\Administrator\AppData\Local\jan.ai.app\EBWebView\ShaderCache\data_1 270336 678b51012e5ecc42b58ffe03b032c8950725e7eac4404800b6e17d07c170fc5f
+##### step b 2026-12-08T13:55:58Z
+
+ERROR: STEP_FAILED update v0.8.8 EXIT=1
+BEFORE version=0.8.7 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan\Jan-Desktop.exe package=
+RELEASE_JSON C:\sq\w2\releases\jan-v0.8.8.json
+OFFICIAL https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe bytes=571697752 sha256=08aca371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b
+Error: "update failed after 38.6s: The NSIS installer stopped with code 2. The copy that was there may be unusable: remove it and install again."
+At line:48 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED upd...install again.":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED update v0.8.8 EXIT=1
+    BEFORE version=0.8.7 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\jan\Jan-Desk    top.exe package=
+RELEASE_JSON C:\sq\w2\releases\jan-v0.8.8.json
+    OFFICIAL https://github.com/janhq/jan/releases/download/v0.8.8/Jan_0.8.8_x64-setup.exe bytes=571697752 sha256=08ac    a371733b76200e44e95d677cdd15e96609f86f919de57b97a5358ca21e9b
+    Error: "update failed after 38.6s: The NSIS installer stopped with code 2. The copy that was there may be unusable    : remove it and install again."
+ 
+CYCLE_STOPPED jan at b

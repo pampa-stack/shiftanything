@@ -979,6 +979,19 @@ fn picker_lists_english_first_then_names_alphabetically() {
     assert_eq!(name_sort_key("Čeština"), "cestina");
 }
 
+/// A placeholder that holds a whole message with a row of its own is translated too, not carried over in English.
+#[test]
+fn a_message_inside_a_message_is_translated() {
+    let german = LANGUAGES.iter().find(|l| l.code == "de").expect("German");
+    let cat = Catalog::parse(german.source);
+    let inner = "The installed program does not report the selected version.";
+    let outer = format!("{inner} The installation was rolled back.");
+    let shown = cat.message(&outer).expect("a row fits the outer message");
+    assert_eq!(shown, "Das installierte Programm meldet nicht die gewählte Version. Die Installation wurde rückgängig gemacht.");
+    // A value with no row of its own stays as it is.
+    assert!(cat.message("Boom. The installation was rolled back.").is_some_and(|text| text.contains("Boom.")));
+}
+
 #[test]
 fn every_refusal_of_a_program_without_a_window_is_translated_with_the_word_kept() {
     use artcraft_launcher_core::archivi_linux::Service;

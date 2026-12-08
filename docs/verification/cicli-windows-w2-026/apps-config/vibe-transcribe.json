@@ -1,0 +1,27 @@
+{
+ "id": "vibe-transcribe",
+ "repo": "thewh1teagle/vibe",
+ "proc": "vibe",
+ "like": "vibe",
+ "names": [
+  "vibe"
+ ],
+ "exes": [
+  "C:\\Users\\W2Std\\AppData\\Local\\ShiftAnything\\apps\\vibe-transcribe\\vibe.exe"
+ ],
+ "build": 11,
+ "wait": 25,
+ "old": {
+  "tag": "v3.3.8",
+  "name": "vibe_3.3.8_x64-setup.exe",
+  "size": 44869408,
+  "sha256": "0dc1d82390fa2dc51d5a25cbcebc96ba7818f5711e3dc4ec0e727f0d91bcabdd"
+ },
+ "new": {
+  "tag": "v3.4.0",
+  "name": "vibe_3.4.0_x64-setup.exe",
+  "size": 45026768,
+  "sha256": "f8930c332a27b7d5fcb159b0795462861915f931b68b99f5dc218550fd2bfd27"
+ },
+ "leftovers": []
+}

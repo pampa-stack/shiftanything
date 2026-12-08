@@ -678,6 +678,7 @@ fn libreoffice_msi_version(raw: &str) -> Option<version::Version> {
 fn windows_product_version(app: &str, product: &str) -> Option<version::Version> {
     if ["moonlight", "logseq-db", "material-maker", "kopia", "pixelorama"].contains(&app)
         || artcraft_launcher_core::release::windows_zip_recipe(app).is_some_and(|recipe| recipe.zero_revision)
+        || artcraft_launcher_core::windows_setups::recipe_of(app).is_some_and(|setup| setup.zero_revision)
     {
         version::parse_zero_revision_windows(product)
     } else if app == "godot-engine" {
@@ -718,6 +719,20 @@ pub mod windows {
         let listed = info.langs_and_cps().map(<[_]>::to_vec).unwrap_or_default();
         let product = string_tables(&listed).into_iter().find_map(|table| info.str_val(table, "ProductVersion").ok())?;
         windows_product_version(app, &product)
+    }
+
+    /// The version a setup program registered for the copy in `folder`: the `DisplayVersion` of the user's own
+    /// uninstall entry whose `InstallLocation` is that folder. For the programs whose executable reports another
+    /// number. Only the account's own entries are read: the launcher never installs for the machine.
+    pub fn registered_version(app: &str, folder: &std::path::Path) -> Option<artcraft_launcher_core::version::Version> {
+        let root = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL, KEY_READ).ok()?;
+        root.enum_keys().flatten().find_map(|name| {
+            let key = root.open_subkey_with_flags(&name, KEY_READ).ok()?;
+            let location: String = key.get_value("InstallLocation").ok()?;
+            let same = crate::portable::same_windows_path(std::path::Path::new(location.trim().trim_matches('"')), folder);
+            let shown: String = key.get_value("DisplayVersion").ok()?;
+            same.then(|| windows_product_version(app, &shown)).flatten()
+        })
     }
 
     /// The string tables to look in: the languages the file lists, then U.S. English in UTF-16,

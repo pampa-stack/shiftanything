@@ -530,20 +530,10 @@ fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds
 }
 
 fn kando_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
-    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) || release.prerelease {
+    if platform.arch != Arch::X64 || !kinds.contains(&PackageKind::PortableZip) {
         return None;
     }
-    let version = release.version.as_ref().filter(|v| v.pre.is_empty() && v.build.is_empty())?;
-    if release.tag != format!("v{version}") {
-        return None;
-    }
-    let name = format!("Kando-win32-x64-{version}.zip");
-    let url = format!("{}{}/{}", crate::release::download_prefix(crate::curated::KANDO.repo), release.tag, name);
-    release
-        .assets
-        .iter()
-        .find(|asset| asset.name == name && asset.url == url && asset.size > 0 && asset.sha256.as_deref().is_some_and(crate::release::is_hex64))
-        .map(|asset| (asset, PackageKind::PortableZip))
+    release.assets.iter().find(|asset| crate::release::kando_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip))
 }
 
 fn reviewed_windows_zip<'a>(

@@ -6027,17 +6027,24 @@ mod recipe_tests {
         let name = "Kando-win32-x64-3.0.1.zip";
         let body = serde_json::json!({"tag_name":"v3.0.1", "assets":[{
             "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v3.0.1/{name}", app.repo),
-            "size": 188045333, "digest": format!("sha256:{}", "a".repeat(64))
+            "size": 188045333, "digest": "sha256:395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"
         }]})
         .to_string();
         let mut release = release::parse_github_release(&body, app.repo).expect("release");
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        for tag in ["v3.0.0", "v3.0.1"] {
+            let known = release::release_from_sums(app.repo, tag, &[]);
+            let (asset, _) = platform::pick_asset(&known, &[app.id], windows, windows.download_kinds()).expect("proven ZIP");
+            assert_eq!(asset.name, format!("Kando-win32-x64-{}.zip", tag.trim_start_matches('v')));
+        }
         assert_eq!(
             platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
             Some(PackageKind::PortableZip)
         );
         let arm = Platform { os: Os::Windows, arch: Arch::Arm64 };
         assert!(platform::pick_asset(&release, &[app.id], arm, arm.download_kinds()).is_none());
+        release.assets[0].sha256 = Some("b".repeat(64));
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
         release.assets[0].sha256 = None;
         assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
     }

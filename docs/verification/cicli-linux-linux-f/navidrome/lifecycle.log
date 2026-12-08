@@ -1,0 +1,79 @@
+2026-12-08T15:56:15+00:00	LAUNCHER commit ffbe062e (probe built from this tree)
+2026-12-08T15:56:16+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=aea209189716d941 uid=1000
+DIGESTS sha256sum=receipt=launcher=github fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+OFFICIAL v0.64.2 https://github.com/navidrome/navidrome/releases/download/v0.64.2/navidrome_0.64.2_linux_amd64.tar.gz bytes=24712357 sha256=fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+FOLDER /var/tmp/shift-linux-f.cafa342e/servizi/h/c/navidrome/profile/data/shiftanything/apps/navidrome version=0.64.2 archive=navidrome_0.64.2_linux_amd64.tar.gz bytes=24712357 sha256=fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e identity-file-sha256=aa412b2f9ef9dd2eb197ee1fcdf59c0beaead75643cab6733ab1f6e460c8a1e0
+PASS navidrome install 882 ms Navidrome installed: 0.64.2
+DIGESTS sha256sum=receipt=launcher=github fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+OFFICIAL v0.64.2 https://github.com/navidrome/navidrome/releases/download/v0.64.2/navidrome_0.64.2_linux_amd64.tar.gz bytes=24712357 sha256=fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+OPENED navidrome 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+## GET http://127.0.0.1:4533/ping
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Permissions-Policy: autoplay=(), camera=(), microphone=(), usb=()
+Referrer-Policy: same-origin
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Tue, 08 Dec 2026 15:56:20 GMT
+Content-Length: 1
+
+.
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*    users:(("navidrome",pid=2871166,fd=9))   
+OPENED navidrome 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+PASS navidrome open-old 1007 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+2026-12-08T15:56:21+00:00	STOPPED at close of the launcher (old): nothing listens on 4533, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/cache/backgrounds/.nd-migrated
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/cache/images/.nd-migrated
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/cache/transcoding/.nd-migrated
+4088697c5148f776f50e8c77375c3dcf6ed44af2a0026b03f36a2eb5f48bfe1e  data/navidrome.db
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+DIGESTS sha256sum=receipt=launcher=github fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+OFFICIAL v0.64.2 https://github.com/navidrome/navidrome/releases/download/v0.64.2/navidrome_0.64.2_linux_amd64.tar.gz bytes=24712357 sha256=fdd87fd107818667c2c50bc24dc6ce856962c795b3822a91f95c066cfad2c53e
+FOLDER /var/tmp/shift-linux-f.cafa342e/servizi/h/c/navidrome/profile/data/shiftanything/apps/navidrome version=0.65.0 archive=navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8 identity-file-sha256=5b2f75e996207354535dec7cc2bdeed3d8fd5321c9e08d814a837139f8ada8df
+PASS navidrome update 883 ms Navidrome updated to 0.65.0
+2026-12-08T15:56:40+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OPENED navidrome 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+## GET http://127.0.0.1:4533/ping
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Permissions-Policy: autoplay=(), camera=(), microphone=(), usb=()
+Referrer-Policy: same-origin
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Tue, 08 Dec 2026 15:56:41 GMT
+Content-Length: 1
+
+.
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*    users:(("navidrome",pid=2885657,fd=11))  
+OPENED navidrome 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+PASS navidrome open-new 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+2026-12-08T15:56:42+00:00	STOPPED at close of the launcher (new): nothing listens on 4533, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+PASS navidrome open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T15:57:00+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+PASS navidrome remove 120 ms Navidrome was removed
+2026-12-08T15:57:00+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+FOLDER /var/tmp/shift-linux-f.cafa342e/servizi/h/c/navidrome/profile/data/shiftanything/apps/navidrome version=0.65.0 archive=navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8 identity-file-sha256=5b2f75e996207354535dec7cc2bdeed3d8fd5321c9e08d814a837139f8ada8df
+PASS navidrome install 886 ms Navidrome installed: 0.65.0
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OPENED navidrome 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+PASS navidrome open-remove 280 ms: running service stopped by the removal: Navidrome was removed
+2026-12-08T15:57:21+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 4533
+2026-12-08T15:57:21+00:00	synthetic data SAME after the second removal
+2026-12-08T15:57:21+00:00	PASS NATIVE SERVICE CYCLE navidrome; DATA KEPT

@@ -1,0 +1,83 @@
+2026-12-08T15:57:22+00:00	LAUNCHER commit ffbe062e (probe built from this tree)
+2026-12-08T15:57:22+00:00	GUEST Linux 6.8.0-147-generic Ubuntu 24.04.5 LTS probe=aea209189716d941 uid=1000
+DIGESTS sha256sum=receipt=launcher=github ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+OFFICIAL 2.45.3 https://github.com/portainer/portainer/releases/download/2.45.3/portainer-2.45.3-linux-amd64.tar.gz bytes=44172112 sha256=ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+FOLDER /var/tmp/shift-linux-f.cafa342e/servizi/h/c/portainer-ce/profile/data/shiftanything/apps/portainer-ce version=2.45.3 archive=portainer-2.45.3-linux-amd64.tar.gz bytes=44172112 sha256=ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1 identity-file-sha256=14826671b11833ab7f3196db5071ffbe7f5b112e67267f6b2f1839ab03651929
+PASS portainer-ce install 1323 ms Portainer Community Edition installed: 2.45.3
+DIGESTS sha256sum=receipt=launcher=github ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+OFFICIAL 2.45.3 https://github.com/portainer/portainer/releases/download/2.45.3/portainer-2.45.3-linux-amd64.tar.gz bytes=44172112 sha256=ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+OPENED portainer-ce 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+## GET http://127.0.0.1:9000/api/system/status
+HTTP/1.1 200 OK
+Content-Security-Policy: script-src 'self' https://js.hsforms.net https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; object-src 'none'; frame-ancestors 'none'; frame-src https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+Date: Tue, 08 Dec 2026 15:57:26 GMT
+Content-Length: 72
+
+{"Version":"2.45.3","InstanceID":"217db4a1-7fee-43c8-b504-fc920bc7d1d9"}
+## listening
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*    users:(("portainer",pid=2914893,fd=10))  
+LISTEN 0      4096                                127.0.0.1:9443       0.0.0.0:*    users:(("portainer",pid=2914893,fd=9))   
+LISTEN 0      4096                                127.0.0.1:8000       0.0.0.0:*    users:(("portainer",pid=2914893,fd=7))   
+OPENED portainer-ce 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+PASS portainer-ce open-old 283 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+2026-12-08T15:57:26+00:00	STOPPED at close of the launcher (old): nothing listens on 9000, no process in the folder
+5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  config/shift-synthetic/settings.json
+294cebe5f8bb14f071330b31c11d577375931ffee60b22908b33c965f98e2dbb  data/certs/cert.pem
+1e83ccd4a4fffb75729d8651e686e09f7a27e5a32888fbf09977e3d0e68461e7  data/certs/key.pem
+0d7e4b55d2bb28822c691517fc3d9d2785c364aa9a364075cb028d8fa14c9c45  data/chisel/private-key.pem
+8116734162503a9feddd05d1956da46ea4a04eb833e85255f71d5fde044d14c7  data/portainer.db
+eee0bb51c151bf88da302f5360f0a98da23edfd658fe0db244ecff7c088cd6dd  data/portainer.key
+2a01505be55e5f981ce321a37ae56c5ae787cf14df9992c7fee900d719131f61  data/portainer.pub
+db2a50ac339f8b30ec6a8423c930402c1cfcb33e1f965464872c83c207b3123c  data/synthetic-user.txt
+DIGESTS sha256sum=receipt=launcher=github 785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OFFICIAL 2.45.4 https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+DIGESTS sha256sum=receipt=launcher=github ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+OFFICIAL 2.45.3 https://github.com/portainer/portainer/releases/download/2.45.3/portainer-2.45.3-linux-amd64.tar.gz bytes=44172112 sha256=ab4ed7d58855f37d94c58d0a4316da5a1c13348269268a64486664a04de3b6a1
+FOLDER /var/tmp/shift-linux-f.cafa342e/servizi/h/c/portainer-ce/profile/data/shiftanything/apps/portainer-ce version=2.45.4 archive=portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc identity-file-sha256=49d57e9b35aa0fe1ae379db93ea6a4255e628b30c2435d5d55c43bc3db9875c9
+PASS portainer-ce update 1526 ms Portainer Community Edition updated to 2.45.4
+2026-12-08T15:57:46+00:00	DATA SAME after update
+DIGESTS sha256sum=receipt=launcher=github 785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OFFICIAL 2.45.4 https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OPENED portainer-ce 280 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+## GET http://127.0.0.1:9000/api/system/status
+HTTP/1.1 200 OK
+Content-Security-Policy: script-src 'self' https://js.hsforms.net https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; object-src 'none'; frame-ancestors 'none'; frame-src https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+Date: Tue, 08 Dec 2026 15:57:47 GMT
+Content-Length: 72
+
+{"Version":"2.45.4","InstanceID":"217db4a1-7fee-43c8-b504-fc920bc7d1d9"}
+## listening
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*          
+LISTEN 0      4096                                127.0.0.1:9000       0.0.0.0:*    users:(("portainer",pid=2929253,fd=8))   
+LISTEN 0      4096                                127.0.0.1:9443       0.0.0.0:*    users:(("portainer",pid=2929253,fd=10))  
+LISTEN 0      4096                                127.0.0.1:8000       0.0.0.0:*    users:(("portainer",pid=2929253,fd=7))   
+OPENED portainer-ce 280 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+PASS portainer-ce open-new 280 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+2026-12-08T15:57:47+00:00	STOPPED at close of the launcher (new): nothing listens on 9000, no process in the folder
+DIGESTS sha256sum=receipt=launcher=github 785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OFFICIAL 2.45.4 https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+PASS portainer-ce open-refused 40 ms: `--listen` is refused: the reviewed recipe sets the address, the port and the data folder
+2026-12-08T15:58:06+00:00	NO listener on 0.0.0.0 after the refused launch
+DIGESTS sha256sum=receipt=launcher=github 785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OFFICIAL 2.45.4 https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+PASS portainer-ce remove 80 ms Portainer Community Edition was removed
+2026-12-08T15:58:07+00:00	DATA SAME after removal
+DIGESTS sha256sum=receipt=launcher=github 785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OFFICIAL 2.45.4 https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+FOLDER /var/tmp/shift-linux-f.cafa342e/servizi/h/c/portainer-ce/profile/data/shiftanything/apps/portainer-ce version=2.45.4 archive=portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc identity-file-sha256=49d57e9b35aa0fe1ae379db93ea6a4255e628b30c2435d5d55c43bc3db9875c9
+PASS portainer-ce install 1227 ms Portainer Community Edition installed: 2.45.4
+DIGESTS sha256sum=receipt=launcher=github 785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OFFICIAL 2.45.4 https://github.com/portainer/portainer/releases/download/2.45.4/portainer-2.45.4-linux-amd64.tar.gz bytes=44210087 sha256=785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc
+OPENED portainer-ce 281 ms Portainer Community Edition is running without a window and answers on 127.0.0.1:9000
+PASS portainer-ce open-remove 281 ms: running service stopped by the removal: Portainer Community Edition was removed
+2026-12-08T15:58:27+00:00	STOPPED before the removal: the removal succeeded with the service running, nothing listens on 9000
+2026-12-08T15:58:27+00:00	synthetic data SAME after the second removal
+2026-12-08T15:58:27+00:00	PASS NATIVE SERVICE CYCLE portainer-ce; DATA KEPT

@@ -1,0 +1,14 @@
+## GET http://127.0.0.1:4533/ping
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Permissions-Policy: autoplay=(), camera=(), microphone=(), usb=()
+Referrer-Policy: same-origin
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Date: Tue, 08 Dec 2026 15:56:41 GMT
+Content-Length: 1
+
+.
+## listening
+LISTEN 0      4096                                127.0.0.1:4533       0.0.0.0:*          

@@ -1,0 +1,4 @@
+DIGESTS sha256sum=receipt=launcher=github 27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OFFICIAL v0.65.0 https://github.com/navidrome/navidrome/releases/download/v0.65.0/navidrome_0.65.0_linux_amd64.tar.gz bytes=26428854 sha256=27a0509daa301c42a8e2b72acbec5152ac549b53f34f882eb48354c68ee7a3e8
+OPENED navidrome 280 ms Navidrome is running without a window and answers on 127.0.0.1:4533
+PASS navidrome open-remove 280 ms: running service stopped by the removal: Navidrome was removed

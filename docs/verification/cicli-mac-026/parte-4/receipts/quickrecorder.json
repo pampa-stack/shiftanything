@@ -1,0 +1,36 @@
+{
+  "id": "quickrecorder",
+  "attempts": [
+    {
+      "id": "quickrecorder",
+      "tag": "1.6.9",
+      "url": "https://github.com/lihaoyun6/QuickRecorder/releases/download/1.6.9/QuickRecorder_v1.6.9.dmg",
+      "source": "https://github.com/lihaoyun6/QuickRecorder/releases/tag/1.6.9",
+      "at": "2026-12-08T01:11:36+0100",
+      "checks": {
+        "bundles": [
+          "QuickRecorder.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.lihaoyun6.QuickRecorder",
+          "CFBundleShortVersionString": "1.6.9",
+          "CFBundleVersion": "169",
+          "CFBundleExecutable": "QuickRecorder"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.lihaoyun6.QuickRecorder",
+          "TeamIdentifier=L4T783637F"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "origin=Apple Development: lihaoyun11@gmail.com (RLYLNV942Y)"
+        ]
+      },
+      "bytes": 4651431,
+      "sha256": "5a5901ff071a8a081c13224ffa8fa749c73e107b05b856b37e4368ac03d70ed0",
+      "stop": "notarizzazione Developer ID non accettata",
+      "filter_version": "V1"
+    }
+  ]
+}

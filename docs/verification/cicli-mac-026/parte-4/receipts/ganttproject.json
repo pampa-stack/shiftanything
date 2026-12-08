@@ -1,0 +1,37 @@
+{
+  "id": "ganttproject",
+  "attempts": [
+    {
+      "id": "ganttproject",
+      "tag": "ganttproject-3.3.3330",
+      "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.3.3330/ganttproject-3.3.3330-silicon.dmg",
+      "source": "https://github.com/bardsoftware/ganttproject/releases/tag/ganttproject-3.3.3330",
+      "at": "2026-12-08T00:58:05+0100",
+      "checks": {
+        "bundles": [
+          "GanttProject.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.bardsoftware.ganttproject",
+          "CFBundleShortVersionString": "3.3.3330",
+          "CFBundleVersion": "3.3.3330",
+          "CFBundleExecutable": "GanttProject"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.bardsoftware.ganttproject",
+          "TeamIdentifier=QDCH4KTVP7"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "source=Developer ID",
+          "origin=Developer ID Application: BarD Software s.r.o (QDCH4KTVP7)"
+        ]
+      },
+      "bytes": 145964544,
+      "sha256": "79913bd7fbb25ca313fc1429e8b2fcd05afe667d4ad513c6409b16f9e3f66257",
+      "stop": "notarizzazione Developer ID non accettata",
+      "filter_version": "V1"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "pixelorama",
+  "attempts": [
+    {
+      "id": "pixelorama",
+      "tag": "v1.2.4",
+      "url": "https://github.com/Orama-Interactive/Pixelorama/releases/download/v1.2.4/Pixelorama-Mac.dmg",
+      "source": "https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.2.4",
+      "at": "2026-12-08T00:40:33+0100",
+      "checks": {
+        "bundles": [
+          "Pixelorama.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.orama-interactive.pixelorama",
+          "CFBundleShortVersionString": "1.2.4",
+          "CFBundleVersion": "1.2.4",
+          "CFBundleExecutable": "Pixelorama"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.orama-interactive.pixelorama",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 72186942,
+      "sha256": "aef909572cb008174e758fbc36998823363e44d9eaffa974b156d4284c549ce7",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

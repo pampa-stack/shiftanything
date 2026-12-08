@@ -1,0 +1,19 @@
+{
+  "id": "rawtherapee",
+  "attempts": [
+    {
+      "id": "rawtherapee",
+      "tag": "5.13",
+      "url": "https://github.com/RawTherapee/RawTherapee/releases/download/5.13/RawTherapee_MacOS_26.0_Universal_5.13.zip",
+      "source": "https://github.com/RawTherapee/RawTherapee/releases/tag/5.13",
+      "at": "2026-12-08T00:37:30+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 163367004,
+      "sha256": "795a32a688afa5b127dfd768c25c77649859ababa206352e865f6587c66c45a7",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

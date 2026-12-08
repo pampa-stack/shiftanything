@@ -1,0 +1,19 @@
+{
+  "id": "nicotine",
+  "attempts": [
+    {
+      "id": "nicotine",
+      "tag": "3.3.11",
+      "url": "https://github.com/nicotine-plus/nicotine-plus/releases/download/3.3.11/macos-arm64-installer.zip",
+      "source": "https://github.com/nicotine-plus/nicotine-plus/releases/tag/3.3.11",
+      "at": "2026-12-08T00:40:18+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 65369196,
+      "sha256": "e1bd79807741071c31b2de7eabc05e4da2102aab3030fe8f2bd1d36e014d0899",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

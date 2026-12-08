@@ -1,0 +1,38 @@
+{
+  "id": "frpc-desktop",
+  "attempts": [
+    {
+      "id": "frpc-desktop",
+      "tag": "v2.0.3",
+      "url": "https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_universal.dmg",
+      "source": "https://github.com/luckjiawei/frpc-desktop/releases/tag/v2.0.3",
+      "at": "2026-12-08T01:29:21+0100",
+      "checks": {
+        "bundles": [
+          "Frpc-Desktop.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "Frpc-Desktop.app",
+            "identity": {
+              "CFBundleIdentifier": "priv.liujiawei.frpc.desktop",
+              "CFBundleShortVersionString": "2.0.3",
+              "CFBundleVersion": "2.0.3",
+              "CFBundleExecutable": "frpc-desktop"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=frpc_desktop",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/Frpc-Desktop.app: code object is not signed at all\n"
+          }
+        ]
+      },
+      "bytes": 13580111,
+      "sha256": "275da5d78229a85c6e961f8e16736493489bc155f8d4c2217b709262e2de8a52",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

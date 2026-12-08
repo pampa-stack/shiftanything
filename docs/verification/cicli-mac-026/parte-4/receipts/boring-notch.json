@@ -1,0 +1,41 @@
+{
+  "id": "boring-notch",
+  "attempts": [
+    {
+      "id": "boring-notch",
+      "tag": "v2.7.3",
+      "url": "https://github.com/TheBoredTeam/boring.notch/releases/download/v2.7.3/boringNotch.dmg",
+      "source": "https://github.com/TheBoredTeam/boring.notch/releases/tag/v2.7.3",
+      "at": "2026-12-08T01:18:04+0100",
+      "checks": {
+        "bundles": [
+          "boringNotch.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "boringNotch.app",
+            "identity": {
+              "CFBundleIdentifier": "theboringteam.boringnotch",
+              "CFBundleShortVersionString": "2.7.3",
+              "CFBundleVersion": "271",
+              "CFBundleExecutable": "boringNotch"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=theboringteam.boringnotch",
+              "TeamIdentifier=JPWMG84CH8"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "origin=Apple Development: me@iamharsh.dev (HFX4TSQ68H)"
+            ]
+          }
+        ]
+      },
+      "bytes": 9727030,
+      "sha256": "23786382548d33c59b309db558e513a92e3f95b63d611544dcddf5d196e46698",
+      "stop": "notarizzazione Developer ID non accettata",
+      "filter_version": "V2"
+    }
+  ]
+}

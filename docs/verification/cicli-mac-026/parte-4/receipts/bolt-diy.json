@@ -1,0 +1,33 @@
+{
+  "id": "bolt-diy",
+  "attempts": [
+    {
+      "id": "bolt-diy",
+      "tag": "v1.0.3",
+      "url": "https://github.com/stackblitz-labs/bolt.diy/releases/download/v1.0.3/Bolt.Local-1.0.3-arm64.dmg",
+      "source": "https://github.com/stackblitz-labs/bolt.diy/releases/tag/v1.0.3",
+      "at": "2026-12-08T01:02:57+0100",
+      "checks": {
+        "bundles": [
+          "Bolt Local.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.stackblitz.bolt.diy",
+          "CFBundleShortVersionString": "1.0.3",
+          "CFBundleVersion": "1.0.3",
+          "CFBundleExecutable": "Bolt Local"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Electron",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/Bolt Local.app: code has no resources but signature indicates they must be present\n"
+      },
+      "bytes": 291237200,
+      "sha256": "1cb6b9332777aa64039f2b0044ca98ee16d0394f6106516895256a44e6af37f9",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

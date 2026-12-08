@@ -1,0 +1,33 @@
+{
+  "id": "drawpile",
+  "attempts": [
+    {
+      "id": "drawpile",
+      "tag": "2.3.1",
+      "url": "https://github.com/drawpile/Drawpile/releases/download/2.3.1/Drawpile-2.3.1-arm64.dmg",
+      "source": "https://github.com/drawpile/Drawpile/releases/tag/2.3.1",
+      "at": "2026-12-08T01:04:59+0100",
+      "checks": {
+        "bundles": [
+          "Drawpile.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "net.drawpile.DrawpileClient",
+          "CFBundleShortVersionString": "2.3.1",
+          "CFBundleVersion": "2.3.1",
+          "CFBundleExecutable": "Drawpile"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=Drawpile",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/Drawpile.app: code has no resources but signature indicates they must be present\n"
+      },
+      "bytes": 32281538,
+      "sha256": "37ee88585585b9149e4dbc679e3a821f785814aaa85054591955e53ef0999fad",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

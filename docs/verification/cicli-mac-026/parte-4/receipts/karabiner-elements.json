@@ -1,0 +1,22 @@
+{
+  "id": "karabiner-elements",
+  "attempts": [
+    {
+      "id": "karabiner-elements",
+      "tag": "v17.0.0",
+      "url": "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v17.0.0/Karabiner-Elements-17.0.0.dmg",
+      "source": "https://github.com/pqrs-org/Karabiner-Elements/releases/tag/v17.0.0",
+      "at": "2026-12-08T01:17:26+0100",
+      "checks": {
+        "bundles": [],
+        "archive_entries": [
+          "Karabiner-Elements.pkg"
+        ]
+      },
+      "bytes": 36850918,
+      "sha256": "97730c7d4dc831cf2fb5b5ee534ed19f885b205bf8470bf6b201f932046a53aa",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V2"
+    }
+  ]
+}

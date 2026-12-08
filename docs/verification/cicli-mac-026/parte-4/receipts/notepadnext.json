@@ -1,0 +1,33 @@
+{
+  "id": "notepadnext",
+  "attempts": [
+    {
+      "id": "notepadnext",
+      "tag": "v0.15",
+      "url": "https://github.com/dail8859/NotepadNext/releases/download/v0.15/NotepadNext-v0.15-arm64.dmg",
+      "source": "https://github.com/dail8859/NotepadNext/releases/tag/v0.15",
+      "at": "2026-12-08T00:44:12+0100",
+      "checks": {
+        "bundles": [
+          "NotepadNext.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "io.github.dail8859.NotepadNext",
+          "CFBundleShortVersionString": "",
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "NotepadNext"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=NotepadNext",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "<package>/mount/NotepadNext.app: code has no resources but signature indicates they must be present\n"
+      },
+      "bytes": 27752757,
+      "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "lmms",
+  "attempts": [
+    {
+      "id": "lmms",
+      "tag": "v1.2.2",
+      "url": "https://github.com/LMMS/lmms/releases/download/v1.2.2/lmms-1.2.2-mac10.13.dmg",
+      "source": "https://github.com/LMMS/lmms/releases/tag/v1.2.2",
+      "at": "2026-12-08T00:39:49+0100",
+      "checks": {
+        "bundles": [
+          "LMMS.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "io.lmms",
+          "CFBundleShortVersionString": "1.2.2",
+          "CFBundleVersion": "1.2.2",
+          "CFBundleExecutable": "LMMS"
+        },
+        "archs": "x86_64"
+      },
+      "bytes": 39008833,
+      "sha256": "e5aa82086dc67817a763f3e54aa0786cdca590f26981584c07f9ff2ff1fb0503",
+      "stop": "main senza arm64",
+      "filter_version": "V1"
+    }
+  ]
+}

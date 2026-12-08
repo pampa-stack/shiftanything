@@ -1,0 +1,19 @@
+{
+  "id": "listmonk",
+  "attempts": [
+    {
+      "id": "listmonk",
+      "tag": "v6.2.0",
+      "url": "https://github.com/knadh/listmonk/releases/download/v6.2.0/listmonk_6.2.0_darwin_arm64.tar.gz",
+      "source": "https://github.com/knadh/listmonk/releases/tag/v6.2.0",
+      "at": "2026-12-08T01:14:31+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 9326180,
+      "sha256": "692ebcbec722319c1d0c7705ea0d7191e1be38e8ec40b417f2f9210fbe4c601b",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

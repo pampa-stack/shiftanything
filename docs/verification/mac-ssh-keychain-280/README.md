@@ -108,3 +108,27 @@ significa esclusivamente bash-n, non shellcheck. Il broker Swift controlla il
 percorso sotto HOME ma non il marker, controllato dal chiamante Python. La guardia
 Doop tratta gli altri sistemi diversamente da Koharu, senza cambiare qualifiche
 attuali. Nessuno di questi limiti è presentato come nuova verifica riuscita.
+
+## Arresto sulle preferenze esterne — #323
+
+La parte 4 aggiunge un controllo dei metadati in `Library/Preferences` e
+`ByHost` della home dell'account, ricavata dal database utenti anziché da
+`HOME`. Non legge i valori. File nuovi, modificati o rimossi fanno fallire la
+prova con `STOP` e l'elenco dei percorsi; directory non leggibili o symlink
+impediscono il lancio. La guardia controlla prima, durante e dopo il comando,
+ferma il gruppo dei processi di prova e i processi nella sola `Applications`
+privata. Non cancella i residui personali. Il confronto e l'eventuale ripristino
+di default/lista del portachiavi restano attivi anche in caso di errore.
+
+Il campionamento avviene ogni 0,1 secondi: non impedisce la prima scrittura
+e può perdere un file creato e cancellato interamente fra due letture. Una
+modifica contemporanea fatta da un altro processo provoca comunque uno STOP;
+il rilevatore non attribuisce la scrittura all'app. Non è una sandbox né una
+prova dell'assenza di modifiche nel resto della home. Le app con Qt o importazioni
+CFPreferences/NSUserDefaults senza destinazione privata dimostrata vengono
+escluse già dal filtro statico della parte 4.
+
+[Regressioni e limiti della prova](../cicli-mac-026/parte-4/preflight.md):
+quattro nuovi casi, inclusa una scrittura sintetica esterna da un vero processo
+figlio arrestato dalla guardia; nessuna scrittura di prova nelle preferenze
+personali. I 16 test complessivi del helper passano sull'Air.

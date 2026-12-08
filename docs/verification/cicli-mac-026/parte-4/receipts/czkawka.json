@@ -1,0 +1,19 @@
+{
+  "id": "czkawka",
+  "attempts": [
+    {
+      "id": "czkawka",
+      "tag": "12.0.2",
+      "url": "https://github.com/qarmin/czkawka/releases/download/12.0.2/mac_krokiet_all_backends_arm64.zip",
+      "source": "https://github.com/qarmin/czkawka/releases/tag/12.0.2",
+      "at": "2026-12-08T00:37:14+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 29354182,
+      "sha256": "b7514b5963b585bb6e103534ef4e2ec883b2f1a135a2c74323f413f3c7d260f5",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "lrcget",
+  "attempts": [
+    {
+      "id": "lrcget",
+      "tag": "2.2.2",
+      "url": "https://github.com/tranxuanthang/lrcget/releases/download/2.2.2/LRCGET_2.2.2_aarch64.dmg",
+      "source": "https://github.com/tranxuanthang/lrcget/releases/tag/2.2.2",
+      "at": "2026-12-08T01:22:36+0100",
+      "checks": {
+        "bundles": [
+          "LRCGET.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "LRCGET.app",
+            "identity": {
+              "CFBundleIdentifier": "net.lrclib.lrcget",
+              "CFBundleShortVersionString": "2.2.2",
+              "CFBundleVersion": "2.2.2",
+              "CFBundleExecutable": "LRCGET"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=net.lrclib.lrcget",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 80833210,
+      "sha256": "6e168e36b437254df77d8e3da5d7756d606db556aa0045ef1bc1a2fc532d3cd2",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

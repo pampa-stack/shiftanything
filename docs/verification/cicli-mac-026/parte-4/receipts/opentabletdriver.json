@@ -1,0 +1,33 @@
+{
+  "id": "opentabletdriver",
+  "attempts": [
+    {
+      "id": "opentabletdriver",
+      "tag": "v0.6.8.1",
+      "url": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/download/v0.6.8.1/OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
+      "source": "https://github.com/OpenTabletDriver/OpenTabletDriver/releases/tag/v0.6.8.1",
+      "at": "2026-12-08T00:42:42+0100",
+      "checks": {
+        "bundles": [
+          "OpenTabletDriver.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "net.opentabletdriver",
+          "CFBundleShortVersionString": "1.0",
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "OpenTabletDriver.UX.MacOS"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=net.opentabletdriver",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 102441312,
+      "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

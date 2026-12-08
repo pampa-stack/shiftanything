@@ -1,0 +1,22 @@
+{
+  "id": "dosbox-x",
+  "attempts": [
+    {
+      "id": "dosbox-x",
+      "tag": "dosbox-x-v2026.12.01",
+      "url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-arm64-2026.12.01.zip",
+      "source": "https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.12.01",
+      "at": "2026-12-08T00:40:58+0100",
+      "checks": {
+        "bundles": [
+          "dosbox-x-sdl2/dosbox-x.app",
+          "dosbox-x/dosbox-x.app"
+        ]
+      },
+      "bytes": 94487400,
+      "sha256": "e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "lulu",
+  "attempts": [
+    {
+      "id": "lulu",
+      "tag": "v4.6.0",
+      "url": "https://github.com/objective-see/LuLu/releases/download/v4.6.0/LuLu_4.6.0.dmg",
+      "source": "https://github.com/objective-see/LuLu/releases/tag/v4.6.0",
+      "at": "2026-12-08T01:16:30+0100",
+      "checks": {
+        "bundles": [
+          "LuLu.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "LuLu.app",
+            "identity": {
+              "CFBundleIdentifier": "com.objective-see.lulu.app",
+              "CFBundleShortVersionString": "4.6.0",
+              "CFBundleVersion": "4.6.0",
+              "CFBundleExecutable": "LuLu"
+            },
+            "archs": "x86_64 arm64",
+            "signature_identity": [
+              "Identifier=com.objective-see.lulu.app",
+              "TeamIdentifier=VBG97UB4TA"
+            ],
+            "codesign": "PASS",
+            "gatekeeper": [
+              "source=Notarized Developer ID",
+              "origin=Developer ID Application: Objective-See, LLC (VBG97UB4TA)"
+            ],
+            "permissions": "PERMISSION Contents/Library/SystemExtensions NSSystemExtensionUsageDescription com.apple.developer.networking.networkextension com.apple.developer.system-extension.install"
+          }
+        ]
+      },
+      "bytes": 6737625,
+      "sha256": "dae17df4829c0974376cba7d4340a6d69f0d54ab02e7f763cac81ba3f735c6f9",
+      "stop": "permessi TCC/AppleEvents/App Sandbox rilevati",
+      "filter_version": "V2"
+    }
+  ]
+}

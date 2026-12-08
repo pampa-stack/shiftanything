@@ -1,0 +1,19 @@
+{
+  "id": "surge-xt",
+  "attempts": [
+    {
+      "id": "surge-xt",
+      "tag": "Nightly",
+      "url": "https://github.com/surge-synthesizer/surge/releases/download/Nightly/surge-xt-macOS-NIGHTLY-2026-12-07-4172b44.dmg",
+      "source": "https://github.com/surge-synthesizer/surge/releases/tag/Nightly",
+      "at": "2026-12-08T01:12:07+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 475103376,
+      "sha256": "126a7bda07cc17b139e0b2076cae966513fb40d3c17307523f7fbab14ddcb8dc",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

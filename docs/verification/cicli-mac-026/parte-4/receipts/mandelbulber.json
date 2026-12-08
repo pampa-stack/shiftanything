@@ -1,0 +1,36 @@
+{
+  "id": "mandelbulber",
+  "attempts": [
+    {
+      "id": "mandelbulber",
+      "tag": "2.35",
+      "url": "https://github.com/buddhi1980/mandelbulber2/releases/download/2.35/mandelbulber2-macOS-2.35-xcode15.4-m1.dmg",
+      "source": "https://github.com/buddhi1980/mandelbulber2/releases/tag/2.35",
+      "at": "2026-12-08T01:07:45+0100",
+      "checks": {
+        "bundles": [
+          "mandelbulber2.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.mandelbulber.mandelbulber2",
+          "CFBundleShortVersionString": null,
+          "CFBundleVersion": null,
+          "CFBundleExecutable": "mandelbulber2"
+        },
+        "archs": "arm64",
+        "signature_identity": [
+          "Identifier=com.mandelbulber.mandelbulber2",
+          "TeamIdentifier=5JPHGJ2993"
+        ],
+        "codesign": "PASS",
+        "gatekeeper": [
+          "origin=Apple Development: Krzysztof Marczak (66KZQHQ435)"
+        ]
+      },
+      "bytes": 299087904,
+      "sha256": "534fd39bb50ab787c4b76e858ae125debe331d4d45401624413c37aa28c1364b",
+      "stop": "notarizzazione Developer ID non accettata",
+      "filter_version": "V1"
+    }
+  ]
+}

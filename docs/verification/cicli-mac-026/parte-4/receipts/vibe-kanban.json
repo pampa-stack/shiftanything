@@ -1,0 +1,19 @@
+{
+  "id": "vibe-kanban",
+  "attempts": [
+    {
+      "id": "vibe-kanban",
+      "tag": "v0.1.48.1796459290",
+      "url": "https://github.com/BloopAI/vibe-kanban/releases/download/v0.1.48.1796459290/macos-arm64-vibe-kanban.zip",
+      "source": "https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290",
+      "at": "2026-12-08T00:56:05+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 48820331,
+      "sha256": "d2168db72381d00ceeb4d6dbf21ea77e87e0362c337140f44e0796034dc1d2dc",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

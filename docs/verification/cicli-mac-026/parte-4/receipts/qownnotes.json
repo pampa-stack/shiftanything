@@ -1,0 +1,33 @@
+{
+  "id": "qownnotes",
+  "attempts": [
+    {
+      "id": "qownnotes",
+      "tag": "v26.12.5",
+      "url": "https://github.com/pbek/QOwnNotes/releases/download/v26.12.5/QOwnNotes.dmg",
+      "source": "https://github.com/pbek/QOwnNotes/releases/tag/v26.12.5",
+      "at": "2026-12-08T00:51:38+0100",
+      "checks": {
+        "bundles": [
+          "QOwnNotes.app"
+        ],
+        "identity": {
+          "CFBundleIdentifier": "com.PBE.QOwnNotes",
+          "CFBundleShortVersionString": "26.12.5",
+          "CFBundleVersion": "26.12.5",
+          "CFBundleExecutable": "QOwnNotes"
+        },
+        "archs": "x86_64 arm64",
+        "signature_identity": [
+          "Identifier=com.PBE.QOwnNotes",
+          "TeamIdentifier=not set"
+        ],
+        "codesign": "PASS"
+      },
+      "bytes": 59315636,
+      "sha256": "1d05ac5c95a42f1d51eef44fcd65b1d796924bc7eb88929131f79d3285c90d1c",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V1"
+    }
+  ]
+}

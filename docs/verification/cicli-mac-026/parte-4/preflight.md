@@ -56,3 +56,14 @@ soltanto i test mirati. Nessun test indebolito e nessuna dipendenza installata.
 [Test core/fmt/clippy](core-after-main.txt), [Python mirati/helper/Node](python-node-after-main.txt)
 verdi. I due moduli Rust modificati nelle parti precedenti non sono toccati
 in questa PR; nessuna prova native/GUI/wasm di questa parte viene dichiarata.
+
+
+Il controllo delle **16 PR attualmente aperte** conferma zero ulteriori
+qualifiche Mac: [seconda fotografia](pr-snapshot-final.json). Il censimento
+include anche le release pubblicate in repository distinte da quella del
+sorgente (Nextcloud e Surge XT). Un seguito delle pagine ufficiali ha trovato
+anche il pacchetto arm64 di Zim, distribuito sul GitLab indicato dal progetto.
+Le [ricevute per pacchetto](receipts/) contengono URL pubblico, SHA256 misurato
+quando il download termina, metadati e primo motivo di arresto. Gli esiti
+preliminari del filtro V1 sono conservati insieme alle ripetizioni V2; un
+errore di lipo su un launcher non Mach-O non viene chiamato Intel.

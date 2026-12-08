@@ -1,0 +1,38 @@
+{
+  "id": "easytier",
+  "attempts": [
+    {
+      "id": "easytier",
+      "tag": "v2.6.4",
+      "url": "https://github.com/EasyTier/EasyTier/releases/download/v2.6.4/easytier-gui_2.6.4_aarch64.dmg",
+      "source": "https://github.com/EasyTier/EasyTier/releases/tag/v2.6.4",
+      "at": "2026-12-08T01:16:42+0100",
+      "checks": {
+        "bundles": [
+          "easytier-gui.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "easytier-gui.app",
+            "identity": {
+              "CFBundleIdentifier": "com.kkrainbow.easytier",
+              "CFBundleShortVersionString": "2.6.4",
+              "CFBundleVersion": "2.6.4",
+              "CFBundleExecutable": "easytier-gui"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=easytier_gui-16be4fbd548667b9",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "<package>/content-0/easytier-gui.app: code has no resources but signature indicates they must be present\n"
+          }
+        ]
+      },
+      "bytes": 12749698,
+      "sha256": "29358d4b565f890b872c72092aa6391636700aae229b3a6baedaf9544b1d1407",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

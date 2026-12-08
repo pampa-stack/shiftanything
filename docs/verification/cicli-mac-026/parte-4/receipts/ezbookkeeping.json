@@ -1,0 +1,19 @@
+{
+  "id": "ezbookkeeping",
+  "attempts": [
+    {
+      "id": "ezbookkeeping",
+      "tag": "v2.2.0",
+      "url": "https://github.com/mayswind/ezbookkeeping/releases/download/v2.2.0/ezbookkeeping-v2.2.0-macos-arm64.tar.gz",
+      "source": "https://github.com/mayswind/ezbookkeeping/releases/tag/v2.2.0",
+      "at": "2026-12-08T01:00:24+0100",
+      "checks": {
+        "bundles": []
+      },
+      "bytes": 23152243,
+      "sha256": "9efb85cb5e9226e6712cd6a4284e43231cae459a1b9872daa596cf2d00004cf7",
+      "stop": "nessun bundle app unico; eventuali pkg/helper non eseguiti",
+      "filter_version": "V1"
+    }
+  ]
+}

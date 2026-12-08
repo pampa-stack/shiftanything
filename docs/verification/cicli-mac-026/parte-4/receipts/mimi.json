@@ -1,0 +1,38 @@
+{
+  "id": "mimi",
+  "attempts": [
+    {
+      "id": "mimi",
+      "tag": "v1.7.16",
+      "url": "https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_aarch64.dmg",
+      "source": "https://github.com/yuxino/Mimi/releases/tag/v1.7.16",
+      "at": "2026-12-08T01:27:06+0100",
+      "checks": {
+        "bundles": [
+          "mimi.app"
+        ],
+        "bundle_checks": [
+          {
+            "bundle": "mimi.app",
+            "identity": {
+              "CFBundleIdentifier": "app.yuxino.mimi",
+              "CFBundleShortVersionString": "1.7.16",
+              "CFBundleVersion": "1.7.16",
+              "CFBundleExecutable": "mimi"
+            },
+            "archs": "arm64",
+            "signature_identity": [
+              "Identifier=app.yuxino.mimi",
+              "TeamIdentifier=not set"
+            ],
+            "codesign": "PASS"
+          }
+        ]
+      },
+      "bytes": 8843954,
+      "sha256": "57086be72ca434f70d8ff573c8e413a8a3b1ec87d51c5cc9264880ac9127959e",
+      "stop": "firma Developer ID valida assente",
+      "filter_version": "V2"
+    }
+  ]
+}

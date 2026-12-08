@@ -166,16 +166,6 @@ pub fn render(app: &CraftApp, appimage: &Path, icon: bool) -> Option<String> {
     text.push_str(&format!("Name={}\n", value(app.name)));
     text.push_str(&format!("Comment={}\n", value(app.tagline)));
     text.push_str(&format!("Exec={exec}"));
-    // A program without a window starts with the arguments its recipe reviewed (loopback address, data in its folder).
-    if let Some(service) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).and_then(|recipe| recipe.service.as_ref()) {
-        if !service.env.is_empty() {
-            let assignments: Vec<String> = service.env.iter().map(|(name, value)| format!("{name}={value}")).collect();
-            text = text.replacen("Exec=", &format!("Exec=env {} ", assignments.join(" ")), 1);
-        }
-        for arg in service.args {
-            text.push_str(&format!(" {}", exec_arg(arg)));
-        }
-    }
     if let Some(flag) = appimage_runtime_flag(app, appimage) {
         text.push(' ');
         text.push_str(flag);
@@ -202,15 +192,6 @@ pub fn is_ours(text: &str) -> bool {
     text.lines().any(|l| l.trim() == MARKER)
 }
 
-/// One reviewed argument as an `Exec=` word: quoted when it has anything besides letters, digits and `-_./:=,`.
-fn exec_arg(arg: &str) -> String {
-    if arg.chars().all(|c| c.is_ascii_alphanumeric() || "-_./:=,".contains(c)) {
-        arg.to_owned()
-    } else {
-        format!("\"{}\"", arg.replace('\\', "\\\\").replace('"', "\\\""))
-    }
-}
-
 /// The program an entry's `Exec=` runs: its first argument, unquoted. Reads the launcher's own
 /// quoting and the plain `Exec="<path>" %F` the apps' AppImages write for themselves.
 pub fn exec_program(text: &str) -> Option<String> {
@@ -233,20 +214,8 @@ pub fn exec_program(text: &str) -> Option<String> {
         }
     }
     let mut out = String::new();
-    // A program without a window may start with `env NAME=value`: the program is what follows.
-    let mut rest = unescaped.trim_start();
-    if let Some(after) = rest.strip_prefix("env ") {
-        rest = after.trim_start();
-        while let Some((word, tail)) = rest.split_once(' ') {
-            if word.contains('=') && !word.starts_with('"') {
-                rest = tail.trim_start();
-            } else {
-                break;
-            }
-        }
-    }
-    let mut chars = rest.chars();
-    if rest.starts_with('"') {
+    let mut chars = unescaped.trim_start().chars();
+    if unescaped.trim_start().starts_with('"') {
         chars.next();
         loop {
             match chars.next()? {
@@ -356,14 +325,5 @@ mod tests {
         assert!(!is_ours(theirs));
         assert_eq!(exec_program("[Desktop Entry]\nExec=photocraft %F\n").as_deref(), Some("photocraft"));
         assert_eq!(exec_program("[Desktop Entry]\nName=x\n"), None);
-    }
-
-    #[test]
-    fn a_program_with_an_environment_prefix_is_still_found_by_its_path() {
-        let text = "[Desktop Entry]\nExec=env A=1 B_2=x \"/home/ana/apps/memos/memos\" --port 5230\n";
-        assert_eq!(exec_program(text).as_deref(), Some("/home/ana/apps/memos/memos"));
-        assert_eq!(exec_program("[Desktop Entry]\nExec=env /bin/tool\n").as_deref(), Some("/bin/tool"));
-        assert_eq!(exec_arg("--addr"), "--addr");
-        assert_eq!(exec_arg("a b\"c"), "\"a b\\\"c\"");
     }
 }

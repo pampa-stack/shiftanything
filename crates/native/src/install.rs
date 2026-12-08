@@ -2666,6 +2666,12 @@ pub(crate) mod linux {
     /// before: its own marked menu entry, an entry pointing at a copy this install replaced, and
     /// an icon listed in `previous`.
     pub(crate) fn integrate_into(data: &Path, app: &CraftApp, appimage: &Path, replaced: &[PathBuf], previous: Option<&Record>) -> Vec<PathBuf> {
+        // A program without a window gets no menu entry: an entry would start it outside the launcher, with no
+        // stop, no refusal of the administrator, no check of the port and a data folder that follows the current folder.
+        if artcraft_launcher_core::archivi_linux::service_of(app.id, app.repo).is_some() {
+            log::info!("{}: runs without a window, so it has no menu entry; the launcher starts it", app.name);
+            return Vec::new();
+        }
         let ours_before = |p: &Path| previous.is_some_and(|r| r.files.iter().any(|f| f == p));
         let mut written = Vec::new();
         let icon = icon_path(data, app);
@@ -6024,6 +6030,20 @@ mod tests {
         assert!(result.is_err());
         let err = result.unwrap_err();
         assert!(err.starts_with("Flatpak couldn't install the bundle: "), "unexpected error: {err}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_program_without_a_window_gets_no_menu_entry() {
+        // A menu entry would start it outside the launcher: no registry, no stop, no checks of the port or the user.
+        let app = CraftApp::by_id("memos").unwrap();
+        let root = tempfile::tempdir().unwrap();
+        let data = root.path().join("share");
+        let program = root.path().join("memos/memos");
+        std::fs::create_dir_all(program.parent().unwrap()).unwrap();
+        std::fs::write(&program, b"").unwrap();
+        assert!(linux::integrate_into(&data, app, &program, &[], None).is_empty());
+        assert!(!data.exists(), "nothing was written under the menu folders");
     }
 
     #[cfg(target_os = "linux")]

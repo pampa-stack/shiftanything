@@ -70,12 +70,15 @@ impl Service {
         None
     }
 
-    /// The command line of a start: the user's own arguments first, then the recipe's, which always stay. Refused
+    /// The command line of a start: the recipe's arguments first, which always stay, then the user's. A lone `--` is refused. Refused
     /// when a user's argument names a flag the recipe sets (the address, the port, the data folder: the user's
     /// copy would come first, but a program may take the first one) or points anywhere but the loopback address.
     pub fn command_line(&self, user: &[String]) -> Result<Vec<String>, String> {
         let flags: Vec<&str> = self.args.iter().filter(|arg| arg.starts_with('-')).map(|arg| arg.split('=').next().unwrap_or(arg)).collect();
         for word in user {
+            if word == "--" {
+                return Err("`--` would turn what the reviewed recipe sets into plain words, so it is refused".into());
+            }
             let name = word.split('=').next().unwrap_or(word);
             if name.starts_with('-') && flags.contains(&name) {
                 return Err(format!("`{name}` is set by the reviewed recipe and can't be changed"));
@@ -84,7 +87,7 @@ impl Service {
                 return Err(why);
             }
         }
-        Ok(user.iter().cloned().chain(self.args.iter().map(|arg| (*arg).to_owned())).collect())
+        Ok(self.args.iter().map(|arg| (*arg).to_owned()).chain(user.iter().cloned()).collect())
     }
 }
 
@@ -895,11 +898,14 @@ mod tests {
     }
 
     #[test]
-    fn the_recipes_arguments_always_stay_and_come_after_the_users() {
+    fn the_recipes_arguments_always_stay_and_come_before_the_users() {
         let service = Service { args: &["--addr", "127.0.0.1", "--data", "./data"], env: &[], port: 5230, path: "/", status: &[200] };
         let line = |user: &[&str]| service.command_line(&user.iter().map(|word| (*word).to_owned()).collect::<Vec<_>>());
-        assert_eq!(line(&["--log-level", "debug"]).unwrap(), ["--log-level", "debug", "--addr", "127.0.0.1", "--data", "./data"]);
+        assert_eq!(line(&["--log-level", "debug"]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data", "--log-level", "debug"]);
         assert_eq!(line(&[]).unwrap(), ["--addr", "127.0.0.1", "--data", "./data"]);
+        // a lone `--` would make the recipe's own flags that follow it plain words
+        assert!(line(&["--"]).is_err());
+        assert!(line(&["--log-level", "debug", "--", "--addr"]).is_err());
         // the user can't change what the recipe sets, in either spelling
         assert!(line(&["--addr", "0.0.0.0"]).is_err());
         assert!(line(&["--data=/etc"]).is_err());

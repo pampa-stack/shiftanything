@@ -11,8 +11,11 @@
 ## Programs without a window (Linux x86_64)
 
 A reviewed `.tar.gz` recipe (`crates/core/src/archivi_linux.rs`) may declare a `Service` for a server or a daemon. The launcher
-starts it with the recipe's arguments and environment, always bound to `127.0.0.1`, with its data in a folder of the app that an
+starts it with the recipe's arguments first, then the user's (a lone `--` and any repeat of a recipe option are refused), and the recipe's environment, always bound to `127.0.0.1`, with its data in a folder of the app that an
 update keeps. "Open" succeeds only when `GET http://127.0.0.1:<port><path>` answers with one of the recipe's statuses within
 90 seconds ([#358](https://github.com/pampa-stack/shiftanything/issues/358)); until then the job ends as an error, with the reason.
 The same rules as any archive apply: a receipt for each version (name, size, SHA-256 equal to the published digest) and a
 recorded install, open, update, open, removal.
+A program without a window gets no menu entry: an entry would start it outside the launcher, with no stop and none of these
+checks. Only the launcher starts it, and it stops the whole process group (what the program started too) on close, on a failed
+check and before an update or a removal.

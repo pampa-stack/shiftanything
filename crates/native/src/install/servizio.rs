@@ -102,16 +102,34 @@ pub fn start(app_id: &str, folder: &Path, mut cmd: Command, service: &Service, l
 }
 
 fn terminate(child: &mut Child) {
-    let _ = Command::new("kill").arg("-TERM").arg(child.id().to_string()).status();
+    let group = format!("-{}", child.id());
+    // The program started in its own group (its pid is the group's id): signal the group, so what it started stops too.
+    let signal = |name: &str| Command::new("kill").arg(name).arg("--").arg(&group).status().is_ok_and(|status| status.success());
+    let group_alive = || Command::new("kill").arg("-0").arg("--").arg(&group).stderr(Stdio::null()).status().is_ok_and(|s| s.success());
+    if !signal("-TERM") {
+        log::warn!("couldn't send the stop signal to the service (pid {})", child.id());
+    }
     let end = Instant::now() + Duration::from_secs(10);
     while Instant::now() < end {
-        if matches!(child.try_wait(), Ok(Some(_))) {
+        let main_gone = matches!(child.try_wait(), Ok(Some(_)));
+        if main_gone && !group_alive() {
             return;
         }
         std::thread::sleep(Duration::from_millis(50));
     }
-    let _ = child.kill();
-    let _ = child.wait();
+    if !signal("-KILL") {
+        let _ = child.kill();
+    }
+    if let Err(e) = child.wait() {
+        log::warn!("couldn't wait for the service (pid {}) to end: {e}", child.id());
+    }
+    let end = Instant::now() + Duration::from_secs(5);
+    while group_alive() && Instant::now() < end {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    if group_alive() {
+        log::error!("the service (group {}) is still running after the kill signal", child.id());
+    }
 }
 
 fn stop_pid(pid: u32) {
@@ -278,6 +296,29 @@ mod tests {
         assert!(error.contains("not the program the launcher started"), "{error}");
         squatter.join().unwrap();
         assert!(running_ids().iter().all(|id| id != "squat"));
+    }
+
+    #[test]
+    fn what_the_service_started_stops_with_it() {
+        let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
+        let (folder, pidfile) = (dir.path().join("app"), dir.path().join("child.pid"));
+        std::fs::create_dir_all(&folder).unwrap();
+        // a program that leaves a helper process behind, as a shell wrapper does
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c")
+            .arg(format!("sleep 300 & echo $! > '{}'; exec \"$0\" \"$@\"", pidfile.display()))
+            .arg(std::env::current_exe().unwrap())
+            .args(["--exact", "install::servizio::tests::service_helper", "--nocapture"])
+            .env("SHIFT_SERVICE_HELPER", port.to_string());
+        start("group", &folder, cmd, &service(port), &dir.path().join("log"), Duration::from_secs(20)).unwrap();
+        let child: u32 = std::fs::read_to_string(&pidfile).unwrap().trim().parse().unwrap();
+        assert!(Path::new(&format!("/proc/{child}")).exists(), "the helper process runs");
+        assert!(stop_in(&folder));
+        let ended = (0..40).any(|_| {
+            std::thread::sleep(Duration::from_millis(100));
+            std::fs::read_to_string(format!("/proc/{child}/stat")).map_or(true, |stat| stat.contains(") Z"))
+        });
+        assert!(ended, "the process the service left behind is stopped too");
     }
 
     #[test]

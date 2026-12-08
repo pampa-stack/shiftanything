@@ -1,0 +1,2 @@
+WM_NAME(STRING) = "OpenRGB"
+WM_CLASS(STRING) = "openrgb", "openrgb"

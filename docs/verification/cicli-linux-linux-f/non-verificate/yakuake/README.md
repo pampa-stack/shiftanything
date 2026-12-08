@@ -1,0 +1,5 @@
+# Yakuake — Linux x64, non verificata (Flathub)
+
+Il launcher ha installato, riconosciuto come suo e aggiornato Yakuake, ma l'app non si apre in un guest senza desktop KDE. L'8 dicembre 2026 il lanciatore del launcher ha risposto «it closed right after it started (exit code 139)» con l'avviso «Couldn't start kglobalaccel from org.kde.kglobalaccel.service» ([log del ciclo](lifecycle.log), sonda del commit `c241a62d`). Due prove a parte, con i permessi predefiniti dell'app (bus di sessione compreso) e uno Xvfb vuoto, danno lo stesso codice 139 e nessuna finestra: sulla revisione 26.08.3 `6ec25fa7…` con runtime KDE 6.10 ([misura](apertura-predefiniti-26.08.3.txt)) e sulla corrente `095b57ce…` con KDE 6.11 ([misura](apertura-predefiniti-corrente.txt)); le informazioni dei pacchetti sono in [prima](previous.info.txt) e [dopo](current.info.txt).
+
+Il guest è Ubuntu 24.04 con solo Xvfb, senza Plasma e senza il servizio `kglobalaccel`. Non so se con Plasma l'app parta, quindi non affermo che sia rotta: affermo che qui non si è aperta, che il ciclo non vale e che non è contata. La ricetta non è nella PR.

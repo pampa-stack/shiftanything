@@ -1,0 +1,49 @@
+2026-12-07T23:53:45+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58457804800
+PROBE_SOURCE_COMMIT da3b44e52a07044948e035c911f28bc7075eb35a (sonda; ricette provvisorie del lotto)
+DATA_SHA256_BEFORE 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA_SHA256_BEFORE 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+OFFICIAL v2.0.2 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.2/Frpc-Desktop_2.0.2_amd64.deb bytes=9006454 sha256=3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+DETECTED before refuse-install: None None
+REFUSED frpc-desktop refuse-install 721 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+OFFICIAL v2.0.2 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.2/Frpc-Desktop_2.0.2_amd64.deb bytes=9006454 sha256=3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 2, minor: 0, patch: 2 }) Deb "/usr/bin/frpc-desktop"
+DPKG frpc-desktop 2.0.2 Frpc-Desktop_2.0.2_amd64.deb bytes=9006454 sha256=3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+PASS frpc-desktop install 3012 ms "Frpc Desktop installed: 2.0.2"
+DIGESTS launcher=sha256sum=github 3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+OFFICIAL v2.0.2 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.2/Frpc-Desktop_2.0.2_amd64.deb bytes=9006454 sha256=3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+DETECTED before open-old: Some("2.0.2") Some((Deb, "/usr/bin/frpc-desktop"))
+PASS frpc-desktop open-old 5054 ms "Launch request accepted"
+CAPTURE open-old attempts=13 area=735000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Frpc-Desktop
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+OFFICIAL v2.0.3 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_amd64.deb bytes=9040896 sha256=3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+DIGESTS launcher=sha256sum=github 3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+OFFICIAL v2.0.2 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.2/Frpc-Desktop_2.0.2_amd64.deb bytes=9006454 sha256=3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+DETECTED before refuse-update: Some("2.0.2") Some((Deb, "/usr/bin/frpc-desktop"))
+REFUSED frpc-desktop refuse-update 761 ms still Some("2.0.2"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+OFFICIAL v2.0.3 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_amd64.deb bytes=9040896 sha256=3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+DIGESTS launcher=sha256sum=github 3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+OFFICIAL v2.0.2 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.2/Frpc-Desktop_2.0.2_amd64.deb bytes=9006454 sha256=3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128
+DETECTED before update: Some("2.0.2") Some((Deb, "/usr/bin/frpc-desktop"))
+DETECTED after update: Some(Version { major: 2, minor: 0, patch: 3 }) Deb "/usr/bin/frpc-desktop"
+DPKG frpc-desktop 2.0.3 Frpc-Desktop_2.0.3_amd64.deb bytes=9040896 sha256=3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+PASS frpc-desktop update 2847 ms "Frpc Desktop updated to 2.0.3"
+DIGESTS launcher=sha256sum=github 3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+OFFICIAL v2.0.3 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_amd64.deb bytes=9040896 sha256=3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+DETECTED before open-new: Some("2.0.3") Some((Deb, "/usr/bin/frpc-desktop"))
+PASS frpc-desktop open-new 5015 ms "Launch request accepted"
+CAPTURE open-new attempts=13 area=735000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194307 title=Frpc-Desktop
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+OFFICIAL v2.0.3 Deb https://github.com/luckjiawei/frpc-desktop/releases/download/v2.0.3/Frpc-Desktop_2.0.3_amd64.deb bytes=9040896 sha256=3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a
+DETECTED before remove: Some("2.0.3") Some((Deb, "/usr/bin/frpc-desktop"))
+PASS frpc-desktop remove 3530 ms "Frpc Desktop was removed"
+DATA_SHA256_AFTER 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA_SHA256_AFTER 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-07T23:56:25+00:00	PASS NATIVE CYCLE frpc-desktop; DATA KEPT

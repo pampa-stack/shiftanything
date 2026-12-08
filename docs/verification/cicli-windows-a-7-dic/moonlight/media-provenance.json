@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "open-old.png",
+      "sha256": "082489e295c322267fcbdfd479420bcc05fc0e9b76bb3aa2aaac4839e7db7569",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Moonlight"
+    },
+    {
+      "file": "open-new.png",
+      "sha256": "47c8bf458e354c5cd715ac636e6f2d126b3ae12214218bbff6a3997a7c381c24",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "QMP screendump, ritaglio sui bordi visibili della finestra Moonlight"
+    }
+  ]
+}

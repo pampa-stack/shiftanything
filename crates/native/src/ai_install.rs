@@ -483,15 +483,21 @@ fn valid_github_repo(repo: &str) -> bool {
     matches!((parts.next(), parts.next(), parts.next()), (Some(owner), Some(name), None) if valid(owner) && valid(name))
 }
 
+/// Only https://github.com/<owner>/<repo> may be cloned. Offline fixtures exist only in test builds, and only as an
+/// absolute local path: any other form (`github.com:x/y`, `git@…`, `ssh://…`, a relative path) is refused here, before
+/// git is started, so no test or caller can reach the network or `ssh` through it.
+fn check_clone_source(repo: &str) -> Result<(), String> {
+    let local_fixture = cfg!(test) && Path::new(repo).is_absolute();
+    if valid_github_repo(repo) || local_fixture {
+        return Ok(());
+    }
+    Err(format!("only https://github.com/<owner>/<repo> repositories can be cloned, not {repo}"))
+}
+
 /// Clone `repo` into `dest` (which must not exist yet, or be ours after an interrupted try)
 /// and mark it. Removal is [`remove_clone`].
 pub fn clone_repo(repo: &str, dest: &Path, entry_id: &str) -> Result<(), String> {
-    // Only https://github.com/<owner>/<repo> may be cloned. Local paths exist only in
-    // test builds, for offline fixtures; a shipped build refuses every other form.
-    let local_fixture = cfg!(test) && !repo.contains("://") && !repo.starts_with("git@");
-    if !valid_github_repo(repo) && !local_fixture {
-        return Err(format!("only https://github.com/<owner>/<repo> repositories can be cloned, not {repo}"));
-    }
+    check_clone_source(repo)?;
     if dest.exists() && marker_entry(dest).as_deref() != Some(entry_id) {
         return Err(format!("{} already exists and is not this entry's; it is left unchanged", dest.display()));
     }

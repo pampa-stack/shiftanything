@@ -1,0 +1,58 @@
+2026-12-08T00:03:09+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=37742886912
+2026-12-08T00:03:09+00:00	PROBE commit 056e05cc sha256 defb30c6c50f99c48afb71055fe315f5b0c00839045f6050ee514e37f100a289
+2026-12-08T00:03:09+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+OFFICIAL v9.29.1 AppImage https://github.com/oliverschwendener/ueli/releases/download/v9.29.1/Ueli-9.29.1.AppImage bytes=217256937 sha256=73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 9, minor: 29, patch: 1 }) Launcher "/home/qa/Applications/Ueli-9.29.1.AppImage"
+FILE /home/qa/Applications/Ueli-9.29.1.AppImage version=9.29.1 bytes=217256937 sha256=73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+PASS ueli install 3254 ms "ueli installed: 9.29.1"
+total 212176
+drwxr-xr-x  2 qa qa      4096 Dec  8 00:03 .
+drwxr-x--- 10 qa qa      4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 217256937 Dec  8 00:03 Ueli-9.29.1.AppImage
+DIGESTS launcher=sha256sum=github 73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+OFFICIAL v9.29.1 AppImage https://github.com/oliverschwendener/ueli/releases/download/v9.29.1/Ueli-9.29.1.AppImage bytes=217256937 sha256=73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+DETECTED before open-old: Some("9.29.1") Some((Launcher, "/home/qa/Applications/Ueli-9.29.1.AppImage"))
+PASS ueli open-old 5019 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=240000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194306 title=Ueli
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+2026-12-08T00:07:56+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+OFFICIAL v9.29.2 AppImage https://github.com/oliverschwendener/ueli/releases/download/v9.29.2/Ueli-9.29.2.AppImage bytes=219115309 sha256=6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+DIGESTS launcher=sha256sum=github 73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+OFFICIAL v9.29.1 AppImage https://github.com/oliverschwendener/ueli/releases/download/v9.29.1/Ueli-9.29.1.AppImage bytes=217256937 sha256=73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe
+DETECTED before update: Some("9.29.1") Some((Launcher, "/home/qa/Applications/Ueli-9.29.1.AppImage"))
+DETECTED after update: Some(Version { major: 9, minor: 29, patch: 2 }) Launcher "/home/qa/Applications/Ueli-9.29.2.AppImage"
+FILE /home/qa/Applications/Ueli-9.29.2.AppImage version=9.29.2 bytes=219115309 sha256=6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+PASS ueli update 3207 ms "ueli updated to 9.29.2"
+total 213988
+drwxr-xr-x  2 qa qa      4096 Dec  8 00:07 .
+drwxr-x--- 10 qa qa      4096 Dec  7 23:59 ..
+-rwxr-xr-x  1 qa qa 219115309 Dec  8 00:07 Ueli-9.29.2.AppImage
+2026-12-08T00:08:00+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+OFFICIAL v9.29.2 AppImage https://github.com/oliverschwendener/ueli/releases/download/v9.29.2/Ueli-9.29.2.AppImage bytes=219115309 sha256=6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+DETECTED before open-new: Some("9.29.2") Some((Launcher, "/home/qa/Applications/Ueli-9.29.2.AppImage"))
+PASS ueli open-new 5060 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=240000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194306 title=Ueli
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+2026-12-08T00:12:43+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github 6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+OFFICIAL v9.29.2 AppImage https://github.com/oliverschwendener/ueli/releases/download/v9.29.2/Ueli-9.29.2.AppImage bytes=219115309 sha256=6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2
+DETECTED before remove: Some("9.29.2") Some((Launcher, "/home/qa/Applications/Ueli-9.29.2.AppImage"))
+PASS ueli remove 120 ms "ueli was removed"
+2026-12-08T00:12:43+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-08T00:12:43+00:00	PASS NATIVE CYCLE ueli; DATA KEPT

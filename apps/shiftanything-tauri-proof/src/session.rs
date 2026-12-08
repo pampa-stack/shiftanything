@@ -923,9 +923,57 @@ mod tests {
         assert!(verified_installs(Some(linux)).contains("photocraft"));
         assert!(!verified_installs(Some(Platform { arch: Arch::Arm64, ..linux })).contains("photocraft"));
         assert!(verified_installs(Some(windows)).contains("photocraft"));
-        // Windows evidence names only apps whose official x64 MSI the launcher installs.
+        // The reviewed ZIP fixtures are the exact Windows releases exercised by the package cycles.
+        let windows_zips = [
+            ("logseq-db", "2.0.4", "Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2"),
+            (
+                "appflowy",
+                "0.15.2",
+                "AppFlowy-0.15.2-windows-x86_64.zip",
+                138_611_932,
+                "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309",
+            ),
+            ("furnace", "v0.6.8.3", "furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87"),
+            ("kando", "v3.0.1", "Kando-win32-x64-3.0.1.zip", 188_045_333, "395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"),
+            (
+                "localsend",
+                "v1.19.0",
+                "LocalSend-1.19.0-windows-x86-64.zip",
+                26_092_132,
+                "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc",
+            ),
+            ("freac", "v1.1.7", "freac-1.1.7-windows-x64.zip", 22_135_545, "ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110"),
+            (
+                "moonlight",
+                "v6.2.0",
+                "MoonlightPortable-x64-6.2.0.zip",
+                37_242_232,
+                "6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf",
+            ),
+            (
+                "caesium",
+                "v2.8.5",
+                "caesium-image-compressor-2.8.5-win-portable.zip",
+                30_106_368,
+                "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839",
+            ),
+        ];
+        // Windows evidence names only apps with a reviewed x64 MSI or the proven portable ZIP.
         for id in verified_installs(Some(windows)) {
-            assert!(artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some(), "{id} has no reviewed Windows x64 MSI");
+            if artcraft_launcher_core::release::reviewed_windows_msi_repo(id).is_some() {
+                continue;
+            }
+            let (_, tag, name, size, digest) =
+                windows_zips.iter().find(|(zip_id, ..)| id == zip_id).unwrap_or_else(|| panic!("{id} has no reviewed Windows package"));
+            let app = CraftApp::by_id(id).expect("ZIP app in the catalog");
+            let url = format!("https://github.com/{}/releases/download/{tag}/{name}", app.repo);
+            let json = serde_json::json!({"tag_name": tag, "assets": [{"name": name, "size": size, "digest": format!("sha256:{digest}"), "browser_download_url": url}]});
+            let release = artcraft_launcher_core::release::parse_github_release(&json.to_string(), app.repo).expect("reviewed release");
+            assert_eq!(compatible_asset(app, windows, &release).map(|asset| asset.name.as_str()), Some(*name), "{id} ZIP is not selectable");
+            assert!(compatible_asset(app, Platform { arch: Arch::Arm64, ..windows }, &release).is_none(), "{id} ZIP offered on ARM64");
+        }
+        for (id, ..) in windows_zips {
+            assert!(verified_installs(Some(windows)).contains(id), "{id} has a Windows ZIP recipe but no verified Windows cycle");
         }
         // And the other way round: the launcher installs a reviewed Windows MSI only for an app whose
         // whole Windows cycle passed and is in the evidence.

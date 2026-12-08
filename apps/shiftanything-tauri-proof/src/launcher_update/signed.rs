@@ -633,4 +633,42 @@ mod tests {
         assert!(check.contains("update.timeout = Some(DOWNLOAD_TOTAL)"), "the download's total limit isn't the reviewed one");
         assert!(DOWNLOAD_TOTAL > DOWNLOAD_IDLE);
     }
+
+    /// The plugin checks the signature inside `Update::download`, and its `verify_signature` is private and an `Update` cannot be built
+    /// outside the plugin (private fields, made only by a check against a running app), so a wrong signature cannot be fed to the real
+    /// path from here. What can fail here is our side of it: if `install` stopped going through `download`, or `check` let a release
+    /// without a signature or from another host through, an update would be installed unchecked. This reads those functions.
+    #[test]
+    fn the_install_goes_through_the_plugins_signed_download_and_the_check_refuses_an_unsigned_release() {
+        let source = include_str!("signed.rs").replace("\r\n", "\n");
+        let function = |head: &str| {
+            let start = source.find(head).unwrap_or_else(|| panic!("{head} is in this file"));
+            let end = start + source[start..].find("\n}\n").expect("function ends in this file");
+            &source[start..end]
+        };
+        let install = function("pub(super) async fn install(");
+        let download = install.find("update.download(").expect("install must download through the plugin, which verifies the signature");
+        for after in ["apply(", "nsis_setup(", "Staged {"] {
+            assert!(install.find(after).is_none_or(|at| at > download), "{after} must come after the verified download");
+        }
+        assert!(install.contains("download_or_signature_failed"), "a failed download or signature must stop the install");
+        assert!(!install.contains("download_url") && !install.contains("reqwest"), "the package must come only from the plugin's verified download");
+        let check = function("pub(super) async fn check(");
+        assert!(check.contains("trusted_download(&channel.endpoint, &update.download_url)"), "a package from another host must be refused");
+        assert!(check.contains("update.signature.trim().is_empty()"), "a release without a signature must be refused");
+        assert!(check.contains(".pubkey") || source.contains("pubkey"), "the channel's key must reach the plugin");
+    }
+
+    /// The local API runs the very functions the window's buttons run: if either side stopped calling `check` or `install`
+    /// (and so the signed path above), an agent could update by another road.
+    #[test]
+    fn the_window_and_the_agents_share_one_signed_path() {
+        let source = include_str!("../launcher_update.rs").replace("\r\n", "\n");
+        assert!(source.contains("check(&app).map(|(snapshot, _)| snapshot)"), "the window's check button");
+        assert!(source.contains("install(&app).map(|(snapshot, _)| snapshot)"), "the window's install button");
+        assert!(source.contains("check(&self.0).map("), "the agents' check");
+        assert!(source.contains("install(&self.0).map("), "the agents' install");
+        assert!(source.contains("signed::install(update)"), "the one place that installs");
+        assert_eq!(source.matches("signed::install(").count(), 1, "no second road to an install");
+    }
 }

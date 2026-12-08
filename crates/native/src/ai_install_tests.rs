@@ -250,8 +250,8 @@ fn placeholder_in_url_is_refused_and_clone_hosts_are_limited() {
     s.url = Some("https://mcp.example.com/mcp".into());
     assert!(install_mcp(&r, AiTool::ClaudeCode, InstallScope::Global, &s, &BTreeMap::new(), false).unwrap_err().contains("placeholder"));
     let dest = dir.path().join("x");
-    assert!(clone_repo("https://gitlab.com/x/y", &dest, "ai-x--y").is_err());
-    assert!(clone_repo("git@github.com:x/y", &dest, "ai-x--y").is_err());
+    assert_refused_before_git("https://gitlab.com/x/y", &dest);
+    assert_refused_before_git("git@github.com:x/y", &dest);
 }
 
 #[test]
@@ -321,8 +321,26 @@ fn toml_dotted_keys_under_other_tables_are_kept() {
 fn clone_repo_refuses_scp_like_and_other_hosts() {
     let dir = tempfile::tempdir().unwrap();
     let dest = dir.path().join("x");
-    assert!(clone_repo("github.com:x/y", &dest, "ai-x--y").is_err());
-    assert!(clone_repo("https://github.com.evil.example/x/y", &dest, "ai-x--y").is_err());
+    // The scp form is not an absolute local path: it is refused by the check, not by a failed `ssh github.com`.
+    for repo in ["github.com:x/y", "git@github.com:x/y", "ssh://git@github.com/x/y", "x/y", "../y", "https://github.com.evil.example/x/y"] {
+        assert_refused_before_git(repo, &dest);
+    }
+}
+
+/// The refusal is the check's own message, which git never produces (a clone that ran and failed says `git clone of …`),
+/// and nothing was made on disk: a bare `is_err()` would also pass for a clone that went out over the network and failed.
+fn assert_refused_before_git(repo: &str, dest: &Path) {
+    let error = clone_repo(repo, dest, "ai-x--y").unwrap_err();
+    assert_eq!(error, format!("only https://github.com/<owner>/<repo> repositories can be cloned, not {repo}"));
+    assert!(!dest.exists(), "{repo} left {} behind", dest.display());
+}
+
+#[test]
+fn a_local_fixture_is_an_absolute_path_that_exists_as_given() {
+    let dir = tempfile::tempdir().unwrap();
+    // Absolute: accepted by the check (git then runs on the local folder and fails here, which is a different error).
+    let error = clone_repo(&dir.path().join("none").to_string_lossy(), &dir.path().join("dest"), "ai-x--y").unwrap_err();
+    assert!(error.starts_with("git clone of "), "{error}");
 }
 
 #[test]

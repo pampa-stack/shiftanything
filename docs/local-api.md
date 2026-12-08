@@ -5,7 +5,7 @@ Sh*ftAnything can be driven by any local agent or script through an HTTP API on 
 ## Switch it on
 
 1. Open **Settings → Local API** and press **Switch on**. The status line shows the address.
-2. Under **New key**, give the key a name and choose its permissions: read catalog and state, install, update, remove.
+2. Under **New key**, give the key a name and choose its permissions: read catalog and state, install, update, remove, and update and restart the launcher (`launcher_update`).
 3. Press **Create key** and copy the key. It is shown once; afterwards it lives only in the system keyring (macOS Keychain, Windows Credential Manager, the Secret Service on Linux), under the service `ShiftAnything local API`.
 4. **Revoke** removes a key at once. Requests with it are refused from the next one.
 
@@ -33,8 +33,17 @@ Use `127.0.0.1`, not `localhost`: some clients resolve `localhost` to `::1`, whe
 | `GET /v1/inventory` | read | installed versions, jobs and outcomes; `stale: true` when older than 10 seconds; `launcher_update`, the launcher's own update, with `last_check` (`outcome` `up_to_date`, `available` or `failed`, and for `failed` a `reason`: `network`, `server`, `release` or `other`; `at` in Unix seconds), absent until a first check ends |
 | `POST /v1/requests` | install, update (`update`, `update_all`), remove; `cancel` with any of the three | `202` and a `request_id` |
 | `GET /v1/requests/<id>` | read | the request's state and per-app outcomes |
+| `GET /v1/launcher-update` | read | the launcher's own update as it is right now (same fields as `launcher_update` in the inventory), for polling |
+| `POST /v1/launcher-update/check` | launcher_update | starts the check for a newer launcher, the one the window's button runs; `202` when this request started it |
+| `POST /v1/launcher-update/install` | launcher_update | downloads, verifies the publisher's signature and installs the update a check found, then restarts the launcher when its jobs are idle; `202` when this request started the download; the launcher then **restarts by itself** |
 
 `open` is not available through the API. A queued request is **not** a completed one: Sh*ftAnything checks it again and asks for approval in its window, exactly as for requests from the MCP server (`docs/mcp.md`); both use the same bridge, so one waits while the other is queued (`approval_queue_busy`).
+
+## The launcher's own update
+
+The two `POST` steps run the very code the window's buttons run, so the publisher's signature is checked exactly as there; they take no body (a body is refused with 400), so an agent cannot name a version, an address or a file, and `install` only installs what the last `check` found. No approval in the window is asked: the key's permission is the approval, which is what lets a locked screen be updated. That permission is `launcher_update`, separate from `update` (the apps): a key made before it existed, with `update`, does not get it, and a key that has it can replace the launcher and restart it, so give it only to an agent you trust with that. **After a successful `install` the launcher restarts on its own** once its running jobs are idle, without asking again; the window closes and the same version of the app starts again as the new one.
+
+`202` means this very request **started** the step, never that it finished: the answer repeats the state (`checking`, `downloading`) with `completed: false`. Poll `GET /v1/launcher-update` until `status` is `idle` (nothing newer; see `last_check`), `available` (a check found `available_version`), or `error` (`error` has the code); after `install` it goes `downloading`, `restart_pending`, `restarting`, and the launcher then starts again as the new version (the API is unreachable for a few seconds). When the step did not start the answer is `409`, never `202`: `launcher_update_failed` with the launcher's own code in `detail` (`update_unavailable` when no check found anything, `installation_unsupported` for a build that takes no signed updates, `check_failed`, `release_invalid`, `channel_invalid`) or `launcher_update_busy` with the current `status` in `detail`: a check or download already under way (or a restart waiting) is answered `409`, never `202`, because this request started nothing. `500 internal_error` means the launcher's updater could not be asked at all (a lock failed; `detail` has the reason): nothing was started. `503 launcher_update_unavailable` means the window has not handed over its updater yet. The MCP server does not have these steps; it still reads the state through `get_inventory`.
 
 ## Refusals
 
@@ -45,6 +54,9 @@ Use `127.0.0.1`, not `localhost`: some clients resolve `localhost` to `::1`, whe
 | 403 `browser_origin_refused` | the request carries `Origin` or `Sec-Fetch-Site` from a web page |
 | 421 `host_not_allowed` | `Host` is not `127.0.0.1:47615` or `localhost:47615` (DNS rebinding) |
 | 409 `invalid_native_state`, `approval_queue_busy` | the app cannot do that now, or another request waits for approval |
+| 403 `permission_missing` with `launcher_update` | the key lacks the launcher-update permission |
+| 409 `launcher_update_failed`, `launcher_update_busy` | the launcher's own update step did not start; `detail` says why |
+| 500 `internal_error` | the launcher's updater could not be asked; nothing started |
 | 503 `launcher_unavailable_or_stale` | the window is not publishing its state |
 
 No response carries CORS headers.

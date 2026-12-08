@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "it-1440-explain-con-faq.png",
+      "sha256": "6d2e655cedc047d1b642b56875e5840e9bafee6af31a681a7eec33d4fffcabfa",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, ritaglio della finestra"
+    },
+    {
+      "file": "it-1440-explain-dettaglio-piede.png",
+      "sha256": "84848628d78e521f8ffc023a93de99f03debfe4f2c0322caa8b095b014d72c0a",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb, profilo isolato, ritaglio della finestra"
+    }
+  ]
+}

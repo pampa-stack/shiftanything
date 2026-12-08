@@ -886,10 +886,23 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
     })
 }
 
+fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
+    if repo == crate::curated::FURNACE.repo {
+        let number = tag.strip_prefix('v').unwrap_or(tag);
+        return version::parse_furnace(number).or_else(|| version::parse(tag));
+    }
+    if repo == crate::curated::DOOP.repo {
+        return version::parse(tag.strip_prefix("desktop-v")?);
+    }
+    let (number, date) = tag.strip_prefix('v')?.split_once("_stable_")?;
+    let parsed = date.parse::<jiff::civil::Date>().ok()?;
+    (parsed.to_string() == date).then(|| version::parse_duplicati(number)).flatten()
+}
+
 /// Reads a release tag using only the version rules of its exact publisher repository.
 pub fn release_tag_version(repo: &str, tag: &str) -> Option<Version> {
-    if repo == crate::curated::DOOP.repo {
-        version::parse(tag.strip_prefix("desktop-v")?)
+    if [crate::curated::DUPLICATI.repo, crate::curated::DOOP.repo, crate::curated::FURNACE.repo].contains(&repo) {
+        special_stable_tag_version(repo, tag)
     } else if repo == crate::curated::GANTTPROJECT.repo {
         version::parse(tag.strip_prefix("ganttproject-")?)
     } else if repo == crate::curated::DBEAVER_CE.repo {
@@ -1851,6 +1864,12 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
         "pdfcraft" => recipe("storytold/pdfcraft"),
         "vectorcraft" => recipe("storytold/vectorcraft"),
         "solidcraft" => recipe("tangency-labs/solidcraft"),
+        "duplicati" => WindowsMsiRecipe {
+            display_names: &["Duplicati"],
+            folders: &["Duplicati 2"],
+            exes: &["Duplicati.GUI.TrayIcon.exe"],
+            ..publisher(c::DUPLICATI.repo, &["Duplicati Team"])
+        },
         "normcap" => WindowsMsiRecipe {
             display_names: &["NormCap"],
             folders: &["NormCap"],
@@ -2113,8 +2132,124 @@ pub fn sigil_mac_asset(release: &Release, asset: &Asset) -> bool {
 }
 
 // Official package receipts apply only to the original repository, tag and exact asset.
+/// A fre:ac Windows ZIP is admitted only at the independently measured bytes of the proven releases.
+pub fn freac_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::FREAC.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("freac-{version}-windows-x64.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Moonlight's Windows ZIP is admitted only at the bytes of the proven releases.
+pub fn moonlight_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::MOONLIGHT.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("MoonlightPortable-x64-{version}.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// LocalSend's Windows ZIP is admitted only at the independently verified bytes.
+pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("LocalSend-{version}-windows-x86-64.zip")
+        })
+        && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Logseq DB's Windows ZIP is admitted only at the independently verified database-edition bytes.
+pub fn logseq_db_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == version.to_string()
+                && asset.name == format!("Logseq-win-x64-{version}.zip")
+        })
+        && reviewed_assets(crate::curated::LOGSEQ_DB.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// AppFlowy's Windows ZIP is admitted only at the independently verified bytes.
+pub fn appflowy_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == version.to_string()
+                && asset.name == format!("AppFlowy-{version}-windows-x86_64.zip")
+        })
+        && reviewed_assets(crate::curated::APPFLOWY.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Kando's Windows ZIP is admitted only at the independently verified bytes.
+pub fn kando_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("Kando-win32-x64-{version}.zip")
+        })
+        && reviewed_assets(crate::curated::KANDO.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Furnace's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn furnace_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| release.tag == format!("v{}", crate::version::label(version)))
+        && reviewed_assets("tildearrow/furnace", &release.tag).any(|reviewed| &reviewed == asset)
+}
+
+/// Caesium's Windows ZIP is admitted only at the independently measured proven bytes.
+pub fn caesium_windows_asset(release: &Release, asset: &Asset) -> bool {
+    let repo = crate::curated::CAESIUM.repo;
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && release.tag == format!("v{version}")
+                && asset.name == format!("caesium-image-compressor-{version}-win-portable.zip")
+        })
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("tildearrow/furnace", "v0.6.8.2") => {
+            &[("furnace-0.6.8.2-win64.zip", 37_142_931, "fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681")]
+        }
+        ("tildearrow/furnace", "v0.6.8.3") => {
+            &[("furnace-0.6.8.3-win64.zip", 36_138_576, "040c30cb522c9446d76bf2f17995c8ad3f21b34e4984b4cca6db8e2a9bf0fd87")]
+        }
+        ("Lymphatus/caesium-image-compressor", "v2.8.4") => {
+            &[("caesium-image-compressor-2.8.4-win-portable.zip", 30_031_756, "eea2cbd82833df2da7dc0dfc64e21e4cf92fd6c86c4250723aea5a5483c41256")]
+        }
+        ("Lymphatus/caesium-image-compressor", "v2.8.5") => {
+            &[("caesium-image-compressor-2.8.5-win-portable.zip", 30_106_368, "44417dfe07725e84ad8b173185d56e66def50a653e6c05216c47f7b6f6493839")]
+        }
+        ("duplicati/duplicati", "v2.4.1.1_stable_2026-11-25") => &[(
+            "duplicati-2.4.1.1_stable_2026-11-25-win-x64-gui.msi",
+            110_167_552,
+            "11f908cb3c52e50215b97217d06eca752224aeb3010cecfe2e9ed867af1e7d6a",
+        )],
+        ("duplicati/duplicati", "v2.4.1.2_stable_2026-11-30") => &[(
+            "duplicati-2.4.1.2_stable_2026-11-30-win-x64-gui.msi",
+            110_197_248,
+            "37a2d505470d21eb288e77b71a2c48187db728955c7a43074f75191e1296cbc3",
+        )],
         ("dynobo/normcap", "v0.5.9") => {
             &[("NormCap-0.5.9-x86_64-Windows.msi", 127_182_113, "7728d71125d2f08e2ad89ffb0a7cc13b738e26194fdb9852974e332e59778e5e")]
         }
@@ -2275,7 +2410,11 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
             ("Handy_0.10.2_amd64.AppImage", 124_029_432, "17c5f1a4a33f9c4c5c234a084cc0aaf766f3a5b62662e02d70e51161800ace17"),
             ("Handy_0.10.2_x64_en-US.msi", 32_935_936, "7f42865ed359836a185ec4eabbea339bb7a54dcb1332ce6558e3781ce9927b29"),
         ],
+        ("localsend/localsend", "v1.18.2") => {
+            &[("LocalSend-1.18.2-windows-x86-64.zip", 26_113_764, "737aab1829d901e1d798cddd1e5fdc06ba9dfcc9ea50cfe3805e047005d5e71a")]
+        }
         ("localsend/localsend", "v1.19.0") => &[
+            ("LocalSend-1.19.0-windows-x86-64.zip", 26_092_132, "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"),
             ("LocalSend-1.19.0.dmg", 52_878_051, "5645789cc976298b893267c025f0945d8673baed3bb302a201eb8b96991e43d4"),
             ("LocalSend-1.19.0-linux-x86-64.AppImage", 61_752_512, "e72ce88383a32beec9701583c22e298037f7683f9590cea7b3a281f58c2ec2b3"),
         ],
@@ -2438,8 +2577,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("AppFlowy-IO/AppFlowy", "0.15.0") => {
             &[("AppFlowy-0.15.0-macos-arm64.dmg", 119_452_957, "f431bf8fb995cb9b8fb2dd7701ace55707793ef8ae9a8024e820802ad5fe8ef0")]
         }
-        ("AppFlowy-IO/AppFlowy", "0.15.1") => {
-            &[("AppFlowy-0.15.1-macos-arm64.dmg", 119_286_434, "132641eb6c28c0399137b058e93cdc748f4416a7b1e012f6a3073850a8786070")]
+        ("AppFlowy-IO/AppFlowy", "0.15.1") => &[
+            ("AppFlowy-0.15.1-macos-arm64.dmg", 119_286_434, "132641eb6c28c0399137b058e93cdc748f4416a7b1e012f6a3073850a8786070"),
+            ("AppFlowy-0.15.1-windows-x86_64.zip", 140_087_644, "a039f88bdb191572a3c79053fcbda9d56b5b959873b0bc009384b20fdee11f58"),
+        ],
+        ("AppFlowy-IO/AppFlowy", "0.15.2") => {
+            &[("AppFlowy-0.15.2-windows-x86_64.zip", 138_611_932, "451db0f05d635972f0fef78bf44e83c69104a9da177ad38401eeb4ec9ae19309")]
         }
         ("actualbudget/actual", "v26.10.0") => {
             &[("Actual-mac-arm64.dmg", 143_479_378, "db3df92ab6febc0c4c682df7dd2c8b74dd4f47cc7035ca154d98ff883b318cfe")]
@@ -2589,6 +2732,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("logseq/logseq", "2.0.1") => {
             &[("Logseq-darwin-arm64-2.0.1.dmg", 168_847_627, "b76af25384f8aaa0ba322f8b5523aea712d9750d9f3e79cac55dc783796439cd")]
         }
+        ("logseq/logseq", "2.0.3") => {
+            &[("Logseq-win-x64-2.0.3.zip", 201_292_485, "52448cfb508d8a1fe393437485744c398420cb21631782ec3599afd57936861a")]
+        }
+        ("logseq/logseq", "2.0.4") => {
+            &[("Logseq-win-x64-2.0.4.zip", 201_414_794, "13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2")]
+        }
         ("logseq/logseq", "2.0.2") => &[
             ("Logseq-darwin-arm64-2.0.2.dmg", 177_591_867, "b9a16b6ddef1659aa3c2301ce37a0336377644bbf1016051e3d19d1a66776314"),
             ("Logseq-linux-x86_64-2.0.2.AppImage", 175_847_888, "1335725626f6cbfbf3b00b7743a60356d2d7dad123cf00bbf974a9beef556870"),
@@ -2623,12 +2772,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         ("geany/geany", "2.0.0") => &[("geany-2.0_osx_arm64.dmg", 28_263_619, "1d383519d5ef7d3a2d17483a816250776158bfc26590aa4914f8634d81f112d7")],
         ("geany/geany", "2.1.0") => &[("geany-2.1_osx_arm64.dmg", 29_839_998, "13d6f0977c784193ffc1bad05e1a8b77f14f2a71f37ab158c788d33cb6203f80")],
-        ("enzo1982/freac", "v1.1.6") => {
-            &[("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918")]
-        }
-        ("enzo1982/freac", "v1.1.7") => {
-            &[("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12")]
-        }
+        ("enzo1982/freac", "v1.1.6") => &[
+            ("freac-1.1.6-macos11.dmg", 30_477_632, "634c86b1290d98f727d7b8a91e75045f381fa320ff814f8e440d83412dee2918"),
+            ("freac-1.1.6-windows-x64.zip", 21_421_405, "1b9af77be45efbbefa6f97e7d38e76a46f0eab66e98754b6b49de75d28dcfd2f"),
+        ],
+        ("enzo1982/freac", "v1.1.7") => &[
+            ("freac-1.1.7-macos11.dmg", 30_827_211, "22e29d73bdaf6dcb851a03bfe344028e38457c85b21e7378ffac8625a8ed4f12"),
+            ("freac-1.1.7-windows-x64.zip", 22_135_545, "ef45665aae6c1c0eb4c0ecd8ecc6bed24f02f3cddf6cfd72d8e5c9bc858bf110"),
+        ],
         ("jitsi/jitsi-meet-electron", "v2026.8.0") => {
             &[("jitsi-meet.dmg", 219_563_606, "9480833adebc35c0974e75bd2c45b07c154eca7816d83295403219f682bf3452")]
         }
@@ -2856,12 +3007,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("SubtitleEdit/subtitleedit", "v5.4.0") => {
             &[("SubtitleEdit-macOS-ARM64.dmg", 138_297_144, "23ff6eb5afd79c4448cced84979b3c428bbab6f2de0de9c01a5f3370f91042e6")]
         }
-        ("moonlight-stream/moonlight-qt", "v6.1.0") => {
-            &[("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2")]
-        }
-        ("moonlight-stream/moonlight-qt", "v6.2.0") => {
-            &[("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc")]
-        }
+        ("moonlight-stream/moonlight-qt", "v6.1.0") => &[
+            ("Moonlight-6.1.0.dmg", 59_806_624, "d494740eead8ad4e620cdc8feedb56083bc29cabbbeef34cb82585fd87725fa2"),
+            ("MoonlightPortable-x64-6.1.0.zip", 29_502_440, "95f4d0853a31c7fced4b6d233ddf55ee41720963f2e2620a9cb49a21d112aed1"),
+        ],
+        ("moonlight-stream/moonlight-qt", "v6.2.0") => &[
+            ("Moonlight-6.2.0.dmg", 78_299_984, "43617e5210d53968fcfb4a46526d1625a9056c6fe97e731673c31193dae776fc"),
+            ("MoonlightPortable-x64-6.2.0.zip", 37_242_232, "6f91d268b41ed5ca8066d9d7578dc403b8db190991ff48f00b1700465f8f7ebf"),
+        ],
         ("open-pencil/open-pencil", "v0.16.0") => &[
             ("OpenPencil_0.16.0_amd64.AppImage", 96_438_776, "a7d893ac35367c8ea000b00890136ce5861a13bf2574b44760f77849cfdf77a2"),
             ("OpenPencil_0.16.0_aarch64.dmg", 16_213_804, "000976fa54233d324f38842203d87976331733f5de68480c66d7fbcf0a877d09"),
@@ -2917,12 +3070,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("TriliumNext/Trilium", "v0.107.0") => {
             &[("TriliumNotes-v0.107.0-macos-arm64.dmg", 196_222_346, "e3bda6547213396bd497bd680f33b0d0b12ed9dff410a10b3998cdaf72d9a231")]
         }
-        ("kando-menu/kando", "v3.0.0") => {
-            &[("Kando-3.0.0-arm64.dmg", 154_824_121, "4b6542e0e6191b742603f3577c599f137b127520b465289c522b23d1d31f71c0")]
-        }
-        ("kando-menu/kando", "v3.0.1") => {
-            &[("Kando-3.0.1-arm64.dmg", 154_825_532, "da33fde36a63766e1d646c5ebfaaf62865dcb764b835c0c38873d18c45d642c2")]
-        }
+        ("kando-menu/kando", "v3.0.0") => &[
+            ("Kando-3.0.0-arm64.dmg", 154_824_121, "4b6542e0e6191b742603f3577c599f137b127520b465289c522b23d1d31f71c0"),
+            ("Kando-win32-x64-3.0.0.zip", 188_043_026, "8f97689ce88fb79499a23d0c39689149c4d6f68dc30dcbf736e3608b8432b6e2"),
+        ],
+        ("kando-menu/kando", "v3.0.1") => &[
+            ("Kando-3.0.1-arm64.dmg", 154_825_532, "da33fde36a63766e1d646c5ebfaaf62865dcb764b835c0c38873d18c45d642c2"),
+            ("Kando-win32-x64-3.0.1.zip", 188_045_333, "395b46c1a06453df754041197e8fd03a8fe926d9fcfad85dcaf0b738571bea23"),
+        ],
         ("webadderallorg/Recordly", "v1.3.3") => &[
             ("Recordly-arm64.dmg", 219_898_815, "7fa8f4116e870d40fd78bb36d2ad20af364c945023b7b5ec3e72b568b6bbdee5"),
             ("Recordly-linux-x64.AppImage", 237_379_502, "45828b49bfddf6e2f746cd4a7d1f2e118195f1a45af7c0d922c2ac6bbf598f7a"),
@@ -3654,6 +3809,19 @@ mod tests {
     /// The year-and-month reading is for Cardinal's tags only: every other repository reads a tag as it did before
     /// (`v1.2.3`, `2024.10.1`, `0.5`, a pre-release), and a leading zero in the month is still no version there.
     #[test]
+    fn duplicati_stable_tag_keeps_its_fourth_version_number() {
+        let repo = crate::curated::DUPLICATI.repo;
+        let old = release_tag_version(repo, "v2.4.1.1_stable_2026-11-25").unwrap();
+        let new = release_tag_version(repo, "v2.4.1.2_stable_2026-11-30").unwrap();
+        assert!(crate::version::is_update(&new, &old));
+        assert_eq!(crate::version::label(&new), "2.4.1.2");
+        for bad in ["v2.4.1.2_beta_2026-11-30", "v2.4.1.2_stable_2026-02-30", "v2.4.1_stable_2026-11-30"] {
+            assert!(release_tag_version(repo, bad).is_none(), "{bad}");
+        }
+        assert!(release_tag_version("other/duplicati", "v2.4.1.2_stable_2026-11-30").is_none());
+    }
+
+    #[test]
     fn only_cardinals_tags_are_read_as_year_and_month() {
         for repo in ["someone/else", "oobabooga/textgen", "xushengfeng/eSearch"] {
             for tag in ["v1.2.3", "2024.10.1", "0.5", "1.0.0-beta.1", "v26.2", "26.2.0"] {
@@ -3663,6 +3831,17 @@ mod tests {
         }
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.02"), Some(Version::new(26, 2, 0)));
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
+    }
+
+    #[test]
+    fn furnace_tags_accept_three_components_and_keep_a_fourth_revision() {
+        let repo = crate::curated::FURNACE.repo;
+        let stable = release_tag_version(repo, "v0.6.8").unwrap();
+        let revision = release_tag_version(repo, "v0.6.8.3").unwrap();
+        assert_eq!(stable, Version::new(0, 6, 8));
+        assert_eq!(release_tag_version(repo, "0.6.8"), Some(stable.clone()));
+        assert!(version::is_update(&revision, &stable));
+        assert_eq!(version::label(&revision), "0.6.8.3");
     }
 
     #[test]

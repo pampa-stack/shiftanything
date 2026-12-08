@@ -6,11 +6,15 @@
 // a fixture the Python generator produces with AI active — exactly the page a one-line SEZIONI flip regenerates.
 import {readFileSync, mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
 import {createServer} from 'node:http';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {existsSync} from 'node:fs';
 import {spawn, spawnSync} from 'node:child_process';
 import {join, extname} from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {closeChromeProfile} from './chrome_profile.mjs';
+import {chromePipe} from './chrome_pipe.mjs';
 import {observeFor, waitFor} from './wait_for.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
@@ -65,16 +69,24 @@ const server = createServer((request, response) => {
   } catch { response.statusCode = 404; response.end(); }
 });
 
-let browser, profile, debugPort;
+let browser, profile, debugPort, pipe;
 async function openPage(language, width = 1440, aiActive = false, intermediateFixture = false) {
-  const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise(resolve => ws.addEventListener('open', resolve));
-  let id = 0;
-  const waiting = new Map();
-  ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
-  const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
-  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{},intermediateFixture:" + JSON.stringify(intermediateFixture) + "})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
+  let send, close;
+  if (pipe) {
+    const page = await pipe.page(`http://127.0.0.1:${server.address().port}`);
+    send = page.send;
+    close = page.close;
+  } else {
+    const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
+    const ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise(resolve => ws.addEventListener('open', resolve));
+    let id = 0;
+    const waiting = new Map();
+    ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
+    send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
+    close = async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); };
+  }
+  const shim = "performance.setResourceTimingBufferSize(20000);window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{},intermediateFixture:" + JSON.stringify(intermediateFixture) + "})}).then(r=>r.json()).then(j=>{if('error' in j)throw j.error;return j.ok})},event:{listen:async()=>()=>{}}};";
   await send('Page.enable');
   await send('Network.enable');
   await send('Network.setCacheDisabled', {cacheDisabled: true});
@@ -91,7 +103,7 @@ async function openPage(language, width = 1440, aiActive = false, intermediateFi
     assert.equal(await run("document.readyState === 'complete' && !!document.querySelector('[data-catalog-info]') && document.querySelector('.app')?.dataset.section === 'app'"), true);
     assert.deepEqual(await run(visible), apps.map(app => app.id));
   }, {timeout: 180000});
-  return {run, send, close: async () => { await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); ws.close(); }};
+  return {run, send, close};
 }
 
 const visible = "[...document.querySelectorAll('.catalog-grid .cell')].filter(c=>!c.hidden).map(c=>c.dataset.app)";
@@ -153,8 +165,18 @@ for lingua in ('it', 'en'):
 `, fixture], {cwd: root, encoding: 'utf8'});
   if (generate.status !== 0) throw new Error('fixture AI attiva: ' + generate.stderr);
   debugPort = 9400 + Math.floor(Math.random() * 400);
-  browser = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank'], {detached: true, stdio: 'ignore'});
-  for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
+  const debugging = process.env.AI_ICONS_PIPE ? ['--remote-debugging-pipe'] : [`--remote-debugging-port=${debugPort}`];
+  browser = spawn(chrome, [...(process.env.AI_ICONS_XVFB ? [] : ['--headless=new']), '--no-sandbox', '--disable-gpu', '--no-first-run', '--disable-background-networking',
+    ...debugging, `--user-data-dir=${profile}`, 'about:blank'],
+    {detached: true, stdio: process.env.AI_ICONS_PIPE ? ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] : 'ignore'});
+  if (process.env.AI_ICONS_PIPE) {
+    pipe = chromePipe(browser);
+    await sleep(2000); // Headed Chrome initializes its first window before accepting pipe messages.
+    const version = await pipe.send('Browser.getVersion');
+    assert.ok(version.result.product.startsWith('Chrome/'));
+  } else {
+    for (let i = 0; i < 240; i++) { try { await fetch(`http://127.0.0.1:${debugPort}/json/version`); break; } catch { await sleep(250); } }
+  }
 });
 test.after(async () => {
   server.close();
@@ -362,7 +384,16 @@ for (const language of ['it', 'en']) {
           mkdirSync(process.env.AI_CAPTURE_DIR, {recursive:true});
           const stem = join(process.env.AI_CAPTURE_DIR, `ai-intermediate-${language}-${width}`);
           const shot = await page.send('Page.captureScreenshot', {format:'png'});
-          writeFileSync(`${stem}.png`, Buffer.from(shot.result.data, 'base64'));
+          const png = Buffer.from(shot.result.data, 'base64');
+          const manifestPath = join(process.env.AI_ICON_CAPTURE_DIR, 'media-provenance.json');
+          const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {catture: []};
+          const file = `ai-icons-linux-${width}.png`;
+          manifest.catture = manifest.catture.filter(record => record.file !== file);
+          manifest.catture.push({file, sha256: createHash('sha256').update(png).digest('hex'), macchina: 'linux', cattura: 'finestra',
+            come: 'Linux VPS2, Xvfb, headed Chrome, CDP Page.captureScreenshot of the app viewport only; no desktop or Mac pixels.',
+            date: new Date().toISOString(), license: 'MIT OR Apache-2.0; project identification images per assets/ai-icons/SOURCES.json'});
+          writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+          writeFileSync(`${stem}.png`, png);
         }
         const levels = await page.run(options('level_ai'));
         assert.equal(levels.includes('intermedio'), ai.entries.some(entry => entry.level === 'intermedio'), 'opzione Intermedio assente senza voci, pur mantenendo tre spiegazioni');
@@ -370,6 +401,57 @@ for (const language of ['it', 'en']) {
       } finally { await page.close(); }
     });
   }
+
+  test(`${language}: tutte le icone AI sono locali e si caricano a 1440 e 900 px`, {skip, timeout: 900000}, async () => {
+    for (const width of [1440, 900]) {
+      const page = await openPage(language, width);
+      try {
+        const requested = await page.run("performance.getEntriesByType('resource').map(entry => entry.name)");
+        assert.ok(requested.length > 0, 'il banco osserva le risorse caricate prima di misurare le immagini AI');
+        const premature = requested.filter(name => name.includes('/media/ai-icons/'));
+        assert.deepEqual(premature, [], 'la sezione App non carica in anticipo le immagini AI nascoste');
+        await page.run(click('[data-section-tab="ai"]'));
+        await waitFor(async () => {
+          same(await page.run(visible), ai.entries.map(entry => entry.id), 'catalogo AI visibile');
+        });
+        // Include offscreen/lazy cards: a missing image must fail even below the fold.
+        const images = await page.run(`(async () => {
+          const imgs = [...document.querySelectorAll('.catalog-grid [data-section="ai"] img.product-icon')];
+          return await Promise.all(imgs.map(async img => {
+            img.loading = 'eager';
+            try { await img.decode(); } catch {}
+            return {id: img.closest('[data-app]').dataset.app, src: img.getAttribute('src'),
+              loaded: img.complete && img.naturalWidth === 64 && img.naturalHeight === 64};
+          }));
+        })()`);
+        same(images.map(img => img.id), ai.entries.map(entry => entry.id), 'ogni voce ha una immagine');
+        assert.ok(images.every(img => img.loaded && img.src.startsWith('media/ai-icons/')), 'tutte le PNG locali si decodificano');
+        const fallbackCount = await page.run(`document.querySelectorAll('.catalog-grid [data-section="ai"] .logo-fallback').length`);
+        assert.equal(fallbackCount, 0, 'nessuna scheda rimane alle iniziali HTML');
+        await page.send('Accessibility.enable');
+        const tree = (await page.send('Accessibility.getFullAXTree')).result;
+        assert.ok(tree.nodes.some(node => node.name?.value === ai.entries[0].name), 'il nome della prima repo rimane leggibile');
+        if (process.env.AI_ICON_CAPTURE_DIR && language === 'it') {
+          assert.ok(process.env.AI_ICONS_XVFB && process.env.DISPLAY, 'catture solo su Linux Xvfb senza headless');
+          assert.equal(process.platform, 'linux');
+          mkdirSync(process.env.AI_ICON_CAPTURE_DIR, {recursive: true});
+          const stem = join(process.env.AI_ICON_CAPTURE_DIR, `ai-icons-linux-${width}`);
+          writeFileSync(`${stem}-accessibility.json.gz`, gzipSync(JSON.stringify(tree)));
+          const shot = await page.send('Page.captureScreenshot', {format: 'png'});
+          const png = Buffer.from(shot.result.data, 'base64');
+          const manifestPath = join(process.env.AI_ICON_CAPTURE_DIR, 'media-provenance.json');
+          const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {catture: []};
+          const file = `ai-icons-linux-${width}.png`;
+          manifest.catture = manifest.catture.filter(record => record.file !== file);
+          manifest.catture.push({file, sha256: createHash('sha256').update(png).digest('hex'), macchina: 'linux', cattura: 'finestra',
+            come: 'Linux VPS2, Xvfb, headed Chrome, CDP Page.captureScreenshot of the app viewport only; no desktop or Mac pixels.',
+            date: new Date().toISOString(), license: 'MIT OR Apache-2.0; project identification images per assets/ai-icons/SOURCES.json'});
+          writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+          writeFileSync(`${stem}.png`, png);
+        }
+      } finally { await page.close(); }
+    }
+  });
 
   test(`${language}: il filtro Intermedio seleziona la voce della fixture e mantiene il testo scelto`, {skip: skipAi(language), timeout: 900000}, async () => {
     const page = await openPage(language, 1440, true, true);

@@ -674,6 +674,11 @@ DESIGN_TOKENS = (
     ("--radius-md", "5px"),
     ("--radius-lg", "9px"),
     ("--spacing-cell", "15px"),
+    ("--space-1", "4px"),
+    ("--space-2", "8px"),
+    ("--space-3", "12px"),
+    ("--space-4", "18px"),
+    ("--space-5", "24px"),
 )
 
 

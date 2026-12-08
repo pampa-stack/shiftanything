@@ -496,6 +496,44 @@ class ReleaseWatchTests(unittest.TestCase):
             {"platform": "linux", "size_min": 39000000, "size_max": 40000000},
         ])
 
+    def test_debug_symbols_policy_templates_and_seconv_stay_out_of_the_interval(self):
+        # Synthetic release metadata, written here: no upstream code or fixture copied (#377, #378).
+        for repo, names in {
+            "example/solidish": {
+                "solidish-1.0-windows-x64.msi": 90000000,
+                "solidish-1.0-windows-arm64.msi": 80000000,
+                "solidish-1.0-windows-x64.pdb.zip": 400000000,
+                "solidish-1.0-windows-policy-templates.zip": 9000,
+            },
+            "example/subtitler": {
+                "SubtitlerApp-1.0-Windows-x64.zip": 110000000,
+                "SubtitlerApp-1.0-Windows-ARM64.zip": 100000000,
+                "SeConv-Windows-x64.zip": 41000000,
+                "SeConv-Windows-ARM64.zip": 40000000,
+            },
+        }.items():
+            base = f"https://github.com/{repo}/releases"
+            release = {
+                "tag_name": "v1.0", "html_url": f"{base}/tag/v1.0", "published_at": "2026-12-07T00:00:00Z",
+                "assets": [{"name": n, "size": z, "browser_download_url": f"{base}/download/v1.0/{n}"}
+                           for n, z in names.items()],
+            }
+            result, _ = updater.github_release(repo, release)
+            real = [z for n, z in names.items() if n.startswith(("solidish-1.0-windows-x64.msi", "solidish-1.0-windows-arm64.msi", "SubtitlerApp"))]
+            self.assertEqual(result["packages"], [
+                {"platform": "windows", "size_min": min(real), "size_max": max(real)}])
+
+    def test_flathub_fallback_keeps_the_curated_source_link(self):
+        # The card links the official downloads page; Flathub only supplies version and date (#379).
+        curated = "https://example.org/downloads/"
+        self.catalog[1]["release"]["source"] = curated
+        self.catalog[1]["release"]["version"] = "3.0.0"
+        report, _, _ = self.refresh()
+        self.assertEqual(self.catalog[1]["release"]["source"], curated)
+        gimp = next(change for change in report["changes"] if change["id"] == "gimp")
+        self.assertEqual(gimp["release"]["source"], curated)
+        self.assertNotEqual(self.catalog[1]["release"]["version"], "3.0.0")
+
     def test_openrefine_recognizes_only_the_official_linux_archive(self):
         repo = "OpenRefine/OpenRefine"
         tag = "3.10.1"

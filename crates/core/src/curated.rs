@@ -1177,6 +1177,48 @@ pub const SOLVESPACE: crate::CraftApp = crate::CraftApp {
     mac_team: Some("8X77K9NDG3"),
 };
 
+pub const CAESIUM: crate::CraftApp = crate::CraftApp {
+    id: "caesium",
+    name: "Caesium Image Compressor",
+    tagline: "Compress and resize images locally",
+    repo: "Lymphatus/caesium-image-compressor",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [113, 81, 157],
+    ink_light: [75, 43, 119],
+    ink_dark: [197, 171, 224],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "SaeraSoft",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://saerasoft.com/caesium"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
+pub const DUPLICATI: crate::CraftApp = crate::CraftApp {
+    id: "duplicati",
+    name: "Duplicati",
+    tagline: "Backs up files to local and remote storage",
+    repo: "duplicati/duplicati",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [92, 130, 165],
+    ink_light: [33, 65, 93],
+    ink_dark: [167, 199, 224],
+    kind: crate::catalog::AppKind::Community,
+    publisher: "Duplicati Team",
+    msi_publisher: None,
+    bundle: None,
+    site: Some("https://duplicati.com/"),
+    mac_bundle_name: None,
+    mac_team: None,
+};
+
 pub const NORMCAP: crate::CraftApp = crate::CraftApp {
     id: "normcap",
     name: "NormCap",
@@ -4922,6 +4964,8 @@ pub const RESCUEZILLA: crate::CraftApp = crate::CraftApp {
 };
 
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    CAESIUM,
+    DUPLICATI,
     NORMCAP,
     crate::archivi_linux::FILEE,
     crate::archivi_linux::TASKEXPLORER,
@@ -5924,12 +5968,34 @@ mod recipe_tests {
                 let host = Platform { os, arch };
                 assert_eq!(
                     platform::recipe_platform_verified(&[app.id], host),
-                    host == linux_x64 || host == (Platform { os: Os::MacOs, arch: Arch::Arm64 }),
+                    host == linux_x64
+                        || host == (Platform { os: Os::MacOs, arch: Arch::Arm64 })
+                        || host == (Platform { os: Os::Windows, arch: Arch::X64 }),
                 );
             }
         }
         let other = release::parse_github_release(&json, "untrusted/localsend").expect("valid response with rejected assets");
         assert!(other.assets.is_empty());
+    }
+
+    #[test]
+    fn localsend_windows_zip_requires_the_official_x64_release_and_digest() {
+        use crate::{Arch, CraftApp, Os, PackageKind, Platform, platform, release};
+        let app = CraftApp::by_id("localsend").expect("LocalSend recipe");
+        let name = "LocalSend-1.19.0-windows-x86-64.zip";
+        let body = serde_json::json!({"tag_name":"v1.19.0", "assets":[{
+            "name": name, "browser_download_url": format!("https://github.com/{}/releases/download/v1.19.0/{name}", app.repo),
+            "size": 26092132, "digest": format!("sha256:{}", "a".repeat(64))
+        }]})
+        .to_string();
+        let mut release = release::parse_github_release(&body, app.repo).expect("release");
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        assert_eq!(
+            platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).map(|(_, kind)| kind),
+            Some(PackageKind::PortableZip)
+        );
+        release.assets[0].sha256 = None;
+        assert!(platform::pick_asset(&release, &[app.id], windows, windows.download_kinds()).is_none());
     }
 
     #[test]

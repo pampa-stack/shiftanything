@@ -1,0 +1,16 @@
+--- a/crates/native/examples/verify_windows_msi.rs
++++ b/crates/native/examples/verify_caesium_windows.rs
+@@ -167 +167 @@
+-    use artcraft_launcher_core::release::{Asset, Release, parse_github_release, reviewed_windows_msi_repo};
++    use artcraft_launcher_core::release::{Asset, Release, parse_github_release};
+@@ -179 +179 @@
+-        let repo = reviewed_windows_msi_repo(app.id).ok_or("app has no reviewed Windows MSI recipe")?;
++        let repo = if app.id == "caesium" { app.repo } else { return Err("Caesium only".into()) };
+@@ -196,2 +196,2 @@
+-        let (asset, kind) = pick_asset(&release, &stems, PLATFORM, &[PackageKind::Msi]).ok_or("release has no reviewed x64 MSI")?;
+-        if release.tag != tag || release.prerelease || kind != PackageKind::Msi || asset.sha256.is_none() {
++        let (asset, kind) = pick_asset(&release, &stems, PLATFORM, &[PackageKind::PortableZip]).ok_or("release has no reviewed x64 ZIP")?;
++        if release.tag != tag || release.prerelease || kind != PackageKind::PortableZip || asset.sha256.is_none() {
+@@ -261 +261 @@
+-                let repo = reviewed_windows_msi_repo(id).ok_or("no reviewed repository")?;
++                let repo = app.repo;

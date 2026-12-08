@@ -1,0 +1,27 @@
+{
+ "id": "actual",
+ "repo": "actualbudget/actual",
+ "proc": "Actual",
+ "like": "ctual",
+ "names": [
+  "Actual"
+ ],
+ "exes": [
+  "C:\\Users\\W3Std\\AppData\\Local\\ShiftAnything\\apps\\actual\\Actual.exe"
+ ],
+ "build": 1,
+ "wait": 30,
+ "old": {
+  "tag": "v26.11.0",
+  "name": "Actual-windows-x64.exe",
+  "size": 128140481,
+  "sha256": "57fec4fd4484fa4fb9ac2dd015b9af581b60a00cd798679921b418bfee118cc2"
+ },
+ "new": {
+  "tag": "v26.12.0",
+  "name": "Actual-windows-x64.exe",
+  "size": 135022442,
+  "sha256": "d87ecfbf23f592065759a1e87ac148fad8b42fdbb0afc3375c179acdc2fd037c"
+ },
+ "leftovers": []
+}

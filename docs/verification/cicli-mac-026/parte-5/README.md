@@ -1,6 +1,6 @@
 # Cicli Mac 0.26, parte 5
 
-Base di preparazione: punta0b389de6 della parte4, cinque nuove app Mac già verificate e in revisione nella #330; nessuna di queste viene ricontata. Conteggi iniziali Mac184/Linux343/Windows108. Il ramo dipende dalla #330 e la PR ha base main.
+Riallineata a main244bcf36 dopo il merge #330: Mac183/Linux349/Windows115. Quattro app della parte4 restano contate; LabPlot è esclusa. Nessuna nuova qualifica in parte5. MAIN2dff autorizza Wireshark, poi un ultimo tentativo ciascuna GRASS e JASP, con pacchetti scaricati e controllati prima.
 
 Candidate mai verificate rimaste: Wireshark4.6.10→5.0.0, GRASS8.4.2→8.5.0 e JASP0.98.8→0.99.0. **Nessuna nuova qualifica in questa preparazione.** Wireshark viene prima; GRASS ha una sola nuova prova con predownload e SHA-256 controllato, JASP una sola ultima prova alla fine. Scribus non viene riprovata: nessuna finestra corrente AX/CG. Clipy esclusa per Accessibilità.
 

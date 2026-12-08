@@ -58,7 +58,7 @@ pub fn listener_owned_by(port: u16, pid: u32) -> bool {
 pub fn start(app_id: &str, folder: &Path, mut cmd: Command, service: &Service, log: &Path, limit: Duration) -> Result<(), String> {
     refuse_root(own_uid().ok_or("couldn't tell which user runs the launcher")?)?;
     // A copy of ours from before (a window closed without the launcher) is stopped first; anyone else's is not touched.
-    stop_in(folder);
+    stop_in(folder)?;
     if port_in_use(service.port) {
         return Err(format!("Port {} is already in use by another program, so this one can't start", service.port));
     }
@@ -82,7 +82,13 @@ pub fn start(app_id: &str, folder: &Path, mut cmd: Command, service: &Service, l
             match entry.2.try_wait() {
                 Ok(Some(status)) => {
                     running.retain(|(_, _, child)| child.id() != pid);
-                    return Err(format!("The program stopped on its own ({status}) before it answered; its output is in {}", log.display()));
+                    drop(running);
+                    // What the program started may outlive it: the group is stopped too.
+                    let rest = stop_group(pid, None, "kill", PATIENCE);
+                    return Err(match rest {
+                        Ok(()) => format!("The program stopped on its own ({status}) before it answered; its output is in {}", log.display()),
+                        Err(stop) => format!("The program stopped on its own ({status}) but what it started could not be stopped: {stop}"),
+                    });
                 }
                 Ok(None) => {}
                 Err(error) => return Err(format!("couldn't watch the program ({error})")),
@@ -94,90 +100,117 @@ pub fn start(app_id: &str, folder: &Path, mut cmd: Command, service: &Service, l
             Err(why) => last = why,
         }
         if Instant::now() >= end {
-            stop_pid(pid);
-            return Err(format!("The program didn't answer in time and was stopped: {last}"));
+            return Err(match stop_pid(pid) {
+                Ok(()) => format!("The program didn't answer in time and was stopped: {last}"),
+                Err(stop) => format!("The program didn't answer in time ({last}) and could not be stopped: {stop}"),
+            });
         }
         std::thread::sleep(Duration::from_millis(250));
     }
 }
 
-fn terminate(child: &mut Child) {
-    let group = format!("-{}", child.id());
-    // The program started in its own group (its pid is the group's id): signal the group, so what it started stops too.
-    let signal = |name: &str| Command::new("kill").arg(name).arg("--").arg(&group).status().is_ok_and(|status| status.success());
-    let group_alive = || Command::new("kill").arg("-0").arg("--").arg(&group).stderr(Stdio::null()).status().is_ok_and(|s| s.success());
+/// How long a stop waits after the polite signal, and after the kill.
+#[derive(Clone, Copy)]
+struct Patience {
+    term: Duration,
+    kill: Duration,
+}
+
+const PATIENCE: Patience = Patience { term: Duration::from_secs(10), kill: Duration::from_secs(5) };
+
+/// Whether any process is still in the group `pgid`.
+fn group_alive(pgid: u32) -> bool {
+    Command::new("kill").arg("-0").arg("--").arg(format!("-{pgid}")).stderr(Stdio::null()).status().is_ok_and(|s| s.success())
+}
+
+/// Stops the group `pgid` (the program and whatever it started): the polite signal, then the kill after `patience.term`.
+/// `signal_with` is the program that sends the signals (`kill`). Ok only when no process of the group is left.
+fn stop_group(pgid: u32, mut child: Option<&mut Child>, signal_with: &str, patience: Patience) -> Result<(), String> {
+    let group = format!("-{pgid}");
+    let signal = |name: &str| Command::new(signal_with).arg(name).arg("--").arg(&group).stderr(Stdio::null()).status().is_ok_and(|s| s.success());
+    let main_gone = |child: &mut Option<&mut Child>| child.as_mut().is_none_or(|c| matches!(c.try_wait(), Ok(Some(_))));
     if !signal("-TERM") {
-        log::warn!("couldn't send the stop signal to the service (pid {})", child.id());
+        log::warn!("couldn't send the stop signal to the service (group {pgid})");
     }
-    let end = Instant::now() + Duration::from_secs(10);
+    let end = Instant::now() + patience.term;
     while Instant::now() < end {
-        let main_gone = matches!(child.try_wait(), Ok(Some(_)));
-        if main_gone && !group_alive() {
-            return;
+        if main_gone(&mut child) && !group_alive(pgid) {
+            return Ok(());
         }
         std::thread::sleep(Duration::from_millis(50));
     }
     if !signal("-KILL") {
-        let _ = child.kill();
+        // The group could not be killed: at least the main process, and the verdict comes from looking at the group.
+        if let Some(Err(e)) = child.as_mut().map(|c| c.kill()) {
+            log::warn!("couldn't kill the service (pid {pgid}): {e}");
+        }
     }
-    if let Err(e) = child.wait() {
-        log::warn!("couldn't wait for the service (pid {}) to end: {e}", child.id());
-    }
-    let end = Instant::now() + Duration::from_secs(5);
-    while group_alive() && Instant::now() < end {
+    let end = Instant::now() + patience.kill;
+    while !(main_gone(&mut child) && !group_alive(pgid)) && Instant::now() < end {
         std::thread::sleep(Duration::from_millis(50));
     }
-    if group_alive() {
-        log::error!("the service (group {}) is still running after the kill signal", child.id());
+    if !main_gone(&mut child) {
+        let error = format!("the service (pid {pgid}) is still running after the stop and kill signals");
+        log::error!("{error}");
+        return Err(error);
+    }
+    if group_alive(pgid) {
+        let error = format!("the service (process group {pgid}) is still running after the stop and kill signals");
+        log::error!("{error}");
+        return Err(error);
+    }
+    Ok(())
+}
+
+/// Stops what the launcher started in `child`'s group. On failure the child is handed back to be kept in the record.
+fn terminate(mut child: Child, signal_with: &str, patience: Patience) -> Result<(), (Child, String)> {
+    let pgid = child.id();
+    match stop_group(pgid, Some(&mut child), signal_with, patience) {
+        Ok(()) => Ok(()),
+        Err(error) => Err((child, error)),
     }
 }
 
-fn stop_pid(pid: u32) {
-    let taken: Vec<Child> = {
+/// Stops every service the launcher started whose record `matches`. A service that does not stop stays in the record
+/// (so a later stop tries again) and the error says so. Ok(true) when at least one was stopped.
+fn stop_matching(matches: impl Fn(&str, &Path, u32) -> bool, signal_with: &str, patience: Patience) -> Result<bool, String> {
+    let taken: Vec<(String, PathBuf, Child)> = {
         let mut running = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
-        let (stop, keep): (Vec<_>, Vec<_>) = running.drain(..).partition(|(_, _, child)| child.id() == pid);
+        let (stop, keep): (Vec<_>, Vec<_>) = running.drain(..).partition(|(id, own, child)| matches(id, own, child.id()));
         *running = keep;
-        stop.into_iter().map(|(_, _, child)| child).collect()
-    };
-    for mut child in taken {
-        terminate(&mut child);
-    }
-}
-
-/// Stops the service the launcher started from `folder`, if it is still running. True when one was.
-pub fn stop_in(folder: &Path) -> bool {
-    let taken: Vec<Child> = {
-        let mut running = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
-        let (stop, keep): (Vec<_>, Vec<_>) = running.drain(..).partition(|(_, own, _)| own == folder);
-        *running = keep;
-        stop.into_iter().map(|(_, _, child)| child).collect()
+        stop
     };
     let any = !taken.is_empty();
-    for mut child in taken {
-        terminate(&mut child);
+    let mut errors = Vec::new();
+    for (id, own, child) in taken {
+        if let Err((child, error)) = terminate(child, signal_with, patience) {
+            errors.push(format!("{id}: {error}"));
+            RUNNING.lock().unwrap_or_else(PoisonError::into_inner).push((id, own, child));
+        }
     }
-    any
+    if errors.is_empty() { Ok(any) } else { Err(errors.join("; ")) }
+}
+
+fn stop_pid(pid: u32) -> Result<(), String> {
+    stop_matching(|_, _, p| p == pid, "kill", PATIENCE).map(|_| ())
+}
+
+/// Stops the service the launcher started from `folder`, if it is still running. Ok(true) when one was; an error when
+/// one could not be stopped.
+pub fn stop_in(folder: &Path) -> Result<bool, String> {
+    stop_matching(|_, own, _| own == folder, "kill", PATIENCE)
 }
 
 /// Stops every service the launcher started from under `apps`: called when the backend that unpacked them closes.
-pub fn stop_under(apps: &Path) {
-    let taken: Vec<Child> = {
-        let mut running = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
-        let (stop, keep): (Vec<_>, Vec<_>) = running.drain(..).partition(|(_, own, _)| own.starts_with(apps));
-        *running = keep;
-        stop.into_iter().map(|(_, _, child)| child).collect()
-    };
-    for mut child in taken {
-        terminate(&mut child);
-    }
+pub fn stop_under(apps: &Path) -> Result<(), String> {
+    stop_matching(|_, own, _| own.starts_with(apps), "kill", PATIENCE).map(|_| ())
 }
 
 /// Ids of the services that are running now.
 #[cfg(test)]
 fn running_ids() -> Vec<String> {
     let mut running = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
-    running.retain_mut(|(_, _, child)| matches!(child.try_wait(), Ok(None)));
-    running.iter().map(|(id, _, _)| id.clone()).collect()
+    running.iter_mut().filter_map(|(id, _, child)| matches!(child.try_wait(), Ok(None)).then(|| id.clone())).collect()
 }
 
 #[cfg(test)]
@@ -197,6 +230,12 @@ mod tests {
             let _ = stream.read(&mut buffer);
             let _ = stream.write_all(b"HTTP/1.1 200 OK\r\n\r\nok");
         }
+    }
+
+    /// The tests share the registry and look for free ports: one at a time.
+    fn lock() -> std::sync::MutexGuard<'static, ()> {
+        static SERIAL: Mutex<()> = Mutex::new(());
+        SERIAL.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
     fn free_port() -> u16 {
@@ -235,18 +274,20 @@ mod tests {
 
     #[test]
     fn the_program_that_answers_is_the_one_the_launcher_started_and_it_is_stopped_on_request() {
+        let _serial = lock();
         let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
         let folder = dir.path().join("app");
         std::fs::create_dir_all(&folder).unwrap();
         start("demo", &folder, helper(port, None), &service(port), &dir.path().join("log"), Duration::from_secs(20)).unwrap();
         assert!(running_ids().contains(&"demo".to_owned()));
-        assert!(stop_in(&folder), "a service the launcher started is stopped before an update or a removal");
+        assert_eq!(stop_in(&folder), Ok(true), "a service the launcher started is stopped before an update or a removal");
         assert!(gone(port), "the port is free again");
         assert!(!running_ids().contains(&"demo".to_owned()));
     }
 
     #[test]
     fn a_program_that_never_answers_is_stopped_and_the_start_fails() {
+        let _serial = lock();
         let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
         let mut sleeper = Command::new("sleep");
         sleeper.arg("60");
@@ -257,6 +298,7 @@ mod tests {
 
     #[test]
     fn a_port_somebody_else_listens_on_is_not_taken_for_the_service() {
+        let _serial = lock();
         let (dir, marker) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap().keep().join("started"));
         let other = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let port = other.local_addr().unwrap().port();
@@ -275,6 +317,7 @@ mod tests {
 
     #[test]
     fn an_answer_from_another_process_that_takes_the_port_later_is_refused() {
+        let _serial = lock();
         let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
         // the program the launcher starts never listens; another process takes the port a moment later
         let squatter = std::thread::spawn(move || {
@@ -300,6 +343,7 @@ mod tests {
 
     #[test]
     fn what_the_service_started_stops_with_it() {
+        let _serial = lock();
         let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
         let (folder, pidfile) = (dir.path().join("app"), dir.path().join("child.pid"));
         std::fs::create_dir_all(&folder).unwrap();
@@ -313,7 +357,7 @@ mod tests {
         start("group", &folder, cmd, &service(port), &dir.path().join("log"), Duration::from_secs(20)).unwrap();
         let child: u32 = std::fs::read_to_string(&pidfile).unwrap().trim().parse().unwrap();
         assert!(Path::new(&format!("/proc/{child}")).exists(), "the helper process runs");
-        assert!(stop_in(&folder));
+        assert_eq!(stop_in(&folder), Ok(true));
         let ended = (0..40).any(|_| {
             std::thread::sleep(Duration::from_millis(100));
             std::fs::read_to_string(format!("/proc/{child}/stat")).map_or(true, |stat| stat.contains(") Z"))
@@ -322,12 +366,53 @@ mod tests {
     }
 
     #[test]
+    fn when_the_main_process_ends_first_what_it_started_is_stopped_and_the_start_fails() {
+        let _serial = lock();
+        let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
+        let pidfile = dir.path().join("child.pid");
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c").arg(format!("sleep 300 & echo $! > '{}'; exit 0", pidfile.display()));
+        let error = start("early", dir.path(), cmd, &service(port), &dir.path().join("log"), Duration::from_secs(5)).unwrap_err();
+        assert!(error.contains("stopped on its own"), "{error}");
+        let child: u32 = std::fs::read_to_string(&pidfile).unwrap().trim().parse().unwrap();
+        let ended = (0..40).any(|_| {
+            std::thread::sleep(Duration::from_millis(100));
+            std::fs::read_to_string(format!("/proc/{child}/stat")).map_or(true, |stat| stat.contains(") Z"))
+        });
+        assert!(ended, "the process the program left behind is stopped");
+    }
+
+    #[test]
+    fn a_stop_that_fails_is_an_error_and_the_service_stays_in_the_record() {
+        let _serial = lock();
+        let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
+        let folder = dir.path().join("app");
+        std::fs::create_dir_all(&folder).unwrap();
+        let mut cmd = Command::new("sh");
+        cmd.arg("-c")
+            .arg("sleep 300 & exec \"$0\" \"$@\"")
+            .arg(std::env::current_exe().unwrap())
+            .args(["--exact", "install::servizio::tests::service_helper", "--nocapture"])
+            .env("SHIFT_SERVICE_HELPER", port.to_string());
+        start("stubborn", &folder, cmd, &service(port), &dir.path().join("log"), Duration::from_secs(20)).unwrap();
+        // the group signals can't be sent (the sender is `false`): the main process is killed by the fallback, but
+        // what it left in the group lives on, and the stop must say so, not report success
+        let quick = Patience { term: Duration::from_millis(300), kill: Duration::from_millis(300) };
+        let result = stop_matching(|_, own, _| own == folder, "false", quick);
+        assert!(result.is_err(), "{result:?}");
+        assert!(RUNNING.lock().unwrap().iter().any(|(id, _, _)| id == "stubborn"), "it is still recorded, so a later stop can try again");
+        assert_eq!(stop_in(&folder), Ok(true), "and the real stop works");
+        assert!(gone(port));
+    }
+
+    #[test]
     fn closing_the_launcher_stops_the_services_it_started() {
+        let _serial = lock();
         let (dir, port) = (tempfile::tempdir().unwrap(), free_port());
         let folder = dir.path().join("app");
         std::fs::create_dir_all(&folder).unwrap();
         start("closing", &folder, helper(port, None), &service(port), &dir.path().join("log"), Duration::from_secs(20)).unwrap();
-        stop_under(dir.path());
+        stop_under(dir.path()).unwrap();
         assert!(gone(port));
     }
 }

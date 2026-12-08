@@ -70,18 +70,28 @@ impl Service {
         None
     }
 
-    /// The command line of a start: the recipe's arguments first, which always stay, then the user's. A lone `--` is refused. Refused
-    /// when a user's argument names a flag the recipe sets (the address, the port, the data folder: the user's
-    /// copy would come first, but a program may take the first one) or points anywhere but the loopback address.
+    /// The command line of a start: the recipe's arguments first, which always stay, then the user's. The user's
+    /// arguments may not touch the address, the port or the data folder in any form, so when in doubt a word is
+    /// refused: a lone `--`; any option with a single dash; any option whose name (dashes, case and `_` ignored,
+    /// whatever follows `=` ignored) is one the recipe sets or speaks of an address, a host, a port, a socket, a
+    /// listener or a URL; any word that holds a `:`; and any address that is not the loopback one.
     pub fn command_line(&self, user: &[String]) -> Result<Vec<String>, String> {
-        let flags: Vec<&str> = self.args.iter().filter(|arg| arg.starts_with('-')).map(|arg| arg.split('=').next().unwrap_or(arg)).collect();
+        let flags: Vec<String> = self.args.iter().filter(|arg| arg.starts_with('-')).map(|arg| option_name(arg)).collect();
         for word in user {
             if word == "--" {
                 return Err("`--` would turn what the reviewed recipe sets into plain words, so it is refused".into());
             }
-            let name = word.split('=').next().unwrap_or(word);
-            if name.starts_with('-') && flags.contains(&name) {
-                return Err(format!("`{name}` is set by the reviewed recipe and can't be changed"));
+            if word.starts_with('-') && !word.starts_with("--") {
+                return Err(format!("`{word}` is refused: only long options (`--name`) can be added to a program without a window"));
+            }
+            if word.starts_with("--") {
+                let name = option_name(word);
+                if name.len() < 2 || flags.contains(&name) || ADDRESS_WORDS.iter().any(|part| name.contains(part)) {
+                    return Err(format!("`{word}` is refused: the reviewed recipe sets the address, the port and the data folder"));
+                }
+            }
+            if word.contains(':') {
+                return Err(format!("`{word}` is refused: it could name an address"));
             }
             if let Some(why) = leaves_loopback(word) {
                 return Err(why);
@@ -89,6 +99,15 @@ impl Service {
         }
         Ok(self.args.iter().map(|arg| (*arg).to_owned()).chain(user.iter().cloned()).collect())
     }
+}
+
+/// Parts of an option's name that speak of where a program listens. Any option containing one is refused.
+const ADDRESS_WORDS: [&str; 15] =
+    ["addr", "bind", "host", "listen", "port", "http", "socket", "interface", "url", "origin", "domain", "server", "serve", "data", "dir"];
+
+/// An option's name for comparison: no dashes, lower case, `_` as `-`, nothing from the `=` on.
+fn option_name(word: &str) -> String {
+    word.split('=').next().unwrap_or(word).trim_start_matches('-').to_ascii_lowercase().replace('_', "-")
 }
 
 /// Why `word` (an argument, or the value of one) would open a program to the network, if it would: an address that is
@@ -731,13 +750,35 @@ mod tests {
         assert!(line(&["--addr", "0.0.0.0"]).is_err());
         assert!(line(&["--data=/etc"]).is_err());
         assert!(line(&["--data", "/etc"]).is_err());
-        // nor open the service through a flag the recipe doesn't know
-        assert!(line(&["--listen", "0.0.0.0:8080"]).is_err());
-        assert!(line(&["--listen=:8080"]).is_err());
-        assert!(line(&["--bind", "192.168.1.5"]).is_err());
-        assert!(line(&["--bind", "[::]:80"]).is_err());
-        assert!(line(&["--listen", "127.0.0.1:9000"]).is_ok());
-        assert!(line(&["--listen=[::1]:9000"]).is_ok());
+        // nor open the service through a flag the recipe doesn't know: every spelling of an address option is refused
+        for refused in [
+            &["--listen", "0.0.0.0:8080"][..],
+            &["--listen=:8080"],
+            &["--listen", "127.0.0.1:9000"],
+            &["--bind", "192.168.1.5"],
+            &["--bind", "[::]:80"],
+            &["--bind-address=HOSTNAME:9898"],
+            &["--bind-address", "HOSTNAME"],
+            &["--bind_address=example.com"],
+            &["--BIND-ADDRESS=example.com"],
+            &["-bind-address=HOSTNAME:9898"],
+            &["-bind-address", "HOSTNAME:9898"],
+            &["-b", "example.com"],
+            &["-p8080"],
+            &["--host=example.com"],
+            &["--hostname", "example.com"],
+            &["--http", "example.com:80"],
+            &["--http-port=80"],
+            &["--port", "80"],
+            &["--socket=/tmp/s"],
+            &["--url=http://example.com"],
+            &["--Addr=example.com"],
+            &["HOSTNAME:9898"],
+            &["--log-level", "debug", "[::1]:9000"],
+        ] {
+            assert!(line(refused).is_err(), "{refused:?} must be refused");
+        }
+        assert!(line(&["--log-level=debug", "--quiet"]).is_ok());
     }
 
     #[test]

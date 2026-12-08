@@ -1,0 +1,44 @@
+2026-12-07T22:38:20+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58478477312
+DIGESTS launcher=sha256sum=github 8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+OFFICIAL v6.4.0 Deb https://github.com/mattermost/desktop/releases/download/v6.4.0/mattermost-desktop_6.4.0-1_amd64.deb bytes=106859748 sha256=8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+DETECTED before refuse-install: None None
+REFUSED mattermost refuse-install 2498 ms still None: the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+OFFICIAL v6.4.0 Deb https://github.com/mattermost/desktop/releases/download/v6.4.0/mattermost-desktop_6.4.0-1_amd64.deb bytes=106859748 sha256=8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 6, minor: 4, patch: 0 }) Deb "/opt/Mattermost/com.Mattermost.Desktop"
+DPKG mattermost-desktop 6.4.0 mattermost-desktop_6.4.0-1_amd64.deb bytes=106859748 sha256=8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+PASS mattermost install 18660 ms "Mattermost installed: 6.4.0"
+DIGESTS launcher=sha256sum=github 8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+OFFICIAL v6.4.0 Deb https://github.com/mattermost/desktop/releases/download/v6.4.0/mattermost-desktop_6.4.0-1_amd64.deb bytes=106859748 sha256=8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+DETECTED before open-old: Some("6.4.0") Some((Deb, "/opt/Mattermost/com.Mattermost.Desktop"))
+PASS mattermost open-old 5039 ms "Launch request accepted"
+CAPTURE open-old attempts=13 area=1024000 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194307 title=Mattermost Desktop App
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+OFFICIAL v6.4.1 Deb https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop_6.4.1-1_amd64.deb bytes=107154220 sha256=8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+DIGESTS launcher=sha256sum=github 8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+OFFICIAL v6.4.0 Deb https://github.com/mattermost/desktop/releases/download/v6.4.0/mattermost-desktop_6.4.0-1_amd64.deb bytes=106859748 sha256=8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+DETECTED before refuse-update: Some("6.4.0") Some((Deb, "/opt/Mattermost/com.Mattermost.Desktop"))
+REFUSED mattermost refuse-update 3737 ms still Some("6.4.0"): the system installer stopped with error 127 (usually refused permission or no polkit authentication agent)
+DIGESTS launcher=sha256sum=github 8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+OFFICIAL v6.4.1 Deb https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop_6.4.1-1_amd64.deb bytes=107154220 sha256=8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+DIGESTS launcher=sha256sum=github 8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+OFFICIAL v6.4.0 Deb https://github.com/mattermost/desktop/releases/download/v6.4.0/mattermost-desktop_6.4.0-1_amd64.deb bytes=106859748 sha256=8724b25e13563bc6d952e125ded2a65d809818199627ebb5ef4b1daf83ab5b80
+DETECTED before update: Some("6.4.0") Some((Deb, "/opt/Mattermost/com.Mattermost.Desktop"))
+DETECTED after update: Some(Version { major: 6, minor: 4, patch: 1 }) Deb "/opt/Mattermost/com.Mattermost.Desktop"
+DPKG mattermost-desktop 6.4.1 mattermost-desktop_6.4.1-1_amd64.deb bytes=107154220 sha256=8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+PASS mattermost update 17941 ms "Mattermost updated to 6.4.1"
+DIGESTS launcher=sha256sum=github 8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+OFFICIAL v6.4.1 Deb https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop_6.4.1-1_amd64.deb bytes=107154220 sha256=8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+DETECTED before open-new: Some("6.4.1") Some((Deb, "/opt/Mattermost/com.Mattermost.Desktop"))
+PASS mattermost open-new 5016 ms "Launch request accepted"
+CAPTURE open-new attempts=13 area=1024000 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194306 title=Mattermost Desktop App
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+DIGESTS launcher=sha256sum=github 8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+OFFICIAL v6.4.1 Deb https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop_6.4.1-1_amd64.deb bytes=107154220 sha256=8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba
+DETECTED before remove: Some("6.4.1") Some((Deb, "/opt/Mattermost/com.Mattermost.Desktop"))
+PASS mattermost remove 9917 ms "Mattermost was removed"
+2026-12-07T22:42:13+00:00	PASS NATIVE CYCLE mattermost; DATA KEPT

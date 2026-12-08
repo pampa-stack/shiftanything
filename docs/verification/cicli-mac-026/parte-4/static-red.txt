@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_swift_user_defaults_import_in_nested_executable_blocks_opening (test_static_air.StaticFilterTests.test_swift_user_defaults_import_in_nested_executable_blocks_opening)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<clone-air>/.prova/parte-4/static-red/test_static_air.py", line 55, in test_swift_user_defaults_import_in_nested_executable_blocks_opening
+    self.assertIn('NSUserDefaults', failure)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NSUserDefaults' not found in ''
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

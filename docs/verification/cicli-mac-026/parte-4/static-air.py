@@ -29,8 +29,10 @@ def inspect_bundle(root, work, bundle, checks):
         return 'eseguibile esterno al bundle: nessuna apertura'
     code, archs = command(['/usr/bin/lipo', '-archs', str(executable)])
     checks['archs'] = archs.strip()
-    if code or 'arm64' not in archs.split():
-        return 'nessuna architettura arm64 nel bundle'
+    if code:
+        return 'architettura arm64 del main non verificabile: lipo rifiuta il file'
+    if 'arm64' not in archs.split():
+        return 'nessuna architettura arm64 nel main del bundle'
     code, identity = command(['/usr/bin/codesign', '-dv', str(bundle)])
     checks['signature_identity'] = [x for x in identity.splitlines() if x.startswith(('Identifier=', 'TeamIdentifier='))]
     code, signature = command(['/usr/bin/codesign', '--verify', '--all-architectures', '--deep', '--strict', str(bundle)])
@@ -69,7 +71,7 @@ def inspect_bundle(root, work, bundle, checks):
             path = Path(parent) / name
             if path.is_symlink() or path == executable:
                 continue
-            if path == executable or path.suffix == '.dylib' or '.framework/' in str(path):
+            if path.suffix in ('.dylib', '.so') or '.framework/' in str(path) or '/Contents/MacOS/' in str(path):
                 with path.open('rb') as stream:
                     if stream.read(4) in (b'\xcf\xfa\xed\xfe', b'\xfe\xed\xfa\xcf', b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca', b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'):
                         binaries.append(path)
@@ -81,7 +83,7 @@ def inspect_bundle(root, work, bundle, checks):
         code, names = command(['/usr/bin/nm', '-u', str(binary)], 30)
         if code:
             return 'importazioni binarie non leggibili: isolamento preferenze non dimostrato'
-        symbols.update(re.findall(r'_CFPreferences\w+|_OBJC_CLASS_\$_NSUserDefaults', names))
+        symbols.update(re.findall(r'_CFPreferences\w+|_OBJC_CLASS_\$_NSUserDefaults|_\$s\w*UserDefaults[\w$]*', names))
     checks['preferences_imports'] = sorted(symbols)
     if symbols:
         return 'accesso CFPreferences/NSUserDefaults rilevato: destinazione privata non dimostrata, esclusione prudente'
@@ -134,12 +136,16 @@ def inspect(root, item):
                     result['stop'] = 'mount rifiutato: ' + diagnostic[-400:]
                     return result
                 mounts.append(directory)
-            elif current.name.endswith(('.zip', '.tar.gz', '.tar.bz2', '.tgz')):
+            elif current.name.endswith(('.zip', '.tar.gz', '.tar.bz2', '.tgz', '.tbz2')):
                 code, listing = command(['/usr/bin/tar', '-tf', str(current)])
                 if code or any(Path(x).is_absolute() or '..' in Path(x).parts for x in listing.splitlines()):
                     result['stop'] = 'archivio non ispezionabile in sicurezza'
                     return result
-                code, diagnostic = command(['/usr/bin/tar', '-xf', str(current), '-C', str(directory)], 180)
+                extract = (['/usr/bin/ditto', '-x', '-k', str(current), str(directory)]
+                           if current.name.endswith('.zip') else
+                           ['/usr/bin/tar', '-xf', str(current), '-C', str(directory)])
+                checks.setdefault('extractors', []).append(Path(extract[0]).name)
+                code, diagnostic = command(extract, 180)
                 if code:
                     result['stop'] = 'estrazione rifiutata: ' + diagnostic[-400:]
                     return result
@@ -158,7 +164,7 @@ def inspect(root, item):
                         dirs.remove(name)
                 for name in files:
                     path = Path(parent) / name
-                    if not path.is_symlink() and name.endswith(('.dmg', '.zip', '.tar.gz', '.tar.bz2')):
+                    if not path.is_symlink() and name.endswith(('.dmg', '.zip', '.tar.gz', '.tar.bz2', '.tbz2')):
                         nested.append(path)
             if bundles or len(nested) != 1:
                 break
@@ -197,9 +203,9 @@ def main():
     root = Path.cwd().resolve()
     assert os.uname().machine == 'arm64' and (root / '.shift-owned').is_file() and (root / '.air-authorized').is_file()
     assert root.name == 'parte-4' and root.parent.name == '.prova'
-    (root / 'out').mkdir(exist_ok=True)
+    (root / 'out-v2').mkdir(exist_ok=True)
     for item in json.loads(Path(sys.argv[1]).read_text()):
-        output = root / 'out' / (item['id'] + '.json')
+        output = root / 'out-v2' / (item['id'] + '.json')
         if output.exists():
             continue
         if shutil.disk_usage(root).free < 9 * 1024**3:

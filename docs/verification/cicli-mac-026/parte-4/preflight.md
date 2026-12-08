@@ -25,8 +25,8 @@ con arresto immediato e soli percorsi. Nessuna nuova qualifica ancora.
   montaggio dei DMG in sola lettura solo dopo aver escluso gli SLA. Nessuna app
   eseguita, nessun installer avviato. Gli archivi con DMG annidati o più app vengono
   controllati anche internamente prima dell’esito finale.
-- [Test del filtro](static-tests.txt): 3 test sintetici sull’Air, nessuna fixture
-  di terzi: preferenze importate dal main FAT64, sandbox del helper e Info.plist
+- [Test del filtro](static-tests.txt): 4 test sintetici sull’Air, nessuna fixture
+  di terzi: preferenze importate dal main FAT64 o dal helper Swift, sandbox del helper e Info.plist
   che punta fuori dal bundle fermano l’apertura.
 - Helper #323: [16 test verdi dopo main](guard-after-main.txt). Il controllo
   delle preferenze osserva i metadati dei file personali in Preferences e ByHost,
@@ -40,3 +40,19 @@ con arresto immediato e soli percorsi. Nessuna nuova qualifica ancora.
 
 Esiti per app e conteggi definitivi ancora in compilazione. Nessuna qualifica
 aggiunta: Mac **179**. Questo stato intermedio non dichiara zero candidate.
+
+
+Il primo lotto ha concluso **70** controlli, **0** PASS statici. Un secondo
+lotto sequenziale controlla le altre distribuzioni, gli archivi annidati e le
+varianti alternative prima di chiudere il totale. Nessuna apertura.
+
+La suite Python completa sull’Air ha rilevato una dipendenza assente già su
+main: **731** test, **20 failure e 1 errore, 50 skip**, tutti nei tre moduli
+che invocano `flock`. [Log completo](python-all-air.txt) e [controprova su
+main pulito da3b44e5](python-main-flock.txt), tre casi rappresentativi con
+due failure e un errore identici. [Issue #341](https://github.com/pampa-stack/shiftanything/issues/341).
+La regia eseguirà la suite completa su AX42 all’unione; sull’Air richiede
+soltanto i test mirati. Nessun test indebolito e nessuna dipendenza installata.
+[Test core/fmt/clippy](core-after-main.txt), [Python mirati/helper/Node](python-node-after-main.txt)
+verdi. I due moduli Rust modificati nelle parti precedenti non sono toccati
+in questa PR; nessuna prova native/GUI/wasm di questa parte viene dichiarata.

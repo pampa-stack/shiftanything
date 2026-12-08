@@ -38,6 +38,23 @@ class StaticFilterTests(unittest.TestCase):
             self.assertIn('CFPreferences', failure)
             self.assertIn('_CFPreferencesSetAppValue', checks['preferences_imports'])
 
+    def test_swift_user_defaults_import_in_nested_executable_blocks_opening(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bundle = self.bundle(root)
+            helper = bundle / 'Contents/Helpers/Child.app/Contents/MacOS/child'
+            helper.parent.mkdir(parents=True)
+            helper.write_bytes(b'\xcf\xfa\xed\xfe')
+            def commands(args, timeout=120):
+                if 'nm' in args[0] and args[-1] == str(helper):
+                    return 0, ' U _$s10Foundation12UserDefaultsC8standardACvgZ'
+                return self.verdict(args, timeout)
+            checks = {}
+            with patch.object(module, 'command', side_effect=commands):
+                failure = module.inspect_bundle(root, root, bundle, checks)
+            self.assertIn('NSUserDefaults', failure)
+            self.assertTrue(any('UserDefaults' in x for x in checks['preferences_imports']))
+
     def test_sandbox_entitlement_in_nested_helper_blocks_opening(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

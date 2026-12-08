@@ -333,6 +333,14 @@
           "resolved": null,
           "http_error": "",
           "mac_links": []
+        },
+        {
+          "source": "https://cdn.kde.org/ci-builds/graphics/okular/master/macos-arm64/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": [
+            "https://cdn.kde.org/ci-builds/graphics/okular/master/macos-arm64/okular-master-8358-macos-clang-arm64.dmg"
+          ]
         }
       ]
     },
@@ -494,6 +502,33 @@
           "resolved": null,
           "http_error": "",
           "mac_links": []
+        },
+        {
+          "source": "https://apps.kde.org/kate/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": [
+            "https://apps.kde.org/platforms/macos/",
+            "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/",
+            "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-x86_64/"
+          ]
+        },
+        {
+          "source": "https://kate-editor.org/get-it/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": [
+            "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/",
+            "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-x86_64/"
+          ]
+        },
+        {
+          "source": "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": [
+            "https://cdn.kde.org/ci-builds/utilities/kate/master/macos-arm64/kate-master-13144-macos-clang-arm64.dmg"
+          ]
         }
       ]
     },
@@ -946,6 +981,12 @@
         },
         {
           "source": "https://www.digikam.org/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": []
+        },
+        {
+          "source": "https://apps.kde.org/digikam/",
           "resolved": null,
           "http_error": "",
           "mac_links": []
@@ -4226,6 +4267,16 @@
           "resolved": null,
           "http_error": "",
           "mac_links": []
+        },
+        {
+          "source": "https://apps.kde.org/glaxnimate/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": [
+            "https://apps.kde.org/platforms/macos/",
+            "https://cdn.kde.org/ci-builds/graphics/glaxnimate/master/macos-arm64/",
+            "https://cdn.kde.org/ci-builds/graphics/glaxnimate/master/macos-x86_64/"
+          ]
         }
       ]
     },
@@ -5384,6 +5435,32 @@
           "mac_links": [
             "https://grasswiki.osgeo.org/wiki/Compiling_on_macOS_using_MacPorts"
           ]
+        },
+        {
+          "source": "https://cmbarton.github.io/grass-mac/download/",
+          "resolved": "https://cmbarton.github.io/grass-mac/download/",
+          "http_error": "",
+          "mac_links": [
+            "https://cmbarton.github.io/grass-mac/download/#selected-legacy-binaries-for-osx-108",
+            "https://cmbarton.github.io/grass-mac/download/#selected-legacy-binaries-for-osx-106",
+            "https://download.osgeo.org/grass/mac/grass-8.5.0-arm64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-8.5.02-x86_64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-8.4.2-arm64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-8.4.2-x86_64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-7.8.8-arm64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-7.8.8-x86_64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-8.5.0dev-arm64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-8.5.0dev-x86_64.dmg",
+            "https://download.osgeo.org/grass/mac/grass-7.6.2.dmg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-7.3_64bit_wxp3.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-7.3_2016-09.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-7.2svn.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-7.0.5.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-6.4svn.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-7.0svn.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-6.5.pkg.zip",
+            "https://download.osgeo.org/grass/mac/GRASS-6.4.3.pkg.zip"
+          ]
         }
       ]
     },
@@ -5566,6 +5643,12 @@
           "resolved": null,
           "http_error": "",
           "mac_links": []
+        },
+        {
+          "source": "https://apps.kde.org/gcompris/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": []
         }
       ]
     },
@@ -5605,6 +5688,16 @@
           "resolved": null,
           "http_error": "",
           "mac_links": []
+        },
+        {
+          "source": "https://apps.kde.org/labplot/",
+          "resolved": null,
+          "http_error": "",
+          "mac_links": [
+            "https://apps.kde.org/platforms/macos/",
+            "https://cdn.kde.org/ci-builds/education/labplot/master/macos-arm64/",
+            "https://cdn.kde.org/ci-builds/education/labplot/master/macos-x86_64/"
+          ]
         }
       ]
     },

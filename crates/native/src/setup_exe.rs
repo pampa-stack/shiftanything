@@ -77,7 +77,8 @@ fn install_with(
     if previous.is_some_and(|record| record.kind != PackageKind::SetupExe || record.path != folder.join(setup.exe)) {
         return Err(format!("{} was not installed by this kind of setup, so the launcher does not run one over it.", app.name));
     }
-    let existed = std::fs::symlink_metadata(&folder).is_ok();
+    // An empty folder is free to take (a removal leaves one behind when its record is lost); anything in it is not ours.
+    let existed = std::fs::symlink_metadata(&folder).is_ok() && !std::fs::read_dir(&folder).is_ok_and(|mut files| files.next().is_none());
     if existed && previous.is_none() {
         return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", folder.display()));
     }
@@ -419,6 +420,20 @@ mod tests {
         let error =
             install_with(&APP, &recipe, Package { file: &file, version: "1.0.0", previous: None }, &paths, &run, &mut |_| Ok(())).unwrap_err();
         assert!(error.contains("did not put it there"), "{error}");
+        // An empty folder is not in the way.
+        let empty = tempfile::tempdir().unwrap();
+        let paths_empty = Paths::under(&empty.path().canonicalize().unwrap());
+        std::fs::create_dir_all(paths_empty.apps().join(APP.id)).unwrap();
+        let other = Fake::new(0, true);
+        install_with(
+            &APP,
+            &recipe,
+            Package { file: &file, version: "1.0.0", previous: None },
+            &paths_empty,
+            &|a, b, c, d| other.run(a, b, c, d),
+            &mut |_| Ok(()),
+        )
+        .unwrap();
         // A record for another place, or of another kind, is no licence to run an uninstaller.
         let foreign = Record {
             version: "1".into(),

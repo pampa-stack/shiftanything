@@ -511,7 +511,9 @@ mod tests {
     #[test]
     fn a_licence_is_shown_before_the_disk_image_opens_and_a_no_opens_nothing() {
         let fixture = Fixture::new(true, Some("Our own test licence\rSecond line"));
-        let mounted = || process::run(HDIUTIL, &["info"], TOOL).unwrap().contains(fixture.image.file_name().unwrap().to_str().unwrap());
+        let image = fixture.image.canonicalize().unwrap().display().to_string();
+        // By full path: other tests have their own `p.dmg` open at the same time.
+        let mounted = || process::run(HDIUTIL, &["info"], TOOL).unwrap().contains(&image);
         assert!(fixture.install(&fixture.sha256).is_err());
         let question = fixture.question();
         assert_eq!(question.license.as_deref(), Some("Our own test licence\nSecond line"));

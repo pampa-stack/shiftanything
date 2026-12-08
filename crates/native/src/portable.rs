@@ -385,6 +385,7 @@ fn is_root_executable(relative: &Path, app: &CraftApp) -> bool {
                 || (app.id == "localsend" && name.eq_ignore_ascii_case("localsend_app.exe"))
                 || (app.id == "caesium" && name.eq_ignore_ascii_case("Caesium Image Compressor.exe"))
                 || (app.id == "logseq-db" && name.eq_ignore_ascii_case("Logseq.exe"))
+                || (app.id == "material-maker" && name.eq_ignore_ascii_case("material_maker.exe"))
         })
 }
 
@@ -571,6 +572,15 @@ fn single_top_folder(files: &[PathBuf]) -> Option<PathBuf> {
 pub(crate) mod tests {
     use super::*;
     use std::io::Write;
+
+    #[test]
+    fn material_maker_zip_accepts_its_executable_only_at_the_root() {
+        let app = CraftApp::by_id("material-maker").unwrap();
+        let other = CraftApp::by_id("appflowy").unwrap();
+        assert!(is_root_executable(Path::new("material_maker.exe"), app));
+        assert!(!is_root_executable(Path::new("nested/material_maker.exe"), app));
+        assert!(!is_root_executable(Path::new("material_maker.exe"), other));
+    }
 
     #[test]
     fn logseq_db_zip_accepts_its_executable_only_at_the_root() {

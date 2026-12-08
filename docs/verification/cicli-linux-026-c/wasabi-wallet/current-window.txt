@@ -1,0 +1,6 @@
+title=Wasabi Wallet
+WM_CLASS(STRING) = "wassabee", "Wasabi Wallet"
+WM_NAME(STRING) = "Wasabi Wallet"
+_NET_WM_PID(CARDINAL) = 12474
+  Width: 1440
+  Height: 756

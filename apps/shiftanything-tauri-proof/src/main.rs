@@ -273,6 +273,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle, isolated)?);
     let api_at_start = api.clone();
     let api_at_exit = api.clone();
+    let api_for_updates = api.clone();
     let catalog_media = media::Media::new(state.catalog_media());
     let project_stats = github_stats::Store::new(&launch.root);
     println!("DESKTOP_PID={}", std::process::id());
@@ -343,6 +344,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
                 .build()?;
             launcher_update::start(app.handle())?;
+            api_for_updates.attach_updates(std::sync::Arc::new(launcher_update::ForAgents(app.handle().clone())));
             // Reading the keyring may wait on a system prompt: never on the main thread.
             std::thread::spawn(move || api_at_start.ensure());
             println!("Local-only window created; native lifecycle enabled: {lifecycle}");

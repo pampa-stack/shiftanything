@@ -833,6 +833,10 @@ fn reviewed_windows_msi_bound(app: &CraftApp, repo: &str, release: &Release, ass
     app.release_repository() == repo && release::reviewed_windows_msi_asset(repo, release, asset)
 }
 
+fn material_maker_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    windows_x64 && app.repo == artcraft_launcher_core::curated::MATERIAL_MAKER.repo && release::material_maker_windows_asset(release, asset)
+}
+
 fn logseq_db_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
     windows_x64 && app.repo == artcraft_launcher_core::curated::LOGSEQ_DB.repo && release::logseq_db_windows_asset(release, asset)
 }
@@ -851,6 +855,9 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
         return Err(mismatch());
+    }
+    if app.id == artcraft_launcher_core::curated::MATERIAL_MAKER.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return material_maker_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::LOGSEQ_DB.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
         return logseq_db_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
@@ -4456,6 +4463,19 @@ mod tests {
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }
         }
+    }
+
+    #[test]
+    fn material_maker_accepts_only_its_reviewed_windows_zip() {
+        let app = artcraft_launcher_core::curated::MATERIAL_MAKER;
+        let release = release::release_from_sums(app.repo, "1.7", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).expect("reviewed Windows ZIP");
+        assert!(material_maker_windows_bound(&app, &release, asset, true));
+        assert!(!material_maker_windows_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!material_maker_windows_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "1.8", &[]);
+        assert!(!material_maker_windows_bound(&app, &other, asset, true));
     }
 
     #[test]

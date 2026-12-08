@@ -19,6 +19,8 @@ pub enum Permission {
     Install,
     Update,
     Remove,
+    /// Updates the launcher itself and restarts it. Separate from `Update` (the apps), so keys made before it do not gain it.
+    LauncherUpdate,
 }
 
 /// Where secrets live. The desktop uses the system keyring; tests use memory.

@@ -94,6 +94,12 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "kensaku", repo: "yjid/kensaku", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "dashbeam", repo: "tonyantony300/dashbeam", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "lap", repo: "julyx10/lap", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "capptivo", repo: "SECHAK-AG/capptivo", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "blinko", repo: "blinkospace/blinko", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "frpc-desktop", repo: "luckjiawei/frpc-desktop", kind: PackageKind::Deb, package: "frpc-desktop", executable: "frpc-desktop" },
+    LotRecipe { id: "ueli", repo: "oliverschwendener/ueli", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "wasabi-wallet", repo: "WalletWasabi/WalletWasabi", kind: PackageKind::AppImage, package: "", executable: "" },
+    LotRecipe { id: "koharu", repo: "koharu-rs/koharu", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
 
@@ -195,6 +201,18 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
     ("dashbeam", "v0.7.3", "DashBeam_0.7.3_amd64.AppImage", 97_417_720, "a09c849f072ace203f648afc5cef529d0da85fa546bf4d359932528ca894d0a9"),
     ("lap", "v0.4.0", "Lap_0.4.0_amd64.AppImage", 288_688_632, "c7879816008413ab323ea09db1e6dd7b0691ffea5f50dd2bde4e02d82771fec5"),
     ("lap", "v0.4.1", "Lap_0.4.1_amd64.AppImage", 288_700_920, "8da6ab7df45992b299778468401216120210d739691b442c47db11557ca9f97c"),
+    ("capptivo", "v1.0.3", "Capptivo_1.0.3_amd64.AppImage", 191_093_240, "3e9e39f9cc6854b189de2e092c10529eec2aac3596a9934d5dcfb7ddb184b21e"),
+    ("capptivo", "v1.0.4", "Capptivo_1.0.4_amd64.AppImage", 169_228_792, "5a94d6f6fa0e739b8141f088028641a05fef862500b583b0717f66c704ea0d86"),
+    ("blinko", "1.8.8", "Blinko_1.8.8_amd64.AppImage", 100_865_216, "8ef6a38ee3c07a2c603d1194a1239f6abbb39fd2ea337ce99b380e34504e9f94"),
+    ("blinko", "1.8.9", "Blinko_1.8.9_amd64.AppImage", 101_377_216, "f1f48d0c6442bf9566f6cee4b2e053f0ed5205b4b15ed1dffc72d8583161c86e"),
+    ("frpc-desktop", "v2.0.2", "Frpc-Desktop_2.0.2_amd64.deb", 9_006_454, "3566ef546085d73ddfb07364d5bbcea0c0663dbab84c354f9e0c08e56012f128"),
+    ("frpc-desktop", "v2.0.3", "Frpc-Desktop_2.0.3_amd64.deb", 9_040_896, "3f325edacdc191f9b22c9838705547d95cd0b9154fd8df4c94137a417506a93a"),
+    ("ueli", "v9.29.1", "Ueli-9.29.1.AppImage", 217_256_937, "73ce7ad59b3d6c2af79e0752496c2802bb1fde8aa6370f9717b5b09485dfaabe"),
+    ("ueli", "v9.29.2", "Ueli-9.29.2.AppImage", 219_115_309, "6105bedc20ac9f5352f760f3691d538be574590fd0f627628899bb7b818194f2"),
+    ("wasabi-wallet", "v2.8.4", "Wasabi-2.8.4.AppImage", 80_587_256, "cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322"),
+    ("wasabi-wallet", "v2.8.5", "Wasabi-2.8.5.AppImage", 80_583_160, "a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824"),
+    ("koharu", "0.116.3", "Koharu_0.116.3_amd64.AppImage", 202_131_960, "92b2094bf60071e4c6cc3d2986f4991eeeb7c30fa5fc7e1ae00ad97eeff2ec5c"),
+    ("koharu", "0.117.0", "Koharu_0.117.0_amd64.AppImage", 202_193_400, "fc2f73e80bfe0964207bf3b8e60a89e0e29872358d00fd01905f73ef40a54e80"),
     // LOT-RECEIPTS-END
 ];
 

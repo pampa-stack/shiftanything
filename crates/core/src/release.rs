@@ -888,7 +888,11 @@ fn release_from_value(v: &serde_json::Value, repo: &str) -> Result<Release, Stri
 
 fn special_stable_tag_version(repo: &str, tag: &str) -> Option<Version> {
     if repo == crate::curated::FURNACE.repo {
-        return version::parse_furnace(tag.strip_prefix("v")?);
+        let number = tag.strip_prefix('v').unwrap_or(tag);
+        return version::parse_furnace(number).or_else(|| {
+            let parsed = Version::parse(number).ok()?;
+            (parsed.pre.is_empty() && parsed.build.is_empty()).then_some(parsed)
+        });
     }
     if repo == crate::curated::DOOP.repo {
         return version::parse(tag.strip_prefix("desktop-v")?);
@@ -2169,6 +2173,18 @@ pub fn localsend_windows_asset(release: &Release, asset: &Asset) -> bool {
         && reviewed_assets(crate::curated::LOCALSEND.repo, &release.tag).any(|reviewed| &reviewed == asset)
 }
 
+/// Material Maker's Windows ZIP is admitted only at the independently verified bytes.
+pub fn material_maker_windows_asset(release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.as_ref().is_some_and(|version| {
+            version.pre.is_empty()
+                && version.build.is_empty()
+                && crate::version::parse(&release.tag).as_ref() == Some(version)
+                && asset.name == format!("material_maker_{}_windows.zip", release.tag.replace('.', "_"))
+        })
+        && reviewed_assets(crate::curated::MATERIAL_MAKER.repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Logseq DB's Windows ZIP is admitted only at the independently verified database-edition bytes.
 pub fn logseq_db_windows_asset(release: &Release, asset: &Asset) -> bool {
     !release.prerelease
@@ -2311,12 +2327,14 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         ("mullvad/mullvad-browser", "16.0.3") => {
             &[("mullvad-browser-macos-16.0.3.dmg", 163_035_356, "28d7053a27eead62a8e551d2dbf460745508571c561f6226d00c867ef1e6c9b4")]
         }
-        ("RodZill4/material-maker", "1.7") => {
-            &[("material_maker_1_7.dmg", 138_206_490, "af07244151d890f2ee4863c0cb8cdc526b7ca226b8dfcfe14bb8ae6acbc98550")]
-        }
-        ("RodZill4/material-maker", "1.8") => {
-            &[("material_maker_1_8.dmg", 137_711_855, "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8")]
-        }
+        ("RodZill4/material-maker", "1.7") => &[
+            ("material_maker_1_7.dmg", 138_206_490, "af07244151d890f2ee4863c0cb8cdc526b7ca226b8dfcfe14bb8ae6acbc98550"),
+            ("material_maker_1_7_windows.zip", 109_821_136, "deb4416bc939861d48097a866a8b2bf0363c29ff64874f2e04478658ff900808"),
+        ],
+        ("RodZill4/material-maker", "1.8") => &[
+            ("material_maker_1_8.dmg", 137_711_855, "2549aa9c18b71550355b752e03a1afd5a199dc7f56eafb371c06b721182ef3d8"),
+            ("material_maker_1_8_windows.zip", 109_622_143, "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"),
+        ],
         ("PlayCover/PlayCover", "3.0.0") => &[("PlayCover_3.0.0.dmg", 5_564_506, "c25deeedbe4806d4c5c486e05e7696e3479c1294a7c51f0baf1715ed53371e26")],
         ("PlayCover/PlayCover", "3.1.0") => &[("PlayCover_3.1.0.dmg", 5_563_083, "5c3a291827f4802f665daf5c33a6bfe6ef0df2c6dff3f9e554db6514176196e7")],
         ("KaringX/karing", "v1.2.26.2932") => {
@@ -3830,6 +3848,20 @@ mod tests {
         }
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.02"), Some(Version::new(26, 2, 0)));
         assert_eq!(release_tag_version("DISTRHO/Cardinal", "26.2.0"), None);
+    }
+
+    #[test]
+    fn furnace_tags_accept_three_components_and_keep_a_fourth_revision() {
+        let repo = crate::curated::FURNACE.repo;
+        let stable = release_tag_version(repo, "v0.6.8").unwrap();
+        let revision = release_tag_version(repo, "v0.6.8.3").unwrap();
+        assert_eq!(stable, Version::new(0, 6, 8));
+        assert_eq!(release_tag_version(repo, "0.6.8"), Some(stable.clone()));
+        assert!(version::is_update(&revision, &stable));
+        assert_eq!(version::label(&revision), "0.6.8.3");
+        for invalid in ["v0.6", "v0.6.8-beta", "v0.6.8+build", "v0.6.8.0"] {
+            assert_eq!(release_tag_version(repo, invalid), None, "{invalid}");
+        }
     }
 
     #[test]

@@ -105,6 +105,28 @@ class CleanupTests(unittest.TestCase):
             self.assertTrue(created.is_file())
             self.assertFalse((self.home/'.outside-backup').exists())
 
+    def test_remindd_cache_notice_never_exempts_private_app_executable(self):
+        label = 'com.apple.remindd'
+        cache = self.login/'Library/Caches'/label
+        cache.mkdir(parents=True)
+        record = ('42', '/System/Library/PrivateFrameworks/ReminderKit.framework/Support/remindd', 'own start', label)
+        for case in ['daemon', 'private_executable', 'restart', 'similar_label']:
+            with self.subTest(case=case):
+                active = record if case != 'private_executable' else ('42', str(self.home/'Applications/Own.app/Contents/MacOS/helper'), 'own start', label)
+                records = {label: (active,)} if case != 'similar_label' else {label+'.other': ((record[0], record[1], record[2], label+'.other'),)}
+                with patch.object(module, 'loaded_launchd_labels', return_value={label}), patch.object(module, 'running_launchd_apps', return_value=records) as running:
+                    guard = self.guard()
+                    if case == 'restart': running.return_value = {label: (('42', record[1], 'new start', label),)}
+                    (cache/('own-'+case)).write_bytes(b'own synthetic fixture')
+                    with patch.object(Path, 'open', side_effect=AssertionError('no personal contents read')), patch('sys.stdout', io.StringIO()) as output:
+                        if case == 'daemon':
+                            guard.check()
+                            self.assertIn('label='+label, output.getvalue())
+                        else:
+                            with self.assertRaises(RuntimeError): guard.check()
+                    self.assertFalse((self.home/'.outside-backup').exists())
+                    (self.home/'outside-baseline.json').unlink()
+
     def test_loaded_other_agent_exact_preexisting_domain_is_notice_without_touching(self):
         path = self.prefs / 'us.synthetic.updater.plist'
         path.write_bytes(b'own fixture old')

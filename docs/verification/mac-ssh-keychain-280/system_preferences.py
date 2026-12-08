@@ -90,21 +90,26 @@ def launchd_notice(path, label):
           f'observed_utc={observed}; never touched: {path}', flush=True)
 
 
-def running_app_storage_record(path, login_home, app_domains, applications):
+def running_app_storage_record(path, login_home, app_domains, applications, tested_home=None):
     """Existing other-app storage metadata only; caller checks continuous process."""
     if path.is_symlink() or not (path.is_file() or path.is_dir()):
         return None
     http = login_home / 'Library/HTTPStorages'
     cache = login_home / 'Library/Caches'
+    from pathlib import Path
     for domain, records in applications.items():
-        if any(domain == owned or domain.startswith(owned + '.') or owned.startswith(domain + '.')
-               for owned in app_domains):
-            continue
-        matches = ((path.parent == http and path.is_file()
-                    and (path.name == domain or path.name.startswith(domain + '.')))
-                   or (path.parent == cache and path.name == domain))
-        if matches and records:
-            return records[0]
+        for record in records:
+            if tested_home is not None and Path(record[1]).is_relative_to(tested_home):
+                continue
+            for name in {domain, record[3]}:
+                if any(name == owned or name.startswith(owned + '.') or owned.startswith(name + '.')
+                       for owned in app_domains):
+                    continue
+                matches = ((path.parent == http and path.is_file()
+                            and (path.name == name or path.name.startswith(name + '.')))
+                           or (path.parent == cache and path.name == name))
+                if matches:
+                    return record
     return None
 
 
@@ -123,7 +128,7 @@ def kernel_process_path(pid):
 
 
 def running_launchd_apps(labels):
-    """Loaded app or exact bundle-ID jobs: PID, executable, start, public bundle ID."""
+    """Running launchd jobs: label, optional app bundle ID, PID/path/start metadata."""
     import plistlib
     import re
     import subprocess
@@ -144,7 +149,18 @@ def running_launchd_apps(labels):
         if not executable.startswith('/'):
             executable = kernel_process_path(pid)
         marker = '.app/Contents/MacOS/'
-        if process.returncode or not executable.startswith('/') or marker not in executable:
+        if (process.returncode or not executable.startswith('/')
+                or Path(executable).is_symlink() or not Path(executable).is_file()):
+            continue
+        if marker not in executable:
+            # Daemons have no app bundle. Require the kernel path and exact
+            # loaded label; never inspect job arguments or daemon file contents.
+            if kernel_process_path(pid) != executable:
+                continue
+            start = subprocess.run(['/bin/ps', '-p', pid, '-o', 'lstart='], capture_output=True, text=True, timeout=5)
+            if start.returncode or not start.stdout.strip():
+                continue
+            apps.setdefault(label, []).append((pid, executable, start.stdout.strip(), label))
             continue
         app = Path(executable.split(marker, 1)[0] + '.app')
         if app.is_symlink() or not app.is_dir() or not Path(executable).is_file():

@@ -132,7 +132,7 @@ class NewEntryCleanup:
                 else:
                     blocked.append(name)
             elif name in after and (record := running_app_storage_record(
-                    path, self.login_home, domains, self.launchd_apps)):
+                    path, self.login_home, domains, self.launchd_apps, self.home)):
                 current_labels = loaded_launchd_labels()
                 if application_still_running(record, running_launchd_apps(current_labels & {record[3]})):
                     launchd_notice(path, record)
@@ -142,7 +142,7 @@ class NewEntryCleanup:
             else:
                 blocked.append(name)
         for name in sorted(after.keys() - self.before.keys() - self.observed):
-            if running_app_storage_record(Path(name), self.login_home, domains, self.launchd_apps):
+            if running_app_storage_record(Path(name), self.login_home, domains, self.launchd_apps, self.home):
                 raise RuntimeError('STOP new storage of another baseline app: never copied or removed:\n' + name)
             print('CREATED outside profile: ' + name, flush=True)
             self.observed.add(name)
@@ -163,7 +163,7 @@ class NewEntryCleanup:
         if new_recent:
             raise RuntimeError('STOP new macOS protected cache/recent-items entry: never copied or removed:\n' + '\n'.join(new_recent))
         new_other_storage = [name for name in paths if running_app_storage_record(
-            Path(name), self.login_home, self.known_app_domains, self.launchd_apps)]
+            Path(name), self.login_home, self.known_app_domains, self.launchd_apps, self.home)]
         if new_other_storage:
             raise RuntimeError('STOP new storage of another baseline app: never copied or removed:\n' + '\n'.join(new_other_storage))
         cleanup_env = dict(real_env, HOME=str(self.login_home))

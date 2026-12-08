@@ -72,4 +72,24 @@ class RunningApplicationTests(unittest.TestCase):
                 kernel.side_effect=None; kernel.return_value=''
                 self.assertFalse(m.running_launchd_apps({domain}))
 
+    def test_running_daemon_uses_exact_label_kernel_path_and_start(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            executable = Path(temporary)/'remindd'
+            executable.write_bytes(b'own synthetic daemon, never executed')
+            label = 'com.apple.remindd'
+            def run(args, **_kwargs):
+                if args[0] == '/bin/launchctl': text = 'PID Status Label\n42 0 '+label+'\n'
+                elif args[-1] == 'comm=': text = str(executable)
+                else: text = 'own daemon start'
+                return subprocess.CompletedProcess(args, 0, text, '')
+            with patch.object(subprocess, 'run', side_effect=run), patch.object(m, 'kernel_process_path', return_value=str(executable)) as kernel:
+                baseline = m.running_launchd_apps({label})
+                self.assertIn(label, baseline)
+                record = baseline[label][0]
+                self.assertEqual(record, ('42', str(executable), 'own daemon start', label))
+                self.assertTrue(m.application_still_running(record, baseline))
+                kernel.return_value = '/different/daemon'
+                self.assertFalse(m.running_launchd_apps({label}))
+                self.assertFalse(m.application_still_running(record, {label: (('42', str(executable), 'restarted', label),)}))
+
 if __name__ == '__main__': unittest.main()

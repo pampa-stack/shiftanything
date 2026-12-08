@@ -1,0 +1,619 @@
+id	nome	motivo	tipo	attuale	precedente	nota
+photocraft	PhotoCraft	verificata				
+handy	Handy	verificata				
+meetily	Meetily Community	verificata				
+rizzo-pii	Rizzo-PII	candidata	setup_exe	v2.2.0	v2.1.0	
+normcap	NormCap	verificata				
+libreoffice	LibreOffice	verificata				
+joplin	Joplin	verificata				
+drawio	draw.io Desktop	verificata				
+orca	Orca	verificata				
+craft-anything	Craft Anything	verificata				
+t3code	T3 Code	una_sola_release				
+kdenlive	Kdenlive	fonte_non_github				
+soundcraft	SoundCraft	verificata				
+doop	Doop	una_sola_release				
+solidcraft	SolidCraft	verificata				
+openmausbot	OpenMausBot	verificata				
+wazuh	Wazuh	senza_finestra				
+uptime	Uptime Kuma	senza_finestra				
+ghidra	Ghidra	nessun_pacchetto				
+vectorcraft	VectorCraft	verificata				
+filmcraft	FilmCraft	verificata				
+lightcraft	LightCraft	verificata				
+pdfcraft	PdfCraft	verificata				
+effectcraft	EffectCraft	verificata				
+anicraft	AniCraft	verificata				
+designcraft	DesignCraft	verificata				
+figcraft	FigCraft	verificata				
+wordcraft	WordCraft	verificata				
+deckcraft	DeckCraft	verificata				
+cadcraft	CADCraft	verificata				
+gridcraft	GridCraft	verificata				
+texturecraft	TextureCraft	verificata				
+mailcraft	MailCraft	verificata				
+paseo	Paseo	verificata				
+opencode	OpenCode	candidata	exe	v2.4.6	v2.4.5	
+cutter	Cutter	verificata				
+gimp	GIMP	fonte_non_github				
+krita	Krita	fonte_non_github				
+blender	Blender	fonte_non_github				
+inks	Inkscape	fonte_non_github				
+obs	OBS Studio	candidata	setup_exe	33.0.3	33.0.2	
+audacity	Audacity	verificata				
+vlc	VLC	fonte_non_github				
+free	FreeCAD	una_sola_release				
+calibre	calibre	una_sola_release				
+keepassxc	KeePassXC	verificata				
+firefox	Firefox	release_illeggibili				
+fractal	Fractal	fonte_non_github				
+tokodon	Tokodon	fonte_non_github				
+element	Element	nessun_pacchetto				
+jitsi-meet	Jitsi Meet	verificata				
+evolution	Evolution	fonte_non_github				
+geary	Geary	fonte_non_github				
+gnome-contacts	GNOME Contacts	fonte_non_github				
+kontact	Kontact	fonte_non_github				
+evince	Evince	fonte_non_github				
+okular	Okular	fonte_non_github				
+papers	Papers	fonte_non_github				
+xournal	Xournal++	gia_provata				Program Files e HKLM: per macchina
+rnote	Rnote	candidata	setup_exe	v0.14.2	v0.14.1	
+apostrophe	Apostrophe	fonte_non_github				
+gnome-text-editor	GNOME Text Editor	fonte_non_github				
+kate	Kate	fonte_non_github				
+vscodium	VSCodium	verificata				
+workbench	Workbench	fonte_non_github				
+builder	Builder	fonte_non_github				
+bottles	Bottles	nessun_pacchetto				
+gnome-boxes	GNOME Boxes	fonte_non_github				
+filezilla	FileZilla	fonte_non_github				
+filelight	Filelight	fonte_non_github				
+flatseal	Flatseal	release_illeggibili				
+warehouse	Warehouse	nessun_pacchetto				
+firmware	Firmware	fonte_non_github				
+czkawka	Czkawka	candidata	exe	12.0.2	12.0.1	
+localsend	LocalSend	verificata				
+raspberry-pi-imager	Raspberry Pi Imager	candidata	exe	v2.0.12	v2.0.11.1	
+yakuake	Yakuake	fonte_non_github				
+mission-center	Mission Center	fonte_non_github				
+wireshark	Wireshark	fonte_non_github				
+remmina	Remmina	fonte_non_github				
+darktable	darktable	candidata	exe	release-5.6.2	release-5.6.1	
+rawtherapee	RawTherapee	candidata	exe	5.13	5.12	
+digikam	digiKam	fonte_non_github				
+shotwell	Shotwell	fonte_non_github				
+loupe	Loupe	fonte_non_github				
+snapshot	Snapshot	fonte_non_github				
+koko	Koko	fonte_non_github				
+icon-library	Icon Library	fonte_non_github				
+color-palette	Color Palette	fonte_non_github				
+scribus	Scribus	fonte_non_github				
+synfig-studio	Synfig Studio	candidata	exe	v1.5.5	v1.5.4	
+drawing	Drawing	nessun_pacchetto				
+librecad	LibreCAD	candidata	exe	v2.2.1.6	v2.2.1.5	
+openscad	OpenSCAD	nessun_pacchetto				
+prusaslicer	PrusaSlicer	candidata	setup_exe	version_2.9.7	version_2.9.6	
+ultimaker-cura	UltiMaker Cura	gia_provata				«Failed to probe OpenGL» nella VM
+godot-engine	Godot Engine	verificata				
+lmms	LMMS	candidata	exe	v1.2.2	v1.2.1	
+mixxx-dj-software	Mixxx DJ Software	nessun_pacchetto				
+handbrake	HandBrake	candidata	exe	1.11.2	1.11.1	
+shotcut	Shotcut	verificata				
+openshot-video-editor	OpenShot Video Editor	candidata	exe	v4.3.0	v4.1.1	
+pitivi	Pitivi	fonte_non_github				
+olive	Olive	solo_prerelease				
+showtime	Showtime	fonte_non_github				
+celluloid	Celluloid	nessun_pacchetto				
+mpv	mpv	candidata	zip	v0.42.0	v0.41.0	
+flowblade	Flowblade	nessun_pacchetto				
+gnome-sound-recorder	GNOME Sound Recorder	fonte_non_github				
+passwords-and-keys	Passwords and Keys	fonte_non_github				
+ungoogled-chromium	Ungoogled Chromium	nessun_pacchetto				
+floorp	Floorp	candidata	setup_exe	v12.21.4	v12.21.3	
+librewolf	LibreWolf	fonte_non_github				
+zen	Zen	candidata	setup_exe	1.25.1b	1.25b	
+musicbrainz-picard	MusicBrainz Picard	candidata	setup_exe	release-3.0.6	release-3.0.5	
+rhythmbox	Rhythmbox	fonte_non_github				
+strawberry-music-player	Strawberry Music Player	nessun_pacchetto				
+nicotine	Nicotine+	candidata	zip	3.3.11	3.3.10	
+qbittorrent	qBittorrent	candidata	setup_exe	release-5.3.1	release-5.3.0	
+fragments	Fragments	fonte_non_github				
+transmission	Transmission	verificata				
+frog	Frog	nessun_pacchetto				
+foliate	Foliate	nessun_pacchetto				
+pika-backup	Pika Backup	fonte_non_github				
+d-j-dup-backups	Déjà Dup Backups	fonte_non_github				
+kbackup	KBackup	fonte_non_github				
+gnome-calculator	GNOME Calculator	fonte_non_github				
+gnome-calendar	GNOME Calendar	fonte_non_github				
+gnome-maps	GNOME Maps	fonte_non_github				
+gnome-clocks	GNOME Clocks	fonte_non_github				
+ark	Ark	fonte_non_github				
+file-roller	File Roller	fonte_non_github				
+simple-scan	Simple Scan	fonte_non_github				
+opentoonz	OpenToonz	candidata	setup_exe	v1.8.0	v1.8.0rc	
+neochat	NeoChat	fonte_non_github				
+gnu-octave	GNU Octave	fonte_non_github				
+db-browser-for-sqlite	DB Browser for SQLite	verificata				
+video-trimmer	Video Trimmer	fonte_non_github				
+video-downloader	Video Downloader	nessun_pacchetto				
+secrets	Secrets	fonte_non_github				
+pixelorama	Pixelorama	verificata				
+pinta	Pinta	candidata	exe	3.1.2	3.1.1	
+solvespace	SolveSpace	candidata	exe	v3.3	v3.2	
+pdfarranger	PDF Arranger	verificata				
+musescore	MuseScore Studio	verificata				
+ruffle	Ruffle	solo_prerelease				
+audacious	Audacious	nessun_pacchetto				
+dosbox-x	DOSBox-X	candidata	setup_exe	dosbox-x-v2026.12.01-osfree	dosbox-x-v2026.12.01-ai	
+scummvm	ScummVM	nessun_pacchetto				
+openttd	OpenTTD	nessun_pacchetto				
+openra	OpenRA	candidata	exe	release-20250330	release-20250303	
+gnucash	GnuCash	candidata	setup_exe	5.17	5.16	
+homebank	HomeBank	fonte_non_github				
+qgis	QGIS	nessun_pacchetto				
+stellarium	Stellarium	candidata	exe	v26.3	v26.2	
+wxmaxima	wxMaxima	candidata	exe	Version-26.12.0	Version-26.10.0	
+scilab	Scilab	fonte_non_github				
+frescobaldi	Frescobaldi	verificata				
+kid3	Kid3	fonte_non_github				
+hydrus	Hydrus	candidata	setup_exe	v697	v696	
+gromit	Gromit-MPX	nessun_pacchetto				
+kicad	KiCad	fonte_non_github				
+geany	Geany	gia_provata				la 2.0.0 non ha digest
+dolphin	Dolphin	fonte_non_github				
+libresprite	LibreSprite	candidata	zip	v1.3	v1.1	
+dosbox-staging	DOSBox Staging	candidata	setup_exe	v0.83.1	v0.83.0	
+openrgb	OpenRGB	fonte_non_github				
+opentabletdriver	OpenTabletDriver	candidata	zip	v0.6.8.1	v0.6.8	
+blockbench	Blockbench	candidata	exe	v5.2.4	v5.2.3	
+bazaar	Bazaar	fonte_non_github				
+mesh-lab	MeshLab	candidata	exe	MeshLab-2025.07	MeshLab-2023.12	
+headlamp	Headlamp	verificata				
+lapce	Lapce	verificata				
+notepadnext	Notepad Next	gia_provata				già provata e non verificata
+zim	Zim	release_illeggibili				
+abiword	AbiWord	fonte_non_github				
+lazpaint	LazPaint	candidata	zip	v7.3	v7.2.2	
+freac	fre:ac	verificata				
+subtitlecomposer	Subtitle Composer	fonte_non_github				
+famistudio	FamiStudio	candidata	zip	4.5.4	4.5.3	
+jami	Jami	fonte_non_github				
+mumble	Mumble	verificata				
+liferea	Liferea	nessun_pacchetto				
+angryip	Angry IP Scanner	candidata	setup_exe	3.12.2	3.12.1	
+virt-manager	Virtual Machine Manager	nessun_pacchetto				
+seamly	Seamly2D	candidata	zip	v2026.12.7.131	v2026.11.30.131	
+goxel	Goxel	candidata	zip	v0.15.1	v0.15.0	
+kstars	KStars	fonte_non_github				
+jasp	JASP	verificata				
+qalculate	Qalculate! (GTK)	verificata				
+gnome-connections	Connections	fonte_non_github				
+openutau	OpenUtau	solo_prerelease				
+rssguard	RSS Guard	candidata	exe	5.3.0	5.2.5	
+kaneo	Kaneo	senza_finestra				
+plane	Plane Community	senza_finestra				
+paperless-ngx	Paperless-ngx	senza_finestra				
+penpot	Penpot	senza_finestra				
+appflowy	AppFlowy	verificata				
+immich	Immich	senza_finestra				
+rizzo-flow	Rizzo Flow	senza_finestra				
+onlyoffice	ONLYOFFICE Desktop Editors	verificata				
+sharex	ShareX	candidata	setup_exe	v22.5.0	v22.4.0	
+actual	Actual Budget	verificata				
+siyuan	SiYuan	solo_prerelease				
+saber	Saber	candidata	setup_exe	v1.38.0	v1.37.2	
+naps2	NAPS2	verificata				
+losslesscut	LosslessCut	solo_formati_non_installabili				
+zotero	Zotero	release_illeggibili				
+logseq	Logseq	verificata				
+logseq-db	Logseq DB	verificata				
+trilium	Trilium Notes	gia_provata				ZIP con separatori inversi, rifiutato
+super-productivity	Super Productivity	verificata				
+zettlr	Zettlr	verificata				
+cherrytree	CherryTree	candidata	setup_exe	v1.7.4	v1.7.3	
+qownnotes	QOwnNotes	verificata				
+pdf4qt	PDF4QT	verificata				
+sumatrapdf	SumatraPDF	nessun_pacchetto				
+pdfsam-basic	PDFsam Basic	verificata				
+openboard	OpenBoard	candidata	setup_exe	v1.7.7	v1.7.6	
+anki	Anki	verificata				
+sigil	Sigil	verificata				
+rapidraw	RapidRAW	verificata				
+upscayl	Upscayl	candidata	exe	v2.15.0	v2.11.5	
+nomacs	nomacs	verificata				
+qview	qView	gia_provata				ZIP con due cartelle radice, rifiutato
+iina	IINA	nessun_pacchetto				
+screentogif	ScreenToGif	verificata				
+natron	Natron	candidata	zip	v2.5.0	v2.4.4	
+hydrogen	Hydrogen	candidata	exe	1.2.7	1.2.6	
+furnace	Furnace	verificata				
+tenacity	Tenacity	fonte_non_github				
+glaxnimate	Glaxnimate	fonte_non_github				
+leocad	LeoCAD	candidata	exe	v26.09	v25.09	
+librepcb	LibrePCB	nessun_pacchetto				
+peazip	PeaZip	verificata				
+copyq	CopyQ	gia_provata				nessuna scheda-ricetta nel codice
+kando	Kando	verificata				
+activitywatch	ActivityWatch	gia_provata				app da vassoio: nessuna finestra da catturare
+jan	Jan	verificata				
+alpaca	Alpaca	nessun_pacchetto				
+anythingllm	AnythingLLM	gia_provata				la setup da 396 MB non finisce entro 15 minuti nel probe
+osaurus	Osaurus	nessun_pacchetto				
+ollama	Ollama	candidata	setup_exe	v0.40.21	v0.40.20	
+librechat	LibreChat	senza_finestra				
+docsgpt	DocsGPT	senza_finestra				
+aionui	AionUi	nessun_pacchetto				
+nimbalyst	Nimbalyst	candidata	exe	v0.85.2	v0.84.5	
+cloudcli	CloudCLI UI	senza_finestra				
+vibe-kanban	Vibe Kanban	senza_finestra				
+neovide	Neovide	verificata				
+bruno	Bruno	verificata				
+dbeaver-ce	DBeaver Community	candidata	exe	26.3.0	26.2.5.2	
+zed	Zed	candidata	exe	v1.31.0	v1.30.2	
+sioyek	Sioyek	candidata	zip	v2.0.0	v1.5.0	
+gpt4all	GPT4All	candidata	setup_exe	v3.10.0	v3.9.0	
+docmost	Docmost Community	senza_finestra				
+leantime	Leantime	senza_finestra				
+openproject	OpenProject Community	senza_finestra				
+kopia	Kopia	verificata				
+vorta	Vorta	nessun_pacchetto				
+timeshift	Timeshift	nessun_pacchetto				
+back-in-time	Back In Time	nessun_pacchetto				
+invoiceshelf	InvoiceShelf 2	senza_finestra				
+invoiceplane	InvoicePlane	senza_finestra				
+firefly-iii	Firefly III	senza_finestra				
+money-manager-ex	Money Manager Ex	candidata	exe	v1.9.4	v1.9.3	
+erpnext	ERPNext	senza_finestra				
+dolibarr	Dolibarr	senza_finestra				
+espocrm	EspoCRM	senza_finestra				
+frappe-crm	Frappe CRM	senza_finestra				
+krayin	Krayin CRM	senza_finestra				
+prestashop	PrestaShop Core	senza_finestra				
+woocommerce	WooCommerce	senza_finestra				
+bagisto	Bagisto	senza_finestra				
+ganttproject	GanttProject	candidata	msi	ganttproject-3.4.3400	ganttproject-3.3.3330	
+kanboard	Kanboard	senza_finestra				
+wekan	WeKan	senza_finestra				
+vikunja	Vikunja Open Source	senza_finestra				
+wiki-js	Wiki.js	senza_finestra				
+silverbullet	SilverBullet Server	senza_finestra				
+sweethome3d	Sweet Home 3D	fonte_non_github				
+cloudcompare	CloudCompare	nessun_pacchetto				
+grass-gis	GRASS GIS	nessun_pacchetto				
+openorienteering-mapper	OpenOrienteering Mapper	candidata	exe	v0.9.6	v0.9.5	
+webodm	WebODM	senza_finestra				
+nvda	NVDA	candidata	exe	release-2026.3.2	release-2026.3.1	
+keycastr	KeyCastr	nessun_pacchetto				
+input-remapper	Input Remapper	nessun_pacchetto				
+speech-note	Speech Note	nessun_pacchetto				
+celestia	Celestia	candidata	exe	1.6.4	1.6.3	
+gcompris	GCompris	fonte_non_github				
+labplot	LabPlot	fonte_non_github				
+jamovi	jamovi	nessun_pacchetto				
+tux-paint	Tux Paint	fonte_non_github				
+hermes-agent	Hermes Agent	nessun_pacchetto				
+openclaw	OpenClaw	candidata	zip	v2026.12.5	v2026.12.4	
+voice-studio	VoiceStudio Community	candidata	exe	v0.5.10	v0.5.9	
+recordly	Recordly	candidata	exe	v1.4.0	v1.3.3	
+openscreen	OpenScreen	gia_provata				finestra trasparente: la cattura mostra ciò che sta dietro
+vibe-transcribe	Vibe	verificata				
+openwhispr	OpenWhispr Local	gia_provata				la finestra non si trova nella VM
+kooha	Kooha	nessun_pacchetto				
+easyeffects	Easy Effects	release_illeggibili				
+umi-ocr	Umi-OCR	candidata	exe	v2.1.5	v2.1.4	
+esearch	eSearch	nessun_pacchetto				
+openrefine	OpenRefine	candidata	setup_exe	3.10.1	3.10.0	
+memos	Memos	senza_finestra				
+ezbookkeeping	ezBookkeeping	senza_finestra				
+gatus	Gatus	senza_finestra				
+everywhere	Everywhere	una_sola_release				
+live-captions	Live Captions	nessun_pacchetto				
+text-grab	Text Grab	candidata	exe	v4.17.1	v4.16.0	
+pensieve	Pensieve	senza_finestra				
+deepchat	DeepChat	verificata				
+subtitle-edit	Subtitle Edit	solo_prerelease				
+chainner	chaiNNer	candidata	setup_exe	v0.26.1	v0.26.0	
+ghost-downloader-3	Ghost Downloader 3	candidata	setup_exe	v4.6.6	v4.6.5	
+mister-download-manager	Mister Download Manager	verificata				
+clash-verge-rev	Clash Verge Rev	gia_provata				la setup scrive HKLM, un servizio in ProgramData e il Menu Start di tutti: per macchina
+filee	Filee	gia_provata				né Inno né NSIS
+libretranslate	LibreTranslate	senza_finestra				
+ebook2audiobook	ebook2audiobook	senza_finestra				
+videolingo	VideoLingo	senza_finestra				
+karakeep	Karakeep	senza_finestra				
+open-notebook	Open Notebook	senza_finestra				
+deeptutor	DeepTutor	candidata	setup_exe	v1.7.5	v1.7.4	
+openmaic	OpenMAIC	senza_finestra				
+weknora	WeKnora	senza_finestra				
+odysseus	Odysseus	senza_finestra				
+magpie	Magpie	candidata	exe	v0.1.5972	v0.1.5971	
+comfyui	ComfyUI	senza_finestra				
+invoke-community	Invoke Community	nessun_pacchetto				
+hyperframes	HyperFrames Browser Editor	senza_finestra				
+backrest	Backrest	senza_finestra				
+aiderdesk	AiderDesk	verificata				
+apache-superset	Apache Superset	senza_finestra				
+atomic-chat	Atomic Chat	verificata				
+audiobookshelf	Audiobookshelf	senza_finestra				
+bespoke-synth	Bespoke Synth	gia_provata				si chiude all'avvio (0xC0000005)
+beszel	Beszel	senza_finestra				
+bolt-diy	bolt.diy	candidata	setup_exe	v1.0.3	v1.0.2	
+calibre-web	Calibre-Web	senza_finestra				
+cardinal	Cardinal	candidata	setup_exe	26.02	26.01	
+carla	Carla	candidata	zip	v2.5.10	v2.5.9	
+chartdb	ChartDB	senza_finestra				
+codenomad	CodeNomad	solo_prerelease				
+coolify	Coolify	senza_finestra				
+cryptomator	Cryptomator	verificata				
+cryptpad	CryptPad	senza_finestra				
+documenso	Documenso Community	senza_finestra				
+docuseal	DocuSeal Community	senza_finestra				
+dozzle	Dozzle	senza_finestra				
+drawdb	drawDB	senza_finestra				
+drawpile	Drawpile	verificata				
+duplicati	Duplicati	verificata				
+dust3d	Dust3D	nessun_pacchetto				
+dyad	Dyad Community	candidata	setup_exe	v1.25.0	v1.24.0	
+enchanted-llm	Enchanted	nessun_pacchetto				
+etherpad	Etherpad	senza_finestra				
+excalidraw	Excalidraw	senza_finestra				
+flameshot	Flameshot	verificata				
+flow-launcher	Flow Launcher	candidata	setup_exe	v2.1.4	v2.1.3	
+fontforge	FontForge	candidata	exe	20251009	20230101	
+freshrss	FreshRSS	senza_finestra				
+friction	Friction	candidata	setup_exe	v1.0.0	v1.0.0-rc.3	
+github-desktop	GitHub Desktop	candidata	msi	release-3.7.2	release-3.7.1	
+grafana	Grafana OSS	senza_finestra				
+home-assistant	Home Assistant	senza_finestra				
+jellyfin	Jellyfin	senza_finestra				
+jellyfin-desktop	Jellyfin Desktop	candidata	exe	v1.12.0	v1.11.1	
+kap	Kap	nessun_pacchetto				
+keycloak	Keycloak	senza_finestra				
+koboldcpp	KoboldCpp	candidata	exe	v1.126.2	v1.125.1	
+ksnip	Ksnip	verificata				
+langflow	Langflow	senza_finestra				
+localai	LocalAI Desktop	candidata	setup_exe	v5.2.0	v5.1.1	
+mailcow-dockerized	mailcow	senza_finestra				
+mandelbulber	Mandelbulber	candidata	setup_exe	2.35	2.34	
+material-maker	Material Maker	verificata				
+meshroom	Meshroom	una_sola_release				
+powertoys	Microsoft PowerToys	candidata	setup_exe	v0.102.3290	v0.102.3101	
+navidrome	Navidrome	senza_finestra				
+netbox	NetBox Community	senza_finestra				
+nextcloud-desktop	Nextcloud Desktop	verificata				
+nextcloud-files	Nextcloud Files	senza_finestra				
+nextcloud-calendar	Nextcloud Calendar	senza_finestra				
+node-red	Node-RED	senza_finestra				
+nuclear	Nuclear	candidata	msi	player%401.58.0	player%401.57.0	
+open-brush	Open Brush	solo_prerelease				
+openchamber	OpenChamber	verificata				
+openhands-canvas	OpenHands Agent Canvas	gia_provata				la 1.49.0 si apre con un errore di avvio dei servizi
+openwork-desktop	OpenWork	verificata				
+orca-slicer	OrcaSlicer	candidata	setup_exe	v2.5.3	v2.5.2	
+pencil2d	Pencil2D	verificata				
+portainer-ce	Portainer Community Edition	senza_finestra				
+qtractor	Qtractor	release_illeggibili				
+quickrecorder	QuickRecorder	nessun_pacchetto				
+ragflow	RAGFlow	senza_finestra				
+rustdesk	RustDesk	verificata				
+sdnext	SD.Next	senza_finestra				
+searxng	SearXNG	senza_finestra				
+signal-desktop	Signal Desktop	nessun_pacchetto				
+sillytavern	SillyTavern	senza_finestra				
+simplex-chat	SimpleX Chat	verificata				
+sonic-visualiser	Sonic Visualiser	verificata				
+stats	Stats	nessun_pacchetto				
+surge-xt	Surge XT	una_sola_release				
+swarmui	SwarmUI	senza_finestra				
+syncthing	Syncthing	senza_finestra				
+docs	Teedy	senza_finestra				
+textgen	textgen	candidata	zip	v4.9	v4.8	
+tigervnc	TigerVNC Viewer	nessun_pacchetto				
+vaultwarden	Vaultwarden	senza_finestra				
+vokoscreenng	vokoscreenNG	nessun_pacchetto				
+whisper-webui	Whisper-WebUI	senza_finestra				
+epicenter-whispering	Whispering	verificata				
+zulip	Zulip	verificata				
+postiz	Postiz	senza_finestra				
+mixpost-lite	Mixpost Lite	senza_finestra				
+mautic	Mautic	senza_finestra				
+listmonk	listmonk	senza_finestra				
+keila	Keila	senza_finestra				
+formbricks	Formbricks Community	senza_finestra				
+heyform	HeyForm	senza_finestra				
+dittofeed	Dittofeed	senza_finestra				
+opnform	OpnForm Community	senza_finestra				
+sendportal	SendPortal	senza_finestra				
+umami	Umami	senza_finestra				
+matomo	Matomo On-Premise	senza_finestra				
+plausible-ce	Plausible Community Edition	senza_finestra				
+yourls	YOURLS	senza_finestra				
+shlink	Shlink + Web Client	senza_finestra				
+easyappointments	Easy!Appointments	senza_finestra				
+live-helper-chat	Live Helper Chat	senza_finestra				
+suitecrm	SuiteCRM 7	senza_finestra				
+twenty	Twenty Core	senza_finestra				
+saleor	Saleor + Dashboard	senza_finestra				
+freefield	Freefield	senza_finestra				
+locally-uncensored	Locally Uncensored	verificata				
+videox-fun	VideoX-Fun	senza_finestra				
+wg-easy	WireGuard Easy	senza_finestra				
+wgdashboard	WGDashboard	senza_finestra				
+headscale-ui	Headscale UI	senza_finestra				
+netbird	NetBird self-hosted	senza_finestra				
+opnsense	OPNsense Community	senza_finestra				
+opensnitch	OpenSnitch	nessun_pacchetto				
+portmaster	Portmaster Free	nessun_pacchetto				
+adguard-home	AdGuard Home	senza_finestra				
+pi-hole	Pi-hole	senza_finestra				
+technitium-dns-server	Technitium DNS Server	senza_finestra				
+netalertx	NetAlertX	senza_finestra				
+librenms	LibreNMS	senza_finestra				
+ntopng	ntopng Community	senza_finestra				
+malcolm	Malcolm	senza_finestra				
+arkime	Arkime	senza_finestra				
+wg-portal	WireGuard Portal	senza_finestra				
+pangolin	Pangolin Community	senza_finestra				
+velociraptor	Velociraptor	senza_finestra				
+fleetdm	Fleet Free	senza_finestra				
+opensearch-dashboards	OpenSearch Dashboards	senza_finestra				
+checkmate	Checkmate	senza_finestra				
+openobserve	OpenObserve OSS	senza_finestra				
+checkmk-community	Checkmk Community	senza_finestra				
+zabbix	Zabbix	senza_finestra				
+glances	Glances	senza_finestra				
+authentik-community	authentik Community	senza_finestra				
+pocket-id	Pocket ID	senza_finestra				
+ente-auth	Ente Auth	candidata	zip	ensu-v0.1.23	ente-cli-v0.4.7	
+wireguard-windows	WireGuard for Windows	release_illeggibili				
+misp	MISP	senza_finestra				
+dfir-iris	DFIR-IRIS	senza_finestra				
+timesketch	Timesketch	senza_finestra				
+nginx-proxy-manager	Nginx Proxy Manager	senza_finestra				
+passbolt-community	Passbolt Community Edition	senza_finestra				
+plakar-community	Plakar Community	senza_finestra				
+freetube	FreeTube	solo_prerelease				
+invidious	Invidious	senza_finestra				
+defectdojo-community	DefectDojo Community	senza_finestra				
+dependency-track	OWASP Dependency-Track	senza_finestra				
+certimate	Certimate	senza_finestra				
+tunnelblick	Tunnelblick	nessun_pacchetto				
+amnezia-vpn	AmneziaVPN	candidata	exe	5.1.1.10	5.1.0.6	
+openvpn-gui	OpenVPN GUI	release_illeggibili				
+rescuezilla	Rescuezilla	nessun_pacchetto				
+restic-browser	Restic Browser	candidata	zip	v0.3.3	v0.3.2	
+caesium	Caesium Image Compressor	verificata				
+imageoptim	ImageOptim	release_illeggibili				
+photodemon	PhotoDemon	nessun_pacchetto				
+shutter-encoder	Shutter Encoder	nessun_pacchetto				
+sonobus	SonoBus	candidata	exe	1.7.2	1.7.1	
+azuracast	AzuraCast	senza_finestra				
+kimai	Kimai	senza_finestra				
+corteza	Corteza	senza_finestra				
+zammad	Zammad	senza_finestra				
+frappe-helpdesk	Frappe Helpdesk	senza_finestra				
+glpi	GLPI Community	senza_finestra				
+softether-vpn-client	SoftEther VPN Client	nessun_pacchetto				
+mullvad-browser	Mullvad Browser	candidata	exe	16.0.4	16.0.3	
+aliasvault	AliasVault	senza_finestra				
+harbor	Harbor	senza_finestra				
+healthchecks	Healthchecks	senza_finestra				
+ghost	Ghost	senza_finestra				
+ackee	Ackee	senza_finestra				
+headplane	Headplane	senza_finestra				
+casdoor	Casdoor	senza_finestra				
+zitadel	ZITADEL	senza_finestra				
+lulu	LuLu	nessun_pacchetto				
+system-informer	System Informer	candidata	setup_exe	v4.0.26241.138	v3.2.25011.2103	
+onionshare	OnionShare	verificata				
+authelia	Authelia	senza_finestra				
+taskexplorer	Task Explorer	candidata	exe	v2.1.1	v2.1.0	
+bleachbit	BleachBit	gia_provata				senza elevazione la setup esce con 666660
+infisical	Infisical Community	senza_finestra				
+opencti	OpenCTI Community	senza_finestra				
+simplelogin	SimpleLogin	senza_finestra				
+addyio	addy.io	senza_finestra				
+sftpgo	SFTPGo Community	senza_finestra				
+guacamole	Apache Guacamole	senza_finestra				
+meshcentral	MeshCentral	senza_finestra				
+bunkerweb	BunkerWeb Community	senza_finestra				
+easytier	EasyTier	candidata	setup_exe	v2.6.4	v2.4.5	
+outline-vpn	Outline VPN	candidata	exe	v1.10.1	v1.10.0-2	
+trayscale	Trayscale	nessun_pacchetto				
+tailscale-linux	Tailscale per Linux	nessun_pacchetto				
+gui-for-singbox	GUI.for.SingBox	candidata	zip	v1.29.0	v1.28.1	
+v2raya	v2rayA	senza_finestra				
+sniffnet	Sniffnet	gia_provata				nessuna finestra (manca wpcap.dll)
+termix	Termix	verificata				
+simplewall	simplewall	candidata	setup_exe	v.3.8.7	v.3.8.6.1	
+karing	Karing	candidata	exe	v1.2.26.2934	v1.2.26.2933	
+zoraxy	Zoraxy	senza_finestra				
+opengame	OpenGame	senza_finestra				
+graphite	Graphite	senza_finestra				
+openpencil	OpenPencil	verificata				
+ardour	Ardour	release_illeggibili				
+euro-office	Euro-Office	senza_finestra				
+novnc	noVNC	senza_finestra				
+ultravnc	UltraVNC	release_illeggibili				
+deskreen	Deskreen Community Edition	verificata				
+moonlight	Moonlight	verificata				
+sunshine	Sunshine	gia_provata				servizio sempre attivo
+utm	UTM	nessun_pacchetto				
+monitorcontrol	MonitorControl	nessun_pacchetto				
+rectangle	Rectangle	nessun_pacchetto				
+ice	Ice	nessun_pacchetto				
+aerospace	AeroSpace	solo_prerelease				
+codeedit	CodeEdit	nessun_pacchetto				
+coteditor	CotEditor	nessun_pacchetto				
+karabiner-elements	Karabiner-Elements	nessun_pacchetto				
+maccy	Maccy	nessun_pacchetto				
+aerial	Aerial	nessun_pacchetto				
+background-music	Background Music	nessun_pacchetto				
+iterm2	iTerm2	release_illeggibili				
+xbar	xbar	nessun_pacchetto				
+alttab	AltTab	nessun_pacchetto				
+hammerspoon	Hammerspoon	nessun_pacchetto				
+amethyst	Amethyst	nessun_pacchetto				
+hidden-bar	Hidden Bar	nessun_pacchetto				
+easydict	Easydict	nessun_pacchetto				
+sketchybar	SketchyBar	nessun_pacchetto				
+playcover	PlayCover	nessun_pacchetto				
+loop-macos	Loop	nessun_pacchetto				
+boring-notch	Boring Notch	nessun_pacchetto				
+netnewswire	NetNewsWire	nessun_pacchetto				
+pock	Pock	solo_prerelease				
+eul	eul	nessun_pacchetto				
+sloth	Sloth	nessun_pacchetto				
+clipy	Clipy	nessun_pacchetto				
+virtualbuddy	VirtualBuddy	nessun_pacchetto				
+wwdc	WWDC for macOS	nessun_pacchetto				
+dozer	Dozer	nessun_pacchetto				
+gifski	Gifski	nessun_pacchetto				
+macvim	MacVim	nessun_pacchetto				
+linearmouse	LinearMouse	nessun_pacchetto				
+openinterminal	OpenInTerminal	nessun_pacchetto				
+dockdoor	DockDoor Free	nessun_pacchetto				
+meetingbar	MeetingBar	nessun_pacchetto				
+mist	Mist	nessun_pacchetto				
+finicky	Finicky	nessun_pacchetto				
+swiftbar	SwiftBar	nessun_pacchetto				
+macshot	macshot	nessun_pacchetto				
+itsycal	Itsycal	release_illeggibili				
+pika-color	Pika	nessun_pacchetto				
+syncthing-macos	Syncthing for macOS	nessun_pacchetto				
+freeplane	Freeplane	candidata	setup_exe	release-1.13.5	release-1.13.4	
+deskflow	Deskflow	candidata	msi	v1.27.0	v1.26.0	
+openmtp	OpenMTP	nessun_pacchetto				
+parabolic	Parabolic	candidata	setup_exe	2026.5.0	2026.4.1	
+markedit	MarkEdit	nessun_pacchetto				
+capso	Capso	nessun_pacchetto				
+vorssaint	Vorssaint	nessun_pacchetto				
+mattermost	Mattermost	verificata				
+rocketchat	Rocket.Chat	verificata				
+zeal	Zeal	verificata				
+yubico-authenticator	Yubico Authenticator	verificata				
+blinko	Blinko	verificata				
+lap	Lap	verificata				
+lrcget	LRCGET	verificata				
+solomd	SoloMD	verificata				
+opendeck	OpenDeck	verificata				
+beekeeper-studio	Beekeeper Studio	verificata				
+clypra	Clypra	verificata				
+wasabi-wallet	Wasabi Wallet	verificata				
+dashbeam	DashBeam	verificata				
+capptivo	Capptivo	verificata				
+game-save-manager	Game Save Manager	verificata				
+linux-command-library	Linux Command Library	verificata				
+mouzi	Mouzi	verificata				
+hula	HuLa	verificata				
+markeron	MarkerOn	verificata				
+mimi	Mimi	verificata				
+readany	ReadAny	verificata				
+open-dronelog	Open DroneLog	verificata				
+koharu	Koharu	verificata				
+ueli	ueli	verificata				
+kensaku	kensaku	verificata				
+gmpublisher	gmpublisher	verificata				
+frpc-desktop	Frpc Desktop	verificata				

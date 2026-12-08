@@ -1,0 +1,27 @@
+{
+ "id": "upscayl",
+ "repo": "upscayl/upscayl",
+ "proc": "Upscayl",
+ "like": "pscayl",
+ "names": [],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\upscayl\\Upscayl.exe"
+ ],
+ "build":10,
+ "wait": 25,
+ "old": {
+  "tag": "v2.11.5",
+  "name": "upscayl-2.11.5-win.zip",
+  "size": 266427610,
+  "sha256": "48733847804d4534b4f35239a1f0513ec86669e0c78b936cdf7c01ec2ff9a966"
+ },
+ "new": {
+  "tag": "v2.15.0",
+  "name": "upscayl-2.15.0-win.zip",
+  "size": 304247780,
+  "sha256": "6aa2f137ce45bac3877c5634bb0829f398ed757cbf4a72ccdef12b7473407823"
+ },
+ "leftovers": [
+  "C:\\Users\\Administrator\\AppData\\Roaming\\Upscayl"
+ ]
+}

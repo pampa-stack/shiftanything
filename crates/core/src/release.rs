@@ -2059,6 +2059,35 @@ pub fn windows_msi_recipe(id: &str) -> Option<WindowsMsiRecipe> {
     })
 }
 
+/// A Windows x64 app that installs from a reviewed portable ZIP (receipts in [`crate::windows_zips`]): the repository whose
+/// releases carry it, and whether its executable reports the version with a trailing `.0` (`4.5.4.0` for `4.5.4`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct WindowsZipRecipe {
+    pub repo: &'static str,
+    pub zero_revision: bool,
+    /// The executable at the root of the ZIP when it is not `<id>.exe`.
+    pub exe: &'static str,
+}
+
+/// The reviewed Windows x64 portable-ZIP recipe of an app, if it has one.
+pub fn windows_zip_recipe(id: &str) -> Option<WindowsZipRecipe> {
+    crate::windows_zips::recipe_of(id).map(|(repo, zero_revision, exe)| WindowsZipRecipe { repo, zero_revision, exe })
+}
+
+/// Repository of an app with a reviewed Windows x64 portable ZIP.
+pub fn reviewed_windows_zip_repo(id: &str) -> Option<&'static str> {
+    windows_zip_recipe(id).map(|recipe| recipe.repo)
+}
+
+/// Admit only the exact official ZIP whose cycle was reviewed, of a stable release whose tag names its version.
+pub fn reviewed_windows_zip_asset(repo: &str, release: &Release, asset: &Asset) -> bool {
+    !release.prerelease
+        && release.version.is_some()
+        && release_tag_version(repo, &release.tag) == release.version
+        && asset.name.ends_with(".zip")
+        && reviewed_assets(repo, &release.tag).any(|reviewed| &reviewed == asset)
+}
+
 /// Repositories whose Windows installer recipe requires a reviewed x64 MSI.
 pub fn reviewed_windows_msi_repo(id: &str) -> Option<&'static str> {
     #[cfg(feature = "test-support")]
@@ -3791,7 +3820,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         }
         _ => &[],
     };
-    let receipts = receipts.iter().copied().chain(crate::linux_receipts::for_release(repo, tag)).chain(crate::mac_receipts::for_release(repo, tag));
+    let receipts = receipts
+        .iter()
+        .copied()
+        .chain(crate::linux_receipts::for_release(repo, tag))
+        .chain(crate::mac_receipts::for_release(repo, tag))
+        .chain(crate::windows_zips::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let url = if repo == crate::curated::CALIBRE.repo {
             format!("{CALIBRE_DMG_URL}{}/{name}", tag.trim_start_matches('v'))

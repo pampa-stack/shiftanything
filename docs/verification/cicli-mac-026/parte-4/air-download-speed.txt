@@ -1,0 +1,8 @@
+Air, una misura sul download JASP0.98.8 dal pacchetto ufficiale GitHub già in corso.
+Inizio 2026-12-08T14:42:40.359261+00:00: 742667455 byte.
+Fine 2026-12-08T14:43:28.242944+00:00: 1000486545 byte.
+Intervallo 47.884s, incremento 257819090 byte.
+Velocità media di questo intervallo: 5384279 byte/s,
+5.38 MB/s decimali, 43.07 Mbit/s.
+Una sola misura; non prova una velocità costante né quella del server GRASS.
+Nessun altro pacchetto scaricato in parallelo e nessuna altra app aperta.

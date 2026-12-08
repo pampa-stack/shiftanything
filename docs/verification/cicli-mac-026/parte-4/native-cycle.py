@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Own Air proof: old install/open, normal update, new open, native remove."""
 import datetime
+import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
 import re
 import signal
+import shutil
 import subprocess
 import sys
 import time
@@ -44,6 +46,42 @@ def native_phase(root, app_id, name, env):
         raise RuntimeError('STOP native phase ' + name + ': ' + result.stderr[-1500:])
 
 
+def seed_downloads(root, home, app_id, packages):
+    """Optional MAIN-authorized predownload, still rechecked by the native backend."""
+    source = root / 'prefetch' / app_id
+    if not source.exists() and not source.is_symlink():
+        return
+    if app_id not in {'grass-gis', 'jasp'} or source.resolve() != source or not source.is_dir():
+        raise RuntimeError('STOP unapproved or linked predownload directory')
+    destination = home / 'Library/Caches/ShiftAnything/downloads'
+    if destination.exists() or destination.is_symlink():
+        raise RuntimeError('STOP predownload destination already exists')
+    def digest_of(path):
+        digest = hashlib.sha256()
+        with path.open('rb') as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                digest.update(chunk)
+        return digest.hexdigest()
+    reviewed = []
+    for _, name, size, digest, _ in packages:
+        package = source / name
+        if (Path(name).name != name or name in {'.', '..'} or package.resolve() != package
+                or not package.is_file() or package.stat().st_uid != os.getuid()
+                or package.stat().st_size != int(size)):
+            raise RuntimeError('STOP predownload path or size: ' + name)
+        if digest_of(package) != digest:
+            raise RuntimeError('STOP predownload SHA-256: ' + name)
+        reviewed.append((package, name, digest))
+    destination.mkdir()
+    for package, name, digest in reviewed:
+        target = destination / name
+        with package.open('rb') as incoming, target.open('xb') as outgoing:
+            shutil.copyfileobj(incoming, outgoing, 1024 * 1024)
+        if digest_of(target) != digest:
+            raise RuntimeError('STOP copied predownload SHA-256: ' + name)
+        print('PASS predownload copied and SHA-256 checked', name, flush=True)
+
+
 def main():
     app_id, home, out = sys.argv[1:]
     home, out = Path(home), Path(out)
@@ -61,6 +99,7 @@ def main():
     prepared = json.loads((root / 'prepared-recipes.json').read_text())['recipes']
     recipe = next(item for item in prepared if item['id'] == app_id)
     reviewed = {item['tag']: item for item in recipe['packages']}
+    seed_downloads(root, home, app_id, packages)
     allow_qt = app_id in {'frescobaldi', 'scribus', 'kid3', 'mesh-lab', 'jasp',
                          'glaxnimate', 'librepcb', 'labplot', 'grass-gis'}
     releases = []

@@ -1,0 +1,31 @@
+# Personal signing-certificate name omitted; checks preserved.
+RUNNING_PID=38825
+shiftanything 0.26.0
+0.26.0
+codesign verify: ok
+app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+binary sha256 a239fe8b599860a54119ce2daa30a4a233353e5ead7e99798d69b4fd933dbe1c
+pubkey nuova nel binario: 1
+{
+  "snapshot_updated_at": 1796731715,
+  "launcher_update": {
+    "current": "0.26.0",
+    "status": "idle",
+    "last_check": {
+      "outcome": "up_to_date",
+      "at": 1796731709
+    }
+  }
+}
+nessun dialogo di sistema a schermo
+2026-12-08T12:08:35Z
+
+## Binario del DMG 0.26.0 pubblicato (scaricato in forma anonima sul Pro il 2026-12-08T12:17:21Z)
+URL=https://github.com/pampa-stack/shiftanything/releases/download/v0.26.0/ShiftAnything-0.26.0-macos-arm64.dmg
+SHA256SUMS_v0.26.0: 1e046084c54bef2806757a26bdd08a72f332aac682c8149a380211eb5d588310  ShiftAnything-0.26.0-macos-arm64.dmg
+ShiftAnything-0.26.0-macos-arm64.dmg: OK
+montato in sola lettura
+binario nel DMG sha256 a239fe8b599860a54119ce2daa30a4a233353e5ead7e99798d69b4fd933dbe1c
+binario installato dall'updater sha256 a239fe8b599860a54119ce2daa30a4a233353e5ead7e99798d69b4fd933dbe1c (sopra)
+smontato

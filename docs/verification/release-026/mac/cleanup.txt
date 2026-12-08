@@ -1,0 +1,19 @@
+2026-12-08T12:08:50Z
+chiuso processo di prova 38825
+nessun processo di prova
+profilo temporaneo rimosso
+app e download di prova rimossi
+nessun dialogo di sistema a schermo
+action.txt
+after.txt
+app.log
+ax-find
+ax-find.swift
+ax-install
+ax-install.swift
+before-ax.txt
+before.txt
+cleanup.txt
+finestre
+mac-updater-action
+mac-updater-action.swift

@@ -1,0 +1,128 @@
+##### step r 2026-12-08T11:51:44Z
+R_DONE
+##### step a 2026-12-08T11:52:50Z
+PROFILE_BEFORE_FILES=1
+PROFILE_BEFORE: Adobe, ai.storyteller.cadcraft, ai.storyteller.craft-anything, AniCraft, Anki2, Atomic Chat, atomic-managed-runtimes, Audacity, bruno, CADCraft, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.teymz.wealthfolio, craft-anything, Cryptomator, cura, DeckCraft, DesignCraft, Deskflow, deskreen-ce, drawpile, EffectCraft, eSearch, FigCraft, FilmCraft, furnace, GridCraft, io.appflowy, io.github.CyberTimon.RapidRAW, JASP, kando, kopia, kopia-ui, lapce, LightCraft, Locally Uncensored, locally-uncensored, Logseq, MailCraft, MaterialCraft, meetily, Microsoft, MuseScore, NAPS2, Nextcloud, nomacs, OnionShare, org.geolibre.desktop, ownCloud, PBE, pdfarranger, PdfCraft, Photocraft, pooi.moe, Prism, Qarmin, rizin, RustDesk, SaeraSoft, ScreenToGif, ShiftQa50, SimpleX, SolidCraft, sonic-visualiser, termix, VectorCraft, Visual Studio Setup, VSCodium, Zulip, Application Data, ArtCraft, ASP.NET, Audacity, AWSToolkit, BarD Software, bruno-updater, chat.atomic.app, com.bradenwong.whispering, com.dbx.app, com.drl990114.markflowy, com.meetily.ai, com.pais.handy, com.purpledoubled.locally-uncensored, com.rzru.client, com.teymz.wealthfolio, ConnectedDevicesPlatform, Cryptomator, cura, D3DSCache, Damien Elmes, DOSBox, Duplicati, EffectCraft, frescobaldi, gtk-4.0, History, io.github.CyberTimon.RapidRAW, JASP, lapce, LizardByte, Logseq, lu-labs, MarkFlowy, materialcraft, MelkaJ, Microsoft, Microsoft SDKs, Moonlight Game Streaming Project, MuseScore, net.dannote.open-pencil, Nextcloud, nvim-data, ONLYOFFICE, org.geolibre.desktop, ownCloud, Packages, PdfCraft, PeerDistRepub, pip, Programs, Publishers, Qarmin, ShiftAnything, Snowflake, SolidCraft, speech, State, tauri, Temp, Temporary Internet Files, ToastNotificationManagerCompat, transmission, upscayl-updater, Wilbert Berendsen, zulip-updater
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+### install v2.4.1
+BEFORE none
+RELEASE_JSON C:\sq\ct363\releases\cutter-v2.4.1.json
+OFFICIAL https://github.com/rizinorg/cutter/releases/download/v2.4.1/Cutter-v2.4.1-Windows-x86_64.zip bytes=142553852 sha256=7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175
+PINNED v2.4.1 from GitHub
+AFTER version=2.4.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+VERIFIED Cutter-v2.4.1-Windows-x86_64.zip v2.4.1 bytes=142553852 sha256=7156882b79870355f25fb273f36a313b71e0e76cd97e5a5765db4d163da39175
+PASS install 12.7s: Cutter installed: 2.4.1
+EXIT=0
+### launch
+BEFORE version=2.4.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----     -- --------------- ----------- -------------- ----                                                                     
+cutter 7992 Open File                                  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe
+
+
+
+### window
+WINDOW 404 37 857 668 Open File
+SHOT cutter-open-old.png 453 x 631 sha256=c28ff6eadd778fba98ce9b7467e2507ce8025723bfc297571377e43c084609ed
+### close
+
+Name     Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----     -- --------------- ----------- -------------- ----                                                                     
+cutter 7992 Open File                                  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe
+
+
+
+CLOSED 1 forced=0
+APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter
+RIZIN_EXE=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\rizin.exe
+### rizin.exe -q -c "aa; afl; Ps C:\sq\ct363\data-cutter\work\prova.rzdb" C:\sq\ct363\data-cutter\work\campione.exe
+0x140001300   32 466  -> 410  entry0
+[2K
+EXIT=0
+APP_PROFILE_FILES_1=1
+C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6152 ced5b2aa812f54231faf32cec77b325d9d47ac76b368819709bf33285279e41b
+PROOF_FILES_1=2
+C:\sq\ct363\data-cutter\work\prova.rzdb 971266 1c272c9180502bdbdbccbc201a0930dd49903e83e6c42a50712aa413ac5de95e
+C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6152 ced5b2aa812f54231faf32cec77b325d9d47ac76b368819709bf33285279e41b
+##### step b 2026-12-08T11:54:02Z
+### update v2.5.0
+BEFORE version=2.4.1 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+RELEASE_JSON C:\sq\ct363\releases\cutter-v2.5.0.json
+OFFICIAL https://github.com/rizinorg/cutter/releases/download/v2.5.0/Cutter-v2.5.0-Windows-x86_64.zip bytes=140530846 sha256=a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69
+AFTER version=2.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+VERIFIED Cutter-v2.5.0-Windows-x86_64.zip v2.5.0 bytes=140530846 sha256=a04154a03a392dbf5886a629938582f7d23a93636fa0611c3e1c34905b197e69
+PASS update 17.1s: Cutter updated to 2.5.0
+EXIT=0
+APP_DIR=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter
+PROOF_FILES_2=2
+C:\sq\ct363\data-cutter\work\prova.rzdb 971266 1c272c9180502bdbdbccbc201a0930dd49903e83e6c42a50712aa413ac5de95e
+C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6152 ced5b2aa812f54231faf32cec77b325d9d47ac76b368819709bf33285279e41b
+PROOF_AFTER_UPDATE_SAME=True (files 2 vs 2)
+PROFILE_AFTER_UPDATE_SAME=True
+### rizin.exe -q -p C:\sq\ct363\data-cutter\work\prova.rzdb -c "afl"
+Detailed project load info:
+  project migrated from version 19 to 20.
+  project migrated from version 20 to 21.
+  project migrated from version 21 to 22.
+  project migrated from version 22 to 23.
+  project migrated from version 23 to 24.
+  project migrated from version 24 to 25.
+0x140001300   32 466  -> 410  entry0
+EXIT=0
+FUNCTIONS_LISTED_BY_NEW_RIZIN=1 SAME_AS_BEFORE=True
+### launch
+BEFORE version=2.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----     -- --------------- ----------- -------------- ----                                                                     
+cutter 9276 Open File                                  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe
+
+
+
+### window
+WINDOW 404 37 857 668 Open File
+SHOT cutter-open-new.png 453 x 631 sha256=0b4e38ab3135744ef97dc2dfdc0d2359d27eb383659d7da591d821ebbb6ea76b
+### close
+
+Name     Id MainWindowTitle FileVersion ProductVersion Path                                                                     
+----     -- --------------- ----------- -------------- ----                                                                     
+cutter 9276 Open File                                  C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe
+
+
+
+CLOSED 1 forced=0
+PROOF_FILES_3=2
+C:\sq\ct363\data-cutter\work\prova.rzdb 971266 1c272c9180502bdbdbccbc201a0930dd49903e83e6c42a50712aa413ac5de95e
+C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6158 0f425b4b4ab8c4687dd27cbdc1e602ef2ee7e4bdd860348172e7defcd7c06612
+PROOF_AFTER_REOPEN_SAME=False (files 2 vs 2)
+  DIFF <= C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6152 ced5b2aa812f54231faf32cec77b325d9d47ac76b368819709bf33285279e41b
+  DIFF => C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6158 0f425b4b4ab8c4687dd27cbdc1e602ef2ee7e4bdd860348172e7defcd7c06612
+PROOF_AFTER_REOPEN_VS_FIRST=False (files 2 vs 2)
+  DIFF <= C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6152 ced5b2aa812f54231faf32cec77b325d9d47ac76b368819709bf33285279e41b
+  DIFF => C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6158 0f425b4b4ab8c4687dd27cbdc1e602ef2ee7e4bdd860348172e7defcd7c06612
+##### step c 2026-12-08T11:54:05Z
+### uninstall
+BEFORE version=2.5.0 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\cutter\cutter.exe package=
+AFTER none
+PASS uninstall 0.8s: Cutter was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+UNINSTALL_ENTRIES_LEFT=0
+APP_DIR_PRESENT=False
+PROOF_FILES_4=2
+C:\sq\ct363\data-cutter\work\prova.rzdb 971266 1c272c9180502bdbdbccbc201a0930dd49903e83e6c42a50712aa413ac5de95e
+C:\Users\Administrator\AppData\Roaming\rizin\cutter.ini 6158 0f425b4b4ab8c4687dd27cbdc1e602ef2ee7e4bdd860348172e7defcd7c06612
+PROOF_AFTER_REMOVE_SAME=True (files 2 vs 2)
+PROCESSES_LEFT=0
+CYCLE_DONE cutter

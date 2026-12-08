@@ -268,9 +268,7 @@ mod tests {
                 opened.mounted().unwrap();
             }
             // Only the lock goes with the process.
-            let Opened { _shared, folder, note } = &opened;
-            let _ = (folder, note);
-            _shared.unlock().unwrap();
+            opened._shared.unlock().unwrap();
             std::mem::forget(opened);
             mount
         }

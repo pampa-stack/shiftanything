@@ -536,6 +536,25 @@ fn kando_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[
     release.assets.iter().find(|asset| crate::release::kando_windows_asset(release, asset)).map(|asset| (asset, PackageKind::PortableZip))
 }
 
+/// The portable ZIP of a table app (`windows_zip_recipe`) in `release`: only on Windows x64, only when portable ZIPs are
+/// wanted, and only the asset that matches one of the `reviewed` receipts exactly.
+fn table_zip_package<'a>(
+    release: &'a Release,
+    repo: &str,
+    platform: Platform,
+    kinds: &[PackageKind],
+    reviewed: &[Asset],
+) -> Option<(&'a Asset, PackageKind)> {
+    if platform != (Platform { os: Os::Windows, arch: Arch::X64 }) || !kinds.contains(&PackageKind::PortableZip) {
+        return None;
+    }
+    release
+        .assets
+        .iter()
+        .find(|asset| crate::release::windows_zip_admitted(repo, release, asset, reviewed))
+        .map(|asset| (asset, PackageKind::PortableZip))
+}
+
 fn reviewed_windows_zip<'a>(
     release: &'a Release,
     stems: &[&str],
@@ -544,6 +563,10 @@ fn reviewed_windows_zip<'a>(
 ) -> Option<Option<(&'a Asset, PackageKind)>> {
     if platform.os != Os::Windows {
         return None;
+    }
+    if let Some(repo) = stems.iter().find_map(|id| crate::release::reviewed_windows_zip_repo(id)) {
+        let reviewed: Vec<Asset> = crate::release::reviewed_assets_of(repo, &release.tag);
+        return Some(table_zip_package(release, repo, platform, kinds, &reviewed));
     }
     if stems.contains(&crate::curated::LOCALSEND.id) {
         return Some(localsend_windows_package(release, platform, kinds));
@@ -1193,6 +1216,9 @@ pub fn recipe_platform_verified(stems: &[&str], platform: Platform) -> bool {
 
     let mac_arm64 = Platform { os: Os::MacOs, arch: Arch::Arm64 };
     let linux_x64 = Platform { os: Os::Linux, arch: Arch::X64 };
+    if platform.os == Os::Windows && stems.iter().any(|id| crate::release::reviewed_windows_zip_repo(id).is_some()) {
+        return platform.arch == Arch::X64;
+    }
     if stems.contains(&crate::curated::KOPIA.id) && platform.os == Os::Windows {
         return platform.arch == Arch::X64;
     }
@@ -1593,6 +1619,72 @@ mod tests {
             assert!(pick_asset(&release, &[app.id], arm, &[PackageKind::PortableZip]).is_none());
             release.assets.iter_mut().find(|asset| asset.name.ends_with("win64.exe.zip")).unwrap().sha256 = Some("0".repeat(64));
             assert!(pick_asset(&release, &[app.id], windows, &[PackageKind::PortableZip]).is_none());
+        }
+    }
+
+    /// The table rule against a table built here, so it is checked even while the real table is empty: a ZIP is taken only
+    /// when it is the exact receipt, on Windows x64, from a stable release whose tag names the version.
+    #[test]
+    fn a_table_zip_without_its_receipt_or_with_other_bytes_or_off_x64_is_refused() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let repo = "someone/app";
+        let name = "app-1.2.3-win.zip";
+        let receipt = Asset {
+            name: name.into(),
+            size: 1000,
+            url: format!("https://github.com/{repo}/releases/download/v1.2.3/{name}"),
+            sha256: Some("a".repeat(64)),
+        };
+        let release_with = |asset: Asset, prerelease: bool| {
+            let mut release = crate::release::release_from_sums(repo, "v1.2.3", &[]);
+            release.assets = vec![asset];
+            release.prerelease = prerelease;
+            release
+        };
+        let reviewed = [receipt.clone()];
+        let zip = [PackageKind::PortableZip];
+        // The exact receipt is taken.
+        let release = release_with(receipt.clone(), false);
+        assert_eq!(
+            table_zip_package(&release, repo, windows, &zip, &reviewed).map(|(asset, kind)| (asset.name.as_str(), kind)),
+            Some((name, PackageKind::PortableZip))
+        );
+        // No receipt for it, other bytes (digest or size), or a different file name: refused.
+        assert!(table_zip_package(&release, repo, windows, &zip, &[]).is_none(), "a ZIP without a receipt");
+        let changed_digest = Asset { sha256: Some("b".repeat(64)), ..receipt.clone() };
+        assert!(table_zip_package(&release_with(changed_digest, false), repo, windows, &zip, &reviewed).is_none(), "other digest");
+        let changed_size = Asset { size: 1001, ..receipt.clone() };
+        assert!(table_zip_package(&release_with(changed_size, false), repo, windows, &zip, &reviewed).is_none(), "other size");
+        let other_name = Asset { name: "app-1.2.3-win-other.zip".into(), ..receipt.clone() };
+        assert!(table_zip_package(&release_with(other_name, false), repo, windows, &zip, &reviewed).is_none(), "other file");
+        // Not a stable release, not the right kind, not x64, not Windows: refused.
+        assert!(table_zip_package(&release_with(receipt.clone(), true), repo, windows, &zip, &reviewed).is_none(), "a pre-release");
+        assert!(table_zip_package(&release, repo, windows, &[PackageKind::Msi], &reviewed).is_none(), "an MSI request");
+        for platform in
+            [Platform { arch: Arch::Arm64, ..windows }, Platform { os: Os::Linux, ..windows }, Platform { os: Os::MacOs, arch: Arch::Arm64 }]
+        {
+            assert!(table_zip_package(&release, repo, platform, &zip, &reviewed).is_none(), "{platform:?}");
+        }
+    }
+
+    /// Every app of the portable-ZIP table (`windows_zip_recipe`) is offered on Windows x64 only, at the exact reviewed bytes of each receipt.
+    #[test]
+    fn table_windows_zips_require_the_reviewed_bytes_and_x64() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let arm = Platform { arch: Arch::Arm64, ..windows };
+        for (id, repo, ..) in crate::windows_zips::APPS {
+            let receipts: Vec<_> = crate::windows_zips::RECEIPTS.iter().filter(|receipt| receipt.repo == *repo).collect();
+            assert!(receipts.len() >= 2, "{id} needs the receipts of two versions");
+            for receipt in receipts {
+                let mut release = crate::release::release_from_sums(repo, receipt.tag, &[]);
+                let (asset, kind) = pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).expect("reviewed ZIP");
+                assert_eq!((kind, asset.name.as_str()), (PackageKind::PortableZip, receipt.name));
+                assert!(pick_asset(&release, &[id], arm, &[PackageKind::PortableZip]).is_none());
+                assert!(pick_asset(&release, &[id], windows, &[PackageKind::Msi]).is_none());
+                assert!(recipe_platform_verified(&[id], windows) && !recipe_platform_verified(&[id], arm));
+                release.assets.iter_mut().find(|asset| asset.name == receipt.name).unwrap().sha256 = Some("0".repeat(64));
+                assert!(pick_asset(&release, &[id], windows, &[PackageKind::PortableZip]).is_none(), "changed bytes of {id} {}", receipt.tag);
+            }
         }
     }
 

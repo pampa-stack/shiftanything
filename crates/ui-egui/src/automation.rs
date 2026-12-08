@@ -287,7 +287,11 @@ impl LauncherUi {
 
 /// The version this app's verified cycle ran on, against the one its release shows (#385, information only).
 /// `None` when the built-in list has no verified cycle for the app on this system.
-fn verified_proof(platform: Option<artcraft_launcher_core::Platform>, id: &str, current: Option<&str>) -> Option<artcraft_launcher_core::verified_versions::Proof> {
+fn verified_proof(
+    platform: Option<artcraft_launcher_core::Platform>,
+    id: &str,
+    current: Option<&str>,
+) -> Option<artcraft_launcher_core::verified_versions::Proof> {
     let platform = platform?;
     artcraft_launcher_core::verified_versions::bundled_proof(
         &platform.os.label().to_ascii_lowercase(),
@@ -313,7 +317,7 @@ fn ai_request_summary(request: &AiRequest) -> String {
 #[cfg(test)]
 mod proof_tests {
     use super::*;
-    use artcraft_launcher_core::verified_versions::{bundled, State, UNKNOWN};
+    use artcraft_launcher_core::verified_versions::{State, UNKNOWN, bundled};
     use artcraft_launcher_core::{Arch, Os, Platform};
 
     #[test]

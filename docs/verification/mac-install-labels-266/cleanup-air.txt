@@ -1,0 +1,5 @@
+Output originale con il solo percorso utente sostituito da <worktree-air>.
+PREWRITTEN_PLAN <worktree-air>/.proofui
+
+OWN_GUI_PROCESSES_ABSENT
+OWN_ROOT_REMOVED <worktree-air>/.proofui

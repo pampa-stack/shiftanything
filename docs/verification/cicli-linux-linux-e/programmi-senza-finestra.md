@@ -42,3 +42,7 @@ questa punta, con `main` unito (Linux x64 verificate: 341). In ognuno: `ss` vede
 fermo e non resta nessun processo nella cartella; l'avvio con `--listen 0.0.0.0:…` è rifiutato e nessuno ascolta su
 `0.0.0.0`; la rimozione a servizio acceso lo ferma prima e riesce; i dati dell'utente hanno lo stesso SHA-256 dopo
 l'aggiornamento e dopo la rimozione.
+
+Dal ticket #410: lo strumento dei cicli scrive ora nel log (`BUILT-FROM`) il commit da cui è costruita la sonda (con
+«+uncommitted-changes» se l'albero era modificato) e lo SHA-256 del binario compilato, e si ferma se il binario nell'ospite
+non è quello costruito. I quattro referti di questa cartella sono antecedenti e non hanno la riga; si rifanno al prossimo ciclo.

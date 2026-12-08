@@ -52,6 +52,8 @@ snapshot() {
     for f in $keep_files; do (cd "$folder" && sha256sum "$f"); done
 }
 say "GUEST $(uname -sr) $(. /etc/os-release; echo $PRETTY_NAME) probe=$(sha256sum "$root/archivi-ciclo" | cut -c1-16) uid=$(id -u)"
+say "BUILT-FROM commit=${SHIFT_COMMIT:-unknown} launcher-binary-sha256=${SHIFT_BINARY_SHA256:-unknown} sha256-in-guest=$(sha256sum "$root/archivi-ciclo" | cut -d' ' -f1)"
+[ "${SHIFT_BINARY_SHA256:-}" = "$(sha256sum "$root/archivi-ciclo" | cut -d' ' -f1)" ] || { say "the binary in the guest is not the one that was built"; exit 1; }
 probe install
 cp "$root/old.entry.sha256" "$proof/entry-old.sha256"
 { ls "$home"/data/applications/ 2>/dev/null || true; } | tee "$proof/desktop-entry.txt"; echo "(a service gets no menu entry)" >> "$proof/desktop-entry.txt"

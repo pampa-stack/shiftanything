@@ -13,3 +13,5 @@ I precedenti tentativi GRASS/JASP restano [documentati](../parte-4/README.md), s
 Osservatore #439: CG presente e AX vuoto bloccano ogni azione; lettura ripetuta per massimo3s. Solo dettaglio completo della verifica esatta autorizza l’attesa spontanea; finestra scomparsa prima di identificazione, proprietario errato o pulsanti estranei restano STOP. Test ROSSO reale poi31helper verdi sull’Air; nessuna app riaperta per il fix.
 
 GRASS esclusa prima di avvio: [download lento e documentazione del controllo Terminale](grass-gis-not-tested.md), nessuna richiesta osservata in prova. Nessuna ricetta provvisoria GRASS è mantenuta nel prodotto. Rimane il solo ultimo tentativo JASP.
+
+Main10b541bf (#401) unita prima di JASP, conteggi183Mac/351Linux/115Windows. Se JASP supera il ciclo, la versione del referto sarà registrata anche in `verified-versions.json` con `tools/versioni_provate.py set` e controllata con `check`. Due [statiche JASP fresche](preflight.md) verdi; nessuna qualifica dedotta dalle sole statiche.

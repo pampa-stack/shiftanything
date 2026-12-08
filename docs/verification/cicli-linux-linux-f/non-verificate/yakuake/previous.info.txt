@@ -1,6 +1,6 @@
-INFO 
+INFO
 INFO Yakuake - Drop-down Terminal
-INFO 
+INFO
 INFO           ID: org.kde.yakuake
 INFO          Ref: app/org.kde.yakuake/x86_64/stable
 INFO         Arch: x86_64
@@ -13,7 +13,7 @@ INFO Installation: user
 INFO    Installed: 5.5 MB
 INFO      Runtime: org.kde.Platform/x86_64/6.10
 INFO          Sdk: org.kde.Sdk/x86_64/6.10
-INFO 
+INFO
 INFO       Commit: 6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac
 INFO       Parent: d10cf3579206f29e80daf50fa7f8c2976241d6a3d562f46c2d84e89121b226dc
 INFO      Subject: Konsole: Disable ssh support (157689d2b73d)

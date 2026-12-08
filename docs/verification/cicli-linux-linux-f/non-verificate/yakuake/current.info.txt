@@ -1,6 +1,6 @@
-INFO 
+INFO
 INFO Yakuake - Drop-down Terminal
-INFO 
+INFO
 INFO           ID: org.kde.yakuake
 INFO          Ref: app/org.kde.yakuake/x86_64/stable
 INFO         Arch: x86_64
@@ -13,7 +13,7 @@ INFO Installation: user
 INFO    Installed: 7.0 MB
 INFO      Runtime: org.kde.Platform/x86_64/6.11
 INFO          Sdk: org.kde.Sdk/x86_64/6.11
-INFO 
+INFO
 INFO       Commit: 095b57ce34d1b16a451de176ccf45ea79665df4dafb8321cf4a9987ca3390afe
 INFO       Parent: 6ec25fa78cf67905ff95bc97f0dbf005d687f7911f0eadc409f68ac77b7e5eac
 INFO      Subject: Merge pull request #65 from flathub/runtime-6.11 (1401abfa528c)

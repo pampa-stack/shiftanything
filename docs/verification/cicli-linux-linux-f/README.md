@@ -1,6 +1,6 @@
 # Cicli Linux — lotto linux-f (app «n–z», 8 dicembre 2026)
 
-**Tre app con ciclo di pacchetto verificato su Ubuntu 24.04 x64**, tutte da Flathub: il `NativeBackend` del launcher ha installato la revisione corrente, l'ha riportata alla precedente firmata, l'ha aperta, aggiornata, riaperta e rimossa; un file e un'impostazione sintetici hanno lo stesso SHA-256 dopo ogni passo (righe `DATA` in `lifecycle.log`) e anche un file nel profilo dell'app. Le firme dei commit sono controllate con la chiave Flathub; Flathub non pubblica `SHA256SUMS`, quindi il riscontro è il commit OSTree firmato. Prova ripetuta sul codice finale della PR; il commit è scritto in ogni `lifecycle.log` (`PROBE sha256 … commit …`).
+**Tre app con ciclo di pacchetto verificato su Ubuntu 24.04 x64**, tutte da Flathub: il `NativeBackend` del launcher ha installato la revisione corrente, l'ha riportata alla precedente firmata, l'ha aperta, aggiornata, riaperta e rimossa; un file e un'impostazione sintetici hanno lo stesso SHA-256 dopo ogni passo (righe `DATA` in `lifecycle.log`) e anche un file nel profilo dell'app. Le firme dei commit sono controllate con la chiave Flathub; Flathub non pubblica `SHA256SUMS`, quindi il riscontro è il commit OSTree firmato. Prova ripetuta sul codice delle ricette come arriva in `main` (commit `a8169a73`: dopo, la PR ha solo unito `main` e aggiunto questi referti, senza toccare ricette né catalogo); il commit della sonda è scritto in ogni `lifecycle.log` (`PROBE sha256 … commit …`).
 
 | App | Ciclo | Referto |
 |---|---|---|

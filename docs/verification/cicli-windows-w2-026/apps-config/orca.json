@@ -1,0 +1,27 @@
+{
+ "id": "orca",
+ "repo": "stablyai/orca",
+ "proc": "Orca",
+ "like": "orca",
+ "names": [
+  "Orca"
+ ],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\orca\\Orca.exe"
+ ],
+ "build": 1,
+ "wait": 30,
+ "old": {
+  "tag": "v1.4.296",
+  "name": "orca-windows-setup.exe",
+  "size": 226592640,
+  "sha256": "41258ca16a26ef832a4d00b09d791facb202bf424bc49d537aa994a868130fd9"
+ },
+ "new": {
+  "tag": "v1.4.297",
+  "name": "orca-windows-setup.exe",
+  "size": 226701376,
+  "sha256": "b6b8459472aef6c32e4f28f42998cb9c22134f5fe044d52133ff5dcb7eb395f0"
+ },
+ "leftovers": []
+}

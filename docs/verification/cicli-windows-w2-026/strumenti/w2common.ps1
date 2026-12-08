@@ -97,7 +97,7 @@ function AppFiles {
   foreach ($root in $env:APPDATA, $env:LOCALAPPDATA) {
     Get-ChildItem -LiteralPath $root -Recurse -File -Force -ErrorAction SilentlyContinue |
       Where-Object { $_.FullName -like "*$Like*" -and $_.FullName -notlike '*\ShiftAnything\*' -and $_.FullName -notmatch '\\(Cache|Code Cache|GPUCache|Crashpad|Temp)\\' -and $_.LastWriteTime -ge $Since } |
-      ForEach-Object { '{0} {1} {2}' -f $_.FullName, $_.Length, (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() }
+      ForEach-Object { $h = (Get-FileHash $_.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash; '{0} {1} {2}' -f $_.FullName, $_.Length, $(if ($h) { $h.ToLower() } else { 'IN_USE' }) }
   }
 }
 function Check {

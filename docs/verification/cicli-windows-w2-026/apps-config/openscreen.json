@@ -1,0 +1,27 @@
+{
+ "id": "openscreen",
+ "repo": "getopenscreen/openscreen",
+ "proc": "Openscreen",
+ "like": "penscreen",
+ "names": [
+  "Openscreen"
+ ],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\openscreen\\Openscreen.exe"
+ ],
+ "build": 1,
+ "wait": 30,
+ "old": {
+  "tag": "v2.3.0",
+  "name": "Openscreen.Setup.2.3.0-x64.exe",
+  "size": 179379629,
+  "sha256": "3a27a687587a509e53c25fddb4fc67ce28ad8c8a48d65479f7c27d24cfc3becc"
+ },
+ "new": {
+  "tag": "v2.4.0",
+  "name": "Openscreen.Setup.2.4.0-x64.exe",
+  "size": 179442222,
+  "sha256": "0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562"
+ },
+ "leftovers": []
+}

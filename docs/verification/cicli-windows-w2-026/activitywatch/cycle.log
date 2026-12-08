@@ -1,0 +1,11 @@
+##### step r 2026-12-08T12:35:06Z
+##### step a 2026-12-08T12:35:06Z
+
+ERROR: ForEach-Object : You cannot call a method on a null-valued expression.
+At line:100 char:7
++       ForEach-Object { '{0} {1} {2}' -f $_.FullName, $_.Length, (Get- ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [ForEach-Object], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull,Microsoft.PowerShell.Commands.ForEachObjectCommand
+ 
+CYCLE_STOPPED activitywatch at a

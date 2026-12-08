@@ -1,0 +1,27 @@
+{
+ "id": "openhands-canvas",
+ "repo": "OpenHands/OpenHands",
+ "proc": "OpenHands Agent Canvas",
+ "like": "OpenHands",
+ "names": [
+  "OpenHands Agent Canvas"
+ ],
+ "exes": [
+  "C:\\Users\\Administrator\\AppData\\Local\\ShiftAnything\\apps\\openhands-canvas\\OpenHands Agent Canvas.exe"
+ ],
+ "build": 1,
+ "wait": 30,
+ "old": {
+  "tag": "v1.49.0",
+  "name": "OpenHands-Agent-Canvas-Setup-1.49.0.exe",
+  "size": 169170452,
+  "sha256": "783d13a09662acacc8632ffa62b6961a61887b18fcced58d9728c42c97e0bbd6"
+ },
+ "new": {
+  "tag": "v1.50.0",
+  "name": "OpenHands-Agent-Canvas-Setup-1.50.0.exe",
+  "size": 169250872,
+  "sha256": "993d1a91464c2ecaba727f4313e8e971308e649cbc0de152fef7126af1859ceb"
+ },
+ "leftovers": []
+}

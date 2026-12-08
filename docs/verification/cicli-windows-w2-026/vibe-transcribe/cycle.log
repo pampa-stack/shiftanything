@@ -1,0 +1,164 @@
+##### step r 2026-12-08T12:32:48Z
+REMOVED C:\sq\w2\data-vibe-transcribe
+##### step a 2026-12-08T12:33:48Z
+RELEASE_FILES=2
+### detect
+BEFORE none
+EXIT=0
+SNAP before-install 505
+### install v3.3.8
+BEFORE none
+RELEASE_JSON C:\sq\w2\releases\vibe-transcribe-v3.3.8.json
+OFFICIAL https://github.com/thewh1teagle/vibe/releases/download/v3.3.8/vibe_3.3.8_x64-setup.exe bytes=44869408 sha256=0dc1d82390fa2dc51d5a25cbcebc96ba7818f5711e3dc4ec0e727f0d91bcabdd
+PINNED v3.3.8 from GitHub
+AFTER version=3.3.8 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe package=
+VERIFIED vibe_3.3.8_x64-setup.exe v3.3.8 bytes=44869408 sha256=0dc1d82390fa2dc51d5a25cbcebc96ba7818f5711e3dc4ec0e727f0d91bcabdd
+PASS install 18.1s: Vibe installed: 3.3.8
+EXIT=0
+SNAP after-install 506
+SCOPE_NEW HKCU-UNINSTALL vibe
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+INSTALL_FOLDER=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe
+
+Name               Length
+----               ------
+ffmpeg.exe      105431912
+uninstall.exe       92768
+vibe-server.exe  77911912
+vibe.exe         15891816
+
+
+
+### launch
+BEFORE version=3.3.8 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name   Id MainWindowTitle FileVersion Path                                                                            
+----   -- --------------- ----------- ----                                                                            
+vibe 4796 Vibe            0.0.6       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe
+
+
+
+### window
+WINDOW 239 10 1041 742 Vibe
+SHOT vibe-transcribe-open-old.png 802 x 732 sha256=b2998b96ef2d29e810c20994954fcdaf02d2b2efd33601ead495214df776b942
+### close
+
+Name   Id MainWindowTitle FileVersion Path                                                                            
+----   -- --------------- ----------- ----                                                                            
+vibe 4796 Vibe            0.0.6       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe
+
+
+
+CLOSED 1 forced=0
+APP_DATA_FILES_1=54
+C:\Users\Administrator\AppData\Roaming\github.com.thewh1teagle.vibe\.window-state.json 432 16dcdf9cfc08246a219b94b8fd1fb5a59f13c74d40998ca8e460930ee89ed9a5
+C:\Users\Administrator\AppData\Roaming\github.com.thewh1teagle.vibe\app_config.json 423 f4c1c984e3ef2ba85ee84154dd8ebb88e6d540f7fce9b64fde547af7fbc09957
+C:\Users\Administrator\AppData\Roaming\github.com.thewh1teagle.vibe\log_2026-12-08.txt 230261 2a523e171e0dfbed832e0a58266e4ea7f57e233c70ba99081737c6118fd70ea4
+C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\vibe.lnk 1560 4c338991975f61bcc6c0467b8814dd0a9f760b66f5c6763d4fd09ce4c981478b
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\.cookies 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\whisper-large-v3-turbo.bin 1624555275 1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Last Version 13 e920c1dd0aa61b578a8b0281445c36665d291b37e655abc389ff39cc79bac92d
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Local State 8847 00436c93988268888fbc048a766ca5fa0ff5044886ebe7307b3b699b9a3c56af
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Variations 85 b26da4f8c7e283aa74386da0229d66af14a37986b8ca828e054fc932f68dd557
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\VariationsRuntimeSeedV2 334 68b9d472e7b84290987e77928449fb281e9098aa37c95aa1be450b8c495e42fe
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\VariationsSafeSeedV2 1285 570e52be6c3dfa6d0d2369652c972f9fb57833bcc3685385e93e5977cbf0844f
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\VariationsSeedV2 76 3f8e8c78a4b575f58048aca66c53d318f3b747803382faa3da6882e83f764423
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\BookmarkMergedSurfaceOrdering 6 4489f9e3e454748b3521eb214e0a5694d562cff3d9ff511cb456953c8f534c00
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\DIPS-wal 24752 b871df161d367382b3441127020212e3fbcc484523b59af54fc4b380349ba43b
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\favorites_diagnostic.log 2049 a8aa45e001ab8db80033d09c1b916b4eaffd269833b6314b7e1f638cffa8b56b
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\History 212992 3f60f72064bc941f42a900bcd5522e108bf1ca2ce090bac206d12a05a4682583
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\History-journal 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Preferences 8495 c85b0b597305bfebf812e29faaa0afe17e62ffa172da7b2904aa079a3db9843a
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Secure Preferences 9856 d881b7c4f055cc952a390cfbcc8305c5f28ef4d6a4d286729a473395e118e8fb
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\AutofillAiModelCache\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\AutofillStrikeDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\BudgetDatabase\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\ClientCertificates\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\commerce_subscription_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\DawnGraphiteCache\data_1 270336 19616de21dcd26e2e489888c21bb406489f899603e6b30b1bf4946924ad8654d
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\DawnWebGPUCache\data_1 270336 19616de21dcd26e2e489888c21bb406489f899603e6b30b1bf4946924ad8654d
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\discounts_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\discount_infos_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\EdgeSessions\SessionRestoreLog 666 ea2f4322cc12e267fe07db9913f3d72069c868a870cebcd1ad12a6a14dd617c8
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Extension State\LOG 366 f20a836751d0287bac1d7fed19654d304dc3cdd1d630b1eb7f15ecd07963d69e
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Feature Engagement Tracker\AvailabilityDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Feature Engagement Tracker\EventDB\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Local Storage\leveldb\000003.log 301 5f5c13240a4f07414f4335dd951de4e75836d7d9283431e539650ecf02ce82c0
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Local Storage\leveldb\LOG 378 fc141b202f135e52bdadfca3e11b102ddde92ee3b41a90ca9ac6ff734475eb55
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Network\SCT Auditing Pending Reports 2 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Network\Sdch Dictionaries 40 6028bd681dbf11a0a58dde8a0cd884115c04caa59d080ba51bde1b086ce0079d
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\optimization_guide_hint_cache_store\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\parcel_tracking_db\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\PersistentOriginTrials\LOG 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Session Storage\000003.log 87 4d7a760b35105bcacd2adef01d3f8080d1cebcf017b27603c32bf4fda6321b47
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Session Storage\CURRENT 16 0f1bad70c7bd1e0a69562853ec529355462fcd0423263a3d39d6d0d70b780443
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Session Storage\LOCK 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Session Storage\LOG 325 fe9244defc183e7576f2ab2b46d2ef812afa2427743db6c21d72972eb1789fa3
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Session Storage\MANIFEST-000001 41 f9d31b278e215eb0d0e9cd709edfa037e828f36214ab7906f612160fead4b2b4
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\shared_proto_db\000003.log 5187 0151f0464b864ccac117cc1f8a81e9256d5db82cd72156f8870068938a8ed206
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\shared_proto_db\LOG 366 d90654ecebe175977ea82d9d7e90057e1c98472a69ae2f59e5720911b28463b2
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\shared_proto_db\metadata\000003.log 852 250ebced53b1c3f92ed5aefee76780e8b0e96e015b581f2a4f9b22f0bea4e114
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\shared_proto_db\metadata\LOG 384 c6f5710503f5b8b687d247b5e3678374c83e163e6063ef094ad42150112aac54
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Site Characteristics Database\000003.log 184 c494f806987e368fe718fd5bcb6b4cc472c3b3c2fc535dfb789d40d8fc9cc6b4
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Site Characteristics Database\LOG 391 de89c839f23205da7c8bcbdd9e78db0fd890de76ad638ded19e1d2dab534d27a
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\Default\Sync Data\LevelDB\LOG 370 05caee3a6eb47478a431794d322098fef0f527d8dbad2b6b3799fb08cfeed7af
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\GrShaderCache\data_1 270336 fb5bf38fb17a5dc56cee469f9041bcb73dfcecef95a849c584d75e3d0a659c4c
+C:\Users\Administrator\AppData\Local\github.com.thewh1teagle.vibe\EBWebView\ShaderCache\data_1 270336 e0b8ec0a3c60971e82b8daa027200b87535b6e9c89638c09a9201cbc490ebbc9
+##### step b 2026-12-08T12:34:39Z
+### update v3.4.0
+BEFORE version=3.3.8 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe package=
+RELEASE_JSON C:\sq\w2\releases\vibe-transcribe-v3.4.0.json
+OFFICIAL https://github.com/thewh1teagle/vibe/releases/download/v3.4.0/vibe_3.4.0_x64-setup.exe bytes=45026768 sha256=f8930c332a27b7d5fcb159b0795462861915f931b68b99f5dc218550fd2bfd27
+AFTER version=3.4.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe package=
+VERIFIED vibe_3.4.0_x64-setup.exe v3.4.0 bytes=45026768 sha256=f8930c332a27b7d5fcb159b0795462861915f931b68b99f5dc218550fd2bfd27
+PASS update 7.2s: Vibe updated to 3.4.0
+EXIT=0
+SNAP after-update 506
+SCOPE_NEW HKCU-UNINSTALL vibe
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+DATA_AFTER_UPDATE_SAME=True
+### launch
+BEFORE version=3.4.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe package=
+PASS launch 0.2s: Launch request accepted
+EXIT=0
+
+Name  Id MainWindowTitle FileVersion Path                                                                            
+----  -- --------------- ----------- ----                                                                            
+vibe 356 Vibe            0.0.6       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe
+
+
+
+### window
+WINDOW 239 10 1041 742 Vibe
+SHOT vibe-transcribe-open-new.png 802 x 732 sha256=b2998b96ef2d29e810c20994954fcdaf02d2b2efd33601ead495214df776b942
+### close
+
+Name  Id MainWindowTitle FileVersion Path                                                                            
+----  -- --------------- ----------- ----                                                                            
+vibe 356 Vibe            0.0.6       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe
+
+
+
+CLOSED 1 forced=0
+DATA_AFTER_REOPEN_SAME=False
+##### step c 2026-12-08T12:34:45Z
+### uninstall
+BEFORE version=3.4.0 source=Launcher location=C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe package=
+AFTER none
+PASS uninstall 0.5s: Vibe was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\vibe-transcribe\vibe.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+SNAP after-remove 505
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+INSTALL_FOLDER_LEFT=False
+DATA_AFTER_REMOVE_SAME=False
+PROCESSES_LEFT=0
+CYCLE_DONE vibe-transcribe

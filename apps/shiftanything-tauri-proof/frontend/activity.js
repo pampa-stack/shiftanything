@@ -59,7 +59,18 @@
     function cardMessage(activity, fallback) {
       return activity.blocked || activity.notice || activity.failed ? (activity.short || activity.label) : fallback;
     }
-    return {appActivity, cardMessage};
+    // A verified app whose card moved to a version nobody proved (#385): said in plain words, on the badge and in the detail.
+    // `proof` is the inventory entry's `verified_proof`; nothing to say when the app was proven on the version it shows.
+    function proofNote(proof) {
+      if (!proof || proof.state === 'current') return undefined;
+      if (proof.state === 'earlier') {
+        return it ? `Verificata sulla versione ${proof.proven}, la versione attuale non è ancora provata.`
+          : `Verified on version ${proof.proven}; the current version is not proven yet.`;
+      }
+      return it ? 'Verificata, ma non si sa su quale versione: la versione attuale non è ancora provata.'
+        : 'Verified, but it is not known on which version: the current version is not proven yet.';
+    }
+    return {appActivity, cardMessage, proofNote};
   }
 
   window.shiftActivity = {create, permissionDeclined};

@@ -2,9 +2,9 @@
 //! copy, or the signed file downloaded at start-up. Chosen once, before the window, and never changed after.
 use artcraft_launcher_core::{
     Platform, curated,
-    verified_versions::{self, Proof},
     shift_cards::{self, Context, Merged},
     shift_catalog::{Active, Catalog, CatalogInfo, Format, Reject, Source},
+    verified_versions::{self, Proof},
 };
 use artcraft_launcher_native::{paths::Paths, shift_catalog};
 use std::{
@@ -158,11 +158,16 @@ pub fn proofs(platform: Option<Platform>) -> &'static BTreeMap<String, Proof> {
     static PROOFS: OnceLock<BTreeMap<(String, String), BTreeMap<String, Proof>>> = OnceLock::new();
     let Some(key) = platform_names(platform) else { return &EMPTY };
     let all = PROOFS.get_or_init(|| {
-        let current = |id: &str| curated::apps().iter().find(|card| card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.clone());
+        let current = |id: &str| {
+            curated::apps().iter().find(|card| card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.clone())
+        };
         let mut map = BTreeMap::new();
         for (system, architectures) in &active().verified {
             for (architecture, ids) in architectures {
-                map.insert((system.clone(), architecture.clone()), verified_versions::proofs(verified_versions::bundled(), system, architecture, ids, current));
+                map.insert(
+                    (system.clone(), architecture.clone()),
+                    verified_versions::proofs(verified_versions::bundled(), system, architecture, ids, current),
+                );
             }
         }
         map
@@ -248,13 +253,22 @@ mod tests {
     #[test]
     fn every_verified_app_has_a_proof_that_follows_the_version_of_its_card() {
         use artcraft_launcher_core::verified_versions::{State, same_version};
-        for platform in [Platform { os: Os::Linux, arch: Arch::X64 }, Platform { os: Os::MacOs, arch: Arch::Arm64 }, Platform { os: Os::Windows, arch: Arch::X64 }] {
+        for platform in [
+            Platform { os: Os::Linux, arch: Arch::X64 },
+            Platform { os: Os::MacOs, arch: Arch::Arm64 },
+            Platform { os: Os::Windows, arch: Arch::X64 },
+        ] {
             let (system, architecture) = platform_names(Some(platform)).unwrap();
             let listed = proofs(Some(platform));
-            assert_eq!(listed.keys().collect::<BTreeSet<_>>(), verified(Some(platform)).iter().collect::<BTreeSet<_>>(), "{system}: one proof per verified app");
+            assert_eq!(
+                listed.keys().collect::<BTreeSet<_>>(),
+                verified(Some(platform)).iter().collect::<BTreeSet<_>>(),
+                "{system}: one proof per verified app"
+            );
             for (id, proof) in listed {
                 let proven = verified_versions::bundled()[&system][&architecture].get(id).map(String::as_str);
-                let card = curated::apps().iter().find(|card| &card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.as_str());
+                let card =
+                    curated::apps().iter().find(|card| &card.id == id).and_then(|card| card.release.as_ref()).map(|release| release.version.as_str());
                 match proof.state {
                     State::Current => {
                         assert!(same_version(proven.unwrap(), card.unwrap()), "{id}: current but proven on {proven:?} and the card shows {card:?}");

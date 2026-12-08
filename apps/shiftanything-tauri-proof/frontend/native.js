@@ -240,7 +240,7 @@
     if (percent === undefined) bar.removeAttribute('value');
     else if (bar.position < 0 || bar.value !== percent) bar.value = percent;
   }
-  const {appActivity, cardMessage} = window.shiftActivity.create({it, progressLabel});
+  const {appActivity, cardMessage, proofNote} = window.shiftActivity.create({it, progressLabel});
   window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
@@ -312,16 +312,6 @@
       reason:verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.')
         : (it?'Installazione non ancora verificata su questo sistema.':'Installation not yet verified on this system.'),
     };
-  }
-  // A verified app whose card moved to a version nobody proved (#385): said in plain words, on the badge and in the detail.
-  function proofNote(proof) {
-    if (!proof || proof.state === 'current') return undefined;
-    if (proof.state === 'earlier') {
-      return it ? `Verificata sulla versione ${proof.proven}, la versione attuale non è ancora provata.`
-        : `Verified on version ${proof.proven}; the current version is not proven yet.`;
-    }
-    return it ? 'Verificata, ma non si sa su quale versione: la versione attuale non è ancora provata.'
-      : 'Verified, but it is not known on which version: the current version is not proven yet.';
   }
   function showInstallStatus(button, action, verified, platformReady, progress, proof) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');

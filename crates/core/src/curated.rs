@@ -2687,10 +2687,10 @@ pub const FRPC_DESKTOP: crate::CraftApp = crate::CraftApp {
     kind: crate::catalog::AppKind::Community,
     publisher: "Frpc Desktop project",
     msi_publisher: None,
-    bundle: None,
+    bundle: Some("priv.liujiawei.frpc.desktop"),
     site: Some("https://jwinks.com/p/frp/"),
-    mac_bundle_name: None,
-    mac_team: None,
+    mac_bundle_name: Some("Frpc-Desktop"),
+    mac_team: Some("8ZBJUXQCR8"),
 };
 
 pub const ATOMIC_CHAT: crate::CraftApp = crate::CraftApp {

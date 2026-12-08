@@ -833,6 +833,15 @@ fn reviewed_windows_msi_bound(app: &CraftApp, repo: &str, release: &Release, ass
     app.release_repository() == repo && release::reviewed_windows_msi_asset(repo, release, asset)
 }
 
+fn logseq_db_windows_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    windows_x64 && app.repo == artcraft_launcher_core::curated::LOGSEQ_DB.repo && release::logseq_db_windows_asset(release, asset)
+}
+
+fn appflowy_artifact_bound(app: &CraftApp, release: &Release, asset: &Asset, windows_x64: bool) -> bool {
+    app.repo == artcraft_launcher_core::curated::APPFLOWY.repo
+        && (release::appflowy_mac_asset(release, asset) || (windows_x64 && release::appflowy_windows_asset(release, asset)))
+}
+
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     #[cfg(windows)]
@@ -842,6 +851,9 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
     // Off Windows a reviewed Windows MSI never installs, even when its URL names the release tag.
     if release::reviewed_windows_msi_repo(app.id).is_some() && asset.name.to_ascii_lowercase().ends_with(".msi") {
         return Err(mismatch());
+    }
+    if app.id == artcraft_launcher_core::curated::LOGSEQ_DB.id && asset.name.to_ascii_lowercase().ends_with(".zip") {
+        return logseq_db_windows_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
     }
     if app.uses_tdf_releases() {
         return artcraft_launcher_core::release::libreoffice_arm64_asset(release, asset).then_some(()).ok_or_else(mismatch);
@@ -946,9 +958,7 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::APPFLOWY.id {
-        return (app.repo == artcraft_launcher_core::curated::APPFLOWY.repo && release::appflowy_mac_asset(release, asset))
-            .then_some(())
-            .ok_or_else(mismatch);
+        return appflowy_artifact_bound(app, release, asset, cfg!(all(windows, target_arch = "x86_64"))).then_some(()).ok_or_else(mismatch);
     }
     if app.id == artcraft_launcher_core::curated::ACTUAL_BUDGET.id {
         return (app.repo == artcraft_launcher_core::curated::ACTUAL_BUDGET.repo && release::actual_budget_mac_asset(release, asset))
@@ -4446,6 +4456,32 @@ mod tests {
                 assert!(bind_artifact_version(&app, &release, &no_checksum).is_err());
             }
         }
+    }
+
+    #[test]
+    fn logseq_db_accepts_only_the_reviewed_database_windows_zip() {
+        let app = artcraft_launcher_core::curated::LOGSEQ_DB;
+        let release = release::release_from_sums(app.repo, "2.0.4", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with(".zip")).expect("reviewed Windows ZIP");
+        assert!(logseq_db_windows_bound(&app, &release, asset, true));
+        assert!(!logseq_db_windows_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!logseq_db_windows_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "0.10.15", &[]);
+        assert!(!logseq_db_windows_bound(&app, &other, asset, true));
+    }
+
+    #[test]
+    fn appflowy_accepts_only_the_reviewed_windows_zip_on_windows_x64() {
+        let app = artcraft_launcher_core::curated::APPFLOWY;
+        let release = release::release_from_sums(app.repo, "0.15.1", &[]);
+        let asset = release.assets.iter().find(|asset| asset.name.ends_with("windows-x86_64.zip")).expect("reviewed Windows ZIP");
+        assert!(appflowy_artifact_bound(&app, &release, asset, true));
+        assert!(!appflowy_artifact_bound(&app, &release, asset, false));
+        let changed = Asset { sha256: Some("0".repeat(64)), ..asset.clone() };
+        assert!(!appflowy_artifact_bound(&app, &release, &changed, true));
+        let other = release::release_from_sums(app.repo, "0.15.2", &[]);
+        assert!(!appflowy_artifact_bound(&app, &other, asset, true));
     }
 
     #[test]

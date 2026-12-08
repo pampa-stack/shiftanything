@@ -1,0 +1,17 @@
+
+ERROR: STEP_FAILED install 0.15.1 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\appflowy-0.15.1.json
+OFFICIAL https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.1/AppFlowy-0.15.1-windows-x86_64.zip bytes=140087644 sha256=a039f88bdb191572a3c79053fcbda9d56b5b959873b0bc009384b20fdee11f58
+PINNED 0.15.1 from GitHub
+Error: "install failed after 6.1s: AppFlowy's download does not match the advertised version 0.15.1."
+At line:32 char:28
++ ... de -ne 0) { throw ("STEP_FAILED $($a -join ' ') EXIT=$($p.ExitCode)`n ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (STEP_FAILED ins...ersion 0.15.1.":String) [], RuntimeException
+    + FullyQualifiedErrorId : STEP_FAILED install 0.15.1 EXIT=1
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\appflowy-0.15.1.json
+    OFFICIAL https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.1/AppFlowy-0.15.1-windows-x86_64.zip bytes    =140087644 sha256=a039f88bdb191572a3c79053fcbda9d56b5b959873b0bc009384b20fdee11f58
+PINNED 0.15.1 from GitHub
+Error: "install failed after 6.1s: AppFlowy's download does not match the advertised version 0.15.1."

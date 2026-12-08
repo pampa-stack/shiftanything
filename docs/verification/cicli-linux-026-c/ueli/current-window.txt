@@ -1,0 +1,6 @@
+title=Ueli
+WM_CLASS(STRING) = "ueli", "ueli"
+WM_NAME(UTF8_STRING) = "Ueli"
+_NET_WM_PID(CARDINAL) = 18443
+  Width: 600
+  Height: 400

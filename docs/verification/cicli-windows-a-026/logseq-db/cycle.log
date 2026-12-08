@@ -1,0 +1,76 @@
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+PROFILE=C:\sq\ct026-third\profile-logseq
+### detect
+BEFORE none
+EXIT=0
+### install 2.0.3
+BEFORE none
+RELEASE_JSON C:\sq\ct026-third\releases\logseq-db-2.0.3.json
+OFFICIAL https://github.com/logseq/logseq/releases/download/2.0.3/Logseq-win-x64-2.0.3.zip bytes=201292485 sha256=52448cfb508d8a1fe393437485744c398420cb21631782ec3599afd57936861a
+PINNED 2.0.3 from GitHub
+AFTER version=2.0.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe package=
+VERIFIED Logseq-win-x64-2.0.3.zip 2.0.3 bytes=201292485 sha256=52448cfb508d8a1fe393437485744c398420cb21631782ec3599afd57936861a
+PASS install 21.4s: Logseq DB installed: 2.0.3
+EXIT=0
+### launch
+BEFORE version=2.0.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe package=
+PASS launch 0.3s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+Logseq 1992 Logseq          2.0.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 3680                 2.0.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 4772                 2.0.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 7128                 2.0.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 8112                 2.0.3       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+
+
+
+### window
+WINDOW 149 26 1131 727 Logseq
+CLOSED_OWN=5
+### update 2.0.4
+BEFORE version=2.0.3 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe package=
+RELEASE_JSON C:\sq\ct026-third\releases\logseq-db-2.0.4.json
+OFFICIAL https://github.com/logseq/logseq/releases/download/2.0.4/Logseq-win-x64-2.0.4.zip bytes=201414794 sha256=13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2
+AFTER version=2.0.4 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe package=
+VERIFIED Logseq-win-x64-2.0.4.zip 2.0.4 bytes=201414794 sha256=13fc81b1f1f298a9135d67c19ca30431b88e26b88ca8becadb1bceaafcbe39d2
+PASS update 20.8s: Logseq DB updated to 2.0.4
+EXIT=0
+### launch
+BEFORE version=2.0.4 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe package=
+PASS launch 0.4s: Launch request accepted
+EXIT=0
+
+Name     Id MainWindowTitle FileVersion Path
+----     -- --------------- ----------- ----
+Logseq 1980 Logseq          2.0.4       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 2776                 2.0.4       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 9624                 2.0.4       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 9752                 2.0.4       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+Logseq 9880                 2.0.4       C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe
+
+
+
+### window
+WINDOW 149 26 1131 727 Logseq
+CLOSED_OWN=5
+### uninstall
+BEFORE version=2.0.4 source=Launcher location=\\?\C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe package=
+AFTER none
+PASS uninstall 0.5s: Logseq DB was removed
+EXIT=0
+### detect
+BEFORE none
+EXIT=0
+### check
+MARKER_PRESERVED C:\sq\ct026-third\profile-logseq\electron\shift-synthetic-data.txt
+EXE_PRESENT C:\Users\Administrator\AppData\Local\ShiftAnything\apps\logseq-db\Logseq.exe = False
+UNINSTALL_ENTRIES_LEFT=0
+MARKER_LEFT_FOR_INSPECTION C:\sq\ct026-third\profile-logseq\electron\shift-synthetic-data.txt
+DATA_SHA256_BEFORE=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_AFTER=72c8618ff1d8e3afec4aa4c4298c62d7289dc06b57c8ac089e10e13cc0164370
+DATA_SHA256_MATCH=True
+APP_DIR_PRESENT=False
+PROCESSES_LEFT=0

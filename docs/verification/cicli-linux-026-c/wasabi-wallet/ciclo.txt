@@ -1,0 +1,58 @@
+2026-12-07T23:44:18+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=37761634304
+2026-12-07T23:44:18+00:00	PROBE commit a30189e4 sha256 3db2574c800a53bac5f7aa8dc9480b59278f4087ae5a1a11a66a7f1cd14308c7
+2026-12-07T23:44:18+00:00	DATA SHA-256 before
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+OFFICIAL v2.8.4 AppImage https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4.AppImage bytes=80587256 sha256=cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 2, minor: 8, patch: 4 }) Launcher "/home/qa/Applications/Wasabi-2.8.4.AppImage"
+FILE /home/qa/Applications/Wasabi-2.8.4.AppImage version=2.8.4 bytes=80587256 sha256=cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+PASS wasabi-wallet install 1746 ms "Wasabi Wallet installed: 2.8.4"
+total 78708
+drwxr-xr-x 2 qa qa     4096 Dec  7 23:44 .
+drwxr-x--- 9 qa qa     4096 Dec  7 23:44 ..
+-rwxr-xr-x 1 qa qa 80587256 Dec  7 23:44 Wasabi-2.8.4.AppImage
+DIGESTS launcher=sha256sum=github cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+OFFICIAL v2.8.4 AppImage https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4.AppImage bytes=80587256 sha256=cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+DETECTED before open-old: Some("2.8.4") Some((Launcher, "/home/qa/Applications/Wasabi-2.8.4.AppImage"))
+PASS wasabi-wallet open-old 5018 ms "Launch request accepted"
+CAPTURE open-old attempts=61 area=1088640 non_blank=1 identical_in_a_row=0
+GUI open-old window=4194323 title=Wasabi Wallet
+NOT_STABLE open-old: the last capture is kept, identical_in_a_row=0
+2026-12-07T23:49:15+00:00	DATA SHA-256 after-open-old (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+OFFICIAL v2.8.5 AppImage https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5.AppImage bytes=80583160 sha256=a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+DIGESTS launcher=sha256sum=github cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+OFFICIAL v2.8.4 AppImage https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.4/Wasabi-2.8.4.AppImage bytes=80587256 sha256=cc0046ff9298d7f1adbbe227f54fb115101a7f0c0ccfb1482ffa73797b9df322
+DETECTED before update: Some("2.8.4") Some((Launcher, "/home/qa/Applications/Wasabi-2.8.4.AppImage"))
+DETECTED after update: Some(Version { major: 2, minor: 8, patch: 5 }) Launcher "/home/qa/Applications/Wasabi-2.8.5.AppImage"
+FILE /home/qa/Applications/Wasabi-2.8.5.AppImage version=2.8.5 bytes=80583160 sha256=a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+PASS wasabi-wallet update 1563 ms "Wasabi Wallet updated to 2.8.5"
+total 78704
+drwxr-xr-x  2 qa qa     4096 Dec  7 23:49 .
+drwxr-x--- 10 qa qa     4096 Dec  7 23:44 ..
+-rwxr-xr-x  1 qa qa 80583160 Dec  7 23:49 Wasabi-2.8.5.AppImage
+2026-12-07T23:49:16+00:00	DATA SHA-256 after-update (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+OFFICIAL v2.8.5 AppImage https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5.AppImage bytes=80583160 sha256=a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+DETECTED before open-new: Some("2.8.5") Some((Launcher, "/home/qa/Applications/Wasabi-2.8.5.AppImage"))
+PASS wasabi-wallet open-new 5018 ms "Launch request accepted"
+CAPTURE open-new attempts=61 area=1088640 non_blank=1 identical_in_a_row=0
+GUI open-new window=4194323 title=Wasabi Wallet
+NOT_STABLE open-new: the last capture is kept, identical_in_a_row=0
+2026-12-07T23:54:09+00:00	DATA SHA-256 after-open-new (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+DIGESTS launcher=sha256sum=github a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+OFFICIAL v2.8.5 AppImage https://github.com/WalletWasabi/WalletWasabi/releases/download/v2.8.5/Wasabi-2.8.5.AppImage bytes=80583160 sha256=a74cc1dc5d45eac44875dd3b954c75844b17b76e0877d1d491154d6657c81824
+DETECTED before remove: Some("2.8.5") Some((Launcher, "/home/qa/Applications/Wasabi-2.8.5.AppImage"))
+PASS wasabi-wallet remove 121 ms "Wasabi Wallet was removed"
+2026-12-07T23:54:09+00:00	DATA SHA-256 after-remove (equal to before)
+DATA 5b68d479e1509951b66c4bd6e383241274ca35a5b06e7509c0725681c653184a  synthetic.txt
+DATA 11f7886036da9938a8fad7fcbb4066d61b1738ba6452d0f1ef02ddf57725f366  .config/shift-synthetic/settings.json
+2026-12-07T23:54:09+00:00	PASS NATIVE CYCLE wasabi-wallet; DATA KEPT

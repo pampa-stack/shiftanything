@@ -1,0 +1,34 @@
+##### step a 2026-12-08T22:29:22Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD ipscan-3.12.2-setup.exe bytes=25130119 sha256=ed6daf48d8648f722900b9eee5d60a73f28715f7b4558050a09e0690aa324c04 expected=ed6daf48d8648f722900b9eee5d60a73f28715f7b4558050a09e0690aa324c04 match=True
+### identify
+### install
+OUTCOME install REFUSED
+FOLDER_EXISTS=True
+HKCU_ENTRIES=
+SNAP after-install 503
+SCOPE_NEW HKCU-UNINSTALL Angry IP Scanner
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+IN_FOLDER jre
+IN_FOLDER icon.ico
+IN_FOLDER ipscan.exe
+IN_FOLDER ipscan.jar
+IN_FOLDER license.txt
+IN_FOLDER uninstall.exe
+##### step b 2026-12-08T22:29:25Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+RECORD_KEPT=True
+### remove
+OUTCOME remove FAILED
+##### step c 2026-12-08T22:29:28Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE angryip

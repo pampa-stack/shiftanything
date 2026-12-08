@@ -1,0 +1,11 @@
+{
+ "id": "ganttproject",
+ "name": "GanttProject",
+ "kind": "msi",
+ "url": "https://github.com/bardsoftware/ganttproject/releases/download/ganttproject-3.4.3400/ganttproject-3.4.3400.msi",
+ "file": "ganttproject-3.4.3400.msi",
+ "tag": "ganttproject-3.4.3400",
+ "sha256": "5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69",
+ "size": 176370116,
+ "build": 2
+}

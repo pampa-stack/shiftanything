@@ -510,6 +510,14 @@ impl Http {
         Self::get_bytes_with(&self.no_redirect, &url, 1024 * 1024)
     }
 
+    pub(crate) fn get_publisher_index(&self, repo: &str) -> Result<Option<Vec<u8>>, String> {
+        let url = match repo {
+            "https://invent.kde.org/multimedia/kid3" => "https://sourceforge.net/projects/kid3/rss?path=/kid3",
+            _ => return Err("Unsupported publisher release index".into()),
+        };
+        Self::get_bytes_with(&self.no_redirect, url, 256 * 1024)
+    }
+
     pub(crate) fn get_kdenlive_releases(&self) -> Result<Option<Vec<u8>>, String> {
         Self::get_bytes_with(&self.no_redirect, artcraft_launcher_core::release::KDENLIVE_RELEASES_URL, 256 * 1024)
     }
@@ -738,6 +746,8 @@ impl Http {
             artcraft_launcher_core::release::GIMP_DMG_URL,
             artcraft_launcher_core::release::KRITA_DMG_URL,
             "https://sourceforge.net/projects/tigervnc/files/stable/",
+            "https://sourceforge.net/projects/kid3/files/kid3/",
+            "https://prdownloads.sourceforge.net/kid3/",
             "https://download.librepcb.org/releases/",
         ]
         .iter()

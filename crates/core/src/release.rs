@@ -1390,9 +1390,35 @@ pub fn db_browser_sqlite_mac_asset(release: &Release, asset: &Asset) -> bool {
             .is_none_or(|reviewed| reviewed.size == asset.size && reviewed.sha256 == asset.sha256)
 }
 
+/// Official release index and measured packages for the qualified publisher.
+pub fn publisher_downloads_url(repo: &str) -> Option<&'static str> {
+    match repo {
+        "https://invent.kde.org/multimedia/kid3" => Some("https://sourceforge.net/projects/kid3/files/kid3/"),
+        _ => None,
+    }
+}
+
+pub fn publisher_mac_release(repo: &str, tag: &str) -> Option<Release> {
+    let html_url = publisher_downloads_url(repo)?;
+    let bare = tag.strip_prefix('v')?;
+    let version = crate::version::parse(bare)?;
+    if version.to_string() != bare || !version.pre.is_empty() || !version.build.is_empty() {
+        return None;
+    }
+    Some(Release {
+        tag: tag.into(),
+        version: Some(version),
+        name: tag.into(),
+        html_url: html_url.into(),
+        assets: reviewed_assets(repo, tag).collect(),
+        ..Release::default()
+    })
+}
+
 /// Desktop bundle recipes restricted to exact packages qualified on Apple Silicon.
 pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftApp> {
     const RECIPES: &[crate::CraftApp] = &[
+        crate::curated::KID3,
         crate::curated::LIBREPCB,
         crate::curated::FRESCOBALDI,
         crate::curated::TIGERVNC,
@@ -1510,6 +1536,12 @@ pub fn qualified_mac_dmg_recipe(stems: &[&str]) -> Option<&'static crate::CraftA
 }
 
 pub fn qualified_mac_dmg_asset(app: &crate::CraftApp, release: &Release, asset: &Asset) -> bool {
+    if app.uses_sourceforge_releases() {
+        return !release.prerelease
+            && publisher_mac_release(app.repo, &release.tag).is_some_and(|expected| {
+                expected.version == release.version && expected.html_url == release.html_url && expected.assets.contains(asset)
+            });
+    }
     if app.uses_signal_releases() {
         return signal_mac_asset(release, asset);
     }
@@ -2364,6 +2396,12 @@ pub fn reviewed_assets_of(repo: &str, tag: &str) -> Vec<Asset> {
 
 fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asset> + 'a {
     let receipts: &[(&str, u64, &str)] = match (repo, tag) {
+        ("https://invent.kde.org/multimedia/kid3", "v3.10.1") => {
+            &[("kid3-3.10.1-Darwin-arm64.dmg", 32_617_885, "b8d5339c8b2e584e073a42f8f90fce8cc6865e121040d1a10d476d74d0a54950")]
+        }
+        ("https://invent.kde.org/multimedia/kid3", "v3.10.2") => {
+            &[("kid3-3.10.2-Darwin-arm64.dmg", 33_712_917, "851181d89f68f70a198153a0091fb40f6d0282a358db38268dfb00bf31279a95")]
+        }
         ("tildearrow/furnace", "v0.6.8.2") => {
             &[("furnace-0.6.8.2-win64.zip", 37_142_931, "fa2e3a050fb8a98d025bd3b8264a0cd10a6d6609afda7468a998bce36f6d6681")]
         }
@@ -3863,6 +3901,12 @@ fn reviewed_assets<'a>(repo: &'a str, tag: &'a str) -> impl Iterator<Item = Asse
         .chain(crate::windows_zips::for_release(repo, tag));
     receipts.filter_map(move |(name, size, sha256)| {
         let archive_url = match (repo, tag, name) {
+            ("https://invent.kde.org/multimedia/kid3", "v3.10.1", "kid3-3.10.1-Darwin-arm64.dmg") => {
+                Some("https://sourceforge.net/projects/kid3/files/kid3/3.10.1/kid3-3.10.1-Darwin-arm64.dmg/download")
+            }
+            ("https://invent.kde.org/multimedia/kid3", "v3.10.2", "kid3-3.10.2-Darwin-arm64.dmg") => {
+                Some("https://prdownloads.sourceforge.net/kid3/kid3-3.10.2-Darwin-arm64.dmg?download")
+            }
             ("LibrePCB/LibrePCB", "2.1.0", "librepcb-2.1.0-mac-arm64.dmg") => {
                 Some("https://download.librepcb.org/releases/2.1.0/librepcb-2.1.0-mac-arm64.dmg")
             }
@@ -4702,6 +4746,37 @@ mod tests {
             let found = found.unwrap_or_else(|| panic!("{repo} {tag} lost {name}"));
             assert_eq!((found.size, found.sha256.as_deref()), (size, Some(sha256)), "{repo} {tag} {name}");
         }
+    }
+
+    #[test]
+    fn publisher_pairs_require_the_measured_package_and_official_release_page() {
+        use crate::{Arch, Os, Platform, curated::KID3, platform::pick_asset};
+        let host = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        for (app, tags) in [(KID3, ["v3.10.1", "v3.10.2"])] {
+            let select = |rel: &Release| pick_asset(rel, &[app.id], host, host.default_kinds()).map(|(asset, _)| asset.clone());
+            for tag in tags {
+                let expected = publisher_mac_release(app.repo, tag).unwrap();
+                assert!(select(&expected).is_some());
+                assert!(!expected.html_url.contains("github.com"));
+                for field in 0..5 {
+                    let mut changed = expected.clone();
+                    match field {
+                        0 => changed.assets[0].size += 1,
+                        1 => changed.assets[0].sha256 = Some("0".repeat(64)),
+                        2 => changed.assets[0].url.push_str("?foreign=1"),
+                        3 => changed.html_url.push_str("foreign"),
+                        _ => changed.version = crate::version::parse("99.0.0"),
+                    }
+                    assert!(select(&changed).is_none(), "{} {tag} {field}", app.id);
+                }
+                let intel = Platform { arch: Arch::X64, ..host };
+                assert!(pick_asset(&expected, &[app.id], intel, intel.default_kinds()).is_none());
+            }
+            for bad in ["1.6", "v1.6", "1.6.7-rc.1", "v1.6.7-rc.1", "v01.6.7", "1.6.7.0"] {
+                assert!(publisher_mac_release(app.repo, bad).is_none());
+            }
+        }
+        assert!(publisher_mac_release("own/foreign", "v1.6.7").is_none());
     }
 
     #[test]

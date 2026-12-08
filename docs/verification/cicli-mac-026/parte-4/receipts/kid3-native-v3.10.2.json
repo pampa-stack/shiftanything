@@ -1,0 +1,46 @@
+{
+  "identity": {
+    "CFBundleIdentifier": "org.kde.kid3",
+    "CFBundleShortVersionString": "3.10.2",
+    "CFBundleVersion": "",
+    "CFBundleExecutable": "kid3"
+  },
+  "archs": "arm64",
+  "signature_identity": [
+    "Identifier=org.kde.kid3",
+    "TeamIdentifier=5433B4KXM8"
+  ],
+  "codesign": "PASS",
+  "gatekeeper": [
+    "source=Notarized Developer ID",
+    "origin=Developer ID Application: K Desktop Environment e.V. (5433B4KXM8)"
+  ],
+  "permissions": "PERMISSION none",
+  "qt_frameworks": [
+    "QtConcurrent.framework",
+    "QtCore.framework",
+    "QtDBus.framework",
+    "QtGui.framework",
+    "QtMultimedia.framework",
+    "QtNetwork.framework",
+    "QtOpenGL.framework",
+    "QtQml.framework",
+    "QtQmlMeta.framework",
+    "QtQmlModels.framework",
+    "QtQmlWorkerScript.framework",
+    "QtQuick.framework",
+    "QtQuickLayouts.framework",
+    "QtSvg.framework",
+    "QtWidgets.framework",
+    "QtXml.framework"
+  ],
+  "preferences_imports": [
+    "_CFPreferencesCopyKeyList",
+    "_CFPreferencesCopyValue",
+    "_CFPreferencesSetMultiple",
+    "_CFPreferencesSetValue",
+    "_CFPreferencesSynchronize",
+    "_OBJC_CLASS_$_NSUserDefaults"
+  ],
+  "preferences_imports_unreadable": []
+}

@@ -5068,7 +5068,29 @@ pub const LIBREPCB: crate::CraftApp = crate::CraftApp {
     mac_team: Some("U3ZB3VZ344"),
 };
 
+pub const KID3: crate::CraftApp = crate::CraftApp {
+    id: "kid3",
+    name: "Kid3",
+    tagline: "Edit audio file metadata",
+    repo: "https://invent.kde.org/multimedia/kid3",
+    publisher: "Urs Fleisch",
+    former_repo: None,
+    former_ids: &[],
+    former_names: &[],
+    former_bundles: &[],
+    color: [66, 96, 232],
+    ink_light: [36, 55, 141],
+    ink_dark: [161, 181, 249],
+    kind: crate::catalog::AppKind::Community,
+    msi_publisher: None,
+    bundle: Some("org.kde.kid3"),
+    site: Some("https://kid3.kde.org/"),
+    mac_bundle_name: Some("kid3"),
+    mac_team: Some("5433B4KXM8"),
+};
+
 pub(crate) static COMMUNITY_RECIPES: &[crate::CraftApp] = &[
+    KID3,
     TIGERVNC,
     LIBREPCB,
     PEAZIP,

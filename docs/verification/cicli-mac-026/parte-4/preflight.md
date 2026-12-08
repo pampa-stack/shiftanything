@@ -1,4 +1,6 @@
-**Esito corrente parte4:**3nuovequalifiche(Frescobaldi,TigerVNC,LibrePCB),Mac182. [LibrePCB2.1.0→2.1.1](librepcb-native-pass.txt) passa ciclo ecleanup. GRASS **non provata, scaricamento lento** dopo [timeout920s](grass-native-help-cache-timeout.txt),primaapertura;MAINde4d12autorizza nuova prova a fine lotto conprefetchSHA. ResticBrowser supera firma/notarizzazione ma [AppSandboxSTOP](receipts/restic-browser-plain-tar.json),maiaperta. I paragrafi seguenti conservano la storia del censimento; non descrivono lo stato corrente dei cicli.
+**Esito corrente parte4:**4nuovequalifiche(Frescobaldi,TigerVNC,LibrePCB,Kid3),Mac183. [LibrePCB2.1.0→2.1.1](librepcb-native-pass.txt) passa ciclo ecleanup. GRASS **non provata, scaricamento lento** dopo [timeout920s](grass-native-help-cache-timeout.txt),primaapertura;MAINde4d12autorizza nuova prova a fine lotto conprefetchSHA. ResticBrowser supera firma/notarizzazione ma [AppSandboxSTOP](receipts/restic-browser-plain-tar.json),maiaperta. I paragrafi seguenti conservano la storia del censimento; non descrivono lo stato corrente dei cicli.
+
+**Kid3, quarta nuova app:**3.10.1→3.10.2 SourceForge,ciclo normale completo con doppia AX/nessun prompt/0nuovevoci10s/keychaininvariato/profilorimosso. [Ricevuta](kid3-native-pass.txt). Qualifica Mac183 abilitata con ricetta isolata e [test finali verdi](kid3-checks.txt).
 
 **JASP, stato attuale:** non provata per osservatore della verifica macOS non funzionante; non esclusa. Due installazioni vecchie PASS, nessun aggiornamento completato. [Secondo STOP e diagnosi](jasp-native-observer-stop.txt). MAIN autorizza le altre candidate e un ultimo JASP a fine lotto dopo correzione/test observer.
 
@@ -30,8 +32,8 @@ L’eccezione Qt è esplicita solo per le candidate assegnate e richiede metodo 
 
 | App | Precedente statica | Attuale già misurata | Ciclo |
 | --- | --- | --- | --- |
-| Scribus | [1.6.6 PASS](receipts/qt-previous-scribus.json) | [1.6.7](receipts/scribus.json) | Da eseguire; serve fonte aggiornamenti ufficiale SourceForge |
-| Kid3 | [3.10.1 PASS](receipts/qt-previous-kid3.json) | [3.10.2](receipts/kid3.json) | Da eseguire; serve fonte aggiornamenti ufficiale SourceForge |
+| Scribus | [1.6.6 PASS](receipts/qt-previous-scribus.json) | [1.6.7](receipts/scribus.json) | [Ciclo normale completo PASS](kid3-native-pass.txt), fonte ufficiale SourceForge; Mac qualificata |
+| Kid3 | [3.10.1 PASS](receipts/qt-previous-kid3.json) | [3.10.2](receipts/kid3.json) | [Ciclo normale completo PASS](kid3-native-pass.txt), fonte ufficiale SourceForge; Mac qualificata |
 | LibrePCB | [2.1.0 PASS](receipts/qt-previous-librepcb.json) | [2.1.1](receipts/librepcb.json) | Da eseguire; release ufficiali GitHub con pacchetti sul sito editore |
 | LabPlot | [2.12.0 PASS](receipts/qt-previous-labplot.json) | [2.12.1](receipts/labplot.json) | Da eseguire; serve fonte aggiornamenti ufficiale KDE |
 | JASP | [0.98.8 PASS](receipts/qt-previous-jasp.json) | [0.99.0](receipts/jasp.json) | Da eseguire; CFBundleVersion completa, short version troncata |
@@ -586,3 +588,7 @@ con controllo aggiornamenti normale (1.16.2 senza pacchetto Mac), doppia AX,
 rimozione e metodo A finali PASS. Seconda nuova app di questa parte, Mac181.
 OpenRA esclusa dopo la prova di copia corretta senza finestra AX/CG;
 Jellyfin esclusa per errore sulla cartella Applications privata (#399).
+
+### Glaxnimate: seconda versione stabile non trovata
+
+La directory ufficiale [KDE stable](https://download.kde.org/stable/glaxnimate/) elenca soltanto0.6.0 al controllo dell’8dicembre. La0.5.4 GitHub è marcata Pre-release: il MAIN (`msg_e9645417e0cf`) conferma che non vale come precedente stabile per il ciclo di aggiornamento. Nessun pacchetto0.5.4 scaricato o aperto; resta soltanto nei metadati. Non si inventano versioni, architettura o firma della vecchia. Con le candidate rimaste il massimo teorico è9 nuove app, senza promettere che passino.

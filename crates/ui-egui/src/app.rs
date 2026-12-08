@@ -1315,6 +1315,7 @@ impl LauncherUi {
         let mut videolan = false;
         let mut inkscape = false;
         let mut kdenlive = false;
+        let mut sourceforge = false;
         let mut iterm2 = false;
         let mut itsycal = false;
         let mut signal = false;
@@ -1333,6 +1334,7 @@ impl LauncherUi {
                     Some(Origin::VideoLan) => videolan = true,
                     Some(Origin::Inkscape) => inkscape = true,
                     Some(Origin::Kdenlive) => kdenlive = true,
+                    Some(Origin::SourceForge) => sourceforge = true,
                     Some(Origin::ITerm2) => iterm2 = true,
                     Some(Origin::Itsycal) => itsycal = true,
                     Some(Origin::Signal) => signal = true,
@@ -1353,6 +1355,7 @@ impl LauncherUi {
             (videolan, Origin::VideoLan),
             (inkscape, Origin::Inkscape),
             (kdenlive, Origin::Kdenlive),
+            (sourceforge, Origin::SourceForge),
             (iterm2, Origin::ITerm2),
             (itsycal, Origin::Itsycal),
             (signal, Origin::Signal),

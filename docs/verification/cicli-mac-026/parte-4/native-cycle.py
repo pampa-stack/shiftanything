@@ -105,7 +105,7 @@ def main():
     releases = []
     for tag, name, size, digest, url in packages:
         releases.append(dict(tag=tag, version=reviewed[tag]['normalized_version'], name=tag, published_at=None,
-                             html_url=f'https://github.com/{repo}/releases/tag/{tag}', notes='',
+                             html_url=recipe.get('release_page') or f'https://github.com/{repo}/releases/tag/{tag}', notes='',
                              prerelease=False, assets=[dict(name=name, size=int(size), sha256=digest, url=url)]))
     (home / 'Library/Caches/ShiftAnything/releases.json').write_text(json.dumps({
         'entries': {}, 'versions': {repo: [int(time.time()), releases[::-1]]}}) + '\n')

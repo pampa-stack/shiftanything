@@ -10,7 +10,6 @@ use artcraft_launcher_native::{NativeBackend, manifest::Manifest, paths};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-
 struct Package<'a> {
     tag: &'a str,
     name: &'a str,
@@ -66,7 +65,11 @@ fn native_release(backend: &mut NativeBackend, id: &str) -> Result<Release, Stri
     let latest = wait_for(backend, |event| match event {
         Event::Latest { app, latest, from } if app == id => {
             println!("NATIVE ORIGIN {id} {from:?}");
-            matches!(from, Origin::GitHub | Origin::ArtCraftApi).then_some(latest)
+            let allowed = match id {
+                "scribus" | "kid3" => from == Origin::SourceForge,
+                _ => matches!(from, Origin::GitHub | Origin::ArtCraftApi),
+            };
+            allowed.then_some(latest)
         }
         _ => None,
     })?;

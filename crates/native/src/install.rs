@@ -1736,7 +1736,12 @@ pub fn uninstall(
         #[cfg(target_os = "linux")]
         InstallSource::Launcher if record.is_some_and(|r| matches!(r.kind, PackageKind::TarXz | PackageKind::TarGzFolder)) => {
             match artcraft_launcher_core::pending::archive_layout(app.id) {
-                Some(layout) => archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record)),
+                Some(layout) => {
+                    if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
+                        archivi_gz::remove_secrets(&paths.apps().join(app.id), recipe)?;
+                    }
+                    archive_tree::remove(app, layout, paths).map(|()| linux::unintegrate(app, &path, record))
+                }
                 None => Err("the launcher has no recipe for this archive".into()),
             }
         }
@@ -1845,6 +1850,10 @@ pub fn launch(app: &CraftApp, installed: &Installed, paths: &Paths, args: &[Stri
                 (Some(service), Some(folder)) => {
                     if let Some(recipe) = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo) {
                         archivi_gz::make_user_folders(folder, &recipe.layout)?;
+                        // A key of this installation goes to the program through its environment, not its arguments.
+                        for (name, value) in archivi_gz::secret_values(folder, recipe)? {
+                            cmd.env(name, value);
+                        }
                     }
                     servizio::start(app.id, folder, cmd, service, &log, std::time::Duration::from_secs(90))
                 }

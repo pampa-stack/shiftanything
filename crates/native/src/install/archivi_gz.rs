@@ -47,7 +47,13 @@ fn missing_programs<'a>(recipe: &'a ArchiveRecipe, dirs: &[PathBuf]) -> Vec<&'a 
 
 /// Unpacks `file` into `<apps>/<app>` and returns the entry the app starts from (see `archive_tree::install`).
 pub fn install(app: &CraftApp, file: &Path, recipe: &ArchiveRecipe, paths: &Paths) -> Result<PathBuf, String> {
-    let options = Options { entries: recipe.limits.entries, bytes: recipe.limits.bytes, flat: recipe.flat, busy: Some(folder_in_use) };
+    let options = Options {
+        entries: recipe.limits.entries,
+        bytes: recipe.limits.bytes,
+        flat: recipe.flat,
+        busy: Some(folder_in_use),
+        entry_from: recipe.entry_from,
+    };
     archive_tree::install_with(app, file, &recipe.layout, paths, options)
 }
 
@@ -117,6 +123,81 @@ pub fn make_user_folders(folder: &Path, layout: &artcraft_launcher_core::pending
     Ok(())
 }
 
+/// The keys of a program without a window, as `(variable, value)` pairs for its environment. A key that isn't there yet is made
+/// now: random bytes from the system, written as hexadecimal text to a new file with mode 0o600 (never to a log, an argument
+/// or a report). One that is there is read back, if it is a plain file of the right shape; a link, another kind of file or a
+/// wrong content is an error, and the file is never overwritten, so data written under it stays readable.
+pub fn secret_values(folder: &Path, recipe: &ArchiveRecipe) -> Result<Vec<(&'static str, String)>, String> {
+    use std::io::{Read, Write};
+    use std::os::unix::fs::OpenOptionsExt;
+    let mut values = Vec::new();
+    for secret in recipe.secrets {
+        if let Some(why) = secret.problem(recipe) {
+            return Err(why);
+        }
+        let path = folder.join(secret.file);
+        let parent = path.parent().ok_or("the key has no folder")?;
+        if !std::fs::symlink_metadata(parent).is_ok_and(|meta| meta.is_dir()) {
+            return Err(format!("{} isn't a folder of the app", parent.display()));
+        }
+        let wanted = secret.bytes * 2;
+        match std::fs::symlink_metadata(&path) {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                let mut random = vec![0u8; secret.bytes];
+                std::fs::File::open("/dev/urandom")
+                    .and_then(|mut source| source.read_exact(&mut random))
+                    .map_err(|e| format!("couldn't get random bytes ({e})"))?;
+                let text: String = random.iter().map(|byte| format!("{byte:02x}")).collect();
+                let mut file = std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .mode(0o600)
+                    .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32)
+                    .open(&path)
+                    .map_err(|e| format!("couldn't make the key file ({e})"))?;
+                file.write_all(text.as_bytes()).map_err(|e| format!("couldn't write the key file ({e})"))?;
+                values.push((secret.env, text));
+            }
+            Err(error) => return Err(format!("couldn't look at the key file ({error})")),
+            Ok(meta) if !meta.is_file() => return Err("the key file is a link or not a plain file: it isn't used".into()),
+            Ok(_) => {
+                let mut file = std::fs::OpenOptions::new()
+                    .read(true)
+                    .custom_flags((rustix::fs::OFlags::NOFOLLOW | rustix::fs::OFlags::NONBLOCK).bits() as i32)
+                    .open(&path)
+                    .map_err(|e| format!("couldn't read the key file ({e})"))?;
+                if !file.metadata().is_ok_and(|meta| meta.is_file()) {
+                    return Err("the key file is a link or not a plain file: it isn't used".into());
+                }
+                // Group and others get nothing from it, whatever the file had.
+                file.set_permissions(std::fs::Permissions::from_mode(0o600)).map_err(|e| format!("couldn't protect the key file ({e})"))?;
+                let mut text = String::new();
+                (&mut file).take(wanted as u64 + 1).read_to_string(&mut text).map_err(|e| format!("couldn't read the key file ({e})"))?;
+                if text.len() != wanted || !text.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+                    return Err("the key file doesn't hold the key the launcher made: it isn't used, and nothing is overwritten".into());
+                }
+                values.push((secret.env, text));
+            }
+        }
+    }
+    Ok(values)
+}
+
+/// Deletes the keys of `recipe` from `folder` (a removal): the link or file itself, never what a link points to.
+pub fn remove_secrets(folder: &Path, recipe: &ArchiveRecipe) -> Result<(), String> {
+    for secret in recipe.secrets {
+        if let Some(why) = secret.problem(recipe) {
+            return Err(why);
+        }
+        match std::fs::remove_file(folder.join(secret.file)) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(format!("couldn't delete the key file ({error})")),
+        }
+    }
+    Ok(())
+}
+
 /// Whether a process of this machine runs from `folder`: its program is inside it, or its working
 /// folder is (a `java` or `python` started by the app's script has neither the entry nor the folder
 /// in its command line). Read from `/proc`; a process that can't be read counts as not running.
@@ -150,6 +231,8 @@ mod tests {
         limits: Limits { entries: 10, bytes: 10 },
         flat: false,
         service: None,
+        secrets: &[],
+        entry_from: None,
         receipts: &[Receipt { tag: "v1.0.0", name: "demo.tar.gz", size: 1, sha256: "" }],
     };
 
@@ -294,5 +377,96 @@ mod tests {
         assert!(make_user_folders(&folder, &layout("../escape")).is_err());
         assert!(!root.path().join("escape").exists());
         assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 0);
+    }
+
+    static KEEPS_A_KEY: ArchiveRecipe = ArchiveRecipe {
+        id: "demo",
+        repo: "someone/demo",
+        layout: ArchiveLayout {
+            entry: "run",
+            keep: &[],
+            user_folders: &[artcraft_launcher_core::pending::UserFolder { path: "data", shipped: &[] }],
+            libraries: &[],
+            plain_path_only: false,
+        },
+        icon: None,
+        categories: "Utility;",
+        wm_class: None,
+        programs: &[],
+        limits: Limits { entries: 10, bytes: 10 },
+        flat: true,
+        service: Some(Service { args: &["--quiet"], env: &[("DEMO_HOST", "127.0.0.1")], port: 4000, path: "/", status: &[200] }),
+        secrets: &[artcraft_launcher_core::archivi_linux::Secret { env: "DEMO_KEY", file: "data/.key", bytes: 32 }],
+        entry_from: None,
+        receipts: &[Receipt { tag: "v1.0.0", name: "demo", size: 1, sha256: "" }],
+    };
+
+    #[test]
+    fn a_key_is_made_once_kept_with_mode_0600_reused_and_deleted_by_the_removal() {
+        let root = tempfile::tempdir().unwrap();
+        let folder = root.path().join("app");
+        std::fs::create_dir(&folder).unwrap();
+        make_user_folders(&folder, &KEEPS_A_KEY.layout).unwrap();
+        let first = secret_values(&folder, &KEEPS_A_KEY).unwrap();
+        assert_eq!(first.len(), 1);
+        let (name, value) = &first[0];
+        assert_eq!(*name, "DEMO_KEY");
+        assert_eq!(value.len(), 64);
+        assert!(value.bytes().all(|byte| byte.is_ascii_hexdigit()));
+        let file = folder.join("data/.key");
+        assert_eq!(std::fs::metadata(&file).unwrap().permissions().mode() & 0o777, 0o600);
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), *value);
+        // The same key at the next start (an update keeps `data/`), even if the file was made too open meanwhile; and another
+        // installation gets another key.
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        assert_eq!(secret_values(&folder, &KEEPS_A_KEY).unwrap(), first);
+        assert_eq!(std::fs::metadata(&file).unwrap().permissions().mode() & 0o777, 0o600, "tightened");
+        let other = root.path().join("other");
+        std::fs::create_dir(&other).unwrap();
+        make_user_folders(&other, &KEEPS_A_KEY.layout).unwrap();
+        assert_ne!(secret_values(&other, &KEEPS_A_KEY).unwrap()[0].1, *value);
+        // The key is not among the recipe's arguments or fixed variables.
+        let service = KEEPS_A_KEY.service.as_ref().unwrap();
+        assert!(service.args.iter().all(|arg| !arg.contains(value.as_str())) && service.env.iter().all(|(_, set)| !set.contains(value.as_str())));
+        // The removal deletes it, and a second removal is not an error.
+        remove_secrets(&folder, &KEEPS_A_KEY).unwrap();
+        assert!(!file.exists());
+        remove_secrets(&folder, &KEEPS_A_KEY).unwrap();
+    }
+
+    #[test]
+    fn a_key_file_that_is_a_link_or_not_a_key_is_refused_and_nothing_is_overwritten_or_followed() {
+        let root = tempfile::tempdir().unwrap();
+        let outside = root.path().join("outside.txt");
+        std::fs::write(&outside, "keep me").unwrap();
+        let fresh = |name: &str| {
+            let folder = root.path().join(name);
+            std::fs::create_dir(&folder).unwrap();
+            make_user_folders(&folder, &KEEPS_A_KEY.layout).unwrap();
+            folder
+        };
+        let linked = fresh("linked");
+        std::os::unix::fs::symlink(&outside, linked.join("data/.key")).unwrap();
+        assert!(secret_values(&linked, &KEEPS_A_KEY).is_err());
+        assert_eq!(std::fs::read_to_string(&outside).unwrap(), "keep me");
+        // Removing deletes the link, not the file it points to.
+        remove_secrets(&linked, &KEEPS_A_KEY).unwrap();
+        assert!(std::fs::symlink_metadata(linked.join("data/.key")).is_err());
+        assert_eq!(std::fs::read_to_string(&outside).unwrap(), "keep me");
+        let wrong = fresh("wrong");
+        std::fs::write(wrong.join("data/.key"), "short").unwrap();
+        assert!(secret_values(&wrong, &KEEPS_A_KEY).is_err());
+        assert_eq!(std::fs::read_to_string(wrong.join("data/.key")).unwrap(), "short", "a file that isn't ours is never overwritten");
+        let folder_instead = fresh("folder");
+        std::fs::create_dir(folder_instead.join("data/.key")).unwrap();
+        assert!(secret_values(&folder_instead, &KEEPS_A_KEY).is_err());
+        // The folder of the key is a link: refused, and nothing is made through it.
+        let moved = root.path().join("moved");
+        std::fs::create_dir(&moved).unwrap();
+        let through = root.path().join("through");
+        std::fs::create_dir(&through).unwrap();
+        std::os::unix::fs::symlink(&moved, through.join("data")).unwrap();
+        assert!(secret_values(&through, &KEEPS_A_KEY).is_err());
+        assert_eq!(std::fs::read_dir(&moved).unwrap().count(), 0);
     }
 }

@@ -1,0 +1,32 @@
+2026-12-07T22:06:15+00:00	HOST Linux x86_64 Ubuntu 24.04.5 LTS disk-avail-bytes=58515849216
+DIGESTS launcher=sha256sum=github 1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+OFFICIAL v1.7.15 AppImage https://github.com/yuxino/Mimi/releases/download/v1.7.15/mimi_1.7.15_amd64.AppImage bytes=85412344 sha256=1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+DETECTED before install: None None
+DETECTED after install: Some(Version { major: 1, minor: 7, patch: 15 }) Launcher "/home/ubuntu/Applications/mimi_1.7.15_amd64.AppImage"
+FILE /home/ubuntu/Applications/mimi_1.7.15_amd64.AppImage version=1.7.15 bytes=85412344 sha256=1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+PASS mimi install 1603 ms "Mimi installed: 1.7.15"
+DIGESTS launcher=sha256sum=github 1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+OFFICIAL v1.7.15 AppImage https://github.com/yuxino/Mimi/releases/download/v1.7.15/mimi_1.7.15_amd64.AppImage bytes=85412344 sha256=1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+DETECTED before open-old: Some("1.7.15") Some((Launcher, "/home/ubuntu/Applications/mimi_1.7.15_amd64.AppImage"))
+PASS mimi open-old 5016 ms "Launch request accepted"
+CAPTURE open-old attempts=5 area=547200 non_blank=1 identical_in_a_row=4
+GUI open-old window=4194307 title=Mimi
+DIGESTS launcher=sha256sum=github 03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+OFFICIAL v1.7.16 AppImage https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_amd64.AppImage bytes=85883384 sha256=03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+DIGESTS launcher=sha256sum=github 1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+OFFICIAL v1.7.15 AppImage https://github.com/yuxino/Mimi/releases/download/v1.7.15/mimi_1.7.15_amd64.AppImage bytes=85412344 sha256=1e2ad473149eae1ef7d27826e916a9148a6165ade74fa1889b60542367cb9d5a
+DETECTED before update: Some("1.7.15") Some((Launcher, "/home/ubuntu/Applications/mimi_1.7.15_amd64.AppImage"))
+DETECTED after update: Some(Version { major: 1, minor: 7, patch: 16 }) Launcher "/home/ubuntu/Applications/mimi_1.7.16_amd64.AppImage"
+FILE /home/ubuntu/Applications/mimi_1.7.16_amd64.AppImage version=1.7.16 bytes=85883384 sha256=03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+PASS mimi update 1643 ms "Mimi updated to 1.7.16"
+DIGESTS launcher=sha256sum=github 03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+OFFICIAL v1.7.16 AppImage https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_amd64.AppImage bytes=85883384 sha256=03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+DETECTED before open-new: Some("1.7.16") Some((Launcher, "/home/ubuntu/Applications/mimi_1.7.16_amd64.AppImage"))
+PASS mimi open-new 5019 ms "Launch request accepted"
+CAPTURE open-new attempts=5 area=547200 non_blank=1 identical_in_a_row=4
+GUI open-new window=4194307 title=Mimi
+DIGESTS launcher=sha256sum=github 03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+OFFICIAL v1.7.16 AppImage https://github.com/yuxino/Mimi/releases/download/v1.7.16/mimi_1.7.16_amd64.AppImage bytes=85883384 sha256=03912bb191ea12b5642b7c78c2ab61ae40f14e782b9bfb13f5959c0f95a3fea1
+DETECTED before remove: Some("1.7.16") Some((Launcher, "/home/ubuntu/Applications/mimi_1.7.16_amd64.AppImage"))
+PASS mimi remove 160 ms "Mimi was removed"
+2026-12-07T22:07:33+00:00	PASS NATIVE CYCLE mimi; DATA KEPT

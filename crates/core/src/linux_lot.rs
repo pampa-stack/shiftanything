@@ -98,7 +98,6 @@ pub const RECIPES: &[LotRecipe] = &[
     LotRecipe { id: "blinko", repo: "blinkospace/blinko", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "frpc-desktop", repo: "luckjiawei/frpc-desktop", kind: PackageKind::Deb, package: "frpc-desktop", executable: "frpc-desktop" },
     LotRecipe { id: "beekeeper-studio", repo: "beekeeper-studio/beekeeper-studio", kind: PackageKind::AppImage, package: "", executable: "" },
-    LotRecipe { id: "game-save-manager", repo: "mcthesw/game-save-manager", kind: PackageKind::AppImage, package: "", executable: "" },
     LotRecipe { id: "anythingllm", repo: "Mintplex-Labs/anything-llm", kind: PackageKind::AppImage, package: "", executable: "" },
     // LOT-APPS-END
 ];
@@ -221,8 +220,6 @@ const RECEIPTS: &[(&str, &str, &str, u64, &str)] = &[
         364_281_356,
         "89ddb6e274e04432a33341e7db0e5e81cecef4a387cffd9f32c4a44e6c3c4985",
     ),
-    ("game-save-manager", "v1.6.0", "RGSM_1.6.0_amd64.AppImage", 82_844_152, "bf4587b1b477f30fa0f773a5cbdfc509c27cb5fc5cba2c95ec3d4be04620624f"),
-    ("game-save-manager", "v1.8.0", "RGSM_1.8.0_amd64.AppImage", 89_278_968, "556fe06d233ee54a7ba50e2643c066974e06ebcaf238bdeedb201e263e7dadd9"),
     ("anythingllm", "v1.19.0", "AnythingLLMDesktop.AppImage", 905_441_828, "8b407abafa281e5f2b58af04399011784894a5a0414fb58eb32062dad6cc8ef2"),
     ("anythingllm", "v1.20.0", "AnythingLLMDesktop.AppImage", 951_055_817, "bf101b602c590eae0a96e96c3fac609763565f4ad39f860434ed50ce2480daad"),
     // LOT-RECEIPTS-END

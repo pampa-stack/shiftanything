@@ -158,7 +158,9 @@ fn take_out(folder: &Path, setup: &windows_setups::Setup, run: Runner<'_>) -> Re
         return Err(format!("The uninstaller stopped with code {code}. The app was not removed."));
     }
     let started = Instant::now();
-    while exe.exists() && started.elapsed() < SETTLE {
+    // An Inno uninstaller finishes in a copy of itself and deletes its own file last; the folder is empty only after that.
+    let gone = |setup: &windows_setups::Setup| !exe.exists() && (setup.installer != Installer::Inno || !uninstaller.exists());
+    while !gone(setup) && started.elapsed() < SETTLE {
         std::thread::sleep(Duration::from_millis(500));
     }
     if exe.exists() {
@@ -249,7 +251,13 @@ mod tests {
                         std::fs::write(folder.join("app.exe"), b"app").unwrap();
                         std::fs::write(folder.join("unins000.exe"), b"unins").unwrap();
                     }
-                    Mode::Uninstall => std::fs::remove_file(folder.join("app.exe")).unwrap(),
+                    Mode::Uninstall => {
+                        std::fs::remove_file(folder.join("app.exe")).unwrap();
+                        // An Inno uninstaller removes itself last; an NSIS one run in place leaves its file.
+                        if family == Installer::Inno {
+                            std::fs::remove_file(folder.join("unins000.exe")).unwrap();
+                        }
+                    }
                 }
             }
             Ok(self.code)

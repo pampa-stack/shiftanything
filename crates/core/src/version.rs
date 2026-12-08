@@ -6,9 +6,10 @@ pub use semver::Version;
 
 const DBEAVER_HOTFIX: &str = "dbeaver-hotfix.";
 const KARING_REVISION: &str = "karing-revision.";
+const DUPLICATI_REVISION: &str = "duplicati-revision.";
 
 fn publisher_revision(metadata: &str) -> Option<&str> {
-    metadata.strip_prefix(DBEAVER_HOTFIX).or_else(|| metadata.strip_prefix(KARING_REVISION))
+    metadata.strip_prefix(DBEAVER_HOTFIX).or_else(|| metadata.strip_prefix(KARING_REVISION)).or_else(|| metadata.strip_prefix(DUPLICATI_REVISION))
 }
 
 /// Reads a version from a tag or an installed-version string.
@@ -45,9 +46,22 @@ pub fn parse_dbeaver(text: &str) -> Option<Version> {
     parse_publisher_revision(text, DBEAVER_HOTFIX)
 }
 
+/// Moonlight's Windows executable appends a zero fourth component to its stable release version.
+pub fn parse_moonlight_windows(text: &str) -> Option<Version> {
+    let core = text.trim().strip_suffix(".0")?;
+    let version = Version::parse(core).ok()?;
+    (version.pre.is_empty() && version.build.is_empty() && version.to_string() == core).then_some(version)
+}
+
 /// Karing uses an explicit build number in the stable tag and macOS bundle.
 pub fn parse_karing(text: &str) -> Option<Version> {
     let version = parse_publisher_revision(text, KARING_REVISION)?;
+    (!version.build.is_empty()).then_some(version)
+}
+
+/// Duplicati stable versions retain the fourth, update-significant number.
+pub fn parse_duplicati(text: &str) -> Option<Version> {
+    let version = parse_publisher_revision(text, DUPLICATI_REVISION)?;
     (!version.build.is_empty()).then_some(version)
 }
 
@@ -177,6 +191,13 @@ pub fn is_update(latest: &Version, installed: &Version) -> bool {
 mod tests {
     use super::*;
 
+    #[test]
+    fn moonlight_windows_version_requires_a_zero_fourth_component() {
+        assert_eq!(parse_moonlight_windows("6.2.0.0"), parse("6.2.0"));
+        assert_eq!(parse_moonlight_windows("6.2.0.1"), None);
+        assert_eq!(parse_moonlight_windows("6.2.0"), None);
+    }
+
     fn v(s: &str) -> Version {
         parse(s).unwrap()
     }
@@ -234,6 +255,20 @@ mod tests {
         assert!(parse("26.2.5.2").is_none());
         assert!(parse("26.2.5+dbeaver-hotfix.2").is_none());
         assert!(parse("26.2+dbeaver-hotfix.2").is_none());
+    }
+
+    #[test]
+    fn duplicati_revision_orders_numerically_and_keeps_its_label() {
+        let old = parse_duplicati("2.4.1.1").unwrap();
+        let new = parse_duplicati("2.4.1.2").unwrap();
+        let later = parse_duplicati("2.4.1.10").unwrap();
+        assert!(is_update(&new, &old));
+        assert!(is_update(&later, &new));
+        assert!(!is_update(&old, &new));
+        assert_eq!(label(&new), "2.4.1.2");
+        for bad in ["2.4.1", "2.4.1.0", "2.4.1.02", "2.4.1.2.1"] {
+            assert!(parse_duplicati(bad).is_none(), "{bad}");
+        }
     }
 
     #[test]

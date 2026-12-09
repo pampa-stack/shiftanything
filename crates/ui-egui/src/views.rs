@@ -470,10 +470,16 @@ impl LauncherUi {
         // The icons on the right keep their size; the status on the left gets what is left and
         // is cut short with "…", never drawn under them.
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            // The official Promptica mark ships in a light and a dark ink; the
+            // appearance token picks which one stays readable (no hand colors).
             ui.add(
-                egui::Image::new(egui::include_image!("../../../assets/shiftanything/promptica.png"))
-                    .fit_to_exact_size(vec2(icon, icon))
-                    .alt_text("Promptica"),
+                egui::Image::new(if t.dark {
+                    egui::include_image!("../../../assets/shiftanything/promptica-scuro.png")
+                } else {
+                    egui::include_image!("../../../assets/shiftanything/promptica.png")
+                })
+                .fit_to_exact_size(vec2(icon, icon))
+                .alt_text("Promptica"),
             );
             ui.hyperlink_to("Powered by Promptica", "https://promptica.it/");
             widgets::promptica_social_icons(ui, icon);

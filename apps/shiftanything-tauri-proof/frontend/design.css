@@ -9,7 +9,7 @@ h1,h2,h3,.c-name,.word{font-family:Archivo,Inter,sans-serif;font-stretch:118%}
 .footer-brand a:hover,.footer-brand a:focus-visible,.promptica-links a:hover,.promptica-links a:focus-visible{color:var(--tx)}
 .promptica-links{display:flex;flex-wrap:wrap;gap:7px}
 .promptica-links a{padding:7px 9px;border:1px solid var(--bd2);border-radius:3px;font-size:12px}
-.footer-mark{width:14px;height:14px;object-fit:contain}
+.footer-mark{width:var(--space-4);height:var(--space-4);object-fit:contain}
 .mark[src$=".webp"]{border-radius:5px}
 
 *{box-sizing:border-box;margin:0;padding:0}

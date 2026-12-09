@@ -369,10 +369,9 @@
     const inventory = new Map(snapshot.inventory.apps.map(app => [app.id,app]));
     const verified = new Set(snapshot.verified_installs);
     const offered = new Set(snapshot.offered_installs ?? snapshot.verified_installs);
-    const installableIds = snapshot.inventory.apps.filter(app => {
-      const action = primaryAction(snapshot, app.id, app, offered.has(app.id));
-      return action.enabled && action.operation === 'install';
-    }).map(app => app.id);
+    // The filter «Si installano qui» shows the apps offered «Installa» on this system, the list the backend also counts in the
+    // status bar (#468, #473). It does not wait for a release read from GitHub: that read only decides if the button is on now.
+    const installableIds = [...offered];
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');

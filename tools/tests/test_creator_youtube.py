@@ -671,3 +671,26 @@ class TestRevisione494Seconda(unittest.TestCase):
                 cy.Api("chiave-finta", cache, OGGI, usa_cache=True, transport=rete).canali(["UCy"])
             self.assertEqual(file.read_text(encoding="utf-8"), prima)
             self.assertEqual([p.name for p in cache.iterdir() if p.name.endswith(".tmp")], [])
+
+
+class TestRevisione494Terza(unittest.TestCase):
+    def test_il_canale_non_riletto_non_fa_uscire_la_scheda(self):
+        # @MainMorto non esiste più (forHandle vuoto, numeri vecchi e fermi al 2020); @ClipsOk è riletto, attivo e sopra soglia.
+        canali = [canale("UCclipsok", "ClipsOk", "ClipsOk", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI")]
+        carta = scheda("creator-main-morto", "MainMorto", [
+            canale_yt("https://www.youtube.com/@MainMorto", 80_000, "2020-01-01"),
+            canale_yt("https://www.youtube.com/@ClipsOk", 1_000, "2020-01-01")])
+        doc, report, _, _ = giro_isolato([carta], canali, {"ia": []})
+        self.assertEqual([v["id"] for v in doc["entries"]], ["creator-main-morto"])
+        per_url = {c["url"]: c for c in doc["entries"][0]["channels"]}
+        self.assertEqual(per_url["https://www.youtube.com/@ClipsOk"]["followers"], 90_000)
+        self.assertEqual(per_url["https://www.youtube.com/@MainMorto"]["followers"], 80_000)
+        self.assertEqual(doc["entries"][0]["name"], "ClipsOk")  # i dati della scheda vengono dal canale che passa
+
+    def test_se_nessun_canale_riletto_passa_la_scheda_esce(self):
+        canali = [canale("UCa", "A", "A", iscritti=5_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCb", "B", "B", iscritti=90_000, attivo_giorni_fa=900, paese="IT", descrizione="AI")]
+        carta = scheda("creator-ab", "A", [canale_yt("https://www.youtube.com/@A"), canale_yt("https://www.youtube.com/@B")])
+        doc, report, _, _ = giro_isolato([carta], canali, {"ia": []})
+        self.assertEqual(doc["entries"], [])
+        self.assertIn("creator-ab", json.dumps(report["fuori"]))

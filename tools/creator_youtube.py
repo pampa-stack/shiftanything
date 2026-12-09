@@ -747,19 +747,23 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             continue
         # I dati della scheda (nome, paese, immagine, descrizione) vengono dal primo canale YouTube della scheda.
         primo = next((c for c in voce["channels"] if c["type"] == "youtube"), None)
-        canale_voce, canale = next(((cv, ca) for cv, ca in riletti if cv is primo), riletti[0])
+        # Si giudicano i canali YouTube riletti (quelli non riletti hanno numeri vecchi): la scheda resta se
+        # almeno uno li passa, e i suoi dati (nome, paese, immagine) vengono dal primo che passa, meglio se è il principale.
+        riletti.sort(key=lambda coppia: coppia[0] is not primo)
+        passano = [(cv, ca) for cv, ca in riletti
+                   if id(cv) not in illeggibili and motivo_criteri(cv, limite_attivita) is None]
+        if not passano:
+            cv0 = riletti[0][0]
+            motivo = ("ultimo contenuto non leggibile (playlist assente o vuota)" if id(cv0) in illeggibili
+                      else motivo_criteri(cv0, limite_attivita))
+            rimuovere.append(voce["id"])
+            motivo_fuori.append({"id": voce["id"], "motivo": motivo})
+            continue
+        canale_voce, canale = passano[0]
         snippet = canale.get("snippet", {})
         if e_azienda(canale):
             rimuovere.append(voce["id"])
             motivo_fuori.append({"id": voce["id"], "motivo": "canale aziendale (non un creator)"})
-            continue
-        if id(primo) in illeggibili and any(cv is primo for cv, _ in riletti):
-            rimuovere.append(voce["id"])
-            motivo_fuori.append({"id": voce["id"], "motivo": "ultimo contenuto non leggibile (playlist assente o vuota)"})
-            continue
-        if (motivo := motivo_criteri(primo or canale_voce, limite_attivita)):
-            rimuovere.append(voce["id"])
-            motivo_fuori.append({"id": voce["id"], "motivo": motivo})
             continue
         if snippet.get("country"):
             voce["country"] = snippet["country"]

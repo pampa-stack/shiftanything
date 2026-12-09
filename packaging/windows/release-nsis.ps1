@@ -26,8 +26,8 @@ $app = Join-Path $root 'apps\shiftanything-tauri-proof'
 # CARGO_ENCODED_RUSTFLAGS keeps folders with spaces whole; it replaces RUSTFLAGS, so the existing flags are carried over.
 $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
 $rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $HOME '.rustup' }
-$remap = @("--remap-path-prefix=$HOME=C:\user", "--remap-path-prefix=$root=C:\shiftanything",
-  "--remap-path-prefix=$cargoHome=C:\cargo", "--remap-path-prefix=$rustupHome=C:\rustup")
+$remap = @("--remap-path-prefix=$HOME=/build-home", "--remap-path-prefix=$root=/shiftanything",
+  "--remap-path-prefix=$cargoHome=/cargo", "--remap-path-prefix=$rustupHome=/rustup")
 $previous = @(if ($env:CARGO_ENCODED_RUSTFLAGS) { $env:CARGO_ENCODED_RUSTFLAGS -split [char]0x1f } elseif ($env:RUSTFLAGS) { $env:RUSTFLAGS -split ' ' })
 if (-not ($previous -match 'remap-path-prefix')) { $env:CARGO_ENCODED_RUSTFLAGS = (@($previous) + $remap) -join [char]0x1f }
 # The check of the built files needs the list of personal names; stop now, not after the build.

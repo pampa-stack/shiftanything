@@ -13,7 +13,9 @@ si ferma con 2: senza l'elenco la metà dei nomi non si cercherebbe e un «OK» 
 Cosa cerca, dopo aver tolto le scritture protette (`\\/`, `\\uXXXX`, `%2F`, barre rovesciate raddoppiate):
 - `/Users/<nome>` e `/home/<nome>`, anche con `file:///`, `//`, `/mnt/c/` e `/c/` davanti, `C:\\Users\\<nome>`, maiuscole o minuscole,
   nomi con lettere non ASCII (`Nicolò`);
-- ogni nome dell'elenco come parola intera, senza distinguere maiuscole.
+- ogni nome dell'elenco come parola intera, senza distinguere maiuscole;
+- nei binari, i percorsi di build che il compilatore lascia: `.../cargo/registry/`, `.../cargo/git/`, `.../rustup/toolchains/` e i file `.rs` sotto una
+  radice della macchina (`C:\\sq\\cargo\\registry\\...`, `/home/x/.cargo/registry/...`): anche senza un nome di persona mostrano che `--remap-path-prefix` non c'era.
 Sono nomi finti, non persone: `testuser`, `a`, `A B`. NON è un nome finto `runner`: `/home/runner/work/...` è il percorso di una build.
 
 Dove guarda:
@@ -22,7 +24,8 @@ Dove guarda:
   `packaging/*.json`; nella cartella di release: `*.json`, `*.txt`, `*.md`, `*.signed`;
 - binari (byte grezzi, UTF-8 e UTF-16LE: il percorso di un setup NSIS o di un `.exe` è in UTF-16): ogni altro file, e ciò che sta DENTRO
   `.tar.gz/.tgz/.tar.xz/.tar.bz2/.zip/.deb` (anche l'archivio dell'aggiornamento Mac con l'app dentro);
-- `.dmg`, il setup NSIS e gli AppImage sono compressi: di quelli si leggono solo i byte grezzi. I binari che contengono si controllano con
+- il setup NSIS (`*-setup.exe`) si apre con `7zz` (`brew install sevenzip`; senza, il controllo si ferma) e si leggono i file dentro;
+- `.dmg` e AppImage sono compressi: di quelli si leggono solo i byte grezzi. I binari che contengono si controllano con
   `--file` PRIMA di impacchettarli (lo fa `packaging/package-tauri-updater.sh` per l'app Mac e per il launcher del `.deb`, e
   `packaging/windows/release-nsis.ps1` per l'`.exe`). Le build di release mettono `--remap-path-prefix` (`packaging/remap-paths.sh`)
   e questo controllo è la prova che l'abbiano fatto.
@@ -42,6 +45,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 from urllib.parse import unquote
@@ -59,6 +63,13 @@ WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME
 # Nei binari i percorsi sono attaccati ad altre stringhe (nessun carattere prima da guardare) e finiscono sempre in un'altra cartella.
 UNIX_BIN = re.compile(rf"(?:/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME})/", re.I)
 WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME})[\\/]", re.I)
+
+# I percorsi che il compilatore lascia nel programma: la cartella di Cargo (registry, git), quella di rustup e i file `.rs` sotto una radice
+# della macchina (un disco con la lettera, /Users, /home, /root, /opt, ...). Non contengono sempre un nome di persona (`C:\\sq\\cargo\\registry`)
+# ma sono il segno che `--remap-path-prefix` non c'era. Rimappati diventano `/cargo/registry/...`, `/shiftanything/...rs`, `/rustc/<hash>/...`: radici
+# che qui non compaiono.
+RADICI_MACCHINA = r"(?:[A-Za-z]:[\\/]|/(?:Users|home|root|opt|var|mnt|tmp|private|Volumes|builds?|srv)/)"
+PERCORSO_BUILD = re.compile(RADICI_MACCHINA + r"[^\x00\r\n\"'<>|*?]{0,300}?(?:[\\/]\.?cargo[\\/](?:registry|git)[\\/]|[\\/]\.?rustup[\\/]toolchains[\\/]|\.rs\b)", re.I)
 
 SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml"}
 CONTENITORI_TAR = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar")
@@ -129,6 +140,8 @@ def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
     for m in WINDOWS_BIN.finditer(testo):
         if not e_finto(m.group("nome")):
             trovati.append((m.start(), "percorso C:\\Users\\<nome>"))
+    for m in PERCORSO_BUILD.finditer(testo):
+        trovati.append((m.start(), "percorso di build (cargo, rustup o sorgente) sulla macchina di chi ha compilato"))
     for modello in modelli_nomi:
         m = modello.search(testo)
         if m:
@@ -181,6 +194,23 @@ def _decomprimi_zst(corpo: bytes) -> bytes:
     return risultato.stdout
 
 
+def _apri_setup_nsis(percorso: Path, etichetta: str, modelli) -> list[str]:
+    """Un setup NSIS è compresso: lo si apre con 7z (7zz, 7z o 7za) in una cartella temporanea e si leggono i file che contiene."""
+    programma = shutil.which("7zz") or shutil.which("7z") or shutil.which("7za")
+    if not programma:
+        raise NonSiApre(f"{etichetta}: serve 7zz per aprire il setup NSIS (brew install sevenzip)")
+    problemi: list[str] = []
+    with tempfile.TemporaryDirectory(prefix="controllo-setup-") as cartella:
+        risultato = subprocess.run([programma, "x", "-y", f"-o{cartella}", str(percorso)], capture_output=True, check=False)
+        if risultato.returncode:
+            raise NonSiApre(f"{etichetta}: il setup NSIS non si apre con 7z")
+        radice = Path(cartella)
+        for file in sorted(p for p in radice.rglob("*") if p.is_file() and not p.is_symlink()):
+            with file.open("rb") as flusso:
+                problemi += controlla_flusso(flusso, f"{etichetta}!{file.relative_to(radice).as_posix()}", modelli)
+    return problemi
+
+
 def _tar_da_byte(corpo: bytes):
     return tarfile.open(fileobj=io.BytesIO(corpo), mode="r:*")
 
@@ -196,6 +226,8 @@ def controlla_contenitore(percorso: Path, etichetta: str, modelli, profondita=0)
                     if membro.isfile() and membro.size <= MAX_BYTE:
                         problemi += controlla_flusso(archivio.extractfile(membro), f"{etichetta}!{membro.name}", modelli)
             return problemi
+        if re.search(r"-setup\.exe$", nome):
+            return _apri_setup_nsis(percorso, etichetta, modelli) + controlla_flusso(percorso.open("rb"), etichetta, modelli)
         if nome.endswith(".zip"):
             with zipfile.ZipFile(percorso) as archivio:
                 for info in archivio.infolist():

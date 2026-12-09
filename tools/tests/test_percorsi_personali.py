@@ -194,9 +194,9 @@ class TestPercorsiPersonali(unittest.TestCase):
             radice, assets = Path(cartella), Path(release)
             scrivi(radice, {"crates/core/a.json": "{}"})
             scrivi(assets, {"latest.json": '{"url": "https://github.com/o/r/releases/download/v1/x"}', "SHA256SUMS.txt": "abc  x\n",
-                            "ShiftAnything-1.0-macos-arm64.dmg": b"dmg\x00compresso", "ShiftAnything-1.0-windows-x64-setup.exe": b"MZ"})
+                            "ShiftAnything-1.0-macos-arm64.dmg": b"dmg\x00compresso", "ShiftAnything.exe": b"MZ"})
             self.assertEqual(lancia("--repo", str(radice), "--assets", str(assets))[0], 0)
-            for nome, contenuto in (("ShiftAnything-1.0-windows-x64-setup.exe", b"MZ" + "C:\\Users\\Rosa\\b\\main.rs".encode("utf-16-le")),
+            for nome, contenuto in (("ShiftAnything.exe", b"MZ" + "C:\\Users\\Rosa\\b\\main.rs".encode("utf-16-le")),
                                     ("ShiftAnything-1.0-macos-arm64.dmg", b"xx/Users/carlo/b/main.rs\x00"),
                                     ("SHA256SUMS.txt", "/home/anna/x\n"), ("shift-catalog-v2.signed", 'firma\n{"p": "/Users/anna/x"}\n'),
                                     ("note/release-notes.md", "Corretto in /Users/pampa/src/x.rs\n"), ("latest-9BEADA6A.json", '{"p": "\\/Users\\/anna\\/x"}')):
@@ -242,6 +242,53 @@ class TestPercorsiPersonali(unittest.TestCase):
                 (r / nome).unlink()
             self.assertEqual(lancia("--repo", str(r))[0], 0)
 
+    def test_i_percorsi_di_build_del_compilatore_si_trovano_anche_senza_un_nome(self):
+        # Quello che c'era nella v0.27.1: C:\\sq\\cargo\\registry su Windows, /home/.../.cargo su Linux, /Users/.../.cargo su Mac.
+        sporchi = ["C:\\sq\\cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\aho-corasick-1.1.5\\src\\packed\\pattern.rs",
+                   "D:/build/cargo/git/checkouts/tauri-abc/src/lib.rs", "/opt/ci/.cargo/registry/src/index.crates.io-1/x-1.0/src/lib.rs",
+                   "C:\\sq\\src\\shiftanything\\crates\\core\\src\\lib.rs", "/Volumes/lavoro/rustup/toolchains/stable/lib/rustlib/src/rust/library/core/src/x.rs"]
+        remappati = ["/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/aho-corasick-1.1.5/src/packed/pattern.rs",
+                     "/shiftanything/crates/core/src/lib.rs", "/rustc/0123456789abcdef0123456789abcdef01234567/library/core/src/fmt/mod.rs",
+                     "/rustup/toolchains/stable/lib/rustlib/src/rust/library/core/src/x.rs", "/build-home/x/lib.rs"]
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for i, testo in enumerate(sporchi):
+                for codifica in ("utf-8", "utf-16-le"):
+                    scrivi(r, {f"s{i}.{codifica}.exe": b"MZ\x00" + testo.encode(codifica)})
+                    codice, errori = lancia("--solo-assets", "--file", str(r / f"s{i}.{codifica}.exe"), nomi="zzzzqq")
+                    self.assertEqual(codice, 1, (testo, codifica))
+                    self.assertIn("percorso di build", errori)
+                    self.assertNotIn("sq", errori.replace("percorso", ""))  # nessuna parte del percorso nel rapporto
+            for i, testo in enumerate(remappati):
+                scrivi(r, {f"r{i}.exe": b"MZ\x00panic " + testo.encode() + b"\x00" + testo.encode("utf-16-le")})
+                self.assertEqual(lancia("--solo-assets", "--file", str(r / f"r{i}.exe"), nomi="zzzzqq")[0], 0, testo)
+
+    def test_il_setup_nsis_si_apre_con_7z_e_senza_7z_si_ferma(self):
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            # Un finto 7zz: «estrae» scrivendo nella cartella -o un file con il contenuto messo in SETUP_DENTRO.
+            scrivi(r, {"bin/7zz": "#!/bin/sh\nfor a in \"$@\"; do case \"$a\" in -o*) d=\"${a#-o}\";; esac; done\n"
+                                    "printf '%s' \"$SETUP_DENTRO\" > \"$d/ShiftAnything.exe\"\n",
+                       "ShiftAnything-1.0-windows-x64-setup.exe": b"MZ compresso"})
+            os.chmod(r / "bin/7zz", 0o755)
+            setup = str(r / "ShiftAnything-1.0-windows-x64-setup.exe")
+            vecchio = dict(os.environ)
+            try:
+                os.environ["PATH"] = str(r / "bin") + os.pathsep + os.environ["PATH"]
+                os.environ["SETUP_DENTRO"] = "panic C:\\sq\\cargo\\registry\\src\\x-1.0\\src\\lib.rs"
+                codice, errori = lancia("--solo-assets", "--file", setup, nomi="zzzzqq")
+                self.assertEqual(codice, 1)
+                self.assertIn("setup.exe!ShiftAnything.exe", errori)
+                os.environ["SETUP_DENTRO"] = "panic /cargo/registry/src/x-1.0/src/lib.rs"
+                self.assertEqual(lancia("--solo-assets", "--file", setup, nomi="zzzzqq")[0], 0)
+            finally:
+                os.environ.clear()
+                os.environ.update(vecchio)
+            with mock.patch.object(cp.shutil, "which", return_value=None):
+                codice, errori = lancia("--solo-assets", "--file", setup, nomi="zzzzqq")
+            self.assertEqual(codice, 2)
+            self.assertIn("7zz", errori)
+
     def test_nessun_nome_finto_che_nasconda_un_vero(self):
         # I nomi finti sono solo quelli dei test: il runner di GitHub Actions è un percorso di build e va tolto con il remap.
         self.assertEqual(cp.NOMI_FINTI, {"testuser", "a", "a b"})
@@ -262,7 +309,7 @@ class TestRemap(unittest.TestCase):
         self.assertIn("--remap-path-prefix=/home/quellochecompila/.cargo=/cargo", flags)
         self.assertIn("--remap-path-prefix=/opt/rustup-di-prova=/rustup", flags)
         # rustc applica l'ultima regola che corrisponde: la home (la più generica) viene prima delle altre.
-        self.assertLess(flags.index("--remap-path-prefix=/home/quellochecompila=/home/user"), flags.index(f"--remap-path-prefix={RADICE}=/shiftanything"))
+        self.assertLess(flags.index("--remap-path-prefix=/home/quellochecompila=/build-home"), flags.index(f"--remap-path-prefix={RADICE}=/shiftanything"))
         # Due volte non si ripete, e le flag già presenti restano.
         due = self.bash('RUSTFLAGS="-C target-cpu=native"; . packaging/remap-paths.sh; . packaging/remap-paths.sh; printf "%s" "$RUSTFLAGS"')
         self.assertTrue(due.stdout.startswith("-C target-cpu=native "))

@@ -1,0 +1,17 @@
+BUILT-FROM commit=b475822918a039a75407b7b396e0f8b2824a1ca3 launcher-binary-sha256=452fe76bcfea4aae4d7e4f7b0c9cee5e3f1fb646c59c9977f58e1744958ff03a
+STAND_IN_SETUP sha256=5aee2db6ac7d6facc635073c08b5c6e4587a25ecd211dfb3c3e631585b13a181 bytes=169488
+NEWEST_FILE pool_tags_summary_2026-12-09_20_29_38_925.json at 20:29:38.924Z; expected next write at about 21:00:38Z (31-minute rhythm)
+WAITING_SECONDS=1764
+### slow honest setup (30 s) across the expected write
+ACCEPT kind=SetupExe path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7hostile\w7app.exe registered_version=-
+PASS install W7Hostile NSIS setup version=w7-1 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7hostile\w7app.exe
+EXIT=0 SECONDS=30.8 STARTED_UTC=21:00:28
+STATE account_folder_exists=True
+NEW_FILES_IN_WHESVC_SINCE_START: 
+### the same setup again, fast, right after (no write expected in the next seconds)
+Error: "W7Hostile is already installed by the launcher. Remove it first."
+EXIT=1 SECONDS=0.2 STARTED_UTC=21:00:59
+PASS remove W7Hostile
+EXIT=0 SECONDS=0.4 STARTED_UTC=21:00:59
+STATE account_folder_exists=False
+

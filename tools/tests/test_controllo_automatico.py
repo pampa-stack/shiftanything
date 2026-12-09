@@ -75,6 +75,13 @@ class Standard(unittest.TestCase):
         data = release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", self.APPIMAGE["name"], digest=None))
         self.assertEqual(self.row(data)["why"], "nessun hash pubblicato per il pacchetto")
 
+    def test_il_solo_manifesto_non_basta_e_un_file_di_un_altro_repository_neanche(self):
+        plain = asset("x/gimlet", "v1.2.3", self.APPIMAGE["name"], digest=None)
+        sums = asset("x/gimlet", "v1.2.3", "SHA256SUMS.txt", digest=None)
+        self.assertEqual(self.row(release("x/gimlet", "v1.2.3", plain, sums))["why"], "nessun hash pubblicato per il pacchetto")
+        foreign = asset("other/gimlet", "v1.2.3", self.APPIMAGE["name"])
+        self.assertFalse(self.row(release("x/gimlet", "v1.2.3", foreign))["passes"])
+
     def test_un_pacchetto_di_un_altro_componente_si_rifiuta(self):
         # #447: nella release di Vikunja c'è anche `veans`, un altro programma.
         vikunja = card("vikunja", repo="https://github.com/go-vikunja/vikunja", name="Vikunja")
@@ -217,6 +224,21 @@ class Flusso(unittest.TestCase):
         found = {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", "a.AppImage")), "gamma": release("x/gamma", "v1", prerelease=True)}
         self.assertEqual(tool.launcher_picks(found, selector), {"gimlet": {"linux/x64": "a.AppImage"}, "_bundles": {"org.taken": "other"}})
         self.assertEqual(asked, [{"gimlet"}])
+
+    def test_un_repository_che_non_risponde_non_ferma_gli_altri(self):
+        class Cache:
+            def release(self, repo):
+                if repo == "x/gimlet":
+                    raise ValueError("GitHub API non disponibile")
+                return release(repo, "v1")
+
+        found, errors = tool.read_releases([card("gimlet"), card("other")], Cache())
+        self.assertEqual((list(found), list(errors)), (["other"], ["gimlet"]))
+
+    def test_per_sapere_se_si_scarica_non_si_scarica(self):
+        with mock.patch.object(tool, "urlopen", side_effect=OSError("giù")) as opened:
+            self.assertFalse(tool.downloadable("https://example.test/pkg"))
+        self.assertEqual(opened.call_args.args[0].get_method(), "HEAD")
 
     def test_una_release_si_chiede_una_volta_sola(self):
         calls = []

@@ -1105,7 +1105,7 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
 /// for an older release with a package only for these and for copies already installed (#105).
 pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
     // A checked package stays the one offered when the publisher releases again (#105).
-    if crate::auto_check::checked(&crate::auto_check::active(), stems, platform) {
+    if crate::auto_check::current(&crate::auto_check::active(), stems, platform) {
         return true;
     }
     if platform == (Platform { os: Os::Linux, arch: Arch::X64 }) && crate::archivi_linux::recipe(stems).is_some() {
@@ -2309,6 +2309,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            expired: false,
         };
         let auto: AutoChecked = std::collections::BTreeMap::from([(
             "linux".to_string(),
@@ -2320,6 +2321,13 @@ mod tests {
         assert_eq!(picked.map(|(asset, _)| asset.name.as_str()), Some("Some Publisher Name.AppImage"));
         let newer = Release { tag: "v2.0".into(), assets: vec![file("example-2.0-linux-x86_64.AppImage")], ..Default::default() };
         assert!(pick_asset_with(&newer, &["example"], linux, &[PackageKind::AppImage], &auto).is_none());
+        // Expired: it installs nothing, and the app stays bound, so not even a file its recipe would take.
+        let mut old = auto.clone();
+        old.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()).for_each(|entry| entry.expired = true);
+        for release in [&checked, &newer] {
+            assert!(pick_asset_with(release, &["example"], linux, &[PackageKind::AppImage], &old).is_none());
+            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, &old).is_none(), "nor as an update");
+        }
     }
 
     #[test]
@@ -2348,6 +2356,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            expired: false,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);

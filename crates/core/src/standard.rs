@@ -182,6 +182,7 @@ mod tests {
             sample: false,
             mac,
             rule: rule.map(str::to_string),
+            expired: false,
         }
     }
 

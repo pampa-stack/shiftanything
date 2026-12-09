@@ -907,6 +907,31 @@ fn portable_version_matches(
     found.as_ref() == expected
 }
 
+/// What an app that goes by an automatic check (#208) may install: exactly the tag, file and hash the
+/// signed entry names, also after the check expired, so an update nobody checked is refused and said.
+/// `None` when the app has no check here. The file name needs no rule of its own.
+fn bound_by_check(
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+    platform: artcraft_launcher_core::Platform,
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+) -> Option<Result<(), String>> {
+    use artcraft_launcher_core::auto_check;
+    let stems: Vec<&str> = app.stems().collect();
+    if !auto_check::checked(auto, &stems, platform) {
+        return None;
+    }
+    let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
+    let passed = auto_check::proven_kinds(platform).iter().any(|kind| auto_check::passed(auto, &stems, platform, release, asset, *kind));
+    Some((passed && asset.url == url).then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
+}
+
+/// Said when a version of a checked app has not passed the check, or the check expired.
+pub(crate) fn unchecked_update(name: &str, version: &str) -> String {
+    format!("{name} {version} has not passed Sh*ftAnything's check, so nothing was installed or changed.")
+}
+
 /// Rejects an artifact whose own identity disagrees with the release that authorized it.
 ///
 /// A feed or GitHub converter supplies the release version, the asset filename, and the download
@@ -964,16 +989,10 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
-    // An app that goes by an automatic check here (#208): the signed entry names the tag, the file and
-    // its hash, so the file name needs no rule of its own.
-    let (stems, auto): (Vec<&str>, _) = (app.stems().collect(), artcraft_launcher_core::auto_check::active());
     if let Some(platform) = artcraft_launcher_core::Platform::current()
-        && artcraft_launcher_core::auto_check::checked(&auto, &stems, platform)
+        && let Some(bound) = bound_by_check(&artcraft_launcher_core::auto_check::active(), platform, app, release, asset)
     {
-        let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
-        let kinds = artcraft_launcher_core::auto_check::proven_kinds(platform);
-        let passed = kinds.iter().any(|kind| artcraft_launcher_core::auto_check::passed(&auto, &stems, platform, release, asset, *kind));
-        return (passed && asset.url == url).then_some(()).ok_or_else(mismatch);
+        return bound;
     }
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
@@ -7156,5 +7175,52 @@ mod foreign_package_guard_tests {
         let own = OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() };
         assert_eq!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some(MADISON)), Some(&own)), None);
         assert_eq!(foreign_deb_refusal_with("Clash Verge", "clash-verge", "2.0.3", &view(Some(MADISON)), None), None);
+    }
+}
+
+#[cfg(test)]
+mod checked_update_tests {
+    use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+    use artcraft_launcher_core::{Arch, Os, PackageKind, Platform};
+    use std::collections::BTreeMap;
+
+    use super::*;
+
+    /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the
+    /// check has expired (security review of #455).
+    #[test]
+    fn an_unchecked_update_is_refused_also_after_the_check_expired() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = artcraft_launcher_core::curated::HANDY;
+        let asset = |tag: &str, hash: &str| Asset {
+            name: "Handy.AppImage".into(),
+            size: 1,
+            url: format!("https://github.com/cjpais/Handy/releases/download/{tag}/Handy.AppImage"),
+            sha256: Some(hash.repeat(64)),
+        };
+        let release = |tag: &str| Release { tag: tag.into(), ..Default::default() };
+        let auto = |expired| -> AutoChecked {
+            let entry = AutoCheck {
+                date: "2026-12-08".into(),
+                tag: "v1.0".into(),
+                asset: "Handy.AppImage".into(),
+                kind: PackageKind::AppImage,
+                sha256: "a".repeat(64),
+                size: 1,
+                source: Source::Digest,
+                sample: false,
+                mac: None,
+                rule: None,
+                expired,
+            };
+            BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), entry)]))]))])
+        };
+        let bound = |expired, tag: &str, hash: &str| bound_by_check(&auto(expired), linux, &app, &release(tag), &asset(tag, hash));
+        assert_eq!(bound(false, "v1.0", "a"), Some(Ok(())));
+        for (expired, tag, hash) in [(false, "v2.0", "a"), (false, "v1.0", "b"), (true, "v2.0", "a"), (true, "v1.0", "a")] {
+            let refused = bound(expired, tag, hash).and_then(Result::err);
+            assert!(refused.is_some_and(|why| why.contains("nothing was installed or changed")), "{expired} {tag} {hash}");
+        }
+        assert_eq!(bound_by_check(&AutoChecked::new(), linux, &app, &release("v2.0"), &asset("v2.0", "b")), None);
     }
 }

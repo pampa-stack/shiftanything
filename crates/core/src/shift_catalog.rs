@@ -224,8 +224,9 @@ pub struct Active {
     /// The automatic checks worth using in this run (#208): fresh on `today` and with a recipe compiled
     /// into this version. Chosen once, before anything asks `pick_asset`.
     pub auto: crate::auto_check::AutoChecked,
-    /// Every automatic check of the list, stale ones too: what the recipes of this run are built from
-    /// ([`crate::standard`]), so an app installed on an old check is still managed.
+    /// Every automatic check of the list, the expired ones marked: what the recipes of this run are built
+    /// from ([`crate::standard`]) and what binds the packages they may take, so an app installed on an
+    /// old check is still managed and never updated unchecked.
     pub recipes: crate::auto_check::AutoChecked,
     pub info: CatalogInfo,
 }
@@ -276,6 +277,7 @@ impl Active {
             }
         }
         let auto = crate::auto_check::usable(&recipes, today, |_| true);
+        crate::auto_check::mark_expired(&mut recipes, today);
         Self { verified, auto, recipes, info }
     }
 
@@ -648,6 +650,8 @@ mod tests {
         assert_eq!(active.info.platform_count, Some(1), "an automatic check is not a proof: the count of verified apps stays");
         let later = Active::new(&catalog, Source::Cache, None, None, Some(jiff::civil::date(2027, 1, 10)), |_| true);
         assert!(later.auto.is_empty(), "every entry is stale a month later");
+        assert!(later.recipes["linux"]["x64"].values().all(|entry| entry.expired), "but each still binds its app, as expired");
+        assert!(crate::auto_check::ids(&later.recipes, "linux", "x64").is_empty(), "and offers nothing");
         assert!(Active::new(&catalog, Source::Cache, None, None, None, |_| true).auto.is_empty(), "no clock, no automatic check");
     }
 

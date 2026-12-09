@@ -60,6 +60,11 @@ pub struct AutoCheck {
     /// archive inside an archive): the entry records it and offers nothing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rule: Option<String>,
+    /// Set by this launcher at start-up when the check is older than [`STALE_AFTER_DAYS`]; never read
+    /// from a file. An expired check offers and installs nothing, but still binds its app: a copy it
+    /// once installed is never updated to a package nobody checked.
+    #[serde(skip)]
+    pub expired: bool,
 }
 
 /// What the static reading found of a macOS package. An entry without a `rule` carries the whole
@@ -182,15 +187,28 @@ pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> b
     kept
 }
 
+/// Marks the entries that are no longer fresh on `today` (all of them when the day is unknown).
+pub fn mark_expired(auto: &mut AutoChecked, today: Option<Date>) {
+    for entry in auto.values_mut().flat_map(BTreeMap::values_mut).flat_map(BTreeMap::values_mut) {
+        entry.expired = !today.is_some_and(|today| fresh(entry, today));
+    }
+}
+
 /// The entries of one of `stems` on `platform` that install something with this version of the launcher.
 fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> impl Iterator<Item = &'a AutoCheck> {
     let entries = names(platform).and_then(|(system, architecture)| auto.get(system).and_then(|architectures| architectures.get(architecture)));
     stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
 }
 
-/// Whether the app goes by an automatic check here: then only the checked package is ever taken.
+/// Whether the app goes by an automatic check here, expired or not: then only the checked package is
+/// ever taken.
 pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
     entries_of(auto, stems, platform).next().is_some()
+}
+
+/// Whether the app has a check here that can still install something.
+pub fn current(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
+    entries_of(auto, stems, platform).any(|entry| !entry.expired)
 }
 
 /// Whether the automatic checks in `auto` let `app` take `(asset, kind)` of `release` on `platform`:
@@ -198,7 +216,11 @@ pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
 /// reads the hash from the publisher again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
     entries_of(auto, stems, platform).any(|entry| {
-        entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+        !entry.expired
+            && entry.kind == kind
+            && entry.tag == release.tag
+            && entry.asset == asset.name
+            && asset.sha256.as_deref() == Some(entry.sha256.as_str())
     })
 }
 
@@ -273,9 +295,10 @@ pub fn active() -> AutoChecked {
     run().clone().unwrap_or_default()
 }
 
-/// The ids with an automatic check for one system and architecture.
+/// The ids with a check that has not expired, for one system and architecture.
 pub fn ids(auto: &AutoChecked, system: &str, architecture: &str) -> BTreeSet<String> {
-    auto.get(system).and_then(|architectures| architectures.get(architecture)).map(|entries| entries.keys().cloned().collect()).unwrap_or_default()
+    let entries = auto.get(system).and_then(|architectures| architectures.get(architecture));
+    entries.map(|entries| entries.iter().filter(|(_, entry)| !entry.expired).map(|(id, _)| id.clone()).collect()).unwrap_or_default()
 }
 
 #[cfg(test)]
@@ -296,6 +319,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            expired: false,
         }
     }
 

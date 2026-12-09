@@ -135,7 +135,8 @@ scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file ch
 - solo AppImage su Linux x64; DMG o zip su Mac arm64, con una sola app **Developer ID notarizzata** il cui bundle
   id, nome e team stanno nel dato e vengono ricontrollati all'installazione. Windows non ha tasti dal controllo;
 - non sostituisce una ricetta compilata di un altro repository né il team di firma di una ricetta compilata;
-- l'esito scade dopo 30 giorni (il tasto sparisce); la voce resta, così l'app installata si apre e si rimuove;
+- l'esito scade dopo 30 giorni (il tasto sparisce); la voce resta e continua a vincolare l'app: quella installata
+  si apre e si rimuove, ma non si aggiorna a un tag, file o hash diverso da quello controllato, e lo dice;
 - un pacchetto che chiede una regola che il launcher non ha (`rule`: consenso per la firma o per la licenza,
   archivio nell'archivio…) è registrato e non offre niente.
 

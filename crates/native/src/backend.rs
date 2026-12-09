@@ -1954,6 +1954,12 @@ fn install_plan(
             && artcraft_launcher_core::archivi_linux::recipe(&[app.id]).is_none()
         {
             "this release has no AppImage for a custom install folder".to_string()
+        } else if artcraft_launcher_core::auto_check::checked(
+            &artcraft_launcher_core::auto_check::active(),
+            &app.stems().collect::<Vec<_>>(),
+            platform,
+        ) {
+            install::unchecked_update(app.name, &release.version_label())
         } else {
             format!("{} {} has no download for {}", app.name, release.version_label(), platform.label())
         }
@@ -5393,6 +5399,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            expired: false,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);

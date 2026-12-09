@@ -112,12 +112,13 @@ pub fn init(isolated: bool, root: &std::path::Path) {
     });
 }
 
-/// The recipes the list describes, then its fresh checks (#208).
+/// The recipes the list describes, then its checks (#208): the expired ones too, which offer nothing
+/// but keep an installed copy from an unchecked update.
 fn use_checks(active: &Active) {
     if let Some(platform) = Platform::current() {
         artcraft_launcher_core::standard::activate(&active.recipes, platform);
     }
-    let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
+    let _ = artcraft_launcher_core::auto_check::install(active.recipes.clone());
 }
 
 fn chosen(isolated: bool, root: &std::path::Path) -> (Active, Merged) {

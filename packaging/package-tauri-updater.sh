@@ -257,6 +257,11 @@ while IFS= read -r name; do fixed+=("$name"); done <<< "$fixed_names"
   shasum -a 256 -c SHA256SUMS.txt
 )
 python3 "$here/link-fissi.py" check "$version" "$assets" "$expected_dmg_hash" || fail 'The fixed download names do not match the versioned files.'
+# No local path or personal name may leave in the app files or in the release assets (tools/controllo_percorsi_personali.py). The list of
+# names comes only from the environment (SHIFT_NOMI_PERSONE, comma or newline separated), never from the repository.
+[[ -n "${SHIFT_NOMI_PERSONE:-}" ]] || fail 'Set SHIFT_NOMI_PERSONE (the list of personal names to look for) before the upload check.'
+python3 "$here/../tools/controllo_percorsi_personali.py" --assets "$assets" >&2 \
+  || fail 'A local path or a personal name is in the app files or in the release assets: remove it before the upload.'
 # A fresh directory reserves the destination. The manifest is exposed only once its assets exist.
 mkdir -- "$output"
 for file in "$mac_name" "$mac_name.sig" "$linux_name" "$linux_name.sig" "$portable_name" "$windows_name" "$windows_name.sig" "${fixed[@]}" SHA256SUMS.txt latest.json "${key_files[@]}"; do

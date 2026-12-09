@@ -11,10 +11,10 @@ file and the launchers that still trust the old key keep reading theirs, never o
     file-per-chiave.py carry VERSION ASSETS_DIR FILE...
         Takes into ASSETS_DIR the files of keys still in use (each latest-<ID>.json of an earlier release, signed by key ID,
         naming an older version), so they stay published in the latest release.
-    file-per-chiave.py legacy VERSION ASSETS_DIR FILE PUBKEY...
+    file-per-chiave.py legacy VERSION ASSETS_DIR FILE SHA256 OLD_PUBKEY
         The launchers up to 0.27.1 read releases/latest/download/latest.json, which from the new release on means the new release's
         asset (#497, until 23 Dec 2026 it must stay the bridge). Replaces ASSETS_DIR/latest.json with FILE, byte for byte, after
-        checking it: three platforms, an older version, signatures of one registered key (PUBKEY...), each bound to that version.
+        checking it: exactly the file with SHA256, signed by the old key OLD_PUBKEY, downloads of this repository only, every signature verified.
     file-per-chiave.py check VERSION ASSETS_DIR LAUNCHER_PUBKEY
         The file of the launcher key and every key file in ASSETS_DIR are as above. Prints the names.
 """
@@ -127,30 +127,56 @@ def carry(version, assets, files):
     return names
 
 
-def legacy(version, assets, file, public_keys):
-    """Puts the bridge file in place of latest.json. The packages are not here, so the signatures cannot be verified
-    cryptographically: their key must be a registered one and their trusted comment must bind the version the file offers."""
+RELEASES = "https://github.com/pampa-stack/shiftanything/releases/download/"
+VERIFIER = Path(__file__).resolve().parent / "verify-updater-signature.py"
+
+
+def fetch(url, destination):
+    """Downloads a release package (https only, from RELEASES) to `destination`."""
+    import urllib.request
+
+    if not url.startswith(RELEASES):
+        raise Refused(f"{url} is not a download of this repository's releases")
+    with urllib.request.urlopen(url, timeout=120) as response, open(destination, "wb") as out:  # noqa: S310 - prefix checked above
+        shutil.copyfileobj(response, out)
+
+
+def legacy(version, assets, file, sha256, old_public_key):
+    """Puts the bridge file in place of latest.json. It is accepted only if it is exactly the file whose SHA-256 is given, it is signed
+    by the OLD registered key (a manifest signed with the new key is refused: it is not the bridge), it points only to downloads of
+    this repository's releases, and every signature verifies for real, with verify-updater-signature.py, on the package it points to."""
+    import hashlib
+    import subprocess
+    import tempfile
+
     numbers(version)
+    data = Path(file).read_bytes()
+    if hashlib.sha256(data).hexdigest() != sha256.strip().lower():
+        raise Refused("the legacy latest.json is not the file with the given SHA-256")
     manifest = read_manifest(file)
     offered = numbers(manifest.get("version"))
     if offered >= numbers(version):
         raise Refused(f"the legacy latest.json offers {manifest['version']}, not an older version than {version}")
-    registered = {key_id(key) for key in public_keys}
-    found = signers(manifest)
-    if len(found) != 1 or not found <= registered:
-        raise Refused(f"the legacy latest.json is not signed by one registered key (found {sorted(found)})")
-    for target in TARGETS:
-        platform = manifest["platforms"][target]
-        lines = base64.b64decode(platform["signature"], validate=True).decode("utf-8").splitlines()
-        if len(lines) != 4 or f"version:{manifest['version']}" not in lines[2].split("\t"):
-            raise Refused(f"the legacy signature for {target} does not bind version {manifest['version']}")
-        url = urlparse(platform.get("url", ""))
-        if url.scheme != "https" or f"/releases/download/v{manifest['version']}/" not in url.path:
-            raise Refused(f"the legacy {target} package is not a release download of {manifest['version']}")
+    if signers(manifest) != {key_id(old_public_key)}:
+        raise Refused("the legacy latest.json is not signed by the old registered key")
+    prefix = f"{RELEASES}v{manifest['version']}/"
+    with tempfile.TemporaryDirectory() as scratch:
+        for target in TARGETS:
+            platform = manifest["platforms"][target]
+            url = platform.get("url", "")
+            if not url.startswith(prefix) or "/" in url[len(prefix):] or not url[len(prefix):]:
+                raise Refused(f"the legacy {target} package is not a download of {prefix}")
+            package = Path(scratch) / target / url[len(prefix):]
+            package.parent.mkdir()
+            fetch(url, package)
+            Path(f"{package}.sig").write_text(platform["signature"])
+            result = subprocess.run([sys.executable, str(VERIFIER), old_public_key, str(package), manifest["version"]], capture_output=True, text=True)
+            if result.returncode != 0:
+                raise Refused(f"the legacy signature for {target} does not verify with the old key: {result.stderr.strip()}")
     target = Path(assets) / "latest.json"
     if not target.is_file():
         raise Refused("latest.json is not in the release folder yet")
-    shutil.copyfile(file, target)
+    target.write_bytes(data)
     return ["latest.json"]
 
 
@@ -180,8 +206,8 @@ def main(argv):
             names = make(argv[2], argv[3], argv[4], argv[5])
         elif len(argv) >= 4 and argv[1] == "carry":
             names = carry(argv[2], argv[3], argv[4:])
-        elif len(argv) >= 6 and argv[1] == "legacy":
-            names = legacy(argv[2], argv[3], argv[4], argv[5:])
+        elif len(argv) == 7 and argv[1] == "legacy":
+            names = legacy(argv[2], argv[3], argv[4], argv[5], argv[6])
         elif len(argv) == 5 and argv[1] == "check":
             names = check(argv[2], argv[3], argv[4])
         else:

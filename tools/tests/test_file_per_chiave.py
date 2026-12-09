@@ -1,5 +1,7 @@
 """#497: one update file per key, latest-<ID>.json. Test keys only, made here: never a real key."""
 
+import base64
+import hashlib
 import importlib.util
 import json
 import re
@@ -133,14 +135,27 @@ class FilePerChiave(unittest.TestCase):
         with self.assertRaisesRegex(tool.Refused, "release download"):
             tool.check_carried("0.28.0", path)
 
+    def bridge(self, signer="old", version="0.26.0", folder="published", repo="pampa-stack/shiftanything"):
+        path = self.s.manifest(self.s.root / folder, signer, version)
+        text = path.read_text().replace("https://github.com/o/r/", f"https://github.com/{repo}/")
+        path.write_text(text)
+        return path, hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def legacy(self, path, sha, fetched=None):
+        """Runs `legacy` with the packages served from memory: the data the test signatures were made over, or `fetched`."""
+        real = tool.fetch
+        tool.fetch = lambda url, dest: Path(dest).write_bytes(fetched if fetched is not None else Path(url).name.encode())
+        self.addCleanup(setattr, tool, "fetch", real)
+        return tool.legacy("0.28.0", self.assets, path, sha, self.s.keys["old"])
+
     def test_with_the_legacy_option_latest_json_stays_the_bridge_byte_for_byte_and_the_key_file_is_the_release(self):
         """#497: launchers up to 0.27.1 read latest.json; until 23 Dec 2026 it must not become the new release."""
-        bridge = self.s.manifest(self.s.root / "published", "old", "0.26.0")
+        path, sha = self.bridge()
         self.s.manifest(self.assets, "new", "0.28.0")
         tool.make("0.28.0", self.assets, self.s.keys["new"], self.s.keys["new"])
         release = (self.assets / "latest.json").read_bytes()
-        self.assertEqual(tool.legacy("0.28.0", self.assets, bridge, [self.s.keys["new"], self.s.keys["old"]]), ["latest.json"])
-        self.assertEqual((self.assets / "latest.json").read_bytes(), bridge.read_bytes())
+        self.assertEqual(self.legacy(path, sha), ["latest.json"])
+        self.assertEqual((self.assets / "latest.json").read_bytes(), path.read_bytes())
         self.assertEqual(json.loads((self.assets / "latest.json").read_text())["version"], "0.26.0")
         self.assertEqual((self.assets / f"latest-{NEW_ID}.json").read_bytes(), release, "the new key's file is the release")
         self.assertEqual(tool.check("0.28.0", self.assets, self.s.keys["new"]), [f"latest-{NEW_ID}.json"])
@@ -151,28 +166,53 @@ class FilePerChiave(unittest.TestCase):
         self.assertEqual(json.loads((self.assets / "latest.json").read_text())["version"], "0.28.0")
         self.assertEqual((self.assets / "latest.json").read_bytes(), (self.assets / f"latest-{NEW_ID}.json").read_bytes())
 
-    def test_the_legacy_file_is_refused_when_it_is_not_a_sound_bridge(self):
-        registered = [self.s.keys["new"], self.s.keys["old"]]
+    def test_a_blob_with_the_right_key_id_and_a_broken_signature_is_refused(self):
         self.s.manifest(self.assets, "new", "0.28.0")
         before = (self.assets / "latest.json").read_bytes()
-        cases = [
-            (self.s.manifest(self.s.root / "c1", "third", "0.26.0"), "registered key"),
-            (self.s.manifest(self.s.root / "c2", "old", "0.28.0"), "older version"),
-            (self.s.manifest(self.s.root / "c3", "old", "0.29.0"), "older version"),
-        ]
-        broken = self.s.root / "c4" / "latest.json"
-        broken.parent.mkdir()
-        broken.write_text("{not json")
-        cases.append((broken, "cannot be read"))
-        wrong = self.s.manifest(self.s.root / "c5", "old", "0.26.0")
-        manifest = json.loads(wrong.read_text())
-        manifest["version"] = "0.25.0"  # signatures bind 0.26.0, the file offers 0.25.0
-        wrong.write_text(json.dumps(manifest))
-        cases.append((wrong, "does not bind"))
-        for path, pattern in cases:
-            with self.assertRaisesRegex(tool.Refused, pattern):
-                tool.legacy("0.28.0", self.assets, path, registered)
+        path, sha = self.bridge()
+        # The key ID and the version are right, the signature does not verify on the package it points to.
+        with self.assertRaisesRegex(tool.Refused, "does not verify"):
+            self.legacy(path, sha, fetched=b"another package")
+        # Same, with the signature itself damaged.
+        manifest = json.loads(path.read_text())
+        platform = manifest["platforms"]["linux-x86_64-deb"]
+        lines = base64.b64decode(platform["signature"]).decode().splitlines()
+        record = bytearray(base64.b64decode(lines[1]))
+        record[-1] ^= 1
+        lines[1] = base64.b64encode(bytes(record)).decode()
+        platform["signature"] = base64.b64encode(("\n".join(lines) + "\n").encode()).decode()
+        damaged = self.s.root / "damaged.json"
+        damaged.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(tool.Refused, "does not verify"):
+            self.legacy(damaged, hashlib.sha256(damaged.read_bytes()).hexdigest())
         self.assertEqual((self.assets / "latest.json").read_bytes(), before, "a refused file changes nothing")
+
+    def test_a_manifest_of_a_later_release_is_not_the_bridge(self):
+        self.s.manifest(self.assets, "new", "0.28.0")
+        # 0.27.1, signed with the new key, with its right hash: not the bridge, refused as legacy before 23 Dec.
+        path, sha = self.bridge("new", "0.27.1", "later")
+        with self.assertRaisesRegex(tool.Refused, "old registered key"):
+            self.legacy(path, sha)
+        # The release itself, or a newer one.
+        path, sha = self.bridge("old", "0.28.0", "same")
+        with self.assertRaisesRegex(tool.Refused, "older version"):
+            self.legacy(path, sha)
+
+    def test_the_legacy_file_must_be_exactly_the_given_hash_and_point_only_to_this_repository(self):
+        self.s.manifest(self.assets, "new", "0.28.0")
+        path, sha = self.bridge()
+        with self.assertRaisesRegex(tool.Refused, "SHA-256"):
+            self.legacy(path, "0" * 64)
+        with self.assertRaisesRegex(tool.Refused, "SHA-256"):
+            self.legacy(path, "")
+        other, other_sha = self.bridge(folder="other", repo="someone/else")
+        with self.assertRaisesRegex(tool.Refused, "not a download of"):
+            self.legacy(other, other_sha)
+        broken = self.s.root / "broken.json"
+        broken.write_text("{not json")
+        with self.assertRaisesRegex(tool.Refused, "cannot be read"):
+            self.legacy(broken, hashlib.sha256(broken.read_bytes()).hexdigest())
+        self.assertEqual(json.loads((self.assets / "latest.json").read_text())["version"], "0.28.0")
 
     def test_the_test_signatures_verify_with_the_release_checker_so_the_proofs_rest_on_a_real_format(self):
         asset = self.s.root / "asset.bin"
@@ -197,6 +237,8 @@ class Wiring(unittest.TestCase):
         self.assertIsNone(re.search(r"^\s*mapfile ", UPDATER, re.M), "bash 3.2, the macOS default, has no mapfile")
         legacy = UPDATER.index('file-per-chiave.py" legacy')
         self.assertIn("SHIFT_LEGACY_LATEST_JSON", UPDATER[:legacy])
+        self.assertIn("SHIFT_LEGACY_LATEST_SHA256", UPDATER[:legacy])
+        self.assertIn("updater-retired-public-key.txt", UPDATER[legacy:legacy + 300], "the bridge is verified with the old key")
         self.assertGreater(legacy, UPDATER.index('file-per-chiave.py" make'), "the key files are made from the release manifest before latest.json is replaced")
         self.assertLess(legacy, UPDATER.index('shasum -a 256 "$mac_name"'), "the checksum row of latest.json is the bridge's")
 
@@ -206,6 +248,7 @@ class Wiring(unittest.TestCase):
         self.assertIn("SHIFT_KEY_BRIDGE_FILES", text)
         self.assertIn("SHIFT_LEGACY_LATEST_JSON", text)
         self.assertIn("23 dicembre 2026", text)
+        self.assertIn("SHIFT_LEGACY_LATEST_SHA256=c5be994997b54ed95e4ea9762c7cc22547192beab6a486bed20888538ae09ae4", text)
 
 
 if __name__ == "__main__":

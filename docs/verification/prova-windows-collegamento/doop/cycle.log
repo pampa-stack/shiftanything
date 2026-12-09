@@ -1,0 +1,48 @@
+##### step a 2026-12-09T02:05:42Z
+BUILT-FROM commit=f88230e1d27a28894fca2b013893be273d3a53bd launcher-binary-sha256=b8287923fff9052fc47a56fc5328690f0a06d2bdc3e804fb9b2fb92572513a33
+### standard user
+STD_USER=W6Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+### detect
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE none
+EXIT=0
+### install
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE none
+AFTER version=0.15.2 source=Launcher location=C:\Users\W6Std\AppData\Local\ShiftAnything\apps\doop\doop-desktop.exe package=
+VERIFIED doop_0.15.2_x64-setup.exe desktop-v0.15.2 bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+LOCATION_EXISTS true
+PASS install 5.4s: Doop installed: 0.15.2
+EXIT=0
+OUTCOME install INSTALLED
+FOLDER_EXISTS=True
+HKCU_ENTRIES=doop / doop
+IN_FOLDER doop-desktop.exe
+IN_FOLDER uninstall.exe
+RECORD_FILE=True
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-09T02:05:48Z
+BUILT-FROM commit=f88230e1d27a28894fca2b013893be273d3a53bd launcher-binary-sha256=b8287923fff9052fc47a56fc5328690f0a06d2bdc3e804fb9b2fb92572513a33
+### detect
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE version=0.15.2 source=Launcher location=C:\Users\W6Std\AppData\Local\ShiftAnything\apps\doop\doop-desktop.exe package=
+EXIT=0
+### uninstall
+RECIPE Doop repo=doop-design/doop entry: tag=desktop-v0.15.2 file=doop_0.15.2_x64-setup.exe kind=SetupExe bytes=4056288 sha256=9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000
+BEFORE version=0.15.2 source=Launcher location=C:\Users\W6Std\AppData\Local\ShiftAnything\apps\doop\doop-desktop.exe package=
+AFTER none
+PASS uninstall 1.0s: Doop was removed
+EXIT=0
+OUTCOME uninstall REMOVED
+##### step c 2026-12-09T02:05:51Z
+BUILT-FROM commit=f88230e1d27a28894fca2b013893be273d3a53bd launcher-binary-sha256=b8287923fff9052fc47a56fc5328690f0a06d2bdc3e804fb9b2fb92572513a33
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+GENERIC_RECORD_LEFT=False
+PROCESSES_LEFT=0
+CYCLE_DONE doop

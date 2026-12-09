@@ -1,0 +1,18 @@
+{
+  "catture": [
+    {
+      "file": "tauri-catalogo-it.png",
+      "sha256": "552c3392c30c238e01f0942e76664fd39bff964d8df058f13ada66d6b72f4a83",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, catalogo in italiano"
+    },
+    {
+      "file": "launcher-scheda-en.png",
+      "sha256": "7ffdae07bbaf9cfb2f3adb3cbbb9762739d821afb24c21fa523a0510d96d1d9b",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra del launcher egui, catalogo in inglese"
+    }
+  ]
+}

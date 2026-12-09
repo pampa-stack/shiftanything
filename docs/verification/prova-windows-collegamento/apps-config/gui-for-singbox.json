@@ -2,7 +2,7 @@
  "id": "gui-for-singbox",
  "name": "GUI.for.SingBox",
  "repo": "GUI-for-Cores/GUI.for.SingBox",
- "build": 1,
+ "build": 2,
  "date": "2026-12-09",
  "tag": "v1.29.0",
  "asset": "GUI.for.SingBox-windows-amd64.zip",

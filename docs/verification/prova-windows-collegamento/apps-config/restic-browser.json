@@ -2,7 +2,7 @@
  "id": "restic-browser",
  "name": "Restic Browser",
  "repo": "emuell/restic-browser",
- "build": 1,
+ "build": 2,
  "date": "2026-12-09",
  "tag": "v0.3.3",
  "asset": "Restic-Browser-v0.3.3-windows.zip",

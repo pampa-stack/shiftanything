@@ -591,34 +591,202 @@ fn the_deep_diff_says_a_new_folder_once_and_ignores_what_did_not_change() {
     assert_eq!(changes.last().map(String::as_str), Some("and 12 more"));
 }
 
+/// A fake folder tree that fails in the way each test says.
+#[derive(Default)]
+struct FakeTree {
+    dirs: BTreeMap<PathBuf, std::io::Result<Vec<std::io::Result<Node>>>>,
+}
+
+impl FakeTree {
+    fn dir(mut self, path: &str, items: Vec<std::io::Result<Node>>) -> Self {
+        self.dirs.insert(PathBuf::from(path), Ok(items));
+        self
+    }
+    fn broken(mut self, path: &str, kind: std::io::ErrorKind) -> Self {
+        self.dirs.insert(PathBuf::from(path), Err(std::io::Error::new(kind, "fake")));
+        self
+    }
+}
+
+impl Tree for FakeTree {
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<std::io::Result<Node>>> {
+        match self.dirs.get(dir) {
+            None => Err(std::io::ErrorKind::NotFound.into()),
+            Some(Err(error)) => Err(std::io::Error::new(error.kind(), "fake")),
+            Some(Ok(items)) => {
+                Ok(items.iter().map(|item| item.as_ref().map(Clone::clone).map_err(|error| std::io::Error::new(error.kind(), "fake"))).collect())
+            }
+        }
+    }
+}
+
+fn dir_node(path: &str) -> std::io::Result<Node> {
+    Ok(Node { path: path.into(), kind: NodeKind::Dir })
+}
+
+fn file_node(path: &str, print: &str) -> std::io::Result<Node> {
+    Ok(Node { path: path.into(), kind: NodeKind::File(print.into()) })
+}
+
+fn read(tree: &FakeTree, skip: &[&str], limit: usize) -> Result<BTreeMap<String, String>, String> {
+    let mut out = BTreeMap::new();
+    read_tree(tree, Path::new("/pd"), skip, limit, &mut out).map(|()| out)
+}
+
 #[test]
-fn the_tree_reader_sees_a_new_file_in_an_old_folder_a_changed_size_and_leaves_noise_out() {
+fn the_tree_reader_sees_a_new_file_in_an_old_folder_and_a_changed_size_on_a_real_disk() {
     let root = tempfile::tempdir().unwrap();
     let base = root.path().join("ProgramData");
-    for dir in ["Vendor/sub", "Microsoft/Windows"] {
-        std::fs::create_dir_all(base.join(dir)).unwrap();
-    }
+    std::fs::create_dir_all(base.join("Vendor/sub")).unwrap();
     std::fs::write(base.join("Vendor/sub/a.dat"), "one").unwrap();
-    std::fs::write(base.join("Microsoft/Windows/noise.log"), "n").unwrap();
-    let read = |limit| {
+    let read_disk = || {
         let mut out = BTreeMap::new();
-        let stopped = read_tree(&base, SYSTEM_NOISE, limit, &mut out).unwrap();
-        (out, stopped)
+        read_tree(&DiskTree, &base, &[], 1000, &mut out).unwrap();
+        out
     };
-    let (before, stopped) = read(1000);
-    assert!(!stopped && before.keys().all(|path| !path.contains("microsoft")), "the system's own folders are left out: {before:?}");
+    let before = read_disk();
     assert_eq!(before.values().filter(|print| *print == "dir").count(), 2, "vendor and vendor/sub");
     std::fs::write(base.join("Vendor/sub/b.dat"), "added inside a folder that was there").unwrap();
     std::fs::write(base.join("Vendor/sub/a.dat"), "longer content").unwrap();
-    std::fs::write(base.join("Microsoft/Windows/noise.log"), "changed but not looked at").unwrap();
-    let (after, _) = read(1000);
     let changes =
-        machine_changes(&MachineState { details: before.clone(), ..Default::default() }, &MachineState { details: after, ..Default::default() });
+        machine_changes(&MachineState { details: before, ..Default::default() }, &MachineState { details: read_disk(), ..Default::default() });
     assert_eq!(changes.len(), 2, "{changes:?}");
     assert!(changes.iter().any(|line| line.ends_with("a.dat changed")) && changes.iter().any(|line| line.ends_with("b.dat added")), "{changes:?}");
-    let (cut, stopped) = read(2);
-    assert!(stopped && cut.len() <= 2, "it stops at the limit and says so");
-    assert!(read_tree(&root.path().join("nothing"), &[], 10, &mut BTreeMap::new()).is_ok(), "a folder that is not there is nothing");
+    assert!(read_tree(&DiskTree, &root.path().join("nothing"), &[], 10, &mut BTreeMap::new()).is_ok(), "a folder that is not there is nothing");
+}
+
+/// #445, review: more entries than the limit is a refusal with a sentence, never a comparison on the part read.
+#[test]
+fn more_entries_than_the_limit_are_refused_with_a_sentence() {
+    let tree = FakeTree::default().dir("/pd", vec![file_node("/pd/a", "1:1"), file_node("/pd/b", "1:1"), file_node("/pd/c", "1:1")]);
+    assert_eq!(read(&tree, &[], 3).unwrap().len(), 3, "exactly the limit is fine");
+    let refused = read(&tree, &[], 2).unwrap_err();
+    assert!(refused.contains("too many files") && refused.contains("more than 2"), "{refused}");
+}
+
+/// #445, review: every failure of the reading is a refusal, in each place it can happen.
+#[test]
+fn every_failure_while_reading_the_folders_is_a_refusal() {
+    use std::io::{Error, ErrorKind};
+    let tree = FakeTree::default().broken("/pd", ErrorKind::Other);
+    assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd"), "the area itself");
+    let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/x")]).broken("/pd/x", ErrorKind::Other);
+    assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd/x"), "a folder inside that fails to list");
+    let tree = FakeTree::default().dir("/pd", vec![file_node("/pd/a", "1:1"), Err(Error::new(ErrorKind::Other, "fake"))]);
+    assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd"), "an entry that cannot be read");
+    let tree = FakeTree::default().dir("/pd", vec![Err(Error::new(ErrorKind::PermissionDenied, "fake"))]);
+    assert!(read(&tree, &[], 10).is_err(), "an entry denied is not a folder denied: it is not read");
+    assert!(read(&FakeTree::default(), &[], 10).unwrap().is_empty(), "an area that is not there is nothing");
+}
+
+/// #445, review: a folder the account may not list is written down as such and compared like the rest.
+#[test]
+fn a_folder_the_account_may_not_list_is_recorded_and_its_change_is_seen() {
+    use std::io::ErrorKind;
+    let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).broken("/pd/secret", ErrorKind::PermissionDenied);
+    let before = read(&tree, &[], 10).unwrap();
+    assert_eq!(before.get("/pd/secret").map(String::as_str), Some("dir:denied"));
+    let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).dir("/pd/secret", vec![]);
+    let after = read(&tree, &[], 10).unwrap();
+    let changes = machine_changes(&MachineState { details: before, ..Default::default() }, &MachineState { details: after, ..Default::default() });
+    assert_eq!(changes, ["/pd/secret changed"]);
+}
+
+/// #445, review: only the listed subfolders are left out; the rest of `Microsoft` and `Package Cache` are compared.
+#[test]
+fn only_the_listed_self_written_folders_are_left_out() {
+    let tree = FakeTree::default()
+        .dir("/pd", vec![dir_node("/pd/Microsoft"), dir_node("/pd/Package Cache")])
+        .dir("/pd/Microsoft", vec![dir_node("/pd/Microsoft/Windows Defender"), dir_node("/pd/Microsoft/Crypto"), dir_node("/pd/Microsoft/Windows")])
+        .dir("/pd/Microsoft/Windows Defender", vec![file_node("/pd/Microsoft/Windows Defender/scan.log", "1:1")])
+        .dir("/pd/Microsoft/Crypto", vec![file_node("/pd/Microsoft/Crypto/new.dll", "2:2")])
+        .dir("/pd/Microsoft/Windows", vec![dir_node("/pd/Microsoft/Windows/WER"), file_node("/pd/Microsoft/Windows/other.dll", "3:3")])
+        .dir("/pd/Microsoft/Windows/WER", vec![file_node("/pd/Microsoft/Windows/WER/report.wer", "4:4")])
+        .dir("/pd/Package Cache", vec![file_node("/pd/Package Cache/setup.exe", "5:5")]);
+    let skip: Vec<&str> = SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect();
+    let seen = read(&tree, &skip, 100).unwrap();
+    for path in ["/pd/microsoft/crypto/new.dll", "/pd/microsoft/windows/other.dll", "/pd/package cache/setup.exe"] {
+        assert!(seen.contains_key(path), "{path} is compared: {seen:?}");
+    }
+    for path in ["/pd/microsoft/windows defender/scan.log", "/pd/microsoft/windows/wer/report.wer"] {
+        assert!(!seen.contains_key(path), "{path} is written by Windows itself: {seen:?}");
+    }
+    assert!(SELF_WRITTEN.iter().all(|(folder, why)| *folder == folder.to_lowercase() && !why.is_empty()), "each one lower case and with its reason");
+}
+
+/// A fake registry that fails in the way each test says.
+#[derive(Default)]
+struct FakeRegistry {
+    keys: BTreeMap<&'static str, std::io::Result<Option<Vec<std::io::Result<String>>>>>,
+    values: BTreeMap<&'static str, std::io::Result<Vec<std::io::Result<(String, String)>>>>,
+}
+
+fn io(kind: std::io::ErrorKind) -> std::io::Error {
+    std::io::Error::new(kind, "fake")
+}
+
+impl Registry for FakeRegistry {
+    fn keys(&self, view: &str) -> std::io::Result<Option<Vec<std::io::Result<String>>>> {
+        match self.keys.get(view) {
+            None | Some(Ok(None)) => Ok(None),
+            Some(Err(error)) => Err(io(error.kind())),
+            Some(Ok(Some(keys))) => Ok(Some(keys.iter().map(|key| key.as_ref().map(Clone::clone).map_err(|error| io(error.kind()))).collect())),
+        }
+    }
+
+    fn values(&self, _view: &str, key: &str) -> std::io::Result<Vec<std::io::Result<(String, String)>>> {
+        match self.values.get(key) {
+            None => Ok(Vec::new()),
+            Some(Err(error)) => Err(io(error.kind())),
+            Some(Ok(values)) => Ok(values.iter().map(|value| value.as_ref().map(Clone::clone).map_err(|error| io(error.kind()))).collect()),
+        }
+    }
+}
+
+/// #445, review: a registry value is in the comparison, and every failure of the reading is a refusal.
+#[test]
+fn the_registry_values_are_compared_and_every_failure_reading_them_is_a_refusal() {
+    use std::io::ErrorKind;
+    let read_with = |registry: &FakeRegistry, limit| {
+        let mut out = BTreeMap::new();
+        read_registry(registry, limit, &mut out).map(|()| out)
+    };
+    let mut registry = FakeRegistry::default();
+    registry.keys.insert("64", Ok(Some(vec![Ok("Vendor".into())])));
+    registry.values.insert("Vendor", Ok(vec![Ok(("DisplayVersion".into(), "Sz:312e30".into()))]));
+    let seen = read_with(&registry, 10).unwrap();
+    assert_eq!(seen.get("hklm64\\vendor\\displayversion").map(String::as_str), Some("Sz:312e30"));
+    registry.values.insert("Vendor", Ok(vec![Ok(("DisplayVersion".into(), "Sz:322e30".into()))]));
+    let changes = machine_changes(
+        &MachineState { details: seen, ..Default::default() },
+        &MachineState { details: read_with(&registry, 10).unwrap(), ..Default::default() },
+    );
+    assert_eq!(changes, ["hklm64\\vendor\\displayversion changed"]);
+
+    assert!(read_with(&registry, 0).unwrap_err().contains("too many entries"), "more than the limit");
+
+    let mut broken = FakeRegistry::default();
+    broken.keys.insert("32", Err(io(ErrorKind::PermissionDenied)));
+    assert!(read_with(&broken, 10).unwrap_err().contains("couldn't read the computer's list of programs"), "the list cannot be opened");
+
+    let mut broken = FakeRegistry::default();
+    broken.keys.insert("64", Ok(Some(vec![Ok("A".into()), Err(io(ErrorKind::Other))])));
+    assert!(read_with(&broken, 10).is_err(), "a key name that cannot be enumerated");
+
+    let mut broken = FakeRegistry::default();
+    broken.keys.insert("64", Ok(Some(vec![Ok("A".into())])));
+    broken.values.insert("A", Err(io(ErrorKind::PermissionDenied)));
+    assert!(read_with(&broken, 10).unwrap_err().contains("the entry A"), "a key that cannot be opened");
+
+    let mut broken = FakeRegistry::default();
+    broken.keys.insert("64", Ok(Some(vec![Ok("A".into())])));
+    broken.values.insert("A", Ok(vec![Ok(("x".into(), "Sz:".into())), Err(io(ErrorKind::Other))]));
+    assert!(read_with(&broken, 10).is_err(), "a value that cannot be read");
+
+    let mut gone = FakeRegistry::default();
+    gone.keys.insert("64", Ok(Some(vec![Ok("A".into())])));
+    gone.values.insert("A", Err(io(ErrorKind::NotFound)));
+    assert!(read_with(&gone, 10).unwrap().is_empty(), "a key removed between the listing and the opening is not a write");
 }
 
 #[test]

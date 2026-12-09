@@ -251,6 +251,13 @@ pub(crate) fn run_program(program: &Path, family: Installer, folder: &Path, mode
 /// privileged as the launcher and no more, and waits for it.
 #[cfg(windows)]
 pub(crate) fn run_command(program: &Path, args: &[String]) -> Result<i32, String> {
+    run_command_watched(program, args, Duration::from_millis(250), &mut |_| {})
+}
+
+/// [`run_command`], calling `watch` with the program's process number right after it starts and then every `step` while it runs
+/// (the generic install follows what the program starts that way).
+#[cfg(windows)]
+pub(crate) fn run_command_watched(program: &Path, args: &[String], step: Duration, watch: &mut dyn FnMut(u32)) -> Result<i32, String> {
     use std::os::windows::process::CommandExt;
     let mut command = crate::process::command(program);
     // The program stays as privileged as the launcher: one that needs more fails instead of asking Windows.
@@ -265,13 +272,14 @@ pub(crate) fn run_command(program: &Path, args: &[String]) -> Result<i32, String
     })?;
     let started = Instant::now();
     loop {
+        watch(child.id());
         match child.try_wait().map_err(|e| e.to_string())? {
             Some(status) => return Ok(status.code().unwrap_or(-1)),
             None if started.elapsed() > LONGEST_RUN => {
                 let _ = child.kill();
                 return Err("The installer did not finish in half an hour, so the launcher stopped it.".into());
             }
-            None => std::thread::sleep(Duration::from_millis(250)),
+            None => std::thread::sleep(step),
         }
     }
 }

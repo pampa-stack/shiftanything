@@ -11,8 +11,17 @@
 //! #445, every value of those keys and every file and folder below the three folders, with its size and date: a value that
 //! changed, or a file added inside a folder that was already there, is seen too. Any reading that is not complete (an
 //! error, an entry that cannot be read, more than [`DEEP_LIMIT`] entries) refuses the install with a sentence: nothing is
-//! accepted on a partial reading. The only subfolders left out are the few Windows rewrites by itself ([`SELF_WRITTEN`], each
-//! with its reason), and a subfolder the account may not list is recorded as such and compared like the rest. What it takes back of an MSI is only the product the package itself names. One policy changes
+//! accepted on a partial reading. The areas are Program Files, Program Files (x86), ProgramData and Public (`C:\Users\Public`, which ProgramData's
+//! `Desktop`, `Documents` and `Favorites` junctions point to: a file written there is visible to every account). Inside the few
+//! subfolders Windows rewrites by itself ([`SELF_WRITTEN`], each with its reason) only programs and scripts are compared
+//! ([`RISKY_EXTENSIONS`]), so a `payload.exe` there is seen and a log is not. A subfolder the account may not list is recorded
+//! as such and compared like the rest; one that vanished while it was read is not a write. The launcher also waits, up to
+//! [`SETTLE_LIMIT`], for the processes the installer started to end before it reads the areas again, and refuses if they do not.
+//!
+//! What this does not see, by design: files and values that were **deleted** (only what is there after is compared); a file
+//! overwritten with the same length whose date is put back (the fingerprint is `size:date`, not a hash); a junction to a folder
+//! outside these areas (it is recorded, not followed); a child the installer starts and that leaves between two looks 100 ms
+//! apart before it was seen. What it takes back of an MSI is only the product the package itself names. One policy changes
 //! what "not elevated" means for an MSI: with `AlwaysInstallElevated` on, Windows Installer installs every package with system
 //! rights even for a normal user, so an MSI is refused while it is on ([`System::always_install_elevated`]).
 //!
@@ -70,17 +79,17 @@ pub struct MachineState {
 /// How many entries the deep reading of the machine's areas takes: a computer with more is refused with a sentence, never compared
 /// on a part (a partial reading would accept what it did not see). The registry values and the files are counted together.
 pub const DEEP_LIMIT: usize = 1_000_000;
-/// The subfolders of ProgramData that Windows rewrites by itself, while an install runs, and that are not compared (relative to
-/// ProgramData, lower case, `/`); each line says what writes there (the last four were seen writing during a clean install on a
-/// Windows virtual machine). Nothing else is left out: `Microsoft` as a whole and
-/// `Package Cache` are compared like any other folder. The cost is that an installer could hide a file inside one of these.
+/// The subfolders of ProgramData that Windows rewrites by itself, while an install runs (relative to ProgramData, lower case, `/`);
+/// each line says what writes there. In them only the files whose extension is in [`RISKY_EXTENSIONS`] are compared: what Windows
+/// writes (logs, state, pictures, indexes) is not, but a program an installer drops there is. Nothing else is left out:
+/// `Microsoft` as a whole and `Package Cache` are compared like any other folder. The last four were seen writing during a clean
+/// install on a Windows virtual machine.
 pub const SELF_WRITTEN: &[(&str, &str)] = &[
     ("microsoft/windows defender", "Defender's scans, logs and signature updates"),
     ("microsoft/windows/wer", "Windows Error Reporting's queue of reports"),
     ("microsoft/network/downloader", "BITS' state files, rewritten while anything downloads"),
     ("microsoft/search/data", "the Windows Search index"),
     ("microsoft/diagnosis", "diagnostic data Windows collects"),
-    // Seen on a Windows virtual machine during the proof of #445, written while a clean install ran (one of them refused it):
     ("whesvc/pool_tags_summary", "Windows writes its pool-tag summary there by itself every 31 minutes"),
     ("microsoft/windows/apprepository", "the app repository Windows keeps for installed packages, rewritten in the background"),
     ("microsoft/edgeupdate/log", "Edge's updater logs, written whenever it checks for an update"),
@@ -88,6 +97,19 @@ pub const SELF_WRITTEN: &[(&str, &str)] = &[
     ("usoprivate", "Update Orchestrator's state"),
     ("usoshared", "Update Orchestrator's logs"),
 ];
+
+/// What a file named like this can do when something starts it: in a [`SELF_WRITTEN`] folder these are compared, whatever else is there.
+pub const RISKY_EXTENSIONS: &[&str] = &[
+    "exe", "dll", "sys", "msi", "msp", "bat", "cmd", "ps1", "psm1", "vbs", "vbe", "js", "jse", "wsf", "scr", "com", "cpl", "lnk", "jar", "hta", "reg",
+];
+
+/// The areas read in depth: the environment variable that names each, and whether the [`SELF_WRITTEN`] folders apply to it. Public
+/// is here because ProgramData's `Desktop`, `Documents` and `Favorites` are junctions to it (a junction is recorded, not followed).
+pub const AREAS: &[(&str, bool)] = &[("ProgramFiles", false), ("ProgramFiles(x86)", false), ("ProgramData", true), ("PUBLIC", false)];
+
+fn is_risky(path: &Path) -> bool {
+    path.extension().is_some_and(|extension| RISKY_EXTENSIONS.iter().any(|risky| extension.eq_ignore_ascii_case(risky)))
+}
 
 /// One entry of a folder, as the deep reading sees it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -104,82 +126,200 @@ pub struct Node {
     pub kind: NodeKind,
 }
 
+/// The entries of one folder, read one at a time: a folder with millions of files is never held in memory whole.
+pub type Entries<'a> = Box<dyn Iterator<Item = std::io::Result<Node>> + 'a>;
+
 /// Where the deep reading gets the folders from: the disk's ([`DiskTree`]) or a fake that fails in each way.
 pub trait Tree {
-    /// The entries of `dir`. An entry that cannot be read is an `Err` in the list, never left out.
-    fn list(&self, dir: &Path) -> std::io::Result<Vec<std::io::Result<Node>>>;
+    /// The entries of `dir`, as a stream. An entry that cannot be read is an `Err` in it, never left out.
+    fn list<'a>(&'a self, dir: &Path) -> std::io::Result<Entries<'a>>;
 }
 
 pub struct DiskTree;
 
 impl Tree for DiskTree {
-    fn list(&self, dir: &Path) -> std::io::Result<Vec<std::io::Result<Node>>> {
-        Ok(std::fs::read_dir(dir)?
-            .map(|item| {
-                let item = item?;
-                let kind = item.file_type()?;
-                let node = if kind.is_symlink() {
-                    NodeKind::Link
-                } else if kind.is_dir() {
-                    NodeKind::Dir
-                } else {
-                    let meta = item.metadata()?;
-                    let date = meta.modified()?.duration_since(std::time::UNIX_EPOCH).map_or(0, |span| span.as_nanos());
-                    NodeKind::File(format!("{}:{date}", meta.len()))
-                };
-                Ok(Node { path: item.path(), kind: node })
-            })
-            .collect())
+    fn list<'a>(&'a self, dir: &Path) -> std::io::Result<Entries<'a>> {
+        Ok(Box::new(std::fs::read_dir(dir)?.map(|item| {
+            let item = item?;
+            let kind = item.file_type()?;
+            let node = if kind.is_symlink() {
+                NodeKind::Link
+            } else if kind.is_dir() {
+                NodeKind::Dir
+            } else {
+                let meta = item.metadata()?;
+                let date = meta.modified()?.duration_since(std::time::UNIX_EPOCH).map_or(0, |span| span.as_nanos());
+                NodeKind::File(format!("{}:{date}", meta.len()))
+            };
+            Ok(Node { path: item.path(), kind: node })
+        })))
     }
 }
 
 /// Every file and folder below `base`, by lower-case path, as `dir`, `link` or `size:date` of a file, added to `out`. Links are not
-/// followed. A folder the account may not list is recorded as `dir:denied` (a change of that is a change like any other); every
-/// other failure, and more than `limit` entries in `out`, is an `Err` with a sentence. A `base` that is not there is nothing. The
-/// folders in `skip` (relative to `base`, lower case, `/`) are not read.
-pub fn read_tree(tree: &dyn Tree, base: &Path, skip: &[&str], limit: usize, out: &mut BTreeMap<String, String>) -> Result<(), String> {
+/// followed. A folder the account may not list is recorded as `dir:denied` (a change of that is a change like any other); an entry
+/// or a folder that is no longer there when it is read (somebody removed it: not a write) is passed over; every other failure, and
+/// more than `limit` entries in `out`, is an `Err` with a sentence, and the stream stops there. A `base` that is not there is
+/// nothing. Under the folders in `quiet` (relative to `base`, lower case, `/`) only files that [`is_risky`] are recorded.
+pub fn read_tree(tree: &dyn Tree, base: &Path, quiet: &[&str], limit: usize, out: &mut BTreeMap<String, String>) -> Result<(), String> {
     use std::io::ErrorKind;
     let unreadable = |what: &Path, error: &std::io::Error| format!("couldn't read {} ({error})", what.display());
+    let too_many = || format!("there are too many files in {} to check them (more than {limit})", base.display());
     let top = match tree.list(base) {
         Ok(items) => items,
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
         Err(error) => return Err(unreadable(base, &error)),
     };
-    let mut pending = vec![(base.to_path_buf(), top.into_iter())];
+    let mut pending = vec![(base.to_path_buf(), top)];
     while let Some((dir, items)) = pending.last_mut() {
         let Some(item) = items.next() else {
             pending.pop();
             continue;
         };
-        let node = item.map_err(|error| unreadable(dir, &error))?;
+        let node = match item {
+            Ok(node) => node,
+            Err(error) if error.kind() == ErrorKind::NotFound => continue,
+            Err(error) => return Err(unreadable(dir, &error)),
+        };
         let relative = node.path.strip_prefix(base).unwrap_or(&node.path).to_string_lossy().to_lowercase().replace('\\', "/");
-        if skip.iter().any(|folder| relative == *folder) {
-            continue;
-        }
-        if out.len() >= limit {
-            return Err(format!("there are too many files in {} to check them (more than {limit})", base.display()));
-        }
+        let in_quiet = quiet.iter().any(|folder| relative == *folder || relative.strip_prefix(folder).is_some_and(|rest| rest.starts_with('/')));
         let key = node.path.to_string_lossy().to_lowercase();
+        let record = |value: &str, out: &mut BTreeMap<String, String>| -> Result<(), String> {
+            if out.len() >= limit {
+                return Err(too_many());
+            }
+            out.insert(key.clone(), value.to_string());
+            Ok(())
+        };
         match node.kind {
             NodeKind::Link => {
-                out.insert(key, "link".into());
+                if !in_quiet || is_risky(&node.path) {
+                    record("link", out)?;
+                }
             }
             NodeKind::File(print) => {
-                out.insert(key, print);
+                if !in_quiet || is_risky(&node.path) {
+                    record(&print, out)?;
+                }
             }
             NodeKind::Dir => match tree.list(&node.path) {
                 Ok(inner) => {
-                    out.insert(key, "dir".into());
-                    pending.push((node.path, inner.into_iter()));
+                    if !in_quiet {
+                        record("dir", out)?;
+                    }
+                    pending.push((node.path, inner));
                 }
                 Err(error) if error.kind() == ErrorKind::PermissionDenied => {
-                    out.insert(key, "dir:denied".into());
+                    if !in_quiet {
+                        record("dir:denied", out)?;
+                    }
                 }
+                Err(error) if error.kind() == ErrorKind::NotFound => {}
                 Err(error) => return Err(unreadable(&node.path, &error)),
             },
         }
     }
     Ok(())
+}
+
+/// How long the launcher waits, after the installer has ended, for the processes it started to end too.
+pub const SETTLE_LIMIT: Duration = Duration::from_secs(120);
+/// How often the processes are looked at, while the installer runs and while the launcher waits for what it started.
+pub const WATCH_STEP: Duration = Duration::from_millis(100);
+
+/// One running process, as the process list gives it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Proc {
+    pub pid: u32,
+    pub parent: u32,
+    pub name: String,
+}
+
+/// The processes an installer started (#445): it, its children, theirs, and so on, followed through successive looks at the process list.
+/// A child that outlives its parent stays in the family, because it was seen while the parent was there. A process that is gone is gone
+/// for good (the number may be given to another program later: it is not the installer's). A child that starts and loses its parent
+/// between two looks is not seen.
+#[derive(Debug, Default)]
+pub struct Family {
+    members: BTreeMap<u32, String>,
+    gone: BTreeSet<u32>,
+}
+
+impl Family {
+    pub fn new(root: u32, name: &str) -> Self {
+        Self { members: BTreeMap::from([(root, name.to_string())]), gone: BTreeSet::new() }
+    }
+
+    /// Takes in the processes of `now` whose parent is in the family (a child can be listed before its parent, so until nothing is
+    /// new), and marks the members that are no longer there.
+    pub fn observe(&mut self, now: &[Proc]) {
+        let listed: BTreeSet<u32> = now.iter().map(|process| process.pid).collect();
+        for pid in self.members.keys() {
+            if !listed.contains(pid) {
+                self.gone.insert(*pid);
+            }
+        }
+        loop {
+            let new: Vec<&Proc> = now
+                .iter()
+                .filter(|process| {
+                    !self.members.contains_key(&process.pid) && self.members.contains_key(&process.parent) && !self.gone.contains(&process.parent)
+                })
+                .collect();
+            if new.is_empty() {
+                break;
+            }
+            for process in new {
+                self.members.insert(process.pid, process.name.clone());
+            }
+        }
+    }
+
+    /// The names of the members still running.
+    pub fn running(&self) -> Vec<&str> {
+        self.members.iter().filter(|(pid, _)| !self.gone.contains(pid)).map(|(_, name)| name.as_str()).collect()
+    }
+}
+
+/// Waits until the family has ended, looking every `step`, for at most `limit`; then an `Err` that names what is still running. A
+/// process list that cannot be read is an `Err` too: nothing is accepted on a look that did not happen.
+pub fn settle(
+    family: &mut Family,
+    list: &dyn Fn() -> Result<Vec<Proc>, String>,
+    limit: Duration,
+    step: Duration,
+    sleep: &dyn Fn(Duration),
+) -> Result<(), String> {
+    let mut waited = Duration::ZERO;
+    loop {
+        family.observe(&list().map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?);
+        let running = family.running();
+        if running.is_empty() {
+            return Ok(());
+        }
+        if waited >= limit {
+            return Err(format!(
+                "The installer left {} running after {} seconds, and what it does next cannot be checked. It was taken back.",
+                running.join(", "),
+                limit.as_secs()
+            ));
+        }
+        sleep(step);
+        waited += step;
+    }
+}
+
+#[cfg(windows)]
+fn process_list() -> Result<Vec<Proc>, String> {
+    use winsafe::{HPROCESSLIST, co};
+    let unreadable = |error: winsafe::co::ERROR| format!("{error}");
+    let mut snapshot = HPROCESSLIST::CreateToolhelp32Snapshot(co::TH32CS::SNAPPROCESS, None).map_err(unreadable)?;
+    let mut all = Vec::new();
+    for entry in snapshot.iter_processes() {
+        let entry = entry.map_err(unreadable)?;
+        all.push(Proc { pid: entry.th32ProcessID, parent: entry.th32ParentProcessID, name: entry.szExeFile() });
+    }
+    Ok(all)
 }
 
 /// The values of the machine's uninstall keys, from the registry's own reading or a fake that fails in each way.
@@ -562,12 +702,24 @@ fn left_on_the_computer(system: &dyn System, before: &MachineState) -> Result<Ve
     system.machine().map(|now| machine_changes(before, &now))
 }
 
-/// The sentence for what stays on the computer: where it is, and that the person cannot remove it on their own.
+/// The sentence for what stays on the computer: where it is, and how it comes off. What the installer created in ProgramData or in
+/// Public belongs to the account that ran it, and its owner deletes it; Program Files, the machine's registry and anything that was
+/// already there and changed need administrator rights.
 fn left_on_the_computer_sentence(left: &[String]) -> String {
-    format!(
-        " It also left this on the computer itself, outside your account: {}. The launcher cannot remove it and you cannot either without administrator rights: ask whoever looks after this computer.",
-        left.join(", ")
-    )
+    let created_by_you = |item: &str| {
+        let lower = item.to_lowercase();
+        let path = lower.strip_prefix("the folder ").unwrap_or(&lower);
+        let added = lower.starts_with("the folder ") || lower.ends_with(" added");
+        added && (path.contains("\\programdata\\") || path.ends_with("\\programdata") || path.contains("\\users\\public"))
+    };
+    let mut told = format!(" It also left this on the computer itself, outside your account: {}. The launcher cannot remove it.", left.join(", "));
+    if left.iter().any(|item| created_by_you(item)) {
+        told.push_str(" What the installer created in ProgramData or Public belongs to your account: delete it yourself in File Explorer (type the path in the address bar).");
+    }
+    if left.iter().any(|item| !created_by_you(item)) {
+        told.push_str(" The rest (Program Files, the computer's registry, or something that was already there and changed) needs administrator rights to remove or put back: ask whoever looks after this computer.");
+    }
+    told
 }
 
 /// The uninstall entries that appeared during a run.
@@ -1217,7 +1369,20 @@ impl System for RealSystem {
     }
 
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String> {
-        crate::setup_exe::run_command(program, args)
+        // The installer, and every program it starts, are followed while it runs; once it has ended the launcher waits for what is left
+        // before anybody reads the machine's areas again (a child that outlives it can still write).
+        let mut family: Option<Family> = None;
+        let mut watching: Option<String> = None;
+        let code = crate::setup_exe::run_command_watched(program, args, WATCH_STEP, &mut |pid| match process_list() {
+            Ok(now) => family.get_or_insert_with(|| Family::new(pid, &program.to_string_lossy())).observe(&now),
+            Err(why) => watching = Some(why),
+        })?;
+        if let Some(why) = watching {
+            return Err(format!("couldn't look at the programs the installer started ({why}). It was taken back."));
+        }
+        let mut family = family.ok_or("couldn't look at the programs the installer started. It was taken back.")?;
+        settle(&mut family, &process_list, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)?;
+        Ok(code)
     }
 
     fn user_entries(&self) -> Result<Vec<Registered>, String> {
@@ -1279,10 +1444,13 @@ impl System for RealSystem {
             }
         }
         read_registry(&RealRegistry, DEEP_LIMIT, &mut state.details)?;
-        for variable in ["ProgramFiles", "ProgramFiles(x86)", "ProgramData"] {
+        for (variable, has_quiet) in AREAS {
             let Some(base) = std::env::var_os(variable) else { continue };
-            let skip: Vec<&str> = if variable == "ProgramData" { SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect() } else { Vec::new() };
-            read_tree(&DiskTree, Path::new(&base), &skip, DEEP_LIMIT, &mut state.details)?;
+            let quiet: Vec<&str> = if *has_quiet { SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect() } else { Vec::new() };
+            read_tree(&DiskTree, Path::new(&base), &quiet, DEEP_LIMIT, &mut state.details)?;
+            if *variable == "PUBLIC" {
+                continue;
+            }
             let items = match std::fs::read_dir(&base) {
                 Ok(items) => items,
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,

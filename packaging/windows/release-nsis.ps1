@@ -22,6 +22,16 @@ function Write-Utf8([string] $Path, [string] $Text) {
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $app = Join-Path $root 'apps\shiftanything-tauri-proof'
+# No local path may be compiled into the program (#507): the source, Cargo and rustup folders are mapped away (the last matching rule wins).
+# CARGO_ENCODED_RUSTFLAGS keeps folders with spaces whole; it replaces RUSTFLAGS, so the existing flags are carried over.
+$cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
+$rustupHome = if ($env:RUSTUP_HOME) { $env:RUSTUP_HOME } else { Join-Path $HOME '.rustup' }
+$remap = @("--remap-path-prefix=$HOME=C:\user", "--remap-path-prefix=$root=C:\shiftanything",
+  "--remap-path-prefix=$cargoHome=C:\cargo", "--remap-path-prefix=$rustupHome=C:\rustup")
+$previous = @(if ($env:CARGO_ENCODED_RUSTFLAGS) { $env:CARGO_ENCODED_RUSTFLAGS -split [char]0x1f } elseif ($env:RUSTFLAGS) { $env:RUSTFLAGS -split ' ' })
+if (-not ($previous -match 'remap-path-prefix')) { $env:CARGO_ENCODED_RUSTFLAGS = (@($previous) + $remap) -join [char]0x1f }
+# The check of the built files needs the list of personal names; stop now, not after the build.
+if (-not $env:SHIFT_NOMI_PERSONE -or -not $env:SHIFT_NOMI_PERSONE.Trim()) { throw 'Set SHIFT_NOMI_PERSONE (personal names to look for, comma separated) before building.' }
 if (Test-Path -LiteralPath $OutputDirectory) { throw 'Choose a new output directory.' }
 if (-not [Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Build on Windows x64.' }
 
@@ -96,6 +106,9 @@ foreach ($file in $built, $exe) {
   $info = (Get-Item -LiteralPath $file).VersionInfo
   if ($info.ProductVersion -ne $version -or $info.ProductName -ne $product) { throw "Unexpected product or version: $file" }
 }
+# The launcher executable and the setup must not carry a local path or a personal name, in UTF-8 or UTF-16 (tools/controllo_percorsi_personali.py).
+Invoke-Native python.exe @((Join-Path $root 'tools\controllo_percorsi_personali.py'), '--solo-assets', '--file', $exe, '--file', $built)
+if ($LASTEXITCODE -ne 0) { throw 'The launcher or the setup carries a local path or a personal name: build with the path remapping above and check SHIFT_NOMI_PERSONE.' }
 $setup = Join-Path $output "$product-$version-windows-x64-setup.exe"
 Copy-Item -LiteralPath $built -Destination $setup
 

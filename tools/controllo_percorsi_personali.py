@@ -1,42 +1,74 @@
 #!/usr/bin/env python3
 """Controllo: nei file che finiscono nell'app o nella release non c'è un percorso locale né un nome di persona.
 
-Uso:
-  python3 tools/controllo_percorsi_personali.py                       # i file del repo che entrano nell'app
-  python3 tools/controllo_percorsi_personali.py --assets DIR          # + i file della cartella di release, prima dell'upload
-  SHIFT_NOMI_PERSONE="Nome Uno,Nome Due" python3 tools/controllo_percorsi_personali.py
+Uso (tutte le opzioni si sommano):
+  SHIFT_NOMI_PERSONE="Nome Uno,Nome Due" python3 tools/controllo_percorsi_personali.py            # i file del repo che entrano nell'app
+  ... --assets DIR                       # tutti i file della cartella di release, prima dell'upload
+  ... --file FILE [--file FILE ...]      # un file qualunque: un binario, le note di release (release-notes.md), il catalogo firmato
+  ... --solo-assets                      # senza i file del repo (la seconda passata, sui file messi a mano)
 
-Cerca /Users/<nome>, /home/<nome> e C:\\Users\\<nome> (anche con le barre raddoppiate dei file JSON) e,
-se la variabile d'ambiente SHIFT_NOMI_PERSONE c'è (nomi separati da virgola o a capo), ognuno di quei nomi come
-parola intera, senza distinguere maiuscole. L'elenco dei nomi sta solo nell'ambiente, mai nel repo, e il rapporto
-non lo ripete: scrive file, riga e il tipo di ritrovamento, con i percorsi come /Users/<nome>.
+`SHIFT_NOMI_PERSONE` è OBBLIGATORIA: nomi separati da virgola o a capo, mai nel repo. Se manca o è fatta di soli spazi il controllo
+si ferma con 2: senza l'elenco la metà dei nomi non si cercherebbe e un «OK» direbbe il falso.
 
-File del repo: crates/core/*.json, apps/shiftanything-tauri-proof/*.json, apps/shiftanything-tauri-proof/frontend/*.html e *.js,
-packaging/*.json. File della cartella di release (--assets): latest*.json, counts.json, SHA256SUMS.txt e i cataloghi
-firmati (*.signed). Esce con 1 se trova qualcosa, con 2 se la cartella non esiste.
+Cosa cerca, dopo aver tolto le scritture protette (`\\/`, `\\uXXXX`, `%2F`, barre rovesciate raddoppiate):
+- `/Users/<nome>` e `/home/<nome>`, anche con `file:///`, `//`, `/mnt/c/` e `/c/` davanti, `C:\\Users\\<nome>`, maiuscole o minuscole,
+  nomi con lettere non ASCII (`Nicolò`);
+- ogni nome dell'elenco come parola intera, senza distinguere maiuscole.
+Sono nomi finti, non persone: `testuser`, `a`, `A B`. NON è un nome finto `runner`: `/home/runner/work/...` è il percorso di una build.
+
+Dove guarda:
+- file di testo (riga per riga): `crates/core/*.json`, tutto ciò che entra nell'app da `apps/shiftanything-tauri-proof/` (i `*.json` e
+  `frontend/` per intero: html, js, css, json, svg), `assets/catalog-media/manifest.json` (entra nel binario con `include_str!`),
+  `packaging/*.json`; nella cartella di release: `*.json`, `*.txt`, `*.md`, `*.signed`;
+- binari (byte grezzi, UTF-8 e UTF-16LE: il percorso di un setup NSIS o di un `.exe` è in UTF-16): ogni altro file, e ciò che sta DENTRO
+  `.tar.gz/.tgz/.tar.xz/.tar.bz2/.zip/.deb` (anche l'archivio dell'aggiornamento Mac con l'app dentro);
+- `.dmg`, il setup NSIS e gli AppImage sono compressi: di quelli si leggono solo i byte grezzi. I binari che contengono si controllano con
+  `--file` PRIMA di impacchettarli (lo fa `packaging/package-tauri-updater.sh` per l'app Mac e per il launcher del `.deb`, e
+  `packaging/windows/release-nsis.ps1` per l'`.exe`). Le build di release mettono `--remap-path-prefix` (`packaging/remap-paths.sh`)
+  e questo controllo è la prova che l'abbiano fatto.
+- un `.deb` con `data.tar.zst` si apre con `zstd` (da installare, `brew install zstd`): senza, il controllo si ferma e lo dice, non salta.
+
+Il rapporto non scrive mai un percorso assoluto né il nome trovato: solo `etichetta:riga` (o `etichetta @offset UTF-16`) e il tipo di
+ritrovamento. L'etichetta è un percorso relativo al repo, `assets/<file>` o il nome del file.
+Esce con 0 se è pulito, 1 se trova qualcosa, 2 se manca l'elenco dei nomi, una cartella, un file o un contenitore non si apre.
 """
 from __future__ import annotations
 
 import argparse
+import io
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tarfile
+import zipfile
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIABILE_NOMI = "SHIFT_NOMI_PERSONE"
 
-# Nomi finti dei test e dei runner: non sono persone.
-NOMI_FINTI = {"testuser", "a", "a b", "runner"}
+# Nomi finti dei test: non sono persone. `runner` NON c'è: è la home delle build di GitHub Actions.
+NOMI_FINTI = {"testuser", "a", "a b"}
+ESTENSIONI_WEB = r"webp|png|jpe?g|svg|gif|ico|css|js|mjs|json|html?|woff2?|mp4|webm"
 
-SEP = r"(?:\\\\|\\|/)+"  # barra, barra rovesciata o la coppia raddoppiata dei file JSON
-NOME = r"[A-Za-z0-9._-]+"
-PERCORSI = [
-    ("percorso /Users/<nome>", re.compile(rf"(?<![\w.\-/])/Users/({NOME})(?=[/\\\"'\s,;)\]}}<>]|$)")),
-    ("percorso /home/<nome>", re.compile(rf"(?<![\w.\-/])/home/({NOME})(?=[/\\\"'\s,;)\]}}<>]|$)")),
-    ("percorso C:\\Users\\<nome>", re.compile(rf"(?<![\w])[A-Za-z]:{SEP}Users{SEP}({NOME}(?: [A-Z](?![\w]))?)")),
-]
-ESTENSIONI = re.compile(r"\.(?:webp|png|jpe?g|svg|gif|ico|html?|js|json|css|mp4|webm|txt|md)$", re.IGNORECASE)
+NOME = r"[^\s/\\\"'<>|:*?%{}$()\[\]@;,]+"
+UNIX = re.compile(rf"(?<![A-Za-z0-9._~-])(?P<radice>(?:/mnt/[a-z]|/[a-z])?/(?:users|home))/(?P<nome>{NOME})(?=[/\\]|$|[\s\"'<>,;)\]}}])", re.I)
+WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME}(?: [A-Z](?![\w]))?)", re.I)
+# Nei binari i percorsi sono attaccati ad altre stringhe (nessun carattere prima da guardare) e finiscono sempre in un'altra cartella.
+UNIX_BIN = re.compile(rf"(?:/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME})/", re.I)
+WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME})[\\/]", re.I)
+
+SUFFISSI_TESTO = {".json", ".html", ".htm", ".js", ".mjs", ".css", ".txt", ".md", ".svg", ".signed", ".toml", ".yml", ".yaml", ".xml"}
+CONTENITORI_TAR = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar")
+MAX_BYTE = 2 << 30
+BLOCCO = 8 << 20
+SOVRAPPOSIZIONE = 4096
+
+
+class NonSiApre(Exception):
+    """Un file o un contenitore che non si può leggere: il controllo si ferma, non salta in silenzio."""
 
 
 def nomi_da_ambiente(ambiente=None) -> list[str]:
@@ -44,84 +76,251 @@ def nomi_da_ambiente(ambiente=None) -> list[str]:
     return [n.strip() for n in re.split(r"[,\n]", grezzo) if n.strip()]
 
 
-def file_del_repo(radice: Path) -> list[Path]:
-    trovati: list[Path] = []
-    for modello in ("crates/core/*.json", "apps/shiftanything-tauri-proof/*.json",
-                    "apps/shiftanything-tauri-proof/frontend/*.html", "apps/shiftanything-tauri-proof/frontend/*.js",
-                    "packaging/*.json"):
-        trovati += sorted(p for p in radice.glob(modello) if p.is_file())
+def normalizza(riga: str) -> str:
+    """Toglie le scritture protette di JSON e URL: `\\/Users\\/x`, `\\u002FUsers`, `%2FUsers`, `C:\\\\Users`."""
+    riga = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), riga)
+    riga = re.sub(r"\\x([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), riga)
+    riga = riga.replace("\\/", "/")
+    riga = unquote(riga, errors="replace")
+    return re.sub(r"\\{2,}", r"\\", riga)
+
+
+def e_finto(nome: str, radice: str = "", seguito_da_separatore: bool = True) -> bool:
+    nome = nome.strip()
+    if nome.casefold() in NOMI_FINTI:
+        return True
+    # `/home/logo.png`, `/home/index.html`: un indirizzo di una pagina, non una cartella personale. Con una cartella dopo, no.
+    return (not seguito_da_separatore and radice.casefold() == "/home"
+            and re.search(rf"\.(?:{ESTENSIONI_WEB})$", nome, re.I) is not None)
+
+
+def _modelli_nomi(nomi):
+    return [re.compile(r"(?<![\w])" + re.escape(n) + r"(?![\w])", re.IGNORECASE) for n in nomi]
+
+
+def cerca_riga(riga: str, modelli_nomi) -> list[str]:
+    """I tipi di ritrovamento in una riga di testo (mai i nomi trovati)."""
+    visto = normalizza(riga)
+    trovati = []
+    for m in UNIX.finditer(visto):
+        dopo = visto[m.end():m.end() + 1]
+        if not e_finto(m.group("nome"), m.group("radice"), dopo in ("/", "\\")):
+            trovati.append("percorso /Users o /home con un nome di persona")
+    for m in WINDOWS.finditer(visto):
+        if not e_finto(m.group("nome")):
+            trovati.append("percorso C:\\Users\\<nome>")
+    if any(m.search(visto) for m in modelli_nomi):
+        trovati.append(f"nome di persona dall'elenco {VARIABILE_NOMI}")
     return trovati
-
-
-def file_della_release(cartella: Path) -> list[Path]:
-    trovati: list[Path] = []
-    for modello in ("latest*.json", "counts.json", "SHA256SUMS.txt", "*.signed"):
-        trovati += sorted(p for p in cartella.glob(modello) if p.is_file())
-    return trovati
-
-
-def e_nome_finto(nome: str) -> bool:
-    return nome.casefold() in NOMI_FINTI or ESTENSIONI.search(nome) is not None
 
 
 def cerca(testo: str, nomi: list[str]) -> list[tuple[int, str]]:
-    """(riga, tipo) di ogni ritrovamento; mai il nome trovato."""
-    trovati: list[tuple[int, str]] = []
-    modelli_nomi = [re.compile(r"(?<![\w])" + re.escape(n) + r"(?![\w])", re.IGNORECASE) for n in nomi]
-    for numero, riga in enumerate(testo.splitlines(), 1):
-        for tipo, modello in PERCORSI:
-            for m in modello.finditer(riga):
-                nome = m.group(1).strip()
-                if not e_nome_finto(nome):
-                    trovati.append((numero, tipo))
-        if any(m.search(riga) for m in modelli_nomi):
-            trovati.append((numero, f"nome di persona dall'elenco {VARIABILE_NOMI}"))
+    """(riga, tipo) di ogni ritrovamento in un testo."""
+    modelli = _modelli_nomi(nomi)
+    return [(n, tipo) for n, riga in enumerate(testo.splitlines(), 1) for tipo in cerca_riga(riga, modelli)]
+
+
+def cerca_binario_testo(testo: str, modelli_nomi) -> list[tuple[int, str]]:
+    """(posizione, tipo) in un pezzo di un binario già decodificato."""
+    trovati = []
+    for m in UNIX_BIN.finditer(testo):
+        if not e_finto(m.group("nome")):
+            trovati.append((m.start(), "percorso /Users o /home con un nome di persona"))
+    for m in WINDOWS_BIN.finditer(testo):
+        if not e_finto(m.group("nome")):
+            trovati.append((m.start(), "percorso C:\\Users\\<nome>"))
+    for modello in modelli_nomi:
+        m = modello.search(testo)
+        if m:
+            trovati.append((m.start(), f"nome di persona dall'elenco {VARIABILE_NOMI}"))
     return trovati
 
 
+def controlla_flusso(flusso, etichetta: str, modelli_nomi) -> list[str]:
+    """Un binario a blocchi, in UTF-8 e in UTF-16LE (le due allineature)."""
+    problemi, inizio, coda = [], 0, b""
+    while True:
+        blocco = flusso.read(BLOCCO)
+        if not blocco:
+            break
+        dati = coda + blocco
+        base = inizio - len(coda)
+        letture = (("UTF-8", dati.decode("utf-8", "replace"), 1, 0), ("UTF-16", dati.decode("utf-16-le", "ignore"), 2, 0),
+                   ("UTF-16", dati[1:].decode("utf-16-le", "ignore"), 2, 1))
+        for nome_codifica, testo, passo, scarto in letture:
+            for posizione, tipo in cerca_binario_testo(testo, modelli_nomi):
+                # La stessa posizione trovata due volte (sovrapposizione fra blocchi) è una riga sola: l'insieme finale la unisce.
+                problemi.append(f"{etichetta} @{max(0, base + scarto + posizione * passo)} {nome_codifica}: {tipo}")
+        inizio += len(blocco)
+        coda = dati[-SOVRAPPOSIZIONE:]
+    return sorted(set(problemi))
+
+
+def _ar_membri(dati: bytes):
+    if not dati.startswith(b"!<arch>\n"):
+        raise NonSiApre("un .deb che non è un archivio ar")
+    posizione = 8
+    while posizione + 60 <= len(dati):
+        nome = dati[posizione:posizione + 16].decode("ascii", "replace").strip().rstrip("/")
+        try:
+            grandezza = int(dati[posizione + 48:posizione + 58].decode("ascii").strip())
+        except ValueError as errore:
+            raise NonSiApre("un .deb con un'intestazione ar rovinata") from errore
+        corpo = dati[posizione + 60:posizione + 60 + grandezza]
+        yield nome, corpo
+        posizione += 60 + grandezza + (grandezza & 1)
+
+
+def _decomprimi_zst(corpo: bytes) -> bytes:
+    programma = shutil.which("zstd") or shutil.which("unzstd")
+    if not programma:
+        raise NonSiApre("un .deb con data.tar.zst: serve il programma zstd (brew install zstd)")
+    risultato = subprocess.run([programma, "-dc"], input=corpo, capture_output=True, check=False)
+    if risultato.returncode:
+        raise NonSiApre("un data.tar.zst che zstd non legge")
+    return risultato.stdout
+
+
+def _tar_da_byte(corpo: bytes):
+    return tarfile.open(fileobj=io.BytesIO(corpo), mode="r:*")
+
+
+def controlla_contenitore(percorso: Path, etichetta: str, modelli, profondita=0) -> list[str] | None:
+    """I problemi dentro un archivio, o None se non è un archivio che sappiamo aprire."""
+    nome = percorso.name.lower()
+    problemi: list[str] = []
+    try:
+        if nome.endswith(CONTENITORI_TAR):
+            with tarfile.open(percorso, mode="r:*") as archivio:
+                for membro in archivio:
+                    if membro.isfile() and membro.size <= MAX_BYTE:
+                        problemi += controlla_flusso(archivio.extractfile(membro), f"{etichetta}!{membro.name}", modelli)
+            return problemi
+        if nome.endswith(".zip"):
+            with zipfile.ZipFile(percorso) as archivio:
+                for info in archivio.infolist():
+                    if not info.is_dir() and info.file_size <= MAX_BYTE:
+                        with archivio.open(info) as dentro:
+                            problemi += controlla_flusso(dentro, f"{etichetta}!{info.filename}", modelli)
+            return problemi
+        if nome.endswith(".deb"):
+            for membro, corpo in _ar_membri(percorso.read_bytes()):
+                if membro.startswith(("data.tar", "control.tar")):
+                    if membro.endswith(".zst"):
+                        corpo = _decomprimi_zst(corpo)
+                        apri = _tar_da_byte(corpo)
+                    else:
+                        apri = _tar_da_byte(corpo)
+                    with apri as archivio:
+                        for voce in archivio:
+                            if voce.isfile() and voce.size <= MAX_BYTE:
+                                problemi += controlla_flusso(archivio.extractfile(voce), f"{etichetta}!{membro}!{voce.name}", modelli)
+                else:
+                    problemi += controlla_flusso(io.BytesIO(corpo), f"{etichetta}!{membro}", modelli)
+            return problemi
+    except (tarfile.TarError, zipfile.BadZipFile, EOFError, OSError) as errore:
+        raise NonSiApre(f"{etichetta}: un archivio che non si legge ({errore.__class__.__name__})") from errore
+    return None
+
+
+def controlla_file(percorso: Path, etichetta: str, nomi: list[str]) -> list[str]:
+    """Un file: di testo riga per riga, un archivio aperto, altrimenti byte grezzi."""
+    modelli = _modelli_nomi(nomi)
+    try:
+        dentro = controlla_contenitore(percorso, etichetta, modelli)
+        if dentro is not None:
+            return dentro
+        if percorso.suffix.lower() in SUFFISSI_TESTO:
+            testo = percorso.read_text(encoding="utf-8", errors="replace")
+            return [f"{etichetta}:{riga}: {tipo}" for riga, tipo in cerca(testo, nomi)]
+        with percorso.open("rb") as flusso:
+            return controlla_flusso(flusso, etichetta, modelli)
+    except OSError as errore:
+        raise NonSiApre(f"{etichetta}: illeggibile ({errore.__class__.__name__})") from errore
+
+
+def file_del_repo(radice: Path) -> list[Path]:
+    """I file di testo del repo che finiscono nell'app (i binari d'immagine e i font non contengono percorsi di testo)."""
+    app = radice / "apps" / "shiftanything-tauri-proof"
+    trovati: list[Path] = []
+    trovati += sorted(radice.glob("crates/core/*.json"))
+    trovati += sorted(app.glob("*.json"))
+    for suffisso in (".html", ".js", ".css", ".json", ".svg", ".mjs"):
+        trovati += sorted((app / "frontend").rglob(f"*{suffisso}"))
+    trovati += sorted(radice.glob("assets/catalog-media/manifest.json"))
+    trovati += sorted(radice.glob("packaging/*.json"))
+    visti, unici = set(), []
+    for p in trovati:
+        if p.is_file() and p not in visti:
+            visti.add(p)
+            unici.append(p)
+    return unici
+
+
+def file_della_release(cartella: Path) -> list[Path]:
+    """Tutti i file della cartella di release, a ogni profondità: tutto ciò che si carica."""
+    return sorted(p for p in cartella.rglob("*") if p.is_file() and not p.is_symlink())
+
+
 def controlla(file: list[Path], radice: Path, nomi: list[str]) -> list[str]:
+    """Il rapporto per i file del repo (etichetta = percorso relativo alla radice)."""
     problemi: list[str] = []
     for percorso in file:
         try:
-            testo = percorso.read_text(encoding="utf-8", errors="replace")
-        except OSError as errore:
-            problemi.append(f"{percorso}: illeggibile ({errore.__class__.__name__})")
-            continue
-        try:
-            nome_file = percorso.relative_to(radice)
+            etichetta = percorso.relative_to(radice).as_posix()
         except ValueError:
-            nome_file = percorso
-        for riga, tipo in cerca(testo, nomi):
-            problemi.append(f"{nome_file}:{riga}: {tipo}")
+            etichetta = percorso.name
+        problemi += controlla_file(percorso, etichetta, nomi)
     return problemi
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--assets", help="cartella di release da controllare prima dell'upload")
-    parser.add_argument("--solo-assets", action="store_true", help="con --assets: non controllare anche i file del repo")
+    parser.add_argument("--file", action="append", default=[], help="un file da controllare (binario, note, catalogo firmato); ripetibile")
+    parser.add_argument("--solo-assets", action="store_true", help="non controllare i file del repo")
     parser.add_argument("--repo", default=str(ROOT), help="radice del repo (per i test)")
     argomenti = parser.parse_args(argv)
-    radice = Path(argomenti.repo)
     nomi = nomi_da_ambiente()
-    file: list[Path] = [] if argomenti.solo_assets else file_del_repo(radice)
-    base = radice
-    if argomenti.assets:
-        cartella = Path(argomenti.assets)
-        if not cartella.is_dir():
-            print(f"La cartella di release {cartella} non esiste.", file=sys.stderr)
-            return 2
-        file += file_della_release(cartella)
-        if not file_della_release(cartella):
-            print(f"Nessun file da controllare in {cartella} (latest*.json, counts.json, SHA256SUMS.txt, *.signed).", file=sys.stderr)
-            return 2
-    problemi = controlla(file, base, nomi)
+    if not nomi:
+        print(f"Imposta {VARIABILE_NOMI} (i nomi di persona da cercare, separati da virgola o a capo; non vuota): "
+              "senza l'elenco il controllo non è valido.", file=sys.stderr)
+        return 2
+    radice = Path(argomenti.repo)
+    problemi: list[str] = []
+    contati = 0
+    try:
+        if not argomenti.solo_assets:
+            elenco = file_del_repo(radice)
+            contati += len(elenco)
+            problemi += controlla(elenco, radice, nomi)
+        if argomenti.assets:
+            cartella = Path(argomenti.assets)
+            if not cartella.is_dir():
+                print("La cartella di release non esiste.", file=sys.stderr)
+                return 2
+            elenco = file_della_release(cartella)
+            if not elenco:
+                print("La cartella di release è vuota: niente da controllare.", file=sys.stderr)
+                return 2
+            contati += len(elenco)
+            for percorso in elenco:
+                problemi += controlla_file(percorso, "assets/" + percorso.relative_to(cartella).as_posix(), nomi)
+        for indicato in argomenti.file:
+            percorso = Path(indicato)
+            if not percorso.is_file():
+                print(f"Il file {percorso.name} non esiste.", file=sys.stderr)
+                return 2
+            contati += 1
+            problemi += controlla_file(percorso, percorso.name, nomi)
+    except NonSiApre as errore:
+        print(f"CONTROLLO FERMO: {errore}", file=sys.stderr)
+        return 2
     if problemi:
         print("CONTROLLO KO: percorso locale o nome di persona nei file che escono dal repo:", file=sys.stderr)
         print("\n".join(problemi[:50]), file=sys.stderr)
         return 1
-    print(f"CONTROLLO OK: {len(file)} file senza percorsi locali"
-          f"{' né nomi di persona' if nomi else ' (elenco dei nomi non impostato: ' + VARIABILE_NOMI + ')'}")
+    print(f"CONTROLLO OK: {contati} file senza percorsi locali né nomi di persona ({len(nomi)} nomi cercati)")
     return 0
 
 

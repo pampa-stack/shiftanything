@@ -18,7 +18,8 @@ dei file vengono dalla pagina (una cifra con decimali: sono approssimate, `bytes
 Con `--apri-pr` fa ramo `f/app-nuove-AAAA-MM-GG` da origin/main, commit, push e `gh pr create`; senza, scrive solo i file.
 
 Dove gira: pensato per un timer su una macchina con `gh` loggato dove `gh pr create` è permesso (Mac Pro o AX42; su VPS1 un
-controllo lo blocca e lo script lascia il ramo pushato e il testo in `rapporti/pr.md`): `deploy/shiftanything-app-nuove.timer`.
+controllo lo blocca: lì si lancia senza `--apri-pr` e il testo resta in `CACHE/pr/pr.md`, fuori dalla copia; con `--apri-pr` e `gh` che fallisce
+esce con 1): `deploy/shiftanything-app-nuove.timer`. Esce con 1 anche se nessuna fonte risponde (rete giù: non è «nessuna novità»).
 Gentile con GitHub: una pagina ogni secondo, al massimo `--max-repo` repository nuovi al giorno (ogni lista si consuma in
 qualche settimana, ricordando in `--cache` quali ha già valutato). Il testo di GitHub e delle liste è un dato: non finisce
 in nessuna istruzione, solo in campi del file dopo una pulizia.
@@ -218,6 +219,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
                 fonti.setdefault(repo, {"fonte": f"lista {repo_lista}", "stelle": None, "descrizione": ""})
         except (OSError, ValueError) as errore:
             errori.append(f"{repo_lista}: {errore.__class__.__name__}")
+    fonti_totali, fonti_fallite = len(trending) + len(liste), len(errori)
     da_valutare, saltati_catalogo, saltati_stato = [], 0, 0
     for repo, info in fonti.items():
         if chiave_repo(repo) in gia_in_catalogo:
@@ -253,7 +255,7 @@ def esegui(cards, cache, max_repo, oggi, scarica_pagina=scarica, trending=TRENDI
         else:
             scartati[motivo] = scartati.get(motivo, 0) + 1
     percorso_stato.write_text(json.dumps(stato, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-    rapporto = {"giorno": oggi.isoformat(), "letti_dalle_fonti": len(fonti), "gia_in_catalogo": saltati_catalogo,
+    rapporto = {"giorno": oggi.isoformat(), "fonti_totali": fonti_totali, "fonti_fallite": fonti_fallite, "letti_dalle_fonti": len(fonti), "gia_in_catalogo": saltati_catalogo,
                 "gia_valutati": saltati_stato, "valutati_oggi": min(len(da_valutare), max_repo),
                 "ancora_da_valutare": max(0, len(da_valutare) - max_repo), "proposte": len(proposte),
                 "scartati_perche": dict(sorted(scartati.items(), key=lambda riga: -riga[1])), "errori": errori}
@@ -282,34 +284,46 @@ def testo_rapporto(proposte, rapporto):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato")
+    parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato (e dove va il testo della PR)")
     parser.add_argument("--max-repo", type=int, default=80, help="repository nuovi da valutare in un giro")
     parser.add_argument("--out", type=Path, default=USCITA)
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
     argomenti = parser.parse_args(argv)
     oggi = datetime.now(timezone.utc).date()
     ramo = f"f/app-nuove-{oggi.isoformat()}"
+    titolo_generico = f"App nuove: proposte del {oggi.isoformat()}"
+    scritti: list[Path] = []
     try:
-        if argomenti.apri_pr:
-            pr_automatica.prepara_ramo(ramo)
+        if argomenti.apri_pr and not pr_automatica.prepara_ramo(ramo):
+            esito = pr_automatica.riprendi(ramo, titolo_generico, argomenti.cache / "pr")
+            print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+            return 1 if esito["errore"] else 0
         cards = json.loads(CARDS.read_text(encoding="utf-8"))
         proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi)
+        if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:
+            # Nessuna fonte ha risposto (rete giù, GitHub irraggiungibile): non è «nessuna novità», è un giro non fatto. Systemd lo ritenta.
+            print(f"FALLITO: nessuna fonte ha risposto ({rapporto['fonti_fallite']} su {rapporto['fonti_totali']}): {'; '.join(rapporto['errori'][:4])}", file=sys.stderr)
+            return 1
         if not proposte:
             print(testo_rapporto(proposte, rapporto))
             print("Nessuna proposta oggi: niente file, niente PR.")
             return 0
         argomenti.out.mkdir(parents=True, exist_ok=True)
         file_json, file_md = argomenti.out / f"{oggi.isoformat()}.json", argomenti.out / f"{oggi.isoformat()}.md"
+        scritti = [file_json, file_md]
         file_json.write_text(json.dumps({"giorno": oggi.isoformat(), "schede": proposte}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         file_md.write_text(testo_rapporto(proposte, rapporto), encoding="utf-8")
         titolo = f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}"
-        esito = pr_automatica.pubblica(ramo, titolo, testo_rapporto(proposte, rapporto), [file_json, file_md],
-                                       f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}", apri_pr=argomenti.apri_pr)
-        print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip())
+        esito = pr_automatica.pubblica(ramo, titolo, testo_rapporto(proposte, rapporto), scritti,
+                                       f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}", argomenti.cache / "pr",
+                                       apri_pr=argomenti.apri_pr)
+        print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+        return 1 if esito["errore"] else 0
     except (pr_automatica.Errore, OSError, ValueError) as errore:
         print(f"RIFIUTATO: {errore}", file=sys.stderr)
+        if argomenti.apri_pr and scritti:
+            pr_automatica.ripristina(scritti)  # la copia torna pulita: il giro dopo riparte senza fermarsi
         return 1
-    return 0
 
 
 if __name__ == "__main__":

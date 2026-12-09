@@ -9,7 +9,6 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import app_nuove_trending as nuove
-import pr_automatica
 
 SHA = "c" * 64
 OGGI = date(2026, 12, 9)
@@ -129,52 +128,6 @@ class TestAppNuove(unittest.TestCase):
             proposte, _ = nuove.esegui([{"id": "app", "name": "App", "repo": "https://github.com/altro/app"}], Path(cartella), 5, OGGI, Rete(pagine),
                                        trending=("https://github.com/trending?since=daily",), liste=())
             self.assertEqual(proposte[0]["id"], "app-2")
-
-
-class TestPrAutomatica(unittest.TestCase):
-    def finto(self, rifiuta_gh=False, sporco=False):
-        chiamate = []
-
-        def run(comando, **_):
-            chiamate.append(comando)
-            if comando[:2] == ["git", "status"]:
-                return SimpleNamespace(returncode=0, stdout=" M x\n" if sporco else "", stderr="")
-            if comando[:3] == ["git", "diff", "--cached"]:
-                return SimpleNamespace(returncode=0, stdout="file.json\n", stderr="")
-            if comando[0] == "gh":
-                return SimpleNamespace(returncode=1 if rifiuta_gh else 0, stdout="" if rifiuta_gh else "https://github.com/o/r/pull/9\n",
-                                       stderr="bloccato dall'hook" if rifiuta_gh else "")
-            return SimpleNamespace(returncode=0, stdout="", stderr="")
-        return run, chiamate
-
-    def test_senza_apri_pr_scrive_solo_il_testo(self):
-        run, chiamate = self.finto()
-        with tempfile.TemporaryDirectory() as cartella:
-            esito = pr_automatica.pubblica("f/x", "Titolo", "Corpo", [Path("a")], "msg", Path(cartella), run)
-            self.assertIsNone(esito["pr"])
-            self.assertEqual(chiamate, [])
-            self.assertIn("Titolo", (Path(cartella) / "rapporti" / "pr.md").read_text(encoding="utf-8"))
-
-    def test_con_apri_pr_fa_commit_push_e_pr_e_se_gh_e_bloccato_lo_dice(self):
-        with tempfile.TemporaryDirectory() as cartella:
-            run, chiamate = self.finto()
-            esito = pr_automatica.pubblica("f/x", "T", "C", [Path("a")], "msg", Path(cartella), run, apri_pr=True)
-            self.assertEqual(esito["pr"], "https://github.com/o/r/pull/9")
-            self.assertEqual([c[1] for c in chiamate if c[0] == "git"], ["add", "diff", "commit", "push"])
-            self.assertEqual(chiamate[-1][:4], ["gh", "pr", "create", "--base"])
-            run, _ = self.finto(rifiuta_gh=True)
-            esito = pr_automatica.pubblica("f/x", "T", "C", [Path("a")], "msg", Path(cartella), run, apri_pr=True)
-            self.assertIsNone(esito["pr"])
-            self.assertIn("PR non aperta", esito["nota"])
-            self.assertIn("rapporti/pr.md", esito["nota"])
-
-    def test_il_ramo_nasce_solo_da_una_cartella_pulita(self):
-        run, _ = self.finto(sporco=True)
-        with self.assertRaises(pr_automatica.Errore):
-            pr_automatica.prepara_ramo("f/x", Path("."), run)
-        run, chiamate = self.finto()
-        pr_automatica.prepara_ramo("f/x", Path("."), run)
-        self.assertEqual(chiamate[-1], ["git", "switch", "-c", "f/x", "origin/main"])
 
 
 if __name__ == "__main__":

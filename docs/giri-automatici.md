@@ -10,11 +10,12 @@ Due script, non agenti: percorso fisso, nessuna valutazione a giudizio. Finiscon
 ## Dove girano
 
 Su una macchina con `gh` loggato dove `gh pr create` è permesso: AX42 o un Mac (il rinnovo mensile vuole `cargo`, e le letture Mac vogliono un Mac).
-Su VPS1 un controllo blocca `gh pr create`: lì gli script preparano ramo e testo in `rapporti/pr.md` e lo dicono (nessun errore).
+Su VPS1 un controllo blocca `gh pr create`: lì lo script va lanciato SENZA `--apri-pr` (`giro-con-pr.sh NOME --senza-pr`) e il testo resta in `CARTELLA_CACHE/NOME/pr/pr.md`. Con `--apri-pr` e `gh` che fallisce (login scaduto, hook) lo script esce con 1 e systemd lo ritenta: il ramo resta pushato e il giro dopo apre solo la PR che mancava.
 
 ```bash
 gh repo clone pampa-stack/shiftanything "$HOME/shiftanything-automatico"          # una volta: la copia dedicata
-# Linux (AX42), come utente:
+# Linux (AX42), SOLO come utente (le unità hanno ConditionUser=!root e il wrapper esce con 6 da root); con linger acceso partono anche senza login:
+loginctl enable-linger "$USER"
 mkdir -p ~/.config/systemd/user
 cp "$HOME/shiftanything-automatico/deploy/shiftanything-app-nuove."{service,timer} \
    "$HOME/shiftanything-automatico/deploy/shiftanything-controllo-mensile."{service,timer} ~/.config/systemd/user/

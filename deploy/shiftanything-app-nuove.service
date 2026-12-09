@@ -1,4 +1,6 @@
 [Unit]
+# Solo come servizio dell'utente (systemctl --user): da root il giro non parte (nessun User= qui: nel manager dell'utente non servirebbe).
+ConditionUser=!root
 Description=Cerca ogni giorno app desktop open source nuove e prepara le schede proposte (PR)
 StartLimitIntervalSec=2h
 StartLimitBurst=3
@@ -11,7 +13,7 @@ Environment=PATH=/usr/local/bin:/usr/bin:/bin:%h/.cargo/bin
 Environment=PYTHONDONTWRITEBYTECODE=1
 TimeoutStartSec=40min
 # Rete non ancora su dopo un riavvio: ritenta dopo 10 minuti, 3 avvii in tutto in 2 ore.
-# Copia mancante (2), giro già in corso (3) o copia modificata a mano (5) non passano aspettando.
+# Copia mancante (2), giro già in corso (3), copia modificata a mano (5) o avvio da root (6) non passano aspettando.
 Restart=on-failure
 RestartSec=10min
-RestartPreventExitStatus=2 3 5
+RestartPreventExitStatus=2 3 5 6

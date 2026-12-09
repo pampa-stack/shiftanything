@@ -5,19 +5,19 @@ Gli esiti di `auto-checked-platforms.json` scadono dopo 30 giorni (`STALE_DAYS`)
 (percorso fisso, nessuna valutazione) che li rinnova ogni mese, nell'ordine scritto in
 `docs/verification/standard-installabile/README.md`:
 
-1. ramo `f/controllo-automatico-AAAA-MM` da origin/main (con `--apri-pr`);
+1. ramo `f/controllo-automatico-AAAA-MM-GG` da origin/main (con `--apri-pr`; se esiste già online il giro non rifà niente: apre solo la PR che mancava);
 2. `picks`: la scelta del pacchetto del launcher (serve `cargo`: AX42 o un Mac, mai VPS1; senza, lo script si ferma e lo dice);
 3. le letture Mac: su un Mac `mac-list` + `lettura_statica_mac.py` (rilegge solo i file cambiati: ciò che è già in
    `lettura-mac.json` si salta); altrove si riusa `lettura-mac.json` com'è e si scrive nella PR che le letture non sono rinnovate;
 4. `build` (una richiesta all'API di GitHub per repository, in cache), poi gli archivi Linux (`lettura_archivio_linux.py` +
    `linux-merge`) e le voci Windows (`windows-da-esiti`);
 5. `check` del dato, `counts` prima e dopo, il test del controllo automatico;
-6. commit dei soli file del controllo e PR con i conteggi (`--apri-pr`; altrimenti solo `rapporti/pr.md`).
+6. commit dei soli file del controllo e PR con i conteggi (`--apri-pr`; altrimenti solo il testo in `CARTELLA/pr/pr.md`, fuori dalla copia).
 
     python3 tools/controllo_automatico_mensile.py --cache CARTELLA [--apri-pr] [--picks FILE]
 
 `--picks FILE` salta il passo 2 e usa un risultato di `picks` già fatto (per chi non ha cargo). Non c'è nessun merge: la PR resta
-aperta per una persona, che guarda i conteggi. Un passo che fallisce ferma tutto prima del commit (esce con 1, scrive quale).
+aperta per una persona, che guarda i conteggi. Un passo che fallisce ferma tutto prima del commit (esce con 1, scrive quale, e riporta i file del controllo com'erano). Esce con 1 anche se `gh pr create` fallisce.
 Il timer: `deploy/shiftanything-controllo-mensile.timer` (il giorno 1 e il 15 di ogni mese: un esito vale 30 giorni, uno al mese lascerebbe buchi).
 """
 
@@ -109,25 +109,30 @@ def testo_pr(oggi, prima, dopo, note):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cache", required=True, type=Path)
+    parser.add_argument("--cache", required=True, type=Path, help="cartella di lavoro (e dove va il testo della PR)")
     parser.add_argument("--picks", type=Path, help="un risultato di `picks` già fatto: salta cargo")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
     argomenti = parser.parse_args(argv)
     oggi = datetime.now(timezone.utc).date().isoformat()
-    ramo = f"f/controllo-automatico-{oggi[:7]}"
+    ramo = f"f/controllo-automatico-{oggi}"  # la data intera: un giro al giorno al massimo, il 1 e il 15 non si pestano mai
+    titolo = f"Controllo automatico: rinnovo del {oggi}"
     try:
-        if argomenti.apri_pr:
-            pr_automatica.prepara_ramo(ramo)
+        if argomenti.apri_pr and not pr_automatica.prepara_ramo(ramo):
+            esito = pr_automatica.riprendi(ramo, titolo, argomenti.cache / "pr")
+            print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+            return 1 if esito["errore"] else 0
         prima, dopo, note = giro(argomenti.cache, picks=argomenti.picks)
-        titolo = f"Controllo automatico: rinnovo di {oggi[:7]}"
-        esito = pr_automatica.pubblica(ramo, titolo, testo_pr(oggi, prima, dopo, note), FILE_DEL_CONTROLLO, titolo, apri_pr=argomenti.apri_pr)
-        print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip())
+        esito = pr_automatica.pubblica(ramo, titolo, testo_pr(oggi, prima, dopo, note), FILE_DEL_CONTROLLO, titolo, argomenti.cache / "pr",
+                                       apri_pr=argomenti.apri_pr)
+        print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
         for sistema in SISTEMI:
             print(f"  {sistema}: {prima.get(sistema, {}).get('dopo')} → {dopo.get(sistema, {}).get('dopo')}")
+        return 1 if esito["errore"] else 0
     except (Fermo, pr_automatica.Errore, OSError, ValueError, subprocess.TimeoutExpired) as errore:
         print(f"FERMO: {errore}", file=sys.stderr)
+        if argomenti.apri_pr:
+            pr_automatica.ripristina(FILE_DEL_CONTROLLO)  # i file del controllo tornano come in origin/main: la copia resta pulita per il retry
         return 1
-    return 0
 
 
 if __name__ == "__main__":

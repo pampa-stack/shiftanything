@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Il giro automatico che finisce in una PR: `app-nuove` (ogni giorno) o `controllo-mensile` (1 e 15).
 # Lo lancia un timer (deploy/shiftanything-app-nuove.timer, deploy/shiftanything-controllo-mensile.timer) su una macchina con `gh`
-# loggato dove `gh pr create` è permesso; sulle altre (VPS1) lo script prepara il ramo e il testo in rapporti/pr.md e lo dice.
+# loggato dove `gh pr create` è permesso; sulle altre (VPS1) si lancia con --senza-pr (il testo resta in CACHE/NOME/pr/pr.md, fuori dalla copia).
 # Usa una copia dedicata del repo (mai un worktree di lavoro) e il login di `gh` già presente: nessun token nuovo.
 #
 #   giro-con-pr.sh app-nuove|controllo-mensile [--senza-pr]
@@ -9,12 +9,17 @@
 # Variabili d'ambiente, tutte facoltative:
 #   SHIFT_COPIA_AUTOMATICA  copia dedicata (predefinita: $HOME/shiftanything-automatico; si crea con `gh repo clone pampa-stack/shiftanything`)
 #   SHIFT_CACHE_AUTOMATICA  cartella che ricorda i giri (predefinita: $HOME/.cache/shiftanything-automatico)
-# Esce con 2 se la copia manca, 3 se un altro giro è in corso, 5 se la copia ha modifiche a mano, 1 se lo script Python si ferma.
+# Esce con 2 se la copia manca, 3 se un altro giro è in corso, 5 se la copia ha modifiche a mano, 6 se lo lanci da root, 1 se lo script Python
+# si ferma o `gh pr create` fallisce. Si installa solo come servizio dell'utente (`systemctl --user`, docs/giri-automatici.md): da root non parte.
 set -euo pipefail
 
 main() {
   local nome="${1:-}"
   shift || true
+  if [ "$(id -u)" = 0 ]; then
+    echo "Il giro automatico non parte da root: installa le unità con systemctl --user (docs/giri-automatici.md)" >&2
+    exit 6
+  fi
   local copia="${SHIFT_COPIA_AUTOMATICA:-$HOME/shiftanything-automatico}"
   local cache="${SHIFT_CACHE_AUTOMATICA:-$HOME/.cache/shiftanything-automatico}"
   local script

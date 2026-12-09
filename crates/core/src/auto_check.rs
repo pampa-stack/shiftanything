@@ -322,15 +322,24 @@ pub fn add_checked_assets(repo: &str, tag: &str, assets: &mut Vec<crate::release
 
 /// Whether a third-party download URL stays inside the app author's own
 /// repository or domain: `https://github.com/<repo>/releases/download/…` or
-/// the host of the card's own website. Anything else is refused, even with a
-/// hash, and "by name" entries without a URL never reach an install.
+/// the host of the card's own website with its subdomains (`cdn`, `download`,
+/// …). A shared host (`github.io`, `sourceforge.net`, …) never proves
+/// anything, and neither does a third-party packager: anything else is
+/// refused, even with a hash, and "by name" entries without a URL never reach
+/// an install.
 pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
     let Some(host) = https_host(url) else { return false };
     if host == "github.com" {
         let prefix = format!("https://github.com/{}/releases/download/", app.release_repository()).to_ascii_lowercase();
         return url.to_ascii_lowercase().starts_with(&prefix);
     }
-    host == app.website().trim_start_matches("https://").trim_start_matches("http://").split('/').next().unwrap_or_default().to_ascii_lowercase()
+    let site = app.website().trim_start_matches("https://").trim_start_matches("http://").split('/').next().unwrap_or_default().to_ascii_lowercase();
+    let parent = site.strip_prefix("www.").unwrap_or(&site);
+    // Hosts shared between unrelated projects: only the exact site host counts.
+    if ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"].contains(&parent) {
+        return host == site;
+    }
+    host == parent || host.ends_with(&format!(".{parent}"))
 }
 
 /// The host of an `https://` URL without user, port, query or fragment tricks.
@@ -639,6 +648,9 @@ mod tests {
         assert!(third_party_url_ok(&app, url));
         assert!(!third_party_url_ok(&app, "https://evil.example/Handy.exe"));
         assert!(!third_party_url_ok(&app, "http://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe"));
+        // The card's own subdomains pass (cdn, download, …), a shared host never does.
+        assert!(third_party_url_ok(&crate::curated::ELEMENT, "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.36.exe"));
+        assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://todesktop.example/Element%20Setup%201.12.36.exe"));
     }
 
     #[test]

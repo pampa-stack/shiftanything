@@ -86,6 +86,13 @@ class ThirdChannel(unittest.TestCase):
         bad = "https://gimlet.example/files/gimlet-1.2.3-win-x64%2F..%2Fevil.exe"
         self.assertIn("escape", third.evaluate(card(), 5000, release(), "windows/x64", DAY, record("winget", bad))["why"])
 
+    def test_tag_che_il_launcher_non_legge_non_prende_il_tasto(self):
+        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe"
+        bad = release(tag="3.6.1rel")
+        row = third.evaluate(card(), 5000, bad, "windows/x64", DAY, record("winget", url, version="3.6.1"))
+        self.assertFalse(row["passes"])
+        self.assertIn("tag", row["why"])
+
     def test_file_di_un_altra_versione_non_lega_questa_release(self):
         url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe"
         rec = record("winget", url)

@@ -204,6 +204,10 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
     tag = release.get("tag_name")
     if tag is None:
         return no("nessuna release")
+    # Il launcher legge la versione solo da un tag in chiaro (`version::parse`): un tag che non si
+    # legge non installa mai («la versione scelta non è ancora disponibile»), quindi non prende il tasto.
+    if not re.fullmatch(r"[vV]?\d+\.\d+(?:\.\d+)?", str(tag)):
+        return no("tag che il launcher non legge come versione")
     # Il file del canale terzo deve essere della stessa versione della release legata: tag e
     # file viaggiano insieme come nel digest, o l'esito descriverebbe un pacchetto di un'altra versione.
     if third.get("version"):

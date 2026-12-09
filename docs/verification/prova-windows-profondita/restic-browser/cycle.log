@@ -1,0 +1,47 @@
+##### step a 2026-12-09T11:09:55Z
+BUILT-FROM commit=b475822918a039a75407b7b396e0f8b2824a1ca3 launcher-binary-sha256=f0af580b43595e5fe36062bc2f1d504b6a59225789814378626f036bb784c61e
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 389
+### detect
+RECIPE Restic Browser repo=emuell/restic-browser entry: tag=v0.3.3 file=Restic-Browser-v0.3.3-windows.zip kind=PortableZip bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+BEFORE none
+EXIT=0
+### install
+RECIPE Restic Browser repo=emuell/restic-browser entry: tag=v0.3.3 file=Restic-Browser-v0.3.3-windows.zip kind=PortableZip bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+BEFORE none
+AFTER version=0.3.3 source=Launcher location=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+VERIFIED Restic-Browser-v0.3.3-windows.zip v0.3.3 bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+LOCATION_EXISTS true
+PASS install 0.8s: Restic Browser installed: 0.3.3
+EXIT=0
+OUTCOME install INSTALLED
+FOLDER_EXISTS=True
+HKCU_ENTRIES=
+IN_FOLDER Restic-Browser.exe
+RECORD_FILE=True
+SNAP after-install 389
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-09T11:10:01Z
+BUILT-FROM commit=b475822918a039a75407b7b396e0f8b2824a1ca3 launcher-binary-sha256=f0af580b43595e5fe36062bc2f1d504b6a59225789814378626f036bb784c61e
+### detect
+RECIPE Restic Browser repo=emuell/restic-browser entry: tag=v0.3.3 file=Restic-Browser-v0.3.3-windows.zip kind=PortableZip bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+BEFORE version=0.3.3 source=Launcher location=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+EXIT=0
+### uninstall
+RECIPE Restic Browser repo=emuell/restic-browser entry: tag=v0.3.3 file=Restic-Browser-v0.3.3-windows.zip kind=PortableZip bytes=4137452 sha256=1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef
+BEFORE version=0.3.3 source=Launcher location=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\restic-browser\Restic-Browser.exe package=
+AFTER none
+PASS uninstall 0.4s: Restic Browser was removed
+EXIT=0
+OUTCOME uninstall REMOVED
+##### step c 2026-12-09T11:10:04Z
+BUILT-FROM commit=b475822918a039a75407b7b396e0f8b2824a1ca3 launcher-binary-sha256=f0af580b43595e5fe36062bc2f1d504b6a59225789814378626f036bb784c61e
+SNAP after-remove 389
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+GENERIC_RECORD_LEFT=False
+PROCESSES_LEFT=0
+CYCLE_DONE restic-browser

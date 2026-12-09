@@ -1,0 +1,37 @@
+NOW_UTC=2026-12-09T20:30:00.1982384Z
+### C:\ProgramData\whesvc (files with their dates)
+2026-11-29T07:39:39.4103062Z 1 ProgramData\whesvc\sys_perf_summary
+2026-12-08T01:48:55.3879232Z 64178 ProgramData\whesvc\sys_perf_summary\sys_perf_long_input_delay\sys_perf_long_input_delay_2026-12-08_01_48_55_391.json
+2026-12-08T02:28:30.7988899Z 520252 ProgramData\whesvc\sys_perf_summary\sys_perf_input_delays\sys_perf_input_delays_2026-12-08_02_28_30_800.json
+2026-12-08T05:22:02.7146989Z 448 ProgramData\whesvc\app_crashes_summary\app_crashes_summary_2026-12-08_05_22_02_718.json
+2026-12-08T07:18:24.8479185Z 458 ProgramData\whesvc\app_crashes_summary\app_crashes_summary_2026-12-08_07_18_24_848.json
+2026-12-08T12:12:25.8065292Z 458 ProgramData\whesvc\app_crashes_summary\app_crashes_summary_2026-12-08_12_12_25_808.json
+2026-12-08T20:55:30.3420370Z 473 ProgramData\whesvc\app_crashes_summary\app_crashes_summary_2026-12-08_20_55_30_342.json
+2026-12-08T21:37:53.5454298Z 523 ProgramData\whesvc\app_crashes_summary\app_crashes_summary_2026-12-08_21_37_53_546.json
+2026-12-09T00:53:26.6595141Z 479 ProgramData\whesvc\app_crashes_summary\app_crashes_summary_2026-12-09_00_53_26_660.json
+2026-12-09T00:53:26.6595141Z 1 ProgramData\whesvc\app_crashes_summary
+2026-12-09T03:28:11.1267990Z 406770 ProgramData\whesvc\sys_perf_summary\sys_perf_input_delays\sys_perf_input_delays_2026-12-09_03_28_11_130.json
+2026-12-09T03:28:11.1316576Z 1 ProgramData\whesvc\sys_perf_summary\sys_perf_input_delays
+2026-12-09T03:28:14.2203627Z 64628 ProgramData\whesvc\sys_perf_summary\sys_perf_long_input_delay\sys_perf_long_input_delay_2026-12-09_03_28_14_226.json
+2026-12-09T03:28:14.2429622Z 1 ProgramData\whesvc\sys_perf_summary\sys_perf_long_input_delay
+2026-12-09T15:49:36.1617500Z 3005 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_15_49_36_164.json
+2026-12-09T16:21:36.4973006Z 3005 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_16_21_36_498.json
+2026-12-09T16:52:36.7687947Z 3054 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_16_52_36_772.json
+2026-12-09T17:23:37.0414210Z 3054 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_17_23_37_042.json
+2026-12-09T17:54:37.3515105Z 3055 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_17_54_37_353.json
+2026-12-09T18:25:37.6729991Z 3055 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_18_25_37_677.json
+2026-12-09T18:56:38.0235993Z 3055 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_18_56_38_026.json
+2026-12-09T19:27:38.3059945Z 3055 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_19_27_38_310.json
+2026-12-09T19:58:38.6405380Z 3055 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_19_58_38_643.json
+2026-12-09T20:29:38.9249700Z 3100 ProgramData\whesvc\pool_tags_summary\pool_tags_summary_2026-12-09_20_29_38_925.json
+2026-12-09T20:29:38.9249700Z 1 ProgramData\whesvc\pool_tags_summary
+WHESVC_FILES=20
+### what changed under the three folders in the last 3 hours, by top-level folder below the base
+    8  C:\ProgramData|Microsoft\Windows Defender\Scans
+    6  C:\ProgramData|Whesvc\pool_tags_summary
+    5  C:\ProgramData|Microsoft\Diagnosis\AggregatorStorage
+    5  C:\ProgramData|Microsoft\Search\Data
+    3  C:\ProgramData|Microsoft\Windows\AppRepository
+    1  C:\ProgramData|Microsoft\User Account Pictures
+    1  C:\ProgramData|USOPrivate\UpdateStore
+    1  C:\ProgramData|Microsoft\EdgeUpdate\Log

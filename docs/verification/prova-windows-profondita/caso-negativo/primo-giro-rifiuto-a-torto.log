@@ -1,0 +1,27 @@
+BUILT-FROM commit=b475822918a039a75407b7b396e0f8b2824a1ca3 launcher-binary-sha256=452fe76bcfea4aae4d7e4f7b0c9cee5e3f1fb646c59c9977f58e1744958ff03a
+STAND_IN_SETUP sha256=2c64665602fc9ee93ac75fd77a1ea60af77de64b0748f59f24faf651f82d6945 bytes=159248
+REMOVED_LEFTOVER_FOLDER
+### identify
+IDENTIFIED kind=NSIS setup asks_administrator=false
+EXIT=0 SECONDS=0.1
+### control: not armed (the setup writes only into the account's folder)
+STATE probe_dropped_file=False account_folder_exists=False account_folder_files=0 record_kept=False
+Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\whesvc\\pool_tags_summary\\pool_tags_summary_2026-12-09_20_29_38_925.json added), which the launcher does not do. Nothing was kept."
+EXIT=1 SECONDS=1.1
+STATE probe_dropped_file=False account_folder_exists=False account_folder_files=0 record_kept=False
+Error: "The system cannot find the file specified. (os error 2)"
+EXIT=1 SECONDS=0.2
+STATE probe_dropped_file=False account_folder_exists=False account_folder_files=0 record_kept=False
+### armed: the setup also writes C:\ProgramData\w7probe\dropped.txt, a file in a folder that was there before
+ARMED probe_arm_file=True
+wrote C:\ProgramData\w7probe\dropped.txt
+Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\w7probe\\dropped.txt added), which the launcher does not do. Nothing was kept."
+EXIT=1 SECONDS=1.1
+STATE probe_dropped_file=True account_folder_exists=False account_folder_files=0 record_kept=False
+### after the refusal: a second install attempt, to see that nothing was left half-done
+wrote C:\ProgramData\w7probe\dropped.txt
+Error: "W7Hostile's installer wrote for the whole computer (c:\\programdata\\w7probe\\dropped.txt changed), which the launcher does not do. Nothing was kept."
+EXIT=1 SECONDS=1.1
+STATE probe_dropped_file=True account_folder_exists=False account_folder_files=0 record_kept=False
+### cleanup of the stand-in's own file (exact path)
+STATE probe_dropped_file=False account_folder_exists=False account_folder_files=0 record_kept=False

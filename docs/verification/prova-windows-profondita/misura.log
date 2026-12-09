@@ -1,0 +1,20 @@
+BUILT-FROM commit=b475822918a039a75407b7b396e0f8b2824a1ca3 launcher-binary-sha256=2b9b8a3b672176667502e3d301a5b0ceaf3d7c0f9866112aa66194f0f2ee2f97
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+MEASURE_EXIT=0 WALL_SECONDS=1
+DEEP_LIMIT 1000000
+EXCLUDED microsoft/windows defender: Defender's scans, logs and signature updates
+EXCLUDED microsoft/windows/wer: Windows Error Reporting's queue of reports
+EXCLUDED microsoft/network/downloader: BITS' state files, rewritten while anything downloads
+EXCLUDED microsoft/search/data: the Windows Search index
+EXCLUDED microsoft/diagnosis: diagnostic data Windows collects
+EXCLUDED usoprivate: Update Orchestrator's state
+EXCLUDED usoshared: Update Orchestrator's logs
+READ 1 ms=198 entries=25016 registry_values=2475 files_and_folders=22541 uninstall_keys=121 top_level_folders=49
+READ 2 ms=150 entries=25016 registry_values=2475 files_and_folders=22541 uninstall_keys=121 top_level_folders=49
+READ 3 ms=163 entries=25016 registry_values=2475 files_and_folders=22541 uninstall_keys=121 top_level_folders=49
+READ 4 ms=168 entries=25016 registry_values=2475 files_and_folders=22541 uninstall_keys=121 top_level_folders=49
+DIFF first-vs-last count=0
+WHOAMI_GROUPS_ADMIN=True  (this job's own token, the agent's)
+C_USED_GB=119.07

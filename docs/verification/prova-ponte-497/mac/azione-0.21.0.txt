@@ -1,0 +1,15 @@
+(uscita di pp497-run.sh + pp497-do.sh, 9 dic 2026, Air, profilo HOME=~/lavori/prova-ponte-497/home0.21.0)
+ora: 2026-12-09T14:58:21Z
+plist prima: 0.21.0
+PIDs: 97210
+finestre: solo "Sh*ftAnything" layer 0 (nessun dialogo di sistema)
+== PRIMA 2026-12-09T14:59:14Z
+6 AXGroup | Aggiornamento di Sh*ftAnything
+8 AXStaticText | Aggiornamento Sh*ftAnything 0.26.0
+9 AXStaticText | Versione in uso: 0.21.0
+== AZIONE 2026-12-09T14:59:16Z
+1 AXButton | Installa
+ONE UPDATER INSTALL ACTION status=0
+== DOPO 2026-12-09T14:59:42Z (dopo 25 s)
+plist: 0.26.0
+PIDs ora: 97467   (prima 97210)

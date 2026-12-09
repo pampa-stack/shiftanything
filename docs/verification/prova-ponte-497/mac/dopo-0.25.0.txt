@@ -1,0 +1,15 @@
+binario 0.26.0 del DMG pubblicato: a239fe8b5998
+ora: 2026-12-09T15:06:07Z
+Info.plist: 0.26.0
+binario installato: a239fe8b5998 UGUALE-al-DMG
+codesign verify: ok
+<home>/lavori/prova-ponte-497/p0.25.0/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+pid: 3837
+snapshot:
+{'launcher_update': {'current': '0.26.0', 'status': 'idle', 'last_check': {'outcome': 'up_to_date', 'at': 1796828714}}}
+banner aggiornamento nell'app:
+(righe sopra:        0 con 'Versione in uso')
+finestre:
+Sh*ftAnything |  | layer 0
+Sh*ftAnything |  | layer 0

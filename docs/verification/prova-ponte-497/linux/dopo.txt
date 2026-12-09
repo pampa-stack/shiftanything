@@ -1,0 +1,6 @@
+2026-12-09T15:18:19Z
+shiftanything	0.26.0
+shiftanything 0.26.0
+b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2  /usr/bin/shiftanything
+8027 /usr/bin/shiftanything
+{'current': '0.26.0', 'status': 'idle', 'last_check': {'outcome': 'up_to_date', 'at': 1796829496}}

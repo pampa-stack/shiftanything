@@ -1,0 +1,10 @@
+Contenitore Docker usa e getta shift-ponte-497 (ubuntu:24.04, non privilegiato, nessuna porta), DEB ufficiale 0.24.0
+(SHA-256 79827d57..., uguale a SHA256SUMS.txt di v0.24.0), polkitd, D-Bus di sistema, Xvfb 1440x900 (qui 1600x1000, ritagliato).
+Profilo separato HOME=/home/ubuntu/prof. Regola polkit temporanea: solo /usr/bin/shiftanything --install-update-deb <tmp>/shiftanything.deb <sha256> 0.26.0 (utente ubuntu).
+La prova non verifica il dialogo di autenticazione interattivo.
+Prima: dpkg 0.24.0, binario 6c4412f4..., snapshot current=0.24.0 status=available available_version=0.26.0
+pid_before=7148
+2026-12-09T15:18:01Z
+click Installa (1390,70) inviato (xdotool)
+2026-12-09T15:18:10Z
+dpkg=0.26.0 pid_after=8027

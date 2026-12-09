@@ -1,0 +1,6 @@
+ora: 2026-12-09T15:04:24Z
+plist prima: 0.25.0
+PIDs: 3718 
+finestre:
+Sh*ftAnything |  | layer 0
+Sh*ftAnything |  | layer 0

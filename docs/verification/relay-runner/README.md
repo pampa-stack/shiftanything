@@ -31,3 +31,13 @@ restarted by hand.
 
 `prove/selftest-runner.ps1` runs fake jobs through the runner's single-run mode (`-JobFile`, `-OutFile`): a job that sleeps past its limit,
 a job that starts an app detached, and a bystander process. It prints PASS or FAIL for each check.
+
+## Installed and tried (9 Dec 2026, VM A)
+
+The selftest gave PASS on all nine checks. Installed as `C:\sq\runner-main.ps1` (the old file is `C:\sq\runner-main.ps1.before486`). Through the
+real relay: a job with `# runner-timeout-secs: 10` that sleeps 200 s was stopped after 10 s with the TIMEOUT line, the next job (it starts
+notepad detached) was taken at once and returned in 2 s.
+
+Open point: the scheduled task `shift-relay-runner` stays in state `Queued` and does not start the runner by itself (a stop and start did
+not change it). The runner in use was started by hand in the logged-in session (`powershell -File C:\sq\runner-main.ps1`). After a VM
+restart the runner must be started again until the task is repaired.

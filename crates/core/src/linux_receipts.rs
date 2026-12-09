@@ -461,17 +461,33 @@ mod tests {
             let stems: Vec<&str> = app.stems().collect();
             let new = unreviewed(app, "99.0.0");
             assert!(picked(app, &new).is_none(), "{id}: a new install still needs a receipt");
-            let update = crate::platform::pick_asset_for_update(&new, &stems, LINUX, &[PackageKind::AppImage]);
+            let installed = crate::version::parse("0.0.1");
+            let update = crate::platform::pick_asset_for_update_from(&new, &stems, LINUX, &[PackageKind::AppImage], installed.as_ref());
             assert_eq!(update.map(|(asset, kind)| (asset.name.as_str(), kind)), Some((new.assets[0].name.as_str(), PackageKind::AppImage)), "{id}");
-            assert!(crate::platform::has_package_for_update(app, &new, LINUX), "{id}: the newest release is not stood in for");
+            assert!(
+                crate::platform::has_package_for_update_from(app, &new, LINUX, installed.as_ref()),
+                "{id}: the newest release is not stood in for"
+            );
             // No published hash: nothing is offered.
             let mut bare = unreviewed(app, "99.0.0");
             bare.assets[0].sha256 = None;
-            assert!(crate::platform::pick_asset_for_update(&bare, &stems, LINUX, &[PackageKind::AppImage]).is_none(), "{id}");
+            assert!(
+                crate::platform::pick_asset_for_update_from(&bare, &stems, LINUX, &[PackageKind::AppImage], installed.as_ref()).is_none(),
+                "{id}"
+            );
             // Not the app's own release.
             let mut mirror = unreviewed(app, "99.0.0");
             mirror.assets[0].url = "https://example.com/mirror.AppImage".into();
-            assert!(crate::platform::pick_asset_for_update(&mirror, &stems, LINUX, &[PackageKind::AppImage]).is_none(), "{id}");
+            assert!(
+                crate::platform::pick_asset_for_update_from(&mirror, &stems, LINUX, &[PackageKind::AppImage], installed.as_ref()).is_none(),
+                "{id}"
+            );
+            // An installed version newer than the release: no way back.
+            let newer = crate::version::parse("100.0.0");
+            assert!(
+                crate::platform::pick_asset_for_update_from(&new, &stems, LINUX, &[PackageKind::AppImage], newer.as_ref()).is_none(),
+                "{id}: no downgrade"
+            );
         }
     }
 

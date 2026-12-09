@@ -174,7 +174,7 @@ impl Platform {
 
     /// Asset platform tokens to try, best first. Windows can fall back to emulated builds.
     /// macOS prefers universal builds and only accepts packages with code for the current CPU.
-    fn tokens(self) -> &'static [&'static str] {
+    pub(crate) fn tokens(self) -> &'static [&'static str] {
         match (self.os, self.arch) {
             (Os::Windows, Arch::X64) => &["windows-x64", "windows-x86"],
             (Os::Windows, Arch::X86) => &["windows-x86"],

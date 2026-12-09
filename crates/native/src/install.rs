@@ -572,7 +572,7 @@ fn install_at_with_profile(
         }
         None => {
             // An installed copy follows its author's newer release when that package passes the checks now (#495).
-            bind_or_follow_author(app, release, asset, kind, existing)?;
+            bind_or_follow_author(app, release, asset, kind, existing, job.http)?;
             #[cfg(windows)]
             if release::reviewed_windows_msi_repo(app.id).is_some() {
                 if kind != PackageKind::Msi {
@@ -1044,18 +1044,52 @@ fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: Pac
             artcraft_launcher_core::live_update::accepts(&artcraft_launcher_core::auto_check::active(), target, release, asset, kind)
         })
 }
-/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author. On a Mac the
-/// copy on the disk must be signed by the team the new package is checked against.
-fn bind_or_follow_author(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, existing: Option<&Installed>) -> Result<(), String> {
+/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author. An update goes
+/// through the checks of an install: name, tag and version agree, GitHub publishes the SHA-256 in hand for this very file, and on a
+/// Mac the copy on the disk carries the team the new package is checked against (the package itself passes codesign and
+/// notarization in the install, with that team pinned).
+fn bind_or_follow_author(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    kind: PackageKind,
+    existing: Option<&Installed>,
+    http: &Http,
+) -> Result<(), String> {
     if !live_update_bound(app, release, asset, kind, existing) {
         return bind_artifact_version(app, release, asset);
     }
+    bind_coherence(app, release, asset)?;
+    confirm_digest_with_github(app, release, asset, http)?;
     match existing {
-        Some(copy) if cfg!(target_os = "macos") && matches!(kind, PackageKind::Dmg | PackageKind::MacZip) => {
-            mac_publisher::same_publisher_as_installed(app, Path::new(&copy.location), process::run_with_output)
-        }
+        Some(copy) if matches!(kind, PackageKind::Dmg | PackageKind::MacZip) => update_keeps_the_signer(app, release, copy),
         _ => Ok(()),
     }
+}
+
+/// On a Mac: the installed copy must be signed by the team the new package will be checked against.
+#[cfg(target_os = "macos")]
+fn update_keeps_the_signer(app: &CraftApp, release: &Release, copy: &Installed) -> Result<(), String> {
+    let team = macos::Expect::release(app, release).team.map(str::to_string);
+    mac_publisher::same_publisher_as_installed(app, team.as_deref(), Path::new(&copy.location), process::run_with_output)
+}
+
+#[cfg(not(target_os = "macos"))]
+fn update_keeps_the_signer(_app: &CraftApp, _release: &Release, _copy: &Installed) -> Result<(), String> {
+    Ok(())
+}
+
+/// The SHA-256 the download is checked against is the one GitHub publishes for this file: asked again of GitHub, for this tag.
+fn confirm_digest_with_github(app: &CraftApp, release: &Release, asset: &Asset, http: &Http) -> Result<(), String> {
+    let repo = app.release_repository();
+    let url = format!("https://api.github.com/repos/{repo}/releases/tags/{}", release.tag);
+    let json = http
+        .get_text(&url)
+        .map_err(|why| format!("couldn't confirm {}'s checksum with GitHub ({why}), so it wasn't updated.", app.name))?
+        .ok_or_else(|| format!("GitHub has no release {} of {}, so it wasn't updated.", release.tag, app.name))?;
+    artcraft_launcher_core::live_update::digest_is_published(&json, repo, asset)
+        .then_some(())
+        .ok_or_else(|| format!("GitHub does not publish the checksum in hand for {}, so it wasn't updated.", asset.name))
 }
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
@@ -1273,6 +1307,13 @@ pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &A
             .then_some(())
             .ok_or_else(mismatch);
     }
+    bind_coherence(app, release, asset)
+}
+
+/// Name, tag and version agree: the version in the file's name and the tag in its address are the release's, and the file's name is
+/// the address's. What every install and every update of a package passes (#495).
+pub(crate) fn bind_coherence(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
+    let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
     let release_version = release.version.as_ref();
 
     // The version in the asset filename (`<stem>-<version>-<os>-<arch>.<ext>`), when it carries one.
@@ -2945,6 +2986,7 @@ mod archivi_gz;
 #[cfg(target_os = "linux")]
 pub(crate) mod servizio;
 
+#[cfg(any(target_os = "macos", test))]
 pub(crate) mod mac_publisher;
 
 #[cfg(target_os = "macos")]
@@ -7305,6 +7347,26 @@ mod checked_update_tests {
     use std::collections::BTreeMap;
 
     use super::*;
+
+    /// #495 review: an update passes the same name/tag/version coherence as an install: a feed that says 2.0.0 while the file and
+    /// its address are the 1.0.0 release is refused.
+    #[test]
+    fn an_update_passes_the_coherence_of_an_install() {
+        let app = *CraftApp::by_id("photocraft").unwrap();
+        let release = Release { tag: "v2.0.0".into(), version: artcraft_launcher_core::version::parse("2.0.0"), ..Default::default() };
+        let asset = |name: &str, tag: &str| Asset {
+            name: name.into(),
+            size: 5,
+            url: format!("{}{tag}/{name}", release::download_prefix(app.repo)),
+            sha256: Some("e".repeat(64)),
+        };
+        assert!(bind_coherence(&app, &release, &asset("photocraft-2.0.0-linux-x86_64.AppImage", "v2.0.0")).is_ok());
+        assert!(bind_coherence(&app, &release, &asset("photocraft-1.0.0-linux-x86_64.AppImage", "v2.0.0")).is_err(), "the name is another version");
+        assert!(
+            bind_coherence(&app, &release, &asset("photocraft-2.0.0-linux-x86_64.AppImage", "v1.0.0")).is_err(),
+            "the address is another release"
+        );
+    }
 
     /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the
     /// check has expired (security review of #455).

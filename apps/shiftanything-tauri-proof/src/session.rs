@@ -213,7 +213,7 @@ fn compatible_asset_inner<'a>(
     version: Option<&artcraft_launcher_core::version::Version>,
     auto: &artcraft_launcher_core::auto_check::AutoChecked,
 ) -> Option<&'a Asset> {
-    let allowed = match platform.os {
+    let allowed: &[PackageKind] = match platform.os {
         Os::Linux if (app.id, app.repo) == (NAPS2.id, NAPS2.repo) => &[PackageKind::Flatpak],
         Os::Linux if (app.id, app.repo) == (UMI_OCR.id, UMI_OCR.repo) => &[PackageKind::TarXz],
         Os::Linux if artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo).is_some() => &[PackageKind::TarGzFolder],
@@ -226,6 +226,8 @@ fn compatible_asset_inner<'a>(
         // Passed the automatic check (#208): an AppImage needs nothing written for the app.
         Os::Linux if artcraft_launcher_core::auto_check::checked(auto, &app.stems().collect::<Vec<_>>(), platform) => &[PackageKind::AppImage],
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
+        // An installed copy follows its author (#495): any format an update follows on Linux; the update itself asks for the recipe.
+        Os::Linux if installed => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Deb],
         Os::Linux => return None,
         _ => platform.download_kinds(),
     };

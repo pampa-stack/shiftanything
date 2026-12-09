@@ -24,6 +24,8 @@ $Staging = "$StdLocal\ShiftAnything\staging"
 Gen 'remove w7staging W7Staging'
 "OUTCOME remove => $(if ($global:LastCode -eq 0) { 'REMOVED' } else { 'FAILED' })"
 Remove-Item "$StdLocal\ShiftAnything\generic-proof-w7staging.json" -Force -ErrorAction SilentlyContinue
+"### the next startup retries the folder the open file kept"
+Gen 'sweep'
 "CHECK account-folder-exists=$(Test-Path -LiteralPath $Folder)"
 $rec = "$StdLocal\ShiftAnything\windows-generic.json"
 "CHECK record-has-w7staging=$((Test-Path -LiteralPath $rec) -and ((Get-Content $rec -Raw) -match 'w7staging'))"

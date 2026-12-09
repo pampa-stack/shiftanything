@@ -63,6 +63,13 @@ if ((Test-Path -LiteralPath $rec) -and ((Get-Content $rec -Raw) -match '"w7stagi
 if (Test-Path -LiteralPath $Folder) { Remove-Item -LiteralPath $Folder -Recurse -Force; 'PRECLEAN_ACCOUNT_FOLDER' }
 Remove-Item "$StdLocal\ShiftAnything\generic-proof-w7staging.json" -Force -ErrorAction SilentlyContinue
 Remove-Item "$StdLocal\ShiftAnything\generic-proof-w7zip.json" -Force -ErrorAction SilentlyContinue
+"### pre-clean: the lock-less folder the half removal of the previous punta left (exact path, mine)"
+foreach ($o in @(Get-ChildItem -LiteralPath $Staging -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'generic-w7staging-*' })) {
+  $procs = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -like ($o.FullName + '*') })
+  "OLD_STAY dir=$($o.Name) procs_from_it=$($procs.Count)"
+  foreach ($p in $procs) { "OLD_STAY holder pid=$($p.ProcessId) name=$($p.Name) cmd=$($p.CommandLine)" }
+  try { Remove-Item -LiteralPath $o.FullName -Recurse -Force; "OLD_STAY removed" } catch { "OLD_STAY still held: $($_.Exception.Message)" }
+}
 Staging-Count BASELINE
 "### 1 the clean setup installs"
 Gen "install w7staging W7Staging nsis $Setup w7-1 $Sha $Size"

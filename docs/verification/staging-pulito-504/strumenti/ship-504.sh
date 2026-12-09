@@ -5,8 +5,8 @@
 # and writes "<binary>.built-from" (what Built-From in w7common.ps1 reads); the host writes built-from-4-generic.txt.
 set -euo pipefail
 B=${1:-}
-N=4
-[ -n "$B" ] || { echo "usage: ship-504.sh <build worktree>" >&2; exit 2; }
+N=${2:-4}
+[ -n "$B" ] || { echo "usage: ship-504.sh <build worktree> [build number]" >&2; exit 2; }
 [ -d "$B/.git" ] || [ -f "$B/.git" ] || { echo "no build worktree: $B" >&2; exit 2; }
 D=$(cd "$(dirname "$0")" && pwd); LOT=$(dirname "$D")
 R=${SHIFT_RELAY:-/var/tmp/shift-win-ax42.QUvioO8u/relay}

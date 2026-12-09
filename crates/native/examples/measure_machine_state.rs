@@ -14,7 +14,7 @@ fn main() {
 
 #[cfg(all(windows, target_arch = "x86_64"))]
 fn main() -> Result<(), String> {
-    use artcraft_launcher_native::windows_generic::{DEEP_LIMIT, MachineState, RealSystem, SELF_WRITTEN, System};
+    use artcraft_launcher_native::windows_generic::{DEEP_LIMIT, MachineState, RealSystem, ADMIN_ONLY, SELF_WRITTEN, System};
     use std::time::Instant;
 
     if std::env::var_os("SHIFT_WINDOWS_MSI_QA").as_deref() != Some(std::ffi::OsStr::new("disposable-vm")) {
@@ -23,8 +23,11 @@ fn main() -> Result<(), String> {
     let rounds: usize = std::env::args().nth(1).map_or(Ok(3), |text| text.parse().map_err(|_| "the rounds are not a number".to_string()))?;
     let gap: u64 = std::env::args().nth(2).map_or(Ok(0), |text| text.parse().map_err(|_| "the gap is not a number".to_string()))?;
     println!("DEEP_LIMIT {DEEP_LIMIT}");
-    for (folder, why) in SELF_WRITTEN {
-        println!("EXCLUDED {folder}: {why}");
+    for rule in SELF_WRITTEN {
+        println!("QUIET {} [{}]: {}", rule.folder, rule.ignored.join(","), rule.why);
+    }
+    for (folder, why) in ADMIN_ONLY {
+        println!("NOT_READ {folder}: {why}");
     }
     let mut readings: Vec<MachineState> = Vec::new();
     for round in 1..=rounds.max(2) {

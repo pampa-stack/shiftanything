@@ -189,26 +189,16 @@ pub fn proofs(platform: Option<Platform>) -> &'static BTreeMap<String, Proof> {
 pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
     let Some((system, architecture)) = platform_names(platform) else { return &NONE };
     let offered = OFFERED.get_or_init(|| {
-        let mut map: std::collections::BTreeMap<(String, String), BTreeSet<String>> = Default::default();
-        for (system, architectures) in &active().verified {
-            for architecture in architectures.keys() {
-                let mut ids: BTreeSet<String> = active().ids(system, architecture).cloned().unwrap_or_default();
-                ids.extend(active().auto_ids(system, architecture));
-                map.insert((system.clone(), architecture.clone()), ids);
-            }
+        let active = active();
+        let mut keys: BTreeSet<(String, String)> = BTreeSet::new();
+        for (system, architectures) in &active.verified {
+            keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
         }
-        for (system, architectures) in &active().auto {
-            for architecture in architectures.keys() {
-                let entry = map.entry((system.clone(), architecture.clone())).or_default();
-                entry.extend(active().auto_ids(system, architecture));
-            }
+        for (system, architectures) in &active.auto {
+            keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
         }
-        // Installed after the person's consent (`mac_consent`): the same «Installa».
-        let apple_silicon = Platform { os: artcraft_launcher_core::Os::MacOs, arch: artcraft_launcher_core::Arch::Arm64 };
-        if let Some(names) = platform_names(Some(apple_silicon)) {
-            map.entry(names).or_default().extend(artcraft_launcher_core::mac_consent::offered(apple_silicon).map(str::to_owned));
-        }
-        map
+        // The same set the status bar counts (`Active::offered_ids`, #468).
+        keys.into_iter().map(|(system, architecture)| ((system.clone(), architecture.clone()), active.offered_ids(&system, &architecture))).collect()
     });
     offered.get(&(system, architecture)).unwrap_or(&NONE)
 }
@@ -340,6 +330,30 @@ mod tests {
         if let Some(path) = std::env::var_os("SHIFT_WRITE_COUNTS") {
             std::fs::write(path, serde_json::Value::Object(counts).to_string()).unwrap();
         }
+    }
+
+    /// #468: the number in the status bar is the number of apps offered «Installa», one source for both,
+    /// for every system the list names.
+    #[test]
+    fn the_status_bar_counts_the_apps_offered_install() {
+        for platform in [
+            Platform { os: Os::Linux, arch: Arch::X64 },
+            Platform { os: Os::MacOs, arch: Arch::Arm64 },
+            Platform { os: Os::Windows, arch: Arch::X64 },
+        ] {
+            let (system, architecture) = platform_names(Some(platform)).unwrap();
+            let active = Active::new(&bundled(), Source::Bundled, None, Some((&system, &architecture)), shift_catalog::today(), has_recipe);
+            let offered = active.offered_ids(&system, &architecture);
+            eprintln!("{system}/{architecture}: {} offered, {} proven", offered.len(), verified_count(&active, &system, &architecture));
+            assert_eq!(active.info.platform_count, Some(offered.len()), "{system}");
+            assert!(offered.len() >= verified_count(&active, &system, &architecture), "{system}: every proven app is offered");
+        }
+        let host = Platform::current();
+        assert_eq!(info().platform_count, host.map(|platform| offered(Some(platform)).len()), "the bar and the button list are one set");
+    }
+
+    fn verified_count(active: &Active, system: &str, architecture: &str) -> usize {
+        active.ids(system, architecture).map_or(0, BTreeSet::len)
     }
 
     #[test]

@@ -1,0 +1,7 @@
+2026-12-09T10:33:29Z
+shiftanything 0.27.1
+shiftanything	0.27.1
+54e67e4cf0b479c220b7105802444d07c0c936e64dd308e8523c9bd0bb0701cf  /usr/bin/shiftanything
+6678 /usr/bin/shiftanything
+"launcher_update":{"current":"0.27.1","status":"idle","last_check":{"outcome":"up_to_date","at":1796812394}}
+54e67e4cf0b479c220b7105802444d07c0c936e64dd308e8523c9bd0bb0701cf  /home/ubuntu/lavori/r0271/linux/target/release/shiftanything-tauri-proof

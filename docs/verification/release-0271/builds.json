@@ -1,0 +1,56 @@
+{
+  "commit": "40d15932ca5fece38317101e40ec1c26df9df2bb",
+  "pull_request": 479,
+  "updater_public_key_compiled": "9BEADA6A1F5971CC",
+  "updater_signing_key": "9BEADA6A1F5971CC",
+  "catalog_edition": {
+    "sequence": 34,
+    "v2_sequence": 2026120901,
+    "note": "unchanged from 0.27.0: catalogo_remoto.py check --release passes, no new signed list"
+  },
+  "macos": {
+    "version": "0.27.1",
+    "source_machine": "Air",
+    "source": "git clone of the commit, HEAD and clean tree checked",
+    "release_binary_before_signing_sha256": "ed0aa97dccab51d10e07f14a150ba198db71e5a38ab7e2fe34760fdf38d5d024",
+    "packaging": "cargo build --locked --release on the Air; the same binary (same hash on the Pro) bundled, signed Developer ID with hardened runtime and notarized by release-dmg.sh on the Pro. No Rust build on the Pro.",
+    "dmg_sha256": "a914f612a00abca5caf3fcaec0745202a1437df7cb1f346b8c4934ac39538613",
+    "signed_binary_in_dmg_sha256": "5fffce504db2001f02a6b80175fe4b8d244b6b463ee7aa5d703bdedf327e8f07",
+    "notarization_app": {
+      "id": "18f9f34c-c486-4a0e-a796-674349224e86",
+      "status": "Accepted"
+    },
+    "notarization_dmg": {
+      "id": "200dfa2c-99f4-403f-8b60-bb64c1799619",
+      "status": "Accepted"
+    },
+    "gatekeeper": "accepted, source=Notarized Developer ID",
+    "pubkey_in_binary": {
+      "new": 1,
+      "old": 0
+    }
+  },
+  "linux": {
+    "version": "0.27.1",
+    "machine": "AX42 Ubuntu amd64",
+    "build": "clone of the commit, cargo build --locked --release -p shiftanything-tauri-proof -j 6 in a systemd-run scope MemoryMax=16G; DEB_PROFILE=release packaging/linux/local-deb.sh",
+    "package": "shiftanything_0.27.1_amd64-local.deb",
+    "sha256": "131af422ab47603866c7bff8bbf70b98fe566d8c696137dfa4b51c92762cc741",
+    "binary_sha256": "54e67e4cf0b479c220b7105802444d07c0c936e64dd308e8523c9bd0bb0701cf",
+    "pubkey_in_binary": {
+      "new": 1,
+      "old": 0
+    }
+  },
+  "windows": {
+    "version": "0.27.1",
+    "machine": "Windows 11 x64 VM A on AX42",
+    "job": "windows/build-nsis-job.ps1 (release-nsis.ps1 -Authenticode off)",
+    "source_bundle_sha256": "2cd0b7973b3f740e9e5bd2ed3ec33eac4b898e2ba7c0a9a9165a9b0802eaa3c1",
+    "file": "ShiftAnything-0.27.1-windows-x64-setup.exe",
+    "size": 50667953,
+    "sha256": "55b00fce52b109ea8d2484263000d3e8857352e55362a486c02d8d1acae6043e",
+    "authenticode": "off",
+    "pubkey_in_exe": "new present, old absent"
+  }
+}

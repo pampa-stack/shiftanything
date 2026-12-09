@@ -1,0 +1,17 @@
+shiftanything	0.27.0
+shiftanything 0.27.0
+2c9f2574dbe336cf8d1a75e34734fd58e1ed73c85d3bb9660a849c4799dcf019  /usr/bin/shiftanything
+{
+ "updated_at": 1796812353,
+ "launcher_update": {
+  "current": "0.27.0",
+  "status": "available",
+  "available_version": "0.27.1",
+  "last_check": {
+   "outcome": "available",
+   "at": 1796812351
+  }
+ }
+}
+5705 /usr/bin/shiftanything
+2026-12-09T10:32:33Z

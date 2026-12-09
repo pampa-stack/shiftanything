@@ -1,0 +1,11 @@
+{
+  "catture": [
+    {
+      "file": "tauri-motivo-it.png",
+      "sha256": "9e5fb134a8a5d283ee232db599cb7cda8d79048dd2674ac21e7fdbd8a36d2cad",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, catalogo in italiano"
+    }
+  ]
+}

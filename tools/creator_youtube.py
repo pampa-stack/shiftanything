@@ -33,6 +33,13 @@ prendono argomenti e livello dalle tabelle di parole qui sotto (convenzione scri
 a ogni aggiornamento) e una descrizione assemblata dai soli dati letti. I canali senza YouTube
 (X, newsletter, podcast, corsi, siti) restano come sono.
 
+Limiti noti (non risolti, scritti anche nella PR):
+- handle rinominato: se l'handle di una scheda non esiste più (forHandle torna vuoto) la scheda
+  resta con i numeri vecchi e nel rapporto compare «non trovato alla rilettura»; la ricerca può poi
+  trovare lo stesso canale col nuovo @ e aggiungere una seconda scheda. Da sistemare a mano.
+- titolo cambiato: il nome della scheda segue il titolo YouTube, ma la descrizione assemblata si
+  riscrive solo se combacia ancora col template; le descrizioni a mano (#212) non si toccano mai.
+
 Client: urllib della libreria standard (nessuna dipendenza nuova; google-api-python-client
 sarebbe Apache-2.0 ma qui non serve). Immagini: nel repo finiscono solo URL e provenienza,
 mai copie (standards/clean-room.md di craft-contrib: le miniature sono dei creator).
@@ -174,7 +181,7 @@ SIGLE_AI = re.compile(r"(?:^|[^a-z0-9])(ai|ia|ki|ии|ші)(?:[^a-z0-9]|$)", re.
 # Il tema (#433): un canale è di AI solo se dice AI con parole intere (o scritture cinesi e giapponesi,
 # che non hanno spazi). Le parole generiche (video, tutorial, tool, news, learn, code) non bastano.
 ANCORE_AI = [
-    "ai", "a.i.", "ia", "ki", "ии", "ші", "gpt", "chatgpt", "claude", "llm", "llms", "openai", "gemini",
+    "gpt", "chatgpt", "claude", "llm", "llms", "openai", "gemini",
     "copilot", "mcp", "n8n", "midjourney", "agentic", "artificial intelligence", "intelligenza artificiale",
     "inteligencia artificial", "intelligence artificielle", "kunstliche intelligenz",
     "sztuczna inteligencja", "umela inteligence", "mesterseges intelligencia", "vjestacka inteligencija",
@@ -259,6 +266,15 @@ def match_parole(testo: str, parole: list[str]) -> list[str]:
     return trovate
 
 
+# Le sigle corte (ai, ia, ki) sono parole comuni in italiano, portoghese, ungherese («Benvenuti ai
+# tutorial»): da sole contano solo scritte in maiuscolo, come sigla («AI», «IA», «KI», «A.I.», «ИИ»).
+SIGLE_MAIUSCOLE = re.compile(r"(?<![A-Za-z0-9])(?:AI|IA|KI|A\.I\.)(?![A-Za-z0-9])|(?<!\w)(?:ИИ|ШІ)(?!\w)")
+
+
+def ha_tema_ai(testo: str) -> bool:
+    return bool(parole_intere(testo, ANCORE_AI)) or bool(SIGLE_MAIUSCOLE.search(testo))
+
+
 def parole_intere(testo: str, parole: list[str]) -> list[str]:
     """Le parole presenti come parole intere (scritture senza spazi, cinese e giapponese: sottostringa)."""
     basso = togli_accenti(testo).lower()
@@ -284,9 +300,20 @@ def handle_da_url(url: str) -> str | None:
     return None
 
 
+ID_CANALE = re.compile(r"(?:UC|HC)[0-9A-Za-z_-]{22}")  # un id canale è solo questo: «@UCL» è un handle
+
+
+def riferimento_canale(url: str) -> tuple[str, str] | None:
+    """("id", UC…) per /channel/<id valido>, ("handle", nome) per @handle, /c/ e /user/; altrimenti None."""
+    if m := re.search(r"youtube\.com/channel/([^/?\s]+)", url):
+        return ("id", m.group(1)) if ID_CANALE.fullmatch(m.group(1)) else None
+    handle = handle_da_url(url)
+    return ("handle", handle) if handle else None
+
+
 def url_canale(custom_url: str | None, channel_id: str) -> str:
     handle = custom_url.lstrip("@") if custom_url else ""
-    if handle and not handle.startswith(("UC", "HC")):
+    if handle and not ID_CANALE.fullmatch(handle):
         return f"https://www.youtube.com/@{handle}"
     return f"https://www.youtube.com/channel/{channel_id}"
 
@@ -371,7 +398,15 @@ class Api:
         self.unita_spese = 0
         self.ricerche_spese = 0
         self.registro: list[str] = []
+        self.quota_finita = False
         self.letta_il = oggi.isoformat()  # la data in cui l'ultima risposta è stata davvero scaricata
+
+    @staticmethod
+    def _salva_cache(percorso: Path, riga: dict) -> None:
+        try:
+            scrivi_atomico(percorso, json.dumps(riga, ensure_ascii=False))
+        except OSError:
+            pass  # la cache è solo un risparmio di quota: se non si scrive, il giro continua
 
     def _get(self, metodo: str, parametri: dict[str, str], costo_unita: int = 1) -> dict:
         query = urllib.parse.urlencode(sorted(parametri.items()))
@@ -379,13 +414,16 @@ class Api:
         digest = hashlib.sha256(url_senza_chiave.encode()).hexdigest()[:24]
         percorso = self.cache / f"{digest}.json"
         if self.usa_cache and percorso.exists():
-            riga = json.loads(percorso.read_text(encoding="utf-8"))
-            salvato = dt.date.fromisoformat(riga["salvato_il"])
-            if (self.oggi - salvato).days <= SCADENZA_CACHE_GIORNI:
+            try:
+                riga = json.loads(percorso.read_text(encoding="utf-8"))
+                salvato = dt.date.fromisoformat(riga["salvato_il"])
                 ridotta = riduci(metodo, riga["risposta"])
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                riga = None  # cache illeggibile (file monco, formato vecchio): si ignora e si rilegge dalla rete
+            if riga is not None and (self.oggi - salvato).days <= SCADENZA_CACHE_GIORNI:
                 if ridotta != riga["risposta"]:  # le cache vecchie, complete, si riducono sul posto
                     riga["risposta"] = ridotta
-                    percorso.write_text(json.dumps(riga, ensure_ascii=False), encoding="utf-8")
+                    self._salva_cache(percorso, riga)
                 self.letta_il = salvato.isoformat()
                 return ridotta
         url = f"{url_senza_chiave}&key={urllib.parse.quote(self.chiave)}"
@@ -402,10 +440,7 @@ class Api:
             raise ErroreApi(f"{metodo}: {errore}") from None
         corpo = riduci(metodo, corpo)
         if self.usa_cache:
-            percorso.write_text(
-                json.dumps({"url": url_senza_chiave, "salvato_il": self.oggi.isoformat(), "risposta": corpo}, ensure_ascii=False),
-                encoding="utf-8",
-            )
+            self._salva_cache(percorso, {"url": url_senza_chiave, "salvato_il": self.oggi.isoformat(), "risposta": corpo})
         self.letta_il = self.oggi.isoformat()
         self.unita_spese += costo_unita
         return corpo
@@ -423,10 +458,15 @@ class Api:
             return []
         fuori: list[dict] = []
         for passo in range(0, len(ids), 50):
-            risposta = self._get(
-                "channels",
-                {"part": "snippet,statistics,contentDetails", "id": ",".join(ids[passo : passo + 50]), "maxResults": "50"},
-            )
+            try:
+                risposta = self._get(
+                    "channels",
+                    {"part": "snippet,statistics,contentDetails", "id": ",".join(ids[passo : passo + 50]), "maxResults": "50"},
+                )
+            except QuotaFinita:
+                # I blocchi già letti si tengono: chi chiama controlla quota_finita e segna il giro parziale.
+                self.quota_finita = True
+                break
             for voce in risposta.get("items", []):
                 voce["_letto_il"] = self.letta_il
                 fuori.append(voce)
@@ -475,7 +515,7 @@ def argomenti_del(canale: dict) -> tuple[list[str], bool]:
     """Gli argomenti del canale, e se l'unico indizio è la sigla «AI/IA/ИИ/…» del nome."""
     snippet = canale.get("snippet", {})
     testo = f"{snippet.get('title', '')} {snippet.get('description', '')}"
-    if not parole_intere(testo, ANCORE_AI):
+    if not ha_tema_ai(testo):
         return [], False
     trovati = [argomento for argomento in ARGOMENTI_PAROLE if match_parole(testo, ARGOMENTI_PAROLE[argomento])]
     if trovati:
@@ -577,6 +617,7 @@ def scrivi_atomico(percorso: Path, testo: str) -> None:
             file.write(testo)
             file.flush()
             os.fsync(file.fileno())
+        os.chmod(temporaneo, 0o644)
         os.replace(temporaneo, percorso)
     except BaseException:
         try:
@@ -630,13 +671,14 @@ def comando_check() -> int:
     return 0
 
 
-def motivo_criteri(voce: dict, limite_attivita: dt.date) -> str | None:
-    """Gli stessi criteri dei candidati nuovi, applicati a una scheda riletta: oltre 10.000 iscritti
-    e un contenuto entro 6 mesi. None se li rispetta."""
-    iscritti = max(c["followers"] for c in voce["channels"])
+def motivo_criteri(canale: dict, limite_attivita: dt.date) -> str | None:
+    """Gli stessi criteri dei candidati nuovi, giudicati sul canale YouTube principale della scheda
+    (non sul massimo tra i canali: una newsletter da 30.000 non salva un canale YouTube da 8.000):
+    oltre 10.000 iscritti e un contenuto entro 6 mesi. None se li rispetta."""
+    iscritti = canale["followers"]
     if iscritti <= MIN_SEGUACI:
         return f"sotto la soglia ({iscritti})"
-    ultimo = max(c["last_content_on"] for c in voce["channels"])
+    ultimo = canale["last_content_on"]
     if dt.date.fromisoformat(ultimo) < limite_attivita:
         return f"non attivo da 6 mesi (ultimo {ultimo})"
     return None
@@ -661,20 +703,21 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
     limite_attivita = mesi_prima(oggi, MESI_ATTIVITA)
 
     # 1) Riletti: ogni canale YouTube di ogni scheda si rilegge per conto suo (handle, o id per gli URL /channel/UC…).
-    lavori: list[tuple[str, dict, dict]] = []
-    visti_handle: set[str] = set()
+    lavori: list[tuple[tuple[str, str], dict, dict]] = []
+    visti_handle: set[tuple[str, str]] = set()
     for voce in voci:
         for canale_voce in voce["channels"]:
             if canale_voce["type"] != "youtube":
                 continue
-            handle = handle_da_url(canale_voce["url"])
-            if handle and handle.casefold() not in visti_handle:
-                visti_handle.add(handle.casefold())
-                lavori.append((handle, voce, canale_voce))
+            rif = riferimento_canale(canale_voce["url"])
+            if rif and (rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()) not in visti_handle:
+                visti_handle.add((rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()))
+                lavori.append((rif, voce, canale_voce))
     riletti_per_voce: dict[str, list[tuple[dict, dict]]] = {}
+    illeggibili: set[int] = set()  # canali la cui playlist uploads è assente o vuota
     try:
-        for handle, voce, canale_voce in sorted(lavori, key=lambda lavoro: lavoro[0]):
-            canale = api.canale_per_id(handle) if handle.startswith("UC") else api.canale_per_handle(handle)
+        for (tipo, handle), voce, canale_voce in sorted(lavori, key=lambda lavoro: lavoro[0]):
+            canale = api.canale_per_id(handle) if tipo == "id" else api.canale_per_handle(handle)
             if canale is None:
                 motivo_fuori.append({"id": voce["id"], "motivo": f"canale {handle} non trovato alla rilettura"})
                 continue
@@ -692,7 +735,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             if ultimo:
                 canale_voce["last_content_on"] = ultimo
             else:
-                motivo_fuori.append({"id": voce["id"], "motivo": f"ultimo contenuto di {handle} non leggibile (resta la data precedente)"})
+                illeggibili.add(id(canale_voce))
             riletti_per_voce.setdefault(voce["id"], []).append((canale_voce, canale))
     except QuotaFinita as errore:
         parziale = True
@@ -710,7 +753,11 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             rimuovere.append(voce["id"])
             motivo_fuori.append({"id": voce["id"], "motivo": "canale aziendale (non un creator)"})
             continue
-        if (motivo := motivo_criteri(voce, limite_attivita)):
+        if id(primo) in illeggibili and any(cv is primo for cv, _ in riletti):
+            rimuovere.append(voce["id"])
+            motivo_fuori.append({"id": voce["id"], "motivo": "ultimo contenuto non leggibile (playlist assente o vuota)"})
+            continue
+        if (motivo := motivo_criteri(primo or canale_voce, limite_attivita)):
             rimuovere.append(voce["id"])
             motivo_fuori.append({"id": voce["id"], "motivo": motivo})
             continue
@@ -805,6 +852,9 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         parziale = True
         da_valutare = []
         motivo_fuori.append({"motivo": "quota del giorno finita leggendo i candidati", "errore": str(errore)[:120]})
+    if api.quota_finita:
+        parziale = True
+        motivo_fuori.append({"motivo": "quota del giorno finita leggendo i candidati (blocchi già letti tenuti)"})
     for canale in da_valutare:
         statistiche = canale.get("statistics", {})
         snippet = canale.get("snippet", {})

@@ -63,7 +63,7 @@ CANALI = [
            descrizione="The Robot Group YouTube Channel is maintained by Robot SE & Co. KGaA. "
                        "As a global leader in intelligent automation we offer robots and AI-driven systems."),
     canale("UCsenzaulingua", "Foglia News", "FogliaNews", iscritti=30_000, attivo_giorni_fa=10,
-           paese=None, descrizione="weekly news about ai tools and software"),
+           paese=None, descrizione="weekly news about AI tools and software"),
     canale("UCitaliano", "Voce Nuova", "VoceNuova", iscritti=25_000, attivo_giorni_fa=10,
            paese=None, descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità"),
 ]
@@ -526,10 +526,10 @@ class TestRevisione494(unittest.TestCase):
         self.assertEqual(len([v for v in doc["entries"] if v["name"] in ("Main", "Clips")]), 1)
 
     def test_4_url_channel_uc_letti_con_id_e_niente_scheda_doppia(self):
-        canali = [canale("UCabcdef", "Senza Handle", "SenzaHandle", iscritti=70_000, attivo_giorni_fa=4, paese="IT", descrizione="AI e automazioni")]
-        carta = scheda("creator-senza-handle", "Senza Handle", [canale_yt("https://www.youtube.com/channel/UCabcdef", 12_000)])
-        doc, _, chiamate, _ = giro_isolato([carta], canali, {"ia": ["UCabcdef"]})
-        self.assertTrue(any(c.startswith("channels:") and "id=UCabcdef" in c and "forHandle" not in c for c in chiamate))
+        canali = [canale("UCabcdefghijklmnopqrstuv", "Senza Handle", "SenzaHandle", iscritti=70_000, attivo_giorni_fa=4, paese="IT", descrizione="AI e automazioni")]
+        carta = scheda("creator-senza-handle", "Senza Handle", [canale_yt("https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv", 12_000)])
+        doc, _, chiamate, _ = giro_isolato([carta], canali, {"ia": ["UCabcdefghijklmnopqrstuv"]})
+        self.assertTrue(any(c.startswith("channels:") and "id=UCabcdefghijklmnopqrstuv" in c and "forHandle" not in c for c in chiamate))
         voce = next(v for v in doc["entries"] if v["id"] == "creator-senza-handle")
         self.assertEqual(voce["channels"][0]["followers"], 70_000)
         self.assertEqual(len([v for v in doc["entries"] if v["name"] == "Senza Handle"]), 1)
@@ -577,3 +577,97 @@ class TestRevisione494(unittest.TestCase):
         doc, _, _, _ = giro_isolato([carta], canali, {"ia": []})
         self.assertIsNone(doc["entries"][0]["country"])
         self.assertIsNone(doc["entries"][0]["country_source"])
+
+
+# --- Seconda revisione della PR #494 ---------------------------------------------------------
+
+DESCRIZIONE_AI = "Tutto sull'intelligenza artificiale per le aziende, con esempi e novità"
+
+
+def con_playlist_vuota(c):
+    c["contentDetails"] = {}
+    return c
+
+
+class TestRevisione494Seconda(unittest.TestCase):
+    def test_1_le_sigle_corte_da_sole_non_bastano(self):
+        for testo in ("Benvenuti ai tutorial di cucina", "Ele ia ao mercado todos os dias", "Ki mit tud a konyhában", "brand.ai"):
+            self.assertEqual(cy.argomenti_del({"snippet": {"title": "Canale", "description": testo}}), ([], False), testo)
+        for testo in ("AI Jason", "Aprendendo IA todo dia", "KI-Automatisierung", "intelligenza artificiale per tutti", "ChatGPT in 10 minuti"):
+            self.assertNotEqual(cy.argomenti_del({"snippet": {"title": "Canale", "description": testo}})[0], [], testo)
+
+    def test_1_una_scheda_generata_entrata_solo_con_la_sigla_esce_alla_rilettura(self):
+        canali = [canale("UCcucina", "Cucina Facile", "CucinaFacile", iscritti=60_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Benvenuti ai tutorial di cucina", lingua_audio="it")]
+        carta = scheda("creator-cucina-facile", "Cucina Facile", [canale_yt("https://www.youtube.com/@CucinaFacile")])
+        carta["description"] = {"it": "Cucina Facile: canale YouTube su intelligenza artificiale, in italiano.",
+                                "en": "Cucina Facile: YouTube channel about artificial intelligence, in Italian."}
+        doc, report, _, _ = giro_isolato([carta], canali, {"ia": []})
+        self.assertEqual(doc["entries"], [])
+        self.assertIn("fuori argomento", json.dumps(report["fuori"]))
+
+    def test_2_i_criteri_si_giudicano_sul_canale_youtube_non_sul_massimo(self):
+        canali = [canale("UCpoco", "Poco", "Poco", iscritti=8_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCfermo2", "Fermo2", "Fermo2", iscritti=90_000, attivo_giorni_fa=900, paese="IT", descrizione="AI")]
+        newsletter = {"type": "newsletter", "url": "https://n.example/x", "followers": 30_000,
+                      "followers_source": "https://n.example/y", "followers_checked_on": "2026-11-30", "last_content_on": "2026-12-01"}
+        carte = [scheda("creator-poco", "Poco", [canale_yt("https://www.youtube.com/@Poco"), newsletter]),
+                 scheda("creator-fermo2", "Fermo2", [canale_yt("https://www.youtube.com/@Fermo2"), dict(newsletter)])]
+        doc, report, _, _ = giro_isolato(carte, canali, {"ia": []})
+        self.assertEqual(doc["entries"], [])
+        motivi = json.dumps(report["fuori"])
+        self.assertIn("sotto la soglia (8000)", motivi)
+        self.assertIn("non attivo da 6 mesi", motivi)
+
+    def test_3_playlist_assente_alla_rilettura_e_ultimo_contenuto_non_leggibile(self):
+        canali = [con_playlist_vuota(canale("UCsenzap", "Senzap", "Senzap", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI")),
+                  canale("UCconp", "Conp", "Conp", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI")]
+        carte = [scheda("creator-senzap", "Senzap", [canale_yt("https://www.youtube.com/@Senzap")]),
+                 scheda("creator-conp", "Conp", [canale_yt("https://www.youtube.com/@Conp")])]
+        doc, report, _, _ = giro_isolato(carte, canali, {"ia": []})
+        self.assertEqual([v["id"] for v in doc["entries"]], ["creator-conp"])
+        self.assertIn("ultimo contenuto non leggibile", json.dumps(report["fuori"]))
+
+    def test_4_un_handle_che_inizia_per_uc_resta_handle(self):
+        self.assertEqual(cy.riferimento_canale("https://www.youtube.com/@UCL"), ("handle", "UCL"))
+        self.assertEqual(cy.riferimento_canale("https://www.youtube.com/@UCDavis"), ("handle", "UCDavis"))
+        self.assertEqual(cy.riferimento_canale("https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv"),
+                         ("id", "UCabcdefghijklmnopqrstuv"))
+        self.assertIsNone(cy.riferimento_canale("https://www.youtube.com/channel/UCcorto"))
+        self.assertEqual(cy.url_canale("@UCL", "UCabcdefghijklmnopqrstuv"), "https://www.youtube.com/@UCL")
+        canali = [canale("UCrealeucl", "UCL", "UCL", iscritti=70_000, attivo_giorni_fa=3, paese="GB", descrizione="AI")]
+        carta = scheda("creator-ucl", "UCL", [canale_yt("https://www.youtube.com/@UCL", 12_000)])
+        doc, _, chiamate, _ = giro_isolato([carta], canali, {"ia": []})
+        self.assertTrue(any("forHandle=UCL" in c for c in chiamate))
+        self.assertEqual(doc["entries"][0]["channels"][0]["followers"], 70_000)
+        self.assertEqual(doc["entries"][0]["channels"][0]["url"], "https://www.youtube.com/@UCL")
+
+    def test_5_quota_sul_secondo_blocco_tiene_i_candidati_del_primo(self):
+        canali = [canale(f"UCn{i:02d}", f"Nome{i:02d}", f"Nome{i:02d}", iscritti=40_000 + i, attivo_giorni_fa=3, paese="IT",
+                         descrizione=DESCRIZIONE_AI) for i in range(51)]
+        ids = [c["id"] for c in canali]
+        quota = lambda p: cy.ErroreApi("403 Forbidden: quotaExceeded") if "UCn50" in p.get("id", "") else None
+        doc, report, _, _ = giro_isolato([], canali, {"ia": ids}, errori={"channels": quota})
+        self.assertEqual(len(doc["entries"]), 50)
+        self.assertFalse(report["completo"])
+
+    def test_6_cache_atomica_e_cache_illeggibile_ignorata(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as cartella:
+            cache = Path(cartella) / "cache"
+            rete = mock.Mock(return_value=json.dumps({"items": []}).encode())
+            api = cy.Api("chiave-finta", cache, OGGI, transport=rete)
+            api.canali(["UCx"])
+            file = next(cache.glob("*.json"))
+            # Un file monco (kill a metà scrittura) non fa cadere il giro: si rilegge dalla rete.
+            file.write_text('{"url": "x", "salvato_il": "2026-12-0', encoding="utf-8")
+            api2 = cy.Api("chiave-finta", cache, OGGI, transport=rete)
+            self.assertEqual(api2.canali(["UCx"]), [])
+            self.assertEqual(rete.call_count, 2)
+            json.loads(file.read_text(encoding="utf-8"))  # ora è di nuovo un JSON intero
+            # Se la scrittura fallisce a metà, il file resta intero e il giro continua.
+            prima = file.read_text(encoding="utf-8")
+            with mock.patch("os.replace", side_effect=OSError("disco pieno")):
+                cy.Api("chiave-finta", cache, OGGI, usa_cache=True, transport=rete).canali(["UCy"])
+            self.assertEqual(file.read_text(encoding="utf-8"), prima)
+            self.assertEqual([p.name for p in cache.iterdir() if p.name.endswith(".tmp")], [])

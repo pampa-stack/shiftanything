@@ -1,0 +1,47 @@
+{
+ "catture": [
+  {
+   "file": "egui-footer-dark.png",
+   "sha256": "c05b22bc35dcbfdc7dc454207699b0a383eb61efc921488ef89e717c7411aceb",
+   "macchina": "linux",
+   "cattura": "ritaglio",
+   "come": "Ritaglio del piè di pagina da snapshot egui_kittest grid-dark.png (prova grid_shows_every_status_and_installs_on_click, aspetto scuro): inchiostro bianco su fondo scuro. Nessuna cattura di un Mac."
+  },
+  {
+   "file": "egui-footer-light.png",
+   "sha256": "c9520c281ed402fbd4f01d6149d7586fe048416cbe6bf220b69b985ea5c25cfb",
+   "macchina": "linux",
+   "cattura": "ritaglio",
+   "come": "Ritaglio del piè di pagina da snapshot egui_kittest table-light.png (prova table_view_and_light_theme, aspetto chiaro): inchiostro nero su fondo chiaro. Nessuna cattura di un Mac."
+  },
+  {
+   "file": "tauri-footer-dark.png",
+   "sha256": "a8ce8f08354dd331f739b71e1760861999bd86d9a9ba05d72b8665afb4fa58cc",
+   "macchina": "linux",
+   "cattura": "ritaglio",
+   "come": "Ingrandimento 4x del marchio nel piè di pagina Tauri (it.html) catturato con Chromium headless (file://): inchiostro bianco su fondo scuro. Gli errori JS in console vengono dal ponte nativo Tauri assente in file://; il piè di pagina è HTML statico. Nessuna cattura di un Mac."
+  }
+ ],
+ "sorgenti_marchio": [
+  {
+   "file": "brand/logo-2048.png",
+   "sha256": "9248729a50277e5cf3762343d45b8a4feab6ff5af9ad25a49decc332ba419deec",
+   "origine": "pampa-stack/promptica-prototipo, ramo f/logo-ufficiale, commit 8ad64e6b, via gh api (blob ca2e13f8)"
+  },
+  {
+   "file": "brand/logo-scuro-2048.png",
+   "sha256": "b6c18569198ccd4bdac0bf1e85f1867b30dc1ef3d0b53fd033fdca0bf",
+   "origine": "pampa-stack/promptica-prototipo, ramo f/logo-ufficiale, commit 8ad64e6b, via gh api (blob 3cedef53)"
+  },
+  {
+   "file": "brand/logo-512.png",
+   "sha256": "7d973cfab42ec0acfc48a23f62655c7ee3f121fbb7f390d58c9196cb87909fa0",
+   "origine": "pampa-stack/promptica-prototipo, ramo f/logo-ufficiale, commit 8ad64e6b, via gh api"
+  },
+  {
+   "file": "brand/logo-scuro-512.png",
+   "sha256": "7206777f6f434b0213e9f8942666c065a7b063a99aff898f41cd2e89f",
+   "origine": "pampa-stack/promptica-prototipo, ramo f/logo-ufficiale, commit 8ad64e6b, via gh api"
+  }
+ ]
+}

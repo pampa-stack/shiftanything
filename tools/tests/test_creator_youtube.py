@@ -224,9 +224,8 @@ class TestCreatorYoutube(unittest.TestCase):
         # I campi editoriali verificati restano.
         self.assertEqual(adam["topics"], ["agenti", "business"])
         self.assertEqual(adam["level"], "intermedio")
-        # Chi nasconde il contatore resta con i vecchi numeri e il motivo nel report.
-        nasconde = voci["creator-nasconde"]
-        self.assertEqual(nasconde["channels"][0]["followers"], 80_000)
+        # Chi nasconde il contatore è un canale riletto che non passa (come i candidati nuovi): esce col motivo scritto.
+        self.assertNotIn("creator-nasconde", voci)
         self.assertIn("contatore nascosto", json.dumps(report["fuori"], ensure_ascii=False))
         # La newsletter non viene toccata.
         self.assertNotIn("image", voci["creator-solo-newsletter"])
@@ -714,3 +713,22 @@ class TestRevisione494Quarta(unittest.TestCase):
         carta = scheda("creator-aaa-zeta", "Aaa", [canale_yt("https://www.youtube.com/@Aaa"), canale_yt("https://www.youtube.com/@Zeta")])
         doc, _, _, _ = giro_isolato([carta], canali, {"ia": []})
         self.assertEqual(doc["entries"], [])
+
+
+class TestRevisione494Quinta(unittest.TestCase):
+    def test_contatore_nascosto_alla_rilettura_e_un_canale_che_non_passa(self):
+        canali = [canale("UCnasc", "Nasc", "Nasc", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI", nascosto=True),
+                  canale("UCbasso", "Basso", "Basso", iscritti=4_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCok", "Ok", "Ok", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCnasc2", "Nasc2", "Nasc2", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI", nascosto=True)]
+        carte = [scheda("creator-tutti-fuori", "Nasc", [canale_yt("https://www.youtube.com/@Nasc"), canale_yt("https://www.youtube.com/@Basso")]),
+                 scheda("creator-uno-passa", "Nasc2", [canale_yt("https://www.youtube.com/@Nasc2"), canale_yt("https://www.youtube.com/@Ok")])]
+        doc, report, _, _ = giro_isolato(carte, canali, {"ia": []})
+        # Tutti i canali sotto soglia o nascosti: la scheda esce, col motivo scritto.
+        self.assertEqual([v["id"] for v in doc["entries"]], ["creator-uno-passa"])
+        self.assertIn("contatore nascosto", json.dumps(report["fuori"]))
+        self.assertTrue(report["completo"])
+        # Con un canale che passa, il nascosto non fa uscire la scheda e resta con i numeri vecchi.
+        per_url = {c["url"]: c for c in doc["entries"][0]["channels"]}
+        self.assertEqual(per_url["https://www.youtube.com/@Nasc2"]["followers"], 50_000)
+        self.assertEqual(per_url["https://www.youtube.com/@Ok"]["followers"], 90_000)

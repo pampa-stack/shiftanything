@@ -714,6 +714,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
                 visti_handle.add((rif[0], rif[1] if rif[0] == "id" else rif[1].casefold()))
                 lavori.append((rif, voce, canale_voce))
     riletti_per_voce: dict[str, list[tuple[dict, dict]]] = {}
+    nascosti: set[int] = set()  # canali con il contatore degli iscritti nascosto
     illeggibili: set[int] = set()  # canali la cui playlist uploads è assente o vuota
     try:
         for (tipo, handle), voce, canale_voce in sorted(lavori, key=lambda lavoro: lavoro[0]):
@@ -724,7 +725,9 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             per_canale_api[canale["id"]] = canale
             statistiche = canale.get("statistics", {})
             if statistiche.get("hiddenSubscriberCount"):
-                motivo_fuori.append({"id": voce["id"], "motivo": f"contatore nascosto di {handle} (resta l'ultima lettura)"})
+                # Come per i candidati nuovi: contatore nascosto = canale riletto che non passa (numeri vecchi invariati).
+                nascosti.add(id(canale_voce))
+                riletti_per_voce.setdefault(voce["id"], []).append((canale_voce, canale))
                 continue
             playlist = canale.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads", "")
             ultimo = api.ultimo_contenuto(playlist) if playlist else None
@@ -751,7 +754,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         # almeno uno li passa, e i suoi dati (nome, paese, immagine) vengono dal primo che passa, meglio se è il principale.
         riletti.sort(key=lambda coppia: coppia[0] is not primo)
         passano = [(cv, ca) for cv, ca in riletti
-                   if id(cv) not in illeggibili and motivo_criteri(cv, limite_attivita) is None]
+                   if id(cv) not in illeggibili and id(cv) not in nascosti and motivo_criteri(cv, limite_attivita) is None]
         if not passano:
             tutti_riletti = all(any(cv is c for cv, _ in riletti) for c in voce["channels"] if c["type"] == "youtube")
             if not tutti_riletti:
@@ -759,7 +762,8 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
                 motivo_fuori.append({"id": voce["id"], "motivo": "scheda tenuta: un canale YouTube non è stato riletto in questo giro"})
                 continue
             cv0 = riletti[0][0]
-            motivo = ("ultimo contenuto non leggibile (playlist assente o vuota)" if id(cv0) in illeggibili
+            motivo = ("contatore nascosto" if id(cv0) in nascosti
+                      else "ultimo contenuto non leggibile (playlist assente o vuota)" if id(cv0) in illeggibili
                       else motivo_criteri(cv0, limite_attivita))
             rimuovere.append(voce["id"])
             motivo_fuori.append({"id": voce["id"], "motivo": motivo})

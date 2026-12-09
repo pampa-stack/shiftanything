@@ -11,6 +11,12 @@ PROFILE="${DEB_PROFILE:-debug}"
 [[ "$PROFILE" = debug || "$PROFILE" = release ]] || { echo 'DEB_PROFILE must be debug or release' >&2; exit 2; }
 BINARY="${CARGO_TARGET_DIR:-$ROOT/target}/$PROFILE/shiftanything-tauri-proof"
 [[ -x "$BINARY" ]] || { echo 'Build shiftanything-tauri-proof first' >&2; exit 1; }
+if [[ "$PROFILE" = release ]]; then
+  # A release binary must not carry the absolute source path (#507): build with `. packaging/remap-paths.sh`.
+  # shellcheck source=../remap-paths.sh
+  . "$ROOT/packaging/remap-paths.sh"
+  shift_check_no_source_path "$BINARY" || exit 1
+fi
 VERSION="$(awk '/^\[/{active=($0=="[workspace.package]")} active && $1=="version" {gsub(/"/,"",$3);print $3;exit}' "$ROOT/Cargo.toml")"
 [[ "$("$BINARY" --version)" = "shiftanything $VERSION" ]]
 

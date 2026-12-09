@@ -200,6 +200,14 @@ impl NativeState {
         self.backend.catalog_media()
     }
 
+    /// Called once by the app's start, never by [`NativeState::new`]: it acts on the Mac's own
+    /// mounted volumes, which a test must not touch.
+    pub fn close_images_left_open(&self) {
+        if self.enabled {
+            self.backend.close_images_left_open();
+        }
+    }
+
     pub fn lifecycle_enabled(&self) -> bool {
         self.enabled
     }

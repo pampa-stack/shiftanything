@@ -1,0 +1,8 @@
+# Confronto del binario Linux 0.26.0 (letto 2026-12-09T17:28:19Z, dalla radice del repository)
+installato nella prova  (docs/verification/prova-ponte-497/linux/dopo.txt):
+2:dpkg: 0.26.0  CLI: shiftanything 0.26.0  binario: b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2
+build 0.26.0 registrata (docs/verification/release-026/builds.json):
+24:    "binary_sha256": "b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2",
+dopo l'aggiornamento della release 0.26.0 (docs/verification/release-026/linux/after.txt):
+3:b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2  /usr/bin/shiftanything
+valori distinti trovati: 1 (1 = uguali, intero a 64 caratteri)

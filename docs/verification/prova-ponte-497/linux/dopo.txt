@@ -1,0 +1,5 @@
+== DOPO (stato finale) 2026-12-09T16:42:22Z (attesa 5 s)
+dpkg: 0.26.0  CLI: shiftanything 0.26.0  binario: b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2
+pid: 7540
+snapshot launcher_update: {'current': '0.26.0', 'status': 'idle', 'last_check': {'outcome': 'up_to_date', 'at': 1796834521}}
+finestra 2097155 ripresa in /tmp/dopo.png

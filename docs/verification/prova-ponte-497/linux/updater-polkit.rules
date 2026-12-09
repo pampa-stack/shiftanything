@@ -1,0 +1,9 @@
+// Contenitore usa e getta shift-ponte-497, utente ubuntu, solo questo programma di aggiornamento e solo la versione 0.26.0.
+polkit.addRule(function(action, subject) {
+    var command = action.lookup("command_line") || "";
+    if (action.id == "org.freedesktop.policykit.exec" && subject.user == "ubuntu" &&
+        action.lookup("program") == "/usr/bin/shiftanything" &&
+        /^\/usr\/bin\/shiftanything --install-update-deb \/tmp\/\.tmp[A-Za-z0-9]+\/shiftanything\.deb [0-9a-f]{64} 0\.26\.0$/.test(command)) {
+        return polkit.Result.YES;
+    }
+});

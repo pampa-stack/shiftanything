@@ -639,6 +639,8 @@ CREATOR_PAESI = {
     "GE": {"it": "Georgia", "en": "Georgia"},
     "CN": {"it": "Cina", "en": "China"},
     "AT": {"it": "Austria", "en": "Austria"},
+    "KR": {"it": "Corea del Sud", "en": "South Korea"},
+    "BY": {"it": "Bielorussia", "en": "Belarus"},
     "__none__": {"it": "Non dichiarato", "en": "Not declared"},
 }
 CREATOR_LINGUE = {

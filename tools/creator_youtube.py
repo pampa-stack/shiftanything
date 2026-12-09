@@ -102,6 +102,27 @@ RICERCHE: dict[str, list[str]] = {
     "en": ["artificial intelligence", "AI automation"],
 }
 
+# Secondo giro (#433): altre due ricerche per lingua, su strumenti e agenti, per trovare i canali
+# che le prime non restituiscono. Le prime ricerche restano in cache e non costano quota.
+RICERCHE_EXTRA: dict[str, list[str]] = {
+    "it": ["ChatGPT Claude tutorial", "agenti AI"],
+    "de": ["ChatGPT Claude Tutorial", "KI Agenten"],
+    "es": ["ChatGPT Claude tutorial", "agentes de IA"],
+    "fr": ["ChatGPT Claude tutoriel", "agents IA"],
+    "pt": ["ChatGPT Claude tutorial", "agentes de IA"],
+    "ru": ["ChatGPT Claude обучение", "ИИ агенты"],
+    "uk": ["ChatGPT Claude навчання", "ШІ агенти"],
+    "pl": ["ChatGPT Claude poradnik", "agenci AI"],
+    "cs": ["ChatGPT Claude návod", "AI agenti"],
+    "hu": ["ChatGPT Claude oktatóanyag", "AI ügynökök"],
+    "bs": ["ChatGPT Claude tutorijal", "AI agenti"],
+    "ja": ["ChatGPT Claude 使い方", "AIエージェント"],
+    "ka": ["ChatGPT Claude გაკვეთილი", "AI აგენტები"],
+    "zh": ["ChatGPT Claude 教程", "AI 智能体"],
+    "zh-TW": ["ChatGPT Claude 教學", "AI 代理"],
+    "en": ["ChatGPT Claude tutorial", "AI agents"],
+}
+
 # Canali cercati per nome oltre alle ricerche per tema (es. richieste nominative del ticket).
 PER_NOME: dict[str, list[str]] = {"IT": ["Simone Rizzo"]}
 
@@ -287,8 +308,11 @@ class Api:
 
     def cerca(self, **parametri) -> dict:
         # search.list costa 100 unità su 10.000 al giorno: lo si conta a parte e si usa con parsimonia.
-        self.ricerche_spese += 1
-        return self._get("search", parametri, costo_unita=100)
+        prima = self.unita_spese
+        risposta = self._get("search", parametri, costo_unita=100)
+        if self.unita_spese > prima:  # una risposta già in cache non costa quota e non si conta
+            self.ricerche_spese += 1
+        return risposta
 
     def canali(self, ids: list[str]) -> list[dict]:
         if not ids:
@@ -399,13 +423,15 @@ def lingua_del(canale: dict, lingua_ricerca: str) -> tuple[list[str], bool]:
     in mancanza, quella del suo testo. Se nessuna delle due è leggibile resta la lingua della
     ricerca come indizio di scoperta, che la descrizione non afferma (secondo valore False)."""
     snippet = canale.get("snippet", {})
+    # Il testo del canale, quando è netto, vale più del campo dichiarato: molti canali lasciano
+    # «en» di default anche se scrivono e parlano in un'altra lingua (es. DevExpert, in spagnolo).
+    letta = lingua_dal_testo(f"{snippet.get('title', '')} {snippet.get('description', '')}")
+    if letta:
+        return [letta], True
     for campo in ("defaultAudioLanguage", "defaultLanguage"):
         codice = (snippet.get(campo) or "")[:2].lower()
         if codice and codice.isalpha() and len(codice) == 2:
             return [codice], True
-    letta = lingua_dal_testo(f"{snippet.get('title', '')} {snippet.get('description', '')}")
-    if letta:
-        return [letta], True
     return [lingua_ricerca], False
 
 
@@ -431,7 +457,7 @@ def carica() -> dict:
 
 
 def comando_piano() -> None:
-    totale_ricerche = sum(len(r) for lingua, paesi in PAESI.items() for _ in paesi for r in [RICERCHE[lingua]])
+    totale_ricerche = sum(len(RICERCHE[lingua]) + len(RICERCHE_EXTRA[lingua]) for lingua, paesi in PAESI.items() for _ in paesi)
     righe = []
     for lingua, paesi in PAESI.items():
         for paese in paesi:
@@ -563,6 +589,13 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
                 continue
             for domanda in RICERCHE[lingua]:
                 piano.append((paese, lingua, domanda))
+    # Le ricerche extra dopo tutte le prime, a giri: se il tetto arriva, i paesi restano pari.
+    for giro in range(2):
+        for lingua, paesi in PAESI.items():
+            for paese in paesi:
+                if paesi_scelti and paese not in paesi_scelti:
+                    continue
+                piano.append((paese, lingua, RICERCHE_EXTRA[lingua][giro]))
     for paese, nomi in PER_NOME.items():
         if paesi_scelti and paese not in paesi_scelti:
             continue

@@ -862,23 +862,32 @@ fn install_zip(
             .map(|file| (*file).clone())
             .ok_or_else(|| format!("{}'s ZIP does not have one program at its root the launcher can name, so it was not unpacked.", app.name))?,
     };
+    std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
+    let source = match &wrapper {
+        Some(wrap) => unpacked.join(wrap),
+        None => unpacked.clone(),
+    };
+    // An update keeps what the person put in the folder: the files the launcher recorded are replaced, nothing else is touched.
+    let mut merge = false;
     if let Some(record) = previous {
         if record.dirs.is_empty() || !record.dirs.contains(&destination) {
             return Err(format!("The launcher has no record of the folder it made for {}, so it does not put another copy over it.", app.name));
         }
+        // Before anything is removed: a new file may not land on a file the person added.
+        no_conflict(&source, &destination, Path::new(""), record)?;
         remove_zip(&destination, record)?;
+        merge = std::fs::symlink_metadata(&destination).is_ok();
     } else if std::fs::symlink_metadata(&destination).is_ok() {
         if folder_has_files(&destination)? {
             return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", destination.display()));
         }
         std::fs::remove_dir(&destination).map_err(|e| e.to_string())?;
     }
-    std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
-    let source = match &wrapper {
-        Some(wrap) => unpacked.join(wrap),
-        None => unpacked.clone(),
-    };
-    std::fs::rename(&source, &destination).map_err(|e| format!("couldn't put {} in place ({e})", destination.display()))?;
+    if merge {
+        merge_into(&source, &destination)?;
+    } else {
+        std::fs::rename(&source, &destination).map_err(|e| format!("couldn't put {} in place ({e})", destination.display()))?;
+    }
     let record = record_of(
         package,
         None,
@@ -908,6 +917,41 @@ fn install_zip(
         return Err(format!("The launcher could not save a record of the install ({why}). It was rolled back."));
     }
     Ok(record)
+}
+
+/// Fails when a file of the new copy would land on a file that is in the folder and that the launcher did not record.
+fn no_conflict(source: &Path, destination: &Path, relative: &Path, record: &Record) -> Result<(), String> {
+    for entry in std::fs::read_dir(source.join(relative)).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let here = relative.join(entry.file_name());
+        let target = destination.join(&here);
+        let kind = entry.file_type().map_err(|e| e.to_string())?;
+        if kind.is_dir() {
+            if std::fs::symlink_metadata(&target).is_ok_and(|meta| !meta.is_dir()) {
+                return Err(format!("{} is in the way and the launcher did not put it there, so the update did not start.", target.display()));
+            }
+            no_conflict(source, destination, &here, record)?;
+        } else if std::fs::symlink_metadata(&target).is_ok() && !record.files.contains(&target) {
+            return Err(format!("{} is a file the launcher did not put there, so the update did not start.", target.display()));
+        }
+    }
+    Ok(())
+}
+
+/// Moves the new copy into the folder that still holds the person's own files.
+fn merge_into(source: &Path, destination: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(destination).map_err(|e| e.to_string())?;
+    for entry in std::fs::read_dir(source).map_err(|e| e.to_string())? {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let target = destination.join(entry.file_name());
+        let is_dir = entry.file_type().map_err(|e| e.to_string())?.is_dir();
+        if is_dir && std::fs::symlink_metadata(&target).is_ok_and(|meta| meta.is_dir()) {
+            merge_into(&entry.path(), &target)?;
+        } else {
+            std::fs::rename(entry.path(), &target).map_err(|e| format!("couldn't put {} in place ({e})", target.display()))?;
+        }
+    }
+    Ok(())
 }
 
 /// Removes the files a ZIP install recorded, then the folders that are empty and the app's own folder when the

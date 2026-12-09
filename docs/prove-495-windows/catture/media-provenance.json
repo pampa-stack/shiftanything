@@ -1,0 +1,25 @@
+{
+  "catture": [
+    {
+      "file": "win-1-prima.png",
+      "sha256": "580568725adf4e14752f138b7a1c312411df099fdc6247bf34b1dc19abc7a604",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows, utente standard, finestra dell'app Tauri"
+    },
+    {
+      "file": "win-2-conferma.png",
+      "sha256": "3e2f6ca19d8f1f4d7829e7eb2176896c383add69bf44a36700c35636f28fe35d",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows, utente standard, finestra dell'app Tauri"
+    },
+    {
+      "file": "win-3-dopo.png",
+      "sha256": "b4fbba840cc281d20d26f2bf034ad6d119f09690652f72f51cf47d06a6ae2f45",
+      "macchina": "vm-windows",
+      "cattura": "finestra",
+      "come": "VM Windows, utente standard, finestra dell'app Tauri"
+    }
+  ]
+}

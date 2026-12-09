@@ -417,6 +417,30 @@ fn a_zip_unpacks_into_a_folder_of_the_user_and_removal_keeps_what_the_user_added
     assert!(load(&world.paths).is_empty());
 }
 
+/// #502: an update of a ZIP keeps the person's own files and folders beside the program; a new file that would land on one stops it
+/// before anything is removed.
+#[test]
+fn a_zip_update_keeps_what_the_user_put_beside_the_program() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let old = zip_bytes(&[("Demo.exe", b"program 1"), ("lib/a.dll", b"dll 1")]);
+    let record = install_with(&world, &old, Kind::Zip, &fake).unwrap();
+    std::fs::create_dir_all(world.folder().join("data")).unwrap();
+    std::fs::write(world.folder().join("data/settings.json"), b"mine").unwrap();
+    let new = zip_bytes(&[("Demo.exe", b"program 2"), ("lib/a.dll", b"dll 2"), ("lib/b.dll", b"dll b")]);
+    let updated = install(&APP, &entry(&new, Kind::Zip), &world.file(&new), &world.paths, &fake, Some(&record), &mut accept_all).unwrap();
+    assert_eq!(std::fs::read(world.folder().join("Demo.exe")).unwrap(), b"program 2");
+    assert!(world.folder().join("lib/b.dll").is_file());
+    assert_eq!(std::fs::read(world.folder().join("data/settings.json")).unwrap(), b"mine", "the person's file is untouched");
+    assert!(updated.files.contains(&world.folder().join("lib/b.dll")));
+    // A new file on a file the person added: refused first, the program stays.
+    std::fs::write(world.folder().join("extra.txt"), b"mine too").unwrap();
+    let clash = zip_bytes(&[("Demo.exe", b"program 3"), ("extra.txt", b"theirs")]);
+    let refused = install(&APP, &entry(&clash, Kind::Zip), &world.file(&clash), &world.paths, &fake, Some(&updated), &mut accept_all).unwrap_err();
+    assert!(refused.contains("did not start"), "{refused}");
+    assert_eq!(std::fs::read(world.folder().join("Demo.exe")).unwrap(), b"program 2", "nothing was removed");
+}
+
 #[test]
 fn the_file_that_runs_is_the_file_that_was_checked() {
     let world = World::new();

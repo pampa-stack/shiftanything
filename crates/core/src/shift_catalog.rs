@@ -411,6 +411,7 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && matches!(entry.source, auto::Source::Digest)
                     && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
                     && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
+                    && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)
                     && entry.rule.as_ref().is_none_or(|rule| id_ok(&rule.replace('_', "-")));
                 if well_formed {
                     kept_entries.insert(id.clone(), entry);

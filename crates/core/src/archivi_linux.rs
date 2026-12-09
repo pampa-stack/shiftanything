@@ -1537,12 +1537,17 @@ const NO_LIBRARIES: [SystemLibrary; 0] = [];
 
 /// The recipe of the first of `stems` that has one.
 pub fn recipe(stems: &[&str]) -> Option<&'static ArchiveRecipe> {
-    RECIPES.iter().find(|recipe| stems.contains(&recipe.id))
+    all().find(|recipe| stems.contains(&recipe.id))
+}
+
+/// The reviewed recipes, then the ones the signed list describes (see [`crate::standard`]).
+fn all() -> impl Iterator<Item = &'static ArchiveRecipe> {
+    RECIPES.iter().chain(crate::standard::archive_recipes().iter().copied())
 }
 
 /// The recipe of an app, only when its repository is the reviewed one.
 pub fn recipe_of(id: &str, repo: &str) -> Option<&'static ArchiveRecipe> {
-    RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo)
+    all().find(|recipe| recipe.id == id && recipe.repo == repo)
 }
 
 /// How the app opens when it is a program without a window; `None` for every other app.
@@ -1552,7 +1557,7 @@ pub fn service_of(id: &str, repo: &str) -> Option<&'static Service> {
 
 /// The layout of the app `id`, for the installer's shared archive code.
 pub fn layout(id: &str) -> Option<&'static ArchiveLayout> {
-    RECIPES.iter().find(|recipe| recipe.id == id).map(|recipe| &recipe.layout)
+    all().find(|recipe| recipe.id == id).map(|recipe| &recipe.layout)
 }
 
 /// Whether `asset` is the reviewed `.tar.gz` of `release`: the exact release, file name, URL, size
@@ -1585,7 +1590,7 @@ fn keeps_publisher_revision(repo: &str) -> bool {
 /// publisher's own list gave none. A digest that is already there stays, so a different one makes
 /// the asset fail [`asset_matches`] instead of being overwritten.
 pub fn add_digests(repo: &str, tag: &str, assets: &mut [Asset]) {
-    let Some(recipe) = RECIPES.iter().find(|recipe| recipe.repo == repo) else {
+    let Some(recipe) = all().find(|recipe| recipe.repo == repo) else {
         return;
     };
     for asset in assets {

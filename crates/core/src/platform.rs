@@ -2309,6 +2309,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            archive: None,
             expired: false,
         };
         let auto: AutoChecked = std::collections::BTreeMap::from([(
@@ -2360,6 +2361,7 @@ mod tests {
                 sample: false,
                 mac: None,
                 rule: None,
+                archive: None,
                 expired: false,
             };
             let auto: AutoChecked =
@@ -2405,6 +2407,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            archive: None,
             expired: false,
         };
         let auto: AutoChecked =
@@ -2441,6 +2444,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            archive: None,
             expired: false,
         };
         let auto: AutoChecked =

@@ -52,7 +52,7 @@
       "adguard-home": {
         "asset": "AdGuardHome_linux_amd64.tar.gz",
         "bytes": 12908374,
-        "note": "il launcher installa senza ricetta solo AppImage, non .tar.gz",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -95,7 +95,7 @@
       "arkime": {
         "asset": "arkime_6.9.2-1.ubuntu2204_amd64.deb",
         "bytes": 216780002,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-12",
@@ -110,7 +110,7 @@
       "authelia": {
         "asset": "authelia_4.39.28-1_amd64.deb",
         "bytes": 21117750,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-09-17",
@@ -161,7 +161,7 @@
       "casdoor": {
         "asset": "casdoor_Linux_x86_64.tar.gz",
         "bytes": 42911048,
-        "note": "il launcher installa senza ricetta solo AppImage, non .tar.gz",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-04",
@@ -320,7 +320,7 @@
       "etherpad": {
         "asset": "etherpad-latest_amd64.deb",
         "bytes": 45088604,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -335,7 +335,7 @@
       "euro-office": {
         "asset": "euro-office-documentserver_9.3.8-0_amd64.deb",
         "bytes": 454665960,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-13",
@@ -346,8 +346,7 @@
       "everywhere": {
         "asset": "Everywhere-Linux-x64-v0.9.0.deb",
         "bytes": 71013704,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-25",
         "sha256": "3901bb8a13889e5794cd7728e689c38b1ad05d1737180a45c89267c962d0e2d3",
@@ -369,7 +368,7 @@
       "fleetdm": {
         "asset": "fleet_v5.0.0_linux.tar.gz",
         "bytes": 60282905,
-        "note": "il launcher installa senza ricetta solo AppImage, non .tar.gz",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-08",
@@ -446,7 +445,7 @@
       "grafana": {
         "asset": "grafana_13.4.0_47910217634_linux_amd64.deb",
         "bytes": 410781540,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-08",
@@ -469,8 +468,7 @@
       "gui-for-singbox": {
         "asset": "GUI.for.SingBox-linux-amd64.zip",
         "bytes": 6106061,
-        "note": "il launcher installa senza ricetta solo AppImage, non .zip",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-10",
         "sha256": "0bbee2b6daeba6a1c3fa5440a65445f2562e06071f012d28040ca8467b804b7f",
@@ -540,7 +538,7 @@
       "input-remapper": {
         "asset": "input-remapper-2.2.1.deb",
         "bytes": 222972,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-06-12",
@@ -747,7 +745,7 @@
       "netbird": {
         "asset": "netbird_0.85.0_linux_amd64.deb",
         "bytes": 16432604,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -819,8 +817,7 @@
       "open-brush": {
         "asset": "OpenBrush_Linux_2.32.0.zip",
         "bytes": 283487969,
-        "note": "il launcher installa senza ricetta solo AppImage, non .zip",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-01",
         "sha256": "92c03edc033a262b2174602dfb6c16cb8d12e0f3f724168ba8d986c7b4fc17d4",
@@ -880,7 +877,7 @@
       "opensnitch": {
         "asset": "opensnitch_1.8.0-1_amd64.deb",
         "bytes": 4752284,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2025-12-15",
@@ -953,7 +950,7 @@
       "plakar-community": {
         "asset": "plakar_1.1.8_linux_amd64.deb",
         "bytes": 21714604,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-10-20",
@@ -1008,7 +1005,7 @@
       "restic-browser": {
         "asset": "Restic-Browser-v0.3.3-linux.zip",
         "bytes": 4294795,
-        "note": "il launcher installa senza ricetta solo AppImage, non .zip",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2025-10-14",
@@ -1129,7 +1126,7 @@
       "syncthing": {
         "asset": "syncthing_2.2.0_amd64.deb",
         "bytes": 14373576,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-08",
@@ -1192,7 +1189,7 @@
       "utm": {
         "asset": "UTM.deb",
         "bytes": 149220742,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-18",
@@ -1203,7 +1200,7 @@
       "v2raya": {
         "asset": "installer_debian_x64_2.5.17.deb",
         "bytes": 33117214,
-        "note": "il launcher installa senza ricetta solo AppImage, non .deb",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-03",
@@ -1218,7 +1215,7 @@
       "vibe-kanban": {
         "asset": "linux-x64-vibe-kanban.zip",
         "bytes": 51140402,
-        "note": "il launcher installa senza ricetta solo AppImage, non .zip",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-05",
@@ -1311,7 +1308,7 @@
       "zitadel": {
         "asset": "zitadel-linux-amd64.tar.gz",
         "bytes": 53021022,
-        "note": "il launcher installa senza ricetta solo AppImage, non .tar.gz",
+        "note": "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-01",

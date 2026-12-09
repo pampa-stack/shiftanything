@@ -52,7 +52,7 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
                 "windows/x64": frozenset({"PortableZip", "SetupExe"})}
 # Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
 # ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Gli MSI non si offrono: provati
@@ -67,6 +67,13 @@ FIRST_TIME_KINDS = frozenset()
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
 SOURCES = frozenset({"digest"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
+ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
+ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app Linux: `TarGzFolder` (un .deb solo con `deb_root`)
+# Gli archivi Linux che il tasto offre: app con una finestra, che parte dalla sua cartella da sola. Le altre 19 che
+# passano lo standard chiedono root, un database, porte oltre il loopback o sono da terminale: restano senza tasto
+# (docs/verification/standard-installabile/README.md). Un'app entra qui solo dopo che qualcuno ha letto cosa fa.
+LINUX_ARCHIVE_WINDOWED = frozenset({"gui-for-singbox", "open-brush", "everywhere"})
+PROGRAM_PART = re.compile(r"[A-Za-z0-9._+@ -]{1,150}")
 MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos", "inner", "program"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 MAX_MANIFEST_BYTES = 1 << 20
@@ -213,7 +220,7 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
     return result
 
 
-def entry_of(app_id, system, row, mac, today):
+def entry_of(app_id, system, row, mac, today, linux=None):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
     base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
             "source": "digest"}
@@ -223,8 +230,17 @@ def entry_of(app_id, system, row, mac, today):
             return None, f"nome di {field} che il launcher non accetta"
     kind = standard.KINDS.get(row["suffix"])
     if system == "linux/x64":
+        if row["asset"].endswith(ARCHIVE_SUFFIXES):
+            if app_id not in LINUX_ARCHIVE_WINDOWED:
+                return None, "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
+            reading = (linux or {}).get(app_id)
+            if not reading or reading.get("sha256") != row["sha256"]:
+                return None, "archivio Linux non ancora letto"
+            if "archive" not in reading:
+                return None, f"archivio letto, programma da avviare non chiaro: {reading.get('why', '')}"
+            return {**base, "kind": "TarGzFolder", "sample": in_sample(app_id), "archive": reading["archive"]}, ""
         if row["suffix"] != ".appimage" or not row["asset"].endswith(".AppImage"):
-            return None, f"il launcher installa senza ricetta solo AppImage, non {row['suffix']}"
+            return None, f"il launcher installa senza ricetta solo AppImage e archivi .tar.gz o .zip, non {row['suffix']}"
         return {**base, "kind": kind, "sample": in_sample(app_id)}, ""
     if system == "windows/x64":
         windows_kind = WINDOWS_KINDS.get(row["suffix"])
@@ -285,7 +301,7 @@ def mac_identity(reading, app_id):
     return kept
 
 
-def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None):
+def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
     results = evaluate(cards, verified, found, picks or {}, today, fetcher, head)
@@ -296,7 +312,7 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
         for app_id, row in rows.items():
             if not row["passes"]:
                 continue
-            entry, note = entry_of(app_id, system, row, mac or {}, today)
+            entry, note = entry_of(app_id, system, row, mac or {}, today, linux)
             row["offered"] = bool(entry) and offers(entry)
             if note:
                 row["note"] = note
@@ -318,6 +334,25 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
                         and app_id not in auto.get(os_name, {}).get(arch, {}):
                     auto.setdefault(os_name, {}).setdefault(arch, {})[app_id] = {**entry, "date": min(entry["date"], expired)}
     return auto, results
+
+
+def merge_linux(auto, esiti, readings, today):
+    """Aggiunge al dato, senza rete, gli archivi Linux che lo standard ha già fatto passare (`esiti.json`) e che
+    `lettura_archivio_linux.py` ha letto: stesso risultato di `build --linux`, ma senza rileggere le release.
+    Aggiorna anche le righe degli esiti (`offered`, `note`)."""
+    rows = esiti["systems"]["linux/x64"]
+    for app_id, row in sorted(rows.items()):
+        if not row.get("passes") or not row["asset"].endswith(ARCHIVE_SUFFIXES):
+            continue
+        entry, note = entry_of(app_id, "linux/x64", {**row, "bytes": row["bytes"], "suffix": "." + row["asset"].rsplit(".", 1)[-1].lower()},
+                               {}, today, readings)
+        row["offered"] = bool(entry)
+        row["note"] = note or ""
+        if not note:
+            row.pop("note")
+        if entry:
+            auto.setdefault("linux", {}).setdefault("x64", {})[app_id] = entry
+    return auto, esiti
 
 
 def repo_list(cards, verified, results, mac):
@@ -375,8 +410,9 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: id senza scheda")
                 if app_id in verified.get(system, {}).get(arch, []):
                     raise Refused(f"{where}: già provata, il controllo non serve")
-                if not isinstance(entry, dict) or not ENTRY_KEYS <= set(entry) <= ENTRY_KEYS | {"mac", "rule"}:
-                    raise Refused(f"{where}: chiavi dell'esito diverse da {', '.join(sorted(ENTRY_KEYS))} (più mac o rule)")
+                if not isinstance(entry, dict) or not ENTRY_KEYS <= set(entry) <= ENTRY_KEYS | {"mac", "rule", "archive"}:
+                    raise Refused(f"{where}: chiavi dell'esito diverse da {', '.join(sorted(ENTRY_KEYS))} (più mac, rule o archive)")
+                check_archive(entry, system, where)
                 rule, identity = entry.get("rule"), entry.get("mac")
                 if rule is not None and rule not in RULES:
                     raise Refused(f"{where}: regola sconosciuta")
@@ -402,6 +438,29 @@ def validate(auto, card_ids, verified):
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):
                     raise Refused(f"{where}: il campione non è quello della regola scritta")
     return True
+
+
+def check_archive(entry, system, where):
+    """La stessa forma di `ArchiveShape::well_formed` in crates/core/src/auto_check.rs: un archivio Linux porta
+    il programma da avviare, e solo lui."""
+    shape = entry.get("archive")
+    if entry["kind"] == "TarGzFolder":
+        if system != "linux" or not entry["asset"].endswith(ARCHIVE_SUFFIXES):
+            raise Refused(f"{where}: TarGzFolder è solo un .tar.gz, .zip o .deb Linux")
+        if not isinstance(shape, dict) or set(shape) - ARCHIVE_KEYS or "program" not in shape or type(shape.get("flat", False)) is not bool:
+            raise Refused(f"{where}: forma dell'archivio mancante o con chiavi diverse")
+        program = shape["program"]
+        parts = program.split("/") if isinstance(program, str) else []
+        if not parts or len(program) > 300 or program.startswith("/") \
+                or not all(PROGRAM_PART.fullmatch(p) and not p.startswith(".") for p in parts):
+            raise Refused(f"{where}: programma dell'archivio non valido")
+        root = shape.get("deb_root")
+        if (root is not None) != entry["asset"].endswith(".deb") or (root is not None and (
+                not isinstance(root, str) or len(root) > 300 or root.startswith("/") or not shape.get("flat")
+                or not all(PROGRAM_PART.fullmatch(p) and not p.startswith(".") for p in root.split("/")))):
+            raise Refused(f"{where}: `deb_root` c'è solo per un .deb, piatto, con un percorso semplice")
+    elif shape is not None:
+        raise Refused(f"{where}: la forma dell'archivio sta solo in un esito TarGzFolder")
 
 
 def check_identity(identity, where, complete):
@@ -497,8 +556,13 @@ def main(argv=None):
         command.add_argument("--cache", required=True, type=Path)
         command.add_argument("--out", type=Path, default=AUTO if name == "build" else None, required=name != "build")
     commands.choices["build"].add_argument("--mac", type=Path, help="esiti di lettura_statica_mac.py")
+    commands.choices["build"].add_argument("--linux", type=Path, help="esiti di lettura_archivio_linux.py")
     commands.choices["build"].add_argument("--picks", type=Path, help="il risultato di `picks`, se qui non c'è cargo")
     commands.choices["build"].add_argument("--report", type=Path, default=REPORT)
+    merge = commands.add_parser("linux-merge", help="aggiunge al dato gli archivi Linux già letti, senza rete")
+    merge.add_argument("--letture", required=True, type=Path)
+    merge.add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
+    merge.add_argument("--auto", type=Path, default=AUTO)
     for name in ("counts", "campione", "check"):
         commands.add_parser(name).add_argument("--auto", default=str(AUTO))
     from_esiti = commands.add_parser("windows-da-esiti", help="le voci Windows x64 dagli esiti già misurati, senza richieste")
@@ -523,12 +587,21 @@ def main(argv=None):
                 picks = read_json(args.picks) if args.picks else launcher_picks(found)
                 mac = read_json(args.mac) if args.mac else {}
                 previous = read_json(args.out) if args.out.exists() else {}
-                auto, results = build(cards, verified, found, picks, mac, previous, today)
+                linux = read_json(args.linux) if args.linux else {}
+                auto, results = build(cards, verified, found, picks, mac, previous, today, linux=linux)
                 validate(auto, {card["id"] for card in cards}, verified)
                 write(auto, args.out)
                 summary = write_report(args.report, results, repo_list(cards, verified, results, mac), mac, today)
                 print(json.dumps(summary, indent=2, ensure_ascii=False))
             print(f"{cache.calls} richieste all'API di GitHub")
+        elif args.command == "linux-merge":
+            cards, verified = read_json(CARDS), read_json(VERIFIED)
+            auto, esiti = merge_linux(read_json(args.auto), read_json(args.esiti), read_json(args.letture),
+                                      datetime.now(timezone.utc).date())
+            validate(auto, {card["id"] for card in cards}, verified)
+            write(auto, args.auto)
+            write(esiti, args.esiti)
+            print(json.dumps(counts(verified, auto)["linux/x64"]))
         elif args.command == "windows-da-esiti":
             cards, verified = read_json(CARDS), read_json(VERIFIED)
             esiti = read_json(args.esiti)

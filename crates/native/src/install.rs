@@ -554,7 +554,8 @@ fn install_at_with_profile(
             profile.admit_new()?.bind_release(release, asset)?;
         }
         None => {
-            bind_artifact_version(app, release, asset)?;
+            // An installed copy follows its author's newer release when that package passes the checks now (#495).
+            bind_or_follow_author(app, release, asset, kind, existing.is_some())?;
             #[cfg(windows)]
             if release::reviewed_windows_msi_repo(app.id).is_some() {
                 if kind != PackageKind::Msi {
@@ -659,7 +660,7 @@ fn install_at_with_profile(
     // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
     // person's own account by the generic install, whatever its format.
     #[cfg(windows)]
-    let standard = crate::windows_generic::standard_package(app, release, asset, kind);
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing.is_some());
     let result = match kind {
         #[cfg(windows)]
         PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
@@ -1009,6 +1010,29 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
         _ => return None,
     };
     Some(windows_x64 && predicate(release, asset))
+}
+
+/// Whether this install is the update of a copy already installed to the package its author's release now passes
+/// ([`artcraft_launcher_core::live_update`]): the same question the offer asked, asked again before anything is fetched.
+fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, installed: bool) -> bool {
+    let stems: Vec<&str> = app.stems().collect();
+    installed
+        && artcraft_launcher_core::Platform::current().is_some_and(|platform| {
+            artcraft_launcher_core::live_update::accepts(
+                &artcraft_launcher_core::auto_check::active(),
+                app.release_repository(),
+                &stems,
+                platform,
+                release,
+                asset,
+                kind,
+            )
+        })
+}
+
+/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author.
+fn bind_or_follow_author(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, installed: bool) -> Result<(), String> {
+    if live_update_bound(app, release, asset, kind, installed) { Ok(()) } else { bind_artifact_version(app, release, asset) }
 }
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {

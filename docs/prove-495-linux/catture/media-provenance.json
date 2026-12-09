@@ -34,6 +34,20 @@
       "macchina": "linux",
       "cattura": "finestra",
       "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "06-dopo-correzione-prima.png",
+      "sha256": "d58a45f1382d70c8ff453be90770e14e0482ab077af7e6df4498999fd1bbfb54",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "07-dopo-correzione-dopo.png",
+      "sha256": "fb176027d9822da7df4d55c7dcf3420b2d9f9d40cf488b2b9bcd2c9403e1b02e",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
     }
   ]
 }

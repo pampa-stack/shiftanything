@@ -85,7 +85,7 @@ pub type Accept<'a> = &'a mut dyn FnMut(&Record, Option<&str>) -> Result<(), Str
 /// The package the signed list's automatic check passed for `app` on Windows x64, when `asset` of `release` is that package
 /// (the same tag, file and published hash) and no reviewed recipe of the app's own takes this install: the data the generic
 /// install runs on. `None` means the install goes the way it always went.
-pub fn standard_package(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind) -> Option<Package> {
+pub fn standard_package(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, update: bool) -> Option<Package> {
     use artcraft_launcher_core::release::{reviewed_windows_msi_repo, reviewed_windows_setup_repo, reviewed_windows_zip_repo};
     if reviewed_windows_msi_repo(app.id).is_some() || reviewed_windows_setup_repo(app.id).is_some() || reviewed_windows_zip_repo(app.id).is_some() {
         return None;
@@ -93,8 +93,13 @@ pub fn standard_package(app: &CraftApp, release: &Release, asset: &Asset, kind: 
     let platform = Platform { os: Os::Windows, arch: Arch::X64 };
     let stems: Vec<&str> = app.stems().collect();
     let auto = artcraft_launcher_core::auto_check::active();
-    let entry = artcraft_launcher_core::auto_check::passed_entry(&auto, &stems, platform, release, asset, kind)?;
-    Package::from_check(entry)
+    if let Some(entry) = artcraft_launcher_core::auto_check::passed_entry(&auto, &stems, platform, release, asset, kind) {
+        return Package::from_check(entry);
+    }
+    // An installed copy follows its author's newer release when that package passes the checks now (#495).
+    let live = artcraft_launcher_core::live_update::package(&auto, app.release_repository(), &stems, platform, release, &[kind])
+        .filter(|live| update && live.asset == asset)?;
+    Package::from_check(&live.entry)
 }
 
 /// Whether the launcher's own record of generic installs has `app`: such a copy is removed by [`remove`].

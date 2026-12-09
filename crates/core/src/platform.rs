@@ -509,7 +509,22 @@ pub fn pick_asset_for_update<'a>(
     platform: Platform,
     kinds: &[PackageKind],
 ) -> Option<(&'a Asset, PackageKind)> {
-    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &crate::auto_check::active())
+    let auto = crate::auto_check::active();
+    pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &auto)
+        .or_else(|| live_asset(release, stems, platform, kinds, &auto))
+}
+
+/// The package an installed copy follows to the author's newer release, checked now ([`crate::live_update`]):
+/// the last resort when no receipt, recipe or signed check names one.
+fn live_asset<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+    auto: &crate::auto_check::AutoChecked,
+) -> Option<(&'a Asset, PackageKind)> {
+    let repo = stems.iter().find_map(|id| crate::CraftApp::by_id(id))?.release_repository();
+    crate::live_update::package(auto, repo, stems, platform, release, kinds).map(|live| (live.asset, live.kind))
 }
 
 fn pick_asset_inner<'a>(
@@ -1090,7 +1105,11 @@ pub fn select_asset<'a>(release: &'a Release, stems: &[&str], platform: Platform
     first_compatible_asset(&parsed, platform, kinds)
 }
 
-fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+pub(crate) fn first_compatible_asset<'a>(
+    parsed: &[(&'a Asset, AssetName)],
+    platform: Platform,
+    kinds: &[PackageKind],
+) -> Option<(&'a Asset, PackageKind)> {
     for kind in kinds {
         let compatible = platform.tokens().iter().find_map(|token| parsed.iter().find(|(_, name)| name.kind == *kind && name.token == *token));
         if let Some((asset, _)) = compatible {

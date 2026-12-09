@@ -452,6 +452,29 @@ mod tests {
         assert!(crate::platform::pick_asset_for_update(&arm_release, &stems, arm, &[PackageKind::AppImage]).is_some());
     }
 
+    /// #495: a copy already installed follows its author's newer release even with no receipt, when the package passes
+    /// the checks now (official file, published hash, the installed format). A new install is not changed.
+    #[test]
+    fn an_installed_copy_follows_a_newer_release_without_a_receipt() {
+        for (id, _) in APPS {
+            let app = CraftApp::by_id(id).expect("receipt app is in the catalog");
+            let stems: Vec<&str> = app.stems().collect();
+            let new = unreviewed(app, "99.0.0");
+            assert!(picked(app, &new).is_none(), "{id}: a new install still needs a receipt");
+            let update = crate::platform::pick_asset_for_update(&new, &stems, LINUX, &[PackageKind::AppImage]);
+            assert_eq!(update.map(|(asset, kind)| (asset.name.as_str(), kind)), Some((new.assets[0].name.as_str(), PackageKind::AppImage)), "{id}");
+            assert!(crate::platform::has_package_for_update(app, &new, LINUX), "{id}: the newest release is not stood in for");
+            // No published hash: nothing is offered.
+            let mut bare = unreviewed(app, "99.0.0");
+            bare.assets[0].sha256 = None;
+            assert!(crate::platform::pick_asset_for_update(&bare, &stems, LINUX, &[PackageKind::AppImage]).is_none(), "{id}");
+            // Not the app's own release.
+            let mut mirror = unreviewed(app, "99.0.0");
+            mirror.assets[0].url = "https://example.com/mirror.AppImage".into();
+            assert!(crate::platform::pick_asset_for_update(&mirror, &stems, LINUX, &[PackageKind::AppImage]).is_none(), "{id}");
+        }
+    }
+
     #[test]
     fn a_newer_release_without_a_receipt_has_no_package_here_and_the_reviewed_one_has() {
         for (id, repo) in APPS {

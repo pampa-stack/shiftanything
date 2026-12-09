@@ -48,6 +48,13 @@
       "macchina": "linux",
       "cattura": "finestra",
       "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "08-dopo-revisione.png",
+      "sha256": "414a526bd399c554b634e5c7f62e4d4880a6f71353cad1f301fe612aa9f81a99",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
     }
   ]
 }

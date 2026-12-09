@@ -1,0 +1,3 @@
+PASS ShiftAnything-0.27.1-macos-arm64.app.tar.gz key=9BEADA6A1F5971CC version=0.27.1
+PASS ShiftAnything-0.27.1-linux-amd64.deb key=9BEADA6A1F5971CC version=0.27.1
+PASS ShiftAnything-0.27.1-windows-x64-setup.exe key=9BEADA6A1F5971CC version=0.27.1

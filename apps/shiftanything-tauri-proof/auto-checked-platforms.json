@@ -326,22 +326,6 @@
         "source": "digest",
         "tag": "v1.3.0"
       },
-      "deskflow": {
-        "asset": "deskflow-1.27.0-macos-arm64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "org.deskflow.deskflow",
-          "bundle_name": "Deskflow",
-          "team": "5QCJCX8C37"
-        },
-        "rule": "licenza_dmg_con_consenso",
-        "sample": false,
-        "sha256": "dd21e79e566314394214906d3338c505d337af536fc580c022ee3fadffad0c97",
-        "size": 29145871,
-        "source": "digest",
-        "tag": "v1.27.0"
-      },
       "drawpile": {
         "asset": "Drawpile-2.3.1-arm64.dmg",
         "date": "2026-12-09",

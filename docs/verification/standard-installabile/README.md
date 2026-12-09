@@ -39,10 +39,10 @@ In `auto-checked-platforms.json` ogni voce Mac con `rule` porta tag, file, `sha2
 che si è letto: `bundle_id`, `bundle_name`, `team` (solo se i controlli di Apple passano), `minimum_macos`, `inner`
 (DMG dentro lo zip), `program` (programma nudo).
 
-Dal 9 dicembre il launcher ha due regole, consenso senza Apple e licenza, per DMG e zip: Mac passa da 195 a 233 app
+Dal 9 dicembre il launcher ha due regole, consenso senza Apple e licenza, per DMG e zip: Mac passa da 195 a 232 app
 con «Installa». Programmi senza `.app`, `.pkg`, archivi tar e archivi annidati non offrono ancora niente. Cinque voci
 con una versione interna diversa dalla release (dust3d, mandelbulber, nomacs, notepadnext, openutau) sono uscite dal
-dato, e tre con un numero di versione che il launcher non legge (darktable, librecad, opentabletdriver).
+dato, e tre con un numero di versione che il launcher non legge (darktable, librecad, opentabletdriver). Uscita anche deskflow (dentro c'è «1.27.0.0»).
 
 ## Prove
 

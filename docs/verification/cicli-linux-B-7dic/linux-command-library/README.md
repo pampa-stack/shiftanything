@@ -1,0 +1,3 @@
+# Linux Command Library: prove del ciclo del 7 dicembre
+
+La voce menu `desktop-entry.txt` è stata rigenerata il 9 dicembre 2026 col codice di `main` al commit 3ca474b0: installazione vera dell'AppImage 4.9.1 col backend in un profilo isolato su Linux (HOME e XDG_* temporanei, poi rimozione), con `cargo run -p artcraft-launcher-native --example verify_voce_menu -- linux-command-library v4.9.1 LinuxCommandLibrary-4.9.1-linux.AppImage 66611704 189731e69f296a8e93c8342b2d67f52bc5a4c143e6d7eafd5293f4f5ae5ce5dc <file-di-uscita>`. Cambiano il percorso di `Exec` (profilo temporaneo) e `StartupWMClass`, ora `com-linuxcommandlibrary-MainKt` come in `crates/native/src/desktop_entry.rs`. Gli altri file di questa cartella restano quelli del 7 dicembre.

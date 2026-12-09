@@ -1,0 +1,31 @@
+##### step a 2026-12-08T23:41:35Z
+BUILT-FROM commit=77552b703003612935dca03063716be68a1646c3 launcher-binary-sha256=ab28496e4078ff0a812ef7b84b604746c5d3d6dc5f9d63bc58c0654c47489f26
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD deskflow-1.27.0-win-x64.msi bytes=15953799 sha256=0ca5668c4731f5477d0b189bdb11196a2ca51281985d9d8c0757bf7f3b782d64 expected=0ca5668c4731f5477d0b189bdb11196a2ca51281985d9d8c0757bf7f3b782d64 match=True
+### identify
+IDENTIFIED kind=Windows Installer asks_administrator=false
+PRODUCT_CODE {9E3B2247-66B4-47B2-8C65-986CC86ADEA6}
+EXIT=0
+### install
+Error: "Windows Installer stopped with code 1603. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept."
+EXIT=1
+OUTCOME install REFUSED
+FOLDER_EXISTS=False
+HKCU_ENTRIES=
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-08T23:41:38Z
+BUILT-FROM commit=77552b703003612935dca03063716be68a1646c3 launcher-binary-sha256=ab28496e4078ff0a812ef7b84b604746c5d3d6dc5f9d63bc58c0654c47489f26
+RECORD_KEPT=False
+OUTCOME remove NOTHING_TO_REMOVE
+##### step c 2026-12-08T23:41:41Z
+BUILT-FROM commit=77552b703003612935dca03063716be68a1646c3 launcher-binary-sha256=ab28496e4078ff0a812ef7b84b604746c5d3d6dc5f9d63bc58c0654c47489f26
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE deskflow

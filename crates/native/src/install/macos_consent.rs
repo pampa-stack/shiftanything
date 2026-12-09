@@ -8,9 +8,9 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use artcraft_launcher_core::mac_consent::{self, MachO, Question, Recipe};
-use artcraft_launcher_core::{Asset, Release};
+use artcraft_launcher_core::{Asset, PackageKind, Release};
 
-use super::macos::{DISK_IMAGES, applications_dir, close_leftover, copy_bundle, destination_for, same_release, with_open_image};
+use super::macos::{DISK_IMAGES, applications_dir, close_leftover, copy_bundle, destination_for, extract_app_zip, same_release, with_open_image};
 use super::macos_images::{Opened, mounts_folder, sha256_of};
 use super::{CraftApp, Installed, Paths, process, staging_dir, swap_into_place};
 use crate::mac_consent::CONSENT_REQUIRED;
@@ -60,6 +60,13 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
     if let Some(program) = recipe.program {
         let bundle = program_bundle(package, program, work.path())?;
         return place_bundle(package, place, &bundle, &mut || Ok(()));
+    }
+    // A ZIP that holds the app itself; one with a disk image inside names it.
+    if recipe.kind == PackageKind::MacZip && recipe.inner.is_none() {
+        let unpacked = work.path().join("unpacked");
+        std::fs::create_dir(&unpacked).map_err(|e| e.to_string())?;
+        extract_app_zip(file, &unpacked, &format!("{}.app", recipe.bundle), true)?;
+        return place_bundle(package, place, &unpacked.join(format!("{}.app", recipe.bundle)), &mut || Ok(()));
     }
     let image = match recipe.inner {
         Some(inner) => {
@@ -331,8 +338,6 @@ fn attach(image: &Path, mount: &Path, accept: bool, work: &Path) -> Result<(), S
 
 #[cfg(test)]
 mod tests {
-    use artcraft_launcher_core::PackageKind;
-
     use super::*;
 
     fn tool(program: &str, args: &[&str]) {

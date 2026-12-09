@@ -1,0 +1,30 @@
+##### step a 2026-12-08T22:55:02Z
+BUILT-FROM commit=20b6b29b0ed326bca7da89000bc973ed057f86cd launcher-binary-sha256=d5469b5772086cda6bbe087127659f685c0b0c81afbcf2049e0d23d613ee6b46
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD Nuclear_1.58.0_x64_en-US.msi bytes=21692416 sha256=9f8490e6d611bdbf3e42e089a30af198e9f40699dd33bcdd755b171072daf6ce expected=9f8490e6d611bdbf3e42e089a30af198e9f40699dd33bcdd755b171072daf6ce match=True
+### identify
+IDENTIFIED kind=Windows Installer asks_administrator=false
+EXIT=0
+### install
+Error: "Nuclear's installer wrote for the whole computer (the machine's list of programs: {26CA5B2D-BA3D-4217-911E-E0765CB0ABB0}), which the launcher does not do. It was not kept; check Windows Settings, Apps if it is still listed there. Nothing was kept."
+EXIT=1
+OUTCOME install REFUSED
+FOLDER_EXISTS=False
+HKCU_ENTRIES=
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-08T22:55:05Z
+BUILT-FROM commit=20b6b29b0ed326bca7da89000bc973ed057f86cd launcher-binary-sha256=d5469b5772086cda6bbe087127659f685c0b0c81afbcf2049e0d23d613ee6b46
+RECORD_KEPT=False
+OUTCOME remove NOTHING_TO_REMOVE
+##### step c 2026-12-08T22:55:08Z
+BUILT-FROM commit=20b6b29b0ed326bca7da89000bc973ed057f86cd launcher-binary-sha256=d5469b5772086cda6bbe087127659f685c0b0c81afbcf2049e0d23d613ee6b46
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE nuclear

@@ -14,7 +14,7 @@ App con «Installa» (`python3 tools/controllo_automatico.py counts`):
 |---|---:|---:|
 | Mac arm64 | 184 | 195 |
 | Linux x64 | 351 | 361 |
-| Windows x64 | 124 | 124 |
+| Windows x64 | 124 | 243 |
 
 Passano lo standard, tra le non provate:
 
@@ -22,10 +22,10 @@ Passano lo standard, tra le non provate:
 |---|---:|---:|---:|---:|
 | Mac arm64 (su 366) | 94 | 104 | 11 | 93 |
 | Linux x64 (su 265) | 31 | 32 | 10 | 22 |
-| Windows x64 (su 419) | 125 | 132 | 0 | 132 |
+| Windows x64 (su 419) | 125 | 132 | 119 | 13 |
 
 `esiti.json` dice per ogni scheda perché sì o no. Il tasto c'è solo dove il launcher sa installare quel pacchetto:
-Linux solo AppImage, Windows nessuno (manca un'installazione generica).
+Linux solo AppImage, Windows setup `.exe` e zip portatile (installazione generica per utente, `crates/native/src/windows_generic.rs`). Senza tasto, tra i 132 che passano: 10 MSI (vedi sotto), ComfyUI e LosslessCut (`.7z`) e Nuclear (il tag `player@1.58.0` ha un carattere che il launcher non accetta).
 
 Le 105 letture Mac (`lettura-mac.json`): nessuna regola 16 (11 col tasto; le altre per versione interna diversa dalla
 release, identità di un'altra scheda o prova fatta nel frattempo), consenso senza Apple 41, programma senza `.app`
@@ -33,11 +33,28 @@ release, identità di un'altra scheda o prova fatta nel frattempo), consenso sen
 
 `senza-app.json`: 162 schede senza un'app da installare, per chi le segna «repo» nel catalogo.
 
+## Windows: cosa vuol dire il tasto
+
+Il tasto «Installa» su Windows installa **solo per l'utente**, senza elevazione, il pacchetto esatto dell'esito (tag, file e hash):
+il tipo lo riconosce dal contenuto del file (NSIS, Inno Setup, zip), non dal nome; l'esito dice solo il formato (`SetupExe`,
+`PortableZip`). Un installatore che chiede l'elevazione, scrive per macchina o non è di un tipo noto è **rifiutato con una
+frase**, e quello che ha fatto si toglie. I dati si rigenerano dagli esiti già misurati con
+`python3 tools/controllo_automatico.py windows-da-esiti` (nessuna richiesta di rete). Dal vivo, sulle candidate di prova: zip e
+NSIS si installano e si rimuovono; tre MSI su tre sono stati rifiutati (1603 senza amministratore, o registrazione per macchina).
+**Gli MSI non si offrono** (decisione dell'9 dicembre, AGENTS 15: non si mostra un tasto che dal vivo fallisce): `Msi` non è in `proven_kinds`
+(`crates/core/src/auto_check.rs`) né in `PROVEN_KINDS` (`tools/controllo_automatico.py`), e i 10 esiti Msi restano in `esiti.json` senza tasto,
+col motivo. Per riprenderli basta rimettere `Msi` nei due elenchi e rigenerare.
+
 ## Cosa legge il lavoro del consenso
 
 In `auto-checked-platforms.json` ogni voce Mac con `rule` porta tag, file, `sha256`, `size`, formato e in `mac` ciò
 che si è letto: `bundle_id`, `bundle_name`, `team` (solo se i controlli di Apple passano), `minimum_macos`, `inner`
-(DMG dentro lo zip), `program` (programma nudo). Oggi non offrono niente.
+(DMG dentro lo zip), `program` (programma nudo).
+
+Dal 9 dicembre il launcher ha due regole, consenso senza Apple e licenza, per DMG e zip: Mac passa da 195 a 232 app
+con «Installa». Programmi senza `.app`, `.pkg`, archivi tar e archivi annidati non offrono ancora niente. Cinque voci
+con una versione interna diversa dalla release (dust3d, mandelbulber, nomacs, notepadnext, openutau) sono uscite dal
+dato, e tre con un numero di versione che il launcher non legge (darktable, librecad, opentabletdriver). Uscita anche deskflow (dentro c'è «1.27.0.0»).
 
 ## Prove
 

@@ -55,6 +55,8 @@ mod setup_exe;
 pub mod shift_catalog;
 pub mod single_instance;
 pub mod source;
+#[cfg(any(windows, test))]
+pub mod windows_generic;
 
 pub use backend::NativeBackend;
 

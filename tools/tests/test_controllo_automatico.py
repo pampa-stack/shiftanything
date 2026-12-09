@@ -162,11 +162,16 @@ class Flusso(unittest.TestCase):
         tool.validate(auto, {"gimlet"}, {})
 
     def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
-        auto, results = self.mac("licenza_dmg_con_consenso")
+        auto, results = self.mac("installatore_pkg")
         entry = auto["macos"]["arm64"]["gimlet"]
-        self.assertEqual((entry["rule"], entry["mac"]["bundle_id"]), ("licenza_dmg_con_consenso", "org.gimlet.app"))
+        self.assertEqual((entry["rule"], entry["mac"]["bundle_id"]), ("installatore_pkg", "org.gimlet.app"))
         self.assertFalse(results["macos/arm64"]["gimlet"]["offered"])
         self.assertEqual(tool.counts({}, auto, DAY)["macos/arm64"], {"prima": 0, "dopo": 0})
+        tool.validate(auto, {"gimlet"}, {})
+
+    def test_mac_con_una_regola_che_il_launcher_ha_conta_il_tasto(self):
+        auto, _ = self.mac("licenza_dmg_con_consenso")
+        self.assertEqual(tool.counts({}, auto, DAY)["macos/arm64"], {"prima": 0, "dopo": 1})
         tool.validate(auto, {"gimlet"}, {})
 
     def test_senza_apple_niente_team_e_il_programma_nudo_ha_il_suo_nome(self):
@@ -202,6 +207,12 @@ class Flusso(unittest.TestCase):
         self.assertEqual(auto, {})
         self.assertIn("compiled", results["macos/arm64"]["gimlet"]["note"])
 
+    def test_con_il_consenso_un_numero_di_versione_illeggibile_non_ha_il_tasto(self):
+        found = {"gimlet": release("x/gimlet", "v2.2.1.6", asset("x/gimlet", "v2.2.1.6", "Gimlet-arm64.dmg"))}
+        auto, results = self.build([card("gimlet")], found, mac={"gimlet": reading("apri_senza_firma_con_consenso")})
+        self.assertEqual(auto, {})
+        self.assertIn("v2.2.1.6", results["macos/arm64"]["gimlet"]["note"])
+
     def test_un_esito_che_non_passa_piu_resta_scaduto(self):
         auto, _ = self.build([card("gimlet")], self.linux())
         later, _ = self.build([card("gimlet")], {"gimlet": {"missing": True}}, previous=auto)
@@ -211,11 +222,39 @@ class Flusso(unittest.TestCase):
         proven, _ = self.build([card("gimlet")], {}, previous=auto, verified={"linux": {"x64": ["gimlet"]}})
         self.assertEqual(proven, {}, "una prova vera lo sostituisce")
 
-    def test_windows_entra_nello_standard_senza_tasto(self):
-        data = {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", "gimlet-setup-x64.exe"))}
-        auto, results = self.build([card("gimlet")], data)
-        self.assertEqual(auto, {})
-        self.assertEqual((results["windows/x64"]["gimlet"]["passes"], results["windows/x64"]["gimlet"]["offered"]), (True, False))
+    def test_windows_ha_il_tasto_per_i_formati_che_l_installazione_generica_prende(self):
+        for name, kind in (("gimlet-setup-x64.exe", "SetupExe"), ("gimlet-win-x64.zip", "PortableZip")):
+            data = {"gimlet": release("x/gimlet", "v1", asset("x/gimlet", "v1", name))}
+            auto, results = self.build([card("gimlet")], data)
+            self.assertEqual((results["windows/x64"]["gimlet"]["passes"], results["windows/x64"]["gimlet"]["offered"]), (True, True), name)
+            self.assertEqual(auto["windows"]["x64"]["gimlet"]["kind"], kind, name)
+
+    def test_windows_non_offre_gli_msi_ne_un_formato_che_il_launcher_non_installa(self):
+        row = {"passes": True, "asset": "gimlet-x64.msi", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": ".msi"}
+        entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)
+        self.assertIsNone(entry)
+        self.assertIn("MSI non si offrono", why)
+        for name in ("gimlet-win-x64.7z", "gimlet-x64.msix"):
+            row = {"passes": True, "asset": name, "tag": "v1", "sha256": "a" * 64, "bytes": 10, "suffix": Path(name).suffix}
+            entry, why = tool.entry_of("gimlet", "windows/x64", row, {}, DAY)
+            self.assertIsNone(entry, name)
+            self.assertIn("non installa", why)
+
+    def test_windows_da_esiti_non_tocca_mac_e_linux_e_dice_quante_voci_offre(self):
+        esiti = {"summary": {"windows/x64": {}}, "systems": {"windows/x64": {
+            "a": {"passes": True, "asset": "a-setup-x64.exe", "tag": "v1", "sha256": "a" * 64, "bytes": 10, "why": ""},
+            "b": {"passes": True, "asset": "b-x64.7z", "tag": "v1", "sha256": "b" * 64, "bytes": 10, "why": ""},
+            "c": {"passes": False, "why": "nessun pacchetto per questo sistema e chip"},
+            "w": {"passes": True, "asset": "w-x64.msi", "tag": "v1", "sha256": "c" * 64, "bytes": 10, "why": ""},
+            "m": {"passes": True, "asset": "m-x64.msi", "tag": "v1", "sha256": "d" * 64, "bytes": 10, "why": ""}}}}
+        cards = [card("a"), card("b"), card("c"), card("w"), card("m")]
+        before = {"linux": {"x64": {"keep": {"date": "2026-11-30"}}}, "windows": {"x64": {"old": {"date": "2026-11-01"}}}}
+        merged = tool.windows_da_esiti(esiti, cards, {"windows": {"x64": ["w"]}}, before, DAY)
+        self.assertEqual(sorted(merged["windows"]["x64"]), ["a"], "solo ciò che passa, è installabile e non è già provato; il vecchio esito si rifà")
+        self.assertEqual(merged["linux"], before["linux"])
+        self.assertEqual(esiti["summary"]["windows/x64"]["passa, con tasto"], 1)
+        self.assertEqual(esiti["summary"]["windows/x64"]["passa, senza tasto"], 3, "b è un .7z, m è un MSI, w è già provata: nessuna è una voce nuova")
+        self.assertEqual(esiti["systems"]["windows/x64"]["b"]["offered"], False)
 
     def test_la_scelta_del_launcher_si_chiede_una_volta_e_solo_per_le_release_stabili(self):
         asked = []
@@ -342,7 +381,9 @@ class Valida(unittest.TestCase):
 
     def test_refiuta_cio_che_il_launcher_non_puo_prendere(self):
         self.refused(self.entry(), "spento", system="macos", arch="x64")
-        self.refused(self.entry(), "spento", system="windows", arch="x64")
+        self.refused(self.entry(), "spento", system="windows", arch="arm64")
+        self.refused(self.entry(kind="Dmg"), "non provato", system="windows", arch="x64")
+        self.refused(self.entry(kind="Msi"), "non provato", system="windows", arch="x64")
         self.refused(self.entry(kind="Deb"), "non provato")
         self.refused(self.entry(sha256="A" * 64), "hash")
         self.refused(self.entry(sha256="corto"), "hash")
@@ -366,7 +407,9 @@ class Conteggi(unittest.TestCase):
         rows = tool.counts(verified, auto, DAY)
         self.assertEqual(rows["linux/x64"], {"prima": 2, "dopo": 3}, "a è già provata e d è scaduto")
         self.assertEqual(rows["macos/arm64"], {"prima": 1, "dopo": 2}, "chi chiede una regola non conta")
-        self.assertEqual(rows["windows/x64"], {"prima": 1, "dopo": 1})
+        self.assertEqual(rows["windows/x64"], {"prima": 1, "dopo": 1}, "senza voci Windows fresche non si aggiunge nulla")
+        withwin = tool.counts(verified, {**auto, "windows": {"x64": {"w": {"date": "2026-11-30"}, "x": {"date": "2026-11-30"}}}}, DAY)
+        self.assertEqual(withwin["windows/x64"], {"prima": 1, "dopo": 2}, "w è già provata: conta x")
         for system in ("macos/x64", "linux/arm64", "freebsd/x64"):
             self.assertEqual(rows[system], {"prima": 0, "dopo": 0})
         self.assertEqual(tool.counts(verified)["linux/x64"], {"prima": 2, "dopo": 2})

@@ -33,6 +33,8 @@ and the service stays in the launcher's record.
 - A bare program is put in a bundle of the launcher's own.
 - The architecture is read from the Mach-O headers of the program, or of the programs a starting script uses.
 
+The signed list of automatic checks can name the same two cases for any card: `apri_senza_firma_con_consenso` and `licenza_dmg_con_consenso`, for a disk image or a ZIP, with the bundle's id and name. Only the checked tag, file and hash are taken. Bare programs, `.pkg` installers, tar archives and archives inside archives from the list are not installed yet.
+
 The answer is kept for one app, release and hash (`mac-consent.json` in the launcher's data folder). Agents can request the install; only the person can answer, in the window. The older egui window cannot ask: there the install stops and says so.
 
 A disk image that stays open is an error and nothing is installed. Images are mounted in `/private/tmp/shiftanything-mounts-<uid>/`, a folder only that user can write. A note of each (folder, image file, its SHA-256, then the device) is written there before mounting. When the app starts it closes, never by force, only a noted image that still matches, believes only a plain unlinked file of the user's that names a folder inside that one, and closes nothing while any launcher instance has an install open.

@@ -82,8 +82,9 @@ pub const RECIPES: &[Recipe] = &[
     },
 ];
 
+/// The recipe written here, else the one the signed list gave ([`crate::standard`]).
 pub fn recipe_of(id: &str, repo: &str) -> Option<&'static Recipe> {
-    RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo)
+    RECIPES.iter().find(|recipe| recipe.id == id && recipe.repo == repo).or_else(|| crate::standard::consent_recipe(id, repo))
 }
 
 fn recipe_for(stems: &[&str]) -> Option<&'static Recipe> {

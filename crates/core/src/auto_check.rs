@@ -118,12 +118,17 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 
 /// The package formats an automatic check may install, per system: the ones the launcher can take
 /// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image or a
-/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows installs
-/// only reviewed packages, and the other systems have no proven cycle, so the check stays off there.
+/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows x64: a setup
+/// program or a portable ZIP, which the generic install runs for the user's own account only
+/// ([`crate::windows_generic`]) and refuses, with a sentence, when it needs more. Not an MSI: of three MSIs tried alive, as a
+/// normal user, none installed for the account (Windows Installer stopped with 1603 without administrator rights, or the
+/// package registered itself for the whole computer), so no button is offered that fails. The other systems have no proven
+/// cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage],
         (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
+        (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe],
         _ => &[],
     }
 }
@@ -216,6 +221,25 @@ pub fn current(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
 /// reads the hash from the publisher again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
     entries_of(auto, stems, platform).any(|entry| {
+        !entry.expired
+            && entry.kind == kind
+            && entry.tag == release.tag
+            && entry.asset == asset.name
+            && asset.sha256.as_deref() == Some(entry.sha256.as_str())
+    })
+}
+
+/// The entry that lets `app` take `asset` (of `kind`) of `release` on `platform`, if there is one: the data an install of a
+/// checked package runs on (its tag, file, hash and size, and the format it was checked as).
+pub fn passed_entry<'a>(
+    auto: &'a AutoChecked,
+    stems: &'a [&str],
+    platform: Platform,
+    release: &Release,
+    asset: &crate::release::Asset,
+    kind: PackageKind,
+) -> Option<&'a AutoCheck> {
+    entries_of(auto, stems, platform).find(|entry| {
         !entry.expired
             && entry.kind == kind
             && entry.tag == release.tag
@@ -402,15 +426,20 @@ mod tests {
             entry.mac = Some(identity.clone());
         }
         assert!(passed(&complete, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
-        let mut ruled = complete.clone();
-        for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
-            entry.rule = Some("licenza_dmg_con_consenso".into());
-        }
-        assert!(!passed(&ruled, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        let ruled = |rule: &str| {
+            let mut ruled = complete.clone();
+            for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+                entry.rule = Some(rule.into());
+            }
+            ruled
+        };
+        assert!(!passed(&ruled("installatore_pkg"), &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        // A rule this version has: the checked file is taken, and installed only behind the person's yes.
+        assert!(passed(&ruled("licenza_dmg_con_consenso"), &["alpha"], arm, &release, &asset, PackageKind::Dmg));
         for system in [
             Platform { os: Os::MacOs, arch: Arch::X64 },
             Platform { os: Os::Linux, arch: Arch::Arm64 },
-            Platform { os: Os::Windows, arch: Arch::X64 },
+            Platform { os: Os::Windows, arch: Arch::Arm64 },
             Platform { os: Os::FreeBsd, arch: Arch::X64 },
         ] {
             assert!(proven_kinds(system).is_empty(), "{system:?}");

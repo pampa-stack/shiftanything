@@ -1,0 +1,31 @@
+##### step a 2026-12-08T23:42:50Z
+BUILT-FROM commit=77552b703003612935dca03063716be68a1646c3 launcher-binary-sha256=ab28496e4078ff0a812ef7b84b604746c5d3d6dc5f9d63bc58c0654c47489f26
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD ganttproject-3.4.3400.msi bytes=176370116 sha256=5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69 expected=5e93d3fc8ac603867b197e932305bf885aec61dcc1025dee80c27f7a8ede9e69 match=True
+### identify
+IDENTIFIED kind=Windows Installer asks_administrator=false
+PRODUCT_CODE {327ECE02-4005-3C4A-A1F0-519B1B9A3967}
+EXIT=0
+### install
+Error: "Windows Installer stopped with code 1603. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept."
+EXIT=1
+OUTCOME install REFUSED
+FOLDER_EXISTS=False
+HKCU_ENTRIES=
+SNAP after-install 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+##### step b 2026-12-08T23:42:53Z
+BUILT-FROM commit=77552b703003612935dca03063716be68a1646c3 launcher-binary-sha256=ab28496e4078ff0a812ef7b84b604746c5d3d6dc5f9d63bc58c0654c47489f26
+RECORD_KEPT=False
+OUTCOME remove NOTHING_TO_REMOVE
+##### step c 2026-12-08T23:42:56Z
+BUILT-FROM commit=77552b703003612935dca03063716be68a1646c3 launcher-binary-sha256=ab28496e4078ff0a812ef7b84b604746c5d3d6dc5f9d63bc58c0654c47489f26
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE ganttproject

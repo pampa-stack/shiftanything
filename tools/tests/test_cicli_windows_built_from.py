@@ -121,7 +121,7 @@ class BuildScript(unittest.TestCase):
     def git(self, *args):
         return subprocess.run(["git", "-C", str(self.root), *args], capture_output=True, text=True, check=True).stdout
 
-    def build(self, number, guest=None, wait="3"):
+    def build(self, number, guest=None, wait="400"):
         env = {"PATH": "/usr/bin:/bin", "SHIFT_RELAY": str(self.relay), "SHIFT_POLL": "0.05", "SHIFT_BUILD_WAIT": wait, "HOME": self.tmp.name}
         proc = subprocess.Popen(["bash", str(self.lot / "strumenti/build.sh"), number], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         if guest:

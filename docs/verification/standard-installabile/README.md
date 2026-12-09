@@ -37,7 +37,12 @@ release, identità di un'altra scheda o prova fatta nel frattempo), consenso sen
 
 In `auto-checked-platforms.json` ogni voce Mac con `rule` porta tag, file, `sha256`, `size`, formato e in `mac` ciò
 che si è letto: `bundle_id`, `bundle_name`, `team` (solo se i controlli di Apple passano), `minimum_macos`, `inner`
-(DMG dentro lo zip), `program` (programma nudo). Oggi non offrono niente.
+(DMG dentro lo zip), `program` (programma nudo).
+
+Dal 9 dicembre il launcher ha due regole, consenso senza Apple e licenza, per DMG e zip: Mac passa da 195 a 235 app
+con «Installa». Programmi senza `.app`, `.pkg`, archivi tar e archivi annidati non offrono ancora niente. Cinque voci
+con una versione interna diversa dalla release (dust3d, mandelbulber, nomacs, notepadnext, openutau) sono uscite dal
+dato.
 
 ## Prove
 

@@ -402,11 +402,16 @@ mod tests {
             entry.mac = Some(identity.clone());
         }
         assert!(passed(&complete, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
-        let mut ruled = complete.clone();
-        for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
-            entry.rule = Some("licenza_dmg_con_consenso".into());
-        }
-        assert!(!passed(&ruled, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        let ruled = |rule: &str| {
+            let mut ruled = complete.clone();
+            for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+                entry.rule = Some(rule.into());
+            }
+            ruled
+        };
+        assert!(!passed(&ruled("installatore_pkg"), &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        // A rule this version has: the checked file is taken, and installed only behind the person's yes.
+        assert!(passed(&ruled("licenza_dmg_con_consenso"), &["alpha"], arm, &release, &asset, PackageKind::Dmg));
         for system in [
             Platform { os: Os::MacOs, arch: Arch::X64 },
             Platform { os: Os::Linux, arch: Arch::Arm64 },

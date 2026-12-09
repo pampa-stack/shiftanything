@@ -282,7 +282,7 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
             if not row["passes"]:
                 continue
             entry, note = entry_of(app_id, system, row, mac or {}, today)
-            row["offered"] = bool(entry) and "rule" not in entry
+            row["offered"] = bool(entry) and offers(entry)
             if note:
                 row["note"] = note
             if entry and "rule" not in entry and "mac" in entry:

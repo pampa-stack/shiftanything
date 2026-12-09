@@ -2,14 +2,14 @@
  "catture": [
   {
    "cattura": "ritaglio",
-   "come": "Ritaglio 1900x210 del blocco piè di pagina destro da snapshot egui_kittest a pixels_per_point 3 (prova tmp scale-3 su grid_shows_every_status, aspetto scuro): inchiostro bianco su fondo scuro, marchio intero non tagliato. Nessun ridimensionamento, nessun Mac.",
+   "come": "Ritaglio 1900x210 del blocco pie di pagina destro da snapshot egui_kittest a pixels_per_point 3 (prova tmp scale-3 su grid_shows_every_status, aspetto scuro): inchiostro bianco su fondo scuro, marchio intero non tagliato. Nessun ridimensionamento, nessun Mac.",
    "file": "egui-footer-dark.png",
    "macchina": "linux",
    "sha256": "b2e14bda7e2f606840a7fb2fe8a7ccd050d5be4b2fc0895ea97a6879de1577e3"
   },
   {
    "cattura": "ritaglio",
-   "come": "Ritaglio 1900x210 del blocco piè di pagina destro da snapshot egui_kittest a pixels_per_point 3 (prova tmp scale-3 su table_view_and_light_theme, aspetto chiaro): inchiostro nero su fondo chiaro, marchio intero non tagliato. Nessun ridimensionamento, nessun Mac.",
+   "come": "Ritaglio 1900x210 del blocco pie di pagina destro da snapshot egui_kittest a pixels_per_point 3 (prova tmp scale-3 su table_view_and_light_theme, aspetto chiaro): inchiostro nero su fondo chiaro, marchio intero non tagliato. Nessun ridimensionamento, nessun Mac.",
    "file": "egui-footer-light.png",
    "macchina": "linux",
    "sha256": "0f733180159e58342c7778e64d7a9efbd33b85c14ea710a9f07ebefd841cb683"
@@ -20,6 +20,28 @@
    "file": "tauri-footer-dark.png",
    "macchina": "linux",
    "sha256": "151993f1b75ad9fdb8203e4988cc0c97728c8125039991c13a786104cb1805e5"
+  }
+ ],
+ "serviti": [
+  {
+   "come": "Inchiostro chiaro a 64 px, ridotto dal canonico 2048 px con Pillow LANCZOS; copia identica in frontend/brand/.",
+   "file": "assets/shiftanything/promptica.png",
+   "sha256": "3e821ff26e6b7cd34e862dded24960c70e6b295d3c4b0b932caa90e47a4c0c9f"
+  },
+  {
+   "come": "Inchiostro scuro a 64 px, ridotto dal canonico 2048 px con Pillow LANCZOS; copia identica in frontend/brand/.",
+   "file": "assets/shiftanything/promptica-scuro.png",
+   "sha256": "7647c8fbb8fd4c6b8dabeba72163ca9df5c4035509dec1be5a0b6529cacb0b83"
+  },
+  {
+   "come": "Copia identica di assets/shiftanything/promptica.png servita al pie Tauri.",
+   "file": "apps/shiftanything-tauri-proof/frontend/brand/promptica.png",
+   "sha256": "3e821ff26e6b7cd34e862dded24960c70e6b295d3c4b0b932caa90e47a4c0c9f"
+  },
+  {
+   "come": "Copia identica di assets/shiftanything/promptica-scuro.png; il pie Tauri solo scuro la inchioda.",
+   "file": "apps/shiftanything-tauri-proof/frontend/brand/promptica-scuro.png",
+   "sha256": "7647c8fbb8fd4c6b8dabeba72163ca9df5c4035509dec1be5a0b6529cacb0b83"
   }
  ],
  "sorgenti_marchio": [

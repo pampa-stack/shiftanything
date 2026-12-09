@@ -75,6 +75,12 @@ enum Mode {
     Machine,
     /// Writes the program and an entry for the user, and the installer's child is still running when the launcher gives up waiting.
     StuckChild,
+    /// The installer hangs, its whole job is ended and a program of it is still there after the grace.
+    HungJobSurvivor,
+    /// The installer hangs, its whole job is ended and it is empty during the whole grace.
+    HungJobEnded,
+    /// The first look at the installer's job fails.
+    UnreadableJob,
     /// Writes the program and an entry for the user, and in the machine's areas changes a value of a key that was there and adds a
     /// file inside a folder that was there: nothing new at the first level (#445).
     MachineDeep,
@@ -119,6 +125,8 @@ struct Fake {
     locks_folder_on_uninstall: std::cell::Cell<bool>,
     /// Where staged copies live: every program run from there is checked against `expected_sha`.
     staging_hint: RefCell<PathBuf>,
+    /// How long the fake waits for the job (the sleeps of `wait_for_job` added up).
+    slept: std::cell::Cell<Duration>,
     /// The SHA-256 every package given to a program must have when it is run.
     expected_sha: RefCell<Option<String>>,
 }
@@ -140,6 +148,7 @@ impl Fake {
             locks_folder_on_uninstall: std::cell::Cell::new(false),
             policy_elevates: std::cell::Cell::new(false),
             expected_sha: RefCell::new(None),
+            slept: std::cell::Cell::new(Duration::ZERO),
             staging_hint: RefCell::new(world.paths.cache.join("staging")),
         }
     }
@@ -152,7 +161,31 @@ impl Fake {
         self.calls.borrow()[0].1.clone()
     }
 
+    /// What the real runner does after it starts the installer, on a fake job: the answer of `wait_for_job`, or `None` for the modes
+    /// that have no job.
+    fn job_answer(&self) -> Option<Result<i32, String>> {
+        let mut job = FakeJob::new(usize::MAX, None);
+        match self.mode {
+            Mode::HungJobSurvivor => job.survives_end = true,
+            Mode::HungJobEnded => {}
+            Mode::UnreadableJob => job.unreadable_from = Some(1),
+            _ => return None,
+        }
+        let answer = wait_for_job(&mut job, "setup.exe", Duration::from_secs(10), FIVE, ONE, &|step| self.slept.set(self.slept.get() + step));
+        Some(answer)
+    }
+
     fn setup(&self, args: &[String]) -> Result<i32, String> {
+        if let Some(answer) = self.job_answer() {
+            // An installer whose job was ended and found empty has written nothing here.
+            if self.mode != Mode::HungJobEnded
+                && let Some(folder) = folder_in(args)
+            {
+                std::fs::create_dir_all(&folder).unwrap();
+                std::fs::write(folder.join("half.dat"), b"half").unwrap();
+            }
+            return answer;
+        }
         match self.mode {
             Mode::CannotStart => {
                 return Err("The installer needs administrator rights to run, which the launcher does not give it. It was not run.".into());
@@ -248,6 +281,11 @@ impl Fake {
             std::fs::create_dir_all(&self.msi_folder).unwrap();
             std::fs::write(self.msi_folder.join("Demo.exe"), b"program").unwrap();
         };
+        if args.first().map(String::as_str) == Some("/i")
+            && let Some(answer) = self.job_answer()
+        {
+            return answer;
+        }
         match (args.first().map(String::as_str), self.mode) {
             (Some("/i"), Mode::MsiNeedsAdministrator) => Ok(1925),
             (Some("/i"), Mode::Exit(code)) => Ok(code),
@@ -874,40 +912,68 @@ fn public_is_one_of_the_areas_and_only_programdata_has_quiet_folders() {
     assert!(machine_changes(&before, &MachineState { details: read(&public, &Rules::none(), 10).unwrap(), ..Default::default() }).is_empty());
 }
 
-/// A job that answers from a script: `ends_at` is how many looks the installer itself lasts, `empties_at` how many the whole job does
-/// (`None`: never), `blind` makes every look fail.
+/// A job with two programs, the installer (`setup.exe`) and one it started (`helper.exe`). Only [`Started::end_job`] ends both: the
+/// fake has no way to end the installer alone, so a launcher that did that would leave `helper.exe` here.
 struct FakeJob {
     looks: usize,
-    installer_ends_at: usize,
-    job_empties_at: Option<usize>,
+    /// The look on which `setup.exe` ends by itself.
+    setup_ends_at: usize,
+    /// The look on which `helper.exe` ends by itself (`None`: never).
+    helper_ends_at: Option<usize>,
     code: i32,
-    blind: bool,
+    /// Every look from this one on fails.
+    unreadable_from: Option<usize>,
     ended: bool,
-    /// What the job still holds after it is ended (`true`: nothing ends it).
+    looks_since_end: usize,
+    /// `helper.exe` is still there after the job is ended.
     survives_end: bool,
+    /// Right after the job is ended it reads as empty, and later `helper.exe` is seen again (Windows reads a job just ended as empty).
+    empty_then_seen: bool,
     end_fails: bool,
 }
 
 impl FakeJob {
-    fn new(installer_ends_at: usize, job_empties_at: Option<usize>) -> Self {
-        Self { looks: 0, installer_ends_at, job_empties_at, code: 0, blind: false, ended: false, survives_end: false, end_fails: false }
+    fn new(setup_ends_at: usize, helper_ends_at: Option<usize>) -> Self {
+        Self {
+            looks: 0,
+            setup_ends_at,
+            helper_ends_at,
+            code: 0,
+            unreadable_from: None,
+            ended: false,
+            looks_since_end: 0,
+            survives_end: false,
+            empty_then_seen: false,
+            end_fails: false,
+        }
+    }
+
+    fn setup_alive(&self) -> bool {
+        !self.ended && self.looks < self.setup_ends_at
+    }
+
+    fn helper_alive(&self) -> bool {
+        if self.ended {
+            return self.survives_end || (self.empty_then_seen && self.looks_since_end > 1);
+        }
+        self.helper_ends_at.is_none_or(|at| self.looks < at)
     }
 }
 
 impl Started for FakeJob {
     fn finished(&mut self) -> Result<Option<i32>, String> {
         self.looks += 1;
-        if self.blind {
+        if self.ended {
+            self.looks_since_end += 1;
+        }
+        if self.unreadable_from.is_some_and(|from| self.looks >= from) {
             return Err("access denied".into());
         }
-        if self.ended && !self.survives_end {
-            return Ok(Some(1));
-        }
-        Ok(self.job_empties_at.filter(|at| self.looks >= *at).map(|_| self.code))
+        Ok((!self.setup_alive() && !self.helper_alive()).then_some(self.code))
     }
 
     fn installer_ended(&mut self) -> Result<bool, String> {
-        Ok(self.looks >= self.installer_ends_at)
+        Ok(!self.setup_alive())
     }
 
     fn end_job(&mut self) -> Result<(), String> {
@@ -919,56 +985,118 @@ impl Started for FakeJob {
     }
 }
 
+const FIVE: Duration = Duration::from_secs(5);
+const ONE: Duration = Duration::from_secs(1);
+
+/// Runs `wait_for_job` with a sleep that adds up: the answer, and the time spent waiting after the job was ended (all of it, when the
+/// job was ended at the last look).
+fn waited_on(job: &mut FakeJob, longest: Duration) -> (Result<i32, String>, Duration) {
+    let slept = std::cell::Cell::new(Duration::ZERO);
+    let answer = wait_for_job(job, "setup.exe", longest, FIVE, ONE, &|step| slept.set(slept.get() + step));
+    (answer, slept.get())
+}
+
 /// #445, review 5: what the installer started is known by the job, not by process numbers: the launcher waits until the job is empty.
 #[test]
 fn the_launcher_waits_until_the_job_is_empty_and_gives_the_installers_code() {
-    let slept = std::cell::Cell::new(Duration::ZERO);
-    let sleep = |step: Duration| slept.set(slept.get() + step);
-    // The installer ends on the 2nd look, a program it started on the 6th: the job is empty then.
+    // The installer ends on the 2nd look, `helper.exe` on the 6th: the job is empty then.
     let mut job = FakeJob::new(2, Some(6));
     job.code = 3;
-    let code = wait_for_job(&mut job, "setup.exe", Duration::from_secs(60), Duration::from_secs(10), Duration::from_secs(1), &sleep).unwrap();
-    assert_eq!(code, 3);
-    assert_eq!(slept.get(), Duration::from_secs(5), "it looked again until the job was empty");
+    let (answer, slept) = waited_on(&mut job, Duration::from_secs(60));
+    assert_eq!(answer, Ok(3));
+    assert_eq!(slept, Duration::from_secs(5), "it looked again until the job was empty");
     assert!(!job.ended);
 }
 
-/// #445, review 5: a program the installer leaves running is a refusal that says so; it is not stopped.
+/// #445, review 5: a program left running after the installer ends is a refusal that names the installer; it is not stopped.
 #[test]
 fn a_program_left_running_after_the_installer_ends_is_refused_and_not_stopped() {
     let mut job = FakeJob::new(2, None);
-    let refused = wait_for_job(&mut job, "setup.exe", Duration::from_secs(60), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
+    let (answer, _) = waited_on(&mut job, Duration::from_secs(60));
+    let refused = answer.unwrap_err();
     assert!(
         refused.contains(STILL_RUNNING) && refused.contains("setup.exe") && refused.contains("5 seconds") && refused.contains("taken back"),
         "{refused}"
     );
     assert!(!job.ended, "an app left open on purpose is refused, never killed");
-    assert!(job.looks <= 8, "the wait ends at the limit: {} looks", job.looks);
 }
 
-/// #445, review 6: an installer that hangs past the longest run has its whole job ended; whatever survives is "still running", never
-/// "nothing was kept"; and a job that cannot be looked at is a refusal.
+/// #445, review 6: a hung installer has its whole job ended (`helper.exe` too), and the job is looked at for the whole of the grace
+/// after that, whatever the first look says.
 #[test]
-fn a_hung_installer_has_its_whole_job_ended_and_what_survives_is_still_running() {
-    let limits = (Duration::from_secs(10), Duration::from_secs(5), Duration::from_secs(1));
-    let mut hung = FakeJob::new(usize::MAX, None);
-    let refused = wait_for_job(&mut hung, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
-    assert!(hung.ended && refused.contains("half an hour") && refused.contains("setup.exe") && !refused.contains(STILL_RUNNING), "{refused}");
+fn a_hung_installer_has_its_whole_job_ended_and_is_looked_at_for_the_whole_grace() {
+    let mut job = FakeJob::new(usize::MAX, None);
+    let (answer, slept) = waited_on(&mut job, Duration::from_secs(10));
+    let refused = answer.unwrap_err();
+    assert!(job.ended && refused.contains("half an hour") && !refused.contains(STILL_RUNNING), "{refused}");
+    assert_eq!(slept, Duration::from_secs(10) + STOP_GRACE, "10 s of the installer running, then the whole grace");
+}
 
-    let mut survivor = FakeJob::new(usize::MAX, None);
-    survivor.survives_end = true;
-    let refused = wait_for_job(&mut survivor, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
-    assert!(survivor.ended && refused.contains(STILL_RUNNING), "a program left in the job after it was ended: {refused}");
+/// #445, review 6: after the job is ended, what is still in it, or seen again after an empty look, or a job that cannot be ended or read,
+/// is "still running".
+#[test]
+fn what_survives_the_end_of_a_hung_job_is_still_running() {
+    let hang = |setup: &dyn Fn(&mut FakeJob)| {
+        let mut job = FakeJob::new(usize::MAX, None);
+        setup(&mut job);
+        let (answer, slept) = waited_on(&mut job, Duration::from_secs(10));
+        (answer.unwrap_err(), slept, job.ended)
+    };
+    let (refused, slept, ended) = hang(&|job| job.survives_end = true);
+    assert!(ended && refused.contains(STILL_RUNNING) && slept == Duration::from_secs(10) + STOP_GRACE, "{refused}");
+    let (refused, slept, _) = hang(&|job| job.empty_then_seen = true);
+    assert!(
+        refused.contains(STILL_RUNNING) && slept == Duration::from_secs(10) + STOP_GRACE,
+        "an empty look right after the end is not trusted: {refused}"
+    );
+    let (refused, _, ended) = hang(&|job| job.end_fails = true);
+    assert!(!ended && refused.contains(STILL_RUNNING) && refused.contains("access denied"), "{refused}");
+    let (refused, _, ended) = hang(&|job| job.unreadable_from = Some(15));
+    assert!(ended && refused.contains(STILL_RUNNING) && refused.contains("access denied"), "{refused}");
+}
 
-    let mut unended = FakeJob::new(usize::MAX, None);
-    unended.end_fails = true;
-    let refused = wait_for_job(&mut unended, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
-    assert!(refused.contains(STILL_RUNNING) && refused.contains("access denied"), "{refused}");
+/// #445, review 6: a look at the job that fails, even the first one, ends the job and says "still running".
+#[test]
+fn a_job_that_cannot_be_read_is_ended_and_its_programs_are_still_running() {
+    for from in [1, 2, 7] {
+        let mut job = FakeJob::new(4, None);
+        job.unreadable_from = Some(from);
+        let (answer, _) = waited_on(&mut job, Duration::from_secs(60));
+        let refused = answer.unwrap_err();
+        assert!(job.ended, "look {from}: the job is ended");
+        assert!(refused.contains(STILL_RUNNING) && refused.contains("access denied") && refused.contains("setup.exe"), "{refused}");
+    }
+    let mut stuck = FakeJob::new(4, None);
+    stuck.unreadable_from = Some(1);
+    stuck.end_fails = true;
+    let refused = waited_on(&mut stuck, Duration::from_secs(60)).0.unwrap_err();
+    assert!(refused.contains(STILL_RUNNING) && refused.contains("could not end the job"), "{refused}");
+}
 
-    let mut blind = FakeJob::new(1, Some(1));
-    blind.blind = true;
-    let refused = wait_for_job(&mut blind, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
-    assert!(refused.contains("couldn't look at the programs") && refused.contains("access denied"), "{refused}");
+/// #445, review 6: through `install_setup` and `install_msi`, a hung or unreadable job never ends in "Nothing was kept", and a job that
+/// was ended and found empty after the grace is the one case that does.
+#[test]
+fn the_installs_never_say_nothing_was_kept_over_a_job_that_may_still_run() {
+    for (mode, kind, bytes) in [
+        (Mode::HungJobSurvivor, Kind::Nsis, nsis_bytes()),
+        (Mode::UnreadableJob, Kind::Nsis, nsis_bytes()),
+        (Mode::HungJobSurvivor, Kind::Msi, msi_bytes()),
+        (Mode::UnreadableJob, Kind::Msi, msi_bytes()),
+    ] {
+        let world = World::new();
+        let fake = Fake::new(mode, &world);
+        let refused = install_with(&world, &bytes, kind, &fake).unwrap_err();
+        assert!(refused.contains(STILL_RUNNING) && refused.contains("Task Manager"), "{mode:?} {kind:?}: {refused}");
+        assert!(!refused.contains("Nothing was kept"), "{mode:?} {kind:?}: {refused}");
+        if mode == Mode::HungJobSurvivor {
+            assert!(fake.slept.get() >= Duration::from_secs(10) + STOP_GRACE, "the grace was waited for: {:?}", fake.slept.get());
+        }
+    }
+    let world = World::new();
+    let fake = Fake::new(Mode::HungJobEnded, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("half an hour") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(fake.slept.get() >= Duration::from_secs(10) + STOP_GRACE, "{:?}", fake.slept.get());
 }
 
 /// #445, review: a child still running when the launcher gives up waiting is a refusal, and what was written is taken back.

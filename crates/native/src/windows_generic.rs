@@ -323,11 +323,11 @@ pub trait Started {
 /// Waits for the installer, named `installer`, and everything it started, looking every `step`.
 ///
 /// - The installer may run for at most `longest`; then it has hung, and the whole job is ended (the programs it started are of a hung
-///   installer). If anything is still in the job after [`STOP_GRACE`], or the job could not be ended, the refusal says it is
-///   [`STILL_RUNNING`]; otherwise it says the installer was stopped.
+///   installer).
 /// - Once the installer has ended, what it started may run for at most `settle_limit`; then this is an `Err` that says so. Those programs
 ///   are **not** stopped: an app the installer leaves open on purpose is a case to refuse, not to kill.
-/// - A job that cannot be looked at is an `Err` too: nothing is accepted on a look that did not happen.
+/// - A look at the job that fails is not an answer: the job is ended (nobody can say what is running in it) and the refusal says the
+///   programs may be [`STILL_RUNNING`], so no later sentence says that nothing was kept.
 pub fn wait_for_job(
     job: &mut dyn Started,
     installer: &str,
@@ -336,15 +336,25 @@ pub fn wait_for_job(
     step: Duration,
     sleep: &dyn Fn(Duration),
 ) -> Result<i32, String> {
-    let unseen = |why: String| format!("couldn't look at the programs the installer started ({why}). It was taken back.");
     let mut waited = Duration::ZERO;
     let mut after_installer: Option<Duration> = None;
     loop {
-        if let Some(code) = job.finished().map_err(unseen)? {
-            return Ok(code);
-        }
-        if after_installer.is_none() && job.installer_ended().map_err(unseen)? {
-            after_installer = Some(Duration::ZERO);
+        let looked = job.finished().and_then(|done| match done {
+            Some(code) => Ok(Some(code)),
+            None => match after_installer {
+                Some(_) => Ok(None),
+                None => job.installer_ended().map(|ended| {
+                    if ended {
+                        after_installer = Some(Duration::ZERO);
+                    }
+                    None
+                }),
+            },
+        });
+        match looked {
+            Ok(Some(code)) => return Ok(code),
+            Ok(None) => {}
+            Err(why) => return Err(unseen(job, installer, &why)),
         }
         match after_installer {
             Some(since) if since >= settle_limit => {
@@ -363,25 +373,40 @@ pub fn wait_for_job(
     }
 }
 
-/// The refusal for an installer that did not end in time, after ending its job.
+/// The refusal for a job that cannot be looked at: it is ended, and what is in it is not known to be gone.
+fn unseen(job: &mut dyn Started, installer: &str, why: &str) -> String {
+    let ended = match job.end_job() {
+        Ok(()) => "The launcher ended the job it runs in".to_string(),
+        Err(problem) => format!("The launcher could not end the job it runs in ({problem})"),
+    };
+    format!(
+        "The installer {installer} and the programs it started could not be looked at ({why}). {ended}, but cannot tell they are gone: they may be {STILL_RUNNING}. The install was taken back."
+    )
+}
+
+/// The refusal for an installer that did not end in time: its whole job is ended, and the job is looked at for [`STOP_GRACE`] after
+/// that, because a job that has just been ended can read as empty while a program of it is still going. The last look decides.
 fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration)) -> String {
     const HALF_AN_HOUR: &str = "did not finish in half an hour, so the launcher ended it and the programs it started";
     if let Err(why) = job.end_job() {
         return format!("The installer {installer} {HALF_AN_HOUR}; it could not (\"{why}\"), so they may be {STILL_RUNNING}.");
     }
     let mut waited = Duration::ZERO;
+    // A look that failed during the grace is never forgotten: the job is not known to be empty whatever the next look says.
+    let mut unread: Option<String> = None;
     loop {
-        match job.finished() {
-            Ok(Some(_)) => return format!("The installer {installer} {HALF_AN_HOUR}."),
-            Ok(None) if waited >= STOP_GRACE => {
-                return format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING}.");
-            }
-            Ok(None) => {}
-            Err(why) => {
-                return format!(
+        let last = job.finished();
+        if let Err(why) = &last {
+            unread = Some(why.clone());
+        }
+        if waited >= STOP_GRACE {
+            return match (unread, last) {
+                (Some(why), _) => format!(
                     "The installer {installer} {HALF_AN_HOUR}; the job could not be looked at after that ({why}), so they may be {STILL_RUNNING}."
-                );
-            }
+                ),
+                (None, Ok(Some(_))) => format!("The installer {installer} {HALF_AN_HOUR}; the job was empty {} seconds later.", STOP_GRACE.as_secs()),
+                (None, _) => format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING}."),
+            };
         }
         sleep(step);
         waited += step;

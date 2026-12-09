@@ -15,6 +15,11 @@
 # si ferma o `gh pr create` fallisce. Si installa solo come servizio dell'utente (`systemctl --user`, docs/giri-automatici.md): da root non parte.
 set -euo pipefail
 
+# Ora di partenza di un processo, uguale ad ogni lettura (stesso formato su Linux e macOS); vuota se il processo non esiste.
+identita() {
+  LC_ALL=C ps -o lstart= -p "$1" 2>/dev/null | sed 's/^ *//; s/ *$//' || true
+}
+
 main() {
   local nome="${1:-}"
   shift || true
@@ -24,7 +29,7 @@ main() {
   fi
   # launchd parte con /usr/bin:/bin:/usr/sbin:/sbin: né brew né cargo si troverebbero (il giro fallirebbe a metà).
   export PATH="${SHIFT_PATH_EXTRA-$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin}:$PATH"
-  local servono=(git gh python3)
+  local servono=(git gh python3 ps)
   if [ "$nome" = "controllo-mensile" ]; then servono+=(cargo); fi
   local mancano=() cmd
   for cmd in "${servono[@]}"; do
@@ -48,26 +53,30 @@ main() {
     echo "Copia dedicata mancante: $copia. Si crea con: gh repo clone pampa-stack/shiftanything $copia" >&2
     exit 2
   fi
-  # Lucchetto con mkdir (atomico, senza flock che su macOS non c'è): dentro c'è il pid di chi lo tiene; se quel processo non esiste più, il lucchetto è
-  # rimasto da un giro morto male e si riprende.
-  local lucchetto
-  lucchetto="$(git -C "$copia" rev-parse --absolute-git-dir)/giro-automatico.lock.d"
-  if ! mkdir "$lucchetto" 2>/dev/null; then
-    local pid
-    pid="$(cat "$lucchetto/pid" 2>/dev/null || true)"
-    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+  # Lucchetto con un link simbolico: `ln -s` è atomico e il testo del link (pid|ora di partenza di quel processo) nasce insieme al lucchetto, quindi
+  # nessun altro giro lo vede mai senza pid (con mkdir + file dentro, sì). L'ora di partenza distingue il vero proprietario da un altro processo che,
+  # dopo un riavvio, ha preso lo stesso pid. Niente flock: su macOS non c'è.
+  local lucchetto mio tenuto pid quando
+  lucchetto="$(git -C "$copia" rev-parse --absolute-git-dir)/giro-automatico.lock"
+  mio="$$|$(identita "$$")"
+  if ! ln -s "$mio" "$lucchetto" 2>/dev/null; then
+    tenuto="$(readlink "$lucchetto" 2>/dev/null || true)"
+    pid="${tenuto%%|*}"
+    quando="${tenuto#*|}"
+    if [ -n "$tenuto" ] && [ -n "$pid" ] && [ -n "$quando" ] && [ "$(identita "$pid")" = "$quando" ]; then
       echo "Un altro giro è già in corso su $copia (pid $pid)" >&2
       exit 3
     fi
-    rm -rf "$lucchetto"
-    if ! mkdir "$lucchetto" 2>/dev/null; then
-      echo "Un altro giro è già in corso su $copia" >&2
-      exit 3
-    fi
+    # Il proprietario non c'è più (giro morto male, o riavvio): si toglie solo se è ancora lo stesso lucchetto che abbiamo letto.
+    if [ "$(readlink "$lucchetto" 2>/dev/null || true)" = "$tenuto" ]; then rm -f "$lucchetto"; fi
+    ln -s "$mio" "$lucchetto" 2>/dev/null || { echo "Un altro giro è già in corso su $copia" >&2; exit 3; }
   fi
-  echo "$$" > "$lucchetto/pid"
+  if [ "$(readlink "$lucchetto" 2>/dev/null || true)" != "$mio" ]; then
+    echo "Un altro giro è già in corso su $copia" >&2
+    exit 3
+  fi
   # shellcheck disable=SC2064  # il percorso va fissato ora: alla chiusura la variabile locale non esiste più
-  trap "rm -rf '$lucchetto'" EXIT
+  trap "rm -f '$lucchetto'" EXIT
   trap 'exit 143' TERM INT HUP
   if [ -n "$(git -C "$copia" status --porcelain)" ]; then
     echo "La copia dedicata $copia ha modifiche: ripulirla prima del giro" >&2

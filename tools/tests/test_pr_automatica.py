@@ -180,13 +180,20 @@ def giro_mensile(c, giro, *args, mac=True):
     return codice, out.getvalue()
 
 
+def manda_sigterm():
+    """SIGTERM a se stessi, ma solo se il giro ha installato il suo gestore: senza, il segnale ucciderebbe il test runner e il test non direbbe niente."""
+    if not callable(signal.getsignal(signal.SIGTERM)):
+        raise AssertionError("il giro non ha installato il gestore di SIGTERM")
+    os.kill(os.getpid(), signal.SIGTERM)
+
+
 def giro_che_modifica(copia, *, segnale=False):
     """Un `giro` finto che fa quello che fa il vero: riscrive i file del controllo nella copia (e, se si vuole, riceve SIGTERM a metà)."""
     def giro(*a, **k):
         for f in FILE_CONTROLLO:
             (Path(copia) / f).write_text(json.dumps({"file": f, "rinnovato": True}) + "\n", encoding="utf-8")
         if segnale:
-            os.kill(os.getpid(), signal.SIGTERM)
+            manda_sigterm()
             raise AssertionError("il SIGTERM doveva interrompere il giro")
         return {"macos/arm64": {"dopo": 1}}, {"macos/arm64": {"dopo": 2}}, []
     return giro
@@ -231,7 +238,7 @@ class TestGiriAllaProva(unittest.TestCase):
             self.assertEqual(json.loads((c.copia / FILE_CONTROLLO[0]).read_text(encoding="utf-8")), {"file": FILE_CONTROLLO[0]})
             # Lo stesso per il giornaliero: i file del giorno, già scritti, spariscono.
             def interrotto(*a, **k):
-                os.kill(os.getpid(), signal.SIGTERM)
+                manda_sigterm()
                 raise AssertionError("il SIGTERM doveva interrompere il giro")
             codice, errori = giro_app_nuove(c, "--apri-pr", esegui=interrotto)
             self.assertEqual((codice, c.stato()), (1, ""))
@@ -328,7 +335,7 @@ class TestGiriAllaProva(unittest.TestCase):
                 self.assertEqual(nuove.main(["--cache", str(c.cache)]), 0)
 
 
-STRUMENTI_DI_SISTEMA = ("bash", "env", "id", "dirname", "git", "python3", "mkdir", "cat", "rm", "kill", "sleep", "uname", "sed", "tr")
+STRUMENTI_DI_SISTEMA = ("bash", "env", "id", "dirname", "git", "python3", "mkdir", "cat", "rm", "kill", "sleep", "uname", "sed", "tr", "ps", "ln", "readlink")
 
 
 def bin_controllato(cartella, senza=()):
@@ -425,10 +432,55 @@ class TestUnitaEWrapper(unittest.TestCase):
             # Il primo è finito: il lucchetto non resta, e un giro dopo parte.
             self.assertEqual(subprocess.run(wrapper, env=ambiente, capture_output=True, text=True, check=False).returncode, 0)
             # Un lucchetto rimasto da un giro morto male (pid che non esiste) si riprende.
-            lucchetto = Path(git(copia, "rev-parse", "--absolute-git-dir")) / "giro-automatico.lock.d"
-            lucchetto.mkdir()
-            (lucchetto / "pid").write_text("999999999", encoding="utf-8")
+            lucchetto = Path(git(copia, "rev-parse", "--absolute-git-dir")) / "giro-automatico.lock"
+            lucchetto.symlink_to("999999999|Mon Jan  1 00:00:00 2001")
             self.assertEqual(subprocess.run(wrapper, env=ambiente, capture_output=True, text=True, check=False).returncode, 0)
+            self.assertFalse(lucchetto.is_symlink())
+
+    def test_un_pid_riusato_dopo_un_riavvio_non_tiene_il_lucchetto(self):
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": "pass\n", "tools/controllo_automatico_mensile.py": "pass\n"})
+            bin_dir = bin_controllato(Path(t) / "bin")
+            ambiente = {"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia),
+                        "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
+            lucchetto = Path(git(copia, "rev-parse", "--absolute-git-dir")) / "giro-automatico.lock"
+            # Il pid del lucchetto è di un processo VIVO (questo), ma partito a un'ora diversa da quella scritta: è un altro processo, non il giro.
+            lucchetto.symlink_to(f"{os.getpid()}|Mon Jan  1 00:00:00 2001")
+            giro = subprocess.run([str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"], env=ambiente,
+                                  capture_output=True, text=True, check=False)
+            self.assertEqual(giro.returncode, 0, giro.stderr)
+
+    def test_otto_giri_che_partono_insieme_ne_passa_uno(self):
+        finto = "import time\ntime.sleep(3)\n"
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": finto, "tools/controllo_automatico_mensile.py": finto})
+            bin_dir = bin_controllato(Path(t) / "bin")
+            ambiente = {"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia),
+                        "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
+            wrapper = [str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"]
+            processi = [subprocess.Popen(wrapper, env=ambiente, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for _ in range(8)]
+            codici = sorted(p.wait(timeout=60) for p in processi)
+            self.assertEqual(codici, [0] + [3] * 7)
+
+    def test_il_path_aggiunto_dal_wrapper_serve_davvero(self):
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": "pass\n", "tools/controllo_automatico_mensile.py": "pass\n"})
+            bin_dir = bin_controllato(Path(t) / "bin", senza=("gh", "cargo"))  # il PATH di launchd: né gh né cargo
+            extra = Path(t) / "brew"
+            extra.mkdir()
+            for nome in ("gh", "cargo"):
+                (extra / nome).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                (extra / nome).chmod(0o755)
+            base = {"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_COPIA_AUTOMATICA": str(copia), "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
+            wrapper = [str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "controllo-mensile"]
+            senza = subprocess.run(wrapper, env={**base, "SHIFT_PATH_EXTRA": ""}, capture_output=True, text=True, check=False)
+            self.assertEqual(senza.returncode, 7, senza.stderr)
+            con = subprocess.run(wrapper, env={**base, "SHIFT_PATH_EXTRA": str(extra)}, capture_output=True, text=True, check=False)
+            self.assertEqual(con.returncode, 0, con.stderr)  # senza l'`export PATH` del wrapper questo resta 7
+            # Il valore predefinito (nessuna variabile) è quello di Homebrew e di cargo, che il plist ripete.
+            testo = (RADICE / "deploy" / "giro-con-pr.sh").read_text(encoding="utf-8")
+            for cartella in ("$HOME/.cargo/bin", "/opt/homebrew/bin", "/usr/local/bin"):
+                self.assertIn(cartella, testo.split("SHIFT_PATH_EXTRA-")[1].split("}")[0])
 
     def test_il_plist_ha_un_path(self):
         plist = (RADICE / "deploy" / "it.promptica.shiftanything-controllo-mensile.plist").read_text(encoding="utf-8")

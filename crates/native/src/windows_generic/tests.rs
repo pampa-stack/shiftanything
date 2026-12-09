@@ -953,10 +953,9 @@ fn the_staged_folder_is_removed_after_its_handles_are_closed() {
     let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
     staged.finalize("setup.exe", &package).unwrap();
     assert!(staged.held.is_some(), "the checked file is held while the setup runs");
-    assert!(staged.lock.is_some(), "the staging lock is held while the setup runs");
-    // The real `remove_dir_all` runs here: closing first is what lets it take the folder.
+    // The real removal runs here: closing first is what lets it take the folder.
     staged.remove_dir();
-    assert!(staged.held.is_none() && staged.lock.is_none(), "the handles are closed by the removal");
+    assert!(staged.held.is_none(), "the handle is closed by the removal");
     assert!(!staged.dir.exists(), "the staged folder is gone");
 }
 
@@ -965,99 +964,106 @@ fn the_startup_sweep_removes_only_generic_folders_inside_staging() {
     let world = World::new();
     let staging = world.paths.cache.join("staging");
     std::fs::create_dir_all(&staging).unwrap();
-    // A leftover of a setup whose owner is gone: the lock file is there and nobody holds it.
+    // A leftover of a setup whose owner is gone: every file opens with no sharing.
     let leftover = staging.join("generic-kopia-123-456");
     std::fs::create_dir(&leftover).unwrap();
     std::fs::write(leftover.join("setup.exe"), b"leftover").unwrap();
-    std::fs::write(leftover.join("lock"), b"").unwrap();
     let kept_folder = staging.join("downloads");
     std::fs::create_dir(&kept_folder).unwrap();
     std::fs::write(kept_folder.join("keep.bin"), b"keep").unwrap();
     let kept_file = staging.join("generic-note.txt");
     std::fs::write(&kept_file, b"not a folder").unwrap();
+    // A generic-* folder outside staging is not the sweep's: it stays, whatever is in it.
+    let outside = world.paths.cache.join("generic-elsewhere");
+    std::fs::create_dir(&outside).unwrap();
     sweep_staging(&world.paths);
     assert!(!leftover.exists(), "a leftover generic-* folder is gone");
     assert!(kept_folder.join("keep.bin").exists(), "anything else stays");
     assert!(kept_file.exists(), "a generic-* file is not a folder and stays");
+    assert!(outside.exists(), "a generic-* folder outside staging stays");
     // A missing staging folder is nothing to do, not an error.
     let empty = World::new();
     sweep_staging(&empty.paths);
 }
 
 #[test]
-fn the_startup_sweep_keeps_a_fresh_folder_with_no_lock() {
+fn the_startup_sweep_needs_an_absolute_cache() {
     let world = World::new();
     let staging = world.paths.cache.join("staging");
     std::fs::create_dir_all(&staging).unwrap();
-    // No lock file and just created: a setup that died before taking its lock, or one still
-    // starting. Only age takes it, and an hour has not passed.
-    let fresh = staging.join("generic-kopia-789-012");
-    std::fs::create_dir(&fresh).unwrap();
-    sweep_staging(&world.paths);
-    assert!(fresh.exists(), "a fresh lock-less folder stays for the next startup");
+    let leftover = staging.join("generic-kopia-789-012");
+    std::fs::create_dir(&leftover).unwrap();
+    // A cache the launcher never has (relative, escapable): nothing is touched.
+    let mut relative = world.paths.clone();
+    relative.cache = std::path::PathBuf::from("..").join(world.paths.cache.file_name().unwrap()).join("..").join("cache");
+    assert!(!relative.cache.is_absolute());
+    sweep_staging(&relative);
+    assert!(leftover.exists(), "with a relative cache the sweep touches nothing");
 }
 
 #[cfg(unix)]
 #[test]
-fn the_startup_sweep_removes_a_lockless_folder_older_than_the_threshold() {
+fn the_startup_sweep_keeps_a_folder_with_a_file_in_use() {
     let world = World::new();
     let staging = world.paths.cache.join("staging");
     std::fs::create_dir_all(&staging).unwrap();
-    // A folder from before the lock existed: backdated past the threshold, it goes.
-    let old = staging.join("generic-kopia-345-678");
-    std::fs::create_dir(&old).unwrap();
-    let backdated = std::time::SystemTime::now() - Duration::from_secs(7200);
-    std::fs::File::open(&old).unwrap().set_modified(backdated).unwrap();
-    sweep_staging(&world.paths);
-    assert!(!old.exists(), "a lock-less folder older than an hour is gone");
-}
-
-#[cfg(unix)]
-#[test]
-fn the_startup_sweep_keeps_a_folder_whose_lock_is_held() {
-    use std::os::unix::fs::OpenOptionsExt;
-    let world = World::new();
-    let staging = world.paths.cache.join("staging");
-    std::fs::create_dir_all(&staging).unwrap();
-    // A setup running from this folder right now: the lock file is held with an exclusive lock,
-    // the same primitive the launcher holds, so this really exercises the live-setup gate.
+    // A setup running from this folder right now: one of its files refuses the exclusive open,
+    // the same refusal a running setup's file gives on Windows, so the whole folder stays.
     let running = staging.join("generic-kopia-901-234");
     std::fs::create_dir(&running).unwrap();
-    let guard = std::fs::OpenOptions::new().read(true).write(true).create_new(true).mode(0o600).open(running.join("lock")).unwrap();
+    std::fs::write(running.join("data.cab"), b"data").unwrap();
+    std::fs::write(running.join("setup.exe"), b"program").unwrap();
+    let guard = std::fs::OpenOptions::new().read(true).write(true).open(running.join("setup.exe")).unwrap();
     rustix::fs::flock(&guard, rustix::fs::FlockOperation::LockExclusive).unwrap();
     sweep_staging(&world.paths);
-    assert!(running.exists(), "a folder whose lock is held stays, at any age");
+    assert!(running.join("setup.exe").exists(), "a folder with a file in use is left whole");
+    assert!(running.join("data.cab").exists(), "nothing is taken from it, not even what would go");
     drop(guard);
-    // Its owner is gone now: the lock is free and the folder goes, whatever its age.
+    // Its owner is gone now: every file opens with no sharing and the folder goes.
     sweep_staging(&world.paths);
-    assert!(!running.exists(), "a folder whose lock is free is gone");
+    assert!(!running.exists(), "a folder no setup uses anymore is gone");
 }
 
 #[cfg(unix)]
 #[test]
-fn a_removal_that_fails_halfway_keeps_the_lock_for_the_next_startup() {
-    use std::os::unix::fs::PermissionsExt;
+fn the_startup_sweep_takes_a_link_by_itself_and_never_follows_it() {
+    use std::os::unix::fs::symlink;
     let world = World::new();
     let staging = world.paths.cache.join("staging");
     std::fs::create_dir_all(&staging).unwrap();
-    // A setup whose owner is gone but whose file cannot go yet: the folder is not writable,
-    // so taking its file fails, and the lock must stay for the next startup to retry.
-    let blocked = staging.join("generic-kopia-567-890");
-    std::fs::create_dir(&blocked).unwrap();
-    std::fs::write(blocked.join("setup.exe"), b"program").unwrap();
-    std::fs::write(blocked.join("lock"), b"").unwrap();
-    std::fs::set_permissions(&blocked, std::fs::Permissions::from_mode(0o555)).unwrap();
-    let failed = remove_staged_dir(&blocked);
-    std::fs::set_permissions(&blocked, std::fs::Permissions::from_mode(0o755)).unwrap();
-    if failed.is_ok() {
-        // the tests run as a user for whom permissions mean nothing (root): the removal could not fail here
-        return;
-    }
-    assert!(blocked.join("lock").exists(), "the lock stays when the removal fails halfway");
-    assert!(blocked.join("setup.exe").exists(), "what could not be taken stays too");
-    // The next startup retries the rest and takes the folder.
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir(&outside).unwrap();
+    std::fs::write(outside.join("keep.exe"), b"keep").unwrap();
+    // A folder with a file a setup left open, a file that goes, and a link planted in it: the
+    // gate refuses the whole folder, and the retry unlinks the link without touching its target.
+    let mixed = staging.join("generic-kopia-567-890");
+    std::fs::create_dir(&mixed).unwrap();
+    std::fs::write(mixed.join("gone.dat"), b"gone").unwrap();
+    symlink(outside.join("keep.exe"), mixed.join("link.exe")).unwrap();
+    std::fs::write(mixed.join("setup.exe"), b"program").unwrap();
+    let guard = std::fs::OpenOptions::new().read(true).write(true).open(mixed.join("setup.exe")).unwrap();
+    rustix::fs::flock(&guard, rustix::fs::FlockOperation::LockExclusive).unwrap();
     sweep_staging(&world.paths);
-    assert!(!blocked.exists(), "the retry removes the folder");
+    assert!(mixed.join("gone.dat").exists(), "a folder with a file in use is left whole");
+    assert!(mixed.join("link.exe").is_symlink(), "its link is left alone too");
+    drop(guard);
+    sweep_staging(&world.paths);
+    assert!(!mixed.exists(), "the retry takes the folder with its link");
+    assert!(outside.join("keep.exe").exists(), "what the link pointed to is untouched");
+}
+
+#[test]
+fn the_startup_sweep_retries_a_half_removed_folder() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // What a removal stopped halfway leaves: some files, no lock, no owner. The next sweep
+    // takes the rest instead of stranding it.
+    let half = staging.join("generic-kopia-345-678");
+    std::fs::create_dir(&half).unwrap();
+    std::fs::write(half.join("setup.exe"), b"program").unwrap();
+    sweep_staging(&world.paths);
+    assert!(!half.exists(), "the retry removes a half-removed folder");
 }
 
 #[test]

@@ -180,9 +180,6 @@ struct Staged {
     file: PathBuf,
     /// The checked file, held open for reading and not shared for writing or deleting until the install is over.
     held: Option<std::fs::File>,
-    /// The staging lock, held from `stage` until the folder is removed: the startup sweep leaves a folder alone
-    /// while its lock is held, so it never takes one a setup is still running from.
-    lock: Option<std::fs::File>,
 }
 
 impl Staged {
@@ -238,7 +235,6 @@ impl Staged {
     /// file held without delete sharing blocks the removal and the folder stays on disk. A folder that cannot be
     /// removed (a file is still open) is logged and left for the startup sweep, which retries it.
     fn remove_dir(&mut self) {
-        drop(self.lock.take());
         drop(self.held.take());
         if let Err(error) = remove_staged_dir(&self.dir) {
             log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", self.dir.display());
@@ -246,35 +242,22 @@ impl Staged {
     }
 }
 
-/// Removes the staging folder `dir`, keeping its `lock` file for last: if a file is still open (a setup the
-/// installer left running) the removal stops there with the lock in place, so the startup sweep retries the rest
-/// instead of finding a lock-less fresh folder it must keep for an hour. Links are taken by themselves and never
-/// followed into another folder.
+/// Removes the staging folder `dir` with everything in it. Anything that cannot go (a file a setup left open)
+/// stops the removal with an error, so the startup sweep retries the rest instead of leaving half a folder behind.
+/// Links are taken by themselves and never followed into another folder: a junction or symlink swapped in on the
+/// way is still unlinked, not descended into, because every folder is re-checked here and not only at the gate.
 fn remove_staged_dir(dir: &Path) -> std::io::Result<()> {
+    if !is_real_folder(dir) {
+        return remove_staged_link(dir);
+    }
     for child in std::fs::read_dir(dir)? {
         let child = child?;
-        if child.file_name() == std::ffi::OsStr::new("lock") {
-            continue;
-        }
         let path = child.path();
-        let kind = child.file_type()?;
-        if kind.is_symlink() {
-            std::fs::remove_file(&path)?;
-        } else if kind.is_dir() {
-            // Never follow a link into another folder: a junction goes by itself, a real folder with everything.
-            if is_real_folder(&path) {
-                std::fs::remove_dir_all(&path)?;
-            } else {
-                std::fs::remove_dir(&path)?;
-            }
+        if child.file_type()?.is_dir() {
+            remove_staged_dir(&path)?;
         } else {
             std::fs::remove_file(&path)?;
         }
-    }
-    if let Err(error) = std::fs::remove_file(dir.join("lock"))
-        && error.kind() != std::io::ErrorKind::NotFound
-    {
-        return Err(error);
     }
     std::fs::remove_dir(dir)
 }
@@ -285,80 +268,69 @@ impl Drop for Staged {
     }
 }
 
-/// A folder of a previous setup is taken only when no setup can still be running from it: its staging lock is free
-/// (staged by this launcher, whose owner is gone), or it has no lock from before the lock existed and it is older
-/// than the startup sweep's threshold. A folder of a setup still in progress always stays, at any age.
-const STALE_STAGING_AGE: Duration = Duration::from_secs(3600);
-
-/// What the sweep knows about the staging lock of `dir`.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum StagingLock {
-    /// The lock is held right now: a setup may still be running from this folder.
-    Held,
-    /// The lock is there and nobody holds it: its owner is gone, whatever its age.
-    Free,
-    /// No lock file: a folder from before the lock existed, or a setup that died before taking it.
-    Absent,
-}
-
-/// Takes the staging lock of `dir`, held from `stage` until the folder is removed: while it is held, the startup
-/// sweep leaves the folder alone. The lock is released by closing the handle, so a dead owner never keeps it.
-fn acquire_staging_lock(dir: &Path) -> std::io::Result<std::fs::File> {
-    let lock = dir.join("lock");
+/// Opens `path` with no sharing: on Windows nobody else may have it open in any way, so a setup still running from
+/// it (its image, a file it holds) refuses this and the folder stays. Anything but an exclusive open counts as in
+/// use; the folder is then left for the next startup.
+fn exclusive_open(path: &Path) -> std::io::Result<()> {
     #[cfg(windows)]
     {
         use std::os::windows::fs::OpenOptionsExt;
-        std::fs::OpenOptions::new().read(true).write(true).create_new(true).share_mode(0).open(lock)
+        std::fs::OpenOptions::new().read(true).write(true).share_mode(0).open(path).map(drop)
     }
     #[cfg(all(unix, not(windows)))]
     {
-        let file = std::fs::OpenOptions::new().read(true).write(true).create_new(true).open(lock)?;
-        rustix::fs::flock(&file, rustix::fs::FlockOperation::LockExclusive).map_err(std::io::Error::from)?;
-        Ok(file)
+        // The launcher's setups run on Windows only; here an exclusive lock stands in for "in use", so the tests
+        // exercise the same gate with real calls: a file locked this way refuses the sweep like a running setup's
+        // file refuses it on Windows.
+        let file = std::fs::OpenOptions::new().read(true).write(true).open(path)?;
+        rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive).map_err(std::io::Error::from)?;
+        Ok(())
     }
     #[cfg(not(any(unix, windows)))]
     {
-        let _ = lock;
-        Err(std::io::Error::new(std::io::ErrorKind::Unsupported, "the staging lock is not supported here"))
+        let _ = path;
+        Err(std::io::Error::new(std::io::ErrorKind::Unsupported, "the exclusive open is not supported here"))
     }
 }
 
-/// Whether the staging lock of `dir` is held right now. Anything that cannot be told is `Held`: the folder stays
-/// and is tried again at the next startup.
-fn staging_lock(dir: &Path) -> StagingLock {
-    let lock = dir.join("lock");
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::OpenOptionsExt;
-        match std::fs::OpenOptions::new().read(true).write(true).share_mode(0).open(lock) {
-            Ok(_) => StagingLock::Free,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => StagingLock::Absent,
-            Err(_) => StagingLock::Held,
-        }
-    }
-    #[cfg(all(unix, not(windows)))]
-    {
-        let file = match std::fs::OpenOptions::new().read(true).write(true).open(&lock) {
-            Ok(file) => file,
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return StagingLock::Absent,
-            Err(_) => return StagingLock::Held,
+/// Whether a setup may still be running from `dir`: every plain file in it, at any depth, must open with no
+/// sharing. A single file that refuses, or an entry that cannot be read, counts as in use. Links are never opened
+/// nor followed (the removal takes them by themselves); anything undecided keeps the folder for the next startup.
+fn folder_in_use(dir: &Path) -> bool {
+    let mut stack = vec![dir.to_path_buf()];
+    while let Some(current) = stack.pop() {
+        let items = match std::fs::read_dir(&current) {
+            Ok(items) => items,
+            Err(_) => return true,
         };
-        match rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive).map_err(std::io::Error::from) {
-            Ok(()) => StagingLock::Free,
-            Err(_) => StagingLock::Held,
+        for item in items {
+            let item = match item {
+                Ok(item) => item,
+                Err(_) => return true,
+            };
+            let kind = match item.file_type() {
+                Ok(kind) => kind,
+                Err(_) => return true,
+            };
+            if kind.is_symlink() || (kind.is_dir() && !is_real_folder(&item.path())) {
+                // A link is never opened nor followed (the removal takes it by itself).
+                continue;
+            }
+            if kind.is_dir() {
+                stack.push(item.path());
+            } else if kind.is_file() && exclusive_open(&item.path()).is_err() {
+                return true;
+            }
         }
     }
-    #[cfg(not(any(unix, windows)))]
-    {
-        let _ = lock;
-        StagingLock::Held
-    }
+    false
 }
 
-/// How long ago `dir` was changed. `None` when it cannot be told: the folder is then not old.
-fn staging_age(dir: &Path) -> Option<Duration> {
-    let modified = std::fs::metadata(dir).and_then(|meta| meta.modified()).ok()?;
-    std::time::SystemTime::now().duration_since(modified).ok()
+/// Takes back one link without following it: a symlink, junction or special file goes by itself and its target is
+/// never touched. `Err` when even that fails: the folder stays for the next startup.
+fn remove_staged_link(path: &Path) -> std::io::Result<()> {
+    let kind = std::fs::symlink_metadata(path)?.file_type();
+    if kind.is_dir() && !kind.is_symlink() { std::fs::remove_dir(path) } else { std::fs::remove_file(path) }
 }
 
 /// The exact folder `name` names inside `staging`, or `None` when it is not one: `name` must be a single plain name
@@ -381,22 +353,25 @@ fn staging_target(staging_canon: &Path, staging: &Path, name: &std::ffi::OsStr) 
 }
 
 /// Removes the folders of previous setups (`generic-*`) left in the launcher's own staging folder, for example when
-/// a folder could not be removed because a file was still open. A folder of a setup still in progress is never
-/// touched, at any age: only folders whose staging lock is free, or lock-less folders older than `max_age`, go. What
-/// stays or cannot be removed is tried again at the next startup. Production calls this with [`STALE_STAGING_AGE`].
+/// a folder could not be removed because a file was still open. A folder a setup may still be running from is never
+/// touched: every file in it must open with no sharing, or the folder stays for the next startup. So does anything
+/// that cannot be read, resolved, or removed: the sweep retries it instead of leaving half a folder behind.
 pub fn sweep_staging(paths: &Paths) {
-    sweep_staging_older_than(paths, STALE_STAGING_AGE);
-}
-
-fn sweep_staging_older_than(paths: &Paths, max_age: Duration) {
     let staging = paths.cache.join("staging");
-    if !is_real_folder(&staging) {
+    if !staging.is_absolute() {
+        log::warn!("the staging folder is not absolute ({})", staging.display());
         return;
     }
-    let Some(staging_canon) = canonical(&staging) else {
-        log::warn!("couldn't resolve {}", staging.display());
-        return;
+    let (cache_canon, staging_canon) = match (canonical(&paths.cache), canonical(&staging)) {
+        (Some(cache), Some(staging)) => (cache, staging),
+        _ => {
+            log::warn!("couldn't resolve {}", staging.display());
+            return;
+        }
     };
+    if staging_canon != cache_canon.join("staging") || !is_real_folder(&staging) {
+        return;
+    }
     let items = match std::fs::read_dir(&staging) {
         Ok(items) => items,
         Err(error) => {
@@ -419,10 +394,8 @@ fn sweep_staging_older_than(paths: &Paths, max_age: Duration) {
         let Some(target) = staging_target(&staging_canon, &staging, &name) else {
             continue;
         };
-        match staging_lock(&target) {
-            StagingLock::Free => {}
-            StagingLock::Absent if staging_age(&target).is_some_and(|age| age > max_age) => {}
-            _ => continue,
+        if folder_in_use(&target) {
+            continue;
         }
         if !is_real_folder(&staging) {
             continue;
@@ -447,10 +420,7 @@ fn stage(file: &Path, package: &Package, paths: &Paths, id: &str) -> Result<Stag
     let dir = paths.cache.join("staging").join(format!("generic-{id}-{}-{stamp}", std::process::id()));
     std::fs::create_dir_all(dir.parent().ok_or("no staging folder")?).map_err(|e| e.to_string())?;
     std::fs::create_dir(&dir).map_err(|e| e.to_string())?;
-    // Taken before anything slow (the copy, the checks, the setup): from now on the startup sweep can tell a setup
-    // still running from this folder (the lock is held) from garbage (the lock is free or the folder is old).
-    let lock = acquire_staging_lock(&dir).map_err(|e| e.to_string())?;
-    let staged = Staged { file: dir.join("package.bin"), dir, held: None, lock: Some(lock) };
+    let staged = Staged { file: dir.join("package.bin"), dir, held: None };
     let mut input = std::fs::File::open(file).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
     let mut output = std::fs::OpenOptions::new().write(true).create_new(true).open(&staged.file).map_err(|e| e.to_string())?;
     let mut hash = Sha256::new();

@@ -1,0 +1,50 @@
+# Self-test of runner-main.ps1 in the disposable VM, without the relay: runs fake jobs through the runner's single-run mode and checks
+# (1) a job that sleeps past its limit is stopped, its partial output is kept and ends with TIMEOUT, and the processes below the job are gone;
+# (2) a job that starts an app detached comes back at once and its app is not stopped;
+# (3) a process of the user that is not part of the job (a bystander started here) is still running at the end.
+# Needs C:\sq\relay-runner-test\runner-main.ps1 (the file under test). It only stops processes it started itself and removes only its own folder.
+$ErrorActionPreference = 'Stop'
+$dir = 'C:\sq\relay-runner-test'
+$ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+function Result([string]$name, [bool]$ok) { "$(if ($ok) { 'PASS' } else { 'FAIL' }) $name" }
+Set-Content -LiteralPath "$dir\fake-sleep.ps1" -Encoding ASCII -Value @'
+# runner-timeout-secs: 12
+"SLEEP_START"
+$g = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 300' -PassThru
+"GRANDCHILD_PID=$($g.Id)"
+Start-Sleep -Seconds 120
+"SLEEP_END_SHOULD_NOT_APPEAR"
+'@
+Set-Content -LiteralPath "$dir\fake-app.ps1" -Encoding ASCII -Value @'
+# runner-timeout-secs: 30
+$a = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 90' -PassThru
+"APP_PID=$($a.Id)"
+"APP_STARTED_DETACHED"
+'@
+$bystander = Start-Process -FilePath $ps -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 120' -PassThru
+"BYSTANDER_PID=$($bystander.Id)"
+$t0 = Get-Date
+& $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\runner-main.ps1" -JobFile "$dir\fake-sleep.ps1" -OutFile "$dir\sleep.out"
+$sleepSecs = [int]((Get-Date) - $t0).TotalSeconds
+$so = Get-Content -LiteralPath "$dir\sleep.out" -Raw
+"--- sleep.out ($sleepSecs s) ---"; $so
+$gpid = [int]([regex]::Match($so, 'GRANDCHILD_PID=(\d+)').Groups[1].Value)
+Result 'timeout: partial output kept' ($so -match 'SLEEP_START')
+Result 'timeout: TIMEOUT line present' ($so -match '(?m)^TIMEOUT:')
+Result 'timeout: job end not reached' ($so -notmatch 'SLEEP_END_SHOULD_NOT_APPEAR')
+Result 'timeout: came back long before the 120 s sleep' ($sleepSecs -lt 60)
+Result 'timeout: grandchild of the job stopped' (-not (Get-Process -Id $gpid -ErrorAction SilentlyContinue))
+$t1 = Get-Date
+& $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\runner-main.ps1" -JobFile "$dir\fake-app.ps1" -OutFile "$dir\app.out"
+$appSecs = [int]((Get-Date) - $t1).TotalSeconds
+$ao = Get-Content -LiteralPath "$dir\app.out" -Raw
+"--- app.out ($appSecs s) ---"; $ao
+$apid = [int]([regex]::Match($ao, 'APP_PID=(\d+)').Groups[1].Value)
+Result 'detached app: output returned' ($ao -match 'APP_STARTED_DETACHED' -and $ao -notmatch 'TIMEOUT')
+Result 'detached app: job returned long before the app would end' ($appSecs -lt 40)
+Result 'detached app: the app is still running' ([bool](Get-Process -Id $apid -ErrorAction SilentlyContinue))
+Result 'bystander still running' ([bool](Get-Process -Id $bystander.Id -ErrorAction SilentlyContinue))
+# clean up what this test started, by id
+foreach ($id in @($apid, $bystander.Id)) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
+Remove-Item -LiteralPath "$dir\fake-sleep.ps1", "$dir\fake-app.ps1", "$dir\sleep.out", "$dir\app.out" -Force -ErrorAction SilentlyContinue
+"SELFTEST_DONE"

@@ -353,6 +353,26 @@ mod tests {
         assert!(!artcraft_launcher_core::flathub::approved_catalog_identity(&remote));
     }
 
+    /// #474: what the app offers «Installa» per system, written to the file `SHIFT_WRITE_COUNTS` names (the Python test
+    /// `test_i_conti_di_python_sono_quelli_dell_app` runs this and compares it with `controllo_automatico.py counts`).
+    /// Without the variable it only checks that every proven app of the list is offered.
+    #[test]
+    fn counts_for_the_python_check() {
+        let catalog = bundled();
+        let mut counts = serde_json::Map::new();
+        for (system, architecture) in
+            [("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64")]
+        {
+            let active = Active::new(&catalog, Source::Bundled, None, Some((system, architecture)), shift_catalog::today(), has_recipe);
+            let offered = active.offered_ids(system, architecture);
+            assert!(active.ids(system, architecture).is_none_or(|proven| proven.is_subset(&offered)), "{system}/{architecture}");
+            counts.insert(format!("{system}/{architecture}"), offered.len().into());
+        }
+        if let Some(path) = std::env::var_os("SHIFT_WRITE_COUNTS") {
+            std::fs::write(path, serde_json::Value::Object(counts).to_string()).unwrap();
+        }
+    }
+
     /// #468: the number in the status bar is the number of apps offered «Installa», one source for both,
     /// for every system the list names.
     #[test]

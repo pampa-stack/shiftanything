@@ -190,8 +190,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Bernard Marr: canale YouTube su business e strumenti e notizie, in inglese.",
-        "en": "Bernard Marr: YouTube channel about business & tools & news, in English."
+        "it": "Bernard Marr: canale YouTube su business, in inglese.",
+        "en": "Bernard Marr: YouTube channel about business, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/ytc/AIdro_kxkyIbUxeUDaWe8226pKjELqiRmllxn1liQx7SD6b3WyA=s800-c-k-c0x00ffffff-no-rj",
@@ -773,43 +773,6 @@
       "image": {
         "url": "https://yt3.ggpht.com/81YBrChz5qTRqj6J2rrzqJgD4y_n3SMkfVdQX66X7EhpfVwDh-xUJBEG5GaneiO5Bpr_km96VQ=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCui4jxDaMb53Gdh-AZUTPAg",
-        "checked_on": "2026-12-09"
-      }
-    },
-    {
-      "id": "creator-sdet-qa",
-      "name": "SDET- QA",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/@sdetpavan",
-          "followers": 847000,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC46vj6mN-6kZm5RYWWqebsg",
-          "followers_checked_on": "2026-12-09",
-          "last_content_on": "2026-11-04"
-        }
-      ],
-      "country": "IN",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC46vj6mN-6kZm5RYWWqebsg",
-      "languages": [
-        "en"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "programmazione-ai",
-        "strumenti-notizie",
-        "formazione-ml"
-      ],
-      "level": "principiante",
-      "description": {
-        "it": "SDET- QA: canale YouTube su programmazione AI e strumenti e notizie, in inglese.",
-        "en": "SDET- QA: YouTube channel about AI coding & tools & news, in English."
-      },
-      "image": {
-        "url": "https://yt3.ggpht.com/oszpiP2IfE1XadFGRFSIMfK0N3RAG_xSkc0XA6F_PQnTlgkQjRyuNCKn5QJGbJfP-x19GmPkGg=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UC46vj6mN-6kZm5RYWWqebsg",
         "checked_on": "2026-12-09"
       }
     },
@@ -2355,8 +2318,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Ludo Salenne: canale YouTube su strumenti e notizie e immagini e video, in francese.",
-        "en": "Ludo Salenne: YouTube channel about tools & news & images & video, in French."
+        "it": "Ludo Salenne: canale YouTube su strumenti e notizie, in francese.",
+        "en": "Ludo Salenne: YouTube channel about tools & news, in French."
       },
       "image": {
         "url": "https://yt3.ggpht.com/HP9oIpL42ufzvCEBTLzxAtpZae1rfLzdte8tnlh-Qi0yjIprNPDqHXiR-XvxMe5eyFUC5Fensl0=s800-c-k-c0x00ffffff-no-rj",
@@ -3367,8 +3330,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Zubair Trabzada | AI Workshop: canale YouTube su programmazione AI e agenti, in inglese.",
-        "en": "Zubair Trabzada | AI Workshop: YouTube channel about AI coding & agents, in English."
+        "it": "Zubair Trabzada | AI Workshop: canale YouTube su agenti e strumenti e notizie, in inglese.",
+        "en": "Zubair Trabzada | AI Workshop: YouTube channel about agents & tools & news, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/brQnGHaQqSlR6HNPOndLqLDZQS8BZL-xiPWkYdusZ2LObSIf3iQSAS0vh2NahvZnOrkjZTalgA=s800-c-k-c0x00ffffff-no-rj",
@@ -3475,8 +3438,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Productive Dude: canale YouTube su programmazione AI e agenti, in inglese.",
-        "en": "Productive Dude: YouTube channel about AI coding & agents, in English."
+        "it": "Productive Dude: canale YouTube su agenti e strumenti e notizie, in inglese.",
+        "en": "Productive Dude: YouTube channel about agents & tools & news, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/8qg7ocfl5U_nyrVCQ18aFreKlfDdKuaSb_L1WhgYnlsIqqgXI4F-xADs-hNxfRxoGDFPDHwc=s800-c-k-c0x00ffffff-no-rj",
@@ -3835,49 +3798,12 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Venkata Reddy AI Classes: canale YouTube su business e strumenti e notizie, in inglese.",
-        "en": "Venkata Reddy AI Classes: YouTube channel about business & tools & news, in English."
+        "it": "Venkata Reddy AI Classes: canale YouTube su business e formazione ML, in inglese.",
+        "en": "Venkata Reddy AI Classes: YouTube channel about business & ML education, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/JJ3BgL1XYD-fn76OHXbF08Uw9TN82XYphV6cTuOTOVBQ79cRt5KrNSRcxeN4HzvNoRDGawihuw=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UClGknwbtv3sRsVaHmssa2mg",
-        "checked_on": "2026-12-09"
-      }
-    },
-    {
-      "id": "creator-execute-automation",
-      "name": "Execute Automation",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/@executeautomation",
-          "followers": 122000,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCO1aucBAJgFR8odzfXOZ5uw",
-          "followers_checked_on": "2026-12-09",
-          "last_content_on": "2026-12-09"
-        }
-      ],
-      "country": "IN",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCO1aucBAJgFR8odzfXOZ5uw",
-      "languages": [
-        "en"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "programmazione-ai",
-        "immagini-video",
-        "formazione-ml"
-      ],
-      "level": "principiante",
-      "description": {
-        "it": "Execute Automation: canale YouTube su programmazione AI e immagini e video, in inglese.",
-        "en": "Execute Automation: YouTube channel about AI coding & images & video, in English."
-      },
-      "image": {
-        "url": "https://yt3.ggpht.com/ytc/AIdro_ll1G6DqIY5yo_5oqdpdAUh37VrAuSS2bwmMSH9Mar4KpU=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCO1aucBAJgFR8odzfXOZ5uw",
         "checked_on": "2026-12-09"
       }
     },
@@ -4118,8 +4044,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Ed Hill | AI Automation: canale YouTube su formazione ML, in polacco.",
-        "en": "Ed Hill | AI Automation: YouTube channel about ML education, in Polish."
+        "it": "Ed Hill | AI Automation: canale YouTube su intelligenza artificiale, in polacco.",
+        "en": "Ed Hill | AI Automation: YouTube channel about artificial intelligence, in Polish."
       },
       "image": {
         "url": "https://yt3.ggpht.com/t6qZbQzxVCFpAyp-TJlJN5L_-eBV3bHjoEd-IT_HG99pIp8mH9ciAuBactOuq8bdtOQRCmQ1x3w=s800-c-k-c0x00ffffff-no-rj",
@@ -4692,8 +4618,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Eliott Meunier: canale YouTube su programmazione AI e agenti, in francese.",
-        "en": "Eliott Meunier: YouTube channel about AI coding & agents, in French."
+        "it": "Eliott Meunier: canale YouTube su agenti e business, in francese.",
+        "en": "Eliott Meunier: YouTube channel about agents & business, in French."
       },
       "image": {
         "url": "https://yt3.ggpht.com/Y0l0UVqPlbuAdctq5660GBZUdW40Fa6vBnZHfWeJ5awVRFAjJz1vA2CTTOhkzQetqtQAWQjr=s800-c-k-c0x00ffffff-no-rj",
@@ -4768,50 +4694,12 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Maverick Maltin | ChatGPT, Claude, & AI: canale YouTube su strumenti e notizie e immagini e video, in inglese.",
-        "en": "Maverick Maltin | ChatGPT, Claude, & AI: YouTube channel about tools & news & images & video, in English."
+        "it": "Maverick Maltin | ChatGPT, Claude, & AI: canale YouTube su strumenti e notizie, in inglese.",
+        "en": "Maverick Maltin | ChatGPT, Claude, & AI: YouTube channel about tools & news, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/XFcHXqdEYIzAwreUbL8gP-9I1FEqYm5sZbyAYGMRQxXImlGwv2DAxbHTnzZQP2KevshQ1iSMiA=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCi93jjqapLZSOSbLnLCap0A",
-        "checked_on": "2026-12-09"
-      }
-    },
-    {
-      "id": "creator-mr-kaiser",
-      "name": "Mr. Kaiser",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/@kurtkaiserus",
-          "followers": 57500,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCQxRnFeZxsNscOL-D6x9-YQ",
-          "followers_checked_on": "2026-12-09",
-          "last_content_on": "2026-10-18"
-        }
-      ],
-      "country": "US",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCQxRnFeZxsNscOL-D6x9-YQ",
-      "languages": [
-        "en"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "programmazione-ai",
-        "strumenti-notizie",
-        "immagini-video",
-        "formazione-ml"
-      ],
-      "level": "principiante",
-      "description": {
-        "it": "Mr. Kaiser: canale YouTube su programmazione AI e strumenti e notizie, in inglese.",
-        "en": "Mr. Kaiser: YouTube channel about AI coding & tools & news, in English."
-      },
-      "image": {
-        "url": "https://yt3.ggpht.com/ytc/AIdro_k0mf1LgNL6jB6_v_A8EcjcJh_dWKNRLrRPxyBSUuPKK3E=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCQxRnFeZxsNscOL-D6x9-YQ",
         "checked_on": "2026-12-09"
       }
     },
@@ -4843,8 +4731,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "かずりりぃ【Claude Code・ChatGPT活用】: canale YouTube su programmazione AI e agenti, in giapponese.",
-        "en": "かずりりぃ【Claude Code・ChatGPT活用】: YouTube channel about AI coding & agents, in Japanese."
+        "it": "かずりりぃ【Claude Code・ChatGPT活用】: canale YouTube su agenti e strumenti e notizie, in giapponese.",
+        "en": "かずりりぃ【Claude Code・ChatGPT活用】: YouTube channel about agents & tools & news, in Japanese."
       },
       "image": {
         "url": "https://yt3.ggpht.com/taG4-Vd-ymqC3AjnBL0bXMKsh89iySh-hbhdVGpWbAtN11gT3qn69bt6IsqmbMaJP2E-LbiqFfw=s800-c-k-c0x00ffffff-no-rj",
@@ -4887,41 +4775,6 @@
       "image": {
         "url": "https://yt3.ggpht.com/pUqM1Srj2j3zPXzQIaWxGWfAQYlSy2PxoGWGRQx2TM1q55RDJHKniJqqVN6j-qfvlYkQkT5i=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCWFZzWfxOTRRhpddbtZC0ZQ",
-        "checked_on": "2026-12-09"
-      }
-    },
-    {
-      "id": "creator-canale-d9s0rwwa",
-      "name": "ИИздец",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/@aizdec",
-          "followers": 52800,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjtTkXEapjlgCNsD9s0RwWA",
-          "followers_checked_on": "2026-12-09",
-          "last_content_on": "2026-09-29"
-        }
-      ],
-      "country": null,
-      "country_source": null,
-      "languages": [
-        "ru"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "strumenti-notizie"
-      ],
-      "level": "intermedio",
-      "description": {
-        "it": "ИИздец: canale YouTube su intelligenza artificiale, in russo.",
-        "en": "ИИздец: YouTube channel about artificial intelligence, in Russian."
-      },
-      "image": {
-        "url": "https://yt3.ggpht.com/3qB9SCaRJu0plDAIqFXZYkWWQHUwcA5YOGaXM86uhuXsdnMJTI7NJJlTLCGVzeiT4v770pKgQA=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCjtTkXEapjlgCNsD9s0RwWA",
         "checked_on": "2026-12-09"
       }
     },
@@ -5063,8 +4916,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Ryan & Matt Data Science: canale YouTube su programmazione AI e agenti, in inglese.",
-        "en": "Ryan & Matt Data Science: YouTube channel about AI coding & agents, in English."
+        "it": "Ryan & Matt Data Science: canale YouTube su agenti e business, in inglese.",
+        "en": "Ryan & Matt Data Science: YouTube channel about agents & business, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/pcxizEDLPN4ONUXC0vffYgauSmnnuUPwS2ZqqxzL2790GMChNzFW0w6G3mCQe4aicMQYO-WtIYI=s800-c-k-c0x00ffffff-no-rj",
@@ -5134,8 +4987,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "AI ETL Automation with Yogesh Tyagi: canale YouTube su formazione ML, in inglese.",
-        "en": "AI ETL Automation with Yogesh Tyagi: YouTube channel about ML education, in English."
+        "it": "AI ETL Automation with Yogesh Tyagi: canale YouTube su intelligenza artificiale, in inglese.",
+        "en": "AI ETL Automation with Yogesh Tyagi: YouTube channel about artificial intelligence, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/Ir76CXgjnRyp3VBEeEw9c_uC4crb9PTZRw_heRxBlIO66QFtFfh3847SKnUCrxXEX46xOf2uRA=s800-c-k-c0x00ffffff-no-rj",
@@ -5422,8 +5275,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "AI Mentors: canale YouTube su strumenti e notizie e immagini e video, in tedesco.",
-        "en": "AI Mentors: YouTube channel about tools & news & images & video, in German."
+        "it": "AI Mentors: canale YouTube su strumenti e notizie, in tedesco.",
+        "en": "AI Mentors: YouTube channel about tools & news, in German."
       },
       "image": {
         "url": "https://yt3.ggpht.com/qqv3nej2Aq4yncczxwfMVGybv7AqOxDBzy1QWywWmqjqU2xPpHUtkzFZYeB8IwSSEJazzovR=s800-c-k-c0x00ffffff-no-rj",
@@ -5638,8 +5491,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Conciencia Artificial: canale YouTube su strumenti e notizie e formazione ML, in spagnolo.",
-        "en": "Conciencia Artificial: YouTube channel about tools & news & ML education, in Spanish."
+        "it": "Conciencia Artificial: canale YouTube su strumenti e notizie, in spagnolo.",
+        "en": "Conciencia Artificial: YouTube channel about tools & news, in Spanish."
       },
       "image": {
         "url": "https://yt3.ggpht.com/pVtua2qnT1UCKR7NVu2t_k4UzVitgVo4tBtmMzC2uBmhpLeKM-Elb8MA26qy1e8iwjX-hh9B=s800-c-k-c0x00ffffff-no-rj",
@@ -5749,8 +5602,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Tutorials by Mukesh Kala: canale YouTube su programmazione AI e agenti, in inglese.",
-        "en": "Tutorials by Mukesh Kala: YouTube channel about AI coding & agents, in English."
+        "it": "Tutorials by Mukesh Kala: canale YouTube su agenti, in inglese.",
+        "en": "Tutorials by Mukesh Kala: YouTube channel about agents, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/6udEr3YiL0KlpgidHOuuDo3IUQBW7aly64rWEmoJwb-qzyihQo4sUxgYbM8povP4H84RC9l6cA=s800-c-k-c0x00ffffff-no-rj",
@@ -5868,6 +5721,42 @@
       }
     },
     {
+      "id": "creator-giulia-gasperini",
+      "name": "Giulia Gasperini | Web Marketing Strategy Italiano",
+      "channels": [
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@giuliagasp",
+          "followers": 26500,
+          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCufrtz_nfghLLRPxbSt1cTw",
+          "followers_checked_on": "2026-12-09",
+          "last_content_on": "2026-12-07"
+        }
+      ],
+      "country": "IT",
+      "languages": [
+        "it"
+      ],
+      "content_types": [
+        "youtube"
+      ],
+      "topics": [
+        "business",
+        "strumenti-notizie"
+      ],
+      "level": "principiante",
+      "description": {
+        "it": "Giulia Gasperini: marketing e agenti AI in italiano.",
+        "en": "Giulia Gasperini: AI marketing and agents in Italian."
+      },
+      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCufrtz_nfghLLRPxbSt1cTw",
+      "image": {
+        "url": "https://yt3.ggpht.com/q_58gsgFG3o9crE7Lm34nJ2F4yMi4tCvkPzT8RpgSsXmOYIbnlLvAu4SHeeIu21LH0LbDG8x=s800-c-k-c0x00ffffff-no-rj",
+        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCufrtz_nfghLLRPxbSt1cTw",
+        "checked_on": "2026-12-09"
+      }
+    },
+    {
       "id": "creator-igor-papo",
       "name": "Igor Papo",
       "channels": [
@@ -5904,37 +5793,6 @@
       }
     },
     {
-      "id": "creator-giulia-gasperini",
-      "name": "Giulia Gasperini",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/channel/UCufrtz_nfghLLRPxbSt1cTw",
-          "followers": 26400,
-          "followers_source": "https://vidiq.com/youtube-stats/channel/UCufrtz_nfghLLRPxbSt1cTw/",
-          "followers_checked_on": "2026-11-30",
-          "last_content_on": "2026-11-26"
-        }
-      ],
-      "country": null,
-      "languages": [
-        "it"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "business",
-        "strumenti-notizie"
-      ],
-      "level": "principiante",
-      "description": {
-        "it": "Giulia Gasperini: marketing e agenti AI in italiano.",
-        "en": "Giulia Gasperini: AI marketing and agents in Italian."
-      },
-      "country_source": null
-    },
-    {
       "id": "creator-voiceflow",
       "name": "Voiceflow",
       "channels": [
@@ -5961,8 +5819,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Voiceflow: canale YouTube su agenti e formazione ML, in inglese.",
-        "en": "Voiceflow: YouTube channel about agents & ML education, in English."
+        "it": "Voiceflow: canale YouTube su agenti, in inglese.",
+        "en": "Voiceflow: YouTube channel about agents, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/g5OxEavLaSsAuOn6Um1De9a3Auz5Si9GWBrbKpgsVpRKiQwKjIPv0p4z3kmWrS0-6JJ-oIZ9Wg=s800-c-k-c0x00ffffff-no-rj",
@@ -6107,8 +5965,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "QI Học AI & Automation: canale YouTube su programmazione AI e agenti, in polacco.",
-        "en": "QI Học AI & Automation: YouTube channel about AI coding & agents, in Polish."
+        "it": "QI Học AI & Automation: canale YouTube su agenti, in polacco.",
+        "en": "QI Học AI & Automation: YouTube channel about agents, in Polish."
       },
       "image": {
         "url": "https://yt3.ggpht.com/hD-MMgrzw_HAr82UgZdzvQp70EVd3xyE1dApSql2wkfb2yGnmOJpetYtGxh0HRqpzEQ6aX4xyg=s800-c-k-c0x00ffffff-no-rj",
@@ -6254,8 +6112,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Lucas Walter | AI Automation: canale YouTube su business e strumenti e notizie, in inglese.",
-        "en": "Lucas Walter | AI Automation: YouTube channel about business & tools & news, in English."
+        "it": "Lucas Walter | AI Automation: canale YouTube su business, in inglese.",
+        "en": "Lucas Walter | AI Automation: YouTube channel about business, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/v9sRJqZkctWBZNzaTDYdrSEdLEqs9tIz-spLQF73blaeW_7ST4UAaHFGRWDr10ppkiOhwSL8Rw=s800-c-k-c0x00ffffff-no-rj",
@@ -6298,41 +6156,6 @@
       "image": {
         "url": "https://yt3.ggpht.com/IA0ILs-1e2E5qKFlA1GVYY0SOXPh4Qq4Jst54R1PdZn14PnVeSNoZ2Qd3X6WDRv10_Kqy1iPsQ=s800-c-k-c0x00ffffff-no-rj",
         "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCgI3_6MZgQSCiSccDCCAJiA",
-        "checked_on": "2026-12-09"
-      }
-    },
-    {
-      "id": "creator-sos-automazioni",
-      "name": "SOS Automazioni",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/@italianindie",
-          "followers": 21000,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCl65oY5kHyvr0tWWlols7Dw",
-          "followers_checked_on": "2026-12-09",
-          "last_content_on": "2026-12-08"
-        }
-      ],
-      "country": "IT",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCl65oY5kHyvr0tWWlols7Dw",
-      "languages": [
-        "it"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "strumenti-notizie"
-      ],
-      "level": "intermedio",
-      "description": {
-        "it": "SOS Automazioni: canale YouTube su strumenti e notizie, in italiano.",
-        "en": "SOS Automazioni: YouTube channel about tools & news, in Italian."
-      },
-      "image": {
-        "url": "https://yt3.ggpht.com/Hrq-NfEyHrNuUgBD4c32gUzqWOozrz4DQtWM-LCkz_HNK5_IXGOKPLntYAatt0FaOharGMp9Vkw=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCl65oY5kHyvr0tWWlols7Dw",
         "checked_on": "2026-12-09"
       }
     },
@@ -6618,8 +6441,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "CorvinTV: canale YouTube su agenti e formazione ML, in inglese.",
-        "en": "CorvinTV: YouTube channel about agents & ML education, in English."
+        "it": "CorvinTV: canale YouTube su agenti, in inglese.",
+        "en": "CorvinTV: YouTube channel about agents, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/MRFOQVODPCsxGADVF5a7g8aZw93VpG5-Th8_XL_hViOJXynO7PVhykXPz9KE8hysctiU7iWO8w=s800-c-k-c0x00ffffff-no-rj",
@@ -6657,8 +6480,8 @@
       ],
       "level": "esperto",
       "description": {
-        "it": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學: canale YouTube su programmazione AI e agenti, in giapponese.",
-        "en": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學: YouTube channel about AI coding & agents, in Japanese."
+        "it": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學: canale YouTube su agenti e business, in giapponese.",
+        "en": "AI Agent 研究室 by Ming & Jen | 香港 AI 教學: YouTube channel about agents & business, in Japanese."
       },
       "image": {
         "url": "https://yt3.ggpht.com/CbaBJzoyeTIKnlmrrwwZ15qgmWPK4Kfke1j-G3gkcAowhKtOPWZlyGrE0gCmOWsAjIkOfxdj=s800-c-k-c0x00ffffff-no-rj",
@@ -6766,8 +6589,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "AI Tool Report: canale YouTube su strumenti e notizie e immagini e video, in inglese.",
-        "en": "AI Tool Report: YouTube channel about tools & news & images & video, in English."
+        "it": "AI Tool Report: canale YouTube su formazione ML, in inglese.",
+        "en": "AI Tool Report: YouTube channel about ML education, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/_84-Us7l7mFk7DNlTVe2w5uUzE0SBc0Itd7lkkgDS2c-OZK098g_a8a1Hhon3HPkZqAsmiY5=s800-c-k-c0x00ffffff-no-rj",
@@ -6922,41 +6745,6 @@
       }
     },
     {
-      "id": "creator-canale-t-c3m4eg",
-      "name": "自动化探索",
-      "channels": [
-        {
-          "type": "youtube",
-          "url": "https://www.youtube.com/@自动化探索",
-          "followers": 13700,
-          "followers_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUfkQVhVriEaHcfT_c3m4eg",
-          "followers_checked_on": "2026-12-09",
-          "last_content_on": "2026-08-17"
-        }
-      ],
-      "country": "CA",
-      "country_source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUfkQVhVriEaHcfT_c3m4eg",
-      "languages": [
-        "zh"
-      ],
-      "content_types": [
-        "youtube"
-      ],
-      "topics": [
-        "agenti"
-      ],
-      "level": "intermedio",
-      "description": {
-        "it": "自动化探索: canale YouTube su agenti, in cinese.",
-        "en": "自动化探索: YouTube channel about agents, in Chinese."
-      },
-      "image": {
-        "url": "https://yt3.ggpht.com/rqO7muQlrO2aStwrGPH5U1oHDzLIMmgrkzfltLPhXAo2ZKLjM-4-4RC43_C_EWkFt2mhRVFp=s800-c-k-c0x00ffffff-no-rj",
-        "source": "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&id=UCUfkQVhVriEaHcfT_c3m4eg",
-        "checked_on": "2026-12-09"
-      }
-    },
-    {
       "id": "creator-fremdform",
       "name": "FREMDFORM",
       "channels": [
@@ -7057,8 +6845,8 @@
       ],
       "level": "intermedio",
       "description": {
-        "it": "Никита Березинский • ИИ-агенты и нейросети: canale YouTube su programmazione AI e business, in russo.",
-        "en": "Никита Березинский • ИИ-агенты и нейросети: YouTube channel about AI coding & business, in Russian."
+        "it": "Никита Березинский • ИИ-агенты и нейросети: canale YouTube su business e strumenti e notizie, in russo.",
+        "en": "Никита Березинский • ИИ-агенты и нейросети: YouTube channel about business & tools & news, in Russian."
       },
       "image": {
         "url": "https://yt3.ggpht.com/lxQ53CD1RQLk5WhSw9EdOqkZIWtVgoXjMG_bG23heQsDb19YvUidShyRKbyn8e2gyKD2Mszsntw=s800-c-k-c0x00ffffff-no-rj",
@@ -7347,8 +7135,8 @@
       ],
       "level": "principiante",
       "description": {
-        "it": "Automate with Marc | AI Automation : canale YouTube su programmazione AI e agenti, in inglese.",
-        "en": "Automate with Marc | AI Automation : YouTube channel about AI coding & agents, in English."
+        "it": "Automate with Marc | AI Automation : canale YouTube su agenti e business, in inglese.",
+        "en": "Automate with Marc | AI Automation : YouTube channel about agents & business, in English."
       },
       "image": {
         "url": "https://yt3.ggpht.com/g4Q-f6cPEc3o0tOwZYBHV7rfmov2C-D5VmXzmHHIrNm3zwf0BTxT0ySRE0VSjfv_RWxCvJtG9ko=s800-c-k-c0x00ffffff-no-rj",

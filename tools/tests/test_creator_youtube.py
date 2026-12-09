@@ -63,7 +63,7 @@ CANALI = [
            descrizione="The Robot Group YouTube Channel is maintained by Robot SE & Co. KGaA. "
                        "As a global leader in intelligent automation we offer robots and AI-driven systems."),
     canale("UCsenzaulingua", "Foglia News", "FogliaNews", iscritti=30_000, attivo_giorni_fa=10,
-           paese=None, descrizione="weekly news about tools and software"),
+           paese=None, descrizione="weekly news about ai tools and software"),
     canale("UCitaliano", "Voce Nuova", "VoceNuova", iscritti=25_000, attivo_giorni_fa=10,
            paese=None, descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità"),
 ]
@@ -348,3 +348,232 @@ class TestCreatorYoutube(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- Revisione della PR #494: un test per ogni difetto ---------------------------------------
+
+def giro_isolato(carte, canali, ricerche, errori=None, oggi=OGGI, **opzioni):
+    """Un giro intero in una cartella nuova. carte: voci già nel file; canali: i canali dell'API finta;
+    ricerche: {testo della ricerca: [id canale]}; errori: {metodo: ErroreApi da alzare}."""
+    per_id = {c["id"]: c for c in canali}
+    per_handle = {c["snippet"]["customUrl"].lstrip("@"): c for c in canali}
+    errori = errori or {}
+    chiamate: list[str] = []
+
+    def rete(url: str) -> bytes:
+        pezzi = urllib.parse.urlsplit(url)
+        parametri = {k: v[0] for k, v in urllib.parse.parse_qs(pezzi.query).items()}
+        metodo = pezzi.path.rsplit("/", 1)[-1]
+        chiamate.append(metodo + ":" + ",".join(f"{k}={v}" for k, v in sorted(parametri.items()) if k != "key"))
+        if metodo in errori and errori[metodo](parametri):
+            raise errori[metodo](parametri)
+        pulito = lambda c: {k: v for k, v in c.items() if not k.startswith("_")}
+        if metodo == "search":
+            ids = ricerche.get(parametri["q"], [])
+            return json.dumps({"items": [{"id": {"channelId": i}, "snippet": {"title": per_id[i]["snippet"]["title"]}} for i in ids]}).encode()
+        if metodo == "channels":
+            if "forHandle" in parametri:
+                trovato = per_handle.get(parametri["forHandle"].lstrip("@"))
+                return json.dumps({"items": [pulito(trovato)] if trovato else []}).encode()
+            if "forUsername" in parametri:
+                return json.dumps({"items": []}).encode()
+            return json.dumps({"items": [pulito(per_id[i]) for i in parametri["id"].split(",") if i in per_id]}).encode()
+        if metodo == "playlistItems":
+            trovato = per_id.get(parametri["playlistId"][2:])
+            if trovato is None:
+                return json.dumps({"items": []}).encode()
+            return json.dumps({"items": [{"snippet": {"publishedAt": trovato["_ultimo"] + "T10:00:00Z"}}]}).encode()
+        raise AssertionError(metodo)
+
+    with tempfile.TemporaryDirectory() as cartella:
+        radice = Path(cartella)
+        base = catalogo_di_partenza()
+        base["entries"] = carte
+        (radice / "creator.json").write_text(json.dumps(base, ensure_ascii=False), encoding="utf-8")
+        salvati = {n: getattr(cy, n) for n in ("DATI", "REPORT", "CACHE", "PAESI", "RICERCHE", "PER_NOME")}
+        cy.DATI, cy.REPORT, cy.CACHE = radice / "creator.json", radice / "report.json", radice / "cache"
+        cy.PAESI, cy.RICERCHE, cy.PER_NOME = {"it": ["IT"]}, {"it": list(ricerche)[:1] or ["x"]}, {}
+        cy.PER_NOME = {"IT": list(ricerche)[1:]}
+        chiave_vecchia = os.environ.get("YOUTUBE_API_KEY")
+        os.environ["YOUTUBE_API_KEY"] = "AIza" + "x" * 35
+        try:
+            codice = cy.comando_aggiorna(oggi, [], 90, True, transport=rete, **opzioni)
+            doc = json.loads(cy.DATI.read_text(encoding="utf-8"))
+            report = json.loads(cy.REPORT.read_text(encoding="utf-8"))
+            residui = sorted(p.name for p in radice.iterdir() if p.name.endswith(".tmp"))
+        finally:
+            for n, v in salvati.items():
+                setattr(cy, n, v)
+            if chiave_vecchia is None:
+                os.environ.pop("YOUTUBE_API_KEY", None)
+            else:
+                os.environ["YOUTUBE_API_KEY"] = chiave_vecchia
+    assert codice == 0
+    return doc, report, chiamate, residui
+
+
+def scheda(identificativo, nome, canali_yt, *, paese=None, fonte_paese=None):
+    return {
+        "id": identificativo, "name": nome, "channels": canali_yt,
+        "country": paese, "country_source": fonte_paese, "languages": ["en"],
+        "content_types": ["youtube"], "topics": ["agenti"], "level": "intermedio",
+        "description": {"it": f"{nome}: agenti.", "en": f"{nome}: agents."},
+    }
+
+
+def canale_yt(url, iscritti=50_000, ultimo="2026-11-20"):
+    return {"type": "youtube", "url": url, "followers": iscritti,
+            "followers_source": "https://vidiq.com/x", "followers_checked_on": "2026-11-30",
+            "last_content_on": ultimo}
+
+
+def errore_http(codice, ragione, corpo):
+    import io
+    import urllib.error
+    return urllib.error.HTTPError("https://www.googleapis.com/youtube/v3/search", codice, ragione, {}, io.BytesIO(json.dumps(corpo).encode()))
+
+
+class TestRevisione494(unittest.TestCase):
+    def test_1_quota_403_e_429_si_riconoscono_e_il_giro_si_scrive(self):
+        from unittest import mock
+        # La rete vera: HTTP 403 con reason quotaExceeded (anche con il motivo oltre i 300 caratteri) e HTTP 429.
+        lungo = {"error": {"code": 403, "message": "x" * 400,
+                           "errors": [{"domain": "youtube.quota", "reason": "quotaExceeded"}]}}
+        for codice, ragione, corpo in ((403, "Forbidden", lungo), (429, "Too Many Requests", {"error": {"code": 429}}),
+                                       (403, "Forbidden", {"error": {"errors": [{"reason": "dailyLimitExceeded"}]}}),
+                                       (403, "Forbidden", {"error": {"errors": [{"reason": "rateLimitExceeded"}]}})):
+            with mock.patch("urllib.request.urlopen", side_effect=errore_http(codice, ragione, corpo)):
+                with self.assertRaises(cy.QuotaFinita):
+                    cy._leggi_url("https://www.googleapis.com/youtube/v3/search?key=AIza" + "x" * 35)
+        # Un 403 che non è quota (chiave sbagliata) resta un errore normale e non si scambia per fine quota.
+        with mock.patch("urllib.request.urlopen", side_effect=errore_http(403, "Forbidden", {"error": {"errors": [{"reason": "forbidden"}]}})):
+            with self.assertRaises(cy.ErroreApi) as ctx:
+                cy._leggi_url("https://www.googleapis.com/youtube/v3/search?key=AIza" + "x" * 35)
+            self.assertNotIsInstance(ctx.exception, cy.QuotaFinita)
+
+        # Giro con candidati già trovati: la prima ricerca va, la seconda (per nome) finisce la quota con 403.
+        canali = [canale("UCnuovo", "Nuovo Creator", "NuovoCreator", iscritti=40_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità")]
+        quota = lambda p: cy.ErroreApi("403 Forbidden: {\"reason\": \"quotaExceeded\"}") if p.get("q") == "per nome" else None
+        doc, report, _, residui = giro_isolato([], canali, {"ia": ["UCnuovo"], "per nome": []}, errori={"search": quota})
+        self.assertIn("creator-nuovo-creator", {v["id"] for v in doc["entries"]})
+        self.assertFalse(report["completo"])
+        self.assertIn("quota ricerche del giorno finita", json.dumps(report["fuori"]))
+        self.assertEqual(residui, [])
+
+    def test_1_quota_nelle_altre_chiamate_fuori_dal_try(self):
+        canali = [canale("UCuno", "Uno", "Uno", iscritti=40_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità"),
+                  canale("UCdue", "Due", "Due", iscritti=40_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità")]
+        carta = scheda("creator-vecchia", "Vecchia", [canale_yt("https://www.youtube.com/@Uno")])
+        for metodo, filtro in (("channels", lambda p: "forHandle" in p), ("playlistItems", lambda p: True)):
+            errore = lambda p, filtro=filtro: cy.ErroreApi("403 Forbidden: quotaExceeded") if filtro(p) else None
+            doc, report, _, _ = giro_isolato([carta], canali, {"ia": ["UCdue"]}, errori={metodo: errore})
+            self.assertFalse(report["completo"], metodo)
+            self.assertEqual(doc["checked_on"], "2026-11-30", metodo)  # un giro parziale non si dichiara di oggi
+            self.assertIn("creator-vecchia", {v["id"] for v in doc["entries"]})
+
+    def test_1_candidati_trovati_prima_della_quota_finiscono_nel_file(self):
+        canali = [canale("UCuno", "Uno", "Uno", iscritti=40_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità"),
+                  canale("UCdue", "Due", "Due", iscritti=40_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità")]
+        # Il primo candidato si legge, alla seconda lettura delle attività la quota finisce.
+        stato = {"n": 0}
+
+        def quota_al_secondo(parametri):
+            stato["n"] += 1
+            return cy.ErroreApi("429 Too Many Requests: quota") if stato["n"] >= 2 else None
+
+        doc, report, _, _ = giro_isolato([], canali, {"ia": ["UCuno", "UCdue"]}, errori={"playlistItems": quota_al_secondo})
+        nomi = {v["name"] for v in doc["entries"]}
+        self.assertIn("Uno", nomi)  # già valutato prima della quota
+        self.assertFalse(report["completo"])
+
+    def test_2_scrittura_atomica_e_giro_completo_con_data_di_oggi(self):
+        from unittest import mock
+        canali = [canale("UCuno", "Uno", "Uno", iscritti=40_000, attivo_giorni_fa=3, paese="IT",
+                         descrizione="Tutto sull'intelligenza artificiale per le aziende, con esempi e novità")]
+        carta = scheda("creator-uno", "Uno", [canale_yt("https://www.youtube.com/@Uno")])
+        doc, report, _, residui = giro_isolato([carta], canali, {"ia": []})
+        self.assertEqual(doc["checked_on"], OGGI.isoformat())  # giro completo
+        self.assertTrue(report["completo"])
+        self.assertEqual(residui, [])
+        # Se la sostituzione fallisce, il file di prima resta com'era e il temporaneo sparisce.
+        with tempfile.TemporaryDirectory() as cartella:
+            file = Path(cartella) / "creator.json"
+            file.write_text("{\"vecchio\": true}\n", encoding="utf-8")
+            with mock.patch("os.replace", side_effect=OSError("disco pieno")):
+                with self.assertRaises(OSError):
+                    cy.scrivi_atomico(file, "{\"nuovo\": true}\n")
+            self.assertEqual(file.read_text(encoding="utf-8"), "{\"vecchio\": true}\n")
+            self.assertEqual([p.name for p in Path(cartella).iterdir()], ["creator.json"])
+            cy.scrivi_atomico(file, "{\"nuovo\": true}\n")
+            self.assertEqual(file.read_text(encoding="utf-8"), "{\"nuovo\": true}\n")
+
+    def test_3_piu_canali_youtube_nella_stessa_scheda_ognuno_coi_suoi_dati(self):
+        canali = [canale("UCmain", "Main", "Main", iscritti=300_000, attivo_giorni_fa=3, paese="US", descrizione="AI agents"),
+                  canale("UCclips", "Clips", "Clips", iscritti=45_000, attivo_giorni_fa=9, paese="US", descrizione="AI clips")]
+        carta = scheda("creator-main", "Main", [canale_yt("https://www.youtube.com/@Main", 1), canale_yt("https://www.youtube.com/@Clips", 2)])
+        doc, _, _, _ = giro_isolato([carta], canali, {"ia": []})
+        voce = next(v for v in doc["entries"] if v["id"] == "creator-main")
+        per_url = {c["url"]: c for c in voce["channels"]}
+        self.assertEqual(set(per_url), {"https://www.youtube.com/@Main", "https://www.youtube.com/@Clips"})
+        self.assertEqual(per_url["https://www.youtube.com/@Main"]["followers"], 300_000)
+        self.assertEqual(per_url["https://www.youtube.com/@Clips"]["followers"], 45_000)
+        self.assertIn("UCclips", per_url["https://www.youtube.com/@Clips"]["followers_source"])
+        self.assertEqual(len([v for v in doc["entries"] if v["name"] in ("Main", "Clips")]), 1)
+
+    def test_4_url_channel_uc_letti_con_id_e_niente_scheda_doppia(self):
+        canali = [canale("UCabcdef", "Senza Handle", "SenzaHandle", iscritti=70_000, attivo_giorni_fa=4, paese="IT", descrizione="AI e automazioni")]
+        carta = scheda("creator-senza-handle", "Senza Handle", [canale_yt("https://www.youtube.com/channel/UCabcdef", 12_000)])
+        doc, _, chiamate, _ = giro_isolato([carta], canali, {"ia": ["UCabcdef"]})
+        self.assertTrue(any(c.startswith("channels:") and "id=UCabcdef" in c and "forHandle" not in c for c in chiamate))
+        voce = next(v for v in doc["entries"] if v["id"] == "creator-senza-handle")
+        self.assertEqual(voce["channels"][0]["followers"], 70_000)
+        self.assertEqual(len([v for v in doc["entries"] if v["name"] == "Senza Handle"]), 1)
+
+    def test_5_la_rilettura_applica_soglia_e_attivita(self):
+        canali = [canale("UCcalato", "Calato", "Calato", iscritti=8_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCfermo", "Fermo", "Fermo", iscritti=90_000, attivo_giorni_fa=250, paese="IT", descrizione="AI"),
+                  canale("UCbene", "Bene", "Bene", iscritti=90_000, attivo_giorni_fa=20, paese="IT", descrizione="AI")]
+        carte = [scheda(f"creator-{n.lower()}", n, [canale_yt(f"https://www.youtube.com/@{n}")]) for n in ("Calato", "Fermo", "Bene")]
+        doc, report, _, _ = giro_isolato(carte, canali, {"ia": []})
+        self.assertEqual({v["id"] for v in doc["entries"]}, {"creator-bene"})
+        motivi = json.dumps(report["fuori"], ensure_ascii=False)
+        self.assertIn("sotto la soglia (8000)", motivi)
+        self.assertIn("non attivo da 6 mesi", motivi)
+
+    def test_6_il_tema_vuole_parole_intere_legate_all_ai(self):
+        generico = {"snippet": {"title": "Video Tutorial", "description": "Tool, news, learn and code every week. World War II. chair art."}}
+        self.assertEqual(cy.argomenti_del(generico), ([], False))
+        self.assertEqual(cy.argomenti_del({"snippet": {"title": "Chair art", "description": "II"}}), ([], False))
+        self.assertNotEqual(cy.argomenti_del({"snippet": {"title": "Marco", "description": "AI per le aziende"}})[0], [])
+        self.assertNotEqual(cy.argomenti_del({"snippet": {"title": "Kai", "description": "KI-Automatisierung mit n8n"}})[0], [])
+        self.assertNotEqual(cy.argomenti_del({"snippet": {"title": "AI超元域", "description": "擅长大模型微调、AI智能体开发"}})[0], [])
+        self.assertEqual(cy.argomenti_del({"snippet": {"title": "Kinder", "description": "Chair and rail"}}), ([], False))
+        # Un canale fuori tema con tanti iscritti non entra in un giro intero.
+        canali = [canale("UCww2", "World War II", "WW2", iscritti=500_000, attivo_giorni_fa=2, paese="US",
+                         descrizione="Video tutorial, tool, news, learn and code. World War II history for you and your family.",
+                         lingua_audio="en")]
+        doc, report, _, _ = giro_isolato([], canali, {"ia": ["UCww2"]})
+        self.assertEqual(doc["entries"], [])
+        self.assertIn("fuori argomento", json.dumps(report["fuori"]))
+
+    def test_7_il_rilevatore_legge_georgiano_e_bosniaco(self):
+        self.assertEqual(cy.lingua_dal_testo("ხელოვნური ინტელექტი და ავტომატიზაცია ყველასთვის"), "ka")
+        bosniaco = "Ovo je naš kanal o vještačkoj inteligenciji. Sve što možete naučiti, kako koristiti i šta je novo."
+        self.assertEqual(cy.lingua_dal_testo(bosniaco), "bs")
+        # E un canale che si presenta così entra, senza defaultAudioLanguage.
+        canali = [canale("UCbos", "Kanal AI", "KanalAI", iscritti=30_000, attivo_giorni_fa=4, paese="BA", descrizione=bosniaco)]
+        doc, _, _, _ = giro_isolato([], canali, {"ia": ["UCbos"]})
+        self.assertEqual(doc["entries"][0]["languages"], ["bs"])
+
+    def test_medio_il_paese_che_il_canale_non_dichiara_piu_esce(self):
+        canali = [canale("UCsenza", "Senza", "Senza", iscritti=60_000, attivo_giorni_fa=3, paese=None, descrizione="AI agenti")]
+        carta = scheda("creator-senza", "Senza", [canale_yt("https://www.youtube.com/@Senza")], paese="IT",
+                       fonte_paese="https://www.googleapis.com/youtube/v3/channels?part=snippet&id=UCsenza")
+        doc, _, _, _ = giro_isolato([carta], canali, {"ia": []})
+        self.assertIsNone(doc["entries"][0]["country"])
+        self.assertIsNone(doc["entries"][0]["country_source"])

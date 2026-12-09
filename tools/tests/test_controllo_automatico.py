@@ -2,6 +2,8 @@
 
 import io
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -497,6 +499,28 @@ class Conteggi(unittest.TestCase):
         for system in ("macos/x64", "linux/arm64", "freebsd/x64"):
             self.assertEqual(rows[system], {"prima": 0, "dopo": 0})
         self.assertEqual(tool.counts(verified)["linux/x64"], {"prima": 2, "dopo": 2})
+
+    def test_le_ricette_di_consenso_del_launcher_contano_una_sola_volta(self):
+        """#474: czkawka ha il tasto Installa su Mac grazie a una ricetta del launcher, senza stare nei due elenchi."""
+        verified = {"macos": {"arm64": ["a"]}}
+        auto = {"macos": {"arm64": {"m": {"date": "2026-11-30"}}}}
+        rows = tool.counts(verified, auto, DAY, consent={"a", "m", "k"})
+        self.assertEqual(rows["macos/arm64"], {"prima": 1, "dopo": 3}, "a e m ci sono già: conta solo k")
+        self.assertEqual(tool.counts(verified, auto, DAY, consent={"k"})["linux/x64"], {"prima": 0, "dopo": 0}, "il consenso è solo di Apple Silicon")
+        self.assertIn("czkawka", tool.consent_ids(), "le ricette si leggono da mac_consent.rs, anche quelle scritte su più righe")
+        self.assertIn("rawtherapee", tool.consent_ids())
+
+    @unittest.skipUnless(shutil.which("cargo"), "serve cargo per far contare l'app")
+    def test_i_conti_di_python_sono_quelli_dell_app(self):
+        """#474: le note della release (`counts`) e la barra e il tasto dell'app danno lo stesso numero per ogni sistema, sul dato vero."""
+        with tempfile.TemporaryDirectory() as scratch:
+            out = Path(scratch) / "conti.json"
+            run = subprocess.run(["cargo", "test", "-p", "shiftanything-tauri-proof", "--bins", "counts_for_the_python_check"],
+                                 cwd=tool.ROOT, env={**os.environ, "SHIFT_WRITE_COUNTS": str(out)}, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stdout[-2000:] + run.stderr[-2000:])
+            app = json.loads(out.read_text())
+        notes = tool.counts(tool.read_json(tool.VERIFIED), tool.read_json(tool.AUTO), consent=tool.consent_ids())
+        self.assertEqual({system: row["dopo"] for system, row in notes.items()}, app)
 
     def test_un_esito_scade_dopo_trenta_giorni(self):
         self.assertTrue(tool.is_fresh({"date": "2026-11-30"}, DAY))

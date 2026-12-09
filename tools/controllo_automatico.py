@@ -490,16 +490,29 @@ def offers(entry):
             and identity.get("bundle_id") not in (None, "com.github.Electron") and bool(identity.get("bundle_name")))
 
 
-def counts(verified, auto=None, today=None):
-    """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco)."""
+MAC_CONSENT = ROOT / "crates" / "core" / "src" / "mac_consent.rs"
+
+
+def consent_ids(path=MAC_CONSENT):
+    """Gli id con una ricetta di consenso scritta nel launcher (`mac_consent::RECIPES`): il tasto Installa c'è anche se
+    l'app non è tra le verificate né nei controlli automatici (es. czkawka, che sta in una cartella di un programma)."""
+    return set(re.findall(r'\.\.(?:dmg|zip)\(\s*"([^"]+)"', Path(path).read_text(encoding="utf-8")))
+
+
+def counts(verified, auto=None, today=None, consent=()):
+    """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco e, su Apple Silicon,
+    le ricette di consenso del launcher). Lo stesso numero dell'app (`Active::offered_ids`, #474)."""
     rows = {}
     for system, arch in SYSTEMS:
         proven = verified.get(system, {}).get(arch, [])
         # Contano solo gli esiti che accendono il tasto: freschi e senza una regola che manca.
-        extra = sum(1 for app_id, entry in (auto or {}).get(system, {}).get(arch, {}).items()
-                    if f"{system}/{arch}" in PROVEN_KINDS and offers(entry) and app_id not in proven
-                    and is_fresh(entry, today or datetime.now(timezone.utc).date()))
-        rows[f"{system}/{arch}"] = {"prima": len(proven), "dopo": len(proven) + extra}
+        offered = set(proven)
+        if f"{system}/{arch}" in PROVEN_KINDS:
+            offered |= {app_id for app_id, entry in (auto or {}).get(system, {}).get(arch, {}).items()
+                        if offers(entry) and is_fresh(entry, today or datetime.now(timezone.utc).date())}
+        if (system, arch) == ("macos", "arm64"):
+            offered |= set(consent)
+        rows[f"{system}/{arch}"] = {"prima": len(proven), "dopo": len(offered)}
     return rows
 
 
@@ -614,7 +627,7 @@ def main(argv=None):
             print(json.dumps(esiti["summary"]["windows/x64"], indent=2, ensure_ascii=False))
         elif args.command == "counts":
             auto = read_json(args.auto) if Path(args.auto).exists() else {}
-            print(json.dumps(counts(read_json(VERIFIED), auto), indent=2))
+            print(json.dumps(counts(read_json(VERIFIED), auto, consent=consent_ids()), indent=2))
         elif args.command == "campione":
             print(json.dumps(sample_list(read_json(args.auto)), indent=2, ensure_ascii=False))
         else:

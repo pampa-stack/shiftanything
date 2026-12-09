@@ -275,10 +275,19 @@ if ($JobFile) {
 }
 
 # One runner at a time (ticket #491): runners started by hand or by an autostart that fires twice would take each other's jobs, and an old
-# copy still holds the old code in memory. The second one writes a line in the log and ends; the mutex is released when the first ends.
-$createdNew = $false
-try { $script:instanceMutex = New-Object System.Threading.Mutex($true, 'Global\shift-relay-runner', [ref]$createdNew) } catch { $createdNew = $true }
-if (-not $createdNew) { Write-RunnerLog 'another runner is already running; this one ends'; return }
+# copy still holds the old code in memory. The mutex is taken with WaitOne(0): a mutex whose owner died without releasing it is taken over
+# (AbandonedMutexException), a mutex that a live runner holds makes this one write a line in the log and end, and if the mutex cannot be
+# made or opened at all this one ends too (it never enters the loop without holding the mutex). The mutex is released when this process ends.
+try {
+    $m = New-Object System.Threading.Mutex($false, 'Global\shift-relay-runner')
+    $mine = $false
+    try { $mine = $m.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $mine = $true }
+    if (-not $mine) { $m.Dispose(); Write-RunnerLog 'another runner is already running; this one ends'; return }
+    $script:instanceMutex = $m
+} catch {
+    Write-RunnerLog "cannot take the single-runner mutex ($($_.Exception.Message)); this one ends"
+    return
+}
 Write-RunnerLog 'avvio runner (limite di tempo per job)'
 while ($true) {
     try { $j = Invoke-RestMethod -Uri "$relay/job" -TimeoutSec 30 } catch { Start-Sleep 5; continue }

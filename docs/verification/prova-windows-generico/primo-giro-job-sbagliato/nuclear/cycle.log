@@ -1,0 +1,28 @@
+##### step a 2026-12-08T22:29:46Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD Nuclear_1.58.0_x64_en-US.msi bytes=21692416 sha256=9f8490e6d611bdbf3e42e089a30af198e9f40699dd33bcdd755b171072daf6ce expected=9f8490e6d611bdbf3e42e089a30af198e9f40699dd33bcdd755b171072daf6ce match=True
+### identify
+### install
+OUTCOME install REFUSED
+FOLDER_EXISTS=False
+HKCU_ENTRIES=
+SNAP after-install 503
+SCOPE_NEW HKLM HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{26CA5B2D-BA3D-4217-911E-E0765CB0ABB0}
+SCOPE_MACHINE_NEW=1 SCOPE_USER_NEW=0
+##### step b 2026-12-08T22:29:49Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+RECORD_KEPT=False
+OUTCOME remove NOTHING_TO_REMOVE
+##### step c 2026-12-08T22:29:52Z
+BUILT-FROM commit=7743866d7878f4fa2bae9456fd70fe5470c68df8 launcher-binary-sha256=7a413e9bfba1d894fb89112c1e95091dd39cb3d54e82ff63fbc0bd65decfb8af
+SNAP after-remove 503
+SCOPE_NEW HKLM HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{26CA5B2D-BA3D-4217-911E-E0765CB0ABB0}
+SCOPE_MACHINE_NEW=1 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE nuclear

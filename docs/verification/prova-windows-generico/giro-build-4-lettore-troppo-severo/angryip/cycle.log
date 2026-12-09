@@ -1,0 +1,41 @@
+##### step a 2026-12-08T23:36:25Z
+BUILT-FROM commit=3ff038e5d71dab82769415fe4aa3ea574be47138 launcher-binary-sha256=2d829fa6635fafa6d27605bb9e40a6ca6986f5ac62184319168f16183931f7d0
+### standard user
+STD_USER=W5Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+SNAP before 502
+DOWNLOAD ipscan-3.12.2-setup.exe bytes=25130119 sha256=ed6daf48d8648f722900b9eee5d60a73f28715f7b4558050a09e0690aa324c04 expected=ed6daf48d8648f722900b9eee5d60a73f28715f7b4558050a09e0690aa324c04 match=True
+### identify
+IDENTIFIED kind=NSIS setup asks_administrator=false
+EXIT=0
+### install
+ACCEPT kind=SetupExe path=C:\Users\W5Std\AppData\Local\ShiftAnything\apps\angryip\ipscan.exe registered_version=3.12.2
+PASS install Angry IP Scanner NSIS setup version=3.12.2 path=C:\Users\W5Std\AppData\Local\ShiftAnything\apps\angryip\ipscan.exe
+EXIT=0
+OUTCOME install INSTALLED
+FOLDER_EXISTS=True
+HKCU_ENTRIES=
+SNAP after-install 503
+SCOPE_NEW HKCU-UNINSTALL Angry IP Scanner
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=1
+IN_FOLDER jre
+IN_FOLDER icon.ico
+IN_FOLDER ipscan.exe
+IN_FOLDER ipscan.jar
+IN_FOLDER license.txt
+IN_FOLDER uninstall.exe
+##### step b 2026-12-08T23:36:28Z
+BUILT-FROM commit=3ff038e5d71dab82769415fe4aa3ea574be47138 launcher-binary-sha256=2d829fa6635fafa6d27605bb9e40a6ca6986f5ac62184319168f16183931f7d0
+RECORD_KEPT=True
+### remove
+PASS remove Angry IP Scanner
+EXIT=0
+OUTCOME remove REMOVED
+##### step c 2026-12-08T23:36:34Z
+BUILT-FROM commit=3ff038e5d71dab82769415fe4aa3ea574be47138 launcher-binary-sha256=2d829fa6635fafa6d27605bb9e40a6ca6986f5ac62184319168f16183931f7d0
+SNAP after-remove 502
+SCOPE_MACHINE_NEW=0 SCOPE_USER_NEW=0
+FOLDER_LEFT=False
+HKCU_ENTRIES_LEFT=0
+PROCESSES_LEFT=0
+CYCLE_DONE angryip

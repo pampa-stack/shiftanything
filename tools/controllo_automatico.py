@@ -53,10 +53,11 @@ NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
 PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
-                "windows/x64": frozenset({"Msi", "PortableZip", "SetupExe"})}
+                "windows/x64": frozenset({"PortableZip", "SetupExe"})}
 # Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
-# ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente.
-WINDOWS_KINDS = {".msi": "Msi", ".exe": "SetupExe", ".zip": "PortableZip"}
+# ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Gli MSI non si offrono: provati
+# dal vivo come utente normale, tre su tre sono stati rifiutati (1603 senza amministratore, o registrazione per macchina).
+WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip"}
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
                    "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
@@ -225,6 +226,8 @@ def entry_of(app_id, system, row, mac, today):
         return {**base, "kind": kind, "sample": in_sample(app_id)}, ""
     if system == "windows/x64":
         windows_kind = WINDOWS_KINDS.get(row["suffix"])
+        if row["suffix"] == ".msi":
+            return None, "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)"
         if windows_kind is None or not row["asset"].lower().endswith(row["suffix"]):
             return None, f"il launcher non installa un pacchetto {row['suffix']} su Windows"
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""

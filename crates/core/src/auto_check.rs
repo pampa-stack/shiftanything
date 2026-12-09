@@ -118,15 +118,17 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 
 /// The package formats an automatic check may install, per system: the ones the launcher can take
 /// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image or a
-/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows x64: an MSI,
-/// a setup program or a portable ZIP, which the generic install runs for the user's own account only
-/// ([`crate::windows_generic`]) and refuses, with a sentence, when it needs more. The other systems have
-/// no proven cycle, so the check stays off there.
+/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows x64: a setup
+/// program or a portable ZIP, which the generic install runs for the user's own account only
+/// ([`crate::windows_generic`]) and refuses, with a sentence, when it needs more. Not an MSI: of three MSIs tried alive, as a
+/// normal user, none installed for the account (Windows Installer stopped with 1603 without administrator rights, or the
+/// package registered itself for the whole computer), so no button is offered that fails. The other systems have no proven
+/// cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage],
         (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
-        (Os::Windows, Arch::X64) => &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe],
+        (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe],
         _ => &[],
     }
 }

@@ -2340,9 +2340,7 @@ mod tests {
         let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         let kinds = [PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe];
         let sha = "c".repeat(64);
-        for (name, kind) in
-            [("Gimlet Setup.exe", PackageKind::SetupExe), ("gimlet-x64.msi", PackageKind::Msi), ("gimlet-portable.zip", PackageKind::PortableZip)]
-        {
+        for (name, kind) in [("Gimlet Setup.exe", PackageKind::SetupExe), ("gimlet-portable.zip", PackageKind::PortableZip)] {
             let release = Release {
                 tag: "v3.1".to_string(),
                 assets: vec![
@@ -2380,6 +2378,41 @@ mod tests {
             assert!(pick_asset_with(&release, &stems, windows, &kinds, &AutoChecked::new()).is_none(), "{name}: no entry, no install");
             assert!(pick_asset_with(&release, &stems, Platform { os: Os::Windows, arch: Arch::Arm64 }, &kinds, &auto).is_none(), "{name}: x64 only");
         }
+    }
+
+    /// An MSI is not offered on Windows from the automatic check: tried alive as a normal user, three MSIs out of three were
+    /// refused, so an entry of that format installs nothing (and the file of such an entry is never taken).
+    #[test]
+    fn a_checked_windows_msi_is_not_offered() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let sha = "c".repeat(64);
+        let release = Release {
+            tag: "v3.1".to_string(),
+            assets: vec![Asset { name: "gimlet-x64.msi".into(), size: 7, url: "https://x/f".into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-12-09".into(),
+            tag: "v3.1".into(),
+            asset: "gimlet-x64.msi".into(),
+            kind: PackageKind::Msi,
+            sha256: sha,
+            size: 7,
+            source: Source::Digest,
+            sample: false,
+            mac: None,
+            rule: None,
+            expired: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
+        assert!(!crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
+        assert!(
+            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto).is_none()
+        );
     }
 
     #[test]

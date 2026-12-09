@@ -17,7 +17,7 @@
 //! (logs, state databases, pictures); everything else is compared, and the folders only an administrator can write to are not
 //! read at all ([`ADMIN_ONLY`]). A subfolder the account may not list is recorded as such and compared like the rest; one that
 //! vanished while it was read is not a write. Every entry read counts towards [`DEEP_LIMIT`], the ignored ones too. The launcher also waits, up to
-//! [`SETTLE_LIMIT`], for the processes the installer started to end before it reads the areas again, and refuses if they do not.
+//! [`SETTLE_LIMIT`], for the programs the installer started to end before it reads the areas again, and refuses if they do not.
 //!
 //! What this does not see, by design: files and values that were **deleted** (only what is there after is compared); a file
 //! overwritten with the same length whose date is put back (the fingerprint is `size:date`, not a hash); a junction to a folder
@@ -298,176 +298,98 @@ pub fn read_tree(tree: &dyn Tree, base: &Path, rules: &Rules, limit: usize, out:
     Ok(())
 }
 
-/// How long the launcher waits, after the installer has ended, for the processes it started to end too.
+/// How long the launcher waits, after the installer has ended, for the programs it started to end too.
 pub const SETTLE_LIMIT: Duration = Duration::from_secs(120);
-/// How often the processes are looked at, while the installer runs and while the launcher waits for what it started.
+/// How often the launcher looks at the installer and what it started.
 pub const WATCH_STEP: Duration = Duration::from_millis(100);
 /// In the reason of a refusal when a program the installer started is still running: it may still write, so the answer never says
 /// that nothing was kept.
 pub const STILL_RUNNING: &str = "still running";
 
-/// One running process, as the process list gives it. `started` is when it began, in seconds since 1970.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Proc {
-    pub pid: u32,
-    pub parent: u32,
-    pub name: String,
-    pub started: u64,
+/// An installer started inside a Windows job (#445): the system itself puts every program the installer starts, and every program
+/// those start, in the same job, so what the installer began is known without guessing from process numbers.
+pub trait Started {
+    /// The installer's exit code once it **and every program in the job** have ended; `None` while any is still running.
+    fn finished(&mut self) -> Result<Option<i32>, String>;
+    /// Whether the installer itself has ended (what it started may not have).
+    fn installer_ended(&mut self) -> Result<bool, String>;
+    /// Stops the installer itself, and nothing else.
+    fn stop_installer(&mut self);
 }
 
-/// A process of the family: its name and when it began, which is what tells it from another program given the same number.
-#[derive(Debug)]
-struct Member {
-    name: String,
-    /// `None` for the installer until it is first seen in the list.
-    started: Option<u64>,
-}
-
-/// The processes an installer started (#445): it, its children, theirs, and so on, followed through successive looks at the process list.
+/// Waits for the installer and everything it started, looking every `step`.
 ///
-/// A process is known by its number **and the time it began**: a number that Windows gives to another program between two looks has
-/// another start time, so the old process is taken as gone (at that look) and the new one, and its children, are not the family's.
-///
-/// - A child that outlives its parent stays in the family, because it was seen while the parent was there.
-/// - A child first seen after its parent is gone (the installer started it and ended between two looks) is adopted when it began after
-///   the installer was launched (`born_after`), no later than the look that saw its parent gone, and before whatever program now holds
-///   the parent's number began: a number is only given to another program after the parent has ended, so what began after that is not
-///   its child.
-/// - A process that was already running when the installer was launched (`already_running`, its number and start time) is never adopted.
-/// - A process that is gone is gone for good, and its number is never followed again.
-///
-/// Times are whole seconds, so what began in the same second as the look is taken in. A child that starts and loses its parent between two
-/// looks, and ends before the next, is not seen.
-#[derive(Debug, Default)]
-pub struct Family {
-    members: BTreeMap<u32, Member>,
-    /// The look (seconds since 1970) that first saw each member gone.
-    gone: BTreeMap<u32, u64>,
-    born_after: u64,
-    already_running: BTreeSet<(u32, u64)>,
-}
-
-impl Family {
-    /// The installer is process `root`, launched at `born_after` (seconds since 1970, before it started), while `already_running`
-    /// (number and start time) were running.
-    pub fn new(root: u32, name: &str, born_after: u64, already_running: BTreeSet<(u32, u64)>) -> Self {
-        Self {
-            members: BTreeMap::from([(root, Member { name: name.to_string(), started: None })]),
-            gone: BTreeMap::new(),
-            born_after,
-            already_running,
-        }
-    }
-
-    /// Whether `process` is a child of the family, given who holds each number now.
-    fn adopts(&self, process: &Proc, holders: &BTreeMap<u32, &Proc>) -> bool {
-        if self.members.contains_key(&process.pid) || self.already_running.contains(&(process.pid, process.started)) {
-            return false;
-        }
-        let Some(parent) = self.members.get(&process.parent) else { return false };
-        match self.gone.get(&process.parent) {
-            // The parent is the same process as before, by number and start time (`observe` marks the others gone).
-            None => parent.started.is_none() || holders.get(&process.parent).is_some_and(|holder| Some(holder.started) == parent.started),
-            Some(seen_gone) => {
-                process.started >= self.born_after
-                    && process.started <= *seen_gone
-                    && holders.get(&process.parent).is_none_or(|holder| process.started < holder.started)
-            }
-        }
-    }
-
-    /// Takes in the processes of `now`, looked at at second `at`, that belong to the family (a child can be listed before its parent, so
-    /// until nothing is new), and marks the members that are no longer there: not listed, or listed with another start time.
-    pub fn observe(&mut self, now: &[Proc], at: u64) {
-        let holders: BTreeMap<u32, &Proc> = now.iter().map(|process| (process.pid, process)).collect();
-        let pids: Vec<u32> = self.members.keys().copied().collect();
-        for pid in pids {
-            if self.gone.contains_key(&pid) {
-                continue;
-            }
-            let Some(member) = self.members.get_mut(&pid) else { continue };
-            match (holders.get(&pid), member.started) {
-                (None, _) => {
-                    self.gone.insert(pid, at);
-                }
-                // The installer, first seen: it began after it was launched, or the number is somebody else's.
-                (Some(holder), None) if holder.started >= self.born_after => member.started = Some(holder.started),
-                (Some(holder), Some(started)) if holder.started == started => {}
-                (Some(_), _) => {
-                    self.gone.insert(pid, at);
-                }
-            }
-        }
-        loop {
-            let new: Vec<&Proc> = now.iter().filter(|process| self.adopts(process, &holders)).collect();
-            if new.is_empty() {
-                break;
-            }
-            for process in new {
-                self.members.insert(process.pid, Member { name: process.name.clone(), started: Some(process.started) });
-            }
-        }
-    }
-
-    /// The names of the members still running.
-    pub fn running(&self) -> Vec<&str> {
-        self.members.iter().filter(|(pid, _)| !self.gone.contains_key(pid)).map(|(_, member)| member.name.as_str()).collect()
-    }
-}
-
-/// Waits until the family has ended, looking every `step`, for at most `limit`; then an `Err` that names what is still running. A
-/// process list that cannot be read is an `Err` too: nothing is accepted on a look that did not happen.
-pub fn settle(
-    family: &mut Family,
-    list: &dyn Fn() -> Result<Vec<Proc>, String>,
-    clock: &dyn Fn() -> u64,
-    limit: Duration,
+/// - The installer may run for at most `longest`; then it is stopped (only it) and this is an `Err`.
+/// - Once the installer has ended, what it started may run for at most `settle_limit`; then this is an `Err` that says so. Those programs
+///   are **not** stopped: an app the installer leaves open on purpose is a case to refuse, not to kill.
+/// - A job that cannot be looked at is an `Err` too: nothing is accepted on a look that did not happen.
+pub fn wait_for_job(
+    job: &mut dyn Started,
+    longest: Duration,
+    settle_limit: Duration,
     step: Duration,
     sleep: &dyn Fn(Duration),
-) -> Result<(), String> {
+) -> Result<i32, String> {
+    let unseen = |why: String| format!("couldn't look at the programs the installer started ({why}). It was taken back.");
     let mut waited = Duration::ZERO;
+    let mut after_installer: Option<Duration> = None;
     loop {
-        family.observe(&list().map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?, clock());
-        let running = family.running();
-        if running.is_empty() {
-            return Ok(());
+        if let Some(code) = job.finished().map_err(unseen)? {
+            return Ok(code);
         }
-        if waited >= limit {
-            return Err(format!(
-                "The installer left {} {STILL_RUNNING} after {} seconds, and what it does next cannot be checked. It was taken back.",
-                running.join(", "),
-                limit.as_secs()
-            ));
+        if after_installer.is_none() && job.installer_ended().map_err(unseen)? {
+            after_installer = Some(Duration::ZERO);
+        }
+        match after_installer {
+            Some(since) if since >= settle_limit => {
+                return Err(format!(
+                    "The installer ended but left the programs it started {STILL_RUNNING} after {} seconds, and what they do next cannot be checked. \
+                     They were not stopped, and the install was taken back.",
+                    settle_limit.as_secs()
+                ));
+            }
+            Some(since) => after_installer = Some(since + step),
+            None if waited >= longest => {
+                job.stop_installer();
+                return Err("The installer did not finish in half an hour, so the launcher stopped it.".into());
+            }
+            None => {}
         }
         sleep(step);
         waited += step;
     }
 }
 
-/// Now, in seconds since 1970 (what [`Proc::started`] is in).
+/// The installer, started in a Windows job: `process-wrap` creates the job, starts the program suspended, assigns it and lets it
+/// run, and its child waits for every process in the job. The job never kills on close and never lets a program break away from it.
 #[cfg(windows)]
-fn seconds_now() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |span| span.as_secs())
+pub struct RealJob(Box<dyn process_wrap::std::ChildWrapper>);
+
+#[cfg(windows)]
+impl RealJob {
+    /// Starts `command` in a new job.
+    pub fn start(command: std::process::Command) -> std::io::Result<Self> {
+        use process_wrap::std::{CommandWrap, CreationFlags, JobObject};
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        let mut wrapped = CommandWrap::from(command);
+        wrapped.wrap(CreationFlags(CREATE_NO_WINDOW)).wrap(JobObject);
+        wrapped.spawn().map(Self)
+    }
 }
 
-/// The running processes, with their parent and when they began. `sysinfo` reads them without leaving a handle open behind each look
-/// (the snapshot handle of `CreateToolhelp32Snapshot` that `winsafe` hands out is not closed when the list is read to its end).
 #[cfg(windows)]
-fn process_list() -> Result<Vec<Proc>, String> {
-    use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
-    let mut system = System::new().map_err(|error| format!("{error}"))?;
-    system.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
-    let all: Vec<Proc> = system
-        .processes()
-        .values()
-        .map(|process| Proc {
-            pid: process.pid().as_u32(),
-            parent: process.parent().map_or(0, sysinfo::Pid::as_u32),
-            name: process.name().to_string_lossy().into_owned(),
-            started: process.start_time(),
-        })
-        .collect();
-    if all.is_empty() { Err("the list of programs is empty".into()) } else { Ok(all) }
+impl Started for RealJob {
+    fn finished(&mut self) -> Result<Option<i32>, String> {
+        self.0.try_wait().map(|status| status.map(|status| status.code().unwrap_or(-1))).map_err(|error| error.to_string())
+    }
+
+    fn installer_ended(&mut self) -> Result<bool, String> {
+        self.0.inner_mut().try_wait().map(|status| status.is_some()).map_err(|error| error.to_string())
+    }
+
+    fn stop_installer(&mut self) {
+        let _ = self.0.inner_mut().start_kill();
+    }
 }
 
 /// The values of the machine's uninstall keys, from the registry's own reading or a fake that fails in each way.
@@ -1569,30 +1491,13 @@ impl System for RealSystem {
     }
 
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String> {
-        // The installer, and every program it starts, are followed while it runs; once it has ended the launcher waits for what is left
-        // before anybody reads the machine's areas again (a child that outlives it can still write). A child the installer starts
-        // and leaves behind within one look is adopted by its parent's number and the time it began.
-        // What is running now is written down first: none of it is the installer's, whatever its parent's number.
-        let already_running: BTreeSet<(u32, u64)> = process_list()
-            .map_err(|why| format!("couldn't look at the programs that are running before the installer ({why}). It was not run."))?
-            .iter()
-            .map(|process| (process.pid, process.started))
-            .collect();
-        let launched = seconds_now();
-        let mut family: Option<Family> = None;
-        let mut watching: Option<String> = None;
-        let code = crate::setup_exe::run_command_watched(program, args, WATCH_STEP, &mut |pid| match process_list() {
-            Ok(now) => family
-                .get_or_insert_with(|| Family::new(pid, &program.to_string_lossy(), launched, already_running.clone()))
-                .observe(&now, seconds_now()),
-            Err(why) => watching = Some(why),
-        })?;
-        if let Some(why) = watching {
-            return Err(format!("couldn't look at the programs the installer started ({why}). It was taken back."));
-        }
-        let mut family = family.ok_or("couldn't look at the programs the installer started. It was taken back.")?;
-        settle(&mut family, &process_list, &seconds_now, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)?;
-        Ok(code)
+        // The installer is started inside a Windows job, so every program it starts, and every program those start, is in the job
+        // with it. The launcher waits until the job is empty before anybody reads the machine's areas again (a program that outlives
+        // the installer can still write). A program started through a service or COM is run by another process and is not in the job.
+        let mut command = crate::process::command(program);
+        crate::setup_exe::prepare_command(&mut command, args);
+        let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
+        wait_for_job(&mut job, crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
     }
 
     fn user_entries(&self) -> Result<Vec<Registered>, String> {

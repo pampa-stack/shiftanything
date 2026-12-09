@@ -874,57 +874,75 @@ fn public_is_one_of_the_areas_and_only_programdata_has_quiet_folders() {
     assert!(machine_changes(&before, &MachineState { details: read(&public, &Rules::none(), 10).unwrap(), ..Default::default() }).is_empty());
 }
 
-/// A process that began at second 1000 (the installer was launched at 990 in these tests).
-fn proc(pid: u32, parent: u32, name: &str) -> Proc {
-    Proc { pid, parent, name: name.into(), started: 1000 }
+/// A job that answers from a script: `ends_at` is how many looks the installer itself lasts, `empties_at` how many the whole job does
+/// (`None`: never), `blind` makes every look fail.
+struct FakeJob {
+    looks: usize,
+    installer_ends_at: usize,
+    job_empties_at: Option<usize>,
+    code: i32,
+    blind: bool,
+    stopped: bool,
 }
 
-fn proc_at(pid: u32, parent: u32, name: &str, started: u64) -> Proc {
-    Proc { pid, parent, name: name.into(), started }
+impl FakeJob {
+    fn new(installer_ends_at: usize, job_empties_at: Option<usize>) -> Self {
+        Self { looks: 0, installer_ends_at, job_empties_at, code: 0, blind: false, stopped: false }
+    }
 }
 
-/// #445, review: a child that outlives the installer is still the installer's; a number that is given to another program is not.
+impl Started for FakeJob {
+    fn finished(&mut self) -> Result<Option<i32>, String> {
+        self.looks += 1;
+        if self.blind {
+            return Err("access denied".into());
+        }
+        Ok(self.job_empties_at.filter(|at| self.looks >= *at).map(|_| self.code))
+    }
+
+    fn installer_ended(&mut self) -> Result<bool, String> {
+        Ok(self.looks >= self.installer_ends_at)
+    }
+
+    fn stop_installer(&mut self) {
+        self.stopped = true;
+    }
+}
+
+/// #445, review 5: what the installer started is known by the job, not by process numbers: the launcher waits until the job is empty.
 #[test]
-fn a_child_that_outlives_the_installer_is_waited_for_and_a_reused_number_is_not() {
-    let mut family = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    family.observe(&[proc(10, 1, "setup.exe"), proc(11, 10, "helper.exe"), proc(12, 11, "grandchild.exe"), proc(99, 1, "notepad.exe")], 1001);
-    assert_eq!(family.running(), ["setup.exe", "helper.exe", "grandchild.exe"]);
-    family.observe(&[proc(11, 1, "helper.exe"), proc(12, 11, "grandchild.exe"), proc(99, 1, "notepad.exe")], 1002);
-    assert_eq!(family.running(), ["helper.exe", "grandchild.exe"], "the installer is gone, its child detached and still runs");
-    family.observe(&[proc(10, 1, "other.exe"), proc_at(30, 10, "unrelated.exe", 500), proc_at(31, 10, "stranger.exe", 1003)], 1003);
-    assert!(
-        family.running().is_empty(),
-        "the installer's number now belongs to another program, whose child began before the installer was launched: nothing of the family is left"
-    );
-    let mut late = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    late.observe(&[proc(20, 11, "child-of-a-child-listed-first.exe"), proc(11, 10, "child.exe"), proc(10, 1, "setup.exe")], 1001);
-    assert_eq!(late.running().len(), 3, "a child listed before its parent is found in the same look");
-}
-
-/// #445, review: the launcher waits for the family and refuses, with the reason, when it does not end in time.
-#[test]
-fn the_launcher_waits_for_what_the_installer_started_and_refuses_when_it_does_not_end() {
-    let looks = std::cell::Cell::new(0);
+fn the_launcher_waits_until_the_job_is_empty_and_gives_the_installers_code() {
     let slept = std::cell::Cell::new(Duration::ZERO);
     let sleep = |step: Duration| slept.set(slept.get() + step);
-    let mut family = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    // The detached child ends on the third look.
-    let ends = || {
-        looks.set(looks.get() + 1);
-        Ok(if looks.get() < 3 { vec![proc(11, 1, "helper.exe")] } else { Vec::new() })
-    };
-    family.observe(&[proc(10, 1, "setup.exe"), proc(11, 10, "helper.exe")], 1001);
-    assert!(settle(&mut family, &ends, &|| 1002, Duration::from_secs(5), Duration::from_secs(1), &sleep).is_ok());
-    assert_eq!(slept.get(), Duration::from_secs(2));
+    // The installer ends on the 2nd look, a program it started on the 6th: the job is empty then.
+    let mut job = FakeJob::new(2, Some(6));
+    job.code = 3;
+    let code = wait_for_job(&mut job, Duration::from_secs(60), Duration::from_secs(10), Duration::from_secs(1), &sleep).unwrap();
+    assert_eq!(code, 3);
+    assert_eq!(slept.get(), Duration::from_secs(5), "it looked again until the job was empty");
+    assert!(!job.stopped);
+}
 
-    let mut stuck = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    stuck.observe(&[proc(10, 1, "setup.exe"), proc(11, 10, "helper.exe")], 1001);
-    let alive = || Ok(vec![proc(11, 1, "helper.exe")]);
-    let refused = settle(&mut stuck, &alive, &|| 1002, Duration::from_secs(3), Duration::from_secs(1), &|_| {}).unwrap_err();
-    assert!(refused.contains("helper.exe") && refused.contains("3 seconds") && refused.contains("taken back"), "{refused}");
+/// #445, review 5: a program the installer leaves running is a refusal that says so; it is not stopped.
+#[test]
+fn a_program_left_running_after_the_installer_ends_is_refused_and_not_stopped() {
+    let mut job = FakeJob::new(2, None);
+    let refused = wait_for_job(&mut job, Duration::from_secs(60), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
+    assert!(refused.contains(STILL_RUNNING) && refused.contains("5 seconds") && refused.contains("taken back"), "{refused}");
+    assert!(!job.stopped, "an app left open on purpose is refused, never killed");
+    assert!(job.looks <= 8, "the wait ends at the limit: {} looks", job.looks);
+}
 
-    let mut blind = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    let refused = settle(&mut blind, &|| Err("access denied".into()), &|| 1002, Duration::from_secs(3), Duration::from_secs(1), &|_| {}).unwrap_err();
+/// #445, review 5: an installer that does not end in time is stopped (it alone); a job that cannot be looked at is a refusal.
+#[test]
+fn an_installer_that_never_ends_is_stopped_and_a_job_that_cannot_be_read_is_refused() {
+    let mut endless = FakeJob::new(usize::MAX, None);
+    let refused = wait_for_job(&mut endless, Duration::from_secs(10), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
+    assert!(refused.contains("half an hour") && endless.stopped, "{refused}");
+
+    let mut blind = FakeJob::new(1, Some(1));
+    blind.blind = true;
+    let refused = wait_for_job(&mut blind, Duration::from_secs(10), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
     assert!(refused.contains("couldn't look at the programs") && refused.contains("access denied"), "{refused}");
 }
 
@@ -1078,97 +1096,6 @@ fn millions_of_ignored_logs_refuse_at_the_limit_and_do_not_keep_the_launcher_rea
     assert!(refused.contains("too many files") && refused.contains("more than 100"), "{refused}");
     assert!(out.keys().all(|path| !path.ends_with(".log")), "none of the logs was compared: {out:?}");
     assert!(tree.taken.get() <= 102, "it stopped at the limit: {} entries read", tree.taken.get());
-}
-
-/// #445, second review: the installer starts a child and ends within one look: the child is adopted by its parent's number when it began
-/// after the installer was launched, and a program that began before, or whose parent number is a living stranger's, is not.
-#[test]
-fn a_child_started_by_an_installer_that_ended_within_one_look_is_adopted() {
-    let mut family = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    // The first look: the installer is already gone, its child (parent 10) is running, an old program has 10 as its parent number too.
-    family.observe(&[proc_at(11, 10, "helper.exe", 995), proc_at(50, 10, "old-program.exe", 100), proc_at(60, 1, "notepad.exe", 995)], 996);
-    assert_eq!(family.running(), ["helper.exe"], "adopted by its parent's number and the time it began; the old one and the stranger are not");
-    family.observe(&[proc_at(11, 1, "helper.exe", 995), proc_at(12, 11, "grandchild.exe", 996)], 997);
-    assert_eq!(family.running(), ["helper.exe", "grandchild.exe"]);
-    family.observe(&[proc_at(12, 11, "grandchild.exe", 996)], 998);
-    assert_eq!(family.running(), ["grandchild.exe"], "helper.exe is gone");
-    let mut until_it_ends = family;
-    let list = || Ok(Vec::new());
-    assert!(settle(&mut until_it_ends, &list, &|| 999, Duration::from_secs(1), Duration::from_millis(100), &|_| {}).is_ok());
-}
-
-/// #445, third review: whole seconds are not enough to tell a stranger from a child. What was already running when the installer was
-/// launched is never adopted, and a child of a member that was seen gone is adopted only if it began no later than that look: a number
-/// is given to another program only after its first owner has ended.
-#[test]
-fn a_process_that_was_running_before_the_installer_or_began_after_its_parent_was_seen_gone_is_not_adopted() {
-    // The photo taken before the launch: 70 began in the same second as the installer was launched and was already there.
-    let photographed: BTreeSet<(u32, u64)> = BTreeSet::from([(70, 990), (71, 800)]);
-    let mut family = Family::new(10, "setup.exe", 990, photographed);
-    family.observe(
-        &[
-            proc_at(11, 10, "helper.exe", 990),
-            proc_at(70, 10, "photographed.exe", 990),
-            proc_at(71, 10, "older.exe", 800),
-            proc_at(72, 10, "not-in-the-photo.exe", 990),
-        ],
-        991,
-    );
-    assert_eq!(
-        family.running(),
-        ["helper.exe", "not-in-the-photo.exe"],
-        "the same number and time as in the photo is a stranger; a new one of the same second is not"
-    );
-    // The installer's number is given to another program at 995; its child began at 996. Seen gone at 991: nothing after 991 is its child.
-    family.observe(&[proc_at(11, 1, "helper.exe", 990), proc_at(10, 1, "another-program.exe", 995), proc_at(80, 10, "its-child.exe", 996)], 997);
-    assert_eq!(family.running(), ["helper.exe"], "the first one is gone, and a child that began after it was seen gone is a stranger's");
-    // The same rule for a number that goes free while the family is followed.
-    let mut later = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    later.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991)], 992);
-    later.observe(&[proc_at(11, 1, "helper.exe", 991), proc_at(12, 11, "grandchild.exe", 993)], 994);
-    later.observe(&[proc_at(11, 1, "helper.exe", 991), proc_at(12, 11, "grandchild.exe", 993), proc_at(13, 10, "stranger-child.exe", 995)], 996);
-    assert_eq!(later.running(), ["helper.exe", "grandchild.exe"], "10 was seen gone at 994: what began at 995 is not its child");
-}
-
-/// #445, fourth review: a number is known with the time its process began. Windows can give a number to another program between two
-/// looks: the old process is gone, and the new one and its children are not the family's.
-#[test]
-fn a_number_given_to_another_program_between_two_looks_is_not_the_family() {
-    let mut family = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    family.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991), proc_at(12, 11, "grandchild.exe", 992)], 993);
-    assert_eq!(family.running(), ["setup.exe", "helper.exe", "grandchild.exe"]);
-    // At the next look 11 belongs to another program that began at 994, which has a child; 12 is still the grandchild.
-    family.observe(
-        &[
-            proc_at(10, 1, "setup.exe", 990),
-            proc_at(11, 1, "stranger.exe", 994),
-            proc_at(12, 11, "grandchild.exe", 992),
-            proc_at(20, 11, "stranger-child.exe", 995),
-            proc_at(21, 12, "grandchild-child.exe", 995),
-        ],
-        996,
-    );
-    assert_eq!(
-        family.running(),
-        ["setup.exe", "grandchild.exe", "grandchild-child.exe"],
-        "helper.exe is gone (its number has another start time); the stranger and its child are not the family; a child of the family still is"
-    );
-    // The same for the installer's own number, given to another program after it ended.
-    family.observe(
-        &[
-            proc_at(10, 1, "another.exe", 997),
-            proc_at(12, 11, "grandchild.exe", 992),
-            proc_at(21, 12, "grandchild-child.exe", 995),
-            proc_at(30, 10, "its-child.exe", 998),
-        ],
-        999,
-    );
-    assert_eq!(family.running(), ["grandchild.exe", "grandchild-child.exe"], "setup.exe is gone and another.exe and its child are strangers");
-    // A child of the installer that is still there, with the same number and start time, is adopted whenever it is first seen.
-    let mut late = Family::new(10, "setup.exe", 990, BTreeSet::new());
-    late.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991)], 992);
-    late.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991), proc_at(40, 10, "late-child.exe", 993)], 994);
-    assert_eq!(late.running(), ["setup.exe", "helper.exe", "late-child.exe"], "10 is listed with the same start time: it is still the installer");
 }
 
 /// #445, third review: Defender's trace files (`Support\\MpWppTracing-*.bin`) are written by Defender itself and are not compared; a

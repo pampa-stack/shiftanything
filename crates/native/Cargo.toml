@@ -86,7 +86,8 @@ mslnk = "0.1.8"
 # Safe wrappers for waiting for another process, reading a file's VERSIONINFO, this account's
 # SID and the one elevation prompt a batch of installs shares (ShellExecuteEx).
 winsafe = { version = "0.0.29", features = ["kernel", "version", "advapi", "shell"] }
-# The programs an installer starts, with their parent and start time (the generic install waits for them): read without leaving a handle open per look.
-sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+# Starts an installer inside a Windows job object, so every program it starts is known to the system (the generic install waits for them).
+# Apache-2.0 OR MIT, from the watchexec group; `windows` 0.62.2 and `nix` are already in Cargo.lock.
+process-wrap = { version = "11.1", default-features = false, features = ["std", "job-object", "creation-flags"] }
 # Authenticode checks through WinTrust: the update helper installs only files from the launcher's publisher.
 verifysign = "1"

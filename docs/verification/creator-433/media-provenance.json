@@ -2,7 +2,7 @@
   "catture": [
     {
       "file": "creator-it.png",
-      "sha256": "4e3ed90971411356fb3d402c2fe100bf7447e577292c9cf858ccb9dba3f7de58",
+      "sha256": "a13db6929e0307a6efd34de590fdb18fa31ef079e8cbccbb235a188d4a36fe3d",
       "macchina": "linux",
       "cattura": "finestra",
       "come": "Sezione Creator, lingua it, 207 schede, ordine per iscritti. Pagina it.html del pannello (apps/shiftanything-tauri-proof/frontend) in Chrome su Xvfb 1440×900 (VPS2, Linux), viewport intero senza ritaglio. Il comando Rust fetch_creator_image è sostituito da un server locale che applica la stessa regola (id in ingresso, solo host immagini ufficiale yt3.ggpht.com o yt3.googleusercontent.com, indirizzo letto da creator.json): la finestra Tauri non si può avviare su VPS2 (sysroot WebKitGTK assente). Le 12 immagini visibili sono quelle ufficiali dei canali; le altre schede, fuori schermo, non sono ancora caricate. Letta prima del commit."

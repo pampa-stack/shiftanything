@@ -4,7 +4,8 @@
 Uso:
   python3 tools/creator_youtube.py --piano                 # cosa cerca, senza chiave
   python3 tools/creator_youtube.py --check                 # regole del file + ordine
-  YOUTUBE_API_KEY=... python3 tools/creator_youtube.py --aggiorna [--paesi IT,DE]
+  set -a; . ~/.config/shiftanything/youtube.env; set +a   # carica la chiave dal file, fuori dal repo
+  python3 tools/creator_youtube.py --aggiorna [--paesi IT,DE]
                                                           # rilegge i canali e riscrive creator.json
 
 La chiave si legge SOLO dalla variabile d'ambiente YOUTUBE_API_KEY: mai da file, mai in argv,
@@ -254,12 +255,41 @@ class ErroreApi(Exception):
     """Errore dell'API senza la chiave nel messaggio."""
 
 
+LIMITE_RISPOSTA = 5 * 1024 * 1024
+SCADENZA_CACHE_GIORNI = 7  # una risposta più vecchia si rilegge (costa quota) invece di sembrare nuova
+
+
+def riduci(metodo: str, corpo: dict) -> dict:
+    """Della risposta dell'API la cache tiene solo i campi che la scheda usa."""
+    def pezzo(origine: dict, chiavi: tuple[str, ...]) -> dict:
+        return {k: origine[k] for k in chiavi if k in origine}
+
+    if metodo == "channels":
+        voci = []
+        for voce in corpo.get("items", []):
+            ridotta = {"id": voce.get("id")}
+            ridotta["snippet"] = pezzo(voce.get("snippet", {}), ("title", "description", "customUrl", "country", "defaultLanguage", "defaultAudioLanguage", "thumbnails"))
+            ridotta["statistics"] = pezzo(voce.get("statistics", {}), ("subscriberCount", "hiddenSubscriberCount"))
+            uploads = voce.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+            ridotta["contentDetails"] = {"relatedPlaylists": {"uploads": uploads}} if uploads else {}
+            voci.append(ridotta)
+        return {"items": voci}
+    if metodo == "search":
+        return {"items": [{"id": {"channelId": v.get("id", {}).get("channelId")}, "snippet": pezzo(v.get("snippet", {}), ("title",))} for v in corpo.get("items", [])]}
+    if metodo == "playlistItems":
+        return {"items": [{"snippet": pezzo(v.get("snippet", {}), ("publishedAt",))} for v in corpo.get("items", [])]}
+    return corpo
+
+
 def _leggi_url(url: str) -> bytes:
     """La rete vera: urllib, con la chiave mai nell'eventuale messaggio d'errore."""
     richiesta = urllib.request.Request(url, headers={"User-Agent": "ShiftAnything-creator/1.0"})
     try:
         with urllib.request.urlopen(richiesta, timeout=30) as risposta:
-            return risposta.read()
+            corpo = risposta.read(LIMITE_RISPOSTA + 1)
+            if len(corpo) > LIMITE_RISPOSTA:
+                raise ErroreApi("risposta troppo grande")
+            return corpo
     except urllib.error.HTTPError as errore:
         dettaglio = errore.read().decode("utf-8", "replace")[:300]
         dettaglio = re.sub(r"AIza[0-9A-Za-z_-]{30,}", "[chiave]", dettaglio)
@@ -282,6 +312,7 @@ class Api:
         self.unita_spese = 0
         self.ricerche_spese = 0
         self.registro: list[str] = []
+        self.letta_il = oggi.isoformat()  # la data in cui l'ultima risposta è stata davvero scaricata
 
     def _get(self, metodo: str, parametri: dict[str, str], costo_unita: int = 1) -> dict:
         query = urllib.parse.urlencode(sorted(parametri.items()))
@@ -290,7 +321,14 @@ class Api:
         percorso = self.cache / f"{digest}.json"
         if self.usa_cache and percorso.exists():
             riga = json.loads(percorso.read_text(encoding="utf-8"))
-            return riga["risposta"]
+            salvato = dt.date.fromisoformat(riga["salvato_il"])
+            if (self.oggi - salvato).days <= SCADENZA_CACHE_GIORNI:
+                ridotta = riduci(metodo, riga["risposta"])
+                if ridotta != riga["risposta"]:  # le cache vecchie, complete, si riducono sul posto
+                    riga["risposta"] = ridotta
+                    percorso.write_text(json.dumps(riga, ensure_ascii=False), encoding="utf-8")
+                self.letta_il = salvato.isoformat()
+                return ridotta
         url = f"{url_senza_chiave}&key={urllib.parse.quote(self.chiave)}"
         try:
             corpo = json.loads(self.transport(url).decode("utf-8"))
@@ -298,11 +336,13 @@ class Api:
             raise
         except Exception as errore:  # noqa: BLE001 - la rete può fallire in molti modi
             raise ErroreApi(f"{metodo}: {errore}") from None
+        corpo = riduci(metodo, corpo)
         if self.usa_cache:
             percorso.write_text(
                 json.dumps({"url": url_senza_chiave, "salvato_il": self.oggi.isoformat(), "risposta": corpo}, ensure_ascii=False),
                 encoding="utf-8",
             )
+        self.letta_il = self.oggi.isoformat()
         self.unita_spese += costo_unita
         return corpo
 
@@ -323,16 +363,18 @@ class Api:
                 "channels",
                 {"part": "snippet,statistics,contentDetails", "id": ",".join(ids[passo : passo + 50]), "maxResults": "50"},
             )
-            fuori.extend(risposta.get("items", []))
+            for voce in risposta.get("items", []):
+                voce["_letto_il"] = self.letta_il
+                fuori.append(voce)
         return fuori
 
     def canale_per_handle(self, handle: str) -> dict | None:
         risposta = self._get("channels", {"part": "snippet,statistics,contentDetails", "forHandle": handle})
         if risposta.get("items"):
-            return risposta["items"][0]
+            return {**risposta["items"][0], "_letto_il": self.letta_il}
         risposta = self._get("channels", {"part": "snippet,statistics,contentDetails", "forUsername": handle})
         if risposta.get("items"):
-            return risposta["items"][0]
+            return {**risposta["items"][0], "_letto_il": self.letta_il}
         return None
 
     def ultimo_contenuto(self, playlist_uploads: str) -> str | None:
@@ -549,7 +591,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             canale_voce["url"] = url
             canale_voce["followers"] = iscritti
             canale_voce["followers_source"] = fonte_api(canale["id"])
-            canale_voce["followers_checked_on"] = oggi.isoformat()
+            canale_voce["followers_checked_on"] = canale.get("_letto_il", oggi.isoformat())
             if ultimo:
                 canale_voce["last_content_on"] = ultimo
         snippet = canale.get("snippet", {})
@@ -576,7 +618,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
             voce["description"] = descrizione_da(voce["name"], argomenti_attuali, da_sigla, voce["languages"][0], dichiarata)
         immagine = immagine_da(canale)
         if immagine:
-            immagine["checked_on"] = oggi.isoformat()
+            immagine["checked_on"] = canale.get("_letto_il", oggi.isoformat())
             voce["image"] = immagine
         passati.add(voce["id"])
         riletti_ok += 1
@@ -675,7 +717,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
                 "url": url_canale(snippet.get("customUrl"), canale["id"]),
                 "followers": iscritti,
                 "followers_source": fonte_api(canale["id"]),
-                "followers_checked_on": oggi.isoformat(),
+                "followers_checked_on": canale.get("_letto_il", oggi.isoformat()),
                 "last_content_on": ultimo,
             }],
             "country": snippet.get("country") or None,
@@ -689,7 +731,7 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         }
         immagine = immagine_da(canale)
         if immagine:
-            immagine["checked_on"] = oggi.isoformat()
+            immagine["checked_on"] = canale.get("_letto_il", oggi.isoformat())
             voce_nuova["image"] = immagine
         voci.append(voce_nuova)
         per_id[identificativo] = voce_nuova

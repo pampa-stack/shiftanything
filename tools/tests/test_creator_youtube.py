@@ -272,6 +272,39 @@ class TestCreatorYoutube(unittest.TestCase):
             self.assertNotIn("key=", testo)
             self.assertNotIn("AIza", testo)
 
+    def test_la_cache_e_ridotta_e_porta_la_data_vera_della_lettura(self):
+        with tempfile.TemporaryDirectory() as cartella:
+            cache = Path(cartella)
+            chiamate = []
+
+            def rete(url):
+                chiamate.append(url)
+                return json.dumps({"items": [{"id": "UCx", "etag": "inutile", "kind": "inutile",
+                                              "snippet": {"title": "X", "description": "d", "localized": {"title": "X"}},
+                                              "statistics": {"subscriberCount": "1234", "viewCount": "9"},
+                                              "contentDetails": {"relatedPlaylists": {"uploads": "UUx", "likes": ""}}}]}).encode()
+
+            api = cy.Api("chiave-finta", cache, OGGI, transport=rete)
+            api.canali(["UCx"])
+            salvato = json.loads(next(cache.glob("*.json")).read_text(encoding="utf-8"))["risposta"]["items"][0]
+            self.assertNotIn("etag", salvato)  # la cache tiene solo i campi che la scheda usa
+            self.assertNotIn("viewCount", salvato["statistics"])
+            self.assertNotIn("localized", salvato["snippet"])
+            # Una risposta di 3 giorni fa si riusa ma porta la sua data, non quella di oggi.
+            file = next(cache.glob("*.json"))
+            riga = json.loads(file.read_text(encoding="utf-8"))
+            riga["salvato_il"] = (OGGI - dt.timedelta(days=3)).isoformat()
+            file.write_text(json.dumps(riga), encoding="utf-8")
+            riletto = cy.Api("chiave-finta", cache, OGGI, transport=rete).canali(["UCx"])
+            self.assertEqual(riletto[0]["_letto_il"], "2026-12-05")
+            self.assertEqual(len(chiamate), 1)
+            # Una risposta più vecchia della scadenza si rilegge: non sembra nuova.
+            riga["salvato_il"] = (OGGI - dt.timedelta(days=cy.SCADENZA_CACHE_GIORNI + 1)).isoformat()
+            file.write_text(json.dumps(riga), encoding="utf-8")
+            scaduto = cy.Api("chiave-finta", cache, OGGI, transport=rete).canali(["UCx"])
+            self.assertEqual(scaduto[0]["_letto_il"], "2026-12-08")
+            self.assertEqual(len(chiamate), 2)
+
     def test_senza_chiave_non_parte(self):
         os.environ.pop("YOUTUBE_API_KEY")
         try:

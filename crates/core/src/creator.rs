@@ -228,7 +228,8 @@ pub fn check(catalog: &Catalog) -> Result<usize, String> {
             }
             // Source display rounds to three significant figures, so a round count from a stats/publisher
             // page is the reading itself; a round count below 100k from any other page was not read there.
-            // The YouTube Data API returns exact counts, so it reads like a stats page (#433).
+            // The YouTube Data API also rounds subscriber counts to three significant figures, so a round
+            // count from it is the reading itself, not an exact count (#433).
             if channel.followers % 1000 == 0
                 && channel.followers < 100_000
                 && !channel.followers_source.contains("vidiq.com")

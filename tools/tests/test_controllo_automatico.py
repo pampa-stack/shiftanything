@@ -162,11 +162,16 @@ class Flusso(unittest.TestCase):
         tool.validate(auto, {"gimlet"}, {})
 
     def test_mac_con_una_regola_mancante_la_scrive_e_non_offre(self):
-        auto, results = self.mac("licenza_dmg_con_consenso")
+        auto, results = self.mac("installatore_pkg")
         entry = auto["macos"]["arm64"]["gimlet"]
-        self.assertEqual((entry["rule"], entry["mac"]["bundle_id"]), ("licenza_dmg_con_consenso", "org.gimlet.app"))
+        self.assertEqual((entry["rule"], entry["mac"]["bundle_id"]), ("installatore_pkg", "org.gimlet.app"))
         self.assertFalse(results["macos/arm64"]["gimlet"]["offered"])
         self.assertEqual(tool.counts({}, auto, DAY)["macos/arm64"], {"prima": 0, "dopo": 0})
+        tool.validate(auto, {"gimlet"}, {})
+
+    def test_mac_con_una_regola_che_il_launcher_ha_conta_il_tasto(self):
+        auto, _ = self.mac("licenza_dmg_con_consenso")
+        self.assertEqual(tool.counts({}, auto, DAY)["macos/arm64"], {"prima": 0, "dopo": 1})
         tool.validate(auto, {"gimlet"}, {})
 
     def test_senza_apple_niente_team_e_il_programma_nudo_ha_il_suo_nome(self):
@@ -201,6 +206,12 @@ class Flusso(unittest.TestCase):
                                    {"gimlet": reading()}, None, DAY, fetcher=lambda url: None, head=lambda url: True)
         self.assertEqual(auto, {})
         self.assertIn("compiled", results["macos/arm64"]["gimlet"]["note"])
+
+    def test_con_il_consenso_un_numero_di_versione_illeggibile_non_ha_il_tasto(self):
+        found = {"gimlet": release("x/gimlet", "v2.2.1.6", asset("x/gimlet", "v2.2.1.6", "Gimlet-arm64.dmg"))}
+        auto, results = self.build([card("gimlet")], found, mac={"gimlet": reading("apri_senza_firma_con_consenso")})
+        self.assertEqual(auto, {})
+        self.assertIn("v2.2.1.6", results["macos/arm64"]["gimlet"]["note"])
 
     def test_un_esito_che_non_passa_piu_resta_scaduto(self):
         auto, _ = self.build([card("gimlet")], self.linux())

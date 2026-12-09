@@ -58,6 +58,8 @@ RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", 
                    "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
 RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "MacTarXz"})}
 FIRST_TIME_KINDS = frozenset()
+# Le regole che il launcher ha (crates/core/src/standard.rs): con queste il tasto c'è, dietro il sì della persona.
+CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
 SOURCES = frozenset({"digest"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
 MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos", "inner", "program"})
@@ -236,8 +238,11 @@ def entry_of(app_id, system, row, mac, today):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
     if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
-        if rule == "nessuna":
+        if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
+    # Found installing LibreCAD v2.2.1.6: a tag the launcher cannot read is never installed. Furnace has its own reader.
+    if rule in CONSENT_RULES and plain_version(row["tag"]) is None and app_id != "furnace":
+        return None, f"il launcher non legge il numero di versione della release ({row['tag']})"
     identity = mac_identity(reading, app_id)
     if identity:
         entry["mac"] = identity
@@ -280,7 +285,7 @@ def build(cards, verified, found, picks=None, mac=None, previous=None, today=Non
             if not row["passes"]:
                 continue
             entry, note = entry_of(app_id, system, row, mac or {}, today)
-            row["offered"] = bool(entry) and "rule" not in entry
+            row["offered"] = bool(entry) and offers(entry)
             if note:
                 row["note"] = note
             if entry and "rule" not in entry and "mac" in entry:
@@ -405,6 +410,15 @@ def check_identity(identity, where, complete):
         raise Refused(f"{where}: identità Mac non valida")
 
 
+def offers(entry):
+    """Se l'esito accende il tasto: nessuna regola, o una che il launcher ha (come `standard::installable`)."""
+    if "rule" not in entry:
+        return True
+    identity = entry.get("mac") or {}
+    return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip") and "program" not in identity
+            and identity.get("bundle_id") not in (None, "com.github.Electron") and bool(identity.get("bundle_name")))
+
+
 def counts(verified, auto=None, today=None):
     """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco)."""
     rows = {}
@@ -412,7 +426,7 @@ def counts(verified, auto=None, today=None):
         proven = verified.get(system, {}).get(arch, [])
         # Contano solo gli esiti che accendono il tasto: freschi e senza una regola che manca.
         extra = sum(1 for app_id, entry in (auto or {}).get(system, {}).get(arch, {}).items()
-                    if f"{system}/{arch}" in PROVEN_KINDS and "rule" not in entry and app_id not in proven
+                    if f"{system}/{arch}" in PROVEN_KINDS and offers(entry) and app_id not in proven
                     and is_fresh(entry, today or datetime.now(timezone.utc).date()))
         rows[f"{system}/{arch}"] = {"prima": len(proven), "dopo": len(proven) + extra}
     return rows

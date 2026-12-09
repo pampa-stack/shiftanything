@@ -1,0 +1,3 @@
+# gh release view v0.27.1 --json assets (letto 2026-12-09T16:13:23Z): nome, updatedAt, createdAt, dimensione, digest
+latest-0.27.1-originale.json	2026-12-09T14:53:32Z	2026-12-09T14:53:32Z	1957	sha256:09af5e73037b2d5092e7b835f68326bc0cef0d0c0cd7ad362f344ec9d8abb3af
+latest.json	2026-12-09T14:53:35Z	2026-12-09T14:53:35Z	1957	sha256:c5be994997b54ed95e4ea9762c7cc22547192beab6a486bed20888538ae09ae4

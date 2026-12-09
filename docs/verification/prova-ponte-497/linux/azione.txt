@@ -1,10 +1,13 @@
-Contenitore Docker usa e getta shift-ponte-497 (ubuntu:24.04, non privilegiato, nessuna porta), DEB ufficiale 0.24.0
-(SHA-256 79827d57..., uguale a SHA256SUMS.txt di v0.24.0), polkitd, D-Bus di sistema, Xvfb 1440x900 (qui 1600x1000, ritagliato).
-Profilo separato HOME=/home/ubuntu/prof. Regola polkit temporanea: solo /usr/bin/shiftanything --install-update-deb <tmp>/shiftanything.deb <sha256> 0.26.0 (utente ubuntu).
-La prova non verifica il dialogo di autenticazione interattivo.
-Prima: dpkg 0.24.0, binario 6c4412f4..., snapshot current=0.24.0 status=available available_version=0.26.0
-pid_before=7148
-2026-12-09T15:18:01Z
-click Installa (1390,70) inviato (xdotool)
-2026-12-09T15:18:10Z
-dpkg=0.26.0 pid_after=8027
+finestra 2097155: Window 2097155   Position: 0,0 (screen: 0)   Geometry: 1440x900 
+== PRIMA 2026-12-09T16:40:16Z
+dpkg: 0.24.0  binario: 6c4412f4d7c2bbeacf91495496e6076c609ee36ad4f5fa7170b22d5863d29696
+pid: 6593
+snapshot launcher_update: {'current': '0.24.0', 'status': 'available', 'available_version': '0.26.0', 'last_check': {'outcome': 'available', 'at': 1796834380}}
+== AZIONE 2026-12-09T16:40:17Z
+click Installa (1390,70) inviato
+== DOPO 2026-12-09T16:41:06Z (dopo 48 s)  dpkg: 0.26.0  pid: 6593
+7004
+== DOPO 40 s 2026-12-09T16:41:46Z
+shiftanything 0.26.0
+binario: b2e2775713dab920c42c3fcdcb09782ca961936e0b52ccf79f176b7b055e55e2
+snapshot launcher_update: {'current': '0.24.0', 'status': 'downloading', 'available_version': '0.26.0', 'last_check': {'outcome': 'available', 'at': 1796834380}}

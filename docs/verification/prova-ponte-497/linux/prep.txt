@@ -1,0 +1,12 @@
+Running as unit: run-r00ef55bac77c45239e417820cd1ed5ba.scope; invocation ID: 9c473e45104947aaa6e70ca4d08bd573
+ora: 2026-12-09T16:24:18Z
+ShiftAnything-0.24.0-linux-amd64.deb SHA256SUMS=79827d577e1720ee765d9b0c22b3ee5c21ee5a184d9c49b4e11ee8be89b9d0a8 scaricato=79827d577e1720ee765d9b0c22b3ee5c21ee5a184d9c49b4e11ee8be89b9d0a8 UGUALE
+contenitore creato: shift-ponte-497
+Fetched 34.8 MB in 19s (1818 kB/s)
+Reading package lists...
+pacchetti base rc=0
+deb rc=0
+shiftanything	0.24.0
+shiftanything 0.24.0
+6c4412f4d7c2bbeacf91495496e6076c609ee36ad4f5fa7170b22d5863d29696  /usr/bin/shiftanything
+PREP-FINITO 2026-12-09T16:39:16Z

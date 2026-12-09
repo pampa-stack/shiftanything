@@ -2,7 +2,7 @@
 # dentro il contenitore, come root: prepara regola polkit, bus, Xvfb, avvia 0.24.0 come utente ubuntu
 set -u
 # Rifiuta di girare fuori dal contenitore usa e getta: scrive una regola polkit e avvia un bus di sistema.
-[ "$(id -u)" = 0 ] && [ -f /.dockerenv ] && [ "$(tr -d '\0' </proc/1/comm)" = sleep ] && dpkg-query -W shiftanything >/dev/null 2>&1 || { echo "RIFIUTO: non sono nel contenitore di prova shift-ponte-497"; exit 3; }
+[ "$(id -u)" = 0 ] && [ "$(hostname)" = shift-ponte-497 ] && [ -f /.dockerenv ] && [ "$(tr -d '\0' </proc/1/comm)" = sleep ] && dpkg-query -W shiftanything >/dev/null 2>&1 || { echo "RIFIUTO: non sono nel contenitore di prova shift-ponte-497"; exit 3; }
 cat > /etc/polkit-1/rules.d/49-prova-ponte-497.rules <<'R'
 // Contenitore usa e getta shift-ponte-497, utente ubuntu, solo questo programma di aggiornamento e solo la versione 0.26.0.
 polkit.addRule(function(action, subject) {

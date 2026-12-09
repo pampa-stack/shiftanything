@@ -16,4 +16,4 @@ except Exception: print('')" "$S" 2>/dev/null); [ -n "$U" ] && break; sleep 5
 done
 echo "snapshot launcher_update prima: ${U:-(non ancora scritto; la versione 0.21.0 lo scrive dopo il primo controllo)}"
 echo "finestre:"; "$B/finestre" | grep -v "Centro di Controllo"
-"$B/ax-dump" "$PID" "$B" "Aggiornamento Sh" | head -4
+"$B/ax-dump" "$PID" "Aggiornamento Sh" | head -4

@@ -1,14 +1,15 @@
 // Prova ponte #497 only: one AXPress on the Install button of the launcher update banner.
-// Args: pid inspect|install available current provaDir. Acts only on a process whose binary is under provaDir.
+// Args: pid inspect|install available current. Acts only on a process whose binary is under ~/lavori/prova-ponte-497/ (fixed, not an argument).
 import Foundation
 import ApplicationServices
 import Darwin
 let args = Array(CommandLine.arguments.dropFirst())
-guard args.count == 5, let pid = Int32(args[0]), ["inspect", "install"].contains(args[1]), AXIsProcessTrusted() else { exit(77) }
+guard args.count == 4, let pid = Int32(args[0]), ["inspect", "install"].contains(args[1]), AXIsProcessTrusted() else { exit(77) }
 var pbuf = [CChar](repeating: 0, count: 4096)
 let plen = proc_pidpath(pid, &pbuf, 4096)
 let ppath = String(cString: pbuf)
-guard plen > 0, args[4].hasPrefix("/"), args[4].count > 8, ppath.hasPrefix(args[4] + "/") else { print("RIFIUTO: il processo \(pid) non sta sotto \(args[4]): \(ppath)"); exit(76) }
+let provaDir = NSHomeDirectory() + "/lavori/prova-ponte-497/"
+guard plen > 0, ppath.hasPrefix(provaDir) else { print("RIFIUTO: il processo \(pid) non sta sotto ~/lavori/prova-ponte-497/: \(ppath)"); exit(76) }
 let app = AXUIElementCreateApplication(pid)
 func attr(_ e: AXUIElement, _ k: String) -> CFTypeRef? { var v: CFTypeRef?; return AXUIElementCopyAttributeValue(e, k as CFString, &v) == .success ? v : nil }
 func text(_ e: AXUIElement, _ k: String) -> String { attr(e, k).map { String(describing: $0) } ?? "" }

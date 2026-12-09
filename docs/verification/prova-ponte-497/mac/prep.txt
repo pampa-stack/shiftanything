@@ -1,5 +1,5 @@
-ora: 2026-12-09T15:33:32Z
-app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T15:33:32Z
+ora: 2026-12-09T16:14:31Z
+app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T16:14:31Z
 91045 Wed Dec  9 15:50:40 2026     /Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
 ShiftAnything-0.24.0-macos-arm64.dmg  SHA256SUMS=717ad2fb58d30885643f40a42134950a740aa46cbe81bbb8ff1a2b3e569bebe4  scaricato=717ad2fb58d30885643f40a42134950a740aa46cbe81bbb8ff1a2b3e569bebe4  UGUALE
 ShiftAnything-0.25.0-macos-arm64.dmg  SHA256SUMS=988eab227ad6adab5d73289f5e81a36dee63501d7cbaff60e4d395e169b295d5  scaricato=988eab227ad6adab5d73289f5e81a36dee63501d7cbaff60e4d395e169b295d5  UGUALE

@@ -1,15 +1,15 @@
-ora: 2026-12-09T15:42:59Z
+ora: 2026-12-09T16:20:17Z
 Info.plist: 0.26.0
 binario installato: a239fe8b599860a54119ce2daa30a4a233353e5ead7e99798d69b4fd933dbe1c UGUALE-al-binario-del-DMG-0.26.0
 codesign verify: ok
 <home>/lavori/prova-ponte-497/p0.25.0/Sh*ftAnything.app: accepted
 source=Notarized Developer ID
-PID: 44714
+PID: 85689
 snapshot launcher_update dopo:
-{'current': '0.26.0', 'status': 'idle', 'last_check': {'outcome': 'up_to_date', 'at': 1796830927}}
+{'current': '0.26.0', 'status': 'idle', 'last_check': {'outcome': 'up_to_date', 'at': 1796833162}}
 banner nell'app («Versione in uso»): 0 righe
 finestre:
 Sh*ftAnything |  | layer 0
 Sh*ftAnything |  | layer 0
-app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T15:43:00Z
+app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T16:20:18Z
 91045 Wed Dec  9 15:50:40 2026     /Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything

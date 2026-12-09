@@ -1,4 +1,4 @@
-== AZIONE 2026-12-09T15:41:22Z  pid=44562  binario=<home>/lavori/prova-ponte-497/p0.25.0/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
+== AZIONE 2026-12-09T16:19:11Z  pid=85559  binario=<home>/lavori/prova-ponte-497/p0.25.0/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
 0 AXGroup | Aggiornamento di Sh*ftAnything | Aggiornamento di Sh*ftAnything | 
 1 AXGroup |  |  | 
 2 AXStaticText |  |  | Aggiornamento Sh*ftAnything 0.26.0
@@ -7,5 +7,5 @@
 1 AXButton | Installa |  | 
 ONE UPDATER INSTALL ACTION status=0
 rc=0
-== DOPO 2026-12-09T15:42:04Z (dopo 40 s)  plist: 0.26.0
-PID ora: 44714 
+== DOPO 2026-12-09T16:19:22Z (dopo 10 s)  plist: 0.26.0
+PID ora: 85689 

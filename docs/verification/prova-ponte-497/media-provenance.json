@@ -1,8 +1,8 @@
 {
   "catture": [
-    {"file": "linux/prima.png", "sha256": "8f2cc88471ea60f1d5c5cecc8625475308f4b78ba729986289c6af44cae453eb", "macchina": "vm-linux", "cattura": "finestra",
-     "come": "Xvfb nel contenitore shift-ponte-497 (AX42) con HOME/XDG separati; ImageMagick import -window root, lo schermo contiene solo la finestra dell'app (1440x900, ritagliato dal canvas nero 1600x1000); PNG aperto e letto: banner «Aggiornamento Sh*ftAnything 0.26.0 · Versione in uso: 0.24.0»."},
-    {"file": "linux/dopo.png", "sha256": "4897b2aeacafb305239d52792f3e39fa3efdfd9445d454bbcb20e53e8d0c2084", "macchina": "vm-linux", "cattura": "finestra",
-     "come": "Stesso metodo; PNG aperto e letto: banner sparito, barra in basso «Aggiornamenti controllati · nessuna novità»."}
+    {"file": "linux/prima.png", "sha256": "9be20b7b9d18d94363c2362e1258636368de1347699fc04e7099bee3d8700615", "macchina": "vm-linux", "cattura": "finestra",
+     "come": "Xvfb nel contenitore shift-ponte-497 (AX42) con HOME/XDG separati; finestra dell'app portata a 0,0 e 1440x900 con xdotool; ImageMagick import -window sull'ID della sola finestra dell'app (script/linux-installa.sh); PNG aperto e letto: banner «Aggiornamento Sh*ftAnything 0.26.0 · Versione in uso: 0.24.0» e pulsante Installa."},
+    {"file": "linux/dopo.png", "sha256": "e2859063ad67c6082128ab10eec42e092c31f05b91fdcfa8886d18f2a34619bc", "macchina": "vm-linux", "cattura": "finestra",
+     "come": "Stesso metodo (script/linux-dopo.sh, app riavviata); PNG aperto e letto: banner sparito, barra in basso «Aggiornamenti controllati · nessuna novità»."}
   ]
 }

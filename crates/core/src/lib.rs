@@ -33,6 +33,7 @@ pub mod release;
 pub mod rollback;
 pub mod shift_cards;
 pub mod shift_catalog;
+pub mod standard;
 pub mod status;
 pub mod time;
 pub mod verified_versions;

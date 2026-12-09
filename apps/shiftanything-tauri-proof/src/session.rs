@@ -141,6 +141,17 @@ fn session_installable(
     offered && compatible_asset_with(app, platform, release, auto).is_some()
 }
 
+/// An installed copy of a checked app whose newer version nobody checked (#208) gets no update, and
+/// says so with the page's own «no verified package yet» note, never silently.
+fn note_unchecked_update(entry: &mut InventoryEntry, unchecked: bool) {
+    if !unchecked || !entry.installed {
+        return;
+    }
+    if entry.installed_version.as_ref().zip(entry.latest_version.as_ref()).is_some_and(|(old, new)| old != new) {
+        entry.newer_without_package = std::mem::replace(&mut entry.latest_version, entry.installed_version.clone());
+    }
+}
+
 /// [`compatible_asset`] for a copy that is already installed (#204): the offer gate does not apply.
 fn compatible_asset_for_installed<'a>(app: &CraftApp, platform: Platform, release: &'a Release) -> Option<&'a Asset> {
     compatible_asset_inner(app, platform, release, true, &artcraft_launcher_core::auto_check::active())
@@ -163,6 +174,8 @@ fn compatible_asset_inner<'a>(
         {
             &[PackageKind::Deb]
         }
+        // Passed the automatic check (#208): an AppImage needs nothing written for the app.
+        Os::Linux if artcraft_launcher_core::auto_check::checked(auto, &app.stems().collect::<Vec<_>>(), platform) => &[PackageKind::AppImage],
         Os::Linux if verified_linux_appimage(app, platform) => &[PackageKind::AppImage],
         Os::Linux => return None,
         _ => platform.download_kinds(),
@@ -368,7 +381,7 @@ impl NativeState {
     fn inventory(&self, launcher_update: Option<LauncherUpdate>) -> Inventory {
         let platform = self.backend.platform();
         let verified = offered_installs(platform);
-        let mut apps: Vec<_> = artcraft_launcher_core::curated::NATIVE_APPS
+        let mut apps: Vec<_> = artcraft_launcher_core::standard::apps()
             .iter()
             .map(|app| {
                 let installed = self.detected.get(app.id).and_then(Option::as_ref);
@@ -431,6 +444,14 @@ impl NativeState {
                     job: self.jobs.get(app.id).map(|phase| format!("{phase:?}")),
                 };
                 entry.note_left_alone(installed);
+                let bound = platform.is_some_and(|platform| {
+                    artcraft_launcher_core::auto_check::checked(
+                        &artcraft_launcher_core::auto_check::active(),
+                        &app.stems().collect::<Vec<_>>(),
+                        platform,
+                    )
+                });
+                note_unchecked_update(&mut entry, bound && !has_asset);
                 entry
             })
             .collect();
@@ -528,7 +549,7 @@ impl NativeState {
         } else {
             BTreeSet::new()
         };
-        let release_assets = artcraft_launcher_core::curated::NATIVE_APPS
+        let release_assets = artcraft_launcher_core::standard::apps()
             .iter()
             .filter_map(|app| {
                 let LatestRelease::Found(release) = self.latest.get(app.id)? else { return None };
@@ -1198,6 +1219,30 @@ mod tests {
     /// path: `reset_for_test` -> `active` -> `session_installable`, the
     /// inventory's new-install rule.
     #[test]
+    fn an_installed_copy_says_when_a_newer_version_was_not_checked() {
+        let mut entry = InventoryEntry {
+            id: "example".into(),
+            detected: true,
+            installed: true,
+            compatible: false,
+            installable: false,
+            update_available: false,
+            can_open: None,
+            can_remove: None,
+            installed_version: Some("1.0".into()),
+            latest_version: Some("2.0".into()),
+            newer_without_package: None,
+            left_alone: None,
+            verified_proof: None,
+            job: None,
+        };
+        note_unchecked_update(&mut entry, false);
+        assert_eq!(entry.newer_without_package, None);
+        note_unchecked_update(&mut entry, true);
+        assert_eq!((entry.newer_without_package.as_deref(), entry.latest_version.as_deref()), (Some("2.0"), Some("1.0")));
+    }
+
+    #[test]
     fn an_automatic_check_makes_an_unproven_app_installable_in_the_session() {
         use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
 
@@ -1211,8 +1256,12 @@ mod tests {
             asset: asset.name.clone(),
             kind: PackageKind::AppImage,
             sha256: asset.sha256.clone().expect("the reviewed hash"),
+            size: 1,
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
+            expired: false,
         };
         let auto: AutoChecked = std::collections::BTreeMap::from([(
             "linux".to_string(),

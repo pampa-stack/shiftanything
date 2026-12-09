@@ -45,25 +45,85 @@ pub struct AutoCheck {
     pub kind: PackageKind,
     /// Lowercase hex SHA-256 published for it.
     pub sha256: String,
+    /// Its length in bytes.
+    #[serde(default)]
+    pub size: u64,
     /// Where that hash comes from.
     pub source: Source,
     /// In the repeatable sample that also gets a full proof (about 1 in 10).
     pub sample: bool,
+    /// macOS only: what the static reading of the package found, so the launcher can pin the
+    /// publisher without a recipe compiled for this app ([`crate::standard`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mac: Option<MacIdentity>,
+    /// A launcher rule this package needs and this version does not have (an explicit consent, an
+    /// archive inside an archive): the entry records it and offers nothing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rule: Option<String>,
+    /// Set by this launcher at start-up when the check is older than [`STALE_AFTER_DAYS`]; never read
+    /// from a file. An expired check offers and installs nothing, but still binds its app: a copy it
+    /// once installed is never updated to a package nobody checked.
+    #[serde(skip)]
+    pub expired: bool,
+}
+
+/// What the static reading found of a macOS package. An entry without a `rule` carries the whole
+/// identity of a notarized Developer ID bundle; one with a `rule` carries what could be read, for
+/// the launcher version that has that rule.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MacIdentity {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundle_id: Option<String>,
+    /// The `.app` name without the extension.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bundle_name: Option<String>,
+    /// The Developer ID team, only when Apple's checks passed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub team: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minimum_macos: Option<String>,
+    /// The disk image or archive inside the downloaded one, as a path in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inner: Option<String>,
+    /// A bare program in the package, as a path in it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub program: Option<String>,
+}
+
+impl MacIdentity {
+    /// Whether every name given is one a bundle or a package can carry, so nothing odd reaches a path
+    /// or `codesign`.
+    pub fn well_formed(&self) -> bool {
+        let id = |id: &str| !id.is_empty() && id.len() <= 200 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b));
+        let part = |name: &str| {
+            !name.is_empty() && name.len() <= 150 && !name.starts_with('.') && !name.chars().any(|c| "/\\:".contains(c) || c.is_control())
+        };
+        let path = |path: &str| path.len() <= 300 && path.split('/').all(part);
+        let team = |team: &str| team.len() == 10 && team.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit());
+        self.bundle_id.as_deref().is_none_or(id)
+            && self.bundle_name.as_deref().is_none_or(part)
+            && self.team.as_deref().is_none_or(team)
+            && self.inner.as_deref().is_none_or(path)
+            && self.program.as_deref().is_none_or(path)
+    }
+
+    /// The identity an install without a consent needs: a bundle and the team Apple checked.
+    pub fn complete(&self) -> Option<(&str, &str, &str)> {
+        Some((self.bundle_id.as_deref()?, self.bundle_name.as_deref()?, self.team.as_deref()?))
+    }
 }
 
 /// Automatic checks by system and architecture: `{os: {arch: {id: entry}}}`.
 pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCheck>>>;
 
-/// The package formats the automatic check may rely on, per system: a format
-/// the launcher takes without a per-app receipt, already proven there by a
-/// full cycle. Only Linux x64 (an AppImage) qualifies. macOS stays out: a
-/// DMG's signing and notarization cannot be read from the check machine
-/// (30 Nov Mac verifications: 14 of 16 candidates failed signing or
-/// Gatekeeper), Windows installs only reviewed MSIs, and macOS x64, Linux
-/// arm64 and FreeBSD have no proven cycle, so the check stays off there.
+/// The package formats an automatic check may install, per system: the ones the launcher can take
+/// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image or a
+/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows installs
+/// only reviewed packages, and the other systems have no proven cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage],
+        (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
         _ => &[],
     }
 }
@@ -127,20 +187,84 @@ pub fn usable(auto: &AutoChecked, today: Option<Date>, known: impl Fn(&str) -> b
     kept
 }
 
+/// Marks the entries that are no longer fresh on `today` (all of them when the day is unknown).
+pub fn mark_expired(auto: &mut AutoChecked, today: Option<Date>) {
+    for entry in auto.values_mut().flat_map(BTreeMap::values_mut).flat_map(BTreeMap::values_mut) {
+        entry.expired = !today.is_some_and(|today| fresh(entry, today));
+    }
+}
+
+/// The entries of one of `stems` on `platform` that install something with this version of the launcher.
+fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> impl Iterator<Item = &'a AutoCheck> {
+    let entries = names(platform).and_then(|(system, architecture)| auto.get(system).and_then(|architectures| architectures.get(architecture)));
+    stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
+}
+
+/// Whether the app goes by an automatic check here, expired or not: then only the checked package is
+/// ever taken.
+pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
+    entries_of(auto, stems, platform).next().is_some()
+}
+
+/// Whether the app has a check here that can still install something.
+pub fn current(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
+    entries_of(auto, stems, platform).any(|entry| !entry.expired)
+}
+
 /// Whether the automatic checks in `auto` let `app` take `(asset, kind)` of `release` on `platform`:
 /// an entry of one of its ids, on a proven format, for this very tag, file and hash. The launcher
 /// reads the hash from the publisher again at install time, so a replaced file is never taken.
 pub fn passed(auto: &AutoChecked, stems: &[&str], platform: Platform, release: &Release, asset: &crate::release::Asset, kind: PackageKind) -> bool {
-    let Some((system, architecture)) = names(platform) else { return false };
-    if !proven_kinds(platform).contains(&kind) {
-        return false;
-    }
-    let Some(entries) = auto.get(system).and_then(|architectures| architectures.get(architecture)) else { return false };
-    stems.iter().any(|id| {
-        entries.get(*id).is_some_and(|entry| {
-            entry.kind == kind && entry.tag == release.tag && entry.asset == asset.name && asset.sha256.as_deref() == Some(entry.sha256.as_str())
-        })
+    entries_of(auto, stems, platform).any(|entry| {
+        !entry.expired
+            && entry.kind == kind
+            && entry.tag == release.tag
+            && entry.asset == asset.name
+            && asset.sha256.as_deref() == Some(entry.sha256.as_str())
     })
+}
+
+/// The checked package of `release`, in one of `kinds`, if this release is the checked one.
+pub fn passed_asset<'a>(
+    auto: &AutoChecked,
+    stems: &[&str],
+    platform: Platform,
+    release: &'a Release,
+    kinds: &[PackageKind],
+) -> Option<(&'a crate::release::Asset, PackageKind)> {
+    kinds.iter().find_map(|kind| release.assets.iter().find(|asset| passed(auto, stems, platform, release, asset, *kind)).map(|asset| (asset, *kind)))
+}
+
+/// Puts the checked files of `repo`'s release `tag` on this system into `assets`. A release read from
+/// github.com's pages (the API's quota spent, or the API blocked) lists only what its checksum
+/// manifest names, so without this a checked app would have nothing to install; the signed entry says
+/// the file and its hash, and the download must match it. A hash the publisher's answer already
+/// gives is left as it is, so a replaced file still fails [`passed`].
+pub fn add_checked_assets(repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
+    let Some(platform) = Platform::current() else { return };
+    add_from(&active(), crate::standard::apps(), platform, repo, tag, assets);
+}
+
+fn add_from(auto: &AutoChecked, apps: &[crate::CraftApp], platform: Platform, repo: &str, tag: &str, assets: &mut Vec<crate::release::Asset>) {
+    for app in apps.iter().filter(|app| app.release_repository() == repo) {
+        let stems: Vec<&str> = app.stems().collect();
+        for entry in entries_of(auto, &stems, platform).filter(|entry| entry.tag == tag && entry.size > 0) {
+            match assets.iter_mut().find(|asset| asset.name == entry.asset) {
+                Some(asset) => {
+                    asset.sha256.get_or_insert_with(|| entry.sha256.clone());
+                    if asset.size == 0 {
+                        asset.size = entry.size;
+                    }
+                }
+                None => assets.push(crate::release::Asset {
+                    name: entry.asset.clone(),
+                    size: entry.size,
+                    url: format!("{}{tag}/{}", crate::release::download_prefix(repo), entry.asset),
+                    sha256: Some(entry.sha256.clone()),
+                }),
+            }
+        }
+    }
 }
 
 static RUN: std::sync::RwLock<Option<AutoChecked>> = std::sync::RwLock::new(None);
@@ -171,9 +295,10 @@ pub fn active() -> AutoChecked {
     run().clone().unwrap_or_default()
 }
 
-/// The ids with an automatic check for one system and architecture.
+/// The ids with a check that has not expired, for one system and architecture.
 pub fn ids(auto: &AutoChecked, system: &str, architecture: &str) -> BTreeSet<String> {
-    auto.get(system).and_then(|architectures| architectures.get(architecture)).map(|entries| entries.keys().cloned().collect()).unwrap_or_default()
+    let entries = auto.get(system).and_then(|architectures| architectures.get(architecture));
+    entries.map(|entries| entries.iter().filter(|(_, entry)| !entry.expired).map(|(id, _)| id.clone()).collect()).unwrap_or_default()
 }
 
 #[cfg(test)]
@@ -189,8 +314,12 @@ mod tests {
             asset: "alpha-1.0-linux-x86_64.AppImage".into(),
             kind,
             sha256: "a".repeat(64),
+            size: 1,
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
+            expired: false,
         }
     }
 
@@ -258,10 +387,27 @@ mod tests {
             )]),
         );
         let release = Release { tag: "v1.0".into(), assets: vec![asset.clone()], ..Default::default() };
-        // macOS is out of the automatic check (signing/Gatekeeper unreadable from the check machine).
-        assert!(!passed(&mac, &["alpha"], Platform { os: Os::MacOs, arch: Arch::Arm64 }, &release, &asset, PackageKind::Dmg));
+        // macOS takes a checked image only with the identity that pins its publisher, and never one that
+        // needs a rule this version does not have.
+        let arm = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        assert!(!passed(&mac, &["alpha"], arm, &release, &asset, PackageKind::Dmg), "no identity");
+        let identity = MacIdentity {
+            bundle_id: Some("org.alpha".into()),
+            bundle_name: Some("Alpha".into()),
+            team: Some("ABCDE12345".into()),
+            ..Default::default()
+        };
+        let mut complete = mac.clone();
+        for entry in complete.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+            entry.mac = Some(identity.clone());
+        }
+        assert!(passed(&complete, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
+        let mut ruled = complete.clone();
+        for entry in ruled.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()) {
+            entry.rule = Some("licenza_dmg_con_consenso".into());
+        }
+        assert!(!passed(&ruled, &["alpha"], arm, &release, &asset, PackageKind::Dmg));
         for system in [
-            Platform { os: Os::MacOs, arch: Arch::Arm64 },
             Platform { os: Os::MacOs, arch: Arch::X64 },
             Platform { os: Os::Linux, arch: Arch::Arm64 },
             Platform { os: Os::Windows, arch: Arch::X64 },
@@ -273,6 +419,30 @@ mod tests {
             !passed(&mac, &["alpha"], Platform { os: Os::Linux, arch: Arch::X64 }, &release, &asset, PackageKind::Dmg),
             "the entry is for another system"
         );
+    }
+
+    /// A release read from github.com's pages names no package: the checked file comes from the entry,
+    /// only for its own tag and repository, and a hash the publisher gave is never overwritten.
+    #[test]
+    fn a_release_without_the_checked_file_gets_it_from_the_entry() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = crate::curated::HANDY;
+        let auto = BTreeMap::from([(
+            "linux".to_string(),
+            BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), entry(PackageKind::AppImage, DAY))]))]),
+        )]);
+        let mut assets = vec![];
+        add_from(&auto, &[app], linux, app.repo, "v2.0", &mut assets);
+        add_from(&auto, &[app], linux, "someone/else", "v1.0", &mut assets);
+        assert!(assets.is_empty());
+        add_from(&auto, &[app], linux, app.repo, "v1.0", &mut assets);
+        assert!(assets.iter().any(|asset| asset.url.starts_with("https://github.com/cjpais/Handy/releases/download/v1.0/") && asset.size > 0));
+        let published = "b".repeat(64);
+        if let Some(asset) = assets.first_mut() {
+            asset.sha256 = Some(published.clone());
+        }
+        add_from(&auto, &[app], linux, app.repo, "v1.0", &mut assets);
+        assert_eq!((assets.len(), assets.first().and_then(|asset| asset.sha256.clone())), (1, Some(published)));
     }
 
     #[test]

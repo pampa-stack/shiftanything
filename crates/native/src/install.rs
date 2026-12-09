@@ -4149,6 +4149,54 @@ pub mod macos {
         assert!(attributes_under(&source).contains("com.apple.FinderInfo"));
     }
 
+    /// Taking the Finder metadata off must not turn a bundle the production gate refuses into one it
+    /// accepts: a copy signed ad hoc (no Developer ID, so not the catalog's Team) still stops at the
+    /// identity check, after the cleaned copy passed the integrity one, and nothing is placed.
+    #[test]
+    fn mac_copy_with_finder_metadata_still_fails_for_a_signature_that_is_not_the_teams() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let macos = source.join("Contents/MacOS");
+        for path in [macos.clone(), macos.join("PhotoCraft")] {
+            set_finder_info(&path);
+        }
+        let applications = root.path().join("Applications");
+        let error = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&applications),
+            None,
+            &Expect { team: app.mac_team, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap_err();
+        assert!(error.contains("developer identity"), "the integrity check passes after the cleanup, the identity one must refuse: {error}");
+        assert!(std::fs::read_dir(&applications).unwrap().next().is_none(), "nothing may be placed");
+    }
+
+    /// The cleanup hides no tampering: a sealed file changed in a bundle that also carries Finder
+    /// information is still refused by the signature check, which runs on the cleaned copy.
+    #[test]
+    fn mac_copy_with_finder_metadata_still_refuses_a_changed_sealed_file() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let nested = source.join("Contents/MacOS/owned.dll");
+        set_finder_info(&source.join("Contents/MacOS"));
+        std::fs::write(&nested, "a changed payload\n").unwrap();
+        let applications = root.path().join("Applications");
+        let error = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&applications),
+            None,
+            &Expect { team: app.mac_team, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap_err();
+        assert!(error.contains("signature integrity"), "{error}");
+        assert!(std::fs::read_dir(&applications).unwrap().next().is_none(), "nothing may be placed");
+    }
+
     /// Only the attributes the signature never seals go: any other one stays, and a link inside
     /// the bundle never leads the removal to a file outside it.
     #[test]
@@ -4173,6 +4221,25 @@ pub mod macos {
         let left = attributes_under(&copied);
         assert!(left.contains("com.example.keep") && left.contains("com.apple.cs."), "{left}");
         assert!(attributes_under(&outside).contains("com.apple.FinderInfo"), "a link target outside the bundle was touched");
+    }
+
+    /// A `__MACOSX` or `._*` that is a link is left alone and never followed: what it points to, outside
+    /// the bundle, stays whole.
+    #[test]
+    fn finder_cleanup_never_follows_a_macosx_or_apple_double_link() {
+        let root = tempfile::tempdir().unwrap();
+        let outside = root.path().join("outside");
+        std::fs::create_dir_all(outside.join("folder")).unwrap();
+        std::fs::write(outside.join("folder/keep"), "kept").unwrap();
+        let apple_double = outside.join("._real");
+        std::fs::write(&apple_double, APPLE_DOUBLE_MAGIC.iter().chain(&[0, 2, 0, 0]).copied().collect::<Vec<u8>>()).unwrap();
+        let resources = root.path().join("App.app/Contents/Resources");
+        std::fs::create_dir_all(&resources).unwrap();
+        std::os::unix::fs::symlink(outside.join("folder"), resources.join("__MACOSX")).unwrap();
+        std::os::unix::fs::symlink(&apple_double, resources.join("._link")).unwrap();
+        strip_finder_metadata(&root.path().join("App.app")).unwrap();
+        assert!(outside.join("folder/keep").exists() && apple_double.exists(), "a link target outside the bundle was touched");
+        assert!(std::fs::symlink_metadata(resources.join("__MACOSX")).is_ok() && std::fs::symlink_metadata(resources.join("._link")).is_ok());
     }
 
     /// AppleDouble files and `__MACOSX` folders go; a file that only looks like one stays. (`ditto`

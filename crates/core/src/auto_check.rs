@@ -320,26 +320,114 @@ pub fn add_checked_assets(repo: &str, tag: &str, assets: &mut Vec<crate::release
     add_from(&active(), crate::standard::apps(), platform, repo, tag, assets);
 }
 
-/// Whether a third-party download URL stays inside the app author's own
-/// repository or domain: `https://github.com/<repo>/releases/download/…` or
-/// the host of the card's own website with its subdomains (`cdn`, `download`,
-/// …). A shared host (`github.io`, `sourceforge.net`, …) never proves
-/// anything, and neither does a third-party packager: anything else is
-/// refused, even with a hash, and "by name" entries without a URL never reach
-/// an install.
+/// `www.` iniziale tolto: solo l'alias convenzionale dello stesso sito.
+fn bare_host(host: &str) -> &str {
+    host.strip_prefix("www.").unwrap_or(host)
+}
+
+/// The decoded path, or `None` when it plays tricks: encoded separators
+/// (`%2f`, `%5c`), leftover escapes, or `.`/`..` segments after decoding, so
+/// `/%2e%2e/` never climbs out of the repository it names.
+fn normalized_path(raw: &str) -> Option<String> {
+    if raw.bytes().any(|b| b == b'\\') {
+        return None;
+    }
+    let mut path = String::with_capacity(raw.len());
+    let mut bytes = raw.bytes();
+    while let Some(b) = bytes.next() {
+        if b == b'%' {
+            let (hi, lo) = (bytes.next()?, bytes.next()?);
+            let byte = u8::from_str_radix(&String::from_utf8_lossy(&[hi, lo]), 16).ok()?;
+            if matches!(byte, b'/' | b'\\') {
+                return None;
+            }
+            path.push(byte as char);
+        } else {
+            path.push(b as char);
+        }
+    }
+    if path.contains('%') {
+        return None;
+    }
+    let mut clean = String::with_capacity(path.len());
+    for segment in path.split('/') {
+        if segment.is_empty() || segment == "." {
+            continue;
+        }
+        if segment == ".." {
+            return None;
+        }
+        clean.push('/');
+        clean.push_str(segment);
+    }
+    Some(if clean.is_empty() { "/".to_string() } else { clean })
+}
+
+/// Whether a third-party download URL stays inside the app author's own exact
+/// repository or domain: `https://github.com/<repo>/releases/download/…`, the
+/// project path on a shared host (`gitlab.com/<gruppo>/<app>/…`,
+/// `sourceforge.net/projects/<app>/…`), or the card's own website host
+/// exactly (`www.` aside) — never any other subdomain, and never a
+/// third-party packager. Anything else is refused, even with a hash, and "by
+/// name" entries without a URL never reach an install.
 pub fn third_party_url_ok(app: &crate::CraftApp, url: &str) -> bool {
     let Some(host) = https_host(url) else { return false };
+    let Some(path) = normalized_path(url_path(url)) else { return false };
+    if let Some(repo) = app_repo(app)
+        && host == "github.com"
+    {
+        return path.starts_with(&format!("/{repo}/releases/download/"));
+    }
+    let Some((site, site_path)) = site_parts(app) else { return false };
     if host == "github.com" {
-        let prefix = format!("https://github.com/{}/releases/download/", app.release_repository()).to_ascii_lowercase();
-        return url.to_ascii_lowercase().starts_with(&prefix);
+        return false;
     }
-    let site = app.website().trim_start_matches("https://").trim_start_matches("http://").split('/').next().unwrap_or_default().to_ascii_lowercase();
-    let parent = site.strip_prefix("www.").unwrap_or(&site);
-    // Hosts shared between unrelated projects: only the exact site host counts.
-    if ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"].contains(&parent) {
-        return host == site;
+    if is_shared_host(&site) {
+        return site_path != "/" && host == site && (path == site_path || path.starts_with(&format!("{site_path}/")));
     }
-    host == parent || host.ends_with(&format!(".{parent}"))
+    bare_host(&host) == bare_host(&site)
+}
+
+/// The `owner/name` release repository when the card names one on GitHub.
+fn app_repo(app: &crate::CraftApp) -> Option<String> {
+    let repo = app.release_repository();
+    let (owner, name) = repo.split_once('/')?;
+    if owner.is_empty() || name.is_empty() || name.contains('/') {
+        return None;
+    }
+    if !repo.bytes().all(|b| b.is_ascii_alphanumeric() || b"./-_".contains(&b)) {
+        return None;
+    }
+    Some(repo.to_ascii_lowercase())
+}
+
+/// The website's host and normalized path.
+fn site_parts(app: &crate::CraftApp) -> Option<(String, String)> {
+    let site = app.website();
+    let site = site.strip_prefix("https://").or_else(|| site.strip_prefix("http://")).unwrap_or(&site);
+    let (host, rest) = match site.split_once('/') {
+        Some((host, rest)) => (host, format!("/{rest}")),
+        None => (site, "/".to_string()),
+    };
+    if host.is_empty() || host.contains(['@', ':', ' ', '\\', '%']) {
+        return None;
+    }
+    Some((host.to_ascii_lowercase(), normalized_path(&rest)?))
+}
+
+/// Hosts shared between unrelated projects: only the exact site host plus the
+/// card's own project path on it ever count.
+fn is_shared_host(site: &str) -> bool {
+    ["github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"].contains(&bare_host(site))
+}
+
+/// The path (with query and fragment) of an `https://` URL.
+fn url_path(url: &str) -> &str {
+    let rest = url.strip_prefix("https://").unwrap_or(url);
+    match rest.split_once('/') {
+        Some((_, path)) => &rest[rest.len() - path.len() - 1..],
+        None => "/",
+    }
 }
 
 /// The host of an `https://` URL without user, port, query or fragment tricks.
@@ -349,7 +437,7 @@ fn https_host(url: &str) -> Option<String> {
         return None;
     }
     let authority = rest.split('/').next()?;
-    if authority.is_empty() || authority.contains('@') || authority.contains(':') {
+    if authority.is_empty() || authority.contains(['@', ':', '%']) {
         return None;
     }
     Some(authority.to_ascii_lowercase())
@@ -643,14 +731,27 @@ mod tests {
         ] {
             assert!(!passed(&auto, &["handy"], windows, &release, &changed, PackageKind::SetupExe), "{changed:?}");
         }
-        // The author's own domain passes, anyone else's does not.
+        // The author's own exact host passes (www. aside), anyone else's does not —
+        // even a subdomain of it.
         let app = crate::curated::HANDY;
         assert!(third_party_url_ok(&app, url));
+        assert!(third_party_url_ok(&app, "https://handy.computer/Handy-1.0.exe"));
+        assert!(third_party_url_ok(&app, "https://www.handy.computer/Handy-1.0.exe"));
+        assert!(!third_party_url_ok(&app, "https://attacker.handy.computer/Handy-1.0.exe"));
         assert!(!third_party_url_ok(&app, "https://evil.example/Handy.exe"));
         assert!(!third_party_url_ok(&app, "http://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe"));
-        // The card's own subdomains pass (cdn, download, …), a shared host never does.
-        assert!(third_party_url_ok(&crate::curated::ELEMENT, "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.36.exe"));
+        // Encoded dot segments never climb out of the repository.
+        assert!(!third_party_url_ok(&app, "https://github.com/cjpais/Handy/releases/download/v1.0/%2e%2e/%2e%2e/x.exe"));
+        assert!(!third_party_url_ok(&app, "https://github.com/cjpais/Handy/releases/download/v1.0/../x.exe"));
+        // A query changes what is fetched, so it never validates.
+        assert!(!third_party_url_ok(&app, "https://handy.computer/Handy-1.0.exe?file=other.exe"));
+        // No subdomain of the author's domain counts, and a third-party packager never does.
+        assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://packages.element.io/desktop/install/win32/x64/Element%20Setup%201.12.36.exe"));
         assert!(!third_party_url_ok(&crate::curated::ELEMENT, "https://todesktop.example/Element%20Setup%201.12.36.exe"));
+        // On a shared host only the card's own project path counts.
+        assert!(third_party_url_ok(&crate::curated::NORMCAP, "https://dynobo.github.io/normcap/NormCap.exe"));
+        assert!(!third_party_url_ok(&crate::curated::NORMCAP, "https://other.github.io/NormCap.exe"));
+        assert!(!third_party_url_ok(&crate::curated::NORMCAP, "https://dynobo.github.io/other/NormCap.exe"));
     }
 
     #[test]

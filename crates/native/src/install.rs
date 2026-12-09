@@ -932,6 +932,58 @@ fn portable_version_matches(
 }
 
 /// What an app that goes by an automatic check (#208) may install: exactly the tag, file and hash the
+/// Every redirect hop of a third-party download must satisfy the same author
+/// rule as the signed entry's own URL, before anything is fetched; the hash
+/// still decides the bytes. Official release downloads skip this: their host
+/// is the repository itself. `resolve` answers each hop the way
+/// `Http::redirect_target` does.
+/// GitHub's own release CDN: the only hop allowed off the author's exact
+/// address, and only right after a `github.com` address (it is GitHub's own
+/// infrastructure serving the same bytes the hash still checks).
+fn github_cdn(host: &str) -> bool {
+    ["release-assets.githubusercontent.com", "objects.githubusercontent.com"].contains(&host)
+}
+
+/// One redirect hop is allowed when it satisfies the same author rule as the
+/// signed entry's own URL — or when it is GitHub's own CDN right after a
+/// `github.com` hop.
+fn hop_stays_inside(app: &CraftApp, url: &str, previous_host: &str) -> bool {
+    use artcraft_launcher_core::auto_check::third_party_url_ok;
+    if third_party_url_ok(app, url) {
+        return true;
+    }
+    let Some(host) = url.strip_prefix("https://").and_then(|rest| rest.split('/').next()) else {
+        return false;
+    };
+    previous_host == "github.com" && github_cdn(&host.to_ascii_lowercase())
+}
+
+fn third_party_hops_ok(app: &CraftApp, asset: &Asset, resolve: &dyn Fn(&str) -> Result<Option<String>, String>) -> Result<(), String> {
+    if asset.url.starts_with(&release::download_prefix(app.release_repository())) {
+        return Ok(());
+    }
+    let mut current = asset.url.clone();
+    let mut previous_host = String::new();
+    for _ in 0..=5 {
+        if !hop_stays_inside(app, &current, &previous_host) {
+            return Err(format!("{}'s download left the author's own download address, so it wasn't fetched.", app.name));
+        }
+        previous_host = current.strip_prefix("https://").and_then(|rest| rest.split('/').next()).unwrap_or_default().to_ascii_lowercase();
+        match resolve(&current) {
+            Ok(Some(next)) => current = next,
+            Ok(None) => return Ok(()),
+            Err(error) => {
+                // A host that answers HEAD with anything but a redirect names no
+                // next hop here; the validated address above stands, and the
+                // download's own hash check still decides the bytes.
+                log::info!("{}: keeping {} ({error})", app.name, current);
+                return Ok(());
+            }
+        }
+    }
+    Err(format!("{}'s download redirects too many times, so it wasn't fetched.", app.name))
+}
+
 /// signed entry names, also after the check expired, so an update nobody checked is refused and said.
 /// `None` when the app has no check here. The file name needs no rule of its own.
 fn bound_by_check(
@@ -1633,6 +1685,9 @@ fn download_turn(app: &CraftApp, asset: &Asset, job: &mut Job<'_>) -> Result<Opt
         drop(place);
         return Ok(None);
     }
+    // A third-party file's whole redirect chain must stay inside the author's
+    // own exact address before anything is fetched; the hash still decides the bytes.
+    third_party_hops_ok(app, asset, &|url| job.http.redirect_target(url))?;
     let dest = download_path(job.paths, asset);
     let phase = &mut *job.phase;
     let mut queued = false;
@@ -7260,6 +7315,37 @@ mod checked_update_tests {
     use std::collections::BTreeMap;
 
     use super::*;
+
+    /// A third-party hop outside the author's own exact address is refused
+    /// before anything is fetched — even when the entry itself validated.
+    #[test]
+    fn a_third_party_download_never_leaves_the_authors_own_address() {
+        let app = artcraft_launcher_core::curated::HANDY;
+        let asset = |url: &str| Asset { name: "Handy.exe".into(), size: 1, url: url.into(), sha256: Some("a".repeat(64)) };
+        let official = || asset("https://github.com/cjpais/Handy/releases/download/v1.0/Handy.exe");
+        let panic_resolve = |_: &str| -> Result<Option<String>, String> { panic!("official downloads need no hop check") };
+        assert!(third_party_hops_ok(&app, &official(), &panic_resolve).is_ok());
+        // The author's own exact host, staying there, is fine.
+        let same = asset("https://handy.computer/Handy-1.0.exe");
+        assert!(third_party_hops_ok(&app, &same, &|_| Ok(None)).is_ok());
+        // A subdomain of it, or anywhere else, is refused without any fetch.
+        let sub = asset("https://attacker.handy.computer/Handy-1.0.exe");
+        assert!(third_party_hops_ok(&app, &sub, &|_| panic!("refused before resolving")).is_err());
+        // A hop that leaves the author's address is refused before fetching it.
+        let hops = |url: &str| -> Result<Option<String>, String> {
+            match url {
+                "https://handy.computer/Handy-1.0.exe" => Ok(Some("https://evil.example/Handy-1.0.exe".into())),
+                _ => panic!("must not fetch the evil hop"),
+            }
+        };
+        assert!(third_party_hops_ok(&app, &same, &hops).is_err());
+        // GitHub's own CDN right after github.com is GitHub's infrastructure, not a detour.
+        assert!(hop_stays_inside(&app, "https://release-assets.githubusercontent.com/x/Handy.exe", "github.com"));
+        assert!(!hop_stays_inside(&app, "https://release-assets.githubusercontent.com/x/Handy.exe", "evil.example"));
+        // Too many redirects are refused rather than followed forever.
+        let looping = |_: &str| Ok(Some("https://handy.computer/Handy-1.0.exe".into()));
+        assert!(third_party_hops_ok(&app, &same, &looping).is_err());
+    }
 
     /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the
     /// check has expired (security review of #455).

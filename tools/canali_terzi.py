@@ -5,9 +5,10 @@ release, componente della scheda e forma del pacchetto restano i suoi. Qui c'e'
 solo la fonte in piu': il file indicato dal manifest winget
 (`microsoft/winget-pkgs`, manifest YAML, solo i dati) o dal cask Homebrew
 (`Homebrew/homebrew-cask`, `formulae.brew.sh/api/cask/<nome>.json`, solo i dati)
-vale SOLO se l'indirizzo sta dentro il repository o il dominio dell'autore
-della scheda e se c'e' lo SHA-256. Il launcher poi scarica quel file e ne
-controlla lo SHA-256 prima di installare, come per i pacchetti dell'autore.
+vale SOLO se l'indirizzo sta dentro il repository o il dominio ESATTO
+dell'autore della scheda e se c'e' lo SHA-256. Il launcher poi scarica quel
+file, ricontrolla l'host finale dopo i redirect e ne controlla lo SHA-256
+prima di installare, come per i pacchetti dell'autore.
 
 Formati gia' installabili oggi, gli stessi del tasto: su Windows x64 solo
 `.exe` (NSIS/Inno, riconosciuti dal contenuto) e `.zip` portatile; su macOS
@@ -18,7 +19,9 @@ altro lavoro) e Flathub non ha hash di file, quindi non si costruisce. Le voci
 
 import json
 import re
+from urllib.error import HTTPError
 from urllib.parse import unquote, urlparse
+from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 import standard_installabile as standard
 
@@ -30,36 +33,65 @@ THIRD_SUFFIXES = {
 THIRD_KINDS = {".exe": "SetupExe", ".zip-windows": "PortableZip", ".dmg": "Dmg", ".zip-mac": "MacZip"}
 SOURCES = {"winget": "windows/x64", "homebrew": "macos/arm64"}
 SHA256_RULE = re.compile(r"[0-9a-f]{64}")
+NUMERIC_CORE = re.compile(r"[vV]?(\d+(?:\.\d+)+)")
+
+# L'architettura che il tasto serve, per sistema: solo quella, senza guest.
+THIRD_ARCH = {"windows/x64": "x64", "macos/arm64": "arm64"}
 
 
-def author_hosts(card):
-    """Host e repository dell'autore: github.com/<repo> e l'host del sito della scheda."""
-    hosts = set()
-    repo = (card.get("repo") or "").rstrip("/").lower()
-    found = standard.GITHUB_REPO.fullmatch(card.get("repo") or "")
-    if found:
-        hosts.add("github.com")
+def _site_parts(card):
+    """(host, percorso normalizzato) del sito della scheda, o (None, None)."""
     site = (card.get("website") or card.get("site") or "").strip()
-    if site:
-        try:
-            host = urlparse(site if "://" in site else f"https://{site}").hostname
-        except ValueError:
-            host = None
-        if host:
-            hosts.add(host.lower())
-    return hosts, found[1].lower() if found else None
+    if not site:
+        return None, None
+    try:
+        parsed = urlparse(site if "://" in site else f"https://{site}")
+    except ValueError:
+        return None, None
+    if not parsed.hostname:
+        return None, None
+    return parsed.hostname.lower(), normalized_path(parsed.path or "/")
 
 
-# Host condivisi tra progetti diversi: un sottodominio non prova niente (lo studio esclude «GitHub e simili»).
+# Host condivisi tra progetti diversi: qui conta anche il percorso del
+# progetto (il sito della scheda), mai il solo host.
 SHARED_HOSTS = frozenset({"github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"})
 
 
-def url_inside_author(url, card):
-    """Solo https, senza query che cambia il file, dentro il repo o il dominio dell'autore.
+def _strip_www(host):
+    return host[4:] if host.startswith("www.") else host
 
-    Vale il repository della scheda (github.com/<repo>/releases/download/…) o l'host
-    del sito della scheda con i suoi sottodomini (cdn, download, distfiles…), mai un
-    host condiviso e mai un servizio di impacchettamento di terzi.
+
+def normalized_path(raw_path):
+    """Il percorso decodificato, o None se gioca con escape o punti.
+
+    Rifiuta i separatori codificati (`%2f`, `%5c`), gli escape rimasti e i
+    segmenti `.`/`..` dopo la decodifica: `/%2e%2e/` non risale da nessuna
+    parte.
+    """
+    if re.search(r"%(2f|5c)", raw_path, re.IGNORECASE):
+        return None
+    try:
+        path = unquote(raw_path)
+    except ValueError:
+        return None
+    if "%" in path or "\\" in path:
+        return None
+    segments = [seg for seg in path.split("/") if seg not in ("", ".")]
+    if any(seg == ".." for seg in segments):
+        return None
+    return "/" + "/".join(segments)
+
+
+def url_inside_author(url, card):
+    """Solo https, indirizzo normalizzato, dentro il repo o il dominio ESATTO dell'autore.
+
+    Vale `github.com/<repo>/releases/download/…`, il percorso del progetto su
+    un host condiviso (`gitlab.com/<gruppo>/<app>/…`,
+    `sourceforge.net/projects/<app>/…`) o l'host del sito della scheda
+    (senza sottodomini qualsiasi: solo l'uguale, a meno del `www.` iniziale).
+    Niente query, frammenti, spazi né backslash: l'indirizzo che finisce
+    nell'esito e' quello giudicato qui.
     """
     try:
         parsed = urlparse(url)
@@ -67,18 +99,27 @@ def url_inside_author(url, card):
         return False
     if parsed.scheme != "https" or not parsed.hostname:
         return False
-    if parsed.fragment or "\\" in url:
+    if parsed.query or parsed.fragment or " " in url or "\\" in url:
         return False
     host = parsed.hostname.lower()
-    hosts, repo = author_hosts(card)
-    if host == "github.com" and repo:
-        return parsed.path.lower().startswith(f"/{repo}/releases/download/")
-    for site in hosts - {"github.com"}:
-        parent = site.removeprefix("www.")
-        if parent in SHARED_HOSTS:
-            if host == site:
-                return True
-        elif host == parent or host.endswith(f".{parent}"):
+    if "%" in host:
+        return False
+    path = normalized_path(parsed.path)
+    if path is None or not path.startswith("/"):
+        return False
+    found = standard.GITHUB_REPO.fullmatch(card.get("repo") or "")
+    repo = found[1].lower() if found else None
+    if found and host == "github.com":
+        return path.startswith(f"/{repo}/releases/download/")
+    site, site_path = _site_parts(card)
+    if site and host != "github.com":
+        if _strip_www(site) in SHARED_HOSTS:
+            if site_path is not None and site_path != "/":
+                return host == site and (path == site_path or path.startswith(site_path + "/"))
+        # Uguaglianza esatta a meno del `www.` iniziale da entrambi i lati:
+        # niente sottodomini qualsiasi — `attacker.element.io` non è
+        # `element.io`, mentre `www.` è solo l'alias convenzionale dello stesso sito.
+        elif _strip_www(host) == _strip_www(site):
             return True
     return False
 
@@ -88,35 +129,132 @@ def clean_sha(value):
     return text if SHA256_RULE.fullmatch(text) else None
 
 
-def file_record(source, url, sha256, size=0, kind=None, version=None):
-    """Un file indicato da winget o Homebrew: indirizzo, hash, lunghezza, tipo di installer, versione."""
-    return {"source": source, "url": url, "sha256": sha256, "size": size, "kind": kind, "version": version}
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+GITHUB_CDN = frozenset({"release-assets.githubusercontent.com", "objects.githubusercontent.com"})
+
+
+def _hop_ok(url, card, initial_host):
+    """Il salto rispetta la regola dell'autore, o e' la CDN di GitHub dopo github.com."""
+    if url_inside_author(url, card):
+        return True
+    try:
+        host = urlparse(url).hostname or ""
+    except ValueError:
+        return False
+    return initial_host == "github.com" and host.lower() in GITHUB_CDN
+
+
+def resolve_chain(url, card, limit=6):
+    """La catena dei redirect senza scaricare, salto per salto.
+
+    Ritorna `(finale, byte_totali_o_None, errore_o_None)`. Ogni salto deve
+    restare https e dentro l'autore (stessa regola dell'indirizzo iniziale);
+    l'unica eccezione e' la CDN di GitHub dopo un indirizzo github.com (e'
+    l'infrastruttura di GitHub stessa). Il finale deve rispondere 2xx. Il nome
+    del file resta quello dell'indirizzo del manifest.
+    """
+    opener = build_opener(_NoRedirect)
+    try:
+        initial_host = (urlparse(url).hostname or "").lower()
+    except ValueError:
+        return url, None, "indirizzo non valido"
+    current = url
+    for _ in range(limit + 1):
+        if not _hop_ok(current, card, initial_host):
+            return current, None, "un salto esce dal repository o dal dominio esatto dell'autore"
+        try:
+            req = Request(current, headers={"User-Agent": "ArtCraft-Launcher", "Range": "bytes=0-0"})
+            with opener.open(req, timeout=30) as response:
+                status = response.status
+                headers = response.headers
+        except HTTPError as error:
+            status, headers = error.code, error.headers or {}
+            if status not in (301, 302, 303, 307, 308):
+                return current, None, f"il file non si raggiunge (HTTP {status})"
+        except Exception as error:
+            return current, None, f"il file non si raggiunge ({error})"
+        if status in (301, 302, 303, 307, 308):
+            try:
+                location = headers.get("Location")
+            except Exception:
+                location = None
+            if not location:
+                return current, None, "redirect senza destinazione"
+            from urllib.parse import urljoin
+            current = urljoin(current, location)
+            continue
+        if status in (200, 206):
+            total = None
+            try:
+                if status == 206:
+                    ranged = headers.get("Content-Range", "")
+                    found = re.search(r"/(\d+)", ranged)
+                    total = int(found.group(1)) if found else None
+                else:
+                    lengt = headers.get("Content-Length")
+                    total = int(lengt) if lengt and lengt.isdigit() else None
+            except Exception:
+                total = None
+            return current, total, None
+        return current, None, f"il file non si scarica (HTTP {status})"
+    return current, None, "troppi redirect"
+
+
+def file_record(source, url, sha256, size=0, kind=None, version=None, arch=None, scope=None):
+    """Un file indicato da winget o Homebrew: indirizzo, hash, lunghezza, tipo, versione, arch, ambito."""
+    return {"source": source, "url": url, "sha256": sha256, "size": size,
+            "kind": kind, "version": version, "arch": arch, "scope": scope}
 
 
 # Tipi di installer winget che il launcher non installa: il contenuto non è un setup per utente.
 INSTALLER_OUT = frozenset({"msi", "msix", "msixbundle", "appx", "wix", "burn"})
 
 
+def _manifest_defaults(manifest_text):
+    """Versione, tipo e ambito del manifest (righe fuori dagli installer)."""
+    version, kind, scope = None, None, None
+    for line in str(manifest_text or "").splitlines():
+        stripped = line.strip()
+        if stripped.startswith(("- ", "#")) or ":" not in stripped:
+            continue
+        key, _, value = stripped.partition(":")
+        key = key.strip().lower()
+        value = value.strip().strip("'\"")
+        if key == "packageversion" and not version:
+            version = value
+        elif key == "installertype" and not kind:
+            kind = value
+        elif key == "scope" and not scope:
+            scope = value
+    return version, kind, scope
+
+
 def winget_installers(manifest_text):
     """Gli installer di un manifest winget, con solo la libreria standard.
 
-    Legge le righe `InstallerUrl:`, `InstallerSha256:`, `Architecture:` e
-    `InstallerType:` senza dipendenze esterne; le voci "per nome" (senza
-    indirizzo) non escono da qui.
+    Per installer: indirizzo, SHA-256, architettura, tipo e ambito (con i
+    valori del manifest quando mancano); in più la versione del pacchetto del
+    manifest. Le voci "per nome" (senza indirizzo) non escono da qui.
     """
+    version, default_kind, default_scope = _manifest_defaults(manifest_text)
     found, current = [], {}
     for line in str(manifest_text or "").splitlines():
         stripped = line.strip()
-        if stripped.startswith("- ") and current:
-            found.append(current)
-            current = {}
+        if stripped.startswith("- "):
+            if current:
+                found.append(current)
+                current = {}
             stripped = stripped[2:].strip()
         if ":" not in stripped:
             continue
         key, _, value = stripped.partition(":")
         key = key.strip().lower()
         value = value.strip().strip("'\"")
-        if key in ("installerurl", "installerate", "url"):
+        if key in ("installerurl", "url"):
             current["url"] = value
         elif key in ("installersha256", "sha256", "hash"):
             current["sha256"] = value
@@ -124,59 +262,144 @@ def winget_installers(manifest_text):
             current["arch"] = value
         elif key in ("installertype", "type"):
             current["kind"] = value
+        elif key in ("scope",):
+            current["scope"] = value
     if current:
         found.append(current)
-    return [row for row in found if row.get("url")]
+    rows = []
+    for row in found:
+        if not row.get("url"):
+            continue
+        row.setdefault("kind", default_kind)
+        row.setdefault("scope", default_scope)
+        if version is not None:
+            row["version"] = version
+        rows.append(row)
+    return rows
 
 
-def homebrew_files(cask_text):
-    """I file di un cask Homebrew (`formulae.brew.sh/api/cask/<nome>.json`)."""
+def homebrew_files(cask_text, _depth=0):
+    """I file di un cask Homebrew (`formulae.brew.sh/api/cask/<nome>.json`).
+
+    La versione del cask viaggia con ogni file; le `variations` escono come
+    file a parte. Oltre una piccola profondità ci si ferma: un JSON fatto di
+    liste annidate non abortisce il controllo.
+    """
+    if _depth > 4:
+        return []
     try:
         data = json.loads(cask_text) if isinstance(cask_text, str) else cask_text
     except (ValueError, TypeError):
         return []
     if isinstance(data, list):
-        return [row for item in data for row in homebrew_files(item)]
-    urls = data.get("url") if isinstance(data, dict) else None
-    if isinstance(urls, str):
-        urls = [urls]
-    if not isinstance(urls, list):
+        if _depth > 2:
+            return []
+        return [row for item in data for row in homebrew_files(item, _depth + 1)]
+    if not isinstance(data, dict):
         return []
-    sha = clean_sha((data.get("sha256") if isinstance(data, dict) else None))
-    return [{"url": url, "sha256": sha} for url in urls if isinstance(url, str) and url]
+    version = data.get("version")
+    rows = []
+    if isinstance(data.get("url"), str) and data.get("url"):
+        rows.append({"url": data["url"], "sha256": data.get("sha256"), "version": version})
+    for variant in (data.get("variations") or {}).values():
+        if isinstance(variant, dict) and isinstance(variant.get("url"), str) and variant.get("url"):
+            rows.append({"url": variant["url"], "sha256": variant.get("sha256"), "version": variant.get("version", version)})
+    return rows
 
 
-def pick(files, source):
-    """Il primo file col suo hash, come lo legge il launcher: niente hash, niente voce."""
+def _arch_match(arch, system):
+    return str(arch or "").strip().lower() == THIRD_ARCH[system]
+
+
+def pick(files, source, system):
+    """Il file del canale terzo per questo sistema, o None.
+
+    Su Windows solo l'installer x64 con un tipo installabile e un ambito da
+    utente (niente `machine`, niente burn/wix/msi); su Mac il file arm64, o
+    l'unico file quando il cask ne offre uno solo (universale). L'hash e la
+    versione restano quelli letti dal manifest: niente sostituzioni.
+    """
+    if SOURCES.get(source) != system:
+        return None
+    candidates = []
     for row in files or []:
         sha = clean_sha(row.get("sha256"))
-        if row.get("url") and sha:
-            return file_record(source, row["url"], sha, row.get("size") or 0)
+        if not row.get("url") or not sha:
+            continue
+        kind = str(row.get("kind") or "").strip().lower()
+        if kind in INSTALLER_OUT:
+            continue
+        if str(row.get("scope") or "").strip().lower() == "machine":
+            continue
+        record = file_record(source, row["url"], sha, row.get("size") or 0,
+                             kind=row.get("kind"), version=row.get("version"),
+                             arch=row.get("arch"), scope=row.get("scope"))
+        candidates.append(record)
+    if system == "windows/x64":
+        for record in candidates:
+            if _arch_match(record["arch"], system):
+                return record
+        return None
+    if len(candidates) == 1:
+        return candidates[0]
+    for record in candidates:
+        name = record["url"].rsplit("/", 1)[-1].split("?", 1)[0]
+        try:
+            name = unquote(name)
+        except ValueError:
+            continue
+        if standard.platform_fit(name, system) == 0:
+            return record
     return None
+
+
+def _numeric_core(text):
+    """Il cuore numerico iniziale (`1.2.3.4`) di un tag o di una versione, o None."""
+    found = NUMERIC_CORE.match(str(text or "").replace("_", ".").split(",")[0].strip())
+    return found.group(1) if found else None
 
 
 def evaluate(card, stars, release, system, today, third, preferred=None, former=()):
     """Lo standard per un file di winget/Homebrew: come `standard.evaluate`.
 
-    `third` e' `file_record(source, url, sha256)`. Rifiuta l'indirizzo fuori
-    dall'autore, l'hash mancante o diverso, i formati fuori elenco e le voci
-    "per nome". Il resto (stelle, release stabile e recente, componente per
-    sistema e chip) e' quello dello standard, riusato.
+    `third` e' `file_record(source, url, sha256)` con versione dal manifest.
+    Rifiuta l'indirizzo fuori dall'autore, l'hash mancante, i formati e i tipi
+    fuori elenco, gli scope da macchina, il file di un'altra versione o
+    architettura e le voci "per nome". Il resto (stelle, release stabile e
+    recente, componente per sistema e chip) e' quello dello standard, riusato.
     """
     def no(why, **extra):
         return {"passes": False, "why": why, **extra}
 
-    sha = clean_sha((third or {}).get("sha256")) if third else None
-    if not third or not third.get("url") or not sha:
+    if not third or not third.get("url") or not clean_sha(third.get("sha256")):
         return no("hash mancante per il file del canale terzo")
     if SOURCES.get(third.get("source")) != system:
         return no("canale terzo di un altro sistema")
     if str(third.get("kind") or "").strip().lower() in INSTALLER_OUT:
         return no("il launcher non installa questo tipo di installer da canale terzo")
+    if str(third.get("scope") or "").strip().lower() == "machine":
+        return no("il launcher installa solo per l'utente, non per la macchina")
     if not url_inside_author(third["url"], card):
-        return no("indirizzo fuori dal repository o dal dominio dell'autore")
+        return no("indirizzo fuori dal repository o dal dominio esatto dell'autore")
+    if system == "windows/x64" and not _arch_match(third.get("arch"), system):
+        return no("installer di un'altra architettura")
+    if not third.get("version"):
+        return no("il manifest non dice la versione del file")
+    tag = release.get("tag_name")
+    if tag is None:
+        return no("nessuna release")
+    # Il launcher legge la versione solo da un tag in chiaro (`version::parse`): un tag che non si
+    # legge non installa mai («la versione scelta non è ancora disponibile»), quindi niente tasto.
+    if not re.fullmatch(r"[vV]?\d+(?:\.\d+){1,3}", str(tag)):
+        return no("tag che il launcher non legge come versione")
+    wanted, tagged = _numeric_core(third["version"]), _numeric_core(tag)
+    if not wanted or not tagged or wanted != tagged:
+        return no("il file del canale terzo non è della versione della release")
     raw = third["url"].rsplit("/", 1)[-1].split("?", 1)[0].split("#", 1)[0]
-    name = unquote(raw)
+    try:
+        name = unquote(raw)
+    except ValueError:
+        return no("nome del file illeggibile")
     if "%" in name or not name or "/" in name:
         return no("nome del file illeggibile o con sequenze di escape")
     suffix = standard.suffix_of(name, system)
@@ -192,7 +415,7 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
         return no("ultima release non stabile")
     age = standard.age_days(release, today)
     if age is None or age > standard.RELEASE_MAX_DAYS:
-        return no(f"release più vecchia di {standard.RELEASE_MAX_DAYS} giorni")
+        return no("release più vecchia di 1095 giorni")
     names = standard.aliases(card, former)
     if standard.platform_fit(name, system) is None or not standard.same_component(name, names):
         picked = preferred or ""
@@ -201,22 +424,8 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
         name = picked
     if not third.get("size"):
         return no("lunghezza del file sconosciuta")
-    tag = release.get("tag_name")
-    if tag is None:
-        return no("nessuna release")
-    # Il launcher legge la versione solo da un tag in chiaro (`version::parse`): un tag che non si
-    # legge non installa mai («la versione scelta non è ancora disponibile»), quindi non prende il tasto.
-    if not re.fullmatch(r"[vV]?\d+\.\d+(?:\.\d+)?", str(tag)):
-        return no("tag che il launcher non legge come versione")
-    # Il file del canale terzo deve essere della stessa versione della release legata: tag e
-    # file viaggiano insieme come nel digest, o l'esito descriverebbe un pacchetto di un'altra versione.
-    if third.get("version"):
-        wanted = re.search(r"(\d+\.\d+(?:\.\d+)?)", str(third["version"]).replace("_", "."))
-        tagged = re.search(r"(\d+\.\d+(?:\.\d+)?)", str(tag).replace("_", "."))
-        if not wanted or not tagged or wanted.group(1) != tagged.group(1):
-            return no("il file del canale terzo non è della versione della release")
     kind = THIRD_KINDS[".zip-windows" if suffix == ".zip" and system == "windows/x64"
                        else ".zip-mac" if suffix == ".zip" else suffix]
-    return {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": sha,
+    return {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": clean_sha(third["sha256"]),
             "bytes": third.get("size") or 0, "url": third["url"], "source": third["source"],
             "release_date": (release.get("published_at") or "")[:10]}

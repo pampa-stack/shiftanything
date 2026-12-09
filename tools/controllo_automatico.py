@@ -201,14 +201,16 @@ def downloadable(url):
         return False
 
 
-def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None):
+def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None, resolve=None):
     """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`.
 
     `third_party` è `{id: {sistema: file_record}}` dai manifest winget o dai
     cask Homebrew: quando lo standard GitHub non passa, la fonte terza vale
-    solo dentro il repository o il dominio dell'autore e con lo SHA-256.
+    solo dentro il repository o il dominio esatto dell'autore e con lo
+    SHA-256. `resolve` segue i redirect senza scaricare (per i test).
     """
     fetcher, head = fetcher or fetch_text, head or downloadable
+    resolve = resolve or third.resolve_chain
     result = {system: {} for system in standard.SYSTEMS}
     for card in cards:
         if not repository(card):
@@ -226,8 +228,15 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, thir
                 if candidate is not None:
                     row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
                                          candidate, preferred=picks.get(card["id"], {}).get(system))
-            if row["passes"] and not head(row["url"]):
-                row = {"passes": False, "why": "il file non si scarica"}
+            if row["passes"]:
+                if row.get("source") in ("winget", "homebrew"):
+                    final, total, error = resolve(row["url"], card)
+                    if error is not None:
+                        row = {"passes": False, "why": error}
+                    elif total is not None and total != row["bytes"]:
+                        row = {"passes": False, "why": "il canale terzo annuncia un'altra lunghezza"}
+                elif not head(row["url"]):
+                    row = {"passes": False, "why": "il file non si scarica"}
             result[system][card["id"]] = row
     return result
 
@@ -316,10 +325,10 @@ def mac_identity(reading, app_id):
 
 
 def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
-          third_party=None):
+          third_party=None, resolve=None):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
-    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party)
+    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party, resolve)
     # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
     auto, taken = {}, dict((picks or {}).get("_bundles", {}))
     for system, rows in results.items():

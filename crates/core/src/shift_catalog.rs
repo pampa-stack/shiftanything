@@ -429,9 +429,13 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && entry.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
                     && match entry.source {
                         auto::Source::Digest => entry.url.is_none(),
-                        auto::Source::Winget | auto::Source::Homebrew => {
-                            entry.url.as_deref().is_some_and(|url| url.starts_with("https://") && !url.contains([' ', '\\', '?', '#']))
-                        }
+                        auto::Source::Winget | auto::Source::Homebrew => entry.url.as_deref().is_some_and(|url| {
+                            url.starts_with("https://")
+                                && !url.contains([' ', '\\', '?', '#'])
+                                && !url.to_ascii_lowercase().contains("%2e")
+                                && !url.contains("/../")
+                                && !url.contains("/./")
+                        }),
                     }
                     && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
                     && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)

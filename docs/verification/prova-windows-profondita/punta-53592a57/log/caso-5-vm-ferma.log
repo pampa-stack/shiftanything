@@ -1,0 +1,112 @@
+BUILT-FROM commit=5189aaf042148bf7635a26141ee4d88776cb0706 launcher-binary-sha256=51f5c3f917b23b0d5cc3d21d1b5dc50e05f461c0876ec9a1ec89bd7479e2e4dc
+LOOK A files=43088 at 2026-12-09T06:53:15.9825987-08:00
+MEASURE_EXIT=0 WALL_SECONDS=623.8
+DEEP_LIMIT 1000000
+QUIET whesvc/pool_tags_summary [txt,csv,log,json,etl]: Windows writes its pool-tag summary there by itself every 31 minutes
+QUIET microsoft/windows/apprepository [srd,srd-shm,srd-wal,edb,log,jrs,chk,xml,txt]: the app repository Windows keeps for installed packages, rewritten in the background
+QUIET microsoft/edgeupdate/log [log,txt]: Edge's updater logs, written whenever it checks for an update
+QUIET microsoft/user account pictures [jpg,jpeg,png,bmp]: the account pictures Windows refreshes by itself
+QUIET microsoft/windows defender [log,txt,etl,dat,tmp,xml,db,bak]: Defender's logs and state files
+QUIET microsoft/windows/wer [wer,txt,log,dmp,hdmp,xml,etl,tmp]: Windows Error Reporting's queue of reports
+QUIET microsoft/network/downloader [dat,log,tmp,db]: BITS' state files, rewritten while anything downloads
+QUIET microsoft/search/data [edb,log,jrs,chk,db,sqlite,blb,gthr,crwl]: the Windows Search index
+QUIET microsoft/diagnosis [json,log,etl,txt,dat,db,tmp,xml]: diagnostic data Windows collects
+QUIET usoprivate [log,etl,txt,dat,xml,json,db]: Update Orchestrator's state
+QUIET usoshared [log,etl,txt,dat,xml,json,db]: Update Orchestrator's logs
+NOT_READ microsoft/windows defender/platform: Defender's own platform updates: only SYSTEM and administrators can write there
+NOT_READ microsoft/windows defender/definition updates: Defender's signature updates: only SYSTEM and administrators can write there
+NOT_READ microsoft/windows defender/scans: Defender's scan history: only SYSTEM can write there
+NOT_READ microsoft/windows defender/quarantine: Defender's quarantine: only SYSTEM can write there
+READ 1 ms=174 entries=25032 registry_values=2475 files_and_folders=22557 uninstall_keys=121 top_level_folders=49
+READ 2 ms=155 entries=25032 registry_values=2475 files_and_folders=22557 uninstall_keys=121 top_level_folders=49
+DIFF first-vs-last count=0
+LOOK B files=43088 at 2026-12-09T07:03:42.9889458-08:00
+FILE_CHANGES_TOTAL=0 (added 0, changed 0, gone 0)
+### by folder (the first 4 parts of the path) and extension
+### every changed path (up to 150)
+### who may write in the Defender folders (icacls, then a real write as the standard user W7Std)
+--- C:\ProgramData\Microsoft\Windows Defender\Platform
+C:\ProgramData\Microsoft\Windows Defender\Platform NT SERVICE\TrustedInstaller:(I)(F)
+                                                   NT SERVICE\TrustedInstaller:(I)(OI)(CI)(IO)(F)
+                                                   NT AUTHORITY\SYSTEM:(I)(F)
+                                                   NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                   BUILTIN\Administrators:(I)(F)
+                                                   BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+STD_USER_WRITE Platform exit=0 Access is denied. file_exists=False
+--- C:\ProgramData\Microsoft\Windows Defender\Definition Updates
+C:\ProgramData\Microsoft\Windows Defender\Definition Updates NT SERVICE\TrustedInstaller:(F)
+                                                             NT SERVICE\TrustedInstaller:(OI)(CI)(IO)(F)
+                                                             NT AUTHORITY\SYSTEM:(F)
+                                                             NT AUTHORITY\SYSTEM:(OI)(CI)(IO)(F)
+                                                             BUILTIN\Administrators:(F)
+                                                             BUILTIN\Administrators:(OI)(CI)(IO)(F)
+                                                             BUILTIN\Users:(RX)
+                                                             BUILTIN\Users:(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+STD_USER_WRITE Definition Updates exit=0 Access is denied. file_exists=False
+--- C:\ProgramData\Microsoft\Windows Defender\Scans
+C:\ProgramData\Microsoft\Windows Defender\Scans NT SERVICE\TrustedInstaller:(I)(F)
+                                                NT SERVICE\TrustedInstaller:(I)(OI)(CI)(IO)(F)
+                                                NT AUTHORITY\SYSTEM:(I)(F)
+                                                NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                BUILTIN\Administrators:(I)(F)
+                                                BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+STD_USER_WRITE Scans exit=0 Access is denied. file_exists=False
+--- C:\ProgramData\Microsoft\Windows Defender\Quarantine
+C:\ProgramData\Microsoft\Windows Defender\Quarantine NT SERVICE\TrustedInstaller:(I)(F)
+                                                     NT SERVICE\TrustedInstaller:(I)(OI)(CI)(IO)(F)
+                                                     NT AUTHORITY\SYSTEM:(I)(F)
+                                                     NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                                                     BUILTIN\Administrators:(I)(F)
+                                                     BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+STD_USER_WRITE Quarantine exit=0 Access is denied. file_exists=False
+--- C:\ProgramData\Microsoft\Windows\WER
+C:\ProgramData\Microsoft\Windows\WER NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                     BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                     BUILTIN\Users:(I)(OI)(CI)(RX)
+                                     Everyone:(I)(OI)(CI)(RX)
+
+Successfully processed 1 files; Failed processing 0 files
+--- C:\ProgramData\Whesvc\pool_tags_summary
+C:\ProgramData\Whesvc\pool_tags_summary NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+                                        BUILTIN\Administrators:(I)(OI)(CI)(F)
+                                        CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+                                        BUILTIN\Users:(I)(OI)(CI)(RX)
+                                        BUILTIN\Users:(I)(CI)(WD,AD,WEA,WA)
+
+Successfully processed 1 files; Failed processing 0 files
+--- C:\ProgramData\Microsoft\Windows\AppRepository
+C:\ProgramData\Microsoft\Windows\AppRepository NT SERVICE\TrustedInstaller:(F)
+                                               NT SERVICE\TrustedInstaller:(CI)(IO)(F)
+                                               NT AUTHORITY\SYSTEM:(M)
+                                               NT AUTHORITY\SYSTEM:(OI)(CI)(IO)(F)
+                                               BUILTIN\Administrators:(RX)
+                                               BUILTIN\Administrators:(OI)(CI)(IO)(GR,GE)
+                                               S-1-15-3-1024-3635283841-2530182609-996808640-1887759898-3848208603-3313616867-983405619-2501854204:(RX)
+                                               S-1-15-3-1024-3635283841-2530182609-996808640-1887759898-3848208603-3313616867-983405619-2501854204:(OI)(CI)(IO)(GR,GE)
+
+Successfully processed 1 files; Failed processing 0 files
+--- C:\ProgramData\USOPrivate
+C:\ProgramData\USOPrivate BUILTIN\Administrators:(RX)
+                          BUILTIN\Administrators:(OI)(CI)(IO)(GR,GE)
+                          BUILTIN\Administrators:(OI)(CI)(IO)(DE)
+                          BUILTIN\Users:(RX)
+                          BUILTIN\Users:(OI)(CI)(IO)(GR,GE)
+                          APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(RX)
+                          APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES:(OI)(CI)(IO)(GR,GE)
+                          APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APPLICATION PACKAGES:(RX)
+                          APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APPLICATION PACKAGES:(OI)(CI)(IO)(GR,GE)
+                          NT AUTHORITY\SYSTEM:(F)
+                          NT AUTHORITY\SYSTEM:(OI)(CI)(IO)(F)
+                          NT SERVICE\TrustedInstaller:(F)
+                          NT SERVICE\TrustedInstaller:(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+WHOAMI_ADMIN=True (this job's token)

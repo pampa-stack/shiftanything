@@ -425,6 +425,20 @@ struct InstallRequest<'a> {
     signature: Option<&'a artcraft_launcher_core::nightly::Download>,
 }
 
+/// Runs the generic install on the package the automatic check passed ([`crate::windows_generic`]).
+#[cfg(windows)]
+fn install_standard(
+    app: &CraftApp,
+    package: Option<&artcraft_launcher_core::windows_generic::Package>,
+    file: &Path,
+    paths: &Paths,
+    previous: Option<&Record>,
+    accept: crate::windows_generic::Accept<'_>,
+) -> Result<Option<Record>, String> {
+    let package = package.ok_or("The checked package is not there any more.")?;
+    crate::windows_generic::install(app, package, file, paths, &crate::windows_generic::RealSystem, previous, accept).map(Some)
+}
+
 fn install_at_with_profile(
     request: InstallRequest<'_>,
     job: &mut Job<'_>,
@@ -642,7 +656,16 @@ fn install_at_with_profile(
             )
         });
     }
+    // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
+    // person's own account by the generic install, whatever its format.
+    #[cfg(windows)]
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind);
     let result = match kind {
+        #[cfg(windows)]
+        PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
+            let mut accept = |record: &Record, _registered: Option<&str>| commit.as_deref_mut().map_or(Ok(()), |commit| commit(record));
+            install_standard(app, standard.as_ref(), &file, job.paths, previous, &mut accept)
+        }
         // An app installed with the person's consent has its own checks.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
@@ -1809,6 +1832,13 @@ pub fn uninstall(
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
     match installed.source {
+        #[cfg(windows)]
+        InstallSource::Launcher if record.is_some() && crate::windows_generic::installed_here(app, paths) => crate::windows_generic::remove(
+            app,
+            record.ok_or("the launcher has no record of these files")?,
+            paths,
+            &crate::windows_generic::RealSystem,
+        ),
         #[cfg(windows)]
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::PortableZip) => {
             crate::portable::remove(app, record.ok_or("the launcher has no record of these files")?)

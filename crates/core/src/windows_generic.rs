@@ -110,6 +110,64 @@ impl Kind {
     }
 }
 
+/// What an entry of the signed list says its package is. The automatic check knows a package by its format only (`Msi`,
+/// `PortableZip`, `SetupExe`), so a setup program is declared without its family: NSIS or Inno, whichever the file turns out
+/// to be.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Declared {
+    Nsis,
+    Inno,
+    /// A setup program, NSIS or Inno.
+    Setup,
+    Msi,
+    Zip,
+}
+
+impl Declared {
+    /// The format of the automatic check (`PackageKind`) as the kind it declares, for the formats the generic install runs.
+    pub fn of_format(kind: crate::PackageKind) -> Option<Self> {
+        match kind {
+            crate::PackageKind::Msi => Some(Self::Msi),
+            crate::PackageKind::PortableZip => Some(Self::Zip),
+            crate::PackageKind::SetupExe => Some(Self::Setup),
+            _ => None,
+        }
+    }
+
+    /// Whether a file of kind `found` is what was declared.
+    pub fn accepts(self, found: Kind) -> bool {
+        match self {
+            Self::Nsis => found == Kind::Nsis,
+            Self::Inno => found == Kind::Inno,
+            Self::Setup => matches!(found, Kind::Nsis | Kind::Inno),
+            Self::Msi => found == Kind::Msi,
+            Self::Zip => found == Kind::Zip,
+        }
+    }
+
+    /// The words for the declared kind in messages.
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Nsis => Kind::Nsis.label(),
+            Self::Inno => Kind::Inno.label(),
+            Self::Setup => "setup program (NSIS or Inno Setup)",
+            Self::Msi => Kind::Msi.label(),
+            Self::Zip => Kind::Zip.label(),
+        }
+    }
+}
+
+impl From<Kind> for Declared {
+    fn from(kind: Kind) -> Self {
+        match kind {
+            Kind::Nsis => Self::Nsis,
+            Kind::Inno => Self::Inno,
+            Kind::Msi => Self::Msi,
+            Kind::Zip => Self::Zip,
+        }
+    }
+}
+
 /// One entry of the signed list: what to install, as data.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Package {
@@ -122,7 +180,7 @@ pub struct Package {
     /// The file's size in bytes.
     pub size: u64,
     /// The kind the entry declares.
-    pub kind: Kind,
+    pub kind: Declared,
 }
 
 impl Package {
@@ -148,9 +206,20 @@ impl Package {
         Ok(())
     }
 
+    /// The package an entry of the automatic check describes, for the formats the generic install runs.
+    pub fn from_check(entry: &crate::auto_check::AutoCheck) -> Option<Self> {
+        Some(Self {
+            tag: entry.tag.clone(),
+            file: entry.asset.clone(),
+            sha256: entry.sha256.clone(),
+            size: entry.size,
+            kind: Declared::of_format(entry.kind)?,
+        })
+    }
+
     /// Whether the kind the entry declares is the kind the file is; the sentence for the user when it is not.
     pub fn agrees_with(&self, found: Kind) -> Result<(), String> {
-        if self.kind == found {
+        if self.kind.accepts(found) {
             return Ok(());
         }
         Err(format!("The list says this package is a {} but the downloaded file is a {}. It was not run.", self.kind.label(), found.label()))
@@ -739,7 +808,7 @@ mod tests {
     }
 
     fn package() -> Package {
-        Package { tag: "v1.2.3".into(), file: "app-setup.exe".into(), sha256: "a".repeat(64), size: 10, kind: Kind::Nsis }
+        Package { tag: "v1.2.3".into(), file: "app-setup.exe".into(), sha256: "a".repeat(64), size: 10, kind: Declared::Nsis }
     }
 
     #[test]
@@ -863,6 +932,25 @@ mod tests {
         ] {
             assert!(bad.check().is_err(), "{bad:?}");
         }
+    }
+
+    #[test]
+    fn a_setup_is_declared_by_format_alone_and_either_family_matches_it() {
+        use crate::PackageKind;
+        assert_eq!(Declared::of_format(PackageKind::SetupExe), Some(Declared::Setup));
+        assert_eq!(Declared::of_format(PackageKind::Msi), Some(Declared::Msi));
+        assert_eq!(Declared::of_format(PackageKind::PortableZip), Some(Declared::Zip));
+        for other in [PackageKind::AppImage, PackageKind::Dmg, PackageKind::Deb] {
+            assert_eq!(Declared::of_format(other), None, "{other:?}");
+        }
+        assert!(Declared::Setup.accepts(Kind::Nsis) && Declared::Setup.accepts(Kind::Inno));
+        assert!(!Declared::Setup.accepts(Kind::Msi) && !Declared::Setup.accepts(Kind::Zip));
+        assert!(!Declared::Msi.accepts(Kind::Zip) && !Declared::Zip.accepts(Kind::Nsis));
+        // a setup declared by format that turns out to be an MSI is refused, with both words in the sentence
+        let entry = Package { kind: Declared::Setup, ..package() };
+        let refused = entry.agrees_with(Kind::Msi).unwrap_err();
+        assert!(refused.contains("setup program") && refused.contains("Windows Installer") && refused.ends_with("not run."), "{refused}");
+        assert!(entry.agrees_with(Kind::Inno).is_ok());
     }
 
     #[test]

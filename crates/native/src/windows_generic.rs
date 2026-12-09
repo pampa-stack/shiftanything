@@ -22,8 +22,9 @@ use std::io::{Read, Write};
 use std::path::{Component, Path, PathBuf};
 use std::time::{Duration, Instant};
 
+use artcraft_launcher_core::release::{Asset, Release};
 use artcraft_launcher_core::windows_generic::{self as generic, Kind, Package};
-use artcraft_launcher_core::{CraftApp, PackageKind};
+use artcraft_launcher_core::{Arch, CraftApp, Os, PackageKind, Platform};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -79,6 +80,26 @@ pub trait System {
 
 /// What the caller sees before an install is final, to refuse it: the record, and the version the program registered.
 pub type Accept<'a> = &'a mut dyn FnMut(&Record, Option<&str>) -> Result<(), String>;
+
+/// The package the signed list's automatic check passed for `app` on Windows x64, when `asset` of `release` is that package
+/// (the same tag, file and published hash) and no reviewed recipe of the app's own takes this install: the data the generic
+/// install runs on. `None` means the install goes the way it always went.
+pub fn standard_package(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind) -> Option<Package> {
+    use artcraft_launcher_core::release::{reviewed_windows_msi_repo, reviewed_windows_setup_repo, reviewed_windows_zip_repo};
+    if reviewed_windows_msi_repo(app.id).is_some() || reviewed_windows_setup_repo(app.id).is_some() || reviewed_windows_zip_repo(app.id).is_some() {
+        return None;
+    }
+    let platform = Platform { os: Os::Windows, arch: Arch::X64 };
+    let stems: Vec<&str> = app.stems().collect();
+    let auto = artcraft_launcher_core::auto_check::active();
+    let entry = artcraft_launcher_core::auto_check::passed_entry(&auto, &stems, platform, release, asset, kind)?;
+    Package::from_check(entry)
+}
+
+/// Whether the launcher's own record of generic installs has `app`: such a copy is removed by [`remove`].
+pub fn installed_here(app: &CraftApp, paths: &Paths) -> bool {
+    load(paths).contains_key(app.id)
+}
 
 /// What the launcher keeps about one generic install, beside the manifest.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -428,6 +449,14 @@ pub fn install(
     if let Some(refusal) = identified.elevation_refusal(app.name) {
         return Err(refusal);
     }
+    // A newer MSI is a new product as far as the launcher can tell: the one that was there goes first, by its own code.
+    let previous = match previous {
+        Some(record) if kind == Kind::Msi && record.kind == PackageKind::Msi => {
+            remove(app, record, paths, system)?;
+            None
+        }
+        other => other,
+    };
     let stored = load(paths);
     if let Some(record) = previous {
         let same = stored.get(app.id).is_some_and(|saved| saved.kind == kind_name(kind));

@@ -855,6 +855,18 @@ mod tests {
             assert!(catalog.verified["linux"]["x64"].contains("alpha"), "{why}: the proven list stands");
         }
         assert!(file(good.clone(), "linux", "arm64").unwrap().auto_checked.is_empty(), "no format is proven on Linux arm64");
+        // Windows x64 takes the three formats the generic install runs, and nothing it does not (a disk image, an MSIX)
+        let windows = |kind: &str, asset: &str| serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": asset, "kind": kind, "sha256": "a".repeat(64), "size": 5, "source": "digest", "sample": false});
+        for (kind, asset) in [("SetupExe", "alpha-1.0-setup.exe"), ("Msi", "alpha-1.0.msi"), ("PortableZip", "alpha-1.0-win-x64.zip")] {
+            assert_eq!(file(windows(kind, asset), "windows", "x64").unwrap().auto_checked["windows"]["x64"].len(), 1, "{kind}");
+        }
+        for kind in ["Dmg", "MacZip", "AppImage", "Deb"] {
+            assert!(file(windows(kind, "alpha-1.0.dmg"), "windows", "x64").unwrap().auto_checked.is_empty(), "{kind} is not a Windows format");
+        }
+        assert!(
+            file(windows("SetupExe", "alpha-1.0-setup.exe"), "windows", "arm64").unwrap().auto_checked.is_empty(),
+            "nothing is proven on Windows arm64"
+        );
         assert!(file(good, "android", "x64").unwrap().auto_checked.is_empty(), "an unknown system is dropped");
     }
 

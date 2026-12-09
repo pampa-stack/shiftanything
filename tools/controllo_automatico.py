@@ -52,7 +52,11 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"}), "macos/arm64": frozenset({"Dmg", "MacZip"})}
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
+                "windows/x64": frozenset({"Msi", "PortableZip", "SetupExe"})}
+# Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
+# ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente.
+WINDOWS_KINDS = {".msi": "Msi", ".exe": "SetupExe", ".zip": "PortableZip"}
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
                    "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
@@ -219,8 +223,13 @@ def entry_of(app_id, system, row, mac, today):
         if row["suffix"] != ".appimage" or not row["asset"].endswith(".AppImage"):
             return None, f"il launcher installa senza ricetta solo AppImage, non {row['suffix']}"
         return {**base, "kind": kind, "sample": in_sample(app_id)}, ""
+    if system == "windows/x64":
+        windows_kind = WINDOWS_KINDS.get(row["suffix"])
+        if windows_kind is None or not row["asset"].lower().endswith(row["suffix"]):
+            return None, f"il launcher non installa un pacchetto {row['suffix']} su Windows"
+        return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
     if system != "macos/arm64":
-        return None, "Windows: nessuna installazione generica"
+        return None, "sistema senza installazione senza ricetta"
     reading = mac.get(app_id)
     if not reading or reading.get("sha256") != row["sha256"]:
         return None, "pacchetto Mac non ancora letto"
@@ -418,6 +427,35 @@ def counts(verified, auto=None, today=None):
     return rows
 
 
+def windows_da_esiti(esiti, cards, verified, auto, today):
+    """Le voci Windows x64 per gli esiti dello standard che passano, senza nuove richieste: tag, file, hash e byte sono quelli
+    già misurati (`esiti.json`). Tocca solo Windows x64 del dato e di `esiti`; i motivi per cui un esito che passa non offre il
+    tasto vanno nel suo `note`."""
+    ids = {card["id"] for card in cards}
+    rows = esiti["systems"]["windows/x64"]
+    entries = {}
+    for app_id, row in sorted(rows.items()):
+        if not row.get("passes") or app_id not in ids or proven(verified, "windows/x64", app_id):
+            continue
+        suffix = Path(row["asset"].lower()).suffix
+        entry, note = entry_of(app_id, "windows/x64", {**row, "suffix": suffix}, {}, today)
+        row["offered"] = bool(entry)
+        if note:
+            row["note"] = note
+        else:
+            row.pop("note", None)
+        if entry:
+            entries[app_id] = entry
+    merged = {os_name: {arch: dict(found) for arch, found in archs.items()} for os_name, archs in auto.items()}
+    merged.setdefault("windows", {})["x64"] = entries
+    summary = {}
+    for row in rows.values():
+        key = ("passa, con tasto" if row.get("offered") else "passa, senza tasto") if row.get("passes") else row["why"]
+        summary[key] = summary.get(key, 0) + 1
+    esiti["summary"]["windows/x64"] = {"non_provate": len(rows), **dict(sorted(summary.items()))}
+    return merged
+
+
 def sample_list(auto):
     """Il campione da provare per formato: gli id con `sample: true`."""
     by_kind = {}
@@ -446,6 +484,9 @@ def main(argv=None):
     commands.choices["build"].add_argument("--report", type=Path, default=REPORT)
     for name in ("counts", "campione", "check"):
         commands.add_parser(name).add_argument("--auto", default=str(AUTO))
+    from_esiti = commands.add_parser("windows-da-esiti", help="le voci Windows x64 dagli esiti già misurati, senza richieste")
+    from_esiti.add_argument("--auto", default=str(AUTO))
+    from_esiti.add_argument("--esiti", type=Path, default=REPORT / "esiti.json")
     args = parser.parse_args(argv)
     try:
         if args.command in ("build", "picks", "mac-list"):
@@ -471,6 +512,16 @@ def main(argv=None):
                 summary = write_report(args.report, results, repo_list(cards, verified, results, mac), mac, today)
                 print(json.dumps(summary, indent=2, ensure_ascii=False))
             print(f"{cache.calls} richieste all'API di GitHub")
+        elif args.command == "windows-da-esiti":
+            cards, verified = read_json(CARDS), read_json(VERIFIED)
+            esiti = read_json(args.esiti)
+            today = datetime.fromisoformat(esiti["date"]).date()
+            auto = read_json(args.auto) if Path(args.auto).exists() else {}
+            merged = windows_da_esiti(esiti, cards, verified, auto, today)
+            validate(merged, {card["id"] for card in cards}, verified)
+            write(merged, args.auto)
+            write(esiti, args.esiti)
+            print(json.dumps(esiti["summary"]["windows/x64"], indent=2, ensure_ascii=False))
         elif args.command == "counts":
             auto = read_json(args.auto) if Path(args.auto).exists() else {}
             print(json.dumps(counts(read_json(VERIFIED), auto), indent=2))

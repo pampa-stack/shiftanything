@@ -38,7 +38,7 @@ fn sha(bytes: &[u8]) -> String {
 
 /// The data of an entry for `bytes`, declared as `kind`.
 fn entry(bytes: &[u8], kind: Kind) -> Package {
-    Package { tag: "v1.2.3".into(), file: "demo-setup.exe".into(), sha256: sha(bytes), size: bytes.len() as u64, kind }
+    Package { tag: "v1.2.3".into(), file: "demo-setup.exe".into(), sha256: sha(bytes), size: bytes.len() as u64, kind: kind.into() }
 }
 
 struct World {

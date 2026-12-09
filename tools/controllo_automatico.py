@@ -1,26 +1,29 @@
 """Controllo automatico per offrire «Installa» senza prova completa (#208).
 
 Un'app riceve «Installa» su un sistema se è provata (ricevuta, `verified-platforms.json`) OPPURE se
-passa questo controllo: la sua release stabile ha il pacchetto che il launcher sceglierebbe su quel
-sistema (lo sceglie `crates/core` con le sue regole, dall'esempio `auto_check`), in un formato già
-provato lì, e qualcuno ha pubblicato l'hash di quel file. Senza nessuno dei due non si offre
-(regola 15). L'utente vede solo «Installa»: questo dato è interno, mai un'etichetta.
+passa lo standard di `standard_installabile.py` (stelle, release stabile recente, pacchetto del suo
+componente per quel sistema e chip, hash pubblicato, file scaricabile) e il launcher sa installare quel
+pacchetto senza niente scritto apposta: su Linux x64 un AppImage; su macOS arm64 un'immagine disco o
+uno zip con una sola app Developer ID notarizzata, letta senza aprirla da `lettura_statica_mac.py`.
+Windows entra nell'elenco dello standard e nei conteggi, senza tasto. L'utente vede solo «Installa»:
+questo dato è interno, mai un'etichetta.
 
-L'hash. Il digest dell'API di GitHub basta: è l'hash del file salvato, calcolato da GitHub. Con il
-solo `SHA256SUMS.txt` dell'editore (il file che il launcher legge) si scarica il pacchetto a pezzi
-in memoria, lo si confronta e non resta nulla su disco. Senza un hash pubblicato non c'è esito.
+Il pacchetto. Per le app con una ricetta si chiede prima a `select_asset` di `crates/core` (esempio
+`auto_check`, serve cargo; `--picks` rilegge un risultato salvato); per le altre lo sceglie lo
+standard. L'hash è il digest che l'API di GitHub calcola sul file salvato; se la release ha anche
+`SHA256SUMS`, i due devono coincidere.
 
-L'esito lega tag, file e hash: il launcher offre solo quel pacchetto, una release nuova vuole un
-controllo nuovo e dopo 30 giorni l'esito scade. Il campione delle prove complete è stabile:
-`sha256(id) % 10 == 0` (circa 1 su 10 per formato), scritto nel dato con `sample: true`.
+L'esito lega tag, file e hash: il launcher offre solo quel pacchetto e dopo 30 giorni l'esito scade.
+Un esito che non passa più resta nel dato già scaduto: non offre niente, ma l'app installata prima
+resta gestita. Un pacchetto Mac che chiede una regola che il launcher non ha entra con `rule` e non
+offre niente. Il campione delle prove complete è stabile: `sha256(id) % 10 == 0`.
 
-    python3 tools/controllo_automatico.py build [--limit N] [--only id,id] [--out PERCORSO]
-    python3 tools/controllo_automatico.py counts [--auto PERCORSO]
-    python3 tools/controllo_automatico.py campione [--auto PERCORSO]
-    python3 tools/controllo_automatico.py check [--auto PERCORSO]
+    python3 tools/controllo_automatico.py build --cache CARTELLA [--mac esiti-mac.json] [--picks F]
+    python3 tools/controllo_automatico.py picks --cache CARTELLA --out F    (dove c'è cargo)
+    python3 tools/controllo_automatico.py mac-list --cache CARTELLA --out F
+    python3 tools/controllo_automatico.py counts | campione | check
 
-`build` fa una sola richiesta a GitHub per app candidata (mai un ciclo) e due passaggi
-dell'esempio Rust: il primo coi digest, il secondo col `SHA256SUMS` di chi non ne aveva.
+`build` fa al massimo una richiesta all'API per repository (mai un ciclo), tenuta in `--cache`.
 """
 
 import argparse
@@ -29,35 +32,37 @@ import json
 import re
 import subprocess
 import sys
-import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import aggiorna_release as releases  # riuso: lettura delle release di GitHub (#208)
+import standard_installabile as standard
 
 ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "crates" / "core" / "curated.json"
 VERIFIED = ROOT / "apps" / "shiftanything-tauri-proof" / "verified-platforms.json"
 AUTO = ROOT / "apps" / "shiftanything-tauri-proof" / "auto-checked-platforms.json"
+REPORT = ROOT / "docs" / "verification" / "standard-installabile"
 STALE_DAYS = 30  # la stessa soglia di `STALE_AFTER_DAYS` in crates/core/src/auto_check.rs
 SHA256_RULE = re.compile(r"[0-9a-f]{64}")
 DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # Le stesse di `valid_tag` e `valid_file_name` in crates/core/src/release.rs.
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
-# I formati con ricetta generica già provata, per sistema: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"})}
-# Un formato che entra per la prima volta tra quelli provati va tutto nel campione, finché la sua
-# prima prova completa non c'è. Oggi nessuno: i due formati sopra hanno entrambi cicli provati.
+# I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage"}), "macos/arm64": frozenset({"Dmg", "MacZip"})}
+# Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
+RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
+                   "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
+RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "MacTarXz"})}
 FIRST_TIME_KINDS = frozenset()
 SOURCES = frozenset({"digest"})
-ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "source", "sample"})
+ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
+MAC_KEYS = frozenset({"bundle_id", "bundle_name", "team", "minimum_macos", "inner", "program"})
 USER_AGENT = "ShiftAnything-Catalog/1.0"
 MAX_MANIFEST_BYTES = 1 << 20
-MAX_PACKAGE_BYTES = 1 << 30
-PACKAGE_SECONDS = 600
 
 
 class Refused(Exception):
@@ -93,30 +98,6 @@ def rust(command, stdin=None):
     return json.loads(result.stdout)
 
 
-def stable(repo, data):
-    """La release è una release stabile e pubblicata nel repo richiesto (le regole di `aggiorna_release`)."""
-    try:
-        return bool(data) and releases.github_release(repo, data) is not None
-    except (ValueError, KeyError):
-        return False
-
-
-def api_digest(release, name):
-    """Il digest che GitHub pubblica per il file `name`, in minuscolo, o None."""
-    for asset in release.get("assets") or []:
-        if asset.get("name") == name:
-            digest = str(asset.get("digest") or "")
-            return digest.removeprefix("sha256:").lower() if digest.startswith("sha256:") else None
-    return None
-
-
-def asset_url(release, name):
-    for asset in release.get("assets") or []:
-        if asset.get("name") == name:
-            return asset.get("browser_download_url")
-    return None
-
-
 def fetch_text(url):
     """Un file piccolo della release (il manifesto dei hash), al massimo 1 MiB."""
     with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=30) as response:
@@ -135,79 +116,227 @@ def listed_hash(manifest, name):
     return None
 
 
-def package_hash(url):
-    """Lo SHA-256 del pacchetto, letto a pezzi senza scriverlo su disco; None oltre il tetto o senza risposta."""
-    if not url:
-        return None
-    digest, size, started = hashlib.sha256(), 0, time.monotonic()
-    try:
-        with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:
-            while True:
-                chunk = response.read(1 << 20)
-                if not chunk:
-                    return digest.hexdigest()
-                size += len(chunk)
-                if size > MAX_PACKAGE_BYTES or time.monotonic() - started > PACKAGE_SECONDS:
-                    return None
-                digest.update(chunk)
-    except OSError:
-        return None
+def repository(card):
+    found = standard.GITHUB_REPO.fullmatch(card.get("repo", ""))
+    return found[1] if found else None
 
 
-def build(limit=None, only=None, today=None, reader=None, selector=None, fetcher=None, hasher=None):
-    """Gli esiti del controllo: `{os: {arch: {id: voce}}}` e l'elenco di ciò che non ha passato, col motivo."""
-    today = today or datetime.now(timezone.utc).date()
-    reader = reader or releases.github
+def proven(verified, system, app_id):
+    os_name, arch = system.split("/")
+    return app_id in verified.get(os_name, {}).get(arch, [])
+
+
+def to_ask(cards, verified):
+    """Le schede su GitHub non provate su almeno un sistema, con le stelle oltre la soglia."""
+    return [card for card in cards
+            if repository(card) and ((card.get("stars") or {}).get("count") or 0) > standard.MIN_STARS
+            and any(not proven(verified, system, card["id"]) for system in standard.SYSTEMS)]
+
+
+def read_releases(cards, cache):
+    """Una release per scheda; chi non risponde resta senza, col motivo."""
+    found, errors = {}, {}
+    for card in cards:
+        try:
+            found[card["id"]] = cache.release(repository(card))
+        except (ValueError, OSError, subprocess.TimeoutExpired) as why:
+            errors[card["id"]] = str(why)[:200]
+    return found, errors
+
+
+def plain_version(text):
+    """`X.Y` o `X.Y.Z` (con una `v` davanti) come tre numeri, o None: le forme che `version::parse` legge senza regole per app."""
+    found = re.fullmatch(r"[vV]?(\d+)\.(\d+)(?:\.(\d+))?", str(text or "").strip())
+    return tuple(int(part or 0) for part in found.groups()) if found else None
+
+
+def launcher_picks(found, selector=None):
+    """`{id: {sistema: file}}`: il pacchetto che la ricetta del launcher prende (`select_asset`). In
+    `_bundles`, le identità Mac già di una ricetta compilata: `{bundle_id: id}`."""
     selector = selector or rust
-    fetcher = fetcher or fetch_text
-    hasher = hasher or package_hash
-    rows = [row for row in selector("candidates") if not only or row["id"] in only]
-    if limit is not None:
-        rows = rows[:limit]
-    asks, skipped = {}, []
-    for row in rows:
-        data = reader(row["repo"])
-        if not stable(row["repo"], data):
-            skipped.append((row["id"], ",".join(row["targets"]), "nessuna release stabile leggibile"))
+    asks = {}
+    for row in selector("candidates"):
+        release = found.get(row["id"])
+        if release and not release.get("missing") and standard.stable_release(release):
+            asks[row["id"]] = {"targets": row["targets"], "release": release}
+    chosen = selector("select", json.dumps(asks)) if asks else {}
+    picks = {app_id: {target: pick["asset"] for target, pick in result["targets"].items()} for app_id, result in chosen.items()}
+    return {**picks, "_bundles": selector("bundles")}
+
+
+def sums_agree(release, name, digest, fetcher):
+    """Se la release pubblica anche un `SHA256SUMS`, deve dire lo stesso del digest."""
+    manifest = next((a for a in release.get("assets") or [] if str(a.get("name", "")).upper() in ("SHA256SUMS.TXT", "SHA256SUMS")), None)
+    if manifest is None:
+        return True
+    try:
+        listed = listed_hash(fetcher(manifest["browser_download_url"]) or "", name)
+    except (OSError, ValueError):
+        return False
+    return listed is None or listed == digest
+
+
+def downloadable(url):
+    """Il file risponde (richiesta HEAD, nessun byte del pacchetto)."""
+    try:
+        with urlopen(Request(url, method="HEAD", headers={"User-Agent": USER_AGENT}), timeout=30) as response:
+            return response.status == 200
+    except OSError:
+        return False
+
+
+def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
+    """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`."""
+    fetcher, head = fetcher or fetch_text, head or downloadable
+    result = {system: {} for system in standard.SYSTEMS}
+    for card in cards:
+        if not repository(card):
             continue
-        asks[row["id"]] = {"targets": row["targets"], "release": data, "sums": None}
-    first = selector("select", json.dumps(asks)) if asks else {}
-    # Chi non ha il digest: l'editore pubblica un manifesto che il launcher legge?
-    manifests, second = {}, {}
-    for app_id, found in first.items():
-        manifest = found.get("sums")
-        if manifest and any(pick["sha256"] is None for pick in found["targets"].values()):
+        release = found.get(card["id"])
+        for system in standard.SYSTEMS:
+            if proven(verified, system, card["id"]):
+                continue
+            row = standard.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
+                                    preferred=picks.get(card["id"], {}).get(system))
+            if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher):
+                row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
+            if row["passes"] and not head(row["url"]):
+                row = {"passes": False, "why": "il file non si scarica"}
+            result[system][card["id"]] = row
+    return result
+
+
+def entry_of(app_id, system, row, mac, today):
+    """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
+    base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
+            "source": "digest"}
+    for field in ("tag", "asset"):
+        value = base[field]
+        if not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
+            return None, f"nome di {field} che il launcher non accetta"
+    kind = standard.KINDS.get(row["suffix"])
+    if system == "linux/x64":
+        if row["suffix"] != ".appimage" or not row["asset"].endswith(".AppImage"):
+            return None, f"il launcher installa senza ricetta solo AppImage, non {row['suffix']}"
+        return {**base, "kind": kind, "sample": in_sample(app_id)}, ""
+    if system != "macos/arm64":
+        return None, "Windows: nessuna installazione generica"
+    reading = mac.get(app_id)
+    if not reading or reading.get("sha256") != row["sha256"]:
+        return None, "pacchetto Mac non ancora letto"
+    rule = reading["rule"]
+    if rule == "fuori":
+        return None, reading["why"]
+    app = reading.get("app") or {}
+    entry = {**base, "kind": kind, "sample": in_sample(app_id)}
+    if rule == "nessuna" and kind not in PROVEN_KINDS[system]:
+        rule = "archivio_tar"
+    # The launcher reads the file name's suffix as it is written: `.dmg` and `.zip` only.
+    if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
+        return None, "estensione del file che il launcher non riconosce"
+    # The launcher installs only a bundle whose version is the release's own, with or without a consent.
+    if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
+        if rule == "nessuna":
+            return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
+    identity = mac_identity(reading, app_id)
+    if identity:
+        entry["mac"] = identity
+    if rule == "nessuna":
+        return entry, ""
+    return {**entry, "rule": rule}, reading["why"]
+
+
+def mac_identity(reading, app_id):
+    """Ciò che la lettura ha trovato nel pacchetto, nelle sole forme che il launcher accetta. Il team
+    c'è solo se i controlli di Apple sono passati: senza, il launcher chiede il consenso."""
+    app = reading.get("app") or {}
+    found = {"bundle_id": app.get("bundle_id"), "bundle_name": app.get("bundle_name"),
+             "team": app.get("team") if app.get("signature", "developer_id_notarizzata") == "developer_id_notarizzata" else None,
+             "minimum_macos": str(app["minimum_macos"]) if app.get("minimum_macos") else None, "inner": reading.get("inner")}
+    programs = reading.get("programs") or []
+    own = [p for p in programs if standard.squash(app_id) in standard.squash(p.rsplit("/", 1)[-1])]
+    if not app and (len(programs) == 1 or len(own) == 1):
+        found["program"] = (own or programs)[0]
+    kept = {}
+    for key, value in found.items():
+        if value:
             try:
-                text = fetcher(asset_url(asks[app_id]["release"], manifest))
-            except (OSError, ValueError):
-                text = None
-            if text is not None:
-                manifests[app_id] = text
-                second[app_id] = {**asks[app_id], "sums": text}
-    found = {**first, **(selector("select", json.dumps(second)) if second else {})}
-    auto = {}
-    for app_id, result in found.items():
-        for target, pick in result["targets"].items():
-            release = asks[app_id]["release"]
-            digest = api_digest(release, pick["asset"])
-            listed = listed_hash(manifests[app_id], pick["asset"]) if app_id in manifests else None
-            if digest is None and listed is None:
-                skipped.append((app_id, target, "nessun hash pubblicato per il pacchetto"))
+                check_identity({key: value}, app_id, complete=False)
+                kept[key] = value
+            except Refused:
+                pass
+    return kept
+
+
+def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None):
+    """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
+    today = today or datetime.now(timezone.utc).date()
+    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head)
+    # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
+    auto, taken = {}, dict((picks or {}).get("_bundles", {}))
+    for system, rows in results.items():
+        os_name, arch = system.split("/")
+        for app_id, row in rows.items():
+            if not row["passes"]:
                 continue
-            if digest is not None and listed is not None and digest != listed:
-                skipped.append((app_id, target, "il digest di GitHub e il manifesto dell'editore non coincidono"))
-                continue
-            if digest is None:
-                # Solo il manifesto dell'editore: il launcher all'installazione rilegge il digest
-                # dell'API, quindi un esito `sums` non verrebbe mai accettato. Niente esito.
-                skipped.append((app_id, target, "solo SHA256SUMS senza digest dell'API: il launcher non lo rileggerebbe"))
-                continue
-            system, arch = target.split("/")
-            auto.setdefault(system, {}).setdefault(arch, {})[app_id] = {
-                "date": today.isoformat(), "tag": pick["tag"], "asset": pick["asset"], "kind": pick["kind"],
-                "sha256": digest, "source": "digest", "sample": in_sample(app_id),
-            }
-    return auto, skipped, len(rows)
+            entry, note = entry_of(app_id, system, row, mac or {}, today)
+            row["offered"] = bool(entry) and "rule" not in entry
+            if note:
+                row["note"] = note
+            if entry and "rule" not in entry and "mac" in entry:
+                # Two cards of the same program: the identity goes to one only, or detection would mix them up.
+                owner = taken.setdefault(entry["mac"]["bundle_id"], app_id)
+                if owner != app_id:
+                    row.update(offered=False, note=f"stessa app di {owner}")
+                    continue
+            if entry:
+                auto.setdefault(os_name, {}).setdefault(arch, {})[app_id] = entry
+    # What passed once and no longer does stays, expired: it offers nothing but keeps the installed copy managed.
+    expired = (today - timedelta(days=STALE_DAYS + 1)).isoformat()
+    ids = {card["id"] for card in cards}
+    for os_name, archs in (previous or {}).items():
+        for arch, entries in archs.items():
+            for app_id, entry in entries.items():
+                if app_id in ids and "rule" not in entry and not proven(verified, f"{os_name}/{arch}", app_id) \
+                        and app_id not in auto.get(os_name, {}).get(arch, {}):
+                    auto.setdefault(os_name, {}).setdefault(arch, {})[app_id] = {**entry, "date": min(entry["date"], expired)}
+    return auto, results
+
+
+def repo_list(cards, verified, results, mac):
+    """Le schede senza un'app da installare, per il catalogo (le segna «repo» un altro lavoro)."""
+    listed = {}
+    empty = {"nessun pacchetto per questo sistema e chip", "nessuna release", "solo pacchetti di un altro componente"}
+    for card in cards:
+        app_id = card["id"]
+        if any(proven(verified, system, app_id) for system in standard.SYSTEMS):
+            continue
+        rows = [results[system].get(app_id) for system in standard.SYSTEMS]
+        if all(row and not row["passes"] and row["why"] in empty for row in rows):
+            listed[app_id] = "nessun pacchetto per Mac, Linux o Windows nell'ultima release"
+        elif (mac.get(app_id) or {}).get("rule") == "eseguibile_senza_app" and card.get("delivery") != "desktop":
+            listed[app_id] = "solo un programma da terminale o un server: nessuna app"
+    return dict(sorted(listed.items()))
+
+
+def write_report(directory, results, listed, mac, today):
+    directory.mkdir(parents=True, exist_ok=True)
+    summary = {}
+    for system, rows in results.items():
+        why = {}
+        for row in rows.values():
+            key = ("passa, con tasto" if row.get("offered") else "passa, senza tasto") if row["passes"] else row["why"]
+            why[key] = why.get(key, 0) + 1
+        summary[system] = {"non_provate": len(rows), **dict(sorted(why.items()))}
+    keep = ("passes", "why", "offered", "note", "tag", "asset", "sha256", "bytes", "release_date", "others")
+    document = {"date": today.isoformat(), "min_stars": standard.MIN_STARS, "release_max_days": standard.RELEASE_MAX_DAYS,
+                "summary": summary,
+                "systems": {system: {app_id: {k: row[k] for k in keep if k in row} for app_id, row in sorted(rows.items())}
+                            for system, rows in results.items()}}
+    write(document, directory / "esiti.json")
+    write(mac, directory / "lettura-mac.json")
+    write(listed, directory / "senza-app.json")
+    return summary
 
 
 def validate(auto, card_ids, verified):
@@ -229,12 +358,22 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: id senza scheda")
                 if app_id in verified.get(system, {}).get(arch, []):
                     raise Refused(f"{where}: già provata, il controllo non serve")
-                if not isinstance(entry, dict) or set(entry) != ENTRY_KEYS:
-                    raise Refused(f"{where}: chiavi dell'esito diverse da {', '.join(sorted(ENTRY_KEYS))}")
-                if entry["kind"] not in kinds:
+                if not isinstance(entry, dict) or not ENTRY_KEYS <= set(entry) <= ENTRY_KEYS | {"mac", "rule"}:
+                    raise Refused(f"{where}: chiavi dell'esito diverse da {', '.join(sorted(ENTRY_KEYS))} (più mac o rule)")
+                rule, identity = entry.get("rule"), entry.get("mac")
+                if rule is not None and rule not in RULES:
+                    raise Refused(f"{where}: regola sconosciuta")
+                allowed = RULE_KINDS.get(f"{system}/{arch}", frozenset()) if rule else kinds
+                if entry["kind"] not in allowed:
                     raise Refused(f"{where}: formato {entry['kind']} non provato su questo sistema")
+                if system == "macos" and (rule is None or identity is not None):
+                    check_identity(identity, where, complete=rule is None)
+                elif identity is not None:
+                    raise Refused(f"{where}: l'identità Mac sta solo in un esito Mac")
                 if not isinstance(entry["sha256"], str) or not SHA256_RULE.fullmatch(entry["sha256"]):
                     raise Refused(f"{where}: hash non valido")
+                if type(entry["size"]) is not int or entry["size"] <= 0:
+                    raise Refused(f"{where}: lunghezza del file non valida")
                 if not isinstance(entry["date"], str) or not DATE_RULE.fullmatch(entry["date"]):
                     raise Refused(f"{where}: data non valida")
                 for field in ("tag", "asset"):
@@ -248,14 +387,33 @@ def validate(auto, card_ids, verified):
     return True
 
 
+def check_identity(identity, where, complete):
+    """Le stesse forme di `MacIdentity::well_formed` e `complete` in crates/core/src/auto_check.rs."""
+    def part(name):
+        return (0 < len(name.encode()) <= 150 and not name.startswith(".")
+                and not any(c in "/\\:" or ord(c) < 32 for c in name))
+
+    shapes = {"bundle_id": lambda v: re.fullmatch(r"[A-Za-z0-9._-]{1,200}", v), "bundle_name": part,
+              "team": lambda v: re.fullmatch(r"[A-Z0-9]{10}", v), "minimum_macos": lambda v: len(v) <= 20,
+              "inner": lambda v: len(v) <= 300 and all(part(p) for p in v.split("/")),
+              "program": lambda v: len(v) <= 300 and all(part(p) for p in v.split("/"))}
+    if not isinstance(identity, dict) or not set(identity) <= MAC_KEYS:
+        raise Refused(f"{where}: identità Mac mancante o con chiavi diverse")
+    if complete and not {"bundle_id", "bundle_name", "team"} <= set(identity):
+        raise Refused(f"{where}: identità Mac incompleta per un esito senza regole")
+    if not all(isinstance(value, str) and shapes[key](value) for key, value in identity.items()):
+        raise Refused(f"{where}: identità Mac non valida")
+
+
 def counts(verified, auto=None, today=None):
     """Le app offerte per sistema: prima (solo le provate) e dopo (più il controllo automatico fresco)."""
     rows = {}
     for system, arch in SYSTEMS:
         proven = verified.get(system, {}).get(arch, [])
-        # Solo i sistemi dove il controllo è acceso contano (Mac fuori: firma/Gatekeeper).
+        # Contano solo gli esiti che accendono il tasto: freschi e senza una regola che manca.
         extra = sum(1 for app_id, entry in (auto or {}).get(system, {}).get(arch, {}).items()
-                    if f"{system}/{arch}" in PROVEN_KINDS and app_id not in proven and is_fresh(entry, today or datetime.now(timezone.utc).date()))
+                    if f"{system}/{arch}" in PROVEN_KINDS and "rule" not in entry and app_id not in proven
+                    and is_fresh(entry, today or datetime.now(timezone.utc).date()))
         rows[f"{system}/{arch}"] = {"prima": len(proven), "dopo": len(proven) + extra}
     return rows
 
@@ -266,7 +424,7 @@ def sample_list(auto):
     for archs in auto.values():
         for entries in archs.values():
             for app_id, entry in entries.items():
-                if entry.get("sample"):
+                if entry.get("sample") and "rule" not in entry:
                     by_kind.setdefault(entry["kind"], []).append(app_id)
     return {kind: sorted(set(ids)) for kind, ids in sorted(by_kind.items())}
 
@@ -278,24 +436,41 @@ def write(auto, path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    build_cmd = commands.add_parser("build", help="rilegge le release e scrive il dato")
-    build_cmd.add_argument("--limit", type=int, help="solo le prime N app candidate (una prova)")
-    build_cmd.add_argument("--only", help="solo queste app, separate da virgole")
-    build_cmd.add_argument("--out", default=str(AUTO))
+    for name, help_text in (("build", "valuta tutte le schede e scrive il dato"), ("picks", "i pacchetti scelti dal launcher"),
+                            ("mac-list", "i pacchetti Mac da leggere")):
+        command = commands.add_parser(name, help=help_text)
+        command.add_argument("--cache", required=True, type=Path)
+        command.add_argument("--out", type=Path, default=AUTO if name == "build" else None, required=name != "build")
+    commands.choices["build"].add_argument("--mac", type=Path, help="esiti di lettura_statica_mac.py")
+    commands.choices["build"].add_argument("--picks", type=Path, help="il risultato di `picks`, se qui non c'è cargo")
+    commands.choices["build"].add_argument("--report", type=Path, default=REPORT)
     for name in ("counts", "campione", "check"):
         commands.add_parser(name).add_argument("--auto", default=str(AUTO))
     args = parser.parse_args(argv)
     try:
-        if args.command == "build":
-            only = set(args.only.split(",")) if args.only else None
-            auto, skipped, candidates = build(args.limit, only)
+        if args.command in ("build", "picks", "mac-list"):
             cards, verified = read_json(CARDS), read_json(VERIFIED)
-            validate(auto, {card["id"] for card in cards}, verified)
-            write(auto, args.out)
-            entries = sum(len(e) for archs in auto.values() for e in archs.values())
-            print(f"controllo automatico: {candidates} app candidate, {entries} esiti in {args.out}")
-            for app_id, where, why in skipped:
-                print(f"  saltato {app_id} ({where}): {why}")
+            today = datetime.now(timezone.utc).date()
+            cache = standard.Cache(args.cache, releases.github)
+            found, errors = read_releases(to_ask(cards, verified), cache)
+            for app_id, why in errors.items():
+                print(f"  senza risposta {app_id}: {why}")
+            if args.command == "picks":
+                write(launcher_picks(found), args.out)
+            elif args.command == "mac-list":
+                rows = evaluate(cards, verified, found, {}, today, head=lambda url: True)["macos/arm64"]
+                write([{"id": i, **{k: r[k] for k in ("url", "asset", "sha256", "bytes")}} for i, r in rows.items() if r["passes"]],
+                      args.out)
+            else:
+                picks = read_json(args.picks) if args.picks else launcher_picks(found)
+                mac = read_json(args.mac) if args.mac else {}
+                previous = read_json(args.out) if args.out.exists() else {}
+                auto, results = build(cards, verified, found, picks, mac, previous, today)
+                validate(auto, {card["id"] for card in cards}, verified)
+                write(auto, args.out)
+                summary = write_report(args.report, results, repo_list(cards, verified, results, mac), mac, today)
+                print(json.dumps(summary, indent=2, ensure_ascii=False))
+            print(f"{cache.calls} richieste all'API di GitHub")
         elif args.command == "counts":
             auto = read_json(args.auto) if Path(args.auto).exists() else {}
             print(json.dumps(counts(read_json(VERIFIED), auto), indent=2))

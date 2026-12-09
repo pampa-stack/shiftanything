@@ -310,7 +310,7 @@ class CardsFileTests(Workspace):
         import controllo_automatico
 
         auto = {"linux": {"x64": {"gamma": {"date": "2026-12-04", "tag": "v1.0", "asset": "g.AppImage", "kind": "AppImage",
-                                            "sha256": "a" * 64, "source": "digest", "sample": controllo_automatico.in_sample("gamma")}}}}
+                                            "sha256": "a" * 64, "size": 10, "source": "digest", "sample": controllo_automatico.in_sample("gamma")}}}}
         Path(self.dir.name, "auto.json").write_text(json.dumps(auto))
         _, data = self.build_v2()
         self.assertEqual(json.loads(data)["auto_checked"], auto)

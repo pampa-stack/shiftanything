@@ -41,6 +41,10 @@ fn main() -> Result<(), String> {
                         Ok(code) => println!("PRODUCT_CODE {code}"),
                         Err(why) => println!("PRODUCT_CODE_UNREADABLE {why}"),
                     }
+                    match generic::msi_is_per_machine(std::fs::File::open(&file).map_err(|e| e.to_string())?) {
+                        Ok(per_machine) => println!("PER_MACHINE {per_machine}"),
+                        Err(why) => println!("SCOPE_UNREADABLE {why}"),
+                    }
                 }
             }
             Err(problem) => println!("NOT_RUN {}", problem.sentence()),

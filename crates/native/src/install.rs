@@ -2926,6 +2926,12 @@ pub mod macos {
 
     const SYSTEM_APPLICATIONS: &str = "/Applications";
 
+    const PKGUTIL: &str = "/usr/sbin/pkgutil";
+    const SPCTL: &str = "/usr/sbin/spctl";
+    const SANDBOX: &str = "/usr/bin/sandbox-exec";
+    const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
+            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
+
     /// `/Applications` when we can write there, else `~/Applications`, which is created.
     pub(super) fn applications_dir(existing: Option<&Installed>, destination: Option<&Path>) -> Result<PathBuf, String> {
         if let Some(parent) =
@@ -3292,11 +3298,6 @@ pub mod macos {
     ) -> Result<PathBuf, String> {
         use artcraft_launcher_core::curated::NAPS2;
 
-        const PKGUTIL: &str = "/usr/sbin/pkgutil";
-        const SPCTL: &str = "/usr/sbin/spctl";
-        const SANDBOX: &str = "/usr/bin/sandbox-exec";
-        const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
-            (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
         // An app the list read itself installs without its own installer: the expanded package must
         // hold exactly one app in `/Applications` and run no install script. Anything else keeps the
         // refusal it already got; NAPS2 keeps its reviewed layout below.

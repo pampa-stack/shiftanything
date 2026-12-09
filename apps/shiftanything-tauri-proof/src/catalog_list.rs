@@ -186,22 +186,25 @@ pub fn proofs(platform: Option<Platform>) -> &'static BTreeMap<String, Proof> {
     all.get(&key).unwrap_or(&EMPTY)
 }
 
+/// The apps offered «Installa» for every system of the list, from the same `Active::offered_ids` the status bar counts
+/// (#468). Apple Silicon is always a key: its consent recipes (`mac_consent`) are offered even when the list names no
+/// macOS at all, and the bar counts them (#477).
+fn offered_map(active: &Active) -> std::collections::BTreeMap<(String, String), BTreeSet<String>> {
+    let mut keys: BTreeSet<(String, String)> = BTreeSet::from([("macos".to_owned(), "arm64".to_owned())]);
+    for (system, architectures) in &active.verified {
+        keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
+    }
+    for (system, architectures) in &active.auto {
+        keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
+    }
+    keys.into_iter().map(|(system, architecture)| ((system.clone(), architecture.clone()), active.offered_ids(&system, &architecture))).collect()
+}
+
 /// App ids offered «Installa» on this system (#208): proven, or passed the
 /// automatic check. Internal only: the page shows the same button for both.
 pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
     let Some((system, architecture)) = platform_names(platform) else { return &NONE };
-    let offered = OFFERED.get_or_init(|| {
-        let active = active();
-        let mut keys: BTreeSet<(String, String)> = BTreeSet::new();
-        for (system, architectures) in &active.verified {
-            keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
-        }
-        for (system, architectures) in &active.auto {
-            keys.extend(architectures.keys().map(|architecture| (system.clone(), architecture.clone())));
-        }
-        // The same set the status bar counts (`Active::offered_ids`, #468).
-        keys.into_iter().map(|(system, architecture)| ((system.clone(), architecture.clone()), active.offered_ids(&system, &architecture))).collect()
-    });
+    let offered = OFFERED.get_or_init(|| offered_map(active()));
     offered.get(&(system, architecture)).unwrap_or(&NONE)
 }
 
@@ -395,6 +398,19 @@ mod tests {
 
     fn verified_count(active: &Active, system: &str, architecture: &str) -> usize {
         active.ids(system, architecture).map_or(0, BTreeSet::len)
+    }
+
+    /// #477: a list that names no macOS still has the consent recipes offered «Installa» on Apple Silicon, and the
+    /// bar counts them: the button's list must hold the same apps.
+    #[test]
+    fn a_list_without_macos_still_offers_the_consent_apps_to_button_and_bar() {
+        let mut catalog = bundled();
+        catalog.verified.remove("macos");
+        catalog.auto_checked.remove("macos");
+        let active = Active::new(&catalog, Source::Bundled, None, Some(("macos", "arm64")), shift_catalog::today(), has_recipe);
+        let button = offered_map(&active).get(&("macos".to_owned(), "arm64".to_owned())).map(BTreeSet::len);
+        assert!(active.info.platform_count.is_some_and(|count| count > 0), "the bar counts the consent apps");
+        assert_eq!(button, active.info.platform_count, "the button's list is the bar's number");
     }
 
     #[test]

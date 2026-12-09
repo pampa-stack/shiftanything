@@ -44,6 +44,13 @@ fn trusted(found: &Metadata, user: u32) -> bool {
     found.uid() == user && found.mode() & 0o022 == 0
 }
 
+/// Whether macOS gives `path` rights beyond its mode (an access control list): `ls -e` prints
+/// one more line per entry. Not being able to look counts as having one.
+fn has_acl(path: &Path) -> bool {
+    let Some(path) = path.to_str() else { return true };
+    process::run("/bin/ls", &["-lde", path], Duration::from_secs(30)).map_or(true, |listed| listed.lines().count() != 1)
+}
+
 /// Creates the folder if needed and refuses one that is a link or that others can write.
 fn private_folder(folder: &Path) -> Result<(), String> {
     let refused = |why: String| format!("couldn't use the folder for disk images {} ({why})", folder.display());
@@ -52,7 +59,7 @@ fn private_folder(folder: &Path) -> Result<(), String> {
         _ => {}
     }
     let found = std::fs::symlink_metadata(folder).map_err(|e| refused(e.to_string()))?;
-    if found.is_dir() && trusted(&found, current_user()) { Ok(()) } else { Err(refused("it isn't private to you".into())) }
+    if found.is_dir() && trusted(&found, current_user()) && !has_acl(folder) { Ok(()) } else { Err(refused("it isn't private to you".into())) }
 }
 
 /// Opens a file of the folder, never through a link.
@@ -71,7 +78,7 @@ fn lock_file(folder: &Path) -> Result<File, String> {
 fn read_note(file: &Path, folder: &Path, user: u32) -> Option<Note> {
     let mut open = open_own(file, File::options().read(true)).ok()?;
     let found = open.metadata().ok()?;
-    if !found.is_file() || !trusted(&found, user) || found.nlink() != 1 || found.len() > MAX_NOTE {
+    if !found.is_file() || !trusted(&found, user) || found.nlink() != 1 || found.len() > MAX_NOTE || has_acl(file) {
         return None;
     }
     let mut bytes = Vec::new();
@@ -341,6 +348,19 @@ mod tests {
             std::fs::write(&file, serde_json::to_vec(&note).unwrap()).unwrap();
             std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o600)).unwrap();
             check(&bench, wrong);
+        }
+        // Not a note at all.
+        std::fs::write(&file, b"{not a note").unwrap();
+        check(&bench, "malformed");
+        // Rights given beyond the mode, on the note or on its folder.
+        std::fs::write(&file, &good).unwrap();
+        let acl = |path: &Path, args: &[&str]| {
+            process::run("/bin/chmod", &[args, &[path.to_str().unwrap()]].concat(), Duration::from_secs(30)).unwrap();
+        };
+        for (path, right) in [(file.clone(), "everyone allow write"), (bench.folder.clone(), "everyone allow add_file")] {
+            acl(&path, &["+a", right]);
+            check(&bench, right);
+            acl(&path, &["-N"]);
         }
         // Naming a volume outside the folder, with everything about it true.
         let outside = bench.root.path().join("shiftanything-dmg-outside");

@@ -92,9 +92,9 @@ pub struct Quiet {
 
 /// The subfolders of ProgramData Windows writes to by itself. In them a file is left out of the comparison only when its extension is
 /// one Windows writes there; a program, a script, a `.msc`, `.wsh`, `.settingcontent-ms` or any file without one is compared. `Microsoft`
-/// as a whole and `Package Cache` are compared like any other folder. The extensions are what each folder is known to hold; the first
-/// four were seen writing during a clean install on a Windows virtual machine, and the lists are to be checked against what that
-/// machine saw.
+/// as a whole and `Package Cache` are compared like any other folder. The extensions are what a Windows virtual machine held in each folder (a file's extension is what
+/// follows its last dot: `windows-gather.db-wal` is `db-wal`), without any program type; the first four folders were seen writing during
+/// a clean install, and `db-wal` made a clean install of Doop refuse twice out of two.
 pub const SELF_WRITTEN: &[Quiet] = &[
     Quiet {
         folder: "whesvc/pool_tags_summary",
@@ -103,19 +103,19 @@ pub const SELF_WRITTEN: &[Quiet] = &[
     },
     Quiet {
         folder: "microsoft/windows/apprepository",
-        ignored: &["srd", "srd-shm", "srd-wal", "edb", "log", "jrs", "chk", "xml", "txt"],
+        ignored: &["srd", "srd-shm", "srd-wal", "edb", "log", "log1", "log2", "jrs", "chk", "xml", "txt", "dat", "pckgdep"],
         why: "the app repository Windows keeps for installed packages, rewritten in the background",
     },
     Quiet { folder: "microsoft/edgeupdate/log", ignored: &["log", "txt"], why: "Edge's updater logs, written whenever it checks for an update" },
     Quiet {
         folder: "microsoft/user account pictures",
-        ignored: &["jpg", "jpeg", "png", "bmp"],
+        ignored: &["jpg", "jpeg", "png", "bmp", "dat"],
         why: "the account pictures Windows refreshes by itself",
     },
     Quiet {
         folder: "microsoft/windows defender",
-        ignored: &["log", "txt", "etl", "dat", "bin", "tmp", "xml", "db", "bak"],
-        why: "Defender's logs, trace files (`Support\\MpWppTracing-*.bin`) and state files",
+        ignored: &["log", "txt", "etl", "dat", "bin", "bin64", "vdm", "lock", "tmp", "xml", "db", "db-wal", "db-shm", "bak"],
+        why: "Defender's logs, trace files (`Support\\MpWppTracing-*.bin`), signature files and state databases",
     },
     Quiet {
         folder: "microsoft/windows/wer",
@@ -124,21 +124,25 @@ pub const SELF_WRITTEN: &[Quiet] = &[
     },
     Quiet {
         folder: "microsoft/network/downloader",
-        ignored: &["dat", "log", "tmp", "db"],
+        ignored: &["dat", "log", "tmp", "db", "db-wal", "db-shm", "jrs", "jfm", "chk"],
         why: "BITS' state files, rewritten while anything downloads",
     },
     Quiet {
         folder: "microsoft/search/data",
-        ignored: &["edb", "log", "jrs", "chk", "db", "sqlite", "blb", "gthr", "crwl"],
-        why: "the Windows Search index",
+        ignored: &["edb", "log", "jrs", "chk", "db", "db-wal", "db-shm", "sqlite", "blb", "gthr", "crwl"],
+        why: "the Windows Search index and its write-ahead logs (`windows-gather.db-wal`, written during an install)",
     },
     Quiet {
         folder: "microsoft/diagnosis",
-        ignored: &["json", "log", "etl", "txt", "dat", "db", "tmp", "xml"],
+        ignored: &["json", "log", "etl", "txt", "dat", "db", "db-wal", "db-shm", "bk", "tmp", "xml"],
         why: "diagnostic data Windows collects",
     },
-    Quiet { folder: "usoprivate", ignored: &["log", "etl", "txt", "dat", "xml", "json", "db"], why: "Update Orchestrator's state" },
-    Quiet { folder: "usoshared", ignored: &["log", "etl", "txt", "dat", "xml", "json", "db"], why: "Update Orchestrator's logs" },
+    Quiet {
+        folder: "usoprivate",
+        ignored: &["log", "etl", "txt", "dat", "xml", "json", "db", "db-wal", "db-shm", "bak"],
+        why: "Update Orchestrator's state",
+    },
+    Quiet { folder: "usoshared", ignored: &["log", "etl", "txt", "dat", "xml", "json", "db", "db-wal", "db-shm"], why: "Update Orchestrator's logs" },
 ];
 
 /// Subfolders of ProgramData that are not read at all: by Windows' default permissions only SYSTEM and administrators can write
@@ -1110,8 +1114,12 @@ fn install_setup(
         for why in &unchecked {
             told.push_str(&format!(" The launcher could not check what is left: {why}. Check {} and Windows Settings, Apps.", folder.display()));
         }
-        if taken.is_ok() && !left && listed.is_empty() && unchecked.is_empty() && outside.is_empty() && !may_write_later {
+        // The folder the launcher made for this install goes once nothing is left in it, whatever else stays elsewhere: an empty folder
+        // would make the next install say that it is occupied. (`remove_dir` takes only an empty folder.)
+        if !left {
             let _ = std::fs::remove_dir(&folder);
+        }
+        if taken.is_ok() && !left && listed.is_empty() && unchecked.is_empty() && outside.is_empty() && !may_write_later {
             told.push_str(" Nothing was kept.");
         }
         told

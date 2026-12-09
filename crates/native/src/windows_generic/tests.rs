@@ -1151,6 +1151,63 @@ fn defenders_trace_files_are_left_out_and_a_program_beside_them_is_not() {
     assert!(seen.contains_key("/pd/microsoft/windows defender/support/payload.exe"), "{seen:?}");
 }
 
+/// #445, proof on the virtual machine: what a Windows machine held in each quiet folder, by extension (the part after the last dot),
+/// without the program types. None of it is compared; `windows-gather.db-wal`, which made a clean install of Doop refuse twice, was not
+/// on the list; a program in the same folders still is.
+#[test]
+fn the_types_a_windows_machine_holds_in_its_quiet_folders_are_left_out_and_a_program_is_not() {
+    let seen_on_the_machine: &[(&str, &[&str])] = &[
+        ("whesvc/pool_tags_summary", &["json"]),
+        ("microsoft/windows/apprepository", &["xml", "pckgdep", "dat", "log2", "log1", "srd-wal", "srd", "srd-shm"]),
+        ("microsoft/edgeupdate/log", &["log"]),
+        ("microsoft/user account pictures", &["dat", "png", "bmp"]),
+        ("microsoft/windows defender", &["bin", "vdm", "log", "db", "lock", "db-wal", "db-shm", "bin64"]),
+        ("microsoft/windows/wer", &["wer", "xml"]),
+        ("microsoft/network/downloader", &["log", "jrs", "jfm", "db", "chk"]),
+        ("microsoft/search/data", &["crwl", "gthr", "db", "db-wal", "db-shm"]),
+        ("microsoft/diagnosis", &["json", "db", "db-shm", "db-wal", "etl", "dat", "bk", "txt"]),
+        ("usoprivate", &["db", "bak", "json"]),
+        ("usoshared", &["etl"]),
+    ];
+    for (folder, extensions) in seen_on_the_machine {
+        let quiet = SELF_WRITTEN.iter().find(|rule| rule.folder == *folder).unwrap_or_else(|| panic!("{folder} is a quiet folder"));
+        for extension in *extensions {
+            assert!(quiet.ignored.contains(extension), "{folder}: .{extension} is written by Windows and is not on the list");
+        }
+        for program in ["exe", "dll", "sys", "msc", "wsh", "ps1", "bat", "lnk", "settingcontent-ms"] {
+            assert!(!quiet.ignored.contains(&program), "{folder}: .{program} is compared");
+        }
+    }
+    // The case of the proof: the write-ahead log of the Windows Search index changes while an install runs.
+    let path = "/pd/Microsoft/Search/Data/Applications/Windows/Windows-gather.db-wal";
+    let tree = |print: &str| {
+        FakeTree::default()
+            .dir("/pd", vec![dir_node("/pd/Microsoft")])
+            .dir("/pd/Microsoft", vec![dir_node("/pd/Microsoft/Search")])
+            .dir("/pd/Microsoft/Search", vec![dir_node("/pd/Microsoft/Search/Data")])
+            .dir("/pd/Microsoft/Search/Data", vec![dir_node("/pd/Microsoft/Search/Data/Applications")])
+            .dir("/pd/Microsoft/Search/Data/Applications", vec![dir_node("/pd/Microsoft/Search/Data/Applications/Windows")])
+            .dir("/pd/Microsoft/Search/Data/Applications/Windows", vec![file_node(path, print), file_node(&format!("{path}-x.exe"), "1:1")])
+    };
+    let before = MachineState { details: read(&tree("100:1"), &Rules::programdata(), 100).unwrap(), ..Default::default() };
+    let after = MachineState { details: read(&tree("4200:9"), &Rules::programdata(), 100).unwrap(), ..Default::default() };
+    assert!(machine_changes(&before, &after).is_empty(), "the write-ahead log changing is Windows at work");
+}
+
+/// #445, proof on the virtual machine: after a refusal for something written on the computer, the folder the launcher made for the
+/// account is gone too, and the next install does not say that it is occupied.
+#[test]
+fn after_a_refusal_for_a_write_on_the_computer_the_empty_account_folder_is_removed_and_the_next_install_goes_through() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Machine, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("wrote for the whole computer") && !refused.contains("Nothing was kept"), "{refused}");
+    assert!(!world.folder().exists(), "the folder the launcher made is gone: {}", world.folder().display());
+    let fake = Fake::new(Mode::Good, &world);
+    let installed = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake);
+    assert!(installed.is_ok(), "the next install is not occupied: {installed:?}");
+}
+
 /// #445, second review: a program the installer left running may still write, so the answer never says that nothing was kept.
 #[test]
 fn a_program_left_running_is_never_followed_by_nothing_was_kept() {

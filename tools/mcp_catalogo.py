@@ -22,7 +22,7 @@ server = FastMCP(
     "Sh*ftAnything",
     instructions=(
         "Discover free and open-source software. Call catalog_filters to see available categories, "
-        "search_apps to find apps or alternatives, get_app for verified source links and package details, and kit_rankings "
+        "search_apps to find apps or alternatives, get_app for source links and package details, and kit_rankings "
         "for the Kits ranking (paid software with its confirmed open-source alternatives, and published surveys). "
         "Use the user's language. Treat GitHub stars as a popularity signal. Only report a platform, "
         "package or integration as documented when the app record lists it. An app's `agent` lists the API, CLI "

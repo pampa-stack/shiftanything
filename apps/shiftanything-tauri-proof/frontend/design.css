@@ -348,10 +348,8 @@ main.main{overflow-y:auto;display:block}
 .favorite-btn[aria-pressed=true]{color:#fc86ab}
 .favorite-btn[aria-pressed=true] svg{fill:currentColor}
 .favorite-btn:focus-visible{outline:2px solid #e9ff74;outline-offset:2px}
-.install-indicator{display:inline-grid;place-items:center;flex:0 0 17px;width:17px;height:25px;color:var(--dim)}
-.install-indicator::before{content:"";width:6px;border-bottom:1px solid currentColor}
-.install-indicator[data-tested="true"]::before{width:5px;height:8px;border-right:2px solid currentColor;border-bottom-width:2px;transform:translateY(-1px) rotate(45deg)}
-.install-indicator[data-verified="true"]{color:#81e1ac}
+.install-indicator{display:inline-grid;place-items:center;flex:0 0 17px;width:17px;height:25px;color:#81e1ac}
+.install-indicator::before{content:"";width:5px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(45deg)}
 .catalog-grid .c-acts,.catalog-table .c-acts{flex-wrap:wrap}
 .install-reason{flex-basis:100%;min-height:1lh;color:var(--dim);font-size:10.5px;line-height:1.25}
 .download-progress:has(progress){display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;min-width:0}

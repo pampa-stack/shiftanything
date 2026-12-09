@@ -55,7 +55,7 @@
 	Open {version}	{version} を開く
 	Open {installed} without updating. {latest} stays available.	更新せずに {installed} を開きます。{latest} は後からでもインストールできます。
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} が公開されていますが、ArtCraft Launcher はこのコピーに上書きしてインストールできません。
-	{latest} has no verified package for this system yet.	{latest} には、このシステム向けの検証済みパッケージがまだありません。
+	{latest} has no package for this system yet.	{latest} には、このシステム向けのパッケージがまだありません。
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher はバージョン {version} をこのコピーに上書きしてインストールできません。
 	Download for {os}	{os} 版をダウンロード
 	Download	ダウンロード
@@ -514,7 +514,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	アプリの進化に合わせた新しいビルドです。安定版のコピーは別に保たれます。
 	No developer build is available yet.	利用できるプレビュー版はまだありません。
 	Only this developer build will be removed. Stable copies and user data are kept.	このプレビュー版だけが削除されます。安定版のコピーとユーザーデータは残ります。
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	検証済みで分離されたビルドだけをインストールできます。オフにしても、インストール済みのコピーとそのデータは削除されません。
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	分離されたビルドだけをインストールできます。オフにしても、インストール済みのコピーとそのデータは削除されません。
 	Open stable	安定版を開く
 	Developer Builds	プレビュー版
 	Developer Build	プレビュー版
@@ -559,8 +559,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	ベータ版やリリース候補版は、安定版のインストールを置き換える場合があります。
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	前回の検証結果は古くなっています。インストールする前にもう一度確認してください。
-	Last verified: {ago}	最終検証: {ago}
+	The previous result is out of date. Check again before installing.	前回の結果は古くなっています。インストールする前にもう一度確認してください。
 	Last attempt: {ago}	最終試行: {ago}
 	Retry available in {minutes} min	{minutes} 分後に再試行できます
 	Announcements	お知らせ
@@ -634,7 +633,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API で制御
 
-	Control unverified	制御は未検証
 
 	No API, CLI or MCP found	API、CLI、MCP が見つかりません
 
@@ -663,7 +661,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	確認した根拠
 	Features to compare	比較する機能
 	Manual comparison: no evidence profile. No percentage is calculated.	手動比較: 根拠プロファイルがないため、割合は計算されません。
-	No verified evidence	検証済みの根拠なし
 	Paid software	有料ソフトウェア
 	Partial	一部対応
 	Required	必須
@@ -672,7 +669,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	文書化されたプロファイルを選ぶか、手動比較を始めてください。
 	Select at least one feature. No percentage is calculated.	機能を 1 つ以上選んでください。割合は計算されません。
 	Source	ソース
-	Unverified	未検証
 
 	Manual comparison. Reuse documented features or add your own.	手動比較です。文書化された機能を再利用するか、独自の機能を追加してください。
 	No apps selected	アプリが選択されていません
@@ -693,7 +689,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	確認したソース
 	App unavailable in catalog	アプリはカタログで利用できません
 	Documented features	文書化された機能
-	Installable	インストール可能
 	Select	選択
 	In progress	進行中
 	Unmanaged installation	管理対象外のインストール

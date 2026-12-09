@@ -53,7 +53,7 @@
 	Open {version}	{version} öffnen
 	Open {installed} without updating. {latest} stays available.	{installed} ohne Aktualisierung öffnen. {latest} bleibt verfügbar.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} ist erschienen, aber ArtCraft Launcher kann es nicht über diese Installation installieren.
-	{latest} has no verified package for this system yet.	Für {latest} gibt es noch kein geprüftes Paket für dieses System.
+	{latest} has no package for this system yet.	Für {latest} gibt es noch kein Paket für dieses System.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher kann Version {version} nicht über diese Installation installieren.
 	Download for {os}	Für {os} herunterladen
 	Download	Herunterladen
@@ -511,7 +511,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Neue Builds, während sich die Apps weiterentwickeln. Stabile Kopien bleiben getrennt.
 	No developer build is available yet.	Noch keine Vorabversion verfügbar.
 	Only this developer build will be removed. Stable copies and user data are kept.	Nur diese Vorabversion wird entfernt. Stabile Kopien und Nutzerdaten bleiben erhalten.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Nur geprüfte, isolierte Builds lassen sich installieren. Beim Ausschalten werden installierte Kopien und ihre Daten nie gelöscht.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Nur isolierte Builds lassen sich installieren. Beim Ausschalten werden installierte Kopien und ihre Daten nie gelöscht.
 	Open stable	Stabile Version öffnen
 	Developer Builds	Vorabversionen
 	Developer Build	Vorabversion
@@ -556,8 +556,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Betas und Release Candidates können Ihre stabile Installation ersetzen.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Das frühere Prüfergebnis ist veraltet. Prüfe erneut, bevor du installierst.
-	Last verified: {ago}	Zuletzt geprüft: {ago}
+	The previous result is out of date. Check again before installing.	Das frühere Ergebnis ist veraltet. Prüfe erneut, bevor du installierst.
 	Last attempt: {ago}	Letzter Versuch: {ago}
 	Retry available in {minutes} min	Erneuter Versuch in {minutes} Min. möglich
 	Announcements	Ankündigungen
@@ -631,7 +630,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API-Steuerung
 
-	Control unverified	Steuerung ungeprüft
 
 	No API, CLI or MCP found	Keine API, CLI oder MCP gefunden
 
@@ -660,7 +658,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Belege geprüft
 	Features to compare	Zu vergleichende Funktionen
 	Manual comparison: no evidence profile. No percentage is calculated.	Manueller Vergleich: kein Belegprofil. Es wird kein Prozentwert berechnet.
-	No verified evidence	Keine geprüften Belege
 	Paid software	Kostenpflichtige Software
 	Partial	Teilweise
 	Required	Erforderlich
@@ -669,7 +666,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Wähle ein dokumentiertes Profil oder starte einen manuellen Vergleich.
 	Select at least one feature. No percentage is calculated.	Wähle mindestens eine Funktion. Es wird kein Prozentwert berechnet.
 	Source	Quelle
-	Unverified	Ungeprüft
 
 	Manual comparison. Reuse documented features or add your own.	Manueller Vergleich. Verwende dokumentierte Funktionen erneut oder füge eigene hinzu.
 	No apps selected	Keine Apps ausgewählt
@@ -690,7 +686,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Geprüfte Quellen
 	App unavailable in catalog	App im Katalog nicht verfügbar
 	Documented features	Dokumentierte Funktionen
-	Installable	Installierbar
 	Select	Auswählen
 	In progress	In Arbeit
 	Unmanaged installation	Nicht verwaltete Installation

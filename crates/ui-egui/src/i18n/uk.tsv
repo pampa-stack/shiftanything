@@ -52,7 +52,7 @@
 	Open {version}	Відкрити {version}
 	Open {installed} without updating. {latest} stays available.	Відкрити {installed} без оновлення. Версія {latest} залишиться доступною.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Версія {latest} уже вийшла, але ArtCraft Launcher не може встановити її поверх цієї копії.
-	{latest} has no verified package for this system yet.	Для версії {latest} ще немає перевіреного пакета для цієї системи.
+	{latest} has no package for this system yet.	Для версії {latest} ще немає пакета для цієї системи.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher не може встановити версію {version} поверх цієї копії.
 	Download for {os}	Завантажити для {os}
 	Download	Завантажити
@@ -503,7 +503,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Нові збірки в міру розвитку застосунків. Стабільні копії залишаються окремо.
 	No developer build is available yet.	Попередніх версій поки немає.
 	Only this developer build will be removed. Stable copies and user data are kept.	Буде видалено лише цю попередню версію. Стабільні копії та дані користувача збережуться.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Встановлюються лише перевірені ізольовані збірки. Вимкнення ніколи не видаляє встановлені копії та їхні дані.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Встановлюються лише ізольовані збірки. Вимкнення ніколи не видаляє встановлені копії та їхні дані.
 	Open stable	Відкрити стабільну версію
 	Developer Builds	Попередні версії
 	Developer Build	Попередня версія
@@ -548,8 +548,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Бета-версії та кандидати на випуск можуть замінити стабільне встановлення.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Попередній перевірений результат застарів. Перевірте ще раз перед встановленням.
-	Last verified: {ago}	Остання перевірка: {ago}
+	The previous result is out of date. Check again before installing.	Попередній результат застарів. Перевірте ще раз перед встановленням.
 	Last attempt: {ago}	Остання спроба: {ago}
 	Retry available in {minutes} min	Повторити можна через {minutes} хв
 	Announcements	Оголошення
@@ -623,7 +622,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Керування через API
 
-	Control unverified	Керування не перевірено
 
 	No API, CLI or MCP found	API, CLI та MCP не знайдено
 
@@ -652,7 +650,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Перевірені підтвердження
 	Features to compare	Функції для порівняння
 	Manual comparison: no evidence profile. No percentage is calculated.	Порівняння вручну: профілю підтверджень немає. Відсоток не обчислюється.
-	No verified evidence	Немає перевірених підтверджень
 	Paid software	Платна програма
 	Partial	Частково
 	Required	Обов’язково
@@ -661,7 +658,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Оберіть документований профіль або почніть порівняння вручну.
 	Select at least one feature. No percentage is calculated.	Оберіть принаймні одну функцію. Відсоток не обчислюється.
 	Source	Джерело
-	Unverified	Не перевірено
 
 	Manual comparison. Reuse documented features or add your own.	Порівняння вручну. Використайте документовані функції повторно або додайте свої.
 	No apps selected	Застосунків не вибрано
@@ -682,7 +678,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Перевірені джерела
 	App unavailable in catalog	Застосунок недоступний у каталозі
 	Documented features	Документовані функції
-	Installable	Можна встановити
 	Select	Вибрати
 	In progress	У процесі
 	Unmanaged installation	Некероване встановлення

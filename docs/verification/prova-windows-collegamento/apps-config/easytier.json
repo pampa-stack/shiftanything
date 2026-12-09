@@ -1,0 +1,14 @@
+{
+ "id": "easytier",
+ "name": "EasyTier",
+ "repo": "EasyTier/EasyTier",
+ "build": 2,
+ "date": "2026-12-09",
+ "tag": "v2.6.4",
+ "asset": "easytier-gui_2.6.4_x64-setup.exe",
+ "kind": "SetupExe",
+ "sha256": "0f92d378658fe5b5b150f6dbd06c0069b7e9c10e2dc127bcac6149f5185b5678",
+ "size": 10942975,
+ "source": "digest",
+ "sample": false
+}

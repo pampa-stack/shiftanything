@@ -2331,6 +2331,93 @@ mod tests {
         }
     }
 
+    /// The automatic check on Windows x64 (the generic per-user install): an app with no recipe of its own takes the very file
+    /// the entry names, in each of the three formats, and nothing else; the data the install runs on comes from that entry.
+    #[test]
+    fn a_checked_windows_app_takes_the_checked_package_in_each_format() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let kinds = [PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe];
+        let sha = "c".repeat(64);
+        for (name, kind) in [("Gimlet Setup.exe", PackageKind::SetupExe), ("gimlet-portable.zip", PackageKind::PortableZip)] {
+            let release = Release {
+                tag: "v3.1".to_string(),
+                assets: vec![
+                    Asset { name: "gimlet-other-x64.msi".into(), size: 9, url: String::new(), sha256: Some("d".repeat(64)) },
+                    Asset { name: name.into(), size: 7, url: "https://x/f".into(), sha256: Some(sha.clone()) },
+                ],
+                ..Release::default()
+            };
+            let entry = AutoCheck {
+                date: "2026-12-09".into(),
+                tag: "v3.1".into(),
+                asset: name.into(),
+                kind,
+                sha256: sha.clone(),
+                size: 7,
+                source: Source::Digest,
+                sample: false,
+                mac: None,
+                rule: None,
+                archive: None,
+                expired: false,
+            };
+            let auto: AutoChecked =
+                BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
+            let stems = ["gimlet"];
+            let (asset, picked) = pick_asset_with(&release, &stems, windows, &kinds, &auto).expect("the checked package installs");
+            assert_eq!((asset.name.as_str(), picked), (name, kind));
+            let found = crate::auto_check::passed_entry(&auto, &stems, windows, &release, asset, kind).expect("the entry behind the pick");
+            let package = crate::windows_generic::Package::from_check(found).expect("a format the generic install runs");
+            assert_eq!((package.tag.as_str(), package.file.as_str(), package.sha256.as_str(), package.size), ("v3.1", name, sha.as_str(), 7));
+            // another hash, another release and no entry at all install nothing
+            let swapped = Release { assets: vec![Asset { sha256: Some("e".repeat(64)), ..release.assets[1].clone() }], ..release.clone() };
+            assert!(pick_asset_with(&swapped, &stems, windows, &kinds, &auto).is_none(), "{name}: another hash is never taken");
+            let newer = Release { tag: "v3.2".into(), ..release.clone() };
+            assert!(pick_asset_with(&newer, &stems, windows, &kinds, &auto).is_none(), "{name}: only the checked release");
+            assert!(pick_asset_with(&release, &stems, windows, &kinds, &AutoChecked::new()).is_none(), "{name}: no entry, no install");
+            assert!(pick_asset_with(&release, &stems, Platform { os: Os::Windows, arch: Arch::Arm64 }, &kinds, &auto).is_none(), "{name}: x64 only");
+        }
+    }
+
+    /// An MSI is not offered on Windows from the automatic check: tried alive as a normal user, three MSIs out of three were
+    /// refused, so an entry of that format installs nothing (and the file of such an entry is never taken).
+    #[test]
+    fn a_checked_windows_msi_is_not_offered() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let sha = "c".repeat(64);
+        let release = Release {
+            tag: "v3.1".to_string(),
+            assets: vec![Asset { name: "gimlet-x64.msi".into(), size: 7, url: "https://x/f".into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-12-09".into(),
+            tag: "v3.1".into(),
+            asset: "gimlet-x64.msi".into(),
+            kind: PackageKind::Msi,
+            sha256: sha,
+            size: 7,
+            source: Source::Digest,
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
+        assert!(!crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
+        assert!(
+            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto).is_none()
+        );
+    }
+
     #[test]
     fn an_unproven_app_installs_only_its_checked_package() {
         use crate::auto_check::{AutoCheck, AutoChecked, Source};

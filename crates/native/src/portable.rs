@@ -40,7 +40,7 @@ pub fn validate_directory(path: &Path) -> Result<(), String> {
 }
 
 /// Links are allowed above the ownership boundary, never inside it (including root).
-fn validate_owned_directory(root: &Path, path: &Path) -> Result<(), String> {
+pub(crate) fn validate_owned_directory(root: &Path, path: &Path) -> Result<(), String> {
     validate_directory(path)?;
     if !path.starts_with(root) {
         return Err("An installation path points outside its folder.".into());
@@ -91,7 +91,7 @@ pub(crate) fn same_windows_path(left: &Path, right: &Path) -> bool {
     normalized(left) == normalized(right)
 }
 
-fn linked(meta: &std::fs::Metadata) -> bool {
+pub(crate) fn linked(meta: &std::fs::Metadata) -> bool {
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;
@@ -121,7 +121,7 @@ impl Drop for Staging {
     }
 }
 
-fn extract(file: &Path, destination: &Path) -> Result<(Vec<PathBuf>, Vec<PathBuf>), String> {
+pub(crate) fn extract(file: &Path, destination: &Path) -> Result<(Vec<PathBuf>, Vec<PathBuf>), String> {
     let file = std::fs::File::open(file).map_err(|e| e.to_string())?;
     let mut archive = zip::ZipArchive::new(file).map_err(|e| format!("couldn't read the portable ZIP ({e})"))?;
     if archive.len() > MAX_FILES {

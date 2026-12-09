@@ -31,7 +31,8 @@
       "nessun pacchetto per questo sistema e chip": 221,
       "nessuna release": 29,
       "non_provate": 419,
-      "passa, senza tasto": 132,
+      "passa, con tasto": 119,
+      "passa, senza tasto": 13,
       "release pi\u00f9 vecchia di 1095 giorni": 10,
       "solo pacchetti di un altro componente": 6,
       "stelle non oltre 1000": 11,
@@ -3531,8 +3532,7 @@
       "activitywatch": {
         "asset": "activitywatch-v0.14.3-windows-x86_64-setup.exe",
         "bytes": 84463590,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-15",
         "sha256": "6ce8b3d3b0e5a143047d56489c56423d234b90a41681f3a42724902a7e9653c1",
@@ -3546,8 +3546,7 @@
       "adguard-home": {
         "asset": "AdGuardHome_windows_amd64.zip",
         "bytes": 12039315,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-07",
         "sha256": "3ebb7126f159271870586c591a5506225f9e3aeea933b3b9a21f0a00cf13c04a",
@@ -3585,8 +3584,7 @@
       "amnezia-vpn": {
         "asset": "AmneziaVPN_5.1.1.10_windows_x64.exe",
         "bytes": 116049160,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-19",
         "sha256": "58ecdebd470cf74b5db081d18f0ab310d618b17f6defb55ce07804493c129d19",
@@ -3596,8 +3594,7 @@
       "angryip": {
         "asset": "ipscan-3.12.2-win.exe",
         "bytes": 3123141,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-16",
         "sha256": "52899a6e16610b3656cb44ed2b5884951d4e08cd77c225570f562a9644ccee71",
@@ -3607,8 +3604,7 @@
       "anythingllm": {
         "asset": "AnythingLLMDesktop.exe",
         "bytes": 396626360,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-17",
         "sha256": "63dad00f576986d5403a3ff5f354192347ecafdbb885e10168e3d8b77c725f55",
@@ -3658,8 +3654,7 @@
       "backrest": {
         "asset": "BackrestSetup-x86_64.exe",
         "bytes": 18490009,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-07-12",
         "sha256": "c8e6669546bda08b06f6a6ee6803544975b33413bc0b268beb9e6263c778cc50",
@@ -3677,8 +3672,7 @@
       "beszel": {
         "asset": "beszel_windows_amd64.zip",
         "bytes": 13569700,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-12",
         "sha256": "13ab66d24179dd1096140e5528923ee473a59897c90f59342aae55fa8c2e6b79",
@@ -3688,8 +3682,7 @@
       "bleachbit": {
         "asset": "BleachBit-6.0.6-setup.exe",
         "bytes": 15140856,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-22",
         "sha256": "a8d27535cdc53e89c21090eabca6026d32c4d385863f8dfc6fc8814bda7881c4",
@@ -3699,8 +3692,7 @@
       "blockbench": {
         "asset": "Blockbench_x64_5.2.4.exe",
         "bytes": 116157112,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-30",
         "sha256": "b4b33778defb2062d491b028f4502f44db02aaf80ef3b9892c1cb09358350728",
@@ -3710,8 +3702,7 @@
       "bolt-diy": {
         "asset": "bolt-1.0.3-win-x64-setup.exe",
         "bytes": 197147814,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-15",
         "sha256": "e7504e0b4861a8e4061a2f72a756859a762f9b75f0b8da339884a154f611a845",
@@ -3733,8 +3724,7 @@
       "calibre": {
         "asset": "calibre-portable-installer-9.20.0.exe",
         "bytes": 264527112,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-04",
         "sha256": "319e1f0c11f3018feb06b4c5527bf42033820f75695d4d38947deeefcaea3338",
@@ -3752,8 +3742,7 @@
       "cardinal": {
         "asset": "Cardinal-win64-26.02-installer.exe",
         "bytes": 368923667,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-02-28",
         "sha256": "16f21250fe656fc766f6c1df79c45244bbdf55ffa90ff0c3c3ace9af70cf3e24",
@@ -3763,8 +3752,7 @@
       "carla": {
         "asset": "Carla-2.5.10-win64.zip",
         "bytes": 247507775,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-07-31",
         "sha256": "56264cd860b3e6e7b29221fb1e46d7d8a288fb001500f830bcd739ec7b115650",
@@ -3774,8 +3762,7 @@
       "casdoor": {
         "asset": "casdoor_Windows_x86_64.zip",
         "bytes": 44130244,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-04",
         "sha256": "51d47f99bd61f6ce79f8f60af9940330eb119844eaaf2c33116a0df10860f126",
@@ -3793,8 +3780,7 @@
       "certimate": {
         "asset": "certimate_v0.4.39_windows_amd64.zip",
         "bytes": 36955254,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-07",
         "sha256": "b2503841996d5247da5289ac565e9b4369c29c31bd242b6b152f320b06193381",
@@ -3804,8 +3790,7 @@
       "chainner": {
         "asset": "chaiNNer-0.26.1-windows-setup.exe",
         "bytes": 157438976,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-27",
         "sha256": "03301c9addc5591ec54ec3053302470e67274fd788a852256332ac74eba07e2f",
@@ -3827,8 +3812,7 @@
       "cherrytree": {
         "asset": "cherrytree_1.7.4.0_win64_setup.exe",
         "bytes": 97635048,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-01",
         "sha256": "4ab1fac835b9fccbece2bb7412a28b8ebb133d8b4a4581a10cada4c5b7e2df44",
@@ -3838,8 +3822,7 @@
       "clash-verge-rev": {
         "asset": "Clash.Verge_2.5.10_x64-setup.exe",
         "bytes": 60045702,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-03",
         "sha256": "929da9303b643b80ce309ab29f618e37a5562f515d1fa55ebf5b86c822504450",
@@ -3865,8 +3848,7 @@
       "codenomad": {
         "asset": "CodeNomad-Tauri-windows-x64-1.3.0.exe",
         "bytes": 85202327,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-05",
         "sha256": "a76776e869b4d477daf5e505904fe613206e58a01757dfd016d6d2996c16367e",
@@ -3876,7 +3858,7 @@
       "comfyui": {
         "asset": "ComfyUI_windows_portable_intel.7z",
         "bytes": 1540449828,
-        "note": "Windows: nessuna installazione generica",
+        "note": "il launcher non installa un pacchetto .7z su Windows",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-02",
@@ -3891,8 +3873,7 @@
       "copyq": {
         "asset": "copyq-17.0.0-setup.exe",
         "bytes": 19207133,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-06",
         "sha256": "33585174067273b391df13c0332adb60a3797ec47bfff9c26ff7c26e7dcd85d8",
@@ -3914,8 +3895,7 @@
       "czkawka": {
         "asset": "windows_czkawka_gui_gtk_412.zip",
         "bytes": 88805585,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-09",
         "sha256": "de7e8a01cf16caf742a2da350f5c9a49477cdc75a63d05d0ea18fd1c50737285",
@@ -3925,8 +3905,7 @@
       "darktable": {
         "asset": "darktable-5.6.2-win64.exe",
         "bytes": 138844821,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-04",
         "sha256": "7f7a1eabcd0a1b548dcfacac842c8203fc85a4175697fb09f90bb891c8931edd",
@@ -3936,8 +3915,7 @@
       "dbeaver-ce": {
         "asset": "dbeaver-ce-26.3.0-windows-x86_64.exe",
         "bytes": 116368768,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-30",
         "sha256": "f424af7d2b86857f7ad5b10c070ca5260f8f6ef0d53196ed6433b1104630868d",
@@ -3947,8 +3925,7 @@
       "deeptutor": {
         "asset": "Open-DeepTutor-Windows-Setup.exe",
         "bytes": 509731730,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-03",
         "sha256": "73f5570f1c3d2a737868ad9550f1324d07b10a95c2eea7a7f29fdc0e0029251b",
@@ -3966,7 +3943,7 @@
       "deskflow": {
         "asset": "deskflow-1.27.0-win-x64.msi",
         "bytes": 15953799,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-10-01",
@@ -4013,8 +3990,7 @@
       "doop": {
         "asset": "doop_0.15.2_x64-setup.exe",
         "bytes": 4056288,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-02",
         "sha256": "9204924222de5631a3c1426bef22c915f88c2ec7c1af85ce5dc9d976f9fa9000",
@@ -4024,8 +4000,7 @@
       "dosbox-staging": {
         "asset": "dosbox-staging-windows-x64-v0.83.1-setup.exe",
         "bytes": 31652204,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-14",
         "sha256": "bb474223d1a80c9c4647546adb7fa80495b97418c1e2ca33ca3b10b6dc346c87",
@@ -4035,8 +4010,7 @@
       "dosbox-x": {
         "asset": "dosbox-x-windows-2026.12.01-setup.exe",
         "bytes": 102292567,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-01",
         "sha256": "46f6062caddbe1a0dd612288ad7cfd394862d85582f926c44eee57dc6b8a3c37",
@@ -4066,8 +4040,7 @@
       "dyad": {
         "asset": "dyad-1.25.0.Setup.exe",
         "bytes": 178006824,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-07",
         "sha256": "cdf54730c1899f93af6c732bb7d79de23c341cb9c1fecdb2d114ea4638a82331",
@@ -4089,8 +4062,7 @@
       "easytier": {
         "asset": "easytier-gui_2.6.4_x64-setup.exe",
         "bytes": 10942975,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-05-12",
         "sha256": "0f92d378658fe5b5b150f6dbd06c0069b7e9c10e2dc127bcac6149f5185b5678",
@@ -4123,8 +4095,7 @@
       "esearch": {
         "asset": "eSearch-15.8.0-win32-x64.exe",
         "bytes": 160702786,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-11",
         "sha256": "0d0196d0dc81949ddb3603308fa612735031aa9e893bce39ef9d1f0b687ff67b",
@@ -4150,8 +4121,7 @@
       "everywhere": {
         "asset": "Everywhere-Windows-x64-Setup-v0.9.0.exe",
         "bytes": 51625640,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-25",
         "sha256": "31dca35f8c17d124d2950e4f3f1d24f7faa2f34c48bac27f9d3098f2d145b153",
@@ -4165,8 +4135,7 @@
       "ezbookkeeping": {
         "asset": "ezbookkeeping-v2.2.0-windows-x64.zip",
         "bytes": 23870857,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-21",
         "sha256": "09854f774061a9bce815ef2c9eac70301f1b2cbec747e088d2ec8d3d2c26754e",
@@ -4180,8 +4149,7 @@
       "filee": {
         "asset": "Filee-2.5.0-win-Setup.exe",
         "bytes": 149573856,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-16",
         "sha256": "08d7f5519f32e3d6635312745164d4cb18836010129108ce1a65e55bd7c781a5",
@@ -4215,8 +4183,7 @@
       "floorp": {
         "asset": "floorp-windows-x86_64.installer.exe",
         "bytes": 118712304,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-01",
         "sha256": "3916228407026eae23afa9afc4637c5e38d025b6fac921f011634151df4e67af",
@@ -4226,8 +4193,7 @@
       "flow-launcher": {
         "asset": "Flow-Launcher-Setup.exe",
         "bytes": 101789184,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-20",
         "sha256": "0e7b4ea82192702a98a10f8ec257c3830f6591b80517d291a83854c0df54fc20",
@@ -4245,8 +4211,7 @@
       "fontforge": {
         "asset": "FontForge-2025-10-09-Windows-x64.exe",
         "bytes": 31722882,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-10-09",
         "sha256": "548523f08834e344bda69abb759e30c0f84a1a5ef9a5e965eb946d86a11118a3",
@@ -4268,8 +4233,7 @@
       "free": {
         "asset": "FreeCAD_26.3-Windows-x86_64-installer.exe",
         "bytes": 451798984,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-03",
         "sha256": "c5d515f2c1266c986f0f4cb319ae6e6ace7ce83c4fd9d1fd5db3d5d41daecd0b",
@@ -4283,8 +4247,7 @@
       "freeplane": {
         "asset": "Freeplane-Setup-1.13.5.exe",
         "bytes": 110605856,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-11",
         "sha256": "d4b65a2c9ad12dcfa7ec34e7a9cca6d1a08d6f2e5e023691d726365e24644959",
@@ -4302,8 +4265,7 @@
       "friction": {
         "asset": "friction-1.0.0-setup-win64.exe",
         "bytes": 28407388,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-09",
         "sha256": "73aaba5a9681d829bf6b06699b1d509902fe5f39890e4c56d681f210f70a271f",
@@ -4317,7 +4279,7 @@
       "ganttproject": {
         "asset": "ganttproject-3.4.3400.msi",
         "bytes": 176370116,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-17",
@@ -4332,8 +4294,7 @@
       "geany": {
         "asset": "geany-2.1_setup.exe",
         "bytes": 28220816,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-07-06",
         "sha256": "50c7835b31bc736d0b5e5f894aa8ec08a95185873fb64d29a95727d2859107d8",
@@ -4351,8 +4312,7 @@
       "ghost-downloader-3": {
         "asset": "Ghost-Downloader-v4.6.6-Windows-x86_64-Setup.exe",
         "bytes": 38434584,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "2233c778887acd47fdaeaa39e4fdc613a9030579e59e8b0186c7d72f35fb9aa3",
@@ -4366,7 +4326,7 @@
       "github-desktop": {
         "asset": "GitHubDesktopSetup-x64.msi",
         "bytes": 288923648,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-04",
@@ -4385,8 +4345,7 @@
       "gnucash": {
         "asset": "gnucash-5.17.setup.exe",
         "bytes": 184629453,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-27",
         "sha256": "a3e8049755e536f647640762a483ebe1b6c79cc50cc81a746fa64a404e98d271",
@@ -4424,8 +4383,7 @@
       "gui-for-singbox": {
         "asset": "GUI.for.SingBox-windows-amd64.zip",
         "bytes": 6499416,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-10",
         "sha256": "8af71af43e25ddfe5e4f60e264efa46e94968d84ff9fbf81e477e746e03d2a95",
@@ -4439,8 +4397,7 @@
       "handbrake": {
         "asset": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
         "bytes": 25331264,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-06-07",
         "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd",
@@ -4482,8 +4439,7 @@
       "hydrogen": {
         "asset": "Hydrogen-1.2.7-win64.exe",
         "bytes": 47198165,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-02",
         "sha256": "ae3b9d31b5e65ddf127c7aabb56a6f39cc85cb714729a74ce65acfe97623220c",
@@ -4493,8 +4449,7 @@
       "hydrus": {
         "asset": "Hydrus.Network.697.-.Windows.-.Installer.exe",
         "bytes": 262397760,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-25",
         "sha256": "50b77b9bb671e069ed7f0d3855f76e7661eec39b5d8f2fce42eaad5c6b9cff0c",
@@ -4592,8 +4547,7 @@
       "karing": {
         "asset": "karing_1.2.26.2934_windows_x64.exe",
         "bytes": 52032562,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-19",
         "sha256": "420b1ce1ca55c7b4e1b5ff7041db6b367b54a5f68852ac7d5aad104b563e0252",
@@ -4619,8 +4573,7 @@
       "koboldcpp": {
         "asset": "koboldcpp.exe",
         "bytes": 660626255,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-04",
         "sha256": "2307290b5dd7d8a2c37975344627a10af892393c8dcf9a565ebe49b3e4406847",
@@ -4650,8 +4603,7 @@
       "leocad": {
         "asset": "LeoCAD-Windows-26.09.exe",
         "bytes": 182216265,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-20",
         "sha256": "700f51718a2ad46ea2072df5b4c6a83ec1b1c554cfc9cd8e8bfe9f6bb32bb0a4",
@@ -4661,8 +4613,7 @@
       "librecad": {
         "asset": "LibreCAD-v2.2.1.6-win64-msvc.exe",
         "bytes": 84583257,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-17",
         "sha256": "0cd876d0e3fbfcdcdb85e5019080aca243908f4ad5c3b3c93a55ee9ba154f95b",
@@ -4684,8 +4635,7 @@
       "libresprite": {
         "asset": "libresprite-v1.3-windows-x86_64-installer.exe",
         "bytes": 31260020,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-02",
         "sha256": "7e03e5b1e7b08081333ca685b91cf6b0b141f7bdaf1d6fce938f7fb422de036d",
@@ -4723,8 +4673,7 @@
       "localai": {
         "asset": "local-ai-v5.2.0-windows-amd64.exe",
         "bytes": 224007680,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-05",
         "sha256": "8c14e00c7b1f638313d050210eb299678c2498f50a9f7fa2a556fdce84327790",
@@ -4738,7 +4687,7 @@
       "losslesscut": {
         "asset": "LosslessCut-win-x64.7z",
         "bytes": 151717535,
-        "note": "Windows: nessuna installazione generica",
+        "note": "il launcher non installa un pacchetto .7z su Windows",
         "offered": false,
         "passes": true,
         "release_date": "2026-10-28",
@@ -4765,8 +4714,7 @@
       "magpie": {
         "asset": "magpie-windows-amd64.exe",
         "bytes": 119284736,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "412225105943584e385fac244d082ab73cfd7cd2080961acb19f74c8c5974944",
@@ -4784,8 +4732,7 @@
       "mandelbulber": {
         "asset": "Mandelbulber2-v2.35-Setup.exe",
         "bytes": 246426611,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-06",
         "sha256": "e8dff8d1c8b2f6576903241d915bbc2f37f60187c79ba6f2301f9068d66f6b96",
@@ -4811,8 +4758,7 @@
       "memos": {
         "asset": "memos_26.11.3_windows_amd64.zip",
         "bytes": 26509110,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-28",
         "sha256": "e888cedcaa5460f02f9c5c829ca39a7fdac38459a487360f0c0293bdd64150b1",
@@ -4822,8 +4768,7 @@
       "mesh-lab": {
         "asset": "MeshLab2025.07-windows_x86_64.exe",
         "bytes": 77021784,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-07-22",
         "sha256": "3465998cb2dbded0dd9336367bdb9d2ba9e68230c9f188e55e03c274937e70ee",
@@ -4857,8 +4802,7 @@
       "money-manager-ex": {
         "asset": "mmex-1.9.4-win64.exe",
         "bytes": 25532049,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-08-31",
         "sha256": "95daa954201c834c6eeaff1d03aa41d50d3e7f1c5466cd79c98f28c1a5949f74",
@@ -4872,8 +4816,7 @@
       "mpv": {
         "asset": "mpv-v0.42.0-x86_64-pc-windows-msvc.zip",
         "bytes": 28696222,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-05",
         "sha256": "8dd69cbab079086765fa5d873c09513b2834b85d146c1301718a757e8c0595ef",
@@ -4883,8 +4826,7 @@
       "mullvad-browser": {
         "asset": "mullvad-browser-windows-x86_64-16.0.4.exe",
         "bytes": 110131424,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "a6d47a77ee167ce3e0a594c3bd555f2832f36a33d3ba2d808e3dbb3e1cd31fc6",
@@ -4894,8 +4836,7 @@
       "musicbrainz-picard": {
         "asset": "picard-setup-3.0.6.exe",
         "bytes": 64953120,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-01",
         "sha256": "fda9c393df094fb65b8224ca668f5f437460985a9d23706ff85ba83116c285d6",
@@ -4909,7 +4850,7 @@
       "navidrome": {
         "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
         "bytes": 133390848,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-29",
@@ -4924,7 +4865,7 @@
       "netbird": {
         "asset": "netbird_installer_0.85.0_windows_amd64.msi",
         "bytes": 24244224,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-07",
@@ -4955,8 +4896,7 @@
       "nicotine": {
         "asset": "windows-x86_64-package.zip",
         "bytes": 39851315,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-16",
         "sha256": "4924f9f60c6b1a60e9fe62f5e94a4289058c6826cc7ee33f26ca43dea8ca8608",
@@ -4966,8 +4906,7 @@
       "nimbalyst": {
         "asset": "Nimbalyst-Windows-x64.exe",
         "bytes": 475510728,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-07",
         "sha256": "3a1a4005ea5a8008b5558feb9f04af06cf0e694b0bc14bad303511e03d449c6b",
@@ -4981,8 +4920,7 @@
       "notepadnext": {
         "asset": "NotepadNext-v0.15-Installer.exe",
         "bytes": 10904664,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-22",
         "sha256": "e867a0809a5b99272f60e2207852165e3d7939656157784d648fec7acfef3d1e",
@@ -5011,8 +4949,7 @@
       "nvda": {
         "asset": "nvda_2026.3.2.exe",
         "bytes": 70215952,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-02",
         "sha256": "daf2abfe6f94ba4cb842d39f1a65224a6c6954ad1cb965332d554b70169bd13e",
@@ -5022,8 +4959,7 @@
       "obs": {
         "asset": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
         "bytes": 193809816,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-22",
         "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
@@ -5041,8 +4977,7 @@
       "ollama": {
         "asset": "OllamaSetup.exe",
         "bytes": 2027628024,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-04",
         "sha256": "613c3d713a2b2e40a24782a96a36748260e147c847d7be2d38a1666752db5cd2",
@@ -5060,8 +4995,7 @@
       "openboard": {
         "asset": "OpenBoard_Installer_1.7.7.exe",
         "bytes": 206493686,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-03-30",
         "sha256": "0b3e703f5d2971ca2ce68bf7203428d74426d4eb7c1447c728f590b4efaafac9",
@@ -5075,8 +5009,7 @@
       "opencode": {
         "asset": "opencode-desktop-win-x64.exe",
         "bytes": 277473584,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "20f979e4451d8cf7077875a6dcb88c0b73b3083636ff5ef9d3902ed97abde75d",
@@ -5094,8 +5027,7 @@
       "openhands-canvas": {
         "asset": "OpenHands-Agent-Canvas-Setup-1.51.0.exe",
         "bytes": 169264334,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "36e7fcaf6056e0693d03a947f9aaf70789e70b674fe9673eb4fd062d13501b80",
@@ -5133,8 +5065,7 @@
       "openrefine": {
         "asset": "openrefine-win-with-java-installer-3.10.1.exe",
         "bytes": 173207663,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-03-04",
         "sha256": "c987734b79f6b5d22e6cef7e03cebfe9d2d938d7d3812e890b6974232bafa080",
@@ -5148,8 +5079,7 @@
       "openscreen": {
         "asset": "Openscreen.Setup.2.4.0-x64.exe",
         "bytes": 179442222,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-23",
         "sha256": "0dd637c78b9d29bfe124ef9bad9adb9f87bf44bc2a65ddac2fc3df3b33c73562",
@@ -5163,8 +5093,7 @@
       "openshot-video-editor": {
         "asset": "OpenShot-v4.3.0-x86_64.exe",
         "bytes": 249794472,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-07",
         "sha256": "c46c422db99de8332f05530746f9986e4776f5a08c979c1738cfa232e765c6e7",
@@ -5178,8 +5107,7 @@
       "opentabletdriver": {
         "asset": "OpenTabletDriver-0.6.8.1_win-x64.zip",
         "bytes": 10990830,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-29",
         "sha256": "a41d719621cc05f5987c251a5d35099a5d751f1ba2f454652b1aa2b87376f8bd",
@@ -5189,8 +5117,7 @@
       "opentoonz": {
         "asset": "OpenToonzSetup.exe",
         "bytes": 59788942,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-06-19",
         "sha256": "bd678a03d2725522346bf5a055a7bc44ded6537957efb0026bfd875d3ac061d0",
@@ -5204,8 +5131,7 @@
       "openutau": {
         "asset": "OpenUtau-win-x64.exe",
         "bytes": 171891718,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-20",
         "sha256": "bac4f7dd5857b8bc722e85909f539d9230d2d1d1bb749a6ac776008cc44cc616",
@@ -5219,8 +5145,7 @@
       "openwhispr": {
         "asset": "OpenWhispr-Setup-1.12.5.exe",
         "bytes": 281872280,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "6867dd707d24d960be383db2487166bfdfada5e6893c8555b635517f84bc8a89",
@@ -5238,8 +5163,7 @@
       "orca-slicer": {
         "asset": "OrcaSlicer_Windows_Installer_V2.5.3_x64.exe",
         "bytes": 159387376,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-28",
         "sha256": "ea19b629da6b115e71ad2c0fc100dfe8ae3839207dadb596834cd9daa945be8b",
@@ -5265,8 +5189,7 @@
       "parabolic": {
         "asset": "NickvisionParabolicSetup.exe",
         "bytes": 234814697,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-05-24",
         "sha256": "6e87c1e811ad9b6dcb72dfe7acb4f8487312f9064695f3da031d358c11055225",
@@ -5300,8 +5223,7 @@
       "pinta": {
         "asset": "Pinta-x86_64.exe",
         "bytes": 60723896,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-04-02",
         "sha256": "6c5c9252716a0a6860a25b3184a171045e8d4fca7b15ff3beb635bbe48bb16f6",
@@ -5331,8 +5253,7 @@
       "pocket-id": {
         "asset": "pocket-id_windows_amd64.exe",
         "bytes": 81219584,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-15",
         "sha256": "714e2d66cd483b2c643784b3a3c2dfee2d26bfdb8fd8bbc75b1d61d4e29a43e1",
@@ -5354,8 +5275,7 @@
       "powertoys": {
         "asset": "PowerToysSetup-0.102.3290.0-x64.exe",
         "bytes": 304273568,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-01",
         "sha256": "7ec1e8a10b32f663cb665eee0ecacebefad06e45ec332ad77846e67dd298ac28",
@@ -5369,8 +5289,7 @@
       "prusaslicer": {
         "asset": "PrusaSlicer-2.9.7-setup.exe",
         "bytes": 96710992,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-02",
         "sha256": "7862babe08627be87120356dc9f443c094652c1f151a78ff234b0e461c46805e",
@@ -5380,8 +5299,7 @@
       "qbittorrent": {
         "asset": "qbittorrent_5.3.1_x64_setup.exe",
         "bytes": 50567475,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-24",
         "sha256": "836d0f415fdf195cb861a3bc88ac603d2bf4480f78a334d512ad0e458e7c8db5",
@@ -5403,8 +5321,7 @@
       "qview": {
         "asset": "qView-7.1-win64.exe",
         "bytes": 25045655,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-07-26",
         "sha256": "081a2adfe9ea9858075099a927a9bc97e3423d2a4aa6d371fae89e9cd113aec7",
@@ -5421,8 +5338,7 @@
       "raspberry-pi-imager": {
         "asset": "imager-v2.0.12.exe",
         "bytes": 22315568,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-08",
         "sha256": "98bff90afe23339d0768915f6f68d35ac254740ec1eac2082ebeaa9ba41bc8e3",
@@ -5432,8 +5348,7 @@
       "rawtherapee": {
         "asset": "RawTherapee_5.13_win64_x86_64_release.exe",
         "bytes": 47304123,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-07-26",
         "sha256": "d27df7ebde717c5efa114338a4b1cf1c426a439e5a1a92e142e87868cbe45383",
@@ -5443,8 +5358,7 @@
       "recordly": {
         "asset": "Recordly-windows-x64.exe",
         "bytes": 185307721,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-08",
         "sha256": "08f20bafb0d6cf82399b6e4d8d12f58cbf1821a1d93abdd1e944bb9727b66b20",
@@ -5462,8 +5376,7 @@
       "restic-browser": {
         "asset": "Restic-Browser-v0.3.3-windows.zip",
         "bytes": 4137452,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-10-14",
         "sha256": "1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef",
@@ -5477,8 +5390,7 @@
       "rizzo-pii": {
         "asset": "Rizzo-PII-2.2.0-Windows-Setup.exe",
         "bytes": 161012078,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-16",
         "sha256": "f8459401fcf2a32007e0b934b41b6897776fcd0ab627c3cc13b536f4bd4c0f8a",
@@ -5488,8 +5400,7 @@
       "rnote": {
         "asset": "rnote-win-installer-0.14.2-x86_64.exe",
         "bytes": 75917508,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-05-01",
         "sha256": "fc91a686a7cd1f85040b0d7b06343386bbda0101bcf6bec15a22bc8c31fd26cd",
@@ -5499,8 +5410,7 @@
       "rssguard": {
         "asset": "rssguard-5.3.0-text-qt5-win7.exe",
         "bytes": 26473240,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-12",
         "sha256": "e1882d7fc2d253aa3320f19a17a0f5d9d666a6843a25a21a6c5eb34bf2b816b5",
@@ -5510,8 +5420,7 @@
       "ruffle": {
         "asset": "ruffle-0.8.0-windows-x86_64.zip",
         "bytes": 21818922,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-19",
         "sha256": "7833834077b76700dd69e01c0dbd8e7fce735235da555a59f9e83f27793bcf82",
@@ -5521,8 +5430,7 @@
       "saber": {
         "asset": "SaberInstaller_v1.38.0.exe",
         "bytes": 41408421,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-21",
         "sha256": "d15000d040f585c967821deaea4701879923edae191bd0a9a8e6a18ed753492a",
@@ -5544,8 +5452,7 @@
       "seamly": {
         "asset": "Seamly2D-windows.zip",
         "bytes": 81395892,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-07",
         "sha256": "b81c72c026ef8386d66dfac9864ceb7973f5a4c54dd4f5323f614c0347fa10c5",
@@ -5563,8 +5470,7 @@
       "sftpgo": {
         "asset": "sftpgo_v2.8.0_windows_x86_64.exe",
         "bytes": 19107332,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "f4341290d8f4336532d97283a61e3828e4fa51de01f4fdd4c57f18951a86e2c8",
@@ -5574,8 +5480,7 @@
       "sharex": {
         "asset": "ShareX-22.5.0-setup-x64.exe",
         "bytes": 168213936,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-26",
         "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
@@ -5601,8 +5506,7 @@
       "silverbullet": {
         "asset": "silverbullet-server-windows-x86_64.zip",
         "bytes": 27954405,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-26",
         "sha256": "d34ffbfcc9e11e53ca559491b3fa44de8604420911c5342f0804a0aa051ff458",
@@ -5616,8 +5520,7 @@
       "simplewall": {
         "asset": "simplewall-3.8.7-setup.exe",
         "bytes": 1198999,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2025-08-08",
         "sha256": "1864b3e2830c5ffadefb01a25d0aedba36a9acbdb8f257a722718b0b1d1aa144",
@@ -5631,8 +5534,7 @@
       "siyuan": {
         "asset": "siyuan-3.8.12-win.exe",
         "bytes": 243737040,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-24",
         "sha256": "1cc059f6543cb5ea52b84545fe01736b60408a647c8d0c440b6a1997bc5e598a",
@@ -5650,7 +5552,7 @@
       "sniffnet": {
         "asset": "Sniffnet_Windows_x64.msi",
         "bytes": 18268160,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-16",
@@ -5669,8 +5571,7 @@
       "solvespace": {
         "asset": "solvespace_x64.exe",
         "bytes": 9545216,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-10-21",
         "sha256": "b41fbc1d68ee289ae5ba6f064890ac9becca67bb42a1360aa2d6cda9d82befad",
@@ -5692,8 +5593,7 @@
       "stellarium": {
         "asset": "stellarium-26.3-qt5-win64.exe",
         "bytes": 501891176,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-28",
         "sha256": "0373a4abeb768b1dcc684ab29700829503cde29b174029848e60f863703a1930",
@@ -5707,8 +5607,7 @@
       "subtitle-edit": {
         "asset": "SubtitleEdit-Windows-x64-Setup.exe",
         "bytes": 61690303,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-06",
         "sha256": "d7f83a1b618bb881e2f3b5b5ab7e8638b9b98007b2b5e40099bfcb7bb607fa8f",
@@ -5726,7 +5625,7 @@
       "sunshine": {
         "asset": "Sunshine-Windows-AMD64-installer.msi",
         "bytes": 33710080,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-09-15",
@@ -5749,8 +5648,7 @@
       "syncthing": {
         "asset": "syncthing-windows-amd64-v2.2.0.zip",
         "bytes": 14614412,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "b1d231de3656f3f0160f0cac88c6652da8e568827971a7b418b2c07de3184315",
@@ -5764,8 +5662,7 @@
       "synfig-studio": {
         "asset": "SynfigStudio-1.5.5-2026.03.15-win64-79bf7.exe",
         "bytes": 111472745,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-03-16",
         "sha256": "065793c39c42ac9b45ed51060b3ecb2e386c413a669ff08aaf2bfc566dbc38bf",
@@ -5775,8 +5672,7 @@
       "system-informer": {
         "asset": "systeminformer-4.0.26241.138-release-setup.exe",
         "bytes": 30354960,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-08-29",
         "sha256": "ceb46bc42cd9993a3a8e9e7002d1f1715e3d2a077d5226d72612e2b8578e51eb",
@@ -5786,8 +5682,7 @@
       "t3code": {
         "asset": "T3-Code-0.1.15-x64.exe",
         "bytes": 394290616,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "810c89eda2f6de55630d0b408b3b80037a04af2be78f3b37ed0a61ed86dc16ed",
@@ -5801,8 +5696,7 @@
       "taskexplorer": {
         "asset": "TaskExplorer-v2.1.1.exe",
         "bytes": 18707960,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-05",
         "sha256": "01c5fafaa6cbc677bf31090fdfc19aa6ed0720c8c4748098f34fd49315847b9c",
@@ -5816,8 +5710,7 @@
       "text-grab": {
         "asset": "Text-Grab.exe",
         "bytes": 144912992,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-06",
         "sha256": "c11fb6d6623e739fb7ef10f16b1492cb5b4891e4ff61a433f3621edff02c3f48",
@@ -5827,8 +5720,7 @@
       "textgen": {
         "asset": "textgen-portable-4.9-windows-cpu.zip",
         "bytes": 334937733,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-05-20",
         "sha256": "736da6403d4d54f6ee4836b1789c6c2e35f7ceef840d341c921643f262f3dcdc",
@@ -5854,8 +5746,7 @@
       "trilium": {
         "asset": "TriliumNotes-v0.108.0-windows-x64.exe",
         "bytes": 224531104,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-29",
         "sha256": "8e1ee029ca97b5f9ed411429282a54eae8e4fe496201e9222ebc954264186979",
@@ -5873,7 +5764,7 @@
       "ultimaker-cura": {
         "asset": "UltiMaker-Cura-5.14.1-win64-X64.msi",
         "bytes": 193929216,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-12-08",
@@ -5916,8 +5807,7 @@
       "v2raya": {
         "asset": "v2raya_windows_x64_2.5.17.exe",
         "bytes": 29217280,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-03",
         "sha256": "8948adc7a9ac7fdc6b798f5a183b518b5a204acddade86ff6c556ed5d311a0c6",
@@ -5931,7 +5821,7 @@
       "velociraptor": {
         "asset": "velociraptor-v0.77.4-windows-amd64.msi",
         "bytes": 29097984,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-23",
@@ -5942,8 +5832,7 @@
       "vibe-kanban": {
         "asset": "windows-x64-vibe-kanban.zip",
         "bytes": 50880523,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-05",
         "sha256": "c6354a20e4f09b9b1d39fdf5028092d226bad18f67fbb281954ed7c6e7fcc974",
@@ -5965,7 +5854,7 @@
       "vikunja": {
         "asset": "Vikunja.Desktop-v2.8.0.msi",
         "bytes": 129032192,
-        "note": "Windows: nessuna installazione generica",
+        "note": "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)",
         "offered": false,
         "passes": true,
         "release_date": "2026-11-05",
@@ -5984,8 +5873,7 @@
       "voice-studio": {
         "asset": "VoiceStudio-0.5.10-win-x64.exe",
         "bytes": 159508655,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "8d4233e91e7b96f301ceee94bb004ed87a54fe99aa4e41fadcab056de77399a7",
@@ -6015,8 +5903,7 @@
       "webodm": {
         "asset": "WebODM_Setup.exe",
         "bytes": 481939408,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-02",
         "sha256": "0767d49cfd5456cb9bb8ee6f2bfe17fc9d9cae2ce3c7ecacf5a2eadd420b549c",
@@ -6026,8 +5913,7 @@
       "wekan": {
         "asset": "WeKan-13.50-win64.exe",
         "bytes": 242221192,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-08",
         "sha256": "908dbb34714842c262e9241a69393e8dc66381dea7fc9c412730e2632379b1b6",
@@ -6081,8 +5967,7 @@
       "xournal": {
         "asset": "xournalpp-1.3.8-windows-setup-AMD64.exe",
         "bytes": 96924916,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-09-26",
         "sha256": "0524a354a2c2c680e9c4b3817a3fc9284b1e60760bac1a74c562701a4e355637",
@@ -6104,8 +5989,7 @@
       "zed": {
         "asset": "Zed-x86_64.exe",
         "bytes": 67076272,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-02",
         "sha256": "03292dedf0ab8be2e83d5bac0b19a2f17efef2c6df025ec2b741d0cb166aa473",
@@ -6115,8 +5999,7 @@
       "zen": {
         "asset": "zen.installer.exe",
         "bytes": 119897824,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-12-05",
         "sha256": "ac226b7cf93a8bd4fe428b478a30ef3bdf0885c441fe70f46a3641d3e490476a",
@@ -6134,8 +6017,7 @@
       "zoraxy": {
         "asset": "zoraxy_windows_amd64.exe",
         "bytes": 103330816,
-        "note": "Windows: nessuna installazione generica",
-        "offered": false,
+        "offered": true,
         "passes": true,
         "release_date": "2026-11-13",
         "sha256": "38eb6ec4c4bfa046de07e19874dbd39503b72431048aab9b83974b3ec123f34d",

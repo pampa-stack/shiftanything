@@ -39,6 +39,16 @@ name = "verify_windows_msi"
 # Its tests run with the crate's on every platform; the lifecycle itself needs Windows x64.
 test = true
 
+[[example]]
+name = "verify_windows_standard"
+# Drives an install and a removal of an app from an entry of the signed list in a disposable VM.
+test = false
+
+[[example]]
+name = "verify_windows_generic"
+# Drives the generic per-user install in a disposable VM; the function's own tests are in the crate.
+test = false
+
 [dev-dependencies]
 # `catalog::EXAMPLE_APP`: the example app of the tests, compiled only for them (#172).
 artcraft-launcher-core = { workspace = true, features = ["test-support"] }

@@ -196,6 +196,15 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
         top
     };
     let entry = top.join(layout.entry);
+    // Every part of the path to the program is looked at, not only the last: a folder that is a link (`bin -> ../..`) would let
+    // the chmod below, and the start of the app, reach outside the app folder.
+    let mut here = top.clone();
+    for part in Path::new(layout.entry).components() {
+        here.push(part);
+        if std::fs::symlink_metadata(&here).is_ok_and(|meta| meta.file_type().is_symlink()) {
+            return Err("the download doesn't contain the app".into());
+        }
+    }
     if !std::fs::symlink_metadata(&entry).is_ok_and(|meta| meta.file_type().is_file()) {
         return Err("the download doesn't contain the app".into());
     }
@@ -1917,6 +1926,27 @@ mod tests {
         assert!(!paths.apps().join(".umi-ocr.new").exists());
         install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
         assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+    }
+
+    #[test]
+    fn a_folder_on_the_way_to_the_program_may_not_be_a_link_even_one_that_stays_inside() {
+        let (root, paths) = setup();
+        let nested = ArchiveLayout { entry: "bin/app", keep: &[], user_folders: &[], libraries: &[], plain_path_only: false };
+        let real = vec![Item::Dir("demo/", 0o755), Item::Dir("demo/bin/", 0o755), Item::File("demo/bin/app", b"1", 0o755)];
+        install(&app(), &gzip(root.path(), "real.tar.gz", &tar_bytes(&real)), &nested, &paths).unwrap();
+        let entry = paths.apps().join("umi-ocr/bin/app");
+        assert!(entry.is_file());
+        // `bin` is a link to a sibling folder inside the archive: the link itself stays inside, but the program is reached through it.
+        let linked = vec![
+            Item::Dir("demo/", 0o755),
+            Item::Dir("demo/real/", 0o755),
+            Item::File("demo/real/app", b"2", 0o755),
+            Item::Symlink("demo/bin", "real"),
+        ];
+        let error = install(&app(), &gzip(root.path(), "linked.tar.gz", &tar_bytes(&linked)), &nested, &paths).unwrap_err();
+        assert!(error.contains("doesn't contain the app"), "{error}");
+        assert_eq!(std::fs::read(&entry).unwrap(), b"1", "the installed copy is untouched");
+        assert!(!paths.apps().join(".umi-ocr.new").exists());
     }
 
     #[test]

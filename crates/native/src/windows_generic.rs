@@ -240,10 +240,43 @@ impl Staged {
     fn remove_dir(&mut self) {
         drop(self.lock.take());
         drop(self.held.take());
-        if let Err(error) = std::fs::remove_dir_all(&self.dir) {
+        if let Err(error) = remove_staged_dir(&self.dir) {
             log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", self.dir.display());
         }
     }
+}
+
+/// Removes the staging folder `dir`, keeping its `lock` file for last: if a file is still open (a setup the
+/// installer left running) the removal stops there with the lock in place, so the startup sweep retries the rest
+/// instead of finding a lock-less fresh folder it must keep for an hour. Links are taken by themselves and never
+/// followed into another folder.
+fn remove_staged_dir(dir: &Path) -> std::io::Result<()> {
+    for child in std::fs::read_dir(dir)? {
+        let child = child?;
+        if child.file_name() == std::ffi::OsStr::new("lock") {
+            continue;
+        }
+        let path = child.path();
+        let kind = child.file_type()?;
+        if kind.is_symlink() {
+            std::fs::remove_file(&path)?;
+        } else if kind.is_dir() {
+            // Never follow a link into another folder: a junction goes by itself, a real folder with everything.
+            if is_real_folder(&path) {
+                std::fs::remove_dir_all(&path)?;
+            } else {
+                std::fs::remove_dir(&path)?;
+            }
+        } else {
+            std::fs::remove_file(&path)?;
+        }
+    }
+    if let Err(error) = std::fs::remove_file(dir.join("lock"))
+        && error.kind() != std::io::ErrorKind::NotFound
+    {
+        return Err(error);
+    }
+    std::fs::remove_dir(dir)
 }
 
 impl Drop for Staged {
@@ -394,7 +427,7 @@ fn sweep_staging_older_than(paths: &Paths, max_age: Duration) {
         if !is_real_folder(&staging) {
             continue;
         }
-        if let Err(error) = std::fs::remove_dir_all(&target) {
+        if let Err(error) = remove_staged_dir(&target) {
             log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", target.display());
         }
     }

@@ -1033,6 +1033,33 @@ fn the_startup_sweep_keeps_a_folder_whose_lock_is_held() {
     assert!(!running.exists(), "a folder whose lock is free is gone");
 }
 
+#[cfg(unix)]
+#[test]
+fn a_removal_that_fails_halfway_keeps_the_lock_for_the_next_startup() {
+    use std::os::unix::fs::PermissionsExt;
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // A setup whose owner is gone but whose file cannot go yet: the folder is not writable,
+    // so taking its file fails, and the lock must stay for the next startup to retry.
+    let blocked = staging.join("generic-kopia-567-890");
+    std::fs::create_dir(&blocked).unwrap();
+    std::fs::write(blocked.join("setup.exe"), b"program").unwrap();
+    std::fs::write(blocked.join("lock"), b"").unwrap();
+    std::fs::set_permissions(&blocked, std::fs::Permissions::from_mode(0o555)).unwrap();
+    let failed = remove_staged_dir(&blocked);
+    std::fs::set_permissions(&blocked, std::fs::Permissions::from_mode(0o755)).unwrap();
+    if failed.is_ok() {
+        // the tests run as a user for whom permissions mean nothing (root): the removal could not fail here
+        return;
+    }
+    assert!(blocked.join("lock").exists(), "the lock stays when the removal fails halfway");
+    assert!(blocked.join("setup.exe").exists(), "what could not be taken stays too");
+    // The next startup retries the rest and takes the folder.
+    sweep_staging(&world.paths);
+    assert!(!blocked.exists(), "the retry removes the folder");
+}
+
 #[test]
 fn staging_target_only_names_a_plain_child_of_the_staging_folder() {
     let world = World::new();

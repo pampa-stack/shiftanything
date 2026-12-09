@@ -1,0 +1,24 @@
+ora: 2026-12-09T15:33:32Z
+app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T15:33:32Z
+91045 Wed Dec  9 15:50:40 2026     /Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
+ShiftAnything-0.24.0-macos-arm64.dmg  SHA256SUMS=717ad2fb58d30885643f40a42134950a740aa46cbe81bbb8ff1a2b3e569bebe4  scaricato=717ad2fb58d30885643f40a42134950a740aa46cbe81bbb8ff1a2b3e569bebe4  UGUALE
+ShiftAnything-0.25.0-macos-arm64.dmg  SHA256SUMS=988eab227ad6adab5d73289f5e81a36dee63501d7cbaff60e4d395e169b295d5  scaricato=988eab227ad6adab5d73289f5e81a36dee63501d7cbaff60e4d395e169b295d5  UGUALE
+ShiftAnything-0.26.0-macos-arm64.dmg  SHA256SUMS=1e046084c54bef2806757a26bdd08a72f332aac682c8149a380211eb5d588310  scaricato=1e046084c54bef2806757a26bdd08a72f332aac682c8149a380211eb5d588310  UGUALE
+ShiftAnything-0.21.0-macos-arm64.dmg  SHA256SUMS=a4609d350334fc9990960fbf3891fc975f07b5fb559ff97c9711aceb192aba49  scaricato=a4609d350334fc9990960fbf3891fc975f07b5fb559ff97c9711aceb192aba49  UGUALE
+binario 0.26.0 dentro il DMG: a239fe8b599860a54119ce2daa30a4a233353e5ead7e99798d69b4fd933dbe1c
+== copia 0.21.0  Info.plist=0.21.0  binario=f2cb595935a869e1153d130f383f290302b6bf7f1d2644e5dea92c51e69e1236
+   binario del DMG v0.21.0: f2cb595935a869e1153d130f383f290302b6bf7f1d2644e5dea92c51e69e1236 UGUALE-alla-copia
+   codesign verify: ok
+p0.21.0/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+   chiavi di permesso (UsageDescription): 0
+== copia 0.24.0  Info.plist=0.24.0  binario=4976058dcbc3f197b8df09d3bc6d9a9d753143f2c0b37d7ed4e70f0e8c45400f
+   codesign verify: ok
+p0.24.0/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+   chiavi di permesso (UsageDescription): 0
+== copia 0.25.0  Info.plist=0.25.0  binario=30f78f397e1b2c99e80218db23ea195f8290f32d6bc35018deafae26bf760986
+   codesign verify: ok
+p0.25.0/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+   chiavi di permesso (UsageDescription): 0

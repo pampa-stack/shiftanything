@@ -1,0 +1,24 @@
+== releases/latest/download/latest.json  http=200 ora=2026-12-09T15:33:23Z
+sha256: c5be994997b54ed95e4ea9762c7cc22547192beab6a486bed20888538ae09ae4
+version: 0.26.0
+  darwin-aarch64: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-macos-arm64.app.tar.gz
+  linux-x86_64-deb: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-linux-amd64.deb
+  windows-x86_64: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-windows-x64-setup.exe
+== releases/download/v0.27.1/latest.json  http=200 ora=2026-12-09T15:33:24Z
+sha256: c5be994997b54ed95e4ea9762c7cc22547192beab6a486bed20888538ae09ae4
+version: 0.26.0
+  darwin-aarch64: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-macos-arm64.app.tar.gz
+  linux-x86_64-deb: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-linux-amd64.deb
+  windows-x86_64: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-windows-x64-setup.exe
+== releases/download/v0.27.1/latest-0.27.1-originale.json  http=200 ora=2026-12-09T15:33:25Z
+sha256: 09af5e73037b2d5092e7b835f68326bc0cef0d0c0cd7ad362f344ec9d8abb3af
+version: 0.27.1
+  darwin-aarch64: chiave=9BEADA6A1F5971CC url=ShiftAnything-0.27.1-macos-arm64.app.tar.gz
+  linux-x86_64-deb: chiave=9BEADA6A1F5971CC url=ShiftAnything-0.27.1-linux-amd64.deb
+  windows-x86_64: chiave=9BEADA6A1F5971CC url=ShiftAnything-0.27.1-windows-x64-setup.exe
+== releases/download/v0.26.0/latest.json  http=200 ora=2026-12-09T15:33:25Z
+sha256: c5be994997b54ed95e4ea9762c7cc22547192beab6a486bed20888538ae09ae4
+version: 0.26.0
+  darwin-aarch64: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-macos-arm64.app.tar.gz
+  linux-x86_64-deb: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-linux-amd64.deb
+  windows-x86_64: chiave=2507AFA05790C9FB url=ShiftAnything-0.26.0-windows-x64-setup.exe

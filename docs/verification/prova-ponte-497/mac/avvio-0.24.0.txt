@@ -1,6 +1,9 @@
-ora: 2026-12-09T15:02:11Z
+ora: 2026-12-09T15:39:16Z
 plist prima: 0.24.0
-PIDs: 2545 
+app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T15:39:16Z
+91045 Wed Dec  9 15:50:40 2026     /Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
+PID: 40685
+snapshot launcher_update prima: {'current': '0.24.0', 'status': 'available', 'available_version': '0.26.0', 'last_check': {'outcome': 'available', 'at': 1796830760}}
 finestre:
 Sh*ftAnything |  | layer 0
 Sh*ftAnything |  | layer 0

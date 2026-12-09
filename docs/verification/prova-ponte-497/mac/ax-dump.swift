@@ -1,9 +1,13 @@
-// Prova ponte #497: sola lettura dell'albero di Accessibilità di un processo (ruolo | titolo | descrizione | valore). Arg: pid [filtro].
+// Prova ponte #497: sola lettura dell'albero di Accessibilità di un processo (ruolo | titolo | descrizione | valore). Arg: pid provaDir [filtro].
 import Foundation
 import ApplicationServices
+import Darwin
 let a = Array(CommandLine.arguments.dropFirst())
-guard a.count >= 1, let pid = Int32(a[0]), AXIsProcessTrusted() else { exit(77) }
-let flt = a.count > 1 ? a[1].lowercased() : ""
+guard a.count >= 2, let pid = Int32(a[0]), AXIsProcessTrusted() else { exit(77) }
+var pbuf = [CChar](repeating: 0, count: 4096)
+let plen = proc_pidpath(pid, &pbuf, 4096)
+guard plen > 0, a[1].hasPrefix("/"), a[1].count > 8, String(cString: pbuf).hasPrefix(a[1] + "/") else { print("RIFIUTO: processo fuori da \(a[1])"); exit(76) }
+let flt = a.count > 2 ? a[2].lowercased() : ""
 func attr(_ e: AXUIElement, _ k: String) -> CFTypeRef? { var v: CFTypeRef?; return AXUIElementCopyAttributeValue(e, k as CFString, &v) == .success ? v : nil }
 func t(_ e: AXUIElement, _ k: String) -> String { attr(e, k).map { String(describing: $0) } ?? "" }
 var n = 0

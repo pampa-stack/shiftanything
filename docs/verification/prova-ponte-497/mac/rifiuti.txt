@@ -1,0 +1,14 @@
+# prova dei rifiuti (9 dic 2026, Air): i due strumenti non agiscono sull'app di Pampa in /Applications
+PID app di Pampa: 91045
+-- mac-installa.sh 0.24.0 91045
+RIFIUTO: il PID 91045 non è la copia di prova 0.24.0 (/Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything)
+rc=3
+-- ax-update 91045 inspect 0.26.0 0.24.0 <cartella di prova>
+RIFIUTO: il processo 91045 non sta sotto <home>/lavori/prova-ponte-497: /Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
+rc=0
+-- ax-dump 91045
+RIFIUTO: processo fuori da <home>/lavori/prova-ponte-497
+rc=0
+-- mac-pampa.sh dopo
+app in /Applications: /Applications/Sh*ftAnything.app  versione: 0.27.1  ora: 2026-12-09T15:43:17Z
+91045 Wed Dec  9 15:50:40 2026     /Applications/Sh*ftAnything.app/Contents/MacOS/ShiftAnything

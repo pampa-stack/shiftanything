@@ -126,7 +126,7 @@ come l'elenco; il file firmato scaricato porta solo gli id, quindi un id che sol
 
 Il v2 porta anche `auto_checked` (`apps/shiftanything-tauri-proof/auto-checked-platforms.json`): per le app non
 provate che passano lo standard di `tools/standard_installabile.py` (più di 1.000 stelle, release stabile degli
-ultimi 365 giorni, pacchetto del programma della scheda per quel sistema e chip, digest pubblicato, file che si
+ultimi 1.095 giorni, pacchetto del programma della scheda per quel sistema e chip, digest pubblicato, file che si
 scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file che diventa una ricetta
 (`crates/core/src/standard.rs`), così un'app entra con una nuova edizione dell'elenco, senza una nuova uscita:
 

@@ -1,4 +1,4 @@
-# Campione contro le pagine delle release (2026-12-08)
+# Campione contro le pagine delle release (2026-12-09)
 
 ## linux/x64
 

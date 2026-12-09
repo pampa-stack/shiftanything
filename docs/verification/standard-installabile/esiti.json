@@ -1,36 +1,39 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "min_stars": 1000,
-  "release_max_days": 365,
+  "release_max_days": 1095,
   "summary": {
     "linux/x64": {
-      "nessun pacchetto per questo sistema e chip": 186,
+      "nessun pacchetto per questo sistema e chip": 198,
       "nessuna release": 21,
       "non_provate": 265,
       "passa, con tasto": 10,
-      "passa, senza tasto": 21,
-      "release pi\u00f9 vecchia di 365 giorni": 21,
+      "passa, senza tasto": 22,
+      "release pi\u00f9 vecchia di 1095 giorni": 7,
+      "solo pacchetti di un altro componente": 1,
       "stelle non oltre 1000": 3,
       "ultima release non stabile": 3
     },
     "macos/arm64": {
-      "nessun pacchetto per questo sistema e chip": 192,
+      "nessun hash pubblicato per il pacchetto": 5,
+      "nessun pacchetto per questo sistema e chip": 201,
       "nessuna release": 25,
       "non_provate": 366,
       "passa, con tasto": 11,
-      "passa, senza tasto": 83,
-      "release pi\u00f9 vecchia di 365 giorni": 35,
-      "solo pacchetti di un altro componente": 3,
+      "passa, senza tasto": 93,
+      "release pi\u00f9 vecchia di 1095 giorni": 10,
+      "solo pacchetti di un altro componente": 4,
       "stelle non oltre 1000": 13,
       "ultima release non stabile": 4
     },
     "windows/x64": {
-      "nessun pacchetto per questo sistema e chip": 207,
+      "nessun hash pubblicato per il pacchetto": 6,
+      "nessun pacchetto per questo sistema e chip": 221,
       "nessuna release": 29,
       "non_provate": 419,
-      "passa, senza tasto": 125,
-      "release pi\u00f9 vecchia di 365 giorni": 40,
-      "solo pacchetti di un altro componente": 3,
+      "passa, senza tasto": 132,
+      "release pi\u00f9 vecchia di 1095 giorni": 10,
+      "solo pacchetti di un altro componente": 6,
       "stelle non oltre 1000": 11,
       "ultima release non stabile": 4
     }
@@ -136,7 +139,7 @@
       },
       "boring-notch": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "bunkerweb": {
         "passes": false,
@@ -144,7 +147,7 @@
       },
       "caesium": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "calibre-web": {
         "passes": false,
@@ -167,7 +170,7 @@
       },
       "celestia": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "chartdb": {
         "passes": false,
@@ -191,7 +194,7 @@
       },
       "codeedit": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "comfyui": {
         "passes": false,
@@ -237,7 +240,7 @@
       },
       "dittofeed": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "dockdoor": {
         "passes": false,
@@ -269,7 +272,7 @@
       },
       "dozer": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "dozzle": {
         "passes": false,
@@ -326,7 +329,7 @@
       },
       "eul": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "euro-office": {
         "asset": "euro-office-documentserver_9.3.8-0_amd64.deb",
@@ -356,7 +359,7 @@
       },
       "finicky": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "firefly-iii": {
         "passes": false,
@@ -515,7 +518,7 @@
       },
       "ice": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "iina": {
         "passes": false,
@@ -578,7 +581,7 @@
       },
       "kap": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "karabiner-elements": {
         "passes": false,
@@ -708,7 +711,7 @@
       },
       "meshroom": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "misp": {
         "passes": false,
@@ -761,7 +764,7 @@
       },
       "nextcloud-calendar": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "nextcloud-files": {
         "passes": false,
@@ -912,7 +915,7 @@
       },
       "outline-vpn": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "pangolin": {
         "passes": false,
@@ -967,7 +970,7 @@
       },
       "playcover": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "pock": {
         "passes": false,
@@ -991,7 +994,7 @@
       },
       "quickrecorder": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "ragflow": {
         "passes": false,
@@ -1002,8 +1005,15 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "restic-browser": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "Restic-Browser-v0.3.3-linux.zip",
+        "bytes": 4294795,
+        "note": "il launcher installa senza ricetta solo AppImage, non .zip",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-14",
+        "sha256": "7db8b5356c003cd97cfabeb6acf81c4d31be19caad5295976551661d1835a2b3",
+        "tag": "v0.3.3",
+        "why": ""
       },
       "rizzo-flow": {
         "passes": false,
@@ -1055,11 +1065,11 @@
       },
       "simplewall": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "sioyek": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "sketchybar": {
         "passes": false,
@@ -1070,8 +1080,16 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "softether-vpn-client": {
+        "others": [
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-linux-powerpc-32bit.tar.gz",
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-linux-x64-64bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-linux-powerpc-32bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-linux-x64-64bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-linux-powerpc-32bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-linux-x64-64bit.tar.gz"
+        ],
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "solo pacchetti di un altro componente"
       },
       "speech-note": {
         "passes": false,
@@ -1255,7 +1273,7 @@
       },
       "whisper-webui": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "wiki-js": {
         "passes": false,
@@ -1271,7 +1289,7 @@
       },
       "wwdc": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "xbar": {
         "passes": false,
@@ -1433,7 +1451,7 @@
       },
       "bespoke-synth": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "beszel": {
         "asset": "beszel_darwin_arm64.tar.gz",
@@ -1469,8 +1487,15 @@
         "why": "solo pacchetti di un altro componente"
       },
       "boring-notch": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "boringNotch.dmg",
+        "bytes": 9727030,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-11-24",
+        "sha256": "23786382548d33c59b309db558e513a92e3f95b63d611544dcddf5d196e46698",
+        "tag": "v2.7.3",
+        "why": ""
       },
       "bottles": {
         "passes": false,
@@ -1481,8 +1506,15 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "caesium": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "caesium-image-compressor-2.8.5-macos.dmg",
+        "bytes": 29735451,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-05-17",
+        "sha256": "c6cec65bee37047e163d6d1337f15eae7a1327e19e1cb8cda19c28ed2480cfe0",
+        "tag": "v2.8.5",
+        "why": ""
       },
       "calibre-web": {
         "passes": false,
@@ -1511,8 +1543,15 @@
         "why": ""
       },
       "carla": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "Carla-2.5.10-macOS-universal.dmg",
+        "bytes": 368461548,
+        "note": "pi\u00f9 di un'app nel pacchetto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-31",
+        "sha256": "a30e98409974493ade18f598566628369fee67f179a84e1c2cc3ae46a71808b1",
+        "tag": "v2.5.10",
+        "why": ""
       },
       "casdoor": {
         "asset": "casdoor_Darwin_arm64.tar.gz",
@@ -1527,7 +1566,7 @@
       },
       "celestia": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "celluloid": {
         "passes": false,
@@ -1587,7 +1626,7 @@
       },
       "cloudcompare": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "clypra": {
         "asset": "Clypra_1.9.1_aarch64.dmg",
@@ -1681,7 +1720,7 @@
       },
       "dittofeed": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "docmost": {
         "passes": false,
@@ -1720,7 +1759,7 @@
       },
       "dozer": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "dozzle": {
         "passes": false,
@@ -1819,7 +1858,7 @@
       },
       "eul": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "euro-office": {
         "passes": false,
@@ -1911,11 +1950,18 @@
       },
       "foliate": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "fontforge": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "FontForge-2025-10-09-MacOS.app.dmg",
+        "bytes": 60251338,
+        "note": "il programma principale non \u00e8 per Apple Silicon: x86_64",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-09",
+        "sha256": "ba9f883389188d822a36cd447e9a9940a2bf4c4254f49f9fa3aa622a69b73110",
+        "tag": "20251009",
+        "why": ""
       },
       "formbricks": {
         "passes": false,
@@ -1957,8 +2003,15 @@
         "why": "stelle non oltre 1000"
       },
       "furnace": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "furnace-0.6.8.3-mac-arm64.dmg",
+        "bytes": 37097874,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-06-12",
+        "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755",
+        "tag": "v0.6.8.3",
+        "why": ""
       },
       "game-save-manager": {
         "asset": "RGSM_1.8.0_aarch64.dmg",
@@ -2012,11 +2065,11 @@
       },
       "goxel": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "gpt4all": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "grafana": {
         "passes": false,
@@ -2213,7 +2266,7 @@
       },
       "ksnip": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "langflow": {
         "passes": false,
@@ -2303,7 +2356,7 @@
       },
       "live-captions": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "live-helper-chat": {
         "passes": false,
@@ -2311,7 +2364,7 @@
       },
       "lmms": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "logseq": {
         "asset": "Logseq-darwin-arm64-2.0.4.dmg",
@@ -2409,8 +2462,15 @@
         "why": ""
       },
       "mesh-lab": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "MeshLab2025.07-macos_arm64.dmg",
+        "bytes": 40203582,
+        "note": "la versione dentro l'app (2025.07) non \u00e8 quella della release (MeshLab-2025.07)",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-22",
+        "sha256": "9a29ff3dbc0bef74fdee0e47eb8201be2509b45c965ca1f1abdf49c1ea48dac0",
+        "tag": "MeshLab-2025.07",
+        "why": ""
       },
       "meshcentral": {
         "passes": false,
@@ -2418,7 +2478,7 @@
       },
       "meshroom": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "mimi": {
         "asset": "mimi_1.7.16_aarch64.dmg",
@@ -2479,7 +2539,7 @@
       },
       "natron": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "navidrome": {
         "asset": "navidrome_0.65.0_darwin_arm64.tar.gz",
@@ -2513,7 +2573,7 @@
       },
       "nextcloud-calendar": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "nextcloud-desktop": {
         "passes": false,
@@ -2564,8 +2624,15 @@
         "why": ""
       },
       "normcap": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "NormCap-0.6.0-arm64-macOS.dmg",
+        "bytes": 76008653,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-08-31",
+        "sha256": "69ce59d6ac3fb6420d62b7fc2ac5bf703b5b34eec05ad319a41b1c2f979f9ee2",
+        "tag": "v0.6.0",
+        "why": ""
       },
       "notepadnext": {
         "asset": "NotepadNext-v0.15-arm64.dmg",
@@ -2686,7 +2753,7 @@
       },
       "openra": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "openrefine": {
         "asset": "openrefine-mac-3.10.1.dmg",
@@ -2701,7 +2768,7 @@
       },
       "openscad": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "opensearch-dashboards": {
         "passes": false,
@@ -2762,7 +2829,7 @@
       },
       "outline-vpn": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "pangolin": {
         "passes": false,
@@ -2930,12 +2997,26 @@
         "why": "stelle non oltre 1000"
       },
       "quickrecorder": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "QuickRecorder_v1.6.9.dmg",
+        "bytes": 4651431,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-06-11",
+        "sha256": "5a5901ff071a8a081c13224ffa8fa749c73e107b05b856b37e4368ac03d70ed0",
+        "tag": "1.6.9",
+        "why": ""
       },
       "qview": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "qView-7.1.dmg",
+        "bytes": 43114041,
+        "note": "firmata, ma non Developer ID notarizzata",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-26",
+        "sha256": "fa34d0e54601b8557f4e879527b9bb1e728ace5c7c1c69cf126700ca4d0b5817",
+        "tag": "7.1",
+        "why": ""
       },
       "ragflow": {
         "passes": false,
@@ -2979,8 +3060,15 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "restic-browser": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "Restic-Browser-v0.3.3-macOS.zip",
+        "bytes": 8771481,
+        "note": "nessuna app e nessun programma nel pacchetto",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-14",
+        "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+        "tag": "v0.3.3",
+        "why": ""
       },
       "rizzo-flow": {
         "passes": false,
@@ -3083,11 +3171,11 @@
       },
       "simplewall": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "sioyek": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "sketchybar": {
         "passes": false,
@@ -3105,8 +3193,16 @@
         "why": ""
       },
       "softether-vpn-client": {
+        "others": [
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-macos-powerpc-32bit.tar.gz",
+          "softether-vpnbridge-v4.41-9787-rtm-2023.03.14-macos-powerpc64-64bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-macos-powerpc-32bit.tar.gz",
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-macos-powerpc64-64bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-macos-powerpc-32bit.tar.gz",
+          "softether-vpnserver-v4.41-9787-rtm-2023.03.14-macos-powerpc64-64bit.tar.gz"
+        ],
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "solo pacchetti di un altro componente"
       },
       "sonic-visualiser": {
         "passes": false,
@@ -3114,7 +3210,7 @@
       },
       "sonobus": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "speech-note": {
         "passes": false,
@@ -3252,7 +3348,7 @@
       },
       "umi-ocr": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "ungoogled-chromium": {
         "passes": false,
@@ -3310,7 +3406,7 @@
       },
       "virt-manager": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "vokoscreenng": {
         "passes": false,
@@ -3357,7 +3453,7 @@
       },
       "whisper-webui": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "wiki-js": {
         "passes": false,
@@ -3579,7 +3675,7 @@
       },
       "bespoke-synth": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "beszel": {
         "asset": "beszel_windows_amd64.zip",
@@ -3627,7 +3723,7 @@
       },
       "boring-notch": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "bottles": {
         "passes": false,
@@ -3668,8 +3764,15 @@
         "why": ""
       },
       "carla": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "Carla-2.5.10-win64.zip",
+        "bytes": 247507775,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-31",
+        "sha256": "56264cd860b3e6e7b29221fb1e46d7d8a288fb001500f830bcd739ec7b115650",
+        "tag": "v2.5.10",
+        "why": ""
       },
       "casdoor": {
         "asset": "casdoor_Windows_x86_64.zip",
@@ -3684,7 +3787,7 @@
       },
       "celestia": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "celluloid": {
         "passes": false,
@@ -3756,11 +3859,11 @@
       },
       "cloudcompare": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "codeedit": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "codenomad": {
         "asset": "CodeNomad-Tauri-windows-x64-1.3.0.exe",
@@ -3880,7 +3983,7 @@
       },
       "dittofeed": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "dockdoor": {
         "passes": false,
@@ -3945,7 +4048,7 @@
       },
       "dozer": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "dozzle": {
         "passes": false,
@@ -4041,7 +4144,7 @@
       },
       "eul": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "euro-office": {
         "passes": false,
@@ -4090,7 +4193,7 @@
       },
       "finicky": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "firefly-iii": {
         "passes": false,
@@ -4140,11 +4243,18 @@
       },
       "foliate": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "fontforge": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "FontForge-2025-10-09-Windows-x64.exe",
+        "bytes": 31722882,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-09",
+        "sha256": "548523f08834e344bda69abb759e30c0f84a1a5ef9a5e965eb946d86a11118a3",
+        "tag": "20251009",
+        "why": ""
       },
       "formbricks": {
         "passes": false,
@@ -4223,8 +4333,15 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "geany": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "geany-2.1_setup.exe",
+        "bytes": 28220816,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-06",
+        "sha256": "50c7835b31bc736d0b5e5f894aa8ec08a95185873fb64d29a95727d2859107d8",
+        "tag": "2.1.0",
+        "why": ""
       },
       "ghidra": {
         "passes": false,
@@ -4281,11 +4398,11 @@
       },
       "goxel": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "gpt4all": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "grafana": {
         "passes": false,
@@ -4393,7 +4510,7 @@
       },
       "ice": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "iina": {
         "passes": false,
@@ -4448,8 +4565,12 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "jellyfin-desktop": {
+        "others": [
+          "JellyfinMediaPlayer-1.12.0-windows-x64-legacy.exe",
+          "JellyfinMediaPlayer-1.12.0-windows-x64.exe"
+        ],
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "solo pacchetti di un altro componente"
       },
       "kanboard": {
         "passes": false,
@@ -4461,7 +4582,7 @@
       },
       "kap": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "karabiner-elements": {
         "passes": false,
@@ -4592,7 +4713,7 @@
       },
       "live-captions": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "live-helper-chat": {
         "passes": false,
@@ -4600,7 +4721,7 @@
       },
       "lmms": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "localai": {
         "asset": "local-ai-v5.2.0-windows-amd64.exe",
@@ -4702,8 +4823,15 @@
         "why": ""
       },
       "mesh-lab": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "MeshLab2025.07-windows_x86_64.exe",
+        "bytes": 77021784,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-22",
+        "sha256": "3465998cb2dbded0dd9336367bdb9d2ba9e68230c9f188e55e03c274937e70ee",
+        "tag": "MeshLab-2025.07",
+        "why": ""
       },
       "meshcentral": {
         "passes": false,
@@ -4711,7 +4839,7 @@
       },
       "meshroom": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "misp": {
         "passes": false,
@@ -4779,7 +4907,7 @@
       },
       "natron": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "navidrome": {
         "asset": "navidrome_0.65.0_windows_amd64_installer.msi",
@@ -4817,7 +4945,7 @@
       },
       "nextcloud-calendar": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "nextcloud-files": {
         "passes": false,
@@ -5003,7 +5131,7 @@
       },
       "openra": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "openrefine": {
         "asset": "openrefine-win-with-java-installer-3.10.1.exe",
@@ -5018,7 +5146,7 @@
       },
       "openscad": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "openscreen": {
         "asset": "Openscreen.Setup.2.4.0-x64.exe",
@@ -5127,7 +5255,7 @@
       },
       "outline-vpn": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "pangolin": {
         "passes": false,
@@ -5197,7 +5325,7 @@
       },
       "playcover": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "pock": {
         "passes": false,
@@ -5273,11 +5401,18 @@
       },
       "quickrecorder": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "qview": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "qView-7.1-win64.exe",
+        "bytes": 25045655,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-07-26",
+        "sha256": "081a2adfe9ea9858075099a927a9bc97e3423d2a4aa6d371fae89e9cd113aec7",
+        "tag": "7.1",
+        "why": ""
       },
       "ragflow": {
         "others": [
@@ -5328,8 +5463,15 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "restic-browser": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "Restic-Browser-v0.3.3-windows.zip",
+        "bytes": 4137452,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-10-14",
+        "sha256": "1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef",
+        "tag": "v0.3.3",
+        "why": ""
       },
       "rizzo-flow": {
         "passes": false,
@@ -5475,12 +5617,19 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "simplewall": {
-        "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "asset": "simplewall-3.8.7-setup.exe",
+        "bytes": 1198999,
+        "note": "Windows: nessuna installazione generica",
+        "offered": false,
+        "passes": true,
+        "release_date": "2025-08-08",
+        "sha256": "1864b3e2830c5ffadefb01a25d0aedba36a9acbdb8f257a722718b0b1d1aa144",
+        "tag": "v.3.8.7",
+        "why": ""
       },
       "sioyek": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "release pi\u00f9 vecchia di 1095 giorni"
       },
       "siyuan": {
         "asset": "siyuan-3.8.12-win.exe",
@@ -5513,8 +5662,12 @@
         "why": ""
       },
       "softether-vpn-client": {
+        "others": [
+          "softether-vpnclient-v4.41-9787-rtm-2023.03.14-windows-x86_x64-intel.exe",
+          "softether-vpnserver_vpnbridge-v4.41-9787-rtm-2023.03.14-windows-x86_x64-intel.exe"
+        ],
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "solo pacchetti di un altro componente"
       },
       "solvespace": {
         "asset": "solvespace_x64.exe",
@@ -5529,7 +5682,7 @@
       },
       "sonobus": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "speech-note": {
         "passes": false,
@@ -5740,8 +5893,12 @@
         "why": "nessun pacchetto per questo sistema e chip"
       },
       "umi-ocr": {
+        "others": [
+          "Umi-OCR_Paddle_v2.1.5.7z.exe",
+          "Umi-OCR_Rapid_v2.1.5.7z.exe"
+        ],
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "solo pacchetti di un altro componente"
       },
       "ungoogled-chromium": {
         "passes": false,
@@ -5749,7 +5906,7 @@
       },
       "upscayl": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun hash pubblicato per il pacchetto"
       },
       "uptime": {
         "passes": false,
@@ -5821,7 +5978,7 @@
       },
       "virt-manager": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "virtualbuddy": {
         "passes": false,
@@ -5898,7 +6055,7 @@
       },
       "whisper-webui": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "wiki-js": {
         "passes": false,
@@ -5914,7 +6071,7 @@
       },
       "wwdc": {
         "passes": false,
-        "why": "release pi\u00f9 vecchia di 365 giorni"
+        "why": "nessun pacchetto per questo sistema e chip"
       },
       "wxmaxima": {
         "passes": false,

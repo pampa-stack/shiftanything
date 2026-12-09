@@ -6,9 +6,8 @@ Una scheda non provata su un sistema passa lo standard se:
 3. quella release ha un pacchetto per quel sistema e quel chip, del componente della scheda (#447);
 4. GitHub pubblica il digest SHA-256 di quel file e il file si scarica.
 
-`RELEASE_MAX_DAYS` è 365: programmi stabili come quelli di disegno o di archivio escono una o due
-volte l'anno, quindi 180 giorni ne scarterebbe di vivi; oltre un anno senza release il pacchetto
-non è più stato ricostruito per i sistemi di oggi.
+`RELEASE_MAX_DAYS` è 1.095 (tre anni), decisione di Pampa del 9 dicembre 2026: molti programmi
+finiti e usati escono di rado. È l'unico posto dove la soglia è scritta.
 
 Qui si sceglie il pacchetto e si scrive l'esito per scheda. Cosa il launcher può installare davvero
 lo decide `controllo_automatico.py`. Le release si leggono una volta per repository e restano in
@@ -20,7 +19,7 @@ import re
 from datetime import date
 
 MIN_STARS = 1000
-RELEASE_MAX_DAYS = 365
+RELEASE_MAX_DAYS = 3 * 365
 SYSTEMS = ("macos/arm64", "linux/x64", "windows/x64")
 GITHUB_REPO = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+?)/?")
 
@@ -222,7 +221,7 @@ def evaluate(card, stars, release, system, today, preferred=None, former=()):
         return no("ultima release non stabile")
     age = age_days(release, today)
     if age is None or age > RELEASE_MAX_DAYS:
-        return no("release più vecchia di 365 giorni")
+        return no(f"release più vecchia di {RELEASE_MAX_DAYS} giorni")
     names = aliases(card, former)
     found, others = candidates(release, system, names)
     if preferred:

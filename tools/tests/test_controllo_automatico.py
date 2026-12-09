@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -65,11 +65,18 @@ class Standard(unittest.TestCase):
         self.assertTrue(self.row(data, stars=standard.MIN_STARS + 1)["passes"])
 
     def test_una_release_vecchia_o_non_stabile_non_passa(self):
-        old = release("x/gimlet", "v1.2.3", self.APPIMAGE, published="2025-01-01T00:00:00Z")
-        self.assertIn("365", self.row(old)["why"])
+        old = release("x/gimlet", "v1.2.3", self.APPIMAGE, published="2023-01-01T00:00:00Z")
+        self.assertIn("più vecchia", self.row(old)["why"])
         self.assertFalse(self.row(release("x/gimlet", "v1.2.3", self.APPIMAGE, prerelease=True))["passes"])
         self.assertFalse(self.row(release("x/gimlet", "v2.0.0-rc1", self.APPIMAGE))["passes"])
         self.assertFalse(self.row({"missing": True})["passes"])
+
+    def test_il_confine_dei_tre_anni(self):
+        def aged(days):
+            published = f"{(DAY - timedelta(days=days)).isoformat()}T12:00:00Z"
+            return self.row(release("x/gimlet", "v1.2.3", self.APPIMAGE, published=published))["passes"]
+
+        self.assertEqual((aged(1095), aged(1096)), (True, False))
 
     def test_senza_hash_pubblicato_niente(self):
         data = release("x/gimlet", "v1.2.3", asset("x/gimlet", "v1.2.3", self.APPIMAGE["name"], digest=None))

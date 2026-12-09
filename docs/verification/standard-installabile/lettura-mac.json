@@ -132,6 +132,55 @@
     "sha256": "0472916e64e531151c9862e6719895df3ffa7b697e84f9d3a17a5b18987f6d1e",
     "why": "firmata, ma non Developer ID notarizzata"
   },
+  "boring-notch": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "theboringteam.boringnotch",
+      "bundle_name": "boringNotch",
+      "depth": 1,
+      "minimum_macos": "14.0",
+      "signature": "non_developer_id",
+      "team": "JPWMG84CH8",
+      "version": "2.7.3"
+    },
+    "apps": 1,
+    "asset": "boringNotch.dmg",
+    "at": "2026-12-09T00:14:57Z",
+    "id": "boring-notch",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "23786382548d33c59b309db558e513a92e3f95b63d611544dcddf5d196e46698",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "caesium": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "com.saerasoft.caesium",
+      "bundle_name": "Caesium Image Compressor",
+      "depth": 1,
+      "minimum_macos": "12.0",
+      "signature": "non_firmata",
+      "team": null,
+      "version": "2.8.5"
+    },
+    "apps": 1,
+    "asset": "caesium-image-compressor-2.8.5-macos.dmg",
+    "at": "2026-12-09T00:14:32Z",
+    "id": "caesium",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "fuori",
+    "sha256": "c6cec65bee37047e163d6d1337f15eae7a1327e19e1cb8cda19c28ed2480cfe0",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
   "capptivo": {
     "app": {
       "archs": [
@@ -165,6 +214,19 @@
     "rule": "installatore_pkg",
     "sha256": "5f62f020aab3987aea4bf7bfde4caf09b4c41ab555f485c0e7ebf46944bdb415",
     "why": "installatore .pkg, non un'app da copiare"
+  },
+  "carla": {
+    "app": null,
+    "apps": 2,
+    "asset": "Carla-2.5.10-macOS-universal.dmg",
+    "at": "2026-12-09T00:12:14Z",
+    "id": "carla",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "fuori",
+    "sha256": "a30e98409974493ade18f598566628369fee67f179a84e1c2cc3ae46a71808b1",
+    "why": "pi\u00f9 di un'app nel pacchetto"
   },
   "casdoor": {
     "app": null,
@@ -578,6 +640,30 @@
     "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d",
     "why": "firmata, ma non Developer ID notarizzata"
   },
+  "fontforge": {
+    "app": {
+      "archs": [
+        "x86_64"
+      ],
+      "bundle_id": "net.sourceforge.fontforge",
+      "bundle_name": "FontForge",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_firmata",
+      "team": null,
+      "version": "Version 20251009"
+    },
+    "apps": 1,
+    "asset": "FontForge-2025-10-09-MacOS.app.dmg",
+    "at": "2026-12-09T00:13:48Z",
+    "id": "fontforge",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "fuori",
+    "sha256": "ba9f883389188d822a36cd447e9a9940a2bf4c4254f49f9fa3aa622a69b73110",
+    "why": "il programma principale non \u00e8 per Apple Silicon: x86_64"
+  },
   "friction": {
     "app": {
       "archs": [
@@ -625,6 +711,30 @@
     "rule": "nessuna",
     "sha256": "7334806e3e6d0ba8c78655883172510a3e7a7b02b323b55625a1b7386774efdc",
     "why": ""
+  },
+  "furnace": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "org.tildearrow.furnace",
+      "bundle_name": "Furnace",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "0.6.8.3"
+    },
+    "apps": 1,
+    "asset": "furnace-0.6.8.3-mac-arm64.dmg",
+    "at": "2026-12-09T00:11:48Z",
+    "id": "furnace",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "3f2a925911c5e8babaedbee891bfda669305930a024af95b83a1103e55535755",
+    "why": "firmata, ma non Developer ID notarizzata"
   },
   "game-save-manager": {
     "app": {
@@ -677,7 +787,7 @@
   },
   "gui-for-singbox": {
     "asset": "GUI.for.SingBox-darwin-arm64.zip",
-    "at": "2026-12-08T23:11:12Z",
+    "at": "2026-12-09T00:14:46Z",
     "id": "gui-for-singbox",
     "retry": true,
     "rule": "fuori",
@@ -1045,6 +1155,30 @@
     "sha256": "bfb9a69d71b109bac9d5f4f5240dfe3610ddf35fff02f8fdcceceb0ddaf4d458",
     "why": "solo programmi da terminale, nessuna .app"
   },
+  "mesh-lab": {
+    "app": {
+      "archs": [
+        "arm64"
+      ],
+      "bundle_id": "com.vcg.meshlab",
+      "bundle_name": "MeshLab2025.07",
+      "depth": 1,
+      "minimum_macos": null,
+      "signature": "developer_id_notarizzata",
+      "team": "UD5NTZR656",
+      "version": "2025.07"
+    },
+    "apps": 1,
+    "asset": "MeshLab2025.07-macos_arm64.dmg",
+    "at": "2026-12-09T00:10:56Z",
+    "id": "mesh-lab",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "nessuna",
+    "sha256": "9a29ff3dbc0bef74fdee0e47eb8201be2509b45c965ca1f1abdf49c1ea48dac0",
+    "why": ""
+  },
   "mimi": {
     "app": {
       "archs": [
@@ -1205,6 +1339,31 @@
     "license": false,
     "rule": "apri_senza_firma_con_consenso",
     "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "normcap": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "eu.dynobo.normcap",
+      "bundle_name": "NormCap",
+      "depth": 1,
+      "minimum_macos": "11.0",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "0.6.0"
+    },
+    "apps": 1,
+    "asset": "NormCap-0.6.0-arm64-macOS.dmg",
+    "at": "2026-12-09T00:10:16Z",
+    "id": "normcap",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "69ce59d6ac3fb6420d62b7fc2ac5bf703b5b34eec05ad319a41b1c2f979f9ee2",
     "why": "firmata, ma non Developer ID notarizzata"
   },
   "notepadnext": {
@@ -1580,6 +1739,56 @@
     "sha256": "1d05ac5c95a42f1d51eef44fcd65b1d796924bc7eb88929131f79d3285c90d1c",
     "why": "firmata, ma non Developer ID notarizzata"
   },
+  "quickrecorder": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.lihaoyun6.QuickRecorder",
+      "bundle_name": "QuickRecorder",
+      "depth": 1,
+      "minimum_macos": "12.3",
+      "signature": "non_developer_id",
+      "team": "L4T783637F",
+      "version": "1.6.9"
+    },
+    "apps": 1,
+    "asset": "QuickRecorder_v1.6.9.dmg",
+    "at": "2026-12-09T00:14:14Z",
+    "id": "quickrecorder",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "5a5901ff071a8a081c13224ffa8fa749c73e107b05b856b37e4368ac03d70ed0",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "qview": {
+    "app": {
+      "archs": [
+        "x86_64",
+        "arm64"
+      ],
+      "bundle_id": "com.interversehq.qView",
+      "bundle_name": "qView",
+      "depth": 1,
+      "minimum_macos": "12",
+      "signature": "non_developer_id",
+      "team": null,
+      "version": "7.1"
+    },
+    "apps": 1,
+    "asset": "qView-7.1.dmg",
+    "at": "2026-12-09T00:11:13Z",
+    "id": "qview",
+    "inner": null,
+    "license": false,
+    "programs": null,
+    "rule": "apri_senza_firma_con_consenso",
+    "sha256": "fa34d0e54601b8557f4e879527b9bb1e728ace5c7c1c69cf126700ca4d0b5817",
+    "why": "firmata, ma non Developer ID notarizzata"
+  },
   "rapidraw": {
     "app": {
       "archs": [
@@ -1650,6 +1859,19 @@
     "rule": "apri_senza_firma_con_consenso",
     "sha256": "ea5aab3ec87bdfb9fdedead460fa8e3a5ac7df3f5ddde9ddb71e93376af89d1a",
     "why": "firmata, ma non Developer ID notarizzata"
+  },
+  "restic-browser": {
+    "app": null,
+    "apps": 0,
+    "asset": "Restic-Browser-v0.3.3-macOS.zip",
+    "at": "2026-12-09T00:14:24Z",
+    "id": "restic-browser",
+    "inner": null,
+    "license": false,
+    "programs": [],
+    "rule": "fuori",
+    "sha256": "d2e772dd19912f0eed3053ba654cdd14ca44ea5039164be548362a8b0ab57e18",
+    "why": "nessuna app e nessun programma nel pacchetto"
   },
   "rocketchat": {
     "app": {

@@ -298,6 +298,21 @@
     flatpak_unavailable:['Flatpak cannot install this app on this system now.','Flatpak non può installare questa app su questo sistema ora.'],
   };
   const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];
+  // The project says it has nothing for this system: the button shows «Unsupported», and the filter leaves the app out.
+  function unsupportedHere(entry, platform) {
+    return Boolean(platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
+      && !entry.release?.packages?.some(pkg => pkg.platform === platform)
+      && !entry.distribution?.some(channel => channel.platform === platform));
+  }
+  // The code the button words as its reason line, if any (`install_reasons`, then `install_blocked`).
+  const reasonCode = (snapshot, appId) => snapshot.install_reasons?.[appId] ?? snapshot.install_blocked?.[appId];
+  // «Si installano qui» (#473, #477): the apps that have «Installa» here, or are already installed here («Apri»). An app whose button shows
+  // a manual download, «Unsupported» or a reason is not one. Needs no release read: an app not read yet is offered, as its button is
+  // «Install» or «Checking…».
+  function installsHere(snapshot, appId, app, offered) {
+    if (app?.installed) return true;
+    return offered.has(appId) && !unsupportedHere(catalogById.get(appId), snapshot.platform?.os?.toLowerCase()) && !reasonCode(snapshot, appId);
+  }
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
     const platform = snapshot.platform?.os?.toLowerCase();
@@ -308,9 +323,7 @@
       if (app.update_available) return {label:labels.update, enabled:Boolean(available && app.compatible && app.installable), operation:'update', reason:standIn};
       return {label:labels.open, enabled:Boolean(available && app.can_open !== false), operation:'open', reason:standIn};
     }
-    if (platform && entry?.platform_scope_complete && !entry.platform_support?.[platform]
-      && !entry.release?.packages?.some(pkg => pkg.platform === platform)
-      && !entry.distribution?.some(channel => channel.platform === platform)) {
+    if (unsupportedHere(entry, platform)) {
       return {label:it?'🔒 Non supportata':'🔒 Unsupported', reason:it?'Il progetto non supporta questo sistema.':'The project does not support this system.'};
     }
     if (verified && app?.detected && app.compatible && app.installable) return {label:labels.install, enabled:snapshot.lifecycle_enabled, operation:'install', reason:standIn};
@@ -326,7 +339,7 @@
       };
     }
     // The reason comes from the app's own list (`install_reasons`): the page only words it. No code, no reason line.
-    const why = notOfferedReason(snapshot.install_reasons?.[appId] ?? snapshot.install_blocked?.[appId]);
+    const why = notOfferedReason(reasonCode(snapshot, appId));
     if (!why && snapshot.install_checks_pending?.includes(appId)) {
       return {label:it?'Controllo…':'Checking…', enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
     }
@@ -391,9 +404,10 @@
     const inventory = new Map(snapshot.inventory.apps.map(app => [app.id,app]));
     const verified = new Set(snapshot.verified_installs);
     const offered = new Set(snapshot.offered_installs ?? snapshot.verified_installs);
-    // The filter «Si installano qui» shows the apps offered «Installa» on this system, the list the backend also counts in the
-    // status bar (#468, #473). It does not wait for a release read from GitHub: that read only decides if the button is on now.
-    const installableIds = [...offered];
+    // The filter «Si installano qui»: the apps offered «Installa» on this system (the list the status bar counts, #468) and the installed
+    // ones, minus those whose button shows a reason or a manual download (#477). It does not wait for a release read (#473).
+    const installableIds = [...new Set([...offered, ...snapshot.inventory.apps.filter(app => app.installed).map(app => app.id)])]
+      .filter(id => installsHere(snapshot, id, inventory.get(id), offered));
     window.dispatchEvent(new CustomEvent('native-installable', {detail:{available:snapshot.lifecycle_enabled, ids:installableIds}}));
     const detail = document.querySelector('.catalog-detail:not([hidden]) [data-app-content]');
     const primary = detail?.querySelector('[data-native-app]');

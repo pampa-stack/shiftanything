@@ -18,10 +18,12 @@ const chrome = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-b
   .find(name => spawnSync(name, ['--version'], {stdio: 'ignore'}).status === 0);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.ttf': 'font/ttf'};
-const offered = apps.slice(0, 40).filter((_, index) => index % 4 === 0).map(app => app.id);
-
-const snapshot = () => ({lifecycle_enabled: true, platform: {os: 'Linux'}, inventory: {apps: [], results: {}, updated_at: 0},
-  release_assets: {}, pending: null, offer_open_after_install: false, progress: {}, favorites: [], verified_installs: offered, offered_installs: offered,
+const first = apps.slice(0, 40).filter((_, index) => index % 4 === 0).map(app => app.id);
+// What the fake backend says now; a test sets it before it opens the page.
+const state = {offered: first, installed: [], blocked: {}, reasons: {}};
+const snapshot = () => ({lifecycle_enabled: true, platform: {os: 'Linux'}, release_assets: {}, pending: null, offer_open_after_install: false, progress: {},
+  favorites: [], verified_installs: state.offered, offered_installs: state.offered, install_blocked: state.blocked, install_reasons: state.reasons,
+  inventory: {apps: state.installed.map(id => ({id, detected: true, installed: true, compatible: true, installable: true, update_available: false})), results: {}, updated_at: 0},
   install_checks_pending: [], open_for_update: false, quitting_for_update: false});
 function invoke(cmd) {
   if (cmd === 'catalog_snapshot') return apps;
@@ -64,31 +66,48 @@ test.after(async () => { server.close(); await closeChromeProfile(browser, profi
 if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è impostato ma non c\'è nessun Chrome o Chromium');
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
 
+async function filtered(language) {
+  const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
+  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise(resolve => ws.addEventListener('open', resolve));
+  let id = 0;
+  const waiting = new Map();
+  ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
+  const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
+  const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>j.ok)},event:{listen:async()=>()=>{}}};";
+  await send('Page.enable');
+  await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
+  await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
+  await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
+  const run = async expression => {
+    const result = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
+    if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
+    return result.result?.result?.value;
+  };
+  const filter = '.install-filter';
+  await waitFor(async () => assert.equal(await run(`!!document.querySelector('${filter}') && !document.querySelector('${filter}').disabled`), true), {timeout: 120000});
+  await run(`document.querySelector('${filter}').click()`);
+  const visible = "[...document.querySelectorAll('.catalog-grid .cell')].filter(c=>!c.hidden).map(c=>c.dataset.app).sort()";
+  return {visible: () => run(visible), close: async () => { ws.close(); await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`); }};
+}
+
 for (const language of ['it', 'en']) {
   test(`${language}: il filtro mostra le app con Installa anche se nessuna release è stata letta`, {skip, timeout: 300000}, async () => {
-    const target = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {method: 'PUT'})).json();
-    const ws = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise(resolve => ws.addEventListener('open', resolve));
-    let id = 0;
-    const waiting = new Map();
-    ws.addEventListener('message', event => { const m = JSON.parse(event.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
-    const send = (method, params = {}) => new Promise(resolve => { const n = ++id; waiting.set(n, resolve); ws.send(JSON.stringify({id: n, method, params})); });
-    const shim = "window.__TAURI__={core:{invoke:(cmd,args)=>fetch('/invoke',{method:'POST',body:JSON.stringify({cmd,args:args||{}})}).then(r=>r.json()).then(j=>j.ok)},event:{listen:async()=>()=>{}}};";
-    await send('Page.enable');
-    await send('Page.addScriptToEvaluateOnNewDocument', {source: shim});
-    await send('Emulation.setDeviceMetricsOverride', {width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false});
-    await send('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/${language}.html`});
-    const run = async expression => {
-      const result = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
-      if (result.result?.exceptionDetails) throw new Error(JSON.stringify(result.result.exceptionDetails).slice(0, 400));
-      return result.result?.result?.value;
-    };
-    const filter = '.install-filter';
-    await waitFor(async () => assert.equal(await run(`!!document.querySelector('${filter}') && !document.querySelector('${filter}').disabled`), true), {timeout: 120000});
-    await run(`document.querySelector('${filter}').click()`);
-    const visible = "[...document.querySelectorAll('.catalog-grid .cell')].filter(c=>!c.hidden).map(c=>c.dataset.app).sort()";
-    await waitFor(async () => assert.deepEqual(await run(visible), [...offered].sort()), {timeout: 60000});
-    ws.close();
-    await fetch(`http://127.0.0.1:${debugPort}/json/close/${target.id}`);
+    Object.assign(state, {offered: first, installed: [], blocked: {}, reasons: {}});
+    const page = await filtered(language);
+    await waitFor(async () => assert.deepEqual(await page.visible(), [...first].sort()), {timeout: 60000});
+    await page.close();
+  });
+
+  // #477: «Si installano qui» = Installa oppure già installate (Apri); non quelle che mostrano un motivo, il download manuale o «Non supportata».
+  test(`${language}: il filtro tiene le app installate e toglie quelle con un motivo o non supportate`, {skip, timeout: 300000}, async () => {
+    const [blocked, reasoned, ok1, ok2] = first;
+    const installed = apps.find(app => !first.includes(app.id) && app.id !== 'powertoys').id;
+    Object.assign(state, {offered: [...first, 'powertoys'], installed: [installed], blocked: {[blocked]: 'no_package'}, reasons: {[reasoned]: 'unchecked'}});
+    const page = await filtered(language);
+    const expected = [...first.filter(id => id !== blocked && id !== reasoned), installed].sort();
+    await waitFor(async () => assert.deepEqual(await page.visible(), expected, 'Apri sì; motivo, blocco e «non supportata» no'), {timeout: 60000});
+    assert.ok(expected.includes(ok1) && expected.includes(ok2) && !expected.includes('powertoys'));
+    await page.close();
   });
 }

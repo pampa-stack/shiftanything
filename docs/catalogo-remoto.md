@@ -133,7 +133,10 @@ scarica) dice tag, nome del file, SHA-256 e formato. È l'unico dato del file ch
 - solo per una **scheda incorporata** nell'app; repository, nome e autore sono quelli della scheda;
 - si scarica solo quel file di quella release di quel repository, e solo con quell'hash;
 - solo AppImage su Linux x64; DMG o zip su Mac arm64, con una sola app **Developer ID notarizzata** il cui bundle
-  id, nome e team stanno nel dato e vengono ricontrollati all'installazione. Windows non ha tasti dal controllo;
+  id, nome e team stanno nel dato e vengono ricontrollati all'installazione. La firma, sul Mac, si verifica su una copia privata dell'app da cui si
+  tolgono solo `com.apple.FinderInfo`, `com.apple.ResourceFork`, i file `._*` e le cartelle `__MACOSX` (che la firma non sigilla e che
+  `codesign --strict` rifiuta: PhotoCraft 0.24.4, #503): lo stesso passo del launcher prima della verifica, mai altri attributi.
+  Windows non ha tasti dal controllo;
 - non sostituisce una ricetta compilata di un altro repository né il team di firma di una ricetta compilata;
 - l'esito scade dopo 30 giorni (il tasto sparisce); la voce resta e continua a vincolare l'app: quella installata
   si apre e si rimuove, ma non si aggiorna a un tag, file o hash diverso da quello controllato, e lo dice;

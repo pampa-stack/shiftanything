@@ -3038,6 +3038,7 @@ pub mod macos {
     /// `PATH`, and nothing earlier on it should stand in for these.
     const HDIUTIL: &str = "/usr/bin/hdiutil";
     const DITTO: &str = "/usr/bin/ditto";
+    const XATTR: &str = "/usr/bin/xattr";
     const CODESIGN: &str = "/usr/bin/codesign";
 
     /// Mounts `dmg`, copies and verifies the `.app` bundle inside, and places it in Applications.
@@ -3931,6 +3932,58 @@ pub mod macos {
         if !std::fs::symlink_metadata(staged).is_ok_and(|m| m.is_dir()) {
             return Err("the copied app is not an app directory".into());
         }
+        strip_finder_metadata(staged)
+    }
+
+    /// The Finder metadata a signature never seals and `codesign --strict` refuses (#503): the
+    /// `com.apple.FinderInfo` and `com.apple.ResourceFork` attributes, AppleDouble `._*` files and
+    /// `__MACOSX` folders that a disk image or an archive built on another Mac can carry. They are
+    /// taken off the private copy only, before it is verified, so what is checked is exactly what
+    /// gets installed. No other attribute is touched (a detached signature of a non-Mach-O file
+    /// lives in `com.apple.cs.*` ones), and nothing the copy links to is followed.
+    fn strip_finder_metadata(staged: &Path) -> Result<(), String> {
+        let path = staged.to_str().ok_or("unusual characters in a path")?;
+        // `-r` walks the bundle, `-s` acts on a link itself; a file without the attribute is not an error.
+        for name in ["com.apple.FinderInfo", "com.apple.ResourceFork"] {
+            process::run(XATTR, &["-d", "-r", "-s", name, path], Duration::from_secs(600))
+                .map_err(|reason| format!("couldn't clean the copied app: {reason}"))?;
+        }
+        let mut seen = 0;
+        remove_apple_double(staged, &mut seen)
+    }
+
+    /// First bytes of an AppleDouble file (RFC 1740): the magic number `0x00051607`.
+    const APPLE_DOUBLE_MAGIC: [u8; 4] = [0x00, 0x05, 0x16, 0x07];
+
+    fn remove_apple_double(dir: &Path, seen: &mut usize) -> Result<(), String> {
+        const MAX_ENTRIES: usize = 500_000;
+        let unreadable = |error: std::io::Error| format!("couldn't clean the copied app: {error}");
+        for entry in std::fs::read_dir(dir).map_err(unreadable)? {
+            let entry = entry.map_err(unreadable)?;
+            *seen += 1;
+            if *seen > MAX_ENTRIES {
+                return Err("the app has too many files, so it wasn't installed".into());
+            }
+            let path = entry.path();
+            let kind = entry.file_type().map_err(unreadable)?;
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            if kind.is_dir() {
+                if name == "__MACOSX" {
+                    std::fs::remove_dir_all(&path).map_err(unreadable)?;
+                } else {
+                    remove_apple_double(&path, seen)?;
+                }
+            } else if kind.is_file() && name.starts_with("._") {
+                use std::io::Read;
+                let mut head = [0u8; 4];
+                let is_apple_double =
+                    std::fs::File::open(&path).and_then(|mut file| file.read_exact(&mut head)).is_ok() && head == APPLE_DOUBLE_MAGIC;
+                if is_apple_double {
+                    std::fs::remove_file(&path).map_err(unreadable)?;
+                }
+            }
+        }
         Ok(())
     }
 
@@ -4048,14 +4101,38 @@ pub mod macos {
         );
     }
 
+    /// A value `FinderInfo` really keeps: APFS drops an all-zero one as if it were never set.
+    #[cfg(test)]
+    const FINDER_INFO: &str = "4142434400000000000000000000000000000000000000000000000000000000";
+
+    #[cfg(test)]
+    fn set_finder_info(path: &Path) {
+        process::run(XATTR, &["-w", "-x", "com.apple.FinderInfo", FINDER_INFO, path.to_str().unwrap()], Duration::from_secs(60)).unwrap();
+    }
+
+    /// Every `path: attribute` line `xattr` reports under `path`, links not followed.
+    #[cfg(test)]
+    fn attributes_under(path: &Path) -> String {
+        process::run(XATTR, &["-r", "-s", path.to_str().unwrap()], Duration::from_secs(60)).unwrap()
+    }
+
+    #[cfg(test)]
+    fn strict_verification_passes(bundle: &Path) -> bool {
+        std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(bundle).output().unwrap().status.success()
+    }
+
+    /// The shape of PhotoCraft 0.24.4's disk image (#503): Finder information on the executables
+    /// and the folder around them, and a resource fork, none of which the signature seals.
     #[test]
-    fn mac_copy_preserves_resource_forks_without_accepting_their_invalid_signature() {
+    fn mac_copy_takes_off_finder_metadata_so_the_sealed_bundle_verifies() {
         let root = tempfile::tempdir().unwrap();
         let (app, source) = detached_fixture(root.path());
-        let nested = source.join("Contents/MacOS/owned.dll");
-        std::fs::write(nested.join("..namedfork/rsrc"), "our resource fork\n").unwrap();
-        // The test-only unsigned-fixture route lets us inspect what was copied. The
-        // production signature gate must still reject this deliberately invalid bundle.
+        let macos = source.join("Contents/MacOS");
+        for path in [macos.clone(), macos.join("PhotoCraft"), macos.join("owned.dll")] {
+            set_finder_info(&path);
+        }
+        std::fs::write(macos.join("owned.dll/..namedfork/rsrc"), "our resource fork\n").unwrap();
+        assert!(!strict_verification_passes(&source), "the fixture must reproduce what Apple refuses");
         let copied = copy_app(
             app,
             &root.path().join("mount"),
@@ -4065,12 +4142,54 @@ pub mod macos {
             &Expect { team: None, version: Some(&Version::new(1, 0, 0)) },
         )
         .unwrap();
-        assert_eq!(
-            std::fs::read(copied.join("Contents/MacOS/owned.dll/..namedfork/rsrc")).unwrap(),
-            std::fs::read(nested.join("..namedfork/rsrc")).unwrap()
-        );
-        assert!(!signed_by(&copied, app.mac_team.unwrap()));
-        assert!(!std::process::Command::new(CODESIGN).args(["--verify", "--deep", "--strict"]).arg(&copied).output().unwrap().status.success());
+        let left = attributes_under(&copied);
+        assert!(!left.contains("com.apple.FinderInfo") && !left.contains("com.apple.ResourceFork"), "{left}");
+        assert!(strict_verification_passes(&copied), "Apple's check must pass on the cleaned copy");
+        // The source is never written to.
+        assert!(attributes_under(&source).contains("com.apple.FinderInfo"));
+    }
+
+    /// Only the attributes the signature never seals go: any other one stays, and a link inside
+    /// the bundle never leads the removal to a file outside it.
+    #[test]
+    fn mac_copy_keeps_other_attributes_and_never_follows_links_out_of_the_bundle() {
+        let root = tempfile::tempdir().unwrap();
+        let (app, source) = detached_fixture(root.path());
+        let nested = source.join("Contents/MacOS/owned.dll");
+        process::run(XATTR, &["-w", "com.example.keep", "kept", nested.to_str().unwrap()], Duration::from_secs(60)).unwrap();
+        let outside = root.path().join("outside.txt");
+        std::fs::write(&outside, "not part of the app\n").unwrap();
+        set_finder_info(&outside);
+        std::os::unix::fs::symlink(&outside, source.join("Contents/link-out")).unwrap();
+        let copied = copy_app(
+            app,
+            &root.path().join("mount"),
+            None,
+            Some(&root.path().join("Applications")),
+            None,
+            &Expect { team: None, version: Some(&Version::new(1, 0, 0)) },
+        )
+        .unwrap();
+        let left = attributes_under(&copied);
+        assert!(left.contains("com.example.keep") && left.contains("com.apple.cs."), "{left}");
+        assert!(attributes_under(&outside).contains("com.apple.FinderInfo"), "a link target outside the bundle was touched");
+    }
+
+    /// AppleDouble files and `__MACOSX` folders go; a file that only looks like one stays. (`ditto`
+    /// already folds `._*` files of a disk image into attributes; an unpacked archive can still bring them.)
+    #[test]
+    fn finder_cleanup_removes_apple_double_files_and_macosx_folders_only() {
+        let root = tempfile::tempdir().unwrap();
+        let bundle = root.path().join("App.app");
+        let resources = bundle.join("Contents/Resources");
+        std::fs::create_dir_all(resources.join("__MACOSX/nested")).unwrap();
+        std::fs::write(resources.join("__MACOSX/nested/x"), "x").unwrap();
+        std::fs::write(resources.join("._icon"), APPLE_DOUBLE_MAGIC.iter().chain(&[0, 2, 0, 0]).copied().collect::<Vec<u8>>()).unwrap();
+        std::fs::write(resources.join("._plain"), "plain text, not AppleDouble").unwrap();
+        std::fs::write(resources.join("icon.png"), "kept").unwrap();
+        strip_finder_metadata(&bundle).unwrap();
+        assert!(!resources.join("__MACOSX").exists() && !resources.join("._icon").exists());
+        assert!(resources.join("._plain").exists() && resources.join("icon.png").exists());
     }
 
     /// Unsigned fixtures are allowed only in test builds, never in production installs.
@@ -7159,6 +7278,48 @@ mod tests {
         fn a_real_craft_app_carries_the_teams_signature() {
             let app = std::env::var("CRAFT_APP").expect("set CRAFT_APP to a Craft App bundle");
             assert!(signed_by(Path::new(&app), TEAM_ID), "{app} isn't signed by {TEAM_ID}");
+        }
+
+        /// The disk image of a real release goes through the production install, signing checks
+        /// included (#503: PhotoCraft 0.24.4's image carries Finder information). With
+        /// `CRAFT_OLD_DMG` and `CRAFT_OLD_VERSION` the older release is installed first and the
+        /// newer one replaces it, as an update does. Run with
+        /// `CRAFT_DMG=/path/photocraft-0.24.4-macos-universal.dmg CRAFT_VERSION=0.24.4 cargo test -p
+        /// artcraft-launcher-native -- --ignored a_real_craft_disk_image`.
+        #[test]
+        #[ignore = "needs the PhotoCraft disk image of a real release"]
+        fn a_real_craft_disk_image_installs_through_the_production_checks() {
+            let dmg = std::env::var("CRAFT_DMG").expect("set CRAFT_DMG to a PhotoCraft disk image");
+            let version_text = std::env::var("CRAFT_VERSION").expect("set CRAFT_VERSION to its version");
+            let dir = tempfile::tempdir().unwrap();
+            let applications = dir.path().join("Applications");
+            std::fs::create_dir(&applications).unwrap();
+            let release_of = |text: &str| Release { tag: format!("v{text}"), version: version::parse(text), ..Release::default() };
+            let mut existing = None;
+            if let (Ok(old_dmg), Ok(old_version)) = (std::env::var("CRAFT_OLD_DMG"), std::env::var("CRAFT_OLD_VERSION")) {
+                let old = release_of(&old_version);
+                let placed =
+                    install_dmg(photocraft(), Path::new(&old_dmg), None, Some(&applications), None, &Expect::release(photocraft(), &old)).unwrap();
+                println!("INSTALLED OLD {old_version} at {}", placed.display());
+                existing = Some(Installed {
+                    version: version::parse(&old_version),
+                    source: InstallSource::MacApp,
+                    location: placed.display().to_string(),
+                    package: None,
+                    externally_managed: false,
+                    left_alone: None,
+                    origin: None,
+                    installation: None,
+                });
+            }
+            let release = release_of(&version_text);
+            let placed =
+                install_dmg(photocraft(), Path::new(&dmg), existing.as_ref(), Some(&applications), None, &Expect::release(photocraft(), &release))
+                    .unwrap();
+            let strict = std::process::Command::new("/usr/bin/codesign").args(["--verify", "--deep", "--strict"]).arg(&placed).output().unwrap();
+            assert!(strict.status.success(), "{}", String::from_utf8_lossy(&strict.stderr));
+            let plist = std::fs::read_to_string(placed.join("Contents/Info.plist")).unwrap();
+            println!("INSTALLED {} (Info.plist names {version_text}: {})", placed.display(), plist.contains(&version_text));
         }
     }
 }

@@ -1,0 +1,36 @@
+== 0.24.3  ora=2026-12-09T18:42:14Z  dmg sha256=d6da628a26a35c45…
+attributi del Finder nel dmg montato:
+PhotoCraft.app: com.apple.FinderInfo
+PhotoCraft.app/Contents: com.apple.FinderInfo
+PhotoCraft.app/Contents/_CodeSignature: com.apple.FinderInfo
+PhotoCraft.app/Contents/_CodeSignature/CodeResources: com.apple.FinderInfo
+PhotoCraft.app/Contents/CodeResources: com.apple.FinderInfo
+PhotoCraft.app/Contents/Info.plist: com.apple.FinderInfo
+PhotoCraft.app/Contents/MacOS: com.apple.FinderInfo
+PhotoCraft.app/Contents/MacOS/photocraft-cli: com.apple.FinderInfo
+PhotoCraft.app/Contents/MacOS/PhotoCraft: com.apple.FinderInfo
+PhotoCraft.app/Contents/PkgInfo: com.apple.FinderInfo
+PhotoCraft.app/Contents/Resources: com.apple.FinderInfo
+PhotoCraft.app/Contents/Resources/ATTRIBUTION.md: com.apple.FinderInfo
+attributi che NON sono del Finder (non vanno toccati): 
+codesign --verify --deep --strict sul dmg montato: PhotoCraft.app: resource fork, Finder information, or similar detritus not allowed In subcomponent: PhotoCraft.app/Contents/MacOS/photocraft-cli 
+dopo la pulizia, sul clone: valido (codesign --strict ok); attributi del Finder rimasti: 0
+spctl sul clone: Notarized Developer ID
+== 0.24.4  ora=2026-12-09T18:42:35Z  dmg sha256=32b91f22983d69f8…
+attributi del Finder nel dmg montato:
+PhotoCraft.app: com.apple.FinderInfo
+PhotoCraft.app/Contents: com.apple.FinderInfo
+PhotoCraft.app/Contents/_CodeSignature: com.apple.FinderInfo
+PhotoCraft.app/Contents/_CodeSignature/CodeResources: com.apple.FinderInfo
+PhotoCraft.app/Contents/CodeResources: com.apple.FinderInfo
+PhotoCraft.app/Contents/Info.plist: com.apple.FinderInfo
+PhotoCraft.app/Contents/MacOS: com.apple.FinderInfo
+PhotoCraft.app/Contents/MacOS/photocraft-cli: com.apple.FinderInfo
+PhotoCraft.app/Contents/MacOS/PhotoCraft: com.apple.FinderInfo
+PhotoCraft.app/Contents/PkgInfo: com.apple.FinderInfo
+PhotoCraft.app/Contents/Resources: com.apple.FinderInfo
+PhotoCraft.app/Contents/Resources/ATTRIBUTION.md: com.apple.FinderInfo
+attributi che NON sono del Finder (non vanno toccati): 
+codesign --verify --deep --strict sul dmg montato: PhotoCraft.app: resource fork, Finder information, or similar detritus not allowed In subcomponent: PhotoCraft.app/Contents/MacOS/photocraft-cli 
+dopo la pulizia, sul clone: valido (codesign --strict ok); attributi del Finder rimasti: 0
+spctl sul clone: Notarized Developer ID

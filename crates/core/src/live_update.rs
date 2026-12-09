@@ -84,9 +84,25 @@ fn kind_of(name: &str, platform: Platform) -> Option<PackageKind> {
     supported(platform, kind).then_some(kind)
 }
 
-/// Whether a file name that carries a platform token carries one this system takes (its architecture); a name with none is not judged.
-fn right_architecture(name: &str, stems: &[&str], platform: Platform) -> bool {
-    crate::platform::parse_asset_name(name, stems).is_none_or(|parsed| platform.tokens().iter().any(|token| *token == parsed.token))
+/// The file an install would take among `assets`: the one whose architecture token comes first in the system's own order of
+/// preference (native before emulated), of a format in `allowed`. A name the launcher cannot read is taken only when it is the
+/// only candidate there is (a setup program has no token to read).
+fn preferred<'a>(assets: &'a [Asset], stems: &[&str], platform: Platform, allowed: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
+    let mut read = Vec::new();
+    let mut unread = Vec::new();
+    for asset in assets {
+        let Some(kind) = kind_of(&asset.name, platform).filter(|kind| allowed.contains(kind)) else { continue };
+        match crate::platform::parse_asset_name(&asset.name, stems) {
+            Some(name) => read.push((asset, kind, name)),
+            None => unread.push((asset, kind)),
+        }
+    }
+    for token in platform.tokens() {
+        if let Some((asset, kind, _)) = read.iter().find(|(_, _, name)| name.token == *token) {
+            return Some((asset, *kind));
+        }
+    }
+    (read.is_empty() && unread.len() == 1).then(|| unread[0])
 }
 
 /// The reviewed package of the installed version, when the tables of receipts have one: the release it came from is the new
@@ -100,11 +116,9 @@ fn earlier_receipt(copy: &Copy<'_>, release: &Release, version: &str, allowed: &
         if crate::release::release_tag_version(copy.repo, &tag).as_ref() != Some(installed) {
             continue;
         }
-        for asset in crate::release::reviewed_assets_of(copy.repo, &tag) {
-            let Some(kind) = kind_of(&asset.name, copy.platform).filter(|kind| allowed.contains(kind)) else { continue };
-            if right_architecture(&asset.name, copy.stems, copy.platform) {
-                return Some(Earlier { tag, asset: asset.name, kind, mac: None, archive: None });
-            }
+        let assets = crate::release::reviewed_assets_of(copy.repo, &tag);
+        if let Some((asset, kind)) = preferred(&assets, copy.stems, copy.platform, allowed) {
+            return Some(Earlier { tag, asset: asset.name.clone(), kind, mac: None, archive: None });
         }
     }
     None
@@ -548,7 +562,6 @@ mod tests {
         let dmg = new_release("v1.1.0", &["alpha-1.1.0-macos-x86_64.dmg", "alpha-1.1.0-macos-arm64.dmg"]);
         let found = package(&AutoChecked::new(), at("", REPO, intel, &OLD), &dmg, &[PackageKind::Dmg]);
         assert!(found.is_some_and(|l| !l.asset.name.contains("arm64")));
-        assert!(!right_architecture("alpha-1.1.0-linux-aarch64.AppImage", &["alpha"], LINUX));
     }
 
     /// #495 review: formats are read from the name, `.tar.gz`, `.zip` and `.deb` included.
@@ -662,5 +675,36 @@ mod tests {
         let installed = crate::version::parse("2.1.1");
         let copy = Copy { repo, stems: &["frpc-desktop"], platform: mac, installed: installed.as_ref() };
         assert_eq!(package(&auto, copy, &new, &[PackageKind::Dmg]).map(|l| l.asset.name.clone()).as_deref(), Some(name));
+    }
+
+    fn plain_asset(name: &str) -> Asset {
+        Asset { name: name.into(), size: 1, url: String::new(), sha256: None }
+    }
+
+    /// #495 review: among a tag's files the one an install would take is chosen, by the system's order of preference: x64 before x86
+    /// on Windows whatever the listing order, amd64 and never arm64 for a `.deb` on Linux x64, and a name nobody can read only when
+    /// it is the only candidate.
+    #[test]
+    fn the_file_is_the_one_an_install_prefers() {
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let zips = [plain_asset("alpha-1.0.0-windows-x86-portable.zip"), plain_asset("alpha-1.0.0-windows-x64-portable.zip")];
+        let (asset, kind) = preferred(&zips, &["alpha"], windows, &[PackageKind::PortableZip]).expect("a zip");
+        assert_eq!((asset.name.as_str(), kind), ("alpha-1.0.0-windows-x64-portable.zip", PackageKind::PortableZip));
+        let debs = [plain_asset("alpha-1.0.0-linux-aarch64.deb"), plain_asset("alpha-1.0.0-linux-x86_64.deb")];
+        let (asset, _) = preferred(&debs, &["alpha"], LINUX, &[PackageKind::Deb]).expect("a deb");
+        assert_eq!(asset.name, "alpha-1.0.0-linux-x86_64.deb");
+        assert!(preferred(&debs[..1], &["alpha"], LINUX, &[PackageKind::Deb]).is_none(), "only another architecture");
+        let setups = [plain_asset("AlphaSetup.exe"), plain_asset("alpha-1.0.0-windows-x64-portable.zip")];
+        assert_eq!(
+            preferred(&setups, &["alpha"], windows, &[PackageKind::SetupExe, PackageKind::PortableZip]).map(|(a, _)| a.name.as_str()),
+            Some("alpha-1.0.0-windows-x64-portable.zip")
+        );
+        // Names nobody can read (x86 listed before x64): not guessed.
+        let unreadable = [plain_asset("alpha-1.0.0-windows-x86.zip"), plain_asset("alpha-1.0.0-windows-x64.zip")];
+        assert!(preferred(&unreadable, &["alpha"], windows, &[PackageKind::PortableZip]).is_none());
+        let one = [plain_asset("AlphaSetup.exe")];
+        assert!(preferred(&one, &["alpha"], windows, &[PackageKind::SetupExe]).is_some(), "the only setup program");
+        let two = [plain_asset("AlphaSetup.exe"), plain_asset("Other.exe")];
+        assert!(preferred(&two, &["alpha"], windows, &[PackageKind::SetupExe]).is_none(), "unreadable and ambiguous");
     }
 }

@@ -22,18 +22,58 @@ pub(crate) fn same_publisher_as_installed(
     team: Option<&str>,
     installed: &Path,
     mut run: impl FnMut(&str, &[&str], Duration) -> Result<crate::process::RunOutput, String>,
-) -> Result<(), String> {
+) -> Result<String, String> {
     let path = installed.to_str().ok_or("couldn't read the installed app's path")?;
     let pinned = team.or(app.mac_team).ok_or_else(|| format!("{} has no developer team recorded, so it wasn't updated.", app.name))?;
     let output = run(CODESIGN, &["-d", "--verbose=2", path], TIMEOUT)
         .map_err(|reason| format!("couldn't read who signed the installed {} ({reason}), so it wasn't updated.", app.name))?;
     // `codesign -d` writes its report on the error stream.
     let found = team_of(&output.stderr).or_else(|| team_of(&output.stdout));
-    if found.as_deref() == Some(pinned) {
-        return Ok(());
+    if let Some(found) = found.filter(|found| found == pinned) {
+        return Ok(found);
     }
     Err(format!(
         "The installed {} is not signed by the developer team that signs the new version, so it wasn't updated automatically. Install the new version by hand if you trust it.",
+        app.name
+    ))
+}
+
+thread_local! {
+    /// The team of the installed copy an update replaces, set by the step before the download and read, once, by the check on the
+    /// new package before it is put in place. The install of one app runs on one thread.
+    static EXPECTED_SIGNER: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+}
+
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+/// Sets (or clears, with `None`) the team the new package of the update about to run must carry.
+pub(crate) fn expect_signer(team: Option<String>) {
+    EXPECTED_SIGNER.with(|slot| *slot.borrow_mut() = team);
+}
+
+/// The team set by [`expect_signer`], taken: it applies to one package only.
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+pub(crate) fn take_expected_signer() -> Option<String> {
+    EXPECTED_SIGNER.with(|slot| slot.borrow_mut().take())
+}
+
+/// The NEW package, read after the download and before anything is replaced: the team it carries, read from the package itself,
+/// must be the installed copy's. (The package has also passed codesign, notarization and the pinned team of the install.)
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+pub(crate) fn new_package_signed_by(
+    app: &CraftApp,
+    bundle: &Path,
+    installed_team: &str,
+    mut run: impl FnMut(&str, &[&str], Duration) -> Result<crate::process::RunOutput, String>,
+) -> Result<(), String> {
+    let path = bundle.to_str().ok_or("couldn't read the new app's path")?;
+    let output = run(CODESIGN, &["-d", "--verbose=2", path], TIMEOUT)
+        .map_err(|reason| format!("couldn't read who signed the new {} ({reason}), so it wasn't updated.", app.name))?;
+    let found = team_of(&output.stderr).or_else(|| team_of(&output.stdout));
+    if found.as_deref() == Some(installed_team) {
+        return Ok(());
+    }
+    Err(format!(
+        "The new {} is not signed by the developer team of the installed copy, so it wasn't updated automatically. Install it by hand if you trust it.",
         app.name
     ))
 }
@@ -48,6 +88,22 @@ mod tests {
 
     fn app(team: Option<&'static str>) -> CraftApp {
         CraftApp { mac_team: team, ..artcraft_launcher_core::curated::HANDY }
+    }
+
+    #[test]
+    fn the_new_package_must_carry_the_installed_copys_team_read_from_the_package() {
+        let run = |report: &'static str| move |_: &str, _: &[&str], _: Duration| Ok(output(report));
+        let alpha = app(Some("ABCDE12345"));
+        assert!(new_package_signed_by(&alpha, Path::new("/tmp/New.app"), "ABCDE12345", run(REPORT)).is_ok());
+        let other = new_package_signed_by(&alpha, Path::new("/tmp/New.app"), "ZZZZZ99999", run(REPORT));
+        assert!(other.is_err_and(|why| why.contains("wasn't updated automatically")), "a package signed by another team");
+        assert!(
+            new_package_signed_by(&alpha, Path::new("/tmp/New.app"), "ABCDE12345", run("Identifier=x\nSignature=adhoc\n")).is_err(),
+            "an ad hoc package"
+        );
+        expect_signer(Some("ABCDE12345".into()));
+        assert_eq!(take_expected_signer().as_deref(), Some("ABCDE12345"));
+        assert_eq!(take_expected_signer(), None, "it applies to one package only");
     }
 
     const REPORT: &str = "Executable=/Applications/Alpha.app/Contents/MacOS/Alpha\nIdentifier=io.alpha\nTeamIdentifier=ABCDE12345\n";

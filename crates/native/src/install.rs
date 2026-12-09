@@ -1056,6 +1056,8 @@ fn bind_or_follow_author(
     existing: Option<&Installed>,
     http: &Http,
 ) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    mac_publisher::expect_signer(None);
     if !live_update_bound(app, release, asset, kind, existing) {
         return bind_artifact_version(app, release, asset);
     }
@@ -1067,11 +1069,14 @@ fn bind_or_follow_author(
     }
 }
 
-/// On a Mac: the installed copy must be signed by the team the new package will be checked against.
+/// On a Mac: the installed copy must be signed by the team the new package will be checked against; that team is then expected of
+/// the new package itself, read from it after the download (`check_and_swap`).
 #[cfg(target_os = "macos")]
 fn update_keeps_the_signer(app: &CraftApp, release: &Release, copy: &Installed) -> Result<(), String> {
     let team = macos::Expect::release(app, release).team.map(str::to_string);
-    mac_publisher::same_publisher_as_installed(app, team.as_deref(), Path::new(&copy.location), process::run_with_output)
+    let installed = mac_publisher::same_publisher_as_installed(app, team.as_deref(), Path::new(&copy.location), process::run_with_output)?;
+    mac_publisher::expect_signer(Some(installed));
+    Ok(())
 }
 
 #[cfg(not(target_os = "macos"))]
@@ -4183,6 +4188,10 @@ pub mod macos {
     ) -> Result<(), String> {
         if let Some(team) = required_team(expect.team, cfg!(test))? {
             super::macos_verify::verify_with(app, bundle, team, run)?;
+        }
+        // An update: the team read from the NEW package must be the installed copy's (#495).
+        if let Some(installed_team) = super::mac_publisher::take_expected_signer() {
+            super::mac_publisher::new_package_signed_by(app, bundle, &installed_team, process::run_with_output)?;
         }
         if let Some(want) = expect.version {
             let exact_version = [artcraft_launcher_core::curated::DBEAVER_CE, artcraft_launcher_core::curated::KARING]

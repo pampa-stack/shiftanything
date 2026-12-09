@@ -50,7 +50,7 @@ Result 'bystander still running' ([bool](Get-Process -Id $bystander.Id -ErrorAct
 Set-Content -LiteralPath "$dir\spawn-RUNNER486.ps1" -Encoding ASCII -Value @'
 while ($true) { Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-File', 'C:\sq\relay-runner-test\sleeper-RUNNER486.ps1' -WindowStyle Hidden; Start-Sleep -Milliseconds 200 }
 '@
-Set-Content -LiteralPath "$dir\sleeper-RUNNER486.ps1" -Encoding ASCII -Value 'Start-Sleep -Seconds 300'
+Set-Content -LiteralPath "$dir\sleeper-RUNNER486.ps1", "$dir\chain-RUNNER486.ps1", "$dir\fake-orphan.ps1", "$dir\fake-chain.ps1", "$dir\orphan.out", "$dir\chain.out" -Encoding ASCII -Value 'Start-Sleep -Seconds 300'
 Set-Content -LiteralPath "$dir\fake-spawn.ps1" -Encoding ASCII -Value @'
 # runner-timeout-secs: 8
 "SPAWN_START"
@@ -74,6 +74,34 @@ Set-Content -LiteralPath "$dir\fake-quick.ps1" -Encoding ASCII -Value '"QUICK_OK
 $ho = Get-Content -LiteralPath "$dir\huge.out" -Raw; $qo = Get-Content -LiteralPath "$dir\quick.out" -Raw
 Result 'huge limit: directive with a number that does not fit is accepted, job ran' ($ho -match 'HUGE_OK' -and $ho -notmatch 'TIMEOUT' -and $ho -notmatch 'ERROR')
 Result 'huge limit: -TimeoutSecs beyond Int32 is accepted, job ran' ($qo -match 'QUICK_OK' -and $qo -notmatch 'TIMEOUT' -and $qo -notmatch 'ERROR')
+# (6) an orphan whose parent is already dead ("cmd /c start") and (7) a chain that makes a new process of itself every 0.7 s are both ended
+# with the job (the job object holds every process the job's child makes, also those whose parent has gone).
+Set-Content -LiteralPath "$dir\chain-RUNNER486.ps1" -Encoding ASCII -Value @'
+Start-Sleep -Milliseconds 700
+Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-File', 'C:\sq\relay-runner-test\chain-RUNNER486.ps1' -WindowStyle Hidden
+'@
+Set-Content -LiteralPath "$dir\fake-orphan.ps1" -Encoding ASCII -Value @'
+# runner-timeout-secs: 8
+"ORPHAN_START"
+cmd.exe /c start "" /min powershell.exe -NoProfile -File C:\sq\relay-runner-test\sleeper-RUNNER486.ps1
+Start-Sleep -Seconds 100
+'@
+Set-Content -LiteralPath "$dir\fake-chain.ps1" -Encoding ASCII -Value @'
+# runner-timeout-secs: 8
+"CHAIN_START"
+Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-File', 'C:\sq\relay-runner-test\chain-RUNNER486.ps1' -WindowStyle Hidden
+Start-Sleep -Seconds 100
+'@
+foreach ($n in 'orphan', 'chain') {
+  & $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\runner-main.ps1" -JobFile "$dir\fake-$n.ps1" -OutFile "$dir\$n.out"
+  Start-Sleep -Seconds 3
+  $left = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*RUNNER486*' })
+  $o = Get-Content -LiteralPath "$dir\$n.out" -Raw
+  "--- $n.out ---"; $o
+  Result "${n}: TIMEOUT written, nothing reported as still running" ($o -match '(?m)^TIMEOUT:' -and $o -notmatch 'STILL_RUNNING')
+  Result "${n}: no process of the job left ($($left.Count) found)" ($left.Count -eq 0)
+  foreach ($l in $left) { Stop-Process -Id $l.ProcessId -Force -ErrorAction SilentlyContinue }
+}
 # clean up what this test started, by id
 foreach ($id in @($apid, $bystander.Id)) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
 Remove-Item -LiteralPath "$dir\fake-sleep.ps1", "$dir\fake-app.ps1", "$dir\sleep.out", "$dir\app.out", "$dir\spawn.out", "$dir\huge.out", "$dir\quick.out", "$dir\fake-spawn.ps1", "$dir\fake-huge.ps1", "$dir\fake-quick.ps1", "$dir\spawn-RUNNER486.ps1", "$dir\sleeper-RUNNER486.ps1" -Force -ErrorAction SilentlyContinue

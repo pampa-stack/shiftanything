@@ -17,6 +17,9 @@ cache su disco; nessun ciclo di attesa.
 import json
 import re
 from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 MIN_STARS = 1000
 RELEASE_MAX_DAYS = 3 * 365

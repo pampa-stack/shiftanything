@@ -1,7 +1,7 @@
 //! Reviewed Flathub identity and target scope for the launcher.
 use crate::{Arch, Os, Platform, curated::App};
 
-pub const RECIPES: [(&str, &str); 227] = [
+pub const RECIPES: [(&str, &str); 226] = [
     ("kopia", "io.kopia.KopiaUI"),
     ("parabolic", "org.nickvision.tubeconverter"),
     ("siyuan", "org.b3log.siyuan"),
@@ -227,7 +227,6 @@ pub const RECIPES: [(&str, &str); 227] = [
     ("wireshark", "org.wireshark.Wireshark"),
     ("openrgb", "org.openrgb.OpenRGB"),
     ("yubico-authenticator", "com.yubico.yubioath"),
-    ("jellyfin", "org.jellyfin.JellyfinServer"),
     ("speech-note", "net.mkiol.SpeechNote"),
 ];
 
@@ -475,7 +474,6 @@ pub fn approved_catalog_identity(app: &App) -> bool {
         "wireshark" => "https://gitlab.com/wireshark/wireshark",
         "openrgb" => "https://gitlab.com/CalcProgrammer1/OpenRGB",
         "yubico-authenticator" => "https://github.com/Yubico/yubioath-flutter",
-        "jellyfin" => "https://github.com/jellyfin/jellyfin",
         "speech-note" => "https://github.com/mkiol/dsnote",
         _ => return false,
     };

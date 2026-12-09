@@ -1,7 +1,11 @@
 # Ciclo live: speech-note (`net.mkiol.SpeechNote`) — 9/10 dic 2026
 
-Stesso guest e launcher del [ciclo jellyfin](../ciclo-jellyfin/README.md)
-(Flatpak 1.14.6, Xvfb `:99` per la finestra).
+Guest usa e getta: Ubuntu 24.04.5 x64 (cloud image ufficiale, SHA256 verificato),
+KVM sull'AX42, 4 vCPU, 6 GB RAM, rete user-mode, utente `ubuntu` col profilo di
+prova in `/home/ubuntu/cycle` (HOME/XDG isolati, Flatpak `--user` dentro il
+profilo). Launcher: `flathub-cycle` (driver temporaneo su `NativeBackend` di
+questo ramo, cancellato dopo la prova) + `flatpak` 1.14.6 del guest, Xvfb `:99`
+per la finestra.
 
 Id Flathub verificato (`flathub::verification::verified=true`, sito mkiol.net)
 e dello stesso progetto della scheda (`github.com/mkiol/dsnote`).

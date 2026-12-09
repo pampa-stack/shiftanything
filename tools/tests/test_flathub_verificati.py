@@ -81,8 +81,8 @@ class FirmaAlPostoDelloHash(unittest.TestCase):
 class VoceConTasto(unittest.TestCase):
     def test_voce_flathub_offre_il_tasto_solo_verificati(self):
         allowed = standard.flathub_verified_ids()
-        self.assertIn("org.jellyfin.JellyfinServer", allowed)
-        row = standard.evaluate_flathub(card_with_flatpak("org.jellyfin.JellyfinServer"), 5000, release(),
+        self.assertIn("net.mkiol.SpeechNote", allowed)
+        row = standard.evaluate_flathub(card_with_flatpak("net.mkiol.SpeechNote"), 5000, release(),
                                         "linux/x64", TODAY, allowed, COMMIT)
         self.assertTrue(row["passes"])
         entry, note = automatico.entry_of("prova", "linux/x64", row, {}, TODAY)
@@ -92,7 +92,7 @@ class VoceConTasto(unittest.TestCase):
 
     def test_id_fuori_allowlist_non_offre_niente(self):
         allowed = standard.flathub_verified_ids()
-        row = standard.evaluate_flathub(card_with_flatpak("org.jellyfin.JellyfinServer"), 5000, release(),
+        row = standard.evaluate_flathub(card_with_flatpak("net.mkiol.SpeechNote"), 5000, release(),
                                         "linux/x64", TODAY, allowed, COMMIT)
         entry, note = automatico.entry_of("prova", "linux/x64", dict(row, asset="org.altra.Prova"), {}, TODAY)
         self.assertIsNone(entry)
@@ -100,10 +100,17 @@ class VoceConTasto(unittest.TestCase):
 
 
 class Conteggi(unittest.TestCase):
-    def test_jellyfin_e_speech_note_nella_allowlist(self):
+    def test_solo_speech_note_nella_allowlist(self):
         verificati = standard.flathub_verified_ids()
-        self.assertIn("org.jellyfin.JellyfinServer", verificati)
-        self.assertIn("net.mkiol.SpeechNote", verificati)
+        self.assertEqual(verificati, frozenset({"net.mkiol.SpeechNote"}))
+
+    def test_server_restano_senza_installa(self):
+        import json
+        allowlist = json.loads((standard.ROOT / standard.FLATHUB_ALLOWLIST).read_text(encoding="utf-8"))
+        esclusi = {voce["flathub"]: voce for voce in allowlist.get("escluse", [])}
+        self.assertIn("org.jellyfin.JellyfinServer", esclusi)
+        self.assertIn("server", esclusi["org.jellyfin.JellyfinServer"]["motivo"])
+        self.assertNotIn("org.jellyfin.JellyfinServer", standard.flathub_verified_ids())
 
 
 if __name__ == "__main__":

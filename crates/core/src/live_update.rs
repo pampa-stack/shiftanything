@@ -102,9 +102,11 @@ fn arch_words(name: &str) -> Vec<Arch> {
     found
 }
 
-/// Whether a name nobody can read still says an architecture this system does not take (its own order of preference, [`Platform::tokens`],
-/// decides which ones it takes: Windows x64 also takes x86, a Mac only its own chip or a universal build).
-fn names_another_architecture(name: &str, platform: Platform) -> bool {
+/// Whether a name nobody can read says, in words, the architecture of this system (or a universal build): the only unreadable
+/// name that is taken. A name that says none, or one nobody can be sure of (`Silicon`, `AppleSilicon`, `Apple-Silicon`...), is not
+/// guessed: the update is left to the person, with the link to the author's page. The system's own order of preference,
+/// [`Platform::tokens`], decides which architectures it takes (Windows x64 also takes x86, a Mac only its own chip).
+fn names_this_architecture(name: &str, platform: Platform) -> bool {
     let taken = |arch: Arch| {
         platform.tokens().iter().any(|token| {
             token
@@ -113,8 +115,11 @@ fn names_another_architecture(name: &str, platform: Platform) -> bool {
                 .is_some_and(|last| matches!((last, arch), ("x64" | "x86_64", Arch::X64) | ("arm64" | "aarch64", Arch::Arm64) | ("x86", Arch::X86)))
         })
     };
-    let universal = name.to_ascii_lowercase().contains("universal");
-    !universal && arch_words(name).iter().any(|arch| !taken(*arch))
+    if name.to_ascii_lowercase().contains("universal") {
+        return true;
+    }
+    let words = arch_words(name);
+    !words.is_empty() && words.iter().all(|arch| taken(*arch))
 }
 
 /// The file an install would take among `assets`: the one whose architecture token comes first in the system's own order of
@@ -135,7 +140,7 @@ fn preferred<'a>(assets: &'a [Asset], stems: &[&str], platform: Platform, allowe
             return Some((asset, *kind));
         }
     }
-    (read.is_empty() && unread.len() == 1).then(|| unread[0]).filter(|(asset, _)| !names_another_architecture(&asset.name, platform))
+    (read.is_empty() && unread.len() == 1).then(|| unread[0]).filter(|(asset, _)| names_this_architecture(&asset.name, platform))
 }
 
 /// The reviewed package of the installed version, when the tables of receipts have one: the release it came from is the new
@@ -735,27 +740,38 @@ mod tests {
         // Names nobody can read (x86 listed before x64): not guessed.
         let unreadable = [plain_asset("alpha-1.0.0-windows-x86.zip"), plain_asset("alpha-1.0.0-windows-x64.zip")];
         assert!(preferred(&unreadable, &["alpha"], windows, &[PackageKind::PortableZip]).is_none());
-        let one = [plain_asset("AlphaSetup.exe")];
-        assert!(preferred(&one, &["alpha"], windows, &[PackageKind::SetupExe]).is_some(), "the only setup program");
-        let two = [plain_asset("AlphaSetup.exe"), plain_asset("Other.exe")];
+        let one = [plain_asset("Alpha-x64-setup.exe")];
+        assert!(preferred(&one, &["alpha"], windows, &[PackageKind::SetupExe]).is_some(), "the only setup program, saying x64");
+        let two = [plain_asset("Alpha-x64-setup.exe"), plain_asset("Other-x64.exe")];
         assert!(preferred(&two, &["alpha"], windows, &[PackageKind::SetupExe]).is_none(), "unreadable and ambiguous");
     }
 
-    /// #495 review: a name nobody can read that says another architecture is never chosen, even when it is the only candidate.
+    /// #495 review: a name nobody can read is taken only when it is the only candidate AND says in words the system's architecture
+    /// (or universal). Another architecture, no architecture, and the spellings nobody can be sure of are left to the person.
     #[test]
-    fn an_unreadable_name_of_another_architecture_is_never_chosen() {
+    fn an_unreadable_name_is_taken_only_when_it_says_this_architecture() {
         let intel_mac = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let arm_mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
         let arm_linux = Platform { os: Os::Linux, arch: Arch::Arm64 };
-        let arm_windows_x64 = Platform { os: Os::Windows, arch: Arch::X64 };
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
         let one = |name: &str, platform, kind| preferred(&[plain_asset(name)], &["zulip"], platform, &[kind]).is_some();
         assert!(!one("Zulip-5.14.3-arm64.dmg", intel_mac, PackageKind::Dmg));
         assert!(!one("dyad_1.24.0_x86_64.AppImage", arm_linux, PackageKind::AppImage));
-        assert!(!one("GitHub.Desktop-arm64.zip", arm_windows_x64, PackageKind::PortableZip));
-        // The system's own architecture, a universal build and a name that says none are still taken when they are the only one.
-        assert!(one("Zulip-5.14.3-x64.dmg", intel_mac, PackageKind::Dmg));
-        assert!(one("Zulip-5.14.3-universal.dmg", intel_mac, PackageKind::Dmg));
-        assert!(one("Zulip-5.14.3.dmg", intel_mac, PackageKind::Dmg));
+        assert!(!one("GitHub.Desktop-arm64.zip", windows, PackageKind::PortableZip));
+        // The names of the receipts that say Apple Silicon in words that are not an architecture token: never guessed.
+        for name in ["AnythingLLMDesktop-Silicon.dmg", "JellyfinMediaPlayer-1.12.0-AppleSilicon.dmg", "Open-DeepTutor-MacOS-Apple-Silicon-v1.7.4.dmg"]
+        {
+            assert!(!one(name, arm_mac, PackageKind::Dmg), "{name}");
+            assert!(!one(name, intel_mac, PackageKind::Dmg), "{name}");
+        }
+        assert!(!one("Zulip-5.14.3.dmg", intel_mac, PackageKind::Dmg), "a name that says no architecture is not guessed");
+        assert!(!one("AlphaSetup.exe", windows, PackageKind::SetupExe));
+        // Explicit: the system's own architecture, a universal build.
+        for name in ["Cryptomator-1.19.7-arm64.dmg", "Clash.Verge_2.5.10_aarch64.dmg", "Blockbench_arm64_5.2.3.dmg", "doop_0.15.2_universal.dmg"] {
+            assert!(one(name, arm_mac, PackageKind::Dmg), "{name}");
+        }
+        assert!(one("doop_0.15.2_universal.dmg", intel_mac, PackageKind::Dmg));
         assert!(one("dyad_1.24.0_aarch64.AppImage", arm_linux, PackageKind::AppImage));
-        assert!(one("App-x86.zip", arm_windows_x64, PackageKind::PortableZip), "Windows x64 also runs x86");
+        assert!(one("App-x86.zip", windows, PackageKind::PortableZip), "Windows x64 also runs x86");
     }
 }

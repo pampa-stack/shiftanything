@@ -17,6 +17,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::hosted_catalog::{MAX_SIGNATURE_BYTES, check_signature};
+use crate::platform::{Arch, Os, Platform};
 
 /// Release `catalogo` of the project: a fixed name, so the app never follows a different path.
 pub const RELEASE_ASSET_PREFIX: &str = "https://github.com/pampa-stack/shiftanything/releases/download/catalogo/";
@@ -205,7 +206,7 @@ pub struct CatalogInfo {
     pub source: Source,
     pub sequence: u64,
     pub date: String,
-    /// Verified apps for this system and architecture that this app version can install.
+    /// Apps offered «Installa» for this system and architecture in this version: proven plus fresh automatic checks (#468).
     pub platform_count: Option<usize>,
     /// Listed for this platform but without a recipe in this version of the app.
     pub needs_update: usize,
@@ -253,7 +254,6 @@ impl Active {
                 verified.entry(system.clone()).or_default().insert(architecture.clone(), usable);
             }
         }
-        let platform_count = platform.map(|(system, architecture)| verified.get(system).and_then(|a| a.get(architecture)).map_or(0, BTreeSet::len));
         let age_days =
             today.zip(parse_date(&catalog.date).ok()).and_then(|(today, date)| today.since(date).ok()).map(|span| i64::from(span.get_days()));
         let stale = age_days.is_some_and(|days| days > STALE_AFTER_DAYS);
@@ -261,7 +261,7 @@ impl Active {
             source,
             sequence: catalog.sequence,
             date: catalog.date.clone(),
-            platform_count,
+            platform_count: None,
             needs_update,
             age_days,
             stale,
@@ -278,7 +278,26 @@ impl Active {
         }
         let auto = crate::auto_check::usable(&recipes, today, |_| true);
         crate::auto_check::mark_expired(&mut recipes, today);
-        Self { verified, auto, recipes, info }
+        let mut active = Self { verified, auto, recipes, info };
+        // The number the status bar shows is the number of «Installa» (#468): one source, the same set.
+        active.info.platform_count = platform.map(|(system, architecture)| active.offered_ids(system, architecture).len());
+        active
+    }
+
+    /// The ids offered «Installa» for one system and architecture (#468): the proven apps, the ones that
+    /// passed a fresh automatic check, and on Apple Silicon the ones installed after the person's consent.
+    /// The one set behind the button, the filter «Si installano qui» and the number in the status bar.
+    pub fn offered_ids(&self, system: &str, architecture: &str) -> BTreeSet<String> {
+        let mut ids = self.ids(system, architecture).cloned().unwrap_or_default();
+        let platform = crate::auto_check::platform_of(system, architecture);
+        // Only a check this version can install from: a rule or an identity it lacks gives no button (the same gate as `standard::installable`).
+        if let Some((platform, entries)) = platform.zip(self.auto.get(system).and_then(|architectures| architectures.get(architecture))) {
+            ids.extend(entries.iter().filter(|(_, entry)| !entry.expired && crate::standard::installable(entry, platform)).map(|(id, _)| id.clone()));
+        }
+        if platform == Some(Platform { os: Os::MacOs, arch: Arch::Arm64 }) {
+            ids.extend(crate::mac_consent::offered(Platform { os: Os::MacOs, arch: Arch::Arm64 }).map(str::to_owned));
+        }
+        ids
     }
 
     /// The ids whose automatic check counts for one system and architecture in this run (empty when none).
@@ -636,8 +655,8 @@ mod tests {
         assert_eq!((old.info.platform_count, old.info.reason), (None, Some(Reject::Network)));
     }
 
-    /// The automatic checks of a run (#208) are fresh and have a recipe, like the verified ids, and
-    /// never change what the status bar counts: that stays the number of proven apps.
+    /// The automatic checks of a run (#208) are fresh and have a recipe, like the verified ids. The status
+    /// bar counts the apps offered «Installa» (#468): the proven ones plus the fresh checks, one number.
     #[test]
     fn only_fresh_automatic_checks_with_a_recipe_are_usable() {
         let entry = |date: &str| serde_json::json!({"date": date, "tag": "v1", "asset": "b-1-linux-x86_64.AppImage", "kind": "AppImage", "sha256": "a".repeat(64), "source": "digest", "sample": false});
@@ -648,7 +667,12 @@ mod tests {
         let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), today(), |id| id != "gamma");
         assert_eq!(active.auto_ids("linux", "x64"), ["beta".to_string()].into_iter().collect(), "alpha is proven: it needs no check");
         assert!(active.recipes["linux"]["x64"].contains_key("beta"), "the recipes follow the same rule");
-        assert_eq!(active.info.platform_count, Some(1), "an automatic check is not a proof: the count of verified apps stays");
+        assert_eq!(
+            active.info.platform_count,
+            Some(2),
+            "the bar counts what has «Installa»: alpha (proven) and beta (fresh check), not gamma (stale)"
+        );
+        assert_eq!(active.offered_ids("linux", "x64").len(), 2);
         let later = Active::new(&catalog, Source::Cache, None, None, Some(jiff::civil::date(2027, 1, 10)), |_| true);
         assert!(later.auto.is_empty(), "every entry is stale a month later");
         assert!(later.recipes["linux"]["x64"].values().all(|entry| entry.expired), "but each still binds its app, as expired");

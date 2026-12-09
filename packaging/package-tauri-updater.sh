@@ -23,6 +23,7 @@ usage() {
     'All updater signatures must match SHIFT_UPDATER_SIGNING_PUBKEY, the key the previous launchers trust;' \
     'it defaults to SHIFT_LAUNCHER_UPDATE_PUBKEY and differs only in a release that changes the key (packaging/RELEASE.md).' \
     'Each launcher reads latest-<ID of its key>.json: the script writes the file of the signing key (and of the compiled key in a bridge release).' \
+    'SHIFT_LEGACY_LATEST_JSON, the bridge latest.json of #497 (v0.26.0 bytes), replaces latest.json byte for byte until 23 Dec 2026; unset, latest.json is this release.' \
     'SHIFT_KEY_BRIDGE_FILES, colon-separated, lists the latest-<ID>.json files of earlier keys still in use; they are carried into the release.'
 }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
@@ -229,6 +230,13 @@ if [[ -n "${SHIFT_KEY_BRIDGE_FILES:-}" ]]; then
   carried="$(python3 "$here/file-per-chiave.py" carry "$version" "$assets" "${bridge_files[@]}")" \
     || fail 'A file of an earlier key cannot be carried into this release.'
   key_names="$key_names"$'\n'"$carried"
+fi
+# latest.json is what the launchers up to 0.27.1 read (#497). Until 23 Dec 2026 it must stay the bridge, not this release: with the option it is
+# the bridge file, byte for byte, after checks; without it, it is the manifest of this release.
+if [[ -n "${SHIFT_LEGACY_LATEST_JSON:-}" ]]; then
+  [[ -f "$SHIFT_LEGACY_LATEST_JSON" ]] || fail 'SHIFT_LEGACY_LATEST_JSON is not a file.'
+  python3 "$here/file-per-chiave.py" legacy "$version" "$assets" "$SHIFT_LEGACY_LATEST_JSON" "$recorded_key" "$(tr -d '[:space:]' < "$here/updater-retired-public-key.txt")" >/dev/null \
+    || fail 'SHIFT_LEGACY_LATEST_JSON is not a sound bridge file signed by a registered key.'
 fi
 key_files=()
 while IFS= read -r name; do key_files+=("$name"); done <<< "$key_names"

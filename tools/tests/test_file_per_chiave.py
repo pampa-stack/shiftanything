@@ -133,6 +133,47 @@ class FilePerChiave(unittest.TestCase):
         with self.assertRaisesRegex(tool.Refused, "release download"):
             tool.check_carried("0.28.0", path)
 
+    def test_with_the_legacy_option_latest_json_stays_the_bridge_byte_for_byte_and_the_key_file_is_the_release(self):
+        """#497: launchers up to 0.27.1 read latest.json; until 23 Dec 2026 it must not become the new release."""
+        bridge = self.s.manifest(self.s.root / "published", "old", "0.26.0")
+        self.s.manifest(self.assets, "new", "0.28.0")
+        tool.make("0.28.0", self.assets, self.s.keys["new"], self.s.keys["new"])
+        release = (self.assets / "latest.json").read_bytes()
+        self.assertEqual(tool.legacy("0.28.0", self.assets, bridge, [self.s.keys["new"], self.s.keys["old"]]), ["latest.json"])
+        self.assertEqual((self.assets / "latest.json").read_bytes(), bridge.read_bytes())
+        self.assertEqual(json.loads((self.assets / "latest.json").read_text())["version"], "0.26.0")
+        self.assertEqual((self.assets / f"latest-{NEW_ID}.json").read_bytes(), release, "the new key's file is the release")
+        self.assertEqual(tool.check("0.28.0", self.assets, self.s.keys["new"]), [f"latest-{NEW_ID}.json"])
+
+    def test_without_the_legacy_option_latest_json_is_the_release_manifest(self):
+        self.s.manifest(self.assets, "new", "0.28.0")
+        tool.make("0.28.0", self.assets, self.s.keys["new"], self.s.keys["new"])
+        self.assertEqual(json.loads((self.assets / "latest.json").read_text())["version"], "0.28.0")
+        self.assertEqual((self.assets / "latest.json").read_bytes(), (self.assets / f"latest-{NEW_ID}.json").read_bytes())
+
+    def test_the_legacy_file_is_refused_when_it_is_not_a_sound_bridge(self):
+        registered = [self.s.keys["new"], self.s.keys["old"]]
+        self.s.manifest(self.assets, "new", "0.28.0")
+        before = (self.assets / "latest.json").read_bytes()
+        cases = [
+            (self.s.manifest(self.s.root / "c1", "third", "0.26.0"), "registered key"),
+            (self.s.manifest(self.s.root / "c2", "old", "0.28.0"), "older version"),
+            (self.s.manifest(self.s.root / "c3", "old", "0.29.0"), "older version"),
+        ]
+        broken = self.s.root / "c4" / "latest.json"
+        broken.parent.mkdir()
+        broken.write_text("{not json")
+        cases.append((broken, "cannot be read"))
+        wrong = self.s.manifest(self.s.root / "c5", "old", "0.26.0")
+        manifest = json.loads(wrong.read_text())
+        manifest["version"] = "0.25.0"  # signatures bind 0.26.0, the file offers 0.25.0
+        wrong.write_text(json.dumps(manifest))
+        cases.append((wrong, "does not bind"))
+        for path, pattern in cases:
+            with self.assertRaisesRegex(tool.Refused, pattern):
+                tool.legacy("0.28.0", self.assets, path, registered)
+        self.assertEqual((self.assets / "latest.json").read_bytes(), before, "a refused file changes nothing")
+
     def test_the_test_signatures_verify_with_the_release_checker_so_the_proofs_rest_on_a_real_format(self):
         asset = self.s.root / "asset.bin"
         asset.write_bytes(b"payload")
@@ -154,11 +195,17 @@ class Wiring(unittest.TestCase):
         self.assertLess(UPDATER.index("file-per-chiave.py\" make"), UPDATER.index('shasum -a 256 "$mac_name"'), "the files exist before the checksums")
         self.assertIn("latest.json", UPDATER.split("file-per-chiave.py\" make")[0], "latest.json is still written, for the launchers up to 0.27.1")
         self.assertIsNone(re.search(r"^\s*mapfile ", UPDATER, re.M), "bash 3.2, the macOS default, has no mapfile")
+        legacy = UPDATER.index('file-per-chiave.py" legacy')
+        self.assertIn("SHIFT_LEGACY_LATEST_JSON", UPDATER[:legacy])
+        self.assertGreater(legacy, UPDATER.index('file-per-chiave.py" make'), "the key files are made from the release manifest before latest.json is replaced")
+        self.assertLess(legacy, UPDATER.index('shasum -a 256 "$mac_name"'), "the checksum row of latest.json is the bridge's")
 
     def test_the_release_notes_explain_the_key_change_in_plain_words(self):
         text = (PACKAGING / "RELEASE.md").read_text(encoding="utf-8")
         self.assertIn("latest-9BEADA6A1F5971CC.json", text)
         self.assertIn("SHIFT_KEY_BRIDGE_FILES", text)
+        self.assertIn("SHIFT_LEGACY_LATEST_JSON", text)
+        self.assertIn("23 dicembre 2026", text)
 
 
 if __name__ == "__main__":

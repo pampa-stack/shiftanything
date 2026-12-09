@@ -11,6 +11,10 @@ file and the launchers that still trust the old key keep reading theirs, never o
     file-per-chiave.py carry VERSION ASSETS_DIR FILE...
         Takes into ASSETS_DIR the files of keys still in use (each latest-<ID>.json of an earlier release, signed by key ID,
         naming an older version), so they stay published in the latest release.
+    file-per-chiave.py legacy VERSION ASSETS_DIR FILE PUBKEY...
+        The launchers up to 0.27.1 read releases/latest/download/latest.json, which from the new release on means the new release's
+        asset (#497, until 23 Dec 2026 it must stay the bridge). Replaces ASSETS_DIR/latest.json with FILE, byte for byte, after
+        checking it: three platforms, an older version, signatures of one registered key (PUBKEY...), each bound to that version.
     file-per-chiave.py check VERSION ASSETS_DIR LAUNCHER_PUBKEY
         The file of the launcher key and every key file in ASSETS_DIR are as above. Prints the names.
 """
@@ -123,6 +127,33 @@ def carry(version, assets, files):
     return names
 
 
+def legacy(version, assets, file, public_keys):
+    """Puts the bridge file in place of latest.json. The packages are not here, so the signatures cannot be verified
+    cryptographically: their key must be a registered one and their trusted comment must bind the version the file offers."""
+    numbers(version)
+    manifest = read_manifest(file)
+    offered = numbers(manifest.get("version"))
+    if offered >= numbers(version):
+        raise Refused(f"the legacy latest.json offers {manifest['version']}, not an older version than {version}")
+    registered = {key_id(key) for key in public_keys}
+    found = signers(manifest)
+    if len(found) != 1 or not found <= registered:
+        raise Refused(f"the legacy latest.json is not signed by one registered key (found {sorted(found)})")
+    for target in TARGETS:
+        platform = manifest["platforms"][target]
+        lines = base64.b64decode(platform["signature"], validate=True).decode("utf-8").splitlines()
+        if len(lines) != 4 or f"version:{manifest['version']}" not in lines[2].split("\t"):
+            raise Refused(f"the legacy signature for {target} does not bind version {manifest['version']}")
+        url = urlparse(platform.get("url", ""))
+        if url.scheme != "https" or f"/releases/download/v{manifest['version']}/" not in url.path:
+            raise Refused(f"the legacy {target} package is not a release download of {manifest['version']}")
+    target = Path(assets) / "latest.json"
+    if not target.is_file():
+        raise Refused("latest.json is not in the release folder yet")
+    shutil.copyfile(file, target)
+    return ["latest.json"]
+
+
 def check(version, assets, launcher_key):
     numbers(version)
     assets = Path(assets)
@@ -149,6 +180,8 @@ def main(argv):
             names = make(argv[2], argv[3], argv[4], argv[5])
         elif len(argv) >= 4 and argv[1] == "carry":
             names = carry(argv[2], argv[3], argv[4:])
+        elif len(argv) >= 6 and argv[1] == "legacy":
+            names = legacy(argv[2], argv[3], argv[4], argv[5:])
         elif len(argv) == 5 and argv[1] == "check":
             names = check(argv[2], argv[3], argv[4])
         else:

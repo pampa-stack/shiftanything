@@ -700,6 +700,21 @@ fn a_folder_the_account_may_not_list_is_recorded_and_its_change_is_seen() {
     assert_eq!(changes, ["/pd/secret changed"]);
 }
 
+/// #445, decision: a folder whose state changes between before and after (denied to readable, readable to denied) or a new denied
+/// folder is a refusal; one that is denied before and after is not.
+#[test]
+fn a_change_of_state_of_a_folder_or_a_new_denied_folder_is_a_refusal_and_the_same_denial_is_not() {
+    use std::io::ErrorKind;
+    let state = |tree: &FakeTree| MachineState { details: read(tree, &[], 10).unwrap(), ..Default::default() };
+    let denied = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).broken("/pd/secret", ErrorKind::PermissionDenied);
+    let readable = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).dir("/pd/secret", vec![]);
+    let none = FakeTree::default().dir("/pd", vec![]);
+    assert!(machine_changes(&state(&denied), &state(&denied)).is_empty(), "denied before and after: nothing changed");
+    assert_eq!(machine_changes(&state(&denied), &state(&readable)), ["/pd/secret changed"], "denied to readable");
+    assert_eq!(machine_changes(&state(&readable), &state(&denied)), ["/pd/secret changed"], "readable to denied");
+    assert_eq!(machine_changes(&state(&none), &state(&denied)), ["/pd/secret added"], "a new folder that is denied");
+}
+
 /// #445, review: only the listed subfolders are left out; the rest of `Microsoft` and `Package Cache` are compared.
 #[test]
 fn only_the_listed_self_written_folders_are_left_out() {

@@ -12,7 +12,7 @@ Due script, non agenti: percorso fisso, nessuna valutazione a giudizio. Finiscon
 Su una macchina con `gh` loggato dove `gh pr create` è permesso. **Ogni giro su una macchina sola**: due macchine con lo stesso timer pusherebbero lo stesso ramo e il secondo push fallirebbe.
 
 - **App nuove**: AX42 (timer systemd dell'utente) oppure un Mac, non tutti e due.
-- **PATH**: launchd e systemd partono con un PATH quasi vuoto; `giro-con-pr.sh` aggiunge Homebrew e cargo, il plist ha il suo PATH, e se manca `git`, `gh`, `python3`, `flock` (o `cargo` per il rinnovo) esce con 7 dicendo quali.
+- **PATH**: launchd e systemd partono con un PATH quasi vuoto (e su macOS `flock` non c'è: il lucchetto è un `mkdir`); `giro-con-pr.sh` aggiunge Homebrew e cargo, il plist ha il suo PATH, e se manca `git`, `gh`, `python3` (o `cargo` per il rinnovo) esce con 7 dicendo quali.
 - **Rinnovo del controllo**: SOLO un Mac, con `cargo` (`launchd`, plist in `deploy/`). Le letture Mac vogliono un Mac: da una macchina diversa lo script con `--apri-pr` si
   rifiuta (`--consenti-senza-mac` lo forza, ma i pacchetti Mac cambiati perdono «Installa»). Non installare `shiftanything-controllo-mensile.timer` su AX42.
 - Su VPS1 un controllo blocca `gh pr create`: lì lo script va lanciato SENZA `--apri-pr` (`giro-con-pr.sh NOME --senza-pr`). Senza `--apri-pr` la copia NON si sporca:

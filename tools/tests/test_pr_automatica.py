@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -327,6 +328,24 @@ class TestGiriAllaProva(unittest.TestCase):
                 self.assertEqual(nuove.main(["--cache", str(c.cache)]), 0)
 
 
+STRUMENTI_DI_SISTEMA = ("bash", "env", "id", "dirname", "git", "python3", "mkdir", "cat", "rm", "kill", "sleep", "uname", "sed", "tr")
+
+
+def bin_controllato(cartella, senza=()):
+    """Una cartella che è TUTTO il PATH del wrapper: gli strumenti di sistema che servono (senza flock: su macOS non c'è) e uno stub per gh e cargo.
+    `senza` toglie degli strumenti: il test li vede mancare davvero, senza dipendere da cosa ha installato la macchina."""
+    cartella.mkdir(parents=True)
+    for nome in STRUMENTI_DI_SISTEMA:
+        trovato = shutil.which(nome)
+        if trovato and nome not in senza:
+            (cartella / nome).symlink_to(trovato)
+    for nome in ("gh", "cargo"):
+        if nome not in senza:
+            (cartella / nome).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+            (cartella / nome).chmod(0o755)
+    return cartella
+
+
 class TestUnitaEWrapper(unittest.TestCase):
     def test_le_unita_non_partono_da_root_e_la_doc_dice_systemctl_user(self):
         for nome in ("shiftanything-app-nuove", "shiftanything-controllo-mensile"):
@@ -343,12 +362,8 @@ class TestUnitaEWrapper(unittest.TestCase):
         finto = "import os, sys\nprint('giro finto', sys.argv[1:])\nsys.exit(int(os.environ.get('FINTO_USCITA', '0')))\n"
         with tempfile.TemporaryDirectory() as t:
             _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": finto, "tools/controllo_automatico_mensile.py": finto})
-            stub = Path(t) / "stub"
-            stub.mkdir()
-            for nome_stub in ("gh", "cargo"):  # il wrapper ora vuole gh e cargo nel PATH: qui bastano finti
-                (stub / nome_stub).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-                (stub / nome_stub).chmod(0o755)
-            ambiente = {**os.environ, "PATH": f"{stub}:{os.environ['PATH']}", "SHIFT_COPIA_AUTOMATICA": str(copia),
+            bin_dir = bin_controllato(Path(t) / "bin")
+            ambiente = {"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia),
                         "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
             wrapper = str(RADICE / "deploy" / "giro-con-pr.sh")
 
@@ -366,17 +381,56 @@ class TestUnitaEWrapper(unittest.TestCase):
             (copia / "a-mano.txt").unlink()
             self.assertEqual(giro("boh").returncode, 64)
 
-    def test_senza_strumenti_nel_path_il_wrapper_dice_quali_mancano_e_il_plist_ha_un_path(self):
+    def test_se_manca_uno_strumento_il_wrapper_esce_7_e_lo_nomina(self):
         with tempfile.TemporaryDirectory() as t:
-            vuoto = Path(t) / "vuoto"
-            vuoto.mkdir()
-            for nome_cmd in ("bash", "env", "id", "dirname"):
-                (vuoto / nome_cmd).symlink_to(shutil.which(nome_cmd))
-            giro = subprocess.run([str(vuoto / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "controllo-mensile"],
-                                  env={"PATH": str(vuoto), "HOME": str(Path(t) / "casa")}, capture_output=True, text=True, check=False)
-            self.assertEqual(giro.returncode, 7, giro.stderr)
-            for strumento in ("gh", "python3", "cargo"):
-                self.assertIn(strumento, giro.stderr)
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": "pass\n", "tools/controllo_automatico_mensile.py": "pass\n"})
+            for n, (nome_giro, mancante) in enumerate([("app-nuove", "gh"), ("app-nuove", "git"), ("app-nuove", "python3"),
+                                                        ("controllo-mensile", "cargo"), ("controllo-mensile", "gh")]):
+                bin_dir = bin_controllato(Path(t) / f"bin{n}", senza=(mancante,))
+                giro = subprocess.run([str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), nome_giro],
+                                      env={"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia),
+                                           "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}, capture_output=True, text=True, check=False)
+                self.assertEqual(giro.returncode, 7, (nome_giro, mancante, giro.stderr))
+                self.assertIn(mancante, giro.stderr.split("Mancano questi strumenti")[1].split(".")[0])
+            # Il rinnovo mensile vuole cargo, il giro delle app nuove no.
+            bin_dir = bin_controllato(Path(t) / "bin-senza-cargo", senza=("cargo",))
+            giro = subprocess.run([str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"],
+                                  env={"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia),
+                                       "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}, capture_output=True, text=True, check=False)
+            self.assertEqual(giro.returncode, 0, giro.stderr)
+
+    def test_il_lucchetto_non_usa_flock_tiene_fuori_il_secondo_giro_e_si_riprende_se_il_primo_e_morto(self):
+        finto = "import os, sys, time\nif os.environ.get('FINTO_ATTENDI'):\n    open(os.environ['FINTO_ATTENDI'], 'w').close()\n    time.sleep(30)\n"
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": finto, "tools/controllo_automatico_mensile.py": finto})
+            bin_dir = bin_controllato(Path(t) / "bin")
+            self.assertFalse((bin_dir / "flock").exists())
+            ambiente = {"PATH": str(bin_dir), "HOME": str(Path(t) / "casa"), "SHIFT_PATH_EXTRA": "", "SHIFT_COPIA_AUTOMATICA": str(copia),
+                        "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
+            wrapper = [str(bin_dir / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "app-nuove"]
+            avviato = Path(t) / "avviato"
+            primo = subprocess.Popen(wrapper, env={**ambiente, "FINTO_ATTENDI": str(avviato)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                       start_new_session=True)
+            try:
+                for _ in range(100):
+                    if avviato.exists():
+                        break
+                    time.sleep(0.1)
+                self.assertTrue(avviato.exists(), "il primo giro non è partito")
+                secondo = subprocess.run(wrapper, env=ambiente, capture_output=True, text=True, check=False)
+                self.assertEqual(secondo.returncode, 3, secondo.stderr)
+            finally:
+                os.killpg(primo.pid, signal.SIGTERM)  # come systemd: il wrapper e il suo giro
+                primo.wait(timeout=20)
+            # Il primo è finito: il lucchetto non resta, e un giro dopo parte.
+            self.assertEqual(subprocess.run(wrapper, env=ambiente, capture_output=True, text=True, check=False).returncode, 0)
+            # Un lucchetto rimasto da un giro morto male (pid che non esiste) si riprende.
+            lucchetto = Path(git(copia, "rev-parse", "--absolute-git-dir")) / "giro-automatico.lock.d"
+            lucchetto.mkdir()
+            (lucchetto / "pid").write_text("999999999", encoding="utf-8")
+            self.assertEqual(subprocess.run(wrapper, env=ambiente, capture_output=True, text=True, check=False).returncode, 0)
+
+    def test_il_plist_ha_un_path(self):
         plist = (RADICE / "deploy" / "it.promptica.shiftanything-controllo-mensile.plist").read_text(encoding="utf-8")
         self.assertRegex(plist, r"<key>PATH</key><string>[^<]*/opt/homebrew/bin[^<]*</string>")
 

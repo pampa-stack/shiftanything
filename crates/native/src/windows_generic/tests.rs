@@ -1130,6 +1130,47 @@ fn a_process_that_was_running_before_the_installer_or_began_after_its_parent_was
     assert_eq!(later.running(), ["helper.exe", "grandchild.exe"], "10 was seen gone at 994: what began at 995 is not its child");
 }
 
+/// #445, fourth review: a number is known with the time its process began. Windows can give a number to another program between two
+/// looks: the old process is gone, and the new one and its children are not the family's.
+#[test]
+fn a_number_given_to_another_program_between_two_looks_is_not_the_family() {
+    let mut family = Family::new(10, "setup.exe", 990, BTreeSet::new());
+    family.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991), proc_at(12, 11, "grandchild.exe", 992)], 993);
+    assert_eq!(family.running(), ["setup.exe", "helper.exe", "grandchild.exe"]);
+    // At the next look 11 belongs to another program that began at 994, which has a child; 12 is still the grandchild.
+    family.observe(
+        &[
+            proc_at(10, 1, "setup.exe", 990),
+            proc_at(11, 1, "stranger.exe", 994),
+            proc_at(12, 11, "grandchild.exe", 992),
+            proc_at(20, 11, "stranger-child.exe", 995),
+            proc_at(21, 12, "grandchild-child.exe", 995),
+        ],
+        996,
+    );
+    assert_eq!(
+        family.running(),
+        ["setup.exe", "grandchild.exe", "grandchild-child.exe"],
+        "helper.exe is gone (its number has another start time); the stranger and its child are not the family; a child of the family still is"
+    );
+    // The same for the installer's own number, given to another program after it ended.
+    family.observe(
+        &[
+            proc_at(10, 1, "another.exe", 997),
+            proc_at(12, 11, "grandchild.exe", 992),
+            proc_at(21, 12, "grandchild-child.exe", 995),
+            proc_at(30, 10, "its-child.exe", 998),
+        ],
+        999,
+    );
+    assert_eq!(family.running(), ["grandchild.exe", "grandchild-child.exe"], "setup.exe is gone and another.exe and its child are strangers");
+    // A child of the installer that is still there, with the same number and start time, is adopted whenever it is first seen.
+    let mut late = Family::new(10, "setup.exe", 990, BTreeSet::new());
+    late.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991)], 992);
+    late.observe(&[proc_at(10, 1, "setup.exe", 990), proc_at(11, 10, "helper.exe", 991), proc_at(40, 10, "late-child.exe", 993)], 994);
+    assert_eq!(late.running(), ["setup.exe", "helper.exe", "late-child.exe"], "10 is listed with the same start time: it is still the installer");
+}
+
 /// #445, third review: Defender's trace files (`Support\\MpWppTracing-*.bin`) are written by Defender itself and are not compared; a
 /// program in the same folder still is.
 #[test]

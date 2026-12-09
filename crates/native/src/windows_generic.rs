@@ -315,12 +315,24 @@ pub struct Proc {
     pub started: u64,
 }
 
+/// A process of the family: its name and when it began, which is what tells it from another program given the same number.
+#[derive(Debug)]
+struct Member {
+    name: String,
+    /// `None` for the installer until it is first seen in the list.
+    started: Option<u64>,
+}
+
 /// The processes an installer started (#445): it, its children, theirs, and so on, followed through successive looks at the process list.
+///
+/// A process is known by its number **and the time it began**: a number that Windows gives to another program between two looks has
+/// another start time, so the old process is taken as gone (at that look) and the new one, and its children, are not the family's.
 ///
 /// - A child that outlives its parent stays in the family, because it was seen while the parent was there.
 /// - A child first seen after its parent is gone (the installer started it and ended between two looks) is adopted when it began after
-///   the installer was launched (`born_after`) and no later than the look that saw its parent gone: a parent's number is only given to
-///   another program after the parent has ended, so what began after that look is not its child.
+///   the installer was launched (`born_after`), no later than the look that saw its parent gone, and before whatever program now holds
+///   the parent's number began: a number is only given to another program after the parent has ended, so what began after that is not
+///   its child.
 /// - A process that was already running when the installer was launched (`already_running`, its number and start time) is never adopted.
 /// - A process that is gone is gone for good, and its number is never followed again.
 ///
@@ -328,7 +340,7 @@ pub struct Proc {
 /// looks, and ends before the next, is not seen.
 #[derive(Debug, Default)]
 pub struct Family {
-    members: BTreeMap<u32, String>,
+    members: BTreeMap<u32, Member>,
     /// The look (seconds since 1970) that first saw each member gone.
     gone: BTreeMap<u32, u64>,
     born_after: u64,
@@ -339,39 +351,67 @@ impl Family {
     /// The installer is process `root`, launched at `born_after` (seconds since 1970, before it started), while `already_running`
     /// (number and start time) were running.
     pub fn new(root: u32, name: &str, born_after: u64, already_running: BTreeSet<(u32, u64)>) -> Self {
-        Self { members: BTreeMap::from([(root, name.to_string())]), gone: BTreeMap::new(), born_after, already_running }
+        Self {
+            members: BTreeMap::from([(root, Member { name: name.to_string(), started: None })]),
+            gone: BTreeMap::new(),
+            born_after,
+            already_running,
+        }
     }
 
-    fn adopts(&self, process: &Proc) -> bool {
-        !self.members.contains_key(&process.pid)
-            && self.members.contains_key(&process.parent)
-            && !self.already_running.contains(&(process.pid, process.started))
-            && self.gone.get(&process.parent).is_none_or(|seen_gone| process.started >= self.born_after && process.started <= *seen_gone)
+    /// Whether `process` is a child of the family, given who holds each number now.
+    fn adopts(&self, process: &Proc, holders: &BTreeMap<u32, &Proc>) -> bool {
+        if self.members.contains_key(&process.pid) || self.already_running.contains(&(process.pid, process.started)) {
+            return false;
+        }
+        let Some(parent) = self.members.get(&process.parent) else { return false };
+        match self.gone.get(&process.parent) {
+            // The parent is the same process as before, by number and start time (`observe` marks the others gone).
+            None => parent.started.is_none() || holders.get(&process.parent).is_some_and(|holder| Some(holder.started) == parent.started),
+            Some(seen_gone) => {
+                process.started >= self.born_after
+                    && process.started <= *seen_gone
+                    && holders.get(&process.parent).is_none_or(|holder| process.started < holder.started)
+            }
+        }
     }
 
     /// Takes in the processes of `now`, looked at at second `at`, that belong to the family (a child can be listed before its parent, so
-    /// until nothing is new), and marks the members that are no longer there.
+    /// until nothing is new), and marks the members that are no longer there: not listed, or listed with another start time.
     pub fn observe(&mut self, now: &[Proc], at: u64) {
-        let listed: BTreeSet<u32> = now.iter().map(|process| process.pid).collect();
-        for pid in self.members.keys() {
-            if !listed.contains(pid) {
-                self.gone.entry(*pid).or_insert(at);
+        let holders: BTreeMap<u32, &Proc> = now.iter().map(|process| (process.pid, process)).collect();
+        let pids: Vec<u32> = self.members.keys().copied().collect();
+        for pid in pids {
+            if self.gone.contains_key(&pid) {
+                continue;
+            }
+            let Some(member) = self.members.get_mut(&pid) else { continue };
+            match (holders.get(&pid), member.started) {
+                (None, _) => {
+                    self.gone.insert(pid, at);
+                }
+                // The installer, first seen: it began after it was launched, or the number is somebody else's.
+                (Some(holder), None) if holder.started >= self.born_after => member.started = Some(holder.started),
+                (Some(holder), Some(started)) if holder.started == started => {}
+                (Some(_), _) => {
+                    self.gone.insert(pid, at);
+                }
             }
         }
         loop {
-            let new: Vec<&Proc> = now.iter().filter(|process| self.adopts(process)).collect();
+            let new: Vec<&Proc> = now.iter().filter(|process| self.adopts(process, &holders)).collect();
             if new.is_empty() {
                 break;
             }
             for process in new {
-                self.members.insert(process.pid, process.name.clone());
+                self.members.insert(process.pid, Member { name: process.name.clone(), started: Some(process.started) });
             }
         }
     }
 
     /// The names of the members still running.
     pub fn running(&self) -> Vec<&str> {
-        self.members.iter().filter(|(pid, _)| !self.gone.contains_key(pid)).map(|(_, name)| name.as_str()).collect()
+        self.members.iter().filter(|(pid, _)| !self.gone.contains_key(pid)).map(|(_, member)| member.name.as_str()).collect()
     }
 }
 

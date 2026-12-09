@@ -52,7 +52,7 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder", "Flatpak"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
                 "windows/x64": frozenset({"PortableZip", "SetupExe"})}
 # Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
 # ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Gli MSI non si offrono: provati
@@ -65,7 +65,7 @@ RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "
 FIRST_TIME_KINDS = frozenset()
 # Le regole che il launcher ha (crates/core/src/standard.rs): con queste il tasto c'è, dietro il sì della persona.
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
-SOURCES = frozenset({"digest"})
+SOURCES = frozenset({"digest", "flathub"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
 ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app Linux: `TarGzFolder` (un .deb solo con `deb_root`)
@@ -223,13 +223,17 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
 def entry_of(app_id, system, row, mac, today, linux=None):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
     base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
-            "source": "digest"}
+            "source": row.get("source", "digest")}
     for field in ("tag", "asset"):
         value = base[field]
         if not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
             return None, f"nome di {field} che il launcher non accetta"
     kind = standard.KINDS.get(row["suffix"])
     if system == "linux/x64":
+        if base["source"] == "flathub":
+            if kind != "Flatpak" or row["asset"] not in standard.flathub_verified_ids():
+                return None, "id Flathub non verificato: nessun tasto"
+            return {**base, "kind": "Flatpak", "sample": in_sample(app_id)}, ""
         if row["asset"].endswith(ARCHIVE_SUFFIXES):
             if app_id not in LINUX_ARCHIVE_WINDOWED:
                 return None, "archivio Linux di un'app senza finestra, o che chiede root, un database o una porta aperta: nessun tasto"
@@ -301,10 +305,46 @@ def mac_identity(reading, app_id):
     return kept
 
 
-def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None):
+def evaluate_flathub(cards, verified, found, today, commits=None):
+    """Lo standard con la firma Flathub al posto dello hash, solo per gli id verificati.
+
+    `{id: esito}` per linux/x64: passa solo una scheda non provata il cui id Flathub
+    e verificato (tools/flathub_verificati.json), con stelle, release stabile e fresca
+    come le altre. `commits` e `{flatpak_id: commit}` (nei test); senza, il commit
+    viene letto dal ref ufficiale. Senza commit non passa niente.
+    """
+    rows = {}
+    allowed = standard.flathub_verified_ids()
+    fetch = commits.__getitem__ if isinstance(commits, dict) else None
+    for card in cards:
+        if not repository(card) or proven(verified, "linux/x64", card["id"]):
+            continue
+        flatpak_id = standard.flathub_id_of(card)
+        if not flatpak_id or flatpak_id not in allowed:
+            continue
+        if fetch is not None:
+            try:
+                commit = fetch(flatpak_id)
+            except KeyError:
+                commit = None
+        else:
+            commit = standard.flathub_commit(flatpak_id)
+            if not commit or not re.fullmatch(r"[0-9a-f]{64}", commit):
+                commit = None
+        release = found.get(card["id"])
+        rows[card["id"]] = standard.evaluate_flathub(card, (card.get("stars") or {}).get("count"), release,
+                                                     "linux/x64", today, allowed, commit)
+    return rows
+
+
+def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
+          flathub=None):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
     results = evaluate(cards, verified, found, picks or {}, today, fetcher, head)
+    for app_id, row in evaluate_flathub(cards, verified, found, today, flathub).items():
+        if not results["linux/x64"].get(app_id, {}).get("passes"):
+            results["linux/x64"][app_id] = row
     # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
     auto, taken = {}, dict((picks or {}).get("_bundles", {}))
     for system, rows in results.items():

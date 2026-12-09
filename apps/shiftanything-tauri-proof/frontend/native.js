@@ -247,6 +247,9 @@
     if (delivery === 'web') return it?'Nessun download':'No download';
     if (delivery === 'self-hosted') return it?'Dipende dalla configurazione':'Varies by setup';
     const system = platformLabels[snapshot.platform?.os];
+    // An app the project does not build for this system has no size to detect here (#480): say nothing, never «unavailable · <this system>».
+    // The sizes of the systems it supports are drawn from the documented packages.
+    if (unsupportedHere(catalogById.get(appId), snapshot.platform?.os?.toLowerCase())) return '';
     return !system ? unavailableSize : it?`Dimensione non rilevata · ${system}`:`Size unavailable · ${system}`;
   }
   function updateCatalogReleases(snapshot) {

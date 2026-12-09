@@ -1,0 +1,2 @@
+{"catture": [{"file": "scheda-repo-linux.png", "sha256": "87a5aa51c3d8225325cfae50093113f747a04b831f0f1e96d4c5eb5b48285170", "macchina": "linux",
+  "cattura": "finestra", "come": "Xvfb 1440x900 senza gestore di finestre, profilo isolato, finestra del launcher ritagliata, build di debug del ramo"}]}

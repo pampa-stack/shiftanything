@@ -1,5 +1,5 @@
 [Unit]
-Description=Rinnova ogni mese gli esiti del controllo automatico (PR)
+Description=Rinnova gli esiti del controllo automatico (PR, il giorno 1 e il 15 di ogni mese)
 StartLimitIntervalSec=2h
 StartLimitBurst=3
 

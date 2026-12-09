@@ -18,7 +18,7 @@ Gli esiti di `auto-checked-platforms.json` scadono dopo 30 giorni (`STALE_DAYS`)
 
 `--picks FILE` salta il passo 2 e usa un risultato di `picks` già fatto (per chi non ha cargo). Non c'è nessun merge: la PR resta
 aperta per una persona, che guarda i conteggi. Un passo che fallisce ferma tutto prima del commit (esce con 1, scrive quale).
-Il timer: `deploy/shiftanything-controllo-mensile.timer` (il giorno 1 di ogni mese).
+Il timer: `deploy/shiftanything-controllo-mensile.timer` (il giorno 1 e il 15 di ogni mese: un esito vale 30 giorni, uno al mese lascerebbe buchi).
 """
 
 import argparse

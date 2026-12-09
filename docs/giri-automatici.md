@@ -1,11 +1,11 @@
-# Giri automatici: app nuove (ogni giorno) e rinnovo del controllo automatico (ogni mese)
+# Giri automatici: app nuove (ogni giorno) e rinnovo del controllo automatico (il 1 e il 15 di ogni mese)
 
 Due script, non agenti: percorso fisso, nessuna valutazione a giudizio. Finiscono in una PR che resta aperta per una persona; nessun merge.
 
 | Giro | Script | Quando | Cosa scrive |
 |---|---|---|---|
 | App nuove | `tools/app_nuove_trending.py` | ogni giorno 06:41 | `docs/proposte/app-nuove/AAAA-MM-GG.json` (schede proposte) e `.md` (rapporto), solo se c'è almeno una proposta |
-| Rinnovo del controllo | `tools/controllo_automatico_mensile.py` | il giorno 1 di ogni mese, 04:17 | `auto-checked-platforms.json`, `esiti.json`, `lettura-mac.json`, `senza-app.json` |
+| Rinnovo del controllo | `tools/controllo_automatico_mensile.py` | il giorno 1 e il 15 di ogni mese, 04:17 | `auto-checked-platforms.json`, `esiti.json`, `lettura-mac.json`, `senza-app.json` |
 
 ## Dove girano
 
@@ -43,5 +43,6 @@ Su un Mac lo stesso comando `deploy/giro-con-pr.sh app-nuove` (o `controllo-mens
 ## Rinnovo mensile: l'ordine
 
 `picks` (cargo) → letture Mac (su un Mac; altrove si riusa `lettura-mac.json` e la PR lo scrive) → `build` → archivi Linux + `linux-merge` → `windows-da-esiti` → `check` → test del controllo
-automatico → commit dei soli file del controllo. Un passo che fallisce ferma lo script prima del commit. Gli esiti scadono dopo 30 giorni: il timer mensile lascia un margine di 1 giorno
-solo se la PR si unisce subito; per questo la PR riporta i conteggi prima e dopo e va guardata la mattina stessa.
+automatico → commit dei soli file del controllo. Un passo che fallisce ferma lo script prima del commit. Perché il 1 e il 15 e non una volta al mese: un esito vale 30 giorni, e con un giro al mese (31 giorni nei mesi lunghi) più il
+tempo per unire la PR gli esiti scadrebbero prima del giro dopo, e «Installa» sparirebbe per qualche giorno. Ogni 14-17 giorni c'è sempre margine. Il nome
+«controllo-mensile» è rimasto quello della richiesta. La PR riporta i conteggi prima e dopo: va guardata e unita nei giorni stessi.

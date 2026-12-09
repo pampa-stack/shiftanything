@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Il giro automatico che finisce in una PR: `app-nuove` (ogni giorno) o `controllo-mensile` (il giorno 1 di ogni mese).
+# Il giro automatico che finisce in una PR: `app-nuove` (ogni giorno) o `controllo-mensile` (1 e 15).
 # Lo lancia un timer (deploy/shiftanything-app-nuove.timer, deploy/shiftanything-controllo-mensile.timer) su una macchina con `gh`
 # loggato dove `gh pr create` è permesso; sulle altre (VPS1) lo script prepara il ramo e il testo in rapporti/pr.md e lo dice.
 # Usa una copia dedicata del repo (mai un worktree di lavoro) e il login di `gh` già presente: nessun token nuovo.

@@ -1,0 +1,24 @@
+inizio 2026-12-09T19:03:20Z
+fmt-ok
+    Finished `dev` profile [optimized + debuginfo] target(s) in 52.26s
+test install::macos_verify::tests::mac_install_allows_longer_uncached_assessments_for_large_bundles ... ok
+test install::macos_verify::tests::mac_install_checks_are_bounded_and_only_pin_the_top_level_identity ... ok
+test install::macos_verify::tests::mac_install_failed_or_unknown_checks_preserve_old_bytes_records_and_cached_download ... ok
+test install::macos_verify::tests::mac_install_fails_closed_on_unknown_or_unavailable_assessment_status ... ok
+test install::macos_verify::tests::mac_install_identity_comes_only_from_the_catalog_and_keeps_official_teams ... ok
+test install::macos_verify::tests::mac_install_real_release_keeps_its_own_checks_when_assessments_are_disabled ... ignored, needs a staged signed/notarized release; simulates disabled status without changing host settings
+test install::macos_verify::tests::mac_install_real_release_passes_the_production_verifier ... ignored, needs the independently staged real release; no app execution or swap
+test install::macos_verify::tests::mac_install_rejects_missing_malformed_negative_and_overridden_assessments ... ok
+test install::macos_verify::tests::mac_install_requires_a_team_in_production_but_allows_unsigned_test_fixtures ... ok
+test install::macos_verify::tests::mac_install_respects_disabled_assessments_after_all_independent_checks ... ok
+test install::macos_verify::tests::mac_install_tool_errors_stop_the_pipeline_without_blame_or_success ... ok
+test install::macos_verify::tests::mac_install_with_disabled_assessments_still_rejects_tampering_wrong_identity_and_missing_notarization ... ok
+test install::macos::finder_cleanup_never_follows_a_macosx_or_apple_double_link ... ok
+test install::macos::finder_cleanup_removes_apple_double_files_and_macosx_folders_only ... ok
+test install::macos::mac_copy_preserves_nested_detached_signatures ... ok
+test install::macos::mac_copy_with_finder_metadata_still_refuses_a_changed_sealed_file ... ok
+test install::macos::mac_copy_with_finder_metadata_still_fails_for_a_signature_that_is_not_the_teams ... ok
+test install::macos::mac_copy_keeps_other_attributes_and_never_follows_links_out_of_the_bundle ... ok
+test install::macos::mac_copy_takes_off_finder_metadata_so_the_sealed_bundle_verifies ... ok
+test result: ok. 17 passed; 0 failed; 2 ignored; 0 measured; 793 filtered out; finished in 0.40s
+fine 2026-12-09T19:06:11Z

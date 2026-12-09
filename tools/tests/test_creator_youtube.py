@@ -265,6 +265,25 @@ class TestCreatorYoutube(unittest.TestCase):
         # Il check dello script adesso passa.
         self.assertEqual(cy.comando_check(), 0)
 
+    def test_quota_ricerche_finita_non_perde_il_giro(self):
+        def senza_quota(url: str) -> bytes:
+            if "/search?" in url:
+                raise cy.ErroreApi("429 Too Many Requests: quotaExceeded")
+            return trasporto(url)
+
+        with tempfile.TemporaryDirectory() as vuota:
+            vecchia = cy.CACHE
+            cy.CACHE = Path(vuota)
+            try:
+                codice = cy.comando_aggiorna(OGGI, [], 90, True, transport=senza_quota)
+            finally:
+                cy.CACHE = vecchia
+        self.assertEqual(codice, 0)
+        report = json.loads(self.report.read_text(encoding="utf-8"))
+        self.assertIn("quota ricerche del giorno finita", json.dumps(report["fuori"], ensure_ascii=False))
+        # Le schede già in catalogo si sono rilette lo stesso.
+        self.assertGreater(report["riletti"], 0)
+
     def test_la_cache_non_contiene_mai_la_chiave(self):
         self.aggiorna()
         for percorso in self.cache.glob("*.json"):

@@ -650,11 +650,19 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         if api.ricerche_spese >= max_ricerche:
             motivo_fuori.append({"ricerca": domanda, "motivo": "tetto ricerche raggiunto"})
             break
-        risultati = api.cerca(
-            part="snippet", q=domanda, type="channel", regionCode=paese,
-            relevanceLanguage="zh-Hans" if lingua == "zh" else "zh-Hant" if lingua == "zh-TW" else lingua,
-            order="viewCount", maxResults="50",
-        )
+        try:
+            risultati = api.cerca(
+                part="snippet", q=domanda, type="channel", regionCode=paese,
+                relevanceLanguage="zh-Hans" if lingua == "zh" else "zh-Hant" if lingua == "zh-TW" else lingua,
+                order="viewCount", maxResults="50",
+            )
+        except ErroreApi as errore:
+            if not str(errore).startswith("429"):
+                raise
+            # Quota del giorno finita lato Google (anche per ricerche di altri): si tengono i candidati
+            # già trovati e si scrive il file, invece di perdere il giro.
+            motivo_fuori.append({"ricerca": domanda, "motivo": "quota ricerche del giorno finita (429)"})
+            break
         for voce_ricerca in risultati.get("items", []):
             identificativo = voce_ricerca.get("id", {}).get("channelId")
             if identificativo:

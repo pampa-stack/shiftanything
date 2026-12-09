@@ -20,7 +20,7 @@ Sono nomi finti, non persone: `testuser`, `a`, `A B`. NON è un nome finto `runn
 
 Dove guarda:
 - file di testo (riga per riga): `crates/core/*.json`, tutto ciò che entra nell'app da `apps/shiftanything-tauri-proof/` (i `*.json` e
-  `frontend/` per intero: html, js, css, json, svg), `assets/catalog-media/manifest.json` (entra nel binario con `include_str!`),
+  `frontend/` per intero: html, js, css, json, svg, txt, md, xml, map), `assets/catalog-media/manifest.json` (entra nel binario con `include_str!`),
   `packaging/*.json`; nella cartella di release: `*.json`, `*.txt`, `*.md`, `*.signed`;
 - binari (byte grezzi, UTF-8 e UTF-16LE: il percorso di un setup NSIS o di un `.exe` è in UTF-16): ogni altro file, e ciò che sta DENTRO
   `.tar.gz/.tgz/.tar.xz/.tar.bz2/.zip/.deb` (anche l'archivio dell'aggiornamento Mac con l'app dentro);
@@ -54,15 +54,18 @@ ROOT = Path(__file__).resolve().parents[1]
 VARIABILE_NOMI = "SHIFT_NOMI_PERSONE"
 
 # Nomi finti dei test: non sono persone. `runner` NON c'è: è la home delle build di GitHub Actions.
-NOMI_FINTI = {"testuser", "a", "a b"}
+# I profili di sistema (`Public`, `Default`, `All Users`, `Shared`) non sono persone.
+NOMI_FINTI = {"testuser", "a", "a b", "public", "default", "default user", "all users", "shared"}
 ESTENSIONI_WEB = r"webp|png|jpe?g|svg|gif|ico|css|js|mjs|json|html?|woff2?|mp4|webm"
 
 NOME = r"[^\s/\\\"'<>|:*?%{}$()\[\]@;,]+"
-UNIX = re.compile(rf"(?<![A-Za-z0-9._~-])(?P<radice>(?:/mnt/[a-z]|/[a-z])?/(?:users|home))/(?P<nome>{NOME})(?=[/\\]|$|[\s\"'<>,;)\]}}])", re.I)
+UNIX = re.compile(rf"(?<![A-Za-z0-9._~-])(?P<radice>(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home))/(?P<nome>{NOME})(?=[/\\]|$|[\s\"'<>,;)\]}}])", re.I)
 WINDOWS = re.compile(rf"(?<![A-Za-z0-9])[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME}(?: [A-Z](?![\w]))?)", re.I)
 # Nei binari i percorsi sono attaccati ad altre stringhe (nessun carattere prima da guardare) e finiscono sempre in un'altra cartella.
-UNIX_BIN = re.compile(rf"(?:/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME})/", re.I)
-WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME})[\\/]", re.I)
+# Nei binari il nome può avere spazi (`C:\\Users\\Mario Rossi\\AppData`): si legge fino alla barra che segue.
+NOME_BIN = r"[^\x00-\x1f/\\\"'<>|:*?%{}$()\[\]@;,]{1,64}"
+UNIX_BIN = re.compile(rf"(?:/cygdrive/[a-z]|/mnt/[a-z]|/[a-z])?/(?:users|home)/(?P<nome>{NOME_BIN})/", re.I)
+WINDOWS_BIN = re.compile(rf"[A-Za-z]:[\\/]+users[\\/]+(?P<nome>{NOME_BIN})[\\/]", re.I)
 
 # I percorsi che il compilatore lascia nel programma: la cartella di Cargo (registry, git), quella di rustup e i file `.rs` sotto una radice
 # della macchina (un disco con la lettera, /Users, /home, /root, /opt, ...). Non contengono sempre un nome di persona (`C:\\sq\\cargo\\registry`)
@@ -89,11 +92,16 @@ def nomi_da_ambiente(ambiente=None) -> list[str]:
 
 def normalizza(riga: str) -> str:
     """Toglie le scritture protette di JSON e URL: `\\/Users\\/x`, `\\u002FUsers`, `%2FUsers`, `C:\\\\Users`."""
-    riga = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), riga)
-    riga = re.sub(r"\\x([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), riga)
-    riga = riga.replace("\\/", "/")
-    riga = unquote(riga, errors="replace")
-    return re.sub(r"\\{2,}", r"\\", riga)
+    for _ in range(4):  # le scritture si annidano: `%5C%2F` è `\\/`, e `\\/` è `/`; si toglie uno strato alla volta finché non cambia più
+        prima = riga
+        riga = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), riga)
+        riga = re.sub(r"\\x([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), riga)
+        riga = riga.replace("\\/", "/")
+        riga = unquote(riga, errors="replace")
+        riga = re.sub(r"\\{2,}", r"\\", riga)
+        if riga == prima:
+            break
+    return riga
 
 
 def e_finto(nome: str, radice: str = "", seguito_da_separatore: bool = True) -> bool:
@@ -277,7 +285,7 @@ def file_del_repo(radice: Path) -> list[Path]:
     trovati: list[Path] = []
     trovati += sorted(radice.glob("crates/core/*.json"))
     trovati += sorted(app.glob("*.json"))
-    for suffisso in (".html", ".js", ".css", ".json", ".svg", ".mjs"):
+    for suffisso in (".html", ".js", ".css", ".json", ".svg", ".mjs", ".txt", ".md", ".xml", ".map", ".webmanifest", ".csv"):
         trovati += sorted((app / "frontend").rglob(f"*{suffisso}"))
     trovati += sorted(radice.glob("assets/catalog-media/manifest.json"))
     trovati += sorted(radice.glob("packaging/*.json"))

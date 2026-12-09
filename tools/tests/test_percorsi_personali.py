@@ -101,7 +101,7 @@ class TestPercorsiPersonali(unittest.TestCase):
 
     def test_le_forme_di_percorso_che_sfuggivano(self):
         for testo in ("file:///Users/pampa/Documents/x", "//Users/pampa", "/mnt/c/Users/pampa/x", "/c/Users/pampa", "/users/pampa/x",
-                      "/HOME/pampa/x", "C:\\users\\pampa", "c:/USERS/pampa", "C:\\\\Users\\\\pampa",
+                      "/HOME/pampa/x", "/cygdrive/c/Users/pampa/Documents", "%5C%2FUsers%5C%2Fpampa", "%255C%252FUsers%255C%252Fpampa", "C:\\users\\pampa", "c:/USERS/pampa", "C:\\\\Users\\\\pampa",
                       "\\/Users\\/pampa", "\\u002FUsers\\u002Fpampa", "\\u002fUsers\\u002fpampa", "%2FUsers%2Fpampa", "%2fusers%2fpampa",
                       "C%3A%5CUsers%5Cpampa", "/Users/Nicolò/Documents", "/Users/Nicol\\u00f2/Documents", "C:\\Users\\Nicolò\\x",
                       "/home/app.js/cache", "/Users/notes.md", "/home/runner/work/x", "/Users/runner/work/x"):
@@ -110,7 +110,7 @@ class TestPercorsiPersonali(unittest.TestCase):
     def test_i_nomi_finti_e_gli_indirizzi_web_non_sono_persone(self):
         for testo in ("/Users/testuser/x", "/Users/a/b", "C:\\Users\\A B\\x", "https://anythingllm.com/images/home/documentchat-poster.webp",
                       "/home/logo.png", "/home/index.html", "C:\\Users\\<nome>\\x", "/Users/<nome>/x", "/Users/$USER/x", "%USERPROFILE%\\x",
-                      "/Users/{user}/x", "https://example.com/users/profile", "/usr/home-assistant/x"):
+                      "/Users/{user}/x", "https://example.com/users/profile", "/usr/home-assistant/x", "C:\\Users\\Public\\Desktop", "/Users/Shared/x"):
             self.assertEqual(trovati(testo), [], testo)
 
     def test_i_nomi_di_persona_vengono_dall_ambiente_come_parole_intere(self):
@@ -291,7 +291,31 @@ class TestPercorsiPersonali(unittest.TestCase):
 
     def test_nessun_nome_finto_che_nasconda_un_vero(self):
         # I nomi finti sono solo quelli dei test: il runner di GitHub Actions è un percorso di build e va tolto con il remap.
-        self.assertEqual(cp.NOMI_FINTI, {"testuser", "a", "a b"})
+        self.assertEqual(cp.NOMI_FINTI - {"public", "default", "default user", "all users", "shared"}, {"testuser", "a", "a b"})
+
+    def test_i_nomi_con_spazio_nei_binari_in_utf16_e_utf8(self):
+        casi = ["C:\\Users\\Mario Rossi\\AppData\\Local\\ShiftAnything", "/Users/Mario Rossi/Documents/x", "D:\\Users\\Anna Maria De Luca\\x\\y"]
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for i, testo in enumerate(casi):
+                for codifica in ("utf-16-le", "utf-8"):
+                    scrivi(r, {f"n{i}.{codifica}.exe": b"MZ\x00zz" + testo.encode(codifica) + b"\x00"})
+                    codice, errori = lancia("--solo-assets", "--file", str(r / f"n{i}.{codifica}.exe"), nomi="Pampa")
+                    self.assertEqual(codice, 1, (testo, codifica))
+                    for segreto in ("Mario", "Rossi", "Anna", "Luca"):
+                        self.assertNotIn(segreto, errori)
+            # I profili di sistema non sono persone.
+            scrivi(r, {"sistema.exe": "C:\\Users\\Public\\Desktop\\x".encode("utf-16-le") + "C:\\Users\\Default User\\AppData\\".encode()})
+            self.assertEqual(lancia("--solo-assets", "--file", str(r / "sistema.exe"), nomi="Pampa")[0], 0)
+
+    def test_i_txt_e_gli_altri_file_di_testo_del_frontend_si_leggono(self):
+        with tempfile.TemporaryDirectory() as cartella:
+            r = Path(cartella)
+            for nome in ("fonts/OFL-Inter.txt", "LEGGIMI.md", "mappa.js.map", "x.webmanifest", "dati/a.xml"):
+                scrivi(r, {f"apps/shiftanything-tauri-proof/frontend/{nome}": "autore /Users/pampa/progetti\n"})
+                self.assertEqual(lancia("--repo", str(r))[0], 1, nome)
+                (r / "apps/shiftanything-tauri-proof/frontend" / nome).unlink()
+            self.assertEqual(lancia("--repo", str(r))[0], 0)
 
 
 @unittest.skipUnless(shutil.which("bash"), "serve bash")
@@ -336,7 +360,99 @@ class TestRemap(unittest.TestCase):
         self.assertIn('--file "$work/extracted/$app_name/Contents/MacOS/ShiftAnything"', sh)
         self.assertIn('--file "$work/linux-shiftanything"', sh)
         self.assertIn("remap-paths.sh", leggi("packaging/RELEASE.md"))
-        self.assertIn("release-notes.md", leggi("packaging/RELEASE.md"))
+        self.assertIn("pubblica-release.sh", leggi("packaging/RELEASE.md"))
+        self.assertIn("pubblica-release.sh", leggi("docs/catalogo-remoto.md"))
+        self.assertNotRegex(leggi("docs/catalogo-remoto.md"), r"(?m)^gh release (create|upload)")  # non si carica più a mano
+
+
+
+class TestPubblicaRelease(unittest.TestCase):
+    """Lo script che pubblica, lanciato davvero con file finti e un `gh` finto: se il controllo non c'è, il `gh` finto viene chiamato."""
+    SCRIPT = str(RADICE / "packaging" / "pubblica-release.sh")
+    COMMIT = "a" * 40
+
+    def preparazione(self, tmp, assets, note="## Novità\n- corretto un difetto\n", catalogo=None):
+        tmp = Path(tmp)
+        scrivi(tmp, {"gh-finto": "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$GH_LOG\"\n[ \"$1 $2\" = 'release view' ] && exit \"${GH_VIEW:-0}\"\nexit 0\n",
+                     "assets/placeholder.txt": "x\n", "note.md": note})
+        os.chmod(tmp / "gh-finto", 0o755)
+        for nome, contenuto in (assets or {}).items():
+            scrivi(tmp / "assets", {nome: contenuto})
+        for nome, contenuto in (catalogo or {}).items():
+            scrivi(tmp, {nome: contenuto})
+        return {**os.environ, "SHIFT_GH": str(tmp / "gh-finto"), "GH_LOG": str(tmp / "gh.log"), "SHIFT_NOMI_PERSONE": NOMI}
+
+    def lancia_script(self, ambiente, *argomenti):
+        return subprocess.run([self.SCRIPT, *argomenti], env=ambiente, capture_output=True, text=True, check=False)
+
+    def gh_chiamato(self, tmp):
+        log = Path(tmp) / "gh.log"
+        return log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+
+    def test_una_release_pulita_arriva_a_gh_con_bozza_commit_e_note(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.preparazione(t, {"latest.json": "{}", "SHA256SUMS.txt": "abc  x\n"})
+            r = self.lancia_script(ambiente, "release", "v0.27.2", str(Path(t) / "assets"), str(Path(t) / "note.md"), self.COMMIT)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            chiamate = self.gh_chiamato(t)
+            self.assertEqual(len(chiamate), 1)
+            self.assertTrue(chiamate[0].startswith(f"release create v0.27.2 --draft --target {self.COMMIT} --title"), chiamate[0])
+            self.assertIn("--notes-file", chiamate[0])
+            self.assertIn("latest.json", chiamate[0])
+
+    def test_un_percorso_nelle_note_nel_catalogo_o_nei_file_ferma_tutto_prima_di_gh(self):
+        sporco = {"note": "## Novità\n- corretto in /Users/pampa/progetti/shift/src/x.rs\n", "catalogo": 'firma\n{"p": "C:\\\\Users\\\\Mario\\\\x"}\n',
+                  "file": "C:\\Users\\Mario Rossi\\AppData\\Local".encode("utf-16-le")}
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            # Le note.
+            ambiente = self.preparazione(t, {"latest.json": "{}"}, note=sporco["note"])
+            r = self.lancia_script(ambiente, "release", "v0.27.2", str(tmp / "assets"), str(tmp / "note.md"), self.COMMIT)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(self.gh_chiamato(t), [])
+            self.assertIn("note.md", r.stderr)
+            self.assertNotIn("pampa", r.stderr)
+            # Un file della cartella (anche un binario con il nome in UTF-16, con lo spazio).
+            ambiente = self.preparazione(t, {"setup.exe": b"MZ\x00" + sporco["file"]}, note="pulite\n")
+            r = self.lancia_script(ambiente, "release", "v0.27.2", str(tmp / "assets"), str(tmp / "note.md"), self.COMMIT)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(self.gh_chiamato(t), [])
+            # Il catalogo firmato.
+            ambiente = self.preparazione(t, {}, catalogo={"shift-catalog-v2.signed": sporco["catalogo"]})
+            r = self.lancia_script(ambiente, "catalogo", str(tmp / "shift-catalog-v2.signed"))
+            self.assertNotEqual(r.returncode, 0)
+            self.assertEqual(self.gh_chiamato(t), [])
+            self.assertIn("shift-catalog-v2.signed", r.stderr)
+
+    def test_il_catalogo_pulito_si_carica_e_la_release_catalogo_si_crea_se_manca(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = {**self.preparazione(t, {}, catalogo={"shift-catalog-v1.signed": "firma\n{}\n", "shift-catalog-v2.signed": "firma\n{}\n"}), "GH_VIEW": "1"}
+            r = self.lancia_script(ambiente, "catalogo", str(Path(t) / "shift-catalog-v1.signed"), str(Path(t) / "shift-catalog-v2.signed"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            chiamate = self.gh_chiamato(t)
+            self.assertEqual([c.split(" catalogo")[0] for c in chiamate], ["release view", "release create", "release upload"])
+            self.assertTrue(chiamate[2].endswith("--clobber"))
+
+    def test_senza_l_elenco_dei_nomi_non_si_pubblica_niente(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.preparazione(t, {"latest.json": "{}"})
+            for valore in (None, "", "  "):
+                if valore is None:
+                    ambiente.pop("SHIFT_NOMI_PERSONE", None)
+                else:
+                    ambiente["SHIFT_NOMI_PERSONE"] = valore
+                r = self.lancia_script(ambiente, "release", "v0.27.2", str(Path(t) / "assets"), str(Path(t) / "note.md"), self.COMMIT)
+                self.assertNotEqual(r.returncode, 0, repr(valore))
+                self.assertEqual(self.gh_chiamato(t), [], repr(valore))
+
+    def test_argomenti_sbagliati_si_fermano_prima_di_gh(self):
+        with tempfile.TemporaryDirectory() as t:
+            ambiente = self.preparazione(t, {"latest.json": "{}"})
+            note, cartella = str(Path(t) / "note.md"), str(Path(t) / "assets")
+            for argomenti in ([], ["boh"], ["release", "v0.27.2"], ["release", "0.27.2", cartella, note, self.COMMIT],
+                              ["release", "v0.27.2", cartella, note, "abc"], ["catalogo"], ["catalogo", note]):
+                self.assertNotEqual(self.lancia_script(ambiente, *argomenti).returncode, 0, argomenti)
+            self.assertEqual(self.gh_chiamato(t), [])
 
 
 if __name__ == "__main__":

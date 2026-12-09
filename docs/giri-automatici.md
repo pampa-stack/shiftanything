@@ -1,0 +1,47 @@
+# Giri automatici: app nuove (ogni giorno) e rinnovo del controllo automatico (ogni mese)
+
+Due script, non agenti: percorso fisso, nessuna valutazione a giudizio. Finiscono in una PR che resta aperta per una persona; nessun merge.
+
+| Giro | Script | Quando | Cosa scrive |
+|---|---|---|---|
+| App nuove | `tools/app_nuove_trending.py` | ogni giorno 06:41 | `docs/proposte/app-nuove/AAAA-MM-GG.json` (schede proposte) e `.md` (rapporto), solo se c'è almeno una proposta |
+| Rinnovo del controllo | `tools/controllo_automatico_mensile.py` | il giorno 1 di ogni mese, 04:17 | `auto-checked-platforms.json`, `esiti.json`, `lettura-mac.json`, `senza-app.json` |
+
+## Dove girano
+
+Su una macchina con `gh` loggato dove `gh pr create` è permesso: AX42 o un Mac (il rinnovo mensile vuole `cargo`, e le letture Mac vogliono un Mac).
+Su VPS1 un controllo blocca `gh pr create`: lì gli script preparano ramo e testo in `rapporti/pr.md` e lo dicono (nessun errore).
+
+```bash
+gh repo clone pampa-stack/shiftanything "$HOME/shiftanything-automatico"          # una volta: la copia dedicata
+# Linux (AX42), come utente:
+mkdir -p ~/.config/systemd/user
+cp "$HOME/shiftanything-automatico/deploy/shiftanything-app-nuove."{service,timer} \
+   "$HOME/shiftanything-automatico/deploy/shiftanything-controllo-mensile."{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now shiftanything-app-nuove.timer shiftanything-controllo-mensile.timer
+# prova a mano, senza PR:
+"$HOME/shiftanything-automatico/deploy/giro-con-pr.sh" app-nuove --senza-pr
+```
+
+Su un Mac lo stesso comando `deploy/giro-con-pr.sh app-nuove` (o `controllo-mensile`) va in un `launchd` agent. `giro-con-pr.sh` prende un blocco
+(un giro alla volta), parte sempre da `origin/main` con la copia pulita e lancia lo script con `--apri-pr`.
+
+## App nuove: da dove legge e cosa scarta
+
+- GitHub Trending (pagina web, giornaliero e settimanale): nessuna chiamata all'API.
+- Tre liste curate di app open source, README grezzo: jaywcjlove/awesome-mac (120.564 stelle, ultimo commit 9 dic 2026), tauri-apps/awesome-tauri
+  (8.218 stelle, 26 nov 2026), Axorax/awesome-free-apps (8.172 stelle, 11 nov 2026). Scartate: Awesome-Linux-Software (archiviata),
+  awesome-electron (ultimo commit 3 maggio 2026, oltre 6 mesi).
+- Per ogni repository nuovo (non in `curated.json`, non già valutato; gli scartati si rileggono dopo 14 giorni): pagina del repository (stelle, licenza,
+  archiviato) e pagina della release (`/releases/latest` e `expanded_assets/<tag>`, con i digest SHA-256 che GitHub mostra). Poi `standard_installabile.evaluate`,
+  lo stesso standard del catalogo: oltre 1.000 stelle, release stabile entro 1.095 giorni, pacchetto del programma per sistema e chip, hash pubblicato.
+- Al massimo 80 repository nuovi per giro (una pagina al secondo): la lista da 1.500 si consuma in qualche settimana. Le dimensioni dei file vengono dalla pagina
+  (approssimate); il digest è esatto.
+- La scheda proposta ha solo i campi che le pagine danno; `da_completare` elenca il resto (descrizione italiana, livello, categoria, funzioni, prova su un sistema vero).
+
+## Rinnovo mensile: l'ordine
+
+`picks` (cargo) → letture Mac (su un Mac; altrove si riusa `lettura-mac.json` e la PR lo scrive) → `build` → archivi Linux + `linux-merge` → `windows-da-esiti` → `check` → test del controllo
+automatico → commit dei soli file del controllo. Un passo che fallisce ferma lo script prima del commit. Gli esiti scadono dopo 30 giorni: il timer mensile lascia un margine di 1 giorno
+solo se la PR si unisce subito; per questo la PR riporta i conteggi prima e dopo e va guardata la mattina stessa.

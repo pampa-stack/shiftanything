@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Il giro automatico che finisce in una PR: `app-nuove` (ogni giorno) o `controllo-mensile` (il giorno 1 di ogni mese).
+# Lo lancia un timer (deploy/shiftanything-app-nuove.timer, deploy/shiftanything-controllo-mensile.timer) su una macchina con `gh`
+# loggato dove `gh pr create` è permesso; sulle altre (VPS1) lo script prepara il ramo e il testo in rapporti/pr.md e lo dice.
+# Usa una copia dedicata del repo (mai un worktree di lavoro) e il login di `gh` già presente: nessun token nuovo.
+#
+#   giro-con-pr.sh app-nuove|controllo-mensile [--senza-pr]
+#
+# Variabili d'ambiente, tutte facoltative:
+#   SHIFT_COPIA_AUTOMATICA  copia dedicata (predefinita: $HOME/shiftanything-automatico; si crea con `gh repo clone pampa-stack/shiftanything`)
+#   SHIFT_CACHE_AUTOMATICA  cartella che ricorda i giri (predefinita: $HOME/.cache/shiftanything-automatico)
+# Esce con 2 se la copia manca, 3 se un altro giro è in corso, 5 se la copia ha modifiche a mano, 1 se lo script Python si ferma.
+set -euo pipefail
+
+main() {
+  local nome="${1:-}"
+  shift || true
+  local copia="${SHIFT_COPIA_AUTOMATICA:-$HOME/shiftanything-automatico}"
+  local cache="${SHIFT_CACHE_AUTOMATICA:-$HOME/.cache/shiftanything-automatico}"
+  local script
+  case "$nome" in
+    app-nuove) script=tools/app_nuove_trending.py ;;
+    controllo-mensile) script=tools/controllo_automatico_mensile.py ;;
+    *) echo "uso: giro-con-pr.sh app-nuove|controllo-mensile [--senza-pr]" >&2; exit 64 ;;
+  esac
+  local apri=(--apri-pr)
+  if [ "${1:-}" = "--senza-pr" ]; then apri=(); fi
+  if [ ! -e "$copia/.git" ]; then
+    echo "Copia dedicata mancante: $copia. Si crea con: gh repo clone pampa-stack/shiftanything $copia" >&2
+    exit 2
+  fi
+  exec 9> "$(git -C "$copia" rev-parse --absolute-git-dir)/giro-automatico.lock"
+  if ! flock -n 9; then
+    echo "Un altro giro è già in corso su $copia" >&2
+    exit 3
+  fi
+  if [ -n "$(git -C "$copia" status --porcelain)" ]; then
+    echo "La copia dedicata $copia ha modifiche: ripulirla prima del giro" >&2
+    exit 5
+  fi
+  # Si parte sempre da main com'è online, senza ramo: lo script crea il suo.
+  git -C "$copia" fetch --quiet origin main 9>&-
+  git -C "$copia" checkout --quiet --detach origin/main 9>&-
+  mkdir -p "$cache/$nome"
+  export PYTHONDONTWRITEBYTECODE=1
+  cd "$copia"
+  python3 "$script" --cache "$cache/$nome" ${apri[@]+"${apri[@]}"} 9>&-
+}
+
+# Il checkout può riscrivere questo stesso file mentre gira: bash legge prima tutta la funzione.
+main "$@"; exit

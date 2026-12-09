@@ -1,0 +1,10 @@
+[Unit]
+Description=Rinnova ogni mese gli esiti del controllo automatico (PR), Il giorno 1 di ogni mese alle 04:17
+
+[Timer]
+OnCalendar=*-*-01 04:17:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

@@ -26,10 +26,14 @@ pub const STALE_AFTER_DAYS: i64 = 30;
 /// Where the hash of a checked package was published: only GitHub's digest of
 /// the stored file, from the release API — the hash the launcher reads again
 /// at install time. A `SHA256SUMS.txt`-only entry would never be accepted.
+/// `Flathub` is the reviewed Flathub commit (OSTree) of an app whose id is verified
+/// or published by its author: the launcher re-reads it from the official Flathub
+/// remote and installs it only when its GPG signature verifies.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Source {
     Digest,
+    Flathub,
 }
 
 /// One passed automatic check, as signed in the v2 catalog file.
@@ -160,7 +164,7 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 /// cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
-        (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder],
+        (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder, PackageKind::Flatpak],
         (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
         (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe],
         _ => &[],

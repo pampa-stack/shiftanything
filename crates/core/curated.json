@@ -41114,7 +41114,18 @@
       "date": "2026-10-26",
       "source": "https://github.com/jellyfin/jellyfin/releases/tag/v12.4",
       "packages": []
-    }
+    },
+    "distribution": [
+      {
+        "platform": "linux",
+        "manager": "flatpak",
+        "id": "org.jellyfin.JellyfinServer",
+        "source": "https://flathub.org/apps/org.jellyfin.JellyfinServer",
+        "download_size": 168874217,
+        "download_size_source": "https://flathub.org/api/v2/summary/org.jellyfin.JellyfinServer",
+        "download_size_checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "jellyfin-desktop",

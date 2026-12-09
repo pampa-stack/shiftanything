@@ -945,6 +945,61 @@ fn lists_that_cannot_be_read_after_a_run_are_said_and_nothing_is_called_kept_or_
     assert!(refused.contains("could not be taken back") && !refused.contains("Nothing was kept"), "{refused}");
 }
 
+#[test]
+fn the_staged_folder_goes_only_after_the_held_handle_is_closed() {
+    let world = World::new();
+    let bytes = nsis_bytes();
+    let package = entry(&bytes, Kind::Nsis);
+    let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
+    staged.finalize("setup.exe", &package).unwrap();
+    assert!(staged.held.is_some(), "the checked file is held while the setup runs");
+    // While the file is held, the removal is refused, as Windows refuses it (the file is opened
+    // without delete sharing): closing first is what takes the folder away.
+    assert!(remove_staging_dir(&staged.dir, &staged.held).is_err(), "removal while held must fail, as on Windows");
+    assert!(staged.dir.exists(), "nothing is removed while the handle is open");
+    staged.remove_dir();
+    assert!(staged.held.is_none(), "the handle is closed before the removal");
+    assert!(!staged.dir.exists(), "the staged folder is gone");
+}
+
+#[test]
+fn the_startup_sweep_removes_only_generic_folders_inside_staging() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let leftover = staging.join("generic-kopia-123-456");
+    std::fs::create_dir(&leftover).unwrap();
+    std::fs::write(leftover.join("setup.exe"), b"leftover").unwrap();
+    let kept_folder = staging.join("downloads");
+    std::fs::create_dir(&kept_folder).unwrap();
+    std::fs::write(kept_folder.join("keep.bin"), b"keep").unwrap();
+    let kept_file = staging.join("generic-note.txt");
+    std::fs::write(&kept_file, b"not a folder").unwrap();
+    sweep_staging(&world.paths);
+    assert!(!leftover.exists(), "a leftover generic-* folder is gone");
+    assert!(kept_folder.join("keep.bin").exists(), "anything else stays");
+    assert!(kept_file.exists(), "a generic-* file is not a folder and stays");
+    // A missing staging folder is nothing to do, not an error.
+    let empty = World::new();
+    sweep_staging(&empty.paths);
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_never_follows_links() {
+    use std::os::unix::fs::symlink;
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let outside = world.root.path().join("outside");
+    std::fs::create_dir(&outside).unwrap();
+    std::fs::write(outside.join("keep.exe"), b"keep").unwrap();
+    symlink(&outside, staging.join("generic-link")).unwrap();
+    sweep_staging(&world.paths);
+    assert!(staging.join("generic-link").is_symlink(), "a link named generic-* is not followed nor removed");
+    assert!(outside.join("keep.exe").exists(), "what the link points to is untouched");
+}
+
 #[cfg(unix)]
 #[test]
 fn a_folder_the_launcher_cannot_read_after_the_uninstaller_is_not_called_empty() {

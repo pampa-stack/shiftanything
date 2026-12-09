@@ -230,9 +230,72 @@ fn verify_held(file: &mut std::fs::File, package: &Package) -> Result<(), String
     Ok(())
 }
 
+impl Staged {
+    /// Closes the held handle and removes the staging folder. The handle goes first: on Windows the checked file is
+    /// held open without delete sharing, so removing the folder while it is still open fails and the folder stays on
+    /// disk. A folder that cannot be removed (a file is still open) is logged and left for the startup sweep.
+    fn remove_dir(&mut self) {
+        drop(self.held.take());
+        if let Err(error) = remove_staging_dir(&self.dir, &self.held) {
+            log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", self.dir.display());
+        }
+    }
+}
+
+/// Removes `dir`. While the tests run, the removal is refused while `held` is still open, as Windows would refuse
+/// it: a file opened without delete sharing blocks it, so the tests check the ordering on every platform.
+fn remove_staging_dir(dir: &Path, held: &Option<std::fs::File>) -> std::io::Result<()> {
+    #[cfg(test)]
+    if held.is_some() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::PermissionDenied,
+            "the staged file is still held open (Windows would refuse the removal)",
+        ));
+    }
+    let _ = held;
+    std::fs::remove_dir_all(dir)
+}
+
 impl Drop for Staged {
     fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.dir);
+        self.remove_dir();
+    }
+}
+
+/// Removes the folders of previous setups (`generic-*`) left in the launcher's own staging folder, for example when
+/// a folder could not be removed because a file was still open. Only folders directly inside `staging` whose name
+/// starts with `generic-` are removed, by exact path, and never through a link: anything else stays untouched. A
+/// folder that cannot be removed is logged and tried again at the next startup.
+pub fn sweep_staging(paths: &Paths) {
+    let staging = paths.cache.join("staging");
+    if !is_real_folder(&staging) {
+        return;
+    }
+    let items = match std::fs::read_dir(&staging) {
+        Ok(items) => items,
+        Err(error) => {
+            log::warn!("couldn't read {} ({error})", staging.display());
+            return;
+        }
+    };
+    for item in items {
+        let item = match item {
+            Ok(item) => item,
+            Err(error) => {
+                log::warn!("couldn't read an entry of {} ({error})", staging.display());
+                continue;
+            }
+        };
+        if !item.file_name().to_string_lossy().starts_with("generic-") {
+            continue;
+        }
+        let path = item.path();
+        if path.parent() != Some(staging.as_path()) || !is_real_folder(&path) {
+            continue;
+        }
+        if let Err(error) = std::fs::remove_dir_all(&path) {
+            log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", path.display());
+        }
     }
 }
 

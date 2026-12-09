@@ -24,6 +24,10 @@ fn isolated_probe(name: &str) -> bool {
     true
 }
 
+/// Only stops a hung probe from hanging the suite. What a probe waits for writes and syncs many
+/// files, which on a loaded machine takes far longer than a few seconds (#452).
+const HANG: Duration = Duration::from_secs(120);
+
 const APP: &str = "photocraft";
 const ADAPTER: Adapter = Adapter::PhotoCraftLinuxV1;
 
@@ -61,7 +65,7 @@ fn assert_writes_denied(directory: &Path) {
 fn fresh_backend(paths: &Paths) -> NativeBackend {
     let mut backend = NativeBackend::with_paths(artcraft_launcher_core::nightly::InstallChannel::Nightly, || {}, paths.clone());
     backend.spawn = Arc::new(|task| task());
-    let deadline = Instant::now() + Duration::from_secs(5);
+    let deadline = Instant::now() + HANG;
     while backend.shared.detecting.load(Ordering::SeqCst) {
         assert!(Instant::now() < deadline, "background recovery/detection did not finish");
         std::thread::sleep(Duration::from_millis(1));
@@ -743,7 +747,7 @@ fn review_lifecycle_real_detector_cannot_hide_same_record_restored_by_failed_rem
     *backend.shared.nightly_detection_observer.lock().unwrap() = Some(Box::new(move |missing| {
         assert!(missing, "detector must actually observe the staged-away executable");
         observed_tx.send(()).unwrap();
-        publish_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        publish_rx.recv_timeout(HANG).unwrap();
     }));
     let worker = {
         let backend = backend.clone();
@@ -751,17 +755,17 @@ fn review_lifecycle_real_detector_cannot_hide_same_record_restored_by_failed_rem
             REVIEW_BEFORE_NIGHTLY_PUBLISH.with(|hook| {
                 *hook.borrow_mut() = Some(Box::new(move || {
                     staged_tx.send(()).unwrap();
-                    rollback_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+                    rollback_rx.recv_timeout(HANG).unwrap();
                     Err("controlled returned removal publication failure".into())
                 }))
             });
             assert!(backend.start_job(APP, Work::Uninstall));
         })
     };
-    staged_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+    staged_rx.recv_timeout(HANG).unwrap();
     assert!(!record.path.exists());
     backend.detect_nightly_records();
-    observed_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+    observed_rx.recv_timeout(HANG).unwrap();
     rollback_tx.send(()).unwrap();
     worker.join().unwrap();
     assert_eq!(backend.shared.manifest.lock().unwrap().apps.get(APP), Some(&record));
@@ -769,7 +773,7 @@ fn review_lifecycle_real_detector_cannot_hide_same_record_restored_by_failed_rem
     assert!(std::fs::read(&record.path).unwrap().ends_with(b"old owned program bytes"));
     assert_retained(&paths);
     publish_tx.send(()).unwrap();
-    let deadline = Instant::now() + Duration::from_secs(5);
+    let deadline = Instant::now() + HANG;
     while backend.shared.detecting.load(Ordering::SeqCst) {
         assert!(Instant::now() < deadline);
         std::thread::yield_now();
@@ -830,7 +834,7 @@ fn review_unreadable_manifest_keeps_the_last_known_copy_instead_of_publishing_no
     std::fs::write(paths.manifest(), b"{ unreadable").unwrap();
     backend.shared.events.lock().unwrap().clear();
     backend.detect_nightly_records();
-    let deadline = Instant::now() + Duration::from_secs(5);
+    let deadline = Instant::now() + HANG;
     while backend.shared.detecting.load(Ordering::SeqCst) {
         assert!(Instant::now() < deadline);
         std::thread::yield_now();

@@ -1,0 +1,8 @@
+ShiftAnything-0.26.0-macos-arm64.app.tar.gz: OK
+Info.plist versione: 0.26.0
+0
+nessuna chiave di permesso (UsageDescription)
+codesign verify: ok
+app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+shiftanything 0.26.0

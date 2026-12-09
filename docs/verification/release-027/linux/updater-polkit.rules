@@ -1,0 +1,9 @@
+// Disposable release QA container shift-upd-027, ubuntu, this updater program and release only.
+polkit.addRule(function(action, subject) {
+    var command = action.lookup("command_line") || "";
+    if (action.id == "org.freedesktop.policykit.exec" && subject.user == "ubuntu" &&
+        action.lookup("program") == "/usr/bin/shiftanything" &&
+        /^\/usr\/bin\/shiftanything --install-update-deb \/tmp\/\.tmp[A-Za-z0-9]+\/shiftanything\.deb [0-9a-f]{64} 0\.27\.0$/.test(command)) {
+        return polkit.Result.YES;
+    }
+});

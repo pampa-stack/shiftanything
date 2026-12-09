@@ -1,0 +1,4 @@
+Contenitore Docker shift-upd-027 (ubuntu:24.04, nessuna porta, non privilegiato) su AX42, Xvfb :99, utente ubuntu.
+pid_before=5586 /usr/bin/shiftanything (0.26.0)
+2026-12-09T04:36:32Z Un solo click xdotool su Installa (1390,70) nella finestra dell'app
+2026-12-09T04:36:38Z dpkg 0.27.0, nuovo processo pid 6553

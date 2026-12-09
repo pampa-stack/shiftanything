@@ -77,6 +77,20 @@ Gen 'remove w7staging W7Staging'
 "OUTCOME remove => $(if ($global:LastCode -eq 0 -and $global:LastText -match 'PASS remove') { 'REMOVED' } else { 'FAILED' })"
 "ACCOUNT_FOLDER_LEFT=$(Test-Path -LiteralPath $Folder)"
 Staging-Count AFTER_REMOVE
+"### 3.5 a junction inside staging is not followed by the sweep"
+New-Item -ItemType Directory -Force "$W\junction-target" | Out-Null
+Set-Content "$W\junction-target\keep.txt" 'do not touch' -Encoding ASCII
+& cmd.exe /c mklink /J "$Staging\generic-junction" "$W\junction-target" | Out-Null
+"JUNCTION_LINKTYPE=$((Get-Item -LiteralPath "$Staging\generic-junction" -Force).LinkType)"
+# A genuine leftover with a free lock goes in the same sweep; the junction must stay.
+New-Item -ItemType Directory -Force "$Staging\generic-504old-1" | Out-Null
+Set-Content "$Staging\generic-504old-1\lock" '' -Encoding ASCII
+Set-Content "$Staging\generic-504old-1\setup.exe" 'leftover' -Encoding ASCII
+Gen 'sweep'
+"JUNCTION_AFTER_SWEEP_LINKTYPE=$((Get-Item -LiteralPath "$Staging\generic-junction" -Force -ErrorAction SilentlyContinue).LinkType)"
+"JUNCTION_TARGET_LEFT=$(Test-Path -LiteralPath "$W\junction-target\keep.txt")"
+"JUNCTION_DIR_LEFT=$(Test-Path -LiteralPath "$Staging\generic-junction")"
+"REAL_LEFTOVER_LEFT=$(Test-Path -LiteralPath "$Staging\generic-504old-1")"
 "### 4 a zip with two programs at its root is refused after it was checked"
 New-Item -ItemType Directory -Force "$W\zip-src" | Out-Null
 Set-Content "$W\zip-src\helper1.exe" 'MZ stand-in one' -Encoding ASCII
@@ -92,7 +106,10 @@ Staging-Count AFTER_ZIP_REFUSAL
 Set-Content "$Probe\stay.txt" '200' -Encoding ASCII
 Gen "install w7staging W7Staging nsis $Setup w7-1 $Sha $Size"
 "OUTCOME stay => $(if ($global:LastCode -eq 0 -and $global:LastText -match 'PASS install') { 'INSTALLED' } else { 'REFUSED' })"
-Staging-Count AFTER_STAY_REFUSAL
+Staging-Count AFTER_STAY_INSTALL
+"### the sweep leaves the running setup alone, at any age"
+Gen 'sweep'
+Staging-Count AFTER_SWEEP_WHILE_RUNNING
 "STAY_PROCESSES_FROM_STAGING (must be mine: owner W7Std, --stay 200, image under staging):"
 $stay = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
   $_.CommandLine -like '*--stay 200*' -and $_.ExecutablePath -like "$Staging*" })
@@ -108,5 +125,9 @@ Start-Sleep 5
 Gen 'sweep'
 Staging-Count AFTER_SWEEP
 Remove-Item -LiteralPath "$Probe\stay.txt" -Force -ErrorAction SilentlyContinue
+"### the junction goes away with its target (mine, made by this proof)"
+& cmd.exe /c rmdir "$Staging\generic-junction"
+Remove-Item -LiteralPath "$W\junction-target" -Recurse -Force
+"JUNCTION_CLEANED=$(((-not (Test-Path -LiteralPath "$Staging\generic-junction")) -and (-not (Test-Path -LiteralPath "$W\junction-target"))))"
 "ACCOUNT_FOLDER_LEFT=$(Test-Path -LiteralPath $Folder)"
 "### done"

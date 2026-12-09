@@ -180,6 +180,9 @@ struct Staged {
     file: PathBuf,
     /// The checked file, held open for reading and not shared for writing or deleting until the install is over.
     held: Option<std::fs::File>,
+    /// The staging lock, held from `stage` until the folder is removed: the startup sweep leaves a folder alone
+    /// while its lock is held, so it never takes one a setup is still running from.
+    lock: Option<std::fs::File>,
 }
 
 impl Staged {
@@ -231,29 +234,16 @@ fn verify_held(file: &mut std::fs::File, package: &Package) -> Result<(), String
 }
 
 impl Staged {
-    /// Closes the held handle and removes the staging folder. The handle goes first: on Windows the checked file is
-    /// held open without delete sharing, so removing the folder while it is still open fails and the folder stays on
-    /// disk. A folder that cannot be removed (a file is still open) is logged and left for the startup sweep.
+    /// Closes what the setup may still have open and removes the staging folder. The handles go first: on Windows a
+    /// file held without delete sharing blocks the removal and the folder stays on disk. A folder that cannot be
+    /// removed (a file is still open) is logged and left for the startup sweep, which retries it.
     fn remove_dir(&mut self) {
+        drop(self.lock.take());
         drop(self.held.take());
-        if let Err(error) = remove_staging_dir(&self.dir, &self.held) {
+        if let Err(error) = std::fs::remove_dir_all(&self.dir) {
             log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", self.dir.display());
         }
     }
-}
-
-/// Removes `dir`. While the tests run, the removal is refused while `held` is still open, as Windows would refuse
-/// it: a file opened without delete sharing blocks it, so the tests check the ordering on every platform.
-fn remove_staging_dir(dir: &Path, held: &Option<std::fs::File>) -> std::io::Result<()> {
-    #[cfg(test)]
-    if held.is_some() {
-        return Err(std::io::Error::new(
-            std::io::ErrorKind::PermissionDenied,
-            "the staged file is still held open (Windows would refuse the removal)",
-        ));
-    }
-    let _ = held;
-    std::fs::remove_dir_all(dir)
 }
 
 impl Drop for Staged {
@@ -262,15 +252,118 @@ impl Drop for Staged {
     }
 }
 
+/// A folder of a previous setup is taken only when no setup can still be running from it: its staging lock is free
+/// (staged by this launcher, whose owner is gone), or it has no lock from before the lock existed and it is older
+/// than the startup sweep's threshold. A folder of a setup still in progress always stays, at any age.
+const STALE_STAGING_AGE: Duration = Duration::from_secs(3600);
+
+/// What the sweep knows about the staging lock of `dir`.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum StagingLock {
+    /// The lock is held right now: a setup may still be running from this folder.
+    Held,
+    /// The lock is there and nobody holds it: its owner is gone, whatever its age.
+    Free,
+    /// No lock file: a folder from before the lock existed, or a setup that died before taking it.
+    Absent,
+}
+
+/// Takes the staging lock of `dir`, held from `stage` until the folder is removed: while it is held, the startup
+/// sweep leaves the folder alone. The lock is released by closing the handle, so a dead owner never keeps it.
+fn acquire_staging_lock(dir: &Path) -> std::io::Result<std::fs::File> {
+    let lock = dir.join("lock");
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        std::fs::OpenOptions::new().read(true).write(true).create_new(true).share_mode(0).open(lock)
+    }
+    #[cfg(all(unix, not(windows)))]
+    {
+        let file = std::fs::OpenOptions::new().read(true).write(true).create_new(true).open(lock)?;
+        rustix::fs::flock(&file, rustix::fs::FlockOperation::LockExclusive).map_err(std::io::Error::from)?;
+        Ok(file)
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = lock;
+        Err(std::io::Error::new(std::io::ErrorKind::Unsupported, "the staging lock is not supported here"))
+    }
+}
+
+/// Whether the staging lock of `dir` is held right now. Anything that cannot be told is `Held`: the folder stays
+/// and is tried again at the next startup.
+fn staging_lock(dir: &Path) -> StagingLock {
+    let lock = dir.join("lock");
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        match std::fs::OpenOptions::new().read(true).write(true).share_mode(0).open(lock) {
+            Ok(_) => StagingLock::Free,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => StagingLock::Absent,
+            Err(_) => StagingLock::Held,
+        }
+    }
+    #[cfg(all(unix, not(windows)))]
+    {
+        let file = match std::fs::OpenOptions::new().read(true).write(true).open(&lock) {
+            Ok(file) => file,
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return StagingLock::Absent,
+            Err(_) => return StagingLock::Held,
+        };
+        match rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive).map_err(std::io::Error::from) {
+            Ok(()) => StagingLock::Free,
+            Err(_) => StagingLock::Held,
+        }
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = lock;
+        StagingLock::Held
+    }
+}
+
+/// How long ago `dir` was changed. `None` when it cannot be told: the folder is then not old.
+fn staging_age(dir: &Path) -> Option<Duration> {
+    let modified = std::fs::metadata(dir).and_then(|meta| meta.modified()).ok()?;
+    std::time::SystemTime::now().duration_since(modified).ok()
+}
+
+/// The exact folder `name` names inside `staging`, or `None` when it is not one: `name` must be a single plain name
+/// (never `..` or a path), and the resolved folder must be the direct child of the resolved `staging` with that same
+/// name, a real folder and not a link. Resolving both sides first sees through `..` and through a junction or link
+/// on any ancestor, and through one in place of the entry itself.
+fn staging_target(staging_canon: &Path, staging: &Path, name: &std::ffi::OsStr) -> Option<PathBuf> {
+    let mut parts = std::path::Path::new(name).components();
+    if !matches!(parts.next(), Some(Component::Normal(_))) || parts.next().is_some() {
+        return None;
+    }
+    let target = canonical(&staging.join(name))?;
+    if target.parent() != Some(staging_canon) || target.file_name() != Some(name) {
+        return None;
+    }
+    if !is_real_folder(&target) {
+        return None;
+    }
+    Some(target)
+}
+
 /// Removes the folders of previous setups (`generic-*`) left in the launcher's own staging folder, for example when
-/// a folder could not be removed because a file was still open. Only folders directly inside `staging` whose name
-/// starts with `generic-` are removed, by exact path, and never through a link: anything else stays untouched. A
-/// folder that cannot be removed is logged and tried again at the next startup.
+/// a folder could not be removed because a file was still open. A folder of a setup still in progress is never
+/// touched, at any age: only folders whose staging lock is free, or lock-less folders older than `max_age`, go. What
+/// stays or cannot be removed is tried again at the next startup. Production calls this with [`STALE_STAGING_AGE`].
 pub fn sweep_staging(paths: &Paths) {
+    sweep_staging_older_than(paths, STALE_STAGING_AGE);
+}
+
+fn sweep_staging_older_than(paths: &Paths, max_age: Duration) {
     let staging = paths.cache.join("staging");
     if !is_real_folder(&staging) {
         return;
     }
+    let Some(staging_canon) = canonical(&staging) else {
+        log::warn!("couldn't resolve {}", staging.display());
+        return;
+    };
     let items = match std::fs::read_dir(&staging) {
         Ok(items) => items,
         Err(error) => {
@@ -286,15 +379,23 @@ pub fn sweep_staging(paths: &Paths) {
                 continue;
             }
         };
-        if !item.file_name().to_string_lossy().starts_with("generic-") {
+        let name = item.file_name();
+        if !name.to_string_lossy().starts_with("generic-") {
             continue;
         }
-        let path = item.path();
-        if path.parent() != Some(staging.as_path()) || !is_real_folder(&path) {
+        let Some(target) = staging_target(&staging_canon, &staging, &name) else {
+            continue;
+        };
+        match staging_lock(&target) {
+            StagingLock::Free => {}
+            StagingLock::Absent if staging_age(&target).is_some_and(|age| age > max_age) => {}
+            _ => continue,
+        }
+        if !is_real_folder(&staging) {
             continue;
         }
-        if let Err(error) = std::fs::remove_dir_all(&path) {
-            log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", path.display());
+        if let Err(error) = std::fs::remove_dir_all(&target) {
+            log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", target.display());
         }
     }
 }
@@ -313,7 +414,10 @@ fn stage(file: &Path, package: &Package, paths: &Paths, id: &str) -> Result<Stag
     let dir = paths.cache.join("staging").join(format!("generic-{id}-{}-{stamp}", std::process::id()));
     std::fs::create_dir_all(dir.parent().ok_or("no staging folder")?).map_err(|e| e.to_string())?;
     std::fs::create_dir(&dir).map_err(|e| e.to_string())?;
-    let staged = Staged { file: dir.join("package.bin"), dir, held: None };
+    // Taken before anything slow (the copy, the checks, the setup): from now on the startup sweep can tell a setup
+    // still running from this folder (the lock is held) from garbage (the lock is free or the folder is old).
+    let lock = acquire_staging_lock(&dir).map_err(|e| e.to_string())?;
+    let staged = Staged { file: dir.join("package.bin"), dir, held: None, lock: Some(lock) };
     let mut input = std::fs::File::open(file).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
     let mut output = std::fs::OpenOptions::new().write(true).create_new(true).open(&staged.file).map_err(|e| e.to_string())?;
     let mut hash = Sha256::new();

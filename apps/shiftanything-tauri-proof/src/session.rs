@@ -74,6 +74,45 @@ struct ReleaseAsset {
     bytes: u64,
 }
 
+/// Why an offered app has no «Installa» right now, from what this run has observed: a code the page turns into a sentence.
+/// The page never deduces one; an app with no code here shows no reason.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Blocked {
+    /// The latest release could not be read (offline, rate limit, unreadable answer).
+    ReleaseUnreadable,
+    /// The project has published no release.
+    NoRelease,
+    /// The latest release has no package this launcher can install for this system.
+    NoPackage,
+    /// The app goes by an automatic check bound to another release tag than the latest.
+    ReleaseNotChecked,
+    /// The app goes by an automatic check bound to the latest tag, but the release does not carry the exact file approved
+    /// (the name or the published hash differs).
+    CheckedFileGone,
+    /// The app installs through Flatpak, which cannot do it here now.
+    FlatpakUnavailable,
+}
+
+/// The reason for one offered app that is not installable: `latest` is what the release check found (`None` before it
+/// answered), `compatible` whether the release has a package for it, `checked_tag` the release tag its automatic check is bound to, if it has one,
+/// `flatpak` whether it installs through Flatpak (and whether that can).
+fn blocked_by(latest: Option<&LatestRelease>, compatible: bool, checked_tag: Option<&str>, flatpak: Option<bool>) -> Option<Blocked> {
+    if let Some(can) = flatpak {
+        return (!can).then_some(Blocked::FlatpakUnavailable);
+    }
+    match latest? {
+        LatestRelease::Failed(_) => Some(Blocked::ReleaseUnreadable),
+        LatestRelease::None => Some(Blocked::NoRelease),
+        LatestRelease::Found(_) if compatible => None,
+        LatestRelease::Found(release) => Some(match checked_tag {
+            Some(tag) if tag != release.tag => Blocked::ReleaseNotChecked,
+            Some(_) => Blocked::CheckedFileGone,
+            None => Blocked::NoPackage,
+        }),
+    }
+}
+
 #[derive(Serialize)]
 pub struct Snapshot {
     platform: Option<Platform>,
@@ -86,6 +125,10 @@ pub struct Snapshot {
     offered_installs: &'static BTreeSet<String>,
     catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
     install_checks_pending: BTreeSet<String>,
+    /// Why an app has no «Installa» here, as the code the page turns into a sentence (see `catalog_list::reasons`).
+    install_reasons: &'static BTreeMap<String, artcraft_launcher_core::auto_check::NotOffered>,
+    /// Why an offered app is not installable now (see [`Blocked`]); apps in `install_reasons` or still being checked are not here.
+    install_blocked: BTreeMap<String, Blocked>,
     pending: Option<Request>,
     pending_ai: Option<AiRequest>,
     /// An install waiting for the person's yes or no.
@@ -533,11 +576,12 @@ impl NativeState {
         }
         let platform = self.backend.platform();
         let verified = offered_installs(platform);
+        let reasons = crate::catalog_list::reasons(platform);
         let install_checks_pending = if self.enabled {
             inventory
                 .apps
                 .iter()
-                .filter(|app| verified.contains(&app.id) && !app.installed)
+                .filter(|app| verified.contains(&app.id) && !app.installed && !reasons.contains_key(&app.id))
                 .filter(|app| {
                     let detecting = !self.initial_detection_complete && !app.detected;
                     let checking_release =
@@ -548,6 +592,30 @@ impl NativeState {
                 .collect()
         } else {
             BTreeSet::new()
+        };
+        let install_blocked: BTreeMap<String, Blocked> = if self.enabled {
+            inventory
+                .apps
+                .iter()
+                .filter(|app| verified.contains(&app.id) && !app.installed && !app.installable && app.job.is_none())
+                .filter(|app| !reasons.contains_key(&app.id) && !install_checks_pending.contains(&app.id))
+                .filter_map(|app| {
+                    let stems: Vec<&str> = artcraft_launcher_core::standard::apps()
+                        .iter()
+                        .find(|card| card.id == app.id)
+                        .map(|card| card.stems().collect())
+                        .unwrap_or_else(|| vec![app.id.as_str()]);
+                    let auto = artcraft_launcher_core::auto_check::active();
+                    let checked_tag = platform.and_then(|platform| artcraft_launcher_core::auto_check::checked_tag(&auto, &stems, platform));
+                    let naps2_without_flatpak = app.id == NAPS2.id
+                        && platform.is_some_and(|platform| platform.os == Os::Linux)
+                        && !artcraft_launcher_native::process::is_flatpak_available();
+                    let flatpak = self.backend.flatpak_status(&app.id).map(|state| state.installable).or(naps2_without_flatpak.then_some(false));
+                    blocked_by(self.latest.get(&app.id), app.compatible, checked_tag, flatpak).map(|why| (app.id.clone(), why))
+                })
+                .collect()
+        } else {
+            BTreeMap::new()
         };
         let release_assets = artcraft_launcher_core::standard::apps()
             .iter()
@@ -572,6 +640,8 @@ impl NativeState {
             offered_installs: verified,
             catalog: crate::catalog_list::info(),
             install_checks_pending,
+            install_reasons: reasons,
+            install_blocked,
             detected: self.detected.clone(),
             lifecycle_enabled: self.enabled,
             isolated_profile: self.isolated,
@@ -924,6 +994,30 @@ fn job_message(result: Result<String, String>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Each way an offered app can still lack «Installa» has its own code, and an app whose release has not been read yet has none.
+    #[test]
+    fn an_offered_app_that_is_not_installable_says_what_was_observed() {
+        let found = LatestRelease::Found(Release { tag: "v2".into(), ..Default::default() });
+        let failed = LatestRelease::Failed("offline".into());
+        assert_eq!(blocked_by(None, false, None, None), None, "the release check has not answered");
+        assert_eq!(blocked_by(Some(&failed), false, None, None), Some(Blocked::ReleaseUnreadable));
+        assert_eq!(blocked_by(Some(&LatestRelease::None), false, None, None), Some(Blocked::NoRelease));
+        assert_eq!(blocked_by(Some(&found), false, None, None), Some(Blocked::NoPackage));
+        assert_eq!(blocked_by(Some(&found), true, Some("v1"), None), None, "a package it takes: nothing in the way");
+        assert_eq!(blocked_by(None, true, None, Some(false)), Some(Blocked::FlatpakUnavailable));
+        assert_eq!(blocked_by(Some(&found), true, None, Some(true)), None);
+    }
+
+    /// «Not checked yet» is said only when the latest tag is another than the checked one; with the same tag and no
+    /// accepted file the check's own file is what went missing.
+    #[test]
+    fn a_checked_app_is_called_unchecked_only_when_the_tag_differs() {
+        let found = LatestRelease::Found(Release { tag: "v2".into(), ..Default::default() });
+        assert_eq!(blocked_by(Some(&found), false, Some("v1"), None), Some(Blocked::ReleaseNotChecked), "the check is bound to an older tag");
+        assert_eq!(blocked_by(Some(&found), false, Some("v2"), None), Some(Blocked::CheckedFileGone), "the same tag, but not the approved file");
+        assert_eq!(blocked_by(Some(&found), false, None, None), Some(Blocked::NoPackage), "no check: only the launcher's own rules are in the way");
+    }
     use artcraft_launcher_core::Arch;
 
     #[cfg(any(target_os = "macos", target_os = "linux"))]

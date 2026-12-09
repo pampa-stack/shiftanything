@@ -22,7 +22,7 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 // One app per code of `NotOffered`, plus one that can be installed and one still being checked.
 const CODES = ['system', 'unchecked', 'format', 'layout', 'installer_pkg', 'program_without_app', 'nested_archive', 'needs_rule', 'no_identity', 'expired'];
 // What this run observed about an offered app (`install_blocked`).
-const BLOCKED = ['release_unreadable', 'no_release', 'no_package', 'release_not_checked', 'flatpak_unavailable'];
+const BLOCKED = ['release_unreadable', 'no_release', 'no_package', 'release_not_checked', 'checked_file_gone', 'flatpak_unavailable'];
 const words = {
   system: ['Install checks are not ready for this system yet.', 'I controlli di installazione non sono ancora pronti per questo sistema.'],
   unchecked: ['No checked package for this system.', 'Nessun pacchetto controllato per questo sistema.'],
@@ -36,8 +36,9 @@ const words = {
   expired: ['The last check is more than 30 days old.', 'L’ultimo controllo ha più di 30 giorni.'],
   release_unreadable: ['The latest release could not be read now.', 'Non si riesce a leggere ora l’ultima release.'],
   no_release: ['The project has published no release.', 'Il progetto non ha pubblicato nessuna release.'],
-  no_package: ['The latest release has no package for this system.', 'L’ultima release non ha un pacchetto per questo sistema.'],
+  no_package: ['This release has no package this launcher can install on this system.', 'Questa release non ha un pacchetto che questo launcher sa installare per questo sistema.'],
   release_not_checked: ['The latest release has not been checked yet.', 'L’ultima release non è ancora stata controllata.'],
+  checked_file_gone: ['The release no longer carries the exact file the check approved.', 'La release non ha più il file esatto approvato dal controllo.'],
   flatpak_unavailable: ['Flatpak cannot install this app on this system now.', 'Flatpak non può installare questa app su questo sistema ora.'],
 };
 const desktop = apps.filter(app => app.delivery === 'desktop' && !app.remote && !app.platform_scope_complete).slice(0, CODES.length + BLOCKED.length + 3).map(app => app.id);

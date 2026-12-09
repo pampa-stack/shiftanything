@@ -245,6 +245,11 @@ pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
     entries_of(auto, stems, platform).next().is_some()
 }
 
+/// The release tag the app's automatic check here is bound to, when it has one (expired or not).
+pub fn checked_tag<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> Option<&'a str> {
+    entries_of(auto, stems, platform).next().map(|entry| entry.tag.as_str())
+}
+
 /// Whether the app has a check here that can still install something.
 pub fn current(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {
     entries_of(auto, stems, platform).any(|entry| !entry.expired)

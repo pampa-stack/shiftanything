@@ -292,8 +292,9 @@
     // `install_blocked` (apps/shiftanything-tauri-proof/src/session.rs `Blocked`): what this run observed about an offered app.
     release_unreadable:['The latest release could not be read now.','Non si riesce a leggere ora l’ultima release.'],
     no_release:['The project has published no release.','Il progetto non ha pubblicato nessuna release.'],
-    no_package:['The latest release has no package for this system.','L’ultima release non ha un pacchetto per questo sistema.'],
+    no_package:['This release has no package this launcher can install on this system.','Questa release non ha un pacchetto che questo launcher sa installare per questo sistema.'],
     release_not_checked:['The latest release has not been checked yet.','L’ultima release non è ancora stata controllata.'],
+    checked_file_gone:['The release no longer carries the exact file the check approved.','La release non ha più il file esatto approvato dal controllo.'],
     flatpak_unavailable:['Flatpak cannot install this app on this system now.','Flatpak non può installare questa app su questo sistema ora.'],
   };
   const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];

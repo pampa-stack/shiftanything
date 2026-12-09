@@ -1,0 +1,14 @@
+{
+ "id": "restic-browser",
+ "name": "Restic Browser",
+ "repo": "emuell/restic-browser",
+ "build": 1,
+ "date": "2026-12-09",
+ "tag": "v0.3.3",
+ "asset": "Restic-Browser-v0.3.3-windows.zip",
+ "kind": "PortableZip",
+ "sha256": "1a5315992e58cef937278482ed9363c95d72154c908ed53f0fc94b50635989ef",
+ "size": 4137452,
+ "source": "digest",
+ "sample": false
+}

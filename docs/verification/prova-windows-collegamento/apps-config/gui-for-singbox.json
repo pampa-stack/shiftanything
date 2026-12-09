@@ -1,0 +1,14 @@
+{
+ "id": "gui-for-singbox",
+ "name": "GUI.for.SingBox",
+ "repo": "GUI-for-Cores/GUI.for.SingBox",
+ "build": 1,
+ "date": "2026-12-09",
+ "tag": "v1.29.0",
+ "asset": "GUI.for.SingBox-windows-amd64.zip",
+ "kind": "PortableZip",
+ "sha256": "8af71af43e25ddfe5e4f60e264efa46e94968d84ff9fbf81e477e746e03d2a95",
+ "size": 6499416,
+ "source": "digest",
+ "sample": false
+}

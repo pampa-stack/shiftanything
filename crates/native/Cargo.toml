@@ -86,5 +86,7 @@ mslnk = "0.1.8"
 # Safe wrappers for waiting for another process, reading a file's VERSIONINFO, this account's
 # SID and the one elevation prompt a batch of installs shares (ShellExecuteEx).
 winsafe = { version = "0.0.29", features = ["kernel", "version", "advapi", "shell"] }
+# The programs an installer starts, with their parent and start time (the generic install waits for them): read without leaving a handle open per look.
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
 # Authenticode checks through WinTrust: the update helper installs only files from the launcher's publisher.
 verifysign = "1"

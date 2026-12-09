@@ -194,7 +194,9 @@ impl Fake {
             machine.folders.insert("c:\\programdata\\demo".into());
         }
         if self.mode == Mode::StuckChild {
-            return Err("The installer left helper.exe running after 120 seconds, and what it does next cannot be checked. It was taken back.".into());
+            return Err(
+                "The installer left helper.exe still running after 120 seconds, and what it does next cannot be checked. It was taken back.".into()
+            );
         }
         if self.mode == Mode::MachineDeep {
             let mut machine = self.machine.borrow_mut();
@@ -546,7 +548,7 @@ fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
     // #445: what stays on the computer is not "kept nothing": the sentence says where it is and that the person cannot remove it.
     assert!(!refused.contains("Nothing was kept"), "{refused}");
     assert!(
-        refused.contains("left this on the computer itself") && refused.contains("c:\\programdata\\demo") && refused.contains("administrator rights"),
+        refused.contains("belong to your account") && refused.contains("c:\\programdata\\demo") && refused.contains("administrator rights"),
         "{refused}"
     );
     assert!(!world.folder().join("Demo.exe").exists(), "what it put in the app's folder was uninstalled");
@@ -571,19 +573,16 @@ fn an_msi_that_leaves_a_file_on_the_computer_says_where_and_does_not_say_nothing
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
     assert!(refused.contains("wrote for the whole computer") && refused.contains("The package was taken out."), "{refused}");
     assert!(!refused.contains("Nothing was kept"), "{refused}");
-    assert!(
-        refused.contains("c:\\program files\\vendor\\left.dll added") && refused.contains("administrator rights to remove or put back"),
-        "{refused}"
-    );
+    assert!(refused.contains("c:\\program files\\vendor\\left.dll added") && refused.contains("administrator rights"), "{refused}");
     assert!(fake.machine.borrow().uninstall_keys.is_empty(), "its own registration is gone");
 }
 
 /// #445: the four folders Windows was seen writing to by itself during a clean install are not compared.
 #[test]
 fn the_folders_windows_was_seen_writing_during_a_clean_install_are_left_out() {
-    let skip: Vec<&str> = SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect();
+    let rules = Rules::programdata();
     for folder in ["whesvc/pool_tags_summary", "microsoft/windows/apprepository", "microsoft/edgeupdate/log", "microsoft/user account pictures"] {
-        assert!(skip.contains(&folder), "{folder}");
+        assert!(SELF_WRITTEN.iter().any(|rule| rule.folder == folder), "{folder}");
     }
     let tree = FakeTree::default()
         .dir("/pd", vec![dir_node("/pd/WhesvC"), dir_node("/pd/Microsoft")])
@@ -592,7 +591,7 @@ fn the_folders_windows_was_seen_writing_during_a_clean_install_are_left_out() {
         .dir("/pd/Microsoft", vec![dir_node("/pd/Microsoft/EdgeUpdate")])
         .dir("/pd/Microsoft/EdgeUpdate", vec![dir_node("/pd/Microsoft/EdgeUpdate/Log"), file_node("/pd/Microsoft/EdgeUpdate/new.exe", "3:3")])
         .dir("/pd/Microsoft/EdgeUpdate/Log", vec![file_node("/pd/Microsoft/EdgeUpdate/Log/l.txt", "4:4")]);
-    let seen = read(&tree, &skip, 100).unwrap();
+    let seen = read(&tree, &rules, 100).unwrap();
     assert!(
         seen.contains_key("/pd/whesvc/other.dat") && seen.contains_key("/pd/microsoft/edgeupdate/new.exe"),
         "their neighbours are compared: {seen:?}"
@@ -645,8 +644,10 @@ fn the_deep_diff_says_a_new_folder_once_and_ignores_what_did_not_change() {
             .collect::<Vec<_>>(),
     );
     let changes = machine_changes(&MachineState::default(), &lots);
-    assert_eq!(changes.len(), 9, "eight lines and a count");
-    assert_eq!(changes.last().map(String::as_str), Some("and 12 more"));
+    assert_eq!(changes.len(), 20, "every change is kept: the sentence decides on all of them, only the text is shortened");
+    let texts: Vec<&str> = changes.iter().map(|change| change.text.as_str()).collect();
+    assert_eq!(shortened(&texts).matches(", ").count(), 8, "eight lines and a count");
+    assert!(shortened(&texts).ends_with("and 12 more"));
 }
 
 /// A copy of a result whose error is not `Clone`: the same kind of error, as often as the fake is asked.
@@ -694,9 +695,9 @@ fn file_node(path: &str, print: &str) -> std::io::Result<Node> {
     Ok(Node { path: path.into(), kind: NodeKind::File(print.into()) })
 }
 
-fn read(tree: &FakeTree, skip: &[&str], limit: usize) -> Result<BTreeMap<String, String>, String> {
+fn read(tree: &FakeTree, rules: &Rules, limit: usize) -> Result<BTreeMap<String, String>, String> {
     let mut out = BTreeMap::new();
-    read_tree(tree, Path::new("/pd"), skip, limit, &mut out).map(|()| out)
+    read_tree(tree, Path::new("/pd"), rules, limit, &mut out).map(|()| out)
 }
 
 #[test]
@@ -707,7 +708,7 @@ fn the_tree_reader_sees_a_new_file_in_an_old_folder_and_a_changed_size_on_a_real
     std::fs::write(base.join("Vendor/sub/a.dat"), "one").unwrap();
     let read_disk = || {
         let mut out = BTreeMap::new();
-        read_tree(&DiskTree, &base, &[], 1000, &mut out).unwrap();
+        read_tree(&DiskTree, &base, &Rules::none(), 1000, &mut out).unwrap();
         out
     };
     let before = read_disk();
@@ -717,16 +718,22 @@ fn the_tree_reader_sees_a_new_file_in_an_old_folder_and_a_changed_size_on_a_real
     let changes =
         machine_changes(&MachineState { details: before, ..Default::default() }, &MachineState { details: read_disk(), ..Default::default() });
     assert_eq!(changes.len(), 2, "{changes:?}");
-    assert!(changes.iter().any(|line| line.ends_with("a.dat changed")) && changes.iter().any(|line| line.ends_with("b.dat added")), "{changes:?}");
-    assert!(read_tree(&DiskTree, &root.path().join("nothing"), &[], 10, &mut BTreeMap::new()).is_ok(), "a folder that is not there is nothing");
+    assert!(
+        changes.iter().any(|line| line.text.ends_with("a.dat changed")) && changes.iter().any(|line| line.text.ends_with("b.dat added")),
+        "{changes:?}"
+    );
+    assert!(
+        read_tree(&DiskTree, &root.path().join("nothing"), &Rules::none(), 10, &mut BTreeMap::new()).is_ok(),
+        "a folder that is not there is nothing"
+    );
 }
 
 /// #445, review: more entries than the limit is a refusal with a sentence, never a comparison on the part read.
 #[test]
 fn more_entries_than_the_limit_are_refused_with_a_sentence() {
     let tree = FakeTree::default().dir("/pd", vec![file_node("/pd/a", "1:1"), file_node("/pd/b", "1:1"), file_node("/pd/c", "1:1")]);
-    assert_eq!(read(&tree, &[], 3).unwrap().len(), 3, "exactly the limit is fine");
-    let refused = read(&tree, &[], 2).unwrap_err();
+    assert_eq!(read(&tree, &Rules::none(), 3).unwrap().len(), 3, "exactly the limit is fine");
+    let refused = read(&tree, &Rules::none(), 2).unwrap_err();
     assert!(refused.contains("too many files") && refused.contains("more than 2"), "{refused}");
 }
 
@@ -735,14 +742,14 @@ fn more_entries_than_the_limit_are_refused_with_a_sentence() {
 fn every_failure_while_reading_the_folders_is_a_refusal() {
     use std::io::{Error, ErrorKind};
     let tree = FakeTree::default().broken("/pd", ErrorKind::Other);
-    assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd"), "the area itself");
+    assert!(read(&tree, &Rules::none(), 10).unwrap_err().contains("couldn't read /pd"), "the area itself");
     let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/x")]).broken("/pd/x", ErrorKind::Other);
-    assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd/x"), "a folder inside that fails to list");
+    assert!(read(&tree, &Rules::none(), 10).unwrap_err().contains("couldn't read /pd/x"), "a folder inside that fails to list");
     let tree = FakeTree::default().dir("/pd", vec![file_node("/pd/a", "1:1"), Err(Error::other("fake"))]);
-    assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd"), "an entry that cannot be read");
+    assert!(read(&tree, &Rules::none(), 10).unwrap_err().contains("couldn't read /pd"), "an entry that cannot be read");
     let tree = FakeTree::default().dir("/pd", vec![Err(Error::new(ErrorKind::PermissionDenied, "fake"))]);
-    assert!(read(&tree, &[], 10).is_err(), "an entry denied is not a folder denied: it is not read");
-    assert!(read(&FakeTree::default(), &[], 10).unwrap().is_empty(), "an area that is not there is nothing");
+    assert!(read(&tree, &Rules::none(), 10).is_err(), "an entry denied is not a folder denied: it is not read");
+    assert!(read(&FakeTree::default(), &Rules::none(), 10).unwrap().is_empty(), "an area that is not there is nothing");
 }
 
 /// #445, review: a folder the account may not list is written down as such and compared like the rest.
@@ -750,10 +757,10 @@ fn every_failure_while_reading_the_folders_is_a_refusal() {
 fn a_folder_the_account_may_not_list_is_recorded_and_its_change_is_seen() {
     use std::io::ErrorKind;
     let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).broken("/pd/secret", ErrorKind::PermissionDenied);
-    let before = read(&tree, &[], 10).unwrap();
+    let before = read(&tree, &Rules::none(), 10).unwrap();
     assert_eq!(before.get("/pd/secret").map(String::as_str), Some("dir:denied"));
     let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).dir("/pd/secret", vec![]);
-    let after = read(&tree, &[], 10).unwrap();
+    let after = read(&tree, &Rules::none(), 10).unwrap();
     let changes = machine_changes(&MachineState { details: before, ..Default::default() }, &MachineState { details: after, ..Default::default() });
     assert_eq!(changes, ["/pd/secret changed"]);
 }
@@ -763,7 +770,7 @@ fn a_folder_the_account_may_not_list_is_recorded_and_its_change_is_seen() {
 #[test]
 fn a_change_of_state_of_a_folder_or_a_new_denied_folder_is_a_refusal_and_the_same_denial_is_not() {
     use std::io::ErrorKind;
-    let state = |tree: &FakeTree| MachineState { details: read(tree, &[], 10).unwrap(), ..Default::default() };
+    let state = |tree: &FakeTree| MachineState { details: read(tree, &Rules::none(), 10).unwrap(), ..Default::default() };
     let denied = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).broken("/pd/secret", ErrorKind::PermissionDenied);
     let readable = FakeTree::default().dir("/pd", vec![dir_node("/pd/secret")]).dir("/pd/secret", vec![]);
     let none = FakeTree::default().dir("/pd", vec![]);
@@ -797,8 +804,8 @@ fn a_program_dropped_in_a_folder_windows_writes_to_is_seen_and_a_log_is_not() {
             "/pd/Microsoft/EdgeUpdate/Log",
             vec![file_node("/pd/Microsoft/EdgeUpdate/Log/update.dll", "5:5"), file_node("/pd/Microsoft/EdgeUpdate/Log/edge.log", "6:6")],
         );
-    let skip: Vec<&str> = SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect();
-    let seen = read(&tree, &skip, 100).unwrap();
+    let rules = Rules::programdata();
+    let seen = read(&tree, &rules, 100).unwrap();
     for path in ["/pd/whesvc/pool_tags_summary/payload.exe", "/pd/whesvc/pool_tags_summary/day/run.ps1", "/pd/microsoft/edgeupdate/log/update.dll"] {
         assert!(seen.contains_key(path), "{path} is a program in a folder Windows writes to: {seen:?}");
     }
@@ -810,12 +817,12 @@ fn a_program_dropped_in_a_folder_windows_writes_to_is_seen_and_a_log_is_not() {
             .dir("/pd", vec![dir_node("/pd/Whesvc")])
             .dir("/pd/Whesvc", vec![dir_node("/pd/Whesvc/pool_tags_summary")])
             .dir("/pd/Whesvc/pool_tags_summary", vec![]),
-        &skip,
+        &rules,
         100,
     )
     .unwrap();
     let changes = machine_changes(&MachineState { details: empty, ..Default::default() }, &MachineState { details: seen, ..Default::default() });
-    assert!(changes.iter().any(|line| line.ends_with("payload.exe added")), "{changes:?}");
+    assert!(changes.iter().any(|line| line.text.ends_with("payload.exe added")), "{changes:?}");
 }
 
 /// A tree that never ends: each folder lists as many files as are asked for, and counts how many were taken.
@@ -837,7 +844,7 @@ impl Tree for Endless {
 fn a_folder_with_endless_files_is_read_to_the_limit_and_refused_without_loading_it_whole() {
     let tree = Endless { taken: std::cell::Cell::new(0) };
     let mut out = BTreeMap::new();
-    let refused = read_tree(&tree, Path::new("/pd"), &[], 50, &mut out).unwrap_err();
+    let refused = read_tree(&tree, Path::new("/pd"), &Rules::none(), 50, &mut out).unwrap_err();
     assert!(refused.contains("too many files") && refused.contains("more than 50"), "{refused}");
     assert!(tree.taken.get() <= 52, "it stopped at the limit: {} entries taken", tree.taken.get());
 }
@@ -850,10 +857,10 @@ fn an_entry_or_a_folder_that_vanished_while_it_was_read_is_passed_over() {
         .dir("/pd", vec![file_node("/pd/a", "1:1"), Err(Error::from(ErrorKind::NotFound)), dir_node("/pd/gone"), dir_node("/pd/kept")])
         .broken("/pd/gone", ErrorKind::NotFound)
         .dir("/pd/kept", vec![file_node("/pd/kept/b", "2:2")]);
-    let seen = read(&tree, &[], 10).unwrap();
+    let seen = read(&tree, &Rules::none(), 10).unwrap();
     assert!(seen.contains_key("/pd/a") && seen.contains_key("/pd/kept/b") && !seen.contains_key("/pd/gone"), "{seen:?}");
     let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/x")]).broken("/pd/x", ErrorKind::TimedOut);
-    assert!(read(&tree, &[], 10).is_err(), "anything else is still a refusal");
+    assert!(read(&tree, &Rules::none(), 10).is_err(), "anything else is still a refusal");
 }
 
 /// #445, review: Public is read like Program Files: ProgramData's Desktop and Documents are junctions to it.
@@ -862,26 +869,34 @@ fn public_is_one_of_the_areas_and_only_programdata_has_quiet_folders() {
     assert!(AREAS.iter().any(|(variable, _)| *variable == "PUBLIC"));
     assert_eq!(AREAS.iter().filter(|(_, quiet)| *quiet).map(|(variable, _)| *variable).collect::<Vec<_>>(), ["ProgramData"]);
     let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/Desktop")]);
-    let before = MachineState { details: read(&tree, &[], 10).unwrap(), ..Default::default() };
+    let before = MachineState { details: read(&tree, &Rules::none(), 10).unwrap(), ..Default::default() };
     let public = FakeTree::default().dir("/pd", vec![dir_node("/pd/Desktop")]);
-    assert!(machine_changes(&before, &MachineState { details: read(&public, &[], 10).unwrap(), ..Default::default() }).is_empty());
+    assert!(machine_changes(&before, &MachineState { details: read(&public, &Rules::none(), 10).unwrap(), ..Default::default() }).is_empty());
 }
 
+/// A process that began at second 1000 (the installer was launched at 990 in these tests).
 fn proc(pid: u32, parent: u32, name: &str) -> Proc {
-    Proc { pid, parent, name: name.into() }
+    Proc { pid, parent, name: name.into(), started: 1000 }
+}
+
+fn proc_at(pid: u32, parent: u32, name: &str, started: u64) -> Proc {
+    Proc { pid, parent, name: name.into(), started }
 }
 
 /// #445, review: a child that outlives the installer is still the installer's; a number that is given to another program is not.
 #[test]
 fn a_child_that_outlives_the_installer_is_waited_for_and_a_reused_number_is_not() {
-    let mut family = Family::new(10, "setup.exe");
+    let mut family = Family::new(10, "setup.exe", 990);
     family.observe(&[proc(10, 1, "setup.exe"), proc(11, 10, "helper.exe"), proc(12, 11, "grandchild.exe"), proc(99, 1, "notepad.exe")]);
     assert_eq!(family.running(), ["setup.exe", "helper.exe", "grandchild.exe"]);
     family.observe(&[proc(11, 1, "helper.exe"), proc(12, 11, "grandchild.exe"), proc(99, 1, "notepad.exe")]);
     assert_eq!(family.running(), ["helper.exe", "grandchild.exe"], "the installer is gone, its child detached and still runs");
-    family.observe(&[proc(10, 1, "other.exe"), proc(30, 10, "unrelated.exe")]);
-    assert!(family.running().is_empty(), "the installer's number now belongs to another program, and nothing of the family is left");
-    let mut late = Family::new(10, "setup.exe");
+    family.observe(&[proc(10, 1, "other.exe"), proc_at(30, 10, "unrelated.exe", 500)]);
+    assert!(
+        family.running().is_empty(),
+        "the installer's number now belongs to another program, whose child began before the installer was launched: nothing of the family is left"
+    );
+    let mut late = Family::new(10, "setup.exe", 990);
     late.observe(&[proc(20, 11, "child-of-a-child-listed-first.exe"), proc(11, 10, "child.exe"), proc(10, 1, "setup.exe")]);
     assert_eq!(late.running().len(), 3, "a child listed before its parent is found in the same look");
 }
@@ -892,7 +907,7 @@ fn the_launcher_waits_for_what_the_installer_started_and_refuses_when_it_does_no
     let looks = std::cell::Cell::new(0);
     let slept = std::cell::Cell::new(Duration::ZERO);
     let sleep = |step: Duration| slept.set(slept.get() + step);
-    let mut family = Family::new(10, "setup.exe");
+    let mut family = Family::new(10, "setup.exe", 990);
     // The detached child ends on the third look.
     let ends = || {
         looks.set(looks.get() + 1);
@@ -902,13 +917,13 @@ fn the_launcher_waits_for_what_the_installer_started_and_refuses_when_it_does_no
     assert!(settle(&mut family, &ends, Duration::from_secs(5), Duration::from_secs(1), &sleep).is_ok());
     assert_eq!(slept.get(), Duration::from_secs(2));
 
-    let mut stuck = Family::new(10, "setup.exe");
+    let mut stuck = Family::new(10, "setup.exe", 990);
     stuck.observe(&[proc(10, 1, "setup.exe"), proc(11, 10, "helper.exe")]);
     let alive = || Ok(vec![proc(11, 1, "helper.exe")]);
     let refused = settle(&mut stuck, &alive, Duration::from_secs(3), Duration::from_secs(1), &|_| {}).unwrap_err();
     assert!(refused.contains("helper.exe") && refused.contains("3 seconds") && refused.contains("taken back"), "{refused}");
 
-    let mut blind = Family::new(10, "setup.exe");
+    let mut blind = Family::new(10, "setup.exe", 990);
     let refused = settle(&mut blind, &|| Err("access denied".into()), Duration::from_secs(3), Duration::from_secs(1), &|_| {}).unwrap_err();
     assert!(refused.contains("couldn't look at the programs") && refused.contains("access denied"), "{refused}");
 }
@@ -919,7 +934,7 @@ fn an_installer_whose_child_is_still_running_is_refused_and_taken_back() {
     let world = World::new();
     let fake = Fake::new(Mode::StuckChild, &world);
     let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
-    assert!(refused.contains("helper.exe running after 120 seconds"), "{refused}");
+    assert!(refused.contains("helper.exe still running after 120 seconds"), "{refused}");
     assert!(!world.folder().join("Demo.exe").exists(), "what it put in the app's folder was uninstalled");
     assert!(load(&world.paths).is_empty());
 }
@@ -928,18 +943,169 @@ fn an_installer_whose_child_is_still_running_is_refused_and_taken_back() {
 /// account's to delete; Program Files, the registry and a changed file need administrator rights.
 #[test]
 fn the_sentence_about_what_stays_says_how_it_comes_off() {
-    let created =
-        left_on_the_computer_sentence(&["c:\\programdata\\vendor\\payload.exe added".into(), "the folder c:\\users\\public\\desktop\\x".into()]);
-    assert!(created.contains("delete it yourself in File Explorer") && !created.contains("administrator rights"), "{created}");
-    let admin = left_on_the_computer_sentence(&[
-        "c:\\program files\\vendor\\left.dll added".into(),
-        "hklm64\\v\\x changed".into(),
-        "c:\\programdata\\old.dat changed".into(),
+    let change = |text: &str, yours: bool| Change { text: text.into(), yours };
+    let created = left_on_the_computer_sentence(&[
+        change("c:\\programdata\\vendor\\payload.exe added", true),
+        change("the folder c:\\users\\public\\desktop\\x", true),
     ]);
-    assert!(admin.contains("administrator rights to remove or put back") && !admin.contains("delete it yourself"), "{admin}");
-    let both = left_on_the_computer_sentence(&["c:\\programdata\\a added".into(), "hklm64\\v\\x changed".into()]);
-    assert!(both.contains("delete it yourself") && both.contains("administrator rights"), "{both}");
-    assert!(both.contains("c:\\programdata\\a added") && both.contains("The launcher cannot remove it."), "{both}");
+    assert!(created.contains("belong to your account") && created.contains("delete them yourself in File Explorer"), "{created}");
+    assert!(
+        !created.contains("administrator rights") && !created.contains("outside your account"),
+        "nothing about administrators for what is the account's: {created}"
+    );
+    let admin = left_on_the_computer_sentence(&[
+        change("c:\\program files\\vendor\\left.dll added", false),
+        change("hklm64\\v\\x changed", false),
+        change("c:\\programdata\\old.dat changed", false),
+    ]);
+    assert!(admin.contains("administrator rights") && admin.contains("outside your account") && !admin.contains("delete them yourself"), "{admin}");
+    let both = left_on_the_computer_sentence(&[change("c:\\programdata\\a added", true), change("hklm64\\v\\x changed", false)]);
+    assert!(both.contains("delete them yourself") && both.contains("administrator rights"), "{both}");
+    assert!(
+        both.contains("c:\\programdata\\a added")
+            && both.contains("The launcher does not remove them")
+            && both.contains("cannot remove or put that back"),
+        "{both}"
+    );
+}
+
+/// #445, review: what is the account's own is decided on the real path, and not on a name that is somewhere inside another folder, and
+/// not on the text of a line (nine new files in ProgramData are nine of the account's own, and one line "and 1 more" is not a file).
+#[test]
+fn what_is_the_accounts_own_is_decided_on_the_real_path() {
+    for yours in ["c:\\programdata\\vendor\\x", "C:\\ProgramData", "d:\\users\\public\\desktop\\x.lnk"] {
+        assert!(in_shared_data(yours), "{yours}");
+    }
+    for others in [
+        "c:\\program files\\vendor\\programdata\\left.dll",
+        "c:\\program files (x86)\\users\\public\\x",
+        "hklm64\\programdata\\x",
+        "c:\\users\\bob\\programdata\\x",
+        "programdata",
+    ] {
+        assert!(!in_shared_data(others), "{others}");
+    }
+    let nine: BTreeMap<String, String> = (0..9).map(|n| (format!("c:\\programdata\\vendor\\f{n}.dat"), "1:1".to_string())).collect();
+    let changes = machine_changes(&MachineState::default(), &MachineState { details: nine, ..Default::default() });
+    assert_eq!(changes.len(), 9);
+    let told = left_on_the_computer_sentence(&changes);
+    assert!(told.contains("delete them yourself") && !told.contains("administrator rights") && told.contains("and 1 more"), "{told}");
+    let one = machine_changes(
+        &MachineState::default(),
+        &MachineState {
+            details: BTreeMap::from([("c:\\program files\\vendor\\programdata\\left.dll".to_string(), "1:1".to_string())]),
+            ..Default::default()
+        },
+    );
+    let told = left_on_the_computer_sentence(&one);
+    assert!(told.contains("administrator rights") && !told.contains("delete them yourself"), "{told}");
+}
+
+/// #445, second review: in a folder Windows writes to, only the types Windows writes there are left out; every other file is compared,
+/// the ones Explorer or the shell starts without an `.exe` included (`.msc`, `.wsh`, `.settingcontent-ms`, a file with no extension).
+#[test]
+fn in_a_folder_windows_writes_to_only_the_types_windows_writes_are_left_out() {
+    let folder = "/pd/Whesvc/pool_tags_summary";
+    let names =
+        ["summary.txt", "state.LOG", "payload.msc", "payload.wsh", "payload.settingcontent-ms", "payload", "payload.exe", "payload.pif", "data.etl"];
+    let files: Vec<std::io::Result<Node>> = names.iter().map(|name| file_node(&format!("{folder}/{name}"), "1:1")).collect();
+    let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/Whesvc")]).dir("/pd/Whesvc", vec![dir_node(folder)]).dir(folder, files);
+    let seen = read(&tree, &Rules::programdata(), 100).unwrap();
+    for name in ["payload.msc", "payload.wsh", "payload.settingcontent-ms", "payload", "payload.exe", "payload.pif"] {
+        assert!(seen.contains_key(&format!("{}/{}", folder.to_lowercase(), name.to_lowercase())), "{name} is compared: {seen:?}");
+    }
+    for name in ["summary.txt", "state.log", "data.etl"] {
+        assert!(!seen.contains_key(&format!("{}/{}", folder.to_lowercase(), name)), "{name} is what Windows writes: {seen:?}");
+    }
+}
+
+/// #445, second review: Defender's own folders that only an administrator can write to are not read, with their reason; a program in
+/// Defender's other folders is compared.
+#[test]
+fn defenders_administrator_only_folders_are_not_read_and_the_rest_of_it_is_compared() {
+    let defender = "/pd/Microsoft/Windows Defender";
+    let tree = FakeTree::default()
+        .dir("/pd", vec![dir_node("/pd/Microsoft")])
+        .dir("/pd/Microsoft", vec![dir_node(defender)])
+        .dir(defender, vec![dir_node(&format!("{defender}/Platform")), dir_node(&format!("{defender}/Support"))])
+        .dir(
+            &format!("{defender}/Platform"),
+            vec![dir_node(&format!("{defender}/Platform/4.18")), file_node(&format!("{defender}/Platform/MsMpEng.exe"), "9:9")],
+        )
+        .dir(&format!("{defender}/Platform/4.18"), vec![file_node(&format!("{defender}/Platform/4.18/MsMpEng.exe"), "8:8")])
+        .dir(
+            &format!("{defender}/Support"),
+            vec![file_node(&format!("{defender}/Support/MPLog.log"), "1:1"), file_node(&format!("{defender}/Support/dropped.exe"), "2:2")],
+        );
+    let seen = read(&tree, &Rules::programdata(), 100).unwrap();
+    assert!(seen.keys().all(|path| !path.contains("/platform")), "the platform folder is not read: {seen:?}");
+    assert!(
+        seen.contains_key("/pd/microsoft/windows defender/support/dropped.exe")
+            && !seen.contains_key("/pd/microsoft/windows defender/support/mplog.log"),
+        "{seen:?}"
+    );
+    assert!(
+        ADMIN_ONLY.iter().any(|(folder, why)| *folder == "microsoft/windows defender/platform" && why.contains("only SYSTEM and administrators"))
+    );
+}
+
+/// A folder that lists this many files, all of them logs the rules leave out.
+struct Logs {
+    taken: std::cell::Cell<usize>,
+}
+
+impl Tree for Logs {
+    fn list<'a>(&'a self, dir: &Path) -> std::io::Result<Entries<'a>> {
+        if dir == Path::new("/pd") {
+            return Ok(Box::new(std::iter::once(dir_node("/pd/Whesvc"))));
+        }
+        if dir == Path::new("/pd/Whesvc") {
+            return Ok(Box::new(std::iter::once(dir_node("/pd/Whesvc/pool_tags_summary"))));
+        }
+        Ok(Box::new((0..).map(|n| {
+            self.taken.set(self.taken.get() + 1);
+            file_node(&format!("/pd/Whesvc/pool_tags_summary/{n}.log"), "1:1")
+        })))
+    }
+}
+
+/// #445, second review: the limit counts every entry read, the ones the rules leave out too: a folder of millions of logs refuses.
+#[test]
+fn millions_of_ignored_logs_refuse_at_the_limit_and_do_not_keep_the_launcher_reading() {
+    let tree = Logs { taken: std::cell::Cell::new(0) };
+    let mut out = BTreeMap::new();
+    let refused = read_tree(&tree, Path::new("/pd"), &Rules::programdata(), 100, &mut out).unwrap_err();
+    assert!(refused.contains("too many files") && refused.contains("more than 100"), "{refused}");
+    assert!(out.keys().all(|path| !path.ends_with(".log")), "none of the logs was compared: {out:?}");
+    assert!(tree.taken.get() <= 102, "it stopped at the limit: {} entries read", tree.taken.get());
+}
+
+/// #445, second review: the installer starts a child and ends within one look: the child is adopted by its parent's number when it began
+/// after the installer was launched, and a program that began before, or whose parent number is a living stranger's, is not.
+#[test]
+fn a_child_started_by_an_installer_that_ended_within_one_look_is_adopted() {
+    let mut family = Family::new(10, "setup.exe", 990);
+    // The first look: the installer is already gone, its child (parent 10) is running, an old program has 10 as its parent number too.
+    family.observe(&[proc_at(11, 10, "helper.exe", 995), proc_at(50, 10, "old-program.exe", 100), proc_at(60, 1, "notepad.exe", 995)]);
+    assert_eq!(family.running(), ["helper.exe"], "adopted by its parent's number and the time it began; the old one and the stranger are not");
+    family.observe(&[proc_at(11, 1, "helper.exe", 995), proc_at(12, 11, "grandchild.exe", 996)]);
+    assert_eq!(family.running(), ["helper.exe", "grandchild.exe"]);
+    family.observe(&[proc_at(12, 11, "grandchild.exe", 996)]);
+    assert_eq!(family.running(), ["grandchild.exe"], "helper.exe is gone");
+    let mut until_it_ends = family;
+    let list = || Ok(Vec::new());
+    assert!(settle(&mut until_it_ends, &list, Duration::from_secs(1), Duration::from_millis(100), &|_| {}).is_ok());
+}
+
+/// #445, second review: a program the installer left running may still write, so the answer never says that nothing was kept.
+#[test]
+fn a_program_left_running_is_never_followed_by_nothing_was_kept() {
+    let world = World::new();
+    let fake = Fake::new(Mode::StuckChild, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("helper.exe still running after 120 seconds"), "{refused}");
+    assert!(refused.contains("may still write to this computer") && refused.contains("Task Manager"), "{refused}");
+    assert!(!refused.contains("Nothing was kept"), "{refused}");
 }
 
 /// #445, review: only the listed subfolders are left out; the rest of `Microsoft` and `Package Cache` are compared.
@@ -953,15 +1119,22 @@ fn only_the_listed_self_written_folders_are_left_out() {
         .dir("/pd/Microsoft/Windows", vec![dir_node("/pd/Microsoft/Windows/WER"), file_node("/pd/Microsoft/Windows/other.dll", "3:3")])
         .dir("/pd/Microsoft/Windows/WER", vec![file_node("/pd/Microsoft/Windows/WER/report.wer", "4:4")])
         .dir("/pd/Package Cache", vec![file_node("/pd/Package Cache/setup.exe", "5:5")]);
-    let skip: Vec<&str> = SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect();
-    let seen = read(&tree, &skip, 100).unwrap();
+    let rules = Rules::programdata();
+    let seen = read(&tree, &rules, 100).unwrap();
     for path in ["/pd/microsoft/crypto/new.dll", "/pd/microsoft/windows/other.dll", "/pd/package cache/setup.exe"] {
         assert!(seen.contains_key(path), "{path} is compared: {seen:?}");
     }
     for path in ["/pd/microsoft/windows defender/scan.log", "/pd/microsoft/windows/wer/report.wer"] {
         assert!(!seen.contains_key(path), "{path} is written by Windows itself: {seen:?}");
     }
-    assert!(SELF_WRITTEN.iter().all(|(folder, why)| *folder == folder.to_lowercase() && !why.is_empty()), "each one lower case and with its reason");
+    assert!(
+        SELF_WRITTEN.iter().all(|rule| rule.folder == rule.folder.to_lowercase() && !rule.why.is_empty() && !rule.ignored.is_empty()),
+        "each one lower case, with its reason and the types it ignores"
+    );
+    assert!(
+        ADMIN_ONLY.iter().all(|(folder, why)| *folder == folder.to_lowercase() && !why.is_empty()),
+        "the same for the folders only an administrator writes to"
+    );
 }
 
 type KeyList = std::io::Result<Option<Vec<std::io::Result<String>>>>;

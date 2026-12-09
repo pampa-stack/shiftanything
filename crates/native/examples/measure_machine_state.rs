@@ -2,7 +2,8 @@
 //! disposable VM, as a normal user: how long one reading takes and how many entries it reads, and what two readings one after
 //! the other say differs (the noise a real install would have to live with). Reads only; changes nothing.
 //!
-//! `measure_machine_state [rounds]` prints one `READ` line per round and a `DIFF` section for the first and last reading.
+//! `measure_machine_state [rounds] [gap_seconds]` prints one `READ` line per round (waiting `gap_seconds` between rounds, 0 by default)
+//! and a `DIFF` section for the first and last reading (every difference, up to 500 lines).
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 #[cfg(not(all(windows, target_arch = "x86_64")))]
@@ -20,6 +21,7 @@ fn main() -> Result<(), String> {
         return Err("Run only in the disposable Windows verification VM (SHIFT_WINDOWS_MSI_QA=disposable-vm)".into());
     }
     let rounds: usize = std::env::args().nth(1).map_or(Ok(3), |text| text.parse().map_err(|_| "the rounds are not a number".to_string()))?;
+    let gap: u64 = std::env::args().nth(2).map_or(Ok(0), |text| text.parse().map_err(|_| "the gap is not a number".to_string()))?;
     println!("DEEP_LIMIT {DEEP_LIMIT}");
     for (folder, why) in SELF_WRITTEN {
         println!("EXCLUDED {folder}: {why}");
@@ -40,6 +42,9 @@ fn main() -> Result<(), String> {
             state.folders.len()
         );
         readings.push(state);
+        if gap > 0 && round < rounds.max(2) {
+            std::thread::sleep(std::time::Duration::from_secs(gap));
+        }
     }
     let (first, last) = match (readings.first(), readings.last()) {
         (Some(first), Some(last)) => (first, last),
@@ -57,7 +62,7 @@ fn main() -> Result<(), String> {
         differ.push(format!("gone {path}"));
     }
     println!("DIFF first-vs-last count={}", differ.len());
-    for line in differ.iter().take(20) {
+    for line in differ.iter().take(500) {
         println!("DIFF {line}");
     }
     Ok(())

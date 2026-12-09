@@ -4,6 +4,10 @@ use super::*;
 use artcraft_launcher_core::nightly::InstallChannel;
 use artcraft_launcher_core::{Arch, InstallSource, Os, PackageKind};
 use std::path::Path;
+/// Only stops a hung probe from hanging the suite. What a probe waits for writes and syncs many
+/// files, which on a loaded machine takes far longer than a few seconds (#452).
+const HANG: Duration = Duration::from_secs(120);
+
 const APP: &str = "photocraft";
 fn isolated(name: &str) -> bool {
     const KEY: &str = "ARTCRAFT_LIFECYCLE_REVIEW_ISOLATED";
@@ -60,7 +64,7 @@ fn detected(record: &crate::manifest::Record) -> Installed {
     }
 }
 fn wait_detection(backend: &NativeBackend) {
-    let deadline = Instant::now() + Duration::from_secs(5);
+    let deadline = Instant::now() + HANG;
     while backend.shared.detecting.load(Ordering::SeqCst) {
         assert!(Instant::now() < deadline);
         std::thread::yield_now();
@@ -133,11 +137,11 @@ fn review_lifecycle_restart_admission_spans_related_channels_and_excludes_discov
     let (waiting_tx, waiting_rx) = std::sync::mpsc::channel();
     let shared = stable.shared.clone();
     let waiter = std::thread::spawn(move || {
-        claim_backend_restart(&shared, &Stop::default(), Duration::from_secs(5), &mut || {
+        claim_backend_restart(&shared, &Stop::default(), HANG, &mut || {
             waiting_tx.send(()).unwrap();
         })
     });
-    let actually_waited_for_admitted_work = waiting_rx.recv_timeout(Duration::from_secs(5)).is_ok();
+    let actually_waited_for_admitted_work = waiting_rx.recv_timeout(HANG).is_ok();
     drop(nightly_job);
     assert!(!stable.has_active_jobs());
     assert!(!nightly.has_active_jobs());
@@ -190,12 +194,12 @@ fn review_launcher_failed_before_claim_cannot_clear_the_next_updates_restart() {
     let (finished_tx, finished_rx) = std::sync::mpsc::channel();
     let second_shared = stable.clone();
     let second = std::thread::spawn(move || {
-        retired_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        retired_rx.recv_timeout(HANG).unwrap();
         assert!(second_shared.reserve_job(LAUNCHER_ID, Arc::new(Stop::default())) == Admission::Reserved);
         let second = JobGuard { shared: second_shared.clone(), app_id: LAUNCHER_ID.into() };
         claim_backend_restart(&second_shared, &Stop::default(), Duration::ZERO, &mut || {}).unwrap();
         claimed_tx.send(()).unwrap();
-        finished_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        finished_rx.recv_timeout(HANG).unwrap();
         let claim_survived = second_shared.lifecycle.restarting.load(Ordering::SeqCst);
         let admission = nightly.reserve_job(APP, Arc::new(Stop::default()));
         if admission == Admission::Reserved {
@@ -207,7 +211,7 @@ fn review_launcher_failed_before_claim_cannot_clear_the_next_updates_restart() {
     AFTER_UPDATE_RETIREMENT.with(|slot| {
         *slot.borrow_mut() = Some(Box::new(move || {
             retired_tx.send(()).unwrap();
-            claimed_rx.recv_timeout(Duration::from_secs(5)).unwrap();
+            claimed_rx.recv_timeout(HANG).unwrap();
         }));
     });
     finish_launcher_update(&stable, first, Err("injected failure before restart claim; no download".into()));

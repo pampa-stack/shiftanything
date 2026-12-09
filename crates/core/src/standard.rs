@@ -6,6 +6,10 @@
 //! published SHA-256 of one file) and, on macOS, anything short of a notarized Developer ID bundle
 //! with the identity the list names. What it adds: that identity (bundle id, bundle name, team).
 //!
+//! The two macOS rules this version has, an app Apple has not checked and a disk image with a
+//! licence, are the exception, and only behind the person's own yes in the window
+//! ([`crate::mac_consent`]): the list names the bundle, the person decides.
+//!
 //! The recipes of a run are built once, at start-up, from every entry of the list, also the stale
 //! ones: a stale check offers nothing, but the copy it once installed must still be found, opened
 //! and removed.
@@ -16,16 +20,19 @@ use crate::CraftApp;
 use crate::archivi_linux::{ArchiveRecipe, Limits};
 use crate::auto_check::{AutoCheck, AutoChecked};
 use crate::catalog::AppKind;
+use crate::mac_consent::Recipe;
 use crate::pending::{ArchiveLayout, Receipt};
-use crate::platform::{Os, PackageKind, Platform};
+use crate::platform::{Arch, Os, PackageKind, Platform};
 
 struct Standard {
     /// The compiled recipes, then the ones made from the list.
     apps: Vec<CraftApp>,
     /// The recipes whose macOS identity comes from the list.
     mac: Vec<Completed>,
-    /// The recipes of the `.tar.gz` and `.zip` app folders the list describes, one per app.
+    /// The recipes of the `.tar.gz`, `.zip` and `.deb` app folders the list describes, one per app.
     archives: Vec<&'static ArchiveRecipe>,
+    /// The recipes that ask the person first, read from the list.
+    consent: Vec<&'static Recipe>,
 }
 
 struct Completed {
@@ -35,6 +42,20 @@ struct Completed {
 }
 
 static RUN: OnceLock<Standard> = OnceLock::new();
+
+/// The launcher's rules a macOS entry can ask for. Any other offers nothing.
+const CONSENT_RULES: [&str; 2] = ["apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"];
+
+/// The bundle id and name of an entry whose rule this version has: a disk image or a zip, and an
+/// identity that names one app (Electron's default id is the same in every app that kept it).
+fn consent_bundle(entry: &AutoCheck) -> Option<(&str, &str)> {
+    if !entry.rule.as_deref().is_some_and(|rule| CONSENT_RULES.contains(&rule)) || !matches!(entry.kind, PackageKind::Dmg | PackageKind::MacZip) {
+        return None;
+    }
+    let identity = entry.mac.as_ref().filter(|identity| identity.well_formed() && identity.program.is_none())?;
+    let id = identity.bundle_id.as_deref().filter(|id| *id != "com.github.Electron")?;
+    Some((id, identity.bundle_name.as_deref()?))
+}
 
 /// Strings of the recipes live as long as the process, like every other recipe; this runs once.
 fn keep(text: &str) -> &'static str {
@@ -86,11 +107,11 @@ fn from_card(card: &crate::curated::App, repository: &str) -> CraftApp {
 
 /// The recipes of `platform`: the compiled ones, completed or joined by those `entries` describe.
 fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards: &[crate::curated::App]) -> Standard {
-    let mut standard = Standard { apps: compiled.to_vec(), mac: Vec::new(), archives: Vec::new() };
+    let mut standard = Standard { apps: compiled.to_vec(), mac: Vec::new(), archives: Vec::new(), consent: Vec::new() };
     let Some((system, architecture)) = crate::auto_check::names(platform) else { return standard };
     let Some(entries) = entries.get(system).and_then(|architectures| architectures.get(architecture)) else { return standard };
     for (id, entry) in entries {
-        if entry.rule.is_some() || !crate::auto_check::proven_kinds(platform).contains(&entry.kind) {
+        if !installable(entry, platform) && !(entry.rule.is_none() && platform.os != Os::MacOs) {
             continue;
         }
         let Some(card) = cards.iter().find(|card| &card.id == id && !card.remote) else { continue };
@@ -105,7 +126,30 @@ fn build(entries: &AutoChecked, platform: Platform, compiled: &[CraftApp], cards
             continue;
         }
         let mut app = found.and_then(|at| standard.apps.get(at).copied()).unwrap_or_else(|| from_card(card, repository));
-        if platform.os == Os::MacOs {
+        if platform.os == Os::MacOs && entry.rule.is_some() {
+            // A reviewed team means this version already installs the app with Apple's checks.
+            let Some((bundle_id, bundle_name)) = consent_bundle(entry).filter(|_| app.mac_team.is_none()) else { continue };
+            if standard.apps.iter().any(|other| other.id != app.id && other.bundle == Some(bundle_id)) {
+                continue;
+            }
+            app.bundle = Some(keep(bundle_id));
+            app.mac_bundle_name = Some(keep(bundle_name));
+            let identity = entry.mac.as_ref();
+            standard.consent.push(Box::leak(Box::new(Recipe {
+                id: app.id,
+                repo: app.repo,
+                // The checked file itself: which release it is, the check binds.
+                asset: keep(&entry.asset),
+                kind: entry.kind,
+                inner: identity.and_then(|identity| identity.inner.as_deref()).map(keep),
+                program: None,
+                bundle: keep(bundle_name),
+                bundle_id: keep(bundle_id),
+                team: identity.and_then(|identity| identity.team.as_deref()).map(keep),
+                min_macos: minimum_macos(identity.and_then(|identity| identity.minimum_macos.as_deref())),
+                known: None,
+            })));
+        } else if platform.os == Os::MacOs {
             // A team compiled into this version is reviewed: the list never replaces it.
             if app.mac_team.is_none() {
                 let Some(identity) = entry.mac.as_ref() else { continue };
@@ -202,6 +246,11 @@ pub(crate) fn completed(id: &str) -> Option<&'static CraftApp> {
     run.mac.iter().any(|found| found.id == id).then(|| run.apps.iter().find(|app| app.id == id)).flatten()
 }
 
+/// The consent recipe the list gave `id`, when it did.
+pub(crate) fn consent_recipe(id: &str, repo: &str) -> Option<&'static Recipe> {
+    RUN.get()?.consent.iter().copied().find(|recipe| recipe.id == id && recipe.repo == repo)
+}
+
 /// The package format of a macOS identity that came from the list.
 pub fn mac_kind(id: &str) -> Option<PackageKind> {
     RUN.get()?.mac.iter().find(|found| found.id == id).map(|found| found.kind)
@@ -214,17 +263,23 @@ pub fn mac_minimum(id: &str) -> Option<(u16, u16)> {
 
 /// Whether a list entry is complete enough to be a recipe on `platform`.
 pub fn installable(entry: &AutoCheck, platform: Platform) -> bool {
-    entry.rule.is_none()
-        && crate::auto_check::proven_kinds(platform).contains(&entry.kind)
-        && (entry.kind != PackageKind::TarGzFolder || entry.archive.as_ref().is_some_and(crate::auto_check::ArchiveShape::well_formed))
-        && (platform.os != Os::MacOs || entry.mac.as_ref().and_then(crate::auto_check::MacIdentity::complete).is_some())
+    if !crate::auto_check::proven_kinds(platform).contains(&entry.kind) {
+        return false;
+    }
+    // A package of a folder needs the shape of its folder: without it there is nothing to start.
+    if entry.kind == PackageKind::TarGzFolder && !entry.archive.as_ref().is_some_and(crate::auto_check::ArchiveShape::well_formed) {
+        return false;
+    }
+    match (platform.os, platform.arch) {
+        (Os::MacOs, Arch::Arm64) if entry.rule.is_some() => consent_bundle(entry).is_some(),
+        _ => entry.rule.is_none() && (platform.os != Os::MacOs || entry.mac.as_ref().and_then(crate::auto_check::MacIdentity::complete).is_some()),
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::auto_check::{MacIdentity, Source};
-    use crate::platform::Arch;
     use std::collections::BTreeMap;
 
     const MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
@@ -257,7 +312,7 @@ mod tests {
     }
 
     /// A card with no compiled recipe and one the cards do not have: only the first gets a recipe,
-    /// with the card's repository and the list's identity; a consent rule or no identity gets none.
+    /// with the card's repository and the list's identity; a rule this version lacks or no identity gets none.
     #[test]
     fn only_a_built_in_card_with_a_complete_entry_becomes_a_recipe() {
         let cards = crate::curated::bundled();
@@ -273,7 +328,7 @@ mod tests {
                 "arm64".to_string(),
                 BTreeMap::from([
                     (free[0].id.clone(), entry(PackageKind::Dmg, Some(identity("org.example.one")), None)),
-                    (free[1].id.clone(), entry(PackageKind::Dmg, Some(identity("org.example.two")), Some("licenza_dmg_con_consenso"))),
+                    (free[1].id.clone(), entry(PackageKind::Dmg, Some(identity("org.example.two")), Some("installatore_pkg"))),
                     (free[2].id.clone(), entry(PackageKind::Dmg, None, None)),
                     ("not-a-card".to_string(), entry(PackageKind::Dmg, Some(identity("org.example.three")), None)),
                 ]),
@@ -285,6 +340,37 @@ mod tests {
         assert_eq!((added[0].id, added[0].mac_team), (free[0].id.as_str(), Some("ABCDE12345")));
         assert_eq!(format!("https://github.com/{}", added[0].repo), free[0].repo.trim_end_matches('/'));
         assert_eq!(built.mac.len(), 1);
+    }
+
+    /// The rules this version has make a recipe that asks the person: no team is pinned unless the
+    /// list read one Apple accepted, and only a disk image or a zip naming one app gets it.
+    #[test]
+    fn a_consent_or_licence_rule_becomes_a_recipe_that_asks() {
+        let cards = crate::curated::bundled();
+        let free: Vec<&crate::curated::App> = cards
+            .iter()
+            .filter(|card| card_repository(card).is_some() && !crate::curated::NATIVE_APPS.iter().any(|app| app.id == card.id))
+            .take(5)
+            .collect();
+        assert_eq!(free.len(), 5);
+        let unsigned = |bundle: &str| MacIdentity { team: None, ..identity(bundle) };
+        let list = [
+            entry(PackageKind::Dmg, Some(unsigned("org.example.a")), Some("apri_senza_firma_con_consenso")),
+            entry(PackageKind::MacZip, Some(identity("org.example.b")), Some("licenza_dmg_con_consenso")),
+            entry(PackageKind::Dmg, Some(unsigned("com.github.Electron")), Some("apri_senza_firma_con_consenso")),
+            entry(PackageKind::MacPkg, Some(unsigned("org.example.d")), Some("apri_senza_firma_con_consenso")),
+            entry(PackageKind::Dmg, Some(unsigned("../e")), Some("apri_senza_firma_con_consenso")),
+        ];
+        let named: BTreeMap<String, AutoCheck> = free.iter().zip(list).map(|(card, entry)| (card.id.clone(), entry)).collect();
+        let entries: AutoChecked = BTreeMap::from([("macos".to_string(), BTreeMap::from([("arm64".to_string(), named)]))]);
+        let built = build(&entries, MAC, &crate::curated::NATIVE_APPS, cards);
+        let mut got: Vec<(&str, Option<&str>)> = built.consent.iter().map(|recipe| (recipe.bundle_id, recipe.team)).collect();
+        got.sort_unstable();
+        assert_eq!(got, [("org.example.a", None), ("org.example.b", Some("ABCDE12345"))]);
+        // The app itself carries no team: without the person's yes nothing treats it as checked.
+        let added: Vec<&CraftApp> = built.apps.iter().skip(crate::curated::NATIVE_APPS.len()).collect();
+        assert!(added.len() == 2 && added.iter().all(|app| app.mac_team.is_none()));
+        assert!(built.mac.is_empty());
     }
 
     #[test]

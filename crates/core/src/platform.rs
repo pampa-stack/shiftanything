@@ -524,11 +524,12 @@ fn pick_asset_inner<'a>(
     if let Some(picked) = crate::mac_consent::pick(release, stems, platform, kinds) {
         return picked;
     }
-    if for_update || recipe_platform_verified(stems, platform) {
-        return select_asset(release, stems, platform, kinds);
+    // An app that goes by an automatic check here takes only the very package the check passed on
+    // (#208), whose name needs no rule of its own: the signed entry says which file it is.
+    if crate::auto_check::checked(auto, stems, platform) {
+        return crate::auto_check::passed_asset(auto, stems, platform, release, kinds);
     }
-    // Not proven here: only the very package the signed automatic check passed on (#208).
-    select_asset(release, stems, platform, kinds).filter(|(asset, kind)| crate::auto_check::passed(auto, stems, platform, release, asset, *kind))
+    (for_update || recipe_platform_verified(stems, platform)).then(|| select_asset(release, stems, platform, kinds)).flatten()
 }
 
 fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -1103,6 +1104,10 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
 /// exactly qualified package): an app the launcher was proven to install there. The check looks
 /// for an older release with a package only for these and for copies already installed (#105).
 pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
+    // A checked package stays the one offered when the publisher releases again (#105).
+    if crate::auto_check::current(&crate::auto_check::active(), stems, platform) {
+        return true;
+    }
     if platform == (Platform { os: Os::Linux, arch: Arch::X64 }) && crate::archivi_linux::recipe(stems).is_some() {
         return true;
     }
@@ -2286,6 +2291,45 @@ mod tests {
     /// #208 end to end at the gate: an app proven nowhere (Ksnip keeps only its reviewed
     /// Windows route) installs on Linux x64 only the exact package its automatic-check
     /// entry names — tag, file and hash — and nothing without the entry.
+    /// An app that goes by an automatic check takes the file the entry names, whatever its name looks
+    /// like, and nothing else: not another release's package, even one its recipe would take (#208).
+    #[test]
+    fn a_checked_app_takes_only_the_checked_file() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let file = |name: &str| Asset { name: name.into(), size: 1, url: String::new(), sha256: Some("a".repeat(64)) };
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: "Some Publisher Name.AppImage".into(),
+            kind: PackageKind::AppImage,
+            sha256: "a".repeat(64),
+            size: 1,
+            source: Source::Digest,
+            sample: false,
+            mac: None,
+            rule: None,
+            expired: false,
+        };
+        let auto: AutoChecked = std::collections::BTreeMap::from([(
+            "linux".to_string(),
+            std::collections::BTreeMap::from([("x64".to_string(), std::collections::BTreeMap::from([("example".to_string(), entry)]))]),
+        )]);
+        let checked =
+            Release { tag: "v1.0".into(), assets: vec![file("other.AppImage"), file("Some Publisher Name.AppImage")], ..Default::default() };
+        let picked = pick_asset_with(&checked, &["example"], linux, &[PackageKind::AppImage], &auto);
+        assert_eq!(picked.map(|(asset, _)| asset.name.as_str()), Some("Some Publisher Name.AppImage"));
+        let newer = Release { tag: "v2.0".into(), assets: vec![file("example-2.0-linux-x86_64.AppImage")], ..Default::default() };
+        assert!(pick_asset_with(&newer, &["example"], linux, &[PackageKind::AppImage], &auto).is_none());
+        // Expired: it installs nothing, and the app stays bound, so not even a file its recipe would take.
+        let mut old = auto.clone();
+        old.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()).for_each(|entry| entry.expired = true);
+        for release in [&checked, &newer] {
+            assert!(pick_asset_with(release, &["example"], linux, &[PackageKind::AppImage], &old).is_none());
+            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, &old).is_none(), "nor as an update");
+        }
+    }
+
     #[test]
     fn an_unproven_app_installs_only_its_checked_package() {
         use crate::auto_check::{AutoCheck, AutoChecked, Source};
@@ -2307,8 +2351,12 @@ mod tests {
             asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
             kind: PackageKind::AppImage,
             sha256: sha.clone(),
+            size: 1,
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
+            expired: false,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);

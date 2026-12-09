@@ -17,6 +17,9 @@ TARGETS = (
     ("Windows x64", "windows", "x64"),
 )
 MIN_NEW_VERIFICATIONS = 20
+# The notes say how many apps the launcher installs on each system, the "Installa" key: the same number as
+# `python3 tools/controllo_automatico.py counts` ("dopo"), read from the release commit.
+INSTALL_TARGETS = (("Mac", "macos/arm64"), ("Linux", "linux/x64"), ("Windows", "windows/x64"))
 
 
 def read_json(commit, filename):
@@ -87,6 +90,23 @@ def catalog_counts(commit, with_versions=True):
     return len(ids), listed, proof
 
 
+def install_key_counts(commit, today=None):
+    """{sistema: app con Installa} al commit: le verificate più gli esiti freschi del controllo automatico che accendono il
+    tasto, contati da `controllo_automatico.counts`, la stessa funzione di `controllo_automatico.py counts`."""
+    verified = read_json(commit, f"{TAURI}/verified-platforms.json")
+    auto_file = f"{TAURI}/auto-checked-platforms.json"
+    present = subprocess.run(["git", "cat-file", "-e", f"{commit}:{auto_file}"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode == 0
+    auto = read_json(commit, auto_file) if present else {}
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import controllo_automatico
+
+        rows = controllo_automatico.counts(verified, auto, today)
+    finally:
+        sys.path.remove(str(ROOT / "tools"))
+    return {label: rows[key]["dopo"] for label, key in INSTALL_TARGETS}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ref", help="Commit or tag used to build the release")
@@ -106,6 +126,7 @@ def main():
             if total < MIN_NEW_VERIFICATIONS:
                 progress = ", ".join(f"{label} +{delta}" for label, delta in deltas.items())
                 raise ValueError(f"catalog release target not reached ({total}/{MIN_NEW_VERIFICATIONS}; {progress})")
+        with_key = install_key_counts(commit)
         version = read_json(commit, f"{TAURI}/tauri.conf.json")["version"]
     except (ValueError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
@@ -117,8 +138,7 @@ def main():
     if args.changes:
         print(args.changes.read_text(encoding="utf-8").strip(), end="\n\n")
     print(f"### Catalogo · {catalog_size} schede\n")
-    for label, ids in counts.items():
-        print(f"- **{label}** — {len(ids)} app controllate in automatico.")
+    print("Si installano con un clic: " + ", ".join(f"{label} {count}" for label, count in with_key.items()) + ".")
     print("\nUsa **Si installano qui** per vedere quali app puoi scaricare sul tuo computer.")
     print(f"\nCodice usato per la build: `{commit}`.")
 

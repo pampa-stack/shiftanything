@@ -9,7 +9,8 @@
 # Variabili d'ambiente, tutte facoltative:
 #   SHIFT_COPIA_AUTOMATICA  copia dedicata (predefinita: $HOME/shiftanything-automatico; si crea con `gh repo clone pampa-stack/shiftanything`)
 #   SHIFT_CACHE_AUTOMATICA  cartella che ricorda i giri (predefinita: $HOME/.cache/shiftanything-automatico)
-# Esce con 2 se la copia manca, 3 se un altro giro è in corso, 5 se la copia ha modifiche a mano, 6 se lo lanci da root, 1 se lo script Python
+# Il PATH di launchd e systemd è quasi vuoto: lo script aggiunge i posti di Homebrew e di cargo e, prima di cominciare, dice quali strumenti mancano (exit 7).
+# Esce con 7 se manca uno strumento, 2 se la copia manca, 3 se un altro giro è in corso, 5 se la copia ha modifiche a mano, 6 se lo lanci da root, 1 se lo script Python
 # si ferma o `gh pr create` fallisce. Si installa solo come servizio dell'utente (`systemctl --user`, docs/giri-automatici.md): da root non parte.
 set -euo pipefail
 
@@ -19,6 +20,18 @@ main() {
   if [ "$(id -u)" = 0 ]; then
     echo "Il giro automatico non parte da root: installa le unità con systemctl --user (docs/giri-automatici.md)" >&2
     exit 6
+  fi
+  # launchd parte con /usr/bin:/bin:/usr/sbin:/sbin: né brew né cargo si troverebbero (il giro fallirebbe a metà).
+  export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:$PATH"
+  local servono=(git gh python3 flock)
+  if [ "$nome" = "controllo-mensile" ]; then servono+=(cargo); fi
+  local mancano=() cmd
+  for cmd in "${servono[@]}"; do
+    command -v "$cmd" >/dev/null 2>&1 || mancano+=("$cmd")
+  done
+  if [ "${#mancano[@]}" -gt 0 ]; then
+    echo "Mancano questi strumenti nel PATH ($PATH): ${mancano[*]}. Su Mac: brew install gh flock python; cargo con rustup." >&2
+    exit 7
   fi
   local copia="${SHIFT_COPIA_AUTOMATICA:-$HOME/shiftanything-automatico}"
   local cache="${SHIFT_CACHE_AUTOMATICA:-$HOME/.cache/shiftanything-automatico}"

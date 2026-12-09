@@ -3,6 +3,7 @@ import io
 import json
 import os
 import signal
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -342,7 +343,13 @@ class TestUnitaEWrapper(unittest.TestCase):
         finto = "import os, sys\nprint('giro finto', sys.argv[1:])\nsys.exit(int(os.environ.get('FINTO_USCITA', '0')))\n"
         with tempfile.TemporaryDirectory() as t:
             _, copia = repo_con_origine(t, {"tools/app_nuove_trending.py": finto, "tools/controllo_automatico_mensile.py": finto})
-            ambiente = {**os.environ, "SHIFT_COPIA_AUTOMATICA": str(copia), "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
+            stub = Path(t) / "stub"
+            stub.mkdir()
+            for nome_stub in ("gh", "cargo"):  # il wrapper ora vuole gh e cargo nel PATH: qui bastano finti
+                (stub / nome_stub).write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                (stub / nome_stub).chmod(0o755)
+            ambiente = {**os.environ, "PATH": f"{stub}:{os.environ['PATH']}", "SHIFT_COPIA_AUTOMATICA": str(copia),
+                        "SHIFT_CACHE_AUTOMATICA": str(Path(t) / "cache")}
             wrapper = str(RADICE / "deploy" / "giro-con-pr.sh")
 
             def giro(nome, uscita="0", extra=()):
@@ -358,6 +365,20 @@ class TestUnitaEWrapper(unittest.TestCase):
             self.assertEqual(giro("app-nuove").returncode, 5)
             (copia / "a-mano.txt").unlink()
             self.assertEqual(giro("boh").returncode, 64)
+
+    def test_senza_strumenti_nel_path_il_wrapper_dice_quali_mancano_e_il_plist_ha_un_path(self):
+        with tempfile.TemporaryDirectory() as t:
+            vuoto = Path(t) / "vuoto"
+            vuoto.mkdir()
+            for nome_cmd in ("bash", "env", "id", "dirname"):
+                (vuoto / nome_cmd).symlink_to(shutil.which(nome_cmd))
+            giro = subprocess.run([str(vuoto / "bash"), str(RADICE / "deploy" / "giro-con-pr.sh"), "controllo-mensile"],
+                                  env={"PATH": str(vuoto), "HOME": str(Path(t) / "casa")}, capture_output=True, text=True, check=False)
+            self.assertEqual(giro.returncode, 7, giro.stderr)
+            for strumento in ("gh", "python3", "cargo"):
+                self.assertIn(strumento, giro.stderr)
+        plist = (RADICE / "deploy" / "it.promptica.shiftanything-controllo-mensile.plist").read_text(encoding="utf-8")
+        self.assertRegex(plist, r"<key>PATH</key><string>[^<]*/opt/homebrew/bin[^<]*</string>")
 
 
 if __name__ == "__main__":

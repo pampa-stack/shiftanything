@@ -33,6 +33,15 @@ fn supported(platform: Platform, kind: PackageKind) -> bool {
     }
 }
 
+/// The installed copy an update is asked for: the app's release repository and ids, the system, the version on the disk.
+#[derive(Clone, Copy, Debug)]
+pub struct Copy<'a> {
+    pub repo: &'a str,
+    pub stems: &'a [&'a str],
+    pub platform: Platform,
+    pub installed: Option<&'a crate::version::Version>,
+}
+
 /// The package of `release` an installed copy may be updated to.
 #[derive(Debug)]
 pub struct Live<'a> {
@@ -60,6 +69,36 @@ struct Earlier {
     kind: PackageKind,
     mac: Option<MacIdentity>,
     archive: Option<ArchiveShape>,
+}
+
+/// The reviewed package of the installed version, when the tables of receipts have one: the release it came from is
+/// the new tag with the installed version in place of the new one.
+fn earlier_receipt(
+    repo: &str,
+    release: &Release,
+    version: &str,
+    installed: &crate::version::Version,
+    platform: Platform,
+    allowed: &[PackageKind],
+) -> Option<Earlier> {
+    let old = installed.to_string();
+    let mut tags = vec![release.tag.replace(version, &old), format!("v{old}"), old.clone()];
+    tags.dedup();
+    for tag in tags {
+        for asset in crate::release::reviewed_assets_of(repo, &tag) {
+            let kind = match (platform.os, asset.name.rsplit('.').next().unwrap_or_default()) {
+                (Os::Windows, "zip") => PackageKind::PortableZip,
+                (Os::Windows, "exe") => PackageKind::SetupExe,
+                (Os::MacOs, "dmg") => PackageKind::Dmg,
+                (Os::Linux, "AppImage") => PackageKind::AppImage,
+                _ => continue,
+            };
+            if allowed.contains(&kind) {
+                return Some(Earlier { tag, asset: asset.name, kind, mac: None, archive: None });
+            }
+        }
+    }
+    None
 }
 
 /// `Some(None)`: the app has an earlier package that offers nothing (a rule this version lacks).
@@ -112,20 +151,16 @@ fn official(repo: &str, release: &Release, asset: &Asset) -> bool {
 /// The package of `release` an installed copy of the app (`stems`, repository `repo`) may be updated to. `auto` is the
 /// run's list of checks, whose entry for the app (of any tag, expired or not) says its format, folder shape and pinned
 /// publisher; an app of a reviewed recipe goes by the newest receipt of that recipe.
-pub fn package<'a>(
-    auto: &AutoChecked,
-    repo: &str,
-    stems: &[&str],
-    platform: Platform,
-    release: &'a Release,
-    kinds: &[PackageKind],
-) -> Option<Live<'a>> {
+pub fn package<'a>(auto: &AutoChecked, copy: Copy<'_>, release: &'a Release, kinds: &[PackageKind]) -> Option<Live<'a>> {
+    let Copy { repo, stems, platform, installed } = copy;
     let version = stable(release)?;
     let allowed: Vec<PackageKind> = kinds.iter().copied().filter(|kind| supported(platform, *kind)).collect();
     if allowed.is_empty() {
         return None;
     }
-    if let Some(earlier) = earlier(auto, repo, stems, platform) {
+    let found = earlier(auto, repo, stems, platform)
+        .or_else(|| installed.and_then(|installed| earlier_receipt(repo, release, &version, installed, platform, &allowed)).map(Some));
+    if let Some(earlier) = found {
         let earlier = earlier.filter(|earlier| allowed.contains(&earlier.kind))?;
         let name = renamed(repo, &earlier, &version);
         let asset = release.assets.iter().find(|asset| asset.name == name && official(repo, release, asset))?;
@@ -169,8 +204,8 @@ fn derived<'a>(release: &Release, asset: &'a Asset, kind: PackageKind, mac: Opti
 }
 
 /// Whether `asset` is the package [`package`] finds in `release`: what an install of an update re-asks.
-pub fn accepts(auto: &AutoChecked, repo: &str, stems: &[&str], platform: Platform, release: &Release, asset: &Asset, kind: PackageKind) -> bool {
-    package(auto, repo, stems, platform, release, &[kind]).is_some_and(|live| live.asset == asset && live.kind == kind)
+pub fn accepts(auto: &AutoChecked, copy: Copy<'_>, release: &Release, asset: &Asset, kind: PackageKind) -> bool {
+    package(auto, copy, release, &[kind]).is_some_and(|live| live.asset == asset && live.kind == kind)
 }
 
 #[cfg(test)]
@@ -208,7 +243,8 @@ mod tests {
     }
 
     fn pick(auto: &AutoChecked, release: &Release) -> Option<String> {
-        package(auto, REPO, &["alpha"], LINUX, release, &[PackageKind::AppImage]).map(|live| live.asset.name.clone())
+        package(auto, Copy { repo: REPO, stems: &["alpha"], platform: LINUX, installed: None }, release, &[PackageKind::AppImage])
+            .map(|live| live.asset.name.clone())
     }
 
     #[test]
@@ -216,7 +252,7 @@ mod tests {
         let auto = list(PackageKind::AppImage, "v1.0.0", "Alpha_1.0.0_amd64.AppImage");
         let new = release("v1.1.0", vec![asset("v1.1.0", "Alpha_1.1.0_amd64.AppImage", Some(&"b".repeat(64)))]);
         assert_eq!(pick(&auto, &new).as_deref(), Some("Alpha_1.1.0_amd64.AppImage"));
-        let live = package(&auto, REPO, &["alpha"], LINUX, &new, &[PackageKind::AppImage]).unwrap();
+        let live = package(&auto, Copy { repo: REPO, stems: &["alpha"], platform: LINUX, installed: None }, &new, &[PackageKind::AppImage]).unwrap();
         assert_eq!((live.entry.tag.as_str(), live.entry.sha256.as_str()), ("v1.1.0", "b".repeat(64).as_str()));
     }
 
@@ -245,7 +281,7 @@ mod tests {
     fn the_format_of_the_installed_copy_is_kept() {
         let auto = list(PackageKind::AppImage, "v1.0.0", "Alpha_1.0.0_amd64.AppImage");
         let new = release("v1.1.0", vec![asset("v1.1.0", "Alpha_1.1.0_amd64.AppImage", Some(&"b".repeat(64)))]);
-        assert!(package(&auto, REPO, &["alpha"], LINUX, &new, &[PackageKind::Deb]).is_none());
+        assert!(package(&auto, Copy { repo: REPO, stems: &["alpha"], platform: LINUX, installed: None }, &new, &[PackageKind::Deb]).is_none());
     }
 
     #[test]
@@ -260,7 +296,9 @@ mod tests {
         );
         assert_eq!(pick(&AutoChecked::new(), &new).as_deref(), Some("alpha-0.24.4-linux-x86_64.AppImage"));
         let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
-        assert!(package(&AutoChecked::new(), REPO, &["alpha"], mac, &new, &[PackageKind::Dmg]).is_none());
+        assert!(
+            package(&AutoChecked::new(), Copy { repo: REPO, stems: &["alpha"], platform: mac, installed: None }, &new, &[PackageKind::Dmg]).is_none()
+        );
     }
 
     #[test]
@@ -295,11 +333,15 @@ mod tests {
         let auto = mac_list(identity.clone());
         let sha = "d".repeat(64);
         let new = release("v1.1.0", vec![asset("v1.1.0", "Alpha-1.1.0.dmg", Some(&sha))]);
-        let live = package(&auto, REPO, &["alpha"], MAC, &new, &[PackageKind::Dmg]).expect("offered");
+        let live =
+            package(&auto, Copy { repo: REPO, stems: &["alpha"], platform: MAC, installed: None }, &new, &[PackageKind::Dmg]).expect("offered");
         assert_eq!((live.kind, live.entry.mac), (PackageKind::Dmg, Some(identity)));
         let bare = release("v1.1.0", vec![asset("v1.1.0", "Alpha-1.1.0.dmg", None)]);
-        assert!(package(&auto, REPO, &["alpha"], MAC, &bare, &[PackageKind::Dmg]).is_none());
-        assert!(package(&auto, REPO, &["alpha"], MAC, &new, &[PackageKind::MacZip]).is_none(), "another format");
+        assert!(package(&auto, Copy { repo: REPO, stems: &["alpha"], platform: MAC, installed: None }, &bare, &[PackageKind::Dmg]).is_none());
+        assert!(
+            package(&auto, Copy { repo: REPO, stems: &["alpha"], platform: MAC, installed: None }, &new, &[PackageKind::MacZip]).is_none(),
+            "another format"
+        );
     }
 
     /// #495: every reviewed folder package (`.tar.gz`, `.zip`, `.deb` unpacked) and system `.deb` of Linux x64 follows a
@@ -329,11 +371,36 @@ mod tests {
                 continue;
             }
             let hashed = with(Some("f".repeat(64)));
-            let found = package(&AutoChecked::new(), recipe.repo, &stems, LINUX, &hashed, &kinds);
+            let found = package(&AutoChecked::new(), Copy { repo: recipe.repo, stems: &stems, platform: LINUX, installed: None }, &hashed, &kinds);
             assert_eq!(found.map(|l| l.asset.name.clone()), Some(name.clone()), "{}", recipe.id);
-            assert!(package(&AutoChecked::new(), recipe.repo, &stems, LINUX, &with(None), &kinds).is_none(), "{}", recipe.id);
+            assert!(
+                package(&AutoChecked::new(), Copy { repo: recipe.repo, stems: &stems, platform: LINUX, installed: None }, &with(None), &kinds)
+                    .is_none(),
+                "{}",
+                recipe.id
+            );
             seen += 1;
         }
         assert!(seen > 0, "no reviewed folder package has its version in its name");
+    }
+
+    /// #495: an app whose installed version has a reviewed package (a receipt) continues that line of package in the
+    /// author's newer release: the file with the version replaced, with its published hash.
+    #[test]
+    fn a_reviewed_package_of_the_installed_version_gives_the_line_to_follow() {
+        let repo = "luckjiawei/frpc-desktop";
+        let name = "Frpc-Desktop_9.9.9_universal.dmg";
+        let sha = "9".repeat(64);
+        let url = format!("{}v9.9.9/{name}", download_prefix(repo));
+        let new = Release {
+            tag: "v9.9.9".into(),
+            version: crate::version::parse("9.9.9"),
+            assets: vec![Asset { name: name.into(), size: 5, url, sha256: Some(sha) }],
+            ..Default::default()
+        };
+        let installed = crate::version::parse("2.1.1");
+        let copy = |installed| Copy { repo, stems: &["frpc-desktop"], platform: MAC, installed };
+        let live = package(&AutoChecked::new(), copy(installed.as_ref()), &new, &[PackageKind::Dmg]).expect("follows the reviewed line");
+        assert_eq!(live.asset.name, name);
     }
 }

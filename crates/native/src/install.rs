@@ -447,7 +447,7 @@ fn check_reviewed_linux_package(
     release: &Release,
     asset: &Asset,
     kind: PackageKind,
-    installed: bool,
+    installed: Option<&Installed>,
     paths: &Paths,
 ) -> Result<(), String> {
     let followed = || live_update_bound(app, release, asset, kind, installed);
@@ -500,7 +500,7 @@ fn install_at_with_profile(
             archive_tree::check_system(app, layout, job.paths)?;
         }
     }
-    check_reviewed_linux_package(app, release, asset, kind, existing.is_some(), job.paths)?;
+    check_reviewed_linux_package(app, release, asset, kind, existing, job.paths)?;
     if kind == PackageKind::MacTarGz {
         let ruffle = artcraft_launcher_core::curated::RUFFLE;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
@@ -677,7 +677,7 @@ fn install_at_with_profile(
     // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
     // person's own account by the generic install, whatever its format.
     #[cfg(windows)]
-    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing.is_some());
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind, existing);
     let result = match kind {
         #[cfg(windows)]
         PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
@@ -1031,26 +1031,23 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
 
 /// Whether this install is the update of a copy already installed to the package its author's release now passes
 /// ([`artcraft_launcher_core::live_update`]): the same question the offer asked, asked again before anything is fetched.
-fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, installed: bool) -> bool {
+fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, copy: Option<&Installed>) -> bool {
     let stems: Vec<&str> = app.stems().collect();
-    installed
+    copy.is_some()
         && artcraft_launcher_core::Platform::current().is_some_and(|platform| {
-            artcraft_launcher_core::live_update::accepts(
-                &artcraft_launcher_core::auto_check::active(),
-                app.release_repository(),
-                &stems,
+            let target = artcraft_launcher_core::live_update::Copy {
+                repo: app.release_repository(),
+                stems: &stems,
                 platform,
-                release,
-                asset,
-                kind,
-            )
+                installed: copy.and_then(|copy| copy.version.as_ref()),
+            };
+            artcraft_launcher_core::live_update::accepts(&artcraft_launcher_core::auto_check::active(), target, release, asset, kind)
         })
 }
-
 /// The package must be one the app's recipes bind, or the update of an installed copy that follows its author. On a Mac the
 /// copy on the disk must be signed by the team the new package is checked against.
 fn bind_or_follow_author(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, existing: Option<&Installed>) -> Result<(), String> {
-    if !live_update_bound(app, release, asset, kind, existing.is_some()) {
+    if !live_update_bound(app, release, asset, kind, existing) {
         return bind_artifact_version(app, release, asset);
     }
     match existing {

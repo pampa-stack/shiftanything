@@ -509,9 +509,21 @@ pub fn pick_asset_for_update<'a>(
     platform: Platform,
     kinds: &[PackageKind],
 ) -> Option<(&'a Asset, PackageKind)> {
+    pick_asset_for_update_from(release, stems, platform, kinds, None)
+}
+
+/// [`pick_asset_for_update`] knowing the installed version, so a reviewed package of that version can say which line of
+/// package the newer release continues ([`crate::live_update`]).
+pub fn pick_asset_for_update_from<'a>(
+    release: &'a Release,
+    stems: &[&str],
+    platform: Platform,
+    kinds: &[PackageKind],
+    installed: Option<&crate::version::Version>,
+) -> Option<(&'a Asset, PackageKind)> {
     let auto = crate::auto_check::active();
     pick_asset_inner(release, stems, platform, kinds, official_craft_suite(stems), &auto)
-        .or_else(|| live_asset(release, stems, platform, kinds, &auto))
+        .or_else(|| live_asset(release, stems, platform, kinds, &auto, installed))
 }
 
 /// The package an installed copy follows to the author's newer release, checked now ([`crate::live_update`]):
@@ -522,9 +534,11 @@ fn live_asset<'a>(
     platform: Platform,
     kinds: &[PackageKind],
     auto: &crate::auto_check::AutoChecked,
+    installed: Option<&crate::version::Version>,
 ) -> Option<(&'a Asset, PackageKind)> {
     let repo = stems.iter().find_map(|id| crate::CraftApp::by_id(id))?.release_repository();
-    crate::live_update::package(auto, repo, stems, platform, release, kinds).map(|live| (live.asset, live.kind))
+    crate::live_update::package(auto, crate::live_update::Copy { repo, stems, platform, installed }, release, kinds)
+        .map(|live| (live.asset, live.kind))
 }
 
 fn pick_asset_inner<'a>(
@@ -1154,17 +1168,33 @@ pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
 /// counts: its distro packages are published too, but they are not what the receipt covers, so
 /// a release whose AppImage has no receipt is "without a package" and the check falls back.
 pub fn has_package_for(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
-    has_package_for_inner(app, release, platform, false)
+    has_package_for_inner(app, release, platform, false, None)
 }
 
 /// [`has_package_for`] for a copy that is already installed (#204): the offer gate does not
 /// apply, so the stand-in check (#105) still finds a release with a package for an installed
 /// app on a system where it is no longer offered.
 pub fn has_package_for_update(app: &crate::CraftApp, release: &Release, platform: Platform) -> bool {
-    has_package_for_inner(app, release, platform, true)
+    has_package_for_inner(app, release, platform, true, None)
 }
 
-fn has_package_for_inner(app: &crate::CraftApp, release: &Release, platform: Platform, for_update: bool) -> bool {
+/// [`has_package_for_update`] knowing the installed version.
+pub fn has_package_for_update_from(
+    app: &crate::CraftApp,
+    release: &Release,
+    platform: Platform,
+    installed: Option<&crate::version::Version>,
+) -> bool {
+    has_package_for_inner(app, release, platform, true, installed)
+}
+
+fn has_package_for_inner(
+    app: &crate::CraftApp,
+    release: &Release,
+    platform: Platform,
+    for_update: bool,
+    installed: Option<&crate::version::Version>,
+) -> bool {
     let stems: Vec<&str> = app.stems().collect();
     let mut kinds: Vec<PackageKind> = platform
         .download_kinds()
@@ -1177,7 +1207,7 @@ fn has_package_for_inner(app: &crate::CraftApp, release: &Release, platform: Pla
         kinds.retain(|kind| *kind == PackageKind::AppImage);
     }
     if for_update {
-        pick_asset_for_update(release, &stems, platform, &kinds).is_some()
+        pick_asset_for_update_from(release, &stems, platform, &kinds, installed).is_some()
     } else {
         pick_asset(release, &stems, platform, &kinds).is_some()
     }

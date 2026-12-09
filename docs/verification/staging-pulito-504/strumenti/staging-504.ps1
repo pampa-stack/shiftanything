@@ -117,11 +117,20 @@ Set-Content "$Probe\stay.txt" '200' -Encoding ASCII
 Gen "install w7staging W7Staging nsis $Setup w7-1 $Sha $Size"
 "OUTCOME stay => $(if ($global:LastCode -eq 0 -and $global:LastText -match 'PASS install') { 'INSTALLED' } else { 'REFUSED' })"
 Staging-Count AFTER_STAY_INSTALL
+"### into the live setup folder: a deletable file and a junction (both mine)"
+$liveDir = (Get-ChildItem -LiteralPath $Staging -Force | Where-Object { $_.Name -like 'generic-w7staging-*' }).FullName
+Set-Content "$liveDir\data.cab" 'data' -Encoding ASCII
+New-Item -ItemType Directory -Force "$W\junction-inner-target" | Out-Null
+Set-Content "$W\junction-inner-target\keep2.txt" 'do not touch' -Encoding ASCII
+& cmd.exe /c mklink /J "$liveDir\jlink" "$W\junction-inner-target" | Out-Null
 "### the sweep leaves the running setup alone, at any age"
 Gen 'sweep'
 Staging-Count AFTER_SWEEP_WHILE_RUNNING
 $liveLeft = @(Get-ChildItem -LiteralPath $Staging -Force | Where-Object { $_.Name -like 'generic-w7staging-*' })
 if ($liveLeft.Count -ne 1) { throw "LIVE_SETUP_FOLDER_TAKEN_OR_DUPLICATED count=$($liveLeft.Count)" }
+if (-not (Test-Path -LiteralPath "$liveDir\data.cab")) { throw 'LIVE_SETUP_FILE_TAKEN' }
+if ((Get-Item -LiteralPath "$liveDir\jlink" -Force -ErrorAction SilentlyContinue).LinkType -ne 'Junction') { throw 'LIVE_SETUP_JUNCTION_TOUCHED' }
+if (-not (Test-Path -LiteralPath "$W\junction-inner-target\keep2.txt")) { throw 'INNER_JUNCTION_TARGET_TOUCHED' }
 "STAY_PROCESSES_FROM_STAGING (must be mine: owner W7Std, --stay 200, image under staging):"
 $stay = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
   $_.CommandLine -like '*--stay 200*' -and $_.ExecutablePath -like "$Staging*" })
@@ -138,10 +147,12 @@ Gen 'sweep'
 Staging-Count AFTER_SWEEP
 $goneLeft = @(Get-ChildItem -LiteralPath $Staging -Force | Where-Object { $_.Name -like 'generic-w7staging-*' })
 if ($goneLeft.Count -ne 0) { throw "STAY_FOLDER_REMAINS count=$($goneLeft.Count)" }
+if (-not (Test-Path -LiteralPath "$W\junction-inner-target\keep2.txt")) { throw 'INNER_JUNCTION_TARGET_TOUCHED_ON_RETRY' }
 Remove-Item -LiteralPath "$Probe\stay.txt" -Force -ErrorAction SilentlyContinue
-"### the junction goes away with its target (mine, made by this proof)"
+"### the junctions go away with their targets (mine, made by this proof)"
 & cmd.exe /c rmdir "$Staging\generic-junction"
 Remove-Item -LiteralPath "$W\junction-target" -Recurse -Force
-"JUNCTION_CLEANED=$(((-not (Test-Path -LiteralPath "$Staging\generic-junction")) -and (-not (Test-Path -LiteralPath "$W\junction-target"))))"
+Remove-Item -LiteralPath "$W\junction-inner-target" -Recurse -Force
+"JUNCTION_CLEANED=$(((-not (Test-Path -LiteralPath "$Staging\generic-junction")) -and (-not (Test-Path -LiteralPath "$W\junction-target")) -and (-not (Test-Path -LiteralPath "$W\junction-inner-target"))))"
 "ACCOUNT_FOLDER_LEFT=$(Test-Path -LiteralPath $Folder)"
 "### done"

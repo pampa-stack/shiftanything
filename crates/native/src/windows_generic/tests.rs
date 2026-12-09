@@ -953,10 +953,33 @@ fn the_staged_folder_is_removed_after_its_handles_are_closed() {
     let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
     staged.finalize("setup.exe", &package).unwrap();
     assert!(staged.held.is_some(), "the checked file is held while the setup runs");
-    // The real removal runs here: closing first is what lets it take the folder.
+    assert!(staged.lock.is_some(), "the staging lock is held while the setup runs");
+    // The handles go first (our own would trip the gate), then the real removal runs.
     staged.remove_dir();
-    assert!(staged.held.is_none(), "the handle is closed by the removal");
+    assert!(staged.held.is_none() && staged.lock.is_none(), "the handles are closed by the removal");
     assert!(!staged.dir.exists(), "the staged folder is gone");
+}
+
+#[cfg(unix)]
+#[test]
+fn remove_dir_takes_nothing_while_a_file_is_in_use() {
+    let world = World::new();
+    let bytes = nsis_bytes();
+    let package = entry(&bytes, Kind::Nsis);
+    let mut staged = stage(&world.file(&bytes), &package, &world.paths, APP.id).unwrap();
+    staged.finalize("setup.exe", &package).unwrap();
+    // A setup still running from the staged file, like the stay program in the live proof: the owner's removal
+    // runs the sweep's same check first and takes nothing, not even the files nobody holds.
+    std::fs::write(staged.dir.join("data.cab"), b"data").unwrap();
+    let guard = std::fs::OpenOptions::new().read(true).write(true).open(staged.dir.join("setup.exe")).unwrap();
+    rustix::fs::flock(&guard, rustix::fs::FlockOperation::LockExclusive).unwrap();
+    staged.remove_dir();
+    assert!(staged.dir.join("data.cab").exists(), "nothing is taken while a file is in use");
+    assert!(staged.dir.join("setup.exe").exists(), "not even the file that is free until the owner is gone");
+    drop(guard);
+    // Its owner is gone now: the same call retries the whole folder and takes it.
+    staged.remove_dir();
+    assert!(!staged.dir.exists(), "the retry removes the folder");
 }
 
 #[test]
@@ -986,19 +1009,98 @@ fn the_startup_sweep_removes_only_generic_folders_inside_staging() {
     sweep_staging(&empty.paths);
 }
 
+/// The `cache` dir as a relative path that still resolves to it, without changing directory: `..` for every
+/// part of the current dir past the common root, then the rest of `cache`. Returns `None` past different roots.
+#[cfg(unix)]
+fn relative_to_here(target: &Path) -> Option<std::path::PathBuf> {
+    use std::path::Component;
+    let here = std::env::current_dir().ok()?;
+    let mut here_parts: Vec<Component> = here.components().collect();
+    let mut target_parts: Vec<Component> = target.components().collect();
+    while !here_parts.is_empty() && !target_parts.is_empty() && here_parts[0] == target_parts[0] {
+        here_parts.remove(0);
+        target_parts.remove(0);
+    }
+    if matches!(here_parts.first(), Some(Component::Prefix(_))) || matches!(target_parts.first(), Some(Component::Prefix(_))) {
+        return None;
+    }
+    let mut relative = std::path::PathBuf::new();
+    for _ in &here_parts {
+        relative.push("..");
+    }
+    for part in target_parts {
+        if let Component::Normal(name) = part {
+            relative.push(name);
+        } else {
+            return None;
+        }
+    }
+    Some(relative)
+}
+
 #[test]
-fn the_startup_sweep_needs_an_absolute_cache() {
+fn the_startup_sweep_needs_the_launcher_own_cache() {
     let world = World::new();
     let staging = world.paths.cache.join("staging");
     std::fs::create_dir_all(&staging).unwrap();
     let leftover = staging.join("generic-kopia-789-012");
     std::fs::create_dir(&leftover).unwrap();
-    // A cache the launcher never has (relative, escapable): nothing is touched.
+    // The launcher always has an absolute cache; a relative one is never swept, even resolving.
     let mut relative = world.paths.clone();
-    relative.cache = std::path::PathBuf::from("..").join(world.paths.cache.file_name().unwrap()).join("..").join("cache");
+    relative.cache = std::path::PathBuf::from("..").join("no-such-dir-504");
     assert!(!relative.cache.is_absolute());
+    assert!(staging_root(&relative.cache).is_none(), "a relative cache is never the launcher's own");
     sweep_staging(&relative);
     assert!(leftover.exists(), "with a relative cache the sweep touches nothing");
+    // The real cache resolves to itself with its own staging child.
+    let root = staging_root(&world.paths.cache).unwrap();
+    assert_eq!(root.1, root.0.join("staging"));
+    // A cache dir that resolves but has no staging child, and one that does not even exist.
+    for missing in [true, false] {
+        let mut elsewhere = world.paths.clone();
+        elsewhere.cache = world.root.path().join(if missing { "missing" } else { "bare" });
+        if !missing {
+            std::fs::create_dir(&elsewhere.cache).unwrap();
+        }
+        assert!(staging_root(&elsewhere.cache).is_none(), "a cache without its own staging is not swept");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_needs_an_absolute_cache_even_when_it_resolves() {
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    let leftover = staging.join("generic-kopia-345-678");
+    std::fs::create_dir(&leftover).unwrap();
+    // A relative cache that still points at the real one (`..` past the common root): removing the absolute
+    // check would resolve and sweep it, so the sweep must refuse it before resolving.
+    let Some(relative) = relative_to_here(&world.paths.cache) else {
+        return;
+    };
+    assert!(!relative.is_absolute() && staging_root(&relative).is_none());
+    let mut paths = world.paths.clone();
+    paths.cache = relative;
+    sweep_staging(&paths);
+    assert!(leftover.exists(), "a relative cache is never swept, even resolving");
+}
+
+#[cfg(unix)]
+#[test]
+fn the_startup_sweep_retries_a_file_without_write_permission() {
+    use std::os::unix::fs::PermissionsExt;
+    let world = World::new();
+    let staging = world.paths.cache.join("staging");
+    std::fs::create_dir_all(&staging).unwrap();
+    // A file an old setup left without write permission (an ACL from an elevated setup): no permission is not
+    // use, so the sweep tries it and, on a folder where unlinking works, takes the folder.
+    let blocked = staging.join("generic-kopia-135-790");
+    std::fs::create_dir(&blocked).unwrap();
+    std::fs::write(blocked.join("setup.exe"), b"program").unwrap();
+    std::fs::set_permissions(blocked.join("setup.exe"), std::fs::Permissions::from_mode(0o400)).unwrap();
+    sweep_staging(&world.paths);
+    assert!(!blocked.exists(), "a file without write permission does not strand its folder");
 }
 
 #[cfg(unix)]

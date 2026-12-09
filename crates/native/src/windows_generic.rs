@@ -180,6 +180,9 @@ struct Staged {
     file: PathBuf,
     /// The checked file, held open for reading and not shared for writing or deleting until the install is over.
     held: Option<std::fs::File>,
+    /// The staging lock, held from `stage` until the folder is removed: the per-file gate sees a folder whose lock
+    /// is still held as in use, so it never takes one a setup is still running from, at any age.
+    lock: Option<std::fs::File>,
 }
 
 impl Staged {
@@ -231,14 +234,43 @@ fn verify_held(file: &mut std::fs::File, package: &Package) -> Result<(), String
 }
 
 impl Staged {
-    /// Closes what the setup may still have open and removes the staging folder. The handles go first: on Windows a
-    /// file held without delete sharing blocks the removal and the folder stays on disk. A folder that cannot be
-    /// removed (a file is still open) is logged and left for the startup sweep, which retries it.
+    /// Closes what the setup may still have open and removes the staging folder, with the sweep's same check first:
+    /// a file the setup still uses stops the removal before anything is taken, so the setup never loses its files
+    /// and the sweep retries the whole folder later. The handles go first (our own would trip the gate), on Windows
+    /// a file held without delete sharing blocks what is left, and that is logged too.
     fn remove_dir(&mut self) {
         drop(self.held.take());
+        drop(self.lock.take());
+        if folder_in_use(&self.dir) {
+            log::warn!("{} is still in use; it will be removed at the next startup", self.dir.display());
+            return;
+        }
         if let Err(error) = remove_staged_dir(&self.dir) {
             log::warn!("couldn't remove {} ({error}); it will be removed at the next startup", self.dir.display());
         }
+    }
+}
+
+/// Takes the staging lock of `dir`, held from `stage` until the folder is removed: while it is held, the per-file
+/// gate sees the folder as in use, so neither the sweep nor another removal takes one a setup is still running
+/// from. The lock is released by closing the handle, so a dead owner never keeps it.
+fn acquire_staging_lock(dir: &Path) -> std::io::Result<std::fs::File> {
+    let lock = dir.join("lock");
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        std::fs::OpenOptions::new().read(true).write(true).create_new(true).share_mode(0).open(lock)
+    }
+    #[cfg(all(unix, not(windows)))]
+    {
+        let file = std::fs::OpenOptions::new().read(true).write(true).create_new(true).open(lock)?;
+        rustix::fs::flock(&file, rustix::fs::FlockOperation::LockExclusive).map_err(std::io::Error::from)?;
+        Ok(file)
+    }
+    #[cfg(not(any(unix, windows)))]
+    {
+        let _ = lock;
+        Err(std::io::Error::new(std::io::ErrorKind::Unsupported, "the staging lock is not supported here"))
     }
 }
 
@@ -269,19 +301,19 @@ impl Drop for Staged {
 }
 
 /// Opens `path` with no sharing: on Windows nobody else may have it open in any way, so a setup still running from
-/// it (its image, a file it holds) refuses this and the folder stays. Anything but an exclusive open counts as in
-/// use; the folder is then left for the next startup.
+/// it (its image, a file it holds) refuses this and the folder stays.
 fn exclusive_open(path: &Path) -> std::io::Result<()> {
     #[cfg(windows)]
     {
+        // share_mode(0) refuses while anyone else has the file open, whatever sharing they asked for.
         use std::os::windows::fs::OpenOptionsExt;
         std::fs::OpenOptions::new().read(true).write(true).share_mode(0).open(path).map(drop)
     }
     #[cfg(all(unix, not(windows)))]
     {
         // The launcher's setups run on Windows only; here an exclusive lock stands in for "in use", so the tests
-        // exercise the same gate with real calls: a file locked this way refuses the sweep like a running setup's
-        // file refuses it on Windows.
+        // exercise the same gate with real calls: a file locked this way refuses it like a running setup's file
+        // refuses it on Windows.
         let file = std::fs::OpenOptions::new().read(true).write(true).open(path)?;
         rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive).map_err(std::io::Error::from)?;
         Ok(())
@@ -293,9 +325,35 @@ fn exclusive_open(path: &Path) -> std::io::Result<()> {
     }
 }
 
+/// Whether `error` means someone is still using the file (rather than that it cannot be reached): a sharing
+/// violation or a byte-range lock on Windows, a conflicting lock elsewhere. Anything else (no permission, a file
+/// gone on its own) is not use: the removal tries it and fails loudly if it is really stuck, instead of skipping
+/// the folder at every startup forever.
+fn is_live_lock(error: &std::io::Error) -> bool {
+    #[cfg(windows)]
+    {
+        // ERROR_SHARING_VIOLATION (32) or ERROR_LOCK_VIOLATION (33); anything else is tried and logged.
+        error.raw_os_error().is_some_and(|code| code == 32 || code == 33)
+    }
+    #[cfg(not(windows))]
+    {
+        error.kind() == std::io::ErrorKind::WouldBlock
+    }
+}
+
+/// Whether the single file `path` counts as in use. A file that changed under us (gone) counts as in use: the
+/// folder is being touched concurrently, so it stays for the next startup.
+fn file_in_use(path: &Path) -> bool {
+    match exclusive_open(path) {
+        Ok(()) => false,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => true,
+        Err(error) => is_live_lock(&error),
+    }
+}
+
 /// Whether a setup may still be running from `dir`: every plain file in it, at any depth, must open with no
-/// sharing. A single file that refuses, or an entry that cannot be read, counts as in use. Links are never opened
-/// nor followed (the removal takes them by themselves); anything undecided keeps the folder for the next startup.
+/// sharing. A single file in use, or an entry that cannot be read, counts as in use. Links are never opened nor
+/// followed (the removal takes them by themselves); anything unreadable keeps the folder for the next startup.
 fn folder_in_use(dir: &Path) -> bool {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(current) = stack.pop() {
@@ -318,7 +376,7 @@ fn folder_in_use(dir: &Path) -> bool {
             }
             if kind.is_dir() {
                 stack.push(item.path());
-            } else if kind.is_file() && exclusive_open(&item.path()).is_err() {
+            } else if kind.is_file() && file_in_use(&item.path()) {
                 return true;
             }
         }
@@ -352,24 +410,32 @@ fn staging_target(staging_canon: &Path, staging: &Path, name: &std::ffi::OsStr) 
     Some(target)
 }
 
+/// The canonical staging folder for `cache`, or `None` when `cache` is not the launcher's own: the cache must be
+/// absolute, and the staging folder must resolve to exactly its `staging` child. A cache that resolves elsewhere
+/// (relative to wherever the process runs, or pointing at another folder) is never swept.
+fn staging_root(cache: &Path) -> Option<(PathBuf, PathBuf)> {
+    let staging = cache.join("staging");
+    if !staging.is_absolute() {
+        return None;
+    }
+    let (cache_canon, staging_canon) = (canonical(cache)?, canonical(&staging)?);
+    if staging_canon != cache_canon.join("staging") {
+        return None;
+    }
+    Some((cache_canon, staging_canon))
+}
+
 /// Removes the folders of previous setups (`generic-*`) left in the launcher's own staging folder, for example when
 /// a folder could not be removed because a file was still open. A folder a setup may still be running from is never
 /// touched: every file in it must open with no sharing, or the folder stays for the next startup. So does anything
 /// that cannot be read, resolved, or removed: the sweep retries it instead of leaving half a folder behind.
 pub fn sweep_staging(paths: &Paths) {
     let staging = paths.cache.join("staging");
-    if !staging.is_absolute() {
-        log::warn!("the staging folder is not absolute ({})", staging.display());
+    let Some((_, staging_canon)) = staging_root(&paths.cache) else {
+        log::warn!("the staging folder is not the launcher's own ({})", staging.display());
         return;
-    }
-    let (cache_canon, staging_canon) = match (canonical(&paths.cache), canonical(&staging)) {
-        (Some(cache), Some(staging)) => (cache, staging),
-        _ => {
-            log::warn!("couldn't resolve {}", staging.display());
-            return;
-        }
     };
-    if staging_canon != cache_canon.join("staging") || !is_real_folder(&staging) {
+    if !is_real_folder(&staging) {
         return;
     }
     let items = match std::fs::read_dir(&staging) {
@@ -420,7 +486,9 @@ fn stage(file: &Path, package: &Package, paths: &Paths, id: &str) -> Result<Stag
     let dir = paths.cache.join("staging").join(format!("generic-{id}-{}-{stamp}", std::process::id()));
     std::fs::create_dir_all(dir.parent().ok_or("no staging folder")?).map_err(|e| e.to_string())?;
     std::fs::create_dir(&dir).map_err(|e| e.to_string())?;
-    let staged = Staged { file: dir.join("package.bin"), dir, held: None };
+    // Taken at once, before anything slow: from now on the per-file gate sees this folder as in use.
+    let lock = acquire_staging_lock(&dir).map_err(|e| e.to_string())?;
+    let staged = Staged { file: dir.join("package.bin"), dir, held: None, lock: Some(lock) };
     let mut input = std::fs::File::open(file).map_err(|e| format!("couldn't read the downloaded file ({e})"))?;
     let mut output = std::fs::OpenOptions::new().write(true).create_new(true).open(&staged.file).map_err(|e| e.to_string())?;
     let mut hash = Sha256::new();

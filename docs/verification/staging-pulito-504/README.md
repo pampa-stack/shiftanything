@@ -7,7 +7,8 @@ non si apre (setup ancora vivo), la cartella non si tocca e si riprova al
 prossimo avvio. Solo cartelle `generic-*` dentro il proprio staging, per
 percorso canonico esatto (staging assoluto sotto la cache del launcher, niente
 `..`, niente junction sugli antenati o al posto della voce); le junction non
-si seguono mai (controllo reparse point su ogni voce) e si tolgono da sole.
+si seguono mai (controllo reparse point su ogni voce) e lo sweep non le toglie:
+la prova toglie le sue per percorso esatto, con `rmdir`.
 Binario `verify_windows_generic` costruito su AX42
 (`cargo build --release --example verify_windows_generic
 --target x86_64-pc-windows-gnu`, `CARGO_TARGET_DIR` nel worktree, dentro

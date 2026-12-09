@@ -1,6 +1,6 @@
-use super::CheckError;
 #[cfg(target_os = "linux")]
 use super::deb;
+use super::{CheckError, MANUAL_UPDATE};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 #[cfg(not(windows))]
 use std::path::Path;
@@ -41,7 +41,40 @@ const TARGET: &str = "windows-x86_64";
 
 #[derive(Clone)]
 pub(super) struct Channel {
+    /// The update file of THIS copy's key: `latest-<key ID>.json` (see `manifest_url`).
     endpoint: Url,
+    /// The ID of the compiled key, in the form minisign prints (`9BEADA6A1F5971CC`).
+    key_id: String,
+    /// Debug proof builds only: the endpoint is a loopback server with a self-made certificate.
+    trust_loopback: bool,
+}
+
+/// The ID of a minisign public key (the Tauri form: base64 of the two-line text), as minisign prints it.
+fn key_id(public_key: &str) -> Option<String> {
+    let text = STANDARD.decode(public_key.trim()).ok()?;
+    let record = STANDARD.decode(std::str::from_utf8(&text).ok()?.lines().nth(1)?).ok()?;
+    (record.len() == 42 && record.starts_with(b"Ed")).then(|| record[2..10].iter().rev().map(|byte| format!("{byte:02X}")).collect())
+}
+
+/// The ID of the key that made a signature (the contents of a `.sig` file, base64 of four lines): bytes 2..10 of its record.
+fn signature_key_id(signature: &str) -> Option<String> {
+    let text = STANDARD.decode(signature.trim()).ok()?;
+    let record = STANDARD.decode(std::str::from_utf8(&text).ok()?.lines().nth(1)?).ok()?;
+    (record.len() == 74 && (record.starts_with(b"ED") || record.starts_with(b"Ed")))
+        .then(|| record[2..10].iter().rev().map(|byte| format!("{byte:02X}")).collect())
+}
+
+/// Every key has its own update file next to the compiled `latest.json` address: `latest-<key ID>.json`. A key that changes later
+/// gets its own file, so a copy that trusts the old key keeps reading the file signed with it, and never one it cannot verify (#497).
+fn manifest_url(endpoint: &Url, key_id: &str) -> Option<Url> {
+    let mut url = endpoint.clone();
+    let mut segments = url.path_segments()?.map(str::to_owned).collect::<Vec<_>>();
+    if segments.last().map(String::as_str) != Some("latest.json") {
+        return None;
+    }
+    *segments.last_mut()? = format!("latest-{key_id}.json");
+    url.set_path(&segments.join("/"));
+    Some(url)
 }
 
 fn channel<'a>(endpoint: Option<&str>, public_key: Option<&'a str>) -> Result<(Channel, &'a str), &'static str> {
@@ -57,7 +90,9 @@ fn channel<'a>(endpoint: Option<&str>, public_key: Option<&'a str>) -> Result<(C
     let decoded = STANDARD.decode(public_key).map_err(|_| "channel_invalid")?;
     let decoded = std::str::from_utf8(&decoded).map_err(|_| "channel_invalid")?;
     minisign_verify::PublicKey::decode(decoded).map_err(|_| "channel_invalid")?;
-    Ok((Channel { endpoint }, public_key))
+    let key_id = key_id(public_key).ok_or("channel_invalid")?;
+    let endpoint = manifest_url(&endpoint, &key_id).ok_or("channel_invalid")?;
+    Ok((Channel { endpoint, key_id, trust_loopback: false }, public_key))
 }
 
 fn trusted_url(url: &Url) -> bool {
@@ -79,12 +114,30 @@ pub(super) fn configure(context: &mut Context<Wry>, isolated: bool) -> Result<Ch
     if isolated {
         return Err("channel_disabled");
     }
-    let (channel, public_key) = channel(ENDPOINT, PUBLIC_KEY)?;
+    let proof_key = proof_public_key();
+    let (mut channel, public_key) = channel(ENDPOINT, proof_key.as_deref().or(PUBLIC_KEY))?;
+    channel.trust_loopback = proof_key.is_some() && loopback(&channel.endpoint);
     if !check_only_proof() {
         installed_path().map_err(|_| "installation_unsupported")?;
     }
-    context.config_mut().plugins.0.insert("updater".into(), plugin_config(public_key));
+    context.config_mut().plugins.0.insert("updater".into(), plugin_config(public_key, channel.trust_loopback));
     Ok(channel)
+}
+
+/// Debug builds only, with `SHIFT_UPDATE_CHECK_PROOF=1`: a test key (`SHIFT_UPDATE_PROOF_PUBKEY`, a Tauri public key) in place of the
+/// compiled one, so a proof can sign its update files with a key made for the test and never with a real one. A release build has no
+/// such code: it is compiled only where debug assertions are on.
+#[cfg(debug_assertions)]
+fn proof_public_key() -> Option<String> {
+    check_only_proof().then(|| std::env::var("SHIFT_UPDATE_PROOF_PUBKEY").ok()).flatten()
+}
+#[cfg(not(debug_assertions))]
+fn proof_public_key() -> Option<String> {
+    None
+}
+
+fn loopback(url: &Url) -> bool {
+    matches!(url.host_str(), Some("127.0.0.1" | "localhost" | "[::1]"))
 }
 
 /// A debug build started with `SHIFT_UPDATE_CHECK_PROOF=1` checks for updates even where it is not the installed package, so a
@@ -95,10 +148,12 @@ fn check_only_proof() -> bool {
 }
 
 /// The updater plugin's settings. Its `Config` accepts unknown keys, so a misspelt flag would be dropped silently.
-fn plugin_config(public_key: &str) -> serde_json::Value {
+fn plugin_config(public_key: &str, trust_loopback: bool) -> serde_json::Value {
     serde_json::json!({
         "pubkey": public_key,
         "requireSignedVersion": true,
+        // Only a debug proof against its own loopback server (`Channel::trust_loopback`); false in every shipped build.
+        "dangerousAcceptInvalidCerts": trust_loopback,
     })
 }
 
@@ -163,14 +218,51 @@ pub(super) async fn check(app: &AppHandle, channel: Channel) -> Result<Option<Up
         .configure_client(|client| limits(client.https_only(true), DOWNLOAD_IDLE))
         .build()
         .map_err(invalid_channel)?;
-    let mut update = updater.check().await.map_err(|error| CheckError { code: "check_failed", reason: classify(&error) })?;
+    let mut update = match updater.check().await {
+        Ok(update) => update,
+        // The plugin ends with `ReleaseNotFound` after any answer that is not a success. Only a file that is not there (404) means this
+        // copy has no update file for its key; a server error is the server's, and is told as that.
+        Err(tauri_plugin_updater::Error::ReleaseNotFound)
+            if file_is_missing(limits(client_for(&channel), DOWNLOAD_IDLE), &channel.endpoint).await =>
+        {
+            return Err(CheckError { code: MANUAL_UPDATE, reason: "manual" });
+        }
+        Err(error) => return Err(CheckError { code: "check_failed", reason: classify(&error) }),
+    };
     if let Some(update) = &mut update {
-        if !trusted_download(&channel.endpoint, &update.download_url) || update.signature.trim().is_empty() {
+        if !trusted_download(&channel.endpoint, &update.download_url) {
             return Err(CheckError { code: "release_invalid", reason: "release" });
+        }
+        // A file signed by another key than the one compiled in cannot be installed by this copy: say so now, not after the download.
+        if update.signature.trim().is_empty() || signature_key_id(&update.signature).as_deref() != Some(channel.key_id.as_str()) {
+            return Err(CheckError { code: MANUAL_UPDATE, reason: "manual" });
         }
         update.timeout = Some(DOWNLOAD_TOTAL);
     }
     Ok(update)
+}
+
+fn client_for(channel: &Channel) -> reqwest::ClientBuilder {
+    let client = reqwest::Client::builder().timeout(Duration::from_secs(15)).user_agent("ShiftAnything-update-check");
+    if channel.trust_loopback { client.danger_accept_invalid_certs(true) } else { client.https_only(true) }
+}
+
+/// Whether the server says the update file is not there (404 or 410). Any other answer, or none, is not «missing».
+async fn file_is_missing(client: reqwest::ClientBuilder, url: &Url) -> bool {
+    let Ok(client) = client.build() else { return false };
+    client.get(url.clone()).send().await.is_ok_and(|response| matches!(response.status().as_u16(), 404 | 410))
+}
+
+/// Why a download failed, as the window says it. A signature that does not verify (or does not name the signed version) means
+/// this copy cannot take this update at all: the same word as a file signed by another key. The rest is the line or the disk.
+fn install_error(error: &tauri_plugin_updater::Error) -> &'static str {
+    use tauri_plugin_updater::Error;
+    match error {
+        Error::Minisign(_) | Error::Base64(_) | Error::SignatureUtf8(_) | Error::SignedVersionMismatch { .. } | Error::MissingSignedVersion => {
+            MANUAL_UPDATE
+        }
+        _ => "download_or_signature_failed",
+    }
 }
 
 /// A downloaded package whose signature and signed version the updater plugin verified.
@@ -184,7 +276,7 @@ pub(super) struct Staged {
 
 pub(super) async fn install(update: Update) -> Result<Staged, &'static str> {
     let path = installed_path().map_err(|_| "installation_unsupported")?;
-    let bytes = update.download(|_, _| {}, || {}).await.map_err(|_| "download_or_signature_failed")?;
+    let bytes = update.download(|_, _| {}, || {}).await.map_err(|error| install_error(&error))?;
     #[cfg(windows)]
     {
         let _ = path;
@@ -398,8 +490,8 @@ mod tests {
     #[cfg(target_os = "linux")]
     use super::elevated_error;
     use super::{
-        DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, STANDARD, channel, classify, limits, nsis_setup, plugin_config, trusted_download, trusted_url,
-        unreadable_content,
+        DOWNLOAD_IDLE, DOWNLOAD_TOTAL, Duration, MANUAL_UPDATE, STANDARD, channel, classify, file_is_missing, install_error, limits, manifest_url,
+        nsis_setup, plugin_config, signature_key_id, trusted_download, trusted_url, unreadable_content,
     };
     use base64::Engine as _;
 
@@ -424,7 +516,7 @@ mod tests {
         let script = include_str!("../../frontend/native.js");
         let codes = [elevated_error(Some(126)), elevated_error(Some(127)), elevated_error(super::super::deb::dedicated_exit_code("package_changed"))];
         assert_eq!(codes, ["installation_cancelled", "installation_permissions", "package_changed"]);
-        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed"]) {
+        for code in codes.into_iter().chain(["release_invalid", "download_or_signature_failed", MANUAL_UPDATE]) {
             let line = script
                 .lines()
                 .find(|line| line.trim_start().starts_with(&format!("{code}:")))
@@ -439,8 +531,12 @@ mod tests {
 
     #[test]
     fn the_plugin_reads_the_signed_version_requirement() {
-        let config: tauri_plugin_updater::Config = serde_json::from_value(plugin_config("bWluaXNpZ24=")).unwrap();
+        let config: tauri_plugin_updater::Config = serde_json::from_value(plugin_config("bWluaXNpZ24=", false)).unwrap();
         assert!(config.require_signed_version);
+        // A shipped build never trusts a certificate the system does not; only a debug proof against its own loopback server does.
+        assert!(!config.dangerous_accept_invalid_certs);
+        let proof: tauri_plugin_updater::Config = serde_json::from_value(plugin_config("bWluaXNpZ24=", true)).unwrap();
+        assert!(proof.dangerous_accept_invalid_certs && proof.require_signed_version);
         assert_eq!(config.pubkey, "bWluaXNpZ24=");
         assert!(!config.allow_downgrades);
     }
@@ -776,8 +872,107 @@ mod tests {
         let key = real_key();
         let padded = format!("  {key}\n");
         let (channel, accepted) = channel(Some(URL), Some(&padded)).unwrap();
-        assert_eq!(channel.endpoint.as_str(), URL);
+        // The channel reads the update file of its own key, not the compiled `latest.json`.
+        assert_eq!(channel.endpoint.as_str(), "https://example.invalid/latest-E7620F1842B4E81F.json");
         assert_eq!(accepted, key);
+    }
+
+    const GITHUB_ENDPOINT: &str = "https://github.com/pampa-stack/shiftanything/releases/latest/download/latest.json";
+
+    /// #497: a copy reads the update file that has its own key's ID in the name, so a key that changes later has its own file and the
+    /// copies that trust the old key keep reading theirs. Without this, every key reads `latest.json` and one of the two fails.
+    #[test]
+    fn a_copy_reads_the_update_file_named_after_its_compiled_key() {
+        let (recorded, _) = channel(Some(GITHUB_ENDPOINT), Some(RECORDED_KEY)).unwrap();
+        assert_eq!(recorded.endpoint.as_str(), "https://github.com/pampa-stack/shiftanything/releases/latest/download/latest-9BEADA6A1F5971CC.json");
+        assert_eq!(recorded.key_id, "9BEADA6A1F5971CC");
+        // The same address with the retired key (2507AFA05790C9FB) gives another file: no key reads another key's file.
+        let (retired, _) = channel(Some(GITHUB_ENDPOINT), Some(RETIRED_KEY)).unwrap();
+        assert_eq!(retired.key_id, "2507AFA05790C9FB");
+        assert_ne!(recorded.endpoint, retired.endpoint);
+        // An address that is not the `latest.json` of a release is a broken build, not a file to guess a name for.
+        for endpoint in ["https://github.com/pampa-stack/shiftanything/releases/latest/download/other.json", "https://example.invalid/"] {
+            assert_eq!(channel(Some(endpoint), Some(RECORDED_KEY)).err(), Some("channel_invalid"), "{endpoint}");
+        }
+        // The folder is kept, whatever it is.
+        let url = manifest_url(&"https://a.invalid:8443/x/y/latest.json".parse().unwrap(), "0011223344556677").unwrap();
+        assert_eq!(url.as_str(), "https://a.invalid:8443/x/y/latest-0011223344556677.json");
+    }
+
+    /// A minisign signature file as Tauri writes it (base64 of four lines), with the key ID and bytes made up: enough to read the ID.
+    fn signature_of(id: u64) -> String {
+        let mut record = b"ED".to_vec();
+        record.extend(id.to_le_bytes());
+        record.extend([7; 64]);
+        STANDARD.encode(format!(
+            "untrusted comment: t\n{}\ntrusted comment: timestamp:1\tversion:0.28.0\n{}\n",
+            STANDARD.encode(record),
+            STANDARD.encode([9; 64])
+        ))
+    }
+
+    /// The check says «this copy cannot take it» for a file signed by another key before any download, and reads the right one.
+    #[test]
+    fn the_key_that_signed_an_update_is_read_from_its_signature_and_compared_with_the_compiled_one() {
+        let (channel, _) = channel(Some(GITHUB_ENDPOINT), Some(RECORDED_KEY)).unwrap();
+        assert_eq!(signature_key_id(&signature_of(0x9BEA_DA6A_1F59_71CC)).as_deref(), Some(channel.key_id.as_str()));
+        assert_eq!(signature_key_id(&signature_of(0x2507_AFA0_5790_C9FB)).as_deref(), Some("2507AFA05790C9FB"));
+        assert_ne!(signature_key_id(&signature_of(0x2507_AFA0_5790_C9FB)).as_deref(), Some(channel.key_id.as_str()));
+        for broken in ["", "not base64!", &STANDARD.encode("one line"), &STANDARD.encode("a\nb\nc\nd")] {
+            assert_eq!(signature_key_id(broken), None, "{broken:?}");
+        }
+    }
+
+    /// The signature check is the plugin's, at the download; what is ours is the word the window gets when it fails.
+    #[test]
+    fn a_signature_that_does_not_verify_is_told_apart_from_a_line_that_broke() {
+        use tauri_plugin_updater::Error;
+        for error in [
+            Error::Minisign(minisign_verify::Error::InvalidSignature),
+            Error::Minisign(minisign_verify::Error::UnexpectedKeyId),
+            Error::SignedVersionMismatch { signed: "0.27.0".into(), announced: "0.28.0".into() },
+            Error::MissingSignedVersion,
+            Error::SignatureUtf8("x".into()),
+        ] {
+            assert_eq!(install_error(&error), MANUAL_UPDATE, "{error}");
+        }
+        assert_eq!(install_error(&Error::Network("Download request failed with status: 503".into())), "download_or_signature_failed");
+        assert_eq!(install_error(&Error::Io(std::io::Error::other("disk"))), "download_or_signature_failed");
+    }
+
+    /// A server that answers every request with one status line and an empty body. Returns its address.
+    fn answer_with(status: u16) -> std::net::SocketAddr {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            while let Ok((mut socket, _)) = listener.accept() {
+                let _ = socket.read(&mut [0u8; 2048]);
+                let _ = socket.write_all(format!("HTTP/1.1 {status} X\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").as_bytes());
+            }
+        });
+        address
+    }
+
+    /// The plugin gives `ReleaseNotFound` for every answer that is not a success: only «not there» means no update file for this key;
+    /// a server that is down or busy says nothing about the file.
+    #[test]
+    fn a_missing_update_file_is_told_apart_from_a_server_that_is_busy_or_down() {
+        let probe = |status: u16| {
+            let url: tauri::Url = format!("http://{}/latest-0011223344556677.json", answer_with(status)).parse().unwrap();
+            tauri::async_runtime::block_on(file_is_missing(reqwest::Client::builder(), &url))
+        };
+        assert!(probe(404), "the file is not there");
+        assert!(probe(410));
+        for status in [200, 500, 502, 503, 403, 429] {
+            assert!(!probe(status), "{status} is not «missing»");
+        }
+        let closed = {
+            let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+            listener.local_addr().unwrap()
+        };
+        let url: tauri::Url = format!("http://{closed}/x.json").parse().unwrap();
+        assert!(!tauri::async_runtime::block_on(file_is_missing(reqwest::Client::builder(), &url)), "no answer is not «missing»");
     }
 
     #[test]
@@ -958,7 +1153,8 @@ mod tests {
         for after in ["apply(", "nsis_setup(", "Staged {"] {
             assert!(install.find(after).is_none_or(|at| at > download), "{after} must come after the verified download");
         }
-        assert!(install.contains("download_or_signature_failed"), "a failed download or signature must stop the install");
+        assert!(install.contains("install_error(&error)"), "a failed download or signature must stop the install, told by `install_error`");
+        assert!(function("fn install_error(").contains("download_or_signature_failed"), "a download that fails is not an install");
         assert!(!install.contains("download_url") && !install.contains("reqwest"), "the package must come only from the plugin's verified download");
         let check = function("pub(super) async fn check(");
         assert!(check.contains("trusted_download(&channel.endpoint, &update.download_url)"), "a package from another host must be refused");

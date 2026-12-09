@@ -21,7 +21,9 @@ usage() {
     'WINDOWS_SETUP comes from packaging/windows/release-nsis.ps1, WINDOWS_SHA256 from its windows-receipt.json.' \
     'SHIFT_LAUNCHER_UPDATE_PUBKEY, the key compiled into the launchers, must be packaging/updater-public-key.txt.' \
     'All updater signatures must match SHIFT_UPDATER_SIGNING_PUBKEY, the key the previous launchers trust;' \
-    'it defaults to SHIFT_LAUNCHER_UPDATE_PUBKEY and differs only in a release that changes the key (packaging/RELEASE.md).'
+    'it defaults to SHIFT_LAUNCHER_UPDATE_PUBKEY and differs only in a release that changes the key (packaging/RELEASE.md).' \
+    'Each launcher reads latest-<ID of its key>.json: the script writes the file of the signing key (and of the compiled key in a bridge release).' \
+    'SHIFT_KEY_BRIDGE_FILES, colon-separated, lists the latest-<ID>.json files of earlier keys still in use; they are carried into the release.'
 }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }
 if [[ $# = 1 && ( "$1" = --help || "$1" = -h ) ]]; then usage; exit 0; fi
@@ -217,6 +219,21 @@ if len(key_ids) != 1:
     sys.exit("The updater assets were signed by different keys.")
 (assets / "latest.json").write_text(json.dumps({"version": version, "platforms": platforms}, indent=2) + "\n")
 PY
+# One update file per key (#497): a launcher reads latest-<ID of its compiled key>.json, so a key that changes later never leaves a copy
+# with a file it cannot verify. latest.json stays for the launchers up to 0.27.1 (packaging/RELEASE.md, «Chiave degli aggiornamenti»).
+# bash 3.2 (the macOS default) has no mapfile. A failure inside <( ) is not seen, so the names are taken from a command substitution.
+key_names="$(python3 "$here/file-per-chiave.py" make "$version" "$assets" "$SHIFT_UPDATER_SIGNING_PUBKEY" "$SHIFT_LAUNCHER_UPDATE_PUBKEY")" \
+  || fail 'Could not make the update file of the key.'
+if [[ -n "${SHIFT_KEY_BRIDGE_FILES:-}" ]]; then
+  IFS=: read -r -a bridge_files <<< "$SHIFT_KEY_BRIDGE_FILES"
+  carried="$(python3 "$here/file-per-chiave.py" carry "$version" "$assets" "${bridge_files[@]}")" \
+    || fail 'A file of an earlier key cannot be carried into this release.'
+  key_names="$key_names"$'\n'"$carried"
+fi
+key_files=()
+while IFS= read -r name; do key_files+=("$name"); done <<< "$key_names"
+[[ ${#key_files[@]} -ge 1 ]] || fail 'Expected the update file of the key.'
+python3 "$here/file-per-chiave.py" check "$version" "$assets" "$SHIFT_LAUNCHER_UPDATE_PUBKEY" >/dev/null || fail 'The update files of the keys are not consistent.'
 # Fixed download names (#485): four byte-for-byte copies without the version, so releases/latest/download/<name> never changes. They
 # have rows in SHA256SUMS.txt with the hash of the versioned file; latest.json and the .sig files do not name them.
 fixed_names="$(python3 "$here/link-fissi.py" make "$version" "$assets" "$dmg")" || fail 'Could not make the fixed download names.'
@@ -226,13 +243,13 @@ while IFS= read -r name; do fixed+=("$name"); done <<< "$fixed_names"
 [[ ${#fixed[@]} = 4 ]] || fail 'Expected four fixed download names.'
 (
   cd "$assets"
-  shasum -a 256 "$mac_name" "$mac_name.sig" "$linux_name" "$linux_name.sig" "$portable_name" "$windows_name" "$windows_name.sig" "${fixed[@]}" latest.json > SHA256SUMS.txt
+  shasum -a 256 "$mac_name" "$mac_name.sig" "$linux_name" "$linux_name.sig" "$portable_name" "$windows_name" "$windows_name.sig" "${fixed[@]}" latest.json "${key_files[@]}" > SHA256SUMS.txt
   shasum -a 256 -c SHA256SUMS.txt
 )
 python3 "$here/link-fissi.py" check "$version" "$assets" "$expected_dmg_hash" || fail 'The fixed download names do not match the versioned files.'
 # A fresh directory reserves the destination. The manifest is exposed only once its assets exist.
 mkdir -- "$output"
-for file in "$mac_name" "$mac_name.sig" "$linux_name" "$linux_name.sig" "$portable_name" "$windows_name" "$windows_name.sig" "${fixed[@]}" SHA256SUMS.txt latest.json; do
+for file in "$mac_name" "$mac_name.sig" "$linux_name" "$linux_name.sig" "$portable_name" "$windows_name" "$windows_name.sig" "${fixed[@]}" SHA256SUMS.txt latest.json "${key_files[@]}"; do
   mv -- "$assets/$file" "$output/$file"
 done
 printf 'PASS local updater assets ready for GitHub release v%s in %s\n' "$version" "$output"

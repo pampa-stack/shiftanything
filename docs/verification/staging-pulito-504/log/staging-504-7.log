@@ -1,0 +1,82 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+BUILT-FROM commit=eeb913b1fa4d9f6f04d8b090aaaa5373a5881a15 launcher-binary-sha256=10065a57f8bbbee7fda07c524c07aafa1dbc89473c139bddff8bb746b8bb8cc5
+### standard user
+STD_USER=W7Std IN_ADMINISTRATORS=False
+STD_HKLM_WRITE exit=1 ERROR: Access is denied. 
+STAND_IN_SETUP sha256=0cce6184a76ff13d704920ef02a4221a71c3b4fd645187d51356e3ab5674a82e bytes=259600
+### pre-clean: the lock-less folder the half removal of the previous punta left (exact path, mine)
+STAGING BASELINE COUNT=1 MINE=0
+STAGING BASELINE ITEM generic-portmaster-1468-1796850357660458600
+### 1 the clean setup installs
+  | ACCEPT kind=SetupExe path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe registered_version=-
+  | PASS install W7Staging NSIS setup version=w7-1 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe
+  EXIT=0 SECONDS=0.4
+OUTCOME install-1 => INSTALLED
+STAGING AFTER_INSTALL COUNT=1 MINE=0
+STAGING AFTER_INSTALL ITEM generic-portmaster-1468-1796850357660458600
+### 2 installing again is refused (already installed)
+  | Error: "W7Staging is already installed by the launcher. Remove it first."
+  EXIT=1 SECONDS=0.1
+OUTCOME install-2 => REFUSED
+STAGING AFTER_REFUSAL COUNT=1 MINE=0
+STAGING AFTER_REFUSAL ITEM generic-portmaster-1468-1796850357660458600
+### 3 removal takes it back
+  | PASS remove W7Staging
+  EXIT=0 SECONDS=0.4
+OUTCOME remove => REMOVED
+ACCOUNT_FOLDER_LEFT=False
+STAGING AFTER_REMOVE COUNT=1 MINE=0
+STAGING AFTER_REMOVE ITEM generic-portmaster-1468-1796850357660458600
+### 3.5 a junction inside staging is not followed by the sweep
+JUNCTION_LINKTYPE=Junction
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=3 after=2
+  | SWEEP_LEFT generic-junction
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  EXIT=0 SECONDS=0.1
+JUNCTION_AFTER_SWEEP_LINKTYPE=Junction
+JUNCTION_TARGET_LEFT=True
+JUNCTION_DIR_LEFT=True
+REAL_LEFTOVER_LEFT=False
+### 4 a zip with two programs at its root is refused after it was checked
+AMBIGUOUS_ZIP sha256=c7530daa36748ce0af15b436c47bc67ed3c8fcef1186535a263322b536df81a5 bytes=256
+  | Error: "W7Zip's ZIP does not have one program at its root the launcher can name, so it was not unpacked."
+  EXIT=1 SECONDS=0.1
+OUTCOME zip => REFUSED
+STAGING AFTER_ZIP_REFUSAL COUNT=2 MINE=0
+STAGING AFTER_ZIP_REFUSAL ITEM generic-junction
+STAGING AFTER_ZIP_REFUSAL ITEM generic-portmaster-1468-1796850357660458600
+### 5 the installer leaves an app open (a detached program that waits 200 s)
+  | started detached app that stays 200 s: 2492
+  | ACCEPT kind=SetupExe path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe registered_version=-
+  | PASS install W7Staging NSIS setup version=w7-1 path=C:\Users\W7Std\AppData\Local\ShiftAnything\apps\w7staging\w7app.exe
+  EXIT=0 SECONDS=0.4
+OUTCOME stay => INSTALLED
+STAGING AFTER_STAY_INSTALL COUNT=3 MINE=1
+STAGING AFTER_STAY_INSTALL ITEM generic-junction
+STAGING AFTER_STAY_INSTALL ITEM generic-portmaster-1468-1796850357660458600
+STAGING AFTER_STAY_INSTALL ITEM generic-w7staging-5820-1796856337255020500
+### the sweep leaves the running setup alone, at any age
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=3 after=3
+  | SWEEP_LEFT generic-junction
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  | SWEEP_LEFT generic-w7staging-5820-1796856337255020500
+  EXIT=0 SECONDS=0.1
+STAGING AFTER_SWEEP_WHILE_RUNNING COUNT=3 MINE=1
+STAGING AFTER_SWEEP_WHILE_RUNNING ITEM generic-junction
+STAGING AFTER_SWEEP_WHILE_RUNNING ITEM generic-portmaster-1468-1796850357660458600
+STAGING AFTER_SWEEP_WHILE_RUNNING ITEM generic-w7staging-5820-1796856337255020500
+STAY_PROCESSES_FROM_STAGING (must be mine: owner W7Std, --stay 200, image under staging):
+STAY pid=2492 owner=W7Std path=C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-w7staging-5820-1796856337255020500\setup.exe cmd="C:\Users\W7Std\AppData\Local\ShiftAnything\staging\generic-w7staging-5820-1796856337255020500\setup.exe" --stay 200
+STOPPED_MY_STAY 2492
+### the next startup takes the folder the open file kept
+  | SWEEP staging=C:\Users\W7Std\AppData\Local\ShiftAnything\staging before=3 after=2
+  | SWEEP_LEFT generic-junction
+  | SWEEP_LEFT generic-portmaster-1468-1796850357660458600
+  EXIT=0 SECONDS=0.1
+STAGING AFTER_SWEEP COUNT=2 MINE=0
+STAGING AFTER_SWEEP ITEM generic-junction
+STAGING AFTER_SWEEP ITEM generic-portmaster-1468-1796850357660458600
+### the junction goes away with its target (mine, made by this proof)
+JUNCTION_CLEANED=True
+ACCOUNT_FOLDER_LEFT=True
+### done

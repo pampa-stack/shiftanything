@@ -98,6 +98,9 @@ Gen 'sweep'
 "JUNCTION_TARGET_LEFT=$(Test-Path -LiteralPath "$W\junction-target\keep.txt")"
 "JUNCTION_DIR_LEFT=$(Test-Path -LiteralPath "$Staging\generic-junction")"
 "REAL_LEFTOVER_LEFT=$(Test-Path -LiteralPath "$Staging\generic-504old-1")"
+if ((Get-Item -LiteralPath "$Staging\generic-junction" -Force -ErrorAction SilentlyContinue).LinkType -ne 'Junction') { throw 'JUNCTION_GONE_OR_CHANGED' }
+if (-not (Test-Path -LiteralPath "$W\junction-target\keep.txt")) { throw 'JUNCTION_TARGET_TOUCHED' }
+if (Test-Path -LiteralPath "$Staging\generic-504old-1") { throw 'REAL_LEFTOVER_STAYS' }
 "### 4 a zip with two programs at its root is refused after it was checked"
 New-Item -ItemType Directory -Force "$W\zip-src" | Out-Null
 Set-Content "$W\zip-src\helper1.exe" 'MZ stand-in one' -Encoding ASCII
@@ -117,6 +120,8 @@ Staging-Count AFTER_STAY_INSTALL
 "### the sweep leaves the running setup alone, at any age"
 Gen 'sweep'
 Staging-Count AFTER_SWEEP_WHILE_RUNNING
+$liveLeft = @(Get-ChildItem -LiteralPath $Staging -Force | Where-Object { $_.Name -like 'generic-w7staging-*' })
+if ($liveLeft.Count -ne 1) { throw "LIVE_SETUP_FOLDER_TAKEN_OR_DUPLICATED count=$($liveLeft.Count)" }
 "STAY_PROCESSES_FROM_STAGING (must be mine: owner W7Std, --stay 200, image under staging):"
 $stay = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
   $_.CommandLine -like '*--stay 200*' -and $_.ExecutablePath -like "$Staging*" })
@@ -131,6 +136,8 @@ Start-Sleep 5
 "### the next startup takes the folder the open file kept"
 Gen 'sweep'
 Staging-Count AFTER_SWEEP
+$goneLeft = @(Get-ChildItem -LiteralPath $Staging -Force | Where-Object { $_.Name -like 'generic-w7staging-*' })
+if ($goneLeft.Count -ne 0) { throw "STAY_FOLDER_REMAINS count=$($goneLeft.Count)" }
 Remove-Item -LiteralPath "$Probe\stay.txt" -Force -ErrorAction SilentlyContinue
 "### the junction goes away with its target (mine, made by this proof)"
 & cmd.exe /c rmdir "$Staging\generic-junction"

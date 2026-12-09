@@ -1,20 +1,22 @@
 # Prova dal vivo della #504 nella VM A (staging dei setup)
 
-Punta provata: `5d58f882` (ramo `f/staging-pulito-504`), dopo la revisione #511:
-`Staged` chiude lucchetto e `held` prima di togliere la cartella; lo sweep
-all'avvio (`sweep_staging`) toglie solo cartelle `generic-*` dentro il proprio
-staging, per percorso canonico esatto (niente `..`, niente junction sugli
-antenati), e solo se il lucchetto è libero o se la cartella senza lucchetto è
-più vecchia di un'ora: una cartella di un setup ancora in corso non si tocca,
-a nessuna età. La rimozione tiene il `lock` per ultimo, così una metà fallita
-si riprova al prossimo avvio. Binario `verify_windows_generic` costruito su AX42
+Punta provata: `eeb913b1` (ramo `f/staging-pulito-504`), dopo la seconda revisione #511:
+niente lucchetti né soglie di età. Prima di cancellare una cartella `generic-*`
+lo sweep apre OGNI file al suo interno con `share_mode(0)`: se anche uno solo
+non si apre (setup ancora vivo), la cartella non si tocca e si riprova al
+prossimo avvio. Solo cartelle `generic-*` dentro il proprio staging, per
+percorso canonico esatto (staging assoluto sotto la cache del launcher, niente
+`..`, niente junction sugli antenati o al posto della voce); le junction non
+si seguono mai (controllo reparse point su ogni voce) e si tolgono da sole.
+Binario `verify_windows_generic` costruito su AX42
 (`cargo build --release --example verify_windows_generic
 --target x86_64-pc-windows-gnu`, `CARGO_TARGET_DIR` nel worktree, dentro
 `systemd-run --user --scope`, `flock ~/lavori/cargo.lock` e `nice -n 10`),
 consegna con [strumenti/ship-504.sh](strumenti/ship-504.sh) (`ship N`),
-SHA-256 controllato nel guest ([built-from-6-generic.txt](built-from-6-generic.txt)).
+SHA-256 controllato nel guest ([built-from-7-generic.txt](built-from-7-generic.txt)).
 Ogni sessione di prova dentro `flock ~/lavori/vm-a.lock`, una alla volta;
-nessun dialogo cliccato, nessuna cattura.
+nessun dialogo cliccato, nessuna cattura. Lo script fallisce (throw) se resta
+qualcosa di mio o se la junction viene toccata.
 
 Come la prova della #484 (bozza #499, cartella `punta-2dd4cbec`): stesse
 istruzioni d'accesso, console Administrator elevata, launcher girato come utente
@@ -25,8 +27,8 @@ NSIS), nessun pacchetto reale, nessuna GUI.
 ## Esito
 
 Staging contato: `C:\Users\W7Std\AppData\Local\ShiftAnything\staging`,
-cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-6.log](log/staging-504-6.log);
-[log/staging-504-5.log](log/staging-504-5.log) la punta precedente).
+cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-7.log](log/staging-504-7.log);
+[log/staging-504-6.log](log/staging-504-6.log) e [log/staging-504-5.log](log/staging-504-5.log) le punte precedenti).
 
 | Caso | Esito | Staging dopo |
 |---|---|---|
@@ -36,7 +38,7 @@ cartelle `generic-*` prima e dopo ogni esito ([log/staging-504-6.log](log/stagin
 | 3 rimuovi | RIMOSSO, cartella e record tolti | mie 0 |
 | 3.5 junction `generic-junction` in staging + avanzo vero con lock libero | sweep `before=3 after=2`: junction intatta (`LinkType=Junction` prima e dopo), destinazione intatta, avanzo tolto | junction intatta |
 | 4 zip con due programmi in radice | RIFIUTATO dopo il controllo (`does not have one program at its root`), a handle tenuto aperto | mie 0 |
-| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO (su main non c'è il rifiuto per app aperta: è della #484, non mergiata); sweep mentre gira: `before=3 after=3`, cartella intatta (PID 1440, proprietario `W7Std`); dopo lo stop + `sweep`: `before=3 after=2` | 1 mentre gira, **0 dopo** |
+| 5 setup che lascia un'app aperta (`--stay 200`, gira dall'immagine in staging) | INSTALLATO (su main non c'è il rifiuto per app aperta: è della #484, non mergiata); sweep mentre gira: `before=3 after=3`, cartella intatta (PID 2492, proprietario `W7Std`, throw se la toglie); dopo lo stop + `sweep` (throw se resta): `before=3 after=2` | 1 mentre gira, **0 dopo** |
 
 Pulizia finale ([log/staging-504-remove6.log](log/staging-504-remove6.log)):
 `remove` RIMOSSO, cartella e record tolti; resta solo la cartella straniera

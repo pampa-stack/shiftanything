@@ -1,10 +1,10 @@
 # Prova dal vivo dell'installazione generica per utente (Windows)
 
-Prova **della funzione** `windows_generic::install` / `remove` (`crates/native/src/windows_generic.rs`), non verifica delle app: la funzione prende i dati di un pacchetto (tag, file, SHA-256, dimensione, tipo) e il file scaricato, e lo installa solo per l'utente. Nella VM A (Windows 11 x64) come **utente standard** `W5Std` (fuori dal gruppo Administrators; password a caso in memoria, mai scritta; `reg add HKLM` gli dà «Accesso negato»), con il verificatore `verify_windows_generic` costruito dal commit della PR e la riga `BUILT-FROM` in ogni passo di ogni log (verificata da [`controlla-ciclo.py`](strumenti/controlla-ciclo.py): una riga per passo, uguali, come il record [built-from-5.txt](built-from-5.txt), nessun errore). Il pacchetto è scaricato nel guest dal suo indirizzo web, confrontato con lo SHA-256 misurato sull'host, e poi dato alla funzione.
+Prova **della funzione** `windows_generic::install` / `remove` (`crates/native/src/windows_generic.rs`), non verifica delle app: la funzione prende i dati di un pacchetto (tag, file, SHA-256, dimensione, tipo) e il file scaricato, e lo installa solo per l'utente. Nella VM A (Windows 11 x64) come **utente standard** `W5Std` (fuori dal gruppo Administrators; password a caso in memoria, mai scritta; `reg add HKLM` gli dà «Accesso negato»), con il verificatore `verify_windows_generic` costruito dal commit della PR e la riga `BUILT-FROM` in ogni passo di ogni log (verificata da [`controlla-ciclo.py`](strumenti/controlla-ciclo.py): una riga per passo, uguali, come il record [built-from-6.txt](built-from-6.txt), nessun errore). Il pacchetto è scaricato nel guest dal suo indirizzo web, confrontato con lo SHA-256 misurato sull'host, e poi dato alla funzione.
 
 Per ogni app tre passi: **a** scarica, riconosce il tipo dal contenuto (`identify`, che per un MSI stampa anche il `PRODUCT_CODE` letto dal pacchetto) e installa; **b** rimuove; **c** cerca ciò che resta. Le istantanee di HKLM, Program Files e ProgramData sono quelle di primo livello degli strumenti di W3: **non sono la garanzia** (la garanzia è il token non elevato, vedi `docs/windows-installa-generico.md`).
 
-**Il verificatore dei log buoni** è della build 5, commit `77552b70`. Dopo quella build è cambiato solo un'asserzione di un test (`is_multiple_of`), non il codice che gira.
+**Il verificatore dei log buoni** è della build 6, commit `27221d9c`, costruito dal commit pulito della PR.
 
 | Pacchetto (candidata non verificata) | Tipo riconosciuto dal file | Esito | Log |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Per ogni app tre passi: **a** scarica, riconosce il tipo dal contenuto (`identif
 
 I tre `PRODUCT_CODE` letti dal codice Rust coincidono con quelli di un lettore Python indipendente, e quello di Nuclear con la chiave che Windows ha registrato.
 
-**Politica `AlwaysInstallElevated`:** un giro di Nuclear con la politica accesa nel guest (poi tolta) mostra che l'MSI è rifiutato prima di avviare `msiexec` (log [nuclear-policy](nuclear-policy/cycle.log)).
+**Politica `AlwaysInstallElevated`:** un giro di Nuclear con la politica accesa nel guest (`HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer`, valore 1; la chiave non c'era, la ho creata e poi tolta: «POLICY_OFF key_exists=False») mostra che l'MSI è rifiutato **prima di avviare `msiexec`**, con la frase della politica e nessun resto (log [nuclear-policy](nuclear-policy/cycle.log)).
 
 **Cosa non ha provato:** un MSI che si installi davvero per utente. Dei tre MSI delle candidate provati, nessuno lo è. Quel percorso (argomenti `ALLUSERS=2 MSIINSTALLPERUSER=1`, registrazione per utente, rimozione col codice prodotto) è provato solo dai test con un sistema finto, non dal vivo.
 
@@ -30,8 +30,9 @@ I tre `PRODUCT_CODE` letti dal codice Rust coincidono con quelli di un lettore P
 
 - `strumenti/`: come W3 (`w5common.ps1`, `build.sh` + `build-job.ps1` con la riga BUILT-FROM, `cycle.sh` a tre passi, `make-jobs.py`, `controlla-ciclo.py`), adattati a `verify_windows_generic`.
 - `apps-config/`: i dati dei cinque pacchetti (indirizzo, SHA-256 e byte misurati sull'host).
-- `built-from-1.txt` … `built-from-5.txt`: i record delle build; i log buoni sono della **build 5**.
+- `built-from-1.txt` … `built-from-6.txt`: i record delle build; i log buoni sono della **build 6**.
 - Giri precedenti, tenuti perché dicono cosa è cambiato; **non contano come prova**:
   - `primo-giro-job-sbagliato/` (build 1): un errore **del job** (perdeva l'output del verificatore); è lì che si è visto l'MSI di Nuclear scrivere in HKLM.
   - `giro-build-2-prima-della-revisione/` (build 2): prima delle correzioni della revisione di sicurezza.
+  - `giro-build-5-prima-del-secondo-controllo/` (build 5): prima della seconda revisione (rollback controllato, politica `AlwaysInstallElevated`).
   - `giro-build-4-lettore-troppo-severo/` (build 4): dopo le correzioni, con il lettore del ProductCode che rifiutava i due MSI dall'ultimo settore corto.

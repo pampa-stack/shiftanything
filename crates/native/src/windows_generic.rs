@@ -8,7 +8,9 @@
 //! gets the rights of the person running the launcher and no more, and cannot ask Windows for others. The before/after
 //! comparison of the machine's areas (the keys of `HKLM\...\Uninstall` and the folders at the top of Program Files and
 //! ProgramData) sees only those first-level names: it is a detector of the common cases, to tell the person and take back
-//! what it can, not a proof. What it takes back of an MSI is only the product the package itself names.
+//! what it can, not a proof. What it takes back of an MSI is only the product the package itself names. One policy changes
+//! what "not elevated" means for an MSI: with `AlwaysInstallElevated` on, Windows Installer installs every package with system
+//! rights even for a normal user, so an MSI is refused while it is on ([`System::always_install_elevated`]).
 //!
 //! What this never does: elevate, install for the whole computer, run a program it did not identify from its own
 //! bytes, run a file other than the one whose SHA-256 it checked, or run an uninstaller that is not inside the
@@ -70,6 +72,9 @@ pub trait System {
     fn user_entries(&self) -> Vec<Registered>;
     /// The machine's areas.
     fn machine(&self) -> MachineState;
+    /// Whether the policy `AlwaysInstallElevated` is on in the machine's or the account's policies: Windows Installer then
+    /// runs every package with system rights, whoever starts it.
+    fn always_install_elevated(&self) -> bool;
 }
 
 /// What the caller sees before an install is final, to refuse it: the record, and the version the program registered.
@@ -312,11 +317,7 @@ fn machine_changes(before: &MachineState, after: &MachineState) -> Vec<String> {
 }
 
 fn machine_refusal(app: &CraftApp, changes: &[String]) -> String {
-    format!(
-        "{}'s installer wrote for the whole computer ({}), which the launcher does not do. It was not kept; check Windows Settings, Apps if it is still listed there.",
-        app.name,
-        changes.join(", ")
-    )
+    format!("{}'s installer wrote for the whole computer ({}), which the launcher does not do.", app.name, changes.join(", "))
 }
 
 /// The uninstall entries that appeared during a run.
@@ -488,21 +489,37 @@ fn install_setup(
             kind.label()
         )),
     };
-    // What a setup that went wrong may have written is taken back by its own uninstaller; the folder, which the launcher
-    // alone gave it, is the last resort.
+    // What a setup that went wrong may have written (files, and an entry in the account's list of programs, whatever code it
+    // ended with) is taken back by its own uninstaller; the folder, which the launcher alone gave it, is the last resort. The
+    // answer says "Nothing was kept" only when that is what was checked afterwards: no files left, no entry still listed.
     let back_out = |why: String| -> String {
-        if fresh {
-            let _ = take_back_setup(kind, &folder, entry, system);
-            if folder_has_files(&folder) {
-                return format!(
-                    "{why} It wrote files the launcher could not take back: remove {} and the program's entry in Windows Settings, Apps.",
-                    folder.display()
-                );
-            }
-            let _ = std::fs::remove_dir(&folder);
-            return format!("{why} Nothing was kept.");
+        if !fresh {
+            return format!("{why} The copy that was there may be unusable: remove it and install again.");
         }
-        format!("{why} The copy that was there may be unusable: remove it and install again.")
+        let wrote = folder_has_files(&folder);
+        let taken = if wrote { take_back_setup(kind, &folder, entry, system) } else { Ok(()) };
+        let listed: Vec<String> = system
+            .user_entries()
+            .into_iter()
+            .filter(|now| entries.iter().any(|new| new.key == now.key))
+            .map(|now| if now.display_name.is_empty() { now.key } else { now.display_name })
+            .collect();
+        let left = folder_has_files(&folder);
+        let mut told = why;
+        if let Err(problem) = &taken {
+            told.push_str(&format!(" The uninstaller could not take it back ({problem})."));
+        }
+        if left {
+            told.push_str(&format!(" It wrote files the launcher could not take back: remove {}.", folder.display()));
+        }
+        if !listed.is_empty() {
+            told.push_str(&format!(" It is still in your list of programs ({}): remove it in Windows Settings, Apps.", listed.join(", ")));
+        }
+        if taken.is_ok() && !left && listed.is_empty() {
+            let _ = std::fs::remove_dir(&folder);
+            told.push_str(" Nothing was kept.");
+        }
+        told
     };
     if let Some(reason) = failed {
         return Err(back_out(reason));
@@ -611,34 +628,37 @@ fn install_msi(
     if has_code(&before) || has_code(&before_machine.uninstall_keys) {
         return Err(format!("{} is already installed (it is in the list of programs). The launcher does not install over it.", app.name));
     }
+    if system.always_install_elevated() {
+        return Err(format!(
+            "This computer is set to install every Windows Installer package with administrator rights (the AlwaysInstallElevated policy), so {}'s package would install for the whole computer even from your account. The launcher installs only for your own account, so it did not run it.",
+            app.name
+        ));
+    }
     let args = generic::msi_install_args(&format!("\"{msi_text}\""), &format!("\"{log_text}\""));
     let outcome = system.run(&system.msiexec(), &args);
     let entries = appeared(&before, system);
     let after_machine = system.machine();
     let changes = machine_changes(&before_machine, &after_machine);
     let entry = entries.iter().find(|entry| entry.key.eq_ignore_ascii_case(&code));
-    let installed = matches!(outcome, Ok(0 | 3010));
     // Takes back what this package installed, by its own product code and no other, run as the user: the account's own
     // registration and the machine's too, which a package that lets a normal user install it can still make (the Windows
-    // Installer service writes it, not the launcher). What it says is true: a removal that fails is told as that.
+    // Installer service writes it, not the launcher). It is always tried after a run that did not end well, because a
+    // failed run is not known to have left nothing: `msiexec /x` answers 1605 ("not installed") when that is so, and only
+    // then, or after a removal, is "Nothing was kept" said. A removal that fails or cannot start is told as that.
     let back_out = |why: String| -> String {
-        let registered = entry.is_some() || has_code(&after_machine.uninstall_keys);
-        if !installed && !registered {
-            return format!("{why} Nothing was kept.");
-        }
         match remove_msi_if_present(&code, system) {
             Ok(()) => format!("{why} Nothing was kept."),
-            Err(_) => format!("{why} It could not be taken back: remove {} in Windows Settings, Apps.", app.name),
+            Err(problem) => format!("{why} It could not be taken back ({problem}): check {} in Windows Settings, Apps.", app.name),
         }
     };
     match outcome {
         Err(error) => return Err(back_out(error)),
         // 1925: the package can only install for everyone, and the launcher gave it no rights to.
         Ok(1925) => {
-            return Err(format!(
-                "{}'s package can only be installed for the whole computer, and the launcher installs only for your own account. It was not installed.",
+            return Err(back_out(format!(
+                "{}'s package can only be installed for the whole computer, and the launcher installs only for your own account.",
                 app.name
-            ));
+            )));
         }
         Ok(0 | 3010) => {}
         Ok(code) => {
@@ -894,6 +914,18 @@ impl System for RealSystem {
                 })
             })
             .collect()
+    }
+
+    fn always_install_elevated(&self) -> bool {
+        use winreg::RegKey;
+        use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ};
+        // The policy counts when either side sets it (Windows needs both to elevate; the launcher does not wait for that).
+        [HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER].into_iter().any(|hive| {
+            RegKey::predef(hive)
+                .open_subkey_with_flags(r"SOFTWARE\Policies\Microsoft\Windows\Installer", KEY_READ)
+                .and_then(|key| key.get_value::<u32, _>("AlwaysInstallElevated"))
+                .is_ok_and(|value| value == 1)
+        })
     }
 
     fn machine(&self) -> MachineState {

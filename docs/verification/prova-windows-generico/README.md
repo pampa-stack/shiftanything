@@ -16,6 +16,8 @@ Per ogni app tre passi: **a** scarica, riconosce il tipo dal contenuto (`identif
 
 I tre `PRODUCT_CODE` letti dal codice Rust coincidono con quelli di un lettore Python indipendente, e quello di Nuclear con la chiave che Windows ha registrato.
 
+**Politica `AlwaysInstallElevated`:** un giro di Nuclear con la politica accesa nel guest (poi tolta) mostra che l'MSI è rifiutato prima di avviare `msiexec` (log [nuclear-policy](nuclear-policy/cycle.log)).
+
 **Cosa non ha provato:** un MSI che si installi davvero per utente. Dei tre MSI delle candidate provati, nessuno lo è. Quel percorso (argomenti `ALLUSERS=2 MSIINSTALLPERUSER=1`, registrazione per utente, rimozione col codice prodotto) è provato solo dai test con un sistema finto, non dal vivo.
 
 ## Cosa ha insegnato

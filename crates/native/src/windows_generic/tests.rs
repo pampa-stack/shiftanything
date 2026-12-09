@@ -83,6 +83,10 @@ enum Mode {
     MsiRegistersNothing,
     /// The MSI installs without elevation (its package allows it) but registers for the whole computer only.
     MsiMachineOnly,
+    /// The MSI installs, registers, and then reports a failure.
+    MsiFailsAfterInstalling,
+    /// A setup that writes everything and registers, and then exits with a failure code.
+    SetupFailsAfterInstalling,
 }
 
 struct Fake {
@@ -96,6 +100,10 @@ struct Fake {
     uninstall_code: i32,
     /// The uninstaller returns 0 and removes nothing.
     uninstall_does_nothing: std::cell::Cell<bool>,
+    /// The MSI is installed right now (what `msiexec /x` finds).
+    msi_installed: std::cell::Cell<bool>,
+    /// `AlwaysInstallElevated` is on.
+    policy_elevates: std::cell::Cell<bool>,
     /// Where staged copies live: every program run from there is checked against `expected_sha`.
     staging_hint: RefCell<PathBuf>,
     /// The SHA-256 every package given to a program must have when it is run.
@@ -113,6 +121,8 @@ impl Fake {
             msi_folder: world.root.path().join("msi-home"),
             uninstall_code: 0,
             uninstall_does_nothing: std::cell::Cell::new(false),
+            msi_installed: std::cell::Cell::new(false),
+            policy_elevates: std::cell::Cell::new(false),
             expected_sha: RefCell::new(None),
             staging_hint: RefCell::new(world.paths.cache.join("staging")),
         }
@@ -167,12 +177,15 @@ impl Fake {
             machine.uninstall_keys.insert("DemoForEveryone".into());
             machine.folders.insert("c:\\programdata\\demo".into());
         }
-        Ok(0)
+        Ok(if self.mode == Mode::SetupFailsAfterInstalling { 2 } else { 0 })
     }
 
     fn uninstall(&self, program: &Path) -> Result<i32, String> {
         if self.uninstall_does_nothing.get() {
             return Ok(0);
+        }
+        if self.uninstall_code != 0 {
+            return Ok(self.uninstall_code);
         }
         let folder = program.parent().unwrap();
         std::fs::remove_file(folder.join("Demo.exe")).ok();
@@ -184,43 +197,64 @@ impl Fake {
         Ok(self.uninstall_code)
     }
 
+    /// A fake Windows Installer: `/i` installs in the ways the mode says and `/x` finds the product only while it is installed
+    /// (1605 otherwise, as Windows Installer says).
     fn msi(&self, args: &[String]) -> Result<i32, String> {
+        let register = || {
+            self.entries.borrow_mut().push(Registered {
+                key: GUID.into(),
+                display_name: "Demo".into(),
+                display_version: "1.2.3".into(),
+                install_location: self.msi_folder.display().to_string(),
+                display_icon: format!("{},0", self.msi_folder.join("Demo.exe").display()),
+                ..Registered::default()
+            });
+        };
+        let write_files = || {
+            std::fs::create_dir_all(&self.msi_folder).unwrap();
+            std::fs::write(self.msi_folder.join("Demo.exe"), b"program").unwrap();
+        };
         match (args.first().map(String::as_str), self.mode) {
             (Some("/i"), Mode::MsiNeedsAdministrator) => Ok(1925),
             (Some("/i"), Mode::Exit(code)) => Ok(code),
-            (Some("/i"), Mode::MsiRegistersNothing) => Ok(0),
+            (Some("/i"), Mode::MsiRegistersNothing) => {
+                write_files();
+                self.msi_installed.set(true);
+                Ok(0)
+            }
             (Some("/i"), Mode::MsiMachineOnly) => {
                 std::fs::create_dir_all(&self.msi_folder).unwrap();
                 self.machine.borrow_mut().uninstall_keys.insert(GUID.into());
+                self.msi_installed.set(true);
                 Ok(0)
             }
-            (Some("/x"), Mode::MsiMachineOnly) => {
-                if self.uninstall_code == 0 {
-                    std::fs::remove_dir_all(&self.msi_folder).ok();
-                    self.machine.borrow_mut().uninstall_keys.remove(GUID);
-                }
-                Ok(self.uninstall_code)
+            (Some("/i"), Mode::MsiFailsAfterInstalling) => {
+                write_files();
+                register();
+                self.msi_installed.set(true);
+                Ok(1603)
             }
             (Some("/i"), _) => {
-                std::fs::create_dir_all(&self.msi_folder).unwrap();
-                std::fs::write(self.msi_folder.join("Demo.exe"), b"program").unwrap();
-                self.entries.borrow_mut().push(Registered {
-                    key: GUID.into(),
-                    display_name: "Demo".into(),
-                    display_version: "1.2.3".into(),
-                    install_location: self.msi_folder.display().to_string(),
-                    display_icon: format!("{},0", self.msi_folder.join("Demo.exe").display()),
-                    ..Registered::default()
-                });
+                write_files();
+                register();
+                self.msi_installed.set(true);
                 if self.mode == Mode::Machine {
                     self.machine.borrow_mut().uninstall_keys.insert("{AAAAAAAA-0000-0000-0000-000000000000}".into());
                 }
                 Ok(0)
             }
             (Some("/x"), _) => {
+                if !self.msi_installed.get() {
+                    return Ok(1605);
+                }
+                if self.uninstall_code != 0 {
+                    return Ok(self.uninstall_code);
+                }
+                self.msi_installed.set(false);
                 std::fs::remove_dir_all(&self.msi_folder).ok();
                 self.entries.borrow_mut().retain(|entry| entry.key != GUID);
-                Ok(self.uninstall_code)
+                self.machine.borrow_mut().uninstall_keys.remove(GUID);
+                Ok(0)
             }
             _ => Ok(1639),
         }
@@ -267,6 +301,10 @@ impl System for Fake {
 
     fn machine(&self) -> MachineState {
         self.machine.borrow().clone()
+    }
+
+    fn always_install_elevated(&self) -> bool {
+        self.policy_elevates.get()
     }
 }
 
@@ -748,4 +786,83 @@ fn a_removal_that_fails_is_told_as_that_when_an_install_is_taken_back() {
     let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
     assert!(refused.contains("could not be taken back") && !refused.ends_with("Nothing was kept."), "{refused}");
     assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn an_msi_is_refused_while_the_always_install_elevated_policy_is_on_and_only_an_msi() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    fake.policy_elevates.set(true);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("AlwaysInstallElevated") && refused.contains("whole computer") && refused.ends_with("did not run it."), "{refused}");
+    assert_eq!(fake.ran(), 0, "msiexec was not started");
+    assert!(load(&world.paths).is_empty());
+    // the policy does not touch what is not Windows Installer's
+    assert!(install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).is_ok());
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    fake.policy_elevates.set(true);
+    assert!(install_with(&world, &zip_bytes(&[("kopia.exe", b"x")]), Kind::Zip, &fake).is_ok());
+    // and with the policy off the same package installs
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    assert!(install_with(&world, &msi_bytes(), Kind::Msi, &fake).is_ok());
+}
+
+#[test]
+fn a_failed_msi_run_is_taken_back_for_real_before_anything_is_said_about_what_was_kept() {
+    // the run fails and nothing is installed: msiexec /x finds no product (1605), which is what "Nothing was kept" rests on
+    for mode in [Mode::Exit(1603), Mode::MsiNeedsAdministrator] {
+        let world = World::new();
+        let fake = Fake::new(mode, &world);
+        let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+        assert!(refused.ends_with("Nothing was kept."), "{mode:?}: {refused}");
+        assert_eq!(fake.calls.borrow().last().unwrap().1, ["/x", GUID, "/qn", "/norestart"], "{mode:?}: the product code was asked to be removed");
+    }
+    // the run reports a failure after it installed and registered: the removal takes it out
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiFailsAfterInstalling, &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("code 1603") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(fake.entries.borrow().iter().all(|entry| entry.key != GUID) && !fake.msi_folder.exists(), "and it really is gone");
+    // the removal fails: the answer says so and names where to look; it does not say nothing was kept
+    let world = World::new();
+    let mut fake = Fake::new(Mode::MsiFailsAfterInstalling, &world);
+    fake.uninstall_code = 1603;
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(
+        refused.contains("could not be taken back") && refused.contains("Windows Settings") && !refused.contains("Nothing was kept"),
+        "{refused}"
+    );
+    assert!(fake.entries.borrow().iter().any(|entry| entry.key == GUID), "it is still there, and the answer said so");
+}
+
+#[test]
+fn a_setup_that_failed_is_taken_back_and_the_answer_says_what_was_checked() {
+    // it failed after writing everything and registering: its uninstaller takes it all back, which is then true
+    let world = World::new();
+    let fake = Fake::new(Mode::SetupFailsAfterInstalling, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("stopped with code 2") && refused.ends_with("Nothing was kept."), "{refused}");
+    assert!(!world.folder().exists() && fake.entries.borrow().iter().all(|entry| entry.key != "demo"));
+    // its uninstaller fails: the answer says the uninstaller failed, where the files are and that it is still listed
+    let world = World::new();
+    let mut fake = Fake::new(Mode::SetupFailsAfterInstalling, &world);
+    fake.uninstall_code = 1;
+    let refused = install_with(&world, &inno_bytes(), Kind::Inno, &fake).unwrap_err();
+    assert!(refused.contains("uninstaller could not take it back") && refused.contains("stopped with code 1"), "{refused}");
+    assert!(refused.contains(&world.folder().display().to_string()) && refused.contains("still in your list of programs"), "{refused}");
+    assert!(!refused.contains("Nothing was kept"), "{refused}");
+    assert!(world.folder().join("Demo.exe").exists());
+    // its uninstaller says it is done and leaves things as they were: that is not "Nothing was kept" either
+    let world = World::new();
+    let fake = Fake::new(Mode::SetupFailsAfterInstalling, &world);
+    fake.uninstall_does_nothing.set(true);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(!refused.contains("Nothing was kept") && refused.contains("still in your list of programs"), "{refused}");
+    // a setup that wrote nothing and registered nothing needs no uninstaller, and that is checked too
+    let world = World::new();
+    let fake = Fake::new(Mode::CannotStart, &world);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.ends_with("Nothing was kept."), "{refused}");
 }

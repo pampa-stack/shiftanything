@@ -69,10 +69,11 @@ pub trait System {
     fn msiexec(&self) -> PathBuf;
     /// Runs `program` with the arguments as they are, never asking for elevation, and returns its exit code.
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String>;
-    /// The account's own uninstall entries.
-    fn user_entries(&self) -> Vec<Registered>;
-    /// The machine's areas.
-    fn machine(&self) -> MachineState;
+    /// The account's own uninstall entries. A list that cannot be read is an error, never an empty list: an answer that the program is
+    /// not listed must mean the list was read.
+    fn user_entries(&self) -> Result<Vec<Registered>, String>;
+    /// The machine's areas, read the same way: an area that cannot be read is an error.
+    fn machine(&self) -> Result<MachineState, String>;
     /// Whether the policy `AlwaysInstallElevated` is on in the machine's or the account's policies: Windows Installer then
     /// runs every package with system rights, whoever starts it.
     fn always_install_elevated(&self) -> bool;
@@ -327,8 +328,23 @@ fn resolved_inside(folder: &Path, path: &Path) -> Option<PathBuf> {
     inside(&canonical(folder)?, &real).then_some(real)
 }
 
-fn folder_has_files(folder: &Path) -> bool {
-    std::fs::read_dir(folder).is_ok_and(|mut files| files.next().is_some())
+/// The value of a read that must have worked before anything runs: an error says the read failed and that nothing was run.
+fn readable<T>(read: Result<T, String>) -> Result<T, String> {
+    read.map_err(|why| format!("{why}. It was not run."))
+}
+
+/// Whether `folder` holds anything. A folder that is not there is empty; one that cannot be read is an error, never "empty": the
+/// answer "nothing is left" must mean the folder was read.
+fn folder_has_files(folder: &Path) -> Result<bool, String> {
+    match std::fs::read_dir(folder) {
+        Ok(mut files) => match files.next() {
+            None => Ok(false),
+            Some(Ok(_)) => Ok(true),
+            Some(Err(error)) => Err(format!("couldn't read {} ({error})", folder.display())),
+        },
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(format!("couldn't read {} ({error})", folder.display())),
+    }
 }
 
 fn machine_changes(before: &MachineState, after: &MachineState) -> Vec<String> {
@@ -342,8 +358,8 @@ fn machine_refusal(app: &CraftApp, changes: &[String]) -> String {
 }
 
 /// The uninstall entries that appeared during a run.
-fn appeared(before: &BTreeSet<String>, system: &dyn System) -> Vec<Registered> {
-    system.user_entries().into_iter().filter(|entry| !before.contains(&entry.key)).collect()
+fn appeared(before: &BTreeSet<String>, system: &dyn System) -> Result<Vec<Registered>, String> {
+    Ok(system.user_entries()?.into_iter().filter(|entry| !before.contains(&entry.key)).collect())
 }
 
 /// The entry that belongs to the copy in `folder`: the one whose location, uninstaller or icon is inside it.
@@ -497,17 +513,29 @@ fn install_setup(
     let folder = folder_of(app, paths);
     let text = folder.to_str().ok_or("The installation folder cannot be used by a setup program.")?;
     let args = setup_args(kind, text)?;
-    let existed = std::fs::symlink_metadata(&folder).is_ok() && folder_has_files(&folder);
+    let existed = folder_has_files(&folder).map_err(|why| format!("{why}. It was not run."))?;
     if existed && previous.is_none() {
         return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", folder.display()));
     }
     std::fs::create_dir_all(paths.apps()).map_err(|e| e.to_string())?;
     let setup = staged.finalize(kind.staged_name(), package)?;
-    let before: BTreeSet<String> = system.user_entries().into_iter().map(|entry| entry.key).collect();
-    let before_machine = system.machine();
+    let before: BTreeSet<String> = readable(system.user_entries())?.into_iter().map(|entry| entry.key).collect();
+    let before_machine = readable(system.machine())?;
     let outcome = system.run(&setup, &args);
-    let entries = appeared(&before, system);
-    let changes = machine_changes(&before_machine, &system.machine());
+    // What the run did to the lists is read again; a list that cannot be read now leaves what the setup did unknown, and nothing
+    // may then be said to be gone.
+    let mut unknown: Vec<String> = Vec::new();
+    let entries = appeared(&before, system).unwrap_or_else(|why| {
+        unknown.push(why);
+        Vec::new()
+    });
+    let changes = match system.machine() {
+        Ok(after) => machine_changes(&before_machine, &after),
+        Err(why) => {
+            unknown.push(why);
+            Vec::new()
+        }
+    };
     let entry = entry_for(&entries, &folder);
     let fresh = previous.is_none();
     let failed = match outcome {
@@ -525,15 +553,29 @@ fn install_setup(
         if !fresh {
             return format!("{why} The copy that was there may be unusable: remove it and install again.");
         }
+        // Each thing looked at afterwards is either read or not: what cannot be read is said so, and then nothing is "kept"
+        // or "gone" on the launcher's word.
+        let mut unchecked = unknown.clone();
         let wrote = folder_has_files(&folder);
-        let taken = if wrote { take_back_setup(kind, &folder, entry, system) } else { Ok(()) };
-        let listed: Vec<String> = system
-            .user_entries()
-            .into_iter()
-            .filter(|now| entries.iter().any(|new| new.key == now.key))
-            .map(|now| if now.display_name.is_empty() { now.key } else { now.display_name })
-            .collect();
-        let left = folder_has_files(&folder);
+        let taken = match &wrote {
+            Ok(false) => Ok(()),
+            Ok(true) | Err(_) => take_back_setup(kind, &folder, entry, system),
+        };
+        let listed: Vec<String> = match system.user_entries() {
+            Ok(now) => now
+                .into_iter()
+                .filter(|now| entries.iter().any(|new| new.key == now.key))
+                .map(|now| if now.display_name.is_empty() { now.key } else { now.display_name })
+                .collect(),
+            Err(why) => {
+                unchecked.push(why);
+                Vec::new()
+            }
+        };
+        let left = folder_has_files(&folder).unwrap_or_else(|why| {
+            unchecked.push(why);
+            false
+        });
         let mut told = why;
         if let Err(problem) = &taken {
             told.push_str(&format!(" The uninstaller could not take it back ({problem})."));
@@ -544,7 +586,10 @@ fn install_setup(
         if !listed.is_empty() {
             told.push_str(&format!(" It is still in your list of programs ({}): remove it in Windows Settings, Apps.", listed.join(", ")));
         }
-        if taken.is_ok() && !left && listed.is_empty() {
+        for why in &unchecked {
+            told.push_str(&format!(" The launcher could not check what is left: {why}. Check {} and Windows Settings, Apps.", folder.display()));
+        }
+        if taken.is_ok() && !left && listed.is_empty() && unchecked.is_empty() {
             let _ = std::fs::remove_dir(&folder);
             told.push_str(" Nothing was kept.");
         }
@@ -552,6 +597,12 @@ fn install_setup(
     };
     if let Some(reason) = failed {
         return Err(back_out(reason));
+    }
+    if !unknown.is_empty() {
+        return Err(back_out(format!(
+            "The launcher could not read what the setup did to your list of programs and the computer's ({}).",
+            unknown.join("; ")
+        )));
     }
     if !changes.is_empty() {
         return Err(back_out(machine_refusal(app, &changes)));
@@ -652,8 +703,8 @@ fn install_msi(
         return Err("The package's folder has a character Windows Installer cannot take on its command line.".into());
     }
     let has_code = |keys: &BTreeSet<String>| keys.iter().any(|key| key.eq_ignore_ascii_case(&code));
-    let before: BTreeSet<String> = system.user_entries().into_iter().map(|entry| entry.key).collect();
-    let before_machine = system.machine();
+    let before: BTreeSet<String> = readable(system.user_entries())?.into_iter().map(|entry| entry.key).collect();
+    let before_machine = readable(system.machine())?;
     if has_code(&before) || has_code(&before_machine.uninstall_keys) {
         return Err(format!("{} is already installed (it is in the list of programs). The launcher does not install over it.", app.name));
     }
@@ -665,9 +716,18 @@ fn install_msi(
     }
     let args = generic::msi_install_args(&format!("\"{msi_text}\""), &format!("\"{log_text}\""));
     let outcome = system.run(&system.msiexec(), &args);
-    let entries = appeared(&before, system);
-    let after_machine = system.machine();
-    let changes = machine_changes(&before_machine, &after_machine);
+    let mut unknown: Vec<String> = Vec::new();
+    let entries = appeared(&before, system).unwrap_or_else(|why| {
+        unknown.push(why);
+        Vec::new()
+    });
+    let changes = match system.machine() {
+        Ok(after) => machine_changes(&before_machine, &after),
+        Err(why) => {
+            unknown.push(why);
+            Vec::new()
+        }
+    };
     let entry = entries.iter().find(|entry| entry.key.eq_ignore_ascii_case(&code));
     // Takes back what this package installed, by its own product code and no other, run as the user: the account's own
     // registration and the machine's too, which a package that lets a normal user install it can still make (the Windows
@@ -676,6 +736,11 @@ fn install_msi(
     // then, or after a removal, is "Nothing was kept" said. A removal that fails or cannot start is told as that.
     let back_out = |why: String| -> String {
         match remove_msi_if_present(&code, system) {
+            // The product is gone; what the install did to the lists could not be read, and that is said instead of "kept nothing".
+            Ok(()) if !unknown.is_empty() => format!(
+                "{why} The package was taken out, but the launcher could not read your list of programs and the computer's ({}), so it cannot tell if the installer wrote anything else: check Windows Settings, Apps.",
+                unknown.join("; ")
+            ),
             Ok(()) => format!("{why} Nothing was kept."),
             Err(problem) => format!("{why} It could not be taken back ({problem}): check {} in Windows Settings, Apps.", app.name),
         }
@@ -695,6 +760,9 @@ fn install_msi(
                 "Windows Installer stopped with code {code}. It runs without administrator rights; if it needs them, it cannot be installed here."
             )));
         }
+    }
+    if !unknown.is_empty() {
+        return Err(back_out("The launcher could not read what the install did.".into()));
     }
     if !changes.is_empty() {
         return Err(back_out(machine_refusal(app, &changes)));
@@ -788,7 +856,7 @@ fn install_zip(
         }
         remove_zip(&destination, record)?;
     } else if std::fs::symlink_metadata(&destination).is_ok() {
-        if folder_has_files(&destination) {
+        if folder_has_files(&destination)? {
             return Err(format!("{} is already there and the launcher did not put it there. Remove it first.", destination.display()));
         }
         std::fs::remove_dir(&destination).map_err(|e| e.to_string())?;
@@ -889,7 +957,10 @@ pub fn remove(app: &CraftApp, record: &Record, paths: &Paths, system: &dyn Syste
         Kind::Msi => {
             let code = saved.product_code.clone().ok_or("The launcher has no product code on record for this app.")?;
             remove_msi(&code, system)?;
-            if system.user_entries().iter().any(|entry| entry.key.eq_ignore_ascii_case(&code)) {
+            let listed = system.user_entries().map_err(|why| {
+                format!("Windows Installer finished, but the launcher could not check that the app is gone from your list of programs ({why}).")
+            })?;
+            if listed.iter().any(|entry| entry.key.eq_ignore_ascii_case(&code)) {
                 return Err("Windows Installer finished but the app is still in your list of programs.".into());
             }
         }
@@ -923,26 +994,34 @@ impl System for RealSystem {
         crate::setup_exe::run_command(program, args)
     }
 
-    fn user_entries(&self) -> Vec<Registered> {
+    fn user_entries(&self) -> Result<Vec<Registered>, String> {
         use winreg::RegKey;
         use winreg::enums::{HKEY_CURRENT_USER, KEY_READ};
-        let Ok(root) = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL, KEY_READ) else { return Vec::new() };
-        root.enum_keys()
-            .flatten()
-            .filter_map(|name| {
-                let key = root.open_subkey_with_flags(&name, KEY_READ).ok()?;
-                let text = |value: &str| key.get_value::<String, _>(value).unwrap_or_default();
-                Some(Registered {
-                    display_name: text("DisplayName"),
-                    display_version: text("DisplayVersion"),
-                    install_location: text("InstallLocation"),
-                    display_icon: text("DisplayIcon"),
-                    uninstall_string: text("UninstallString"),
-                    quiet_uninstall_string: text("QuietUninstallString"),
-                    key: name,
-                })
-            })
-            .collect()
+        let unreadable = |what: &str, error: std::io::Error| format!("couldn't read {what} ({error})");
+        let root = match RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL, KEY_READ) {
+            Ok(root) => root,
+            // A list that is not there is an empty one; a list that is there and cannot be opened is not.
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(error) => return Err(unreadable("your list of programs", error)),
+        };
+        let mut entries = Vec::new();
+        for name in root.enum_keys() {
+            let name = name.map_err(|error| unreadable("your list of programs", error))?;
+            let key = root
+                .open_subkey_with_flags(&name, KEY_READ)
+                .map_err(|error| unreadable(&format!("the entry {name} of your list of programs"), error))?;
+            let text = |value: &str| key.get_value::<String, _>(value).unwrap_or_default();
+            entries.push(Registered {
+                display_name: text("DisplayName"),
+                display_version: text("DisplayVersion"),
+                install_location: text("InstallLocation"),
+                display_icon: text("DisplayIcon"),
+                uninstall_string: text("UninstallString"),
+                quiet_uninstall_string: text("QuietUninstallString"),
+                key: name,
+            });
+        }
+        Ok(entries)
     }
 
     fn always_install_elevated(&self) -> bool {
@@ -957,24 +1036,37 @@ impl System for RealSystem {
         })
     }
 
-    fn machine(&self) -> MachineState {
+    fn machine(&self) -> Result<MachineState, String> {
         use winreg::RegKey;
         use winreg::enums::{HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, KEY_WOW64_64KEY};
+        let unreadable = |what: &str, error: std::io::Error| format!("couldn't read {what} ({error})");
         let mut state = MachineState::default();
         for view in [KEY_WOW64_64KEY, KEY_WOW64_32KEY] {
-            if let Ok(root) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(UNINSTALL, KEY_READ | view) {
-                state.uninstall_keys.extend(root.enum_keys().flatten());
+            match RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(UNINSTALL, KEY_READ | view) {
+                Ok(root) => {
+                    for name in root.enum_keys() {
+                        state.uninstall_keys.insert(name.map_err(|error| unreadable("the computer's list of programs", error))?);
+                    }
+                }
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(unreadable("the computer's list of programs", error)),
             }
         }
         for variable in ["ProgramFiles", "ProgramFiles(x86)", "ProgramData"] {
             let Some(base) = std::env::var_os(variable) else { continue };
-            for item in std::fs::read_dir(&base).into_iter().flatten().flatten() {
+            let items = match std::fs::read_dir(&base) {
+                Ok(items) => items,
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(error) => return Err(unreadable(&format!("{}", base.to_string_lossy()), error)),
+            };
+            for item in items {
+                let item = item.map_err(|error| unreadable(&format!("{}", base.to_string_lossy()), error))?;
                 if item.file_type().is_ok_and(|kind| kind.is_dir()) {
                     state.folders.insert(item.path().to_string_lossy().to_lowercase());
                 }
             }
         }
-        state
+        Ok(state)
     }
 }
 

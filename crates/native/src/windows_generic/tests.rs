@@ -104,6 +104,12 @@ struct Fake {
     msi_installed: std::cell::Cell<bool>,
     /// `AlwaysInstallElevated` is on.
     policy_elevates: std::cell::Cell<bool>,
+    /// Reading the lists fails (access denied).
+    reads_fail: std::cell::Cell<bool>,
+    /// Reading the lists starts to fail once a program has been run.
+    reads_fail_after_run: std::cell::Cell<bool>,
+    /// An uninstaller that makes the app's folder unreadable and removes nothing.
+    locks_folder_on_uninstall: std::cell::Cell<bool>,
     /// Where staged copies live: every program run from there is checked against `expected_sha`.
     staging_hint: RefCell<PathBuf>,
     /// The SHA-256 every package given to a program must have when it is run.
@@ -122,6 +128,9 @@ impl Fake {
             uninstall_code: 0,
             uninstall_does_nothing: std::cell::Cell::new(false),
             msi_installed: std::cell::Cell::new(false),
+            reads_fail: std::cell::Cell::new(false),
+            reads_fail_after_run: std::cell::Cell::new(false),
+            locks_folder_on_uninstall: std::cell::Cell::new(false),
             policy_elevates: std::cell::Cell::new(false),
             expected_sha: RefCell::new(None),
             staging_hint: RefCell::new(world.paths.cache.join("staging")),
@@ -181,6 +190,14 @@ impl Fake {
     }
 
     fn uninstall(&self, program: &Path) -> Result<i32, String> {
+        if self.locks_folder_on_uninstall.get() {
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                std::fs::set_permissions(program.parent().unwrap(), std::fs::Permissions::from_mode(0o000)).unwrap();
+            }
+            return Ok(0);
+        }
         if self.uninstall_does_nothing.get() {
             return Ok(0);
         }
@@ -279,6 +296,9 @@ impl System for Fake {
 
     fn run(&self, program: &Path, args: &[String]) -> Result<i32, String> {
         self.calls.borrow_mut().push((program.to_path_buf(), args.to_vec()));
+        if self.reads_fail_after_run.get() {
+            self.reads_fail.set(true);
+        }
         // The program the launcher starts is the very file it checked.
         if let Some(expected) = self.expected_sha.borrow().as_ref()
             && program.starts_with(self.staging_hint.borrow().as_path())
@@ -295,12 +315,18 @@ impl System for Fake {
         }
     }
 
-    fn user_entries(&self) -> Vec<Registered> {
-        self.entries.borrow().clone()
+    fn user_entries(&self) -> Result<Vec<Registered>, String> {
+        if self.reads_fail.get() {
+            return Err("couldn't read your list of programs (access denied)".into());
+        }
+        Ok(self.entries.borrow().clone())
     }
 
-    fn machine(&self) -> MachineState {
-        self.machine.borrow().clone()
+    fn machine(&self) -> Result<MachineState, String> {
+        if self.reads_fail.get() {
+            return Err("couldn't read the computer's list of programs (access denied)".into());
+        }
+        Ok(self.machine.borrow().clone())
     }
 
     fn always_install_elevated(&self) -> bool {
@@ -865,4 +891,73 @@ fn a_setup_that_failed_is_taken_back_and_the_answer_says_what_was_checked() {
     let fake = Fake::new(Mode::CannotStart, &world);
     let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
     assert!(refused.ends_with("Nothing was kept."), "{refused}");
+}
+
+#[test]
+fn a_folder_that_cannot_be_read_is_an_error_and_never_empty() {
+    let world = World::new();
+    assert_eq!(folder_has_files(&world.root.path().join("not-there")), Ok(false), "a folder that is not there is empty");
+    let file = world.file(b"x");
+    assert!(folder_has_files(&file).is_err(), "a file where a folder should be cannot be read as one");
+    let empty = world.root.path().join("empty");
+    std::fs::create_dir(&empty).unwrap();
+    assert_eq!(folder_has_files(&empty), Ok(false));
+    std::fs::write(empty.join("a"), b"a").unwrap();
+    assert_eq!(folder_has_files(&empty), Ok(true));
+}
+
+#[test]
+fn lists_that_cannot_be_read_before_anything_runs_stop_the_install() {
+    for (bytes, kind) in [(nsis_bytes(), Kind::Nsis), (inno_bytes(), Kind::Inno), (msi_bytes(), Kind::Msi)] {
+        let world = World::new();
+        let fake = Fake::new(Mode::Good, &world);
+        fake.reads_fail.set(true);
+        let refused = install_with(&world, &bytes, kind, &fake).unwrap_err();
+        assert!(refused.contains("couldn't read") && refused.ends_with("It was not run."), "{kind:?}: {refused}");
+        assert_eq!(fake.ran(), 0, "{kind:?}");
+        assert!(!world.folder().exists());
+    }
+}
+
+#[test]
+fn lists_that_cannot_be_read_after_a_run_are_said_and_nothing_is_called_kept_or_gone() {
+    // a setup: it ran, the launcher cannot read what it did
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    fake.reads_fail_after_run.set(true);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("could not read what the setup did") && refused.contains("access denied"), "{refused}");
+    assert!(refused.contains("could not check what is left"), "{refused}");
+    assert!(!refused.contains("Nothing was kept"), "{refused}");
+    // an MSI: its product is taken out by its own code, and the answer says what could not be read
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    fake.reads_fail_after_run.set(true);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("taken out") && refused.contains("could not read") && !refused.contains("Nothing was kept"), "{refused}");
+    assert!(fake.calls.borrow().iter().any(|(_, args)| args[0] == "/x" && args[1] == GUID));
+    // and when the product cannot be taken out either
+    let world = World::new();
+    let mut fake = Fake::new(Mode::Good, &world);
+    fake.uninstall_code = 1603;
+    fake.reads_fail_after_run.set(true);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("could not be taken back") && !refused.contains("Nothing was kept"), "{refused}");
+}
+
+#[cfg(unix)]
+#[test]
+fn a_folder_the_launcher_cannot_read_after_the_uninstaller_is_not_called_empty() {
+    use std::os::unix::fs::PermissionsExt;
+    let world = World::new();
+    let fake = Fake::new(Mode::SetupFailsAfterInstalling, &world);
+    fake.locks_folder_on_uninstall.set(true);
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    let _ = std::fs::set_permissions(world.folder(), std::fs::Permissions::from_mode(0o755));
+    if std::fs::read_dir(world.folder()).is_ok() && refused.ends_with("Nothing was kept.") {
+        // the tests run as a user for whom permissions mean nothing (root): the folder could be read, so the check cannot fail here
+        return;
+    }
+    assert!(refused.contains("could not check what is left") && refused.contains("couldn't read"), "{refused}");
+    assert!(!refused.contains("Nothing was kept"), "{refused}");
 }

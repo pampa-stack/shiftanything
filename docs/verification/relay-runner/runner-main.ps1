@@ -9,7 +9,7 @@
 # A job that starts an app MUST start it detached and not wait for it: Start-Process -FilePath $exe -PassThru (no -Wait, no WaitForExit),
 # never "& $exe" in the job body and never "| Out-Null" on the app.
 # Single run, without the relay (used to test this file): runner-main.ps1 -JobFile <job.ps1> -OutFile <out.txt> [-TimeoutSecs N]
-param([string]$JobFile = '', [string]$OutFile = '', [int]$TimeoutSecs = 0)
+param([string]$JobFile = '', [string]$OutFile = '', [long]$TimeoutSecs = 0)
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
 $relay = 'http://10.0.2.2:8765'
@@ -20,48 +20,71 @@ $defaultSecs = 600
 
 function Write-RunnerLog([string]$msg) { try { Add-Content -LiteralPath $log -Value "$(Get-Date -Format o) $msg" } catch { } }
 
+$maxSecs = 86400   # a limit above one day is cut to one day (also keeps the milliseconds inside Int32)
+function ConvertTo-Secs([string]$text) {
+    $n = [long]0
+    if ([long]::TryParse($text, [ref]$n)) { if ($n -gt 0) { return [int][Math]::Min($n, $maxSecs) }; return 0 }
+    if ($text -match '^\s*\d+\s*$') { return $maxSecs }   # digits that do not fit a number: the largest limit
+    return 0
+}
+
 function Get-JobTimeout([string]$code) {
     foreach ($line in @(($code -split "`n") | Select-Object -First 8)) {
-        if ($line -match '^\s*#\s*runner-timeout-secs:\s*(\d+)\s*$') { $n = [int]$Matches[1]; if ($n -gt 0) { return $n } }
+        if ($line -match '^\s*#\s*runner-timeout-secs:\s*(\d+)\s*$') { $n = ConvertTo-Secs $Matches[1]; if ($n -gt 0) { return $n } }
     }
     $file = Join-Path $root 'runner-timeout-secs.txt'
     if (Test-Path -LiteralPath $file) {
-        $txt = (Get-Content -LiteralPath $file -TotalCount 1 -ErrorAction SilentlyContinue)
-        if ($txt -match '^\s*(\d+)\s*$' -and [int]$Matches[1] -gt 0) { return [int]$Matches[1] }
+        $n = ConvertTo-Secs ([string](Get-Content -LiteralPath $file -TotalCount 1 -ErrorAction SilentlyContinue)); if ($n -gt 0) { return $n }
     }
-    if ($env:SHIFT_RUNNER_TIMEOUT_SECS -match '^\d+$' -and [int]$env:SHIFT_RUNNER_TIMEOUT_SECS -gt 0) { return [int]$env:SHIFT_RUNNER_TIMEOUT_SECS }
+    $n = ConvertTo-Secs ([string]$env:SHIFT_RUNNER_TIMEOUT_SECS); if ($n -gt 0) { return $n }
     return $defaultSecs
 }
 
-# The process ids below $rootPid (children, grandchildren, ...). A process counts as a child only if it started after its parent, so a
-# parent id that Windows has given to another process later is not followed.
-function Get-ProcessTree([int]$rootPid) {
+# The processes below $rootPid (children, grandchildren, ...) as @{Id; Start} taken from one look at the process list. A process counts as a
+# child only if it started after its parent and not before the job's own child ($rootStart), so a parent id that Windows has given to another
+# process later is not followed. Dead parents are still followed: a child keeps the id of the parent that died.
+function Get-ProcessTree([int]$rootPid, $rootStart, $known) {
     $all = @(Get-CimInstance -ClassName Win32_Process -ErrorAction SilentlyContinue)
     $byParent = @{}
-    foreach ($p in $all) { if (-not $byParent.ContainsKey([int]$p.ParentProcessId)) { $byParent[[int]$p.ParentProcessId] = @() }; $byParent[[int]$p.ParentProcessId] += $p }
+    foreach ($p in $all) { $k = [int]$p.ParentProcessId; if (-not $byParent.ContainsKey($k)) { $byParent[$k] = @() }; $byParent[$k] += $p }
     $start = @{}; foreach ($p in $all) { $start[[int]$p.ProcessId] = $p.CreationDate }
-    $found = New-Object System.Collections.ArrayList
+    $seen = @{}; $found = @()
     $queue = New-Object System.Collections.Queue; $queue.Enqueue($rootPid)
+    # Processes found in an earlier round are followed too: when one of them is dead, its children still carry its id. An id that is alive now
+    # with another start time was given to a new process, and is not followed.
+    foreach ($k in @($known.Keys)) { if (-not ($start.ContainsKey([int]$k) -and $start[[int]$k] -ne $known[$k])) { $queue.Enqueue([int]$k) } }
     while ($queue.Count -gt 0) {
         $parent = [int]$queue.Dequeue()
         foreach ($c in @($byParent[$parent])) {
             if ($null -eq $c) { continue }
             $cid = [int]$c.ProcessId
-            if ($cid -eq $rootPid -or $found.Contains($cid)) { continue }
-            if ($start.ContainsKey($parent) -and $null -ne $start[$parent] -and $null -ne $c.CreationDate -and $c.CreationDate -lt $start[$parent]) { continue }
-            [void]$found.Add($cid); $queue.Enqueue($cid)
+            if ($cid -eq $rootPid -or $seen.ContainsKey($cid) -or $null -eq $c.CreationDate) { continue }
+            if ($null -ne $rootStart -and $c.CreationDate -lt $rootStart) { continue }
+            if ($parent -ne $rootPid -and $start.ContainsKey($parent) -and $null -ne $start[$parent] -and $c.CreationDate -lt $start[$parent]) { continue }
+            $seen[$cid] = $true; $found += [pscustomobject]@{ Id = $cid; Start = $c.CreationDate }; $queue.Enqueue($cid)
         }
     }
-    return @($found)
+    return $found
 }
 
-# Stops the job's child powershell and everything that descends from it, deepest first. Returns a text that names what was stopped.
-function Stop-JobTree([int]$rootPid) {
-    $ids = @(Get-ProcessTree $rootPid)
-    $named = @()
-    foreach ($id in (@($ids | Sort-Object -Descending) + @($rootPid))) {
-        $p = Get-Process -Id $id -ErrorAction SilentlyContinue
-        if ($p) { $named += "$($p.ProcessName)($id)"; Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
+# Stops the job's child powershell and everything that descends from it. A process is stopped only if it still has the start time that the
+# look at the process list gave it (a process id that was given to another process in between is left alone). A process that is born while the
+# others are being stopped is missed by that look, so the look and the stop are repeated until the tree is empty (at most 5 rounds, in place of
+# a Windows Job Object: the child is made by Start-Process and cannot be put in a job object before it runs). Returns the names that were stopped.
+function Stop-JobTree([int]$rootPid, $rootStart) {
+    $named = @(); $known = @{}
+    for ($round = 0; $round -lt 5; $round++) {
+        $targets = @(Get-ProcessTree $rootPid $rootStart $known)
+        $rootNow = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$rootPid" -ErrorAction SilentlyContinue
+        if ($rootNow -and $null -ne $rootStart -and $rootNow.CreationDate -eq $rootStart) { $targets = @([pscustomobject]@{ Id = $rootPid; Start = $rootStart }) + $targets }
+        if ($targets.Count -eq 0) { break }
+        foreach ($t in $targets) { $known[[int]$t.Id] = $t.Start }
+        # the job's own child first, so that it makes no new children while the rest is stopped
+        foreach ($t in $targets) {
+            $now = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$($t.Id)" -ErrorAction SilentlyContinue
+            if ($now -and $now.CreationDate -eq $t.Start) { $named += "$($now.Name)($($t.Id))"; Stop-Process -Id $t.Id -Force -ErrorAction SilentlyContinue }
+        }
+        Start-Sleep -Milliseconds 300
     }
     return ($named -join ' ')
 }
@@ -86,10 +109,16 @@ catch { Add-Out ("``r``nERROR: " + (`$_ | Out-String -Width 400)) }
     $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
     $child = Start-Process -FilePath $ps -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', $wrapPath) -PassThru -WindowStyle Hidden
     $null = $child.Handle
+    $childStart = $null
+    $ci = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId=$($child.Id)" -ErrorAction SilentlyContinue
+    if ($ci) { $childStart = $ci.CreationDate }
     $timedOut = $false; $stopped = ''
-    if (-not $child.WaitForExit($secs * 1000)) {
+    $secs = [int][Math]::Min([Math]::Max($secs, 1), $maxSecs)
+    $finished = $false
+    try { $finished = $child.WaitForExit($secs * 1000) } catch { Write-RunnerLog "WaitForExit failed for job $id : $_" }
+    if (-not $finished) {
         $timedOut = $true
-        $stopped = Stop-JobTree $child.Id
+        $stopped = Stop-JobTree $child.Id $childStart
         Write-RunnerLog "TIMEOUT job $id after $secs s, stopped: $stopped"
     }
     $text = ''
@@ -105,7 +134,7 @@ catch { Add-Out ("``r``nERROR: " + (`$_ | Out-String -Width 400)) }
 }
 
 if ($JobFile) {
-    $secs = if ($TimeoutSecs -gt 0) { $TimeoutSecs } else { Get-JobTimeout ([IO.File]::ReadAllText($JobFile)) }
+    $secs = if ($TimeoutSecs -gt 0) { [int][Math]::Min($TimeoutSecs, $maxSecs) } else { Get-JobTimeout ([IO.File]::ReadAllText($JobFile)) }
     $t = Invoke-Job ([IO.Path]::GetFileNameWithoutExtension($JobFile)) ([IO.File]::ReadAllText($JobFile)) $secs
     if ($OutFile) { [IO.File]::WriteAllText($OutFile, $t, (New-Object System.Text.UTF8Encoding($false))) } else { $t }
     return
@@ -115,9 +144,8 @@ Write-RunnerLog 'avvio runner (limite di tempo per job)'
 while ($true) {
     try { $j = Invoke-RestMethod -Uri "$relay/job" -TimeoutSec 30 } catch { Start-Sleep 5; continue }
     if (-not $j -or -not $j.id) { Start-Sleep 3; continue }
-    $secs = Get-JobTimeout ([string]$j.code)
-    Write-RunnerLog "job $($j.id) (limite $secs s)"
-    try { $text = Invoke-Job ([string]$j.id) ([string]$j.code) $secs } catch { $text = "`r`nERROR: the runner could not run the job: " + ($_ | Out-String -Width 400) }
+    $secs = $defaultSecs
+    try { $secs = Get-JobTimeout ([string]$j.code); Write-RunnerLog "job $($j.id) (limite $secs s)"; $text = Invoke-Job ([string]$j.id) ([string]$j.code) $secs } catch { $text = "`r`nERROR: the runner could not run the job: " + ($_ | Out-String -Width 400) }
     $body = [System.Text.Encoding]::UTF8.GetBytes($text)
     for ($i = 0; $i -lt 5; $i++) {
         try { Invoke-RestMethod -Method Put -Uri "$relay/out/$($j.id)" -Body $body -ContentType 'application/octet-stream' -TimeoutSec 60 | Out-Null; break } catch { Start-Sleep 3 }

@@ -44,7 +44,37 @@ Result 'detached app: output returned' ($ao -match 'APP_STARTED_DETACHED' -and $
 Result 'detached app: job returned long before the app would end' ($appSecs -lt 40)
 Result 'detached app: the app is still running' ([bool](Get-Process -Id $apid -ErrorAction SilentlyContinue))
 Result 'bystander still running' ([bool](Get-Process -Id $bystander.Id -ErrorAction SilentlyContinue))
+# (4) children that are born while the tree is being stopped do not escape: a job whose child makes a new sleeping child every 0.2 s
+# (every one of these processes has RUNNER486 in its command line, so they can be counted);
+# (5) a limit that does not fit a number (a huge directive, a huge -TimeoutSecs) does not throw and does not leave the job alive.
+Set-Content -LiteralPath "$dir\spawn-RUNNER486.ps1" -Encoding ASCII -Value @'
+while ($true) { Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-File', 'C:\sq\relay-runner-test\sleeper-RUNNER486.ps1' -WindowStyle Hidden; Start-Sleep -Milliseconds 200 }
+'@
+Set-Content -LiteralPath "$dir\sleeper-RUNNER486.ps1" -Encoding ASCII -Value 'Start-Sleep -Seconds 300'
+Set-Content -LiteralPath "$dir\fake-spawn.ps1" -Encoding ASCII -Value @'
+# runner-timeout-secs: 8
+"SPAWN_START"
+Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-File', 'C:\sq\relay-runner-test\spawn-RUNNER486.ps1' -WindowStyle Hidden
+Start-Sleep -Seconds 100
+'@
+& $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\runner-main.ps1" -JobFile "$dir\fake-spawn.ps1" -OutFile "$dir\spawn.out"
+Start-Sleep -Seconds 2
+$left = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*RUNNER486*' })
+"--- spawn.out ---"; Get-Content -LiteralPath "$dir\spawn.out" -Raw
+Result 'late children: TIMEOUT written' ((Get-Content -LiteralPath "$dir\spawn.out" -Raw) -match '(?m)^TIMEOUT:')
+Result "late children: no process of the job left ($($left.Count) found)" ($left.Count -eq 0)
+foreach ($l in $left) { Stop-Process -Id $l.ProcessId -Force -ErrorAction SilentlyContinue }
+Set-Content -LiteralPath "$dir\fake-huge.ps1" -Encoding ASCII -Value @'
+# runner-timeout-secs: 99999999999999999999999
+"HUGE_OK"
+'@
+Set-Content -LiteralPath "$dir\fake-quick.ps1" -Encoding ASCII -Value '"QUICK_OK"'
+& $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\runner-main.ps1" -JobFile "$dir\fake-huge.ps1" -OutFile "$dir\huge.out" 2>&1 | Out-String
+& $ps -NoProfile -ExecutionPolicy Bypass -File "$dir\runner-main.ps1" -JobFile "$dir\fake-quick.ps1" -OutFile "$dir\quick.out" -TimeoutSecs 99999999999 2>&1 | Out-String
+$ho = Get-Content -LiteralPath "$dir\huge.out" -Raw; $qo = Get-Content -LiteralPath "$dir\quick.out" -Raw
+Result 'huge limit: directive with a number that does not fit is accepted, job ran' ($ho -match 'HUGE_OK' -and $ho -notmatch 'TIMEOUT' -and $ho -notmatch 'ERROR')
+Result 'huge limit: -TimeoutSecs beyond Int32 is accepted, job ran' ($qo -match 'QUICK_OK' -and $qo -notmatch 'TIMEOUT' -and $qo -notmatch 'ERROR')
 # clean up what this test started, by id
 foreach ($id in @($apid, $bystander.Id)) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
-Remove-Item -LiteralPath "$dir\fake-sleep.ps1", "$dir\fake-app.ps1", "$dir\sleep.out", "$dir\app.out" -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath "$dir\fake-sleep.ps1", "$dir\fake-app.ps1", "$dir\sleep.out", "$dir\app.out", "$dir\spawn.out", "$dir\huge.out", "$dir\quick.out", "$dir\fake-spawn.ps1", "$dir\fake-huge.ps1", "$dir\fake-quick.ps1", "$dir\spawn-RUNNER486.ps1", "$dir\sleeper-RUNNER486.ps1" -Force -ErrorAction SilentlyContinue
 "SELFTEST_DONE"

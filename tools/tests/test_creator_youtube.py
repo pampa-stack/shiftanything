@@ -694,3 +694,23 @@ class TestRevisione494Terza(unittest.TestCase):
         doc, report, _, _ = giro_isolato([carta], canali, {"ia": []})
         self.assertEqual(doc["entries"], [])
         self.assertIn("creator-ab", json.dumps(report["fuori"]))
+
+
+class TestRevisione494Quarta(unittest.TestCase):
+    def test_giro_parziale_non_toglie_una_scheda_con_un_canale_non_riletto(self):
+        # @Aaa è riletto e sotto soglia; @Zeta non si rilegge perché la quota finisce (si legge per handle, in ordine A-Z).
+        canali = [canale("UCaaa", "Aaa", "Aaa", iscritti=5_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCzeta", "Zeta", "Zeta", iscritti=90_000, attivo_giorni_fa=3, paese="IT", descrizione="AI")]
+        carta = scheda("creator-aaa-zeta", "Aaa", [canale_yt("https://www.youtube.com/@Aaa"), canale_yt("https://www.youtube.com/@Zeta")])
+        quota = lambda p: cy.ErroreApi("403 Forbidden: quotaExceeded") if p.get("forHandle") == "Zeta" else None
+        doc, report, _, _ = giro_isolato([carta], canali, {"ia": []}, errori={"channels": quota})
+        self.assertEqual([v["id"] for v in doc["entries"]], ["creator-aaa-zeta"])
+        self.assertFalse(report["completo"])
+        self.assertEqual(report["rimossi"], 0)
+
+    def test_giro_completo_toglie_la_scheda_se_nessun_canale_passa(self):
+        canali = [canale("UCaaa", "Aaa", "Aaa", iscritti=5_000, attivo_giorni_fa=3, paese="IT", descrizione="AI"),
+                  canale("UCzeta", "Zeta", "Zeta", iscritti=6_000, attivo_giorni_fa=3, paese="IT", descrizione="AI")]
+        carta = scheda("creator-aaa-zeta", "Aaa", [canale_yt("https://www.youtube.com/@Aaa"), canale_yt("https://www.youtube.com/@Zeta")])
+        doc, _, _, _ = giro_isolato([carta], canali, {"ia": []})
+        self.assertEqual(doc["entries"], [])

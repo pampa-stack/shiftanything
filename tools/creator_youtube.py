@@ -753,6 +753,11 @@ def comando_aggiorna(oggi: dt.date, paesi_scelti: list[str] | None, max_ricerche
         passano = [(cv, ca) for cv, ca in riletti
                    if id(cv) not in illeggibili and motivo_criteri(cv, limite_attivita) is None]
         if not passano:
+            tutti_riletti = all(any(cv is c for cv, _ in riletti) for c in voce["channels"] if c["type"] == "youtube")
+            if not tutti_riletti:
+                # Un canale non riletto (quota, errore, handle sparito) ha numeri vecchi: la scheda resta com'era.
+                motivo_fuori.append({"id": voce["id"], "motivo": "scheda tenuta: un canale YouTube non è stato riletto in questo giro"})
+                continue
             cv0 = riletti[0][0]
             motivo = ("ultimo contenuto non leggibile (playlist assente o vuota)" if id(cv0) in illeggibili
                       else motivo_criteri(cv0, limite_attivita))

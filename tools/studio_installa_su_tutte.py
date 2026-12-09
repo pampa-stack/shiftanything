@@ -176,9 +176,9 @@ BRACCIO = re.compile(r"(?<![a-z0-9])(?:arm64|aarch64|arm|apple[-_ ]?silicon|univ
 
 
 def solo_intel(url):
-    """Il file è solo per Intel: un'indicazione Intel e nessuna di Apple Silicon, come parole intere (`charmbracelet` non contiene `arm`)."""
-    basso = str(url or "").lower().split("?")[0]
-    return bool(INTEL.search(basso)) and not BRACCIO.search(basso)
+    """Il file è solo per Intel: un'indicazione Intel e nessuna di Apple Silicon nel NOME DEL FILE, come parole intere."""
+    nome_file = str(url or "").lower().split("?")[0].split("#")[0].rstrip("/").rsplit("/", 1)[-1]  # solo il nome del file: `github.com/arm/tool/...` non è Apple Silicon
+    return bool(INTEL.search(nome_file)) and not BRACCIO.search(nome_file)
 
 
 def valuta_cask(scheda, cask, stesso_nome):
@@ -223,8 +223,20 @@ def per_nome_unici(nomi, per_nome):
     return fuori
 
 
+def chiudi_riga(migliore, incerto, segnaposto):
+    """La riga di un'app dopo aver guardato tutti i candidati. Se una richiesta non è riuscita (429, tetto, rete) e la migliore trovata non è
+    «certo», la riga è «non misurata»: un candidato che non ha risposto potrebbe essere quello giusto, e un omonimo che ha risposto non lo
+    sostituisce. Una «certo» trovata resta, anche con altre richieste fallite."""
+    if migliore and migliore.get("livello") == "certo":
+        return migliore
+    if incerto:
+        return {**(migliore or {}), **{k: v for k, v in segnaposto.items() if k not in (migliore or {})}, "livello": "non misurato",
+                "non_misurato": True, "passa": False, "installabile_oggi": False}
+    return migliore
+
+
 # ---- Flathub (Linux) ------------------------------------------------------------------------------------------------
-def cerca_flathub(schede, ids, dettaglio, ricerca=lambda nome: []):
+def cerca_flathub(schede, ids, dettaglio, ricerca=lambda nome: []):  # `ricerca` torna gli id, [] o NON_LETTO
     """`dettaglio(id)` torna la scheda appstream (dict), None (assente) o NON_LETTO; `ricerca(nome)` gli id che la ricerca di Flathub dà.
     «Certo» solo se l'id è verificato da Flathub E l'indirizzo letto nella sua scheda è nel repository della scheda (o sul sito
     dell'autore, con lo stesso nome). L'id `io.github.<proprietario>.<repo>` da solo non basta: va letto. Mai «passa»: non c'è un hash di file."""
@@ -239,12 +251,16 @@ def cerca_flathub(schede, ids, dettaglio, ricerca=lambda nome: []):
         if repo:
             candidati += [minuscole[i] for i in (f"io.github.{repo[0]}.{repo[1]}".lower(), f"com.github.{repo[0]}.{repo[1]}".lower()) if i in minuscole]
         candidati += sorted({i for n in nomi for i in per_ultimo.get(n, [])})[:3]
-        candidati += list(ricerca(scheda.get("name") or scheda["id"])[:3])
-        migliore = None
+        migliore, incerto = None, False
+        trovati_dalla_ricerca = ricerca(scheda.get("name") or scheda["id"])
+        if trovati_dalla_ricerca is NON_LETTO:
+            incerto = True  # la ricerca non ha risposto (429, tetto, JSON rotto): non è «nessuna app», è non misurata
+            trovati_dalla_ricerca = []
+        candidati += list(trovati_dalla_ricerca[:3])
         for app_id in list(dict.fromkeys(candidati))[:5]:
             dati = dettaglio(app_id)
             if dati is NON_LETTO:
-                migliore = migliore or {"flathub_id": app_id, "livello": "non misurato", "passa": False, "non_misurato": True}
+                incerto = True
                 continue
             if not dati:
                 continue
@@ -262,15 +278,16 @@ def cerca_flathub(schede, ids, dettaglio, ricerca=lambda nome: []):
                 continue
             voce = {"flathub_id": app_id, "livello": livello, "passa": False, "verificata": verificata}
             ordine = ("certo", "indirizzo giusto, id non verificato", "per nome")
-            if migliore is None or migliore.get("non_misurato") or ordine.index(livello) < ordine.index(migliore["livello"]):
+            if migliore is None or ordine.index(livello) < ordine.index(migliore["livello"]):
                 migliore = voce
-        if migliore:
-            risultati[scheda["id"]] = migliore
+        risultato = chiudi_riga(migliore, incerto, {"flathub_id": (migliore or {}).get("flathub_id", "?"), "passa": False})
+        if risultato:
+            risultati[scheda["id"]] = risultato
     return risultati
 
 
 # ---- winget (Windows) -----------------------------------------------------------------------------------------------
-PRE = re.compile(r"(?i)(?:alpha|beta|rc|pre|preview|dev|nightly|snapshot|canary)")
+PRE = re.compile(r"(?i)(?<![a-z])(?:alpha|beta|rc|pre|preview|dev|nightly|snapshot|canary)(?![a-z])")  # parole intere: `source` non contiene `rc`
 
 
 def versione_chiave(versione):
@@ -323,6 +340,12 @@ TIPI_INSTALLABILI = ("nullsoft", "inno", "exe", "zip", "portable")  # exe NSIS/I
 TIPI_NON_INSTALLABILI = ("msi", "wix", "msix", "appx")
 
 
+def voce_rango(voce):
+    """Quale riga tenere tra più pacchetti dello stesso programma: prima «certo» (un confronto tra booleani, mai tra stringhe), poi
+    «passa», poi «installabile oggi»: un wix certo non nasconde un exe NSIS certo, e un omonimo di un mirror non cancella quello dell'autore."""
+    return (voce["livello"] == "certo", voce["passa"], voce["installabile_oggi"])
+
+
 def cerca_winget(schede, indice, installer):
     """`installer(cartella, id)` torna il testo del file installer, None (assente) o NON_LETTO.
 
@@ -335,12 +358,11 @@ def cerca_winget(schede, indice, installer):
     risultati = {}
     for scheda in schede:
         candidati = sorted({v for n in nomi_di(scheda) for v in per_nome.get(n, [])})[:3]
-        migliore = None
+        migliore, incerto = None, False
         for id_, nome, versione, cartella in candidati:
             testo = installer(cartella, id_)
             if testo is NON_LETTO:
-                migliore = migliore or {"winget_id": id_, "versione": versione, "livello": "non misurato", "tipo": "?", "url": "", "sha256": None,
-                                        "passa": False, "installabile_oggi": False, "non_misurato": True}
+                incerto = True
                 continue
             if not testo:
                 continue
@@ -355,10 +377,12 @@ def cerca_winget(schede, indice, installer):
                     "sha256": scelto["r"]["sha256"] if scelto else None,
                     "passa": certo,  # lo standard: file dell'autore, x64, hash pubblicato; il formato è un'altra domanda
                     "installabile_oggi": certo and scelto["ok"]}
-            if migliore is None or migliore.get("non_misurato") or (voce["livello"], voce["passa"]) > (migliore["livello"], migliore["passa"]):
+            if migliore is None or voce_rango(voce) > voce_rango(migliore):
                 migliore = voce
-        if migliore:
-            risultati[scheda["id"]] = migliore
+        risultato = chiudi_riga(migliore, incerto, {"winget_id": candidati[0][0] if candidati else "?", "versione": candidati[0][2] if candidati else "",
+                                                    "tipo": "?", "url": "", "sha256": None, "passa": False, "installabile_oggi": False})
+        if risultato:
+            risultati[scheda["id"]] = risultato
     return risultati
 
 
@@ -497,7 +521,11 @@ def main(argv=None):
     def ricerca(nome):
         corpo = json.dumps({"query": nome, "hits_per_page": 3}).encode()
         grezzo = rete.leggi(f"{URL_FLATHUB.rsplit('/', 1)[0]}/search", f"flathub-cerca-{squash(nome)[:60]}.json", dati=corpo)
+        if grezzo is NON_LETTO:
+            return NON_LETTO
         letto = rete.json(grezzo) if isinstance(grezzo, bytes) else None
+        if letto is NON_LETTO:
+            return NON_LETTO
         return [h["app_id"] for h in letto.get("hits", []) if h.get("app_id")] if isinstance(letto, dict) else []
 
     dati = {"bloccate": senza, "formati": formati_non_installati(esiti), "tutti_i_formati": pacchetti_per_formato(esiti), "fonti": {

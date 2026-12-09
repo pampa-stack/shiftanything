@@ -16,7 +16,7 @@ Le app di partenza sono quelle che lo standard ferma con «nessun pacchetto dell
 | Linux x64 | 198 | Flathub | 2 | 7 | 0 (nessun hash di file su Flathub) | — | 0 |
 | Windows x64 | 221 | winget | 18 | 19 | 18 | 13 | 0 |
 
-Richieste di rete per Flathub e winget: 4 (tetto 1500), fallite o oltre il tetto: 0. «Installabili oggi» = passano E il formato è uno che il launcher installa (Mac dmg/zip, Windows exe NSIS/Inno e zip).
+Richieste di rete per Flathub e winget: 0 (tetto 1500), fallite o oltre il tetto: 0. «Installabili oggi» = passano E il formato è uno che il launcher installa (Mac dmg/zip, Windows exe NSIS/Inno e zip).
 
 ## App che passano lo standard con un formato che il launcher non installa ancora
 

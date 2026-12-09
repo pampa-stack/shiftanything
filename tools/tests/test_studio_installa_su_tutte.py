@@ -179,6 +179,59 @@ class TestWinget(unittest.TestCase):
             self.assertEqual(st.indice_winget(percorso), [("Foo.App", "Foo App", "2.0.0", "manifests/f/Foo/App/2.0.0")])
 
 
+class TestCorrezioniSecondaTornata(unittest.TestCase):
+    base = "https://github.com/o/fooapp/releases/download/v1/"
+
+    def test_due_pacchetti_winget_certi_in_ogni_ordine_vince_quello_installabile(self):
+        yamls = {"m/a": yaml_installer(("x64", "wix", self.base + "app.msi", "c" * 64)),
+                 "m/z": yaml_installer(("x64", "nullsoft", self.base + "setup.exe", "d" * 64))}
+        for ordine in (["m/a", "m/z"], ["m/z", "m/a"]):
+            indice = [(f"Aaa.fooapp" if c == "m/a" else "Zzz.fooapp", "fooapp", "1.0", c) for c in ordine]
+            r = st.cerca_winget([scheda("fooapp", "https://github.com/o/fooapp")], indice, lambda c, i: yamls[c])["fooapp"]
+            self.assertEqual((r["livello"], r["installabile_oggi"]), ("certo", True), ordine)
+
+    def test_winget_il_certo_batte_il_per_nome_in_ogni_ordine(self):
+        yamls = {"m/a": yaml_installer(("x64", "nullsoft", "https://mirror.example/a.exe", "c" * 64)),
+                 "m/z": yaml_installer(("x64", "wix", self.base + "app.msi", "d" * 64))}
+        for ordine in (["m/a", "m/z"], ["m/z", "m/a"]):
+            indice = [("Aaa.fooapp" if c == "m/a" else "Zzz.fooapp", "fooapp", "1.0", c) for c in ordine]
+            r = st.cerca_winget([scheda("fooapp", "https://github.com/o/fooapp")], indice, lambda c, i: yamls[c])["fooapp"]
+            self.assertEqual(r["livello"], "certo", ordine)
+
+    def test_un_candidato_winget_non_letto_rende_la_riga_non_misurata_se_nessuno_e_certo(self):
+        yamls = {"m/a": NL, "m/z": yaml_installer(("x64", "nullsoft", "https://mirror.example/a.exe", "d" * 64))}
+        indice = [("Aaa.fooapp", "fooapp", "1.0", "m/a"), ("Zzz.fooapp", "fooapp", "1.0", "m/z")]
+        r = st.cerca_winget([scheda("fooapp", "https://github.com/o/fooapp")], indice, lambda c, i: yamls[c])["fooapp"]
+        self.assertEqual((r["livello"], r["non_misurato"]), ("non misurato", True))
+        yamls["m/z"] = yaml_installer(("x64", "nullsoft", self.base + "a.exe", "d" * 64))  # un altro candidato certo: la riga resta certa
+        r = st.cerca_winget([scheda("fooapp", "https://github.com/o/fooapp")], indice, lambda c, i: yamls[c])["fooapp"]
+        self.assertEqual(r["livello"], "certo")
+
+    def test_flathub_un_id_non_letto_con_un_omonimo_letto_resta_non_misurato(self):
+        s = [scheda("foo", "https://github.com/o/foo")]
+        ids = ["io.github.o.foo", "org.foo.Foo"]
+        dettagli = {"io.github.o.foo": NL, "org.foo.Foo": {"name": "Foo", "urls": {}, "metadata": {}}}
+        r = st.cerca_flathub(s, ids, lambda i: dettagli[i], lambda n: [])["foo"]
+        self.assertEqual((r["livello"], r["non_misurato"]), ("non misurato", True))
+
+    def test_flathub_la_ricerca_che_fallisce_non_e_nessuna_app(self):
+        s = [scheda("foo", "https://github.com/o/foo")]
+        r = st.cerca_flathub(s, [], lambda i: None, lambda n: NL).get("foo")
+        self.assertTrue(r and r["non_misurato"])
+        self.assertEqual(st.cerca_flathub(s, [], lambda i: None, lambda n: []), {})
+
+    def test_solo_intel_guarda_il_nome_del_file_non_il_percorso(self):
+        self.assertTrue(st.solo_intel("https://github.com/arm/tool/releases/download/v1/tool-x86_64.dmg"))  # `arm` è l'autore, non il file
+        self.assertTrue(st.solo_intel("https://github.com/o/tool/releases/download/v1/tool-x86_64.dmg?arm=1#aarch64"))
+        self.assertFalse(st.solo_intel("https://github.com/o/tool/releases/download/v1/tool-x86_64-arm64.dmg"))
+
+    def test_le_versioni_di_prova_sono_parole_intere(self):
+        for v in ("1.2.3-source", "1.0-device", "2.0-prefix"):
+            self.assertFalse(st.PRE.search(v), v)
+        for v in ("1.2.3-rc1", "1.0-pre", "2.0-dev", "1.0-beta.2"):
+            self.assertTrue(st.PRE.search(v), v)
+
+
 class TestRete(unittest.TestCase):
     def errore(self, codice, retry=None):
         return urllib.error.HTTPError("https://x.example", codice, "x", {"Retry-After": retry} if retry else {}, io.BytesIO(b""))

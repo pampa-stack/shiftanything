@@ -1,0 +1,18 @@
+{
+ "catture": [
+  {
+   "file": "creator-it-sezione-conteggio.png",
+   "sha256": "7593e8e6158ee4a7d6c259833f5437609123805bdb5bbcabc079084e0ecb64ee",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Cattura della sola finestra (1280×900) della pagina apps/shiftanything-tauri-proof/frontend/it.html di c3d5ee57, aperta con Playwright e Chromium headless su VPS1 (Linux, Xvfb non serve); nessuna cattura di un Mac, nessun ritaglio. Sezione Creator appena aperta: conteggio 203."
+  },
+  {
+   "file": "creator-it-scheda-italiano.png",
+   "sha256": "9f647761d277d3901b3ffe19f7f016274454f1d7e8cf06b15d7faf23638bfc37",
+   "macchina": "linux",
+   "cattura": "finestra",
+   "come": "Cattura della sola finestra (1280×900) della pagina apps/shiftanything-tauri-proof/frontend/it.html di c3d5ee57, aperta con Playwright e Chromium headless su VPS1 (Linux, Xvfb non serve); nessuna cattura di un Mac, nessun ritaglio. Ricerca «Francesco Ciulla»: 1 creator, Italia."
+  }
+ ]
+}

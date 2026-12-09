@@ -219,8 +219,9 @@ pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
 /// speaks here: a card that is proven, or has a fresh installable check or a compiled consent recipe, has no entry;
 /// for those only today's release can stand in the way, and the page says so itself. Computed once per system.
 pub fn reasons(platform: Option<Platform>) -> &'static BTreeMap<String, NotOffered> {
-    static EMPTY: BTreeMap<String, NotOffered> = BTreeMap::new();
-    static CACHE: Mutex<BTreeMap<(String, String), &'static BTreeMap<String, NotOffered>>> = Mutex::new(BTreeMap::new());
+    type Reasons = BTreeMap<String, NotOffered>;
+    static EMPTY: Reasons = BTreeMap::new();
+    static CACHE: Mutex<BTreeMap<(String, String), &'static Reasons>> = Mutex::new(BTreeMap::new());
     let (Some(key), Some(platform)) = (platform_names(platform), platform) else { return &EMPTY };
     let mut cache = CACHE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     cache.entry(key).or_insert_with(|| {
@@ -229,7 +230,9 @@ pub fn reasons(platform: Option<Platform>) -> &'static BTreeMap<String, NotOffer
         let found = curated::apps()
             .iter()
             .filter(|card| !proven.contains(&card.id) && !consent.contains(card.id.as_str()))
-            .filter_map(|card| artcraft_launcher_core::auto_check::not_offered(&active().recipes, &card.id, platform).map(|why| (card.id.clone(), why)))
+            .filter_map(|card| {
+                artcraft_launcher_core::auto_check::not_offered(&active().recipes, &card.id, platform).map(|why| (card.id.clone(), why))
+            })
             .collect();
         Box::leak(Box::new(found))
     })
@@ -272,6 +275,22 @@ fn test_endpoint(paths: &Paths) -> Option<(Active, Merged)> {
 mod tests {
     use super::*;
     use artcraft_launcher_core::{Arch, Os};
+
+    /// The signed list's own words reach the page: a card whose check found a system installer says so, and no
+    /// proven card, nor one the system has no check for, is given a reason it does not have.
+    #[test]
+    fn a_card_without_installa_gets_the_reason_of_its_check_and_a_proven_one_none() {
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let found = reasons(Some(mac));
+        assert!(found.values().any(|why| *why == NotOffered::InstallerPkg), "the list has Mac apps whose package is a .pkg");
+        assert!(found.values().any(|why| *why == NotOffered::Unchecked), "most cards have no check at all");
+        for id in verified(Some(mac)) {
+            assert!(!found.contains_key(id), "{id} is proven here: no reason to show");
+        }
+        let linux_arm = Platform { os: Os::Linux, arch: Arch::Arm64 };
+        assert!(reasons(Some(linux_arm)).values().all(|why| *why == NotOffered::System), "no check runs on this system");
+        assert!(reasons(None).is_empty());
+    }
 
     #[test]
     fn the_list_built_into_the_app_is_valid_and_every_listed_app_has_a_recipe() {

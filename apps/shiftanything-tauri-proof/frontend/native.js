@@ -277,7 +277,7 @@
     return it ? `La ${newer} non ha ancora un pacchetto per ${system}: qui la più recente è la ${offered}.`
       : `${newer} has no package for ${system} yet; ${offered} is the newest here.`;
   }
-  // Sentences for the codes of `install_reasons` (crates/core/src/auto_check.rs `NotOffered`); English is the key.
+  // Sentences for the codes of `install_reasons` (crates/core/src/auto_check.rs `NotOffered`) and `install_blocked`; English is the key.
   const notOfferedReasons = {
     system:['Install checks are not ready for this system yet.','I controlli di installazione non sono ancora pronti per questo sistema.'],
     unchecked:['No checked package for this system.','Nessun pacchetto controllato per questo sistema.'],
@@ -286,8 +286,15 @@
     program_without_app:['The package is a bare program, not an app: not supported yet.','Il pacchetto è un programma nudo, non un’app: non ancora supportato.'],
     nested_archive:['The package is an archive inside an archive: not supported yet.','Il pacchetto è un archivio dentro un archivio: non ancora supportato.'],
     needs_rule:['It needs an install step this version does not have.','Serve un passo di installazione che questa versione non ha.'],
-    incomplete:['The check could not read this package completely.','Il controllo non ha letto il pacchetto per intero.'],
+    layout:['The check did not record how this package starts the app.','Il controllo non ha registrato come si avvia l’app da questo pacchetto.'],
+    no_identity:['The check did not record this app’s identity (macOS).','Il controllo non ha registrato l’identità dell’app (macOS).'],
     expired:['The last check is more than 30 days old.','L’ultimo controllo ha più di 30 giorni.'],
+    // `install_blocked` (apps/shiftanything-tauri-proof/src/session.rs `Blocked`): what this run observed about an offered app.
+    release_unreadable:['The latest release could not be read now.','Non si riesce a leggere ora l’ultima release.'],
+    no_release:['The project has published no release.','Il progetto non ha pubblicato nessuna release.'],
+    no_package:['The latest release has no package for this system.','L’ultima release non ha un pacchetto per questo sistema.'],
+    release_not_checked:['The latest release has not been checked yet.','L’ultima release non è ancora stata controllata.'],
+    flatpak_unavailable:['Flatpak cannot install this app on this system now.','Flatpak non può installare questa app su questo sistema ora.'],
   };
   const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];
   function primaryAction(snapshot, appId, app, verified) {
@@ -318,13 +325,13 @@
       };
     }
     // The reason comes from the app's own list (`install_reasons`): the page only words it. No code, no reason line.
-    const why = notOfferedReason(snapshot.install_reasons?.[appId]);
+    const why = notOfferedReason(snapshot.install_reasons?.[appId] ?? snapshot.install_blocked?.[appId]);
     if (!why && snapshot.install_checks_pending?.includes(appId)) {
       return {label:it?'Controllo…':'Checking…', enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
     }
     return {
       ...manualDownload(entry, platform),
-      reason:why || (verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.') : undefined),
+      reason:why,
     };
   }
   function showInstallStatus(button, action, verified, platformReady, progress) {
@@ -368,7 +375,7 @@
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.pending_ai, snapshot.consent, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending, snapshot.install_reasons]);
+      snapshot.pending, snapshot.pending_ai, snapshot.consent, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending, snapshot.install_reasons, snapshot.install_blocked]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;

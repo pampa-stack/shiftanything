@@ -378,8 +378,10 @@ pub enum NotOffered {
     NestedArchive,
     /// The checked package needs a launcher rule this version does not have.
     NeedsRule,
-    /// The check did not read the package completely (macOS identity missing).
-    Incomplete,
+    /// A folder package (`.tar.gz`, `.zip`, `.deb`) whose entry does not say how the folder starts the app.
+    Layout,
+    /// A macOS package whose entry carries no bundle identity (id, name, team) to pin the publisher with.
+    NoIdentity,
     /// The check is older than [`STALE_AFTER_DAYS`].
     Expired,
 }
@@ -402,8 +404,10 @@ pub fn not_offered(recipes: &AutoChecked, id: &str, platform: Platform) -> Optio
         Some("eseguibile_senza_app") => NotOffered::ProgramWithoutApp,
         Some("archivio_nell_archivio") => NotOffered::NestedArchive,
         Some(_) => NotOffered::NeedsRule,
-        None if !proven_kinds(platform).contains(&entry.kind) || entry.kind == PackageKind::TarGzFolder => NotOffered::Format,
-        None => NotOffered::Incomplete,
+        None if !proven_kinds(platform).contains(&entry.kind) => NotOffered::Format,
+        None if entry.kind == PackageKind::TarGzFolder => NotOffered::Layout,
+        None if platform.os == Os::MacOs => NotOffered::NoIdentity,
+        None => NotOffered::NeedsRule,
     })
 }
 
@@ -643,14 +647,22 @@ mod tests {
         assert_eq!(reason(&AutoChecked::new(), linux), Some(NotOffered::Unchecked));
         assert_eq!(reason(&AutoChecked::new(), Platform { os: Os::Linux, arch: Arch::Arm64 }), Some(NotOffered::System));
         assert_eq!(reason(&auto_with(PackageKind::Msi, DAY), linux), Some(NotOffered::Format));
-        assert_eq!(reason(&auto_with(PackageKind::TarGzFolder, DAY), linux), Some(NotOffered::Format), "a folder package with no folder shape");
+        assert_eq!(
+            reason(&auto_with(PackageKind::TarGzFolder, DAY), linux),
+            Some(NotOffered::Layout),
+            "a folder package is a proven format here, but its entry has no folder shape"
+        );
         let mut expired = auto_with(PackageKind::AppImage, DAY);
         mark_expired(&mut expired, Some("2027-02-01".parse().unwrap()));
         assert_eq!(reason(&expired, linux), Some(NotOffered::Expired));
         assert_eq!(reason(&on_mac(ruled("installatore_pkg")), mac), Some(NotOffered::InstallerPkg));
         assert_eq!(reason(&on_mac(ruled("eseguibile_senza_app")), mac), Some(NotOffered::ProgramWithoutApp));
         assert_eq!(reason(&on_mac(ruled("archivio_nell_archivio")), mac), Some(NotOffered::NestedArchive));
-        assert_eq!(reason(&on_mac(ruled("apri_senza_firma_con_consenso")), mac), Some(NotOffered::NeedsRule), "a consent rule with no readable bundle");
-        assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::Incomplete));
+        assert_eq!(
+            reason(&on_mac(ruled("apri_senza_firma_con_consenso")), mac),
+            Some(NotOffered::NeedsRule),
+            "a consent rule with no readable bundle"
+        );
+        assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::NoIdentity));
     }
 }

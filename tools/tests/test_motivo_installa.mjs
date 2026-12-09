@@ -20,7 +20,9 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.webp': 'image/webp'};
 
 // One app per code of `NotOffered`, plus one that can be installed and one still being checked.
-const CODES = ['system', 'unchecked', 'format', 'installer_pkg', 'program_without_app', 'nested_archive', 'needs_rule', 'incomplete', 'expired'];
+const CODES = ['system', 'unchecked', 'format', 'layout', 'installer_pkg', 'program_without_app', 'nested_archive', 'needs_rule', 'no_identity', 'expired'];
+// What this run observed about an offered app (`install_blocked`).
+const BLOCKED = ['release_unreadable', 'no_release', 'no_package', 'release_not_checked', 'flatpak_unavailable'];
 const words = {
   system: ['Install checks are not ready for this system yet.', 'I controlli di installazione non sono ancora pronti per questo sistema.'],
   unchecked: ['No checked package for this system.', 'Nessun pacchetto controllato per questo sistema.'],
@@ -29,12 +31,19 @@ const words = {
   program_without_app: ['The package is a bare program, not an app: not supported yet.', 'Il pacchetto è un programma nudo, non un’app: non ancora supportato.'],
   nested_archive: ['The package is an archive inside an archive: not supported yet.', 'Il pacchetto è un archivio dentro un archivio: non ancora supportato.'],
   needs_rule: ['It needs an install step this version does not have.', 'Serve un passo di installazione che questa versione non ha.'],
-  incomplete: ['The check could not read this package completely.', 'Il controllo non ha letto il pacchetto per intero.'],
+  layout: ['The check did not record how this package starts the app.', 'Il controllo non ha registrato come si avvia l’app da questo pacchetto.'],
+  no_identity: ['The check did not record this app’s identity (macOS).', 'Il controllo non ha registrato l’identità dell’app (macOS).'],
   expired: ['The last check is more than 30 days old.', 'L’ultimo controllo ha più di 30 giorni.'],
+  release_unreadable: ['The latest release could not be read now.', 'Non si riesce a leggere ora l’ultima release.'],
+  no_release: ['The project has published no release.', 'Il progetto non ha pubblicato nessuna release.'],
+  no_package: ['The latest release has no package for this system.', 'L’ultima release non ha un pacchetto per questo sistema.'],
+  release_not_checked: ['The latest release has not been checked yet.', 'L’ultima release non è ancora stata controllata.'],
+  flatpak_unavailable: ['Flatpak cannot install this app on this system now.', 'Flatpak non può installare questa app su questo sistema ora.'],
 };
-const desktop = apps.filter(app => app.delivery === 'desktop' && !app.remote && !app.platform_scope_complete).slice(0, CODES.length + 2).map(app => app.id);
+const desktop = apps.filter(app => app.delivery === 'desktop' && !app.remote && !app.platform_scope_complete).slice(0, CODES.length + BLOCKED.length + 3).map(app => app.id);
 const reasonIds = Object.fromEntries(CODES.map((code, i) => [code, desktop[i]]));
-const [readyId, checkingId] = desktop.slice(CODES.length);
+const blockedIds = Object.fromEntries(BLOCKED.map((code, i) => [code, desktop[CODES.length + i]]));
+const [readyId, checkingId, quietId] = desktop.slice(CODES.length + BLOCKED.length);
 
 let phase = 'checking';
 const snapshot = () => {
@@ -42,9 +51,10 @@ const snapshot = () => {
   return {
     lifecycle_enabled: true, platform: {os: 'Linux', arch: 'X64'}, release_assets: {}, pending: null, offer_open_after_install: false,
     progress: {}, favorites: [], open_for_update: [], quitting_for_update: false,
-    verified_installs: [readyId], offered_installs: [readyId, checkingId],
+    verified_installs: [readyId], offered_installs: [readyId, checkingId, quietId, ...Object.values(blockedIds)],
     install_checks_pending: checking ? [readyId, checkingId] : [],
     install_reasons: Object.fromEntries(CODES.map(code => [reasonIds[code], code])),
+    install_blocked: Object.fromEntries(BLOCKED.map(code => [blockedIds[code], code])),
     inventory: {updated_at: 0, results: {}, apps: [
       {id: readyId, detected: !checking, installed: false, compatible: !checking, installable: !checking, update_available: false},
       {id: checkingId, detected: false, installed: false, compatible: false, installable: false, update_available: false},
@@ -120,7 +130,7 @@ if (!chrome && process.env.REQUIRE_CHROME) throw new Error('REQUIRE_CHROME è im
 const skip = !chrome && 'nessun Chrome o Chromium: prova non eseguita';
 
 test('la prova ha trovato app a sufficienza nel catalogo', () => {
-  assert.equal(desktop.length, CODES.length + 2);
+  assert.equal(desktop.length, CODES.length + BLOCKED.length + 3);
 });
 
 for (const [index, language] of ['en', 'it'].entries()) {
@@ -138,10 +148,12 @@ for (const [index, language] of ['en', 'it'].entries()) {
         assert.equal(await page.run(`document.querySelector(${JSON.stringify(card(id) + ' [data-native-app]')}).disabled`), true);
         assert.notEqual(await page.run(buttonText(id)), install);
       }
-      for (const code of CODES) {
-        await waitFor(async () => assert.equal(await page.run(reasonText(reasonIds[code])), words[code][index]));
-        assert.notEqual(await page.run(buttonText(reasonIds[code])), install, `${code}: no «Installa»`);
+      for (const [code, id] of [...Object.entries(reasonIds), ...Object.entries(blockedIds)]) {
+        await waitFor(async () => assert.equal(await page.run(reasonText(id)), words[code][index]));
+        assert.notEqual(await page.run(buttonText(id)), install, `${code}: no «Installa»`);
       }
+      // No code from the backend, no sentence: the page deduces nothing.
+      assert.equal(await page.run(reasonText(quietId)), '');
       phase = 'ready';
       await waitFor(async () => {
         assert.equal(await page.run(buttonText(readyId)), install);

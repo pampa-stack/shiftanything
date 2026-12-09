@@ -60,6 +60,16 @@
         "source": "digest",
         "tag": "v1.29.0"
       },
+      "jellyfin": {
+        "asset": "org.jellyfin.JellyfinServer",
+        "date": "2026-12-09",
+        "kind": "Flatpak",
+        "sample": true,
+        "sha256": "86a2cf8b259e66b1487d90efd46f645aa80f7a1aae0bc8d7a1dfbadf09d1db32",
+        "size": 168874217,
+        "source": "flathub",
+        "tag": "v12.4"
+      },
       "meetily": {
         "asset": "meetily_0.5.0_amd64.AppImage",
         "date": "2026-12-09",
@@ -123,6 +133,16 @@
         "size": 297150968,
         "source": "digest",
         "tag": "0.1.576"
+      },
+      "speech-note": {
+        "asset": "net.mkiol.SpeechNote",
+        "date": "2026-12-09",
+        "kind": "Flatpak",
+        "sample": false,
+        "sha256": "00253bfe0ac61122ce13e1d53f5937a4e130c3775cc26abaf5c6ed8d1d3426fb",
+        "size": 1204232892,
+        "source": "flathub",
+        "tag": "v4.9.0"
       },
       "sunshine": {
         "asset": "Sunshine_2026.914.233613_x86_64.AppImage",
@@ -292,20 +312,6 @@
         "size": 974061970,
         "source": "digest",
         "tag": "26.02"
-      },
-      "casdoor": {
-        "asset": "casdoor_Darwin_arm64.tar.gz",
-        "date": "2026-12-09",
-        "kind": "MacTarGz",
-        "mac": {
-          "program": "casdoor"
-        },
-        "rule": "eseguibile_senza_app",
-        "sample": false,
-        "sha256": "86631ed133c14f4b6ea401d5237876c1db11eeeb5b1c60ca23b9bf60fd62be8d",
-        "size": 41005383,
-        "source": "digest",
-        "tag": "v4.34.0"
       },
       "certimate": {
         "asset": "certimate_v0.4.39_darwin_arm64.zip",
@@ -595,22 +601,6 @@
         "size": 6737625,
         "source": "digest",
         "tag": "v4.6.0"
-      },
-      "markeron": {
-        "asset": "MarkerOn_2.44.0_aarch64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.markeron.app",
-          "bundle_name": "MarkerOn",
-          "minimum_macos": "10.13"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "23c75139775ba47bc98d62d4b07e37e38c11bdcf2b78207b65517a262e009a45",
-        "size": 4311875,
-        "source": "digest",
-        "tag": "v2.44.0"
       },
       "mattermost": {
         "asset": "mattermost-desktop-6.4.1-mac-arm64.dmg",
@@ -1049,22 +1039,6 @@
         "source": "digest",
         "tag": "v2.2.0"
       },
-      "textgen": {
-        "asset": "textgen-portable-4.9-macos-arm64.tar.gz",
-        "date": "2026-12-09",
-        "kind": "MacTarGz",
-        "mac": {
-          "bundle_id": "com.github.Electron",
-          "bundle_name": "Electron",
-          "minimum_macos": "12.0"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "2944ff2c33f7449e9d7d20aae73cb9ce5f6a7d71c5b4da0da6860ffd93cdb19a",
-        "size": 284958802,
-        "source": "digest",
-        "tag": "v4.9"
-      },
       "ueli": {
         "asset": "Ueli-9.29.2-arm64.dmg",
         "date": "2026-12-09",
@@ -1153,20 +1127,6 @@
         "size": 42552771,
         "source": "digest",
         "tag": "v1.3.8"
-      },
-      "zitadel": {
-        "asset": "zitadel-darwin-arm64.tar.gz",
-        "date": "2026-12-09",
-        "kind": "MacTarGz",
-        "mac": {
-          "program": "zitadel-darwin-arm64/zitadel"
-        },
-        "rule": "eseguibile_senza_app",
-        "sample": false,
-        "sha256": "a1d2fb43cd9342a308dd8ca631ca4f59275e4e6e19bbf2b664eda979cf15c307",
-        "size": 51575036,
-        "source": "digest",
-        "tag": "v4.21.0"
       }
     }
   },
@@ -1307,10 +1267,10 @@
         "date": "2026-12-09",
         "kind": "PortableZip",
         "sample": false,
-        "sha256": "51d47f99bd61f6ce79f8f60af9940330eb119844eaaf2c33116a0df10860f126",
-        "size": 44130244,
+        "sha256": "bca20f7ed1c4195533f6855c70de470a355e009cb440c9cbef7e159b63696735",
+        "size": 44511772,
         "source": "digest",
-        "tag": "v4.34.0"
+        "tag": "v4.35.0"
       },
       "certimate": {
         "asset": "certimate_v0.4.39_windows_amd64.zip",
@@ -1507,10 +1467,10 @@
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "3916228407026eae23afa9afc4637c5e38d025b6fac921f011634151df4e67af",
-        "size": 118712304,
+        "sha256": "098a4c75f2e834d3cb8bc991f32cc01b0f8ea6bf89d8c99ceee63536133650f7",
+        "size": 121146760,
         "source": "digest",
-        "tag": "v12.21.4"
+        "tag": "v12.21.5"
       },
       "flow-launcher": {
         "asset": "Flow-Launcher-Setup.exe",
@@ -1697,10 +1657,10 @@
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "04712c1021a6398edc7e61b1d23ef462ed8a115cdf20a4758ff3a30cb08b4f7e",
-        "size": 119404032,
+        "sha256": "0322fa797b64573cabd3bf7820c2d8717eaa3aeffb4c54f59da17d4d8da825dd",
+        "size": 119688192,
         "source": "digest",
-        "tag": "v0.1.6004"
+        "tag": "v0.1.6061"
       },
       "mandelbulber": {
         "asset": "Mandelbulber2-v2.35-Setup.exe",
@@ -1847,10 +1807,10 @@
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "71892e4272629e03dad663fa2ef412d57a672e94b357e9f2b685785c6e2af850",
-        "size": 277539792,
+        "sha256": "439babeeb4c62cb9e468f96281835ceea975d2d6f99c13f3337f72197b90ce45",
+        "size": 277937808,
         "source": "digest",
-        "tag": "v2.5.0"
+        "tag": "v2.5.1"
       },
       "openhands-canvas": {
         "asset": "OpenHands-Agent-Canvas-Setup-1.51.0.exe",
@@ -2337,10 +2297,10 @@
         "date": "2026-12-09",
         "kind": "SetupExe",
         "sample": false,
-        "sha256": "03292dedf0ab8be2e83d5bac0b19a2f17efef2c6df025ec2b741d0cb166aa473",
-        "size": 67076272,
+        "sha256": "d42f86ec6ee91b26a33cceaea2a2ded8c04dd78fa164cc03e1a4ba40c4d3aa51",
+        "size": 67214936,
         "source": "digest",
-        "tag": "v1.31.0"
+        "tag": "v1.32.0"
       },
       "zen": {
         "asset": "zen.installer.exe",

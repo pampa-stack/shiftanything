@@ -321,6 +321,27 @@ class Lettura(unittest.TestCase):
         self.assertEqual(self.rule(bundles=[self.app(), self.app()]), "fuori")
         self.assertEqual(self.rule(bundles=[self.app(depth=2)]), "fuori")
 
+    def test_un_info_plist_che_comincia_con_doctype_si_legge_e_uno_rotto_e_un_errore_detto(self):
+        """#451: GUI.for.SingBox ha un Info.plist XML senza la riga `<?xml`: prima il controllo si fermava con un'eccezione."""
+        corpo = (b'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
+                 b'<plist version="1.0"><dict><key>CFBundleExecutable</key><string>GUI</string>'
+                 b'<key>CFBundleIdentifier</key><string>com.x.gui</string></dict></plist>')
+        self.assertEqual(lettura.load_plist(corpo)["CFBundleIdentifier"], "com.x.gui")
+        self.assertEqual(lettura.load_plist(b"\xef\xbb\xbf  \n" + corpo)["CFBundleExecutable"], "GUI")
+        self.assertEqual(lettura.load_plist(b'<?xml version="1.0"?>' + corpo[corpo.index(b"<!DOCTYPE"):])["CFBundleExecutable"], "GUI")
+        with self.assertRaises(ValueError):
+            lettura.load_plist(b"questo non e un plist")
+        with tempfile.TemporaryDirectory() as scratch:
+            for contenuto, errore in ((corpo, None), (b"rotto", "Info.plist illeggibile")):
+                bundle = Path(scratch) / f"{len(contenuto)}" / "App.app"
+                (bundle / "Contents/MacOS").mkdir(parents=True)
+                (bundle / "Contents/Info.plist").write_bytes(contenuto)
+                (bundle / "Contents/MacOS/GUI").write_bytes(b"\xcf\xfa\xed\xfe")
+                found = lettura.read_bundle(bundle, run=lambda args, timeout=300: (0, "arm64", ""))
+                self.assertEqual(found.get("error"), errore, found)
+                if not errore:
+                    self.assertEqual(found["bundle_id"], "com.x.gui")
+
     def test_una_firma_senza_risorse_chiede_il_consenso_una_rotta_no(self):
         def run_with(why):
             def run(args, timeout=300):

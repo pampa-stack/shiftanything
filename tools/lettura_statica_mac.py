@@ -69,11 +69,26 @@ def signature_of(bundle, run=command):
     return "developer_id_notarizzata", team
 
 
+def load_plist(data):
+    """Un file di configurazione Apple, anche quando è un XML che comincia con `<!DOCTYPE` senza la riga `<?xml` (GUI.for.SingBox, #451):
+    macOS lo legge, `plistlib` riconosce l'XML solo da `<?xml` o `<plist`. Un file davvero illeggibile alza `ValueError`."""
+    try:
+        return plistlib.loads(data)
+    except plistlib.InvalidFileException:
+        body = data.lstrip(b"\xef\xbb\xbf \t\r\n")
+        if not body.startswith(b"<!DOCTYPE"):
+            raise
+        return plistlib.loads(b'<?xml version="1.0" encoding="UTF-8"?>\n' + body)
+
+
 def read_bundle(bundle, run=command):
     info_path = bundle / "Contents/Info.plist"
     if not info_path.is_file() or not info_path.resolve().is_relative_to(bundle.resolve()):
         return {"error": "Info.plist assente o fuori dal bundle"}
-    info = plistlib.loads(info_path.read_bytes())
+    try:
+        info = load_plist(info_path.read_bytes())
+    except (ValueError, OSError):
+        return {"error": "Info.plist illeggibile"}
     executable = bundle / "Contents/MacOS" / str(info.get("CFBundleExecutable") or "")
     found = {"bundle_name": bundle.name.removesuffix(".app"), "bundle_id": info.get("CFBundleIdentifier"),
              "version": info.get("CFBundleShortVersionString"), "minimum_macos": info.get("LSMinimumSystemVersion")}
@@ -119,7 +134,7 @@ def open_package(package, directory, mounts, found):
         code, info, err = command(["/usr/bin/hdiutil", "imageinfo", "-plist", str(package)])
         if code:
             return "immagine non leggibile: " + err.strip()[-200:]
-        if plistlib.loads(info.encode()).get("Properties", {}).get("Software License Agreement"):
+        if load_plist(info.encode()).get("Properties", {}).get("Software License Agreement"):
             found["license"] = True
             # A copy without the licence window, next to the download, only to read the bundle's identity.
             copy = directory.parent / f"{directory.name}-senza-finestra"

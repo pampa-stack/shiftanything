@@ -480,6 +480,21 @@ mod tests {
         }
     }
 
+    /// #451: a description file that starts with `<!DOCTYPE` and has no `<?xml` line (GUI.for.SingBox) is legal for macOS; the
+    /// reader of the launcher takes it too, and a file that is no description file at all is an error, not a guess.
+    #[test]
+    fn a_description_file_that_starts_with_doctype_is_read() {
+        let folder = tempfile::tempdir().unwrap();
+        let body = r#"<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>CFBundleExecutable</key><string>GUI</string></dict></plist>"#;
+        let path = folder.path().join("Info.plist");
+        std::fs::write(&path, body).unwrap();
+        let read = plist::Value::from_file(&path).unwrap();
+        assert_eq!(read.as_dictionary().and_then(|dict| dict.get("CFBundleExecutable")).and_then(plist::Value::as_string), Some("GUI"));
+        std::fs::write(&path, "not a description file").unwrap();
+        assert!(plist::Value::from_file(&path).is_err());
+    }
+
     #[test]
     fn nothing_is_installed_without_a_yes_and_a_different_file_is_refused() {
         let fixture = Fixture::new(true, None);

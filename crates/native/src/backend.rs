@@ -5405,6 +5405,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            archive: None,
             expired: false,
         };
         let auto: AutoChecked =

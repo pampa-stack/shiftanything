@@ -25,7 +25,7 @@ Passano lo standard, tra le non provate:
 | Windows x64 (su 419) | 125 | 132 | 119 | 13 |
 
 `esiti.json` dice per ogni scheda perché sì o no. Il tasto c'è solo dove il launcher sa installare quel pacchetto:
-Linux solo AppImage, Windows setup `.exe` e zip portatile (installazione generica per utente, `crates/native/src/windows_generic.rs`). Senza tasto, tra i 132 che passano: 10 MSI (vedi sotto), ComfyUI e LosslessCut (`.7z`) e Nuclear (il tag `player@1.58.0` ha un carattere che il launcher non accetta).
+Linux AppImage e, dal 9 dicembre (sezione «Archivi Linux dal dato»), archivi `.tar.gz`, `.zip` e `.deb` descritti dal dato, Windows setup `.exe` e zip portatile (installazione generica per utente, `crates/native/src/windows_generic.rs`). Senza tasto, tra i 132 che passano: 10 MSI (vedi sotto), ComfyUI e LosslessCut (`.7z`) e Nuclear (il tag `player@1.58.0` ha un carattere che il launcher non accetta).
 
 Le 105 letture Mac (`lettura-mac.json`): nessuna regola 16 (11 col tasto; le altre per versione interna diversa dalla
 release, identità di un'altra scheda o prova fatta nel frattempo), consenso senza Apple 41, programma senza `.app`
@@ -70,3 +70,42 @@ dato, e tre con un numero di versione che il launcher non legge (darktable, libr
 
 Un esito vale 30 giorni: dopo non offre niente e l'app installata non si aggiorna a un pacchetto non controllato. `build` va rilanciato almeno ogni mese (le letture Mac solo per i file cambiati), e il dato
 arriva agli utenti con l'elenco firmato.
+
+## Archivi Linux dal dato (9 dicembre 2026, `f/linux-archivi-dal-dato`)
+
+Il dato firmato porta, per un archivio Linux, la forma della cartella: `archive: {program, flat, deb_root?}` con formato
+`TarGzFolder` (come gli archivi con ricevuta: `.tar.gz`, `.zip`, e `.deb` aperto senza root). All'avvio `standard::activate`
+costruisce da ogni voce una ricetta con UNA ricevuta (tag, file, lunghezza, hash dell'esito), il programma e la forma dati;
+nessun servizio, nessuna chiave, nessuna libreria di sistema; i limiti dell'estrazione vengono dalla lunghezza del file
+(12 volte, tra 200 MB e 3 GB; 30.000 voci). Le regole degli archivi sono quelle di `archive_tree` (niente collegamenti
+fuori, niente `..`, niente percorsi assoluti, limiti contati, setuid tolto, copia installata intatta se l'archivio è
+ostile); in più, ora, nessuna cartella o file installato è scrivibile da gruppo o altri, qualunque modo dica l'archivio.
+Una ricetta compilata per quell'id non viene mai sostituita. Un esito scaduto non offre niente ma tiene legata l'app.
+
+`tools/lettura_archivio_linux.py` legge il pacchetto senza estrarlo (hash e lunghezza del dato, forma, programma ELF);
+`controllo_automatico.py linux-merge` lo unisce al dato senza rete; `build --linux` fa lo stesso dentro il giro completo.
+
+Tasto acceso su Linux x64: da 361 a 364 (`python3 tools/controllo_automatico.py counts`, prima = 351 provate + 10 AppImage):
+
+| App | Pacchetto | Forma letta |
+|---|---|---|
+| gui-for-singbox | `GUI.for.SingBox-linux-amd64.zip` (6 MB) | piatto, `GUI.for.SingBox` |
+| open-brush | `OpenBrush_Linux_2.32.0.zip` (283 MB, nessun bit di esecuzione nello zip) | una cartella, `OpenBrush` |
+| everywhere | `Everywhere-Linux-x64-v0.9.0.deb` (71 MB) | `deb_root` `opt/Everywhere`, `Everywhere` |
+
+Prova vera (`prova-archivi-linux.log`, `crates/native/examples/verify_archivi_dal_dato.rs`, profilo isolato, download del file
+controllato, nessuna app aperta, nessuna richiesta all'API di GitHub): installazione, file di avvio eseguibile, nessun
+collegamento fuori dalla cartella, cartella non scrivibile da altri, rimozione, un file fuori dalla cartella intatto: 3 su 3.
+La prova ha trovato che gli archivi con una cartella (Open Brush) lasciavano la cartella dell'app `0775`: corretto in
+`archive_tree` con un test.
+
+Non provato: l'apertura delle tre app (finestra), l'aggiornamento (nessuna seconda versione controllata), un guest pulito.
+Open Brush è un gioco Unity: serve una GPU, qui non si è aperto.
+
+Le altre 19 che passano lo standard con un archivio restano senza tasto, per scelta (`LINUX_ARCHIVE_WINDOWED` in
+`controllo_automatico.py`): chiedono root o un servizio di sistema (adguard-home, authelia, netbird, opensnitch,
+input-remapper, v2raya, utm, arkime, euro-office, etherpad, plakar, syncthing), un database o una porta oltre il loopback
+(casdoor, fleetdm, zitadel), il certificato CA di sistema (vibe-kanban), un archivio nell'archivio o `tar.zst` (ollama),
+nessun programma ELF (restic-browser) o sono da terminale. Grafana (`deb_root usr/share/grafana`, servizio su 127.0.0.1)
+ha la sua ricetta da provare in `docs/verification/cicli-linux-linux-h/ricette-da-provare.rs.txt`; la rimozione a servizio
+acceso è l'issue #448.

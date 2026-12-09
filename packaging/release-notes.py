@@ -118,10 +118,8 @@ def main():
         print(args.changes.read_text(encoding="utf-8").strip(), end="\n\n")
     print(f"### Catalogo · {catalog_size} schede\n")
     for label, ids in counts.items():
-        print(f"- **{label}** — {len(ids)} app con ciclo di pacchetto verificato.")
-        # Information only (#387): an app verified once stays counted; this says how many were tested on the version the card shows.
-        print(f"  Di cui {len(proof[label]['current'])} provate sulla versione attuale della scheda.")
-    print("\nUsa **Installabili qui** per vedere quali app puoi scaricare sul tuo computer.")
+        print(f"- **{label}** — {len(ids)} app controllate in automatico.")
+    print("\nUsa **Si installano qui** per vedere quali app puoi scaricare sul tuo computer.")
     print(f"\nCodice usato per la build: `{commit}`.")
 
 

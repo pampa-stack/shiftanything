@@ -53,7 +53,7 @@
 	Open {version}	{version} megnyitása
 	Open {installed} without updating. {latest} stays available.	{installed} megnyitása frissítés nélkül. A(z) {latest} továbbra is elérhető.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Megjelent a(z) {latest}, de az ArtCraft Launcher nem tudja ennek a példánynak a helyére telepíteni.
-	{latest} has no verified package for this system yet.	A(z) {latest} verzióhoz még nincs ellenőrzött csomag erre a rendszerre.
+	{latest} has no package for this system yet.	A(z) {latest} verzióhoz még nincs csomag erre a rendszerre.
 	ArtCraft Launcher can't install version {version} over this copy.	Az ArtCraft Launcher nem tudja a(z) {version} verziót ennek a példánynak a helyére telepíteni.
 	Download for {os}	Letöltés {os} rendszerre
 	Download	Letöltés
@@ -512,7 +512,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Új buildek az alkalmazások fejlődésével. A stabil példányok külön maradnak.
 	No developer build is available yet.	Még nincs elérhető előzetes verzió.
 	Only this developer build will be removed. Stable copies and user data are kept.	Csak ez az előzetes verzió lesz eltávolítva. A stabil példányok és a felhasználói adatok megmaradnak.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Csak ellenőrzött, elkülönített buildek telepíthetők. A kikapcsolás soha nem törli a telepített példányokat és azok adatait.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Csak elkülönített buildek telepíthetők. A kikapcsolás soha nem törli a telepített példányokat és azok adatait.
 	Open stable	Stabil verzió megnyitása
 	Developer Builds	Előzetes verziók
 	Developer Build	Előzetes verzió
@@ -557,8 +557,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	A béták és a kiadásra jelölt verziók lecserélhetik a stabil telepítést.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Az előző ellenőrzött eredmény elavult. Telepítés előtt ellenőrizd újra.
-	Last verified: {ago}	Utoljára ellenőrizve: {ago}
+	The previous result is out of date. Check again before installing.	Az előző eredmény elavult. Telepítés előtt ellenőrizd újra.
 	Last attempt: {ago}	Utolsó próbálkozás: {ago}
 	Retry available in {minutes} min	Újrapróbálkozás {minutes} perc múlva lehetséges
 	Announcements	Közlemények
@@ -632,7 +631,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API-vezérlés
 
-	Control unverified	Ellenőrizetlen vezérlés
 
 	No API, CLI or MCP found	Nem található API, CLI vagy MCP
 
@@ -661,7 +659,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Ellenőrzött bizonyítékok
 	Features to compare	Összehasonlítandó funkciók
 	Manual comparison: no evidence profile. No percentage is calculated.	Kézi összehasonlítás: nincs bizonyítékprofil. Százalék nem számítódik.
-	No verified evidence	Nincs ellenőrzött bizonyíték
 	Paid software	Fizetős szoftver
 	Partial	Részleges
 	Required	Kötelező
@@ -670,7 +667,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Válassz egy dokumentált profilt, vagy indíts kézi összehasonlítást.
 	Select at least one feature. No percentage is calculated.	Válassz ki legalább egy funkciót. Százalék nem számítódik.
 	Source	Forrás
-	Unverified	Ellenőrizetlen
 
 	Manual comparison. Reuse documented features or add your own.	Kézi összehasonlítás. Használj fel újra dokumentált funkciókat, vagy adj hozzá sajátot.
 	No apps selected	Nincs kiválasztott alkalmazás
@@ -691,7 +687,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Ellenőrzött források
 	App unavailable in catalog	Az alkalmazás nem érhető el a katalógusban
 	Documented features	Dokumentált funkciók
-	Installable	Telepíthető
 	Select	Kiválasztás
 	In progress	Folyamatban
 	Unmanaged installation	Nem kezelt telepítés

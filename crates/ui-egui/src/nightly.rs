@@ -103,10 +103,10 @@ fn nightly_ago(at: i64, now: i64) -> String {
 fn nightly_status_labels(ui: &mut Ui, status: &NightlyStatus, now: i64) {
     use crate::i18n::fmt;
     if status.stale && status.verified_at.is_some() {
-        ui.add(egui::Label::new(RichText::new(tl!("Previous verified result is stale. Check again before installing.")).strong()).wrap());
+        ui.add(egui::Label::new(RichText::new(tl!("The previous result is out of date. Check again before installing.")).strong()).wrap());
     }
     if let Some(at) = status.verified_at {
-        ui.label(fmt(tl!("Last verified: {ago}"), &[("ago", &nightly_ago(at, now))]));
+        ui.label(fmt(tl!("Checked {ago}"), &[("ago", &nightly_ago(at, now))]));
     }
     if let Some(at) = status.attempted_at {
         ui.label(fmt(tl!("Last attempt: {ago}"), &[("ago", &nightly_ago(at, now))]));
@@ -1571,8 +1571,8 @@ mod status_tests {
             nightly_status_labels(ui, &value, 500);
         });
         harness.run_steps(3);
-        assert!(harness.query_by_label("Previous verified result is stale. Check again before installing.").is_some());
-        assert!(harness.query_by_label("Last verified: 6 min ago").is_some());
+        assert!(harness.query_by_label("The previous result is out of date. Check again before installing.").is_some());
+        assert!(harness.query_by_label("Checked 6 min ago").is_some());
         assert!(harness.query_by_label("Last attempt: 1 min ago").is_some());
         assert!(harness.query_by_label("offline").is_some());
         assert!(harness.query_by_label("Retry available in 5 min").is_some());

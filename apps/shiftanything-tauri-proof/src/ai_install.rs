@@ -334,7 +334,7 @@ pub fn ai_install(
         return Err("Read-only proof".into());
     }
     let entry = ai_catalog::entry(&entry_id).ok_or("unknown AI entry")?;
-    let spec = ai_install::install_spec(&entry_id).ok_or("this entry has no verified installation yet")?;
+    let spec = ai_install::install_spec(&entry_id).ok_or("this entry has no installation yet")?;
     let project_path = validate_project(project.as_deref())?;
     if scope == InstallScope::Project && project_path.is_none() {
         return Err("choose a project folder first".into());
@@ -352,7 +352,7 @@ pub fn ai_install(
     let project_text = project_path.as_ref().map(|p| p.to_string_lossy().into_owned());
     match entry.kind.as_str() {
         "mcp" => {
-            let Some(mcp) = spec.mcp.as_ref() else { return Err("this MCP entry has no verified command".into()) };
+            let Some(mcp) = spec.mcp.as_ref() else { return Err("this MCP entry has no command".into()) };
             for tool in &tools {
                 match install_mcp(&roots, *tool, scope, mcp, &BTreeMap::new(), false) {
                     Ok(_) => {
@@ -445,7 +445,7 @@ pub fn ai_remove(
         let result = match record.kind.as_str() {
             "mcp" => {
                 let Some(mcp) = ai_install::install_spec(&record.entry).and_then(|s| s.mcp.clone()) else {
-                    outcome.errors.push(format!("{}: no verified spec to remove", record.entry));
+                    outcome.errors.push(format!("{}: no spec to remove", record.entry));
                     keep.push(record);
                     continue;
                 };

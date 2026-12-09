@@ -41,7 +41,7 @@
 	Open {version}	Abrir {version}
 	Open {installed} without updating. {latest} stays available.	Abrir {installed} sem atualizar. A {latest} continua disponível.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	A {latest} já saiu, mas o ArtCraft Launcher não consegue instalá-la sobre esta cópia.
-	{latest} has no verified package for this system yet.	A {latest} ainda não tem um pacote verificado para este sistema.
+	{latest} has no package for this system yet.	A {latest} ainda não tem um pacote para este sistema.
 	ArtCraft Launcher can't install version {version} over this copy.	O ArtCraft Launcher não consegue instalar a versão {version} sobre esta cópia.
 	Download for {os}	Baixar para {os}
 	Download	Baixar
@@ -499,7 +499,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Novas compilações conforme os aplicativos evoluem. As cópias estáveis ficam separadas.
 	No developer build is available yet.	Nenhuma versão preliminar disponível ainda.
 	Only this developer build will be removed. Stable copies and user data are kept.	Somente esta versão preliminar será removida. As cópias estáveis e os dados do usuário são mantidos.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Só é possível instalar compilações verificadas e isoladas. Desativar nunca apaga as cópias instaladas nem os dados delas.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Só é possível instalar compilações isoladas. Desativar nunca apaga as cópias instaladas nem os dados delas.
 	Open stable	Abrir a versão estável
 	Developer Builds	Versões preliminares
 	Developer Build	Versão preliminar
@@ -544,8 +544,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Betas e versões candidatas podem substituir sua instalação estável.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	O resultado verificado anterior está desatualizado. Verifique de novo antes de instalar.
-	Last verified: {ago}	Última verificação: {ago}
+	The previous result is out of date. Check again before installing.	O resultado anterior está desatualizado. Verifique de novo antes de instalar.
 	Last attempt: {ago}	Última tentativa: {ago}
 	Retry available in {minutes} min	Nova tentativa disponível em {minutes} min
 	Announcements	Avisos
@@ -619,7 +618,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Controle por API
 
-	Control unverified	Controle não verificado
 
 	No API, CLI or MCP found	Nenhuma API, CLI ou MCP encontrada
 
@@ -646,7 +644,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Fontes verificadas
 	App unavailable in catalog	Aplicativo indisponível no catálogo
 	Documented features	Recursos documentados
-	Installable	Instalável
 	Select	Selecionar
 	In progress	Em andamento
 	Unmanaged installation	Instalação não gerenciada
@@ -688,7 +685,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Features to compare	Recursos para comparar
 	Manual comparison. Reuse documented features or add your own.	Comparação manual. Reutilize recursos documentados ou adicione os seus.
 	No alternatives have documented full support for any selected feature.	Nenhuma alternativa tem suporte completo documentado para nenhum dos recursos selecionados.
-	No verified evidence	Sem evidências verificadas
 	Paid software	Software pago
 	Partial	Parcial
 	Remove feature	Remover recurso
@@ -699,7 +695,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Selecione um perfil documentado ou inicie uma comparação manual.
 	Select at least one feature. No percentage is calculated.	Selecione ao menos um recurso. Nenhuma porcentagem é calculada.
 	Source	Fonte
-	Unverified	Não verificado
 	From your system's software sources	Das fontes de software do sistema
 	Origin can't be told	Origem desconhecida
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} está instalado a partir das fontes de software do seu sistema ({origin}). O ArtCraft Launcher o deixa com o apt: atualize ou remova por lá.

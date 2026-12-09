@@ -40,7 +40,7 @@
 	Open {version}	Otevřít {version}
 	Open {installed} without updating. {latest} stays available.	Otevřít {installed} bez aktualizace. Verze {latest} zůstane k dispozici.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Verze {latest} je venku, ale ArtCraft Launcher ji nemůže nainstalovat přes tuto kopii.
-	{latest} has no verified package for this system yet.	Verze {latest} zatím nemá ověřený balíček pro tento systém.
+	{latest} has no package for this system yet.	Verze {latest} zatím nemá balíček pro tento systém.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher nemůže verzi {version} nainstalovat přes tuto kopii.
 	Download for {os}	Stáhnout pro {os}
 	Download	Stáhnout
@@ -479,7 +479,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Nová sestavení podle toho, jak se aplikace vyvíjejí. Stabilní kopie zůstávají oddělené.
 	No developer build is available yet.	Zatím není k dispozici žádná předběžná verze.
 	Only this developer build will be removed. Stable copies and user data are kept.	Odebrána bude jen tato předběžná verze. Stabilní kopie a uživatelská data zůstanou zachovány.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Instalovat lze jen ověřená, izolovaná sestavení. Vypnutí nikdy nesmaže nainstalované kopie ani jejich data.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Instalovat lze jen izolovaná sestavení. Vypnutí nikdy nesmaže nainstalované kopie ani jejich data.
 	Open stable	Otevřít stabilní verzi
 	Developer Builds	Předběžné verze
 	Developer Build	Předběžná verze
@@ -524,8 +524,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Beta verze a kandidáti na vydání mohou nahradit vaši stabilní instalaci.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Předchozí ověřený výsledek je zastaralý. Před instalací zkontrolujte znovu.
-	Last verified: {ago}	Naposledy ověřeno: {ago}
+	The previous result is out of date. Check again before installing.	Předchozí výsledek je zastaralý. Před instalací zkontrolujte znovu.
 	Last attempt: {ago}	Poslední pokus: {ago}
 	Retry available in {minutes} min	Další pokus je možný za {minutes} min
 	Announcements	Oznámení
@@ -599,7 +598,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Ovládání přes API
 
-	Control unverified	Ovládání neověřeno
 
 	No API, CLI or MCP found	Nenalezeno žádné API, CLI ani MCP
 
@@ -626,7 +624,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Zkontrolované zdroje
 	App unavailable in catalog	Aplikace není v katalogu k dispozici
 	Documented features	Zdokumentované funkce
-	Installable	Lze nainstalovat
 	Select	Vybrat
 	In progress	Probíhá
 	Unmanaged installation	Nespravovaná instalace
@@ -668,7 +665,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Features to compare	Funkce k porovnání
 	Manual comparison. Reuse documented features or add your own.	Ruční porovnání. Použijte znovu zdokumentované funkce nebo přidejte vlastní.
 	No alternatives have documented full support for any selected feature.	Žádná alternativa nemá zdokumentovanou plnou podporu pro žádnou z vybraných funkcí.
-	No verified evidence	Žádné ověřené důkazy
 	Paid software	Placený software
 	Partial	Částečně
 	Remove feature	Odebrat funkci
@@ -679,7 +675,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Vyberte zdokumentovaný profil nebo zahajte ruční porovnání.
 	Select at least one feature. No percentage is calculated.	Vyberte alespoň jednu funkci. Procento se nepočítá.
 	Source	Zdroj
-	Unverified	Neověřeno
 	From your system's software sources	Ze softwarových zdrojů systému
 	Origin can't be told	Původ nelze zjistit
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je nainstalován ze softwarových zdrojů vašeho systému ({origin}). ArtCraft Launcher ho přenechává aptu: aktualizujte nebo odeberte ho tam.

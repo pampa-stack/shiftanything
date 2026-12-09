@@ -240,7 +240,7 @@
     if (percent === undefined) bar.removeAttribute('value');
     else if (bar.position < 0 || bar.value !== percent) bar.value = percent;
   }
-  const {appActivity, cardMessage, proofNote} = window.shiftActivity.create({it, progressLabel});
+  const {appActivity, cardMessage} = window.shiftActivity.create({it, progressLabel});
   window.nativeAppActivity = appActivity;
   function missingDownloadSize(snapshot, appId) {
     const delivery = catalogById.get(appId)?.delivery;
@@ -268,14 +268,14 @@
     }
     if (datesChanged) document.querySelector('[data-catalog]').dispatchEvent(new Event('releases-changed'));
   }
-  // The newest release has no verified package for this system, so an older one is offered (#105).
+  // The newest release has no package for this system, so an older one is offered (#105).
   function standInNote(snapshot, app) {
     const newer = app?.newer_without_package;
     const offered = app?.latest_version;
     if (!newer || !offered || app.installed_version === newer) return undefined;
     const system = platformLabels[snapshot.platform?.os] || (it?'questo sistema':'this system');
-    return it ? `La ${newer} non ha ancora un pacchetto verificato per ${system}: qui la più recente è la ${offered}.`
-      : `${newer} has no verified package for ${system} yet; ${offered} is the newest here.`;
+    return it ? `La ${newer} non ha ancora un pacchetto per ${system}: qui la più recente è la ${offered}.`
+      : `${newer} has no package for ${system} yet; ${offered} is the newest here.`;
   }
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
@@ -310,36 +310,34 @@
     return {
       ...manualDownload(entry, platform),
       reason:verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.')
-        : (it?'Installazione non ancora verificata su questo sistema.':'Installation not yet verified on this system.'),
+        : (it?'Nessun pacchetto per questo sistema.':'No package for this system.'),
     };
   }
-  function showInstallStatus(button, action, verified, platformReady, progress, proof) {
+  function showInstallStatus(button, action, verified, platformReady, progress) {
     const surface = button.closest('.cell, .catalog-row, [data-app-content]');
     const heart = surface?.querySelector('button[data-favorite-app]');
     if (heart && platformReady && catalogById.get(button.dataset.nativeApp)?.delivery === 'desktop') {
-      let badge = heart.previousElementSibling;
-      if (!badge?.classList.contains('install-indicator')) {
-        badge = document.createElement('span');
-        badge.className = 'install-indicator';
-        heart.before(badge);
-      }
-      const note = proofNote(proof);
+      // One plain line where the badge used to carry a quality label: the install cycle is run by script. No label otherwise.
       const ready = verified && action.enabled === true && Boolean(action.operation);
-      const label = ready ? (note ? `${it?'Installazione verificata':'Installation verified'}. ${note}` : (it?'Installazione verificata':'Installation verified'))
-        : verified ? (it?'Installazione provata. Controlla lo stato del pacchetto.':'Installation tested. Check package status.')
-          : (it?'Installazione non ancora verificata':'Installation not yet verified');
-      badge.dataset.verified = String(ready);
-      badge.dataset.tested = String(verified);
-      badge.title = label;
-      badge.setAttribute('role','img');
-      badge.setAttribute('aria-label',label);
+      let badge = heart.previousElementSibling;
+      if (!ready) {
+        if (badge?.classList.contains('install-indicator')) badge.remove();
+      } else {
+        if (!badge?.classList.contains('install-indicator')) {
+          badge = document.createElement('span');
+          badge.className = 'install-indicator';
+          heart.before(badge);
+        }
+        const label = it ? 'Controllata in automatico' : 'Checked automatically';
+        badge.title = label;
+        badge.setAttribute('role','img');
+        badge.setAttribute('aria-label',label);
+      }
     }
     const actions = button.parentElement;
     const appId = button.dataset.nativeApp;
     const activity = appActivity(current, appId);
-    // The detail page says it in words; a card row keeps its badge (the words would crowd the list).
-    const note = verified && surface?.matches('[data-app-content]') ? proofNote(proof) : undefined;
-    const message = [cardMessage(activity, action.reason), note].filter(Boolean).join(' ') || undefined;
+    const message = cardMessage(activity, action.reason) || undefined;
     let reason = actions.querySelector('.install-reason');
     const reserveSpace = surface?.classList.contains('cell');
     if (!reason && (message || reserveSpace || progress)) {
@@ -421,7 +419,7 @@
         else button.removeAttribute('aria-busy');
         if (action.target) button.dataset.externalTarget = action.target;
         else delete button.dataset.externalTarget;
-        showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp], app?.verified_proof);
+        showInstallStatus(button, action, proven, Boolean(snapshot.platform), snapshot.progress[button.dataset.nativeApp]);
         continue;
       }
       button.textContent = labels[operation];

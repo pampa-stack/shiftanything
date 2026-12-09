@@ -424,7 +424,7 @@ materialcraft	Preview materials in 2D and on 3D models.	Pregledajte materijale u
 	The Craft gateway (craft-ai-mcp) is not installed beside the launcher.	Craft gateway (craft-ai-mcp) nije instaliran pored pokretača.
 	Waiting for another download…	Čeka se drugo preuzimanje…
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Izašla je verzija {latest}, ali ArtCraft Launcher je ne može instalirati preko ove kopije.
-	{latest} has no verified package for this system yet.	Verzija {latest} još nema provjeren paket za ovaj sistem.
+	{latest} has no package for this system yet.	Verzija {latest} još nema paket za ovaj sistem.
 	{name} launch options	{name}: opcije pokretanja
 	{name} wasn't opened: a quote in its launch options isn't closed.	{name} nije otvoren: navodnik u opcijama pokretanja nije zatvoren.
 
@@ -485,7 +485,7 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	New builds as the apps evolve. Stable copies stay separate.	Nove verzije kako se aplikacije razvijaju. Stabilne kopije ostaju odvojene.
 	No developer build is available yet.	Predizdanje još nije dostupno.
 	Only this developer build will be removed. Stable copies and user data are kept.	Bit će uklonjeno samo ovo predizdanje. Stabilne kopije i korisnički podaci se zadržavaju.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Mogu se instalirati samo provjerene, izolirane verzije. Isključivanje nikada ne briše instalirane kopije niti njihove podatke.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Mogu se instalirati samo izolirane verzije. Isključivanje nikada ne briše instalirane kopije niti njihove podatke.
 	Open stable	Otvori stabilnu verziju
 	Developer Builds	Predizdanja
 	Developer Build	Predizdanje
@@ -530,8 +530,7 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Betas and release candidates can replace your stable installation.	Bete i kandidati za izdanje mogu zamijeniti vašu stabilnu instalaciju.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Prethodni provjereni rezultat je zastario. Provjerite ponovo prije instalacije.
-	Last verified: {ago}	Posljednja provjera: {ago}
+	The previous result is out of date. Check again before installing.	Prethodni rezultat je zastario. Provjerite ponovo prije instalacije.
 	Last attempt: {ago}	Posljednji pokušaj: {ago}
 	Retry available in {minutes} min	Ponovni pokušaj moguć za {minutes} min
 	Announcements	Obavještenja
@@ -605,7 +604,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 
 	API control	API kontrola
 
-	Control unverified	Kontrola nije provjerena
 
 	No API, CLI or MCP found	API, CLI ni MCP nisu pronađeni
 
@@ -632,7 +630,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Sources checked	Provjereni izvori
 	App unavailable in catalog	Aplikacija nije dostupna u katalogu
 	Documented features	Dokumentovane mogućnosti
-	Installable	Moguće instalirati
 	Select	Odaberi
 	In progress	U toku
 	Unmanaged installation	Neupravljana instalacija
@@ -674,7 +671,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Features to compare	Mogućnosti za poređenje
 	Manual comparison. Reuse documented features or add your own.	Ručno poređenje. Ponovo koristi dokumentovane mogućnosti ili dodaj svoje.
 	No alternatives have documented full support for any selected feature.	Nijedna alternativa nema dokumentovanu potpunu podršku ni za jednu od odabranih mogućnosti.
-	No verified evidence	Nema provjerenih dokaza
 	Paid software	Plaćeni softver
 	Partial	Djelimično
 	Remove feature	Ukloni mogućnost
@@ -685,7 +681,6 @@ artcraft	AI image and video creation	Kreiranje slika i videa pomoću AI
 	Select a documented profile or start a manual comparison.	Odaberi dokumentovani profil ili započni ručno poređenje.
 	Select at least one feature. No percentage is calculated.	Odaberi najmanje jednu mogućnost. Procenat se ne računa.
 	Source	Izvor
-	Unverified	Neprovjereno
 	From your system's software sources	Iz softverskih izvora sistema
 	Origin can't be told	Porijeklo se ne može utvrditi
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} je instaliran iz softverskih izvora vašeg sistema ({origin}). ArtCraft Launcher ga prepušta aptu: ažurirajte ga ili uklonite tamo.

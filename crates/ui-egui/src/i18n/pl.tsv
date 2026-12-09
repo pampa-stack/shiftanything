@@ -54,7 +54,7 @@
 	Open {version}	Otwórz {version}
 	Open {installed} without updating. {latest} stays available.	Otwórz {installed} bez aktualizacji. Wersja {latest} pozostanie dostępna.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Wersja {latest} jest już dostępna, ale ArtCraft Launcher nie może zainstalować jej w miejsce tej kopii.
-	{latest} has no verified package for this system yet.	Wersja {latest} nie ma jeszcze sprawdzonego pakietu dla tego systemu.
+	{latest} has no package for this system yet.	Wersja {latest} nie ma jeszcze pakietu dla tego systemu.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher nie może zainstalować wersji {version} w miejsce tej kopii.
 	Download for {os}	Pobierz dla {os}
 	Download	Pobierz
@@ -513,7 +513,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Nowe kompilacje w miarę rozwoju aplikacji. Wersje stabilne pozostają osobno.
 	No developer build is available yet.	Wersja przedpremierowa nie jest jeszcze dostępna.
 	Only this developer build will be removed. Stable copies and user data are kept.	Zostanie usunięta tylko ta wersja przedpremierowa. Wersje stabilne i dane użytkownika zostaną zachowane.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Można instalować tylko zweryfikowane, wyizolowane kompilacje. Wyłączenie tej opcji nigdy nie usuwa zainstalowanych kopii ani ich danych.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Można instalować tylko wyizolowane kompilacje. Wyłączenie tej opcji nigdy nie usuwa zainstalowanych kopii ani ich danych.
 	Open stable	Otwórz wersję stabilną
 	Developer Builds	Wersje przedpremierowe
 	Developer Build	Wersja przedpremierowa
@@ -558,8 +558,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Wersje beta i kandydaci do wydania mogą zastąpić stabilną instalację.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Poprzedni zweryfikowany wynik jest nieaktualny. Sprawdź ponownie przed instalacją.
-	Last verified: {ago}	Ostatnia weryfikacja: {ago}
+	The previous result is out of date. Check again before installing.	Poprzedni wynik jest nieaktualny. Sprawdź ponownie przed instalacją.
 	Last attempt: {ago}	Ostatnia próba: {ago}
 	Retry available in {minutes} min	Ponowna próba możliwa za {minutes} min
 	Announcements	Ogłoszenia
@@ -633,7 +632,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Sterowanie przez API
 
-	Control unverified	Sterowanie niezweryfikowane
 
 	No API, CLI or MCP found	Nie znaleziono API, CLI ani MCP
 
@@ -662,7 +660,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Sprawdzone dowody
 	Features to compare	Funkcje do porównania
 	Manual comparison: no evidence profile. No percentage is calculated.	Porównanie ręczne: brak profilu dowodów. Procent nie jest obliczany.
-	No verified evidence	Brak zweryfikowanych dowodów
 	Paid software	Oprogramowanie płatne
 	Partial	Częściowo
 	Required	Wymagane
@@ -671,7 +668,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Wybierz udokumentowany profil albo zacznij porównanie ręczne.
 	Select at least one feature. No percentage is calculated.	Wybierz co najmniej jedną funkcję. Procent nie jest obliczany.
 	Source	Źródło
-	Unverified	Niezweryfikowane
 
 	Manual comparison. Reuse documented features or add your own.	Porównanie ręczne. Użyj ponownie udokumentowanych funkcji albo dodaj własne.
 	No apps selected	Nie wybrano aplikacji
@@ -692,7 +688,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Sprawdzone źródła
 	App unavailable in catalog	Aplikacja niedostępna w katalogu
 	Documented features	Udokumentowane funkcje
-	Installable	Możliwa instalacja
 	Select	Wybierz
 	In progress	W toku
 	Unmanaged installation	Instalacja niezarządzana

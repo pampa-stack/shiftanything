@@ -1,7 +1,7 @@
 {
  "checked": {
   "commit": "dd1715a0050c3ff4d170bb827f9f4ddff8a7f3cd",
-  "content_sha256": "abaf6f8950651625b0115727b5b45466888b98f74a621c6435c225abac907523"
+  "content_sha256": "1a1265f91c44cccbc46ddd776cd4e113eeb4cad7c086c0a86952ad07cb2a5e92"
  },
  "commit": "dd1715a0050c3ff4d170bb827f9f4ddff8a7f3cd",
  "faq": [
@@ -274,8 +274,8 @@
       }
      ],
      "text": {
-      "en": "Screens report what is true now, for example 'Verified 2 min ago', instead of explaining the interface.",
-      "it": "Le schermate dicono cosa è vero adesso, per esempio 'Verificato 2 minuti fa', invece di spiegare l'interfaccia."
+      "en": "Screens report what is true now, for example 'Checked 2 min ago', instead of explaining the interface.",
+      "it": "Le schermate dicono cosa è vero adesso, per esempio 'Controllato 2 minuti fa', invece di spiegare l'interfaccia."
      }
     },
     {

@@ -347,7 +347,7 @@ impl LauncherUi {
                                     )
                                     .on_hover_text(names);
                                 } else {
-                                    ui.label("—").on_hover_text(tl!("No verified evidence"));
+                                    ui.label("—").on_hover_text(tl!("Not checked yet"));
                                 }
                             });
                         }
@@ -558,7 +558,7 @@ impl LauncherUi {
                                     ui.label(format!("⚠ {}: {}", tl!("Required feature not confirmed"), score.missing_required.len()))
                                         .on_hover_text(names);
                                 } else {
-                                    ui.label("—").on_hover_text(tl!("No verified evidence"));
+                                    ui.label("—").on_hover_text(tl!("Not checked yet"));
                                 }
                             });
                         }
@@ -567,7 +567,7 @@ impl LauncherUi {
                                 if let Some(evidence) = data.evidence(&app.id, feature) {
                                     evidence_cell(ui, Some(evidence), language);
                                 } else {
-                                    ui.label("—").on_hover_text(tl!("No verified evidence"));
+                                    ui.label("—").on_hover_text(tl!("Not checked yet"));
                                 }
                             });
                         }
@@ -622,7 +622,7 @@ fn evidence_cell(ui: &mut Ui, evidence: Option<&shifter::Evidence>, language: &s
         shifter::State::Supported => tl!("Confirmed"),
         shifter::State::Partial => tl!("Partial"),
         shifter::State::Unsupported => tl!("Absent"),
-        shifter::State::Unverified => tl!("Unverified"),
+        shifter::State::Unverified => tl!("Not checked yet"),
     };
     if let Some(evidence) = evidence {
         ui.hyperlink_to(label, &evidence.source).on_hover_text(evidence.note.in_language(language));

@@ -140,7 +140,7 @@ fn update_split<'a>(ui: &Ui, place: Place, main_w: f32, open: &'a str, update: &
 fn out_of_reach_tip(newer: Option<String>, no_package: bool) -> Option<String> {
     let why = if no_package {
         // An older release stands in for it (#105).
-        tl!("{latest} has no verified package for this system yet.")
+        tl!("{latest} has no package for this system yet.")
     } else {
         tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy.")
     };

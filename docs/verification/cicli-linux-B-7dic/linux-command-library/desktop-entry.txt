@@ -2,8 +2,8 @@
 Type=Application
 Name=Linux Command Library
 Comment=Look up Linux commands and their manual pages
-Exec="/home/ubuntu/linb/cycle/profile/Applications/LinuxCommandLibrary-4.9.1-linux.AppImage" %F
+Exec="/tmp/claude-1000/-mnt-dati-orca-workspaces-shiftanything-voce-menu-309/6e806fcf-24c1-4c8c-b334-0ebcae49f9bf/scratchpad/profilo/Applications/LinuxCommandLibrary-4.9.1-linux.AppImage" %F
 Terminal=false
 Categories=Utility;
-StartupWMClass=ai.storyteller.linux-command-library
+StartupWMClass=com-linuxcommandlibrary-MainKt
 X-ArtCraft-Launcher=true

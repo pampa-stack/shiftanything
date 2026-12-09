@@ -326,21 +326,6 @@
         "source": "digest",
         "tag": "v1.3.0"
       },
-      "darktable": {
-        "asset": "darktable-5.6.2-arm64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "org.darktable",
-          "bundle_name": "darktable"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "6ff88e58a2a59cb07b0a1502fea7205e68cd783380a33a3ce7bda68ec29def0c",
-        "size": 88884896,
-        "source": "digest",
-        "tag": "release-5.6.2"
-      },
       "deskflow": {
         "asset": "deskflow-1.27.0-macos-arm64.dmg",
         "date": "2026-12-09",
@@ -551,21 +536,6 @@
         "size": 210104476,
         "source": "digest",
         "tag": "v0.4.1"
-      },
-      "librecad": {
-        "asset": "LibreCAD-v2.2.1.6-arm64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.yourcompany.LibreCAD",
-          "bundle_name": "LibreCAD"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "2c5049f5d38346b6152e5b000bb60060f3a2113484bba4bcb388cb690f275879",
-        "size": 98795332,
-        "source": "digest",
-        "tag": "v2.2.1.6"
       },
       "linux-command-library": {
         "asset": "LinuxCommandLibrary-4.9.2-macos.dmg",
@@ -828,22 +798,6 @@
         "size": 35002545,
         "source": "digest",
         "tag": "v2.14.3"
-      },
-      "opentabletdriver": {
-        "asset": "OpenTabletDriver-0.6.8.1_osx-arm64.tar.gz",
-        "date": "2026-12-09",
-        "kind": "MacTarGz",
-        "mac": {
-          "bundle_id": "net.opentabletdriver",
-          "bundle_name": "OpenTabletDriver",
-          "minimum_macos": "10.12"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "bbd3957ba5a8809e377cda0b746c9a0578d382970375a8ee3f51db68f7b2e328",
-        "size": 102441312,
-        "source": "digest",
-        "tag": "v0.6.8.1"
       },
       "opentoonz": {
         "asset": "OpenToonz.pkg",

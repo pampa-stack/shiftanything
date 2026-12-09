@@ -240,6 +240,9 @@ def entry_of(app_id, system, row, mac, today):
     if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
         if rule == "nessuna" or (rule in CONSENT_RULES and plain_version(row["tag"]) is not None):
             return None, f"la versione dentro l'app ({app.get('version')}) non è quella della release ({row['tag']})"
+    # Found installing LibreCAD v2.2.1.6: a tag the launcher cannot read is never installed. Furnace has its own reader.
+    if rule in CONSENT_RULES and plain_version(row["tag"]) is None and app_id != "furnace":
+        return None, f"il launcher non legge il numero di versione della release ({row['tag']})"
     identity = mac_identity(reading, app_id)
     if identity:
         entry["mac"] = identity

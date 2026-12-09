@@ -207,6 +207,12 @@ class Flusso(unittest.TestCase):
         self.assertEqual(auto, {})
         self.assertIn("compiled", results["macos/arm64"]["gimlet"]["note"])
 
+    def test_con_il_consenso_un_numero_di_versione_illeggibile_non_ha_il_tasto(self):
+        found = {"gimlet": release("x/gimlet", "v2.2.1.6", asset("x/gimlet", "v2.2.1.6", "Gimlet-arm64.dmg"))}
+        auto, results = self.build([card("gimlet")], found, mac={"gimlet": reading("apri_senza_firma_con_consenso")})
+        self.assertEqual(auto, {})
+        self.assertIn("v2.2.1.6", results["macos/arm64"]["gimlet"]["note"])
+
     def test_un_esito_che_non_passa_piu_resta_scaduto(self):
         auto, _ = self.build([card("gimlet")], self.linux())
         later, _ = self.build([card("gimlet")], {"gimlet": {"missing": True}}, previous=auto)

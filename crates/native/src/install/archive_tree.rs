@@ -201,7 +201,33 @@ fn stage(file: &Path, staged: &Path, layout: &ArchiveLayout, options: Options) -
     }
     // A regular file inside our own staging folder, so the chmod cannot reach anything else.
     std::fs::set_permissions(&entry, std::fs::Permissions::from_mode(0o755)).map_err(|e| format!("couldn't make the app runnable ({e})"))?; // NOSONAR
+    close_to_others(&top)?;
     Ok(top)
+}
+
+/// Takes group and other write away from every folder and file of the unpacked app (links are left as they are): an archive
+/// may carry `0o777` folders or `0o666` files, and a program that another account of this computer could replace would run
+/// as the person. Read and execute stay, so the app runs as before.
+fn close_to_others(top: &Path) -> Result<(), String> {
+    let mut stack = vec![top.to_path_buf()];
+    while let Some(path) = stack.pop() {
+        let meta = std::fs::symlink_metadata(&path).map_err(|e| format!("couldn't read the unpacked app ({e})"))?;
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        let mode = meta.permissions().mode();
+        if mode & 0o022 != 0 {
+            // Inside our own staging folder, and `path` is not a link (checked just above).
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode & !0o022)) // NOSONAR
+                .map_err(|e| format!("couldn't protect the unpacked app ({e})"))?;
+        }
+        if meta.is_dir() {
+            for item in std::fs::read_dir(&path).map_err(|e| format!("couldn't read the unpacked app ({e})"))? {
+                stack.push(item.map_err(|e| format!("couldn't read the unpacked app ({e})"))?.path());
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Gives the program of a flat archive, whose file name carries the version, the fixed name of the recipe's entry. Exactly one
@@ -1891,6 +1917,25 @@ mod tests {
         assert!(!paths.apps().join(".umi-ocr.new").exists());
         install_with(&app(), &bare, &PROGRAM_LAYOUT, &paths, FLAT).unwrap();
         assert_eq!(mode(&paths.apps().join("umi-ocr")), 0o700);
+    }
+
+    #[test]
+    fn nothing_of_an_installed_app_can_be_written_by_group_or_others_whatever_the_archive_says() {
+        let (root, paths) = setup();
+        let items = vec![
+            Item::Dir("umi-ocr/", 0o777),
+            Item::File("umi-ocr/run.sh", b"#!/bin/sh\n", 0o777),
+            Item::Dir("umi-ocr/data/", 0o775),
+            Item::File("umi-ocr/data/file", b"x", 0o666),
+        ];
+        install(&app(), &gzip(root.path(), "open.tar.gz", &tar_bytes(&items)), &LAYOUT, &paths).unwrap();
+        let folder = paths.apps().join("umi-ocr");
+        for path in [folder.clone(), folder.join("run.sh"), folder.join("data"), folder.join("data/file")] {
+            let mode = std::fs::metadata(&path).unwrap().permissions().mode();
+            assert_eq!(mode & 0o022, 0, "{} is {mode:o}", path.display());
+        }
+        // Read and execute stay: the program still runs.
+        assert!(std::fs::metadata(folder.join("run.sh")).unwrap().permissions().mode() & 0o111 != 0);
     }
 
     #[test]

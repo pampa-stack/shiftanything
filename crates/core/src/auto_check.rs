@@ -60,11 +60,45 @@ pub struct AutoCheck {
     /// archive inside an archive): the entry records it and offers nothing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rule: Option<String>,
+    /// Linux only: the shape of a `.tar.gz` or `.zip` app folder, read from the package without unpacking it, so the
+    /// launcher can install it without a recipe compiled for this app ([`crate::standard`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub archive: Option<ArchiveShape>,
     /// Set by this launcher at start-up when the check is older than [`STALE_AFTER_DAYS`]; never read
     /// from a file. An expired check offers and installs nothing, but still binds its app: a copy it
     /// once installed is never updated to a package nobody checked.
     #[serde(skip)]
     pub expired: bool,
+}
+
+/// What the static reading found of a Linux archive: whether its files sit in one folder, and the program that starts the app.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArchiveShape {
+    /// Path of the program inside the app folder (the folder around the files, if any, is not part of it).
+    pub program: String,
+    /// The archive has no folder around its files.
+    #[serde(default)]
+    pub flat: bool,
+    /// A `.deb`: the folder of its files (for example `opt/Everywhere`) that becomes the app folder. The package is opened
+    /// without root and nothing of it is installed in the system; the app must start from that folder alone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deb_root: Option<String>,
+}
+
+impl ArchiveShape {
+    /// Whether the program's path is a plain relative one: names of one folder level or more, no `..`, nothing odd.
+    pub fn well_formed(&self) -> bool {
+        let ok = |name: &str| {
+            !name.is_empty()
+                && name.len() <= 150
+                && !name.starts_with('.')
+                && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"._+@() -".contains(&b))
+        };
+        self.program.len() <= 300
+            && !self.program.starts_with('/')
+            && self.program.split('/').all(ok)
+            && self.deb_root.as_ref().is_none_or(|root| root.len() <= 300 && root.split('/').all(ok) && self.flat)
+    }
 }
 
 /// What the static reading found of a macOS package. An entry without a `rule` carries the whole
@@ -122,7 +156,7 @@ pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCh
 /// only reviewed packages, and the other systems have no proven cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
-        (Os::Linux, Arch::X64) => &[PackageKind::AppImage],
+        (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder],
         (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
         _ => &[],
     }
@@ -319,6 +353,7 @@ mod tests {
             sample: false,
             mac: None,
             rule: None,
+            archive: None,
             expired: false,
         }
     }

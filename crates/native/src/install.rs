@@ -7252,6 +7252,7 @@ mod checked_update_tests {
                 sample: false,
                 mac: None,
                 rule: None,
+                archive: None,
                 expired,
             };
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), entry)]))]))])

@@ -12,6 +12,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import controllo_automatico as tool
+import lettura_archivio_linux as archivio
 import lettura_statica_mac as lettura
 import standard_installabile as standard
 from dipendenze_prove import richiede_jsonschema
@@ -356,6 +357,89 @@ class Valida(unittest.TestCase):
         self.refused(self.entry(version="1.2.3"), "chiavi")
         self.refused(self.entry(), "senza scheda", app="sconosciuta")
         self.refused(self.entry(), "già provata", verified={"linux": {"x64": ["alpha"]}})
+
+
+class ArchiviLinux(unittest.TestCase):
+    """Gli archivi Linux dal dato: la forma letta entra solo per le app con finestra, e il dato la rifà identica."""
+
+    def row(self, asset):
+        return {"tag": "v1.2.3", "asset": asset, "sha256": SHA, "bytes": 10, "suffix": "." + asset.rsplit(".", 1)[-1].lower()}
+
+    def reading(self, **archive):
+        return {"gui-for-singbox": {"tag": "v1.2.3", "asset": "x.zip", "sha256": SHA, "archive": archive or {"program": "prog", "flat": True}}}
+
+    def test_un_archivio_letto_di_un_app_con_finestra_entra_con_la_sua_forma(self):
+        entry, why = tool.entry_of("gui-for-singbox", "linux/x64", self.row("x.zip"), {}, DAY, self.reading())
+        self.assertEqual((why, entry["kind"], entry["archive"]), ("", "TarGzFolder", {"program": "prog", "flat": True}))
+        tool.validate({"linux": {"x64": {"gui-for-singbox": entry}}}, {"gui-for-singbox"}, {})
+
+    def test_senza_lettura_o_con_un_hash_diverso_o_di_un_altra_app_non_entra(self):
+        for app, linux in (("gui-for-singbox", {}), ("gui-for-singbox", {"gui-for-singbox": {**self.reading()["gui-for-singbox"], "sha256": "b" * 64}}),
+                           ("adguard-home", self.reading())):
+            entry, why = tool.entry_of(app, "linux/x64", self.row("x.zip"), {}, DAY, linux)
+            self.assertIsNone(entry, app)
+            self.assertTrue(why)
+
+    def test_un_deb_porta_la_cartella_da_aprire_e_solo_lui(self):
+        entry, _ = tool.entry_of("everywhere", "linux/x64", self.row("e.deb"), {}, DAY,
+                                 {"everywhere": {"sha256": SHA, "archive": {"program": "E", "flat": True, "deb_root": "opt/E"}}})
+        tool.validate({"linux": {"x64": {"everywhere": entry}}}, {"everywhere"}, {})
+        for archive in ({"program": "E", "flat": True}, {"program": "E", "flat": False, "deb_root": "opt/E"},
+                        {"program": "E", "flat": True, "deb_root": "/opt/E"}, {"program": "E", "flat": True, "deb_root": "opt/../E"}):
+            with self.assertRaises(tool.Refused, msg=str(archive)):
+                tool.validate({"linux": {"x64": {"everywhere": {**entry, "archive": archive}}}}, {"everywhere"}, {})
+        zipped = {**entry, "asset": "e.zip"}
+        with self.assertRaises(tool.Refused):
+            tool.validate({"linux": {"x64": {"everywhere": zipped}}}, {"everywhere"}, {})
+
+    def test_un_programma_che_esce_dalla_cartella_o_una_chiave_in_piu_e_rifiutato(self):
+        base, _ = tool.entry_of("gui-for-singbox", "linux/x64", self.row("x.zip"), {}, DAY, self.reading())
+        for archive in ({"program": "../x", "flat": True}, {"program": "/x", "flat": True}, {"program": "a//b", "flat": True},
+                        {"program": ".hidden", "flat": True}, {"program": "x", "flat": True, "run": "sh"}, {"flat": True}, {"program": "x", "flat": 1}):
+            with self.assertRaises(tool.Refused, msg=str(archive)):
+                tool.validate({"linux": {"x64": {"gui-for-singbox": {**base, "archive": archive}}}}, {"gui-for-singbox"}, {})
+        without = {k: v for k, v in base.items() if k != "archive"}
+        with self.assertRaises(tool.Refused):
+            tool.validate({"linux": {"x64": {"gui-for-singbox": without}}}, {"gui-for-singbox"}, {})
+
+    def test_la_forma_dell_archivio_sta_solo_in_un_esito_di_archivio(self):
+        appimage = {"date": "2026-11-30", "tag": "v1", "asset": "a.AppImage", "kind": "AppImage", "sha256": SHA, "size": 10, "source": "digest",
+                    "sample": tool.in_sample("alpha"), "archive": {"program": "x", "flat": True}}
+        with self.assertRaises(tool.Refused):
+            tool.validate({"linux": {"x64": {"alpha": appimage}}}, {"alpha"}, {})
+
+
+class LetturaArchivio(unittest.TestCase):
+    """`lettura_archivio_linux.py` legge l'elenco di un archivio senza estrarlo."""
+
+    ELF = b"\x7fELF" + b"\0" * 20
+
+    def zip(self, names):
+        import zipfile
+        path = Path(tempfile.mkdtemp()) / "a.zip"
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, body in names.items():
+                archive.writestr(name, body)
+        return path
+
+    def test_il_programma_e_quello_col_nome_dell_app_anche_senza_bit_di_esecuzione(self):
+        path = self.zip({"Tool_1.0/Tool": self.ELF, "Tool_1.0/libx.so": self.ELF, "Tool_1.0/data.bin": b"x" * 50})
+        self.assertEqual(archivio.read_archive("tool", path, "a.zip"), ({"program": "Tool", "flat": False}, ""))
+
+    def test_senza_cartella_intorno_l_archivio_e_piatto(self):
+        path = self.zip({"tool": self.ELF, "readme.txt": b"hi"})
+        self.assertEqual(archivio.read_archive("tool", path, "a.zip")[0], {"program": "tool", "flat": True})
+
+    def test_due_programmi_e_nessuno_col_nome_dell_app_non_si_sceglie(self):
+        path = self.zip({"one": self.ELF, "two": self.ELF})
+        reading, why = archivio.read_archive("tool", path, "a.zip")
+        self.assertIsNone(reading)
+        self.assertIn("2 programmi", why)
+
+    def test_un_nome_con_due_punti_o_un_percorso_fuori_non_e_semplice(self):
+        for name in ("../x", "/x", "a/../b", "a/./b", "a//b", "a:b"):
+            self.assertFalse(archivio.plain(name), name)
+        self.assertTrue(archivio.plain("OpenBrush_Data/localization(en)_x.bundle"))
 
 
 class Conteggi(unittest.TestCase):

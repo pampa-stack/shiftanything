@@ -21,6 +21,21 @@
         "source": "digest",
         "tag": "v2.6.4"
       },
+      "everywhere": {
+        "archive": {
+          "deb_root": "opt/Everywhere",
+          "flat": true,
+          "program": "Everywhere"
+        },
+        "asset": "Everywhere-Linux-x64-v0.9.0.deb",
+        "date": "2026-12-09",
+        "kind": "TarGzFolder",
+        "sample": true,
+        "sha256": "3901bb8a13889e5794cd7728e689c38b1ad05d1737180a45c89267c962d0e2d3",
+        "size": 71013704,
+        "source": "digest",
+        "tag": "v0.9.0"
+      },
       "game-save-manager": {
         "asset": "RGSM_1.8.0_amd64.AppImage",
         "date": "2026-12-09",
@@ -30,6 +45,20 @@
         "size": 89278968,
         "source": "digest",
         "tag": "v1.8.0"
+      },
+      "gui-for-singbox": {
+        "archive": {
+          "flat": true,
+          "program": "GUI.for.SingBox"
+        },
+        "asset": "GUI.for.SingBox-linux-amd64.zip",
+        "date": "2026-12-09",
+        "kind": "TarGzFolder",
+        "sample": false,
+        "sha256": "0bbee2b6daeba6a1c3fa5440a65445f2562e06071f012d28040ca8467b804b7f",
+        "size": 6106061,
+        "source": "digest",
+        "tag": "v1.29.0"
       },
       "meetily": {
         "asset": "meetily_0.5.0_amd64.AppImage",
@@ -60,6 +89,20 @@
         "size": 648503735,
         "source": "digest",
         "tag": "v0.85.2"
+      },
+      "open-brush": {
+        "archive": {
+          "flat": false,
+          "program": "OpenBrush"
+        },
+        "asset": "OpenBrush_Linux_2.32.0.zip",
+        "date": "2026-12-09",
+        "kind": "TarGzFolder",
+        "sample": false,
+        "sha256": "92c03edc033a262b2174602dfb6c16cb8d12e0f3f724168ba8d986c7b4fc17d4",
+        "size": 283487969,
+        "source": "digest",
+        "tag": "2.32.0"
       },
       "open-dronelog": {
         "asset": "open-dronelog_4.0.0_linux_amd64.AppImage",

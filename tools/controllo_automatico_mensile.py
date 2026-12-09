@@ -17,7 +17,7 @@ Gli esiti di `auto-checked-platforms.json` scadono dopo 30 giorni (`STALE_DAYS`)
     python3 tools/controllo_automatico_mensile.py --cache CARTELLA [--apri-pr] [--picks FILE]
 
 `--picks FILE` salta il passo 2 e usa un risultato di `picks` già fatto (per chi non ha cargo). Non c'è nessun merge: la PR resta
-aperta per una persona, che guarda i conteggi. Un passo che fallisce ferma tutto prima del commit (esce con 1, scrive quale, e riporta i file del controllo com'erano). Esce con 1 anche se `gh pr create` fallisce.
+aperta per una persona, che guarda i conteggi. Un passo che fallisce ferma tutto prima del commit (esce con 1, scrive quale, e riporta i file del controllo com'erano). Esce con 1 anche se `gh pr create` fallisce. Con `--apri-pr` gira solo su un Mac (le letture Mac), una macchina sola. Se non arriva in fondo (errore, SIGTERM di systemd) i file del controllo tornano com'erano; una copia già modificata si ferma prima, senza ripristinare niente. Senza `--apri-pr` il risultato sta in `CARTELLA/risultato/` e la copia resta pulita.
 Il timer: `deploy/shiftanything-controllo-mensile.timer` (il giorno 1 e il 15 di ogni mese: un esito vale 30 giorni, uno al mese lascerebbe buchi).
 """
 
@@ -107,31 +107,54 @@ def testo_pr(oggi, prima, dopo, note):
     return "\n".join(righe)
 
 
+def copia_risultato(cache, radice=None):
+    """Senza --apri-pr il risultato sta nella cache (i file del controllo, con lo stesso percorso) e la copia torna pulita."""
+    radice = Path(radice) if radice else Path(pr_automatica.ROOT)
+    destinazione = Path(cache) / "risultato"
+    for relativo in FILE_DEL_CONTROLLO:
+        sorgente = Path(radice) / relativo
+        if sorgente.is_file():
+            (destinazione / relativo).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(sorgente, destinazione / relativo)
+    return destinazione
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cache", required=True, type=Path, help="cartella di lavoro (e dove va il testo della PR)")
+    parser.add_argument("--cache", required=True, type=Path, help="cartella di lavoro (e dove vanno il testo della PR e, senza --apri-pr, il risultato)")
     parser.add_argument("--picks", type=Path, help="un risultato di `picks` già fatto: salta cargo")
-    parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
+    parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create (solo da un Mac)")
+    parser.add_argument("--consenti-senza-mac", action="store_true",
+                        help="con --apri-pr da una macchina che non è un Mac: le letture Mac non si rinnovano e i pacchetti Mac cambiati perdono «Installa»")
     argomenti = parser.parse_args(argv)
     oggi = datetime.now(timezone.utc).date().isoformat()
     ramo = f"f/controllo-automatico-{oggi}"  # la data intera: un giro al giorno al massimo, il 1 e il 15 non si pestano mai
     titolo = f"Controllo automatico: rinnovo del {oggi}"
     try:
-        if argomenti.apri_pr and not pr_automatica.prepara_ramo(ramo):
-            esito = pr_automatica.riprendi(ramo, titolo, argomenti.cache / "pr")
-            print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+        with pr_automatica.Guardia() as guardia:
+            pr_automatica.verifica_pulita()  # una copia già modificata si ferma qui e NON si ripristina: le modifiche non sono del giro
+            if argomenti.apri_pr and platform.system() != "Darwin" and not argomenti.consenti_senza_mac:
+                raise Fermo("il rinnovo con PR gira su un Mac: da qui le letture Mac non si rinnovano e i pacchetti Mac cambiati perderebbero «Installa» "
+                            "(una macchina sola: due PR dello stesso giorno non si uniscono). Senza --apri-pr si può provare ovunque.")
+            if argomenti.apri_pr and not pr_automatica.prepara_ramo(ramo):
+                esito = pr_automatica.riprendi(ramo, titolo, argomenti.cache / "pr")
+                guardia.finito()
+                print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+                return 1 if esito["errore"] else 0
+            guardia.attiva(lambda: FILE_DEL_CONTROLLO)  # il giro modifica i JSON del controllo: se non arriva in fondo (errore, SIGTERM) tornano com'erano
+            prima, dopo, note = giro(argomenti.cache, picks=argomenti.picks)
+            esito = pr_automatica.pubblica(ramo, titolo, testo_pr(oggi, prima, dopo, note), FILE_DEL_CONTROLLO, titolo, argomenti.cache / "pr",
+                                           apri_pr=argomenti.apri_pr)
+            if argomenti.apri_pr:
+                guardia.finito()
+            else:
+                esito["nota"] += f" Risultato in {copia_risultato(argomenti.cache)} (la copia è tornata pulita)."
+            print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+            for sistema in SISTEMI:
+                print(f"  {sistema}: {prima.get(sistema, {}).get('dopo')} → {dopo.get(sistema, {}).get('dopo')}")
             return 1 if esito["errore"] else 0
-        prima, dopo, note = giro(argomenti.cache, picks=argomenti.picks)
-        esito = pr_automatica.pubblica(ramo, titolo, testo_pr(oggi, prima, dopo, note), FILE_DEL_CONTROLLO, titolo, argomenti.cache / "pr",
-                                       apri_pr=argomenti.apri_pr)
-        print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
-        for sistema in SISTEMI:
-            print(f"  {sistema}: {prima.get(sistema, {}).get('dopo')} → {dopo.get(sistema, {}).get('dopo')}")
-        return 1 if esito["errore"] else 0
-    except (Fermo, pr_automatica.Errore, OSError, ValueError, subprocess.TimeoutExpired) as errore:
+    except (Fermo, pr_automatica.Errore, pr_automatica.Interrotto, OSError, ValueError, subprocess.TimeoutExpired) as errore:
         print(f"FERMO: {errore}", file=sys.stderr)
-        if argomenti.apri_pr:
-            pr_automatica.ripristina(FILE_DEL_CONTROLLO)  # i file del controllo tornano come in origin/main: la copia resta pulita per il retry
         return 1
 
 

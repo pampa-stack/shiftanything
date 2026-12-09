@@ -1,4 +1,5 @@
 [Unit]
+# Solo su un Mac (launchd: deploy/it.promptica.shiftanything-controllo-mensile.plist). Non installarlo su AX42: le letture Mac vogliono un Mac (docs/giri-automatici.md).
 # Solo come servizio dell'utente (systemctl --user): da root il giro non parte (nessun User= qui: nel manager dell'utente non servirebbe).
 ConditionUser=!root
 Description=Rinnova gli esiti del controllo automatico (PR, il giorno 1 e il 15 di ogni mese)

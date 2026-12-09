@@ -7,26 +7,35 @@ Due script, non agenti: percorso fisso, nessuna valutazione a giudizio. Finiscon
 | App nuove | `tools/app_nuove_trending.py` | ogni giorno 06:41 | `docs/proposte/app-nuove/AAAA-MM-GG.json` (schede proposte) e `.md` (rapporto), solo se c'è almeno una proposta |
 | Rinnovo del controllo | `tools/controllo_automatico_mensile.py` | il giorno 1 e il 15 di ogni mese, 04:17 | `auto-checked-platforms.json`, `esiti.json`, `lettura-mac.json`, `senza-app.json` |
 
-## Dove girano
+## Dove girano (UNA macchina per giro)
 
-Su una macchina con `gh` loggato dove `gh pr create` è permesso: AX42 o un Mac (il rinnovo mensile vuole `cargo`, e le letture Mac vogliono un Mac).
-Su VPS1 un controllo blocca `gh pr create`: lì lo script va lanciato SENZA `--apri-pr` (`giro-con-pr.sh NOME --senza-pr`) e il testo resta in `CARTELLA_CACHE/NOME/pr/pr.md`. Con `--apri-pr` e `gh` che fallisce (login scaduto, hook) lo script esce con 1 e systemd lo ritenta: il ramo resta pushato e il giro dopo apre solo la PR che mancava.
+Su una macchina con `gh` loggato dove `gh pr create` è permesso. **Ogni giro su una macchina sola**: due macchine con lo stesso timer pusherebbero lo stesso ramo e il secondo push fallirebbe.
+
+- **App nuove**: AX42 (timer systemd dell'utente) oppure un Mac, non tutti e due.
+- **Rinnovo del controllo**: SOLO un Mac, con `cargo` (`launchd`, plist in `deploy/`). Le letture Mac vogliono un Mac: da una macchina diversa lo script con `--apri-pr` si
+  rifiuta (`--consenti-senza-mac` lo forza, ma i pacchetti Mac cambiati perdono «Installa»). Non installare `shiftanything-controllo-mensile.timer` su AX42.
+- Su VPS1 un controllo blocca `gh pr create`: lì lo script va lanciato SENZA `--apri-pr` (`giro-con-pr.sh NOME --senza-pr`). Senza `--apri-pr` la copia NON si sporca:
+  le proposte stanno in `CACHE/NOME/proposte/` e il risultato del rinnovo in `CACHE/NOME/risultato/`, il testo della PR in `CACHE/NOME/pr/pr.md`. Con `--apri-pr` e `gh` che fallisce
+  (login scaduto, hook) lo script esce con 1 e systemd lo ritenta: il ramo resta pushato e il giro dopo apre solo la PR che mancava (con il testo di prima, conteggi compresi).
+- Una copia già modificata a mano fa fermare lo script subito (uscita 1; il wrapper esce 5) senza toccare niente. Un giro che non arriva in fondo (errore, SIGTERM di systemd
+  per il tempo massimo, Ctrl-C) riporta i suoi file com'erano (anche dall'indice), così il giro dopo trova una copia pulita.
 
 ```bash
 gh repo clone pampa-stack/shiftanything "$HOME/shiftanything-automatico"          # una volta: la copia dedicata
 # Linux (AX42), SOLO come utente (le unità hanno ConditionUser=!root e il wrapper esce con 6 da root); con linger acceso partono anche senza login:
 loginctl enable-linger "$USER"
 mkdir -p ~/.config/systemd/user
-cp "$HOME/shiftanything-automatico/deploy/shiftanything-app-nuove."{service,timer} \
-   "$HOME/shiftanything-automatico/deploy/shiftanything-controllo-mensile."{service,timer} ~/.config/systemd/user/
+cp "$HOME/shiftanything-automatico/deploy/shiftanything-app-nuove."{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now shiftanything-app-nuove.timer shiftanything-controllo-mensile.timer
-# prova a mano, senza PR:
+systemctl --user enable --now shiftanything-app-nuove.timer
+# Mac (rinnovo del controllo): launchd agent dell'utente
+cp "$HOME/shiftanything-automatico/deploy/it.promptica.shiftanything-controllo-mensile.plist" ~/Library/LaunchAgents/
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/it.promptica.shiftanything-controllo-mensile.plist
+# prova a mano, senza PR e senza sporcare la copia:
 "$HOME/shiftanything-automatico/deploy/giro-con-pr.sh" app-nuove --senza-pr
 ```
 
-Su un Mac lo stesso comando `deploy/giro-con-pr.sh app-nuove` (o `controllo-mensile`) va in un `launchd` agent. `giro-con-pr.sh` prende un blocco
-(un giro alla volta), parte sempre da `origin/main` con la copia pulita e lancia lo script con `--apri-pr`.
+`giro-con-pr.sh` prende un blocco (un giro alla volta), parte sempre da `origin/main` con la copia pulita e lancia lo script con `--apri-pr`.
 
 ## App nuove: da dove legge e cosa scarta
 

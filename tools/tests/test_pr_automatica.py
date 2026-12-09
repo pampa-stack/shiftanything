@@ -2,6 +2,7 @@
 import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,7 @@ import controllo_automatico_mensile as mensile
 import pr_automatica
 
 RADICE = Path(__file__).resolve().parents[2]
+SUBPROCESS_VERO = subprocess.run  # i test sostituiscono subprocess.run: i comandi veri di git passano da qui
 GIT_ENV = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.org", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.org"}
 
 
@@ -48,7 +50,7 @@ def con_gh(gh):
         if comando[0] == "gh":
             codice, out, err = gh(comando)
             return SimpleNamespace(returncode=codice, stdout=out, stderr=err)
-        return subprocess.run(comando, **{**opzioni, "env": GIT_ENV})
+        return SUBPROCESS_VERO(comando, **{**opzioni, "env": GIT_ENV})
     return run, visti
 
 
@@ -129,113 +131,199 @@ class TestRamoETesto(unittest.TestCase):
             self.assertTrue(pr_automatica.riprendi("f/oggi", "T", Path(t), RADICE, run)["errore"])
 
 
-def parametri_giro(tmp, **extra):
-    return ["--cache", str(Path(tmp) / "cache"), "--out", str(Path(tmp) / "uscita"), *extra.pop("args", [])]
+FILE_CONTROLLO = mensile.FILE_DEL_CONTROLLO
 
 
-class TestGiroAppNuove(unittest.TestCase):
-    RAPPORTO = {"giorno": "2026-12-09", "fonti_totali": 4, "fonti_fallite": 0, "letti_dalle_fonti": 10, "gia_in_catalogo": 0, "gia_valutati": 0,
-                "valutati_oggi": 1, "ancora_da_valutare": 0, "proposte": 1, "scartati_perche": {}, "errori": []}
+class Copia:
+    """Una copia pulita vera (origine bare + clone) con i file del controllo, in cui `pr_automatica.ROOT` punta: i giri girano qui, non nel repo vero."""
 
-    def lancia(self, tmp, esegui, args=(), **patch):
-        cards = Path(tmp) / "curated.json"
-        cards.write_text("[]", encoding="utf-8")
-        errori = io.StringIO()
-        with mock.patch.object(nuove, "CARDS", cards), mock.patch.object(nuove, "esegui", esegui), \
-                mock.patch("sys.stderr", errori), mock.patch("sys.stdout", io.StringIO()):
-            for nome, valore in patch.items():
-                setattr(nuove.pr_automatica, nome, valore)
-            codice = nuove.main(parametri_giro(tmp, args=list(args)))
-        return codice, errori.getvalue()
+    def __init__(self, tmp):
+        self.tmp = Path(tmp)
+        file = {f: json.dumps({"file": f}) + "\n" for f in FILE_CONTROLLO}
+        file["crates/core/curated.json"] = "[]\n"
+        self.origine, self.copia = repo_con_origine(tmp, file)
+        self.cache = self.tmp / "cache"
+        self.patch = mock.patch.object(pr_automatica, "ROOT", self.copia)
 
-    def test_se_nessuna_fonte_risponde_non_e_un_giro_riuscito(self):
-        rapporto = {**self.RAPPORTO, "fonti_fallite": 4, "proposte": 0, "errori": ["https://github.com/trending: OSError"]}
-        with tempfile.TemporaryDirectory() as t:
-            codice, errori = self.lancia(t, lambda *a, **k: ([], rapporto))
+    def __enter__(self):
+        self.patch.start()
+        return self
+
+    def __exit__(self, *a):
+        self.patch.stop()
+
+    def stato(self):
+        return git(self.copia, "status", "--porcelain")
+
+
+PROPOSTA = {"id": "x", "name": "X", "repo": "https://github.com/o/x", "stars": 5000, "license": "MIT", "fonte": "trending",
+            "proposta": {"sistemi": {"windows/x64": {"asset": "x.exe"}}}}
+RAPPORTO = {"giorno": "2026-12-09", "fonti_totali": 4, "fonti_fallite": 0, "letti_dalle_fonti": 10, "gia_in_catalogo": 0, "gia_valutati": 0,
+            "valutati_oggi": 1, "ancora_da_valutare": 0, "proposte": 1, "scartati_perche": {}, "errori": []}
+
+
+def giro_app_nuove(c, *args, esegui=None):
+    out = io.StringIO()
+    with mock.patch.object(nuove, "CARDS", c.copia / "crates/core/curated.json"), mock.patch.object(nuove, "USCITA", c.copia / "docs/proposte/app-nuove"), \
+            mock.patch.object(nuove, "esegui", esegui or (lambda *a, **k: ([PROPOSTA], RAPPORTO))), mock.patch("sys.stderr", out), mock.patch("sys.stdout", io.StringIO()):
+        codice = nuove.main(["--cache", str(c.cache), *args])
+    return codice, out.getvalue()
+
+
+def giro_mensile(c, giro, *args, mac=True):
+    out = io.StringIO()
+    with mock.patch.object(mensile, "giro", giro), mock.patch.object(mensile.platform, "system", return_value="Darwin" if mac else "Linux"), \
+            mock.patch("sys.stderr", out), mock.patch("sys.stdout", io.StringIO()):
+        codice = mensile.main(["--cache", str(c.cache), *args])
+    return codice, out.getvalue()
+
+
+def giro_che_modifica(copia, *, segnale=False):
+    """Un `giro` finto che fa quello che fa il vero: riscrive i file del controllo nella copia (e, se si vuole, riceve SIGTERM a metà)."""
+    def giro(*a, **k):
+        for f in FILE_CONTROLLO:
+            (Path(copia) / f).write_text(json.dumps({"file": f, "rinnovato": True}) + "\n", encoding="utf-8")
+        if segnale:
+            os.kill(os.getpid(), signal.SIGTERM)
+            raise AssertionError("il SIGTERM doveva interrompere il giro")
+        return {"macos/arm64": {"dopo": 1}}, {"macos/arm64": {"dopo": 2}}, []
+    return giro
+
+
+class TestGiriAllaProva(unittest.TestCase):
+    def test_senza_pr_la_copia_resta_pulita_e_il_risultato_sta_nella_cache(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            codice, errori = giro_app_nuove(c)
+            self.assertEqual((codice, c.stato()), (0, ""), errori)
+            self.assertEqual(len(list((c.cache / "proposte").glob("*.json"))), 1)
+            self.assertFalse((c.copia / "docs" / "proposte").exists())
+            codice, errori = giro_mensile(c, giro_che_modifica(c.copia), mac=False)
+            self.assertEqual((codice, c.stato()), (0, ""), errori)
+            self.assertIn('"rinnovato": true', (c.cache / "risultato" / FILE_CONTROLLO[0]).read_text(encoding="utf-8"))
+            # Il giorno dopo la copia è pulita: il wrapper non esce 5.
+            self.assertEqual(giro_app_nuove(c)[0], 0)
+
+    def test_un_commit_che_fallisce_non_lascia_file_nuovi_nell_indice(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            hook = c.copia / ".git" / "hooks" / "pre-commit"
+            hook.write_text("#!/bin/sh\necho 'hook: no' >&2\nexit 1\n", encoding="utf-8")
+            os.chmod(hook, 0o755)
+            codice, errori = giro_app_nuove(c, "--apri-pr")
             self.assertEqual(codice, 1)
-            self.assertIn("nessuna fonte ha risposto", errori)
-            self.assertFalse((Path(t) / "uscita").exists())
-            # Una fonte su quattro in errore, nessuna proposta: è «nessuna novità», uscita 0.
-            codice, _ = self.lancia(t, lambda *a, **k: ([], {**rapporto, "fonti_fallite": 1}))
+            self.assertIn("RIFIUTATO", errori)
+            self.assertEqual(c.stato(), "")  # niente `A` nell'indice, niente file nuovo
+            self.assertEqual([p for p in (c.copia / "docs").rglob("*") if p.is_file() and "proposte" in p.parts], [])  # nessun file del giorno (una cartella vuota non sporca git)
+            # Il retry (senza l'hook) parte e arriva in fondo.
+            hook.unlink()
+            run, _ = con_gh(lambda cmd: (0, "https://github.com/o/r/pull/1\n", ""))
+            with mock.patch.object(pr_automatica.subprocess, "run", run):
+                codice, errori = giro_app_nuove(c, "--apri-pr")
+            self.assertEqual((codice, c.stato()), (0, ""), errori)
+
+    def test_sigterm_di_systemd_riporta_i_file_com_erano(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            codice, errori = giro_mensile(c, giro_che_modifica(c.copia, segnale=True), "--apri-pr")
+            self.assertEqual(codice, 1)
+            self.assertIn("SIGTERM", errori)
+            self.assertEqual(c.stato(), "")
+            self.assertEqual(json.loads((c.copia / FILE_CONTROLLO[0]).read_text(encoding="utf-8")), {"file": FILE_CONTROLLO[0]})
+            # Lo stesso per il giornaliero: i file del giorno, già scritti, spariscono.
+            def interrotto(*a, **k):
+                os.kill(os.getpid(), signal.SIGTERM)
+                raise AssertionError("il SIGTERM doveva interrompere il giro")
+            codice, errori = giro_app_nuove(c, "--apri-pr", esegui=interrotto)
+            self.assertEqual((codice, c.stato()), (1, ""))
+            # E il gestore del segnale è tornato quello di prima.
+            self.assertEqual(signal.getsignal(signal.SIGTERM), signal.SIG_DFL)
+
+    def test_una_copia_gia_modificata_si_ferma_senza_toccare_niente(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            lavoro = c.copia / FILE_CONTROLLO[1]
+            lavoro.write_text('{"lavoro": "non committato di una persona"}\n', encoding="utf-8")
+            (c.copia / "docs").mkdir(exist_ok=True)
+            (c.copia / "docs" / "appunti.md").write_text("miei", encoding="utf-8")
+            chiamate = []
+            for apri in ([], ["--apri-pr"]):
+                codice, errori = giro_mensile(c, lambda *a, **k: chiamate.append("giro"), *apri)
+                self.assertEqual(codice, 1, apri)
+                self.assertIn("modifiche non salvate", errori)
+                codice, errori = giro_app_nuove(c, *apri, esegui=lambda *a, **k: chiamate.append("esegui") or ([], RAPPORTO))
+                self.assertEqual(codice, 1, apri)
+            self.assertEqual(chiamate, [])  # il giro non è nemmeno partito
+            self.assertEqual(lavoro.read_text(encoding="utf-8"), '{"lavoro": "non committato di una persona"}\n')
+            self.assertEqual((c.copia / "docs" / "appunti.md").read_text(encoding="utf-8"), "miei")
+
+    def test_il_rinnovo_con_pr_non_gira_da_una_macchina_senza_mac(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            chiamate = []
+            codice, errori = giro_mensile(c, lambda *a, **k: chiamate.append("giro"), "--apri-pr", mac=False)
+            self.assertEqual((codice, chiamate), (1, []))
+            self.assertIn("gira su un Mac", errori)
+            self.assertEqual(c.stato(), "")
+            # Senza PR si prova ovunque; con --consenti-senza-mac si forza.
+            self.assertEqual(giro_mensile(c, giro_che_modifica(c.copia), mac=False)[0], 0)
+            run, _ = con_gh(lambda cmd: (0, "https://github.com/o/r/pull/2\n", ""))
+            with mock.patch.object(pr_automatica.subprocess, "run", run):
+                codice, errori = giro_mensile(c, giro_che_modifica(c.copia), "--apri-pr", "--consenti-senza-mac", mac=False)
+            self.assertEqual(codice, 0, errori)
+
+    def test_gh_che_fallisce_o_il_ramo_di_oggi_gia_online(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            run, visti = con_gh(lambda cmd: (1, "", "token scaduto") if cmd[2] == "create" else (0, "", ""))
+            with mock.patch.object(pr_automatica.subprocess, "run", run):
+                codice, errori = giro_app_nuove(c, "--apri-pr")
+            self.assertEqual(codice, 1)
+            self.assertIn("NON aperta", errori)
+            self.assertEqual(c.stato(), "")
+            # Il giro dopo (stesso giorno): il ramo è online, niente PR → si apre solo la PR, con il testo di prima (i conteggi).
+            git(c.copia, "switch", "-q", "--detach", "origin/main")
+            corpi = []
+
+            def gh(cmd):
+                if cmd[2] == "create":
+                    corpi.append(Path(cmd[cmd.index("--body-file") + 1]).read_text(encoding="utf-8"))
+                    return 0, "https://github.com/o/r/pull/3\n", ""
+                return 0, "", ""
+            run, visti = con_gh(gh)
+            with mock.patch.object(pr_automatica.subprocess, "run", run):
+                codice, _ = giro_app_nuove(c, "--apri-pr", esegui=lambda *a, **k: self.fail("non deve rifare il giro"))
             self.assertEqual(codice, 0)
+            self.assertIn("App nuove", corpi[0])  # il testo vero con il rapporto, non la frase generica
+            self.assertNotIn("era già online", corpi[0])
+            lista = [c_ for c_ in visti if c_[:3] == ["gh", "pr", "list"]][0]
+            filtro = lista[lista.index("--jq") + 1]
+            self.assertIn("OPEN", filtro)
+            self.assertIn("MERGED", filtro)
+            self.assertNotIn("CLOSED", filtro)  # una PR chiusa senza unire non vale «già fatto»
 
-    def test_gh_che_fallisce_fa_uscire_1_e_la_copia_torna_pulita(self):
-        proposta = {"id": "x", "name": "X", "repo": "https://github.com/o/x", "stars": 5000, "license": "MIT", "fonte": "trending",
-                    "proposta": {"sistemi": {"windows/x64": {"asset": "x.exe"}}}}
-        originali = (nuove.pr_automatica.prepara_ramo, nuove.pr_automatica.pubblica, nuove.pr_automatica.ripristina)
-        try:
-            with tempfile.TemporaryDirectory() as t:
-                chiamate = []
-                codice, errori = self.lancia(t, lambda *a, **k: ([proposta], self.RAPPORTO), args=["--apri-pr"],
-                                             prepara_ramo=lambda nome: True,
-                                             pubblica=lambda *a, **k: {"pr": None, "errore": True, "nota": "PR NON aperta"},
-                                             ripristina=lambda file: chiamate.append(list(file)))
-                self.assertEqual(codice, 1)
-                self.assertIn("PR NON aperta", errori)
-                codice, _ = self.lancia(t, lambda *a, **k: ([proposta], self.RAPPORTO), args=["--apri-pr"], prepara_ramo=lambda nome: True,
-                                        pubblica=lambda *a, **k: {"pr": "https://github.com/o/r/pull/1", "errore": False, "nota": "PR aperta"})
-                self.assertEqual(codice, 0)
-                # Un errore dopo aver scritto i file: i file del giro si tolgono.
-                def rompe(*a, **k):
-                    raise pr_automatica.Errore("git push: rifiutato")
-                codice, errori = self.lancia(t, lambda *a, **k: ([proposta], self.RAPPORTO), args=["--apri-pr"], prepara_ramo=lambda nome: True,
-                                             pubblica=rompe, ripristina=lambda file: chiamate.append([Path(f).name for f in file]))
-                self.assertEqual(codice, 1)
-                self.assertEqual(len(chiamate[-1]), 2)
-                self.assertTrue(all(n.startswith(datetime.now(timezone.utc).date().isoformat()) for n in chiamate[-1]))
-        finally:
-            nuove.pr_automatica.prepara_ramo, nuove.pr_automatica.pubblica, nuove.pr_automatica.ripristina = originali
+    def test_gh_senza_indirizzo_in_uscita_non_fa_cadere_il_giro(self):
+        with tempfile.TemporaryDirectory() as t:
+            _, copia = repo_con_origine(t)
+            git(copia, "switch", "-q", "-c", "f/x")
+            (copia / "dato.json").write_text('{"n": 1}\n', encoding="utf-8")
+            run, _ = con_gh(lambda cmd: (0, "\n", ""))
+            esito = pr_automatica.pubblica("f/x", "T", "C", [Path("dato.json")], "m", Path(t) / "pr", copia, run, apri_pr=True)
+            self.assertEqual((esito["errore"], esito["pr"]), (False, None))
 
-    def test_il_ramo_di_oggi_gia_online_apre_solo_la_pr_che_manca(self):
-        originali = (nuove.pr_automatica.prepara_ramo, nuove.pr_automatica.riprendi)
-        try:
-            with tempfile.TemporaryDirectory() as t:
-                codice, _ = self.lancia(t, lambda *a, **k: self.fail("non deve rifare il giro"), args=["--apri-pr"], prepara_ramo=lambda nome: False,
-                                        riprendi=lambda *a, **k: {"pr": "u", "errore": False, "nota": "già fatto oggi"})
-                self.assertEqual(codice, 0)
-                codice, _ = self.lancia(t, lambda *a, **k: self.fail("non deve rifare il giro"), args=["--apri-pr"], prepara_ramo=lambda nome: False,
-                                        riprendi=lambda *a, **k: {"pr": None, "errore": True, "nota": "gh non risponde"})
-                self.assertEqual(codice, 1)
-        finally:
-            nuove.pr_automatica.prepara_ramo, nuove.pr_automatica.riprendi = originali
-
-
-class TestGiroMensile(unittest.TestCase):
-    def lancia(self, giro, **patch):
-        originali = {n: getattr(mensile.pr_automatica, n) for n in patch}
-        try:
-            for nome, valore in patch.items():
-                setattr(mensile.pr_automatica, nome, valore)
-            with tempfile.TemporaryDirectory() as t, mock.patch.object(mensile, "giro", giro), \
-                    mock.patch("sys.stdout", io.StringIO()), mock.patch("sys.stderr", io.StringIO()):
-                return mensile.main(["--cache", t, "--apri-pr"])
-        finally:
-            for nome, valore in originali.items():
-                setattr(mensile.pr_automatica, nome, valore)
-
-    def test_il_ramo_ha_la_data_intera_cosi_il_15_non_muore_sul_ramo_del_1(self):
-        visti = []
-        oggi = datetime.now(timezone.utc).date().isoformat()
-        codice = self.lancia(lambda *a, **k: ({}, {}, []), prepara_ramo=lambda nome: visti.append(nome) or True,
-                             pubblica=lambda *a, **k: {"pr": "u", "errore": False, "nota": "PR aperta"})
-        self.assertEqual((codice, visti), (0, [f"f/controllo-automatico-{oggi}"]))
-        self.assertRegex(visti[0], r"^f/controllo-automatico-\d{4}-\d{2}-\d{2}$")
-
-    def test_gh_che_fallisce_o_un_passo_che_si_ferma_fanno_uscire_1_e_ripuliscono(self):
-        pubblicato = {"pr": None, "errore": True, "nota": "PR NON aperta"}
-        self.assertEqual(self.lancia(lambda *a, **k: ({}, {}, []), prepara_ramo=lambda n: True, pubblica=lambda *a, **k: pubblicato), 1)
-        puliti = []
-
-        def passo_rotto(*a, **k):
-            raise mensile.Fermo("build: fallito")
-        codice = self.lancia(passo_rotto, prepara_ramo=lambda n: True, ripristina=lambda file: puliti.append(list(file)))
-        self.assertEqual((codice, puliti), (1, [mensile.FILE_DEL_CONTROLLO]))
-
-    def test_se_il_ramo_di_oggi_e_gia_online_non_rifa_il_giro(self):
-        def mai(*a, **k):
-            self.fail("non deve rifare il giro")
-        self.assertEqual(self.lancia(mai, prepara_ramo=lambda n: False, riprendi=lambda *a, **k: {"pr": "u", "errore": False, "nota": "ok"}), 0)
-        self.assertEqual(self.lancia(mai, prepara_ramo=lambda n: False, riprendi=lambda *a, **k: {"pr": None, "errore": True, "nota": "no"}), 1)
+    def test_se_nessuna_fonte_risponde_il_giornaliero_esce_1_con_il_vero_esegui(self):
+        with tempfile.TemporaryDirectory() as t, Copia(t) as c:
+            def giu(url):
+                raise OSError("rete giù")
+            out = io.StringIO()
+            with mock.patch.object(nuove, "CARDS", c.copia / "crates/core/curated.json"), mock.patch.object(nuove, "scarica", giu), \
+                    mock.patch("sys.stderr", out), mock.patch("sys.stdout", io.StringIO()):
+                codice = nuove.main(["--cache", str(c.cache)])
+            self.assertEqual(codice, 1)
+            self.assertIn("nessuna fonte ha risposto", out.getvalue())
+            self.assertEqual(c.stato(), "")
+            # Una fonte che risponde (anche vuota) non è «giù»: esce 0.
+            def poche(url):
+                if "trending" in url:
+                    return "", url
+                raise OSError("giù")
+            with mock.patch.object(nuove, "CARDS", c.copia / "crates/core/curated.json"), mock.patch.object(nuove, "scarica", poche), \
+                    mock.patch("sys.stderr", io.StringIO()), mock.patch("sys.stdout", io.StringIO()):
+                self.assertEqual(nuove.main(["--cache", str(c.cache)]), 0)
 
 
 class TestUnitaEWrapper(unittest.TestCase):

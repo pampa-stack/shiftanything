@@ -284,45 +284,54 @@ def testo_rapporto(proposte, rapporto):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato (e dove va il testo della PR)")
+    parser.add_argument("--cache", required=True, type=Path, help="cartella che ricorda cosa è già stato valutato (e dove vanno il testo della PR e, senza --apri-pr, le proposte)")
     parser.add_argument("--max-repo", type=int, default=80, help="repository nuovi da valutare in un giro")
-    parser.add_argument("--out", type=Path, default=USCITA)
+    parser.add_argument("--out", type=Path, help="dove scrivere le proposte (con --apri-pr: docs/proposte/app-nuove del repo; senza: CACHE/proposte, fuori dalla copia)")
     parser.add_argument("--apri-pr", action="store_true", help="ramo, commit, push e gh pr create")
     argomenti = parser.parse_args(argv)
     oggi = datetime.now(timezone.utc).date()
     ramo = f"f/app-nuove-{oggi.isoformat()}"
     titolo_generico = f"App nuove: proposte del {oggi.isoformat()}"
+    # Senza PR niente entra nella copia: le proposte stanno nella cache (una copia con un file in più non è pulita e il giro dopo si fermerebbe).
+    uscita = argomenti.out or (USCITA if argomenti.apri_pr else argomenti.cache / "proposte")
     scritti: list[Path] = []
     try:
-        if argomenti.apri_pr and not pr_automatica.prepara_ramo(ramo):
-            esito = pr_automatica.riprendi(ramo, titolo_generico, argomenti.cache / "pr")
-            print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+        with pr_automatica.Guardia() as guardia:
+            pr_automatica.verifica_pulita()  # una copia già modificata si ferma qui, prima di tutto, e niente viene ripristinato
+            if argomenti.apri_pr:
+                if not pr_automatica.prepara_ramo(ramo):
+                    esito = pr_automatica.riprendi(ramo, titolo_generico, argomenti.cache / "pr")
+                    guardia.finito()
+                    print(f"{esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+                    return 1 if esito["errore"] else 0
+                guardia.attiva(lambda: scritti)  # da qui, se il giro non finisce (errore, SIGTERM) i file del giorno si tolgono, anche dall'indice
+            cards = json.loads(CARDS.read_text(encoding="utf-8"))
+            proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi, scarica_pagina=scarica)
+            if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:
+                # Nessuna fonte ha risposto (rete giù, GitHub irraggiungibile): non è «nessuna novità», è un giro non fatto. Systemd lo ritenta.
+                print(f"FALLITO: nessuna fonte ha risposto ({rapporto['fonti_fallite']} su {rapporto['fonti_totali']}): {'; '.join(rapporto['errori'][:4])}", file=sys.stderr)
+                return 1
+            if not proposte:
+                guardia.finito()
+                print(testo_rapporto(proposte, rapporto))
+                print("Nessuna proposta oggi: niente file, niente PR.")
+                return 0
+            uscita.mkdir(parents=True, exist_ok=True)
+            file_json, file_md = uscita / f"{oggi.isoformat()}.json", uscita / f"{oggi.isoformat()}.md"
+            scritti.extend([file_json, file_md])
+            file_json.write_text(json.dumps({"giorno": oggi.isoformat(), "schede": proposte}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            file_md.write_text(testo_rapporto(proposte, rapporto), encoding="utf-8")
+            titolo = f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}"
+            esito = pr_automatica.pubblica(ramo, titolo, testo_rapporto(proposte, rapporto), scritti,
+                                           f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}", argomenti.cache / "pr",
+                                           apri_pr=argomenti.apri_pr)
+            guardia.finito()
+            print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
+            if not argomenti.apri_pr:
+                print(f"Proposte in {uscita}.")
             return 1 if esito["errore"] else 0
-        cards = json.loads(CARDS.read_text(encoding="utf-8"))
-        proposte, rapporto = esegui(cards, argomenti.cache, argomenti.max_repo, oggi)
-        if rapporto["fonti_fallite"] and rapporto["fonti_fallite"] >= rapporto["fonti_totali"]:
-            # Nessuna fonte ha risposto (rete giù, GitHub irraggiungibile): non è «nessuna novità», è un giro non fatto. Systemd lo ritenta.
-            print(f"FALLITO: nessuna fonte ha risposto ({rapporto['fonti_fallite']} su {rapporto['fonti_totali']}): {'; '.join(rapporto['errori'][:4])}", file=sys.stderr)
-            return 1
-        if not proposte:
-            print(testo_rapporto(proposte, rapporto))
-            print("Nessuna proposta oggi: niente file, niente PR.")
-            return 0
-        argomenti.out.mkdir(parents=True, exist_ok=True)
-        file_json, file_md = argomenti.out / f"{oggi.isoformat()}.json", argomenti.out / f"{oggi.isoformat()}.md"
-        scritti = [file_json, file_md]
-        file_json.write_text(json.dumps({"giorno": oggi.isoformat(), "schede": proposte}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        file_md.write_text(testo_rapporto(proposte, rapporto), encoding="utf-8")
-        titolo = f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}"
-        esito = pr_automatica.pubblica(ramo, titolo, testo_rapporto(proposte, rapporto), scritti,
-                                       f"App nuove: {len(proposte)} proposte del {oggi.isoformat()}", argomenti.cache / "pr",
-                                       apri_pr=argomenti.apri_pr)
-        print(f"{titolo}. {esito['nota']} {esito['pr'] or ''}".strip(), file=sys.stderr if esito["errore"] else sys.stdout)
-        return 1 if esito["errore"] else 0
-    except (pr_automatica.Errore, OSError, ValueError) as errore:
+    except (pr_automatica.Errore, pr_automatica.Interrotto, OSError, ValueError) as errore:
         print(f"RIFIUTATO: {errore}", file=sys.stderr)
-        if argomenti.apri_pr and scritti:
-            pr_automatica.ripristina(scritti)  # la copia torna pulita: il giro dopo riparte senza fermarsi
         return 1
 
 

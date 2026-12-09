@@ -651,6 +651,7 @@ fn install_at_with_profile(
                             destination: destination.as_deref(),
                             approved_replace: job.replace.then_some(job.approved_path).flatten(),
                             paths: job.paths,
+                            close: macos::close_image,
                         },
                     )
                 })
@@ -2840,6 +2841,9 @@ pub(crate) mod macos_verify;
 mod macos_consent;
 
 #[cfg(target_os = "macos")]
+pub(crate) mod macos_images;
+
+#[cfg(target_os = "macos")]
 pub mod macos {
     use std::time::Duration;
 
@@ -2982,12 +2986,10 @@ pub mod macos {
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
         // DiskImages can read a DMG from an external cache, but may reject a mount point on
-        // that volume. Create a private, empty directory on the system volume for each attempt.
-        let mount_dir = tempfile::Builder::new()
-            .prefix("shiftanything-dmg-")
-            .tempdir_in("/private/tmp")
-            .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
-        let mount = mount_dir.path();
+        // that volume. The mount folder is the user's own on the system volume, and is noted
+        // there before anything is mounted (see `macos_images`).
+        let mut opened = super::macos_images::Opened::new(&super::macos_images::mounts_folder(), dmg)?;
+        let mount = &opened.mount().to_path_buf();
         let (Some(dmg_s), Some(mount_s)) = (dmg.to_str(), mount.to_str()) else {
             return Err("unusual characters in the cache folder's path".into());
         };
@@ -3005,21 +3007,44 @@ pub mod macos {
                     Duration::from_secs(300),
                 )
             };
-            let mut attached = attach();
-            for wait in [1, 2, 4, 8] {
-                if attached.is_ok() {
-                    break;
-                }
-                let _ = detach(mount);
-                std::thread::sleep(Duration::from_secs(wait));
-                attached = attach();
-            }
-            attached
+            attach_with_retry(attach, || close_leftover(mount), |wait| std::thread::sleep(Duration::from_secs(wait)))
         };
-        if let Err(reason) = attached {
-            return Err(format!("couldn't open the disk image: {reason}"));
+        attached?;
+        with_open_image(mount, close_image, |close| {
+            opened.mounted()?;
+            copy_app_then(app, mount, existing, destination, approved_replace, expect, close)
+        })
+    }
+
+    /// Tries an attach up to five times. A failed attempt can leave the image half open: it is
+    /// closed before the next one, and if it stays open that is reported and nothing is retried.
+    fn attach_with_retry(
+        mut attach: impl FnMut() -> Result<String, String>,
+        mut close_leftover: impl FnMut() -> Result<(), String>,
+        mut pause: impl FnMut(u64),
+    ) -> Result<(), String> {
+        let mut waits = [1, 2, 4, 8].into_iter();
+        loop {
+            let Err(reason) = attach() else { return Ok(()) };
+            let failed = format!("couldn't open the disk image: {reason}");
+            close_leftover().map_err(|still_open| format!("{failed}. {still_open}"))?;
+            let Some(wait) = waits.next() else { return Err(failed) };
+            pause(wait);
         }
-        with_open_image(mount, close_image, |close| copy_app_then(app, mount, existing, destination, approved_replace, expect, close))
+    }
+
+    /// Closes what a failed attach may have left at `mount`; nothing to do when nothing is there.
+    /// Not being able to look is an error, never taken for "nothing there".
+    pub(super) fn close_leftover(mount: &Path) -> Result<(), String> {
+        let mounted = is_mounted(mount).map_err(|e| format!("couldn't check whether the disk image is still open at {} ({e})", mount.display()))?;
+        if mounted { close_image(mount) } else { Ok(()) }
+    }
+
+    /// A folder with a volume on it lives on another device than its parent.
+    pub(super) fn is_mounted(mount: &Path) -> std::io::Result<bool> {
+        use std::os::unix::fs::MetadataExt;
+        let parent = mount.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
+        Ok(std::fs::metadata(mount)?.dev() != std::fs::metadata(parent)?.dev())
     }
 
     /// Closes a disk image, by force when a normal detach fails. `Err` when it stays open.
@@ -3871,6 +3896,31 @@ pub mod macos {
         assert!(error.contains("bad package") && error.contains("still open"), "{error}");
     }
 
+    #[test]
+    fn a_failed_attach_that_leaves_the_image_open_is_reported_and_not_retried() {
+        let mut attempts = 0;
+        let error = attach_with_retry(
+            || {
+                attempts += 1;
+                Err("busy".into())
+            },
+            || Err("still open".into()),
+            |_| {},
+        )
+        .unwrap_err();
+        assert!(attempts == 1 && error.contains("busy") && error.contains("still open"), "{error}");
+        // Closed cleanly, it is tried again.
+        let mut left = 1;
+        let attach = || {
+            if left == 0 {
+                return Ok(String::new());
+            }
+            left -= 1;
+            Err("busy".into())
+        };
+        assert_eq!(attach_with_retry(attach, || Ok(()), |_| {}), Ok(()));
+    }
+
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess
     // setup can exceed 0.1s; no fixture executable or third-party app is launched.
     #[cfg(test)]
@@ -4006,15 +4056,6 @@ pub mod macos {
     /// (`CFBundleShortVersionString`) matches a pre-release with the same numbers.
     pub(super) fn same_release(found: &Version, release: &Version) -> bool {
         (found.major, found.minor, found.patch) == (release.major, release.minor, release.patch) && (found.pre.is_empty() || found.pre == release.pre)
-    }
-
-    pub(super) fn detach(mount: &Path) -> Option<String> {
-        let m = mount.to_str()?;
-        if !mount.join(".").exists() {
-            return None;
-        }
-        process::capture(HDIUTIL, &["detach", m, "-quiet"], Duration::from_secs(60))
-            .or_else(|| process::capture(HDIUTIL, &["detach", m, "-force", "-quiet"], Duration::from_secs(60)))
     }
 
     /// Moves an app to the user's Trash (so it can be put back).

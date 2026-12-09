@@ -18,7 +18,7 @@ altro lavoro) e Flathub non ha hash di file, quindi non si costruisce. Le voci
 
 import json
 import re
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 
 import standard_installabile as standard
 
@@ -42,7 +42,7 @@ def author_hosts(card):
     site = (card.get("website") or card.get("site") or "").strip()
     if site:
         try:
-            host = urlparse(site).hostname
+            host = urlparse(site if "://" in site else f"https://{site}").hostname
         except ValueError:
             host = None
         if host:
@@ -50,8 +50,17 @@ def author_hosts(card):
     return hosts, found[1].lower() if found else None
 
 
+# Host condivisi tra progetti diversi: un sottodominio non prova niente (lo studio esclude «GitHub e simili»).
+SHARED_HOSTS = frozenset({"github.io", "gitlab.io", "sourceforge.net", "sourceforge.io", "gitlab.com", "github.com"})
+
+
 def url_inside_author(url, card):
-    """Solo https, senza query che cambia il file, dentro il repo o il dominio dell'autore."""
+    """Solo https, senza query che cambia il file, dentro il repo o il dominio dell'autore.
+
+    Vale il repository della scheda (github.com/<repo>/releases/download/…) o l'host
+    del sito della scheda con i suoi sottodomini (cdn, download, distfiles…), mai un
+    host condiviso e mai un servizio di impacchettamento di terzi.
+    """
     try:
         parsed = urlparse(url)
     except ValueError:
@@ -64,7 +73,14 @@ def url_inside_author(url, card):
     hosts, repo = author_hosts(card)
     if host == "github.com" and repo:
         return parsed.path.lower().startswith(f"/{repo}/releases/download/")
-    return host in hosts
+    for site in hosts - {"github.com"}:
+        parent = site.removeprefix("www.")
+        if parent in SHARED_HOSTS:
+            if host == site:
+                return True
+        elif host == parent or host.endswith(f".{parent}"):
+            return True
+    return False
 
 
 def clean_sha(value):
@@ -72,9 +88,13 @@ def clean_sha(value):
     return text if SHA256_RULE.fullmatch(text) else None
 
 
-def file_record(source, url, sha256, size=0):
-    """Un file indicato da winget o Homebrew: indirizzo, hash, lunghezza."""
-    return {"source": source, "url": url, "sha256": sha256, "size": size}
+def file_record(source, url, sha256, size=0, kind=None, version=None):
+    """Un file indicato da winget o Homebrew: indirizzo, hash, lunghezza, tipo di installer, versione."""
+    return {"source": source, "url": url, "sha256": sha256, "size": size, "kind": kind, "version": version}
+
+
+# Tipi di installer winget che il launcher non installa: il contenuto non è un setup per utente.
+INSTALLER_OUT = frozenset({"msi", "msix", "msixbundle", "appx", "wix", "burn"})
 
 
 def winget_installers(manifest_text):
@@ -151,9 +171,14 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
         return no("hash mancante per il file del canale terzo")
     if SOURCES.get(third.get("source")) != system:
         return no("canale terzo di un altro sistema")
+    if str(third.get("kind") or "").strip().lower() in INSTALLER_OUT:
+        return no("il launcher non installa questo tipo di installer da canale terzo")
     if not url_inside_author(third["url"], card):
         return no("indirizzo fuori dal repository o dal dominio dell'autore")
-    name = third["url"].rsplit("/", 1)[-1].split("?", 1)[0]
+    raw = third["url"].rsplit("/", 1)[-1].split("?", 1)[0].split("#", 1)[0]
+    name = unquote(raw)
+    if "%" in name or not name or "/" in name:
+        return no("nome del file illeggibile o con sequenze di escape")
     suffix = standard.suffix_of(name, system)
     if suffix not in (THIRD_SUFFIXES.get(system) or ()):
         return no(f"il launcher non installa un pacchetto {suffix or 'sconosciuto'} da canale terzo")
@@ -179,6 +204,13 @@ def evaluate(card, stars, release, system, today, third, preferred=None, former=
     tag = release.get("tag_name")
     if tag is None:
         return no("nessuna release")
+    # Il file del canale terzo deve essere della stessa versione della release legata: tag e
+    # file viaggiano insieme come nel digest, o l'esito descriverebbe un pacchetto di un'altra versione.
+    if third.get("version"):
+        wanted = re.search(r"(\d+\.\d+(?:\.\d+)?)", str(third["version"]).replace("_", "."))
+        tagged = re.search(r"(\d+\.\d+(?:\.\d+)?)", str(tag).replace("_", "."))
+        if not wanted or not tagged or wanted.group(1) != tagged.group(1):
+            return no("il file del canale terzo non è della versione della release")
     kind = THIRD_KINDS[".zip-windows" if suffix == ".zip" and system == "windows/x64"
                        else ".zip-mac" if suffix == ".zip" else suffix]
     return {"passes": True, "why": "", "tag": tag, "asset": name, "suffix": suffix, "sha256": sha,

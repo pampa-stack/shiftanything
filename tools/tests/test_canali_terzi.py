@@ -15,8 +15,8 @@ OTHER = "b" * 64
 DAY = date(2026, 11, 30)
 
 
-def card(app_id="gimlet", repo="https://github.com/x/gimlet", website="https://gimlet.example"):
-    return {"id": app_id, "name": app_id, "repo": repo, "website": website, "stars": {"count": 5000}}
+def card(app_id="gimlet", repo="https://github.com/x/gimlet", website="https://gimlet.example", name=None):
+    return {"id": app_id, "name": name or app_id, "repo": repo, "website": website, "stars": {"count": 5000}}
 
 
 def release(repo="x/gimlet", tag="v1.2.3", name="gimlet-1.2.3-win-x64.exe"):
@@ -27,8 +27,8 @@ def release(repo="x/gimlet", tag="v1.2.3", name="gimlet-1.2.3-win-x64.exe"):
             "published_at": "2026-11-01T10:00:00Z", "assets": [asset]}
 
 
-def record(source, url, sha=SHA, size=10):
-    return {"source": source, "url": url, "sha256": sha, "size": size}
+def record(source, url, sha=SHA, size=10, kind=None, version=None):
+    return {"source": source, "url": url, "sha256": sha, "size": size, "kind": kind, "version": version}
 
 
 class ThirdChannel(unittest.TestCase):
@@ -65,6 +65,43 @@ class ThirdChannel(unittest.TestCase):
         url = "https://gimlet.example/files/gimlet-1.2.3-win-x64.exe"
         row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, record("winget", url))
         self.assertTrue(row["passes"], row)
+        sub = "https://cdn.gimlet.example/files/gimlet-1.2.3-win-x64.exe"
+        row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, record("winget", sub))
+        self.assertTrue(row["passes"], row)
+
+    def test_sottodominio_di_un_host_condiviso_e_un_altro_progetto(self):
+        card = {"id": "gimlet", "name": "gimlet", "repo": "https://github.com/x/gimlet",
+                "website": "https://x.github.io/gimlet", "stars": {"count": 5000}}
+        url = "https://other.github.io/gimlet-1.2.3-win-x64.exe"
+        row = third.evaluate(card, 5000, release(), "windows/x64", DAY, record("winget", url))
+        self.assertFalse(row["passes"])
+        self.assertIn("fuori", row["why"])
+
+    def test_nome_con_escape_si_legge_e_un_escape_strano_no(self):
+        url = "https://gimlet.example/files/Gimlet%20Setup%201.2.3.exe"
+        row = third.evaluate(card(name="Gimlet Setup"), 5000, release(name="Gimlet Setup 1.2.3.exe"), "windows/x64", DAY,
+                             record("winget", url))
+        self.assertTrue(row["passes"], row)
+        self.assertEqual(row["asset"], "Gimlet Setup 1.2.3.exe")
+        bad = "https://gimlet.example/files/gimlet-1.2.3-win-x64%2F..%2Fevil.exe"
+        self.assertIn("escape", third.evaluate(card(), 5000, release(), "windows/x64", DAY, record("winget", bad))["why"])
+
+    def test_file_di_un_altra_versione_non_lega_questa_release(self):
+        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe"
+        rec = record("winget", url)
+        rec["version"] = "9.9.9"
+        self.assertIn("versione", third.evaluate(card(), 5000, release(), "windows/x64", DAY, rec)["why"])
+        rec["version"] = "1.2.3"
+        self.assertTrue(third.evaluate(card(), 5000, release(), "windows/x64", DAY, rec)["passes"])
+
+    def test_tipo_installer_non_installabile_rifiutato(self):
+        url = "https://github.com/x/gimlet/releases/download/v1.2.3/gimlet-1.2.3-win-x64.exe"
+        for kind in ("burn", "wix", "msi"):
+            rec = record("winget", url)
+            rec["kind"] = kind
+            row = third.evaluate(card(), 5000, release(), "windows/x64", DAY, rec)
+            self.assertFalse(row["passes"], kind)
+            self.assertIn("installer", row["why"])
 
     def test_le_per_nome_non_si_contano(self):
         self.assertIsNone(third.pick([{"url": "", "sha256": SHA}], "winget"))

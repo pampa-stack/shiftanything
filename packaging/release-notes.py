@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,11 +98,20 @@ def install_key_counts(commit, today=None):
     auto_file = f"{TAURI}/auto-checked-platforms.json"
     present = subprocess.run(["git", "cat-file", "-e", f"{commit}:{auto_file}"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode == 0
     auto = read_json(commit, auto_file) if present else {}
+    consent_file = "crates/core/src/mac_consent.rs"
+    has_consent = subprocess.run(["git", "cat-file", "-e", f"{commit}:{consent_file}"], cwd=ROOT, stderr=subprocess.DEVNULL).returncode == 0
     sys.path.insert(0, str(ROOT / "tools"))
     try:
         import controllo_automatico
 
-        rows = controllo_automatico.counts(verified, auto, today)
+        consent = ()
+        if has_consent:
+            # Le ricette di consenso del launcher accendono Installa sul Mac anche senza verifica né controllo (#474).
+            with tempfile.TemporaryDirectory() as tmp:
+                recipes = Path(tmp) / "mac_consent.rs"
+                recipes.write_bytes(subprocess.check_output(["git", "show", f"{commit}:{consent_file}"], cwd=ROOT))
+                consent = controllo_automatico.consent_ids(recipes)
+        rows = controllo_automatico.counts(verified, auto, today, consent=consent)
     finally:
         sys.path.remove(str(ROOT / "tools"))
     return {label: rows[key]["dopo"] for label, key in INSTALL_TARGETS}

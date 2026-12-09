@@ -114,8 +114,8 @@ pub const SELF_WRITTEN: &[Quiet] = &[
     },
     Quiet {
         folder: "microsoft/windows defender",
-        ignored: &["log", "txt", "etl", "dat", "tmp", "xml", "db", "bak"],
-        why: "Defender's logs and state files",
+        ignored: &["log", "txt", "etl", "dat", "bin", "tmp", "xml", "db", "bak"],
+        why: "Defender's logs, trace files (`Support\\MpWppTracing-*.bin`) and state files",
     },
     Quiet {
         folder: "microsoft/windows/wer",
@@ -312,36 +312,46 @@ pub struct Proc {
 }
 
 /// The processes an installer started (#445): it, its children, theirs, and so on, followed through successive looks at the process list.
-/// A child that outlives its parent stays in the family, because it was seen while the parent was there; one that is first seen after its
-/// parent is gone (the installer started it and ended between two looks) is adopted too, when it began after the installer was
-/// launched (`born_after`), which keeps a number given to another program later from counting. A process that is gone is gone for good.
-/// A child that starts and loses its parent between two looks, and ends before the next, is not seen.
+///
+/// - A child that outlives its parent stays in the family, because it was seen while the parent was there.
+/// - A child first seen after its parent is gone (the installer started it and ended between two looks) is adopted when it began after
+///   the installer was launched (`born_after`) and no later than the look that saw its parent gone: a parent's number is only given to
+///   another program after the parent has ended, so what began after that look is not its child.
+/// - A process that was already running when the installer was launched (`already_running`, its number and start time) is never adopted.
+/// - A process that is gone is gone for good, and its number is never followed again.
+///
+/// Times are whole seconds, so what began in the same second as the look is taken in. A child that starts and loses its parent between two
+/// looks, and ends before the next, is not seen.
 #[derive(Debug, Default)]
 pub struct Family {
     members: BTreeMap<u32, String>,
-    gone: BTreeSet<u32>,
+    /// The look (seconds since 1970) that first saw each member gone.
+    gone: BTreeMap<u32, u64>,
     born_after: u64,
+    already_running: BTreeSet<(u32, u64)>,
 }
 
 impl Family {
-    /// The installer is process `root`, launched at `born_after` (seconds since 1970, before it started).
-    pub fn new(root: u32, name: &str, born_after: u64) -> Self {
-        Self { members: BTreeMap::from([(root, name.to_string())]), gone: BTreeSet::new(), born_after }
+    /// The installer is process `root`, launched at `born_after` (seconds since 1970, before it started), while `already_running`
+    /// (number and start time) were running.
+    pub fn new(root: u32, name: &str, born_after: u64, already_running: BTreeSet<(u32, u64)>) -> Self {
+        Self { members: BTreeMap::from([(root, name.to_string())]), gone: BTreeMap::new(), born_after, already_running }
     }
 
     fn adopts(&self, process: &Proc) -> bool {
         !self.members.contains_key(&process.pid)
             && self.members.contains_key(&process.parent)
-            && (!self.gone.contains(&process.parent) || process.started >= self.born_after)
+            && !self.already_running.contains(&(process.pid, process.started))
+            && self.gone.get(&process.parent).is_none_or(|seen_gone| process.started >= self.born_after && process.started <= *seen_gone)
     }
 
-    /// Takes in the processes of `now` that belong to the family (a child can be listed before its parent, so until nothing is new), and
-    /// marks the members that are no longer there.
-    pub fn observe(&mut self, now: &[Proc]) {
+    /// Takes in the processes of `now`, looked at at second `at`, that belong to the family (a child can be listed before its parent, so
+    /// until nothing is new), and marks the members that are no longer there.
+    pub fn observe(&mut self, now: &[Proc], at: u64) {
         let listed: BTreeSet<u32> = now.iter().map(|process| process.pid).collect();
         for pid in self.members.keys() {
             if !listed.contains(pid) {
-                self.gone.insert(*pid);
+                self.gone.entry(*pid).or_insert(at);
             }
         }
         loop {
@@ -357,7 +367,7 @@ impl Family {
 
     /// The names of the members still running.
     pub fn running(&self) -> Vec<&str> {
-        self.members.iter().filter(|(pid, _)| !self.gone.contains(pid)).map(|(_, name)| name.as_str()).collect()
+        self.members.iter().filter(|(pid, _)| !self.gone.contains_key(pid)).map(|(_, name)| name.as_str()).collect()
     }
 }
 
@@ -366,13 +376,14 @@ impl Family {
 pub fn settle(
     family: &mut Family,
     list: &dyn Fn() -> Result<Vec<Proc>, String>,
+    clock: &dyn Fn() -> u64,
     limit: Duration,
     step: Duration,
     sleep: &dyn Fn(Duration),
 ) -> Result<(), String> {
     let mut waited = Duration::ZERO;
     loop {
-        family.observe(&list().map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?);
+        family.observe(&list().map_err(|why| format!("couldn't look at the programs the installer started ({why})"))?, clock());
         let running = family.running();
         if running.is_empty() {
             return Ok(());
@@ -1513,18 +1524,26 @@ impl System for RealSystem {
         // The installer, and every program it starts, are followed while it runs; once it has ended the launcher waits for what is left
         // before anybody reads the machine's areas again (a child that outlives it can still write). A child the installer starts
         // and leaves behind within one look is adopted by its parent's number and the time it began.
+        // What is running now is written down first: none of it is the installer's, whatever its parent's number.
+        let already_running: BTreeSet<(u32, u64)> = process_list()
+            .map_err(|why| format!("couldn't look at the programs that are running before the installer ({why}). It was not run."))?
+            .iter()
+            .map(|process| (process.pid, process.started))
+            .collect();
         let launched = seconds_now();
         let mut family: Option<Family> = None;
         let mut watching: Option<String> = None;
         let code = crate::setup_exe::run_command_watched(program, args, WATCH_STEP, &mut |pid| match process_list() {
-            Ok(now) => family.get_or_insert_with(|| Family::new(pid, &program.to_string_lossy(), launched)).observe(&now),
+            Ok(now) => family
+                .get_or_insert_with(|| Family::new(pid, &program.to_string_lossy(), launched, already_running.clone()))
+                .observe(&now, seconds_now()),
             Err(why) => watching = Some(why),
         })?;
         if let Some(why) = watching {
             return Err(format!("couldn't look at the programs the installer started ({why}). It was taken back."));
         }
         let mut family = family.ok_or("couldn't look at the programs the installer started. It was taken back.")?;
-        settle(&mut family, &process_list, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)?;
+        settle(&mut family, &process_list, &seconds_now, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)?;
         Ok(code)
     }
 

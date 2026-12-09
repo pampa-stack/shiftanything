@@ -1,0 +1,4 @@
+Clic su Installa nella VM A fatto dal MAIN (SHIFTANYTHING - MAIN), con l'ok della regia: tavoletta QMP alle 10:43:02 UTC, ora dell'host, alle coordinate 1241,101 di 1280x800.
+Schermo letto dal MAIN alle 10:43:23 UTC: banner sparito, app riaperta, sotto le schede la frase introdotta dalla 0.27.1 (#472), nessun dialogo di sistema.
+Il job di preparazione rel0271-upd-prep (preso alle 10:28 UTC) si è fermato senza output; il MAIN ha riavviato solo l'attività shift-relay-runner alle 10:54:52 UTC (ticket #486). Il job non è stato rilanciato.
+Letture dopo: job corto rel0271-upd-read.ps1 (nessun avvio dell'app, nessuna ricerca), poi rel0271-exe-diff.ps1.

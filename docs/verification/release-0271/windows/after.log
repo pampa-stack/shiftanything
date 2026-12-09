@@ -1,0 +1,10 @@
+11:00:44
+UTC_GUEST=2026-12-09T20:00:38Z
+EXEVERSION=0.27.1
+EXESHA256=d03c3ba981cb92089d883b45ee67234d8e8c28da452afabbcce34a0b7b20cfa0 BUILDSHA256=a54038ab29c77ffefc460e3675c995f676c7c90fcb8c77d9c2e9df9bc904d26d EQUAL=False
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.27.1
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+PROCESS=4064 START=2026-12-09T19:43:14Z WINDOW=Sh*ftAnything PATH=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe
+LAUNCHER_UPDATE={"current":"0.27.1","status":"idle","last_check":{"outcome":"up_to_date","at":1796845398}}
+END

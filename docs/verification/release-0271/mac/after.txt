@@ -1,0 +1,10 @@
+2026-12-09T10:43:50Z
+shiftanything 0.27.1
+0.27.1
+codesign verify: ok
+app/Sh*ftAnything.app: accepted
+source=Notarized Developer ID
+5fffce504db2001f02a6b80175fe4b8d244b6b463ee7aa5d703bdedf327e8f07  app/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
+{"current": "0.27.1", "status": "idle", "last_check": {"outcome": "up_to_date", "at": 1796813018}}
+31130 <cartella di prova>/app/Sh*ftAnything.app/Contents/MacOS/ShiftAnything
+nessun dialogo di sistema a schermo

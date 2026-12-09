@@ -56,7 +56,7 @@
 	Open {version}	{version} ვერსიის გახსნა
 	Open {installed} without updating. {latest} stays available.	{installed} ვერსიის გახსნა განახლების გარეშე. {latest} ვერსია ხელმისაწვდომი რჩება.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} უკვე გამოვიდა, მაგრამ ArtCraft Launcher ვერ დააინსტალირებს მას ამ ასლის ნაცვლად.
-	{latest} has no verified package for this system yet.	{latest}-ს ამ სისტემისთვის შემოწმებული პაკეტი ჯერ არ აქვს.
+	{latest} has no package for this system yet.	{latest}-ს ამ სისტემისთვის პაკეტი ჯერ არ აქვს.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher ვერ დააინსტალირებს {version} ვერსიას ამ ასლის ნაცვლად.
 	Download for {os}	ჩამოტვირთვა {os}-ისთვის
 	Download	ჩამოტვირთვა
@@ -511,7 +511,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	ახალი აწყობები აპლიკაციების განვითარებასთან ერთად. სტაბილური ასლები ცალკე რჩება.
 	No developer build is available yet.	წინასწარი ვერსია ჯერ ხელმისაწვდომი არ არის.
 	Only this developer build will be removed. Stable copies and user data are kept.	წაიშლება მხოლოდ ეს წინასწარი ვერსია. სტაბილური ასლები და მომხმარებლის მონაცემები შენარჩუნდება.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	დაინსტალირდება მხოლოდ შემოწმებული, იზოლირებული აწყობები. გამორთვა არასოდეს შლის დაინსტალირებულ ასლებს ან მათ მონაცემებს.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	დაინსტალირდება მხოლოდ იზოლირებული აწყობები. გამორთვა არასოდეს შლის დაინსტალირებულ ასლებს ან მათ მონაცემებს.
 	Open stable	სტაბილურის გახსნა
 	Developer Builds	წინასწარი ვერსიები
 	Developer Build	წინასწარი ვერსია
@@ -556,8 +556,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	ბეტა და გამოშვების კანდიდატმა ვერსიებმა შეიძლება ჩაანაცვლოს თქვენი სტაბილური ინსტალაცია.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	წინა შემოწმებული შედეგი მოძველებულია. ინსტალაციამდე კვლავ შეამოწმეთ.
-	Last verified: {ago}	ბოლო შემოწმება: {ago}
+	The previous result is out of date. Check again before installing.	წინა შედეგი მოძველებულია. ინსტალაციამდე კვლავ შეამოწმეთ.
 	Last attempt: {ago}	ბოლო მცდელობა: {ago}
 	Retry available in {minutes} min	ხელახლა ცდა შესაძლებელია {minutes} წუთში
 	Announcements	განცხადებები
@@ -631,7 +630,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API-ით მართვა
 
-	Control unverified	მართვა შეუმოწმებელია
 
 	No API, CLI or MCP found	API, CLI და MCP ვერ მოიძებნა
 
@@ -660,7 +658,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	შემოწმებული მტკიცებულებები
 	Features to compare	შესადარებელი ფუნქციები
 	Manual comparison: no evidence profile. No percentage is calculated.	ხელით შედარება: მტკიცებულების პროფილი არ არის. პროცენტი არ ითვლება.
-	No verified evidence	შემოწმებული მტკიცებულება არ არის
 	Paid software	ფასიანი პროგრამა
 	Partial	ნაწილობრივი
 	Required	აუცილებელი
@@ -669,7 +666,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	აირჩიეთ დოკუმენტირებული პროფილი ან დაიწყეთ ხელით შედარება.
 	Select at least one feature. No percentage is calculated.	აირჩიეთ მინიმუმ ერთი ფუნქცია. პროცენტი არ ითვლება.
 	Source	წყარო
-	Unverified	შეუმოწმებელი
 
 	Manual comparison. Reuse documented features or add your own.	ხელით შედარება. ხელახლა გამოიყენეთ დოკუმენტირებული ფუნქციები ან დაამატეთ საკუთარი.
 	No apps selected	აპლიკაციები არჩეული არ არის
@@ -690,7 +686,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	შემოწმებული წყაროები
 	App unavailable in catalog	აპლიკაცია კატალოგში მიუწვდომელია
 	Documented features	დოკუმენტირებული ფუნქციები
-	Installable	დაინსტალირებადი
 	Select	არჩევა
 	In progress	მიმდინარეობს
 	Unmanaged installation	არამართული ინსტალაცია

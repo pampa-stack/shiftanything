@@ -51,7 +51,7 @@
 	Open {version}	Открыть {version}
 	Open {installed} without updating. {latest} stays available.	Открыть {installed} без обновления. Версия {latest} останется доступной.
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	Вышла версия {latest}, но ArtCraft Launcher не может установить её поверх этой копии.
-	{latest} has no verified package for this system yet.	Для версии {latest} пока нет проверенного пакета для этой системы.
+	{latest} has no package for this system yet.	Для версии {latest} пока нет пакета для этой системы.
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher не может установить версию {version} поверх этой копии.
 	Download for {os}	Скачать для {os}
 	Download	Скачать
@@ -507,7 +507,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	Новые сборки по мере развития приложений. Стабильные копии остаются отдельно.
 	No developer build is available yet.	Предварительных версий пока нет.
 	Only this developer build will be removed. Stable copies and user data are kept.	Будет удалена только эта предварительная версия. Стабильные копии и данные пользователя сохраняются.
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	Устанавливаются только проверенные изолированные сборки. Отключение никогда не удаляет установленные копии и их данные.
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	Устанавливаются только изолированные сборки. Отключение никогда не удаляет установленные копии и их данные.
 	Open stable	Открыть стабильную версию
 	Developer Builds	Предварительные версии
 	Developer Build	Предварительная версия
@@ -552,8 +552,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	Бета-версии и кандидаты в релиз могут заменить стабильную установку.
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	Предыдущий проверенный результат устарел. Проверьте ещё раз перед установкой.
-	Last verified: {ago}	Последняя проверка: {ago}
+	The previous result is out of date. Check again before installing.	Предыдущий результат устарел. Проверьте ещё раз перед установкой.
 	Last attempt: {ago}	Последняя попытка: {ago}
 	Retry available in {minutes} min	Повторить можно через {minutes} мин
 	Announcements	Объявления
@@ -627,7 +626,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	Управление через API
 
-	Control unverified	Управление не проверено
 
 	No API, CLI or MCP found	API, CLI и MCP не найдены
 
@@ -656,7 +654,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Evidence checked	Проверенные подтверждения
 	Features to compare	Функции для сравнения
 	Manual comparison: no evidence profile. No percentage is calculated.	Сравнение вручную: профиля подтверждений нет. Процент не вычисляется.
-	No verified evidence	Нет проверенных подтверждений
 	Paid software	Платная программа
 	Partial	Частично
 	Required	Обязательно
@@ -665,7 +662,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	Выберите документированный профиль или начните сравнение вручную.
 	Select at least one feature. No percentage is calculated.	Выберите хотя бы одну функцию. Процент не вычисляется.
 	Source	Источник
-	Unverified	Не проверено
 
 	Manual comparison. Reuse documented features or add your own.	Сравнение вручную. Используйте документированные функции повторно или добавьте свои.
 	No apps selected	Приложения не выбраны
@@ -686,7 +682,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	Проверенные источники
 	App unavailable in catalog	Приложение недоступно в каталоге
 	Documented features	Документированные функции
-	Installable	Можно установить
 	Select	Выбрать
 	In progress	В процессе
 	Unmanaged installation	Неуправляемая установка

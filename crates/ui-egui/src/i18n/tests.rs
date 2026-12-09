@@ -262,7 +262,6 @@ const KEPT_IN_ENGLISH: &[(&str, &str, &str, &str)] = &[
     ("fr", "", "Contact", "French uses the same word"),
     ("fr", "", "Absent", "French uses the same word"),
     ("fr", "", "Source", "French uses the same word"),
-    ("fr", "", "Installable", "French uses the same word"),
     ("fr,cs,pl,pt-BR", "", "E-commerce", "the language uses the same word"),
     ("pl", "", "Ranking", "Polish uses the same word"),
     ("fr", "", "Sources", "French uses the same word"),

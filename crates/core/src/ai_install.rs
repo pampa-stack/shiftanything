@@ -152,7 +152,7 @@ impl AiRequest {
         }
         let entry = crate::ai_catalog::entry(&self.entry).ok_or("unknown AI entry")?;
         if install_spec(&self.entry).is_none() {
-            return Err("this entry has no verified installation yet".into());
+            return Err("this entry has no installation yet".into());
         }
         self.check_tools(entry)?;
         self.check_kind(entry.kind.as_str())?;

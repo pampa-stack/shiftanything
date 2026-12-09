@@ -1,0 +1,10 @@
+DISPLAYNAME=ShiftAnything
+DISPLAYVERSION=0.27.0
+INSTALLLOCATION="C:\Users\Administrator\AppData\Local\ShiftAnything"
+EXEVERSION=0.27.0
+EXESHA256=67a1898e2fb307c659672f1ccded9a67292d38bffd119d66481e519e00afbebe BUILDSHA256=1129f629c49514974cea62c74b53fb3b2e1a2f3e68e908952eea15ba3fd1bd3b EQUAL=False
+PUBKEY_NEW_PRESENT=True PUBKEY_OLD_PRESENT=False
+PROCESS=10156 WINDOW=Sh*ftAnything PATH=C:\Users\Administrator\AppData\Local\ShiftAnything\ShiftAnything.exe
+WINDOWRECT=0,0,1300,820
+LAUNCHER_UPDATE={"current":"0.27.0","status":"idle","last_check":{"outcome":"up_to_date","at":1796823676}}
+UTC_GUEST=2026-12-09T13:41:39Z

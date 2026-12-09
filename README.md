@@ -31,7 +31,7 @@ Get the packages from the [download page](https://promptica.it/shiftanything) or
 
 ## What you can do
 
-- **Catalog** — Browse desktop apps and dashboards, filter by category or publisher, and save favorites. Turn on **Installable here** to see verified packages for your system.
+- **Catalog** — Browse desktop apps and dashboards, filter by category or publisher, and save favorites. Turn on **Can be installed here** to see the apps with a package for your system.
 - **My Apps** — Open, update or remove supported apps. Follow download progress and see which apps have updates.
 - **SH\*FTER** — Pick the features you use in paid software. Compare open-source alternatives side by side and open the sources behind each score.
 - **Find Apps** — Start with a task in your own words, such as “I want to type in any app by speaking.” Matching runs locally using a curated set of tasks and aliases.

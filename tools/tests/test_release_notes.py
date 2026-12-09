@@ -28,17 +28,17 @@ def load_script():
     return module
 
 
-def edition_of(cards, verified, stale=False):
+def edition_of(cards, verified, stale=False, auto=None):
     """The catalog edition the release script wants (#344): the one `catalogo_remoto.py release` writes for these lists, or an older one."""
     base = {"sequence": 1, "date": "2026-12-01"}
     base["content_sha256"] = catalogo_remoto.content_digest({} if stale else verified)
     base["file_sha256"] = __import__("hashlib").sha256(catalogo_remoto.render(base, {} if stale else verified)).hexdigest()
     views = [catalogo_remoto.card_view(card) for card in cards]
-    base["v2"] = {"sequence": 2026120101, "date": "2026-12-01", "content_sha256": catalogo_remoto.content_digest_v2({} if stale else verified, views, {})}
+    base["v2"] = {"sequence": 2026120101, "date": "2026-12-01", "content_sha256": catalogo_remoto.content_digest_v2({} if stale else verified, views, auto or {})}
     return base
 
 
-def commit(root, version, windows, stale_edition=False, proven=None):
+def commit(root, version, windows, stale_edition=False, proven=None, auto=None):
     """`proven`: sistema → {id: versione provata} al posto di quella uguale alla scheda (v1.0) per ogni app verificata (#385);
     `False` lascia `verified-versions.json` fuori dal commit."""
     ids = [f"app-{n}" for n in range(30)]
@@ -54,11 +54,13 @@ def commit(root, version, windows, stale_edition=False, proven=None):
     files = {
         "crates/core/curated.json": cards,
         f"{TAURI}/verified-platforms.json": verified,
-        f"{TAURI}/catalog-edition.json": edition_of(cards, verified, stale_edition),
+        f"{TAURI}/catalog-edition.json": edition_of(cards, verified, stale_edition, auto),
         f"{TAURI}/tauri.conf.json": {"version": version},
     }
     if proven is not False:
         files[f"{TAURI}/verified-versions.json"] = versions
+    if auto is not None:
+        files[f"{TAURI}/auto-checked-platforms.json"] = auto
     for name, data in files.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -85,10 +87,10 @@ class ReleaseNotesTests(unittest.TestCase):
                     notes.main()
                 except SystemExit as exit_:
                     self.fail(f"release-notes.py stopped: exit {exit_.code}")
-        self.assertIn(f"**Windows x64** — {2 + notes.MIN_NEW_VERIFICATIONS} app", out.getvalue())
+        self.assertIn(f"Windows {2 + notes.MIN_NEW_VERIFICATIONS}.", out.getvalue())
 
     def test_an_app_verified_once_stays_counted_and_the_proven_version_is_only_information(self):
-        # #387: every listed app is counted, whatever version it was tested on; the notes say apart how many were tested on the current one.
+        # #387: every listed app is counted, whatever version it was tested on; the notes do not say how many were tested on the current one.
         notes = load_script()
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -96,11 +98,37 @@ class ReleaseNotesTests(unittest.TestCase):
             ref = commit(root, "0.1.0", windows=5, proven={"macos": {"app-1": "v0.9"}, "linux": {"app-1": "sconosciuta"}, "windows": {"app-2": "v0.9", "app-3": "sconosciuta", "app-4": "v1.0"}})
             code, out, err = self.run_notes(notes, root, ref)
         self.assertEqual(code, 0, err)
-        self.assertIn("**Mac con chip Apple** — 2 app con ciclo di pacchetto verificato.\n  Di cui 1 provate sulla versione attuale", out)
-        self.assertIn("**Linux x64** — 2 app con ciclo di pacchetto verificato.\n  Di cui 1 provate", out)
-        self.assertIn("**Windows x64** — 5 app con ciclo di pacchetto verificato.\n  Di cui 3 provate", out)
-        for dropped in ("precedente", "non nota", "non ancora provata"):
+        self.assertIn("Si installano con un clic: Mac 2, Linux 2, Windows 5.", out)
+        # The version an app was tested on is internal data: the notes carry no quality label and no "tested on" line.
+        for dropped in ("precedente", "non nota", "non ancora provata", "Di cui", "verificat", "Verificat", "Installabil"):
             self.assertNotIn(dropped, out)
+
+    def test_the_notes_count_the_apps_with_the_install_key_as_controllo_automatico_does(self):
+        # One number, one source: the notes and `controllo_automatico.py counts` say the same for the release commit. A fresh
+        # automatic check adds an app; a stale one, or a kind the launcher does not install, adds none.
+        notes = load_script()
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        import controllo_automatico
+
+        today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date()
+        def entry(app_id, checked):
+            sample = controllo_automatico.in_sample(app_id) or "AppImage" in controllo_automatico.FIRST_TIME_KINDS
+            return {"asset": "a.AppImage", "date": checked, "kind": "AppImage", "sha256": "0" * 64, "size": 1, "tag": "v1.0",
+                    "sample": sample, "source": "digest"}
+        auto = {"linux": {"x64": {"app-20": entry("app-20", today.isoformat()), "app-21": entry("app-21", "2020-01-01")}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            ref = commit(root, "0.1.0", windows=2, auto=auto)
+            code, out, err = self.run_notes(notes, root, ref)
+            verified = json.loads((root / TAURI / "verified-platforms.json").read_text(encoding="utf-8"))
+        self.assertEqual(code, 0, err)
+        rows = controllo_automatico.counts(verified, auto)
+        line = next(row for row in out.splitlines() if row.startswith("Si installano con un clic:"))
+        said = dict(part.rsplit(" ", 1) for part in line.removeprefix("Si installano con un clic: ").rstrip(".").split(", "))
+        self.assertEqual({label: int(count) for label, count in said.items()},
+                         {"Mac": rows["macos/arm64"]["dopo"], "Linux": rows["linux/x64"]["dopo"], "Windows": rows["windows/x64"]["dopo"]})
+        self.assertGreater(int(said["Linux"]), len(verified["linux"]["x64"]), "a fresh automatic check adds an app")
 
     def test_a_release_without_the_proven_versions_or_with_other_apps_than_the_list_is_stopped(self):
         notes = load_script()

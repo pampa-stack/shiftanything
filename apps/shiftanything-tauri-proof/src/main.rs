@@ -272,6 +272,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // The verified-apps list is chosen once, before anything reads it (at most 3 seconds of waiting).
     catalog_list::init(isolated, &launch.root);
     let state = NativeState::new(launch.root.clone(), lifecycle, isolated)?;
+    state.close_images_left_open();
     let api = std::sync::Arc::new(local_api::LocalApi::new(&launch.root, lifecycle, isolated)?);
     let api_at_start = api.clone();
     let api_at_exit = api.clone();

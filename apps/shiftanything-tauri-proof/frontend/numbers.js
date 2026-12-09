@@ -69,7 +69,7 @@
     const day = new Date(`${info.date}T00:00:00Z`);
     const date = Number.isNaN(day.getTime()) ? info.date
       : new Intl.DateTimeFormat(key === 'it' ? 'it-IT' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}).format(day);
-    const parts = [`${key === 'it' ? 'Elenco verificato del' : 'Verified list of'} ${date}`];
+    const parts = [`${key === 'it' ? 'Elenco app del' : 'App list of'} ${date}`];
     if (Number.isInteger(info.platform_count)) parts.push(key === 'it' ? `${info.platform_count} app per ${system}` : `${info.platform_count} ${info.platform_count === 1 ? 'app' : 'apps'} for ${system}`);
     if (info.needs_update > 0) parts.push(key === 'it' ? `${info.needs_update} richiedono una nuova versione` : `${info.needs_update} need a newer version`);
     const why = info.source !== 'remote' && info.reason ? catalogReasons[key][info.reason] : '';

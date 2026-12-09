@@ -38,7 +38,7 @@
 	Open {version}	打开 {version}
 	Open {installed} without updating. {latest} stays available.	打开 {installed}，不更新。{latest} 仍可稍后安装。
 	{latest} is out, but ArtCraft Launcher can't install it over this copy.	{latest} 已发布，但 ArtCraft Launcher 无法用它替换此副本。
-	{latest} has no verified package for this system yet.	{latest} 尚无适用于此系统的已验证软件包。
+	{latest} has no package for this system yet.	{latest} 尚无适用于此系统的软件包。
 	ArtCraft Launcher can't install version {version} over this copy.	ArtCraft Launcher 无法用版本 {version} 替换此副本。
 	Download for {os}	下载 {os} 版
 	Download	下载
@@ -479,7 +479,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	New builds as the apps evolve. Stable copies stay separate.	随应用演进而来的新构建。稳定版副本保持独立。
 	No developer build is available yet.	暂无可用的预发布版。
 	Only this developer build will be removed. Stable copies and user data are kept.	只会移除这个预发布版。稳定版副本和用户数据都会保留。
-	Only verified, isolated builds are installable. Turning this off never deletes installed copies or their data.	只能安装经过验证、相互隔离的构建。关闭此选项绝不会删除已安装的副本或其数据。
+	Only isolated builds can be installed. Turning this off never deletes installed copies or their data.	只能安装相互隔离的构建。关闭此选项绝不会删除已安装的副本或其数据。
 	Open stable	打开稳定版
 	Developer Builds	预发布版本
 	Developer Build	预发布版
@@ -524,8 +524,7 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Betas and release candidates can replace your stable installation.	测试版和候选发布版可能会替换您的稳定版安装。
 
 # Nightly status (translated here; craft-i18n may refine the wording).
-	Previous verified result is stale. Check again before installing.	之前的验证结果已过期。安装前请再检查一次。
-	Last verified: {ago}	上次验证：{ago}
+	The previous result is out of date. Check again before installing.	之前的结果已过期。安装前请再检查一次。
 	Last attempt: {ago}	上次尝试：{ago}
 	Retry available in {minutes} min	{minutes} 分钟后可重试
 	Announcements	公告
@@ -599,7 +598,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 
 	API control	API 控制
 
-	Control unverified	控制未验证
 
 	No API, CLI or MCP found	未找到 API、CLI 或 MCP
 
@@ -626,7 +624,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Sources checked	已核查的来源
 	App unavailable in catalog	应用不在目录中
 	Documented features	已记录的功能
-	Installable	可安装
 	Select	选择
 	In progress	进行中
 	Unmanaged installation	非托管安装
@@ -668,7 +665,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Features to compare	要比较的功能
 	Manual comparison. Reuse documented features or add your own.	手动比较。可重用已记录的功能，或添加你自己的功能。
 	No alternatives have documented full support for any selected feature.	没有任何替代品对所选功能提供有文档记录的完整支持。
-	No verified evidence	没有已验证的证据
 	Paid software	付费软件
 	Partial	部分支持
 	Remove feature	移除功能
@@ -679,7 +675,6 @@ anicraft	Classic tweens with eight easing presets and custom ease curves, plus s
 	Select a documented profile or start a manual comparison.	选择一份已记录的资料，或开始手动比较。
 	Select at least one feature. No percentage is calculated.	请至少选择一项功能。不会计算百分比。
 	Source	来源
-	Unverified	未验证
 	From your system's software sources	来自系统的软件源
 	Origin can't be told	无法判断来源
 	{app} is installed from your system's software sources ({origin}). ArtCraft Launcher leaves it to apt: update or remove it there.	{app} 是从你系统的软件源（{origin}）安装的。ArtCraft Launcher 把它交给 apt 管理：请在那里更新或移除。

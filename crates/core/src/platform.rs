@@ -524,11 +524,12 @@ fn pick_asset_inner<'a>(
     if let Some(picked) = crate::mac_consent::pick(release, stems, platform, kinds) {
         return picked;
     }
-    if for_update || recipe_platform_verified(stems, platform) {
-        return select_asset(release, stems, platform, kinds);
+    // An app that goes by an automatic check here takes only the very package the check passed on
+    // (#208), whose name needs no rule of its own: the signed entry says which file it is.
+    if crate::auto_check::checked(auto, stems, platform) {
+        return crate::auto_check::passed_asset(auto, stems, platform, release, kinds);
     }
-    // Not proven here: only the very package the signed automatic check passed on (#208).
-    select_asset(release, stems, platform, kinds).filter(|(asset, kind)| crate::auto_check::passed(auto, stems, platform, release, asset, *kind))
+    (for_update || recipe_platform_verified(stems, platform)).then(|| select_asset(release, stems, platform, kinds)).flatten()
 }
 
 fn localsend_windows_package<'a>(release: &'a Release, platform: Platform, kinds: &[PackageKind]) -> Option<(&'a Asset, PackageKind)> {
@@ -1103,6 +1104,10 @@ fn first_compatible_asset<'a>(parsed: &[(&'a Asset, AssetName)], platform: Platf
 /// exactly qualified package): an app the launcher was proven to install there. The check looks
 /// for an older release with a package only for these and for copies already installed (#105).
 pub fn reviewed_recipe_on(stems: &[&str], platform: Platform) -> bool {
+    // A checked package stays the one offered when the publisher releases again (#105).
+    if crate::auto_check::current(&crate::auto_check::active(), stems, platform) {
+        return true;
+    }
     if platform == (Platform { os: Os::Linux, arch: Arch::X64 }) && crate::archivi_linux::recipe(stems).is_some() {
         return true;
     }
@@ -2286,6 +2291,133 @@ mod tests {
     /// #208 end to end at the gate: an app proven nowhere (Ksnip keeps only its reviewed
     /// Windows route) installs on Linux x64 only the exact package its automatic-check
     /// entry names — tag, file and hash — and nothing without the entry.
+    /// An app that goes by an automatic check takes the file the entry names, whatever its name looks
+    /// like, and nothing else: not another release's package, even one its recipe would take (#208).
+    #[test]
+    fn a_checked_app_takes_only_the_checked_file() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let file = |name: &str| Asset { name: name.into(), size: 1, url: String::new(), sha256: Some("a".repeat(64)) };
+        let entry = AutoCheck {
+            date: "2026-12-08".into(),
+            tag: "v1.0".into(),
+            asset: "Some Publisher Name.AppImage".into(),
+            kind: PackageKind::AppImage,
+            sha256: "a".repeat(64),
+            size: 1,
+            source: Source::Digest,
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let auto: AutoChecked = std::collections::BTreeMap::from([(
+            "linux".to_string(),
+            std::collections::BTreeMap::from([("x64".to_string(), std::collections::BTreeMap::from([("example".to_string(), entry)]))]),
+        )]);
+        let checked =
+            Release { tag: "v1.0".into(), assets: vec![file("other.AppImage"), file("Some Publisher Name.AppImage")], ..Default::default() };
+        let picked = pick_asset_with(&checked, &["example"], linux, &[PackageKind::AppImage], &auto);
+        assert_eq!(picked.map(|(asset, _)| asset.name.as_str()), Some("Some Publisher Name.AppImage"));
+        let newer = Release { tag: "v2.0".into(), assets: vec![file("example-2.0-linux-x86_64.AppImage")], ..Default::default() };
+        assert!(pick_asset_with(&newer, &["example"], linux, &[PackageKind::AppImage], &auto).is_none());
+        // Expired: it installs nothing, and the app stays bound, so not even a file its recipe would take.
+        let mut old = auto.clone();
+        old.values_mut().flat_map(|a| a.values_mut()).flat_map(|e| e.values_mut()).for_each(|entry| entry.expired = true);
+        for release in [&checked, &newer] {
+            assert!(pick_asset_with(release, &["example"], linux, &[PackageKind::AppImage], &old).is_none());
+            assert!(pick_asset_inner(release, &["example"], linux, &[PackageKind::AppImage], true, &old).is_none(), "nor as an update");
+        }
+    }
+
+    /// The automatic check on Windows x64 (the generic per-user install): an app with no recipe of its own takes the very file
+    /// the entry names, in each of the three formats, and nothing else; the data the install runs on comes from that entry.
+    #[test]
+    fn a_checked_windows_app_takes_the_checked_package_in_each_format() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let kinds = [PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe];
+        let sha = "c".repeat(64);
+        for (name, kind) in [("Gimlet Setup.exe", PackageKind::SetupExe), ("gimlet-portable.zip", PackageKind::PortableZip)] {
+            let release = Release {
+                tag: "v3.1".to_string(),
+                assets: vec![
+                    Asset { name: "gimlet-other-x64.msi".into(), size: 9, url: String::new(), sha256: Some("d".repeat(64)) },
+                    Asset { name: name.into(), size: 7, url: "https://x/f".into(), sha256: Some(sha.clone()) },
+                ],
+                ..Release::default()
+            };
+            let entry = AutoCheck {
+                date: "2026-12-09".into(),
+                tag: "v3.1".into(),
+                asset: name.into(),
+                kind,
+                sha256: sha.clone(),
+                size: 7,
+                source: Source::Digest,
+                sample: false,
+                mac: None,
+                rule: None,
+                archive: None,
+                expired: false,
+            };
+            let auto: AutoChecked =
+                BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
+            let stems = ["gimlet"];
+            let (asset, picked) = pick_asset_with(&release, &stems, windows, &kinds, &auto).expect("the checked package installs");
+            assert_eq!((asset.name.as_str(), picked), (name, kind));
+            let found = crate::auto_check::passed_entry(&auto, &stems, windows, &release, asset, kind).expect("the entry behind the pick");
+            let package = crate::windows_generic::Package::from_check(found).expect("a format the generic install runs");
+            assert_eq!((package.tag.as_str(), package.file.as_str(), package.sha256.as_str(), package.size), ("v3.1", name, sha.as_str(), 7));
+            // another hash, another release and no entry at all install nothing
+            let swapped = Release { assets: vec![Asset { sha256: Some("e".repeat(64)), ..release.assets[1].clone() }], ..release.clone() };
+            assert!(pick_asset_with(&swapped, &stems, windows, &kinds, &auto).is_none(), "{name}: another hash is never taken");
+            let newer = Release { tag: "v3.2".into(), ..release.clone() };
+            assert!(pick_asset_with(&newer, &stems, windows, &kinds, &auto).is_none(), "{name}: only the checked release");
+            assert!(pick_asset_with(&release, &stems, windows, &kinds, &AutoChecked::new()).is_none(), "{name}: no entry, no install");
+            assert!(pick_asset_with(&release, &stems, Platform { os: Os::Windows, arch: Arch::Arm64 }, &kinds, &auto).is_none(), "{name}: x64 only");
+        }
+    }
+
+    /// An MSI is not offered on Windows from the automatic check: tried alive as a normal user, three MSIs out of three were
+    /// refused, so an entry of that format installs nothing (and the file of such an entry is never taken).
+    #[test]
+    fn a_checked_windows_msi_is_not_offered() {
+        use crate::auto_check::{AutoCheck, AutoChecked, Source};
+        use std::collections::BTreeMap;
+
+        let windows = Platform { os: Os::Windows, arch: Arch::X64 };
+        let sha = "c".repeat(64);
+        let release = Release {
+            tag: "v3.1".to_string(),
+            assets: vec![Asset { name: "gimlet-x64.msi".into(), size: 7, url: "https://x/f".into(), sha256: Some(sha.clone()) }],
+            ..Release::default()
+        };
+        let entry = AutoCheck {
+            date: "2026-12-09".into(),
+            tag: "v3.1".into(),
+            asset: "gimlet-x64.msi".into(),
+            kind: PackageKind::Msi,
+            sha256: sha,
+            size: 7,
+            source: Source::Digest,
+            sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
+        };
+        let auto: AutoChecked =
+            BTreeMap::from([("windows".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("gimlet".to_string(), entry)]))]))]);
+        assert!(!crate::auto_check::proven_kinds(windows).contains(&PackageKind::Msi));
+        assert!(
+            pick_asset_with(&release, &["gimlet"], windows, &[PackageKind::Msi, PackageKind::PortableZip, PackageKind::SetupExe], &auto).is_none()
+        );
+    }
+
     #[test]
     fn an_unproven_app_installs_only_its_checked_package() {
         use crate::auto_check::{AutoCheck, AutoChecked, Source};
@@ -2307,8 +2439,13 @@ mod tests {
             asset: "ksnip-2.0-linux-x86_64.AppImage".into(),
             kind: PackageKind::AppImage,
             sha256: sha.clone(),
+            size: 1,
             source: Source::Digest,
             sample: false,
+            mac: None,
+            rule: None,
+            archive: None,
+            expired: false,
         };
         let auto: AutoChecked =
             BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("ksnip".to_string(), entry)]))]))]);

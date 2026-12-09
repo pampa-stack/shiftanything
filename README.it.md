@@ -31,7 +31,7 @@ Scarica il pacchetto dalla [landing di Sh*ftAnything](https://promptica.it/shift
 
 ## Cosa puoi fare
 
-- **Catalogo** — Esplora app desktop e dashboard, filtra per categoria o autore e salva i preferiti. Attiva **Installabili qui** per vedere i pacchetti verificati per il tuo sistema.
+- **Catalogo** — Esplora app desktop e dashboard, filtra per categoria o autore e salva i preferiti. Attiva **Si installano qui** per vedere le app con un pacchetto per il tuo sistema.
 - **Le mie app** — Apri, aggiorna o rimuovi le app supportate. Segui l’avanzamento dei download e controlla quali app hanno aggiornamenti.
 - **SH\*FTER** — Seleziona le funzioni che usi in un software a pagamento. Confronta le alternative open source e apri le fonti che giustificano il punteggio.
 - **Trova app** — Parti da quello che vuoi fare, ad esempio «Voglio scrivere in ogni app dettando». La ricerca usa in locale un insieme di attività e sinonimi curati.

@@ -138,7 +138,7 @@ impl LauncherUi {
                     }
                     if self.kit_can_install(id) {
                         let mut selected = self.kits.selected.contains(id);
-                        if ui.checkbox(&mut selected, tl!("Installable")).accessible_name(format!("{} · {}", tl!("Select"), app.name)).changed() {
+                        if ui.checkbox(&mut selected, tl!("Install")).accessible_name(format!("{} · {}", tl!("Select"), app.name)).changed() {
                             if selected {
                                 self.kits.selected.insert(id.into());
                             } else {

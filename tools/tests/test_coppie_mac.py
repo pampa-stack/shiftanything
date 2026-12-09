@@ -38,6 +38,13 @@ class Packages(unittest.TestCase):
         changed['assets'][0]['browser_download_url'] = 'https://github.com/foreign/app/releases/download/v1.2.3/Own-macos-arm64.dmg'
         self.assertFalse(cm.github_packages('own/app', [changed]))
 
+    def test_another_component_of_the_same_release_is_not_the_card(self):
+        # Synthetic: the shape of #447, two programs in one release.
+        row = release('v1.2.3', 'veans-v1.2.3-darwin-10.15-arm64-full.zip')
+        row['assets'] += release('v1.2.3', 'own-v1.2.3-darwin-10.15-arm64-full.zip')['assets']
+        self.assertEqual([p['name'] for p in cm.github_packages('own/app', [row], 'own')],
+                         ['own-v1.2.3-darwin-10.15-arm64-full.zip'])
+
     def test_unknown_digest_and_bytes_are_unknown_not_invented(self):
         row = release('v1.2.3')
         row['assets'][0].update(size=0, digest='sha256:wrong')

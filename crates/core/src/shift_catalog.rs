@@ -1,9 +1,10 @@
 //! The signed list of verified apps that Sh*ftAnything downloads on its own (#10).
 //!
 //! Pure data and checks: no network and no disk (the desktop shell does those in `crates/native`).
-//! The file says which apps are verified for each system and architecture. It cannot add cards,
-//! links or install recipes: it only chooses among recipes already compiled into the app, and the
-//! install checks (asset, checksum, publisher signature) still apply. See `docs/catalogo-remoto.md`.
+//! The file says which apps are verified for each system and architecture: it only chooses among
+//! recipes already compiled into the app. The one exception is the automatic checks (#208), which
+//! can make a recipe for a built-in card ([`crate::standard`]). The install checks (asset, checksum,
+//! publisher signature) still apply. See `docs/catalogo-remoto.md`.
 //!
 //! File: one line with the base64 Ed25519 signature, then the exact signed JSON bytes.
 
@@ -223,6 +224,10 @@ pub struct Active {
     /// The automatic checks worth using in this run (#208): fresh on `today` and with a recipe compiled
     /// into this version. Chosen once, before anything asks `pick_asset`.
     pub auto: crate::auto_check::AutoChecked,
+    /// Every automatic check of the list, the expired ones marked: what the recipes of this run are built
+    /// from ([`crate::standard`]) and what binds the packages they may take, so an app installed on an
+    /// old check is still managed and never updated unchecked.
+    pub recipes: crate::auto_check::AutoChecked,
     pub info: CatalogInfo,
 }
 
@@ -263,8 +268,17 @@ impl Active {
             reason,
             cards: CardsInfo::default(),
         };
-        let auto = crate::auto_check::usable(&catalog.auto_checked, today, known);
-        Self { verified, auto, info }
+        // A proven app needs no check, and a check can only name a recipe of this version or a built-in card.
+        let mut recipes = catalog.auto_checked.clone();
+        for (system, architectures) in &mut recipes {
+            for (architecture, entries) in architectures {
+                let proven = verified.get(system).and_then(|a| a.get(architecture));
+                entries.retain(|id, _| !proven.is_some_and(|ids| ids.contains(id)) && (known(id) || crate::standard::has_card(id)));
+            }
+        }
+        let auto = crate::auto_check::usable(&recipes, today, |_| true);
+        crate::auto_check::mark_expired(&mut recipes, today);
+        Self { verified, auto, recipes, info }
     }
 
     /// The ids whose automatic check counts for one system and architecture in this run (empty when none).
@@ -395,7 +409,10 @@ fn read_auto_entries(value: &serde_json::Value, file_day: Date) -> crate::auto_c
                     && crate::release::is_hex64(&entry.sha256)
                     && entry.sha256.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
                     && matches!(entry.source, auto::Source::Digest)
-                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day);
+                    && parse_date(&entry.date).is_ok_and(|checked| checked <= file_day)
+                    && entry.mac.as_ref().is_none_or(auto::MacIdentity::well_formed)
+                    && entry.archive.as_ref().is_none_or(auto::ArchiveShape::well_formed)
+                    && entry.rule.as_ref().is_none_or(|rule| id_ok(&rule.replace('_', "-")));
                 if well_formed {
                     kept_entries.insert(id.clone(), entry);
                 }
@@ -629,10 +646,13 @@ mod tests {
             serde_json::json!({"linux": {"x64": {"alpha": entry("2026-12-04"), "beta": entry("2026-12-04"), "gamma": entry("2026-11-04")}}});
         let catalog = v2(&signed(&document.to_string()), &none()).unwrap();
         let active = Active::new(&catalog, Source::Remote, None, Some(("linux", "x64")), today(), |id| id != "gamma");
-        assert_eq!(active.auto_ids("linux", "x64"), ["alpha".to_string(), "beta".to_string()].into_iter().collect());
+        assert_eq!(active.auto_ids("linux", "x64"), ["beta".to_string()].into_iter().collect(), "alpha is proven: it needs no check");
+        assert!(active.recipes["linux"]["x64"].contains_key("beta"), "the recipes follow the same rule");
         assert_eq!(active.info.platform_count, Some(1), "an automatic check is not a proof: the count of verified apps stays");
         let later = Active::new(&catalog, Source::Cache, None, None, Some(jiff::civil::date(2027, 1, 10)), |_| true);
         assert!(later.auto.is_empty(), "every entry is stale a month later");
+        assert!(later.recipes["linux"]["x64"].values().all(|entry| entry.expired), "but each still binds its app, as expired");
+        assert!(crate::auto_check::ids(&later.recipes, "linux", "x64").is_empty(), "and offers nothing");
         assert!(Active::new(&catalog, Source::Cache, None, None, None, |_| true).auto.is_empty(), "no clock, no automatic check");
     }
 
@@ -836,6 +856,18 @@ mod tests {
             assert!(catalog.verified["linux"]["x64"].contains("alpha"), "{why}: the proven list stands");
         }
         assert!(file(good.clone(), "linux", "arm64").unwrap().auto_checked.is_empty(), "no format is proven on Linux arm64");
+        // Windows x64 takes a setup program and a portable ZIP, and nothing else (not an MSI, a disk image, an MSIX)
+        let windows = |kind: &str, asset: &str| serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": asset, "kind": kind, "sha256": "a".repeat(64), "size": 5, "source": "digest", "sample": false});
+        for (kind, asset) in [("SetupExe", "alpha-1.0-setup.exe"), ("PortableZip", "alpha-1.0-win-x64.zip")] {
+            assert_eq!(file(windows(kind, asset), "windows", "x64").unwrap().auto_checked["windows"]["x64"].len(), 1, "{kind}");
+        }
+        for kind in ["Msi", "Dmg", "MacZip", "AppImage", "Deb"] {
+            assert!(file(windows(kind, "alpha-1.0.dmg"), "windows", "x64").unwrap().auto_checked.is_empty(), "{kind} is not offered on Windows");
+        }
+        assert!(
+            file(windows("SetupExe", "alpha-1.0-setup.exe"), "windows", "arm64").unwrap().auto_checked.is_empty(),
+            "nothing is proven on Windows arm64"
+        );
         assert!(file(good, "android", "x64").unwrap().auto_checked.is_empty(), "an unknown system is dropped");
     }
 

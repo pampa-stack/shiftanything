@@ -1,0 +1,9 @@
+2026-12-09T04:37:08Z
+shiftanything 0.27.0
+shiftanything	0.27.0
+2c9f2574dbe336cf8d1a75e34734fd58e1ed73c85d3bb9660a849c4799dcf019  /usr/bin/shiftanything
+6553 /usr/bin/shiftanything
+"launcher_update":{"current":"0.27.0","status":"idle","last_check":{"outcome":"up_to_date","at":1796791002}}
+Unpacking shiftanything (0.27.0) over (0.26.0) ...
+Setting up shiftanything (0.27.0) ...
+Processing triggers for hicolor-icon-theme (0.17-2) ...

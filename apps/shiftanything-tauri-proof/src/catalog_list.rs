@@ -105,11 +105,20 @@ pub fn init(isolated: bool, root: &std::path::Path) {
     ACTIVE.get_or_init(|| {
         let (active, merged) = chosen(isolated, root);
         // The automatic checks of this run (#208): chosen once, before anything asks for a package.
-        let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
+        use_checks(&active);
         let page = serde_json::json!({"new": merged.new, "patches": merged.patches});
         let _ = PAGE.set(serde_json::to_string(&page).unwrap_or_else(|_| NO_CARDS.into()));
         active
     });
+}
+
+/// The recipes the list describes, then its checks (#208): the expired ones too, which offer nothing
+/// but keep an installed copy from an unchecked update.
+fn use_checks(active: &Active) {
+    if let Some(platform) = Platform::current() {
+        artcraft_launcher_core::standard::activate(&active.recipes, platform);
+    }
+    let _ = artcraft_launcher_core::auto_check::install(active.recipes.clone());
 }
 
 fn chosen(isolated: bool, root: &std::path::Path) -> (Active, Merged) {
@@ -131,7 +140,7 @@ fn active() -> &'static Active {
     ACTIVE.get_or_init(|| {
         let (active, _) = bundled_only(None);
         // Same first choice as `init`: the run's automatic checks stand from the first read.
-        let _ = artcraft_launcher_core::auto_check::install(active.auto.clone());
+        use_checks(&active);
         active
     })
 }

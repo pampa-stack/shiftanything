@@ -1,0 +1,9 @@
+INSTALLED gui-for-singbox v1.29.0 401 ms: 1 files, 0 links (all inside), start file sha256=e913d8821ba90322f48c2680ac40e4e9a1128634d26195e9a55541235c178328 (GUI.for.SingBox installed: 1.29.0)
+FOLDER MODE 700
+PASS gui-for-singbox: install, executable start file, folder not writable by others, removal; a file outside was left alone
+INSTALLED everywhere v0.9.0 2237 ms: 474 files, 0 links (all inside), start file sha256=d4afa3b45443668603559a5483e415b3474932822192a2ad26210daa4b76bd88 (Everywhere installed: 0.9.0)
+FOLDER MODE 700
+PASS everywhere: install, executable start file, folder not writable by others, removal; a file outside was left alone
+INSTALLED open-brush 2.32.0 7100 ms: 270 files, 0 links (all inside), start file sha256=0bfe51325720c950b4ad75ce7c3b65595fd7e939908520ec33600919919327a8 (Open Brush installed: 2.32.0)
+FOLDER MODE 755
+PASS open-brush: install, executable start file, folder not writable by others, removal; a file outside was left alone

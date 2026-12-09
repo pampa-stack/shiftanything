@@ -85,24 +85,16 @@ test('every page loads activity.js before native.js, which needs it to start', (
   assert.match(readFileSync(new URL('../../../tools/export_tauri_proof.py', frontend), 'utf8'), /<script src="activity\.js"><\/script>/);
 });
 
-// #385/#387: what a verified app was tested on is information, never a «not verified»: nothing when it was tested on the version
-// its card shows, «verified on X» when the card moved on.
-const proofNote = (language, proof) => window.shiftActivity.create({it: language === 'it', progressLabel}).proofNote(proof);
-
-test('an app tested on the version its card shows, or with no proof, says nothing', () => {
-  for (const language of ['it', 'en']) {
-    assert.equal(proofNote(language, {state: 'current', proven: 'v1.0'}), undefined);
-    assert.equal(proofNote(language, undefined), undefined);
-  }
+// #385/#387, 9 dic: the version an app was tested on is internal data. The card never says it, and never writes a quality label.
+test('the activity helper has no «verified on version» note any more', () => {
+  const activity = window.shiftActivity.create({it: true, progressLabel});
+  assert.equal(activity.proofNote, undefined);
+  assert.deepEqual(Object.keys(activity).sort(), ['appActivity', 'cardMessage']);
 });
 
-test('an app tested on an earlier version says which, and never that it is unverified', () => {
-  const proof = {state: 'earlier', proven: 'v0.10.2'};
-  assert.equal(proofNote('en', proof), 'Verified on version v0.10.2.');
-  assert.equal(proofNote('it', proof), 'Verificata sulla versione v0.10.2.');
-  for (const language of ['it', 'en']) assert.ok(!/non\b.*provata|not (yet )?(proven|verified)/i.test(proofNote(language, proof)));
-});
-
-test('an app whose tested version is not known says nothing about versions', () => {
-  for (const language of ['it', 'en']) assert.equal(proofNote(language, {state: 'unknown'}), undefined);
+test('the install badge and the card reasons carry no quality label, only «Checked automatically» or nothing', () => {
+  const native = readFileSync(new URL('native.js', frontend), 'utf8');
+  assert.match(native, /Controllata in automatico/);
+  assert.match(native, /Checked automatically/);
+  assert.doesNotMatch(native, /Installazione (non ancora )?verificata|Installation (not yet )?verified|Verificata sulla|Verified on version/);
 });

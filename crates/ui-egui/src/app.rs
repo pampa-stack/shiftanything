@@ -1935,7 +1935,10 @@ mod tests {
             // `custom:` has no proof for any app: it is "to verify" and stays out of the denominator (1 of 1, not 1 of 2).
             h.get_by_label(if language == "it" { "100% · 1/1 · Da verificare: 1" } else { "100% · 1/1 · To verify: 1" });
             assert!(h.query_all_by_label("—").next().is_some());
-            assert!(h.query_by_label(if language == "it" { "Non verificato" } else { "Unverified" }).is_none());
+            assert!(
+                h.query_by_label(if language == "it" { "Non verificato" } else { "Unverified" }).is_none(),
+                "no quality label \"unverified\" any more (9 dic)"
+            );
             h.get_by_label(details).click_accesskit();
             h.run_steps(3);
             assert!(h.state().as_ref().unwrap().curated.detail.as_deref() == Some("photocraft"));
@@ -2070,7 +2073,7 @@ mod tests {
     fn assert_catalog_control_badges(h: &Harness<'_, Option<LauncherUi>>, language: &str) {
         use egui_kittest::kittest::Queryable;
         assert!(h.query_all_by_label(if language == "it" { "Controllo CLI" } else { "CLI control" }).next().is_some());
-        // Every app is checked now: "not verified" is gone, and "nothing found" is the answer for the ones with no control.
+        // The label "control unverified" is gone for good (9 dic): "nothing found" is the answer for the apps with no control.
         assert!(h.query_all_by_label(if language == "it" { "Controllo non verificato" } else { "Control unverified" }).next().is_none());
         assert!(h.query_all_by_label(if language == "it" { "Nessuna API, CLI o MCP trovata" } else { "No API, CLI or MCP found" }).next().is_some());
         let platform_rects: Vec<_> = ["macOS", "Windows", "Linux"].iter().map(|label| h.query_all_by_label(label).next().unwrap().rect()).collect();

@@ -59,13 +59,7 @@
     function cardMessage(activity, fallback) {
       return activity.blocked || activity.notice || activity.failed ? (activity.short || activity.label) : fallback;
     }
-    // What an app was tested on, as information (#387): a verified app stays verified when its card moves to a newer version.
-    // `proof` is the inventory entry's `verified_proof`; nothing to say when it was tested on the version shown or the version is not known.
-    function proofNote(proof) {
-      if (proof?.state !== 'earlier' || !proof.proven) return undefined;
-      return it ? `Verificata sulla versione ${proof.proven}.` : `Verified on version ${proof.proven}.`;
-    }
-    return {appActivity, cardMessage, proofNote};
+    return {appActivity, cardMessage};
   }
 
   window.shiftActivity = {create, permissionDeclined};

@@ -740,7 +740,7 @@ CREATOR_TESTI = {
     "cerca": {"it": "Cerca creator, argomento o canale…", "en": "Search creators, topics or channels…"},
     "argomenti": {"it": "Argomenti", "en": "Topics"},
     "tutti_argomenti": {"it": "Tutti gli argomenti", "en": "All topics"},
-    "criteri": {"it": "Criteri verificati", "en": "Verified criteria"},
+    "criteri": {"it": "Criteri usati", "en": "Criteria used"},
     "criteri_testo": {
         "it": "Solo profili pubblici con oltre 10.000 seguaci su almeno un canale ufficiale e contenuti pubblicati negli ultimi 6 mesi. Il paese compare solo quando il creator lo dichiara; ogni numero ha la sua fonte e la data di verifica.",
         "en": "Public profiles only, with over 10,000 followers on at least one official channel and content published in the last 6 months. Country is shown only when declared by the creator; every count carries its source and verification date.",

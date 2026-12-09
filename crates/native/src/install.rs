@@ -37,6 +37,10 @@ use crate::process;
 fn recipe_macos_minimum(app: &CraftApp) -> Option<(u16, u16)> {
     use artcraft_launcher_core::curated as recipe;
 
+    // A bundle whose identity came with the automatic check says its own minimum.
+    if let Some(minimum) = artcraft_launcher_core::standard::mac_minimum(app.id) {
+        return Some(minimum);
+    }
     if app.id == recipe::SIGIL.id {
         return Some((13, 0));
     }
@@ -421,6 +425,20 @@ struct InstallRequest<'a> {
     signature: Option<&'a artcraft_launcher_core::nightly::Download>,
 }
 
+/// Runs the generic install on the package the automatic check passed ([`crate::windows_generic`]).
+#[cfg(windows)]
+fn install_standard(
+    app: &CraftApp,
+    package: Option<&artcraft_launcher_core::windows_generic::Package>,
+    file: &Path,
+    paths: &Paths,
+    previous: Option<&Record>,
+    accept: crate::windows_generic::Accept<'_>,
+) -> Result<Option<Record>, String> {
+    let package = package.ok_or("The checked package is not there any more.")?;
+    crate::windows_generic::install(app, package, file, paths, &crate::windows_generic::RealSystem, previous, accept).map(Some)
+}
+
 fn install_at_with_profile(
     request: InstallRequest<'_>,
     job: &mut Job<'_>,
@@ -638,7 +656,16 @@ fn install_at_with_profile(
             )
         });
     }
+    // A package the signed list's automatic check passed, for an app with no reviewed recipe of its own: installed for the
+    // person's own account by the generic install, whatever its format.
+    #[cfg(windows)]
+    let standard = crate::windows_generic::standard_package(app, release, asset, kind);
     let result = match kind {
+        #[cfg(windows)]
+        PackageKind::Msi | PackageKind::PortableZip | PackageKind::SetupExe if standard.is_some() => {
+            let mut accept = |record: &Record, _registered: Option<&str>| commit.as_deref_mut().map_or(Ok(()), |commit| commit(record));
+            install_standard(app, standard.as_ref(), &file, job.paths, previous, &mut accept)
+        }
         // An app installed with the person's consent has its own checks.
         #[cfg(target_os = "macos")]
         PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
@@ -651,6 +678,7 @@ fn install_at_with_profile(
                             destination: destination.as_deref(),
                             approved_replace: job.replace.then_some(job.approved_path).flatten(),
                             paths: job.paths,
+                            close: macos::close_image,
                         },
                     )
                 })
@@ -903,6 +931,31 @@ fn portable_version_matches(
     found.as_ref() == expected
 }
 
+/// What an app that goes by an automatic check (#208) may install: exactly the tag, file and hash the
+/// signed entry names, also after the check expired, so an update nobody checked is refused and said.
+/// `None` when the app has no check here. The file name needs no rule of its own.
+fn bound_by_check(
+    auto: &artcraft_launcher_core::auto_check::AutoChecked,
+    platform: artcraft_launcher_core::Platform,
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+) -> Option<Result<(), String>> {
+    use artcraft_launcher_core::auto_check;
+    let stems: Vec<&str> = app.stems().collect();
+    if !auto_check::checked(auto, &stems, platform) {
+        return None;
+    }
+    let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
+    let passed = auto_check::proven_kinds(platform).iter().any(|kind| auto_check::passed(auto, &stems, platform, release, asset, *kind));
+    Some((passed && asset.url == url).then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
+}
+
+/// Said when a version of a checked app has not passed the check, or the check expired.
+pub(crate) fn unchecked_update(name: &str, version: &str) -> String {
+    format!("{name} {version} has not passed Sh*ftAnything's check, so nothing was installed or changed.")
+}
+
 /// Rejects an artifact whose own identity disagrees with the release that authorized it.
 ///
 /// A feed or GitHub converter supplies the release version, the asset filename, and the download
@@ -960,6 +1013,11 @@ fn reviewed_windows_zip_bound(app: &CraftApp, release: &Release, asset: &Asset, 
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
     let mismatch = || format!("{}'s download does not match the advertised version {}.", app.name, release.version_label());
+    if let Some(platform) = artcraft_launcher_core::Platform::current()
+        && let Some(bound) = bound_by_check(&artcraft_launcher_core::auto_check::active(), platform, app, release, asset)
+    {
+        return bound;
+    }
     #[cfg(windows)]
     if let Some(repo) = release::reviewed_windows_msi_repo(app.id) {
         return (cfg!(target_arch = "x86_64") && reviewed_windows_msi_bound(app, repo, release, asset)).then_some(()).ok_or_else(mismatch);
@@ -1774,6 +1832,13 @@ pub fn uninstall(
         return Err(format!("{} is running. Quit it, then try again.", app.name));
     }
     match installed.source {
+        #[cfg(windows)]
+        InstallSource::Launcher if record.is_some() && crate::windows_generic::installed_here(app, paths) => crate::windows_generic::remove(
+            app,
+            record.ok_or("the launcher has no record of these files")?,
+            paths,
+            &crate::windows_generic::RealSystem,
+        ),
         #[cfg(windows)]
         InstallSource::Launcher if record.is_some_and(|r| r.kind == PackageKind::PortableZip) => {
             crate::portable::remove(app, record.ok_or("the launcher has no record of these files")?)
@@ -2840,6 +2905,9 @@ pub(crate) mod macos_verify;
 mod macos_consent;
 
 #[cfg(target_os = "macos")]
+pub(crate) mod macos_images;
+
+#[cfg(target_os = "macos")]
 pub mod macos {
     use std::time::Duration;
 
@@ -2982,12 +3050,10 @@ pub mod macos {
         expect: &Expect<'_>,
     ) -> Result<PathBuf, String> {
         // DiskImages can read a DMG from an external cache, but may reject a mount point on
-        // that volume. Create a private, empty directory on the system volume for each attempt.
-        let mount_dir = tempfile::Builder::new()
-            .prefix("shiftanything-dmg-")
-            .tempdir_in("/private/tmp")
-            .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
-        let mount = mount_dir.path();
+        // that volume. The mount folder is the user's own on the system volume, and is noted
+        // there before anything is mounted (see `macos_images`).
+        let mut opened = super::macos_images::Opened::new(&super::macos_images::mounts_folder(), dmg)?;
+        let mount = &opened.mount().to_path_buf();
         let (Some(dmg_s), Some(mount_s)) = (dmg.to_str(), mount.to_str()) else {
             return Err("unusual characters in the cache folder's path".into());
         };
@@ -3005,21 +3071,44 @@ pub mod macos {
                     Duration::from_secs(300),
                 )
             };
-            let mut attached = attach();
-            for wait in [1, 2, 4, 8] {
-                if attached.is_ok() {
-                    break;
-                }
-                let _ = detach(mount);
-                std::thread::sleep(Duration::from_secs(wait));
-                attached = attach();
-            }
-            attached
+            attach_with_retry(attach, || close_leftover(mount), |wait| std::thread::sleep(Duration::from_secs(wait)))
         };
-        if let Err(reason) = attached {
-            return Err(format!("couldn't open the disk image: {reason}"));
+        attached?;
+        with_open_image(mount, close_image, |close| {
+            opened.mounted()?;
+            copy_app_then(app, mount, existing, destination, approved_replace, expect, close)
+        })
+    }
+
+    /// Tries an attach up to five times. A failed attempt can leave the image half open: it is
+    /// closed before the next one, and if it stays open that is reported and nothing is retried.
+    fn attach_with_retry(
+        mut attach: impl FnMut() -> Result<String, String>,
+        mut close_leftover: impl FnMut() -> Result<(), String>,
+        mut pause: impl FnMut(u64),
+    ) -> Result<(), String> {
+        let mut waits = [1, 2, 4, 8].into_iter();
+        loop {
+            let Err(reason) = attach() else { return Ok(()) };
+            let failed = format!("couldn't open the disk image: {reason}");
+            close_leftover().map_err(|still_open| format!("{failed}. {still_open}"))?;
+            let Some(wait) = waits.next() else { return Err(failed) };
+            pause(wait);
         }
-        with_open_image(mount, close_image, |close| copy_app_then(app, mount, existing, destination, approved_replace, expect, close))
+    }
+
+    /// Closes what a failed attach may have left at `mount`; nothing to do when nothing is there.
+    /// Not being able to look is an error, never taken for "nothing there".
+    pub(super) fn close_leftover(mount: &Path) -> Result<(), String> {
+        let mounted = is_mounted(mount).map_err(|e| format!("couldn't check whether the disk image is still open at {} ({e})", mount.display()))?;
+        if mounted { close_image(mount) } else { Ok(()) }
+    }
+
+    /// A folder with a volume on it lives on another device than its parent.
+    pub(super) fn is_mounted(mount: &Path) -> std::io::Result<bool> {
+        use std::os::unix::fs::MetadataExt;
+        let parent = mount.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
+        Ok(std::fs::metadata(mount)?.dev() != std::fs::metadata(parent)?.dev())
     }
 
     /// Closes a disk image, by force when a normal detach fails. `Err` when it stays open.
@@ -3076,6 +3165,7 @@ pub mod macos {
             || (app.id, app.repo) == (SWIFTBAR.id, SWIFTBAR.repo)
             || app.uses_iterm2_releases()
             || app.uses_itsycal_releases()
+            || artcraft_launcher_core::standard::mac_kind(app.id).is_some()
             || (app.id, app.repo) == (GITHUB_DESKTOP.id, GITHUB_DESKTOP.repo)
             || (app.id, app.repo) == (STELLARIUM.id, STELLARIUM.repo)
             || (app.id, app.repo) == (SLOTH.id, SLOTH.repo);
@@ -3268,7 +3358,7 @@ pub mod macos {
         }
     }
 
-    fn extract_app_zip(archive: &Path, unpacked: &Path, bundle: &str, framework_links: bool) -> Result<(), String> {
+    pub(super) fn extract_app_zip(archive: &Path, unpacked: &Path, bundle: &str, framework_links: bool) -> Result<(), String> {
         use std::io::Read;
         use std::os::unix::fs::PermissionsExt;
         use std::path::Component;
@@ -3871,6 +3961,31 @@ pub mod macos {
         assert!(error.contains("bad package") && error.contains("still open"), "{error}");
     }
 
+    #[test]
+    fn a_failed_attach_that_leaves_the_image_open_is_reported_and_not_retried() {
+        let mut attempts = 0;
+        let error = attach_with_retry(
+            || {
+                attempts += 1;
+                Err("busy".into())
+            },
+            || Err("still open".into()),
+            |_| {},
+        )
+        .unwrap_err();
+        assert!(attempts == 1 && error.contains("busy") && error.contains("still open"), "{error}");
+        // Closed cleanly, it is tried again.
+        let mut left = 1;
+        let attach = || {
+            if left == 0 {
+                return Ok(String::new());
+            }
+            left -= 1;
+            Err("busy".into())
+        };
+        assert_eq!(attach_with_retry(attach, || Ok(()), |_| {}), Ok(()));
+    }
+
     // These macOS regressions exercise Apple's real copy/signature tools. Their subprocess
     // setup can exceed 0.1s; no fixture executable or third-party app is launched.
     #[cfg(test)]
@@ -4006,15 +4121,6 @@ pub mod macos {
     /// (`CFBundleShortVersionString`) matches a pre-release with the same numbers.
     pub(super) fn same_release(found: &Version, release: &Version) -> bool {
         (found.major, found.minor, found.patch) == (release.major, release.minor, release.patch) && (found.pre.is_empty() || found.pre == release.pre)
-    }
-
-    pub(super) fn detach(mount: &Path) -> Option<String> {
-        let m = mount.to_str()?;
-        if !mount.join(".").exists() {
-            return None;
-        }
-        process::capture(HDIUTIL, &["detach", m, "-quiet"], Duration::from_secs(60))
-            .or_else(|| process::capture(HDIUTIL, &["detach", m, "-force", "-quiet"], Duration::from_secs(60)))
     }
 
     /// Moves an app to the user's Trash (so it can be put back).
@@ -7140,5 +7246,53 @@ mod foreign_package_guard_tests {
         let own = OwnedPackage { package: "flameshot".into(), version: "12.1.0-2build2".into() };
         assert_eq!(foreign_deb_refusal_with("Flameshot", "flameshot", "12.1.0-2build2", &view(Some(MADISON)), Some(&own)), None);
         assert_eq!(foreign_deb_refusal_with("Clash Verge", "clash-verge", "2.0.3", &view(Some(MADISON)), None), None);
+    }
+}
+
+#[cfg(test)]
+mod checked_update_tests {
+    use artcraft_launcher_core::auto_check::{AutoCheck, AutoChecked, Source};
+    use artcraft_launcher_core::{Arch, Os, PackageKind, Platform};
+    use std::collections::BTreeMap;
+
+    use super::*;
+
+    /// An installed copy of a checked app: only the checked tag, file and hash pass, and nothing once the
+    /// check has expired (security review of #455).
+    #[test]
+    fn an_unchecked_update_is_refused_also_after_the_check_expired() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let app = artcraft_launcher_core::curated::HANDY;
+        let asset = |tag: &str, hash: &str| Asset {
+            name: "Handy.AppImage".into(),
+            size: 1,
+            url: format!("https://github.com/cjpais/Handy/releases/download/{tag}/Handy.AppImage"),
+            sha256: Some(hash.repeat(64)),
+        };
+        let release = |tag: &str| Release { tag: tag.into(), ..Default::default() };
+        let auto = |expired| -> AutoChecked {
+            let entry = AutoCheck {
+                date: "2026-12-08".into(),
+                tag: "v1.0".into(),
+                asset: "Handy.AppImage".into(),
+                kind: PackageKind::AppImage,
+                sha256: "a".repeat(64),
+                size: 1,
+                source: Source::Digest,
+                sample: false,
+                mac: None,
+                rule: None,
+                archive: None,
+                expired,
+            };
+            BTreeMap::from([("linux".to_string(), BTreeMap::from([("x64".to_string(), BTreeMap::from([("handy".to_string(), entry)]))]))])
+        };
+        let bound = |expired, tag: &str, hash: &str| bound_by_check(&auto(expired), linux, &app, &release(tag), &asset(tag, hash));
+        assert_eq!(bound(false, "v1.0", "a"), Some(Ok(())));
+        for (expired, tag, hash) in [(false, "v2.0", "a"), (false, "v1.0", "b"), (true, "v2.0", "a"), (true, "v1.0", "a")] {
+            let refused = bound(expired, tag, hash).and_then(Result::err);
+            assert!(refused.is_some_and(|why| why.contains("nothing was installed or changed")), "{expired} {tag} {hash}");
+        }
+        assert_eq!(bound_by_check(&AutoChecked::new(), linux, &app, &release("v2.0"), &asset("v2.0", "b")), None);
     }
 }

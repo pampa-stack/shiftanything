@@ -8,10 +8,10 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use artcraft_launcher_core::mac_consent::{self, MachO, Question, Recipe};
-use artcraft_launcher_core::{Asset, Release};
-use sha2::{Digest, Sha256};
+use artcraft_launcher_core::{Asset, PackageKind, Release};
 
-use super::macos::{DISK_IMAGES, applications_dir, close_image, copy_bundle, destination_for, detach, same_release, with_open_image};
+use super::macos::{DISK_IMAGES, applications_dir, close_leftover, copy_bundle, destination_for, extract_app_zip, same_release, with_open_image};
+use super::macos_images::{Opened, mounts_folder, sha256_of};
 use super::{CraftApp, Installed, Paths, process, staging_dir, swap_into_place};
 use crate::mac_consent::CONSENT_REQUIRED;
 
@@ -40,6 +40,8 @@ pub(super) struct Place<'a> {
     pub destination: Option<&'a Path>,
     pub approved_replace: Option<&'a Path>,
     pub paths: &'a Paths,
+    /// Closes an open disk image ([`super::macos::close_image`]); a test makes it fail.
+    pub close: fn(&Path) -> Result<(), String>,
 }
 
 /// The recipe's own file of this release, or nothing is touched.
@@ -59,6 +61,13 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
         let bundle = program_bundle(package, program, work.path())?;
         return place_bundle(package, place, &bundle, &mut || Ok(()));
     }
+    // A ZIP that holds the app itself; one with a disk image inside names it.
+    if recipe.kind == PackageKind::MacZip && recipe.inner.is_none() {
+        let unpacked = work.path().join("unpacked");
+        std::fs::create_dir(&unpacked).map_err(|e| e.to_string())?;
+        extract_app_zip(file, &unpacked, &format!("{}.app", recipe.bundle), true)?;
+        return place_bundle(package, place, &unpacked.join(format!("{}.app", recipe.bundle)), &mut || Ok(()));
+    }
     let image = match recipe.inner {
         Some(inner) => {
             let image = work.path().join("image.dmg");
@@ -74,14 +83,14 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
     {
         return ask(package, place.paths, Some(text), false);
     }
-    // The mount point must be on the system volume (see `macos::install_dmg`).
-    let mount = tempfile::Builder::new()
-        .prefix("shiftanything-dmg-")
-        .tempdir_in("/private/tmp")
-        .map_err(|e| format!("couldn't create a folder to open the disk image in ({e})"))?;
-    attach(&image, mount.path(), accepts, work.path())?;
-    let source = mount.path().join(format!("{}.app", recipe.bundle));
-    with_open_image(mount.path(), close_image, |close| place_bundle(package, place, &source, close))
+    let mut opened = Opened::new(&mounts_folder(), &image)?;
+    let mount = opened.mount().to_path_buf();
+    attach(&image, &mount, accepts, work.path())?;
+    let source = mount.join(format!("{}.app", recipe.bundle));
+    with_open_image(&mount, place.close, |close| {
+        opened.mounted()?;
+        place_bundle(package, place, &source, close)
+    })
 }
 
 /// Records the question and stops: the caller places nothing.
@@ -211,18 +220,6 @@ fn check_architecture(bundle: &Path) -> Result<(), String> {
     mac_consent::runs_on_apple_silicon(main, bundled).map_err(str::to_string)
 }
 
-fn sha256_of(path: &Path) -> Result<String, String> {
-    let mut file = std::fs::File::open(path).map_err(|e| format!("couldn't read the download ({e})"))?;
-    let mut hash = Sha256::new();
-    let mut block = vec![0; 1 << 16];
-    loop {
-        match file.read(&mut block).map_err(|e| format!("couldn't read the download ({e})"))? {
-            0 => return Ok(format!("{:x}", hash.finalize())),
-            read => hash.update(block.get(..read).unwrap_or_default()),
-        }
-    }
-}
-
 /// Writes the one file `name` of a ZIP to `to`. Nothing else in the archive is unpacked.
 fn take_entry(archive: &Path, name: &str, to: &Path) -> Result<(), String> {
     let missing = || format!("The archive doesn't contain {name}, so nothing was installed.");
@@ -331,16 +328,16 @@ fn attach(image: &Path, mount: &Path, accept: bool, work: &Path) -> Result<(), S
     } else {
         process::run(HDIUTIL, &args, TOOL)
     };
-    attached.map(|_| ()).map_err(|reason| {
-        let _ = detach(mount);
-        format!("couldn't open the disk image: {reason}")
-    })
+    let Err(reason) = attached else { return Ok(()) };
+    let failed = format!("couldn't open the disk image: {reason}");
+    match close_leftover(mount) {
+        Ok(()) => Err(failed),
+        Err(still_open) => Err(format!("{failed}. {still_open}")),
+    }
 }
 
 #[cfg(test)]
 mod tests {
-    use artcraft_launcher_core::PackageKind;
-
     use super::*;
 
     fn tool(program: &str, args: &[&str]) {
@@ -448,11 +445,25 @@ mod tests {
             Self { root, paths, image, sha256, release }
         }
 
+        fn install_as(&self, recipe: &Recipe, close: fn(&Path) -> Result<(), String>) -> Result<PathBuf, String> {
+            let applications = self.root.path().join("Applications");
+            install(
+                &Package { app: app(), recipe, release: &self.release, file: &self.image, sha256: &self.sha256 },
+                &Place { existing: None, destination: Some(&applications), approved_replace: None, paths: &self.paths, close },
+            )
+        }
+
         fn install(&self, sha256: &str) -> Result<PathBuf, String> {
             let applications = self.root.path().join("Applications");
             install(
                 &Package { app: app(), recipe: &recipe(), release: &self.release, file: &self.image, sha256 },
-                &Place { existing: None, destination: Some(&applications), approved_replace: None, paths: &self.paths },
+                &Place {
+                    existing: None,
+                    destination: Some(&applications),
+                    approved_replace: None,
+                    paths: &self.paths,
+                    close: super::super::macos::close_image,
+                },
             )
         }
 
@@ -573,7 +584,13 @@ mod tests {
         let run = || {
             install(
                 &Package { app: app(), recipe: &recipe, release: &fixture.release, file: &fixture.image, sha256: &fixture.sha256 },
-                &Place { existing: None, destination: Some(&applications), approved_replace: None, paths: &fixture.paths },
+                &Place {
+                    existing: None,
+                    destination: Some(&applications),
+                    approved_replace: None,
+                    paths: &fixture.paths,
+                    close: super::super::macos::close_image,
+                },
             )
         };
         assert!(run().is_err());
@@ -582,6 +599,37 @@ mod tests {
         let installed = run().unwrap();
         assert!(installed.join("Contents/MacOS/tool").is_file());
         assert!(crate::detect::macos::read_bundle(app(), &installed).is_some());
+    }
+
+    /// Closes the image for real, so the test leaves nothing open, and says it could not.
+    fn stuck(mount: &Path) -> Result<(), String> {
+        super::super::macos::close_image(mount)?;
+        Err("still open".into())
+    }
+
+    #[test]
+    fn a_consented_app_is_not_placed_when_its_disk_image_stays_open() {
+        for nested in [false, true] {
+            let mut fixture = Fixture::new(true, None);
+            let mut recipe = recipe();
+            if nested {
+                let archive = fixture.root.path().join("p.zip");
+                let mut zip = zip::ZipWriter::new(std::fs::File::create(&archive).unwrap());
+                zip.start_file("inside/p.dmg", zip::write::SimpleFileOptions::default()).unwrap();
+                std::io::Write::write_all(&mut zip, &std::fs::read(&fixture.image).unwrap()).unwrap();
+                zip.finish().unwrap();
+                fixture.image = archive;
+                fixture.sha256 = sha256_of(&fixture.image).unwrap();
+                recipe = Recipe { kind: PackageKind::MacZip, inner: Some("inside/p.dmg"), ..recipe };
+            }
+            assert!(fixture.install_as(&recipe, super::super::macos::close_image).is_err());
+            fixture.answer(true);
+            let error = fixture.install_as(&recipe, stuck).unwrap_err();
+            assert!(error.contains("still open"), "nested {nested}: {error}");
+            assert_eq!(fixture.installed(), 0, "nested {nested}");
+            // The same package installs when the image closes.
+            fixture.install_as(&recipe, super::super::macos::close_image).unwrap();
+        }
     }
 
     #[test]

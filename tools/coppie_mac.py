@@ -20,6 +20,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import standard_installabile as standard  # il componente della scheda (#447)
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / 'docs/verification/cicli-mac-026/parte-6/input-142.json'
 UNSTABLE = re.compile(r'(?:^|[^a-z])(?:alpha|beta|rc\d*|pre(?:release)?|preview|nightly|snapshot|canary|continuous|experimental|daily|dev(?:elopment)?)(?:$|[^a-z])', re.I)
@@ -68,7 +71,9 @@ def package(url, name, version, *, size=None, digest=None, source=''):
             'sha256': sha, 'source': source, 'architecture_evidence': 'nome ufficiale arm64/aarch64/AppleSilicon/universal; non misurato'}
 
 
-def github_packages(repo, releases):
+def github_packages(repo, releases, app_id=None):
+    """Only the card's own component: a release may ship another program beside it (#447)."""
+    names = standard.aliases({'id': app_id, 'repo': 'https://github.com/' + repo}, former=(repo.split('/')[0],))
     out = []
     prefix = 'https://github.com/' + repo + '/releases/'
     for r in releases:
@@ -81,6 +86,8 @@ def github_packages(repo, releases):
         for a in r.get('assets', []):
             name, url = a.get('name', ''), a.get('browser_download_url', '')
             if not isinstance(name, str) or not isinstance(url, str) or not url.startswith(prefix + 'download/'):
+                continue
+            if not standard.same_component(name, names):
                 continue
             p = package(url, name, tag, size=a.get('size'), digest=a.get('digest'), source=source)
             if p:
@@ -240,7 +247,7 @@ def scan(row, reader, max_pages=3, web_budget=8):
                 errors.append(response['error'])
                 break
             releases = response['releases']
-            packages.extend(github_packages(repo, releases))
+            packages.extend(github_packages(repo, releases, row.get('id')))
             if select_pair(packages) or len(releases) < 100:
                 break
             bounded = page == max_pages

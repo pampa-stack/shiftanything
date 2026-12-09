@@ -239,6 +239,12 @@ fn entries_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) 
     stems.iter().filter_map(move |id| entries.and_then(|entries| entries.get(*id))).filter(move |entry| crate::standard::installable(entry, platform))
 }
 
+/// The app's entry here, of any tag, expired or not: what an update of an installed copy carries over
+/// ([`crate::live_update`]).
+pub fn entry_of<'a>(auto: &'a AutoChecked, stems: &'a [&str], platform: Platform) -> Option<&'a AutoCheck> {
+    entries_of(auto, stems, platform).next()
+}
+
 /// Whether the app goes by an automatic check here, expired or not: then only the checked package is
 /// ever taken.
 pub fn checked(auto: &AutoChecked, stems: &[&str], platform: Platform) -> bool {

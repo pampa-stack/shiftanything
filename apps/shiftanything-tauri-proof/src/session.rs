@@ -243,6 +243,10 @@ impl NativeState {
         self.backend.catalog_media()
     }
 
+    pub fn creator_media(&self) -> artcraft_launcher_native::screenshots::CreatorMedia {
+        self.backend.creator_media()
+    }
+
     /// Called once by the app's start, never by [`NativeState::new`]: it acts on the Mac's own
     /// mounted volumes, which a test must not touch.
     pub fn close_images_left_open(&self) {

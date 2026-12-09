@@ -373,22 +373,6 @@
         "source": "digest",
         "tag": "2.3.1"
       },
-      "dust3d": {
-        "asset": "dust3d-1.1.6.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.yourcompany.dust3d",
-          "bundle_name": "dust3d",
-          "minimum_macos": "10.13"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "d224bdb3a948ed40ae84a4c923607afff5f54a636fbde27622b98e7dde222022",
-        "size": 18997637,
-        "source": "digest",
-        "tag": "1.1.6"
-      },
       "easytier": {
         "asset": "easytier-gui_2.6.4_aarch64.dmg",
         "date": "2026-12-09",
@@ -631,22 +615,6 @@
         "source": "digest",
         "tag": "v4.6.0"
       },
-      "mandelbulber": {
-        "asset": "mandelbulber2-macOS-2.35-xcode15.4-m1.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.mandelbulber.mandelbulber2",
-          "bundle_name": "mandelbulber2",
-          "minimum_macos": "26.0"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "534fd39bb50ab787c4b76e858ae125debe331d4d45401624413c37aa28c1364b",
-        "size": 299087904,
-        "source": "digest",
-        "tag": "2.35"
-      },
       "markeron": {
         "asset": "MarkerOn_2.44.0_aarch64.dmg",
         "date": "2026-12-09",
@@ -797,21 +765,6 @@
         "source": "digest",
         "tag": "v0.85.2"
       },
-      "nomacs": {
-        "asset": "nomacs-macOS-arm64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "org.nomacs",
-          "bundle_name": "nomacs"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "563f099f7f310d4c303a299368de84fe80fd5d94c3ac3b24e4d79387431ed965",
-        "size": 45760395,
-        "source": "digest",
-        "tag": "3.22.5"
-      },
       "normcap": {
         "asset": "NormCap-0.6.0-arm64-macOS.dmg",
         "date": "2026-12-09",
@@ -827,21 +780,6 @@
         "size": 76008653,
         "source": "digest",
         "tag": "v0.6.0"
-      },
-      "notepadnext": {
-        "asset": "NotepadNext-v0.15-arm64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "io.github.dail8859.NotepadNext",
-          "bundle_name": "NotepadNext"
-        },
-        "rule": "apri_senza_firma_con_consenso",
-        "sample": false,
-        "sha256": "b3c950c8f9909014d3ed6479bd477baf1d97ac36efe6a30716580d7df32686e9",
-        "size": 27752757,
-        "source": "digest",
-        "tag": "v0.15"
       },
       "open-brush": {
         "asset": "OpenBrush_Mac_2.32.0.dmg",
@@ -917,21 +855,6 @@
         "size": 110493957,
         "source": "digest",
         "tag": "v1.8.0"
-      },
-      "openutau": {
-        "asset": "OpenUtau-osx-arm64.dmg",
-        "date": "2026-12-09",
-        "kind": "Dmg",
-        "mac": {
-          "bundle_id": "com.stakira.openutau",
-          "bundle_name": "OpenUtau"
-        },
-        "rule": "licenza_dmg_con_consenso",
-        "sample": false,
-        "sha256": "38017f593a4438d2e003b04d86a3b06d32de71039b6a3405189bc5de395a7307",
-        "size": 128926511,
-        "source": "digest",
-        "tag": "0.1.576"
       },
       "pdfsam-basic": {
         "asset": "pdfsam-basic-6.0.11-macos-arm64.dmg",

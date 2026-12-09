@@ -3328,7 +3328,7 @@ pub mod macos {
         }
     }
 
-    fn extract_app_zip(archive: &Path, unpacked: &Path, bundle: &str, framework_links: bool) -> Result<(), String> {
+    pub(super) fn extract_app_zip(archive: &Path, unpacked: &Path, bundle: &str, framework_links: bool) -> Result<(), String> {
         use std::io::Read;
         use std::os::unix::fs::PermissionsExt;
         use std::path::Component;

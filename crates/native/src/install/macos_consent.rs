@@ -68,6 +68,13 @@ pub(super) fn install(package: &Package<'_>, place: &Place<'_>) -> Result<PathBu
         extract_app_zip(file, &unpacked, &format!("{}.app", recipe.bundle), true)?;
         return place_bundle(package, place, &unpacked.join(format!("{}.app", recipe.bundle)), &mut || Ok(()));
     }
+    // A tar archive the list read itself: the single bundle it names, with no reviewed layout.
+    if recipe.kind == PackageKind::MacTarGz {
+        let unpacked = work.path().join("unpacked");
+        std::fs::create_dir(&unpacked).map_err(|e| e.to_string())?;
+        super::app_tar::extract_app_tar(file, &unpacked, &format!("{}.app", recipe.bundle))?;
+        return place_bundle(package, place, &unpacked.join(format!("{}.app", recipe.bundle)), &mut || Ok(()));
+    }
     let image = match recipe.inner {
         Some(inner) => {
             let image = work.path().join("image.dmg");

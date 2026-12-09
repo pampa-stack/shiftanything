@@ -151,18 +151,17 @@ impl MacIdentity {
 pub type AutoChecked = BTreeMap<String, BTreeMap<String, BTreeMap<String, AutoCheck>>>;
 
 /// The package formats an automatic check may install, per system: the ones the launcher can take
-/// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image or a
-/// zip holding one notarized Developer ID app, whose identity travels in the entry. Windows x64: a setup
-/// program or a portable ZIP, which the generic install runs for the user's own account only
-/// ([`crate::windows_generic`]) and refuses, with a sentence, when it needs more. Not an MSI: of three MSIs tried alive, as a
-/// normal user, none installed for the account (Windows Installer stopped with 1603 without administrator rights, or the
-/// package registered itself for the whole computer), so no button is offered that fails. The other systems have no proven
-/// cycle, so the check stays off there.
+/// without anything written for that app. Linux x64: an AppImage. macOS arm64: a disk image, a zip,
+/// a gzip-compressed tar archive or a package holding one notarized Developer ID app, whose identity
+/// travels in the entry. Windows x64: a setup program, a portable ZIP or a Windows Installer package,
+/// which the generic install runs for the user's own account only ([`crate::windows_generic`]) and
+/// refuses, with a sentence, when it needs more: a per-machine MSI (its properties ask for the whole
+/// computer) is never run. The other systems have no proven cycle, so the check stays off there.
 pub fn proven_kinds(platform: Platform) -> &'static [PackageKind] {
     match (platform.os, platform.arch) {
         (Os::Linux, Arch::X64) => &[PackageKind::AppImage, PackageKind::TarGzFolder],
-        (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip],
-        (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe],
+        (Os::MacOs, Arch::Arm64) => &[PackageKind::Dmg, PackageKind::MacZip, PackageKind::MacTarGz, PackageKind::MacPkg],
+        (Os::Windows, Arch::X64) => &[PackageKind::PortableZip, PackageKind::SetupExe, PackageKind::Msi],
         _ => &[],
     }
 }

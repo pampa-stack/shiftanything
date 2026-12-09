@@ -23,7 +23,7 @@ import shutil
 import subprocess
 import sys
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 MIN_FREE = 6 * 1024**3
 MACHO = (b"\xcf\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca", b"\xca\xfe\xba\xbf", b"\xce\xfa\xed\xfe")
@@ -195,6 +195,87 @@ def open_package(package, directory, mounts, found):
     return "estrazione rifiutata: " + err.strip()[-200:] if code else None
 
 
+def installed_under_applications(location, relative):
+    """Where `relative` (in a component's Payload) lands with `install-location`; `None` outside `/Applications`."""
+    installed = PurePosixPath(location or "/").joinpath(*relative.parts)
+    return str(installed) if installed == PurePosixPath("/Applications") or PurePosixPath("/Applications") in installed.parents else None
+
+
+def expand_and_read_pkg(package, folder, found, run=command):
+    """Expands a `.pkg` and reads the app it installs in `/Applications`: `None` when it does, or the reason it
+    has no «Installa» (scripts, destinations outside `/Applications`, no app or more than one)."""
+    expanded = folder / "espanso"
+    expanded.mkdir()
+    code, _, err = run(["/usr/sbin/pkgutil", "--expand-full", str(package), str(expanded)], 600)
+    if code:
+        return "pacchetto non espandibile: " + err.strip()[-200:]
+    components = sorted(path for path in expanded.iterdir() if path.is_dir() and path.name.endswith(".pkg"))
+    if not components:
+        return "nessun componente nel pacchetto"
+    bundles, binaries = [], []
+    payload = None
+    for component in components:
+        scripts = component / "Scripts"
+        if scripts.is_dir():
+            try:
+                present = sorted(path.name for path in scripts.iterdir() if path.is_file() or path.is_symlink())
+            except OSError:
+                return "script di installazione illeggibili"
+            bad = [name for name in present if name.lower().startswith(("preinstall", "postinstall"))]
+            if bad:
+                return "script di installazione nel pacchetto: " + ", ".join(bad[:4])
+        info = component / "PackageInfo"
+        if info.is_file():
+            try:
+                location = plistlib.loads(info.read_bytes()).get("install-location", "/")
+            except (ValueError, OSError):
+                return "PackageInfo illeggibile"
+            if not isinstance(location, str) or not location.startswith("/"):
+                return "destinazione di installazione illeggibile"
+        else:
+            location = "/"
+        payload = component / "Payload"
+        if not payload.is_dir():
+            return "contenuto mancante nel componente"
+        for parent, dirs, files in os.walk(payload, followlinks=False):
+            for name in list(dirs):
+                path = Path(parent) / name
+                if path.is_symlink() or not path.is_dir():
+                    return "collegamento nel contenuto installato"
+                here = path.relative_to(payload)
+                if installed_under_applications(location, here) is None:
+                    return "installa fuori da /Applications: " + str(here)[:100]
+                if name.endswith(".app"):
+                    bundles.append(path)
+                    dirs.remove(name)
+            for name in files:
+                path = Path(parent) / name
+                if path.is_symlink() or not path.is_file():
+                    return "collegamento nel contenuto installato"
+                here = path.relative_to(payload)
+                if installed_under_applications(location, here) is None:
+                    return "installa fuori da /Applications: " + str(here)[:100]
+                try:
+                    with path.open("rb") as stream:
+                        if stream.read(4) in MACHO:
+                            binaries.append((payload, path))
+                except OSError:
+                    continue
+    if len(bundles) != 1:
+        found.update(bundles=[], nested=False, binaries=len(binaries),
+                     programs=sorted(str(path.relative_to(home)) for home, path in binaries
+                                     if os.access(path, os.X_OK) and path.suffix not in (".dylib", ".so"))[:20])
+        return None
+    app = bundles[0]
+    # La firma si verifica sulla copia privata, come per gli archivi: il contenuto espanso può portare
+    # gli attributi del Finder che `codesign --strict` rifiuta (#506).
+    stage = folder / "copie" / "pkg-0"
+    reading = read_bundle(app, run, stage=stage)
+    shutil.rmtree(stage, ignore_errors=True)
+    found.update(bundles=[{**reading, "depth": 1}], nested=False, binaries=0)
+    return None
+
+
 def classify(found):
     """The rule the launcher needs, and why, from what was read."""
     licensed = found.get("license")
@@ -258,8 +339,11 @@ def inspect(item, work, plan):
             return {**result, "rule": OUT, "why": "il file scaricato non ha l'hash pubblicato"}
         if package_name.lower().endswith(".pkg"):
             code, out, _ = command(["/usr/sbin/pkgutil", "--check-signature", str(package)])
-            found["pkg"] = True
             result["pkg_notarized"] = not code and "trusted by the Apple notary service" in out
+            blocked = expand_and_read_pkg(package, folder, found)
+            if blocked is not None:
+                return {**result, "rule": PKG, "why": blocked, "license": False,
+                        "inner": None, "programs": None, "apps": 0, "app": None}
         else:
             current = package
             for level in range(2):

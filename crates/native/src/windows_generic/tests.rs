@@ -480,6 +480,20 @@ fn a_setup_that_asks_for_administrator_rights_is_refused_before_it_runs() {
 }
 
 #[test]
+fn a_package_pinned_for_the_whole_computer_is_refused_before_it_runs() {
+    let world = World::new();
+    let fake = Fake::new(Mode::Good, &world);
+    let bytes = artcraft_launcher_core::windows_generic::test_support::msi_with(
+        &[("ProductName", "Demo"), ("ProductCode", GUID), ("ProductVersion", "1.2.3"), ("ALLUSERS", "1")],
+        false,
+    );
+    let refused = install_with(&world, &bytes, Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("whole computer") && refused.contains(APP.name) && refused.contains("did not run it"), "{refused}");
+    assert_eq!(fake.ran(), 0, "msiexec never started");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
 fn an_elevated_launcher_installs_and_removes_nothing() {
     let world = World::new();
     let mut fake = Fake::new(Mode::Good, &world);

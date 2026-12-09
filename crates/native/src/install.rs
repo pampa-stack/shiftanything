@@ -668,7 +668,9 @@ fn install_at_with_profile(
         }
         // An app installed with the person's consent has its own checks.
         #[cfg(target_os = "macos")]
-        PackageKind::Dmg | PackageKind::MacZip if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() => {
+        PackageKind::Dmg | PackageKind::MacZip | PackageKind::MacTarGz
+            if artcraft_launcher_core::mac_consent::recipe_of(app.id, app.repo).is_some() =>
+        {
             macos_consent::recipe_for(app, release, asset)
                 .and_then(|recipe| {
                     macos_consent::install(
@@ -2891,6 +2893,12 @@ pub(crate) mod linux {
     }
 }
 
+/// macOS install code, compiled on Unix for its tests too: the helpers refuse hostile packages
+/// without Apple tools, so Linux runs the same checks the Mac install relies on.
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+mod app_pkg;
+#[cfg(any(target_os = "macos", all(test, target_family = "unix")))]
+mod app_tar;
 #[cfg(target_os = "linux")]
 mod archive_tree;
 #[cfg(target_os = "linux")]
@@ -3186,8 +3194,11 @@ pub mod macos {
         let unpacked = tempfile::tempdir_in(&paths.cache).map_err(|e| format!("couldn't create a folder to unpack the app ({e})"))?;
         if app.mac_package_kind() == PackageKind::MacTarXz {
             extract_sigil_archive(archive, unpacked.path())?;
-        } else {
+        } else if artcraft_launcher_core::standard::mac_kind(app.id).is_none() {
             extract_ruffle_tar(archive, unpacked.path())?;
+        } else {
+            // An app the list read itself: the single bundle it names, with no reviewed layout.
+            super::app_tar::extract_app_tar(archive, unpacked.path(), &format!("{}.app", app.mac_bundle_name()))?;
         }
         copy_app(app, unpacked.path(), existing, destination, approved_replace, expect)
     }
@@ -3286,6 +3297,12 @@ pub mod macos {
         const SANDBOX: &str = "/usr/bin/sandbox-exec";
         const PROFILE: &str = r#"(version 1) (allow default) (deny network*) (deny file-write*)
             (allow file-write* (subpath (param "PACKAGE_STAGE")))"#;
+        // An app the list read itself installs without its own installer: the expanded package must
+        // hold exactly one app in `/Applications` and run no install script. Anything else keeps the
+        // refusal it already got; NAPS2 keeps its reviewed layout below.
+        if artcraft_launcher_core::standard::mac_kind(app.id).is_some() {
+            return install_pkg_from_expansion(app, package, existing, destination, paths, expect);
+        }
         let team = NAPS2.mac_team.ok_or("NAPS2 has no configured macOS signing team")?;
         if (app.id, app.repo, expect.team) != (NAPS2.id, NAPS2.repo, Some(team)) {
             return Err("This macOS installer has not been reviewed.".into());
@@ -3326,6 +3343,53 @@ pub mod macos {
             return Err("The macOS package does not have the reviewed NAPS2 payload layout.".into());
         }
         copy_app(app, &payload, existing, destination, None, expect)
+    }
+
+    /// Installs the single `/Applications` app of an expanded product package the list read: never
+    /// an installer, never its receipt database. The team and the notarization Apple checked travel
+    /// in `expect`, from the same reading.
+    pub(super) fn install_pkg_from_expansion(
+        app: &CraftApp,
+        package: &Path,
+        existing: Option<&Installed>,
+        destination: Option<&Path>,
+        paths: &Paths,
+        expect: &Expect<'_>,
+    ) -> Result<PathBuf, String> {
+        let team = expect.team.ok_or("ArtCraft Launcher has no macOS signing team recorded for this app, so it wasn't installed here")?;
+        let package = package.to_str().ok_or("unusual characters in the macOS package path")?;
+        let deadline = Duration::from_secs(60);
+        let mut signature = process::command(PKGUTIL);
+        signature.args(["--check-signature", package]).env("LC_ALL", "C");
+        let signature = process::run_command(signature, PKGUTIL, deadline)?;
+        let team_suffix = format!(" ({team})");
+        if !signature.lines().map(str::trim).any(|line| line.starts_with("1. Developer ID Installer: ") && line.ends_with(&team_suffix))
+            || !signature.lines().map(str::trim).any(|line| line == "Notarization: trusted by the Apple notary service")
+        {
+            return Err("The macOS package did not pass installer identity and notarization checks.".into());
+        }
+        let assessment = process::run(SPCTL, &["--assess", "--type", "install", "--ignore-cache", "--no-cache", "--raw", package], deadline)?;
+        if !super::macos_verify::assessment_accepted(&assessment) {
+            return Err("macOS did not accept the signed installer package.".into());
+        }
+        let stage = tempfile::tempdir_in(&paths.cache).map_err(|error| format!("couldn't stage the macOS package ({error})"))?;
+        let stage_path = stage.path().canonicalize().map_err(|error| error.to_string())?;
+        let expanded = stage_path.join("expanded");
+        let area = stage_path.to_str().ok_or("unusual characters in the staging path")?;
+        let expanded_path = expanded.to_str().ok_or("unusual characters in the expanded staging path")?;
+        let mut unpack = process::command(SANDBOX);
+        unpack
+            .args(["-D", &format!("PACKAGE_STAGE={area}"), "-p", PROFILE, PKGUTIL, "--expand-full", package, expanded_path])
+            .env("TMPDIR", &stage_path);
+        process::run_command(unpack, SANDBOX, deadline)?;
+        let components = super::app_pkg::read_components(&expanded)?;
+        let payloads: Vec<PathBuf> = components.iter().map(|component| component.payload.clone()).collect();
+        for component in &components {
+            super::app_pkg::check_destinations(&component.location, &component.payload)?;
+        }
+        let app_dir = super::app_pkg::single_app(&payloads)?;
+        let home = app_dir.parent().ok_or("The package installs no app in /Applications.")?;
+        copy_app(app, home, existing, destination, None, expect)
     }
 
     fn exact_directory(path: &Path, expected: &[&str]) -> bool {

@@ -52,12 +52,12 @@ DATE_RULE = re.compile(r"\d{4}-\d{2}-\d{2}")
 NAME_RULE = re.compile(r"[A-Za-z0-9._+-]{1,200}")
 SYSTEMS = (("macos", "arm64"), ("macos", "x64"), ("linux", "x64"), ("linux", "arm64"), ("windows", "x64"), ("freebsd", "x64"))
 # I formati che il launcher installa senza niente scritto per l'app: `proven_kinds` in crates/core/src/auto_check.rs.
-PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder"}), "macos/arm64": frozenset({"Dmg", "MacZip"}),
-                "windows/x64": frozenset({"PortableZip", "SetupExe"})}
+PROVEN_KINDS = {"linux/x64": frozenset({"AppImage", "TarGzFolder"}), "macos/arm64": frozenset({"Dmg", "MacZip", "MacTarGz", "MacPkg"}),
+                "windows/x64": frozenset({"PortableZip", "SetupExe", "Msi"})}
 # Il formato di un pacchetto Windows dal suffisso del file: l'installazione generica per utente (crates/native/src/windows_generic.rs)
-# ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Gli MSI non si offrono: provati
-# dal vivo come utente normale, tre su tre sono stati rifiutati (1603 senza amministratore, o registrazione per macchina).
-WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip"}
+# ne riconosce il tipo dal contenuto e rifiuta, con una frase, quello che chiede più dell'utente. Un MSI per macchina
+# (la sua tabella Property chiede l'intero computer) viene rifiutato alla lettura delle proprietà, prima di girare.
+WINDOWS_KINDS = {".exe": "SetupExe", ".zip": "PortableZip", ".msi": "Msi"}
 # Le regole che il launcher non ha ancora, e i formati che possono portarle: l'esito le registra e non offre niente.
 RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso", "eseguibile_senza_app",
                    "archivio_nell_archivio", "installatore_pkg", "archivio_tar"})
@@ -244,8 +244,6 @@ def entry_of(app_id, system, row, mac, today, linux=None):
         return {**base, "kind": kind, "sample": in_sample(app_id)}, ""
     if system == "windows/x64":
         windows_kind = WINDOWS_KINDS.get(row["suffix"])
-        if row["suffix"] == ".msi":
-            return None, "gli MSI non si offrono su Windows: provati dal vivo, tre su tre rifiutati (1603 o per macchina)"
         if windows_kind is None or not row["asset"].lower().endswith(row["suffix"]):
             return None, f"il launcher non installa un pacchetto {row['suffix']} su Windows"
         return {**base, "kind": windows_kind, "sample": in_sample(app_id)}, ""
@@ -261,8 +259,8 @@ def entry_of(app_id, system, row, mac, today, linux=None):
     entry = {**base, "kind": kind, "sample": in_sample(app_id)}
     if rule == "nessuna" and kind not in PROVEN_KINDS[system]:
         rule = "archivio_tar"
-    # The launcher reads the file name's suffix as it is written: `.dmg` and `.zip` only.
-    if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip")):
+    # The launcher reads the file name's suffix as it is written: `.dmg`, `.zip`, `.tar.gz`, `.tgz` and `.pkg` only.
+    if rule == "nessuna" and not row["asset"].endswith((".dmg", ".zip", ".tar.gz", ".tgz", ".pkg")):
         return None, "estensione del file che il launcher non riconosce"
     # The launcher installs only a bundle whose version is the release's own, with or without a consent.
     if app and (plain_version(row["tag"]) is None or plain_version(row["tag"]) != plain_version(app.get("version"))):
@@ -486,7 +484,7 @@ def offers(entry):
     if "rule" not in entry:
         return True
     identity = entry.get("mac") or {}
-    return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip") and "program" not in identity
+    return (entry["rule"] in CONSENT_RULES and entry["kind"] in ("Dmg", "MacZip", "MacTarGz") and "program" not in identity
             and identity.get("bundle_id") not in (None, "com.github.Electron") and bool(identity.get("bundle_name")))
 
 

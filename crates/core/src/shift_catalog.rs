@@ -880,12 +880,12 @@ mod tests {
             assert!(catalog.verified["linux"]["x64"].contains("alpha"), "{why}: the proven list stands");
         }
         assert!(file(good.clone(), "linux", "arm64").unwrap().auto_checked.is_empty(), "no format is proven on Linux arm64");
-        // Windows x64 takes a setup program and a portable ZIP, and nothing else (not an MSI, a disk image, an MSIX)
+        // Windows x64 takes a setup program, a portable ZIP and a Windows Installer package, and nothing else (not a disk image, an MSIX)
         let windows = |kind: &str, asset: &str| serde_json::json!({"date": "2026-12-04", "tag": "v1.0", "asset": asset, "kind": kind, "sha256": "a".repeat(64), "size": 5, "source": "digest", "sample": false});
-        for (kind, asset) in [("SetupExe", "alpha-1.0-setup.exe"), ("PortableZip", "alpha-1.0-win-x64.zip")] {
+        for (kind, asset) in [("SetupExe", "alpha-1.0-setup.exe"), ("PortableZip", "alpha-1.0-win-x64.zip"), ("Msi", "alpha-1.0-x64.msi")] {
             assert_eq!(file(windows(kind, asset), "windows", "x64").unwrap().auto_checked["windows"]["x64"].len(), 1, "{kind}");
         }
-        for kind in ["Msi", "Dmg", "MacZip", "AppImage", "Deb"] {
+        for kind in ["Dmg", "MacZip", "AppImage", "Deb"] {
             assert!(file(windows(kind, "alpha-1.0.dmg"), "windows", "x64").unwrap().auto_checked.is_empty(), "{kind} is not offered on Windows");
         }
         assert!(

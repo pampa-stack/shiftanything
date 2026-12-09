@@ -427,6 +427,21 @@ pub fn msi_product_code(uninstall_string: &str) -> Option<String> {
 /// that hold the table (`_StringPool`, `_StringData`, `Property`); every size and chain is bounded, and a file that is
 /// not as expected gives an error, never a guess.
 pub fn msi_package_code<R: Read + io::Seek>(file: R) -> Result<String, String> {
+    let Some(code) = msi_property(file, b"ProductCode")? else { return Err("The package has no ProductCode.".into()) };
+    if is_product_code(&code) { Ok(code) } else { Err("The package's ProductCode is not a product code.".into()) }
+}
+
+/// Whether the package installs for the whole computer whoever starts it: its own `Property` table pins
+/// `ALLUSERS` to `1`. Anything else (no such property, empty, `2`) leaves the scope to the install, which asks
+/// Windows Installer for the user's own account (`ALLUSERS=2 MSIINSTALLPERUSER=1`).
+pub fn msi_is_per_machine<R: Read + io::Seek>(file: R) -> Result<bool, String> {
+    Ok(msi_property(file, b"ALLUSERS")?.is_some_and(|value| value == "1"))
+}
+
+/// The value of `name` in the package's own `Property` table, or `None` when the table names no such property.
+/// The ProductCode the launcher reads is uppercased, as Windows Installer registers it; any other value is read
+/// as it is written.
+fn msi_property<R: Read + io::Seek>(file: R, name: &[u8]) -> Result<Option<String>, String> {
     let mut found = Compound::open(file)?;
     let pool = found.stream("_StringPool")?;
     let data = found.stream("_StringData")?;
@@ -451,13 +466,13 @@ pub fn msi_package_code<R: Read + io::Seek>(file: R) -> Result<String, String> {
     };
     for row in 0..rows {
         let (Some(key), Some(value)) = (reference(row * width), reference(rows * width + row * width)) else { break };
-        if strings.get(key) == Some(&b"ProductCode".as_slice()) {
-            let text = strings.get(value).ok_or("The package's ProductCode is not in its string table.")?;
-            let code = String::from_utf8_lossy(text).to_ascii_uppercase();
-            return if is_product_code(&code) { Ok(code) } else { Err("The package's ProductCode is not a product code.".into()) };
+        if strings.get(key) == Some(&name) {
+            let text = strings.get(value).ok_or("The package's property is not in its string table.")?;
+            let value = String::from_utf8_lossy(text);
+            return Ok(Some(if name == b"ProductCode" { value.to_ascii_uppercase() } else { value.into_owned() }));
         }
     }
-    Err("The package has no ProductCode.".into())
+    Ok(None)
 }
 
 fn u16_at(bytes: &[u8], at: usize) -> Option<u16> {
@@ -1014,6 +1029,23 @@ mod tests {
         // The code is read in capitals, as Windows Installer registers it.
         let lower = msi_with(&[("ProductCode", &CODE.to_ascii_lowercase())], false);
         assert_eq!(msi_package_code(io::Cursor::new(&lower)).as_deref(), Ok(CODE));
+    }
+
+    #[test]
+    fn only_a_package_pinned_for_everyone_counts_as_per_machine() {
+        let machine = msi_with(&[("ProductCode", CODE), ("ALLUSERS", "1")], false);
+        assert!(msi_is_per_machine(io::Cursor::new(&machine)).unwrap(), "ALLUSERS=1 installs for the whole computer");
+        for rows in [
+            vec![("ProductCode", CODE)],
+            vec![("ProductCode", CODE), ("ALLUSERS", "")],
+            vec![("ProductCode", CODE), ("ALLUSERS", "2")],
+            vec![("ProductCode", CODE), ("ALLUSERS", "perUser")],
+        ] {
+            let bytes = msi_with(&rows, false);
+            assert!(!msi_is_per_machine(io::Cursor::new(&bytes)).unwrap(), "{rows:?} leaves the scope to the install");
+        }
+        let full = msi_with(&[("ProductCode", CODE), ("ALLUSERS", "1")], false);
+        assert!(msi_is_per_machine(io::Cursor::new(full[..600].to_vec())).is_err(), "a cut file stays an error");
     }
 
     #[test]

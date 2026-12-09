@@ -84,6 +84,39 @@ fn kind_of(name: &str, platform: Platform) -> Option<PackageKind> {
     supported(platform, kind).then_some(kind)
 }
 
+/// The architectures a file name says it is built for, as words of the name (`x86_64` and `x86-64` read as `x64`).
+fn arch_words(name: &str) -> Vec<Arch> {
+    let lower = name.to_ascii_lowercase().replace("x86_64", "x64").replace("x86-64", "x64");
+    let mut found = Vec::new();
+    for word in lower.split(|c: char| !c.is_ascii_alphanumeric()) {
+        let arch = match word {
+            "x64" | "amd64" | "win64" => Arch::X64,
+            "arm64" | "aarch64" => Arch::Arm64,
+            "x86" | "i386" | "i686" | "ia32" | "win32" => Arch::X86,
+            _ => continue,
+        };
+        if !found.contains(&arch) {
+            found.push(arch);
+        }
+    }
+    found
+}
+
+/// Whether a name nobody can read still says an architecture this system does not take (its own order of preference, [`Platform::tokens`],
+/// decides which ones it takes: Windows x64 also takes x86, a Mac only its own chip or a universal build).
+fn names_another_architecture(name: &str, platform: Platform) -> bool {
+    let taken = |arch: Arch| {
+        platform.tokens().iter().any(|token| {
+            token
+                .rsplit('-')
+                .next()
+                .is_some_and(|last| matches!((last, arch), ("x64" | "x86_64", Arch::X64) | ("arm64" | "aarch64", Arch::Arm64) | ("x86", Arch::X86)))
+        })
+    };
+    let universal = name.to_ascii_lowercase().contains("universal");
+    !universal && arch_words(name).iter().any(|arch| !taken(*arch))
+}
+
 /// The file an install would take among `assets`: the one whose architecture token comes first in the system's own order of
 /// preference (native before emulated), of a format in `allowed`. A name the launcher cannot read is taken only when it is the
 /// only candidate there is (a setup program has no token to read).
@@ -102,7 +135,7 @@ fn preferred<'a>(assets: &'a [Asset], stems: &[&str], platform: Platform, allowe
             return Some((asset, *kind));
         }
     }
-    (read.is_empty() && unread.len() == 1).then(|| unread[0])
+    (read.is_empty() && unread.len() == 1).then(|| unread[0]).filter(|(asset, _)| !names_another_architecture(&asset.name, platform))
 }
 
 /// The reviewed package of the installed version, when the tables of receipts have one: the release it came from is the new
@@ -706,5 +739,23 @@ mod tests {
         assert!(preferred(&one, &["alpha"], windows, &[PackageKind::SetupExe]).is_some(), "the only setup program");
         let two = [plain_asset("AlphaSetup.exe"), plain_asset("Other.exe")];
         assert!(preferred(&two, &["alpha"], windows, &[PackageKind::SetupExe]).is_none(), "unreadable and ambiguous");
+    }
+
+    /// #495 review: a name nobody can read that says another architecture is never chosen, even when it is the only candidate.
+    #[test]
+    fn an_unreadable_name_of_another_architecture_is_never_chosen() {
+        let intel_mac = Platform { os: Os::MacOs, arch: Arch::X64 };
+        let arm_linux = Platform { os: Os::Linux, arch: Arch::Arm64 };
+        let arm_windows_x64 = Platform { os: Os::Windows, arch: Arch::X64 };
+        let one = |name: &str, platform, kind| preferred(&[plain_asset(name)], &["zulip"], platform, &[kind]).is_some();
+        assert!(!one("Zulip-5.14.3-arm64.dmg", intel_mac, PackageKind::Dmg));
+        assert!(!one("dyad_1.24.0_x86_64.AppImage", arm_linux, PackageKind::AppImage));
+        assert!(!one("GitHub.Desktop-arm64.zip", arm_windows_x64, PackageKind::PortableZip));
+        // The system's own architecture, a universal build and a name that says none are still taken when they are the only one.
+        assert!(one("Zulip-5.14.3-x64.dmg", intel_mac, PackageKind::Dmg));
+        assert!(one("Zulip-5.14.3-universal.dmg", intel_mac, PackageKind::Dmg));
+        assert!(one("Zulip-5.14.3.dmg", intel_mac, PackageKind::Dmg));
+        assert!(one("dyad_1.24.0_aarch64.AppImage", arm_linux, PackageKind::AppImage));
+        assert!(one("App-x86.zip", arm_windows_x64, PackageKind::PortableZip), "Windows x64 also runs x86");
     }
 }

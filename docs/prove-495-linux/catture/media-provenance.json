@@ -1,0 +1,39 @@
+{
+  "catture": [
+    {
+      "file": "01-prima-catalogo.png",
+      "sha256": "52c0e6f818d4736ff6f26341180555196c05b2ab69a4be32e2c839510baa7fbb",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "02-prima-le-mie-app.png",
+      "sha256": "a98de441729439c5ddeb6ffd48b1301450491bf407e34b74c3d4f4d37f2f28fa",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "03-aggiorna-tutte-conferma.png",
+      "sha256": "e91a6fa8369b60f33bf144f2434773611b405e96c52e8f331c6cff0a54365d78",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "04-dopo-aggiornamento.png",
+      "sha256": "d2ca6f7ee46d1c2bcb37edc528570ed9f4ca6d273fa2b3ba710e101939bfd0fc",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    },
+    {
+      "file": "05-controllo-legato-al-vecchio-tag.png",
+      "sha256": "3c91197988e2b4a5ee44ed23cc1098e83f0ad149649972be8f3149eca3712e61",
+      "macchina": "linux",
+      "cattura": "finestra",
+      "come": "Xvfb 1440×900, profilo isolato, finestra dell'app Tauri, build di debug"
+    }
+  ]
+}

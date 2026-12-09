@@ -1,0 +1,14 @@
+SNAP=home/Library/Application Support/ShiftAnything/automation/snapshot.json
+{
+ "current": "0.26.0",
+ "status": "available",
+ "available_version": "0.27.0",
+ "last_check": {
+  "outcome": "available",
+  "at": 1796791433
+ }
+}
+nessun dialogo di sistema a schermo
+BANNERS=0
+rc=79
+2026-12-09T04:43:57Z

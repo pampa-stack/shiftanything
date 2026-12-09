@@ -1,0 +1,12 @@
+nessun dialogo di sistema a schermo
+2026-12-09T04:44:22Z
+0 AXGroup | Aggiornamento di Sh*ftAnything | Aggiornamento di Sh*ftAnything | 
+1 AXGroup |  |  | 
+2 AXStaticText |  |  | Aggiornamento Sh*ftAnything 0.27.0
+2 AXGroup |  |  | 
+3 AXStaticText |  |  | Versione in uso: 0.26.0
+1 AXButton | Installa |  | 
+ONE UPDATER INSTALL ACTION status=0
+rc=0
+2026-12-09T04:44:45Z
+plist=0.27.0 pid=96963

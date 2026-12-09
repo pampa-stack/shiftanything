@@ -17,7 +17,7 @@ Start-Sleep -Seconds 120
 '@
 Set-Content -LiteralPath "$dir\fake-app.ps1" -Encoding ASCII -Value @'
 # runner-timeout-secs: 30
-$a = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 90' -PassThru
+$a = Start-Process -FilePath "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 200' -PassThru
 "APP_PID=$($a.Id)"
 "APP_STARTED_DETACHED"
 '@
@@ -102,6 +102,8 @@ foreach ($n in 'orphan', 'chain') {
   Result "${n}: no process of the job left ($($left.Count) found)" ($left.Count -eq 0)
   foreach ($l in $left) { Stop-Process -Id $l.ProcessId -Force -ErrorAction SilentlyContinue }
 }
+# (8) the detached app of the earlier job (started above) is still alive after the five timeouts of the jobs that came after it
+Result 'detached app of an earlier job survives the timeouts of later jobs' ([bool](Get-Process -Id $apid -ErrorAction SilentlyContinue))
 # clean up what this test started, by id
 foreach ($id in @($apid, $bystander.Id)) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
 Remove-Item -LiteralPath "$dir\fake-sleep.ps1", "$dir\fake-app.ps1", "$dir\sleep.out", "$dir\app.out", "$dir\spawn.out", "$dir\huge.out", "$dir\quick.out", "$dir\fake-spawn.ps1", "$dir\fake-huge.ps1", "$dir\fake-quick.ps1", "$dir\spawn-RUNNER486.ps1", "$dir\sleeper-RUNNER486.ps1" -Force -ErrorAction SilentlyContinue

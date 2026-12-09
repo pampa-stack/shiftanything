@@ -576,6 +576,7 @@ mod tests {
                     current: "0.22.0".into(),
                     status: "error".into(),
                     error: Some("check_failed".into()),
+                    releases_url: None,
                     available_version: None,
                     last_check: Some(artcraft_launcher_core::automation::UpdateCheck {
                         outcome: "failed".into(),

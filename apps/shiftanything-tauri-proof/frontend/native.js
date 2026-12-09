@@ -26,9 +26,10 @@
       ['https://www.instagram.com/promptica_ai','instagram'],
       ['https://x.com/Pampaeyes','x'],
       ['https://discord.gg/Xrg2kksz2m','discord'],
+      ['https://github.com/pampa-stack/shiftanything/releases','releases'],
     ]).get(link.href);
     const appId = link.dataset?.catalogLink || link.closest('[data-app]')?.dataset?.app || link.closest('[data-app-content]')?.querySelector?.('[data-native-app]')?.dataset.nativeApp;
-    const open = social && link.closest('.footer-brand, .promptica-links') ? invoke('open_social_link', {link:social})
+    const open = social && link.closest('.footer-brand, .promptica-links, .launcher-update') ? invoke('open_social_link', {link:social})
       : appId ? invoke('open_catalog_link', {appId,target:link.getAttribute('href')}) : null;
     if (open) {
       open.then(() => {
@@ -597,7 +598,10 @@
     message.setAttribute('role', 'status');
     const title = document.createElement('strong');
     const detail = document.createElement('p');
-    message.append(title, detail);
+    // «Download the new version»: shown only for a copy that cannot update itself. The address comes from the native side.
+    const releases = document.createElement('a');
+    releases.hidden = true;
+    message.append(title, detail, releases);
     const action = document.createElement('button');
     action.type = 'button';
     banner.append(message, action);
@@ -642,6 +646,7 @@
           installation_recovery_required: ['Impossibile sostituire il launcher. La copia precedente è stata conservata.', 'The launcher could not be replaced. The previous copy was preserved.'],
           download_or_signature_failed: ['Download interrotto o firma non valida.', 'Download interrupted or invalid signature.'],
           package_changed: ['Il pacchetto è cambiato durante la richiesta della password. Nessuna modifica fatta.', 'The package changed while the password was requested. No changes were made.'],
+          manual_update_needed: ['Questa versione non si può aggiornare da sola: scarica la nuova versione.', 'This version cannot update itself: download the new version.'],
           release_invalid: ['Il pacchetto di aggiornamento non ha superato la verifica.', 'The update package failed verification.'],
         };
         const text = errors[error] || ['Aggiornamento non riuscito.', 'Update failed.'];
@@ -656,7 +661,13 @@
       } else {
         detail.textContent = it ? `Versione in uso: ${update.current}` : `Current version: ${update.current}`;
       }
-      action.hidden = !failed && !['available', 'downloading', 'ready'].includes(phase) && !restarting;
+      const manual = error === 'manual_update_needed' && phase === 'error' && !commandError && /^https:\/\/github\.com\/pampa-stack\/shiftanything\//.test(update.releases_url || '');
+      releases.hidden = !manual;
+      if (manual) {
+        releases.href = update.releases_url;
+        releases.textContent = it ? 'Apri la pagina delle release' : 'Open the releases page';
+      }
+      action.hidden = manual || (!failed && !['available', 'downloading', 'ready'].includes(phase) && !restarting);
       action.disabled = Boolean(pending) || restarting || (!failed && (phase === 'downloading' || phase === 'checking'));
       action.textContent = phase === 'ready' || restarting ? (it ? 'Riavvia' : 'Restart')
         : failed ? (it ? 'Riprova' : 'Retry') : (it ? 'Installa' : 'Install');

@@ -132,6 +132,9 @@ test('a failed update check says so, with its reason, in both languages; a check
   assert.equal(it(failed('network'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · rete non raggiungibile');
   assert.equal(it(failed('server'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · risposta di GitHub non valida');
   assert.equal(it(failed('release'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · pacchetto non valido');
+  // #497: a copy that cannot update itself (no update file for its key, or a signature it does not trust) says so in the footer too.
+  assert.equal(en(failed('manual'), 'en', 'UTC').text, 'Update check failed · this version cannot update itself');
+  assert.equal(it(failed('manual'), 'it', 'UTC').text, 'Controllo aggiornamenti non riuscito · questa versione non si aggiorna da sola');
   // A reason the page does not know, or none, leaves the failure without a reason: never a raw code.
   for (const reason of ['other', 'unknown_code', undefined, '__proto__', 'constructor']) {
     assert.equal(en(failed(reason), 'en', 'UTC').text, 'Update check failed');

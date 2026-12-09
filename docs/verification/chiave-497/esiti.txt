@@ -1,0 +1,29 @@
+== bene-A-it
+-- richieste al server:
+   GET /latest-1111111111111111.json -> 200
+-- launcher_update letto da snapshot.json (vista degli agenti):
+    {"current": "0.27.1", "status": "available", "available_version": "99.0.0", "last_check": {"outcome": "available", "at": 1796829021}}
+== sbagliata-A-it
+-- richieste al server:
+   GET /latest-1111111111111111.json -> 200
+-- launcher_update letto da snapshot.json (vista degli agenti):
+    {"current": "0.27.1", "status": "error", "error": "manual_update_needed", "releases_url": "https://github.com/pampa-stack/shiftanything/releases", "last_check": {"outcome": "failed", "reason": "manual", "at": 1796828986}}
+== mancante-A-it
+-- richieste al server:
+   GET /latest-1111111111111111.json -> 404
+   GET /latest-1111111111111111.json -> 404
+-- launcher_update letto da snapshot.json (vista degli agenti):
+    {"current": "0.27.1", "status": "error", "error": "manual_update_needed", "releases_url": "https://github.com/pampa-stack/shiftanything/releases", "last_check": {"outcome": "failed", "reason": "manual", "at": 1796829047}}
+== mancante-B-it
+-- richieste al server:
+   GET /latest-2222222222222222.json -> 200
+-- launcher_update letto da snapshot.json (vista degli agenti):
+    {"current": "0.27.1", "status": "available", "available_version": "99.0.0", "last_check": {"outcome": "available", "at": 1796829073}}
+== mancante-A-en
+-- richieste al server:
+   GET /latest-1111111111111111.json -> 404
+   GET /latest-1111111111111111.json -> 404
+-- launcher_update letto da snapshot.json (vista degli agenti):
+    {"current": "0.27.1", "status": "error", "error": "manual_update_needed", "releases_url": "https://github.com/pampa-stack/shiftanything/releases", "last_check": {"outcome": "failed", "reason": "manual", "at": 1796829100}}
+== clic sul link (xdg-open finto)
+https://github.com/pampa-stack/shiftanything/releases

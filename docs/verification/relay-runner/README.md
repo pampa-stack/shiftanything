@@ -1,6 +1,6 @@
 # Relay runner of the Windows VM A
 
-`runner-main.ps1` is the file `C:\sq\runner-main.ps1` that the scheduled task `shift-relay-runner` runs in the disposable Windows VM A.
+`runner-main.ps1` is the file `C:\sq\runner-main.ps1` that the Run key `shift-relay-runner` starts at every logon in the disposable Windows VM A (see "Autostart"; the scheduled task of the same name was removed, ticket #491).
 It takes the jobs (`jobs/*.ps1` of the relay on the host) one at a time and sends back what each prints (`out/<job id>`).
 
 Why it changed (ticket #486): the old runner ran a job inside its own process, so a job that waited for an app that never ends (the app was
@@ -57,6 +57,31 @@ The selftest gave PASS on all 16 checks (after two reviews of the PR: job object
 real relay: a job with `# runner-timeout-secs: 10` that sleeps 200 s was stopped after 10 s with the TIMEOUT line, the next job (it starts
 notepad detached) was taken at once and returned in 2 s.
 
-Open point: the scheduled task `shift-relay-runner` stays in state `Queued` and does not start the runner by itself (a stop and start did
-not change it). The runner in use was started by hand in the logged-in session (`powershell -File C:\sq\runner-main.ps1`). After a VM
-restart the runner must be started again until the task is repaired.
+## Autostart after a restart (ticket #491, 9 Dec 2026)
+
+**Why the scheduled task stayed `Queued`.** VM A is a Windows image in *audit mode* (a System Preparation dialog is open on the desktop: never press OK, it
+would generalize the machine). It signs in by itself as the built-in `Administrator`, whose account is **disabled** (`net user Administrator`: `Account active No`)
+but has a session on the console; the token is already elevated. For a task of that user Task Scheduler writes event 325 "queued instance", sometimes 110
+"launched", and then never 100/200 (no action starts, no process, no error). Tried on the live VM, all stay `Queued`: the task as it was (`AtLogon`,
+`InteractiveToken`, `HighestAvailable`), the same by name, by SID, and with `Limited`; tasks of `SYSTEM` start normally. Ruled out: the clock (the guest
+clock jumps back about 9 hours a minute after boot, but a manual start with a steady clock stays `Queued` too), power (`DisallowStartIfOnBatteries` is set,
+but the VM has no battery), several instances (`IgnoreNew`, none was running), the "run only if logged on" option (the user is logged on).
+Nothing in the task can be changed to fix it without enabling the account, which would change how the image signs in.
+
+**What replaces it.** `install-autostart.ps1` (no administrator rights needed) writes `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\shift-relay-runner`
+(`powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File C:\sq\runner-main.ps1`), saves the XML of the old task to
+`C:\sq\task-shift-relay-runner.xml`, removes the task and starts the runner. The runner now takes the mutex `Global\shift-relay-runner`; a second copy
+writes `another runner is already running; this one ends` to `C:\sq\runner-main.log` and ends (before this, four runners started by hand ran at once and
+took each other's jobs).
+
+Install (from a relay job, the files are put in the relay's `files` folder first):
+
+```powershell
+Invoke-WebRequest http://10.0.2.2:8765/f/runner-main.ps1 -OutFile C:\sq\runner-main.ps1 -UseBasicParsing
+Invoke-WebRequest http://10.0.2.2:8765/f/install-autostart.ps1 -OutFile C:\sq\install-autostart.ps1 -UseBasicParsing
+& C:\sq\install-autostart.ps1
+```
+
+Tried on 9 Dec 2026: with the task, after a restart from inside (`shutdown /r /t 25` in a job) no runner and the task `Queued`. With the Run key, two restarts
+in a row, nothing touched (no key, no click): the runner started 25 s after the logon and the next relay job came back 36 s and 32 s after the boot; one runner
+only. A second copy started by hand ended at once. Not tried: a restart by power loss (`system_reset`), and a VM whose image is not in audit mode.

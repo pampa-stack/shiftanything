@@ -1,5 +1,5 @@
-# shift-relay runner for the disposable Windows VM A (ticket #486). Installed as C:\sq\runner-main.ps1 and started by the scheduled task
-# shift-relay-runner. It asks the relay on the host (10.0.2.2:8765 = 127.0.0.1:8765 on AX42) for a job and runs it in a CHILD powershell,
+# shift-relay runner for the disposable Windows VM A (ticket #486). Installed as C:\sq\runner-main.ps1 and started at every logon by the Run key
+# shift-relay-runner (install-autostart.ps1, ticket #491). It asks the relay on the host (10.0.2.2:8765 = 127.0.0.1:8765 on AX42) for a job and runs it in a CHILD powershell,
 # so that a job that does not come back can be stopped without stopping the runner:
 #   - every job has a time limit: the job's first lines may say "# runner-timeout-secs: N"; else the number in C:\sq\runner-timeout-secs.txt;
 #     else the environment variable SHIFT_RUNNER_TIMEOUT_SECS; else 600 seconds;
@@ -274,6 +274,11 @@ if ($JobFile) {
     return
 }
 
+# One runner at a time (ticket #491): runners started by hand or by an autostart that fires twice would take each other's jobs, and an old
+# copy still holds the old code in memory. The second one writes a line in the log and ends; the mutex is released when the first ends.
+$createdNew = $false
+try { $script:instanceMutex = New-Object System.Threading.Mutex($true, 'Global\shift-relay-runner', [ref]$createdNew) } catch { $createdNew = $true }
+if (-not $createdNew) { Write-RunnerLog 'another runner is already running; this one ends'; return }
 Write-RunnerLog 'avvio runner (limite di tempo per job)'
 while ($true) {
     try { $j = Invoke-RestMethod -Uri "$relay/job" -TimeoutSec 30 } catch { Start-Sleep 5; continue }

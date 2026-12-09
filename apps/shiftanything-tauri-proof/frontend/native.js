@@ -277,6 +277,19 @@
     return it ? `La ${newer} non ha ancora un pacchetto per ${system}: qui la più recente è la ${offered}.`
       : `${newer} has no package for ${system} yet; ${offered} is the newest here.`;
   }
+  // Sentences for the codes of `install_reasons` (crates/core/src/auto_check.rs `NotOffered`); English is the key.
+  const notOfferedReasons = {
+    system:['Install checks are not ready for this system yet.','I controlli di installazione non sono ancora pronti per questo sistema.'],
+    unchecked:['No checked package for this system.','Nessun pacchetto controllato per questo sistema.'],
+    format:['This package format is not supported yet.','Questo formato di pacchetto non è ancora supportato.'],
+    installer_pkg:['It needs a system installer (.pkg), not supported yet.','Serve un installatore di sistema (.pkg), non ancora supportato.'],
+    program_without_app:['The package is a bare program, not an app: not supported yet.','Il pacchetto è un programma nudo, non un’app: non ancora supportato.'],
+    nested_archive:['The package is an archive inside an archive: not supported yet.','Il pacchetto è un archivio dentro un archivio: non ancora supportato.'],
+    needs_rule:['It needs an install step this version does not have.','Serve un passo di installazione che questa versione non ha.'],
+    incomplete:['The check could not read this package completely.','Il controllo non ha letto il pacchetto per intero.'],
+    expired:['The last check is more than 30 days old.','L’ultimo controllo ha più di 30 giorni.'],
+  };
+  const notOfferedReason = code => notOfferedReasons[code]?.[it ? 1 : 0];
   function primaryAction(snapshot, appId, app, verified) {
     const entry = catalogById.get(appId);
     const platform = snapshot.platform?.os?.toLowerCase();
@@ -304,13 +317,14 @@
         target:guide,
       };
     }
-    if (snapshot.install_checks_pending?.includes(appId)) {
-      return {label:labels.install, enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
+    // The reason comes from the app's own list (`install_reasons`): the page only words it. No code, no reason line.
+    const why = notOfferedReason(snapshot.install_reasons?.[appId]);
+    if (!why && snapshot.install_checks_pending?.includes(appId)) {
+      return {label:it?'Controllo…':'Checking…', enabled:false, busy:true, reason:it?'Controllo del pacchetto…':'Checking package…'};
     }
     return {
       ...manualDownload(entry, platform),
-      reason:verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.')
-        : (it?'Nessun pacchetto per questo sistema.':'No package for this system.'),
+      reason:why || (verified ? (it?'Pacchetto compatibile non disponibile ora.':'Compatible package currently unavailable.') : undefined),
     };
   }
   function showInstallStatus(button, action, verified, platformReady, progress) {
@@ -354,7 +368,7 @@
     const firstPaint = !current;
     const {updated_at: _, ...inventoryState} = snapshot.inventory;
     const nextKey = JSON.stringify([snapshot.lifecycle_enabled, snapshot.platform, inventoryState, snapshot.release_assets,
-      snapshot.pending, snapshot.pending_ai, snapshot.consent, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending]);
+      snapshot.pending, snapshot.pending_ai, snapshot.consent, snapshot.offer_open_after_install, snapshot.open_for_update, snapshot.quitting_for_update, snapshot.progress, snapshot.favorites, snapshot.verified_installs, snapshot.offered_installs, snapshot.install_checks_pending, snapshot.install_reasons]);
     current = snapshot;
     if (!force && paintKey === nextKey) return;
     paintKey = nextKey;

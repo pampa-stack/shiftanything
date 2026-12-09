@@ -86,6 +86,8 @@ pub struct Snapshot {
     offered_installs: &'static BTreeSet<String>,
     catalog: &'static artcraft_launcher_core::shift_catalog::CatalogInfo,
     install_checks_pending: BTreeSet<String>,
+    /// Why an app has no «Installa» here, as the code the page turns into a sentence (see `catalog_list::reasons`).
+    install_reasons: &'static BTreeMap<String, artcraft_launcher_core::auto_check::NotOffered>,
     pending: Option<Request>,
     pending_ai: Option<AiRequest>,
     /// An install waiting for the person's yes or no.
@@ -533,11 +535,12 @@ impl NativeState {
         }
         let platform = self.backend.platform();
         let verified = offered_installs(platform);
+        let reasons = crate::catalog_list::reasons(platform);
         let install_checks_pending = if self.enabled {
             inventory
                 .apps
                 .iter()
-                .filter(|app| verified.contains(&app.id) && !app.installed)
+                .filter(|app| verified.contains(&app.id) && !app.installed && !reasons.contains_key(&app.id))
                 .filter(|app| {
                     let detecting = !self.initial_detection_complete && !app.detected;
                     let checking_release =
@@ -572,6 +575,7 @@ impl NativeState {
             offered_installs: verified,
             catalog: crate::catalog_list::info(),
             install_checks_pending,
+            install_reasons: crate::catalog_list::reasons(platform),
             detected: self.detected.clone(),
             lifecycle_enabled: self.enabled,
             isolated_profile: self.isolated,

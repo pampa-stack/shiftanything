@@ -1,7 +1,9 @@
 //! The verified-apps list and the cards in use for this run (#10, #81): the ones built into the app, a saved
 //! copy, or the signed file downloaded at start-up. Chosen once, before the window, and never changed after.
 use artcraft_launcher_core::{
-    Platform, curated,
+    Platform,
+    auto_check::NotOffered,
+    curated,
     shift_cards::{self, Context, Merged},
     shift_catalog::{Active, Catalog, CatalogInfo, Format, Reject, Source},
     verified_versions::{self, Proof},
@@ -9,7 +11,7 @@ use artcraft_launcher_core::{
 use artcraft_launcher_native::{paths::Paths, shift_catalog};
 use std::{
     collections::{BTreeMap, BTreeSet},
-    sync::OnceLock,
+    sync::{Mutex, OnceLock},
 };
 
 #[cfg(all(feature = "catalog-test-endpoint", not(debug_assertions)))]
@@ -211,6 +213,26 @@ pub fn offered(platform: Option<Platform>) -> &'static BTreeSet<String> {
         map
     });
     offered.get(&(system, architecture)).unwrap_or(&NONE)
+}
+
+/// Why each card has no «Installa» on this system, as a code the page turns into a sentence. Only the signed list
+/// speaks here: a card that is proven, or has a fresh installable check or a compiled consent recipe, has no entry;
+/// for those only today's release can stand in the way, and the page says so itself. Computed once per system.
+pub fn reasons(platform: Option<Platform>) -> &'static BTreeMap<String, NotOffered> {
+    static EMPTY: BTreeMap<String, NotOffered> = BTreeMap::new();
+    static CACHE: Mutex<BTreeMap<(String, String), &'static BTreeMap<String, NotOffered>>> = Mutex::new(BTreeMap::new());
+    let (Some(key), Some(platform)) = (platform_names(platform), platform) else { return &EMPTY };
+    let mut cache = CACHE.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    cache.entry(key).or_insert_with(|| {
+        let proven = verified(Some(platform));
+        let consent: BTreeSet<&str> = artcraft_launcher_core::mac_consent::offered(platform).collect();
+        let found = curated::apps()
+            .iter()
+            .filter(|card| !proven.contains(&card.id) && !consent.contains(card.id.as_str()))
+            .filter_map(|card| artcraft_launcher_core::auto_check::not_offered(&active().recipes, &card.id, platform).map(|why| (card.id.clone(), why)))
+            .collect();
+        Box::leak(Box::new(found))
+    })
 }
 
 /// Test builds only: a loopback server and a public key from a file, to prove the whole path

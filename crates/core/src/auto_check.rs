@@ -359,6 +359,54 @@ pub fn ids(auto: &AutoChecked, system: &str, architecture: &str) -> BTreeSet<Str
     entries.map(|entries| entries.iter().filter(|(_, entry)| !entry.expired).map(|(id, _)| id.clone()).collect()).unwrap_or_default()
 }
 
+/// Why an app has no «Installa» on a system, read from the signed list alone: a code the page turns into a short
+/// sentence. The page never guesses a reason; an app with no code here has none to show.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NotOffered {
+    /// The launcher runs no automatic check on this system or chip.
+    System,
+    /// No check names this app here: nothing proves a package the launcher can take.
+    Unchecked,
+    /// The checked package is in a format the launcher does not install yet.
+    Format,
+    /// The checked package is a system installer (`.pkg`).
+    InstallerPkg,
+    /// The checked package holds a bare program, not an app.
+    ProgramWithoutApp,
+    /// The checked package is an archive inside an archive.
+    NestedArchive,
+    /// The checked package needs a launcher rule this version does not have.
+    NeedsRule,
+    /// The check did not read the package completely (macOS identity missing).
+    Incomplete,
+    /// The check is older than [`STALE_AFTER_DAYS`].
+    Expired,
+}
+
+/// Why `id` is not offered «Installa» on `platform`, from `recipes` (every check of the list, the expired ones marked).
+/// `None` when the list gives no static reason: the app has a fresh, installable check, so only today's release can
+/// still stand in the way. The caller leaves out the proven apps and the ones with a compiled consent recipe.
+pub fn not_offered(recipes: &AutoChecked, id: &str, platform: Platform) -> Option<NotOffered> {
+    let Some((system, architecture)) = names(platform).filter(|_| !proven_kinds(platform).is_empty()) else {
+        return Some(NotOffered::System);
+    };
+    let Some(entry) = recipes.get(system).and_then(|architectures| architectures.get(architecture)).and_then(|entries| entries.get(id)) else {
+        return Some(NotOffered::Unchecked);
+    };
+    if crate::standard::installable(entry, platform) {
+        return entry.expired.then_some(NotOffered::Expired);
+    }
+    Some(match entry.rule.as_deref() {
+        Some("installatore_pkg") => NotOffered::InstallerPkg,
+        Some("eseguibile_senza_app") => NotOffered::ProgramWithoutApp,
+        Some("archivio_nell_archivio") => NotOffered::NestedArchive,
+        Some(_) => NotOffered::NeedsRule,
+        None if !proven_kinds(platform).contains(&entry.kind) || entry.kind == PackageKind::TarGzFolder => NotOffered::Format,
+        None => NotOffered::Incomplete,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -578,5 +626,31 @@ mod tests {
         )
         .is_err());
         assert!(serde_json::from_value::<AutoCheck>(serde_json::json!({"date": DAY, "tag": "v1", "asset": "a", "kind": "exe", "sha256": "a".repeat(64), "source": "digest", "sample": true})).is_err());
+    }
+    fn checked_on(system: &str, architecture: &str, entry: AutoCheck) -> AutoChecked {
+        BTreeMap::from([(system.to_string(), BTreeMap::from([(architecture.to_string(), BTreeMap::from([("alpha".to_string(), entry)]))]))])
+    }
+
+    /// Each reason the page can show is told apart by what the list says, and a fresh installable check gives none.
+    #[test]
+    fn an_app_without_installa_gets_the_reason_the_list_gives() {
+        let linux = Platform { os: Os::Linux, arch: Arch::X64 };
+        let mac = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+        let ruled = |rule: &str| AutoCheck { rule: Some(rule.into()), ..entry(PackageKind::Dmg, DAY) };
+        let on_mac = |entry| checked_on("macos", "arm64", entry);
+        let reason = |auto: &AutoChecked, platform| not_offered(auto, "alpha", platform);
+        assert_eq!(reason(&auto_with(PackageKind::AppImage, DAY), linux), None);
+        assert_eq!(reason(&AutoChecked::new(), linux), Some(NotOffered::Unchecked));
+        assert_eq!(reason(&AutoChecked::new(), Platform { os: Os::Linux, arch: Arch::Arm64 }), Some(NotOffered::System));
+        assert_eq!(reason(&auto_with(PackageKind::Msi, DAY), linux), Some(NotOffered::Format));
+        assert_eq!(reason(&auto_with(PackageKind::TarGzFolder, DAY), linux), Some(NotOffered::Format), "a folder package with no folder shape");
+        let mut expired = auto_with(PackageKind::AppImage, DAY);
+        mark_expired(&mut expired, Some("2027-02-01".parse().unwrap()));
+        assert_eq!(reason(&expired, linux), Some(NotOffered::Expired));
+        assert_eq!(reason(&on_mac(ruled("installatore_pkg")), mac), Some(NotOffered::InstallerPkg));
+        assert_eq!(reason(&on_mac(ruled("eseguibile_senza_app")), mac), Some(NotOffered::ProgramWithoutApp));
+        assert_eq!(reason(&on_mac(ruled("archivio_nell_archivio")), mac), Some(NotOffered::NestedArchive));
+        assert_eq!(reason(&on_mac(ruled("apri_senza_firma_con_consenso")), mac), Some(NotOffered::NeedsRule), "a consent rule with no readable bundle");
+        assert_eq!(reason(&on_mac(entry(PackageKind::Dmg, DAY)), mac), Some(NotOffered::Incomplete));
     }
 }

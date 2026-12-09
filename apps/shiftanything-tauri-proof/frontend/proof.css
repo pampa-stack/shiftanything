@@ -515,3 +515,8 @@ html:not([data-native-started]) .btn[data-native-app]:disabled {
 .ai-install-dialog .btn.solid:enabled { background:#fff; border-color:#fff; color:var(--bg); }
 .ai-install-dialog .btn.solid:disabled { opacity:.55; }
 @media (max-width:900px) { .ai-install-dialog { padding:16px; } .ai-install-folder { padding-left:0; } }
+
+/* #497: «scarica la nuova versione» — il link della fascia dell'aggiornamento si riconosce dal sottolineato, non solo dal colore. */
+.launcher-update a { color:var(--acc); text-decoration:underline; text-underline-offset:2px; font-size:12px; }
+.launcher-update a[hidden] { display:none; }
+.launcher-update a:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }

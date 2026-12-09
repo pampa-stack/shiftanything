@@ -106,7 +106,7 @@ impl Request {
 pub struct UpdateCheck {
     /// `up_to_date` (the check worked, nothing new), `available` (it worked, a newer version exists) or `failed`.
     pub outcome: String,
-    /// Only for `failed`: `network`, `server`, `release` or `other`.
+    /// Only for `failed`: `network`, `server`, `release`, `manual` or `other`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
     /// Unix seconds when the check finished.
@@ -120,6 +120,9 @@ pub struct LauncherUpdate {
     pub status: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+    /// Only with the error `manual_update_needed` (this copy cannot update itself): the releases page to download the new version from.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub releases_url: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub available_version: Option<String>,
     /// Absent until the first check ends (and for builds that do not check at all).
@@ -251,6 +254,7 @@ mod tests {
             current: "0.22.0".into(),
             status: "error".into(),
             error: Some("check_failed".into()),
+            releases_url: None,
             available_version: None,
             last_check: Some(UpdateCheck { outcome: "failed".into(), reason: Some("network".into()), at: 1_700_000_000 }),
         };

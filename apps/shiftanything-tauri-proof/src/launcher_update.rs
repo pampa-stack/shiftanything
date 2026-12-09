@@ -11,9 +11,14 @@ use tauri::{AppHandle, Emitter, Manager, State, Wry};
 
 const EVENT: &str = "shift-launcher-update";
 pub(crate) const RESTART_EXIT_CODE: i32 = 75;
+/// The error of a copy that cannot take an update by itself (no update file for its key, or a signature it does not trust):
+/// the window and the agents say «download the new version» and give `RELEASES_URL`.
+pub(crate) const MANUAL_UPDATE: &str = "manual_update_needed";
+/// Where the new version is downloaded from. Fixed in the code, never read from the network.
+pub(crate) const RELEASES_URL: &str = "https://github.com/pampa-stack/shiftanything/releases";
 
 /// Why a check did not work: `code` is the launcher's error (`check_failed`, `release_invalid`, `channel_invalid`) and
-/// `reason` the word the window and the agents get (`network`, `server`, `release`, `other`).
+/// `reason` the word the window and the agents get (`network`, `server`, `release`, `manual`, `other`).
 #[cfg(signed_updates)]
 pub(crate) struct CheckError {
     pub(crate) code: &'static str,
@@ -109,7 +114,7 @@ struct Available {
 struct LastCheck {
     /// `up_to_date`, `available` or `failed`.
     outcome: &'static str,
-    /// Only for `failed`: `network`, `server`, `release` or `other`.
+    /// Only for `failed`: `network`, `server`, `release`, `manual` or `other`.
     #[serde(skip_serializing_if = "Option::is_none")]
     reason: Option<&'static str>,
     /// Unix seconds.
@@ -126,6 +131,9 @@ pub(crate) struct Snapshot {
     /// Absent until a check ends. `error` alone could not tell «the check failed» from «never checked».
     #[serde(skip_serializing_if = "Option::is_none")]
     last_check: Option<LastCheck>,
+    /// Only with the error `manual_update_needed`: the page where the new version is downloaded.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    releases_url: Option<&'static str>,
 }
 
 impl Snapshot {
@@ -140,6 +148,7 @@ impl Snapshot {
             current: self.current.clone(),
             status: self.status.code().to_owned(),
             error: self.error.map(str::to_owned),
+            releases_url: self.releases_url.map(str::to_owned),
             available_version: self.available.as_ref().map(|available| available.version.clone()),
             last_check: self.last_check.as_ref().map(|check| artcraft_launcher_core::automation::UpdateCheck {
                 outcome: check.outcome.to_owned(),
@@ -158,10 +167,16 @@ struct Inner {
     staged: Option<signed::Staged>,
 }
 
+/// The page to download the new version from, given with the one error that needs it and with no other.
+fn releases_link(error: Option<&str>) -> Option<&'static str> {
+    (error == Some(MANUAL_UPDATE)).then_some(RELEASES_URL)
+}
+
 impl Inner {
     fn change(&mut self, app: &AppHandle, status: Status, error: Option<&'static str>) -> Snapshot {
         self.snapshot.status = status;
         self.snapshot.error = error;
+        self.snapshot.releases_url = releases_link(error);
         let snapshot = self.snapshot.clone();
         let _ = app.emit(EVENT, &snapshot);
         snapshot
@@ -187,6 +202,7 @@ pub(crate) fn configure(context: &mut tauri::Context<Wry>, isolated: bool) -> La
                 status: Status::Idle,
                 error: None,
                 last_check: None,
+                releases_url: None,
             },
             #[cfg(signed_updates)]
             pending: None,
@@ -400,7 +416,7 @@ mod tests {
     use super::*;
 
     fn snapshot() -> Snapshot {
-        Snapshot { current: "0.22.0".into(), available: None, status: Status::Idle, error: None, last_check: None }
+        Snapshot { current: "0.22.0".into(), available: None, status: Status::Idle, error: None, last_check: None, releases_url: None }
     }
 
     #[test]
@@ -433,6 +449,36 @@ mod tests {
         assert_eq!(check_result::<()>(&failed("check_failed", "network")), ("failed", Some("network"), Status::Error, Some("check_failed")));
         assert_eq!(check_result::<()>(&failed("release_invalid", "release")), ("failed", Some("release"), Status::Error, Some("release_invalid")));
         assert_eq!(check_result::<()>(&failed("channel_invalid", "other")), ("failed", Some("other"), Status::Error, Some("channel_invalid")));
+    }
+
+    /// #497: a copy that cannot update itself says so, with the page to download from, in the window's state and the agents'.
+    #[test]
+    fn a_copy_that_cannot_update_itself_gives_the_releases_page_to_the_window_and_to_the_agents() {
+        let mut state = snapshot();
+        state.status = Status::Error;
+        state.error = Some(MANUAL_UPDATE);
+        state.releases_url = releases_link(state.error);
+        state.record_check("failed", Some("manual"), 400);
+        let window = serde_json::to_value(&state).unwrap();
+        assert_eq!(window["error"], "manual_update_needed");
+        assert_eq!(window["releases_url"], RELEASES_URL);
+        let agents = serde_json::to_value(state.for_agents()).unwrap();
+        assert_eq!(agents["error"], "manual_update_needed");
+        assert_eq!(agents["releases_url"], RELEASES_URL);
+        assert_eq!(agents["last_check"]["reason"], "manual");
+        // No other error carries a link, and a state without one has no field.
+        for error in [None, Some("check_failed"), Some("release_invalid"), Some("download_or_signature_failed")] {
+            assert_eq!(releases_link(error), None, "{error:?}");
+        }
+        assert!(serde_json::to_value(snapshot()).unwrap().get("releases_url").is_none());
+        assert!(RELEASES_URL.starts_with("https://github.com/pampa-stack/shiftanything/"));
+    }
+
+    #[cfg(signed_updates)]
+    #[test]
+    fn a_missing_file_or_a_wrong_signature_is_a_failed_check_with_the_manual_message_not_a_silent_one() {
+        let manual = Err(CheckError { code: MANUAL_UPDATE, reason: "manual" });
+        assert_eq!(check_result::<()>(&manual), ("failed", Some("manual"), Status::Error, Some("manual_update_needed")));
     }
 
     #[test]

@@ -17,24 +17,23 @@
 //! Nothing is signed by the launcher and nothing is written: the entry that comes out is derived from the
 //! release in memory, for this update only.
 
-use crate::auto_check::{ArchiveShape, AutoCheck, AutoChecked, MacIdentity, Source, proven_kinds};
+use crate::auto_check::{ArchiveShape, AutoCheck, AutoChecked, MacIdentity, Source};
 use crate::platform::{Arch, Os, PackageKind, Platform};
 use crate::release::{Asset, Release, download_prefix, is_hex64, valid_file_name};
 
-/// The formats an update follows, per system: the ones whose install asks nothing of the app but its file and hash
-/// ([`proven_kinds`] narrowed). A Linux AppImage; a Windows portable ZIP or setup program, which the generic install
-/// runs for the account. Not yet: macOS images (the pinned publisher must be re-read from the installed bundle) and
-/// folder packages (`.tar.gz`, `.zip`, `.deb` of Linux, whose recipe still binds one tag): they stay as before.
+/// The formats an update follows, per system: the ones whose install asks of the app only its file, its hash and what its
+/// recipe pins. Linux x64: an AppImage, a folder package (`.tar.gz`, `.zip`, or the `.deb` unpacked into a folder) and a
+/// system `.deb`. macOS on Apple Silicon: a disk image or a zip. Windows x64: a portable ZIP or a setup program.
 fn supported(platform: Platform, kind: PackageKind) -> bool {
-    proven_kinds(platform).contains(&kind)
-        && match platform.os {
-            Os::Linux => kind == PackageKind::AppImage,
-            Os::Windows => matches!(kind, PackageKind::PortableZip | PackageKind::SetupExe),
-            _ => false,
-        }
+    match (platform.os, platform.arch) {
+        (Os::Linux, Arch::X64) => matches!(kind, PackageKind::AppImage | PackageKind::TarGzFolder | PackageKind::Deb),
+        (Os::MacOs, Arch::Arm64) => matches!(kind, PackageKind::Dmg | PackageKind::MacZip),
+        (Os::Windows, Arch::X64) => matches!(kind, PackageKind::PortableZip | PackageKind::SetupExe),
+        _ => false,
+    }
 }
 
-/// The package of `release` an installed copy of the app (`stems`, repository `repo`) may be updated to.
+/// The package of `release` an installed copy may be updated to.
 #[derive(Debug)]
 pub struct Live<'a> {
     pub asset: &'a Asset,
@@ -44,7 +43,7 @@ pub struct Live<'a> {
     pub entry: AutoCheck,
 }
 
-/// Why a release is not offered, for a copy that has a newer one.
+/// The version of a stable release, `None` for a pre-release or one with no version.
 fn stable(release: &Release) -> Option<String> {
     let version = release.version.as_ref()?;
     (!release.prerelease && version.pre.is_empty() && version.build.is_empty()).then(|| version.to_string())
@@ -54,10 +53,52 @@ fn plain(tag: &str) -> &str {
     tag.strip_prefix(['v', 'V']).unwrap_or(tag)
 }
 
+/// The package an installed copy came from: the run's check, or the newest receipt of the app's own recipe.
+struct Earlier {
+    tag: String,
+    asset: String,
+    kind: PackageKind,
+    mac: Option<MacIdentity>,
+    archive: Option<ArchiveShape>,
+}
+
+/// `Some(None)`: the app has an earlier package that offers nothing (a rule this version lacks).
+fn earlier(auto: &AutoChecked, repo: &str, stems: &[&str], platform: Platform) -> Option<Option<Earlier>> {
+    if let Some(entry) = crate::auto_check::entry_of(auto, stems, platform) {
+        let usable = entry.rule.is_none();
+        return Some(usable.then(|| Earlier {
+            tag: entry.tag.clone(),
+            asset: entry.asset.clone(),
+            kind: entry.kind,
+            mac: entry.mac.clone(),
+            archive: entry.archive.clone(),
+        }));
+    }
+    if platform != (Platform { os: Os::Linux, arch: Arch::X64 }) {
+        return None;
+    }
+    let newest = |receipts: Vec<(String, String)>| {
+        receipts
+            .into_iter()
+            .filter_map(|(tag, name)| crate::release::release_tag_version(repo, &tag).map(|version| (version, tag, name)))
+            .max_by(|a, b| a.0.cmp(&b.0))
+    };
+    if let Some(recipe) = crate::archivi_linux::recipe(stems) {
+        let (_, tag, asset) = newest(recipe.receipts.iter().map(|r| (r.tag.to_string(), r.name.to_string())).collect())?;
+        let kind = if recipe.deb_root.is_some() || asset.ends_with(".deb") { PackageKind::TarGzFolder } else { crate::archivi_linux::KIND };
+        return Some(Some(Earlier { tag, asset, kind, mac: None, archive: None }));
+    }
+    if let Some(recipe) = crate::linux_lot::recipe(stems) {
+        let (_, tag, asset) = newest(crate::linux_lot::receipts_of(recipe.id).map(|r| (r.tag, r.name)).collect())?;
+        return Some(Some(Earlier { tag, asset, kind: recipe.kind, mac: None, archive: None }));
+    }
+    None
+}
+
 /// The earlier package's name for `version`: its old version, when it carries one, replaced.
-fn renamed(entry: &AutoCheck, version: &str) -> String {
-    let old = crate::version::parse(&entry.tag).map_or_else(|| plain(&entry.tag).to_string(), |parsed| parsed.to_string());
-    if !old.is_empty() && entry.asset.contains(&old) { entry.asset.replace(&old, version) } else { entry.asset.clone() }
+fn renamed(repo: &str, earlier: &Earlier, version: &str) -> String {
+    let old = crate::release::release_tag_version(repo, &earlier.tag).map_or_else(|| plain(&earlier.tag).to_string(), |parsed| parsed.to_string());
+    if !old.is_empty() && earlier.asset.contains(&old) { earlier.asset.replace(&old, version) } else { earlier.asset.clone() }
 }
 
 /// The checks 1 and 2: the file is the release's own, canonical, with a published hash and a size.
@@ -68,8 +109,9 @@ fn official(repo: &str, release: &Release, asset: &Asset) -> bool {
         && asset.sha256.as_deref().is_some_and(is_hex64)
 }
 
-/// The package of `release` for an installed copy, or `None`. `auto` is the run's list of checks, whose
-/// entry for the app (of any tag, expired or not) says its format, folder shape and pinned publisher.
+/// The package of `release` an installed copy of the app (`stems`, repository `repo`) may be updated to. `auto` is the
+/// run's list of checks, whose entry for the app (of any tag, expired or not) says its format, folder shape and pinned
+/// publisher; an app of a reviewed recipe goes by the newest receipt of that recipe.
 pub fn package<'a>(
     auto: &AutoChecked,
     repo: &str,
@@ -83,16 +125,15 @@ pub fn package<'a>(
     if allowed.is_empty() {
         return None;
     }
-    if let Some(earlier) = crate::auto_check::entry_of(auto, stems, platform) {
-        if earlier.rule.is_some() || !allowed.contains(&earlier.kind) {
-            return None;
-        }
-        let name = renamed(earlier, &version);
+    if let Some(earlier) = earlier(auto, repo, stems, platform) {
+        let earlier = earlier.filter(|earlier| allowed.contains(&earlier.kind))?;
+        let name = renamed(repo, &earlier, &version);
         let asset = release.assets.iter().find(|asset| asset.name == name && official(repo, release, asset))?;
-        return Some(derived(release, asset, earlier.kind, earlier.mac.clone(), earlier.archive.clone()));
+        return Some(derived(release, asset, earlier.kind, earlier.mac, earlier.archive));
     }
-    // No earlier check: only what needs nothing pinned, an AppImage of Linux x64.
-    if platform != (Platform { os: Os::Linux, arch: Arch::X64 }) || !allowed.contains(&PackageKind::AppImage) {
+    // No earlier package: only what needs nothing pinned beyond the app's recipe, read from the platform's own name.
+    let generic = if platform.os == Os::MacOs { PackageKind::Dmg } else { PackageKind::AppImage };
+    if !allowed.contains(&generic) {
         return None;
     }
     let parsed: Vec<_> = release
@@ -100,10 +141,10 @@ pub fn package<'a>(
         .iter()
         .filter(|asset| official(repo, release, asset))
         .filter_map(|asset| crate::platform::parse_asset_name(&asset.name, stems).map(|name| (asset, name)))
-        .filter(|(_, name)| name.kind == PackageKind::AppImage && name.version == version)
+        .filter(|(_, name)| name.kind == generic && name.version == version)
         .collect();
-    let (asset, _) = crate::platform::first_compatible_asset(&parsed, platform, &[PackageKind::AppImage])?;
-    Some(derived(release, asset, PackageKind::AppImage, None, None))
+    let (asset, _) = crate::platform::first_compatible_asset(&parsed, platform, &[generic])?;
+    Some(derived(release, asset, generic, None, None))
 }
 
 fn derived<'a>(release: &Release, asset: &'a Asset, kind: PackageKind, mac: Option<MacIdentity>, archive: Option<ArchiveShape>) -> Live<'a> {
@@ -230,5 +271,69 @@ mod tests {
         }
         let new = release("v1.1.0", vec![asset("v1.1.0", "Alpha_1.1.0_amd64.AppImage", Some(&"b".repeat(64)))]);
         assert_eq!(pick(&auto, &new), None);
+    }
+
+    const MAC: Platform = Platform { os: Os::MacOs, arch: Arch::Arm64 };
+
+    fn mac_list(identity: MacIdentity) -> AutoChecked {
+        let mut auto = list(PackageKind::Dmg, "v1.0.0", "Alpha-1.0.0.dmg");
+        let entry = auto.remove("linux").and_then(|mut a| a.remove("x64")).and_then(|mut e| e.remove("alpha")).unwrap();
+        let entry = AutoCheck { mac: Some(identity), ..entry };
+        BTreeMap::from([("macos".to_string(), BTreeMap::from([("arm64".to_string(), BTreeMap::from([("alpha".to_string(), entry)]))]))])
+    }
+
+    /// #495: a macOS disk image of the author's newer release carries over the publisher the earlier check pinned (the
+    /// team is checked at the install against the installed copy's), and only with a published hash.
+    #[test]
+    fn a_newer_disk_image_keeps_the_pinned_publisher() {
+        let identity = MacIdentity {
+            bundle_id: Some("io.alpha".into()),
+            bundle_name: Some("Alpha".into()),
+            team: Some("ABCDE12345".into()),
+            ..Default::default()
+        };
+        let auto = mac_list(identity.clone());
+        let sha = "d".repeat(64);
+        let new = release("v1.1.0", vec![asset("v1.1.0", "Alpha-1.1.0.dmg", Some(&sha))]);
+        let live = package(&auto, REPO, &["alpha"], MAC, &new, &[PackageKind::Dmg]).expect("offered");
+        assert_eq!((live.kind, live.entry.mac), (PackageKind::Dmg, Some(identity)));
+        let bare = release("v1.1.0", vec![asset("v1.1.0", "Alpha-1.1.0.dmg", None)]);
+        assert!(package(&auto, REPO, &["alpha"], MAC, &bare, &[PackageKind::Dmg]).is_none());
+        assert!(package(&auto, REPO, &["alpha"], MAC, &new, &[PackageKind::MacZip]).is_none(), "another format");
+    }
+
+    /// #495: every reviewed folder package (`.tar.gz`, `.zip`, `.deb` unpacked) and system `.deb` of Linux x64 follows a
+    /// newer release with a published hash, and never one without.
+    #[test]
+    fn reviewed_folder_packages_and_debs_follow_a_newer_release() {
+        let mut seen = 0;
+        for recipe in crate::archivi_linux::RECIPES {
+            let Some(last) = recipe.receipts.last() else { continue };
+            let Some(old) = crate::release::release_tag_version(recipe.repo, last.tag).map(|v| v.to_string()) else { continue };
+            if !last.name.contains(&old) {
+                continue;
+            }
+            let name = last.name.replace(&old, "99.0.0");
+            let tag = "v99.0.0".to_string();
+            let url = format!("{}{tag}/{name}", download_prefix(recipe.repo));
+            let with = |sha: Option<String>| Release {
+                tag: tag.clone(),
+                version: crate::version::parse("99.0.0"),
+                assets: vec![Asset { name: name.clone(), size: 9, url: url.clone(), sha256: sha }],
+                ..Default::default()
+            };
+            let stems = [recipe.id];
+            let kinds = [PackageKind::TarGzFolder];
+            // Only when the tag reads as 99.0.0 for this repository (some publishers tag another way).
+            if crate::release::release_tag_version(recipe.repo, &tag).is_none() {
+                continue;
+            }
+            let hashed = with(Some("f".repeat(64)));
+            let found = package(&AutoChecked::new(), recipe.repo, &stems, LINUX, &hashed, &kinds);
+            assert_eq!(found.map(|l| l.asset.name.clone()), Some(name.clone()), "{}", recipe.id);
+            assert!(package(&AutoChecked::new(), recipe.repo, &stems, LINUX, &with(None), &kinds).is_none(), "{}", recipe.id);
+            seen += 1;
+        }
+        assert!(seen > 0, "no reviewed folder package has its version in its name");
     }
 }

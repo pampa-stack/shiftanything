@@ -439,6 +439,44 @@ fn install_standard(
     crate::windows_generic::install(app, package, file, paths, &crate::windows_generic::RealSystem, previous, accept).map(Some)
 }
 
+/// A Linux executable or app folder installs only the file its recipe has a receipt for, or, for a copy already
+/// installed, the author's newer release that passes the checks now (#495).
+#[cfg_attr(not(target_os = "linux"), allow(unused_variables))]
+fn check_reviewed_linux_package(
+    app: &CraftApp,
+    release: &Release,
+    asset: &Asset,
+    kind: PackageKind,
+    installed: bool,
+    paths: &Paths,
+) -> Result<(), String> {
+    let followed = || live_update_bound(app, release, asset, kind, installed);
+    if kind == PackageKind::LinuxExecutable {
+        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe
+                .is_some_and(|recipe| recipe.kind == kind && (artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset) || followed()))
+        {
+            return Err("This executable has not been verified for this system.".into());
+        }
+    }
+    if kind == PackageKind::TarGzFolder {
+        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
+        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
+        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
+            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset) || followed())
+        {
+            return Err("This archive has not been verified for this system.".into());
+        }
+        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
+        #[cfg(target_os = "linux")]
+        if let Some(recipe) = recipe {
+            archivi_gz::check_system(app, recipe, paths)?;
+        }
+    }
+    Ok(())
+}
+
 fn install_at_with_profile(
     request: InstallRequest<'_>,
     job: &mut Job<'_>,
@@ -462,28 +500,7 @@ fn install_at_with_profile(
             archive_tree::check_system(app, layout, job.paths)?;
         }
     }
-    if kind == PackageKind::LinuxExecutable {
-        let recipe = artcraft_launcher_core::linux_lot::recipe_of(app.id, app.repo);
-        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
-            || !recipe.is_some_and(|recipe| recipe.kind == kind && artcraft_launcher_core::linux_lot::asset_matches(recipe, release, asset))
-        {
-            return Err("This executable has not been verified for this system.".into());
-        }
-    }
-    if kind == PackageKind::TarGzFolder {
-        // Only the reviewed `.tar.gz` of an app with a recipe gets through (see `artcraft_launcher_core::archivi_linux`).
-        let recipe = artcraft_launcher_core::archivi_linux::recipe_of(app.id, app.repo);
-        if !cfg!(all(target_os = "linux", target_arch = "x86_64"))
-            || !recipe.is_some_and(|recipe| artcraft_launcher_core::archivi_linux::asset_matches(recipe, release, asset))
-        {
-            return Err("This archive has not been verified for this system.".into());
-        }
-        // Before the download: an app that couldn't start here is not worth hundreds of megabytes.
-        #[cfg(target_os = "linux")]
-        if let Some(recipe) = recipe {
-            archivi_gz::check_system(app, recipe, job.paths)?;
-        }
-    }
+    check_reviewed_linux_package(app, release, asset, kind, existing.is_some(), job.paths)?;
     if kind == PackageKind::MacTarGz {
         let ruffle = artcraft_launcher_core::curated::RUFFLE;
         if !cfg!(all(target_os = "macos", target_arch = "aarch64"))
@@ -555,7 +572,7 @@ fn install_at_with_profile(
         }
         None => {
             // An installed copy follows its author's newer release when that package passes the checks now (#495).
-            bind_or_follow_author(app, release, asset, kind, existing.is_some())?;
+            bind_or_follow_author(app, release, asset, kind, existing)?;
             #[cfg(windows)]
             if release::reviewed_windows_msi_repo(app.id).is_some() {
                 if kind != PackageKind::Msi {
@@ -1030,9 +1047,18 @@ fn live_update_bound(app: &CraftApp, release: &Release, asset: &Asset, kind: Pac
         })
 }
 
-/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author.
-fn bind_or_follow_author(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, installed: bool) -> Result<(), String> {
-    if live_update_bound(app, release, asset, kind, installed) { Ok(()) } else { bind_artifact_version(app, release, asset) }
+/// The package must be one the app's recipes bind, or the update of an installed copy that follows its author. On a Mac the
+/// copy on the disk must be signed by the team the new package is checked against.
+fn bind_or_follow_author(app: &CraftApp, release: &Release, asset: &Asset, kind: PackageKind, existing: Option<&Installed>) -> Result<(), String> {
+    if !live_update_bound(app, release, asset, kind, existing.is_some()) {
+        return bind_artifact_version(app, release, asset);
+    }
+    match existing {
+        Some(copy) if cfg!(target_os = "macos") && matches!(kind, PackageKind::Dmg | PackageKind::MacZip) => {
+            mac_publisher::same_publisher_as_installed(app, Path::new(&copy.location), process::run_with_output)
+        }
+        _ => Ok(()),
+    }
 }
 
 pub(crate) fn bind_artifact_version(app: &CraftApp, release: &Release, asset: &Asset) -> Result<(), String> {
@@ -2921,6 +2947,8 @@ mod archive_tree;
 mod archivi_gz;
 #[cfg(target_os = "linux")]
 pub(crate) mod servizio;
+
+pub(crate) mod mac_publisher;
 
 #[cfg(target_os = "macos")]
 pub(crate) mod macos_verify;

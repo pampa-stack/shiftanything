@@ -38,6 +38,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import aggiorna_release as releases  # riuso: lettura delle release di GitHub (#208)
+import canali_terzi as third  # riuso: fonte winget/Homebrew con hash, solo dentro l'autore
 import standard_installabile as standard
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,8 +66,9 @@ RULE_KINDS = {"macos/arm64": frozenset({"Dmg", "MacZip", "MacPkg", "MacTarGz", "
 FIRST_TIME_KINDS = frozenset()
 # Le regole che il launcher ha (crates/core/src/standard.rs): con queste il tasto c'è, dietro il sì della persona.
 CONSENT_RULES = frozenset({"apri_senza_firma_con_consenso", "licenza_dmg_con_consenso"})
-SOURCES = frozenset({"digest"})
+SOURCES = frozenset({"digest", "winget", "homebrew"})
 ENTRY_KEYS = frozenset({"date", "tag", "asset", "kind", "sha256", "size", "source", "sample"})
+EXTRA_KEYS = frozenset({"url"})
 ARCHIVE_KEYS = frozenset({"program", "flat", "deb_root"})
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".zip", ".deb")  # un archivio di un'app Linux: `TarGzFolder` (un .deb solo con `deb_root`)
 # Gli archivi Linux che il tasto offre: app con una finestra, che parte dalla sua cartella da sola. Le altre 19 che
@@ -199,8 +201,13 @@ def downloadable(url):
         return False
 
 
-def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
-    """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`."""
+def evaluate(cards, verified, found, picks, today, fetcher=None, head=None, third_party=None):
+    """Lo standard per ogni scheda non provata, per sistema: `{sistema: {id: esito}}`.
+
+    `third_party` è `{id: {sistema: file_record}}` dai manifest winget o dai
+    cask Homebrew: quando lo standard GitHub non passa, la fonte terza vale
+    solo dentro il repository o il dominio dell'autore e con lo SHA-256.
+    """
     fetcher, head = fetcher or fetch_text, head or downloadable
     result = {system: {} for system in standard.SYSTEMS}
     for card in cards:
@@ -214,6 +221,11 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
                                     preferred=picks.get(card["id"], {}).get(system))
             if row["passes"] and not sums_agree(release, row["asset"], row["sha256"], fetcher):
                 row = {"passes": False, "why": "il digest di GitHub e SHA256SUMS non coincidono"}
+            if not row["passes"]:
+                candidate = (third_party or {}).get(card["id"], {}).get(system)
+                if candidate is not None:
+                    row = third.evaluate(card, (card.get("stars") or {}).get("count"), release, system, today,
+                                         candidate, preferred=picks.get(card["id"], {}).get(system))
             if row["passes"] and not head(row["url"]):
                 row = {"passes": False, "why": "il file non si scarica"}
             result[system][card["id"]] = row
@@ -223,7 +235,9 @@ def evaluate(cards, verified, found, picks, today, fetcher=None, head=None):
 def entry_of(app_id, system, row, mac, today, linux=None):
     """La voce del dato per un esito che passa lo standard, o `(None, motivo)` se il launcher non la prende."""
     base = {"date": today.isoformat(), "tag": row["tag"], "asset": row["asset"], "sha256": row["sha256"], "size": row["bytes"],
-            "source": "digest"}
+            "source": row.get("source", "digest")}
+    if row.get("source") in ("winget", "homebrew") and row.get("url"):
+        base["url"] = row["url"]
     for field in ("tag", "asset"):
         value = base[field]
         if not NAME_RULE.fullmatch(value) or value.startswith(".") or value.endswith("."):
@@ -301,10 +315,11 @@ def mac_identity(reading, app_id):
     return kept
 
 
-def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None):
+def build(cards, verified, found, picks=None, mac=None, previous=None, today=None, fetcher=None, head=None, linux=None,
+          third_party=None):
     """Il dato `{os: {arch: {id: voce}}}` e gli esiti dello standard con, per chi passa, perché il tasto non c'è."""
     today = today or datetime.now(timezone.utc).date()
-    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head)
+    results = evaluate(cards, verified, found, picks or {}, today, fetcher, head, third_party)
     # Le identità delle ricette compilate sono già di qualcuno: il launcher non le dà a un'altra scheda.
     auto, taken = {}, dict((picks or {}).get("_bundles", {}))
     for system, rows in results.items():
@@ -380,7 +395,8 @@ def write_report(directory, results, listed, mac, today):
             key = ("passa, con tasto" if row.get("offered") else "passa, senza tasto") if row["passes"] else row["why"]
             why[key] = why.get(key, 0) + 1
         summary[system] = {"non_provate": len(rows), **dict(sorted(why.items()))}
-    keep = ("passes", "why", "offered", "note", "tag", "asset", "sha256", "bytes", "release_date", "others")
+    keep = ("passes", "why", "offered", "note", "tag", "asset", "sha256", "bytes", "release_date", "others",
+            "source", "url")
     document = {"date": today.isoformat(), "min_stars": standard.MIN_STARS, "release_max_days": standard.RELEASE_MAX_DAYS,
                 "summary": summary,
                 "systems": {system: {app_id: {k: row[k] for k in keep if k in row} for app_id, row in sorted(rows.items())}
@@ -410,8 +426,8 @@ def validate(auto, card_ids, verified):
                     raise Refused(f"{where}: id senza scheda")
                 if app_id in verified.get(system, {}).get(arch, []):
                     raise Refused(f"{where}: già provata, il controllo non serve")
-                if not isinstance(entry, dict) or not ENTRY_KEYS <= set(entry) <= ENTRY_KEYS | {"mac", "rule", "archive"}:
-                    raise Refused(f"{where}: chiavi dell'esito diverse da {', '.join(sorted(ENTRY_KEYS))} (più mac, rule o archive)")
+                if not isinstance(entry, dict) or not ENTRY_KEYS <= set(entry) <= ENTRY_KEYS | {"mac", "rule", "archive"} | EXTRA_KEYS:
+                    raise Refused(f"{where}: chiavi dell'esito diverse da {', '.join(sorted(ENTRY_KEYS))} (più mac, rule, archive o url)")
                 check_archive(entry, system, where)
                 rule, identity = entry.get("rule"), entry.get("mac")
                 if rule is not None and rule not in RULES:
@@ -435,6 +451,12 @@ def validate(auto, card_ids, verified):
                         raise Refused(f"{where}: {field} non valido")
                 if entry["source"] not in SOURCES:
                     raise Refused(f"{where}: fonte dell'hash non valida")
+                url = entry.get("url")
+                if entry["source"] in ("winget", "homebrew"):
+                    if not isinstance(url, str) or not url.startswith("https://") or "\\" in url or " " in url:
+                        raise Refused(f"{where}: indirizzo del canale terzo non valido")
+                elif url is not None:
+                    raise Refused(f"{where}: l'indirizzo sta solo in un esito da canale terzo")
                 if entry["sample"] != (in_sample(app_id) or entry["kind"] in FIRST_TIME_KINDS):
                     raise Refused(f"{where}: il campione non è quello della regola scritta")
     return True

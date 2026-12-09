@@ -946,9 +946,13 @@ fn bound_by_check(
     if !auto_check::checked(auto, &stems, platform) {
         return None;
     }
-    let url = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
+    let official = format!("{}{}/{}", release::download_prefix(app.release_repository()), release.tag, asset.name);
     let passed = auto_check::proven_kinds(platform).iter().any(|kind| auto_check::passed(auto, &stems, platform, release, asset, *kind));
-    Some((passed && asset.url == url).then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
+    // A digest entry takes exactly the official release download; a third-party
+    // entry takes exactly the publisher URL the manifest or cask names, only
+    // inside the author's own repository or domain (`third_party_url_ok`).
+    let bound = passed && (asset.url == official || (asset.url != official && auto_check::third_party_url_ok(app, &asset.url)));
+    Some(bound.then_some(()).ok_or_else(|| unchecked_update(app.name, &release.version_label())))
 }
 
 /// Said when a version of a checked app has not passed the check, or the check expired.
@@ -7279,6 +7283,7 @@ mod checked_update_tests {
                 sha256: "a".repeat(64),
                 size: 1,
                 source: Source::Digest,
+                url: None,
                 sample: false,
                 mac: None,
                 rule: None,

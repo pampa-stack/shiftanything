@@ -1356,6 +1356,7 @@ mod tests {
             sha256: asset.sha256.clone().expect("the reviewed hash"),
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,

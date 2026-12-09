@@ -5406,6 +5406,7 @@ mod tests {
             sha256: sha,
             size: 1,
             source: Source::Digest,
+            url: None,
             sample: false,
             mac: None,
             rule: None,

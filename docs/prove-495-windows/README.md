@@ -7,7 +7,7 @@ VM A (Windows 11, immagine in modalità audit), 9 dic 2026. Il launcher gira com
 | Passo | Risultato |
 |---|---|
 | Copia vecchia | `GUI.for.SingBox-windows-amd64.zip` di v1.28.1 dalla release ufficiale, SHA-256 `b281ae02…` = digest di GitHub, messa nella cartella delle app del launcher con il suo record (versione, file, cartella) e una cartella `data\` dell'utente accanto al programma (SHA-256 del file di prova `ae6f5641…`) |
-| Prima | «Update» c'è ([win-1](catture/win-1-prima.png)): senza la correzione l'app non l'avrebbe (la scheda direbbe che la 1.29.0 non ha un pacchetto controllato) |
+| Prima | «Update» c'è ([win-1](catture/win-1-prima.png)) (con il controllo legato alla release vecchia, prima della correzione la scheda non lo proponeva: provato in Linux con Mouzi, vedi `docs/prove-495-linux`) |
 | Conferma | «Update / GUI.for.SingBox · Action on this computer» ([win-2](catture/win-2-conferma.png)), «Approve» attivato con UIA |
 | Dopo (4 s) | record 1.29.0, tag `v1.29.0`, SHA-256 registrato `8af71af4…` = digest di GitHub della 1.29.0; il launcher mostra «Open» ([win-3](catture/win-3-dopo.png)). Il file di prova dell'utente ha lo stesso SHA-256 di prima |
 

@@ -591,10 +591,20 @@ fn the_deep_diff_says_a_new_folder_once_and_ignores_what_did_not_change() {
     assert_eq!(changes.last().map(String::as_str), Some("and 12 more"));
 }
 
+/// A copy of a result whose error is not `Clone`: the same kind of error, as often as the fake is asked.
+fn copy<T: Clone>(result: &std::io::Result<T>) -> std::io::Result<T> {
+    match result {
+        Ok(value) => Ok(value.clone()),
+        Err(error) => Err(std::io::Error::new(error.kind(), "fake")),
+    }
+}
+
+type Listing = std::io::Result<Vec<std::io::Result<Node>>>;
+
 /// A fake folder tree that fails in the way each test says.
 #[derive(Default)]
 struct FakeTree {
-    dirs: BTreeMap<PathBuf, std::io::Result<Vec<std::io::Result<Node>>>>,
+    dirs: BTreeMap<PathBuf, Listing>,
 }
 
 impl FakeTree {
@@ -613,9 +623,7 @@ impl Tree for FakeTree {
         match self.dirs.get(dir) {
             None => Err(std::io::ErrorKind::NotFound.into()),
             Some(Err(error)) => Err(std::io::Error::new(error.kind(), "fake")),
-            Some(Ok(items)) => {
-                Ok(items.iter().map(|item| item.as_ref().map(Clone::clone).map_err(|error| std::io::Error::new(error.kind(), "fake"))).collect())
-            }
+            Some(Ok(items)) => Ok(items.iter().map(copy).collect()),
         }
     }
 }
@@ -672,7 +680,7 @@ fn every_failure_while_reading_the_folders_is_a_refusal() {
     assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd"), "the area itself");
     let tree = FakeTree::default().dir("/pd", vec![dir_node("/pd/x")]).broken("/pd/x", ErrorKind::Other);
     assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd/x"), "a folder inside that fails to list");
-    let tree = FakeTree::default().dir("/pd", vec![file_node("/pd/a", "1:1"), Err(Error::new(ErrorKind::Other, "fake"))]);
+    let tree = FakeTree::default().dir("/pd", vec![file_node("/pd/a", "1:1"), Err(Error::other("fake"))]);
     assert!(read(&tree, &[], 10).unwrap_err().contains("couldn't read /pd"), "an entry that cannot be read");
     let tree = FakeTree::default().dir("/pd", vec![Err(Error::new(ErrorKind::PermissionDenied, "fake"))]);
     assert!(read(&tree, &[], 10).is_err(), "an entry denied is not a folder denied: it is not read");
@@ -714,11 +722,14 @@ fn only_the_listed_self_written_folders_are_left_out() {
     assert!(SELF_WRITTEN.iter().all(|(folder, why)| *folder == folder.to_lowercase() && !why.is_empty()), "each one lower case and with its reason");
 }
 
+type KeyList = std::io::Result<Option<Vec<std::io::Result<String>>>>;
+type ValueList = std::io::Result<Vec<std::io::Result<(String, String)>>>;
+
 /// A fake registry that fails in the way each test says.
 #[derive(Default)]
 struct FakeRegistry {
-    keys: BTreeMap<&'static str, std::io::Result<Option<Vec<std::io::Result<String>>>>>,
-    values: BTreeMap<&'static str, std::io::Result<Vec<std::io::Result<(String, String)>>>>,
+    keys: BTreeMap<&'static str, KeyList>,
+    values: BTreeMap<&'static str, ValueList>,
 }
 
 fn io(kind: std::io::ErrorKind) -> std::io::Error {
@@ -730,7 +741,7 @@ impl Registry for FakeRegistry {
         match self.keys.get(view) {
             None | Some(Ok(None)) => Ok(None),
             Some(Err(error)) => Err(io(error.kind())),
-            Some(Ok(Some(keys))) => Ok(Some(keys.iter().map(|key| key.as_ref().map(Clone::clone).map_err(|error| io(error.kind()))).collect())),
+            Some(Ok(Some(keys))) => Ok(Some(keys.iter().map(copy).collect())),
         }
     }
 
@@ -738,7 +749,7 @@ impl Registry for FakeRegistry {
         match self.values.get(key) {
             None => Ok(Vec::new()),
             Some(Err(error)) => Err(io(error.kind())),
-            Some(Ok(values)) => Ok(values.iter().map(|value| value.as_ref().map(Clone::clone).map_err(|error| io(error.kind()))).collect()),
+            Some(Ok(values)) => Ok(values.iter().map(copy).collect()),
         }
     }
 }
@@ -770,7 +781,7 @@ fn the_registry_values_are_compared_and_every_failure_reading_them_is_a_refusal(
     assert!(read_with(&broken, 10).unwrap_err().contains("couldn't read the computer's list of programs"), "the list cannot be opened");
 
     let mut broken = FakeRegistry::default();
-    broken.keys.insert("64", Ok(Some(vec![Ok("A".into()), Err(io(ErrorKind::Other))])));
+    broken.keys.insert("64", Ok(Some(vec![Ok("A".into()), Err(std::io::Error::other("fake"))])));
     assert!(read_with(&broken, 10).is_err(), "a key name that cannot be enumerated");
 
     let mut broken = FakeRegistry::default();
@@ -780,7 +791,7 @@ fn the_registry_values_are_compared_and_every_failure_reading_them_is_a_refusal(
 
     let mut broken = FakeRegistry::default();
     broken.keys.insert("64", Ok(Some(vec![Ok("A".into())])));
-    broken.values.insert("A", Ok(vec![Ok(("x".into(), "Sz:".into())), Err(io(ErrorKind::Other))]));
+    broken.values.insert("A", Ok(vec![Ok(("x".into(), "Sz:".into())), Err(std::io::Error::other("fake"))]));
     assert!(read_with(&broken, 10).is_err(), "a value that cannot be read");
 
     let mut gone = FakeRegistry::default();

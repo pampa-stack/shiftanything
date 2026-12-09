@@ -882,12 +882,15 @@ struct FakeJob {
     job_empties_at: Option<usize>,
     code: i32,
     blind: bool,
-    stopped: bool,
+    ended: bool,
+    /// What the job still holds after it is ended (`true`: nothing ends it).
+    survives_end: bool,
+    end_fails: bool,
 }
 
 impl FakeJob {
     fn new(installer_ends_at: usize, job_empties_at: Option<usize>) -> Self {
-        Self { looks: 0, installer_ends_at, job_empties_at, code: 0, blind: false, stopped: false }
+        Self { looks: 0, installer_ends_at, job_empties_at, code: 0, blind: false, ended: false, survives_end: false, end_fails: false }
     }
 }
 
@@ -897,6 +900,9 @@ impl Started for FakeJob {
         if self.blind {
             return Err("access denied".into());
         }
+        if self.ended && !self.survives_end {
+            return Ok(Some(1));
+        }
         Ok(self.job_empties_at.filter(|at| self.looks >= *at).map(|_| self.code))
     }
 
@@ -904,8 +910,12 @@ impl Started for FakeJob {
         Ok(self.looks >= self.installer_ends_at)
     }
 
-    fn stop_installer(&mut self) {
-        self.stopped = true;
+    fn end_job(&mut self) -> Result<(), String> {
+        if self.end_fails {
+            return Err("access denied".into());
+        }
+        self.ended = true;
+        Ok(())
     }
 }
 
@@ -917,32 +927,47 @@ fn the_launcher_waits_until_the_job_is_empty_and_gives_the_installers_code() {
     // The installer ends on the 2nd look, a program it started on the 6th: the job is empty then.
     let mut job = FakeJob::new(2, Some(6));
     job.code = 3;
-    let code = wait_for_job(&mut job, Duration::from_secs(60), Duration::from_secs(10), Duration::from_secs(1), &sleep).unwrap();
+    let code = wait_for_job(&mut job, "setup.exe", Duration::from_secs(60), Duration::from_secs(10), Duration::from_secs(1), &sleep).unwrap();
     assert_eq!(code, 3);
     assert_eq!(slept.get(), Duration::from_secs(5), "it looked again until the job was empty");
-    assert!(!job.stopped);
+    assert!(!job.ended);
 }
 
 /// #445, review 5: a program the installer leaves running is a refusal that says so; it is not stopped.
 #[test]
 fn a_program_left_running_after_the_installer_ends_is_refused_and_not_stopped() {
     let mut job = FakeJob::new(2, None);
-    let refused = wait_for_job(&mut job, Duration::from_secs(60), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
-    assert!(refused.contains(STILL_RUNNING) && refused.contains("5 seconds") && refused.contains("taken back"), "{refused}");
-    assert!(!job.stopped, "an app left open on purpose is refused, never killed");
+    let refused = wait_for_job(&mut job, "setup.exe", Duration::from_secs(60), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
+    assert!(
+        refused.contains(STILL_RUNNING) && refused.contains("setup.exe") && refused.contains("5 seconds") && refused.contains("taken back"),
+        "{refused}"
+    );
+    assert!(!job.ended, "an app left open on purpose is refused, never killed");
     assert!(job.looks <= 8, "the wait ends at the limit: {} looks", job.looks);
 }
 
-/// #445, review 5: an installer that does not end in time is stopped (it alone); a job that cannot be looked at is a refusal.
+/// #445, review 6: an installer that hangs past the longest run has its whole job ended; whatever survives is "still running", never
+/// "nothing was kept"; and a job that cannot be looked at is a refusal.
 #[test]
-fn an_installer_that_never_ends_is_stopped_and_a_job_that_cannot_be_read_is_refused() {
-    let mut endless = FakeJob::new(usize::MAX, None);
-    let refused = wait_for_job(&mut endless, Duration::from_secs(10), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
-    assert!(refused.contains("half an hour") && endless.stopped, "{refused}");
+fn a_hung_installer_has_its_whole_job_ended_and_what_survives_is_still_running() {
+    let limits = (Duration::from_secs(10), Duration::from_secs(5), Duration::from_secs(1));
+    let mut hung = FakeJob::new(usize::MAX, None);
+    let refused = wait_for_job(&mut hung, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
+    assert!(hung.ended && refused.contains("half an hour") && refused.contains("setup.exe") && !refused.contains(STILL_RUNNING), "{refused}");
+
+    let mut survivor = FakeJob::new(usize::MAX, None);
+    survivor.survives_end = true;
+    let refused = wait_for_job(&mut survivor, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
+    assert!(survivor.ended && refused.contains(STILL_RUNNING), "a program left in the job after it was ended: {refused}");
+
+    let mut unended = FakeJob::new(usize::MAX, None);
+    unended.end_fails = true;
+    let refused = wait_for_job(&mut unended, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
+    assert!(refused.contains(STILL_RUNNING) && refused.contains("access denied"), "{refused}");
 
     let mut blind = FakeJob::new(1, Some(1));
     blind.blind = true;
-    let refused = wait_for_job(&mut blind, Duration::from_secs(10), Duration::from_secs(5), Duration::from_secs(1), &|_| {}).unwrap_err();
+    let refused = wait_for_job(&mut blind, "setup.exe", limits.0, limits.1, limits.2, &|_| {}).unwrap_err();
     assert!(refused.contains("couldn't look at the programs") && refused.contains("access denied"), "{refused}");
 }
 

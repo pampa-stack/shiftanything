@@ -306,6 +306,9 @@ pub const WATCH_STEP: Duration = Duration::from_millis(100);
 /// that nothing was kept.
 pub const STILL_RUNNING: &str = "still running";
 
+/// How long, after the launcher has ended the job of an installer that hung, it waits for the job to be empty.
+pub const STOP_GRACE: Duration = Duration::from_secs(5);
+
 /// An installer started inside a Windows job (#445): the system itself puts every program the installer starts, and every program
 /// those start, in the same job, so what the installer began is known without guessing from process numbers.
 pub trait Started {
@@ -313,18 +316,21 @@ pub trait Started {
     fn finished(&mut self) -> Result<Option<i32>, String>;
     /// Whether the installer itself has ended (what it started may not have).
     fn installer_ended(&mut self) -> Result<bool, String>;
-    /// Stops the installer itself, and nothing else.
-    fn stop_installer(&mut self);
+    /// Ends the whole job: the installer and every program in it.
+    fn end_job(&mut self) -> Result<(), String>;
 }
 
-/// Waits for the installer and everything it started, looking every `step`.
+/// Waits for the installer, named `installer`, and everything it started, looking every `step`.
 ///
-/// - The installer may run for at most `longest`; then it is stopped (only it) and this is an `Err`.
+/// - The installer may run for at most `longest`; then it has hung, and the whole job is ended (the programs it started are of a hung
+///   installer). If anything is still in the job after [`STOP_GRACE`], or the job could not be ended, the refusal says it is
+///   [`STILL_RUNNING`]; otherwise it says the installer was stopped.
 /// - Once the installer has ended, what it started may run for at most `settle_limit`; then this is an `Err` that says so. Those programs
 ///   are **not** stopped: an app the installer leaves open on purpose is a case to refuse, not to kill.
 /// - A job that cannot be looked at is an `Err` too: nothing is accepted on a look that did not happen.
 pub fn wait_for_job(
     job: &mut dyn Started,
+    installer: &str,
     longest: Duration,
     settle_limit: Duration,
     step: Duration,
@@ -343,17 +349,39 @@ pub fn wait_for_job(
         match after_installer {
             Some(since) if since >= settle_limit => {
                 return Err(format!(
-                    "The installer ended but left the programs it started {STILL_RUNNING} after {} seconds, and what they do next cannot be checked. \
-                     They were not stopped, and the install was taken back.",
+                    "The installer {installer} ended but left the programs it started {STILL_RUNNING} after {} seconds, and what they do next \
+                     cannot be checked. They were not stopped, and the install was taken back.",
                     settle_limit.as_secs()
                 ));
             }
             Some(since) => after_installer = Some(since + step),
-            None if waited >= longest => {
-                job.stop_installer();
-                return Err("The installer did not finish in half an hour, so the launcher stopped it.".into());
-            }
+            None if waited >= longest => return Err(hung(job, installer, step, sleep)),
             None => {}
+        }
+        sleep(step);
+        waited += step;
+    }
+}
+
+/// The refusal for an installer that did not end in time, after ending its job.
+fn hung(job: &mut dyn Started, installer: &str, step: Duration, sleep: &dyn Fn(Duration)) -> String {
+    const HALF_AN_HOUR: &str = "did not finish in half an hour, so the launcher ended it and the programs it started";
+    if let Err(why) = job.end_job() {
+        return format!("The installer {installer} {HALF_AN_HOUR}; it could not (\"{why}\"), so they may be {STILL_RUNNING}.");
+    }
+    let mut waited = Duration::ZERO;
+    loop {
+        match job.finished() {
+            Ok(Some(_)) => return format!("The installer {installer} {HALF_AN_HOUR}."),
+            Ok(None) if waited >= STOP_GRACE => {
+                return format!("The installer {installer} {HALF_AN_HOUR}, and some of them are {STILL_RUNNING}.");
+            }
+            Ok(None) => {}
+            Err(why) => {
+                return format!(
+                    "The installer {installer} {HALF_AN_HOUR}; the job could not be looked at after that ({why}), so they may be {STILL_RUNNING}."
+                );
+            }
         }
         sleep(step);
         waited += step;
@@ -387,8 +415,9 @@ impl Started for RealJob {
         self.0.inner_mut().try_wait().map(|status| status.is_some()).map_err(|error| error.to_string())
     }
 
-    fn stop_installer(&mut self) {
-        let _ = self.0.inner_mut().start_kill();
+    fn end_job(&mut self) -> Result<(), String> {
+        // The job's child ends the whole job, not only the installer's process.
+        self.0.start_kill().map_err(|error| error.to_string())
     }
 }
 
@@ -1497,7 +1526,7 @@ impl System for RealSystem {
         let mut command = crate::process::command(program);
         crate::setup_exe::prepare_command(&mut command, args);
         let mut job = RealJob::start(command).map_err(crate::setup_exe::start_error)?;
-        wait_for_job(&mut job, crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
+        wait_for_job(&mut job, &program.to_string_lossy(), crate::setup_exe::LONGEST_RUN, SETTLE_LIMIT, WATCH_STEP, &std::thread::sleep)
     }
 
     fn user_entries(&self) -> Result<Vec<Registered>, String> {

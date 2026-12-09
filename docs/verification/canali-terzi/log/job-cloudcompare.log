@@ -1,0 +1,24 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+STD_USER_READY W7Std
+BEFORE keys: 
+DETECT_BEFORE_EXIT: 0
+RECIPE CloudCompare repo=CloudCompare/CloudCompare entry: tag=v2.13.2 file=CloudCompare_v2.13.2_setup_x64.exe kind=SetupExe bytes=342569080 sha256=2384faaabdc10ba11d64652b324724481cba6e2634ce5d1d95b2f9ac457dc163
+BEFORE none
+
+INSTALL_EXIT: 1
+RECIPE CloudCompare repo=CloudCompare/CloudCompare entry: tag=v2.13.2 file=CloudCompare_v2.13.2_setup_x64.exe kind=SetupExe bytes=342569080 sha256=2384faaabdc10ba11d64652b324724481cba6e2634ce5d1d95b2f9ac457dc163
+BEFORE none
+Error: "install failed after 138.4s: The Inno Setup installer stopped with code 2. It runs without administrator rights; if it needs them, it cannot be installed here. Nothing was kept."
+
+AFTER_INSTALL keys: 
+DETECT_AFTER_EXIT: 0
+RECIPE CloudCompare repo=CloudCompare/CloudCompare entry: tag=v2.13.2 file=CloudCompare_v2.13.2_setup_x64.exe kind=SetupExe bytes=342569080 sha256=2384faaabdc10ba11d64652b324724481cba6e2634ce5d1d95b2f9ac457dc163
+BEFORE none
+
+UNINSTALL_EXIT: 1
+RECIPE CloudCompare repo=CloudCompare/CloudCompare entry: tag=v2.13.2 file=CloudCompare_v2.13.2_setup_x64.exe kind=SetupExe bytes=342569080 sha256=2384faaabdc10ba11d64652b324724481cba6e2634ce5d1d95b2f9ac457dc163
+BEFORE none
+Error: "nothing installed"
+
+AFTER_UNINSTALL keys: 
+== DONE cloudcompare

@@ -1,0 +1,24 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+STD_USER_READY W7Std
+BEFORE keys: 
+DETECT_BEFORE_EXIT: 0
+RECIPE AionUi repo=iOfficeAI/AionUi entry: tag=v2.2.2 file=AionUi-2.2.2-win-x64.exe kind=SetupExe bytes=180279596 sha256=0ad9fb6e6619067706af0d5ee7e3588311b14b2fa2047db4d0633cf8e0adf88e
+BEFORE none
+
+INSTALL_EXIT: 1
+RECIPE AionUi repo=iOfficeAI/AionUi entry: tag=v2.2.2 file=AionUi-2.2.2-win-x64.exe kind=SetupExe bytes=180279596 sha256=0ad9fb6e6619067706af0d5ee7e3588311b14b2fa2047db4d0633cf8e0adf88e
+BEFORE none
+Error: "install failed after 13.1s: The downloaded file is a self-extracting archive, which runs what it carries. The launcher did not run it."
+
+AFTER_INSTALL keys: 
+DETECT_AFTER_EXIT: 0
+RECIPE AionUi repo=iOfficeAI/AionUi entry: tag=v2.2.2 file=AionUi-2.2.2-win-x64.exe kind=SetupExe bytes=180279596 sha256=0ad9fb6e6619067706af0d5ee7e3588311b14b2fa2047db4d0633cf8e0adf88e
+BEFORE none
+
+UNINSTALL_EXIT: 1
+RECIPE AionUi repo=iOfficeAI/AionUi entry: tag=v2.2.2 file=AionUi-2.2.2-win-x64.exe kind=SetupExe bytes=180279596 sha256=0ad9fb6e6619067706af0d5ee7e3588311b14b2fa2047db4d0633cf8e0adf88e
+BEFORE none
+Error: "nothing installed"
+
+AFTER_UNINSTALL keys: 
+== DONE aionui

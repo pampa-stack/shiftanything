@@ -1,0 +1,24 @@
+GUARD_OK vm-a DESKTOP-36VK9R3
+STD_USER_READY W7Std
+BEFORE keys: 
+DETECT_BEFORE_EXIT: 0
+RECIPE SumatraPDF repo=sumatrapdfreader/sumatrapdf entry: tag=3.6.1rel file=SumatraPDF-3.6.1-64-install.exe kind=SetupExe bytes=11075960 sha256=1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381
+BEFORE none
+
+INSTALL_EXIT: 1
+RECIPE SumatraPDF repo=sumatrapdfreader/sumatrapdf entry: tag=3.6.1rel file=SumatraPDF-3.6.1-64-install.exe kind=SetupExe bytes=11075960 sha256=1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381
+BEFORE none
+Error: "install failed after 0.4s: the selected version isn't available yet. Check for updates before installing."
+
+AFTER_INSTALL keys: 
+DETECT_AFTER_EXIT: 0
+RECIPE SumatraPDF repo=sumatrapdfreader/sumatrapdf entry: tag=3.6.1rel file=SumatraPDF-3.6.1-64-install.exe kind=SetupExe bytes=11075960 sha256=1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381
+BEFORE none
+
+UNINSTALL_EXIT: 1
+RECIPE SumatraPDF repo=sumatrapdfreader/sumatrapdf entry: tag=3.6.1rel file=SumatraPDF-3.6.1-64-install.exe kind=SetupExe bytes=11075960 sha256=1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381
+BEFORE none
+Error: "nothing installed"
+
+AFTER_UNINSTALL keys: 
+== DONE sumatra

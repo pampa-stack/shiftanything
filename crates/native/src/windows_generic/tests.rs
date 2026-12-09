@@ -73,6 +73,9 @@ enum Mode {
     CannotStart,
     /// Writes a key in the machine's list of programs and a folder in the machine's areas, like a per-machine setup.
     Machine,
+    /// Writes the program and an entry for the user, and in the machine's areas changes a value of a key that was there and adds a
+    /// file inside a folder that was there: nothing new at the first level (#445).
+    MachineDeep,
     /// Writes the program and an entry, but no uninstaller.
     NoUninstaller,
     /// The entry names an uninstaller outside the app's folder.
@@ -185,6 +188,11 @@ impl Fake {
             let mut machine = self.machine.borrow_mut();
             machine.uninstall_keys.insert("DemoForEveryone".into());
             machine.folders.insert("c:\\programdata\\demo".into());
+        }
+        if self.mode == Mode::MachineDeep {
+            let mut machine = self.machine.borrow_mut();
+            machine.details.insert("hklm64\\somevendor\\displayversion".into(), "Sz:322e30".into());
+            machine.details.insert("c:\\program files\\existing\\sub\\demo.dll".into(), "10:99".into());
         }
         Ok(if self.mode == Mode::SetupFailsAfterInstalling { 2 } else { 0 })
     }
@@ -532,6 +540,87 @@ fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
     );
 }
 
+/// #445: a value changed inside a key that was already there, and a file added inside a folder that was already there, are seen
+/// although no first-level name is new.
+#[test]
+fn a_setup_that_changes_a_value_or_adds_a_file_inside_an_existing_folder_is_refused() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MachineDeep, &world);
+    {
+        let mut machine = fake.machine.borrow_mut();
+        machine.uninstall_keys.insert("SomeVendor".into());
+        machine.folders.insert("c:\\program files\\existing".into());
+        machine.details.insert("hklm64\\somevendor\\displayversion".into(), "Sz:312e30".into());
+        machine.details.insert("c:\\program files\\existing".into(), "dir".into());
+        machine.details.insert("c:\\program files\\existing\\sub".into(), "dir".into());
+    }
+    let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
+    assert!(refused.contains("wrote for the whole computer"), "{refused}");
+    assert!(refused.contains("hklm64\\somevendor\\displayversion changed"), "the value that changed: {refused}");
+    assert!(refused.contains("demo.dll added"), "the file added in a folder that was there: {refused}");
+    assert!(load(&world.paths).is_empty());
+}
+
+#[test]
+fn the_deep_diff_says_a_new_folder_once_and_ignores_what_did_not_change() {
+    let print = |pairs: &[(&str, &str)]| -> MachineState {
+        MachineState { details: pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() }
+    };
+    let before = print(&[("/pf/a", "dir"), ("/pf/a/x.dll", "1:1"), ("/pf/a/y.dll", "2:2")]);
+    let after = print(&[
+        ("/pf/a", "dir"),
+        ("/pf/a/x.dll", "1:1"),
+        ("/pf/a/y.dll", "2:3"),
+        ("/pf/b", "dir"),
+        ("/pf/b/z.dll", "3:3"),
+        ("/pf/b/sub", "dir"),
+        ("/pf/b/sub/w.dll", "4:4"),
+    ]);
+    assert_eq!(machine_changes(&before, &after), ["/pf/a/y.dll changed", "/pf/b added"]);
+    assert!(machine_changes(&after, &after).is_empty());
+    let lots = print(
+        &(0..20)
+            .map(|n| (format!("/pf/f{n:02}"), "1:1".to_string()))
+            .collect::<Vec<_>>()
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect::<Vec<_>>(),
+    );
+    let changes = machine_changes(&MachineState::default(), &lots);
+    assert_eq!(changes.len(), 9, "eight lines and a count");
+    assert_eq!(changes.last().map(String::as_str), Some("and 12 more"));
+}
+
+#[test]
+fn the_tree_reader_sees_a_new_file_in_an_old_folder_a_changed_size_and_leaves_noise_out() {
+    let root = tempfile::tempdir().unwrap();
+    let base = root.path().join("ProgramData");
+    for dir in ["Vendor/sub", "Microsoft/Windows"] {
+        std::fs::create_dir_all(base.join(dir)).unwrap();
+    }
+    std::fs::write(base.join("Vendor/sub/a.dat"), "one").unwrap();
+    std::fs::write(base.join("Microsoft/Windows/noise.log"), "n").unwrap();
+    let read = |limit| {
+        let mut out = BTreeMap::new();
+        let stopped = read_tree(&base, SYSTEM_NOISE, limit, &mut out).unwrap();
+        (out, stopped)
+    };
+    let (before, stopped) = read(1000);
+    assert!(!stopped && before.keys().all(|path| !path.contains("microsoft")), "the system's own folders are left out: {before:?}");
+    assert_eq!(before.values().filter(|print| *print == "dir").count(), 2, "vendor and vendor/sub");
+    std::fs::write(base.join("Vendor/sub/b.dat"), "added inside a folder that was there").unwrap();
+    std::fs::write(base.join("Vendor/sub/a.dat"), "longer content").unwrap();
+    std::fs::write(base.join("Microsoft/Windows/noise.log"), "changed but not looked at").unwrap();
+    let (after, _) = read(1000);
+    let changes =
+        machine_changes(&MachineState { details: before.clone(), ..Default::default() }, &MachineState { details: after, ..Default::default() });
+    assert_eq!(changes.len(), 2, "{changes:?}");
+    assert!(changes.iter().any(|line| line.ends_with("a.dat changed")) && changes.iter().any(|line| line.ends_with("b.dat added")), "{changes:?}");
+    let (cut, stopped) = read(2);
+    assert!(stopped && cut.len() <= 2, "it stops at the limit and says so");
+    assert!(read_tree(&root.path().join("nothing"), &[], 10, &mut BTreeMap::new()).is_ok(), "a folder that is not there is nothing");
+}
+
 #[test]
 fn an_msi_that_a_normal_user_can_install_for_the_whole_computer_is_refused_and_taken_back_by_its_product_code() {
     let world = World::new();
@@ -678,8 +767,12 @@ fn an_app_name_that_would_leave_the_apps_folder_is_refused() {
 
 #[test]
 fn the_machine_diff_names_what_appeared() {
-    let before = MachineState { uninstall_keys: ["A".to_string()].into(), folders: BTreeSet::new() };
-    let after = MachineState { uninstall_keys: ["A".to_string(), "B".to_string()].into(), folders: ["c:\\programdata\\x".to_string()].into() };
+    let before = MachineState { uninstall_keys: ["A".to_string()].into(), ..Default::default() };
+    let after = MachineState {
+        uninstall_keys: ["A".to_string(), "B".to_string()].into(),
+        folders: ["c:\\programdata\\x".to_string()].into(),
+        ..Default::default()
+    };
     assert_eq!(machine_changes(&before, &after), ["the machine's list of programs: B", "the folder c:\\programdata\\x"]);
     assert!(machine_changes(&after, &after).is_empty());
     assert!(machine_changes(&after, &before).is_empty(), "things that went away are not writes");

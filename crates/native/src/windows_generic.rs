@@ -6,9 +6,11 @@
 //! **The guarantee that nothing is installed for the whole computer is the token, not a comparison.** The launcher refuses to
 //! run with an elevated token ([`System::elevated`]) and starts every program with `__COMPAT_LAYER=RunAsInvoker`, so a setup
 //! gets the rights of the person running the launcher and no more, and cannot ask Windows for others. The before/after
-//! comparison of the machine's areas (the keys of `HKLM\...\Uninstall` and the folders at the top of Program Files and
-//! ProgramData) sees only those first-level names: it is a detector of the common cases, to tell the person and take back
-//! what it can, not a proof. What it takes back of an MSI is only the product the package itself names. One policy changes
+//! comparison of the machine's areas is a detector, to tell the person and take back what it can, not a proof. It reads the
+//! first-level names (the keys of `HKLM\...\Uninstall` and the folders at the top of Program Files and ProgramData) and, since
+//! #445, every value of those keys and every file and folder below the three folders, with its size and date: a value that
+//! changed, or a file added inside a folder that was already there, is seen too. It stops at [`DEEP_LIMIT`] entries, and
+//! leaves out the subfolders Windows itself writes to all the time ([`SYSTEM_NOISE`]). What it takes back of an MSI is only the product the package itself names. One policy changes
 //! what "not elevated" means for an MSI: with `AlwaysInstallElevated` on, Windows Installer installs every package with system
 //! rights even for a normal user, so an MSI is refused while it is on ([`System::always_install_elevated`]).
 //!
@@ -58,6 +60,89 @@ pub struct Registered {
 pub struct MachineState {
     pub uninstall_keys: BTreeSet<String>,
     pub folders: BTreeSet<String>,
+    /// The same areas in depth (#445): every value of the uninstall keys and every file and folder below the three folders,
+    /// by lower-case path, with what tells a change (`dir`, `link`, or `size:date` of a file; the type and bytes of a value).
+    pub details: BTreeMap<String, String>,
+}
+
+/// How many entries the deep reading of the machine's areas takes before it stops: a computer with more files than this is
+/// compared on the part read, never refused.
+pub const DEEP_LIMIT: usize = 400_000;
+/// Folders under ProgramData that Windows and its updater write all the time: a change there says nothing about a setup.
+pub const SYSTEM_NOISE: &[&str] = &["microsoft", "package cache", "packages", "usoprivate", "usoshared"];
+
+/// Every file and folder below `base`, by lower-case path, as `dir`, `link` or `size:date` (nanoseconds since 1970) of a file,
+/// added to `out`; the top-level folders named in `skip` are left out, and at most `limit` entries are read in all (`out`
+/// included). Links are not followed. A folder inside that cannot be read is passed over (a standard user cannot write where
+/// it cannot read); `base` itself unreadable is an error, a `base` that is not there is nothing. Returns whether it stopped at
+/// the limit.
+pub fn read_tree(base: &Path, skip: &[&str], limit: usize, out: &mut BTreeMap<String, String>) -> Result<bool, String> {
+    let top = match std::fs::read_dir(base) {
+        Ok(items) => items,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(false),
+        Err(error) => return Err(format!("couldn't read {} ({error})", base.display())),
+    };
+    let mut pending = vec![top];
+    let mut depth = vec![0usize];
+    while let Some(items) = pending.last_mut() {
+        let level = depth.last().copied().unwrap_or(0);
+        let Some(item) = items.next() else {
+            pending.pop();
+            depth.pop();
+            continue;
+        };
+        let Ok(item) = item else { continue };
+        let path = item.path();
+        if level == 0 && skip.iter().any(|name| item.file_name().to_string_lossy().eq_ignore_ascii_case(name)) {
+            continue;
+        }
+        if out.len() >= limit {
+            return Ok(true);
+        }
+        let Ok(kind) = item.file_type() else { continue };
+        let key = path.to_string_lossy().to_lowercase();
+        if kind.is_symlink() {
+            out.insert(key, "link".into());
+        } else if kind.is_dir() {
+            out.insert(key, "dir".into());
+            if let Ok(inner) = std::fs::read_dir(&path) {
+                pending.push(inner);
+                depth.push(level + 1);
+            }
+        } else if let Ok(meta) = item.metadata() {
+            let date = meta.modified().ok().and_then(|time| time.duration_since(std::time::UNIX_EPOCH).ok()).map_or(0, |span| span.as_nanos());
+            out.insert(key, format!("{}:{date}", meta.len()));
+        }
+    }
+    Ok(false)
+}
+
+/// What is new or changed in `after` against `before`, in depth: a path that is not in `before`, or whose fingerprint differs.
+/// Everything inside a folder that is new is one change (the folder), not one line per file. At most eight lines, then a count.
+fn deep_changes(before: &BTreeMap<String, String>, after: &BTreeMap<String, String>) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut new_folders: Vec<&str> = Vec::new();
+    for (path, print) in after {
+        match before.get(path) {
+            Some(was) if was == print => {}
+            Some(_) => lines.push(format!("{path} changed")),
+            None => {
+                if new_folders.iter().any(|folder| Path::new(path).starts_with(folder)) {
+                    continue;
+                }
+                if print == "dir" {
+                    new_folders.push(path);
+                }
+                lines.push(format!("{path} added"));
+            }
+        }
+    }
+    if lines.len() > 8 {
+        let more = lines.len() - 8;
+        lines.truncate(8);
+        lines.push(format!("and {more} more"));
+    }
+    lines
 }
 
 /// The system the install runs on: starts programs and reads the registry. [`RealSystem`] is Windows'; the tests'
@@ -350,7 +435,18 @@ fn folder_has_files(folder: &Path) -> Result<bool, String> {
 fn machine_changes(before: &MachineState, after: &MachineState) -> Vec<String> {
     let keys = after.uninstall_keys.difference(&before.uninstall_keys).map(|key| format!("the machine's list of programs: {key}"));
     let folders = after.folders.difference(&before.folders).map(|folder| format!("the folder {folder}"));
-    keys.chain(folders).collect()
+    let mut changes: Vec<String> = keys.chain(folders).collect();
+    // What the first-level names already said is not said twice: a new top-level folder comes with its own contents.
+    let said: Vec<&str> = after.folders.difference(&before.folders).map(String::as_str).collect();
+    let before_deep = &before.details;
+    let after_deep: BTreeMap<String, String> = after
+        .details
+        .iter()
+        .filter(|(path, _)| !said.iter().any(|folder| Path::new(path.as_str()).starts_with(folder)))
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+    changes.extend(deep_changes(before_deep, &after_deep));
+    changes
 }
 
 fn machine_refusal(app: &CraftApp, changes: &[String]) -> String {
@@ -1052,8 +1148,24 @@ impl System for RealSystem {
                 Err(error) => return Err(unreadable("the computer's list of programs", error)),
             }
         }
+        for view in [KEY_WOW64_64KEY, KEY_WOW64_32KEY] {
+            let Ok(root) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey_with_flags(UNINSTALL, KEY_READ | view) else { continue };
+            let side = if view == KEY_WOW64_64KEY { "64" } else { "32" };
+            for name in root.enum_keys().flatten() {
+                let Ok(key) = root.open_subkey_with_flags(&name, KEY_READ | view) else { continue };
+                for value in key.enum_values().flatten() {
+                    let (value_name, data) = value;
+                    let bytes: String = data.bytes.iter().map(|byte| format!("{byte:02x}")).collect();
+                    state
+                        .details
+                        .insert(format!("hklm{side}\\{}\\{}", name.to_lowercase(), value_name.to_lowercase()), format!("{:?}:{bytes}", data.vtype));
+                }
+            }
+        }
         for variable in ["ProgramFiles", "ProgramFiles(x86)", "ProgramData"] {
             let Some(base) = std::env::var_os(variable) else { continue };
+            let skip: &[&str] = if variable == "ProgramData" { SYSTEM_NOISE } else { &[] };
+            read_tree(Path::new(&base), skip, DEEP_LIMIT, &mut state.details)?;
             let items = match std::fs::read_dir(&base) {
                 Ok(items) => items,
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,

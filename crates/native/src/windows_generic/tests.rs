@@ -86,6 +86,8 @@ enum Mode {
     MsiRegistersNothing,
     /// The MSI installs without elevation (its package allows it) but registers for the whole computer only.
     MsiMachineOnly,
+    /// The MSI installs for the whole computer and leaves a file in the machine's areas that its own removal does not take away.
+    MsiLeavesFile,
     /// The MSI installs, registers, and then reports a failure.
     MsiFailsAfterInstalling,
     /// A setup that writes everything and registers, and then exits with a failure code.
@@ -250,6 +252,14 @@ impl Fake {
             (Some("/i"), Mode::MsiMachineOnly) => {
                 std::fs::create_dir_all(&self.msi_folder).unwrap();
                 self.machine.borrow_mut().uninstall_keys.insert(GUID.into());
+                self.msi_installed.set(true);
+                Ok(0)
+            }
+            (Some("/i"), Mode::MsiLeavesFile) => {
+                std::fs::create_dir_all(&self.msi_folder).unwrap();
+                let mut machine = self.machine.borrow_mut();
+                machine.uninstall_keys.insert(GUID.into());
+                machine.details.insert("c:\\program files\\vendor\\left.dll".into(), "5:5".into());
                 self.msi_installed.set(true);
                 Ok(0)
             }
@@ -528,6 +538,12 @@ fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
     let fake = Fake::new(Mode::Machine, &world);
     let refused = install_with(&world, &nsis_bytes(), Kind::Nsis, &fake).unwrap_err();
     assert!(refused.contains("wrote for the whole computer") && refused.contains("DemoForEveryone") && refused.contains("programdata"), "{refused}");
+    // #445: what stays on the computer is not "kept nothing": the sentence says where it is and that the person cannot remove it.
+    assert!(!refused.contains("Nothing was kept"), "{refused}");
+    assert!(
+        refused.contains("left this on the computer itself") && refused.contains("c:\\programdata\\demo") && refused.contains("administrator rights"),
+        "{refused}"
+    );
     assert!(!world.folder().join("Demo.exe").exists(), "what it put in the app's folder was uninstalled");
     assert!(load(&world.paths).is_empty());
     let fake = Fake::new(Mode::Machine, &world);
@@ -542,6 +558,40 @@ fn a_setup_that_writes_for_the_whole_computer_is_refused_and_taken_back() {
 
 /// #445: a value changed inside a key that was already there, and a file added inside a folder that was already there, are seen
 /// although no first-level name is new.
+/// #445: the MSI's own product is taken out, but a file it wrote in the machine's areas stays: the answer says so, with where it is.
+#[test]
+fn an_msi_that_leaves_a_file_on_the_computer_says_where_and_does_not_say_nothing_was_kept() {
+    let world = World::new();
+    let fake = Fake::new(Mode::MsiLeavesFile, &world);
+    let refused = install_with(&world, &msi_bytes(), Kind::Msi, &fake).unwrap_err();
+    assert!(refused.contains("wrote for the whole computer") && refused.contains("The package was taken out."), "{refused}");
+    assert!(!refused.contains("Nothing was kept"), "{refused}");
+    assert!(refused.contains("c:\\program files\\vendor\\left.dll added") && refused.contains("without administrator rights"), "{refused}");
+    assert!(fake.machine.borrow().uninstall_keys.is_empty(), "its own registration is gone");
+}
+
+/// #445: the four folders Windows was seen writing to by itself during a clean install are not compared.
+#[test]
+fn the_folders_windows_was_seen_writing_during_a_clean_install_are_left_out() {
+    let skip: Vec<&str> = SELF_WRITTEN.iter().map(|(folder, _)| *folder).collect();
+    for folder in ["whesvc/pool_tags_summary", "microsoft/windows/apprepository", "microsoft/edgeupdate/log", "microsoft/user account pictures"] {
+        assert!(skip.contains(&folder), "{folder}");
+    }
+    let tree = FakeTree::default()
+        .dir("/pd", vec![dir_node("/pd/WhesvC"), dir_node("/pd/Microsoft")])
+        .dir("/pd/WhesvC", vec![dir_node("/pd/WhesvC/pool_tags_summary"), file_node("/pd/WhesvC/other.dat", "1:1")])
+        .dir("/pd/WhesvC/pool_tags_summary", vec![file_node("/pd/WhesvC/pool_tags_summary/a.txt", "2:2")])
+        .dir("/pd/Microsoft", vec![dir_node("/pd/Microsoft/EdgeUpdate")])
+        .dir("/pd/Microsoft/EdgeUpdate", vec![dir_node("/pd/Microsoft/EdgeUpdate/Log"), file_node("/pd/Microsoft/EdgeUpdate/new.exe", "3:3")])
+        .dir("/pd/Microsoft/EdgeUpdate/Log", vec![file_node("/pd/Microsoft/EdgeUpdate/Log/l.txt", "4:4")]);
+    let seen = read(&tree, &skip, 100).unwrap();
+    assert!(
+        seen.contains_key("/pd/whesvc/other.dat") && seen.contains_key("/pd/microsoft/edgeupdate/new.exe"),
+        "their neighbours are compared: {seen:?}"
+    );
+    assert!(!seen.contains_key("/pd/whesvc/pool_tags_summary/a.txt") && !seen.contains_key("/pd/microsoft/edgeupdate/log/l.txt"), "{seen:?}");
+}
+
 #[test]
 fn a_setup_that_changes_a_value_or_adds_a_file_inside_an_existing_folder_is_refused() {
     let world = World::new();

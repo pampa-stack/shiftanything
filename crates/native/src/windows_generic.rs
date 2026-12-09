@@ -71,7 +71,8 @@ pub struct MachineState {
 /// on a part (a partial reading would accept what it did not see). The registry values and the files are counted together.
 pub const DEEP_LIMIT: usize = 1_000_000;
 /// The subfolders of ProgramData that Windows rewrites by itself, while an install runs, and that are not compared (relative to
-/// ProgramData, lower case, `/`); each line says what writes there. Nothing else is left out: `Microsoft` as a whole and
+/// ProgramData, lower case, `/`); each line says what writes there (the last four were seen writing during a clean install on a
+/// Windows virtual machine). Nothing else is left out: `Microsoft` as a whole and
 /// `Package Cache` are compared like any other folder. The cost is that an installer could hide a file inside one of these.
 pub const SELF_WRITTEN: &[(&str, &str)] = &[
     ("microsoft/windows defender", "Defender's scans, logs and signature updates"),
@@ -79,6 +80,11 @@ pub const SELF_WRITTEN: &[(&str, &str)] = &[
     ("microsoft/network/downloader", "BITS' state files, rewritten while anything downloads"),
     ("microsoft/search/data", "the Windows Search index"),
     ("microsoft/diagnosis", "diagnostic data Windows collects"),
+    // Seen on a Windows virtual machine during the proof of #445, written while a clean install ran (one of them refused it):
+    ("whesvc/pool_tags_summary", "Windows writes its pool-tag summary there by itself every 31 minutes"),
+    ("microsoft/windows/apprepository", "the app repository Windows keeps for installed packages, rewritten in the background"),
+    ("microsoft/edgeupdate/log", "Edge's updater logs, written whenever it checks for an update"),
+    ("microsoft/user account pictures", "the account pictures Windows refreshes by itself"),
     ("usoprivate", "Update Orchestrator's state"),
     ("usoshared", "Update Orchestrator's logs"),
 ];
@@ -550,6 +556,20 @@ fn machine_refusal(app: &CraftApp, changes: &[String]) -> String {
     format!("{}'s installer wrote for the whole computer ({}), which the launcher does not do.", app.name, changes.join(", "))
 }
 
+/// What the setup left in the machine's own areas once everything the launcher can take back is taken back: the changes still
+/// there against `before`. The launcher takes back its own folder, the account's entries and an MSI's own product, never these.
+fn left_on_the_computer(system: &dyn System, before: &MachineState) -> Result<Vec<String>, String> {
+    system.machine().map(|now| machine_changes(before, &now))
+}
+
+/// The sentence for what stays on the computer: where it is, and that the person cannot remove it on their own.
+fn left_on_the_computer_sentence(left: &[String]) -> String {
+    format!(
+        " It also left this on the computer itself, outside your account: {}. The launcher cannot remove it and you cannot either without administrator rights: ask whoever looks after this computer.",
+        left.join(", ")
+    )
+}
+
 /// The uninstall entries that appeared during a run.
 fn appeared(before: &BTreeSet<String>, system: &dyn System) -> Result<Vec<Registered>, String> {
     Ok(system.user_entries()?.into_iter().filter(|entry| !before.contains(&entry.key)).collect())
@@ -769,9 +789,16 @@ fn install_setup(
             unchecked.push(why);
             false
         });
+        let outside = left_on_the_computer(system, &before_machine).unwrap_or_else(|why| {
+            unchecked.push(why);
+            Vec::new()
+        });
         let mut told = why;
         if let Err(problem) = &taken {
             told.push_str(&format!(" The uninstaller could not take it back ({problem})."));
+        }
+        if !outside.is_empty() {
+            told.push_str(&left_on_the_computer_sentence(&outside));
         }
         if left {
             told.push_str(&format!(" It wrote files the launcher could not take back: remove {}.", folder.display()));
@@ -782,7 +809,7 @@ fn install_setup(
         for why in &unchecked {
             told.push_str(&format!(" The launcher could not check what is left: {why}. Check {} and Windows Settings, Apps.", folder.display()));
         }
-        if taken.is_ok() && !left && listed.is_empty() && unchecked.is_empty() {
+        if taken.is_ok() && !left && listed.is_empty() && unchecked.is_empty() && outside.is_empty() {
             let _ = std::fs::remove_dir(&folder);
             told.push_str(" Nothing was kept.");
         }
@@ -934,7 +961,13 @@ fn install_msi(
                 "{why} The package was taken out, but the launcher could not read your list of programs and the computer's ({}), so it cannot tell if the installer wrote anything else: check Windows Settings, Apps.",
                 unknown.join("; ")
             ),
-            Ok(()) => format!("{why} Nothing was kept."),
+            Ok(()) => match left_on_the_computer(system, &before_machine) {
+                Ok(left) if left.is_empty() => format!("{why} Nothing was kept."),
+                Ok(left) => format!("{why} The package was taken out.{}", left_on_the_computer_sentence(&left)),
+                Err(problem) => format!(
+                    "{why} The package was taken out, but the launcher could not check the computer's own areas ({problem}), so it cannot tell if the installer wrote anything else: check Windows Settings, Apps."
+                ),
+            },
             Err(problem) => format!("{why} It could not be taken back ({problem}): check {} in Windows Settings, Apps.", app.name),
         }
     };
